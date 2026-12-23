@@ -3,7 +3,7 @@ import { patterns, sentences } from '../content'
 import { openSaving, type Catalog } from '../record'
 
 /** What the rules read of the content. */
-const catalog: Catalog = {
+export const catalog: Catalog = {
   patterns,
   sentences: sentences.map((sentence) => ({
     id: sentence.id,

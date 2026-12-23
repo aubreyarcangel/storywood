@@ -6,18 +6,23 @@ import type { ActivityProps } from '../activities/types'
 import { Children } from '../children/Children'
 import { GrownUps } from '../children/GrownUps'
 import { WhoIsReading } from '../children/WhoIsReading'
-import { findPattern } from '../content'
-import { emptyRecord } from '../record'
+import { findPattern, patterns } from '../content'
+import { dayOf, emptyRecord, suggest } from '../record'
+import { Clearing } from '../wood/Clearing'
+import { clearingsIn, isClearing } from '../wood/clearings'
+import { lanternSpot } from '../wood/lanternSpot'
 import { Wood } from '../wood/Wood'
 import { go, useRoute } from './route'
-import { saving, useSaving } from './saving'
+import { catalog, saving, useSaving } from './saving'
 
 const nothingYet = emptyRecord()
 
+const clearings = clearingsIn(patterns)
+
 export function App() {
   const route = useRoute()
-  const { children, current } = useSaving()
-  const record = current?.record ?? nothingYet
+  const { children, current: child } = useSaving()
+  const record = child?.record ?? nothingYet
 
   const activity: ActivityProps = {
     record,
@@ -29,15 +34,27 @@ export function App() {
   if (route.place === 'story') return <StoryActivity {...activity} />
   if (route.place === 'pattern') {
     const pattern = findPattern(route.id)
-    if (pattern) return <PatternActivity key={pattern.id} {...activity} pattern={pattern} />
+    if (pattern) {
+      const backToClearing = () => go({ place: 'clearing', id: pattern.clearing })
+      return <PatternActivity key={pattern.id} {...activity} onLeave={backToClearing} pattern={pattern} />
+    }
   }
-  if (route.place === 'starting-check') return <StartingCheck key={current?.id} {...activity} />
+  if (route.place === 'starting-check') return <StartingCheck key={child?.id} {...activity} />
   if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />
   // A new device asks who is reading before it shows a wood.
-  if (route.place === 'children' || children.length === 0 || !current) return <Children onGo={go} />
+  if (route.place === 'children' || children.length === 0 || !child) return <Children onGo={go} />
+
+  const today = dayOf(new Date())
+  const lantern = lanternSpot(suggest(record, catalog, today), catalog, patterns)
+  if (route.place === 'clearing' && isClearing(route.id)) {
+    const inside = clearings.get(route.id)
+    if (inside) {
+      return <Clearing key={route.id} clearing={route.id} patterns={inside} catalog={catalog} childId={child.id} record={record} today={today} lantern={lantern} onGo={go} />
+    }
+  }
   return (
     <>
-      <Wood record={record} onGo={go} />
+      <Wood patterns={patterns} catalog={catalog} record={record} today={today} lantern={lantern} onGo={go} />
       <WhoIsReading onGo={go} />
     </>
   )

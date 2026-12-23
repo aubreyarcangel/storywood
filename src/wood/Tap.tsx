@@ -1,0 +1,31 @@
+import type { ReactNode } from 'react'
+
+interface TapProps {
+  name: string
+  x: number
+  y: number
+  size?: number
+  onTap: () => void
+  children: ReactNode
+}
+
+/** A button inside a drawing. The drawing's own button element cannot hold shapes, so this gives a shape a button's manners. */
+export function Tap({ name, x, y, size = 1, onTap, children }: TapProps) {
+  return (
+    <g
+      role="button"
+      tabIndex={0}
+      aria-label={name}
+      className="tap"
+      transform={`translate(${x} ${y}) scale(${size})`}
+      onClick={onTap}
+      onKeyDown={(event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return
+        event.preventDefault()
+        onTap()
+      }}
+    >
+      <g className="tap-press">{children}</g>
+    </g>
+  )
+}

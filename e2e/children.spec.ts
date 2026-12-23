@@ -15,7 +15,7 @@ test('a new child answers the starting check by ear, and it finds what they have
     await page.getByRole('button', { name: (await voice.spoken()).at(-1)!, exact: true }).click()
   }
   await page.getByRole('button', { name: 'Go to the wood' }).click()
-  await expect(page.getByRole('button', { name: /cat.*met/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
   expect((await savedChildren(page))[0].record.patterns['short-a'].metBy).toBe('starting check')
 })
 
@@ -79,5 +79,5 @@ test('a grown-up is told when the device will not save, and play goes on', async
   })
   await addChild(page, 'Ada')
   await expect(page.getByRole('alert')).toContainText('not saving progress')
-  await expect(page.getByRole('button', { name: 'cat' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Short vowels' })).toBeVisible()
 })

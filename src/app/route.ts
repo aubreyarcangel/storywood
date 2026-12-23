@@ -3,6 +3,7 @@ import { useSyncExternalStore } from 'react'
 /** Where the child is. Each place has its own address, so the browser's back button works. */
 export type Route =
   | { place: 'wood' }
+  | { place: 'clearing'; id: string }
   | { place: 'pattern'; id: string }
   | { place: 'sentences' }
   | { place: 'story'; id: string }
@@ -14,6 +15,7 @@ export type Route =
 
 export function parseRoute(hash: string): Route {
   const [place, id] = hash.replace(/^#\/?/, '').split('/')
+  if (place === 'clearing' && id) return { place, id }
   if (place === 'pattern' && id) return { place, id }
   if (place === 'story' && id) return { place, id }
   if (place === 'check' && id) return { place, id }

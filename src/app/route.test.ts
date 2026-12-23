@@ -4,6 +4,7 @@ import { addressOf, parseRoute, type Route } from './route'
 it('reads back every address it writes', () => {
   const routes: Route[] = [
     { place: 'wood' },
+    { place: 'clearing', id: 'magic-e' },
     { place: 'pattern', id: 'short-a' },
     { place: 'sentences' },
     { place: 'story', id: 'the-fox' },
