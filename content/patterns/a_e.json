@@ -1,0 +1,192 @@
+{
+  "id": "a_e",
+  "status": "draft",
+  "order": 4,
+  "title": "a_e",
+  "family": "Magic e",
+  "example": "cake",
+  "graphemes": [
+    "a_e"
+  ],
+  "source": "Spell Book, approved there, without whale",
+  "lesson": "Magic e! The e makes the a say its name: cap, cape.",
+  "words": [
+    "cake",
+    "snake",
+    "plane",
+    "cape",
+    "tape",
+    "cane",
+    "lane",
+    "game",
+    "gate",
+    "gave",
+    "save",
+    "safe",
+    "same",
+    "lake",
+    "late",
+    "plate",
+    "take",
+    "made",
+    "make",
+    "wave",
+    "grape",
+    "ate",
+    "rake",
+    "wake",
+    "cave",
+    "shade"
+  ],
+  "pairs": [
+    [
+      "cap",
+      "cape"
+    ],
+    [
+      "tap",
+      "tape"
+    ],
+    [
+      "mad",
+      "made"
+    ],
+    [
+      "plan",
+      "plane"
+    ]
+  ],
+  "chains": [
+    [
+      "cap",
+      "cape",
+      "tape",
+      "tap"
+    ],
+    [
+      "can",
+      "cane",
+      "lane",
+      "plane",
+      "plan"
+    ],
+    [
+      "mad",
+      "made",
+      "make",
+      "lake",
+      "late",
+      "plate"
+    ],
+    [
+      "same",
+      "game",
+      "gate",
+      "gave",
+      "save",
+      "safe"
+    ]
+  ],
+  "ruleBreakers": [
+    "have",
+    "are"
+  ],
+  "otherSound": {
+    "line": "The a did not make a word. Try its other sound.",
+    "words": [
+      "have"
+    ]
+  },
+  "sentences": [
+    {
+      "id": "a_e-1",
+      "text": "The snake ate the cake.",
+      "wrong": [
+        "The snake ate the grape.",
+        "The cat ate the cake.",
+        "The pig ate the cake."
+      ]
+    },
+    {
+      "id": "a_e-2",
+      "text": "The cat has a cape.",
+      "wrong": [
+        "The cat has a cap.",
+        "The cat has a cake.",
+        "The cat has a cane."
+      ]
+    },
+    {
+      "id": "a_e-3",
+      "text": "The fox is at the gate.",
+      "wrong": [
+        "The fox is at the lake.",
+        "The fox is at the cave.",
+        "The pig is at the gate."
+      ]
+    },
+    {
+      "id": "a_e-4",
+      "text": "Dad made a cake.",
+      "wrong": [
+        "Dad made a cape.",
+        "Mom made a cake.",
+        "Dad made a plane."
+      ]
+    },
+    {
+      "id": "a_e-5",
+      "text": "The snake is in the lake.",
+      "wrong": [
+        "The dog is in the lake.",
+        "The snake is in the cave.",
+        "The snake is in the tub."
+      ]
+    },
+    {
+      "id": "a_e-6",
+      "text": "The kid has a rake.",
+      "wrong": [
+        "The kid has a cake.",
+        "The kid has a tape.",
+        "The man has a rake."
+      ]
+    },
+    {
+      "id": "a_e-7",
+      "text": "Ten men wave at the plane.",
+      "wrong": [
+        "Six men wave at the plane.",
+        "Ten men wave at the snake.",
+        "Ten men wave at the bus."
+      ]
+    },
+    {
+      "id": "a_e-8",
+      "text": "The sad snake has a cape.",
+      "wrong": [
+        "The mad snake has a cape.",
+        "The sad snake has a cake.",
+        "The sad snake has a cap."
+      ]
+    },
+    {
+      "id": "a_e-9",
+      "text": "The grape is on the plate.",
+      "wrong": [
+        "The cake is on the plate.",
+        "The ham is on the plate.",
+        "The grape is on the cake."
+      ]
+    },
+    {
+      "id": "a_e-10",
+      "text": "The cat and the snake bake a cake.",
+      "wrong": [
+        "The dog and the snake bake a cake.",
+        "The hen and the snake bake a cake.",
+        "The cat and the pig bake a cake."
+      ]
+    }
+  ]
+}
