@@ -1,0 +1,16 @@
+.check-trail {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.check-trail span {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--page-raised);
+}
+
+.check-trail .is-reached {
+  background: var(--lantern);
+}

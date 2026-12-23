@@ -1,7 +1,7 @@
-import type { ChainStep, Pair, Pattern, SpellingWord, Word } from '../../content/types'
+import type { ChainStep, Pattern, SpellingWord, Word } from '../../content/types'
 
 export type CheckQuestion =
-  | { kind: 'pair'; pair: Pair }
+  | { kind: 'pair'; shown: readonly [Word, Word]; asked: Word }
   | { kind: 'chain'; from: Word; step: ChainStep }
   | { kind: 'spelling'; spelling: SpellingWord }
 
@@ -17,7 +17,13 @@ export function checkQuestions(pattern: Pattern, round: number): CheckQuestion[]
     steps.map((step, i) => ({ from: i === 0 ? start : steps[i - 1]!.word, step })),
   )
   return [
-    ...take(pattern.pairs, round).map((pair) => ({ kind: 'pair' as const, pair })),
+    ...take(pattern.pairs, round).map(({ word, other }, i) => {
+      // Which word is asked, and which side it is on, each take turns, so neither gives the answer away.
+      const asked = (i + (round >> 1)) % 2 === 0 ? word : other
+      const unasked = asked === word ? other : word
+      const shown: [Word, Word] = (i + round) % 2 === 0 ? [asked, unasked] : [unasked, asked]
+      return { kind: 'pair' as const, shown, asked }
+    }),
     ...take(steps, round).map((one) => ({ kind: 'chain' as const, ...one })),
     ...take(pattern.spelling, round).map((spelling) => ({ kind: 'spelling' as const, spelling })),
   ]
