@@ -1,0 +1,98 @@
+import { clips } from './clips'
+import { clipKey, type Speech } from './speech'
+
+/**
+ * How it went. `unheard` means the child heard nothing or only part of it, so a question asked this way must not be
+ * scored. `cut` means something else was said instead.
+ */
+export type Heard = 'heard' | 'unheard' | 'cut'
+
+/** Longer than this without a sound, and the child is not hearing it. */
+const SILENCE_MS = 2500
+
+// iPads allow one audio element to keep playing once a tap has started it, but not a new one each time.
+let player: HTMLAudioElement | undefined
+let turn = 0
+let stopCurrent: (() => void) | undefined
+
+/** Says these one after another. Whatever was being said stops. */
+export async function say(...speech: readonly Speech[]): Promise<Heard> {
+  hush()
+  const mine = turn
+  for (const one of speech) {
+    const heard = await sayOne(one)
+    if (mine !== turn) return 'cut'
+    if (!heard) return 'unheard'
+  }
+  return 'heard'
+}
+
+/** Stops talking. */
+export function hush(): void {
+  turn += 1
+  stopCurrent?.()
+}
+
+function sayOne(speech: Speech): Promise<boolean> {
+  const clip = clips[clipKey(speech)]
+  if (clip) return playClip(clip)
+  // The device's voice reads a letter sound as a letter name, which would teach the wrong thing. Better to say nothing.
+  return speech.kind === 'sound' ? Promise.resolve(false) : playDeviceVoice(speech.text)
+}
+
+function playClip(url: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    const audio = (player ??= new Audio())
+    const finish = once((heard: boolean) => {
+      clearTimeout(silence)
+      audio.onplaying = audio.onended = audio.onerror = null
+      stopCurrent = undefined
+      resolve(heard)
+    })
+    const silence = setTimeout(() => finish(false), SILENCE_MS)
+    stopCurrent = () => {
+      audio.pause()
+      finish(false)
+    }
+    audio.onplaying = () => clearTimeout(silence)
+    audio.onended = () => finish(true)
+    audio.onerror = () => finish(false)
+    audio.src = url
+    audio.play().catch(() => finish(false))
+  })
+}
+
+function playDeviceVoice(text: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (!('speechSynthesis' in window)) return resolve(false)
+    const utterance = new SpeechSynthesisUtterance(text)
+    utterance.lang = 'en-US'
+    utterance.rate = 0.85
+    const finish = once((heard: boolean) => {
+      clearTimeout(silence)
+      stopCurrent = undefined
+      resolve(heard)
+    })
+    const silence = setTimeout(() => {
+      finish(false)
+      speechSynthesis.cancel()
+    }, SILENCE_MS)
+    stopCurrent = () => {
+      finish(false)
+      speechSynthesis.cancel()
+    }
+    utterance.onstart = () => clearTimeout(silence)
+    utterance.onend = () => finish(true)
+    utterance.onerror = () => finish(false)
+    speechSynthesis.speak(utterance)
+  })
+}
+
+function once<T>(run: (value: T) => void): (value: T) => void {
+  let done = false
+  return (value) => {
+    if (done) return
+    done = true
+    run(value)
+  }
+}
