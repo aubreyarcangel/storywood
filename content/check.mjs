@@ -85,7 +85,13 @@ for (const p of patterns) {
     const pictures = [s.picture, ...s.wrong.map((w) => w.picture)];
     expect(new Set(pictures.map((picture) => JSON.stringify(picture))).size === 4, `${s.id}: two pictures are the same`);
     for (const picture of pictures) {
-      if (picture.kind !== 'scene' || picture.relation === 'has') continue;
+      if (picture.kind !== 'scene') continue;
+      if (picture.relation === 'has') {
+        for (const name of [picture.who, picture.place]) {
+          expect([...pieces.who, ...pieces.places].some((x) => name === x.id || name.endsWith(`-${x.id}`)), `${s.id}: no piece for ${name}`);
+        }
+        continue;
+      }
       const who = pieces.who.find((w) => w.id === picture.who || picture.who.endsWith(`-${w.id}`));
       const place = pieces.places.find((x) => x.id === picture.place);
       expect(who && place?.[picture.relation].includes(who.kind),
