@@ -13,5 +13,5 @@ export function line(name: LineName, word?: Word): string {
 /** The words on buttons. */
 export const buttons = written.buttons
 
-/** What the voice says in the starting check and the later checks. */
-export const lines = written.checks
+/** What the starting check and the later checks say. A child hears each, and reads it too. */
+export const checkLines = written.checks

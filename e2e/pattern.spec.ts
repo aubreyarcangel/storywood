@@ -120,7 +120,7 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await expect(page.locator('[data-found], [data-wrong]')).toHaveCount(0)
 
   await voice.silence(false)
-  await button(page, 'Hear it again').click()
+  await button(page, 'Hear it again').click({ force: true })
   await expect(page.locator('.word-card').first()).toHaveAttribute('aria-disabled', 'false')
   await page.locator('.word-card').first().click()
   await expect(page.locator('[data-found], [data-wrong]').first()).toBeVisible()

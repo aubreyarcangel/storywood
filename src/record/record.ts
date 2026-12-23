@@ -235,6 +235,9 @@ function checkResult(answers: readonly Answer[]): 'passed' | 'missed' | 'undecid
   return misses <= (heard.length >= 5 ? 1 : 0) ? 'passed' : 'missed'
 }
 
+/** Whether a finished check was passed. */
+export const hasPassed = (answers: readonly Answer[]): boolean => checkResult(answers) === 'passed'
+
 /** The questions test understanding, not patterns. Two in three right shows only that the story was really read. */
 function wasUnderstood(answers: readonly Answer[]): boolean {
   const heard = answers.filter((a) => a !== 'unheard')

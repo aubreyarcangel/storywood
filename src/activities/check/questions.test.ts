@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { allPatterns } from '../../content'
+import { allPatterns } from '../../content/patterns'
 import { CHECK_QUESTIONS } from '../../record'
 import { checkQuestions } from './questions'
 

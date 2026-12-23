@@ -14,16 +14,16 @@
     "done": "You did it!"
   },
   "checks": {
-    "startingCheck": "Tap the word you hear.",
-    "startingCheckEnd": "Thank you! Now I know where we can start.",
-    "check": "Show me what you remember!",
-    "checkPassed": "You remembered!",
-    "checkMissed": "Nearly! Let us practice, and try again another day."
+    "startingDone": "Thank you! Now I know where we can start.",
+    "begin": "Show me what you remember!",
+    "passed": "You remembered!",
+    "missed": "Nearly! Let's practice, and try again another day."
   },
   "buttons": {
     "readIt": "I read it",
     "again": "Play again",
     "wood": "Back to the wood",
+    "practice": "Practice",
     "next": "Next",
     "hear": "Hear it again"
   }
