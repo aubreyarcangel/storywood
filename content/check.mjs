@@ -3,7 +3,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
-const tricky = new Set(load('tricky-words.json').words.map((t) => t.word.toLowerCase()));
+const trickyWords = load('tricky-words.json').words;
+const tricky = new Set(trickyWords.map((t) => t.word.toLowerCase()));
 const pieces = load('pieces.json');
 const patterns = readdirSync(new URL('patterns/', import.meta.url))
   .filter((name) => name.endsWith('.json'))
@@ -27,7 +28,7 @@ function spell(parts) {
   return out + end;
 }
 
-for (const [word, parts] of Object.entries(words)) {
+for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) => [t.word, t.parts])]) {
   expect(spell(parts.split(' ')) === word, `${word}: its parts spell ${spell(parts.split(' '))}`);
 }
 
@@ -85,7 +86,13 @@ for (const p of patterns) {
     const pictures = [s.picture, ...s.wrong.map((w) => w.picture)];
     expect(new Set(pictures.map((picture) => JSON.stringify(picture))).size === 4, `${s.id}: two pictures are the same`);
     for (const picture of pictures) {
-      if (picture.kind !== 'scene' || picture.relation === 'has') continue;
+      if (picture.kind !== 'scene') continue;
+      if (picture.relation === 'has') {
+        for (const name of [picture.who, picture.place]) {
+          expect([...pieces.who, ...pieces.places].some((x) => name === x.id || name.endsWith(`-${x.id}`)), `${s.id}: no piece for ${name}`);
+        }
+        continue;
+      }
       const who = pieces.who.find((w) => w.id === picture.who || picture.who.endsWith(`-${w.id}`));
       const place = pieces.places.find((x) => x.id === picture.place);
       expect(who && place?.[picture.relation].includes(who.kind),

@@ -113,7 +113,7 @@
       "steps": [
         {
           "word": "big",
-          "decoy": "m"
+          "decoy": "d"
         },
         {
           "word": "bug",
@@ -121,11 +121,11 @@
         },
         {
           "word": "hug",
-          "decoy": "m"
+          "decoy": "n"
         },
         {
           "word": "mug",
-          "decoy": "b"
+          "decoy": "w"
         },
         {
           "word": "mud",
@@ -138,15 +138,15 @@
       "steps": [
         {
           "word": "ten",
-          "decoy": "m"
+          "decoy": "f"
         },
         {
           "word": "pen",
-          "decoy": "m"
+          "decoy": "b"
         },
         {
           "word": "pet",
-          "decoy": "m"
+          "decoy": "f"
         },
         {
           "word": "wet",
@@ -154,7 +154,7 @@
         },
         {
           "word": "web",
-          "decoy": "m"
+          "decoy": "p"
         }
       ]
     },
@@ -163,15 +163,15 @@
       "steps": [
         {
           "word": "dot",
-          "decoy": "m"
+          "decoy": "b"
         },
         {
           "word": "dog",
-          "decoy": "m"
+          "decoy": "j"
         },
         {
           "word": "log",
-          "decoy": "m"
+          "decoy": "r"
         },
         {
           "word": "leg",
@@ -184,19 +184,19 @@
       "steps": [
         {
           "word": "fun",
-          "decoy": "a"
+          "decoy": "o"
         },
         {
           "word": "run",
-          "decoy": "m"
+          "decoy": "w"
         },
         {
           "word": "bun",
-          "decoy": "m"
+          "decoy": "d"
         },
         {
           "word": "bus",
-          "decoy": "m"
+          "decoy": "c"
         }
       ]
     }

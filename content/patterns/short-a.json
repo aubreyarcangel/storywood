@@ -50,8 +50,6 @@
     "rag",
     "wag",
     "dad",
-    "mad",
-    "sad",
     "had",
     "yam"
   ],
@@ -79,15 +77,15 @@
       "steps": [
         {
           "word": "hat",
-          "decoy": "m"
+          "decoy": "n"
         },
         {
           "word": "ham",
-          "decoy": "b"
+          "decoy": "w"
         },
         {
           "word": "jam",
-          "decoy": "b"
+          "decoy": "g"
         }
       ]
     },
@@ -96,19 +94,15 @@
       "steps": [
         {
           "word": "map",
-          "decoy": "b"
+          "decoy": "w"
         },
         {
-          "word": "mad",
-          "decoy": "b"
-        },
-        {
-          "word": "sad",
-          "decoy": "b"
+          "word": "mat",
+          "decoy": "d"
         },
         {
           "word": "sat",
-          "decoy": "m"
+          "decoy": "c"
         }
       ]
     },
@@ -117,23 +111,23 @@
       "steps": [
         {
           "word": "can",
-          "decoy": "m"
+          "decoy": "g"
         },
         {
           "word": "cap",
-          "decoy": "m"
+          "decoy": "d"
         },
         {
           "word": "tap",
-          "decoy": "m"
+          "decoy": "d"
         },
         {
           "word": "tag",
-          "decoy": "m"
+          "decoy": "d"
         },
         {
           "word": "bag",
-          "decoy": "m"
+          "decoy": "d"
         }
       ]
     },
@@ -142,15 +136,15 @@
       "steps": [
         {
           "word": "ran",
-          "decoy": "m"
+          "decoy": "h"
         },
         {
           "word": "man",
-          "decoy": "b"
+          "decoy": "w"
         },
         {
           "word": "mat",
-          "decoy": "b"
+          "decoy": "f"
         }
       ]
     }
@@ -202,15 +196,6 @@
       ]
     },
     {
-      "word": "sad",
-      "tiles": [
-        "d",
-        "a",
-        "s",
-        "i"
-      ]
-    },
-    {
       "word": "ran",
       "tiles": [
         "n",
@@ -244,6 +229,15 @@
         "c",
         "a",
         "u"
+      ]
+    },
+    {
+      "word": "tap",
+      "tiles": [
+        "p",
+        "a",
+        "o",
+        "t"
       ]
     }
   ],
@@ -690,10 +684,9 @@
     },
     {
       "id": "short-a-9",
-      "text": "The sad cat has ham.",
+      "text": "The cat has ham.",
       "pattern": "short-a",
       "patternWords": [
-        "sad",
         "cat",
         "ham"
       ],
@@ -706,7 +699,7 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "sad-cat",
+        "who": "cat",
         "relation": "has",
         "place": "ham"
       },
@@ -716,7 +709,7 @@
           "to": "rat",
           "picture": {
             "kind": "scene",
-            "who": "sad-rat",
+            "who": "rat",
             "relation": "has",
             "place": "ham"
           }
@@ -726,7 +719,7 @@
           "to": "bat",
           "picture": {
             "kind": "scene",
-            "who": "sad-bat",
+            "who": "bat",
             "relation": "has",
             "place": "ham"
           }
@@ -736,7 +729,7 @@
           "to": "jam",
           "picture": {
             "kind": "scene",
-            "who": "sad-cat",
+            "who": "cat",
             "relation": "has",
             "place": "jam"
           }
