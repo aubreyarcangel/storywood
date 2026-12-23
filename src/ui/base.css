@@ -138,3 +138,64 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* A plain screen: one column in the middle. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  min-height: 100dvh;
+  padding: 6rem 1.5rem 2rem;
+}
+
+.screen h1,
+.screen h2 {
+  margin: 0;
+}
+
+.big-button {
+  min-width: 12rem;
+  min-height: 5rem;
+  padding: 0 2rem;
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--wood-deep);
+  color: var(--page-raised);
+  font-size: 2rem;
+}
+
+.quiet-button {
+  display: inline-grid;
+  place-items: center;
+  min-height: 3.5rem;
+  padding: 0 1.25rem;
+  border: 2px solid var(--wood-mid);
+  border-radius: 1rem;
+  background: none;
+  font-size: 1.125rem;
+}
+
+.quiet-button:disabled {
+  opacity: 0.5;
+}
+
+.hear-again {
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  height: 7rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lantern);
+}
+
+.hear-again svg {
+  width: 4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

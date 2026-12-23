@@ -14,4 +14,12 @@ A name such as `wet-cat` or `red-robe` is a variant of a piece.
 
 Nothing here is sad, scary or mean (the owner, 2026-12-23).
 
+## Stories
+
+`stories/<id>.json` holds a story, and `stories/lines.json` holds everything else the story activity says.
+
+**Nothing in a story is negative** (the owner, 2026-12-23). That covers its words, questions, wrong answers and pictures:
+no sadness, anger, fear, meanness, danger, loss, or anyone hurt, stuck or left out. A plot can still pull a child along,
+with a happy puzzle, a surprise or a joke.
+
 `approval` is `draft` until the owner has read the file. Only the owner's yes makes it `approved`.
