@@ -7,6 +7,18 @@ carrying over, is in `docs/research/source-games.md`. Take ideas from them, not 
 **Status:** planning. No stack, architecture or visual direction has been chosen. Do not start building the app until
 the design interview is finished and its decisions are recorded here.
 
+## Decided so far
+
+- **Audience:** the owner's own family first, with other families able to use it later. Several children per device. No
+  sign-up or payments for now.
+- **Shape:** three activities and one reading record, with a suggestion and free choice (`docs/adr/0001`).
+- **Range:** from short words like *cat* to the end of second grade. Letter sounds may be added later. Spell Book has no
+  page for plain short words, so those patterns are new.
+- **Grown-ups:** a child can do everything alone. Read-to-me is optional. The app listening to a child with AI is a
+  possible later addition, so do not assume the one who marks a reading is always a person.
+- **First version:** a thin slice of all three activities: a handful of patterns, with their sentences and one or two
+  stories.
+
 ## Rules
 
 - **This repository is public.** Never commit a real name, a school, a teacher, or anything about a particular child:
@@ -23,5 +35,4 @@ Sources, versions and how to update them are in `third_party/README.md`.
 
 ## Domain docs
 
-One context: terms go in `GLOSSARY.md` and hard-to-reverse decisions in `docs/adr/`. Both are created when the first
-term or decision is settled. Use the glossary's words in code, tests and issues.
+One context: terms go in `GLOSSARY.md` and hard-to-reverse decisions in `docs/adr/`. Use the glossary's words in code, tests and issues.
