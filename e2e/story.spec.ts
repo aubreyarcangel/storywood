@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
 
 const tap = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click()
@@ -9,7 +10,7 @@ async function readTo(page: Page, times: number) {
 
 test('a child reads a story to someone, answers, sees the pictures and finds it on the shelf', async ({ page }) => {
   const voice = await giveVoice(page)
-  await page.goto('/')
+  await addChild(page, 'Ada')
   await tap(page, 'Treehouse')
   await page.getByRole('button', { name: /The Cake/ }).click()
   await page.getByRole('button', { name: 'I found someone' }).click()
@@ -47,7 +48,8 @@ test('a child reads a story to someone, answers, sees the pictures and finds it 
 
 test('leaving a story partway loses nothing', async ({ page }) => {
   await giveVoice(page)
-  await page.goto('/#/treehouse')
+  await addChild(page, 'Ada')
+  await tap(page, 'Treehouse')
   await page.getByRole('button', { name: /The Cake/ }).click()
   await page.getByRole('button', { name: 'Read by myself' }).click()
   await readTo(page, 7)
