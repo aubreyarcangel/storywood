@@ -85,11 +85,11 @@
       "steps": [
         {
           "word": "cape",
-          "decoy": "i"
+          "decoy": "o"
         },
         {
           "word": "tape",
-          "decoy": "m"
+          "decoy": "d"
         },
         {
           "word": "tap",
@@ -102,15 +102,15 @@
       "steps": [
         {
           "word": "cane",
-          "decoy": "i"
+          "decoy": "o"
         },
         {
           "word": "lane",
-          "decoy": "m"
+          "decoy": "r"
         },
         {
           "word": "plane",
-          "decoy": "m"
+          "decoy": "d"
         },
         {
           "word": "plan",
@@ -127,19 +127,19 @@
         },
         {
           "word": "make",
-          "decoy": "b"
+          "decoy": "c"
         },
         {
           "word": "lake",
-          "decoy": "b"
+          "decoy": "r"
         },
         {
           "word": "late",
-          "decoy": "m"
+          "decoy": "f"
         },
         {
           "word": "plate",
-          "decoy": "m"
+          "decoy": "b"
         }
       ]
     },
@@ -148,23 +148,23 @@
       "steps": [
         {
           "word": "game",
-          "decoy": "b"
+          "decoy": "d"
         },
         {
           "word": "gate",
-          "decoy": "b"
+          "decoy": "d"
         },
         {
           "word": "gave",
-          "decoy": "m"
+          "decoy": "w"
         },
         {
           "word": "save",
-          "decoy": "m"
+          "decoy": "z"
         },
         {
           "word": "safe",
-          "decoy": "m"
+          "decoy": "h"
         }
       ]
     }

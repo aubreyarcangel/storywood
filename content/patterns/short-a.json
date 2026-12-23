@@ -79,15 +79,15 @@
       "steps": [
         {
           "word": "hat",
-          "decoy": "m"
+          "decoy": "n"
         },
         {
           "word": "ham",
-          "decoy": "b"
+          "decoy": "w"
         },
         {
           "word": "jam",
-          "decoy": "b"
+          "decoy": "g"
         }
       ]
     },
@@ -96,7 +96,7 @@
       "steps": [
         {
           "word": "map",
-          "decoy": "b"
+          "decoy": "w"
         },
         {
           "word": "mad",
@@ -104,11 +104,11 @@
         },
         {
           "word": "sad",
-          "decoy": "b"
+          "decoy": "c"
         },
         {
           "word": "sat",
-          "decoy": "m"
+          "decoy": "f"
         }
       ]
     },
@@ -117,23 +117,23 @@
       "steps": [
         {
           "word": "can",
-          "decoy": "m"
+          "decoy": "k"
         },
         {
           "word": "cap",
-          "decoy": "m"
+          "decoy": "b"
         },
         {
           "word": "tap",
-          "decoy": "m"
+          "decoy": "f"
         },
         {
           "word": "tag",
-          "decoy": "m"
+          "decoy": "c"
         },
         {
           "word": "bag",
-          "decoy": "m"
+          "decoy": "p"
         }
       ]
     },
@@ -146,11 +146,11 @@
         },
         {
           "word": "man",
-          "decoy": "b"
+          "decoy": "w"
         },
         {
           "word": "mat",
-          "decoy": "b"
+          "decoy": "d"
         }
       ]
     }
