@@ -3,7 +3,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
-const tricky = new Set(load('tricky-words.json').words.map((t) => t.word.toLowerCase()));
+const trickyWords = load('tricky-words.json').words;
+const tricky = new Set(trickyWords.map((t) => t.word.toLowerCase()));
 const pieces = load('pieces.json');
 const patterns = readdirSync(new URL('patterns/', import.meta.url))
   .filter((name) => name.endsWith('.json'))
@@ -27,7 +28,7 @@ function spell(parts) {
   return out + end;
 }
 
-for (const [word, parts] of Object.entries(words)) {
+for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) => [t.word, t.parts])]) {
   expect(spell(parts.split(' ')) === word, `${word}: its parts spell ${spell(parts.split(' '))}`);
 }
 
