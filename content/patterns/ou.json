@@ -1,16 +1,45 @@
 {
   "id": "ou",
-  "status": "draft",
+  "approval": "draft",
   "order": 6,
-  "title": "ou ow",
-  "family": "Vowels that glide",
+  "label": "ou ow",
+  "spokenName": "o and u, o and w.",
+  "clearing": "gliding-vowels",
   "example": "cloud",
   "graphemes": [
     "ou",
     "ow"
   ],
-  "source": "Spell Book, approved there, without the chain word new",
-  "lesson": "o and u say ow, as in cloud. o and w can say ow too, as in cow.",
+  "source": "Spell Book, where the owner approved it, without the chain word new. New here: cow and cot, and the sentences",
+  "lesson": {
+    "lines": [
+      "o and u say ow, as in cloud. o and w can say ow too, as in cow."
+    ],
+    "words": [
+      "cloud",
+      "mouse",
+      "cow"
+    ]
+  },
+  "ruleBreakers": [
+    "you",
+    "soup",
+    "four",
+    "touch",
+    "should"
+  ],
+  "otherSound": {
+    "line": "ow did not make a word. Try its other sound: oh.",
+    "words": [
+      "snow",
+      "slow",
+      "low",
+      "show"
+    ]
+  },
+  "sounds": [
+    "ow"
+  ],
   "words": [
     "cloud",
     "house",
@@ -39,147 +68,877 @@
     "pound"
   ],
   "pairs": [
-    [
-      "now",
-      "not"
-    ],
-    [
-      "how",
-      "hot"
-    ],
-    [
-      "cow",
-      "cot"
-    ]
+    {
+      "word": "now",
+      "other": "not"
+    },
+    {
+      "word": "how",
+      "other": "hot"
+    },
+    {
+      "word": "cow",
+      "other": "cot"
+    }
   ],
   "chains": [
-    [
-      "cow",
-      "how",
-      "now"
-    ],
-    [
-      "down",
-      "town",
-      "gown"
-    ],
-    [
-      "found",
-      "round",
-      "sound",
-      "pound"
-    ],
-    [
-      "how",
-      "howl",
-      "owl"
-    ]
+    {
+      "start": "cow",
+      "steps": [
+        {
+          "word": "how",
+          "decoy": "m"
+        },
+        {
+          "word": "now",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "down",
+      "steps": [
+        {
+          "word": "town",
+          "decoy": "m"
+        },
+        {
+          "word": "gown",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "found",
+      "steps": [
+        {
+          "word": "round",
+          "decoy": "m"
+        },
+        {
+          "word": "sound",
+          "decoy": "m"
+        },
+        {
+          "word": "pound",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "how",
+      "steps": [
+        {
+          "word": "howl",
+          "decoy": "m"
+        },
+        {
+          "word": "owl",
+          "decoy": null
+        }
+      ]
+    }
   ],
-  "ruleBreakers": [
-    "you",
-    "soup",
-    "four",
-    "touch",
-    "should"
+  "spelling": [
+    {
+      "word": "cloud",
+      "tiles": [
+        "o",
+        "l",
+        "u",
+        "c",
+        "w",
+        "d"
+      ]
+    },
+    {
+      "word": "house",
+      "tiles": [
+        "h",
+        "s",
+        "w",
+        "e",
+        "u",
+        "o"
+      ]
+    },
+    {
+      "word": "mouse",
+      "tiles": [
+        "o",
+        "u",
+        "e",
+        "w",
+        "s",
+        "m"
+      ]
+    },
+    {
+      "word": "couch",
+      "tiles": [
+        "o",
+        "c",
+        "u",
+        "w",
+        "c",
+        "h"
+      ]
+    },
+    {
+      "word": "crown",
+      "tiles": [
+        "u",
+        "o",
+        "w",
+        "c",
+        "r",
+        "n"
+      ]
+    },
+    {
+      "word": "cow",
+      "tiles": [
+        "w",
+        "u",
+        "c",
+        "o"
+      ]
+    },
+    {
+      "word": "owl",
+      "tiles": [
+        "w",
+        "u",
+        "l",
+        "o"
+      ]
+    },
+    {
+      "word": "howl",
+      "tiles": [
+        "w",
+        "h",
+        "u",
+        "l",
+        "o"
+      ]
+    },
+    {
+      "word": "clown",
+      "tiles": [
+        "o",
+        "c",
+        "n",
+        "w",
+        "l",
+        "u"
+      ]
+    },
+    {
+      "word": "down",
+      "tiles": [
+        "d",
+        "w",
+        "n",
+        "o",
+        "u"
+      ]
+    },
+    {
+      "word": "town",
+      "tiles": [
+        "u",
+        "w",
+        "t",
+        "n",
+        "o"
+      ]
+    },
+    {
+      "word": "gown",
+      "tiles": [
+        "n",
+        "w",
+        "g",
+        "u",
+        "o"
+      ]
+    },
+    {
+      "word": "brown",
+      "tiles": [
+        "o",
+        "u",
+        "n",
+        "b",
+        "r",
+        "w"
+      ]
+    },
+    {
+      "word": "now",
+      "tiles": [
+        "w",
+        "n",
+        "u",
+        "o"
+      ]
+    },
+    {
+      "word": "how",
+      "tiles": [
+        "h",
+        "w",
+        "u",
+        "o"
+      ]
+    },
+    {
+      "word": "out",
+      "tiles": [
+        "u",
+        "o",
+        "t",
+        "w"
+      ]
+    },
+    {
+      "word": "our",
+      "tiles": [
+        "w",
+        "u",
+        "r",
+        "o"
+      ]
+    },
+    {
+      "word": "loud",
+      "tiles": [
+        "u",
+        "w",
+        "l",
+        "d",
+        "o"
+      ]
+    },
+    {
+      "word": "mouth",
+      "tiles": [
+        "o",
+        "m",
+        "t",
+        "w",
+        "h",
+        "u"
+      ]
+    },
+    {
+      "word": "count",
+      "tiles": [
+        "c",
+        "w",
+        "t",
+        "n",
+        "o",
+        "u"
+      ]
+    },
+    {
+      "word": "crowd",
+      "tiles": [
+        "u",
+        "o",
+        "w",
+        "d",
+        "c",
+        "r"
+      ]
+    },
+    {
+      "word": "found",
+      "tiles": [
+        "u",
+        "a",
+        "d",
+        "f",
+        "n",
+        "o"
+      ]
+    },
+    {
+      "word": "round",
+      "tiles": [
+        "n",
+        "r",
+        "d",
+        "o",
+        "a",
+        "u"
+      ]
+    },
+    {
+      "word": "sound",
+      "tiles": [
+        "n",
+        "s",
+        "u",
+        "a",
+        "o",
+        "d"
+      ]
+    },
+    {
+      "word": "pound",
+      "tiles": [
+        "u",
+        "o",
+        "p",
+        "n",
+        "d",
+        "a"
+      ]
+    }
   ],
-  "otherSound": {
-    "line": "ow did not make a word. Try its other sound: oh.",
-    "words": [
-      "snow",
-      "slow",
-      "low",
-      "show"
-    ]
-  },
   "sentences": [
     {
       "id": "ou-1",
       "text": "The cow is in the house.",
+      "pattern": "ou",
+      "patternWords": [
+        "cow",
+        "house"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cow",
+        "relation": "in",
+        "place": "house"
+      },
       "wrong": [
-        "The mouse is in the house.",
-        "The owl is in the house.",
-        "The cow is in the mud."
+        {
+          "from": "cow",
+          "to": "owl",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "in",
+            "place": "house"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "on",
+            "place": "house"
+          }
+        },
+        {
+          "from": "house",
+          "to": "mud",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "in",
+            "place": "mud"
+          }
+        }
       ]
     },
     {
       "id": "ou-2",
       "text": "The mouse has a crown.",
+      "pattern": "ou",
+      "patternWords": [
+        "mouse",
+        "crown"
+      ],
+      "needs": [
+        "ou"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "mouse",
+        "relation": "has",
+        "place": "crown"
+      },
       "wrong": [
-        "The mouse has a gown.",
-        "The cow has a crown.",
-        "The mouse has a cup."
+        {
+          "from": "mouse",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "crown"
+          }
+        },
+        {
+          "from": "crown",
+          "to": "gown",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "has",
+            "place": "gown"
+          }
+        },
+        {
+          "from": "crown",
+          "to": "cloud",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "has",
+            "place": "cloud"
+          }
+        }
       ]
     },
     {
       "id": "ou-3",
       "text": "The owl is on the couch.",
+      "pattern": "ou",
+      "patternWords": [
+        "owl",
+        "couch"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "owl",
+        "relation": "on",
+        "place": "couch"
+      },
       "wrong": [
-        "The mouse is on the couch.",
-        "The cow is on the couch.",
-        "The owl is on the cloud."
+        {
+          "from": "owl",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "on",
+            "place": "couch"
+          }
+        },
+        {
+          "from": "couch",
+          "to": "cloud",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "on",
+            "place": "cloud"
+          }
+        },
+        {
+          "from": "couch",
+          "to": "house",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "on",
+            "place": "house"
+          }
+        }
       ]
     },
     {
       "id": "ou-4",
-      "text": "The clown has a red hat.",
+      "text": "The clown has a mouse.",
+      "pattern": "ou",
+      "patternWords": [
+        "clown",
+        "mouse"
+      ],
+      "needs": [
+        "ou"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "clown",
+        "relation": "has",
+        "place": "mouse"
+      },
       "wrong": [
-        "The clown has a brown hat.",
-        "The cow has a red hat.",
-        "The clown has a red hen."
+        {
+          "from": "clown",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "mouse"
+          }
+        },
+        {
+          "from": "mouse",
+          "to": "house",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "has",
+            "place": "house"
+          }
+        },
+        {
+          "from": "mouse",
+          "to": "crown",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "has",
+            "place": "crown"
+          }
+        }
       ]
     },
     {
       "id": "ou-5",
-      "text": "The brown cow can howl.",
+      "text": "The mouse is in the house.",
+      "pattern": "ou",
+      "patternWords": [
+        "mouse",
+        "house"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "mouse",
+        "relation": "in",
+        "place": "house"
+      },
       "wrong": [
-        "The brown cow can hop.",
-        "The red cow can howl.",
-        "The brown dog can howl."
+        {
+          "from": "mouse",
+          "to": "clown",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "in",
+            "place": "house"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "on",
+            "place": "house"
+          }
+        },
+        {
+          "from": "house",
+          "to": "bus",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "in",
+            "place": "bus"
+          }
+        }
       ]
     },
     {
       "id": "ou-6",
-      "text": "The mouse ran to the house.",
+      "text": "The owl has a gown.",
+      "pattern": "ou",
+      "patternWords": [
+        "owl",
+        "gown"
+      ],
+      "needs": [
+        "ou"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "owl",
+        "relation": "has",
+        "place": "gown"
+      },
       "wrong": [
-        "The dog ran to the house.",
-        "The mouse ran to the couch.",
-        "The mouse ran to the cow."
+        {
+          "from": "owl",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "gown"
+          }
+        },
+        {
+          "from": "owl",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "has",
+            "place": "gown"
+          }
+        },
+        {
+          "from": "gown",
+          "to": "crown",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "has",
+            "place": "crown"
+          }
+        }
       ]
     },
     {
       "id": "ou-7",
-      "text": "The owl has a big mouth.",
+      "text": "The cow is on the cloud.",
+      "pattern": "ou",
+      "patternWords": [
+        "cow",
+        "cloud"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cow",
+        "relation": "on",
+        "place": "cloud"
+      },
       "wrong": [
-        "The cow has a big mouth.",
-        "The owl has a big couch.",
-        "The owl has a big crown."
+        {
+          "from": "cow",
+          "to": "clown",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "on",
+            "place": "cloud"
+          }
+        },
+        {
+          "from": "cow",
+          "to": "owl",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "on",
+            "place": "cloud"
+          }
+        },
+        {
+          "from": "cloud",
+          "to": "couch",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "on",
+            "place": "couch"
+          }
+        }
       ]
     },
     {
       "id": "ou-8",
-      "text": "A crowd sat on the couch.",
+      "text": "The brown dog is on the couch.",
+      "pattern": "ou",
+      "patternWords": [
+        "brown",
+        "couch"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "brown-dog",
+        "relation": "on",
+        "place": "couch"
+      },
       "wrong": [
-        "A clown sat on the couch.",
-        "A crowd sat on the bus.",
-        "A cow sat on the couch."
+        {
+          "from": "brown",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "red-dog",
+            "relation": "on",
+            "place": "couch"
+          }
+        },
+        {
+          "from": "dog",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "brown-cat",
+            "relation": "on",
+            "place": "couch"
+          }
+        },
+        {
+          "from": "couch",
+          "to": "cloud",
+          "picture": {
+            "kind": "scene",
+            "who": "brown-dog",
+            "relation": "on",
+            "place": "cloud"
+          }
+        }
       ]
     },
     {
       "id": "ou-9",
-      "text": "The dog found a house.",
+      "text": "The clown is in the tub.",
+      "pattern": "ou",
+      "patternWords": [
+        "clown"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "clown",
+        "relation": "in",
+        "place": "tub"
+      },
       "wrong": [
-        "The dog found a mouse.",
-        "The dog found a crown.",
-        "The pig found a house."
+        {
+          "from": "clown",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "in",
+            "place": "tub"
+          }
+        },
+        {
+          "from": "clown",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "in",
+            "place": "tub"
+          }
+        },
+        {
+          "from": "tub",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "in",
+            "place": "bed"
+          }
+        }
       ]
     },
     {
       "id": "ou-10",
-      "text": "The wet clown is in the tub.",
+      "text": "The dog found a mouse.",
+      "pattern": "ou",
+      "patternWords": [
+        "found",
+        "mouse"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-found-mouse"
+      },
       "wrong": [
-        "The sad clown is in the tub.",
-        "The wet cow is in the tub.",
-        "The wet clown is in the mud."
+        {
+          "from": "dog",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-found-mouse"
+          }
+        },
+        {
+          "from": "mouse",
+          "to": "house",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-found-house"
+          }
+        },
+        {
+          "from": "mouse",
+          "to": "crown",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-found-crown"
+          }
+        }
       ]
     }
   ]
