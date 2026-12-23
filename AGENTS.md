@@ -4,13 +4,34 @@ A phonics and reading app for early elementary children (kindergarten to about s
 inspired by three earlier web games: Spell Book, Story Time and Word Magic. What each one does, and what is worth
 carrying over, is in `docs/research/source-games.md`. Take ideas from them, not code.
 
-**Status:** planning. The plan is `docs/plan.md`. It holds every decision from the design interview, and it is waiting
-for the owner's yes. Do not start building the app before then.
+**Status:** building the first version. The owner approved `docs/plan.md` on 2026-12-23. It holds every decision from the
+design interview, so read it first.
 
 ## Rules
 
 - **This repository is public.** Never commit a real name, a school, a teacher, or anything about a particular child:
   not in code, docs, commits, issues or pull requests. Write "the child".
+
+- **A child sees only what the owner has read.** Words, sentences and stories live in `content/` as data. Each file says
+  whether the owner has approved it. Do not write child-facing text anywhere else.
+
+## Code
+
+`npm run dev` runs the app. `npm run check` runs the types, lint, unit tests and build. `npm run e2e` plays through the app
+at iPad and phone size. Run both before pushing.
+
+| Folder | What it holds |
+|---|---|
+| `src/content/` | The shape of the content (`types.ts`), how a word is written (`word.ts`) and the only way to read content (`index.ts`) |
+| `src/record/` | The reading record's rules, with no screen code. `save.ts` is the only module that saves |
+| `src/voice/` | `say(sayWord(word))`, `saySound`, `sayLine`. It answers whether the child heard it |
+| `src/activities/` | `pattern/`, `sentence/` and `story/`. Each takes `ActivityProps` and knows nothing of the other two |
+| `src/wood/` | The wood |
+| `src/ui/` | Shared pieces, such as `SoundedWord`, and the colors and sizes in `base.css` |
+| `src/app/` | Joins them together: addresses, and answers going into the record |
+
+- Content marked `draft` is left out of the live site and shown everywhere else. Only the owner's yes makes it `approved`.
+- Score a question only when `say` answered `heard`, and only its first answer.
 
 ## Skills
 
