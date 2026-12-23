@@ -11,7 +11,7 @@ export function checkSentence(sentence: Sentence, pieces: Pieces): string[] {
   const count = (word: string) => words.filter((one) => one === word).length
 
   if (sentence.patternWords.length === 0) problems.push('no word uses the pattern')
-  for (const word of [...sentence.patternWords, ...sentence.trickyWords.map(({ text }) => text.toLowerCase())]) {
+  for (const word of [...sentence.patternWords, ...sentence.trickyWords.map(({ word }) => word.text.toLowerCase())]) {
     if (count(word) === 0) problems.push(`"${word}" is not in the sentence`)
   }
 

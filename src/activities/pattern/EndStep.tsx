@@ -11,13 +11,13 @@ interface Props {
   onLeave: () => void
 }
 
-/** The end of a sitting. PLACEHOLDER for the creature that hatches here. */
+/** The end of a sitting. The creature hatches where the child goes next, in the clearing. */
 export function EndStep({ pattern, onAgain, onLeave }: Props) {
   usePrompt(sayLine(line('done')))
   return (
     <div className="question">
       <h1 className="done">{line('done')}</h1>
-      <p className="pattern-letters">
+      <p className="end-word">
         <Letters word={pattern.example} lit={pattern.sounds} />
       </p>
       <div className="end-choices">

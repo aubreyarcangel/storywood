@@ -7,7 +7,7 @@ import shortA from '../../content/patterns/short-a.json'
 import shortVowels from '../../content/patterns/short-vowels.json'
 import { SOUNDS, type SoundId } from './sounds'
 import { CLEARINGS, type Approval, type Pattern, type Picture, type Sentence } from './types'
-import { findReadingWord, findTrickyWord, findWord } from './words'
+import { spelled, spelledInSentence, trickyWord } from './spellings'
 
 interface WrittenPattern {
   id: string
@@ -49,15 +49,15 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   clearing: oneOf(CLEARINGS, pattern.clearing),
   label: pattern.label,
   spokenName: pattern.spokenName,
-  example: findWord(pattern.example),
+  example: spelled(pattern.example),
   sounds: pattern.sounds.map((sound) => oneOf(Object.keys(SOUNDS) as SoundId[], sound)),
-  lesson: { lines: pattern.lesson.lines, words: pattern.lesson.words.map(findWord) },
-  pairs: pattern.pairs.map(({ word, other }) => ({ word: findWord(word), other: findWord(other) })),
+  lesson: { lines: pattern.lesson.lines, words: pattern.lesson.words.map(spelled) },
+  pairs: pattern.pairs.map(({ word, other }) => ({ word: spelled(word), other: spelled(other) })),
   chains: pattern.chains.map(({ start, steps }) => ({
-    start: findWord(start),
-    steps: steps.map(({ word, decoy }) => ({ word: findWord(word), decoy })),
+    start: spelled(start),
+    steps: steps.map(({ word, decoy }) => ({ word: spelled(word), decoy })),
   })),
-  spelling: pattern.spelling.map(({ word, tiles }) => ({ word: findWord(word), tiles })),
+  spelling: pattern.spelling.map(({ word, tiles }) => ({ word: spelled(word), tiles })),
   sentence: pattern.sentences[0]!.id,
 }))
 
@@ -68,8 +68,8 @@ export const allSentences: readonly Sentence[] = written.flatMap((pattern) =>
     pattern: pattern.id,
     needs,
     text,
-    words: text.replace(/[^A-Za-z' ]/g, '').split(' ').map(findReadingWord),
-    trickyWords: trickyWords.map(findTrickyWord),
+    words: text.replace(/[^A-Za-z' ]/g, '').split(' ').map(spelledInSentence),
+    trickyWords: trickyWords.map(trickyWord),
     patternWords,
     picture: pictureOf(picture),
     wrong: wrong.map((one) => ({ ...one, picture: pictureOf(one.picture) })),

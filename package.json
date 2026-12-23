@@ -10,6 +10,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "one-page": "vite build --base ./ --outDir dist-page --assetsInlineLimit 1000000 && node scripts/one-page.mjs dist-page",
     "types": "tsc --noEmit",
     "lint": "oxlint --deny-warnings src e2e",
     "test": "vitest run",

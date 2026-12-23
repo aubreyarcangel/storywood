@@ -6,6 +6,7 @@ export {
   CHECK_QUESTIONS,
   emptyRecord,
   hasMet,
+  hasPassed,
   type Answer,
   type ReadingMark,
   type ReadingRecord,
@@ -17,6 +18,7 @@ export { nextInStartingCheck, type StartingCheckAnswer, type StartingCheckStep }
 export { openSaving, type Saving, type SavingState } from './save'
 export type { Child } from './saved-file'
 export {
+  checkRound,
   readinessOf,
   shelfOf,
   suggest,

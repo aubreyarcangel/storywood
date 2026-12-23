@@ -65,7 +65,7 @@ describe('sentence content', () => {
 describe('a round', () => {
   it('teaches only the tricky words the child has not been taught', () => {
     let round = start(catOnMat, ['the'])
-    expect(round.toTeach.map(({ text }) => text)).toEqual(['is', 'on'])
+    expect(round.toTeach.map(({ word }) => word.text)).toEqual(['is', 'on'])
     round = play(round, { type: 'taught' })
     expect(round.phase).toBe('tricky-words')
     expect(play(round, { type: 'taught' }).phase).toBe('reading')

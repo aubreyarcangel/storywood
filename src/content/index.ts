@@ -1,6 +1,8 @@
 import { allPatterns, allSentences } from './patterns'
 import { allPieces, piecesApproved } from './pieces'
-import type { Approval, Pattern, PatternId, Pieces, Sentence, SentenceId, Word } from './types'
+import type { Approval, Pattern, PatternId, Pieces, Sentence, SentenceId } from './types'
+
+export { allPatterns, allSentences }
 
 const visible = (content: { approval: Approval }) => __SHOW_DRAFTS__ || content.approval === 'approved'
 
@@ -12,7 +14,3 @@ export const findPattern = (id: PatternId): Pattern | undefined => patterns.find
 export const findSentence = (id: SentenceId): Sentence | undefined => sentences.find((sentence) => sentence.id === id)
 
 export const pieces: Pieces = __SHOW_DRAFTS__ || piecesApproved ? allPieces : { who: [], places: [] }
-
-/** The patterns these words use, in teaching order. */
-export const patternsOf = (words: readonly Word[]): PatternId[] =>
-  patterns.filter(({ sounds }) => words.some(({ parts }) => parts.some(({ sound }) => sounds.includes(sound)))).map(({ id }) => id)

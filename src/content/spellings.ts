@@ -17,30 +17,9 @@ export interface TrickyWord {
   oddAt: readonly number[]
 }
 
-/** How the tricky words are said, part by part. `content/tricky-words.json` holds the rest. */
-const TRICKY_PARTS: Readonly<Record<string, string>> = {
-  the: 'th:dh e:uh',
-  a: 'a:uh',
-  and: 'a n d',
-  is: 'i s:z',
-  his: 'h i s:z',
-  has: 'h a s:z',
-  to: 't o:oo',
-  I: 'I:igh',
-  was: 'w a:uh s:z',
-  said: 's ai:e d',
-  of: 'o:uh f:v',
-  you: 'you:you',
-  no: 'n o:oh',
-  from: 'f r o:uh m',
-  are: 'are:ar',
-  have: 'h a ve:v',
-  some: 's o_e:u m',
-}
-
 const allWords: Readonly<Record<string, Word>> = {
   ...Object.fromEntries(Object.entries(plain).map(([text, parts]) => [text, word(parts)])),
-  ...Object.fromEntries(Object.entries(TRICKY_PARTS).map(([text, parts]) => [text, word(parts)])),
+  ...Object.fromEntries(trickyFile.words.map((tricky) => [tricky.word, word(tricky.parts)])),
 }
 
 /** The word with its spellings, so it can be sounded out. Throws for a word nobody has written the spellings of. */
@@ -49,6 +28,9 @@ export function spelled(text: string): Word {
   if (!found) throw new Error(`"${text}" has no spellings in content/`)
   return found
 }
+
+/** The same for a word in a sentence, which may have a capital only because it comes first. */
+export const spelledInSentence = (text: string): Word => spelled(Object.hasOwn(allWords, text) ? text : text.toLowerCase())
 
 export function trickyWord(text: string): TrickyWord {
   const entry = trickyFile.words.find((tricky) => tricky.word === text)
@@ -63,9 +45,12 @@ export function trickyWord(text: string): TrickyWord {
 
 const patterns = [shortA, shortVowels, sh, magicA, magicO, ou]
 
-/** The patterns a child uses to read this word. A tricky word shows nothing about a pattern, so it has none. */
+/**
+ * The patterns a child uses to read this word. A word that is only ever tricky has none. *In* and *on* are tricky just
+ * until short vowels are taught, so `words.json` lists them too.
+ */
 export function patternsIn(text: string): PatternId[] {
-  if (Object.hasOwn(TRICKY_PARTS, text)) return []
+  if (!Object.hasOwn(plain, text)) return []
   const graphemes = graphemesOf(spelled(text))
   return patterns.filter((pattern) => graphemes.some((g) => pattern.graphemes.includes(g))).map(({ id }) => id)
 }

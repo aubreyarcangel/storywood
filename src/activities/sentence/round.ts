@@ -1,4 +1,5 @@
-import type { PatternId, Picture, Sentence, TrickyWord } from '../../content/types'
+import type { PatternId, Picture, Sentence } from '../../content/types'
+import type { TrickyWord } from '../../content/spellings'
 import type { RecordEvent } from '../../record'
 
 type SentenceAnswered = Extract<RecordEvent, { type: 'sentence answered' }>
@@ -44,7 +45,7 @@ export interface StartRound {
 }
 
 export function startRound({ sentence, ready, taught, random }: StartRound): Round {
-  const toTeach = sentence.trickyWords.filter(({ text }) => !taught.has(text))
+  const toTeach = sentence.trickyWords.filter(({ word }) => !taught.has(word.text))
   const choices: Choice[] = [
     { picture: sentence.picture, meaning: sentence.text },
     ...sentence.wrong.map(({ from, to, picture }) => ({

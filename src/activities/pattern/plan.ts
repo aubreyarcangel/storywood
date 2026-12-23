@@ -1,4 +1,5 @@
-import type { Chain, Pair, Pattern, Sentence, SpellingWord, TrickyWord, Word } from '../../content/types'
+import type { TrickyWord } from '../../content/spellings'
+import type { Chain, Pair, Pattern, Sentence, SpellingWord, Word } from '../../content/types'
 
 /** Two words on screen. The voice asks for one of them. */
 export interface PairItem {
@@ -43,7 +44,7 @@ export const askPairs = (pairs: readonly Pair[], shuffle: Shuffle): PairItem[] =
 /** Works out one sitting of the pattern activity. */
 export function planSteps({ pattern, warmUpFrom, sentence, isTaught, shuffle }: Input): Step[] {
   const warmUps = warmUpFrom.flatMap((one) => askPairs(shuffle(one.pairs).slice(0, WARM_UPS_EACH), shuffle))
-  const newTricky = sentence?.trickyWords.filter(({ text }) => !isTaught(text)) ?? []
+  const newTricky = sentence?.trickyWords.filter(({ word }) => !isTaught(word.text)) ?? []
 
   return [
     ...(warmUps.length > 0 ? [{ kind: 'warm-up', items: warmUps } as const] : []),

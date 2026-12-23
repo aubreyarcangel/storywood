@@ -31,6 +31,14 @@ export function viewPattern(record: ReadingRecord, id: PatternId, today: Day): P
   }
 }
 
+/** Which check comes next, counted so that a new one, or another try after a miss, can ask about other words. */
+export function checkRound(record: ReadingRecord, id: PatternId): number {
+  const pattern = own(record.patterns, id)
+  if (!pattern) return 0
+  const missedSince = pattern.checkedOn !== undefined && pattern.checkedOn > pattern.gapFrom
+  return pattern.steps + (missedSince ? 1 : 0)
+}
+
 export interface Readiness {
   /** When false, offer it for reading with a grown-up. Never lock it. */
   ready: boolean

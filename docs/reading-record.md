@@ -10,7 +10,8 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
   that it comes every 30 days.
 - It is **known** at the third step, so 7 days after the lesson at the soonest. Checks go on after that, because a
   pattern can still be forgotten.
-- A check has six questions and allows one miss. A missed check takes nothing away. The pattern asks for practice, and the check
+- A check has six questions, two each of pairs, chain steps and spelling, and allows one miss. The words change from one
+  check to the next. Leaving partway counts for nothing. A missed check takes nothing away. The pattern asks for practice, and the check
   is offered again the next day.
 - **Reading counts too.** Once a check is due, three different sentences or stories read right stand in for it. Reading
   alone cannot make a pattern known. At least one real check must be passed, because a picture can be guessed.
@@ -43,7 +44,8 @@ These limits shape only what the lantern lights. A child can always choose anyth
 
 It goes through the patterns in order. Two right answers find a pattern, two misses do not, and it ends at the second pattern not
 found. A beginner answers four questions. With six patterns, nobody answers more than eighteen, and a strong reader answers about
-twelve. Give each question at least three choices, so guessing rarely finds a pattern.
+twelve. Each question has three choices, so guessing rarely finds a pattern. It does not say whether an answer was right.
+Leaving early keeps what was found. A child who left before the first answer can still have it, from the page for grown-ups.
 
 A pattern found this way is met, not known. Its first check comes the next day, and passing it hatches the creature.
 

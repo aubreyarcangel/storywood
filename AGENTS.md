@@ -21,13 +21,14 @@ design interview, so read it first.
 
 `npm run dev` runs the app. `npm run check` runs the types, lint, unit tests and build. `npm run e2e` plays through the app
 at iPad and phone size. Run both before pushing.
+`npm run one-page` builds a page that can be hosted anywhere, in `dist-page/`, to share before there is a live site.
 
 | Folder | What it holds |
 |---|---|
 | `src/content/` | The shape of the content (`types.ts`), how a word is written (`word.ts`) and the only way to read content (`index.ts`) |
 | `src/record/` | The reading record's rules, with no screen code (`docs/reading-record.md`). `save.ts` is the only module that saves |
 | `src/voice/` | `say(sayWord(word))`, `saySound`, `sayLine`. It answers whether the child heard it |
-| `src/activities/` | `pattern/`, `sentence/` and `story/`, and the `starting-check/` and `check/`. Each takes `ActivityProps` and knows nothing of the other two |
+| `src/activities/` | `pattern/`, `sentence/` and `story/`, the `starting-check/`, and `check/` for the later checks. `questions/` is shared. Each takes `ActivityProps` and knows nothing of the others |
 | `src/children/` | Choosing and adding a child, and the page for grown-ups: names, removing, backup |
 | `src/wood/` | The wood |
 | `src/ui/` | Shared pieces, such as `SoundedWord`, and the colors and sizes in `base.css` |

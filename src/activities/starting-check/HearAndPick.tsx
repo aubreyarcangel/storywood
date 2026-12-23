@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
+import { line } from '../../content/lines'
 import type { Word } from '../../content/types'
-import { HearAgain } from '../../ui/HearAgain'
-import { hush, say } from '../../voice/voice'
-import { sayLine, sayWord } from '../../voice/speech'
+import { HearButton } from '../../ui/HearButton'
+import { usePrompt } from '../../ui/usePrompt'
+import { sayLine } from '../../voice/speech'
 
 interface Props {
   word: Word
   choices: readonly Word[]
-  /** Said before the word. */
-  line?: string
   onAnswer(answer: 'right' | 'missed'): void
 }
 
@@ -16,43 +15,25 @@ interface Props {
 const PAUSE_MS = 500
 
 /**
- * Hear a word and tap it. The words wait until it has been heard. It does not say whether the tap was right, because this only finds out
- * what a child knows.
+ * Hear a word and tap it. The words wait until it has been heard. It does not say whether the tap was right, because this
+ * only finds out what a child knows. In a lesson or a later check, `PairQuestion` does say.
  */
-export function HearAndPick({ word, choices, line, onAnswer }: Props) {
-  const [sound, setSound] = useState<'saying' | 'heard' | 'unheard'>('saying')
+export function HearAndPick({ word, choices, onAnswer }: Props) {
+  const { heard, unheard, ask } = usePrompt(sayLine(line('pairAsk', word)))
   const [picked, setPicked] = useState<Word>()
-  const here = useRef(true)
+  const next = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => () => clearTimeout(next.current), [])
 
-  async function sayIt(withLine: boolean) {
-    const result = await say(...(withLine && line ? [sayLine(line)] : []), sayWord(word))
-    // Once heard, a later failure does not take that back.
-    if (here.current && result !== 'cut') setSound((before) => (before === 'heard' ? before : result))
+  function pick(choice: Word) {
+    if (picked) return
+    setPicked(choice)
+    next.current = setTimeout(() => onAnswer(choice === word ? 'right' : 'missed'), PAUSE_MS)
   }
-
-  useEffect(() => {
-    here.current = true
-    void sayIt(true)
-    return () => {
-      here.current = false
-      hush()
-    }
-    // Each question is a new component, so this runs once.
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  useEffect(() => {
-    if (!picked) return
-    const timer = setTimeout(() => onAnswer(picked === word ? 'right' : 'missed'), PAUSE_MS)
-    return () => clearTimeout(timer)
-    // The first tap decides, whatever changes after it.
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [picked])
 
   return (
     <>
-      <HearAgain onHear={() => void sayIt(false)} />
-      {sound === 'unheard' && <p role="alert">No sound is playing. Ask a grown-up to check the sound.</p>}
+      <HearButton onHear={ask} unheard={unheard} />
+      {unheard && <p role="alert">No sound is playing. Ask a grown-up to check the sound.</p>}
       <div className="word-choices">
         {choices.map((choice) => (
           <button
@@ -60,8 +41,8 @@ export function HearAndPick({ word, choices, line, onAnswer }: Props) {
             key={choice.text}
             className="word-choice reading"
             aria-pressed={choice === picked}
-            disabled={sound !== 'heard'}
-            onClick={() => setPicked((before) => before ?? choice)}
+            disabled={!heard}
+            onClick={() => pick(choice)}
           >
             {choice.text}
           </button>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { emptyRecord, type ReadingRecord, type RecordEvent } from './record'
-import { readinessOf, shelfOf, suggest, viewPattern, warmUpFor } from './offer'
+import { checkRound, readinessOf, shelfOf, suggest, viewPattern, warmUpFor } from './offer'
 import { answers, catalog, check, finished, found, jan, play, sentence, taught } from './test-catalog'
 
 const next = (record: ReadingRecord, day: number) => suggest(record, catalog, jan(day))
@@ -100,6 +100,13 @@ describe('what the wood shows', () => {
     expect(viewPattern(record, 'sh', jan(2))).toMatchObject({ state: 'met', creature: 'egg', checkDue: true })
     expect(viewPattern(play([[2, check('sh')]], record), 'sh', jan(2)).creature).toBe('growing')
   })
+})
+
+it('changes the words of a check after a pass and after a miss', () => {
+  const lesson = learn(1, 'sh')
+  expect(checkRound(play(lesson), 'sh')).toBe(0)
+  expect(checkRound(play([...lesson, [2, check('sh', 0, 6)]]), 'sh')).toBe(1)
+  expect(checkRound(play([...lesson, [2, check('sh')]]), 'sh')).toBe(1)
 })
 
 describe('being ready', () => {

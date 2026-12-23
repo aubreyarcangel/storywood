@@ -9,5 +9,5 @@ const NOT_RECORDED = ['uu', 'dh', 'zh']
 export const clips: Readonly<Record<string, string>> = Object.fromEntries(
   Object.keys(SOUNDS)
     .filter((sound) => !NOT_RECORDED.includes(sound))
-    .map((sound) => [`sound/${sound}`, `/voice/stand-in/sounds/${sound}.mp3`]),
+    .map((sound) => [`sound/${sound}`, `${import.meta.env.BASE_URL}voice/stand-in/sounds/${sound}.mp3`]),
 )

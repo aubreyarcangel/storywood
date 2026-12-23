@@ -1,4 +1,3 @@
-import { trickyWord } from '../../content/spellings'
 import type { Sentence } from '../../content/types'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
@@ -19,15 +18,8 @@ export function ReadAndChoose({ round, onPlay, onNext, onSilly }: Props) {
   const help = helpFor(round)
 
   if (phase === 'tricky-words') {
-    return (
-      <TrickyWordCard
-        key={round.toTeach[0]!.text}
-        tricky={trickyWord(round.toTeach[0]!.text)}
-        hearAgain={lines.hear}
-        next={lines.next}
-        onNext={() => onPlay({ type: 'taught' })}
-      />
-    )
+    const tricky = round.toTeach[0]!
+    return <TrickyWordCard key={tricky.word.text} tricky={tricky} onNext={() => onPlay({ type: 'taught' })} />
   }
 
   return (

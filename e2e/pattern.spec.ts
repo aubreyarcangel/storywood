@@ -53,7 +53,6 @@ async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, look: (
       await button(page, 'Next').click()
     } else if (await screen.locator('.tricky-word').isVisible()) {
       await lookOnce('tricky')
-      await screen.locator('.tricky-word').click()
       await button(page, 'Next').click()
     } else if (await screen.locator('.sentence').isVisible()) {
       await button(page, 'I read it').click()

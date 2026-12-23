@@ -138,17 +138,6 @@ button {
   margin: 0;
 }
 
-.big-button {
-  min-width: 12rem;
-  min-height: 5rem;
-  padding: 0 2rem;
-  border: 0;
-  border-radius: 1.5rem;
-  background: var(--wood-deep);
-  color: var(--page-raised);
-  font-size: 2rem;
-}
-
 .quiet-button {
   display: inline-grid;
   place-items: center;
@@ -162,23 +151,4 @@ button {
 
 .quiet-button:disabled {
   opacity: 0.5;
-}
-
-.hear-again {
-  display: grid;
-  place-items: center;
-  width: 7rem;
-  height: 7rem;
-  border: 0;
-  border-radius: 50%;
-  background: var(--lantern);
-}
-
-.hear-again svg {
-  width: 4rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }

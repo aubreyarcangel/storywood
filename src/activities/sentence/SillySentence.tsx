@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { patterns } from '../../content'
 import type { PatternId, Pieces, Word } from '../../content/types'
-import { findReadingWord } from '../../content/words'
+import { spelledInSentence } from '../../content/spellings'
 import { hasMet, type ReadingRecord } from '../../record'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { useSettled } from '../../ui/useSettled'
@@ -72,7 +72,7 @@ export function SillySentence({ pieces, record, first = '', onDone }: Props) {
 
   const blanks: readonly { blank: Blank; word: Word | undefined; before: string }[] = [
     { blank: 'who', word: silly.who?.word, before: 'The' },
-    { blank: 'relation', word: silly.relation && findReadingWord(silly.relation), before: 'is' },
+    { blank: 'relation', word: silly.relation && spelledInSentence(silly.relation), before: 'is' },
     { blank: 'place', word: silly.place?.word, before: 'the' },
   ]
 
@@ -85,7 +85,7 @@ export function SillySentence({ pieces, record, first = '', onDone }: Props) {
       <div className="sentence-line">
         {blanks.map(({ blank, word, before }) => (
           <span key={blank} className="silly-part">
-            <SoundedWord word={findReadingWord(before)} shown={before} />
+            <SoundedWord word={spelledInSentence(before)} shown={before} />
             <span className={`blank ${asking === blank ? 'is-asked' : ''}`}>
               {word ? (
                 <>
@@ -153,7 +153,7 @@ function questionFor(blank: Blank, { relation }: Silly): string {
 
 function optionsFor(pieces: Pieces, silly: Silly, blank: Blank): Option[] {
   if (blank === 'relation') {
-    return relationChoices(pieces, silly.who!).map((relation) => ({ word: findReadingWord(relation), change: { relation } }))
+    return relationChoices(pieces, silly.who!).map((relation) => ({ word: spelledInSentence(relation), change: { relation } }))
   }
   const all: Option[] =
     blank === 'who'

@@ -13,11 +13,5 @@ export function line(name: LineName, word?: Word): string {
 /** The words on buttons. */
 export const buttons = written.buttons
 
-/** What the voice says in the starting check and the later checks. DRAFT until the owner has read every line. */
-export const lines = {
-  startingCheck: 'Tap the word you hear.',
-  startingCheckEnd: 'Thank you! Now I know where we can start.',
-  check: 'Show me what you remember!',
-  checkPassed: 'You remembered!',
-  checkMissed: 'Nearly! Let us practice, and try again another day.',
-} as const
+/** What the starting check and the later checks say. A child hears each, and reads it too. */
+export const checkLines = written.checks

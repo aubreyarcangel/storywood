@@ -29,7 +29,7 @@ describe('one sitting', () => {
       shuffle: inOrder,
     })
     const tricky = steps.find((step) => step.kind === 'tricky')
-    expect(tricky?.words.map((word) => word.text)).toEqual(sentence.trickyWords.map((w) => w.text).filter((t) => t !== 'the'))
+    expect(tricky?.words.map(({ word }) => word.text)).toEqual(sentence.trickyWords.map(({ word }) => word.text).filter((t) => t !== 'the'))
     expect(kinds({ isTaught: () => true })).not.toContain('tricky')
     expect(kinds({ sentence: undefined }).at(-1)).toBe('spelling')
   })

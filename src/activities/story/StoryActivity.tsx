@@ -58,8 +58,6 @@ export function StoryActivity(props: Props) {
         <TrickyWordCard
           key={teaching}
           tricky={trickyWord(teaching)}
-          hearAgain={lines.hearAgain}
-          next={lines.next}
           onNext={() => {
             onWordTaught(teaching)
             send({ type: 'word-taught' })

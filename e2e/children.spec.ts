@@ -10,20 +10,18 @@ test('a new child answers the starting check by ear, and it finds what they have
   await page.goto('/')
   await page.getByLabel('Name').fill('Ada')
   await page.getByRole('button', { name: 'Start' }).click()
-  for (const asked of [2, 3]) {
-    await expect.poll(async () => (await voice.spoken()).length).toBe(asked)
-    await page.getByRole('button', { name: (await voice.spoken()).at(-1)!, exact: true }).click()
+  const patterns = 6
+  for (let asked = 1; asked <= patterns * 2; asked++) {
+    await expect.poll(async () => (await voice.spoken()).length, { intervals: [50] }).toBe(asked)
+    const word = (await voice.spoken()).at(-1)!.replace(/^Tap (.*)\.$/, '$1')
+    await page.getByRole('button', { name: word, exact: true }).click()
   }
-  // Then two patterns they do not have, which ends it.
-  const end = page.getByRole('button', { name: 'Go to the wood' })
-  for (let asked = 4; asked <= 7; asked++) {
-    await expect.poll(async () => (await voice.spoken()).length).toBe(asked)
-    const heard = (await voice.spoken()).at(-1)!
-    await page.locator('.word-choice').filter({ hasNotText: new RegExp(`^${heard}$`) }).first().click()
-  }
-  await end.click()
+  await expect(page.getByRole('heading', { name: 'Now I know where we can start.' })).toBeVisible()
+  await page.locator('.big-button').click()
   await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
-  expect((await savedChildren(page))[0].record.patterns['short-a'].metBy).toBe('starting check')
+  const { patterns: found } = (await savedChildren(page))[0].record
+  expect(Object.keys(found)).toHaveLength(patterns)
+  expect(found['short-a'].metBy).toBe('starting check')
 })
 
 test('the starting check waits when there is no sound', async ({ page }) => {
@@ -34,7 +32,8 @@ test('the starting check waits when there is no sound', async ({ page }) => {
   await expect(page.getByRole('alert')).toContainText('No sound')
   await expect(page.locator('.word-choice').first()).toBeDisabled()
   await voice.silence(false)
-  await page.getByRole('button', { name: 'Hear it again' }).click()
+  // The button is glowing, so it never stands still.
+  await page.getByRole('button', { name: 'Hear it again' }).click({ force: true })
   await expect(page.locator('.word-choice').first()).toBeEnabled()
 })
 

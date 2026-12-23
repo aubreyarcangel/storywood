@@ -5,6 +5,7 @@
  * sentence while it runs.
  */
 import type { SoundId } from './sounds'
+import type { TrickyWord } from './spellings'
 
 /** Only approved content reaches the site children use. The owner approves it by reading it. */
 export type Approval = 'draft' | 'approved'
@@ -99,14 +100,6 @@ export interface Sentence {
   wrong: readonly WrongPicture[]
 }
 
-export interface TrickyWord {
-  text: string
-  /** The letters that do not make their usual sounds. */
-  odd: readonly string[]
-  /** What the voice says about them. */
-  line: string
-}
-
 /** What the sentence would mean if its word `from` were misread as `to`. */
 export interface WrongPicture {
   from: string
@@ -123,7 +116,6 @@ export type Relation = 'in' | 'on' | 'has'
 export type Picture =
   | { kind: 'drawn'; id: string }
   | { kind: 'scene'; who: string; relation: Relation; place: string }
-
 
 /** What a piece is, which decides where it may be shown. */
 export type Kind = 'person' | 'animal' | 'thing'

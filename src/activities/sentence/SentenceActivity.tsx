@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { patterns, patternsOf, pieces, sentences } from '../../content'
+import { patterns, pieces, sentences } from '../../content'
+import { patternsIn } from '../../content/spellings'
 import type { PatternId, Sentence } from '../../content/types'
 import { hasMet, type ReadingRecord } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
@@ -41,11 +42,11 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
     if (after === before) return
     setRound(after)
 
-    if (action.type === 'taught') report({ type: 'tricky word taught', word: before.toTeach[0]!.text })
+    if (action.type === 'taught') report({ type: 'tricky word taught', word: before.toTeach[0]!.word.text })
     if (action.type === 'read') void say(sayLine(lines.whichPicture))
     if (action.type !== 'pick') return
 
-    const answer = !before.firstAnswer && answerOf(after, patternsIn(after.sentence))
+    const answer = !before.firstAnswer && answerOf(after, patternsIn)
     if (answer) {
       report(answer)
       setReadNow([...readNow, after.sentence.id])
@@ -105,8 +106,6 @@ function workedOnLast(record: ReadingRecord): PatternId | undefined {
     undefined,
   )
 }
-
-const patternsIn = (sentence: Sentence) => (text: string) => patternsOf(sentence.words.filter((word) => word.text === text))
 
 async function soundOut(sentence: Sentence, text: string) {
   const word = sentence.words.find((one) => one.text === text)

@@ -1,7 +1,7 @@
 {
   "id": "the-loud-cave",
   "title": "The Loud Cave",
-  "approval": "draft",
+  "approval": "approved",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou"],
   "trickyWords": ["a", "and", "the", "I", "is", "said", "was", "to", "from", "you", "no"],

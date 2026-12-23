@@ -1,0 +1,84 @@
+import { expect, test, type Page } from '@playwright/test'
+import { giveVoice } from './fakeVoice'
+
+/** A child who finished short a long ago, so its first check is due. */
+async function seedDueCheck(page: Page) {
+  await page.addInitScript(() => {
+    if (localStorage.getItem('storywood')) return
+    const day = '2026-01-01'
+    const shortA = {
+      metOn: day, metBy: 'lesson', finishedOn: day, practicedOn: day, steps: 0, gapFrom: day,
+      passedCheck: false, wantsPractice: false, readings: [], misreadings: 0,
+    }
+    const record = { patterns: { 'short-a': shortA }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
+    const children = [{ id: 'x', name: 'Ada', addedOn: day, record }]
+    localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
+  })
+}
+
+const shortA = (page: Page) =>
+  page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.patterns['short-a'])
+
+/** Answers all six questions. With `slip`, the first try at each of the two pairs is wrong. */
+async function answerAll(page: Page, spoken: () => Promise<string[]>, slip = false) {
+  for (let done = 0; done < 6; done++) {
+    await expect(page.getByRole('img', { name: `${done} of 6 questions done` })).toBeVisible()
+    const kind = ['Tap', 'Make', 'Spell'][Math.floor(done / 2)]!
+    const asks = async () => (await spoken()).filter((said) => said.startsWith(`${kind} `))
+    await expect.poll(async () => (await asks()).length).toBe((done % 2) + 1)
+    const word = (await asks()).at(-1)!.replace(/^\w+ (.*)\.$/, '$1')
+    if (kind === 'Tap') {
+      if (slip) {
+        await page.locator('.word-card').filter({ hasNotText: word }).click()
+        await expect(page.locator('[data-hinted]')).toBeVisible()
+      }
+      await page.getByRole('button', { name: word, exact: true }).click()
+    } else if (kind === 'Make') {
+      const [before, after] = await page.locator('.board').evaluate((el) => {
+        const letters = [...el.children]
+        const slot = letters.findIndex((letter) => letter.classList.contains('slot'))
+        const text = (part: Element[]) => part.map((letter) => letter.textContent).join('')
+        return [text(letters.slice(0, slot)), text(letters.slice(slot + 1))] as const
+      })
+      const letters = word.slice(before.length, word.length - after.length)
+      await page.getByRole('button', { name: letters, exact: true }).click()
+    } else {
+      for (const letter of word) await page.locator('.tile:not([data-gone])', { hasText: letter }).first().click()
+    }
+  }
+}
+
+test('a nest whose check is due opens it, and passing helps the creature grow', async ({ page }, info) => {
+  const voice = await giveVoice(page)
+  await seedDueCheck(page)
+  await page.goto('/#/clearing/short-vowels')
+  await page.getByRole('button', { name: 'Short a', exact: false }).first().click()
+  await answerAll(page, voice.spoken)
+  await expect(page.getByRole('heading', { name: 'You remembered!' })).toBeVisible()
+  if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-check-end.png` })
+  expect(await shortA(page)).toMatchObject({ steps: 1, passedCheck: true })
+
+  // Done for today, so the nest opens the lesson again.
+  await page.locator('.big-button').click()
+  await page.getByRole('button', { name: 'Short a', exact: false }).first().click()
+  await expect(page).toHaveURL(/#\/pattern\/short-a/)
+})
+
+test('two misses offer practice and take nothing away', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await seedDueCheck(page)
+  await page.goto('/#/check/short-a')
+  await answerAll(page, voice.spoken, true)
+  await page.getByRole('button', { name: 'Practice' }).click()
+  await expect(page).toHaveURL(/#\/pattern\/short-a/)
+  expect(await shortA(page)).toMatchObject({ steps: 0, wantsPractice: true })
+})
+
+test('leaving a check early counts for nothing', async ({ page }) => {
+  await giveVoice(page)
+  await seedDueCheck(page)
+  await page.goto('/#/check/short-a')
+  await expect(page.getByRole('img', { name: '0 of 6 questions done' })).toBeVisible()
+  await page.getByRole('button', { name: 'Back to the wood' }).click()
+  expect((await shortA(page)).checkedOn).toBeUndefined()
+})
