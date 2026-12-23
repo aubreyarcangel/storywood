@@ -1,13 +1,16 @@
-import { wordsIn, type Story } from './story'
+import { wordsIn, type Story } from '../../content/story'
 
 /**
- * One reading of one story: the invitation, the pages without pictures, the questions, then the pages with pictures.
+ * One reading of one story: the invitation, any new tricky words, the pages without pictures, the questions,
+ * then the pages with pictures.
  * A session is plain data, so it can be saved after every step and picked up again.
  */
 export interface StorySession {
   storyId: string
-  stage: 'invitation' | 'reading' | 'questions' | 'pictures' | 'done'
+  stage: 'invitation' | 'tricky-words' | 'reading' | 'questions' | 'pictures' | 'done'
   readingTo: 'someone' | 'nobody' | null
+  /** Tricky words still to teach before reading. */
+  toTeach: string[]
   page: number
   /** Words sounded out while reading, each listed once. */
   helped: string[]
@@ -18,8 +21,8 @@ export interface StorySession {
   misses: string[]
   /** True once this question has its answer showing. */
   settled: boolean
-  /** True when this question could not be played aloud. */
-  unheard: boolean
+  /** True once the child has heard this question to the end. */
+  heard: boolean
   lookingBack: boolean
   answers: Answer[]
   /** How the reading went, from whoever listened. Do not assume that is always a person. */
@@ -29,7 +32,7 @@ export interface StorySession {
 export interface Answer {
   /** The first pick is the one that counts. */
   right: boolean
-  /** False when the child could not hear the question. */
+  /** False when the child had not heard the question. */
   scored: boolean
 }
 
@@ -39,7 +42,8 @@ export type StoryEvent =
   | { type: 'begin'; readingTo: 'someone' | 'nobody' }
   | { type: 'turn'; by: 1 | -1 }
   | { type: 'sound-out'; word: string }
-  | { type: 'unheard' }
+  | { type: 'word-taught' }
+  | { type: 'heard' }
   | { type: 'pick'; picture: string }
   | { type: 'look-back'; open: boolean }
   | { type: 'next-question' }
@@ -53,23 +57,23 @@ export interface StoryResult {
   /** Words on the pages that the child read without sounding them out. */
   unhelped: string[]
   answers: Answer[]
-  mark: ReadingMark | null
 }
 
 const MISSES_BEFORE_ANSWER = 2
 
-export function newSession(story: Story, random: () => number = Math.random): StorySession {
+export function newSession(story: Story, taught: readonly string[], random: () => number = Math.random): StorySession {
   return {
     storyId: story.id,
     stage: 'invitation',
     readingTo: null,
+    toTeach: story.tricky.filter((word) => !taught.includes(word)),
     page: 0,
     helped: [],
     question: 0,
     choices: story.questions.map((question) => shuffled([question.answer, ...question.wrong], random)),
     misses: [],
     settled: false,
-    unheard: false,
+    heard: false,
     lookingBack: false,
     answers: [],
     mark: null,
@@ -81,7 +85,13 @@ export function advance(story: Story, session: StorySession, event: StoryEvent):
   switch (event.type) {
     case 'begin':
       if (session.stage !== 'invitation') return session
-      return { ...session, stage: 'reading', readingTo: event.readingTo }
+      return { ...session, stage: session.toTeach.length > 0 ? 'tricky-words' : 'reading', readingTo: event.readingTo }
+
+    case 'word-taught': {
+      if (session.stage !== 'tricky-words') return session
+      const toTeach = session.toTeach.slice(1)
+      return { ...session, toTeach, stage: toTeach.length > 0 ? 'tricky-words' : 'reading' }
+    }
 
     case 'turn':
       return turn(story, session, event.by)
@@ -90,10 +100,9 @@ export function advance(story: Story, session: StorySession, event: StoryEvent):
       if (session.stage !== 'reading' || session.helped.includes(event.word)) return session
       return { ...session, helped: [...session.helped, event.word] }
 
-    case 'unheard':
-      // Too late once the child has answered: that first answer already counted.
-      if (session.stage !== 'questions' || session.answers.length > session.question) return session
-      return { ...session, unheard: true }
+    case 'heard':
+      if (session.stage !== 'questions' || session.heard) return session
+      return { ...session, heard: true }
 
     case 'pick':
       return pick(story, session, event.picture)
@@ -104,7 +113,7 @@ export function advance(story: Story, session: StorySession, event: StoryEvent):
 
     case 'next-question': {
       if (session.stage !== 'questions' || !session.settled) return session
-      const fresh = { ...session, misses: [], settled: false, unheard: false, lookingBack: false }
+      const fresh = { ...session, misses: [], settled: false, heard: false, lookingBack: false }
       return session.question + 1 < story.questions.length
         ? { ...fresh, question: session.question + 1 }
         : { ...fresh, stage: 'pictures', page: 0 }
@@ -125,7 +134,6 @@ export function resultOf(story: Story, session: StorySession): StoryResult | nul
     helped: session.helped,
     unhelped: wordsIn(story).filter((word) => !session.helped.includes(word)),
     answers: session.answers,
-    mark: session.mark,
   }
 }
 
@@ -139,9 +147,9 @@ function turn(story: Story, session: StorySession, by: 1 | -1): StorySession {
 
 function pick(story: Story, session: StorySession, picture: string): StorySession {
   if (session.stage !== 'questions' || session.settled || session.misses.includes(picture)) return session
-  const right = picture === story.questions[session.question].answer
+  const right = picture === story.questions[session.question]!.answer
   const firstPick = session.answers.length === session.question
-  const answers = firstPick ? [...session.answers, { right, scored: !session.unheard }] : session.answers
+  const answers = firstPick ? [...session.answers, { right, scored: session.heard }] : session.answers
   if (right) return { ...session, answers, settled: true }
   const misses = [...session.misses, picture]
   return { ...session, answers, misses, settled: misses.length >= MISSES_BEFORE_ANSWER }
@@ -151,7 +159,7 @@ function shuffled<T>(items: T[], random: () => number): T[] {
   const copy = [...items]
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1))
-    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+    ;[copy[i], copy[j]] = [copy[j]!, copy[i]!]
   }
   return copy
 }

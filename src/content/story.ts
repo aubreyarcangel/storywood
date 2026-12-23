@@ -1,11 +1,14 @@
+import type { Approval, PatternId, StoryId } from './types'
+
 /** A story as it is written in content/stories/. */
 export interface Story {
-  id: string
+  id: StoryId
   title: string
-  /** Only an approved story is ever shown to a child. The owner approves it. */
-  status: 'draft' | 'approved'
+  status: Approval
+  /** Where the words came from. For people, never shown. */
   source: string
-  patterns: string[]
+  /** Every pattern a child must have met for the story to be ready. */
+  patterns: PatternId[]
   tricky: string[]
   pages: StoryPage[]
   questions: StoryQuestion[]
@@ -26,19 +29,19 @@ export interface StoryQuestion {
 
 export interface Token {
   text: string
-  /** The bare word, lower case, when this token is a word a child can tap. */
+  /** The bare word, lower case except for *I*, when a child can tap it. */
   word?: string
 }
 
 /** Splits a page into words to tap and the spaces and marks between them. Joining the texts gives the page back. */
 export function tokens(text: string): Token[] {
   return text
-    .split(/([A-Za-z]+(?:['’][A-Za-z]+)*)/)
+    .split(/([A-Za-z]+)/)
     .filter((part) => part !== '')
-    .map((part) => (/^[A-Za-z]/.test(part) ? { text: part, word: part.toLowerCase().replace('’', "'") } : { text: part }))
+    .map((part) => (/^[A-Za-z]/.test(part) ? { text: part, word: part === 'I' ? 'I' : part.toLowerCase() } : { text: part }))
 }
 
-/** Every different word in the story's pages, lower case. */
+/** Every different word in the story's pages. */
 export function wordsIn(story: Story): string[] {
   const all = story.pages.flatMap((page) => tokens(page.text).flatMap((token) => token.word ?? []))
   return [...new Set(all)]

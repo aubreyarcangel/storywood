@@ -1,53 +1,24 @@
-/* The look is not chosen yet. Colors and type go through the variables below, so the chosen look can replace them. */
+/* Stand-in look. Colors come from src/ui/base.css. */
 .story {
-  --night: var(--sw-surround, #17383d);
-  --page: var(--sw-page, #f4f7ee);
-  --ink: var(--sw-ink, #1a2c2f);
-  --moss: var(--sw-quiet, #cddcc3);
-  --lantern: var(--sw-main, #f5b83d);
-  --berry: var(--sw-miss, #a8405a);
-  --reading: var(--sw-reading-font, 'Andika', 'Comic Neue', 'Trebuchet MS', sans-serif);
-
-  box-sizing: border-box;
   position: relative;
   min-height: 100dvh;
-  padding: 4.5rem clamp(1rem, 4vw, 3rem) 1.5rem;
+  padding: 6rem clamp(1rem, 4vw, 3rem) 1.5rem;
   display: grid;
-  background: var(--night);
-  color: var(--page);
-  font-family: var(--reading);
+  background: var(--wood-deep);
+  color: var(--page-raised);
   font-size: 1.25rem;
 }
-.story *,
-.story *::before {
-  box-sizing: border-box;
-}
 .story h1,
+.story h2,
 .story p {
   margin: 0;
 }
-.story button {
-  font: inherit;
-  color: inherit;
-  border: 0;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-.story button:focus-visible {
-  outline: 4px solid var(--lantern);
-  outline-offset: 3px;
+.story > :not(.story-book) button:focus-visible,
+.story-turn button:focus-visible,
+.back-to-wood:focus-visible {
+  outline-color: var(--lantern);
 }
 
-.story-leave {
-  position: absolute;
-  top: 0.75rem;
-  left: 0.75rem;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 50%;
-  background: transparent;
-  font-size: 1.5rem !important;
-}
 .story-title {
   font-size: clamp(2.5rem, 8vw, 5rem);
   line-height: 1.1;
@@ -67,8 +38,9 @@
 .story .story-button {
   min-height: 4rem;
   padding: 0.5rem 1.75rem;
+  border: 0;
   border-radius: 1.25rem;
-  background: var(--moss);
+  background: var(--page);
   color: var(--ink);
   font-size: 1.4rem;
 }
@@ -109,7 +81,7 @@
 .story-leaf {
   padding: clamp(1rem, 3vw, 2.5rem);
   display: grid;
-  background: var(--page);
+  background: var(--page-raised);
   color: var(--ink);
 }
 .story-leaf.is-picture {
@@ -130,15 +102,15 @@
   justify-content: center;
   gap: 0.75rem;
   border-radius: 0.25rem;
-  background: var(--moss);
+  background: var(--page);
   animation: story-arrive 500ms ease-out;
 }
 .story-frame.is-empty {
   padding: 2rem;
   background: none;
-  border: 3px dashed var(--moss);
+  border: 3px dashed var(--page);
   text-align: center;
-  color: #56706a;
+  color: var(--ink-soft);
   animation: none;
 }
 .story-thing {
@@ -155,13 +127,12 @@
   font-size: clamp(1.75rem, 3.9vw, 2.75rem);
   line-height: 1.55;
 }
-.story .story-word {
-  padding: 0.05em 0.04em;
-  border-radius: 0.2em;
-  background: none;
+.story-chunk {
+  white-space: nowrap;
 }
-.story .story-word:active {
-  background: var(--lantern);
+.story-text .sounded-word {
+  min-height: 0;
+  padding: 0.1em 0;
 }
 .story-turn {
   grid-column: 1 / -1;
@@ -187,11 +158,12 @@
   line-height: 1.25;
 }
 .story .story-hear {
+  border: 0;
   flex: none;
   width: 4rem;
   height: 4rem;
   border-radius: 50%;
-  background: var(--moss);
+  background: var(--page);
   font-size: 1.75rem;
 }
 .story-choices {
@@ -200,9 +172,10 @@
   gap: 1.25rem;
 }
 .story .story-choice {
+  border: 0;
   aspect-ratio: 1;
   border-radius: 1rem;
-  background: var(--page);
+  background: var(--page-raised);
   font-size: clamp(3.5rem, 10vw, 6.5rem);
   line-height: 1;
 }
@@ -211,7 +184,7 @@
   cursor: default;
 }
 .story .story-choice.is-miss {
-  box-shadow: inset 0 0 0 5px var(--berry);
+  box-shadow: inset 0 0 0 5px var(--pattern);
 }
 .story .story-choice.is-answer {
   box-shadow: 0 0 0 7px var(--lantern);
@@ -219,7 +192,7 @@
 
 .story-look-back {
   max-width: 52rem;
-  max-height: calc(100dvh - 6rem);
+  max-height: calc(100dvh - 7.5rem);
   margin: auto;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
@@ -232,7 +205,7 @@
   display: grid;
   gap: 1rem;
   border-radius: 0.5rem;
-  background: var(--page);
+  background: var(--page-raised);
   color: var(--ink);
 }
 .story-look-back .story-text {
@@ -252,11 +225,11 @@
   margin-bottom: 0.75rem;
 }
 
-.shelf {
+.treehouse {
   align-content: space-evenly;
   gap: 2rem;
 }
-.shelf h1 {
+.treehouse h2 {
   margin-bottom: 1rem;
   font-size: 1.75rem;
 }
@@ -269,12 +242,13 @@
 }
 .shelf-row.is-shelf {
   padding: 0 1.5rem;
-  border-bottom: 0.9rem solid #9c6b3f;
+  border-bottom: 0.9rem solid var(--tile-edge);
 }
 .shelf-row.is-shelf .story-line {
   align-self: center;
 }
 .story .shelf-book {
+  border: 0;
   width: 11rem;
   height: 14rem;
   padding: 1rem;
@@ -282,14 +256,14 @@
   flex-direction: column;
   justify-content: space-between;
   border-radius: 0.25rem 0.75rem 0.75rem 0.25rem;
-  background: var(--page);
+  background: var(--page-raised);
   color: var(--ink);
   text-align: left;
   box-shadow: inset 0.6rem 0 0 var(--lantern);
   padding-left: 1.5rem;
 }
 .story .shelf-book.is-read {
-  box-shadow: inset 0.6rem 0 0 #7fa673;
+  box-shadow: inset 0.6rem 0 0 var(--wood-mid);
 }
 .shelf-title {
   font-size: 1.6rem;
@@ -324,10 +298,5 @@
   }
   .story-choices {
     grid-template-columns: repeat(2, minmax(0, 10rem));
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .story-frame {
-    animation: none;
   }
 }

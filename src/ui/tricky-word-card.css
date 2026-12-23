@@ -1,0 +1,36 @@
+.tricky-card {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2.5rem;
+}
+.tricky-card h1 {
+  margin: 0;
+  padding: 0.1em 0.5em;
+  border-radius: 0.15em;
+  background: var(--page-raised);
+  color: var(--ink);
+  font-size: clamp(5rem, 18vw, 9rem);
+  line-height: 1.4;
+}
+.tricky-card .is-odd {
+  color: var(--pattern);
+}
+.tricky-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+.tricky-card button {
+  min-height: var(--tap);
+  padding: 0.5rem 1.75rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--page);
+  color: var(--ink);
+  font-size: 1.4rem;
+}
+.tricky-card button.is-main {
+  background: var(--lantern);
+}

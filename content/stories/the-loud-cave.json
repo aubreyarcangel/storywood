@@ -1,10 +1,10 @@
 {
   "id": "the-loud-cave",
   "title": "The Loud Cave",
-  "status": "draft",
+  "status": "approved",
   "source": "New for Storywood.",
-  "patterns": ["short-a", "short-vowels", "sh", "a-e", "o-e", "ou-ow"],
-  "tricky": ["a", "the", "I", "said", "was", "to", "from", "you", "are", "no"],
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou"],
+  "tricky": ["a", "and", "is", "the", "I", "said", "was", "to", "from", "you", "are", "no"],
   "pages": [
     { "text": "Mouse and Dog sat in the shade. \"OUT! OUT!\" A loud sound came from the cave.", "picture": "A mouse and a dog in the shade of a tree look round at a dark cave" },
     { "text": "\"The cave is mad!\" said Dog. \"It said to get out!\" Dog ran home.", "picture": "The dog runs away and the mouse watches" },

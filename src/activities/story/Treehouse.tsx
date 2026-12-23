@@ -1,25 +1,29 @@
-import { lines } from './lines'
+import { lines } from '../../content/stories'
+import type { Story } from '../../content/story'
+import { BackToWood } from '../../ui/BackToWood'
 import { standIn, thingsOn } from './pictures'
-import type { Story } from './story'
 import './story.css'
 
 interface Props {
-  /** Approved stories only. */
-  stories: Story[]
-  finished: string[]
+  stories: readonly Story[]
+  /** Ids of the stories the child has finished. */
+  finished: readonly string[]
   isReady: (story: Story) => boolean
   onOpen: (story: Story) => void
+  onLeave: () => void
 }
 
-/** The treehouse's stories: ones to read, and the shelf of ones already read. Nothing is locked. */
-export function Shelf({ stories, finished, isReady, onOpen }: Props) {
+/** Where stories live: ones to read, and the shelf of ones already read. Nothing is locked. */
+export function Treehouse({ stories, finished, isReady, onOpen, onLeave }: Props) {
   const toRead = stories.filter((story) => !finished.includes(story.id))
   const onShelf = stories.filter((story) => finished.includes(story.id))
   return (
-    <main className="story shelf">
+    <main className="story treehouse">
+      <BackToWood onLeave={onLeave} />
+      <h1 className="visually-hidden">{lines.treehouse}</h1>
       {toRead.length > 0 && (
         <section>
-          <h1>{lines.newStories}</h1>
+          <h2>{lines.newStories}</h2>
           <div className="shelf-row">
             {toRead.map((story) => (
               <button key={story.id} type="button" className="shelf-book" onClick={() => onOpen(story)}>
@@ -31,13 +35,13 @@ export function Shelf({ stories, finished, isReady, onOpen }: Props) {
         </section>
       )}
       <section>
-        <h1>{lines.shelf}</h1>
+        <h2>{lines.shelf}</h2>
         <div className="shelf-row is-shelf">
           {onShelf.length === 0 && <p className="story-line">{lines.emptyShelf}</p>}
           {onShelf.map((story) => (
             <button key={story.id} type="button" className="shelf-book is-read" onClick={() => onOpen(story)}>
               <span className="shelf-picture" aria-hidden="true">
-                {thingsOn(story.pages[0]).slice(0, 2).map(standIn).join('')}
+                {story.pages.flatMap(thingsOn).slice(0, 2).map(standIn).join('')}
               </span>
               <span className="shelf-title">{story.title}</span>
             </button>

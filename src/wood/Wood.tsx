@@ -14,6 +14,9 @@ export function Wood({ record, onGo }: { record: ReadingRecord; onGo: (route: Ro
           {hasMet(record, pattern.id) && <span className="visually-hidden">, met</span>}
         </button>
       ))}
+      <button type="button" onClick={() => onGo({ place: 'treehouse' })}>
+        Treehouse
+      </button>
     </main>
   )
 }

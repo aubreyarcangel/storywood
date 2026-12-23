@@ -5,13 +5,14 @@ export type Route =
   | { place: 'wood' }
   | { place: 'pattern'; id: string }
   | { place: 'sentences' }
+  | { place: 'treehouse' }
   | { place: 'story'; id: string }
 
 export function parseRoute(hash: string): Route {
   const [place, id] = hash.replace(/^#\/?/, '').split('/')
   if (place === 'pattern' && id) return { place, id }
   if (place === 'story' && id) return { place, id }
-  if (place === 'sentences') return { place }
+  if (place === 'sentences' || place === 'treehouse') return { place }
   return { place: 'wood' }
 }
 
