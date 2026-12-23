@@ -9,6 +9,7 @@ export async function giveVoice(page: Page): Promise<{ spoken: () => Promise<str
       value: {
         cancel() {},
         speak(utterance: SpeechSynthesisUtterance) {
+          if (utterance.text === '') return
           setTimeout(() => {
             if (state.silent) return utterance.onerror?.(new Event('error') as SpeechSynthesisErrorEvent)
             state.spoken.push(utterance.text)
@@ -19,6 +20,8 @@ export async function giveVoice(page: Page): Promise<{ spoken: () => Promise<str
       },
     })
     HTMLMediaElement.prototype.play = function () {
+      // The silent clip that wakes the voice up.
+      if (this.src.startsWith('data:')) return Promise.resolve()
       setTimeout(() => {
         if (state.silent) return this.onerror?.(new Event('error'))
         state.spoken.push(this.src.replace(/^.*\/sounds\/(.*)\.mp3$/, '/$1/'))

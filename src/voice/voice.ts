@@ -13,8 +13,31 @@ const SILENCE_MS = 2500
 
 // iPads allow one audio element to keep playing once a tap has started it, but not a new one each time.
 let player: HTMLAudioElement | undefined
+// Kept here because some browsers drop an utterance nobody holds, and then never say that it ended.
+let utterance: SpeechSynthesisUtterance | undefined
 let turn = 0
 let stopCurrent: (() => void) | undefined
+
+/** A tenth of a second of nothing. */
+const SILENT_CLIP = `data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACA${'gICA'.repeat(266)}gA==`
+
+/**
+ * iPads stay silent until a tap has started each kind of sound, and a question is asked a moment after the tap, which is
+ * too late. So the first taps anywhere start both with nothing to hear. Call this once, when the app opens.
+ */
+export function wakeOnFirstTap(): void {
+  const wake = () => {
+    if (stopCurrent) return
+    if ('speechSynthesis' in window) speechSynthesis.speak(new SpeechSynthesisUtterance(''))
+    player ??= new Audio()
+    player.src = SILENT_CLIP
+    player.play().then(
+      () => removeEventListener('click', wake, true),
+      () => {},
+    )
+  }
+  addEventListener('click', wake, true)
+}
 
 /** Says these one after another. Whatever was being said stops. */
 export async function say(...speech: readonly Speech[]): Promise<Heard> {
@@ -84,11 +107,13 @@ function playClip(url: string): Promise<boolean> {
 function playDeviceVoice(text: string): Promise<boolean> {
   return new Promise((resolve) => {
     if (!('speechSynthesis' in window)) return resolve(false)
-    const utterance = new SpeechSynthesisUtterance(text)
+    utterance = new SpeechSynthesisUtterance(text)
     utterance.lang = 'en-US'
     utterance.rate = 0.85
+    let ending: ReturnType<typeof setTimeout> | undefined
     const finish = once((heard: boolean) => {
       clearTimeout(silence)
+      clearTimeout(ending)
       stopCurrent = undefined
       resolve(heard)
     })
@@ -100,7 +125,11 @@ function playDeviceVoice(text: string): Promise<boolean> {
       finish(false)
       speechSynthesis.cancel()
     }
-    utterance.onstart = () => clearTimeout(silence)
+    utterance.onstart = () => {
+      clearTimeout(silence)
+      // Some browsers never say that it ended. This is far longer than the words take.
+      ending = setTimeout(() => finish(true), 4000 + text.length * 200)
+    }
     utterance.onend = () => finish(true)
     utterance.onerror = () => finish(false)
     speechSynthesis.speak(utterance)
