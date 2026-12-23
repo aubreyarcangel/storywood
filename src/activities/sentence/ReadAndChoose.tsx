@@ -21,6 +21,7 @@ export function ReadAndChoose({ round, onPlay, onNext, onSilly }: Props) {
   if (phase === 'tricky-words') {
     return (
       <TrickyWordCard
+        key={round.toTeach[0]!.text}
         tricky={trickyWord(round.toTeach[0]!.text)}
         hearAgain={lines.hear}
         next={lines.next}
@@ -90,7 +91,7 @@ interface SentenceLineProps {
 function SentenceLine({ sentence, glowing, onHeard }: SentenceLineProps) {
   const shown = sentence.text.split(' ')
   return (
-    <p className="sentence">
+    <p className="sentence-line">
       {sentence.words.map((word, i) => (
         <span key={i} className={word.text === glowing ? 'is-glowing' : undefined}>
           <SoundedWord word={word} shown={shown[i]} onSounded={() => onHeard(word.text)} />

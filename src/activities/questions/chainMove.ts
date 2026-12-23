@@ -1,0 +1,28 @@
+import type { Word } from '../../content/types'
+import { lettersOf } from '../../content/word'
+
+/** What changes between two words of a chain: `letters` go in at `at`, in place of the `out` letters there now. */
+export interface ChainMove {
+  at: number
+  out: number
+  letters: string
+}
+
+export function chainMove(from: Word, to: Word): ChainMove {
+  // A spelling swapped whole, such as the ch of chip for the sh of ship, is one move.
+  if (from.parts.length === to.parts.length) {
+    const swapped = to.parts.flatMap((part, i) => {
+      const before = from.parts[i]!
+      return lettersOf(to, part) === lettersOf(from, before) ? [] : [{ part, before }]
+    })
+    const [only] = swapped
+    if (swapped.length === 1 && only && only.part.at.length === only.before.at.length) {
+      return { at: only.before.at[0]!, out: only.before.at.length, letters: lettersOf(to, only.part) }
+    }
+  }
+  let start = 0
+  while (start < from.text.length && from.text[start] === to.text[start]) start++
+  let end = 0
+  while (end < Math.min(from.text.length, to.text.length) - start && from.text.at(-1 - end) === to.text.at(-1 - end)) end++
+  return { at: start, out: from.text.length - start - end, letters: to.text.slice(start, to.text.length - end) }
+}

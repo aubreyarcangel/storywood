@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import type { TrickyWord } from '../content/spellings'
 import { sayLine, sayWord } from '../voice/speech'
 import { hush, say } from '../voice/voice'
+import { useSettled } from './useSettled'
 import './tricky-word-card.css'
 
 interface Props {
@@ -11,9 +12,10 @@ interface Props {
   onNext: () => void
 }
 
-/** Teaches one tricky word by itself: the word, what its odd letters say, and the word again. */
+/** Teaches one tricky word by itself: the word, what its odd letters say, and the word again. Give it the word as its key. */
 export function TrickyWordCard({ tricky, hearAgain, next, onNext }: Props) {
   const { word, line, oddAt } = tricky
+  const settled = useSettled()
   const teach = () => void say(sayWord(word), sayLine(line), sayWord(word))
 
   // Said once for each word.
@@ -35,7 +37,7 @@ export function TrickyWordCard({ tricky, hearAgain, next, onNext }: Props) {
         <button type="button" onClick={teach}>
           <span aria-hidden="true">🔊</span> {hearAgain}
         </button>
-        <button type="button" className="is-main" onClick={onNext}>
+        <button type="button" className="is-main" disabled={!settled} onClick={onNext}>
           {next}
         </button>
       </div>

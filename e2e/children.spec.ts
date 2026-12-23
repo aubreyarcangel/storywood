@@ -14,7 +14,14 @@ test('a new child answers the starting check by ear, and it finds what they have
     await expect.poll(async () => (await voice.spoken()).length).toBe(asked)
     await page.getByRole('button', { name: (await voice.spoken()).at(-1)!, exact: true }).click()
   }
-  await page.getByRole('button', { name: 'Go to the wood' }).click()
+  // Then two patterns they do not have, which ends it.
+  const end = page.getByRole('button', { name: 'Go to the wood' })
+  for (let asked = 4; asked <= 7; asked++) {
+    await expect.poll(async () => (await voice.spoken()).length).toBe(asked)
+    const heard = (await voice.spoken()).at(-1)!
+    await page.locator('.word-choice').filter({ hasNotText: new RegExp(`^${heard}$`) }).first().click()
+  }
+  await end.click()
   await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
   expect((await savedChildren(page))[0].record.patterns['short-a'].metBy).toBe('starting check')
 })

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { patterns, patternsOf, pieces, sentences } from '../../content'
 import type { PatternId, Sentence } from '../../content/types'
 import { hasMet, type ReadingRecord } from '../../record'
@@ -10,7 +10,6 @@ import { lines } from './lines'
 import { nextSentence } from './nextSentence'
 import { ReadAndChoose } from './ReadAndChoose'
 import { answerOf, helpFor, playRound, startRound, type Round, type RoundAction } from './round'
-import { SETTLE_MS } from './StepButton'
 import { SillySentence } from './SillySentence'
 import './sentence.css'
 
@@ -28,9 +27,6 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
   const [round, setRound] = useState(() => begin(record, pattern, []))
   const [silly, setSilly] = useState(false)
 
-  // The next tricky word's button is in the same place, so a double tap would skip a word.
-  const lastTaught = useRef(-Infinity)
-
   if (!round) {
     return (
       <main className="sentence-activity">
@@ -41,10 +37,6 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
   }
 
   function play(before: Round, action: RoundAction) {
-    if (action.type === 'taught') {
-      if (performance.now() - lastTaught.current < SETTLE_MS) return
-      lastTaught.current = performance.now()
-    }
     const after = playRound(before, action)
     if (after === before) return
     setRound(after)

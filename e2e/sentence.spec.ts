@@ -7,7 +7,7 @@ const RIGHT = 'The cat is on the mat.'
 async function openSentence(page: Page) {
   await page.goto('/#/sentences/short-a')
   for (const word of ['the', 'is', 'on']) {
-    await expect(page.getByRole('button', { name: word, exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: word, exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'Next' }).click()
   }
   await expect(page.getByRole('button', { name: 'mat', exact: true })).toBeVisible()
@@ -22,7 +22,7 @@ test('a child reads a sentence, misreads it once, and finds the picture', async 
 
   await page.getByRole('button', { name: 'I read it!' }).click()
   await picture(page, 'The rat is on the mat.').click()
-  await expect(page.locator('.sentence .is-glowing')).toHaveText('cat')
+  await expect(page.locator('.sentence-line .is-glowing')).toHaveText('cat')
   await expect(picture(page, 'The rat is on the mat.')).toBeDisabled()
   await expect.poll(voice.spoken).toContain('Look at this word again.')
 

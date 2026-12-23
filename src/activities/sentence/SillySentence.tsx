@@ -4,10 +4,11 @@ import type { PatternId, Pieces, Word } from '../../content/types'
 import { findReadingWord } from '../../content/words'
 import { hasMet, type ReadingRecord } from '../../record'
 import { SoundedWord } from '../../ui/SoundedWord'
+import { useSettled } from '../../ui/useSettled'
 import { sayLine, sayWord, type Speech } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { lines } from './lines'
-import { StepButton, useSettled } from './StepButton'
+import { StepButton } from './StepButton'
 import { shuffle } from './round'
 import { LonePicture, ScenePicture } from './ScenePicture'
 import {
@@ -81,7 +82,7 @@ export function SillySentence({ pieces, record, first = '', onDone }: Props) {
         {isFinished(silly) ? <ScenePicture picture={sillyPicture(silly)} /> : silly.who && <LonePicture who={silly.who.id} />}
       </div>
 
-      <div className="sentence">
+      <div className="sentence-line">
         {blanks.map(({ blank, word, before }) => (
           <span key={blank} className="silly-part">
             <SoundedWord word={findReadingWord(before)} shown={before} />

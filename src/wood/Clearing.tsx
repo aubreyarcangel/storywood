@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Route } from '../app/route'
 import type { ClearingId, Pattern } from '../content/types'
-import { type Catalog, type Day, type PatternView, type ReadingRecord, viewPattern } from '../record'
+import { type Catalog, type Day, type PatternView, type ReadingRecord, hasMet, viewPattern } from '../record'
 import { BackToWood } from '../ui/BackToWood'
 import { CLEARING_NAMES } from './clearings'
 import { Lantern } from './Lantern'
@@ -39,6 +39,8 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
     for (const { id } of patterns) lastSeen.set(`${childId}/${id}`, viewPattern(record, id, today).creature)
   }, [childId, patterns, record, today])
 
+  // The pond opens on the newest pattern here that the child has met.
+  const home = patterns.filter(({ id }) => hasMet(record, id)).at(-1) ?? patterns[0]
   const tall = isTall(width)
   // When the suggestion is somewhere else, the lantern waits by the way out, whose button is sized in pixels.
   const pixel = HEIGHT / innerHeight
@@ -81,7 +83,7 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
             </Tap>
           )
         })}
-        <Tap name="Sentences" x={pond.x} y={pond.y} size={size} onTap={() => onGo({ place: 'sentences' })}>
+        <Tap name="Sentences" x={pond.x} y={pond.y} size={size} onTap={() => onGo({ place: 'sentences', ...(home && { id: home.id }) })}>
           <PondArt lily={hasLily(record, catalog, patterns)} />
         </Tap>
         {lantern && <Lantern screen={clearing} at={lit} size={tall ? 0.8 : 1.05} width={width} />}

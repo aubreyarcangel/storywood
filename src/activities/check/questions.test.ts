@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { allPatterns } from '../../content'
+import { allPatterns } from '../../content/patterns'
 import { CHECK_QUESTIONS } from '../../record'
 import { checkQuestions } from './questions'
 
@@ -9,5 +9,7 @@ it.each(allPatterns.map((p) => [p.id, p] as const))('asks a full check on %s, wi
     expect(questions).toHaveLength(CHECK_QUESTIONS)
     expect(new Set(questions.map((q) => JSON.stringify(q))).size).toBe(CHECK_QUESTIONS)
   }
-  for (const question of second!) expect(first).not.toContainEqual(question)
+  // Two new pairs next time takes four pairs to choose from, and a pattern may have only three.
+  const repeats = second!.filter((question) => first!.some((before) => JSON.stringify(before) === JSON.stringify(question)))
+  expect(repeats.filter(({ kind }) => kind !== 'pair' || pattern.pairs.length >= 4)).toEqual([])
 })

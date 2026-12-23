@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { allPatterns } from '../../content'
+import { allPatterns } from '../../content/patterns'
 import { startingQuestion } from './questions'
 
 it.each(allPatterns.map((p) => [p.id, p] as const))('asks fair questions on %s', (_, pattern) => {
