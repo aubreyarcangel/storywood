@@ -6,7 +6,7 @@ import sh from '../../content/patterns/sh.json'
 import shortA from '../../content/patterns/short-a.json'
 import shortVowels from '../../content/patterns/short-vowels.json'
 import { SOUNDS, type SoundId } from './sounds'
-import { CLEARINGS, type Approval, type Pattern, type Sentence } from './types'
+import { CLEARINGS, type Approval, type Pattern, type Picture, type Sentence } from './types'
 import { spelled, spelledInSentence, trickyWord } from './spellings'
 
 interface WrittenPattern {
@@ -22,8 +22,11 @@ interface WrittenPattern {
   pairs: { word: string; other: string }[]
   chains: { start: string; steps: { word: string; decoy: string | null }[] }[]
   spelling: { word: string; tiles: string[] }[]
-  sentences: { id: string; text: string; needs: string[]; trickyWords: string[] }[]
+  sentences: { id: string; text: string; needs: string[]; trickyWords: string[]; patternWords: string[]; picture: WrittenPicture; wrong: WrittenWrong[] }[]
 }
+
+type WrittenPicture = { kind: string; id?: string; who?: string; relation?: string; place?: string }
+type WrittenWrong = { from: string; to: string; picture: WrittenPicture }
 
 const files: WrittenPattern[] = [shortA, shortVowels, sh, magicA, magicO, ouOw]
 const written = files.toSorted((a, b) => a.order - b.order)
@@ -32,6 +35,11 @@ function oneOf<T extends string>(allowed: readonly T[], value: string): T {
   const found = allowed.find((one) => one === value)
   if (!found) throw new Error(`"${value}" should be one of: ${allowed.join(', ')}`)
   return found
+}
+function pictureOf({ kind, id, who, relation, place }: WrittenPicture): Picture {
+  if (kind === 'drawn' && id) return { kind, id }
+  if (kind === 'scene' && who && relation && place) return { kind, who, relation: oneOf(['in', 'on', 'has'], relation), place }
+  throw new Error(`A picture is missing something: ${JSON.stringify({ kind, id, who, relation, place })}`)
 }
 const approval = (value: string) => oneOf<Approval>(['draft', 'approved'], value)
 
@@ -54,7 +62,7 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
 }))
 
 export const allSentences: readonly Sentence[] = written.flatMap((pattern) =>
-  pattern.sentences.map(({ id, text, needs, trickyWords }) => ({
+  pattern.sentences.map(({ id, text, needs, trickyWords, patternWords, picture, wrong }) => ({
     id,
     approval: approval(pattern.approval),
     pattern: pattern.id,
@@ -62,5 +70,8 @@ export const allSentences: readonly Sentence[] = written.flatMap((pattern) =>
     text,
     words: text.replace(/[^A-Za-z' ]/g, '').split(' ').map(spelledInSentence),
     trickyWords: trickyWords.map(trickyWord),
+    patternWords,
+    picture: pictureOf(picture),
+    wrong: wrong.map((one) => ({ ...one, picture: pictureOf(one.picture) })),
   })),
 )

@@ -1,7 +1,12 @@
 import { useSyncExternalStore } from 'react'
 import { patterns, sentences } from '../content'
+import { patternsIn } from '../content/spellings'
+import type { PatternId, Sentence } from '../content/types'
 import { stories } from '../content/stories'
 import { openSaving, type Catalog } from '../record'
+
+/** The patterns in the words that the wrong pictures change. */
+const patternsAsked = ({ wrong }: Sentence): PatternId[] => [...new Set(wrong.flatMap(({ from }) => patternsIn(from)))]
 
 /** What the rules read of the content. */
 export const catalog: Catalog = {
@@ -10,7 +15,7 @@ export const catalog: Catalog = {
     id: sentence.id,
     home: sentence.pattern,
     patterns: [sentence.pattern, ...sentence.needs],
-    asks: [sentence.pattern],
+    asks: patternsAsked(sentence),
     trickyWords: sentence.trickyWords.map((tricky) => tricky.word.text),
   })),
   stories,

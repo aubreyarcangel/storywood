@@ -1,5 +1,6 @@
 import { allPatterns, allSentences } from './patterns'
-import type { Approval, Pattern, PatternId, Sentence, SentenceId } from './types'
+import { allPieces, piecesApproved } from './pieces'
+import type { Approval, Pattern, PatternId, Pieces, Sentence, SentenceId } from './types'
 
 export { allPatterns, allSentences }
 
@@ -11,3 +12,5 @@ export const sentences = allSentences.filter(visible)
 
 export const findPattern = (id: PatternId): Pattern | undefined => patterns.find((pattern) => pattern.id === id)
 export const findSentence = (id: SentenceId): Sentence | undefined => sentences.find((sentence) => sentence.id === id)
+
+export const pieces: Pieces = __SHOW_DRAFTS__ || piecesApproved ? allPieces : { who: [], places: [] }

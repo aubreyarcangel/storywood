@@ -116,14 +116,18 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await voice.silence(true)
   await button(page, 'Next').click()
   await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
+  // Forced, because Playwright will not tap a card marked as disabled, and a child will.
   await page.locator('.word-card').first().click({ force: true })
   await expect(page.locator('[data-found], [data-wrong]')).toHaveCount(0)
 
   await voice.silence(false)
+  // It pulses until it is tapped, and Playwright waits for things to hold still.
   await button(page, 'Hear it again').click({ force: true })
   await expect(page.locator('.word-card').first()).toHaveAttribute('aria-disabled', 'false')
-  await page.locator('.word-card').first().click()
-  await expect(page.locator('[data-found], [data-wrong]').first()).toBeVisible()
+  // The wrong card, because a right one moves straight on.
+  const asked = /^Tap (\w+)\.$/.exec((await voice.spoken()).at(-1)!)![1]!
+  await page.locator('.word-card').filter({ hasNotText: new RegExp(`^${asked}$`) }).click()
+  await expect(page.locator('[data-wrong]')).toBeVisible()
 })
 
 test('a wrong tile never lands, and the right one can be dragged', async ({ page }) => {

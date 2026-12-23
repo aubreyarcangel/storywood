@@ -5,7 +5,8 @@ export type Route =
   | { place: 'wood' }
   | { place: 'clearing'; id: string }
   | { place: 'pattern'; id: string }
-  | { place: 'sentences' }
+  /** `id` is the pattern to start with, when the child came from one. */
+  | { place: 'sentences'; id?: string }
   | { place: 'treehouse' }
   | { place: 'story'; id: string }
   /** The later checks of one pattern. */
@@ -19,14 +20,15 @@ export function parseRoute(hash: string): Route {
   if (place === 'clearing' && id) return { place, id }
   if (place === 'pattern' && id) return { place, id }
   if (place === 'story' && id) return { place, id }
+  if (place === 'sentences') return id ? { place, id } : { place }
   if (place === 'check' && id) return { place, id }
-  if (place === 'sentences' || place === 'treehouse' || place === 'starting-check' || place === 'children' || place === 'grown-ups') return { place }
+  if (place === 'treehouse' || place === 'starting-check' || place === 'children' || place === 'grown-ups') return { place }
   return { place: 'wood' }
 }
 
 export function addressOf(route: Route): string {
   if (route.place === 'wood') return '#/'
-  return 'id' in route ? `#/${route.place}/${route.id}` : `#/${route.place}`
+  return 'id' in route && route.id ? `#/${route.place}/${route.id}` : `#/${route.place}`
 }
 
 export const go = (route: Route): void => {

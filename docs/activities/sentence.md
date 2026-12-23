@@ -1,0 +1,85 @@
+# The Sentence activity
+
+How the activity behaves and why. The words are from `GLOSSARY.md`; the rules every activity keeps are in `docs/plan.md`.
+The rules here live in `src/activities/sentence/` as plain TypeScript, with tests.
+
+It has two parts. **Read and choose** checks that a child read every word of a sentence. **Silly sentence** lets them make
+one of their own, and nothing in it is scored.
+
+## Read and choose
+
+1. **Tricky words first.** If the sentence uses a tricky word the child has not been taught, that word is taught on its own.
+2. **Read.** Only the sentence is on screen. There is no picture, so nothing gives the words away. Tapping a word sounds it
+   out. The child taps **I read it!** when ready, however long that takes.
+3. **Choose.** Four pictures appear in a shuffled order. The sentence stays above them, so looking back is always possible.
+4. **Right:** the picture grows, the voice reads the sentence back, and **Next** appears. Nothing
+   moves on by itself.
+5. **Wrong, first time:** that picture fades, the word that was misread glows, and the child looks again.
+6. **Wrong again:** the word is sounded out and the right picture glows, for the child to tap. Nobody gets stuck.
+
+Then comes another sentence, for as long as the child likes. Leaving at any moment loses nothing.
+
+**What gets reported to the reading record.** The first answer only, with the facts around it: the patterns in the words the
+child had sounded out for them before answering, and the patterns in the word a wrong answer misread. A child who mixes up
+*on* and *in* has not shown any trouble with short *a*, so right or wrong alone would not be enough. How much each fact
+counts is the reading record's decision (`docs/reading-record.md`). The question is on the screen, not in the voice, so a child who cannot hear can still
+answer and be scored.
+
+**Which sentence comes next.** Ready sentences of the pattern the child picked that they have not read, then unread ready
+ones from other patterns, then the one read longest ago. If nothing in the picked pattern is ready, a sentence is offered for reading
+with a grown-up. It is never locked, and the report says a grown-up was there.
+
+## Silly sentence
+
+A child can open this at any time, and it is offered after every fifth sentence. It can always be skipped.
+
+- The sentence is *The ___ is ___ the ___.* **One blank is asked for at a time** (who, in or on, where), on screen and aloud.
+  In Word Magic, showing every blank and every word at once left a child unsure what to do.
+- Up to six words are offered at a time, without pictures, so choosing means reading.
+- Whoever is picked appears straight away. The whole picture appears with the last word, and the voice reads it.
+- A blank with one possible word fills itself.
+- Tapping a word in the sentence sounds it out, as everywhere. A **change** button under a word swaps it. If the new word
+  rules out a later one, that one is asked for again.
+- **Make another** and **Back to reading** are both there once it is finished, and leaving is possible before then too.
+
+Nothing here reaches the reading record.
+
+## What every sentence needs
+
+They are in `content/patterns/`, in the shape of `Sentence` in `src/content/types.ts`. `checkSentence` checks each one, so a
+sentence that breaks a rule fails the tests.
+
+- The words in it that use the pattern, every pattern it needs, and its tricky words.
+- **Three wrong pictures. Each is what the sentence would mean with exactly one word changed.** State the word and what it
+  becomes: *cat* becomes *rat*. The new word should look like the old one, so the picture is what a real misreading gives.
+- **At least one wrong picture changes a word that uses the pattern.**
+- **The three change at least two different words,** so reading one word is never enough.
+- Four pictures that plainly differ at the size of a playing card. *In* and *on* must look different: *in* is behind the
+  thing's front edge, *on* is standing on its top. Use a thing that is shut or flat for *on*.
+- Words that change must appear once in the sentence.
+
+## Pictures
+
+Six patterns with ten sentences each would be 240 separate pictures if every one were drawn whole. Most should be **put
+together from pieces** instead: one cut-out per creature, person or object, and each place drawn once with its front edge
+as a separate layer, so that something can go in it. The silly sentence needs those same pieces anyway. A sentence with an
+action (*The man ran.*) can use a whole picture.
+
+**Who may be where.** Each place lists what may go in it and on it: people, animals or things. What is not listed is not
+allowed, for wrong pictures and silly sentences too. A picture can also show someone who *has* something. No person or animal goes in a bag, box, bin, pot, pan, cup or pail, or
+on a road, a dish or the sun, and no person goes on top of a vehicle. This is about what is kind to show a child.
+
+**Left out of silly sentences.** `"silly": false` in `content/pieces.json` keeps a piece for written sentences only. The pin, net,
+web and hole are left out, because by chance they could show someone caught, stuck or on something sharp.
+
+**Reading everything first.** The owner reads all content before a child does. A silly sentence is the child's own, but it
+can only be one from a finite list. The tests write that list to `content/every-silly-sentence.md` for the owner to read.
+
+**Stand-ins.** Every picture is an emoji for now. `ScenePicture` is the only thing that draws one, so the art replaces that
+file and `standInPictures.ts`.
+
+## What is judgement and what is evidence
+
+Taken from the earlier Word Magic game, whose teaching page lists its sources: pictures after reading, and wrong pictures
+one word away. The sources support each idea in general. None of them tested this activity. One blank at a time, four
+pictures, and the offer after five sentences are design judgement, to be watched in use.

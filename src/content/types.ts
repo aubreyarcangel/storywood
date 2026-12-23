@@ -93,4 +93,54 @@ export interface Sentence {
   words: readonly Word[]
   /** The common words in it that a child cannot sound out yet. */
   trickyWords: readonly TrickyWord[]
+  /** The words in it that use the pattern. */
+  patternWords: readonly string[]
+  picture: Picture
+  /** Three pictures, each of what the sentence would mean with one word misread. */
+  wrong: readonly WrongPicture[]
+}
+
+/** What the sentence would mean if its word `from` were misread as `to`. */
+export interface WrongPicture {
+  from: string
+  to: string
+  picture: Picture
+}
+
+export type Relation = 'in' | 'on' | 'has'
+
+/**
+ * A picture drawn whole, or one put together from pieces. With "has", `place` may name any piece. A piece can be a
+ * variant, such as *wet-cat*.
+ */
+export type Picture =
+  | { kind: 'drawn'; id: string }
+  | { kind: 'scene'; who: string; relation: Relation; place: string }
+
+/** What a piece is, which decides where it may be shown. */
+export type Kind = 'person' | 'animal' | 'thing'
+
+/** Someone or something that can be put in a picture. */
+export interface Who {
+  id: string
+  word: Word
+  kind: Kind
+  pattern: PatternId
+  /** False when it is only for written sentences, not for silly ones. */
+  silly: boolean
+}
+
+/** Somewhere a piece can be. Anything not listed under `in` or `on` may not be shown there. */
+export interface Place {
+  id: string
+  word: Word
+  in: readonly Kind[]
+  on: readonly Kind[]
+  pattern: PatternId
+  silly: boolean
+}
+
+export interface Pieces {
+  who: readonly Who[]
+  places: readonly Place[]
 }

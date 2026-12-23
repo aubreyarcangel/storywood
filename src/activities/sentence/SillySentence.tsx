@@ -1,0 +1,163 @@
+import { useEffect, useState } from 'react'
+import { patterns } from '../../content'
+import type { PatternId, Pieces, Word } from '../../content/types'
+import { spelledInSentence } from '../../content/spellings'
+import { hasMet, type ReadingRecord } from '../../record'
+import { SoundedWord } from '../../ui/SoundedWord'
+import { useSettled } from '../../ui/useSettled'
+import { sayLine, sayWord, type Speech } from '../../voice/speech'
+import { say } from '../../voice/voice'
+import { lines } from './lines'
+import { StepButton } from './StepButton'
+import { shuffle } from './round'
+import { LonePicture, ScenePicture } from './ScenePicture'
+import {
+  fill,
+  isFinished,
+  nextBlank,
+  placeChoices,
+  readablePieces,
+  relationChoices,
+  sillyPicture,
+  sillyText,
+  whoChoices,
+  type Blank,
+  type Silly,
+} from './silly'
+
+/** Enough to choose from without a wall of words to read. */
+const OFFERED = 6
+
+interface Props {
+  pieces: Pieces
+  record: ReadingRecord
+  /** The first pattern taught, for a child who has met none. */
+  first: PatternId | undefined
+  onDone(): void
+}
+
+interface Option {
+  word: Word
+  change: Silly
+}
+
+export function SillySentence({ pieces, record, first = '', onDone }: Props) {
+  const [readable] = useState(() =>
+    readablePieces(pieces, new Set(patterns.map(({ id }) => id).filter((id) => hasMet(record, id))), first),
+  )
+  const [silly, setSilly] = useState<Silly>({})
+  const [asking, setAsking] = useState<Blank | undefined>('who')
+  const [options, setOptions] = useState(() => optionsFor(readable, {}, 'who'))
+  useEffect(() => void say(sayLine(lines.who)), [])
+
+  function ask(blank: Blank, from: Silly, ...before: readonly Speech[]) {
+    setAsking(blank)
+    setOptions(optionsFor(readable, from, blank))
+    void say(...before, sayLine(questionFor(blank, from)))
+  }
+
+  function choose({ word, change }: Option) {
+    const after = fill(readable, silly, change)
+    setSilly(after)
+    const blank = nextBlank(after)
+    if (blank) return ask(blank, after, sayWord(word))
+    setAsking(undefined)
+    void say(sayLine(sillyText(after)))
+  }
+
+  function startAgain() {
+    setSilly({})
+    ask('who', {})
+  }
+
+  const blanks: readonly { blank: Blank; word: Word | undefined; before: string }[] = [
+    { blank: 'who', word: silly.who?.word, before: 'The' },
+    { blank: 'relation', word: silly.relation && spelledInSentence(silly.relation), before: 'is' },
+    { blank: 'place', word: silly.place?.word, before: 'the' },
+  ]
+
+  return (
+    <div className="silly-sentence">
+      <div className="silly-picture">
+        {isFinished(silly) ? <ScenePicture picture={sillyPicture(silly)} /> : silly.who && <LonePicture who={silly.who.id} />}
+      </div>
+
+      <div className="sentence-line">
+        {blanks.map(({ blank, word, before }) => (
+          <span key={blank} className="silly-part">
+            <SoundedWord word={spelledInSentence(before)} shown={before} />
+            <span className={`blank ${asking === blank ? 'is-asked' : ''}`}>
+              {word ? (
+                <>
+                  <SoundedWord word={word} shown={blank === 'place' ? `${word.text}.` : word.text} />
+                  {asking !== blank && (
+                    <button
+                      type="button"
+                      className="change-button"
+                      aria-label={`${lines.change} ${word.text}`}
+                      onClick={() => ask(blank, silly)}
+                    >
+                      {lines.change}
+                    </button>
+                  )}
+                </>
+              ) : (
+                <span aria-hidden="true">?</span>
+              )}
+            </span>
+          </span>
+        ))}
+      </div>
+
+      {asking ? (
+        <>
+          <p className="ask">{questionFor(asking, silly)}</p>
+          <WordTiles key={asking} options={options} onChoose={choose} />
+        </>
+      ) : (
+        <StepButton onClick={startAgain}>
+          {lines.another}
+        </StepButton>
+      )}
+      <button type="button" className="quiet-button" onClick={onDone}>
+        {lines.backToReading}
+      </button>
+    </div>
+  )
+}
+
+function WordTiles({ options, onChoose }: { options: readonly Option[]; onChoose: (option: Option) => void }) {
+  const settled = useSettled()
+  return (
+    <div className="word-tiles">
+      {options.map((option) => (
+        <button
+          type="button"
+          key={option.word.text}
+          className="word-tile reading"
+          disabled={!settled}
+          onClick={() => onChoose(option)}
+        >
+          {option.word.text}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function questionFor(blank: Blank, { relation }: Silly): string {
+  if (blank === 'who') return lines.who
+  if (blank === 'relation') return lines.inOrOn
+  return relation === 'on' ? lines.onWhat : lines.inWhat
+}
+
+function optionsFor(pieces: Pieces, silly: Silly, blank: Blank): Option[] {
+  if (blank === 'relation') {
+    return relationChoices(pieces, silly.who!).map((relation) => ({ word: spelledInSentence(relation), change: { relation } }))
+  }
+  const all: Option[] =
+    blank === 'who'
+      ? whoChoices(pieces).map((who) => ({ word: who.word, change: { who } }))
+      : placeChoices(pieces, silly).map((place) => ({ word: place.word, change: { place } }))
+  return shuffle(all, Math.random).slice(0, OFFERED)
+}
