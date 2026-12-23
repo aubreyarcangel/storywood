@@ -101,7 +101,7 @@ function resident(k){
   return `<g class="${justHatched===k?'hatch':''}"><g transform="scale(${s})">${ANIMALS[PATTERNS[k].animal]}</g></g>`;
 }
 const nest=`<ellipse rx="72" ry="19" fill="#9a6a3a"/><path d="M-72 0q72 46 144 0l-9 22q-63 34-126 0z" fill="#7b5029"/><path d="M-60 12l40 12M-20 8l50 16M22 10l34 0" stroke="#b98a52" stroke-width="5" stroke-linecap="round"/>`;
-function tile(t,y,s=1){const w=Math.max(92,t.length*31+36);return `<g transform="translate(0 ${y}) scale(${s})"><rect x="${-w/2}" y="6" width="${w}" height="76" rx="14" fill="#b87a3d"/><rect class="ring" x="${-w/2}" width="${w}" height="74" rx="14" fill="#edbf7c"/><text class="tile" y="55">${t.replace('_','<tspan fill="#b06a2c">_</tspan>')}</text></g>`}
+function tile(t,y,s=1){const w=Math.max(92,t.length*26+40);return `<g transform="translate(0 ${y}) scale(${s})"><rect x="${-w/2}" y="6" width="${w}" height="76" rx="14" fill="#b87a3d"/><rect class="ring" x="${-w/2}" width="${w}" height="74" rx="14" fill="#edbf7c"/><text class="tile" y="55">${t.replace('_','<tspan fill="#b06a2c">_</tspan>')}</text></g>`}
 const lantern=`<circle class="glow" cy="-70" r="150" fill="url(#lg)"/><path d="M0-128v-26" stroke="#3c210d" stroke-width="6"/><path d="M-20-112q20-34 40 0" fill="none" stroke="#3c210d" stroke-width="7"/><path d="M-30-108h60l-7-14h-46z" fill="#3c210d"/><rect x="-25" y="-108" width="50" height="66" rx="8" fill="#ffe27a"/><path d="M0-94q17 24 0 40q-17-16 0-40" fill="#f08a24"/><rect x="-31" y="-44" width="62" height="13" rx="5" fill="#3c210d"/>`;
 const DEFS=`<defs><radialGradient id="lg"><stop offset="0" stop-color="#ffe98f" stop-opacity=".95"/><stop offset=".4" stop-color="#ffd65c" stop-opacity=".4"/><stop offset="1" stop-color="#ffd65c" stop-opacity="0"/></radialGradient></defs>`;
 function tree(x,y,s,[a,b],birch){return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="46" ry="10" fill="#0d3029" opacity=".35"/><path d="M-10 0l3-90h14l3 90z" fill="${birch?'#eee9dc':'#6a4528'}"/><path d="M0-250q74 40 62 116q-12 54-62 54t-62-54q-12-76 62-116" fill="${a}"/><path d="M-6-226q50 34 40 88q-10 30-36 32q-46-50-4-120" fill="${b}"/></g>`}
@@ -115,14 +115,14 @@ let seed; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 function closeUp(c,x0,W){
   const tall=W<800, s=Math.min(1.35,W/(tall?560:920)), at=k=>[x0+k[0]*W,k[1]*1000], hits={};
   const n=c.patterns.length;
-  const nestAt=tall?(n>1?[[.29,.44],[.7,.58]]:[[.5,.5]]):(n>1?[[.23,.62],[.52,.7]]:[[.34,.64]]);
+  const nestAt=tall?(n>1?[[.29,.44],[.7,.58]]:[[.5,.5]]):(n>1?[[.2,.62],[.48,.68]]:[[.34,.64]]);
   let g=`<ellipse cx="${x0+W/2}" cy="730" rx="${W*.56}" ry="360" fill="${c.grass}"/>`;
   seed=c.id.length*7919+17;
   for(let i=0,N=Math.round(W/82);i<=N;i++) g+=tree(x0+i*W/N+rnd()*24-12,350+rnd()*50+90*Math.abs(i/N-.5),1.15+rnd()*.35,c.leaf,c.birch);
   if(c.mushrooms) for(const f of[.07,.13,.9,.96]) g+=mushroom(x0+f*W,520+rnd()*50,1+rnd()*.4);
   c.patterns.forEach((k,i)=>{const [x,y]=at(nestAt[i]);hits[k]=[x-120*s,y+66*s];
     g+=btn(k,`Pattern ${PATTERNS[k].tile}`,x,y,`<g transform="scale(${s})"><rect x="-110" y="-150" width="220" height="280" fill="transparent"/>${nest}<g transform="translate(0 6)">${resident(k)}</g>${tile(PATTERNS[k].tile,44)}</g>`)});
-  const [px,py]=at(tall?[.5,.82]:[.8,.8]), pk='pond-'+c.id; hits[pk]=[px-(tall?150:170)*s,py+26*s];
+  const [px,py]=at(tall?[.5,.82]:[.81,.8]), pk='pond-'+c.id; hits[pk]=[px-(tall?150:170)*s,py+26*s];
   g+=btn(pk,'Sentence pond',px,py,pond(state.done.has(pk),s));
   return {g,hits};
 }
@@ -137,7 +137,7 @@ function treePanel(x0,W){
 function drawWhole(W){
   const tall=W<800;
   const P=tall?{short:[.29,.84],digraph:[.72,.67],magic:[.28,.51],teams:[.73,.37],treehouse:[.4,.27]}
-              :{short:[.17,.76],digraph:[.3,.4],magic:[.52,.74],teams:[.63,.33],treehouse:[.86,.72]};
+              :{short:[.17,.76],digraph:[.3,.4],magic:[.52,.74],teams:[.61,.31],treehouse:[.86,.76]};
   const p=Object.fromEntries(Object.entries(P).map(([k,[x,y]])=>[k,[x*W,y*1000]]));
   const r=tall?W*.235:Math.min(190,W*.135), ids=Object.keys(p), hits={};
   const pts=[[-40,960],...ids.map(k=>p[k])]; let d=`M${pts[0]}`, line=[];
@@ -148,7 +148,7 @@ function drawWhole(W){
   for(let i=0;i<900&&items.length<(tall?60:120);i++){
     const x=rnd()*W,y=70+rnd()*960,s=tall?.4:.55;
     if(line.some(q=>Math.hypot(q[0]-x,q[1]-y+30)<(tall?44:62))) continue;
-    if(ids.some(k=>{const dx=(p[k][0]-x)/(r*1.28),dy=(p[k][1]-y)/(r*.95);return dx*dx+(dy<0?dy*.62:dy)**2*1.1<1||(k==='treehouse'&&Math.abs(p[k][0]-x)<r*.9&&y<p[k][1]&&y>p[k][1]-r*2)})) continue;
+    if(ids.some(k=>{const dx=Math.abs(p[k][0]-x),dy=y-p[k][1],h=250*(s+.12);return k==='treehouse'?dx<r*1.05&&dy>-r*2.2&&dy<r*.35+h:dx<r+30*s&&dy>-r*.55&&dy<r*.5+h})) continue;
     if(items.some(t=>Math.hypot(t.x-x,(t.y-y)*1.5)<(tall?36:54))) continue;
     const c=CLEARINGS.reduce((m,c)=>Math.hypot(p[c.id][0]-x,p[c.id][1]-y)<Math.hypot(p[m.id][0]-x,p[m.id][1]-y)?c:m);
     items.push({x,y,g:tree(x,y,s+rnd()*.12,c.leaf,c.birch)});
@@ -157,12 +157,12 @@ function drawWhole(W){
     const [x,y]=p[c.id],n=c.patterns.length,k=r/190; hits[c.id]=[x-r*.98,y+r*.3];
     let m=`<ellipse class="ring" rx="${r}" ry="${r*.62}" fill="${c.grass}"/><g transform="scale(${k})">`;
     if(c.mushrooms) m+=mushroom(-150,-50,.7)+mushroom(150,-46,.8);
-    c.patterns.forEach((id,i)=>{m+=`<g transform="translate(${n>1?(i?62:-78):-46} ${n>1?(i?-14:-34):-24}) scale(.72)">${nest}<g transform="translate(0 6)">${resident(id)}</g>${tile(PATTERNS[id].tile,28,1.05)}</g>`});
-    m+=`<g transform="translate(${n>1?96:104} ${n>1?82:42})">${pond(state.done.has('pond-'+c.id),.4)}</g></g>`;
+    c.patterns.forEach((id,i)=>{m+=`<g transform="translate(${n>1?(i?62:-78):-46} ${n>1?(i?-46:-58):-24}) scale(.72)">${nest}<g transform="translate(0 6)">${resident(id)}</g>${tile(PATTERNS[id].tile,28,1.05)}</g>`});
+    m+=`<g transform="translate(${n>1?40:104} ${n>1?78:42})">${pond(state.done.has('pond-'+c.id),.4)}</g></g>`;
     items.push({x,y,g:btn('in-'+c.id,`${c.name} clearing`,x,y,m)});
   }
   const [tx,ty]=p.treehouse; hits.treehouse=[tx-r*.72,ty+r*.42];
-  items.push({x:tx,y:ty+20,g:btn('treehouse','Treehouse, stories',tx,ty,`<g transform="scale(${r/185*(tall?.62:.92)})">${treehouse}</g>`)});
+  items.push({x:tx,y:ty+20,g:btn('treehouse','Treehouse, stories',tx,ty,`<g transform="scale(${r/185*(tall?.62:.8)})">${treehouse}</g>`)});
   g+=items.sort((a,b)=>a.y-b.y).map(i=>i.g).join('');
   return {g,hits,s:tall?.62:.85};
 }
