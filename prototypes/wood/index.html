@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<!--
+  PROTOTYPE, throw away. The question: how should a child move around the wood on an iPad?
+  Two versions, switched in the top bar:
+    Whole wood: every clearing on one screen. Tap one to go in.
+    Stroll: one long wood. Drag sideways, and tap a nest or pond straight away.
+  All art is a stand-in. Nothing is saved. The real wood is written fresh.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Storywood: moving around the wood</title>
+<meta name="claude:search" content="A clickable prototype of Storywood, a children's reading app shaped like a storybook wood. Compare two ways to move around it: the whole wood on one screen, or a long wood to stroll through. Tap nests, ponds and the treehouse, hatch creatures and follow the lantern. Flat stand-in art in deep greens.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#17493f;color:#fff;font:400 17px/1.4 Andika,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#view{position:fixed;inset:0;overflow:hidden}
+#view.stroll{overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none}
+#view.stroll::-webkit-scrollbar{display:none}
+svg{display:block}
+#view>svg{height:100%;transition:transform .42s cubic-bezier(.3,0,.2,1),opacity .42s}
+[data-go]{cursor:pointer;outline:none}
+[data-go]:focus-visible .ring{stroke:#fff;stroke-width:7}
+[data-go]:active .press{transform:scale(.96)}
+.press{transform-box:fill-box;transform-origin:50% 90%;transition:transform .12s}
+.tile{font:700 54px Andika,sans-serif;fill:#4b2a12;text-anchor:middle}
+#lantern{transition:transform 1.3s cubic-bezier(.45,0,.2,1)}
+.glow{animation:glow 2.6s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+.hatch{transform-box:fill-box;transform-origin:50% 100%;animation:hatch .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes hatch{0%{transform:scale(.2)}55%{transform:scale(1.12,.94)}100%{transform:none}}
+.hop{animation:hop .5s ease-out}
+@keyframes hop{40%{transform:translateY(-36px)}}
+button{font:700 17px Andika,sans-serif;min-height:44px;border:0;border-radius:12px;padding:6px 16px;background:#f3c987;color:#3c210d;cursor:pointer}
+button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+#bar{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));right:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:calc(100% - 100px)}
+#bar button{background:#0c2b26;color:#fff;font-size:15px;font-weight:400;padding:4px 13px}
+#bar button[aria-pressed=true]{background:#fff;color:#0c2b26}
+#out{position:fixed;z-index:4;left:16px;top:16px;width:84px;height:84px;border-radius:50%;padding:0;display:grid;place-items:center}
+#guide{position:fixed;z-index:4;top:42%;width:92px;height:112px;padding:0;background:#0c2b26;border-radius:46px;display:grid;place-items:center}
+#guide.left{left:10px}#guide.right{right:10px}
+#act{position:fixed;inset:0;z-index:10;background:#0f3a33;display:grid;place-content:center;justify-items:center;gap:20px;text-align:center;padding:24px}
+#act p{margin:0;max-width:30em}#act b{font-size:28px;display:block;margin-bottom:6px}
+#act div{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#act .big{min-height:64px;padding:8px 28px;font-size:21px}
+#act .plain{background:#27594f;color:#fff}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="view"></main>
+<button id="out" aria-label="Back to the wood" hidden><svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="#3c210d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M38 23H9M21 10 8 23l13 13"/></svg></button>
+<button id="guide" aria-label="Go to the lantern" hidden></button>
+<nav id="bar" aria-label="Prototype controls">
+  <button data-mode="whole">Whole wood</button><button data-mode="stroll">Stroll</button>
+  <button id="later">Later day</button><button id="reset">Start over</button>
+</nav>
+<section id="act" role="dialog" aria-modal="true" hidden></section>
+<script>
+{
+// ---- what is in the wood ----
+const PATTERNS={
+  a:{tile:'a',animal:'cat'}, vowels:{tile:'e i o u',animal:'pig'}, sh:{tile:'sh',animal:'sheep'},
+  ae:{tile:'a_e',animal:'snake'}, oe:{tile:'o_e',animal:'mole'}, ou:{tile:'ou ow',animal:'owl'}
+};
+const CLEARINGS=[
+  {id:'short',name:'Short vowels',patterns:['a','vowels'],leaf:['#2f7a57','#3b8b60'],grass:'#8cc063'},
+  {id:'digraph',name:'Two letters, one sound',patterns:['sh'],leaf:['#3a8f86','#51a79a'],grass:'#7fc49a',birch:1},
+  {id:'magic',name:'Magic e',patterns:['ae','oe'],leaf:['#7a4f92','#9063a6'],grass:'#a9bf62',mushrooms:1},
+  {id:'teams',name:'Vowel teams',patterns:['ou'],leaf:['#c0713a','#d68a45'],grass:'#c3bd58'}
+];
+const STORIES=[{id:'story1',color:'#c7443b'},{id:'story2',color:'#3568a8'}];
+// A simple stand-in for the real suggestion.
+const ORDER=['a','vowels','pond-short','story1','sh','pond-digraph','ae','oe','pond-magic','ou','pond-teams','story2'];
+const fresh=()=>({done:new Set(),known:new Set()});
+let state=fresh(); ORDER.slice(0,4).forEach(k=>state.done.add(k)); state.known.add('a');
+let mode='whole', place='wood', justHatched=null, lanternFrom=null, stageW=1400;
+
+const view=document.getElementById('view'),out=document.getElementById('out'),guide=document.getElementById('guide'),act=document.getElementById('act');
+const suggestion=()=>ORDER.find(k=>!state.done.has(k))||'story1';
+const homeOf=k=>k.startsWith('story')?'treehouse':k.startsWith('pond-')?k.slice(5):CLEARINGS.find(c=>c.patterns.includes(k)).id;
+
+// ---- stand-in drawings ----
+const eye=(x,y,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#231a16"/><circle cx="${x+r*.3}" cy="${y-r*.35}" r="${r*.32}" fill="#fff"/>`;
+const smile=(x,y)=>`<path d="M${x-9} ${y}q9 9 18 0" fill="none" stroke="#231a16" stroke-width="4" stroke-linecap="round"/>`;
+const ANIMALS={
+  cat:`<path d="M52-20q40-10 28-52" fill="none" stroke="#e8954a" stroke-width="15" stroke-linecap="round"/><ellipse cy="-42" rx="50" ry="44" fill="#e8954a"/><path d="M-44-92l-4-50 34 24zM44-92l4-50-34 24z" fill="#e8954a"/><ellipse cy="-92" rx="50" ry="40" fill="#f0a65c"/>${eye(-18,-96)}${eye(18,-96)}<path d="M-6-84h12l-6 7z" fill="#a34b3c"/>${smile(0,-74)}`,
+  pig:`<ellipse cy="-42" rx="56" ry="44" fill="#ec8f9b"/><path d="M-46-98l-2-40 34 20zM46-98l2-40-34 20z" fill="#d8707f"/><ellipse cy="-90" rx="52" ry="42" fill="#f4a5ae"/>${eye(-22,-100)}${eye(22,-100)}<ellipse cy="-82" rx="19" ry="13" fill="#d8707f"/><circle cx="-7" cy="-82" r="4" fill="#7b2f3c"/><circle cx="7" cy="-82" r="4" fill="#7b2f3c"/>${smile(0,-64)}`,
+  sheep:`<path d="M-26-14v14M26-14v14" stroke="#4a3d45" stroke-width="13" stroke-linecap="round"/><g fill="#f7f2ea"><circle cx="-36" cy="-44" r="32"/><circle cx="36" cy="-44" r="32"/><circle cy="-36" r="34"/><circle cx="-22" cy="-74" r="32"/><circle cx="22" cy="-74" r="32"/><circle cy="-116" r="24"/></g><path d="M-32-98l-30 8 26 12zM32-98l30 8-26 12z" fill="#5a4a54"/><ellipse cy="-84" rx="32" ry="33" fill="#6b5964"/><g fill="#fff"><circle cx="-12" cy="-90" r="9"/><circle cx="12" cy="-90" r="9"/></g>${eye(-12,-90,5)}${eye(12,-90,5)}<path d="M-8-68q8 7 16 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
+  snake:`<g fill="none" stroke-linecap="round"><path d="M-54-14h100q30-24-6-36h-70q-30-22 4-38" stroke="#5a9e3e" stroke-width="30"/><path d="M-50-14h92M-24-50h60" stroke="#f2d35c" stroke-width="8" stroke-dasharray="2 22"/></g><ellipse cx="-4" cy="-104" rx="44" ry="33" fill="#6cb44b"/>${eye(-18,-110)}${eye(14,-110)}${smile(-2,-92)}`,
+  mole:`<ellipse cy="-52" rx="56" ry="54" fill="#5b5470"/><ellipse cy="-32" rx="32" ry="30" fill="#8f86a6"/><path d="M-60-34l-20 14M60-34l20 14" stroke="#e79a94" stroke-width="16" stroke-linecap="round"/>${eye(-18,-84,5)}${eye(18,-84,5)}<ellipse cy="-70" rx="13" ry="10" fill="#e79a94"/>${smile(0,-54)}`,
+  owl:`<path d="M-46-104l-6-38 34 18zM46-104l6-38-34 18z" fill="#8a5a34"/><ellipse cy="-62" rx="54" ry="62" fill="#a06c40"/><ellipse cy="-38" rx="32" ry="34" fill="#dcb27c"/><circle cx="-21" cy="-92" r="21" fill="#fff"/><circle cx="21" cy="-92" r="21" fill="#fff"/>${eye(-19,-91,9)}${eye(19,-91,9)}<path d="M-8-78h16l-8 13z" fill="#eda63a"/>`
+};
+const egg=`<ellipse cy="-46" rx="38" ry="48" fill="#f4ead8"/><g fill="#7fa9b5"><circle cx="-14" cy="-62" r="7"/><circle cx="14" cy="-46" r="9"/><circle cx="-10" cy="-26" r="6"/><circle cx="8" cy="-78" r="5"/></g>`;
+function resident(k){
+  if(!state.done.has(k)) return egg;
+  const s=state.known.has(k)?1.12:.74;
+  return `<g class="${justHatched===k?'hatch':''}"><g transform="scale(${s})">${ANIMALS[PATTERNS[k].animal]}</g></g>`;
+}
+const nest=`<ellipse rx="72" ry="19" fill="#9a6a3a"/><path d="M-72 0q72 46 144 0l-9 22q-63 34-126 0z" fill="#7b5029"/><path d="M-60 12l40 12M-20 8l50 16M22 10l34 0" stroke="#b98a52" stroke-width="5" stroke-linecap="round"/>`;
+function tile(t,y,s=1){const w=Math.max(92,t.length*31+36);return `<g transform="translate(0 ${y}) scale(${s})"><rect x="${-w/2}" y="6" width="${w}" height="76" rx="14" fill="#b87a3d"/><rect class="ring" x="${-w/2}" width="${w}" height="74" rx="14" fill="#edbf7c"/><text class="tile" y="55">${t.replace('_','<tspan fill="#b06a2c">_</tspan>')}</text></g>`}
+const lantern=`<circle class="glow" cy="-70" r="150" fill="url(#lg)"/><path d="M0-128v-26" stroke="#3c210d" stroke-width="6"/><path d="M-20-112q20-34 40 0" fill="none" stroke="#3c210d" stroke-width="7"/><path d="M-30-108h60l-7-14h-46z" fill="#3c210d"/><rect x="-25" y="-108" width="50" height="66" rx="8" fill="#ffe27a"/><path d="M0-94q17 24 0 40q-17-16 0-40" fill="#f08a24"/><rect x="-31" y="-44" width="62" height="13" rx="5" fill="#3c210d"/>`;
+const DEFS=`<defs><radialGradient id="lg"><stop offset="0" stop-color="#ffe98f" stop-opacity=".95"/><stop offset=".4" stop-color="#ffd65c" stop-opacity=".4"/><stop offset="1" stop-color="#ffd65c" stop-opacity="0"/></radialGradient></defs>`;
+function tree(x,y,s,[a,b],birch){return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="46" ry="10" fill="#0d3029" opacity=".35"/><path d="M-10 0l3-90h14l3 90z" fill="${birch?'#eee9dc':'#6a4528'}"/><path d="M0-250q74 40 62 116q-12 54-62 54t-62-54q-12-76 62-116" fill="${a}"/><path d="M-6-226q50 34 40 88q-10 30-36 32q-46-50-4-120" fill="${b}"/></g>`}
+const mushroom=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-12 0l4-44h16l4 44z" fill="#f4ead8"/><path d="M-46-38q6-52 46-52t46 52z" fill="#d3483f"/><circle cx="-16" cy="-60" r="7" fill="#fff"/><circle cx="14" cy="-68" r="8" fill="#fff"/></g>`;
+const pond=(done,s)=>`<g transform="scale(${s})"><ellipse class="ring" rx="150" ry="58" fill="#e6d6a4"/><ellipse rx="136" ry="49" fill="#3b93b8"/><path d="M-84-10q34-16 68 0M10 18q34-14 68 0" fill="none" stroke="#a5dbe8" stroke-width="6" stroke-linecap="round"/>${done?`<g transform="translate(-34 14)"><ellipse rx="34" ry="12" fill="#4f9b4a"/><path d="M0-4q-34-10-26-32q14 4 26 20q-4-26 0-36q6 12 0 36q12-16 26-20q8 22-26 32" fill="#f6b4cb"/></g>`:''}</g>`;
+const treehouse=`<path d="M-54 60q14-150-6-330h120q-20 180-6 330z" fill="#6a4528"/><path d="M-20-250l-110-90M20-250l110-80" stroke="#6a4528" stroke-width="34"/><g fill="#2c6e50"><circle cx="-130" cy="-370" r="100"/><circle cx="130" cy="-360" r="104"/><circle cy="-440" r="128"/></g><g fill="#3b8b60"><circle cx="-60" cy="-450" r="70"/><circle cx="90" cy="-400" r="56"/></g><ellipse cy="-128" rx="146" ry="20" fill="#7d4f28"/><rect class="ring" x="-104" y="-262" width="208" height="134" rx="30" fill="#d79a55"/><path d="M-132-250q132-120 264 0z" fill="#a5432f"/><path d="M-32-128v-62q0-34 32-34t32 34v62z" fill="#ffd977"/><circle cx="70" cy="-196" r="19" fill="#ffd977"/><path d="M-26-116l-8 176M26-116l8 176M-28-76h56M-30-32h60M-32 12h64" stroke="#e0b070" stroke-width="10" stroke-linecap="round"/>`;
+const btn=(go,label,x,y,inner)=>`<g data-go="${go}" role="button" tabindex="0" aria-label="${label}" transform="translate(${x} ${y})"><g class="press">${inner}</g></g>`;
+let seed; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+// ---- one clearing, close up. Used alone (whole wood) and in a row (stroll) ----
+function closeUp(c,x0,W){
+  const tall=W<800, s=Math.min(1.35,W/(tall?560:920)), at=k=>[x0+k[0]*W,k[1]*1000], hits={};
+  const n=c.patterns.length;
+  const nestAt=tall?(n>1?[[.29,.44],[.7,.58]]:[[.5,.5]]):(n>1?[[.23,.62],[.52,.7]]:[[.34,.64]]);
+  let g=`<ellipse cx="${x0+W/2}" cy="730" rx="${W*.56}" ry="360" fill="${c.grass}"/>`;
+  seed=c.id.length*7919+17;
+  for(let i=0,N=Math.round(W/82);i<=N;i++) g+=tree(x0+i*W/N+rnd()*24-12,350+rnd()*50+90*Math.abs(i/N-.5),1.15+rnd()*.35,c.leaf,c.birch);
+  if(c.mushrooms) for(const f of[.07,.13,.9,.96]) g+=mushroom(x0+f*W,520+rnd()*50,1+rnd()*.4);
+  c.patterns.forEach((k,i)=>{const [x,y]=at(nestAt[i]);hits[k]=[x-120*s,y+66*s];
+    g+=btn(k,`Pattern ${PATTERNS[k].tile}`,x,y,`<g transform="scale(${s})"><rect x="-110" y="-150" width="220" height="280" fill="transparent"/>${nest}<g transform="translate(0 6)">${resident(k)}</g>${tile(PATTERNS[k].tile,44)}</g>`)});
+  const [px,py]=at(tall?[.5,.82]:[.8,.8]), pk='pond-'+c.id; hits[pk]=[px-(tall?150:170)*s,py+26*s];
+  g+=btn(pk,'Sentence pond',px,py,pond(state.done.has(pk),s));
+  return {g,hits};
+}
+function treePanel(x0,W){
+  const x=x0+W*.5; let g=`<ellipse cx="${x}" cy="800" rx="${W*.56}" ry="290" fill="#76b265"/>`; seed=99;
+  for(let i=0;i<7;i++) if(Math.abs(i-3)>1) g+=tree(x0+i*W/6,390+rnd()*60,1.3,['#2f7a57','#3b8b60']);
+  g+=btn('treehouse','Treehouse, stories',x,790,`<g transform="scale(${Math.min(1.25,W/620)})">${treehouse}</g>`);
+  return {g,hits:{treehouse:[x-W*.27,850]}};
+}
+
+// ---- the screens ----
+function drawWhole(W){
+  const tall=W<800;
+  const P=tall?{short:[.29,.84],digraph:[.72,.67],magic:[.28,.51],teams:[.73,.37],treehouse:[.4,.27]}
+              :{short:[.17,.76],digraph:[.3,.4],magic:[.52,.74],teams:[.63,.33],treehouse:[.86,.72]};
+  const p=Object.fromEntries(Object.entries(P).map(([k,[x,y]])=>[k,[x*W,y*1000]]));
+  const r=tall?W*.235:Math.min(190,W*.135), ids=Object.keys(p), hits={};
+  const pts=[[-40,960],...ids.map(k=>p[k])]; let d=`M${pts[0]}`, line=[];
+  for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[x,y]=pts[i],m=(a+x)/2;d+=`C${m} ${b} ${m} ${y} ${x} ${y}`;
+    for(let t=0;t<=1;t+=.05){const u=1-t;line.push([u**3*a+3*u*u*t*m+3*u*t*t*m+t**3*x,u**3*b+3*u*u*t*b+3*u*t*t*y+t**3*y])}}
+  let g=`<path d="${d}" fill="none" stroke="#e9d9a8" stroke-width="${tall?34:46}" stroke-linecap="round"/>`;
+  seed=4242; const items=[];
+  for(let i=0;i<900&&items.length<(tall?60:120);i++){
+    const x=rnd()*W,y=70+rnd()*960,s=tall?.4:.55;
+    if(line.some(q=>Math.hypot(q[0]-x,q[1]-y+30)<(tall?44:62))) continue;
+    if(ids.some(k=>{const dx=(p[k][0]-x)/(r*1.28),dy=(p[k][1]-y)/(r*.95);return dx*dx+(dy<0?dy*.62:dy)**2*1.1<1||(k==='treehouse'&&Math.abs(p[k][0]-x)<r*.9&&y<p[k][1]&&y>p[k][1]-r*2)})) continue;
+    if(items.some(t=>Math.hypot(t.x-x,(t.y-y)*1.5)<(tall?36:54))) continue;
+    const c=CLEARINGS.reduce((m,c)=>Math.hypot(p[c.id][0]-x,p[c.id][1]-y)<Math.hypot(p[m.id][0]-x,p[m.id][1]-y)?c:m);
+    items.push({x,y,g:tree(x,y,s+rnd()*.12,c.leaf,c.birch)});
+  }
+  for(const c of CLEARINGS){
+    const [x,y]=p[c.id],n=c.patterns.length,k=r/190; hits[c.id]=[x-r*.98,y+r*.3];
+    let m=`<ellipse class="ring" rx="${r}" ry="${r*.62}" fill="${c.grass}"/><g transform="scale(${k})">`;
+    if(c.mushrooms) m+=mushroom(-150,-50,.7)+mushroom(150,-46,.8);
+    c.patterns.forEach((id,i)=>{m+=`<g transform="translate(${n>1?(i?62:-78):-46} ${n>1?(i?-14:-34):-24}) scale(.72)">${nest}<g transform="translate(0 6)">${resident(id)}</g>${tile(PATTERNS[id].tile,28,1.05)}</g>`});
+    m+=`<g transform="translate(${n>1?96:104} ${n>1?82:42})">${pond(state.done.has('pond-'+c.id),.4)}</g></g>`;
+    items.push({x,y,g:btn('in-'+c.id,`${c.name} clearing`,x,y,m)});
+  }
+  const [tx,ty]=p.treehouse; hits.treehouse=[tx-r*.72,ty+r*.42];
+  items.push({x:tx,y:ty+20,g:btn('treehouse','Treehouse, stories',tx,ty,`<g transform="scale(${r/185*(tall?.62:.92)})">${treehouse}</g>`)});
+  g+=items.sort((a,b)=>a.y-b.y).map(i=>i.g).join('');
+  return {g,hits,s:tall?.62:.85};
+}
+function drawStroll(V){
+  const P=V<800?V*.94:Math.min(V*.86,1250); let g='',hits={},x=0;
+  for(const c of CLEARINGS){const r=closeUp(c,x,P);g+=r.g;Object.assign(hits,r.hits);x+=P}
+  const t=treePanel(x,P);g+=t.g;Object.assign(hits,t.hits);x+=P;
+  g=`<rect y="420" width="${x}" height="600" fill="#5f9d5c"/>`+g;
+  return {g,hits,W:x,s:1};
+}
+function drawTreehouse(W){
+  const s=Math.min(1.2,W/760),cx=W/2; let g=`<rect width="${W}" height="1000" fill="#8a4f2c"/>`;
+  for(let i=0;i<9;i++) g+=`<rect y="${i*112}" width="${W}" height="6" fill="#74401f"/>`;
+  g+=`<rect y="830" width="${W}" height="170" fill="#5d331a"/><circle cx="${cx}" cy="260" r="${120*s}" fill="#ffd98a" stroke="#5d331a" stroke-width="22"/><path d="M${cx-120*s} 260h${240*s}M${cx} ${260-120*s}v${240*s}" stroke="#5d331a" stroke-width="14"/><rect x="${cx-330*s}" y="800" width="${660*s}" height="34" rx="8" fill="#dca45c"/><rect x="${cx-330*s}" y="520" width="${660*s}" height="24" rx="8" fill="#c98d48"/>`;
+  const hits={};
+  STORIES.forEach((b,i)=>{const read=state.done.has(b.id),ready=b.id==='story1'?['a','vowels']:['a','vowels','sh','ae','oe','ou'],ok=ready.every(k=>state.done.has(k));
+    const x=cx+(i?150:-150)*s,y=read?520:800; hits[b.id]=[x-(120*s),y];
+    g+=btn(b.id,`Story ${i+1}${ok?'':', read with a grown-up'}`,x,y,`<g transform="scale(${s})"><rect class="ring" x="-78" y="-212" width="156" height="212" rx="10" fill="${b.color}"/><rect x="-78" y="-212" width="20" height="212" rx="8" fill="#000" opacity=".22"/><rect x="-40" y="-176" width="96" height="96" rx="10" fill="#fff" opacity=".9"/><circle cx="8" cy="-128" r="28" fill="${b.color}"/>${ok?'':`<g fill="#fff"><circle cx="-12" cy="-52" r="13"/><path d="M-34-12q22-42 44 0z"/><circle cx="26" cy="-38" r="9"/><path d="M10-12q16-28 32 0z"/></g>`}</g>`)});
+  return {g,hits,s:.95};
+}
+
+function render(){
+  const V=1000*innerWidth/innerHeight, sug=suggestion(), home=homeOf(sug), scroll=view.scrollLeft;
+  let r,W=V,bg='#1f5d4e',key=null;
+  if(place==='treehouse'){r=drawTreehouse(V);if(home==='treehouse')key=sug}
+  else if(mode==='stroll'){r=drawStroll(V);W=r.W;bg='#a9d8d3';key=home==='treehouse'?home:sug}
+  else if(place==='wood'){r=drawWhole(V);key=home}
+  else{const c=CLEARINGS.find(c=>c.id===place);r=closeUp(c,0,V);r.s=1.05;bg='#a9d8d3';r.g=`<rect y="420" width="${V}" height="600" fill="#5f9d5c"/>`+r.g;if(home===place)key=sug}
+  stageW=W;
+  const at=key&&r.hits[key], from=lanternFrom&&lanternFrom.where===where()&&lanternFrom.at||at;
+  const tf=q=>`translate(${q[0]}px,${q[1]}px) scale(${r.s})`;
+  view.className=mode==='stroll'&&place==='wood'?'stroll':'';
+  view.innerHTML=`<svg viewBox="0 0 ${W} 1000" style="width:${W/1000*innerHeight}px;background:${bg}">${DEFS}${r.g}${at?`<g id="lantern" pointer-events="none" style="transform:${tf(from)}">${lantern}</g>`:''}</svg>`;
+  if(view.className) view.scrollLeft=scroll;
+  if(at){const el=document.getElementById('lantern');el.getBoundingClientRect();setTimeout(()=>el.style.transform=tf(at),justHatched?900:120);lanternFrom={where:where(),at}}
+  justHatched=null; out.hidden=place==='wood';
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  guideUpdate();
+}
+const where=()=>mode+place;
+function guideUpdate(){
+  const at=lanternFrom?.at, strolling=view.className==='stroll';
+  if(!strolling||!at){guide.hidden=true;return}
+  const x=at[0]/1000*innerHeight-view.scrollLeft, off=x<20?'left':x>innerWidth-20?'right':'';
+  guide.hidden=!off; if(off&&guide.className!==off) guide.className=off;
+}
+guide.innerHTML=`<svg width="60" height="96" viewBox="-40 -160 80 135">${lantern.replace(/<circle.*?\/>/,'')}</svg>`;
+guide.onclick=()=>view.scrollTo({left:lanternFrom.at[0]/1000*innerHeight-innerWidth*.35,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+view.addEventListener('scroll',guideUpdate,{passive:true});
+
+// ---- moving ----
+let savedScroll=0;
+function go(to,el){
+  if(mode==='stroll'&&place==='wood') savedScroll=view.scrollLeft;
+  const svg=view.firstElementChild,b=el?.getBoundingClientRect(),v=svg.getBoundingClientRect();
+  const swap=()=>{place=to;render();if(to==='wood')view.scrollLeft=savedScroll;const n=view.firstElementChild;n.style.transition='none';n.style.opacity=0;n.getBoundingClientRect();n.style.transition='';n.style.opacity=1};
+  if(!b||matchMedia('(prefers-reduced-motion:reduce)').matches) return swap();
+  svg.style.transformOrigin=`${b.x+b.width/2-v.x}px ${b.y+b.height/2-v.y}px`;svg.style.transform='scale(2.4)';svg.style.opacity=0;setTimeout(swap,380);
+}
+function open(k,el){
+  if(k.startsWith('in-')) return go(k.slice(3),el);
+  if(k==='treehouse') return go('treehouse',el);
+  const what=k.startsWith('story')?['A story','The Story activity opens here.']:k.startsWith('pond')?['Sentences','The Sentence activity opens here, with this clearing’s patterns.']:[`Pattern: ${PATTERNS[k].tile}`,'The Pattern activity opens here.'];
+  const hint=k.startsWith('story')?'Finishing puts the book on the shelf.':k.startsWith('pond')?'Finishing opens a water lily on the pond.':state.done.has(k)?'It has already hatched. “Later day” in the top bar shows it grown.':'Finishing hatches the egg.';
+  act.innerHTML=`<p><b></b><span></span></p><div><button class="big" data-x="done">Finish it</button><button class="big plain" data-x="leave">Leave early</button></div>`;
+  act.querySelector('b').textContent=what[0];act.querySelector('span').textContent=what[1]+' '+hint;
+  act.hidden=false;act.querySelector('button').focus({preventScroll:true});
+  act.onclick=e=>{const x=e.target.dataset?.x;if(!x)return;act.hidden=true;
+    if(x==='done'){if(PATTERNS[k]&&!state.done.has(k))justHatched=k;state.done.add(k)}
+    render();view.querySelector(`[data-go="${k}"]`)?.focus({preventScroll:true})};
+}
+act.addEventListener('keydown',e=>{if(e.key==='Escape')act.querySelector('[data-x=leave]').click();
+  if(e.key==='Tab'){e.preventDefault();const b=[...act.querySelectorAll('button')];b[document.activeElement===b[0]?1:0].focus()}});
+view.addEventListener('click',e=>{const el=e.target.closest('[data-go]');if(el)open(el.dataset.go,el)});
+view.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const el=e.target.closest('[data-go]');if(el){e.preventDefault();open(el.dataset.go,el)}});
+out.onclick=()=>go('wood');
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;place='wood';lanternFrom=null;savedScroll=0;render();view.scrollLeft=0});
+document.getElementById('later').onclick=()=>{Object.keys(PATTERNS).forEach(k=>state.done.has(k)&&state.known.add(k));render()};
+document.getElementById('reset').onclick=()=>{state=fresh();place='wood';lanternFrom=null;render();view.scrollLeft=0};
+addEventListener('resize',()=>{lanternFrom=null;render()});
+render();
+}
+</script>
+</body>
+</html>
