@@ -9,3 +9,6 @@ export function line(name: LineName, word?: Word): string {
   if (text.includes('{word}') !== (word !== undefined)) throw new Error(`The line "${name}" and its word do not match`)
   return text.replace('{word}', word?.text ?? '')
 }
+
+/** The words on buttons. */
+export const buttons = written.buttons

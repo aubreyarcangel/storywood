@@ -18,7 +18,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
     ...(sentence?.words ?? []),
   ]
   const speech = [
-    ...(['lessonTap', 'readAsk', 'readNext', 'trickyTap', 'sentenceAsk', 'listen', 'done'] as const).map((name) =>
+    ...(['lessonTap', 'readAsk', 'trickyTap', 'sentenceAsk', 'listen', 'done'] as const).map((name) =>
       sayLine(line(name)),
     ),
     ...pattern.lesson.lines.map(sayLine),

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { allPatterns, allSentences } from './patterns'
 import type { Word } from './types'
-import { chainMove } from '../activities/pattern/chainMove'
+import { chainMove } from '../activities/questions/chainMove'
 
 describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s', (_id, pattern) => {
   const hasPattern = (word: Word) => word.parts.some((part) => pattern.sounds.includes(part.sound))

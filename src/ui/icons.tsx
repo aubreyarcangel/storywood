@@ -1,0 +1,13 @@
+/** Icons share one weight and one box. */
+function Icon({ d }: { d: string }) {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  )
+}
+
+export const BackIcon = () => <Icon d="M14.5 5 7.5 12l7 7" />
+export const NextIcon = () => <Icon d="M5 12h13M12.5 6l6 6-6 6" />
+export const HearIcon = () => <Icon d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" />
+export const AgainIcon = () => <Icon d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4" />

@@ -1,0 +1,12 @@
+import type { Answer } from '../../record'
+
+/**
+ * What every question takes besides what it asks about. Give each question a new `key`. A question waits until the
+ * child has heard it, so it never answers "unheard".
+ */
+export interface QuestionProps {
+  /** The first answer, once. The child still goes on to find the right one. */
+  onAnswer?: (answer: Answer) => void
+  /** The right answer has been found and said. */
+  onDone: () => void
+}
