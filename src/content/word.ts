@@ -1,0 +1,42 @@
+import { SOUNDS, USUAL_SOUND, type SoundId } from './sounds'
+import type { Word, WordPart } from './types'
+
+/**
+ * Writes a word as its spellings, with a space between each: `word('c a t')`, `word('sh i p')`.
+ * Magic e is one spelling split in two: `word('h o_e p')` is *hope*.
+ * Add the sound where a spelling does not make its usual one: `word('s n ow:oh')`.
+ */
+export function word(spellings: string): Word {
+  const letters: string[] = []
+  const parts: WordPart[] = []
+  let waiting: { letter: string; at: number[] } | null = null
+
+  for (const spelling of spellings.split(' ')) {
+    const [written = '', named] = spelling.split(':')
+    const sound = named ?? USUAL_SOUND[written]
+    if (!written || !isSound(sound)) throw new Error(`No sound for "${spelling}" in "${spellings}"`)
+
+    const [front = '', back] = written.split('_')
+    const at: number[] = []
+    for (const letter of front) at.push(letters.push(letter) - 1)
+    parts.push({ sound, at })
+
+    // The quiet e lands after the next spelling, but belongs to the vowel before it.
+    if (waiting) {
+      waiting.at.push(letters.push(waiting.letter) - 1)
+      waiting = null
+    }
+    if (back) waiting = { letter: back, at }
+  }
+  if (waiting) throw new Error(`"${spellings}" ends before its quiet letter lands`)
+  return { text: letters.join(''), parts }
+}
+
+function isSound(name: string | undefined): name is SoundId {
+  return name !== undefined && Object.hasOwn(SOUNDS, name)
+}
+
+/** The letters of one part, such as "sh". Magic e gives both of its letters. */
+export function lettersOf(word: Word, part: WordPart): string {
+  return part.at.map((place) => word.text[place]).join('')
+}
