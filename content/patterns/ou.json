@@ -87,11 +87,11 @@
       "steps": [
         {
           "word": "how",
-          "decoy": "f"
+          "decoy": "n"
         },
         {
           "word": "now",
-          "decoy": "m"
+          "decoy": "r"
         }
       ]
     },
@@ -100,11 +100,11 @@
       "steps": [
         {
           "word": "town",
-          "decoy": "k"
+          "decoy": "f"
         },
         {
           "word": "gown",
-          "decoy": "c"
+          "decoy": "d"
         }
       ]
     },
@@ -113,15 +113,15 @@
       "steps": [
         {
           "word": "round",
-          "decoy": "w"
+          "decoy": "l"
         },
         {
           "word": "sound",
-          "decoy": "z"
+          "decoy": "c"
         },
         {
           "word": "pound",
-          "decoy": "t"
+          "decoy": "b"
         }
       ]
     },
@@ -130,7 +130,7 @@
       "steps": [
         {
           "word": "howl",
-          "decoy": "r"
+          "decoy": "t"
         },
         {
           "word": "owl",

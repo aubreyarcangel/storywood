@@ -50,8 +50,6 @@
     "rag",
     "wag",
     "dad",
-    "mad",
-    "sad",
     "had",
     "yam"
   ],
@@ -99,16 +97,12 @@
           "decoy": "w"
         },
         {
-          "word": "mad",
-          "decoy": "b"
-        },
-        {
-          "word": "sad",
-          "decoy": "c"
+          "word": "mat",
+          "decoy": "d"
         },
         {
           "word": "sat",
-          "decoy": "f"
+          "decoy": "c"
         }
       ]
     },
@@ -117,23 +111,23 @@
       "steps": [
         {
           "word": "can",
-          "decoy": "k"
+          "decoy": "g"
         },
         {
           "word": "cap",
-          "decoy": "b"
+          "decoy": "d"
         },
         {
           "word": "tap",
-          "decoy": "f"
+          "decoy": "d"
         },
         {
           "word": "tag",
-          "decoy": "c"
+          "decoy": "d"
         },
         {
           "word": "bag",
-          "decoy": "p"
+          "decoy": "d"
         }
       ]
     },
@@ -142,7 +136,7 @@
       "steps": [
         {
           "word": "ran",
-          "decoy": "m"
+          "decoy": "h"
         },
         {
           "word": "man",
@@ -150,7 +144,7 @@
         },
         {
           "word": "mat",
-          "decoy": "d"
+          "decoy": "f"
         }
       ]
     }
@@ -202,15 +196,6 @@
       ]
     },
     {
-      "word": "sad",
-      "tiles": [
-        "d",
-        "a",
-        "s",
-        "i"
-      ]
-    },
-    {
       "word": "ran",
       "tiles": [
         "n",
@@ -244,6 +229,15 @@
         "c",
         "a",
         "u"
+      ]
+    },
+    {
+      "word": "tap",
+      "tiles": [
+        "p",
+        "a",
+        "o",
+        "t"
       ]
     }
   ],
@@ -690,10 +684,9 @@
     },
     {
       "id": "short-a-9",
-      "text": "The sad cat has ham.",
+      "text": "The cat has ham.",
       "pattern": "short-a",
       "patternWords": [
-        "sad",
         "cat",
         "ham"
       ],
@@ -706,7 +699,7 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "sad-cat",
+        "who": "cat",
         "relation": "has",
         "place": "ham"
       },
@@ -716,7 +709,7 @@
           "to": "rat",
           "picture": {
             "kind": "scene",
-            "who": "sad-rat",
+            "who": "rat",
             "relation": "has",
             "place": "ham"
           }
@@ -726,7 +719,7 @@
           "to": "bat",
           "picture": {
             "kind": "scene",
-            "who": "sad-bat",
+            "who": "bat",
             "relation": "has",
             "place": "ham"
           }
@@ -736,7 +729,7 @@
           "to": "jam",
           "picture": {
             "kind": "scene",
-            "who": "sad-cat",
+            "who": "cat",
             "relation": "has",
             "place": "jam"
           }

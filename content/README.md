@@ -12,4 +12,6 @@ Everything a child reads or hears about words and sentences. `node content/check
 A picture is a `scene` made from pieces, or `drawn` whole when the sentence is an action. A scene is *in*, *on* or *has*.
 A name such as `wet-cat` or `red-robe` is a variant of a piece.
 
+Nothing here is sad, scary or mean (the owner, 2026-12-23).
+
 `approval` is `draft` until the owner has read the file. Only the owner's yes makes it `approved`.
