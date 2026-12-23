@@ -1,0 +1,861 @@
+{
+  "id": "short-vowels",
+  "approval": "draft",
+  "order": 2,
+  "label": "e i o u",
+  "spokenName": "Short e, i, o and u.",
+  "clearing": "short-vowels",
+  "example": "pig",
+  "graphemes": [
+    "e",
+    "i",
+    "o",
+    "u"
+  ],
+  "source": "new",
+  "lesson": {
+    "lines": [
+      "e, i, o and u have short sounds too: bed, pig, dog, sun."
+    ],
+    "words": [
+      "bed",
+      "pig",
+      "dog",
+      "sun"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "e",
+    "i",
+    "o",
+    "u"
+  ],
+  "words": [
+    "pig",
+    "big",
+    "dig",
+    "wig",
+    "pin",
+    "bin",
+    "fin",
+    "win",
+    "sit",
+    "lip",
+    "zip",
+    "kid",
+    "lid",
+    "six",
+    "dog",
+    "log",
+    "hog",
+    "fog",
+    "pot",
+    "hot",
+    "dot",
+    "mop",
+    "hop",
+    "top",
+    "box",
+    "fox",
+    "bug",
+    "hug",
+    "mug",
+    "rug",
+    "bun",
+    "run",
+    "sun",
+    "fun",
+    "bus",
+    "cup",
+    "cut",
+    "mud",
+    "tub",
+    "bed",
+    "red",
+    "hen",
+    "pen",
+    "ten",
+    "men",
+    "net",
+    "wet",
+    "jet",
+    "pet",
+    "leg",
+    "web"
+  ],
+  "pairs": [
+    {
+      "word": "bug",
+      "other": "big"
+    },
+    {
+      "word": "cup",
+      "other": "cap"
+    },
+    {
+      "word": "pen",
+      "other": "pin"
+    },
+    {
+      "word": "hot",
+      "other": "hat"
+    },
+    {
+      "word": "log",
+      "other": "leg"
+    }
+  ],
+  "chains": [
+    {
+      "start": "pig",
+      "steps": [
+        {
+          "word": "big",
+          "decoy": "m"
+        },
+        {
+          "word": "bug",
+          "decoy": "a"
+        },
+        {
+          "word": "hug",
+          "decoy": "m"
+        },
+        {
+          "word": "mug",
+          "decoy": "b"
+        },
+        {
+          "word": "mud",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "hen",
+      "steps": [
+        {
+          "word": "ten",
+          "decoy": "m"
+        },
+        {
+          "word": "pen",
+          "decoy": "m"
+        },
+        {
+          "word": "pet",
+          "decoy": "m"
+        },
+        {
+          "word": "wet",
+          "decoy": "m"
+        },
+        {
+          "word": "web",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "hot",
+      "steps": [
+        {
+          "word": "dot",
+          "decoy": "m"
+        },
+        {
+          "word": "dog",
+          "decoy": "m"
+        },
+        {
+          "word": "log",
+          "decoy": "m"
+        },
+        {
+          "word": "leg",
+          "decoy": "i"
+        }
+      ]
+    },
+    {
+      "start": "fin",
+      "steps": [
+        {
+          "word": "fun",
+          "decoy": "a"
+        },
+        {
+          "word": "run",
+          "decoy": "m"
+        },
+        {
+          "word": "bun",
+          "decoy": "m"
+        },
+        {
+          "word": "bus",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "pig",
+      "tiles": [
+        "g",
+        "i",
+        "p",
+        "e"
+      ]
+    },
+    {
+      "word": "dog",
+      "tiles": [
+        "g",
+        "d",
+        "o",
+        "a"
+      ]
+    },
+    {
+      "word": "sun",
+      "tiles": [
+        "n",
+        "u",
+        "s",
+        "i"
+      ]
+    },
+    {
+      "word": "bed",
+      "tiles": [
+        "d",
+        "b",
+        "e",
+        "i"
+      ]
+    },
+    {
+      "word": "fox",
+      "tiles": [
+        "x",
+        "o",
+        "f",
+        "a"
+      ]
+    },
+    {
+      "word": "cup",
+      "tiles": [
+        "p",
+        "c",
+        "u",
+        "a"
+      ]
+    },
+    {
+      "word": "hen",
+      "tiles": [
+        "n",
+        "h",
+        "e",
+        "a"
+      ]
+    },
+    {
+      "word": "bug",
+      "tiles": [
+        "g",
+        "b",
+        "u",
+        "i"
+      ]
+    },
+    {
+      "word": "red",
+      "tiles": [
+        "d",
+        "e",
+        "r",
+        "a"
+      ]
+    },
+    {
+      "word": "hot",
+      "tiles": [
+        "t",
+        "o",
+        "h",
+        "u"
+      ]
+    },
+    {
+      "word": "six",
+      "tiles": [
+        "x",
+        "s",
+        "i",
+        "e"
+      ]
+    },
+    {
+      "word": "log",
+      "tiles": [
+        "g",
+        "l",
+        "o",
+        "a"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "short-vowels-1",
+      "text": "The pig is in the mud.",
+      "pattern": "short-vowels",
+      "patternWords": [
+        "pig",
+        "in",
+        "mud"
+      ],
+      "needs": [
+        "short-vowels"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "in",
+        "place": "mud"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "mud"
+          }
+        },
+        {
+          "from": "pig",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "in",
+            "place": "mud"
+          }
+        },
+        {
+          "from": "mud",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "in",
+            "place": "tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-vowels-2",
+      "text": "The fox is on the bed.",
+      "pattern": "short-vowels",
+      "patternWords": [
+        "fox",
+        "on",
+        "bed"
+      ],
+      "needs": [
+        "short-vowels"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fox",
+        "relation": "on",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "rug",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "bus",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "on",
+            "place": "bus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-vowels-3",
+      "text": "The hen has a red cup.",
+      "pattern": "short-vowels",
+      "patternWords": [
+        "hen",
+        "red",
+        "cup"
+      ],
+      "needs": [
+        "short-vowels"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hen",
+        "relation": "has",
+        "place": "red-cup"
+      },
+      "wrong": [
+        {
+          "from": "hen",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "red-cup"
+          }
+        },
+        {
+          "from": "cup",
+          "to": "pen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "red-pen"
+          }
+        },
+        {
+          "from": "cup",
+          "to": "hat",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "red-hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-vowels-4",
+      "text": "The bug is on the log.",
+      "pattern": "short-vowels",
+      "patternWords": [
+        "bug",
+        "on",
+        "log"
+      ],
+      "needs": [
+        "short-vowels"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bug",
+        "relation": "on",
+        "place": "log"
+      },
+      "wrong": [
+        {
+          "from": "bug",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "bug",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "log",
+          "to": "web",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "on",
+            "place": "web"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-vowels-5",
+      "text": "The kid is in the hut.",
+      "pattern": "short-vowels",
+      "patternWords": [
+        "kid",
+        "in",
+        "hut"
+      ],
+      "needs": [
+        "short-vowels"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kid",
+        "relation": "in",
+        "place": "hut"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "in",
+            "place": "hut"
+          }
+        },
+        {
+          "from": "hut",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "in",
+            "place": "tub"
+          }
+        },
+        {
+          "from": "hut",
+          "to": "bus",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "in",
+            "place": "bus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-vowels-6",
+      "text": "The dog has a pot.",
+      "pattern": "short-vowels",
+      "patternWords": [
+        "dog",
+        "pot"
+      ],
+      "needs": [
+        "short-vowels"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dog",
+        "relation": "has",
+        "place": "pot"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "has",
+            "place": "pot"
+          }
+        },
+        {
+          "from": "pot",
+          "to": "pen",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "pen"
+          }
+        },
+        {
+          "from": "pot",
+          "to": "net",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "net"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-vowels-7",
+      "text": "The wet cat is on the rug.",
+      "pattern": "short-vowels",
+      "patternWords": [
+        "wet",
+        "on",
+        "rug"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "wet-cat",
+        "relation": "on",
+        "place": "rug"
+      },
+      "wrong": [
+        {
+          "from": "wet",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "red-cat",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "wet-dog",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "rug",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "wet-cat",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-vowels-8",
+      "text": "The pen is in the cup.",
+      "pattern": "short-vowels",
+      "patternWords": [
+        "pen",
+        "in",
+        "cup"
+      ],
+      "needs": [
+        "short-vowels"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pen",
+        "relation": "in",
+        "place": "cup"
+      },
+      "wrong": [
+        {
+          "from": "pen",
+          "to": "pin",
+          "picture": {
+            "kind": "scene",
+            "who": "pin",
+            "relation": "in",
+            "place": "cup"
+          }
+        },
+        {
+          "from": "cup",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "pen",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "cup",
+          "to": "pot",
+          "picture": {
+            "kind": "scene",
+            "who": "pen",
+            "relation": "in",
+            "place": "pot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-vowels-9",
+      "text": "The pig is in the bus.",
+      "pattern": "short-vowels",
+      "patternWords": [
+        "pig",
+        "in",
+        "bus"
+      ],
+      "needs": [
+        "short-vowels"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "in",
+        "place": "bus"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "in",
+            "place": "bus"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "bus"
+          }
+        },
+        {
+          "from": "bus",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "in",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-vowels-10",
+      "text": "The dog can dig in the sun.",
+      "pattern": "short-vowels",
+      "patternWords": [
+        "dog",
+        "dig",
+        "in",
+        "sun"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-can-dig-in-sun"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-dig-in-sun"
+          }
+        },
+        {
+          "from": "dig",
+          "to": "run",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-run-in-sun"
+          }
+        },
+        {
+          "from": "sun",
+          "to": "mud",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-dig-in-mud"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "the-loud-cave",
+  "title": "The Loud Cave",
+  "approval": "draft",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou"],
+  "trickyWords": ["a", "and", "the", "I", "is", "said", "was", "to", "from", "you", "no"],
+  "pages": [
+    { "text": "Mouse and Dog had cake in the shade. \"YES! YES!\" A loud sound came from the cave.", "picture": "A mouse and a dog share cake under a tree and look round, curious, at a sunny cave" },
+    { "text": "\"Is it Cow in the cave?\" said Dog. \"No,\" said Cow. \"I am in the sun.\"", "picture": "A cow basks on the grass and waves at the dog" },
+    { "text": "\"DOG!\" said Dog. \"DOG! DOG! DOG!\" said the cave. \"It is fun!\" said Dog.", "picture": "The dog calls into the cave, delighted by the echo" },
+    { "text": "\"COW!\" said Cow. \"COW! COW! COW!\" said the cave. \"The cave can shout!\" said Cow.", "picture": "The cow calls into the cave with a big grin" },
+    { "text": "\"But I did not shout YES,\" said Mouse. \"Did you?\" \"No,\" said Dog. \"No,\" said Cow.", "picture": "The mouse has a bright idea while the dog and the cow think" },
+    { "text": "Mouse, Dog and Cow went in. The cave was home to a frog!", "picture": "The three friends step into a cozy, sunlit cave, and a frog waves hello" },
+    { "text": "The frog had a rope. Hop! Hop! \"YES! YES!\" said the frog. \"I can hop!\"", "picture": "The frog skips over a jump rope, beaming" },
+    { "text": "\"Can I hop?\" said Mouse. \"YES!\" said the frog. \"YES! YES! YES!\" said the cave.", "picture": "The mouse asks to join in and the frog holds out the rope" },
+    { "text": "Mouse got in. Dog got in. Cow got in! Up and down went the rope. Hop, hop, hop!", "picture": "All four friends jump rope together" },
+    { "text": "The sun went down, and Cow had a nap. It was a LOUD nap! And the cave had a LOUD nap.", "picture": "The cow snores happily in a golden sunset while the others giggle" }
+  ],
+  "questions": [
+    { "ask": "What did Mouse and Dog have in the shade?", "answer": "cake", "wrong": ["box", "hat", "log"] },
+    { "ask": "Who was home in the cave?", "answer": "frog", "wrong": ["mouse", "cow", "dog"] },
+    { "ask": "What did the frog hop with?", "answer": "rope", "wrong": ["net", "bone", "hat"] }
+  ]
+}

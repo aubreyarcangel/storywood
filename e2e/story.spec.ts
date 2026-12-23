@@ -1,0 +1,60 @@
+import { expect, test, type Page } from '@playwright/test'
+import { giveVoice } from './fakeVoice'
+
+const tap = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click()
+
+async function readTo(page: Page, times: number) {
+  for (let i = 0; i < times; i++) await tap(page, 'Next')
+}
+
+test('a child reads a story to someone, answers, sees the pictures and finds it on the shelf', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/')
+  await tap(page, 'Treehouse')
+  await page.getByRole('button', { name: /The Cake/ }).click()
+  await page.getByRole('button', { name: 'I found someone' }).click()
+
+  // The Cake has six tricky words, each taught before the first page.
+  await expect(page.getByRole('heading', { name: 'a', exact: true })).toBeVisible()
+  await readTo(page, 6)
+
+  await tap(page, 'pig')
+  await expect.poll(voice.spoken).toContain('/i/')
+  await expect(page.getByText('The pictures come when you have read the story.')).toBeVisible()
+  await expect(page.getByRole('img')).toHaveCount(0)
+  await readTo(page, 4)
+  await tap(page, 'I read it!')
+
+  await expect.poll(voice.spoken).toContain('Who made the cake?')
+  await tap(page, 'hen')
+  await page.getByRole('button', { name: 'Look back' }).click()
+  await expect(page.getByText('made a big cake')).toBeVisible()
+  await tap(page, 'Close the story')
+  await tap(page, 'pig')
+  await tap(page, 'Next')
+  await tap(page, 'dish')
+  await tap(page, 'Next')
+  await tap(page, 'hen')
+  await tap(page, 'Next')
+
+  await expect(page.getByRole('img')).toBeVisible()
+  await readTo(page, 5)
+  await tap(page, 'With a little help')
+  await tap(page, 'To the treehouse')
+  await page.reload()
+  await expect(page.getByText('Read a story and it will live here.')).toBeHidden()
+})
+
+test('leaving a story partway loses nothing', async ({ page }) => {
+  await giveVoice(page)
+  await page.goto('/#/treehouse')
+  await page.getByRole('button', { name: /The Cake/ }).click()
+  await page.getByRole('button', { name: 'Read by myself' }).click()
+  await readTo(page, 7)
+  await expect(page.getByText('2 of 5')).toBeVisible()
+  await tap(page, 'Back to the wood')
+  await page.reload()
+  await tap(page, 'Treehouse')
+  await page.getByRole('button', { name: /The Cake/ }).click()
+  await expect(page.getByText('2 of 5')).toBeVisible()
+})

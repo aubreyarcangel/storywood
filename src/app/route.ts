@@ -6,6 +6,7 @@ export type Route =
   | { place: 'clearing'; id: string }
   | { place: 'pattern'; id: string }
   | { place: 'sentences' }
+  | { place: 'treehouse' }
   | { place: 'story'; id: string }
 
 export function parseRoute(hash: string): Route {
@@ -13,7 +14,7 @@ export function parseRoute(hash: string): Route {
   if (place === 'clearing' && id) return { place, id }
   if (place === 'pattern' && id) return { place, id }
   if (place === 'story' && id) return { place, id }
-  if (place === 'sentences') return { place }
+  if (place === 'sentences' || place === 'treehouse') return { place }
   return { place: 'wood' }
 }
 

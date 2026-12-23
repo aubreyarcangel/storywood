@@ -6,7 +6,7 @@ import { CLEARING_NAMES, clearingsIn } from './clearings'
 import { Lantern } from './Lantern'
 import { hasLily, type LanternSpot } from './lanternSpot'
 import { HEIGHT, isTall, wholeWood } from './layout'
-import { CreatureArt, grassOf, NestArt, PondArt, TileArt, TreeArt } from './standInArt'
+import { CreatureArt, grassOf, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from './standInArt'
 import { Tap } from './Tap'
 import { useWidth } from './useWidth'
 import './wood.css'
@@ -20,11 +20,14 @@ interface WoodProps {
   onGo: (route: Route) => void
 }
 
-/** The whole wood on one screen. The treehouse joins it when there are stories to put in it. */
+/** The whole wood on one screen. The treehouse is there when it has stories. */
 export function Wood({ patterns, catalog, record, today, lantern, onGo }: WoodProps) {
   const width = useWidth()
+  const tall = isTall(width)
   const clearings = useMemo(() => clearingsIn(patterns), [patterns])
-  const { radius, spots, path, trees } = useMemo(() => wholeWood(width, [...clearings.keys()]), [width, clearings])
+  const hasStories = catalog.stories.length > 0
+  const { radius, spots, path, trees } = useMemo(() => wholeWood(width, [...clearings.keys(), ...(hasStories ? (['treehouse'] as const) : [])]), [width, clearings, hasStories])
+  const treehouse = spots.get('treehouse')
   const litAt = lantern && spots.get(lantern.in)
 
   // What stands lower on the screen is nearer, so it is drawn later.
@@ -62,16 +65,28 @@ export function Wood({ patterns, catalog, record, today, lantern, onGo }: WoodPr
         ),
       }
     }),
+    ...(treehouse
+      ? [
+          {
+            y: treehouse.y + 20,
+            art: (
+              <Tap key="treehouse" name="Treehouse" x={treehouse.x} y={treehouse.y} size={(radius / 185) * (tall ? 0.62 : 0.8)} onTap={() => onGo({ place: 'treehouse' })}>
+                <TreehouseArt />
+              </Tap>
+            ),
+          },
+        ]
+      : []),
   ].sort((a, b) => a.y - b.y)
 
   return (
     <main className="wood">
       <h1 className="visually-hidden">Storywood</h1>
       <svg viewBox={`0 0 ${width} ${HEIGHT}`} className="wood-deep">
-        <path d={path} className="wood-path" strokeWidth={isTall(width) ? 34 : 46} />
+        <path d={path} className="wood-path" strokeWidth={tall ? 34 : 46} />
         {standing.map(({ art }) => art)}
         {litAt && (
-          <Lantern screen="wood" at={{ x: litAt.x - radius * 0.98, y: litAt.y + radius * 0.3 }} size={isTall(width) ? 0.62 : 0.85} width={width} />
+          <Lantern screen="wood" at={{ x: litAt.x - radius * (lantern?.in === 'treehouse' ? 0.6 : 0.98), y: litAt.y + radius * 0.3 }} size={tall ? 0.62 : 0.85} width={width} />
         )}
       </svg>
     </main>

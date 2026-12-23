@@ -1,6 +1,6 @@
 import { PatternActivity } from '../activities/pattern/PatternActivity'
 import { SentenceActivity } from '../activities/sentence/SentenceActivity'
-import { StoryActivity } from '../activities/story/StoryActivity'
+import { Stories } from '../activities/story/Stories'
 import type { ActivityProps } from '../activities/types'
 import { findPattern, patterns } from '../content'
 import { dayOf, emptyRecord, suggest } from '../record'
@@ -27,7 +27,9 @@ export function App() {
   }
 
   if (route.place === 'sentences') return <SentenceActivity {...activity} />
-  if (route.place === 'story') return <StoryActivity {...activity} />
+  if (route.place === 'treehouse' || route.place === 'story') {
+    return <Stories {...activity} storyId={route.place === 'story' ? route.id : null} go={go} />
+  }
   if (route.place === 'pattern') {
     const pattern = findPattern(route.id)
     if (pattern) {

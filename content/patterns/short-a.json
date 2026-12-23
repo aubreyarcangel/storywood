@@ -1,0 +1,794 @@
+{
+  "id": "short-a",
+  "approval": "draft",
+  "order": 1,
+  "label": "a",
+  "spokenName": "Short a.",
+  "clearing": "short-vowels",
+  "example": "cat",
+  "graphemes": [
+    "a"
+  ],
+  "source": "new",
+  "lesson": {
+    "lines": [
+      "This is a. It says aaa, as in cat."
+    ],
+    "words": [
+      "cat",
+      "map",
+      "bag"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "a"
+  ],
+  "words": [
+    "cat",
+    "hat",
+    "bat",
+    "rat",
+    "mat",
+    "sat",
+    "map",
+    "cap",
+    "nap",
+    "tap",
+    "lap",
+    "van",
+    "fan",
+    "can",
+    "man",
+    "pan",
+    "ran",
+    "jam",
+    "ham",
+    "bag",
+    "tag",
+    "rag",
+    "wag",
+    "dad",
+    "mad",
+    "sad",
+    "had",
+    "yam"
+  ],
+  "pairs": [
+    {
+      "word": "cat",
+      "other": "cut"
+    },
+    {
+      "word": "hat",
+      "other": "hot"
+    },
+    {
+      "word": "pan",
+      "other": "pin"
+    },
+    {
+      "word": "bag",
+      "other": "bug"
+    }
+  ],
+  "chains": [
+    {
+      "start": "cat",
+      "steps": [
+        {
+          "word": "hat",
+          "decoy": "m"
+        },
+        {
+          "word": "ham",
+          "decoy": "b"
+        },
+        {
+          "word": "jam",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "cap",
+      "steps": [
+        {
+          "word": "map",
+          "decoy": "b"
+        },
+        {
+          "word": "mad",
+          "decoy": "b"
+        },
+        {
+          "word": "sad",
+          "decoy": "b"
+        },
+        {
+          "word": "sat",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "van",
+      "steps": [
+        {
+          "word": "can",
+          "decoy": "m"
+        },
+        {
+          "word": "cap",
+          "decoy": "m"
+        },
+        {
+          "word": "tap",
+          "decoy": "m"
+        },
+        {
+          "word": "tag",
+          "decoy": "m"
+        },
+        {
+          "word": "bag",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "rat",
+      "steps": [
+        {
+          "word": "ran",
+          "decoy": "m"
+        },
+        {
+          "word": "man",
+          "decoy": "b"
+        },
+        {
+          "word": "mat",
+          "decoy": "b"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "cat",
+      "tiles": [
+        "t",
+        "c",
+        "o",
+        "a"
+      ]
+    },
+    {
+      "word": "hat",
+      "tiles": [
+        "t",
+        "h",
+        "u",
+        "a"
+      ]
+    },
+    {
+      "word": "map",
+      "tiles": [
+        "p",
+        "a",
+        "i",
+        "m"
+      ]
+    },
+    {
+      "word": "jam",
+      "tiles": [
+        "m",
+        "a",
+        "j",
+        "o"
+      ]
+    },
+    {
+      "word": "bag",
+      "tiles": [
+        "g",
+        "a",
+        "u",
+        "b"
+      ]
+    },
+    {
+      "word": "sad",
+      "tiles": [
+        "d",
+        "a",
+        "s",
+        "i"
+      ]
+    },
+    {
+      "word": "ran",
+      "tiles": [
+        "n",
+        "a",
+        "r",
+        "u"
+      ]
+    },
+    {
+      "word": "van",
+      "tiles": [
+        "n",
+        "a",
+        "v",
+        "o"
+      ]
+    },
+    {
+      "word": "man",
+      "tiles": [
+        "n",
+        "m",
+        "e",
+        "a"
+      ]
+    },
+    {
+      "word": "cap",
+      "tiles": [
+        "p",
+        "c",
+        "a",
+        "u"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "short-a-1",
+      "text": "The cat is on the mat.",
+      "pattern": "short-a",
+      "patternWords": [
+        "cat",
+        "mat"
+      ],
+      "needs": [
+        "short-a"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "on"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "on",
+        "place": "mat"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "rat",
+          "picture": {
+            "kind": "scene",
+            "who": "rat",
+            "relation": "on",
+            "place": "mat"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "man",
+          "picture": {
+            "kind": "scene",
+            "who": "man",
+            "relation": "on",
+            "place": "mat"
+          }
+        },
+        {
+          "from": "mat",
+          "to": "hat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-a-2",
+      "text": "The cat has a hat.",
+      "pattern": "short-a",
+      "patternWords": [
+        "cat",
+        "hat"
+      ],
+      "needs": [
+        "short-a"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "has",
+        "place": "hat"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "rat",
+          "picture": {
+            "kind": "scene",
+            "who": "rat",
+            "relation": "has",
+            "place": "hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "ham",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "ham"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "bag",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-a-3",
+      "text": "The rat is in the van.",
+      "pattern": "short-a",
+      "patternWords": [
+        "rat",
+        "van"
+      ],
+      "needs": [
+        "short-a"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "in"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "rat",
+        "relation": "in",
+        "place": "van"
+      },
+      "wrong": [
+        {
+          "from": "rat",
+          "to": "bat",
+          "picture": {
+            "kind": "scene",
+            "who": "bat",
+            "relation": "in",
+            "place": "van"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "scene",
+            "who": "rat",
+            "relation": "on",
+            "place": "van"
+          }
+        },
+        {
+          "from": "van",
+          "to": "hat",
+          "picture": {
+            "kind": "scene",
+            "who": "rat",
+            "relation": "in",
+            "place": "hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-a-4",
+      "text": "The man has a map.",
+      "pattern": "short-a",
+      "patternWords": [
+        "man",
+        "map"
+      ],
+      "needs": [
+        "short-a"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "man",
+        "relation": "has",
+        "place": "map"
+      },
+      "wrong": [
+        {
+          "from": "man",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "map"
+          }
+        },
+        {
+          "from": "map",
+          "to": "cap",
+          "picture": {
+            "kind": "scene",
+            "who": "man",
+            "relation": "has",
+            "place": "cap"
+          }
+        },
+        {
+          "from": "map",
+          "to": "can",
+          "picture": {
+            "kind": "scene",
+            "who": "man",
+            "relation": "has",
+            "place": "can"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-a-5",
+      "text": "The bat has a cap.",
+      "pattern": "short-a",
+      "patternWords": [
+        "bat",
+        "cap"
+      ],
+      "needs": [
+        "short-a"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bat",
+        "relation": "has",
+        "place": "cap"
+      },
+      "wrong": [
+        {
+          "from": "bat",
+          "to": "rat",
+          "picture": {
+            "kind": "scene",
+            "who": "rat",
+            "relation": "has",
+            "place": "cap"
+          }
+        },
+        {
+          "from": "cap",
+          "to": "can",
+          "picture": {
+            "kind": "scene",
+            "who": "bat",
+            "relation": "has",
+            "place": "can"
+          }
+        },
+        {
+          "from": "cap",
+          "to": "map",
+          "picture": {
+            "kind": "scene",
+            "who": "bat",
+            "relation": "has",
+            "place": "map"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-a-6",
+      "text": "The ham is in the pan.",
+      "pattern": "short-a",
+      "patternWords": [
+        "ham",
+        "pan"
+      ],
+      "needs": [
+        "short-a"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "in"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "ham",
+        "relation": "in",
+        "place": "pan"
+      },
+      "wrong": [
+        {
+          "from": "ham",
+          "to": "yam",
+          "picture": {
+            "kind": "scene",
+            "who": "yam",
+            "relation": "in",
+            "place": "pan"
+          }
+        },
+        {
+          "from": "ham",
+          "to": "map",
+          "picture": {
+            "kind": "scene",
+            "who": "map",
+            "relation": "in",
+            "place": "pan"
+          }
+        },
+        {
+          "from": "pan",
+          "to": "van",
+          "picture": {
+            "kind": "scene",
+            "who": "ham",
+            "relation": "in",
+            "place": "van"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-a-7",
+      "text": "The rat is on the bag.",
+      "pattern": "short-a",
+      "patternWords": [
+        "rat",
+        "bag"
+      ],
+      "needs": [
+        "short-a"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "on"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "rat",
+        "relation": "on",
+        "place": "bag"
+      },
+      "wrong": [
+        {
+          "from": "rat",
+          "to": "bat",
+          "picture": {
+            "kind": "scene",
+            "who": "bat",
+            "relation": "on",
+            "place": "bag"
+          }
+        },
+        {
+          "from": "rat",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "bag"
+          }
+        },
+        {
+          "from": "bag",
+          "to": "van",
+          "picture": {
+            "kind": "scene",
+            "who": "rat",
+            "relation": "on",
+            "place": "van"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-a-8",
+      "text": "The rat has a fan.",
+      "pattern": "short-a",
+      "patternWords": [
+        "rat",
+        "fan"
+      ],
+      "needs": [
+        "short-a"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "rat",
+        "relation": "has",
+        "place": "fan"
+      },
+      "wrong": [
+        {
+          "from": "rat",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "fan"
+          }
+        },
+        {
+          "from": "fan",
+          "to": "pan",
+          "picture": {
+            "kind": "scene",
+            "who": "rat",
+            "relation": "has",
+            "place": "pan"
+          }
+        },
+        {
+          "from": "fan",
+          "to": "can",
+          "picture": {
+            "kind": "scene",
+            "who": "rat",
+            "relation": "has",
+            "place": "can"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-a-9",
+      "text": "The sad cat has ham.",
+      "pattern": "short-a",
+      "patternWords": [
+        "sad",
+        "cat",
+        "ham"
+      ],
+      "needs": [
+        "short-a"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "sad-cat",
+        "relation": "has",
+        "place": "ham"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "rat",
+          "picture": {
+            "kind": "scene",
+            "who": "sad-rat",
+            "relation": "has",
+            "place": "ham"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "bat",
+          "picture": {
+            "kind": "scene",
+            "who": "sad-bat",
+            "relation": "has",
+            "place": "ham"
+          }
+        },
+        {
+          "from": "ham",
+          "to": "jam",
+          "picture": {
+            "kind": "scene",
+            "who": "sad-cat",
+            "relation": "has",
+            "place": "jam"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-a-10",
+      "text": "A rat and a cat nap.",
+      "pattern": "short-a",
+      "patternWords": [
+        "rat",
+        "cat",
+        "nap"
+      ],
+      "needs": [
+        "short-a"
+      ],
+      "trickyWords": [
+        "a",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "rat-and-cat-nap"
+      },
+      "wrong": [
+        {
+          "from": "rat",
+          "to": "bat",
+          "picture": {
+            "kind": "drawn",
+            "id": "bat-and-cat-nap"
+          }
+        },
+        {
+          "from": "rat",
+          "to": "man",
+          "picture": {
+            "kind": "drawn",
+            "id": "man-and-cat-nap"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "bat",
+          "picture": {
+            "kind": "drawn",
+            "id": "rat-and-bat-nap"
+          }
+        }
+      ]
+    }
+  ]
+}
