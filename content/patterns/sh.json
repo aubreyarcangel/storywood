@@ -62,19 +62,19 @@
       "steps": [
         {
           "word": "dash",
-          "decoy": "m"
+          "decoy": "b"
         },
         {
           "word": "dish",
-          "decoy": "e"
+          "decoy": "o"
         },
         {
           "word": "fish",
-          "decoy": "m"
+          "decoy": "v"
         },
         {
           "word": "wish",
-          "decoy": "m"
+          "decoy": "v"
         }
       ]
     },
@@ -83,11 +83,11 @@
       "steps": [
         {
           "word": "shop",
-          "decoy": "m"
+          "decoy": "z"
         },
         {
           "word": "ship",
-          "decoy": "e"
+          "decoy": "a"
         },
         {
           "word": "sip",

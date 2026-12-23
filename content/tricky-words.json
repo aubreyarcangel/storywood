@@ -3,6 +3,7 @@
   "words": [
     {
       "word": "the",
+      "parts": "th:dh e:uh",
       "odd": [
         "e"
       ],
@@ -10,6 +11,7 @@
     },
     {
       "word": "a",
+      "parts": "a:uh",
       "odd": [
         "a"
       ],
@@ -17,11 +19,13 @@
     },
     {
       "word": "and",
+      "parts": "a n d",
       "odd": [],
       "line": "Say it all as one word."
     },
     {
       "word": "is",
+      "parts": "i s:z",
       "odd": [
         "s"
       ],
@@ -29,6 +33,7 @@
     },
     {
       "word": "his",
+      "parts": "h i s:z",
       "odd": [
         "s"
       ],
@@ -36,6 +41,7 @@
     },
     {
       "word": "has",
+      "parts": "h a s:z",
       "odd": [
         "s"
       ],
@@ -43,6 +49,7 @@
     },
     {
       "word": "to",
+      "parts": "t o:oo",
       "odd": [
         "o"
       ],
@@ -50,6 +57,7 @@
     },
     {
       "word": "I",
+      "parts": "I:igh",
       "odd": [
         "I"
       ],
@@ -57,6 +65,7 @@
     },
     {
       "word": "was",
+      "parts": "w a:uh s:z",
       "odd": [
         "a",
         "s"
@@ -65,6 +74,7 @@
     },
     {
       "word": "said",
+      "parts": "s ai:e d",
       "odd": [
         "ai"
       ],
@@ -72,6 +82,7 @@
     },
     {
       "word": "of",
+      "parts": "o:uh f:v",
       "odd": [
         "o",
         "f"
@@ -80,6 +91,7 @@
     },
     {
       "word": "you",
+      "parts": "you:you",
       "odd": [
         "ou"
       ],
@@ -87,6 +99,7 @@
     },
     {
       "word": "no",
+      "parts": "n o:oh",
       "odd": [
         "o"
       ],
@@ -94,6 +107,7 @@
     },
     {
       "word": "from",
+      "parts": "f r o:uh m",
       "odd": [
         "o"
       ],
@@ -101,6 +115,7 @@
     },
     {
       "word": "are",
+      "parts": "are:ar",
       "odd": [
         "a",
         "e"
@@ -109,6 +124,7 @@
     },
     {
       "word": "have",
+      "parts": "h a ve:v",
       "odd": [
         "e"
       ],
@@ -116,6 +132,7 @@
     },
     {
       "word": "some",
+      "parts": "s o_e:u m",
       "odd": [
         "o",
         "e"
@@ -124,11 +141,13 @@
     },
     {
       "word": "in",
+      "parts": "i n",
       "odd": [],
       "line": "You can sound it out: in."
     },
     {
       "word": "on",
+      "parts": "o n",
       "odd": [],
       "line": "You can sound it out: on."
     }
