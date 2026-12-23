@@ -71,8 +71,8 @@
       "other": "tape"
     },
     {
-      "word": "mad",
-      "other": "made"
+      "word": "can",
+      "other": "cane"
     },
     {
       "word": "plan",
@@ -119,27 +119,23 @@
       ]
     },
     {
-      "start": "mad",
+      "start": "made",
       "steps": [
         {
-          "word": "made",
-          "decoy": "o"
-        },
-        {
           "word": "make",
-          "decoy": "t"
+          "decoy": "c"
         },
         {
           "word": "lake",
-          "decoy": "t"
+          "decoy": "r"
         },
         {
           "word": "late",
-          "decoy": "d"
+          "decoy": "f"
         },
         {
           "word": "plate",
-          "decoy": "d"
+          "decoy": "b"
         }
       ]
     },
@@ -148,19 +144,19 @@
       "steps": [
         {
           "word": "game",
-          "decoy": "c"
+          "decoy": "d"
         },
         {
           "word": "gate",
-          "decoy": "f"
+          "decoy": "d"
         },
         {
           "word": "gave",
-          "decoy": "f"
+          "decoy": "w"
         },
         {
           "word": "save",
-          "decoy": "c"
+          "decoy": "z"
         },
         {
           "word": "safe",

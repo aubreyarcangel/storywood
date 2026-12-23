@@ -78,15 +78,15 @@
       "steps": [
         {
           "word": "hope",
-          "decoy": "i"
+          "decoy": "a"
         },
         {
           "word": "rope",
-          "decoy": "n"
+          "decoy": "l"
         },
         {
           "word": "robe",
-          "decoy": "g"
+          "decoy": "d"
         },
         {
           "word": "rob",
@@ -99,15 +99,15 @@
       "steps": [
         {
           "word": "note",
-          "decoy": "a"
+          "decoy": "i"
         },
         {
           "word": "nose",
-          "decoy": "c"
+          "decoy": "z"
         },
         {
           "word": "rose",
-          "decoy": "l"
+          "decoy": "w"
         }
       ]
     },
@@ -116,15 +116,15 @@
       "steps": [
         {
           "word": "pole",
-          "decoy": "d"
+          "decoy": "b"
         },
         {
           "word": "poke",
-          "decoy": "t"
+          "decoy": "c"
         },
         {
           "word": "joke",
-          "decoy": "y"
+          "decoy": "g"
         }
       ]
     }
