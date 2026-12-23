@@ -4,9 +4,12 @@ import { giveVoice } from './fakeVoice'
 test('a child goes from the wood to a pattern, taps its word and comes back', async ({ page }) => {
   const voice = await giveVoice(page)
   await page.goto('/')
-  await page.getByRole('button', { name: 'cat' }).click()
+  await page.getByRole('button', { name: 'Short vowels' }).click()
+  await page.getByRole('button', { name: 'Short a' }).click()
   await page.getByRole('button', { name: 'cat', exact: true }).click()
   await expect.poll(voice.spoken).toEqual(['/k/', '/a/', '/t/', 'cat'])
+  await page.getByRole('button', { name: 'Back to the wood' }).click()
+  await expect(page.getByRole('heading', { name: 'Short vowels' })).toBeVisible()
   await page.getByRole('button', { name: 'Back to the wood' }).click()
   await expect(page.getByRole('heading', { name: 'Storywood' })).toBeVisible()
 })
