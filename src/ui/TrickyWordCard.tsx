@@ -1,44 +1,29 @@
-import { useEffect } from 'react'
 import type { TrickyWord } from '../content/spellings'
 import { sayLine, sayWord } from '../voice/speech'
-import { hush, say } from '../voice/voice'
-import './tricky-word-card.css'
+import { HearButton } from './HearButton'
+import { NextButton } from './NextButton'
+import { usePrompt } from './usePrompt'
 
 interface Props {
   tricky: TrickyWord
-  hearAgain: string
-  next: string
+  /** The child has heard it and is ready to go on. */
   onNext: () => void
 }
 
-/** Teaches one tricky word by itself: the word, what its odd letters say, and the word again. */
-export function TrickyWordCard({ tricky, hearAgain, next, onNext }: Props) {
-  const { word, line, oddAt } = tricky
-  const teach = () => void say(sayWord(word), sayLine(line), sayWord(word))
-
-  // Said once for each word.
-  useEffect(() => {
-    void say(sayWord(word), sayLine(line), sayWord(word))
-    return hush
-  }, [word, line])
-
+/** Teaches one tricky word by itself: the word, what its odd letters say, and the word again. Give each word a `key`. */
+export function TrickyWordCard({ tricky: { word, line, oddAt }, onNext }: Props) {
+  const { heard, unheard, ask } = usePrompt(sayWord(word), sayLine(line), sayWord(word))
   return (
-    <section className="tricky-card">
-      <h1 className="reading" aria-label={word.text}>
+    <section className="question">
+      <HearButton onHear={ask} unheard={unheard} />
+      <h1 className="tricky-word reading" aria-label={word.text}>
         {[...word.text].map((letter, place) => (
-          <span key={place} className={oddAt.includes(place) ? 'is-odd' : undefined}>
+          <span key={place} data-odd={oddAt.includes(place) || undefined}>
             {letter}
           </span>
         ))}
       </h1>
-      <div className="tricky-card-actions">
-        <button type="button" onClick={teach}>
-          <span aria-hidden="true">🔊</span> {hearAgain}
-        </button>
-        <button type="button" className="is-main" onClick={onNext}>
-          {next}
-        </button>
-      </div>
+      <div className="next-place">{heard && <NextButton onNext={onNext} />}</div>
     </section>
   )
 }

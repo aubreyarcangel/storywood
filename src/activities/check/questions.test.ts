@@ -9,5 +9,7 @@ it.each(allPatterns.map((p) => [p.id, p] as const))('asks a full check on %s, wi
     expect(questions).toHaveLength(CHECK_QUESTIONS)
     expect(new Set(questions.map((q) => JSON.stringify(q))).size).toBe(CHECK_QUESTIONS)
   }
-  for (const question of second!) expect(first).not.toContainEqual(question)
+  // Two rounds take four pairs, so a pattern with three has to ask one again.
+  const repeats = second!.filter((question) => first!.some((q) => JSON.stringify(q) === JSON.stringify(question)))
+  expect(repeats).toHaveLength(Math.max(0, 4 - pattern.pairs.length))
 })

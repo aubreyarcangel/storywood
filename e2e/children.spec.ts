@@ -5,18 +5,22 @@ import { giveVoice } from './fakeVoice'
 const savedChildren = (page: Page) =>
   page.evaluate(() => JSON.parse(localStorage.getItem('storywood') ?? '{"children":[]}').children)
 
+const PATTERNS = ['short-a', 'short-vowels', 'sh', 'a_e', 'o_e', 'ou']
+
 test('a new child answers the starting check by ear, and it finds what they have', async ({ page }) => {
   const voice = await giveVoice(page)
   await page.goto('/')
   await page.getByLabel('Name').fill('Ada')
   await page.getByRole('button', { name: 'Start' }).click()
-  for (const asked of [2, 3]) {
+  // Two right answers find each pattern. The first question comes after one line of instruction.
+  for (let asked = 2; asked < 2 + 2 * PATTERNS.length; asked++) {
     await expect.poll(async () => (await voice.spoken()).length).toBe(asked)
     await page.getByRole('button', { name: (await voice.spoken()).at(-1)!, exact: true }).click()
   }
   await page.getByRole('button', { name: 'Go to the wood' }).click()
   await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
-  expect((await savedChildren(page))[0].record.patterns['short-a'].metBy).toBe('starting check')
+  const { patterns } = (await savedChildren(page))[0].record
+  expect(PATTERNS.map((id) => patterns[id]?.metBy)).toEqual(PATTERNS.map(() => 'starting check'))
 })
 
 test('the starting check waits when there is no sound', async ({ page }) => {

@@ -1,6 +1,8 @@
 import { allPatterns, allSentences } from './patterns'
 import type { Approval, Pattern, PatternId, Sentence, SentenceId } from './types'
 
+export { allPatterns, allSentences }
+
 const visible = (content: { approval: Approval }) => __SHOW_DRAFTS__ || content.approval === 'approved'
 
 /** What a child can see here, with patterns in the order they are taught. */

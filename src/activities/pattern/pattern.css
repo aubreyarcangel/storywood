@@ -26,6 +26,7 @@
 }
 
 .trail li {
+  flex: none;
   width: clamp(0.7rem, 2vw, 1rem);
   aspect-ratio: 1;
   border-radius: 50%;

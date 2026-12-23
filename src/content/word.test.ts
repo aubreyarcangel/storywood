@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { patternsIn } from './spellings'
 import { lettersOf, word } from './word'
 
 describe('word', () => {
@@ -32,5 +33,13 @@ describe('word', () => {
   it('refuses a spelling with no sound, and a quiet e with nowhere to land', () => {
     expect(() => word('c ae t')).toThrow('No sound for "ae"')
     expect(() => word('h o_e')).toThrow('quiet letter')
+  })
+})
+
+describe('patternsIn', () => {
+  it('names the patterns in a plain word, and none in a word that is always tricky', () => {
+    expect(patternsIn('shade')).toEqual(['sh', 'a_e'])
+    expect(patternsIn('in')).toEqual(['short-vowels'])
+    expect(patternsIn('said')).toEqual([])
   })
 })

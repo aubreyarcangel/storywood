@@ -4,6 +4,7 @@ import { findPattern, findSentence, patterns } from '../../content'
 import type { Pattern } from '../../content/types'
 import { warmUpFor, type ReadingRecord } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
+import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { PairQuestion } from '../questions/PairQuestion'
 import { SpellingQuestion } from '../questions/SpellingQuestion'
 import type { ActivityProps } from '../types'
@@ -14,7 +15,6 @@ import { planSteps, type Step } from './plan'
 import { ReadStep } from './ReadStep'
 import { SentenceStep } from './SentenceStep'
 import { shuffle } from './shuffle'
-import { TrickyStep } from './TrickyStep'
 
 interface Props extends ActivityProps {
   pattern: Pattern
@@ -110,7 +110,13 @@ function StepScreen({ step, pattern, onTrickyTaught, onDone }: StepProps) {
       return (
         <EachInTurn items={step.words} onDone={onDone}>
           {(tricky, next) => (
-            <TrickyStep tricky={tricky} onTaught={() => onTrickyTaught(tricky.text)} onDone={next} />
+            <TrickyWordCard
+              tricky={tricky}
+              onNext={() => {
+                onTrickyTaught(tricky.word.text)
+                next()
+              }}
+            />
           )}
         </EachInTurn>
       )

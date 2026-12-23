@@ -5,6 +5,7 @@
  * sentence while it runs.
  */
 import type { SoundId } from './sounds'
+import type { TrickyWord } from './spellings'
 
 /** Only approved content reaches the site children use. The owner approves it by reading it. */
 export type Approval = 'draft' | 'approved'
@@ -92,12 +93,4 @@ export interface Sentence {
   words: readonly Word[]
   /** The common words in it that a child cannot sound out yet. */
   trickyWords: readonly TrickyWord[]
-}
-
-export interface TrickyWord {
-  text: string
-  /** The letters that do not make their usual sounds. */
-  odd: readonly string[]
-  /** What the voice says about them. */
-  line: string
 }

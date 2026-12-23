@@ -12,6 +12,8 @@ Everything a child reads or hears about words and sentences. `node content/check
 A picture is a `scene` made from pieces, or `drawn` whole when the sentence is an action. A scene is *in*, *on* or *has*.
 A name such as `wet-cat` or `red-robe` is a variant of a piece.
 
+Nothing here is sad, scary or mean (the owner, 2026-12-23).
+
 ## Stories
 
 `stories/<id>.json` holds a story, and `stories/lines.json` holds everything else the story activity says.

@@ -53,7 +53,6 @@ async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, look: (
       await button(page, 'Next').click()
     } else if (await screen.locator('.tricky-word').isVisible()) {
       await lookOnce('tricky')
-      await screen.locator('.tricky-word').click()
       await button(page, 'Next').click()
     } else if (await screen.locator('.sentence').isVisible()) {
       await button(page, 'I read it').click()
@@ -117,7 +116,7 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await voice.silence(true)
   await button(page, 'Next').click()
   await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
-  await page.locator('.word-card').first().click()
+  await page.locator('.word-card').first().click({ force: true })
   await expect(page.locator('[data-found], [data-wrong]')).toHaveCount(0)
 
   await voice.silence(false)
