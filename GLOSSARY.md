@@ -26,6 +26,18 @@ _Avoid_: Game, mode
 Everything the app knows about what one child has learned. There is one per child, and every activity reads and adds to it.
 _Avoid_: Save, profile, score
 
+**Met**:
+Said of a pattern the child has been taught at least once.
+_Avoid_: Seen, started, unlocked
+
+**Known**:
+Said of a pattern the child has shown they remember on later days. Once known, a pattern stays known.
+_Avoid_: Mastered, passed, complete
+
+**Check**:
+A few questions on a met pattern, on a later day than it was last practiced.
+_Avoid_: Quiz, test, review
+
 **Suggestion**:
 The one next thing the app offers a child, from any activity. The child may always choose something else.
 _Avoid_: Next level, assignment, quest
@@ -37,3 +49,18 @@ _Avoid_: Unlocked, available
 **Read-to-me**:
 An optional short moment when a child reads aloud and a grown-up marks how it went.
 _Avoid_: Test, assessment
+
+## Rewards
+
+**Wood**:
+The one place where everything a child earns lives, whichever activity it came from.
+_Avoid_: Map, home, hub, world
+
+**Creature**:
+An animal that hatches when a child first finishes a pattern, and grows as the pattern becomes known. It is never sad and
+never leaves.
+_Avoid_: Pet, character, prize
+
+**Shelf**:
+Where the stories a child has finished are kept to read again.
+_Avoid_: Library, collection

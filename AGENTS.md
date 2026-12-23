@@ -18,6 +18,18 @@ the design interview is finished and its decisions are recorded here.
   possible later addition, so do not assume the one who marks a reading is always a person.
 - **First version:** a thin slice of all three activities: a handful of patterns, with their sentences and one or two
   stories.
+- **Knowing a pattern:** short checks on later days, with growing gaps, and correct reading in sentences and stories. A
+  miss can bring a pattern back for practice. It never takes away anything earned.
+- **Content:** the approved words and stories of the earlier games may be brought over as content. All code is new. Leave
+  out the school word lists: they came from a teacher.
+- **Rewards:** one shared place, the wood, that all three activities add to.
+- **World:** a storybook wood to wander through, with chunky wooden letters as the thing a child touches. The owner sees
+  several looks before one is chosen.
+- **Devices:** a web app designed for iPad that also works on phones and computers.
+- **Saving:** on the device, with a backup file. Keep syncing possible later.
+- **Voice:** recorded ahead of time in a new AI voice, chosen by the owner from samples. The owner hears every letter
+  sound before a child does.
+- **The repository stays public for now,** so the content in it is public too.
 
 ## Rules
 
