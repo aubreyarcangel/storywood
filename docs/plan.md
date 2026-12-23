@@ -56,7 +56,8 @@ stories. A miss can bring a pattern back for practice. It never takes away anyth
 ## Look, art and voice
 
 - A storybook wood. The owner sees three looks and picks one. The watercolors from the earlier games can be one of them.
-- New art is made ahead with an AI image tool, in one consistent look.
+- New art is made ahead with an AI image tool, in one consistent look. The owner makes the pictures, probably with GPT-6.3
+  Astra, from prompts kept in this repository.
 - The voice is recorded ahead of time with a free, openly licensed AI voice, better than today's if one can be found. The
   owner picks from samples and hears every letter sound. If no voice says single sounds well, a person records those.
 
