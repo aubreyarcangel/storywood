@@ -21,7 +21,7 @@ the design interview is finished and its decisions are recorded here.
 - **Knowing a pattern:** short checks on later days, with growing gaps, and correct reading in sentences and stories. A
   miss can bring a pattern back for practice. It never takes away anything earned.
 - **Content:** the approved words and stories of the earlier games may be brought over as content. All code is new. Leave
-  out the school word lists: they came from a teacher. Later, a grown-up may type in a list, kept on the device.
+  out the school word lists: they came from a teacher.
 - **Rewards:** one shared place, the wood, that all three activities add to.
 - **World:** a storybook wood to wander through, with chunky wooden letters as the thing a child touches. The owner sees
   several looks before one is chosen.
