@@ -1,0 +1,217 @@
+{
+  "id": "short-vowels",
+  "status": "draft",
+  "order": 2,
+  "title": "e i o u",
+  "family": "Short vowels",
+  "example": "pig",
+  "graphemes": [
+    "e",
+    "i",
+    "o",
+    "u"
+  ],
+  "source": "new",
+  "lesson": "e, i, o and u have short sounds too: bed, pig, dog, sun.",
+  "words": [
+    "pig",
+    "big",
+    "dig",
+    "wig",
+    "pin",
+    "bin",
+    "fin",
+    "win",
+    "sit",
+    "lip",
+    "zip",
+    "kid",
+    "lid",
+    "six",
+    "dog",
+    "log",
+    "hog",
+    "fog",
+    "pot",
+    "hot",
+    "dot",
+    "mop",
+    "hop",
+    "top",
+    "box",
+    "fox",
+    "bug",
+    "hug",
+    "mug",
+    "rug",
+    "bun",
+    "run",
+    "sun",
+    "fun",
+    "bus",
+    "cup",
+    "cut",
+    "mud",
+    "tub",
+    "bed",
+    "red",
+    "hen",
+    "pen",
+    "ten",
+    "men",
+    "net",
+    "wet",
+    "jet",
+    "pet",
+    "leg",
+    "web"
+  ],
+  "pairs": [
+    [
+      "bug",
+      "big"
+    ],
+    [
+      "cup",
+      "cap"
+    ],
+    [
+      "pen",
+      "pin"
+    ],
+    [
+      "hot",
+      "hat"
+    ],
+    [
+      "log",
+      "leg"
+    ]
+  ],
+  "chains": [
+    [
+      "pig",
+      "big",
+      "bug",
+      "hug",
+      "mug",
+      "mud"
+    ],
+    [
+      "hen",
+      "ten",
+      "pen",
+      "pet",
+      "wet",
+      "web"
+    ],
+    [
+      "hot",
+      "dot",
+      "dog",
+      "log",
+      "leg"
+    ],
+    [
+      "fin",
+      "fun",
+      "run",
+      "bun",
+      "bus"
+    ]
+  ],
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sentences": [
+    {
+      "id": "short-vowels-1",
+      "text": "The pig is in the mud.",
+      "wrong": [
+        "The pig is in the tub.",
+        "The dog is in the mud.",
+        "The hen is in the mud."
+      ]
+    },
+    {
+      "id": "short-vowels-2",
+      "text": "The fox is on the bed.",
+      "wrong": [
+        "The fox is on the rug.",
+        "The dog is on the bed.",
+        "The hen is on the bed."
+      ]
+    },
+    {
+      "id": "short-vowels-3",
+      "text": "The hen has a red bag.",
+      "wrong": [
+        "The hen has a red cup.",
+        "The hog has a red bag.",
+        "The hen has a wet bag."
+      ]
+    },
+    {
+      "id": "short-vowels-4",
+      "text": "The bug is on the log.",
+      "wrong": [
+        "The bug is on the mop.",
+        "The bug is on the web.",
+        "The cat is on the log."
+      ]
+    },
+    {
+      "id": "short-vowels-5",
+      "text": "The dog can dig in the sun.",
+      "wrong": [
+        "The pig can dig in the sun.",
+        "The dog can run in the sun.",
+        "The dog can dig in the mud."
+      ]
+    },
+    {
+      "id": "short-vowels-6",
+      "text": "Six men run to the bus.",
+      "wrong": [
+        "Ten men run to the bus.",
+        "Six men run to the van.",
+        "Six men run to the hut."
+      ]
+    },
+    {
+      "id": "short-vowels-7",
+      "text": "The wet cat is on the rug.",
+      "wrong": [
+        "The wet dog is on the rug.",
+        "The wet cat is on the bed.",
+        "The red cat is on the rug."
+      ]
+    },
+    {
+      "id": "short-vowels-8",
+      "text": "The kid and the dog hug.",
+      "wrong": [
+        "The kid and the cat hug.",
+        "The man and the dog hug.",
+        "The kid and the pig hug."
+      ]
+    },
+    {
+      "id": "short-vowels-9",
+      "text": "The rat got a bun.",
+      "wrong": [
+        "The rat got a mug.",
+        "The cat got a bun.",
+        "The rat got a pen."
+      ]
+    },
+    {
+      "id": "short-vowels-10",
+      "text": "The fox has a pen and a pot.",
+      "wrong": [
+        "The fox has a pin and a pot.",
+        "The fox has a pen and a cup.",
+        "The dog has a pen and a pot."
+      ]
+    }
+  ]
+}

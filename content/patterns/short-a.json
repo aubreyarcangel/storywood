@@ -1,0 +1,184 @@
+{
+  "id": "short-a",
+  "status": "draft",
+  "order": 1,
+  "title": "a",
+  "family": "Short vowels",
+  "example": "cat",
+  "graphemes": [
+    "a"
+  ],
+  "source": "new",
+  "lesson": "This is a. It says aaa, as in cat.",
+  "words": [
+    "cat",
+    "hat",
+    "bat",
+    "rat",
+    "mat",
+    "sat",
+    "map",
+    "cap",
+    "nap",
+    "tap",
+    "lap",
+    "van",
+    "fan",
+    "can",
+    "man",
+    "pan",
+    "ran",
+    "jam",
+    "ham",
+    "bag",
+    "tag",
+    "rag",
+    "wag",
+    "dad",
+    "mad",
+    "sad",
+    "had",
+    "yam"
+  ],
+  "pairs": [
+    [
+      "cat",
+      "cap"
+    ],
+    [
+      "map",
+      "mad"
+    ],
+    [
+      "hat",
+      "ham"
+    ],
+    [
+      "bag",
+      "bat"
+    ]
+  ],
+  "chains": [
+    [
+      "cat",
+      "hat",
+      "ham",
+      "jam"
+    ],
+    [
+      "cap",
+      "map",
+      "mad",
+      "sad",
+      "sat"
+    ],
+    [
+      "van",
+      "can",
+      "cap",
+      "tap",
+      "tag",
+      "bag"
+    ],
+    [
+      "rat",
+      "ran",
+      "man",
+      "mat"
+    ]
+  ],
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sentences": [
+    {
+      "id": "short-a-1",
+      "text": "The cat has a hat.",
+      "wrong": [
+        "The rat has a hat.",
+        "The cat has a bag.",
+        "The cat has a map."
+      ]
+    },
+    {
+      "id": "short-a-2",
+      "text": "The rat has jam.",
+      "wrong": [
+        "The rat has ham.",
+        "The bat has jam.",
+        "The man has jam."
+      ]
+    },
+    {
+      "id": "short-a-3",
+      "text": "Dad has a map.",
+      "wrong": [
+        "Dad has a cap.",
+        "Dad has a fan.",
+        "Dad has a bag."
+      ]
+    },
+    {
+      "id": "short-a-4",
+      "text": "The bat has a cap.",
+      "wrong": [
+        "The rat has a cap.",
+        "The cat has a cap.",
+        "The bat has a fan."
+      ]
+    },
+    {
+      "id": "short-a-5",
+      "text": "The man can nap.",
+      "wrong": [
+        "The cat can nap.",
+        "The rat can nap.",
+        "The man can tap."
+      ]
+    },
+    {
+      "id": "short-a-6",
+      "text": "A rat and a cat nap.",
+      "wrong": [
+        "A rat and a bat nap.",
+        "A bat and a cat nap.",
+        "A man and a cat nap."
+      ]
+    },
+    {
+      "id": "short-a-7",
+      "text": "The sad cat has a map.",
+      "wrong": [
+        "The mad cat has a map.",
+        "The sad rat has a map.",
+        "The sad cat has a cap."
+      ]
+    },
+    {
+      "id": "short-a-8",
+      "text": "The man has a van.",
+      "wrong": [
+        "The man has a pan.",
+        "The man has a can.",
+        "The man has a fan."
+      ]
+    },
+    {
+      "id": "short-a-9",
+      "text": "The cat has ham and jam.",
+      "wrong": [
+        "The rat has ham and jam.",
+        "The bat has ham and jam.",
+        "The man has ham and jam."
+      ]
+    },
+    {
+      "id": "short-a-10",
+      "text": "The bat can tap a pan.",
+      "wrong": [
+        "The rat can tap a pan.",
+        "The bat can tap a can.",
+        "The cat can tap a pan."
+      ]
+    }
+  ]
+}

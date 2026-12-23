@@ -1,0 +1,157 @@
+{
+  "id": "sh",
+  "status": "draft",
+  "order": 3,
+  "title": "sh",
+  "family": "Two letters, one sound",
+  "example": "ship",
+  "graphemes": [
+    "sh"
+  ],
+  "source": "Spell Book, approved there, with hush, rush and shut added",
+  "lesson": "s and h together say shhh, like a whisper: ship.",
+  "words": [
+    "ship",
+    "fish",
+    "shop",
+    "dish",
+    "shell",
+    "shed",
+    "wish",
+    "cash",
+    "dash",
+    "mash",
+    "shin",
+    "fresh",
+    "hush",
+    "rush",
+    "shut"
+  ],
+  "pairs": [
+    [
+      "ship",
+      "sip"
+    ],
+    [
+      "shell",
+      "sell"
+    ],
+    [
+      "cash",
+      "cat"
+    ]
+  ],
+  "chains": [
+    [
+      "cash",
+      "dash",
+      "dish",
+      "fish",
+      "wish"
+    ],
+    [
+      "hop",
+      "shop",
+      "ship",
+      "sip"
+    ],
+    [
+      "shed",
+      "shell"
+    ]
+  ],
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sentences": [
+    {
+      "id": "sh-1",
+      "text": "The fish is in the net.",
+      "wrong": [
+        "The fish is in the tub.",
+        "The shell is in the net.",
+        "The fish is in the mud."
+      ]
+    },
+    {
+      "id": "sh-2",
+      "text": "The ship is red.",
+      "wrong": [
+        "The shop is red.",
+        "The shed is red.",
+        "The dish is red."
+      ]
+    },
+    {
+      "id": "sh-3",
+      "text": "The hen is in the shop.",
+      "wrong": [
+        "The hen is in the shed.",
+        "The hen is in the ship.",
+        "The pig is in the shop."
+      ]
+    },
+    {
+      "id": "sh-4",
+      "text": "The dog can dash to the shed.",
+      "wrong": [
+        "The dog can dash to the ship.",
+        "The pig can dash to the shed.",
+        "The dog can dash to the shop."
+      ]
+    },
+    {
+      "id": "sh-5",
+      "text": "The cat has fish and ham.",
+      "wrong": [
+        "The cat has fish and jam.",
+        "The dog has fish and ham.",
+        "The cat has mash and ham."
+      ]
+    },
+    {
+      "id": "sh-6",
+      "text": "Hush! The bug is in bed.",
+      "wrong": [
+        "Hush! The pig is in bed.",
+        "Hush! The fox is in bed.",
+        "Hush! The bug is in mud."
+      ]
+    },
+    {
+      "id": "sh-7",
+      "text": "The man has cash in his bag.",
+      "wrong": [
+        "The man has fish in his bag.",
+        "The man has cash in his hat.",
+        "The man has cash in his mug."
+      ]
+    },
+    {
+      "id": "sh-8",
+      "text": "The fish has a big hat.",
+      "wrong": [
+        "The fish has a big cup.",
+        "The pig has a big hat.",
+        "The fish has a big mop."
+      ]
+    },
+    {
+      "id": "sh-9",
+      "text": "A wet dog ran in the shop.",
+      "wrong": [
+        "A wet pig ran in the shop.",
+        "A wet dog sat in the shop.",
+        "A wet dog ran in the shed."
+      ]
+    },
+    {
+      "id": "sh-10",
+      "text": "Mash the yam in the dish.",
+      "wrong": [
+        "Mash the yam in the pot.",
+        "Mash the bun in the dish.",
+        "Mash the yam in the cup."
+      ]
+    }
+  ]
+}

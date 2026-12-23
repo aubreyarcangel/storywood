@@ -1,0 +1,175 @@
+{
+  "id": "o_e",
+  "status": "draft",
+  "order": 5,
+  "title": "o_e",
+  "family": "Magic e",
+  "example": "hope",
+  "graphemes": [
+    "o_e"
+  ],
+  "source": "Spell Book, approved there",
+  "lesson": "Magic e! The e makes the o say its name: hop, hope.",
+  "words": [
+    "hope",
+    "rope",
+    "robe",
+    "rode",
+    "bone",
+    "home",
+    "nose",
+    "rose",
+    "note",
+    "hole",
+    "pole",
+    "poke",
+    "joke",
+    "stone"
+  ],
+  "pairs": [
+    [
+      "hop",
+      "hope"
+    ],
+    [
+      "not",
+      "note"
+    ],
+    [
+      "rob",
+      "robe"
+    ],
+    [
+      "rod",
+      "rode"
+    ]
+  ],
+  "chains": [
+    [
+      "hop",
+      "hope",
+      "rope",
+      "robe",
+      "rob"
+    ],
+    [
+      "not",
+      "note",
+      "nose",
+      "rose"
+    ],
+    [
+      "hole",
+      "pole",
+      "poke",
+      "joke"
+    ]
+  ],
+  "ruleBreakers": [
+    "come",
+    "some",
+    "love",
+    "done",
+    "one"
+  ],
+  "otherSound": {
+    "line": "The o did not make a word. Try its other sound.",
+    "words": [
+      "some",
+      "come",
+      "done"
+    ]
+  },
+  "sentences": [
+    {
+      "id": "o_e-1",
+      "text": "The dog has a bone.",
+      "wrong": [
+        "The dog has a rope.",
+        "The dog has a rose.",
+        "The fox has a bone."
+      ]
+    },
+    {
+      "id": "o_e-2",
+      "text": "The fox is in the hole.",
+      "wrong": [
+        "The fox is in the robe.",
+        "The dog is in the hole.",
+        "The bug is in the hole."
+      ]
+    },
+    {
+      "id": "o_e-3",
+      "text": "The pig has a red robe.",
+      "wrong": [
+        "The pig has a red rose.",
+        "The pig has a red nose.",
+        "The hen has a red robe."
+      ]
+    },
+    {
+      "id": "o_e-4",
+      "text": "The bug is on his nose.",
+      "wrong": [
+        "The bug is on his leg.",
+        "The bug is on his robe.",
+        "The pen is on his nose."
+      ]
+    },
+    {
+      "id": "o_e-5",
+      "text": "The dog dug a hole.",
+      "wrong": [
+        "The fox dug a hole.",
+        "The pig dug a hole.",
+        "The hen dug a hole."
+      ]
+    },
+    {
+      "id": "o_e-6",
+      "text": "The hen rode on a log.",
+      "wrong": [
+        "The cat rode on a log.",
+        "The hen rode on a bus.",
+        "The hen rode on a pig."
+      ]
+    },
+    {
+      "id": "o_e-7",
+      "text": "The man has a note and a rose.",
+      "wrong": [
+        "The man has a note and a robe.",
+        "The man has a rope and a rose.",
+        "The kid has a note and a rose."
+      ]
+    },
+    {
+      "id": "o_e-8",
+      "text": "The cat sat on a stone.",
+      "wrong": [
+        "The dog sat on a stone.",
+        "The cat sat on a bed.",
+        "The cat sat on a bone."
+      ]
+    },
+    {
+      "id": "o_e-9",
+      "text": "The rat can hop on the rope.",
+      "wrong": [
+        "The bug can hop on the rope.",
+        "The rat can hop on the bed.",
+        "The rat can hop on the stone."
+      ]
+    },
+    {
+      "id": "o_e-10",
+      "text": "The wet dog ran home.",
+      "wrong": [
+        "The wet cat ran home.",
+        "The red dog ran home.",
+        "The wet pig ran home."
+      ]
+    }
+  ]
+}
