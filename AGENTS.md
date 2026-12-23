@@ -4,13 +4,16 @@ A phonics and reading app for early elementary children (kindergarten to about s
 inspired by three earlier web games: Spell Book, Story Time and Word Magic. What each one does, and what is worth
 carrying over, is in `docs/research/source-games.md`. Take ideas from them, not code.
 
-**Status:** planning. The plan is `docs/plan.md`. It holds every decision from the design interview, and it is waiting
-for the owner's yes. Do not start building the app before then.
+**Status:** building the first version. The owner approved `docs/plan.md` on 2026-12-23. It holds every decision from the
+design interview, so read it first.
 
 ## Rules
 
 - **This repository is public.** Never commit a real name, a school, a teacher, or anything about a particular child:
   not in code, docs, commits, issues or pull requests. Write "the child".
+
+- **A child sees only what the owner has read.** Words, sentences and stories live in `content/` as data. Each file says
+  whether the owner has approved it. Do not write child-facing text anywhere else.
 
 ## Skills
 
