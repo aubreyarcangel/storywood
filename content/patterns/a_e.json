@@ -1,15 +1,38 @@
 {
   "id": "a_e",
-  "status": "draft",
+  "approval": "draft",
   "order": 4,
-  "title": "a_e",
-  "family": "Magic e",
+  "label": "a_e",
+  "spokenName": "Magic e, with a.",
+  "clearing": "magic-e",
   "example": "cake",
   "graphemes": [
     "a_e"
   ],
-  "source": "Spell Book, approved there, without whale",
-  "lesson": "Magic e! The e makes the a say its name: cap, cape.",
+  "source": "Spell Book, where the owner approved it, without whale. New here: cave, shade and the sentences",
+  "lesson": {
+    "lines": [
+      "Magic e! The e makes the a say its name: cap, cape."
+    ],
+    "words": [
+      "cake",
+      "snake",
+      "game"
+    ]
+  },
+  "ruleBreakers": [
+    "have",
+    "are"
+  ],
+  "otherSound": {
+    "line": "The a did not make a word. Try its other sound.",
+    "words": [
+      "have"
+    ]
+  },
+  "sounds": [
+    "ay"
+  ],
   "words": [
     "cake",
     "snake",
@@ -39,153 +62,919 @@
     "shade"
   ],
   "pairs": [
-    [
-      "cap",
-      "cape"
-    ],
-    [
-      "tap",
-      "tape"
-    ],
-    [
-      "mad",
-      "made"
-    ],
-    [
-      "plan",
-      "plane"
-    ]
+    {
+      "word": "cap",
+      "other": "cape"
+    },
+    {
+      "word": "tap",
+      "other": "tape"
+    },
+    {
+      "word": "mad",
+      "other": "made"
+    },
+    {
+      "word": "plan",
+      "other": "plane"
+    }
   ],
   "chains": [
-    [
-      "cap",
-      "cape",
-      "tape",
-      "tap"
-    ],
-    [
-      "can",
-      "cane",
-      "lane",
-      "plane",
-      "plan"
-    ],
-    [
-      "mad",
-      "made",
-      "make",
-      "lake",
-      "late",
-      "plate"
-    ],
-    [
-      "same",
-      "game",
-      "gate",
-      "gave",
-      "save",
-      "safe"
-    ]
+    {
+      "start": "cap",
+      "steps": [
+        {
+          "word": "cape",
+          "decoy": "i"
+        },
+        {
+          "word": "tape",
+          "decoy": "m"
+        },
+        {
+          "word": "tap",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "can",
+      "steps": [
+        {
+          "word": "cane",
+          "decoy": "i"
+        },
+        {
+          "word": "lane",
+          "decoy": "m"
+        },
+        {
+          "word": "plane",
+          "decoy": "m"
+        },
+        {
+          "word": "plan",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "mad",
+      "steps": [
+        {
+          "word": "made",
+          "decoy": "i"
+        },
+        {
+          "word": "make",
+          "decoy": "b"
+        },
+        {
+          "word": "lake",
+          "decoy": "b"
+        },
+        {
+          "word": "late",
+          "decoy": "m"
+        },
+        {
+          "word": "plate",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "same",
+      "steps": [
+        {
+          "word": "game",
+          "decoy": "b"
+        },
+        {
+          "word": "gate",
+          "decoy": "b"
+        },
+        {
+          "word": "gave",
+          "decoy": "m"
+        },
+        {
+          "word": "save",
+          "decoy": "m"
+        },
+        {
+          "word": "safe",
+          "decoy": "m"
+        }
+      ]
+    }
   ],
-  "ruleBreakers": [
-    "have",
-    "are"
+  "spelling": [
+    {
+      "word": "cake",
+      "tiles": [
+        "e",
+        "a",
+        "o",
+        "k",
+        "c"
+      ]
+    },
+    {
+      "word": "snake",
+      "tiles": [
+        "a",
+        "u",
+        "k",
+        "n",
+        "e",
+        "s"
+      ]
+    },
+    {
+      "word": "plane",
+      "tiles": [
+        "a",
+        "l",
+        "n",
+        "p",
+        "e",
+        "o"
+      ]
+    },
+    {
+      "word": "cape",
+      "tiles": [
+        "e",
+        "a",
+        "c",
+        "p",
+        "u"
+      ]
+    },
+    {
+      "word": "tape",
+      "tiles": [
+        "e",
+        "p",
+        "t",
+        "u",
+        "a"
+      ]
+    },
+    {
+      "word": "cane",
+      "tiles": [
+        "i",
+        "e",
+        "a",
+        "c",
+        "n"
+      ]
+    },
+    {
+      "word": "lane",
+      "tiles": [
+        "e",
+        "l",
+        "n",
+        "u",
+        "a"
+      ]
+    },
+    {
+      "word": "game",
+      "tiles": [
+        "m",
+        "g",
+        "e",
+        "u",
+        "a"
+      ]
+    },
+    {
+      "word": "gate",
+      "tiles": [
+        "e",
+        "a",
+        "o",
+        "g",
+        "t"
+      ]
+    },
+    {
+      "word": "gave",
+      "tiles": [
+        "a",
+        "e",
+        "o",
+        "g",
+        "v"
+      ]
+    },
+    {
+      "word": "save",
+      "tiles": [
+        "e",
+        "a",
+        "i",
+        "s",
+        "v"
+      ]
+    },
+    {
+      "word": "safe",
+      "tiles": [
+        "e",
+        "a",
+        "s",
+        "f",
+        "o"
+      ]
+    },
+    {
+      "word": "same",
+      "tiles": [
+        "a",
+        "o",
+        "s",
+        "e",
+        "m"
+      ]
+    },
+    {
+      "word": "lake",
+      "tiles": [
+        "k",
+        "l",
+        "o",
+        "a",
+        "e"
+      ]
+    },
+    {
+      "word": "late",
+      "tiles": [
+        "a",
+        "u",
+        "t",
+        "l",
+        "e"
+      ]
+    },
+    {
+      "word": "plate",
+      "tiles": [
+        "e",
+        "u",
+        "a",
+        "p",
+        "t",
+        "l"
+      ]
+    },
+    {
+      "word": "take",
+      "tiles": [
+        "a",
+        "u",
+        "e",
+        "k",
+        "t"
+      ]
+    },
+    {
+      "word": "made",
+      "tiles": [
+        "a",
+        "o",
+        "e",
+        "d",
+        "m"
+      ]
+    },
+    {
+      "word": "make",
+      "tiles": [
+        "a",
+        "e",
+        "m",
+        "k",
+        "o"
+      ]
+    },
+    {
+      "word": "wave",
+      "tiles": [
+        "u",
+        "w",
+        "v",
+        "a",
+        "e"
+      ]
+    },
+    {
+      "word": "grape",
+      "tiles": [
+        "a",
+        "r",
+        "p",
+        "g",
+        "u",
+        "e"
+      ]
+    },
+    {
+      "word": "ate",
+      "tiles": [
+        "t",
+        "a",
+        "u",
+        "e"
+      ]
+    },
+    {
+      "word": "rake",
+      "tiles": [
+        "a",
+        "u",
+        "e",
+        "k",
+        "r"
+      ]
+    },
+    {
+      "word": "wake",
+      "tiles": [
+        "e",
+        "a",
+        "i",
+        "k",
+        "w"
+      ]
+    },
+    {
+      "word": "cave",
+      "tiles": [
+        "v",
+        "e",
+        "o",
+        "c",
+        "a"
+      ]
+    },
+    {
+      "word": "shade",
+      "tiles": [
+        "e",
+        "d",
+        "h",
+        "a",
+        "s",
+        "i"
+      ]
+    }
   ],
-  "otherSound": {
-    "line": "The a did not make a word. Try its other sound.",
-    "words": [
-      "have"
-    ]
-  },
   "sentences": [
     {
       "id": "a_e-1",
-      "text": "The snake ate the cake.",
+      "text": "The snake is in the cave.",
+      "pattern": "a_e",
+      "patternWords": [
+        "snake",
+        "cave"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "snake",
+        "relation": "in",
+        "place": "cave"
+      },
       "wrong": [
-        "The snake ate the grape.",
-        "The cat ate the cake.",
-        "The pig ate the cake."
+        {
+          "from": "snake",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "cave"
+          }
+        },
+        {
+          "from": "cave",
+          "to": "lake",
+          "picture": {
+            "kind": "scene",
+            "who": "snake",
+            "relation": "in",
+            "place": "lake"
+          }
+        },
+        {
+          "from": "cave",
+          "to": "van",
+          "picture": {
+            "kind": "scene",
+            "who": "snake",
+            "relation": "in",
+            "place": "van"
+          }
+        }
       ]
     },
     {
       "id": "a_e-2",
       "text": "The cat has a cape.",
+      "pattern": "a_e",
+      "patternWords": [
+        "cape"
+      ],
+      "needs": [
+        "short-a",
+        "a_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "has",
+        "place": "cape"
+      },
       "wrong": [
-        "The cat has a cap.",
-        "The cat has a cake.",
-        "The cat has a cane."
+        {
+          "from": "cat",
+          "to": "rat",
+          "picture": {
+            "kind": "scene",
+            "who": "rat",
+            "relation": "has",
+            "place": "cape"
+          }
+        },
+        {
+          "from": "cape",
+          "to": "cap",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "cap"
+          }
+        },
+        {
+          "from": "cape",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "cake"
+          }
+        }
       ]
     },
     {
       "id": "a_e-3",
-      "text": "The fox is at the gate.",
+      "text": "The grape is on the cake.",
+      "pattern": "a_e",
+      "patternWords": [
+        "grape",
+        "cake"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "grape",
+        "relation": "on",
+        "place": "cake"
+      },
       "wrong": [
-        "The fox is at the lake.",
-        "The fox is at the cave.",
-        "The pig is at the gate."
+        {
+          "from": "grape",
+          "to": "snake",
+          "picture": {
+            "kind": "scene",
+            "who": "snake",
+            "relation": "on",
+            "place": "cake"
+          }
+        },
+        {
+          "from": "grape",
+          "to": "tape",
+          "picture": {
+            "kind": "scene",
+            "who": "tape",
+            "relation": "on",
+            "place": "cake"
+          }
+        },
+        {
+          "from": "cake",
+          "to": "plate",
+          "picture": {
+            "kind": "scene",
+            "who": "grape",
+            "relation": "on",
+            "place": "plate"
+          }
+        }
       ]
     },
     {
       "id": "a_e-4",
-      "text": "Dad made a cake.",
+      "text": "The snake is in the lake.",
+      "pattern": "a_e",
+      "patternWords": [
+        "snake",
+        "lake"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "snake",
+        "relation": "in",
+        "place": "lake"
+      },
       "wrong": [
-        "Dad made a cape.",
-        "Mom made a cake.",
-        "Dad made a plane."
+        {
+          "from": "snake",
+          "to": "rake",
+          "picture": {
+            "kind": "scene",
+            "who": "rake",
+            "relation": "in",
+            "place": "lake"
+          }
+        },
+        {
+          "from": "snake",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "in",
+            "place": "lake"
+          }
+        },
+        {
+          "from": "lake",
+          "to": "cave",
+          "picture": {
+            "kind": "scene",
+            "who": "snake",
+            "relation": "in",
+            "place": "cave"
+          }
+        }
       ]
     },
     {
       "id": "a_e-5",
-      "text": "The snake is in the lake.",
+      "text": "The pig has a cake.",
+      "pattern": "a_e",
+      "patternWords": [
+        "cake"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "cake"
+      },
       "wrong": [
-        "The dog is in the lake.",
-        "The snake is in the cave.",
-        "The snake is in the tub."
+        {
+          "from": "pig",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "has",
+            "place": "cake"
+          }
+        },
+        {
+          "from": "cake",
+          "to": "rake",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "rake"
+          }
+        },
+        {
+          "from": "cake",
+          "to": "cane",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "cane"
+          }
+        }
       ]
     },
     {
       "id": "a_e-6",
-      "text": "The kid has a rake.",
+      "text": "The cat is on the gate.",
+      "pattern": "a_e",
+      "patternWords": [
+        "gate"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "on",
+        "place": "gate"
+      },
       "wrong": [
-        "The kid has a cake.",
-        "The kid has a tape.",
-        "The man has a rake."
+        {
+          "from": "cat",
+          "to": "bug",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "on",
+            "place": "gate"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "snake",
+          "picture": {
+            "kind": "scene",
+            "who": "snake",
+            "relation": "on",
+            "place": "gate"
+          }
+        },
+        {
+          "from": "gate",
+          "to": "plane",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "plane"
+          }
+        }
       ]
     },
     {
       "id": "a_e-7",
-      "text": "Ten men wave at the plane.",
+      "text": "The kid has a plate.",
+      "pattern": "a_e",
+      "patternWords": [
+        "plate"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kid",
+        "relation": "has",
+        "place": "plate"
+      },
       "wrong": [
-        "Six men wave at the plane.",
-        "Ten men wave at the snake.",
-        "Ten men wave at the bus."
+        {
+          "from": "kid",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "plane",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "plane"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "tape",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "tape"
+          }
+        }
       ]
     },
     {
       "id": "a_e-8",
-      "text": "The sad snake has a cape.",
+      "text": "The snake is in the plane.",
+      "pattern": "a_e",
+      "patternWords": [
+        "snake",
+        "plane"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "snake",
+        "relation": "in",
+        "place": "plane"
+      },
       "wrong": [
-        "The mad snake has a cape.",
-        "The sad snake has a cake.",
-        "The sad snake has a cap."
+        {
+          "from": "snake",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "plane"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "scene",
+            "who": "snake",
+            "relation": "on",
+            "place": "plane"
+          }
+        },
+        {
+          "from": "plane",
+          "to": "cave",
+          "picture": {
+            "kind": "scene",
+            "who": "snake",
+            "relation": "in",
+            "place": "cave"
+          }
+        }
       ]
     },
     {
       "id": "a_e-9",
-      "text": "The grape is on the plate.",
+      "text": "The cake is on the plate.",
+      "pattern": "a_e",
+      "patternWords": [
+        "cake",
+        "plate"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cake",
+        "relation": "on",
+        "place": "plate"
+      },
       "wrong": [
-        "The cake is on the plate.",
-        "The ham is on the plate.",
-        "The grape is on the cake."
+        {
+          "from": "cake",
+          "to": "grape",
+          "picture": {
+            "kind": "scene",
+            "who": "grape",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "cake",
+          "to": "ham",
+          "picture": {
+            "kind": "scene",
+            "who": "ham",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "plane",
+          "picture": {
+            "kind": "scene",
+            "who": "cake",
+            "relation": "on",
+            "place": "plane"
+          }
+        }
       ]
     },
     {
       "id": "a_e-10",
-      "text": "The cat and the snake bake a cake.",
+      "text": "The snake ate the cake.",
+      "pattern": "a_e",
+      "patternWords": [
+        "snake",
+        "ate",
+        "cake"
+      ],
+      "needs": [
+        "a_e"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "snake-ate-cake"
+      },
       "wrong": [
-        "The dog and the snake bake a cake.",
-        "The hen and the snake bake a cake.",
-        "The cat and the pig bake a cake."
+        {
+          "from": "snake",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-ate-cake"
+          }
+        },
+        {
+          "from": "ate",
+          "to": "made",
+          "picture": {
+            "kind": "drawn",
+            "id": "snake-made-cake"
+          }
+        },
+        {
+          "from": "cake",
+          "to": "grape",
+          "picture": {
+            "kind": "drawn",
+            "id": "snake-ate-grape"
+          }
+        }
       ]
     }
   ]

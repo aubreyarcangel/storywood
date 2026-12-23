@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "approval": "draft",
   "words": [
     {
       "word": "the",
@@ -121,6 +121,16 @@
         "e"
       ],
       "line": "There is an e, but the o says uh."
+    },
+    {
+      "word": "in",
+      "odd": [],
+      "line": "You can sound it out: in."
+    },
+    {
+      "word": "on",
+      "odd": [],
+      "line": "You can sound it out: on."
     }
   ]
 }
