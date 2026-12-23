@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { allPieces as pieces, allSentences } from '../../content'
+import { allSentences } from '../../content/patterns'
+import { allPieces as pieces } from '../../content/pieces'
 import type { Sentence } from '../../content/types'
 import { checkSentence } from './checkSentence'
 import { nextSentence } from './nextSentence'

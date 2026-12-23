@@ -16,7 +16,7 @@ const RELATIONS: readonly SillyRelation[] = ['in', 'on']
 /** Only the words the child can read. A child who has met nothing gets the first pattern's words to sound out. */
 export function readablePieces(pieces: Pieces, met: ReadonlySet<PatternId>, first: PatternId): Pieces {
   const readable = (patterns: ReadonlySet<PatternId>): Pieces => {
-    const can = ({ pattern }: { pattern: PatternId }) => patterns.has(pattern)
+    const can = ({ pattern, silly }: { pattern: PatternId; silly: boolean }) => silly && patterns.has(pattern)
     return { who: pieces.who.filter(can), places: pieces.places.filter(can) }
   }
   const own = readable(met)
@@ -88,11 +88,12 @@ const KINDS: readonly { kind: Kind; name: string }[] = [
 
 /** Every silly sentence there can be, for the owner to read before a child makes any. */
 export function everySillySentence(pieces: Pieces): string {
+  const all = readablePieces(pieces, new Set([...pieces.who, ...pieces.places].map(({ pattern }) => pattern)), '')
   const kinds = KINDS.map(({ kind, name }) => {
-    const words = pieces.who.filter((who) => who.kind === kind).map(({ word }) => word.text)
+    const words = all.who.filter((who) => who.kind === kind).map(({ word }) => word.text)
     return `- **${name}:** ${words.join(', ')}`
   })
-  const rows = pieces.places.map((place) => {
+  const rows = all.places.map((place) => {
     const allowed = (relation: SillyRelation) =>
       KINDS.filter(({ kind }) => place[relation].includes(kind))
         .map(({ name }) => name.toLowerCase())

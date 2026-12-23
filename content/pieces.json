@@ -155,7 +155,8 @@
       "id": "pin",
       "word": "pin",
       "kind": "thing",
-      "pattern": "short-vowels"
+      "pattern": "short-vowels",
+      "silly": false
     },
     {
       "id": "shell",
@@ -394,7 +395,8 @@
       "on": [
         "animal"
       ],
-      "pattern": "short-vowels"
+      "pattern": "short-vowels",
+      "silly": false
     },
     {
       "id": "hut",
@@ -418,7 +420,8 @@
         "thing"
       ],
       "on": [],
-      "pattern": "short-vowels"
+      "pattern": "short-vowels",
+      "silly": false
     },
     {
       "id": "cup",
@@ -571,7 +574,8 @@
         "thing"
       ],
       "on": [],
-      "pattern": "o_e"
+      "pattern": "o_e",
+      "silly": false
     },
     {
       "id": "robe",

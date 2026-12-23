@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 
 /** Long enough that the second tap of a double tap does not land on what has just appeared. */
-const SETTLE_MS = 500
+export const SETTLE_MS = 500
 
 export function useSettled(): boolean {
   const [settled, setSettled] = useState(false)

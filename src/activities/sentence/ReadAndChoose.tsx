@@ -1,8 +1,7 @@
-import { useEffect } from 'react'
-import type { Sentence, TrickyWord } from '../../content/types'
+import { trickyWord } from '../../content/spellings'
+import type { Sentence } from '../../content/types'
 import { SoundedWord } from '../../ui/SoundedWord'
-import { sayLine, sayWord } from '../../voice/speech'
-import { say } from '../../voice/voice'
+import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { lines } from './lines'
 import { StepButton } from './StepButton'
 import { helpFor, type Round, type RoundAction } from './round'
@@ -20,8 +19,14 @@ export function ReadAndChoose({ round, onPlay, onNext, onSilly }: Props) {
   const help = helpFor(round)
 
   if (phase === 'tricky-words') {
-    const tricky = round.toTeach[0]!
-    return <TrickyWordCard key={tricky.text} tricky={tricky} onNext={() => onPlay({ type: 'taught' })} />
+    return (
+      <TrickyWordCard
+        tricky={trickyWord(round.toTeach[0]!.text)}
+        hearAgain={lines.hear}
+        next={lines.next}
+        onNext={() => onPlay({ type: 'taught' })}
+      />
+    )
   }
 
   return (
@@ -93,32 +98,4 @@ function SentenceLine({ sentence, glowing, onHeard }: SentenceLineProps) {
       ))}
     </p>
   )
-}
-
-/** A word that cannot be sounded out yet is shown by itself and said, with its odd letters in color. */
-function TrickyWordCard({ tricky, onNext }: { tricky: TrickyWord; onNext: () => void }) {
-  const teach = () => say(sayLine(lines.newWord), sayWord({ text: tricky.text, parts: [] }), sayLine(tricky.line))
-  useEffect(() => void teach(), [tricky])
-
-  const odd = new Set(tricky.odd.flatMap((letters) => placesOf(tricky.text, letters)))
-  return (
-    <div className="tricky-word">
-      <p className="ask">{lines.newWord}</p>
-      <button type="button" className="big-word reading" aria-label={tricky.text} onClick={() => void teach()}>
-        {[...tricky.text].map((letter, i) => (
-          <span key={i} className={odd.has(i) ? 'is-odd' : undefined}>
-            {letter}
-          </span>
-        ))}
-      </button>
-      <StepButton onClick={onNext}>
-        {lines.next}
-      </StepButton>
-    </div>
-  )
-}
-
-function placesOf(word: string, letters: string): number[] {
-  const start = word.indexOf(letters)
-  return start < 0 ? [] : [...letters].map((_, i) => start + i)
 }

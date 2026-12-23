@@ -1,0 +1,25 @@
+{
+  "approval": "draft",
+  "note": "What the sentence activity says and shows between sentences. The voice says \"says\" and \"both\". A child sees \"both\" and \"buttons\".",
+  "says": {
+    "whichPicture": "Which picture is it?",
+    "lookAgain": "Look at this word again."
+  },
+  "both": {
+    "readTogether": "Find someone to read this one with you.",
+    "who": "Who?",
+    "inOrOn": "In or on?",
+    "inWhat": "In what?",
+    "onWhat": "On what?"
+  },
+  "buttons": {
+    "readIt": "I read it!",
+    "next": "Next",
+    "hear": "Hear it again",
+    "makeSilly": "Make a silly sentence",
+    "change": "Change",
+    "another": "Make another",
+    "backToReading": "Back to reading",
+    "notYet": "The sentences are not here yet."
+  }
+}

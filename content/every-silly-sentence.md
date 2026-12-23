@@ -4,7 +4,7 @@ The tests write this file from `pieces.json`. Each sentence is *The ___ is in th
 
 - **People:** man, kid, clown
 - **Animals:** cat, rat, bat, pig, dog, hen, fox, bug, fish, snake, cow, mouse, owl
-- **Things:** ham, jam, yam, map, can, fan, pan, cap, pen, pin, shell, dish, ship, cake, grape, tape, rake, cape, cane, rope, robe, bone, note, rose, crown, gown
+- **Things:** ham, jam, yam, map, can, fan, pan, cap, pen, shell, dish, ship, cake, grape, tape, rake, cape, cane, rope, robe, bone, note, rose, crown, gown
 
 | Place | In it | On it |
 |---|---|---|
@@ -19,9 +19,7 @@ The tests write this file from `pieces.json`. Each sentence is *The ___ is in th
 | rug | nothing | people, animals, things |
 | bus | people, animals, things | animals, things |
 | log | nothing | people, animals, things |
-| web | nothing | animals |
 | hut | people, animals, things | animals, things |
-| net | animals, things | nothing |
 | cup | things | nothing |
 | box | things | animals, things |
 | pot | things | nothing |
@@ -35,7 +33,6 @@ The tests write this file from `pieces.json`. Each sentence is *The ___ is in th
 | plane | people, animals, things | animals, things |
 | plate | nothing | things |
 | cake | nothing | animals, things |
-| hole | animals, things | nothing |
 | robe | people, animals, things | animals, things |
 | stone | nothing | people, animals, things |
 | pole | nothing | animals, things |
