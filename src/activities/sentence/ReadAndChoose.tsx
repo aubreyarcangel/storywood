@@ -1,4 +1,5 @@
 import type { Sentence } from '../../content/types'
+import { NextButton } from '../../ui/NextButton'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { lines } from './lines'
@@ -64,11 +65,7 @@ export function ReadAndChoose({ round, onPlay, onNext, onSilly }: Props) {
             </button>
           </>
         )}
-        {phase === 'done' && (
-          <StepButton onClick={onNext}>
-            {lines.next}
-          </StepButton>
-        )}
+        {phase === 'done' && <NextButton onNext={onNext} />}
       </div>
     </div>
   )
