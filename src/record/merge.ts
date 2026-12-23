@@ -1,0 +1,54 @@
+import { earlier, later, type Day } from './day'
+import { own, type PatternRecord, type ReadingRecord } from './record'
+
+/**
+ * Joins two copies of one child's record, such as this device's and a backup's. Everything earned in either is kept.
+ * The order of the two makes no difference to what is earned.
+ */
+export function mergeRecords(a: ReadingRecord, b: ReadingRecord): ReadingRecord {
+  const startingCheckOn = pick(earlier, a.startingCheckOn, b.startingCheckOn)
+  return {
+    ...(startingCheckOn && { startingCheckOn }),
+    patterns: mergeEach(a.patterns, b.patterns, mergePatterns),
+    sentences: mergeEach(a.sentences, b.sentences, (x, y) => {
+      const rightOn = pick(earlier, x.rightOn, y.rightOn)
+      return { lastReadOn: later(x.lastReadOn, y.lastReadOn), ...(rightOn && { rightOn }) }
+    }),
+    stories: mergeEach(a.stories, b.stories, (x, y) => ({
+      finishedOn: earlier(x.finishedOn, y.finishedOn),
+      lastReadOn: later(x.lastReadOn, y.lastReadOn),
+    })),
+    bookmarks: { ...b.bookmarks, ...a.bookmarks },
+    trickyWords: mergeEach(a.trickyWords, b.trickyWords, earlier),
+  }
+}
+
+function mergePatterns(a: PatternRecord, b: PatternRecord): PatternRecord {
+  const furthest = b.steps > a.steps || (b.steps === a.steps && b.gapFrom > a.gapFrom) ? b : a
+  const finishedOn = pick(earlier, a.finishedOn, b.finishedOn)
+  const knownOn = pick(earlier, a.knownOn, b.knownOn)
+  const practicedOn = pick(later, a.practicedOn, b.practicedOn)
+  const checkedOn = pick(later, a.checkedOn, b.checkedOn)
+  return {
+    ...furthest,
+    metOn: earlier(a.metOn, b.metOn),
+    passedCheck: a.passedCheck || b.passedCheck,
+    ...(finishedOn && { finishedOn }),
+    ...(knownOn && { knownOn }),
+    ...(practicedOn && { practicedOn }),
+    ...(checkedOn && { checkedOn }),
+  }
+}
+
+function pick(choose: (x: Day, y: Day) => Day, a?: Day, b?: Day): Day | undefined {
+  return a && b ? choose(a, b) : (a ?? b)
+}
+
+function mergeEach<T>(a: Record<string, T>, b: Record<string, T>, join: (x: T, y: T) => T): Record<string, T> {
+  const merged = { ...a }
+  for (const [key, value] of Object.entries(b)) {
+    const mine = own(a, key)
+    merged[key] = mine === undefined ? value : join(mine, value)
+  }
+  return merged
+}
