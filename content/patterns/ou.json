@@ -1,0 +1,186 @@
+{
+  "id": "ou",
+  "status": "draft",
+  "order": 6,
+  "title": "ou ow",
+  "family": "Vowels that glide",
+  "example": "cloud",
+  "graphemes": [
+    "ou",
+    "ow"
+  ],
+  "source": "Spell Book, approved there, without the chain word new",
+  "lesson": "o and u say ow, as in cloud. o and w can say ow too, as in cow.",
+  "words": [
+    "cloud",
+    "house",
+    "mouse",
+    "couch",
+    "crown",
+    "cow",
+    "owl",
+    "howl",
+    "clown",
+    "down",
+    "town",
+    "gown",
+    "brown",
+    "now",
+    "how",
+    "out",
+    "our",
+    "loud",
+    "mouth",
+    "count",
+    "crowd",
+    "found",
+    "round",
+    "sound",
+    "pound"
+  ],
+  "pairs": [
+    [
+      "now",
+      "not"
+    ],
+    [
+      "how",
+      "hot"
+    ],
+    [
+      "cow",
+      "cot"
+    ]
+  ],
+  "chains": [
+    [
+      "cow",
+      "how",
+      "now"
+    ],
+    [
+      "down",
+      "town",
+      "gown"
+    ],
+    [
+      "found",
+      "round",
+      "sound",
+      "pound"
+    ],
+    [
+      "how",
+      "howl",
+      "owl"
+    ]
+  ],
+  "ruleBreakers": [
+    "you",
+    "soup",
+    "four",
+    "touch",
+    "should"
+  ],
+  "otherSound": {
+    "line": "ow did not make a word. Try its other sound: oh.",
+    "words": [
+      "snow",
+      "slow",
+      "low",
+      "show"
+    ]
+  },
+  "sentences": [
+    {
+      "id": "ou-1",
+      "text": "The cow is in the house.",
+      "wrong": [
+        "The mouse is in the house.",
+        "The owl is in the house.",
+        "The cow is in the mud."
+      ]
+    },
+    {
+      "id": "ou-2",
+      "text": "The mouse has a crown.",
+      "wrong": [
+        "The mouse has a gown.",
+        "The cow has a crown.",
+        "The mouse has a cup."
+      ]
+    },
+    {
+      "id": "ou-3",
+      "text": "The owl is on the couch.",
+      "wrong": [
+        "The mouse is on the couch.",
+        "The cow is on the couch.",
+        "The owl is on the cloud."
+      ]
+    },
+    {
+      "id": "ou-4",
+      "text": "The clown has a red hat.",
+      "wrong": [
+        "The clown has a brown hat.",
+        "The cow has a red hat.",
+        "The clown has a red hen."
+      ]
+    },
+    {
+      "id": "ou-5",
+      "text": "The brown cow can howl.",
+      "wrong": [
+        "The brown cow can hop.",
+        "The red cow can howl.",
+        "The brown dog can howl."
+      ]
+    },
+    {
+      "id": "ou-6",
+      "text": "The mouse ran to the house.",
+      "wrong": [
+        "The dog ran to the house.",
+        "The mouse ran to the couch.",
+        "The mouse ran to the cow."
+      ]
+    },
+    {
+      "id": "ou-7",
+      "text": "The owl has a big mouth.",
+      "wrong": [
+        "The cow has a big mouth.",
+        "The owl has a big couch.",
+        "The owl has a big crown."
+      ]
+    },
+    {
+      "id": "ou-8",
+      "text": "A crowd sat on the couch.",
+      "wrong": [
+        "A clown sat on the couch.",
+        "A crowd sat on the bus.",
+        "A cow sat on the couch."
+      ]
+    },
+    {
+      "id": "ou-9",
+      "text": "The dog found a house.",
+      "wrong": [
+        "The dog found a mouse.",
+        "The dog found a crown.",
+        "The pig found a house."
+      ]
+    },
+    {
+      "id": "ou-10",
+      "text": "The wet clown is in the tub.",
+      "wrong": [
+        "The sad clown is in the tub.",
+        "The wet cow is in the tub.",
+        "The wet clown is in the mud."
+      ]
+    }
+  ]
+}
