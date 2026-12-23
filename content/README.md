@@ -12,4 +12,12 @@ Everything a child reads or hears about words and sentences. `node content/check
 A picture is a `scene` made from pieces, or `drawn` whole when the sentence is an action. A scene is *in*, *on* or *has*.
 A name such as `wet-cat` or `red-robe` is a variant of a piece.
 
+## Stories
+
+`stories/<id>.json` holds a story, and `stories/lines.json` holds everything else the story activity says.
+
+**Nothing in a story is negative** (the owner, 2026-12-23). That covers its words, questions, wrong answers and pictures:
+no sadness, anger, fear, meanness, danger, loss, or anyone hurt, stuck or left out. A plot can still pull a child along,
+with a happy puzzle, a surprise or a joke.
+
 `approval` is `draft` until the owner has read the file. Only the owner's yes makes it `approved`.

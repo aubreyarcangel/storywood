@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "approval": "draft",
   "invitation": "Go and find someone to read to! Or read by yourself.",
   "invitationNotReady": "This story has some new sounds. Find a grown-up to read it with! Or read by yourself.",
   "foundSomeone": "I found someone",
@@ -11,7 +11,7 @@
   "hearAgain": "Hear it again",
   "lookBack": "Look back",
   "closeLookBack": "Close the story",
-  "tryAgain": "Not that one. Try again, or look back.",
+  "tryAgain": "Try again, or look back.",
   "hearPage": "Read it to me",
   "onTheShelf": "It is on your shelf!",
   "listenerAsk": "For the listener: how did the reading go?",

@@ -7,7 +7,7 @@ import type { Story } from './story'
 export const allStories = [theCake, theLoudCave] as readonly Story[]
 
 /** What a child can see here. */
-export const stories = allStories.filter((story) => __SHOW_DRAFTS__ || story.status === 'approved')
+export const stories = allStories.filter((story) => __SHOW_DRAFTS__ || story.approval === 'approved')
 
 /** Everything the story activity says or shows a child besides the stories. */
 export const lines = storyLines

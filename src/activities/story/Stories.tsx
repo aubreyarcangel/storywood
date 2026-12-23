@@ -1,77 +1,58 @@
 import type { Route } from '../../app/route'
+import { patternsIn } from '../../content/spellings'
 import { stories } from '../../content/stories'
-import { hasMet } from '../../record/record'
+import { readinessOf, shelfOf } from '../../record'
 import type { ActivityProps } from '../types'
-import type { ReadingMark, StoryResult, StorySession } from './session'
+import { answersOf, type StorySession } from './session'
 import { StoryActivity } from './StoryActivity'
 import { Treehouse } from './Treehouse'
-
-/** What stories need remembered about one child. */
-export interface StoryProgress {
-  /** Finished stories, in the order they went on the shelf. */
-  finished: readonly { result: StoryResult; mark: ReadingMark | null }[]
-  /** Readings left partway through, by story. */
-  unfinished: Readonly<Record<string, StorySession>>
-  trickyWordsTaught: readonly string[]
-}
-
-export const emptyStoryProgress: StoryProgress = { finished: [], unfinished: {}, trickyWordsTaught: [] }
 
 interface Props extends ActivityProps {
   /** The open story, or null in the treehouse. */
   storyId: string | null
   go: (route: Route) => void
-  progress: StoryProgress
-  onProgress: (change: (before: StoryProgress) => StoryProgress) => void
 }
 
 /** The treehouse, and whichever story the child has open. */
-export function Stories({ record, onFinish, onLeave, storyId, go, progress, onProgress }: Props) {
-  const isReady = (patterns: readonly string[]) => patterns.every((pattern) => hasMet(record, pattern))
+export function Stories({ record, report, onLeave, storyId, go }: Props) {
   const story = stories.find(({ id }) => id === storyId)
 
   if (!story) {
     return (
       <Treehouse
         stories={stories}
-        finished={progress.finished.map(({ result }) => result.storyId)}
-        isReady={({ patterns }) => isReady(patterns)}
+        finished={shelfOf(record)}
+        isReady={(one) => readinessOf(record, one).ready}
         onOpen={({ id }) => go({ place: 'story', id })}
         onLeave={onLeave}
       />
     )
   }
 
+  const { ready, trickyWordsToTeach } = readinessOf(record, story)
+  const helped = (session: StorySession) => [...new Set(session.helped.flatMap(patternsIn))]
+
   return (
     <StoryActivity
       key={story.id}
       story={story}
-      ready={isReady(story.patterns)}
-      taught={progress.trickyWordsTaught}
-      saved={progress.unfinished[story.id]}
-      onChange={(session) =>
-        onProgress((before) => {
-          const { [story.id]: _, ...others } = before.unfinished
-          return { ...before, unfinished: session.stage === 'done' ? others : { ...others, [story.id]: session } }
+      ready={ready}
+      taught={story.trickyWords.filter((word) => !trickyWordsToTeach.includes(word))}
+      saved={record.bookmarks[story.id]}
+      onPause={(bookmark) => report({ type: 'story paused', story: story.id, bookmark })}
+      onWordTaught={(word) => report({ type: 'tricky word taught', word })}
+      onFinish={(session) =>
+        report({
+          type: 'story finished',
+          story: story.id,
+          answers: answersOf(session),
+          helped: helped(session),
+          // Someone listening to a story that is ready may only listen, and can say how it went. For one that is not
+          // ready, the child was asked to find a grown-up to read it with.
+          withGrownUp: !ready && session.readingTo === 'someone',
         })
       }
-      onWordTaught={(word) =>
-        onProgress((before) =>
-          before.trickyWordsTaught.includes(word)
-            ? before
-            : { ...before, trickyWordsTaught: [...before.trickyWordsTaught, word] },
-        )
-      }
-      onFinish={(result) => {
-        onProgress((before) => ({ ...before, finished: [...before.finished, { result, mark: null }] }))
-        onFinish()
-      }}
-      onMark={(mark) =>
-        onProgress((before) => ({
-          ...before,
-          finished: before.finished.map((reading, i) => (i === before.finished.length - 1 ? { ...reading, mark } : reading)),
-        }))
-      }
+      onMark={(mark, session) => report({ type: 'reading marked', story: story.id, mark, helped: helped(session) })}
       onTreehouse={() => go({ place: 'treehouse' })}
       onLeave={onLeave}
     />

@@ -4,12 +4,13 @@ import type { Approval, PatternId, StoryId } from './types'
 export interface Story {
   id: StoryId
   title: string
-  status: Approval
+  approval: Approval
   /** Where the words came from. For people, never shown. */
   source: string
   /** Every pattern a child must have met for the story to be ready. */
   patterns: PatternId[]
-  tricky: string[]
+  /** Words taught by themselves before the story is read. */
+  trickyWords: string[]
   pages: StoryPage[]
   questions: StoryQuestion[]
 }

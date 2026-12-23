@@ -41,6 +41,7 @@ test('a child reads a story to someone, answers, sees the pictures and finds it 
   await readTo(page, 5)
   await tap(page, 'With a little help')
   await tap(page, 'To the treehouse')
+  await page.reload()
   await expect(page.getByText('Read a story and it will live here.')).toBeHidden()
 })
 
@@ -52,6 +53,7 @@ test('leaving a story partway loses nothing', async ({ page }) => {
   await readTo(page, 7)
   await expect(page.getByText('2 of 5')).toBeVisible()
   await tap(page, 'Back to the wood')
+  await page.reload()
   await tap(page, 'Treehouse')
   await page.getByRole('button', { name: /The Cake/ }).click()
   await expect(page.getByText('2 of 5')).toBeVisible()

@@ -78,7 +78,8 @@ The part of the wood where stories are read and the shelf stands.
 _Avoid_: Library
 
 **Creature**:
-An animal that hatches when a child first finishes a pattern, and grows as the pattern becomes known. It is never sad and
+An animal that hatches when a child first finishes a pattern, or first passes a check on one the starting check found, and
+grows as the pattern becomes known. It is never sad and
 never leaves.
 _Avoid_: Pet, character, prize
 

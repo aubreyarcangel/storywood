@@ -15,6 +15,8 @@ design interview, so read it first.
 - **A child sees only what the owner has read.** Words, sentences and stories live in `content/` as data. Each file says
   whether the owner has approved it. Do not write child-facing text anywhere else.
 
+- **Nothing in a story is negative**, in its words, questions or pictures. `content/README.md` says what that covers.
+
 ## Code
 
 `npm run dev` runs the app. `npm run check` runs the types, lint, unit tests and build. `npm run e2e` plays through the app
@@ -23,15 +25,16 @@ at iPad and phone size. Run both before pushing.
 | Folder | What it holds |
 |---|---|
 | `src/content/` | The shape of the content (`types.ts`), how a word is written (`word.ts`) and the only way to read content (`index.ts`) |
-| `src/record/` | The reading record's rules, with no screen code. `save.ts` is the only module that saves |
+| `src/record/` | The reading record's rules, with no screen code (`docs/reading-record.md`). `save.ts` is the only module that saves |
 | `src/voice/` | `say(sayWord(word))`, `saySound`, `sayLine`. It answers whether the child heard it |
 | `src/activities/` | `pattern/`, `sentence/` and `story/`. Each takes `ActivityProps` and knows nothing of the other two |
 | `src/wood/` | The wood |
 | `src/ui/` | Shared pieces, such as `SoundedWord`, and the colors and sizes in `base.css` |
-| `src/app/` | Joins them together: addresses, and answers going into the record |
+| `src/app/` | Joins them together: addresses, the catalog the rules read, and what activities report going into the record |
 
 - Content marked `draft` is left out of the live site and shown everywhere else. Only the owner's yes makes it `approved`.
-- Score a question only when `say` answered `heard`, and only its first answer.
+- Report only a child's first answer to a question, as `unheard` when `say` did not answer `heard`. The record's rules decide
+  what it is worth.
 
 ## Skills
 

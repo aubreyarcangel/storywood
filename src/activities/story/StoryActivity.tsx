@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { trickyWord } from '../../content/spellings'
 import { lines } from '../../content/stories'
 import type { Story, StoryPage } from '../../content/story'
+import type { ReadingMark } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
 import { standIn, thingsOn } from './pictures'
-import { advance, newSession, resultOf, type ReadingMark, type StoryEvent, type StoryResult, type StorySession } from './session'
+import { advance, newSession, resumed, type StoryEvent, type StorySession } from './session'
 import { StoryText } from './StoryText'
 import './story.css'
 
@@ -18,22 +19,22 @@ interface Props {
   /** Tricky words the child has already been taught. */
   taught: readonly string[]
   /** A reading left partway through, to pick up again. */
-  saved?: StorySession
-  /** Called after every step, so that stopping loses nothing. */
-  onChange: (session: StorySession) => void
+  saved: unknown
+  /** Called after every step before the end, so that stopping loses nothing. */
+  onPause: (session: StorySession) => void
   onWordTaught: (word: string) => void
   /** Called once, when the story is finished and goes on the shelf. */
-  onFinish: (result: StoryResult) => void
+  onFinish: (session: StorySession) => void
   /** Called when someone says how the reading went, after the story is finished. */
-  onMark: (mark: ReadingMark) => void
+  onMark: (mark: ReadingMark, session: StorySession) => void
   onTreehouse: () => void
   onLeave: () => void
 }
 
 /** One story, from the invitation to the shelf. */
 export function StoryActivity(props: Props) {
-  const { story, ready, taught, saved, onChange, onWordTaught, onFinish, onMark, onTreehouse, onLeave } = props
-  const [session, setSession] = useState(() => (saved?.storyId === story.id ? saved : newSession(story, taught)))
+  const { story, ready, taught, saved, onPause, onWordTaught, onFinish, onMark, onTreehouse, onLeave } = props
+  const [session, setSession] = useState(() => resumed(story, saved) ?? newSession(story, taught))
   const latest = useRef(session)
 
   const send = (event: StoryEvent) => {
@@ -42,9 +43,8 @@ export function StoryActivity(props: Props) {
     if (after === before) return
     latest.current = after
     setSession(after)
-    onChange(after)
-    const result = before.stage === 'done' ? null : resultOf(story, after)
-    if (result) onFinish(result)
+    if (after.stage !== 'done') onPause(after)
+    else if (before.stage !== 'done') onFinish(after)
   }
 
   const soundOut = (word: string) => send({ type: 'sound-out', word })
@@ -79,7 +79,7 @@ export function StoryActivity(props: Props) {
           onTreehouse={onTreehouse}
           onMark={(mark) => {
             send({ type: 'mark', mark })
-            onMark(mark)
+            onMark(mark, session)
           }}
         />
       )}

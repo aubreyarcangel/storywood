@@ -1,13 +1,11 @@
-import type { Answer, ReadingRecord } from '../record/types'
+import type { ReadingRecord, RecordEvent } from '../record'
 
 /** What every activity is given. An activity never touches the reading record or the wood by itself. */
 export interface ActivityProps {
   /** The child may arrive from anywhere, so work out what is ready from this. */
   record: ReadingRecord
-  /** Report the first answer to a question the child could hear. */
-  onAnswer(answer: Answer): void
-  /** The child reached the end. The activity can stay on screen until they leave. */
-  onFinish(): void
+  /** Report what happened, as it happens. `RecordEvent` says what to send and when. */
+  report(event: RecordEvent): void
   /** Back to the wood. Nothing is lost by leaving early. */
   onLeave(): void
 }

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { allStories } from '../../content/stories'
-import { advance, newSession, resultOf, type StoryEvent, type StorySession } from './session'
+import { advance, answersOf, newSession, resumed, type StoryEvent, type StorySession } from './session'
 
 const story = allStories.find((s) => s.id === 'the-cake')!
 
-const after = (events: StoryEvent[], from: StorySession = newSession(story, story.tricky)) =>
+const after = (events: StoryEvent[], from: StorySession = newSession(story, story.trickyWords)) =>
   events.reduce((session, event) => advance(story, session, event), from)
 
 const forward: StoryEvent = { type: 'turn', by: 1 }
@@ -18,7 +18,7 @@ const lookAll = story.pages.map(() => forward)
 
 describe('reading a story', () => {
   it('goes invitation, reading, questions, pictures, done', () => {
-    expect(newSession(story, story.tricky).stage).toBe('invitation')
+    expect(newSession(story, story.trickyWords).stage).toBe('invitation')
     expect(after(readAll.slice(0, 1)).stage).toBe('reading')
     expect(after(readAll).stage).toBe('questions')
     expect(after([...readAll, ...answerAll]).stage).toBe('pictures')
@@ -26,8 +26,8 @@ describe('reading a story', () => {
   })
 
   it('teaches the tricky words the child has not been taught, one at a time, before reading', () => {
-    const fresh = newSession(story, story.tricky.slice(2))
-    expect(fresh.toTeach).toEqual(story.tricky.slice(0, 2))
+    const fresh = newSession(story, story.trickyWords.slice(2))
+    expect(fresh.toTeach).toEqual(story.trickyWords.slice(0, 2))
     const one = after([readAll[0]!, { type: 'word-taught' }], fresh)
     expect(one.stage).toBe('tricky-words')
     expect(after([{ type: 'word-taught' }], one).stage).toBe('reading')
@@ -77,31 +77,25 @@ describe('the questions', () => {
   })
 })
 
-describe('the result', () => {
-  it('is empty until the reading is done', () => {
-    expect(resultOf(story, after(readAll))).toBeNull()
+describe('what the reading record hears', () => {
+  it('is one answer for each question', () => {
+    const done = after([...readAll, heard, pick('hen'), pick('pig'), next, pick('dish'), next, heard, pick('hen'), next])
+    expect(answersOf(done)).toEqual(['missed', 'unheard', 'right'])
   })
+})
 
-  it('says which words needed help, and how the questions went', () => {
-    const done = after([
-      { type: 'begin', readingTo: 'someone' },
-      { type: 'sound-out', word: 'cake' },
-      ...readAll.slice(1),
-      ...answerAll,
-      ...lookAll,
-    ])
-    const result = resultOf(story, done)!
-    expect(result.helped).toEqual(['cake'])
-    expect(result.unhelped).toContain('pig')
-    expect(result.unhelped).not.toContain('cake')
-    expect(result.answers.every((a) => a.right && a.scored)).toBe(true)
-  })
-
-  it('survives being saved and loaded at any step', () => {
-    let session = newSession(story, story.tricky)
+describe('picking a reading up again', () => {
+  it('works from any step', () => {
+    let session = newSession(story, story.trickyWords)
     for (const event of [...readAll, ...answerAll, ...lookAll]) {
-      session = JSON.parse(JSON.stringify(advance(story, session, event)))
+      session = resumed(story, JSON.parse(JSON.stringify(advance(story, session, event))))!
     }
-    expect(resultOf(story, session)).not.toBeNull()
+    expect(session.stage).toBe('done')
+  })
+
+  it('starts again when the story has changed, or the saved reading is not one', () => {
+    const saved = after(readAll)
+    expect(resumed({ ...story, pages: story.pages.slice(1) }, saved)).toBeNull()
+    for (const junk of [undefined, null, 'x', {}]) expect(resumed(story, junk)).toBeNull()
   })
 })

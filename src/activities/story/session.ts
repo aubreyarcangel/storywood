@@ -1,4 +1,5 @@
-import { wordsIn, type Story } from '../../content/story'
+import type { Story } from '../../content/story'
+import type { Answer, ReadingMark } from '../../record'
 
 /**
  * One reading of one story: the invitation, any new tricky words, the pages without pictures, the questions,
@@ -7,6 +8,8 @@ import { wordsIn, type Story } from '../../content/story'
  */
 export interface StorySession {
   storyId: string
+  /** Which version of the story this reading is of. */
+  shape: string
   stage: 'invitation' | 'tricky-words' | 'reading' | 'questions' | 'pictures' | 'done'
   readingTo: 'someone' | 'nobody' | null
   /** Tricky words still to teach before reading. */
@@ -24,19 +27,17 @@ export interface StorySession {
   /** True once the child has heard this question to the end. */
   heard: boolean
   lookingBack: boolean
-  answers: Answer[]
+  answers: Pick[]
   /** How the reading went, from whoever listened. Do not assume that is always a person. */
   mark: ReadingMark | null
 }
 
-export interface Answer {
+export interface Pick {
   /** The first pick is the one that counts. */
   right: boolean
   /** False when the child had not heard the question. */
   scored: boolean
 }
-
-export type ReadingMark = 'smooth' | 'some-help' | 'lots-of-help'
 
 export type StoryEvent =
   | { type: 'begin'; readingTo: 'someone' | 'nobody' }
@@ -49,24 +50,15 @@ export type StoryEvent =
   | { type: 'next-question' }
   | { type: 'mark'; mark: ReadingMark }
 
-/** What a finished reading says about the child, for the reading record. */
-export interface StoryResult {
-  storyId: string
-  readingTo: 'someone' | 'nobody'
-  helped: string[]
-  /** Words on the pages that the child read without sounding them out. */
-  unhelped: string[]
-  answers: Answer[]
-}
-
 const MISSES_BEFORE_ANSWER = 2
 
 export function newSession(story: Story, taught: readonly string[], random: () => number = Math.random): StorySession {
   return {
     storyId: story.id,
+    shape: shapeOf(story),
     stage: 'invitation',
     readingTo: null,
-    toTeach: story.tricky.filter((word) => !taught.includes(word)),
+    toTeach: story.trickyWords.filter((word) => !taught.includes(word)),
     page: 0,
     helped: [],
     question: 0,
@@ -125,17 +117,20 @@ export function advance(story: Story, session: StorySession, event: StoryEvent):
   }
 }
 
-/** The result of a finished reading, or null while the child is still in the story. */
-export function resultOf(story: Story, session: StorySession): StoryResult | null {
-  if (session.stage !== 'done' || session.readingTo === null) return null
-  return {
-    storyId: session.storyId,
-    readingTo: session.readingTo,
-    helped: session.helped,
-    unhelped: wordsIn(story).filter((word) => !session.helped.includes(word)),
-    answers: session.answers,
-  }
+/** What each question showed, for the reading record. */
+export const answersOf = (session: StorySession): Answer[] =>
+  session.answers.map(({ right, scored }) => (!scored ? 'unheard' : right ? 'right' : 'missed'))
+
+/** A saved session, if it still fits the story. A story that has changed since starts again. */
+export function resumed(story: Story, saved: unknown): StorySession | null {
+  const session = saved as Partial<StorySession> | null | undefined
+  if (typeof session !== 'object' || session === null || session.storyId !== story.id) return null
+  if (session.shape !== shapeOf(story)) return null
+  return session as StorySession
 }
+
+/** Changes whenever the story's pages or questions do. */
+const shapeOf = (story: Story): string => JSON.stringify([story.pages.length, story.questions])
 
 function turn(story: Story, session: StorySession, by: 1 | -1): StorySession {
   if (session.stage !== 'reading' && session.stage !== 'pictures') return session
