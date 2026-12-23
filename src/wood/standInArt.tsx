@@ -184,6 +184,30 @@ export function PondArt({ lily }: { lily: boolean }) {
   )
 }
 
+export function TreehouseArt() {
+  return (
+    <>
+      <path d="M-54 60q14-150-6-330h120q-20 180-6 330z" fill="#6a4528" />
+      <path d="M-20-250l-110-90M20-250l110-80" stroke="#6a4528" strokeWidth="34" />
+      <g fill="#2c6e50">
+        <circle cx="-130" cy="-370" r="100" />
+        <circle cx="130" cy="-360" r="104" />
+        <circle cy="-440" r="128" />
+      </g>
+      <g fill="#3b8b60">
+        <circle cx="-60" cy="-450" r="70" />
+        <circle cx="90" cy="-400" r="56" />
+      </g>
+      <ellipse cy="-128" rx="146" ry="20" fill="#7d4f28" />
+      <rect className="ring" x="-104" y="-262" width="208" height="134" rx="30" fill="#d79a55" />
+      <path d="M-132-250q132-120 264 0z" fill="#a5432f" />
+      <path d="M-32-128v-62q0-34 32-34t32 34v62z" fill="#ffd977" />
+      <circle cx="70" cy="-196" r="19" fill="#ffd977" />
+      <path d="M-26-116l-8 176M26-116l8 176M-28-76h56M-30-32h60M-32 12h64" stroke="#e0b070" strokeWidth="10" strokeLinecap="round" />
+    </>
+  )
+}
+
 export function LanternArt() {
   return (
     <>

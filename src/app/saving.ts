@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import { patterns, sentences } from '../content'
+import { stories } from '../content/stories'
 import { openSaving, type Catalog } from '../record'
 
 /** What the rules read of the content. */
@@ -13,8 +14,7 @@ export const catalog: Catalog = {
     // Fill in when sentences list their tricky words.
     trickyWords: [],
   })),
-  // Fill in when stories have a content type.
-  stories: [],
+  stories,
 }
 
 export const saving = openSaving({ catalog, shelf: () => window.localStorage })

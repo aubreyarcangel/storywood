@@ -40,7 +40,7 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 ## Still to do
 
 - The chosen look. Everything drawn comes from `src/wood/standInArt.tsx`, so the pictures replace that file.
-- The inside of the treehouse, once stories have a content type.
+- The look of the inside of the treehouse. Its screen is `src/activities/story/Treehouse.tsx`.
 - The voice saying a clearing's name when a child walks in. The names need the owner's approval first.
-- A way to the choose-a-child and grown-up screens, once those exist.
+- `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
 - The pond opens sentences without saying which clearing the child came from.

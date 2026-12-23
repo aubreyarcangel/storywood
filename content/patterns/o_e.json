@@ -1,0 +1,814 @@
+{
+  "id": "o_e",
+  "approval": "draft",
+  "order": 5,
+  "label": "o_e",
+  "spokenName": "Magic e, with o.",
+  "clearing": "magic-e",
+  "example": "hope",
+  "graphemes": [
+    "o_e"
+  ],
+  "source": "Spell Book, where the owner approved it. New here: the sentences",
+  "lesson": {
+    "lines": [
+      "Magic e! The e makes the o say its name: hop, hope."
+    ],
+    "words": [
+      "rope",
+      "bone",
+      "nose"
+    ]
+  },
+  "ruleBreakers": [
+    "come",
+    "some",
+    "love",
+    "done",
+    "one"
+  ],
+  "otherSound": {
+    "line": "The o did not make a word. Try its other sound.",
+    "words": [
+      "some",
+      "come",
+      "done"
+    ]
+  },
+  "sounds": [
+    "oh"
+  ],
+  "words": [
+    "hope",
+    "rope",
+    "robe",
+    "rode",
+    "bone",
+    "home",
+    "nose",
+    "rose",
+    "note",
+    "hole",
+    "pole",
+    "poke",
+    "joke",
+    "stone"
+  ],
+  "pairs": [
+    {
+      "word": "hop",
+      "other": "hope"
+    },
+    {
+      "word": "not",
+      "other": "note"
+    },
+    {
+      "word": "rob",
+      "other": "robe"
+    },
+    {
+      "word": "rod",
+      "other": "rode"
+    }
+  ],
+  "chains": [
+    {
+      "start": "hop",
+      "steps": [
+        {
+          "word": "hope",
+          "decoy": "i"
+        },
+        {
+          "word": "rope",
+          "decoy": "m"
+        },
+        {
+          "word": "robe",
+          "decoy": "m"
+        },
+        {
+          "word": "rob",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "not",
+      "steps": [
+        {
+          "word": "note",
+          "decoy": "i"
+        },
+        {
+          "word": "nose",
+          "decoy": "m"
+        },
+        {
+          "word": "rose",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "hole",
+      "steps": [
+        {
+          "word": "pole",
+          "decoy": "m"
+        },
+        {
+          "word": "poke",
+          "decoy": "m"
+        },
+        {
+          "word": "joke",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "hope",
+      "tiles": [
+        "p",
+        "o",
+        "e",
+        "i",
+        "h"
+      ]
+    },
+    {
+      "word": "rope",
+      "tiles": [
+        "o",
+        "e",
+        "p",
+        "r",
+        "u"
+      ]
+    },
+    {
+      "word": "robe",
+      "tiles": [
+        "b",
+        "a",
+        "o",
+        "e",
+        "r"
+      ]
+    },
+    {
+      "word": "rode",
+      "tiles": [
+        "o",
+        "i",
+        "e",
+        "d",
+        "r"
+      ]
+    },
+    {
+      "word": "bone",
+      "tiles": [
+        "n",
+        "i",
+        "e",
+        "o",
+        "b"
+      ]
+    },
+    {
+      "word": "home",
+      "tiles": [
+        "m",
+        "o",
+        "i",
+        "e",
+        "h"
+      ]
+    },
+    {
+      "word": "nose",
+      "tiles": [
+        "s",
+        "o",
+        "e",
+        "i",
+        "n"
+      ]
+    },
+    {
+      "word": "rose",
+      "tiles": [
+        "e",
+        "o",
+        "i",
+        "s",
+        "r"
+      ]
+    },
+    {
+      "word": "note",
+      "tiles": [
+        "t",
+        "n",
+        "i",
+        "o",
+        "e"
+      ]
+    },
+    {
+      "word": "hole",
+      "tiles": [
+        "e",
+        "o",
+        "a",
+        "l",
+        "h"
+      ]
+    },
+    {
+      "word": "pole",
+      "tiles": [
+        "i",
+        "e",
+        "p",
+        "l",
+        "o"
+      ]
+    },
+    {
+      "word": "poke",
+      "tiles": [
+        "k",
+        "p",
+        "e",
+        "o",
+        "i"
+      ]
+    },
+    {
+      "word": "joke",
+      "tiles": [
+        "k",
+        "o",
+        "u",
+        "j",
+        "e"
+      ]
+    },
+    {
+      "word": "stone",
+      "tiles": [
+        "t",
+        "s",
+        "n",
+        "i",
+        "o",
+        "e"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "o_e-1",
+      "text": "The dog has a bone.",
+      "pattern": "o_e",
+      "patternWords": [
+        "bone"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dog",
+        "relation": "has",
+        "place": "bone"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "has",
+            "place": "bone"
+          }
+        },
+        {
+          "from": "bone",
+          "to": "rose",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "rose"
+          }
+        },
+        {
+          "from": "bone",
+          "to": "rope",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "rope"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_e-2",
+      "text": "The fox is in the hole.",
+      "pattern": "o_e",
+      "patternWords": [
+        "hole"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fox",
+        "relation": "in",
+        "place": "hole"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "hole"
+          }
+        },
+        {
+          "from": "fox",
+          "to": "bug",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "in",
+            "place": "hole"
+          }
+        },
+        {
+          "from": "hole",
+          "to": "robe",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "in",
+            "place": "robe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_e-3",
+      "text": "The cat is on the stone.",
+      "pattern": "o_e",
+      "patternWords": [
+        "stone"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "o_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "on",
+        "place": "stone"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "on",
+            "place": "stone"
+          }
+        },
+        {
+          "from": "stone",
+          "to": "pole",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "pole"
+          }
+        },
+        {
+          "from": "stone",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_e-4",
+      "text": "The pig has a rose.",
+      "pattern": "o_e",
+      "patternWords": [
+        "rose"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "rose"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "kid",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "rose"
+          }
+        },
+        {
+          "from": "rose",
+          "to": "robe",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "robe"
+          }
+        },
+        {
+          "from": "rose",
+          "to": "rope",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "rope"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_e-5",
+      "text": "The hen has a red robe.",
+      "pattern": "o_e",
+      "patternWords": [
+        "robe"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hen",
+        "relation": "has",
+        "place": "red-robe"
+      },
+      "wrong": [
+        {
+          "from": "hen",
+          "to": "man",
+          "picture": {
+            "kind": "scene",
+            "who": "man",
+            "relation": "has",
+            "place": "red-robe"
+          }
+        },
+        {
+          "from": "robe",
+          "to": "rope",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "red-rope"
+          }
+        },
+        {
+          "from": "robe",
+          "to": "rose",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "red-rose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_e-6",
+      "text": "The note is on the bed.",
+      "pattern": "o_e",
+      "patternWords": [
+        "note"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "note",
+        "relation": "on",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "note",
+          "to": "robe",
+          "picture": {
+            "kind": "scene",
+            "who": "robe",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "note",
+          "to": "bone",
+          "picture": {
+            "kind": "scene",
+            "who": "bone",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "stone",
+          "picture": {
+            "kind": "scene",
+            "who": "note",
+            "relation": "on",
+            "place": "stone"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_e-7",
+      "text": "The bug is on the rope.",
+      "pattern": "o_e",
+      "patternWords": [
+        "rope"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bug",
+        "relation": "on",
+        "place": "rope"
+      },
+      "wrong": [
+        {
+          "from": "bug",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "rope"
+          }
+        },
+        {
+          "from": "rope",
+          "to": "robe",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "on",
+            "place": "robe"
+          }
+        },
+        {
+          "from": "rope",
+          "to": "rose",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "on",
+            "place": "rose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_e-8",
+      "text": "The rope is in the hole.",
+      "pattern": "o_e",
+      "patternWords": [
+        "rope",
+        "hole"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "rope",
+        "relation": "in",
+        "place": "hole"
+      },
+      "wrong": [
+        {
+          "from": "rope",
+          "to": "robe",
+          "picture": {
+            "kind": "scene",
+            "who": "robe",
+            "relation": "in",
+            "place": "hole"
+          }
+        },
+        {
+          "from": "rope",
+          "to": "bone",
+          "picture": {
+            "kind": "scene",
+            "who": "bone",
+            "relation": "in",
+            "place": "hole"
+          }
+        },
+        {
+          "from": "hole",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "rope",
+            "relation": "in",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_e-9",
+      "text": "The rat is in the robe.",
+      "pattern": "o_e",
+      "patternWords": [
+        "robe"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "o_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "rat",
+        "relation": "in",
+        "place": "robe"
+      },
+      "wrong": [
+        {
+          "from": "rat",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "robe"
+          }
+        },
+        {
+          "from": "rat",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "in",
+            "place": "robe"
+          }
+        },
+        {
+          "from": "robe",
+          "to": "hole",
+          "picture": {
+            "kind": "scene",
+            "who": "rat",
+            "relation": "in",
+            "place": "hole"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o_e-10",
+      "text": "The dog hid the bone.",
+      "pattern": "o_e",
+      "patternWords": [
+        "bone"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-hid-bone"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-hid-bone"
+          }
+        },
+        {
+          "from": "bone",
+          "to": "note",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-hid-note"
+          }
+        },
+        {
+          "from": "bone",
+          "to": "rope",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-hid-rope"
+          }
+        }
+      ]
+    }
+  ]
+}

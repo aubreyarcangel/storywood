@@ -15,6 +15,8 @@ design interview, so read it first.
 - **A child sees only what the owner has read.** Words, sentences and stories live in `content/` as data. Each file says
   whether the owner has approved it. Do not write child-facing text anywhere else.
 
+- **Nothing in a story is negative**, in its words, questions or pictures. `content/README.md` says what that covers.
+
 ## Code
 
 `npm run dev` runs the app. `npm run check` runs the types, lint, unit tests and build. `npm run e2e` plays through the app

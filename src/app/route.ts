@@ -6,6 +6,7 @@ export type Route =
   | { place: 'clearing'; id: string }
   | { place: 'pattern'; id: string }
   | { place: 'sentences' }
+  | { place: 'treehouse' }
   | { place: 'story'; id: string }
   /** The later checks of one pattern. */
   | { place: 'check'; id: string }
@@ -19,7 +20,7 @@ export function parseRoute(hash: string): Route {
   if (place === 'pattern' && id) return { place, id }
   if (place === 'story' && id) return { place, id }
   if (place === 'check' && id) return { place, id }
-  if (place === 'sentences' || place === 'starting-check' || place === 'children' || place === 'grown-ups') return { place }
+  if (place === 'sentences' || place === 'treehouse' || place === 'starting-check' || place === 'children' || place === 'grown-ups') return { place }
   return { place: 'wood' }
 }
 

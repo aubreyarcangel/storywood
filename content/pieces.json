@@ -1,0 +1,654 @@
+{
+  "approval": "draft",
+  "who": [
+    {
+      "id": "cat",
+      "word": "cat",
+      "kind": "animal",
+      "pattern": "short-a"
+    },
+    {
+      "id": "rat",
+      "word": "rat",
+      "kind": "animal",
+      "pattern": "short-a"
+    },
+    {
+      "id": "bat",
+      "word": "bat",
+      "kind": "animal",
+      "pattern": "short-a"
+    },
+    {
+      "id": "pig",
+      "word": "pig",
+      "kind": "animal",
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "dog",
+      "word": "dog",
+      "kind": "animal",
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "hen",
+      "word": "hen",
+      "kind": "animal",
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "fox",
+      "word": "fox",
+      "kind": "animal",
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "bug",
+      "word": "bug",
+      "kind": "animal",
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "fish",
+      "word": "fish",
+      "kind": "animal",
+      "pattern": "sh"
+    },
+    {
+      "id": "snake",
+      "word": "snake",
+      "kind": "animal",
+      "pattern": "a_e"
+    },
+    {
+      "id": "cow",
+      "word": "cow",
+      "kind": "animal",
+      "pattern": "ou"
+    },
+    {
+      "id": "mouse",
+      "word": "mouse",
+      "kind": "animal",
+      "pattern": "ou"
+    },
+    {
+      "id": "owl",
+      "word": "owl",
+      "kind": "animal",
+      "pattern": "ou"
+    },
+    {
+      "id": "man",
+      "word": "man",
+      "kind": "person",
+      "pattern": "short-a"
+    },
+    {
+      "id": "kid",
+      "word": "kid",
+      "kind": "person",
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "clown",
+      "word": "clown",
+      "kind": "person",
+      "pattern": "ou"
+    },
+    {
+      "id": "ham",
+      "word": "ham",
+      "kind": "thing",
+      "pattern": "short-a"
+    },
+    {
+      "id": "jam",
+      "word": "jam",
+      "kind": "thing",
+      "pattern": "short-a"
+    },
+    {
+      "id": "yam",
+      "word": "yam",
+      "kind": "thing",
+      "pattern": "short-a"
+    },
+    {
+      "id": "map",
+      "word": "map",
+      "kind": "thing",
+      "pattern": "short-a"
+    },
+    {
+      "id": "can",
+      "word": "can",
+      "kind": "thing",
+      "pattern": "short-a"
+    },
+    {
+      "id": "fan",
+      "word": "fan",
+      "kind": "thing",
+      "pattern": "short-a"
+    },
+    {
+      "id": "pan",
+      "word": "pan",
+      "kind": "thing",
+      "pattern": "short-a"
+    },
+    {
+      "id": "cap",
+      "word": "cap",
+      "kind": "thing",
+      "pattern": "short-a"
+    },
+    {
+      "id": "pen",
+      "word": "pen",
+      "kind": "thing",
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "pin",
+      "word": "pin",
+      "kind": "thing",
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "shell",
+      "word": "shell",
+      "kind": "thing",
+      "pattern": "sh"
+    },
+    {
+      "id": "dish",
+      "word": "dish",
+      "kind": "thing",
+      "pattern": "sh"
+    },
+    {
+      "id": "ship",
+      "word": "ship",
+      "kind": "thing",
+      "pattern": "sh"
+    },
+    {
+      "id": "cake",
+      "word": "cake",
+      "kind": "thing",
+      "pattern": "a_e"
+    },
+    {
+      "id": "grape",
+      "word": "grape",
+      "kind": "thing",
+      "pattern": "a_e"
+    },
+    {
+      "id": "tape",
+      "word": "tape",
+      "kind": "thing",
+      "pattern": "a_e"
+    },
+    {
+      "id": "rake",
+      "word": "rake",
+      "kind": "thing",
+      "pattern": "a_e"
+    },
+    {
+      "id": "rope",
+      "word": "rope",
+      "kind": "thing",
+      "pattern": "o_e"
+    },
+    {
+      "id": "robe",
+      "word": "robe",
+      "kind": "thing",
+      "pattern": "o_e"
+    },
+    {
+      "id": "bone",
+      "word": "bone",
+      "kind": "thing",
+      "pattern": "o_e"
+    },
+    {
+      "id": "note",
+      "word": "note",
+      "kind": "thing",
+      "pattern": "o_e"
+    },
+    {
+      "id": "rose",
+      "word": "rose",
+      "kind": "thing",
+      "pattern": "o_e"
+    },
+    {
+      "id": "crown",
+      "word": "crown",
+      "kind": "thing",
+      "pattern": "ou"
+    },
+    {
+      "id": "gown",
+      "word": "gown",
+      "kind": "thing",
+      "pattern": "ou"
+    }
+  ],
+  "places": [
+    {
+      "id": "mat",
+      "word": "mat",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "short-a"
+    },
+    {
+      "id": "hat",
+      "word": "hat",
+      "in": [
+        "animal",
+        "thing"
+      ],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "short-a"
+    },
+    {
+      "id": "van",
+      "word": "van",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "short-a"
+    },
+    {
+      "id": "bag",
+      "word": "bag",
+      "in": [
+        "thing"
+      ],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "short-a"
+    },
+    {
+      "id": "pan",
+      "word": "pan",
+      "in": [
+        "thing"
+      ],
+      "on": [],
+      "pattern": "short-a"
+    },
+    {
+      "id": "mud",
+      "word": "mud",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "tub",
+      "word": "tub",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "bed",
+      "word": "bed",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "rug",
+      "word": "rug",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "bus",
+      "word": "bus",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "log",
+      "word": "log",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "web",
+      "word": "web",
+      "in": [],
+      "on": [
+        "animal"
+      ],
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "hut",
+      "word": "hut",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "net",
+      "word": "net",
+      "in": [
+        "animal",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "cup",
+      "word": "cup",
+      "in": [
+        "thing"
+      ],
+      "on": [],
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "box",
+      "word": "box",
+      "in": [
+        "thing"
+      ],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "pot",
+      "word": "pot",
+      "in": [
+        "thing"
+      ],
+      "on": [],
+      "pattern": "short-vowels"
+    },
+    {
+      "id": "shed",
+      "word": "shed",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "sh"
+    },
+    {
+      "id": "shop",
+      "word": "shop",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "sh"
+    },
+    {
+      "id": "ship",
+      "word": "ship",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "sh"
+    },
+    {
+      "id": "dish",
+      "word": "dish",
+      "in": [
+        "thing"
+      ],
+      "on": [],
+      "pattern": "sh"
+    },
+    {
+      "id": "cave",
+      "word": "cave",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "a_e"
+    },
+    {
+      "id": "lake",
+      "word": "lake",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "a_e"
+    },
+    {
+      "id": "gate",
+      "word": "gate",
+      "in": [],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "a_e"
+    },
+    {
+      "id": "plane",
+      "word": "plane",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "a_e"
+    },
+    {
+      "id": "plate",
+      "word": "plate",
+      "in": [],
+      "on": [
+        "thing"
+      ],
+      "pattern": "a_e"
+    },
+    {
+      "id": "cake",
+      "word": "cake",
+      "in": [],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "a_e"
+    },
+    {
+      "id": "hole",
+      "word": "hole",
+      "in": [
+        "animal",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "o_e"
+    },
+    {
+      "id": "robe",
+      "word": "robe",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "o_e"
+    },
+    {
+      "id": "stone",
+      "word": "stone",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "o_e"
+    },
+    {
+      "id": "pole",
+      "word": "pole",
+      "in": [],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "o_e"
+    },
+    {
+      "id": "rope",
+      "word": "rope",
+      "in": [],
+      "on": [
+        "animal"
+      ],
+      "pattern": "o_e"
+    },
+    {
+      "id": "rose",
+      "word": "rose",
+      "in": [],
+      "on": [
+        "animal"
+      ],
+      "pattern": "o_e"
+    },
+    {
+      "id": "house",
+      "word": "house",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "ou"
+    },
+    {
+      "id": "couch",
+      "word": "couch",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "ou"
+    },
+    {
+      "id": "cloud",
+      "word": "cloud",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "ou"
+    }
+  ]
+}
