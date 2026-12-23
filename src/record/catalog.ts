@@ -1,0 +1,39 @@
+/**
+ * The little that the rules need to know about the content. The words, pictures and sound live with the content itself,
+ * whose richer types can extend these.
+ */
+import type { PatternId, SentenceId, StoryId } from '../content/types'
+
+export type { PatternId, SentenceId, StoryId }
+
+export interface PatternEntry {
+  id: PatternId
+}
+
+export interface SentenceEntry {
+  id: SentenceId
+  /** The pattern this sentence was written for. */
+  home: PatternId
+  /** Every pattern a child needs to read it, `home` included. */
+  patterns: readonly PatternId[]
+  /**
+   * The patterns in the words that the wrong pictures change. A right answer shows only that those words were read, so
+   * only these earn credit.
+   */
+  asks: readonly PatternId[]
+  trickyWords: readonly string[]
+}
+
+export interface StoryEntry {
+  id: StoryId
+  /** Every pattern a child needs to read it. */
+  patterns: readonly PatternId[]
+  trickyWords: readonly string[]
+}
+
+export interface Catalog {
+  /** In teaching order. */
+  patterns: readonly PatternEntry[]
+  sentences: readonly SentenceEntry[]
+  stories: readonly StoryEntry[]
+}

@@ -1,7 +1,6 @@
 import type { Route } from '../app/route'
 import { patterns } from '../content'
-import { hasMet } from '../record/record'
-import type { ReadingRecord } from '../record/types'
+import { hasMet, type ReadingRecord } from '../record'
 
 /** PLACEHOLDER. The wood, its clearings, the lantern and the creatures are being designed separately. */
 export function Wood({ record, onGo }: { record: ReadingRecord; onGo: (route: Route) => void }) {
