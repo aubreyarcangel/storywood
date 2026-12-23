@@ -11,8 +11,7 @@ export const catalog: Catalog = {
     home: sentence.pattern,
     patterns: [sentence.pattern, ...sentence.needs],
     asks: [sentence.pattern],
-    // Fill in when sentences list their tricky words.
-    trickyWords: [],
+    trickyWords: sentence.trickyWords.map((tricky) => tricky.text),
   })),
   stories,
 }

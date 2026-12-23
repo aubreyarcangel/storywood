@@ -13,9 +13,10 @@ const OF_EACH = 2
  * starts further along the lists, so a child does not get the same words every time.
  */
 export function checkQuestions(pattern: Pattern, round: number): CheckQuestion[] {
-  const steps = pattern.chains.flatMap(({ start, steps }) =>
-    steps.map((step, i) => ({ from: i === 0 ? start : steps[i - 1]!.word, step })),
-  )
+  const steps = pattern.chains
+    .flatMap(({ start, steps }) => steps.map((step, i) => ({ from: i === 0 ? start : steps[i - 1]!.word, step })))
+    // Taking a letter away has no wrong choice, so it shows nothing about what a child remembers.
+    .filter(({ step }) => step.decoy !== null)
   return [
     ...take(pattern.pairs, round).map(({ word, other }, i) => {
       // Which word is asked, and which side it is on, each take turns, so neither gives the answer away.

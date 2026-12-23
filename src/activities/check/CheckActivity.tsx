@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { lines } from '../../content/lines'
+import { buttons, checkLines } from '../../content/lines'
 import type { Pattern } from '../../content/types'
 import { hasPassed, type Answer } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
@@ -10,7 +10,7 @@ import { PairQuestion } from '../questions/PairQuestion'
 import { SpellingQuestion } from '../questions/SpellingQuestion'
 import type { ActivityProps } from '../types'
 import { checkQuestions, type CheckQuestion } from './questions'
-import './check.css'
+import '../pattern/pattern.css'
 
 interface Props extends Omit<ActivityProps, 'record'> {
   pattern: Pattern
@@ -29,7 +29,7 @@ export function CheckActivity({ pattern, round, report, onLeave, onPractice }: P
   useEffect(() => {
     let here = true
     // With no sound it still goes on, and the first question then waits to be heard.
-    void say(sayLine(lines.check)).then(() => here && setAt(0))
+    void say(sayLine(checkLines.begin)).then(() => here && setAt(0))
     return () => {
       here = false
     }
@@ -38,46 +38,51 @@ export function CheckActivity({ pattern, round, report, onLeave, onPractice }: P
   function next(from: number) {
     if (from === questions.length - 1) {
       report({ type: 'check finished', pattern: pattern.id, answers: answers.current })
-      void say(sayLine(hasPassed(answers.current) ? lines.checkPassed : lines.checkMissed))
+      void say(sayLine(hasPassed(answers.current) ? checkLines.passed : checkLines.missed))
     }
     setAt(from + 1)
   }
 
   const question = at === 'opening' ? undefined : questions[at]
+  const done = at === 'opening' ? 0 : at
   return (
-    <main className="screen">
-      <BackToWood onLeave={onLeave} />
-      {at === 'opening' ? (
-        <h1>{lines.check}</h1>
-      ) : question ? (
-        <>
-          <p className="check-trail" role="img" aria-label={`Question ${at + 1} of ${questions.length}`}>
-            {questions.map((_, i) => (
-              <span key={i} className={i <= at ? 'is-reached' : undefined} />
-            ))}
-          </p>
-          <Ask
-            key={at}
-            question={question}
-            pattern={pattern}
-            onAnswer={(answer) => answers.current.push(answer)}
-            onDone={() => next(at)}
-          />
-        </>
-      ) : hasPassed(answers.current) ? (
-        <>
-          <h1>{lines.checkPassed}</h1>
-          <button type="button" className="big-button" onClick={onLeave}>
-            Go on
-          </button>
-        </>
+    <main className="pattern-activity">
+      <header>
+        <BackToWood onLeave={onLeave} />
+        <ol className="trail" role="img" aria-label={`${done} of ${questions.length} questions done`}>
+          {questions.map((_, i) => (
+            <li key={i} data-done={i < done || undefined} data-now={i === at || undefined} />
+          ))}
+        </ol>
+      </header>
+      {question ? (
+        <Ask
+          key={at}
+          question={question}
+          pattern={pattern}
+          onAnswer={(answer) => answers.current.push(answer)}
+          onDone={() => next(done)}
+        />
       ) : (
-        <>
-          <h1>{lines.checkMissed}</h1>
-          <button type="button" className="big-button" onClick={onPractice}>
-            Practice
-          </button>
-        </>
+        <div className="question">
+          {at === 'opening' ? (
+            <h1>{checkLines.begin}</h1>
+          ) : hasPassed(answers.current) ? (
+            <>
+              <h1>{checkLines.passed}</h1>
+              <button type="button" className="big-button" onClick={onLeave}>
+                {buttons.wood}
+              </button>
+            </>
+          ) : (
+            <>
+              <h1>{checkLines.missed}</h1>
+              <button type="button" className="big-button" onClick={onPractice}>
+                {buttons.practice}
+              </button>
+            </>
+          )}
+        </div>
       )}
     </main>
   )

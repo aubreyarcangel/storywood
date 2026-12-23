@@ -1,20 +1,120 @@
+import './pattern.css'
+import { useState } from 'react'
+import { findPattern, findSentence, patterns } from '../../content'
 import type { Pattern } from '../../content/types'
+import { warmUpFor, type ReadingRecord } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
-import { SoundedWord } from '../../ui/SoundedWord'
+import { PairQuestion } from '../questions/PairQuestion'
+import { SpellingQuestion } from '../questions/SpellingQuestion'
 import type { ActivityProps } from '../types'
+import { EndStep } from './EndStep'
+import { ChainScreen, EachInTurn, EachQuestion } from './inTurn'
+import { LessonStep } from './LessonStep'
+import { planSteps, type Step } from './plan'
+import { ReadStep } from './ReadStep'
+import { SentenceStep } from './SentenceStep'
+import { shuffle } from './shuffle'
+import { TrickyStep } from './TrickyStep'
 
 interface Props extends ActivityProps {
   pattern: Pattern
 }
 
-/** The seven steps are being built next. */
-export function PatternActivity({ pattern, onLeave }: Props) {
+/** One pattern, from its lesson to a sentence that uses it. Each sitting picks its chains and words afresh. */
+export function PatternActivity(props: Props) {
+  const [sitting, setSitting] = useState(1)
+  return <Sitting key={sitting} {...props} onAgain={() => setSitting(sitting + 1)} />
+}
+
+function Sitting({ pattern, record, report, onLeave, onAgain }: Props & { onAgain: () => void }) {
+  // Planned once, so that what the child does along the way does not change the steps under them.
+  const [steps] = useState(() => plan(pattern, record))
+  const [at, setAt] = useState(0)
+  const step = steps[at]
+
+  function finishStep() {
+    if (step?.kind === 'lesson') report({ type: 'pattern taught', pattern: pattern.id })
+    if (at === steps.length - 1) report({ type: 'pattern finished', pattern: pattern.id })
+    setAt(at + 1)
+  }
+
   return (
-    <main className="placeholder">
-      <BackToWood onLeave={onLeave} />
-      <h1 style={{ fontSize: '5rem' }}>
-        <SoundedWord word={pattern.example} lit={pattern.sounds} />
-      </h1>
+    <main className="pattern-activity">
+      <header>
+        <BackToWood onLeave={onLeave} />
+        <ol className="trail" role="img" aria-label={`${Math.min(at, steps.length)} of ${steps.length} steps done`}>
+          {steps.map((_, i) => (
+            <li key={i} data-done={i < at || undefined} data-now={i === at || undefined} />
+          ))}
+        </ol>
+      </header>
+      {step ? (
+        <StepScreen
+          key={at}
+          step={step}
+          pattern={pattern}
+          onTrickyTaught={(word) => report({ type: 'tricky word taught', word })}
+          onDone={finishStep}
+        />
+      ) : (
+        <EndStep pattern={pattern} onAgain={onAgain} onLeave={onLeave} />
+      )}
     </main>
   )
+}
+
+function plan(pattern: Pattern, record: ReadingRecord): Step[] {
+  const warmUpFrom = warmUpFor(record, { patterns, sentences: [], stories: [] }, pattern.id).flatMap(
+    (id) => findPattern(id) ?? [],
+  )
+  return planSteps({
+    pattern,
+    warmUpFrom,
+    sentence: findSentence(pattern.sentence),
+    isTaught: (word) => Object.hasOwn(record.trickyWords, word),
+    shuffle,
+  })
+}
+
+interface StepProps {
+  step: Step
+  pattern: Pattern
+  onTrickyTaught: (word: string) => void
+  onDone: () => void
+}
+
+function StepScreen({ step, pattern, onTrickyTaught, onDone }: StepProps) {
+  switch (step.kind) {
+    case 'warm-up':
+    case 'pair':
+      return (
+        <EachQuestion items={step.items} onDone={onDone}>
+          {(item, question) => (
+            <PairQuestion {...item} {...question} lit={step.kind === 'pair' ? pattern.sounds : undefined} />
+          )}
+        </EachQuestion>
+      )
+    case 'lesson':
+      return <LessonStep pattern={pattern} onDone={onDone} />
+    case 'chain':
+      return <ChainScreen chain={step.chain} onDone={onDone} />
+    case 'read':
+      return <ReadStep words={step.words} lit={pattern.sounds} onDone={onDone} />
+    case 'spelling':
+      return (
+        <EachQuestion items={step.words} onDone={onDone}>
+          {(spelling, question) => <SpellingQuestion spelling={spelling} {...question} />}
+        </EachQuestion>
+      )
+    case 'tricky':
+      return (
+        <EachInTurn items={step.words} onDone={onDone}>
+          {(tricky, next) => (
+            <TrickyStep tricky={tricky} onTaught={() => onTrickyTaught(tricky.text)} onDone={next} />
+          )}
+        </EachInTurn>
+      )
+    case 'sentence':
+      return <SentenceStep sentence={step.sentence} lit={pattern.sounds} onDone={onDone} />
+  }
 }

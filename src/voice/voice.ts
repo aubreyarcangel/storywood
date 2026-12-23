@@ -1,3 +1,4 @@
+import type { SoundId } from '../content/sounds'
 import { clips } from './clips'
 import { clipKey, type Speech } from './speech'
 
@@ -27,6 +28,9 @@ export async function say(...speech: readonly Speech[]): Promise<Heard> {
   return 'heard'
 }
 
+/** Whether anything can say this. A letter sound with no recording cannot be said. */
+export const canSay = (speech: Speech): boolean => speech.kind !== 'sound' || clipKey(speech) in clips
+
 /** Stops talking. */
 export function hush(): void {
   turn += 1
@@ -37,7 +41,22 @@ function sayOne(speech: Speech): Promise<boolean> {
   const clip = clips[clipKey(speech)]
   if (clip) return playClip(clip)
   // The device's voice reads a letter sound as a letter name, which would teach the wrong thing. Better to say nothing.
-  return speech.kind === 'sound' ? Promise.resolve(false) : playDeviceVoice(speech.text)
+  return speech.kind === 'sound' ? Promise.resolve(false) : playPieces(speech.text)
+}
+
+/** Sounds as lines write them. The device's voice would read "aaa" as three letter names. */
+const RESPELLED: Readonly<Record<string, SoundId>> = { aaa: 'a', shhh: 'sh', zzz: 'z', vvv: 'v', uh: 'uh', eh: 'e', oo: 'oo' }
+
+/** STAND-IN until lines are recorded whole: the device's voice, with a recording for each sound inside the line. */
+async function playPieces(text: string): Promise<boolean> {
+  const mine = turn
+  for (const piece of text.split(/\b(aaa|shhh|zzz|vvv|uh|eh|oo)\b/)) {
+    if (!/[a-z0-9]/i.test(piece)) continue
+    const sound = RESPELLED[piece]
+    const clip = sound && clips[clipKey({ kind: 'sound', sound })]
+    if (!(await (clip ? playClip(clip) : playDeviceVoice(piece))) || mine !== turn) return false
+  }
+  return true
 }
 
 function playClip(url: string): Promise<boolean> {

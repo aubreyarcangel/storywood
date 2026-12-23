@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { findPattern, patterns } from '../../content'
-import { lines } from '../../content/lines'
+import { buttons, checkLines } from '../../content/lines'
 import { nextInStartingCheck, type StartingCheckAnswer } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
 import { sayLine } from '../../voice/speech'
@@ -28,7 +28,7 @@ export function StartingCheck({ report, onLeave }: Omit<ActivityProps, 'record'>
   useEffect(() => {
     if (!step.done) return
     finish()
-    void say(sayLine(lines.startingCheckEnd))
+    void say(sayLine(checkLines.startingDone))
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [step.done])
 
@@ -45,13 +45,15 @@ export function StartingCheck({ report, onLeave }: Omit<ActivityProps, 'record'>
         <HearAndPick
           key={answers.length}
           {...startingQuestion(pattern, step.question)}
-          {...(answers.length === 0 && { line: lines.startingCheck })}
           onAnswer={(answer) => setAnswers((before) => [...before, { pattern: pattern.id, answer }])}
         />
       ) : (
-        <button type="button" className="big-button" onClick={onLeave}>
-          Go to the wood
-        </button>
+        <>
+          <h1>{checkLines.startingDone}</h1>
+          <button type="button" className="big-button" onClick={onLeave}>
+            {buttons.wood}
+          </button>
+        </>
       )}
     </main>
   )

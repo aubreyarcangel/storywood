@@ -200,6 +200,18 @@
       "pattern": "a_e"
     },
     {
+      "id": "cape",
+      "word": "cape",
+      "kind": "thing",
+      "pattern": "a_e"
+    },
+    {
+      "id": "cane",
+      "word": "cane",
+      "kind": "thing",
+      "pattern": "a_e"
+    },
+    {
       "id": "rope",
       "word": "rope",
       "kind": "thing",

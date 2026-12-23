@@ -1,0 +1,31 @@
+{
+  "approval": "draft",
+  "note": "Everything the app says or shows between words. {word} is always a word from content/words.json. The voice records each line of \"pattern\" whole, once for each word it is used with. A child reads the lines of \"buttons\".",
+  "pattern": {
+    "lessonTap": "Tap each word to hear it.",
+    "pairAsk": "Tap {word}.",
+    "pairMiss": "That one is {word}. Listen.",
+    "chainAsk": "Make {word}.",
+    "readAsk": "Now you read. Say the word out loud, then tap it to check.",
+    "spellAsk": "Spell {word}.",
+    "trickyTap": "This is a tricky word. Tap it to hear it.",
+    "sentenceAsk": "Read this out loud. Tap a word if you need help.",
+    "yes": "Yes! {word}.",
+    "listen": "Listen.",
+    "done": "You did it!"
+  },
+  "checks": {
+    "startingDone": "Thank you! Now I know where we can start.",
+    "begin": "Show me what you remember!",
+    "passed": "You remembered!",
+    "missed": "Nearly! Let's practice, and try again another day."
+  },
+  "buttons": {
+    "readIt": "I read it",
+    "again": "Play again",
+    "wood": "Back to the wood",
+    "practice": "Practice",
+    "next": "Next",
+    "hear": "Hear it again"
+  }
+}

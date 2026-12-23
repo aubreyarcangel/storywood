@@ -70,23 +70,6 @@ button {
   top: max(1rem, env(safe-area-inset-top));
   left: max(1rem, env(safe-area-inset-left));
   z-index: 1;
-  display: grid;
-  place-items: center;
-  width: var(--tap);
-  height: var(--tap);
-  border: 0;
-  border-radius: 50%;
-  background: var(--wood-deep);
-  color: var(--page-raised);
-}
-
-.back-to-wood svg {
-  width: 2rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .sounded-word {
@@ -97,16 +80,16 @@ button {
   line-height: 1.3;
 }
 
-.sounded-word span {
+.letters > span {
   border-radius: 0.12em;
   transition: background-color 120ms;
 }
 
-.sounded-word .is-lit {
+.letters > [data-lit] {
   color: var(--pattern);
 }
 
-.sounded-word .is-sounding {
+.letters > [data-sounding] {
   background: var(--lantern);
 }
 
@@ -155,17 +138,6 @@ button {
   margin: 0;
 }
 
-.big-button {
-  min-width: 12rem;
-  min-height: 5rem;
-  padding: 0 2rem;
-  border: 0;
-  border-radius: 1.5rem;
-  background: var(--wood-deep);
-  color: var(--page-raised);
-  font-size: 2rem;
-}
-
 .quiet-button {
   display: inline-grid;
   place-items: center;
@@ -179,23 +151,4 @@ button {
 
 .quiet-button:disabled {
   opacity: 0.5;
-}
-
-.hear-again {
-  display: grid;
-  place-items: center;
-  width: 7rem;
-  height: 7rem;
-  border: 0;
-  border-radius: 50%;
-  background: var(--lantern);
-}
-
-.hear-again svg {
-  width: 4rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
