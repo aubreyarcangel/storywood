@@ -34,6 +34,11 @@ _Avoid_: Seen, started, unlocked
 Said of a pattern the child has shown they remember on later days. Once known, a pattern stays known.
 _Avoid_: Mastered, passed, complete
 
+**Starting check**:
+A few questions, answered once by tapping, that find where a new child begins. The patterns it finds count as met, not
+known.
+_Avoid_: Placement test, assessment
+
 **Check**:
 A few questions on a met pattern, on a later day than it was last practiced.
 _Avoid_: Quiz, test, review
@@ -46,15 +51,31 @@ _Avoid_: Next level, assignment, quest
 Said of a sentence or story whose every pattern the child has already met. One that is not ready is offered for reading with a grown-up, never locked.
 _Avoid_: Unlocked, available
 
+**Tricky word**:
+A common word the child cannot yet sound out, such as *said*. It is taught by itself before a sentence or story uses it.
+_Avoid_: Sight word, heart word
+
 **Read-to-me**:
-An optional short moment when a child reads aloud and a grown-up marks how it went.
+An optional moment before a story when the child fetches someone to read aloud to, who can mark how it went.
 _Avoid_: Test, assessment
 
 ## Rewards
 
 **Wood**:
-The one place where everything a child earns lives, whichever activity it came from.
+The place a child wanders through to reach every activity, and where everything they earn lives. Each child has their own.
 _Avoid_: Map, home, hub, world
+
+**Clearing**:
+The part of the wood that holds one family of patterns and the creatures hatched there.
+_Avoid_: Level, zone, group
+
+**Lantern**:
+The light in the wood that marks the current suggestion.
+_Avoid_: Arrow, hint, next button
+
+**Treehouse**:
+The part of the wood where stories are read and the shelf stands.
+_Avoid_: Library
 
 **Creature**:
 An animal that hatches when a child first finishes a pattern, and grows as the pattern becomes known. It is never sad and
