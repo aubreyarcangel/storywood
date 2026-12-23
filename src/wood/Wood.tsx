@@ -1,10 +1,10 @@
 import { useMemo } from 'react'
 import type { Route } from '../app/route'
-import type { ClearingId, Pattern } from '../content/types'
-import type { ReadingRecord } from '../record/types'
+import type { Pattern } from '../content/types'
+import { type Catalog, type Day, type ReadingRecord, viewPattern } from '../record'
 import { CLEARING_NAMES, clearingsIn } from './clearings'
-import { stageOf } from './creature'
 import { Lantern } from './Lantern'
+import { hasLily, type LanternSpot } from './lanternSpot'
 import { HEIGHT, isTall, wholeWood } from './layout'
 import { CreatureArt, grassOf, NestArt, PondArt, TileArt, TreeArt } from './standInArt'
 import { Tap } from './Tap'
@@ -12,19 +12,20 @@ import { useWidth } from './useWidth'
 import './wood.css'
 
 interface WoodProps {
-  record: ReadingRecord
   patterns: readonly Pattern[]
-  /** The clearing that holds the suggestion. */
-  lit: ClearingId | undefined
+  catalog: Catalog
+  record: ReadingRecord
+  today: Day
+  lantern: LanternSpot | undefined
   onGo: (route: Route) => void
 }
 
 /** The whole wood on one screen. The treehouse joins it when there are stories to put in it. */
-export function Wood({ record, patterns, lit, onGo }: WoodProps) {
+export function Wood({ patterns, catalog, record, today, lantern, onGo }: WoodProps) {
   const width = useWidth()
   const clearings = useMemo(() => clearingsIn(patterns), [patterns])
   const { radius, spots, path, trees } = useMemo(() => wholeWood(width, [...clearings.keys()]), [width, clearings])
-  const litAt = lit && spots.get(lit)
+  const litAt = lantern && spots.get(lantern.in)
 
   // What stands lower on the screen is nearer, so it is drawn later.
   const standing = [
@@ -47,7 +48,7 @@ export function Wood({ record, patterns, lit, onGo }: WoodProps) {
               <g key={pattern.id} transform={nestInMiniature(i, inside.length)}>
                 <NestArt />
                 <g transform="translate(0 6)">
-                  <CreatureArt pattern={pattern.id} stage={stageOf(record, pattern.id)} />
+                  <CreatureArt pattern={pattern.id} stage={viewPattern(record, pattern.id, today).creature} />
                 </g>
                 <g transform="translate(0 28)">
                   <TileArt label={pattern.label} />
@@ -55,7 +56,7 @@ export function Wood({ record, patterns, lit, onGo }: WoodProps) {
               </g>
             ))}
             <g transform={inside.length > 1 ? 'translate(40 78) scale(.4)' : 'translate(104 42) scale(.4)'}>
-              <PondArt />
+              <PondArt lily={hasLily(record, catalog, inside)} />
             </g>
           </Tap>
         ),

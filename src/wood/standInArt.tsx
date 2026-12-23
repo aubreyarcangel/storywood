@@ -3,7 +3,7 @@
  * pictures replace what is in here and nothing else changes. Each piece is drawn around the point where it stands.
  */
 import type { ClearingId, PatternId } from '../content/types'
-import type { Stage } from './creature'
+import type { PatternView } from '../record'
 import type { Spot } from './layout'
 
 const LAND: Record<ClearingId, { leaf: string; leafLight: string; grass: string; trunk: string }> = {
@@ -12,6 +12,8 @@ const LAND: Record<ClearingId, { leaf: string; leafLight: string; grass: string;
   'magic-e': { leaf: '#7a4f92', leafLight: '#9063a6', grass: '#a9bf62', trunk: '#6a4528' },
   'gliding-vowels': { leaf: '#c0713a', leafLight: '#d68a45', grass: '#c3bd58', trunk: '#6a4528' },
 }
+type Stage = PatternView['creature']
+
 const INK = '#231a16'
 const land = (spot: Spot) => LAND[spot === 'treehouse' ? 'short-vowels' : spot]
 
@@ -125,8 +127,10 @@ const CREATURES: Record<PatternId, typeof cat> = {
   'ou-ow': owl,
 }
 
+const SIZES = { baby: 0.7, growing: 0.9, grown: 1.12 }
+
 export function CreatureArt({ pattern, stage }: { pattern: PatternId; stage: Stage }) {
-  if (stage !== 'egg') return <g transform={`scale(${stage === 'grown' ? 1.12 : 0.74})`}>{CREATURES[pattern] ?? owl}</g>
+  if (stage !== 'egg') return <g transform={`scale(${SIZES[stage]})`}>{CREATURES[pattern] ?? owl}</g>
   return (
     <>
       <ellipse cy="-46" rx="38" ry="48" fill="#f4ead8" />
@@ -164,12 +168,18 @@ export function TileArt({ label }: { label: string }) {
   )
 }
 
-export function PondArt() {
+export function PondArt({ lily }: { lily: boolean }) {
   return (
     <>
       <ellipse className="ring" rx="150" ry="58" fill="#e6d6a4" />
       <ellipse rx="136" ry="49" fill="#3b93b8" />
       <path d="M-84-10q34-16 68 0M10 18q34-14 68 0" fill="none" stroke="#a5dbe8" strokeWidth="6" strokeLinecap="round" />
+      {lily && (
+        <g transform="translate(-34 14)">
+          <ellipse rx="34" ry="12" fill="#4f9b4a" />
+          <path d="M0-4q-34-10-26-32q14 4 26 20q-4-26 0-36q6 12 0 36q12-16 26-20q8 22-26 32" fill="#f6b4cb" />
+        </g>
+      )}
     </>
   )
 }

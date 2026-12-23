@@ -5,6 +5,7 @@ test('a child goes from the wood to a pattern, taps its word and comes back', as
   const voice = await giveVoice(page)
   await page.goto('/')
   await page.getByRole('button', { name: 'Short vowels' }).click()
+  await expect(page.getByTestId('lantern')).toBeVisible()
   await page.getByRole('button', { name: 'Short a' }).click()
   await page.getByRole('button', { name: 'cat', exact: true }).click()
   await expect.poll(voice.spoken).toEqual(['/k/', '/a/', '/t/', 'cat'])

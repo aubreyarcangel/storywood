@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Route } from '../app/route'
-import type { ClearingId, Pattern, PatternId } from '../content/types'
-import type { ReadingRecord } from '../record/types'
+import type { ClearingId, Pattern } from '../content/types'
+import { type Catalog, type Day, type PatternView, type ReadingRecord, viewPattern } from '../record'
 import { BackToWood } from '../ui/BackToWood'
 import { CLEARING_NAMES } from './clearings'
-import { type Stage, stageOf } from './creature'
 import { Lantern } from './Lantern'
+import { hasLily, type LanternSpot } from './lanternSpot'
 import { HEIGHT, insideClearing, isTall, steadyRandom } from './layout'
 import { CreatureArt, grassOf, NestArt, PondArt, TileArt, TreeArt } from './standInArt'
 import { Tap } from './Tap'
@@ -16,27 +16,37 @@ interface ClearingProps {
   clearing: ClearingId
   /** This clearing's patterns, in the order they are taught. */
   patterns: readonly Pattern[]
+  catalog: Catalog
+  /** Whose wood this is, so that one child's creatures are not mistaken for another's. */
+  childId: string
   record: ReadingRecord
-  /** The suggested pattern, wherever in the wood it is. */
-  suggested: PatternId | undefined
+  today: Day
+  /** Where the lantern belongs, here or elsewhere in the wood. */
+  lantern: LanternSpot | undefined
   onGo: (route: Route) => void
 }
 
 /** How each creature looked when the child last saw it, so that a new one can be seen to hatch or grow. */
-const lastSeen = new Map<PatternId, Stage>()
+const lastSeen = new Map<string, PatternView['creature']>()
 
 /** Inside one clearing: a nest for each pattern, and the pond for sentences. */
-export function Clearing({ clearing, patterns, record, suggested, onGo }: ClearingProps) {
+export function Clearing({ clearing, patterns, catalog, childId, record, today, lantern, onGo }: ClearingProps) {
   const width = useWidth()
   const { size, nests, pond } = insideClearing(width, patterns.length)
   const trees = useMemo(() => edge(width), [width])
   const [before] = useState(() => new Map(lastSeen))
   useEffect(() => {
-    for (const { id } of patterns) lastSeen.set(id, stageOf(record, id))
-  }, [patterns, record])
+    for (const { id } of patterns) lastSeen.set(`${childId}/${id}`, viewPattern(record, id, today).creature)
+  }, [childId, patterns, record, today])
 
-  const lit = nests[patterns.findIndex(({ id }) => id === suggested)]
   const tall = isTall(width)
+  // When the suggestion is somewhere else, the lantern waits by the way out, whose button is sized in pixels.
+  const pixel = HEIGHT / innerHeight
+  let lit = { x: 128 * pixel, y: Math.max(170, 80 * pixel) }
+  if (lantern?.in === clearing) {
+    const nest = nests[patterns.findIndex(({ id }) => id === lantern.by)]
+    lit = nest ? { x: nest.x - 120 * size, y: nest.y + 66 * size } : { x: pond.x - 165 * size, y: pond.y + 26 * size }
+  }
 
   return (
     <main className="wood">
@@ -53,8 +63,9 @@ export function Clearing({ clearing, patterns, record, suggested, onGo }: Cleari
         {patterns.map((pattern, i) => {
           const at = nests[i]
           if (!at) return null
-          const stage = stageOf(record, pattern.id)
-          const changed = before.has(pattern.id) && before.get(pattern.id) !== stage
+          const stage = viewPattern(record, pattern.id, today).creature
+          const seen = before.get(`${childId}/${pattern.id}`)
+          const changed = seen !== undefined && seen !== stage
           return (
             <Tap key={pattern.id} name={pattern.spokenName} x={at.x} y={at.y} size={size} onTap={() => onGo({ place: 'pattern', id: pattern.id })}>
               <rect x="-100" y="-145" width="200" height="270" fill="transparent" />
@@ -71,12 +82,9 @@ export function Clearing({ clearing, patterns, record, suggested, onGo }: Cleari
           )
         })}
         <Tap name="Sentences" x={pond.x} y={pond.y} size={size} onTap={() => onGo({ place: 'sentences' })}>
-          <PondArt />
+          <PondArt lily={hasLily(record, catalog, patterns)} />
         </Tap>
-        {suggested && (
-          // When the suggestion is somewhere else, the lantern waits by the way out.
-          <Lantern screen={clearing} at={lit ? { x: lit.x - 120 * size, y: lit.y + 66 * size } : { x: tall ? 250 : 190, y: 170 }} size={tall ? 0.8 : 1.05} width={width} />
-        )}
+        {lantern && <Lantern screen={clearing} at={lit} size={tall ? 0.8 : 1.05} width={width} />}
       </svg>
     </main>
   )

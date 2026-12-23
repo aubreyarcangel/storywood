@@ -3,23 +3,26 @@ import { SentenceActivity } from '../activities/sentence/SentenceActivity'
 import { StoryActivity } from '../activities/story/StoryActivity'
 import type { ActivityProps } from '../activities/types'
 import { findPattern, patterns } from '../content'
-import { addAnswer, finishPattern, hasMet } from '../record/record'
-import { useReadingRecord } from '../record/useReadingRecord'
+import { dayOf, emptyRecord, suggest } from '../record'
 import { Clearing } from '../wood/Clearing'
 import { clearingsIn, isClearing } from '../wood/clearings'
+import { lanternSpot } from '../wood/lanternSpot'
 import { Wood } from '../wood/Wood'
 import { go, useRoute } from './route'
+import { catalog, saving, useSaving } from './saving'
+
+const nothingYet = emptyRecord()
 
 const clearings = clearingsIn(patterns)
 
 export function App() {
   const route = useRoute()
-  const [record, change] = useReadingRecord()
+  const child = useSaving().current
+  const record = child?.record ?? nothingYet
 
   const activity: ActivityProps = {
     record,
-    onAnswer: (answer) => change((before, today) => addAnswer(before, answer, today)),
-    onFinish: () => {},
+    report: saving.record,
     onLeave: () => go({ place: 'wood' }),
   }
 
@@ -28,22 +31,18 @@ export function App() {
   if (route.place === 'pattern') {
     const pattern = findPattern(route.id)
     if (pattern) {
-      return (
-        <PatternActivity
-          key={pattern.id}
-          {...activity}
-          pattern={pattern}
-          onLeave={() => go({ place: 'clearing', id: pattern.clearing })}
-          onFinish={() => change((before, today) => finishPattern(before, pattern.id, today))}
-        />
-      )
+      const backToClearing = () => go({ place: 'clearing', id: pattern.clearing })
+      return <PatternActivity key={pattern.id} {...activity} onLeave={backToClearing} pattern={pattern} />
     }
   }
-  // PLACEHOLDER until the reading record makes the suggestion: the first pattern the child has not met.
-  const suggested = patterns.find(({ id }) => !hasMet(record, id))
+
+  const today = dayOf(new Date())
+  const lantern = lanternSpot(suggest(record, catalog, today), catalog, patterns)
   if (route.place === 'clearing' && isClearing(route.id)) {
     const inside = clearings.get(route.id)
-    if (inside) return <Clearing key={route.id} clearing={route.id} patterns={inside} record={record} suggested={suggested?.id} onGo={go} />
+    if (inside) {
+      return <Clearing key={route.id} clearing={route.id} patterns={inside} catalog={catalog} childId={child?.id ?? ''} record={record} today={today} lantern={lantern} onGo={go} />
+    }
   }
-  return <Wood record={record} patterns={patterns} lit={suggested?.clearing} onGo={go} />
+  return <Wood patterns={patterns} catalog={catalog} record={record} today={today} lantern={lantern} onGo={go} />
 }
