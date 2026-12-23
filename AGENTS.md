@@ -1,0 +1,27 @@
+# Storywood
+
+A phonics and reading app for early elementary children (kindergarten to about second grade). It is a new codebase,
+inspired by three earlier web games: Spell Book, Story Time and Word Magic. What each one does, and what is worth
+carrying over, is in `docs/research/source-games.md`. Take ideas from them, not code.
+
+**Status:** planning. No stack, architecture or visual direction has been chosen. Do not start building the app until
+the design interview is finished and its decisions are recorded here.
+
+## Rules
+
+- **This repository is public.** Never commit a real name, a school, a teacher, or anything about a particular child:
+  not in code, docs, commits, issues or pull requests. Write "the child".
+
+## Skills
+
+Skills live in `.agents/skills/`, where any agent can read them. Claude Code finds the same files through links in
+`.claude/skills/`. If your agent does not discover skills by itself, open `.agents/skills/<name>/SKILL.md` and follow it.
+Sources, versions and how to update them are in `third_party/README.md`.
+
+- **Engineering:** Matt Pocock's set. `ask-matt` says which one fits.
+- **Design:** `frontend-design`, `impeccable` and `hallmark`. Use them for anything a person sees.
+
+## Domain docs
+
+One context: terms go in `GLOSSARY.md` and hard-to-reverse decisions in `docs/adr/`. Both are created when the first
+term or decision is settled. Use the glossary's words in code, tests and issues.
