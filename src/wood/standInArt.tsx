@@ -122,9 +122,9 @@ const CREATURES: Record<PatternId, typeof cat> = {
   'short-a': cat,
   'short-vowels': pig,
   sh: sheep,
-  'a-e': snake,
-  'o-e': mole,
-  'ou-ow': owl,
+  a_e: snake,
+  o_e: mole,
+  ou: owl,
 }
 
 const SIZES = { baby: 0.7, growing: 0.9, grown: 1.12 }

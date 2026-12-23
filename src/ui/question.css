@@ -323,6 +323,12 @@
   font-size: clamp(2.5rem, 8vw, 4.5rem);
 }
 
+.end-word {
+  margin: 0;
+  font-size: clamp(4rem, 15vw, 8rem);
+  line-height: 1.1;
+}
+
 .end-choices {
   display: flex;
   flex-wrap: wrap;

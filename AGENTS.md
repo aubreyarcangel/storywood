@@ -21,6 +21,7 @@ design interview, so read it first.
 
 `npm run dev` runs the app. `npm run check` runs the types, lint, unit tests and build. `npm run e2e` plays through the app
 at iPad and phone size. Run both before pushing.
+`npm run one-page` builds a page that can be hosted anywhere, in `dist-page/`, to share before there is a live site.
 
 | Folder | What it holds |
 |---|---|
