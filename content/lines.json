@@ -1,0 +1,18 @@
+{
+  "approval": "draft",
+  "note": "Everything the voice says between words. {word} is always a word from the pattern's own approved list. The voice records each finished line whole.",
+  "pattern": {
+    "lessonTap": "Tap each word to hear it.",
+    "pairAsk": "Tap {word}.",
+    "pairMiss": "That one is {word}. Listen.",
+    "chainAsk": "Make {word}.",
+    "readAsk": "Now you read. Say the word out loud, then tap it to check.",
+    "readNext": "Say it, then tap it.",
+    "spellAsk": "Spell {word}.",
+    "trickyTap": "This is a tricky word. Tap it to hear it.",
+    "sentenceAsk": "Read this out loud. Tap a word if you need help.",
+    "yes": "Yes! {word}.",
+    "listen": "Listen.",
+    "done": "You did it!"
+  }
+}

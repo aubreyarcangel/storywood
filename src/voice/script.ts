@@ -1,0 +1,35 @@
+import { line } from '../content/lines'
+import type { Pattern, Sentence, Word } from '../content/types'
+import { clipKey, sayLine, saySound, sayWord, type Speech } from './speech'
+
+/** Everything a child can hear in one pattern: the list to record from, each thing once. */
+export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Speech[] {
+  const about = (name: Parameters<typeof line>[0]) => (word: Word) => sayLine(line(name, word))
+  const pairs = pattern.pairs.flatMap((pair) => [pair.word, pair.other])
+  const made = pattern.chains.flatMap((chain) => chain.steps.map((step) => step.word))
+  const spelled = pattern.spelling.map((spelling) => spelling.word)
+  const words = [
+    pattern.example,
+    ...pattern.lesson.words,
+    ...pairs,
+    ...pattern.chains.map((chain) => chain.start),
+    ...made,
+    ...spelled,
+    ...(sentence?.words ?? []),
+  ]
+  const speech = [
+    ...(['lessonTap', 'readAsk', 'readNext', 'trickyTap', 'sentenceAsk', 'listen', 'done'] as const).map((name) =>
+      sayLine(line(name)),
+    ),
+    ...pattern.lesson.lines.map(sayLine),
+    ...pairs.flatMap((word) => [about('pairAsk')(word), about('pairMiss')(word)]),
+    ...made.map(about('chainAsk')),
+    ...spelled.map(about('spellAsk')),
+    ...[...pairs, ...made, ...spelled].map(about('yes')),
+    ...(sentence ? [sayLine(sentence.text), ...sentence.trickyWords.map((tricky) => sayLine(tricky.line))] : []),
+    ...words.map(sayWord),
+    ...words.flatMap((word) => word.parts.map((part) => saySound(part.sound))),
+    ...pattern.sounds.map(saySound),
+  ]
+  return [...new Map(speech.map((one) => [clipKey(one), one])).values()]
+}

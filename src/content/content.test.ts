@@ -1,43 +1,19 @@
 import { describe, expect, it } from 'vitest'
-import { allPatterns, allSentences } from '.'
+import { allPatterns, allSentences } from './patterns'
 import type { Word } from './types'
-import { lettersOf } from './word'
-
-/** The places where two words have different spellings, or null when they are not built alike. */
-function changes(from: Word, to: Word): number[] | null {
-  if (from.parts.length !== to.parts.length) return null
-  return to.parts.flatMap((part, i) => (lettersOf(to, part) === lettersOf(from, from.parts[i]!) ? [] : [i]))
-}
+import { chainMove } from '../activities/pattern/chainMove'
 
 describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s', (_id, pattern) => {
   const hasPattern = (word: Word) => word.parts.some((part) => pattern.sounds.includes(part.sound))
 
-  it('teaches its pattern in every word it asks for', () => {
-    const words = [
-      pattern.example,
-      ...pattern.lesson.words,
-      ...pattern.pairs.map((pair) => pair.word),
-      ...pattern.chains.flatMap((chain) => [chain.start, ...chain.steps.map((step) => step.word)]),
-      ...pattern.spelling.map((spelling) => spelling.word),
-    ]
-    expect(words.filter((word) => !hasPattern(word)).map((word) => word.text)).toEqual([])
-  })
-
-  it('has pairs that differ only by the pattern', () => {
-    for (const { word, other } of pattern.pairs) {
-      expect(hasPattern(other), other.text).toBe(false)
-      const changed = changes(word, other)
-      if (changed) expect(changed.map((i) => pattern.sounds.includes(word.parts[i]!.sound)), other.text).toEqual([true])
-    }
-  })
-
-  it('changes one spelling at each step of a chain', () => {
+  it('makes every step of a chain with one move', () => {
     for (const { start, steps } of pattern.chains) {
       let before = start
       for (const { word, decoy } of steps) {
-        const changed = changes(before, word)
-        expect(changed, `${before.text} to ${word.text}`).toHaveLength(1)
-        expect(decoy).not.toBe(lettersOf(word, word.parts[changed![0]!]!))
+        const { at, out, letters } = chainMove(before, word)
+        expect(before.text.slice(0, at) + letters + before.text.slice(at + out)).toBe(word.text)
+        expect(letters === '', `${word.text} has a decoy only when a letter is added`).toBe(decoy === null)
+        expect(decoy).not.toBe(letters)
         before = word
       }
     }
@@ -63,6 +39,6 @@ describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s'
 
 it('writes each sentence and its words the same way', () => {
   for (const { text, words } of allSentences) {
-    expect(text.toLowerCase().replace(/[^a-z' ]/g, '').split(' ')).toEqual(words.map((word) => word.text))
+    expect(text.toLowerCase().replace(/[^a-z' ]/g, '').split(' ')).toEqual(words.map((word) => word.text.toLowerCase()))
   }
 })

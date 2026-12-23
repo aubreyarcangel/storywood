@@ -25,7 +25,8 @@ export type SentenceId = string
 export type StoryId = string
 
 /** A family of patterns shares a clearing in the wood. */
-export type ClearingId = 'short-vowels' | 'two-letters-one-sound' | 'magic-e' | 'gliding-vowels'
+export const CLEARINGS = ['short-vowels', 'two-letters-one-sound', 'magic-e', 'gliding-vowels'] as const
+export type ClearingId = (typeof CLEARINGS)[number]
 
 export interface Pattern {
   id: PatternId
@@ -40,7 +41,7 @@ export interface Pattern {
   /** The sounds that belong to this pattern. Their letters light up. */
   sounds: readonly SoundId[]
   lesson: Lesson
-  /** Two words that differ only by the pattern. The child hears the first and taps it. */
+  /** Two words that differ only by the pattern. The voice asks for either. */
   pairs: readonly Pair[]
   chains: readonly Chain[]
   /** Words to spell, with their tiles in the order they are laid out. */
@@ -50,9 +51,9 @@ export interface Pattern {
 }
 
 export interface Lesson {
-  /** What the voice teaches, one line at a time. */
+  /** What the voice teaches. */
   lines: readonly string[]
-  /** Words that show the pattern, sounded out one after another. */
+  /** Words that show the pattern, for the child to tap and hear. */
   words: readonly Word[]
 }
 
@@ -69,8 +70,8 @@ export interface Chain {
 
 export interface ChainStep {
   word: Word
-  /** The wrong tile offered beside the right one. */
-  decoy: string
+  /** The wrong tile offered beside the right one, or null when a letter is taken away. */
+  decoy: string | null
 }
 
 export interface SpellingWord {
@@ -85,8 +86,18 @@ export interface Sentence {
   approval: Approval
   /** The pattern this sentence practices. */
   pattern: PatternId
-  /** Every other pattern a child needs before it is ready. */
+  /** Every pattern a child must have met before it is ready. */
   needs: readonly PatternId[]
   text: string
   words: readonly Word[]
+  /** The common words in it that a child cannot sound out yet. */
+  trickyWords: readonly TrickyWord[]
+}
+
+export interface TrickyWord {
+  text: string
+  /** The letters that do not make their usual sounds. */
+  odd: readonly string[]
+  /** What the voice says about them. */
+  line: string
 }

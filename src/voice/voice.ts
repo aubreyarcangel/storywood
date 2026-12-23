@@ -27,6 +27,9 @@ export async function say(...speech: readonly Speech[]): Promise<Heard> {
   return 'heard'
 }
 
+/** Whether anything can say this. A letter sound with no recording cannot be said. */
+export const canSay = (speech: Speech): boolean => speech.kind !== 'sound' || clipKey(speech) in clips
+
 /** Stops talking. */
 export function hush(): void {
   turn += 1
