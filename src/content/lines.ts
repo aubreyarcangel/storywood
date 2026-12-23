@@ -12,3 +12,6 @@ export function line(name: LineName, word?: Word): string {
 
 /** The words on buttons. */
 export const buttons = written.buttons
+
+/** What the voice says in the starting check and the later checks. */
+export const lines = written.checks

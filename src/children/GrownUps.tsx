@@ -1,0 +1,177 @@
+import { useState } from 'react'
+import type { Route } from '../app/route'
+import { saving, useSaving } from '../app/saving'
+import type { Child } from '../record'
+import { BackToWood } from '../ui/BackToWood'
+import { keepFile } from './backupFile'
+import { nameOf } from './nameOf'
+import { SavingNotice } from './SavingNotice'
+import './children.css'
+
+/** Names, removing a child, and the backup file. */
+export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route: Route) => void }) {
+  const { children } = useSaving()
+  return (
+    <main className="screen grown-ups">
+      <BackToWood onLeave={onLeave} />
+      <h1>For grown-ups</h1>
+      <SavingNotice />
+      <section>
+        <h2>Children</h2>
+        {children.length === 0 && <p>No children yet.</p>}
+        <ul>
+          {children.map((child) => (
+            <ChildRow key={child.id} child={child} onGo={onGo} />
+          ))}
+        </ul>
+      </section>
+      <Backup hasChildren={children.length > 0} />
+    </main>
+  )
+}
+
+function ChildRow({ child, onGo }: { child: Child; onGo: (route: Route) => void }) {
+  const [doing, setDoing] = useState<'nothing' | 'renaming' | 'removing'>('nothing')
+  const close = () => setDoing('nothing')
+  return (
+    <li>
+      <div className="row">
+        <strong>{nameOf(child)}</strong>
+        <button type="button" className="quiet-button" onClick={() => setDoing('renaming')}>
+          Rename
+        </button>
+        <button type="button" className="quiet-button" onClick={() => setDoing('removing')}>
+          Remove
+        </button>
+        {!child.record.startingCheckOn && (
+          <button
+            type="button"
+            className="quiet-button"
+            onClick={() => {
+              saving.chooseChild(child.id)
+              onGo({ place: 'starting-check' })
+            }}
+          >
+            Find where to start
+          </button>
+        )}
+      </div>
+      {doing === 'renaming' && <Rename child={child} onClose={close} />}
+      {doing === 'removing' && <Remove child={child} onClose={close} />}
+    </li>
+  )
+}
+
+function Rename({ child, onClose }: { child: Child; onClose: () => void }) {
+  const [name, setName] = useState(child.name)
+  return (
+    <form
+      className="row"
+      onSubmit={(event) => {
+        event.preventDefault()
+        saving.renameChild(child.id, name.trim())
+        onClose()
+      }}
+    >
+      <label>
+        New name
+        <input value={name} maxLength={30} autoComplete="off" onChange={(event) => setName(event.target.value)} />
+      </label>
+      <button type="submit" className="quiet-button">
+        Save name
+      </button>
+      <button type="button" className="quiet-button" onClick={onClose}>
+        Cancel
+      </button>
+    </form>
+  )
+}
+
+/** Typing a word first keeps a curious child from removing someone's progress with two taps. */
+function Remove({ child, onClose }: { child: Child; onClose: () => void }) {
+  const [typed, setTyped] = useState('')
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault()
+        saving.removeChild(child.id)
+      }}
+    >
+      <p>
+        This removes everything {nameOf(child)} has learned and earned on this device. It can only come back from a backup, so
+        save one first.
+      </p>
+      <div className="row">
+        <label>
+          Type “remove” to go on
+          <input value={typed} autoComplete="off" autoCapitalize="none" onChange={(event) => setTyped(event.target.value)} />
+        </label>
+        <button type="submit" className="quiet-button" disabled={typed.trim().toLowerCase() !== 'remove'}>
+          Remove {nameOf(child)}
+        </button>
+        <button type="button" className="quiet-button" onClick={onClose}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  )
+}
+
+const REFUSED = {
+  damaged: 'That file is not a Storywood backup, or it is damaged. Nothing was changed.',
+  'from a newer app':
+    'That backup was made by a newer version of Storywood. Close Storywood, open it again, and try once more. Nothing was changed.',
+}
+
+function Backup({ hasChildren }: { hasChildren: boolean }) {
+  const [message, setMessage] = useState('')
+
+  async function restore(file: File) {
+    const result = saving.restoreBackup(await file.text())
+    if ('problem' in result) setMessage(REFUSED[result.problem])
+    else setMessage(`Restored ${result.restored} ${result.restored === 1 ? 'child' : 'children'}.`)
+  }
+
+  return (
+    <section>
+      <h2>Backup</h2>
+      <p>
+        Progress is kept only on this device. A backup is a file with every child’s name and progress. Keep it somewhere
+        private.
+      </p>
+      <div className="row">
+        <button
+          type="button"
+          className="quiet-button"
+          disabled={!hasChildren}
+          onClick={async () => {
+            const result = await keepFile(saving.makeBackup())
+            setMessage(result === 'kept' ? 'Your backup file is ready.' : '')
+          }}
+        >
+          Save a backup
+        </button>
+        <label className="quiet-button file-button">
+          Restore a backup
+          <input
+            type="file"
+            accept=".json,application/json"
+            onChange={(event) => {
+              const file = event.target.files?.[0]
+              // Cleared, so choosing the same file again still counts as a change.
+              event.target.value = ''
+              if (file) void restore(file)
+            }}
+          />
+        </label>
+      </div>
+      <p>Restoring adds to what is here. It never takes progress away.</p>
+      <p role="status">{message}</p>
+      <h2>Keep progress safe on an iPad</h2>
+      <p>
+        Add Storywood to the home screen and always open it from there. Safari can delete a website’s saved progress when it
+        has not been visited for a while.
+      </p>
+    </section>
+  )
+}

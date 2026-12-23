@@ -40,3 +40,12 @@ function isSound(name: string | undefined): name is SoundId {
 export function lettersOf(word: Word, part: WordPart): string {
   return part.at.map((place) => word.text[place]).join('')
 }
+
+/** The word's spellings as they are written in `content/`, with magic e as "a_e". */
+export function graphemesOf(word: Word): string[] {
+  return word.parts.map((part) => {
+    const letters = lettersOf(word, part)
+    const split = part.at.length === 2 && part.at[1]! - part.at[0]! > 1
+    return split ? [...letters].join('_') : letters
+  })
+}

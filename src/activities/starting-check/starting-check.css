@@ -1,0 +1,24 @@
+.word-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.word-choice {
+  min-width: 11rem;
+  min-height: 7rem;
+  padding: 0 1.5rem;
+  border: 4px solid transparent;
+  border-radius: 1.5rem;
+  background: var(--page-raised);
+  font-size: 3.5rem;
+}
+
+.word-choice[aria-pressed='true'] {
+  border-color: var(--lantern);
+}
+
+.word-choice:disabled {
+  color: var(--ink-soft);
+}

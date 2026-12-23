@@ -15,10 +15,13 @@ export interface StartingCheckAnswer {
 
 export type StartingCheckStep =
   /** Ask a question on this pattern. `question` counts from 0 within the pattern, so each can be a different one. */
-  | { done: false; ask: PatternId; question: number }
+  | { done: false; ask: PatternId; question: number; found: PatternId[] }
   | { done: true; found: PatternId[] }
 
-/** What the starting check does next, worked out from every first answer so far, in order. */
+/**
+ * What the starting check does next, and what it has found so far. A child who leaves early keeps that. It is worked out
+ * from every first answer so far, in order.
+ */
 export function nextInStartingCheck(catalog: Catalog, answers: readonly StartingCheckAnswer[]): StartingCheckStep {
   const found: PatternId[] = []
   let notFound = 0
@@ -33,7 +36,7 @@ export function nextInStartingCheck(catalog: Catalog, answers: readonly Starting
     } else if (count('unheard') >= UNHEARD_TO_STOP) {
       break
     } else {
-      return { done: false, ask: id, question: mine.length }
+      return { done: false, ask: id, question: mine.length, found }
     }
   }
   return { done: true, found }

@@ -1,0 +1,101 @@
+import { describe, expect, it } from 'vitest'
+import { allStories } from '../../content/stories'
+import { advance, answersOf, newSession, resumed, type StoryEvent, type StorySession } from './session'
+
+const story = allStories.find((s) => s.id === 'the-cake')!
+
+const after = (events: StoryEvent[], from: StorySession = newSession(story, story.trickyWords)) =>
+  events.reduce((session, event) => advance(story, session, event), from)
+
+const forward: StoryEvent = { type: 'turn', by: 1 }
+const back: StoryEvent = { type: 'turn', by: -1 }
+const pick = (picture: string): StoryEvent => ({ type: 'pick', picture })
+const next: StoryEvent = { type: 'next-question' }
+const readAll: StoryEvent[] = [{ type: 'begin', readingTo: 'nobody' }, ...story.pages.map(() => forward)]
+const heard: StoryEvent = { type: 'heard' }
+const answerAll = story.questions.flatMap((q) => [heard, pick(q.answer), next])
+const lookAll = story.pages.map(() => forward)
+
+describe('reading a story', () => {
+  it('goes invitation, reading, questions, pictures, done', () => {
+    expect(newSession(story, story.trickyWords).stage).toBe('invitation')
+    expect(after(readAll.slice(0, 1)).stage).toBe('reading')
+    expect(after(readAll).stage).toBe('questions')
+    expect(after([...readAll, ...answerAll]).stage).toBe('pictures')
+    expect(after([...readAll, ...answerAll, ...lookAll]).stage).toBe('done')
+  })
+
+  it('teaches the tricky words the child has not been taught, one at a time, before reading', () => {
+    const fresh = newSession(story, story.trickyWords.slice(2))
+    expect(fresh.toTeach).toEqual(story.trickyWords.slice(0, 2))
+    const one = after([readAll[0]!, { type: 'word-taught' }], fresh)
+    expect(one.stage).toBe('tricky-words')
+    expect(after([{ type: 'word-taught' }], one).stage).toBe('reading')
+  })
+
+  it('turns back, but not past the first page', () => {
+    const reading = after(readAll.slice(0, 1))
+    expect(after([forward, back], reading).page).toBe(0)
+    expect(after([back], reading)).toBe(reading)
+  })
+
+  it('lists each word sounded out once, and only while reading', () => {
+    const help: StoryEvent = { type: 'sound-out', word: 'cake' }
+    const read = after([readAll[0]!, help, help, ...readAll.slice(1), { type: 'sound-out', word: 'pig' }])
+    expect(read.helped).toEqual(['cake'])
+  })
+})
+
+describe('the questions', () => {
+  const asking = after([...readAll, heard])
+
+  it('counts the first pick only', () => {
+    const answered = after([pick('hen'), pick('pig')], asking)
+    expect(answered.answers).toEqual([{ right: false, scored: true }])
+    expect(answered.settled).toBe(true)
+  })
+
+  it('shows the answer after two misses', () => {
+    expect(after([pick('hen')], asking).settled).toBe(false)
+    expect(after([pick('hen'), pick('fox')], asking).settled).toBe(true)
+  })
+
+  it('takes no more than one miss from tapping the same wrong picture twice', () => {
+    expect(after([pick('hen'), pick('hen')], asking).settled).toBe(false)
+  })
+
+  it('does not score a question answered before it was heard', () => {
+    const answered = after([...readAll, pick('pig'), next, heard, pick('dish')])
+    expect(answered.answers).toEqual([
+      { right: true, scored: false },
+      { right: true, scored: true },
+    ])
+  })
+
+  it('will not move on before the question is settled', () => {
+    expect(after([next], asking)).toBe(asking)
+  })
+})
+
+describe('what the reading record hears', () => {
+  it('is one answer for each question', () => {
+    const done = after([...readAll, heard, pick('hen'), pick('pig'), next, pick('dish'), next, heard, pick('hen'), next])
+    expect(answersOf(done)).toEqual(['missed', 'unheard', 'right'])
+  })
+})
+
+describe('picking a reading up again', () => {
+  it('works from any step', () => {
+    let session = newSession(story, story.trickyWords)
+    for (const event of [...readAll, ...answerAll, ...lookAll]) {
+      session = resumed(story, JSON.parse(JSON.stringify(advance(story, session, event))))!
+    }
+    expect(session.stage).toBe('done')
+  })
+
+  it('starts again when the story has changed, or the saved reading is not one', () => {
+    const saved = after(readAll)
+    expect(resumed({ ...story, pages: story.pages.slice(1) }, saved)).toBeNull()
+    for (const junk of [undefined, null, 'x', {}]) expect(resumed(story, junk)).toBeNull()
+  })
+})

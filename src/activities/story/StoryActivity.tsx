@@ -1,12 +1,315 @@
+import { useEffect, useRef, useState } from 'react'
+import { trickyWord } from '../../content/spellings'
+import { lines } from '../../content/stories'
+import type { Story, StoryPage } from '../../content/story'
+import type { ReadingMark } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
-import type { ActivityProps } from '../types'
+import { TrickyWordCard } from '../../ui/TrickyWordCard'
+import { sayLine } from '../../voice/speech'
+import { hush, say } from '../../voice/voice'
+import { standIn, thingsOn } from './pictures'
+import { advance, newSession, resumed, type StoryEvent, type StorySession } from './session'
+import { StoryText } from './StoryText'
+import './story.css'
 
-/** PLACEHOLDER. The story activity is being built separately. */
-export function StoryActivity({ onLeave }: ActivityProps) {
+interface Props {
+  story: Story
+  /** False when the story has a pattern the child has not met. It can still be read. */
+  ready: boolean
+  /** Tricky words the child has already been taught. */
+  taught: readonly string[]
+  /** A reading left partway through, to pick up again. */
+  saved: unknown
+  /** Called after every step before the end, so that stopping loses nothing. */
+  onPause: (session: StorySession) => void
+  onWordTaught: (word: string) => void
+  /** Called once, when the story is finished and goes on the shelf. */
+  onFinish: (session: StorySession) => void
+  /** Called when someone says how the reading went, after the story is finished. */
+  onMark: (mark: ReadingMark, session: StorySession) => void
+  onTreehouse: () => void
+  onLeave: () => void
+}
+
+/** One story, from the invitation to the shelf. */
+export function StoryActivity(props: Props) {
+  const { story, ready, taught, saved, onPause, onWordTaught, onFinish, onMark, onTreehouse, onLeave } = props
+  const [session, setSession] = useState(() => resumed(story, saved) ?? newSession(story, taught))
+  const latest = useRef(session)
+
+  const send = (event: StoryEvent) => {
+    const before = latest.current
+    const after = advance(story, before, event)
+    if (after === before) return
+    latest.current = after
+    setSession(after)
+    if (after.stage !== 'done') onPause(after)
+    else if (before.stage !== 'done') onFinish(after)
+  }
+
+  const soundOut = (word: string) => send({ type: 'sound-out', word })
+  const teaching = session.toTeach[0]
+
   return (
-    <main className="placeholder">
+    <main className="story" data-stage={session.stage}>
       <BackToWood onLeave={onLeave} />
-      <h1>The stories are not here yet</h1>
+      {session.stage === 'invitation' && <Invitation story={story} ready={ready} send={send} />}
+      {session.stage === 'tricky-words' && teaching && (
+        <TrickyWordCard
+          key={teaching}
+          tricky={trickyWord(teaching)}
+          hearAgain={lines.hearAgain}
+          next={lines.next}
+          onNext={() => {
+            onWordTaught(teaching)
+            send({ type: 'word-taught' })
+          }}
+        />
+      )}
+      {(session.stage === 'reading' || session.stage === 'pictures') && (
+        <Book story={story} session={session} onSoundOut={soundOut} send={send} />
+      )}
+      {session.stage === 'questions' && (
+        <Question key={session.question} story={story} session={session} onSoundOut={soundOut} send={send} />
+      )}
+      {session.stage === 'done' && (
+        <Done
+          story={story}
+          session={session}
+          onTreehouse={onTreehouse}
+          onMark={(mark) => {
+            send({ type: 'mark', mark })
+            onMark(mark, session)
+          }}
+        />
+      )}
     </main>
   )
+}
+
+type Send = (event: StoryEvent) => void
+
+function Invitation({ story, ready, send }: { story: Story; ready: boolean; send: Send }) {
+  const line = ready ? lines.invitation : lines.invitationNotReady
+  useSaid(line)
+  return (
+    <section className="story-invitation">
+      <h1 className="story-title">{story.title}</h1>
+      <p className="story-line">{line}</p>
+      <div className="story-actions">
+        <button type="button" className="story-button is-main" onClick={() => send({ type: 'begin', readingTo: 'someone' })}>
+          <span aria-hidden="true">🧑‍🤝‍🧑</span> {lines.foundSomeone}
+        </button>
+        <button type="button" className="story-button" onClick={() => send({ type: 'begin', readingTo: 'nobody' })}>
+          <span aria-hidden="true">🙂</span> {lines.readAlone}
+        </button>
+      </div>
+    </section>
+  )
+}
+
+function Book({
+  story,
+  session,
+  onSoundOut,
+  send,
+}: {
+  story: Story
+  session: StorySession
+  onSoundOut: (word: string) => void
+  send: Send
+}) {
+  const page = story.pages[session.page]
+  if (!page) return null
+  const withPictures = session.stage === 'pictures'
+  const last = session.page === story.pages.length - 1
+  return (
+    <section className="story-book" aria-label={story.title}>
+      <div className="story-leaf is-picture">
+        {withPictures ? (
+          <StandInScene key={session.page} page={page} />
+        ) : (
+          <div className="story-frame is-empty">
+            <p>{lines.picturesLater}</p>
+          </div>
+        )}
+      </div>
+      <div className="story-leaf is-words">
+        <StoryText text={page.text} onSoundOut={onSoundOut} />
+        {withPictures && (
+          <button type="button" className="story-button is-small" onClick={() => void say(sayLine(page.text))}>
+            <span aria-hidden="true">🔊</span> {lines.hearPage}
+          </button>
+        )}
+      </div>
+      <nav className="story-turn">
+        <button type="button" className="story-button" disabled={session.page === 0} onClick={() => send({ type: 'turn', by: -1 })}>
+          {lines.back}
+        </button>
+        <span className="story-place">
+          {session.page + 1} of {story.pages.length}
+        </span>
+        <button type="button" className="story-button is-main" onClick={() => send({ type: 'turn', by: 1 })}>
+          {last && !withPictures ? lines.finishedReading : lines.next}
+        </button>
+      </nav>
+    </section>
+  )
+}
+
+function StandInScene({ page }: { page: StoryPage }) {
+  return (
+    <div className="story-frame" role="img" aria-label={page.picture}>
+      {thingsOn(page).map((name) => (
+        <span key={name} className="story-thing">
+          {standIn(name)}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function Question({
+  story,
+  session,
+  onSoundOut,
+  send,
+}: {
+  story: Story
+  session: StorySession
+  onSoundOut: (word: string) => void
+  send: Send
+}) {
+  const question = story.questions[session.question]
+  const missed = session.misses.length > 0 && !session.settled
+  const { ask } = question ?? {}
+  const latestSend = useRef(send)
+  latestSend.current = send
+
+  const askAloud = (text: string) =>
+    void say(sayLine(text)).then((heard) => {
+      if (heard === 'heard') latestSend.current({ type: 'heard' })
+    })
+  // Asked once when it comes up. The question is remounted for each one.
+  useEffect(() => {
+    if (ask) askAloud(ask)
+    return hush
+  }, [ask])
+  useEffect(() => {
+    if (missed) void say(sayLine(lines.tryAgain))
+  }, [missed])
+
+  if (!question) return null
+
+  if (session.lookingBack) {
+    return (
+      <section className="story-look-back">
+        <div className="story-look-back-pages">
+          {story.pages.map((page, i) => (
+            <StoryText key={i} text={page.text} onSoundOut={onSoundOut} />
+          ))}
+        </div>
+        <button type="button" className="story-button is-main" onClick={() => send({ type: 'look-back', open: false })}>
+          {lines.closeLookBack}
+        </button>
+      </section>
+    )
+  }
+
+  return (
+    <section className="story-question">
+      <div className="story-ask">
+        <button type="button" className="story-hear" onClick={() => askAloud(question.ask)} aria-label={lines.hearAgain}>
+          <span aria-hidden="true">🔊</span>
+        </button>
+        <h1>{question.ask}</h1>
+      </div>
+      <div className="story-choices">
+        {session.choices[session.question]?.map((name) => {
+          const isAnswer = session.settled && name === question.answer
+          const isMiss = session.misses.includes(name)
+          return (
+            <button
+              key={name}
+              type="button"
+              className={`story-choice${isAnswer ? ' is-answer' : ''}${isMiss ? ' is-miss' : ''}`}
+              disabled={isMiss || (session.settled && !isAnswer)}
+              aria-label={name}
+              onClick={() => send({ type: 'pick', picture: name })}
+            >
+              <span aria-hidden="true">{standIn(name)}</span>
+            </button>
+          )
+        })}
+      </div>
+      <div className="story-actions" aria-live="polite">
+        {missed && (
+          <>
+            <p className="story-line">{lines.tryAgain}</p>
+            <button type="button" className="story-button" onClick={() => send({ type: 'look-back', open: true })}>
+              <span aria-hidden="true">📖</span> {lines.lookBack}
+            </button>
+          </>
+        )}
+        {session.settled && (
+          <button type="button" className="story-button is-main" onClick={() => send({ type: 'next-question' })}>
+            {lines.next}
+          </button>
+        )}
+      </div>
+    </section>
+  )
+}
+
+function Done({
+  story,
+  session,
+  onMark,
+  onTreehouse,
+}: {
+  story: Story
+  session: StorySession
+  onMark: (mark: ReadingMark) => void
+  onTreehouse: () => void
+}) {
+  useSaid(lines.onTheShelf)
+  return (
+    <section className="story-done">
+      <h1 className="story-title">{story.title}</h1>
+      <p className="story-line">{lines.onTheShelf}</p>
+      {session.readingTo === 'someone' && (
+        <fieldset className="story-marks">
+          <legend>{lines.listenerAsk}</legend>
+          {MARKS.map(({ mark, label }) => (
+            <button
+              key={mark}
+              type="button"
+              className="story-button is-small"
+              aria-pressed={session.mark === mark}
+              onClick={() => onMark(mark)}
+            >
+              {label}
+            </button>
+          ))}
+        </fieldset>
+      )}
+      <button type="button" className="story-button is-main" onClick={onTreehouse}>
+        {lines.leave}
+      </button>
+    </section>
+  )
+}
+
+const MARKS: readonly { mark: ReadingMark; label: string }[] = [
+  { mark: 'smooth', label: lines.markSmooth },
+  { mark: 'some-help', label: lines.markSomeHelp },
+  { mark: 'lots-of-help', label: lines.markLotsOfHelp },
+]
+
+/** Says a line when the screen opens, and stops when it closes. */
+function useSaid(line: string) {
+  useEffect(() => {
+    void say(sayLine(line))
+    return hush
+  }, [line])
 }
