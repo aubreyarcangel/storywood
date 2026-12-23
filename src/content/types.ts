@@ -79,7 +79,7 @@ export interface SpellingWord {
   tiles: readonly string[]
 }
 
-/** The sentence activity may add to this. `words` is what the child reads, in order, without punctuation. */
+/** `words` is what the child reads, in order, without punctuation. */
 export interface Sentence {
   id: SentenceId
   approval: Approval
@@ -89,4 +89,62 @@ export interface Sentence {
   needs: readonly PatternId[]
   text: string
   words: readonly Word[]
+  /** Words in it that are taught by themselves first. */
+  trickyWords: readonly TrickyWord[]
+  /** The words in it that use the pattern. */
+  patternWords: readonly string[]
+  picture: Picture
+  /** Three pictures, each of what the sentence would mean with one word misread. */
+  wrong: readonly WrongPicture[]
+}
+
+/** What the sentence would mean if its word `from` were misread as `to`. */
+export interface WrongPicture {
+  from: string
+  to: string
+  picture: Picture
+}
+
+export type Relation = 'in' | 'on' | 'has'
+
+/**
+ * A picture drawn whole, or one put together from pieces. With "has", `place` may name any piece. A piece can be a
+ * variant, such as *wet-cat*.
+ */
+export type Picture =
+  | { kind: 'drawn'; id: string }
+  | { kind: 'scene'; who: string; relation: Relation; place: string }
+
+/** A common word a child cannot sound out yet. */
+export interface TrickyWord {
+  text: string
+  /** The spellings in it that do not make their usual sound. */
+  odd: readonly string[]
+  /** What the voice says about them. */
+  line: string
+}
+
+/** What a piece is, which decides where it may be shown. */
+export type Kind = 'person' | 'animal' | 'thing'
+
+/** Someone or something that can be put in a picture. */
+export interface Who {
+  id: string
+  word: Word
+  kind: Kind
+  pattern: PatternId
+}
+
+/** Somewhere a piece can be. Anything not listed under `in` or `on` may not be shown there. */
+export interface Place {
+  id: string
+  word: Word
+  in: readonly Kind[]
+  on: readonly Kind[]
+  pattern: PatternId
+}
+
+export interface Pieces {
+  who: readonly Who[]
+  places: readonly Place[]
 }

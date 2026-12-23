@@ -1,0 +1,17 @@
+export const lines = {
+  readIt: 'I read it!',
+  whichPicture: 'Which picture is it?',
+  lookAgain: 'Look at this word again.',
+  next: 'Next',
+  newWord: 'Here is a new word.',
+  readTogether: 'Find someone to read this one with you.',
+  makeSilly: 'Make a silly sentence',
+  who: 'Who?',
+  inOrOn: 'In or on?',
+  inWhat: 'In what?',
+  onWhat: 'On what?',
+  change: 'Change',
+  another: 'Make another',
+  backToReading: 'Back to reading',
+  notYet: 'The sentences are not here yet.',
+}

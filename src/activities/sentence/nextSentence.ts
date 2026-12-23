@@ -1,7 +1,8 @@
-import type { PatternId, Sentence } from './types'
+import type { PatternId, Sentence } from '../../content/types'
 
 export interface NextSentenceInput {
   sentences: readonly Sentence[]
+  /** The pattern to practice first. */
   pattern: PatternId
   met: ReadonlySet<PatternId>
   /** When each sentence was last read, by id. Any number that grows with time. */
@@ -15,13 +16,14 @@ export interface NextSentence {
 }
 
 export function isReady(sentence: Sentence, met: ReadonlySet<PatternId>): boolean {
-  return sentence.needs.every((pattern) => met.has(pattern))
+  return [sentence.pattern, ...sentence.needs].every((pattern) => met.has(pattern))
 }
 
-/** Unread from the picked pattern, then unread from any other, then whichever was read longest ago. */
+/** Unread from the pattern, then unread from any other, then whichever was read longest ago. */
 export function nextSentence({ sentences, pattern, met, lastRead }: NextSentenceInput): NextSentence | undefined {
+  const unread = (sentence: Sentence) => !lastRead.has(sentence.id)
   const longestAgo = (list: readonly Sentence[]) =>
-    [...list].sort((a, b) => (lastRead.get(a.id) ?? -Infinity) - (lastRead.get(b.id) ?? -Infinity) || 0)[0]
+    list.find(unread) ?? [...list].sort((a, b) => lastRead.get(a.id)! - lastRead.get(b.id)!)[0]
 
   const inPattern = sentences.filter((sentence) => sentence.pattern === pattern)
   const ready = sentences.filter((sentence) => isReady(sentence, met))
@@ -30,7 +32,6 @@ export function nextSentence({ sentences, pattern, met, lastRead }: NextSentence
   if (inPattern.length > 0 && readyInPattern.length === 0) {
     return { sentence: longestAgo(inPattern)!, ready: false }
   }
-  const unread = (sentence: Sentence) => !lastRead.has(sentence.id)
-  const sentence = readyInPattern.find(unread) ?? ready.find(unread) ?? longestAgo(ready)
+  const sentence = readyInPattern.find(unread) ?? longestAgo(ready)
   return sentence && { sentence, ready: true }
 }

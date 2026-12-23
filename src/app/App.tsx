@@ -20,7 +20,7 @@ export function App() {
     onLeave: () => go({ place: 'wood' }),
   }
 
-  if (route.place === 'sentences') return <SentenceActivity {...activity} />
+  if (route.place === 'sentences') return <SentenceActivity key={route.id} {...activity} pattern={route.id} />
   if (route.place === 'story') return <StoryActivity {...activity} />
   if (route.place === 'pattern') {
     const pattern = findPattern(route.id)

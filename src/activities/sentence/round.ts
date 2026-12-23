@@ -1,24 +1,31 @@
-import type { PatternId, Picture, Sentence } from './types'
+import type { PatternId, Picture, Sentence, TrickyWord } from '../../content/types'
+import type { RecordEvent } from '../../record'
 
-/** One of the four pictures. `misread` is absent on the right one. */
+type SentenceAnswered = Extract<RecordEvent, { type: 'sentence answered' }>
+
+/** One of the four pictures. */
 export interface Choice {
   picture: Picture
+  /** What it shows, in words. The right one shows the sentence itself. */
+  meaning: string
+  /** The word a child misread to pick this. Absent on the right one. */
   misread?: string
 }
 
 /** One sentence, from its tricky words to the right picture. */
 export interface Round {
   sentence: Sentence
-  withGrownUp: boolean
+  /** False when it was offered for reading with a grown-up. */
+  ready: boolean
   phase: 'tricky-words' | 'reading' | 'choosing' | 'done'
   /** Tricky words still to be taught, first one showing. */
-  toTeach: readonly string[]
+  toTeach: readonly TrickyWord[]
   choices: readonly Choice[]
   /** Indexes into `choices` that were picked and are wrong. */
   faded: readonly number[]
   /** Words sounded out for the child before their first answer. */
   heard: readonly string[]
-  firstAnswer?: { correct: boolean; misread?: string }
+  firstAnswer?: Choice
 }
 
 export type RoundAction =
@@ -29,22 +36,26 @@ export type RoundAction =
 
 export interface StartRound {
   sentence: Sentence
+  ready: boolean
   /** Tricky words this child has already been taught. */
   taught: ReadonlySet<string>
-  withGrownUp?: boolean
   /** Returns a number from 0 up to 1, like Math.random. */
   random: () => number
 }
 
-export function startRound({ sentence, taught, withGrownUp = false, random }: StartRound): Round {
-  const toTeach = sentence.trickyWords.filter((word) => !taught.has(word))
+export function startRound({ sentence, ready, taught, random }: StartRound): Round {
+  const toTeach = sentence.trickyWords.filter(({ text }) => !taught.has(text))
   const choices: Choice[] = [
-    { picture: sentence.picture },
-    ...sentence.wrong.map(({ from, picture }) => ({ picture, misread: from })),
+    { picture: sentence.picture, meaning: sentence.text },
+    ...sentence.wrong.map(({ from, to, picture }) => ({
+      picture,
+      meaning: sentence.text.replace(new RegExp(`\\b${from}\\b`, 'i'), to),
+      misread: from,
+    })),
   ]
   return {
     sentence,
-    withGrownUp,
+    ready,
     phase: toTeach.length > 0 ? 'tricky-words' : 'reading',
     toTeach,
     choices: shuffle(choices, random),
@@ -61,19 +72,16 @@ export function playRound(round: Round, action: RoundAction): Round {
       const toTeach = round.toTeach.slice(1)
       return { ...round, toTeach, phase: toTeach.length > 0 ? 'tricky-words' : 'reading' }
     }
-    case 'heard': {
-      const word = action.word.toLowerCase()
-      if (round.firstAnswer || round.phase === 'tricky-words' || round.heard.includes(word)) return round
-      return { ...round, heard: [...round.heard, word] }
-    }
+    case 'heard':
+      if (round.firstAnswer || round.heard.includes(action.word)) return round
+      return { ...round, heard: [...round.heard, action.word] }
     case 'read':
       return round.phase === 'reading' ? { ...round, phase: 'choosing' } : round
     case 'pick': {
       const choice = round.choices[action.choice]
       if (round.phase !== 'choosing' || !choice || round.faded.includes(action.choice)) return round
-      const correct = choice.misread === undefined
-      const firstAnswer = round.firstAnswer ?? { correct, misread: choice.misread }
-      if (correct) return { ...round, firstAnswer, phase: 'done' }
+      const firstAnswer = round.firstAnswer ?? choice
+      if (choice.misread === undefined) return { ...round, firstAnswer, phase: 'done' }
       return { ...round, firstAnswer, faded: [...round.faded, action.choice] }
     }
   }
@@ -94,36 +102,22 @@ export function helpFor(round: Round): Help | undefined {
   return { word, showAnswer: round.faded.length > 1 }
 }
 
-/** What the reading record is told about a sentence. It decides what each fact is worth. */
-export interface SentenceAnswer {
-  sentence: string
-  pattern: PatternId
-  patternWords: readonly string[]
-  needs: readonly PatternId[]
-  correct: boolean
-  /** The word a wrong first answer misread. */
-  misread?: string
-  /** Words sounded out for the child before they answered. */
-  heard: readonly string[]
-  withGrownUp: boolean
-}
-
-/** The report, available from the first answer on, so leaving before the end loses nothing. */
-export function answerOf(round: Round): SentenceAnswer | undefined {
-  if (!round.firstAnswer) return undefined
-  const { id, pattern, patternWords, needs } = round.sentence
+/** What the reading record is told, from the first answer on. */
+export function answerOf(round: Round, patternsIn: (word: string) => PatternId[]): SentenceAnswered | undefined {
+  const { sentence, firstAnswer, heard, ready } = round
+  if (!firstAnswer) return undefined
   return {
-    sentence: id,
-    pattern,
-    patternWords,
-    needs,
-    ...round.firstAnswer,
-    heard: round.heard,
-    withGrownUp: round.withGrownUp,
+    type: 'sentence answered',
+    sentence: sentence.id,
+    // The question is on the screen, not in the voice, so there is always a right or wrong to report.
+    answer: firstAnswer.misread === undefined ? 'right' : 'missed',
+    misread: firstAnswer.misread === undefined ? [] : patternsIn(firstAnswer.misread),
+    helped: [...new Set(heard.flatMap(patternsIn))],
+    withGrownUp: !ready,
   }
 }
 
-function shuffle<T>(items: readonly T[], random: () => number): T[] {
+export function shuffle<T>(items: readonly T[], random: () => number): T[] {
   const left = [...items]
   const out: T[] = []
   while (left.length > 0) out.push(...left.splice(Math.floor(random() * left.length), 1))
