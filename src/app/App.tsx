@@ -34,8 +34,8 @@ export function App() {
   return (
     <>
       <Screen route={route} />
-      {/* Choosing a child can open the wood without a new address. */}
-      <Arriving key={`${current?.id} ${addressOf(route)}`} />
+      {/* Choosing a child can open the wood without a new address. Elsewhere a child can be added in the middle of a lesson. */}
+      <Arriving key={`${addressOf(route)} ${route.place === 'wood' ? current?.id : ''}`} />
     </>
   )
 }

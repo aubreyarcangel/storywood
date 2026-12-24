@@ -137,6 +137,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
 | A long lesson name ran off the screen of a phone, touched the next sign on an iPad, and broke in two in its lesson | `ipad.spec.ts` |
 | A double tap on Back or "To the treehouse" went through to the next screen, and one turned off kindergarten | `app.spec.ts` |
+| The guard against double taps covered the screen again in the middle of a first lesson, because a child was added then | `pattern.spec.ts`, "a child drags the e" |
 | Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
 | Hearing a question again in the middle of a word left its letters lit | `pattern.spec.ts` |
 | The thread around *jumping* crossed the tails of its letters at the end of a lesson | `pattern.spec.ts` |
