@@ -6,7 +6,8 @@
   "label": "c or k",
   "spokenName": "c or k.",
   "clearing": "magic-e",
-  "example": "kid",
+  "example": "cup",
+  "signPicture": "cup",
   "graphemes": [
     "c",
     "k"

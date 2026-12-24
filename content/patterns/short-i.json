@@ -7,7 +7,8 @@
   "label": "i",
   "spokenName": "Short i.",
   "clearing": "short-vowels",
-  "example": "pig",
+  "example": "kid",
+  "signPicture": "kid",
   "graphemes": [
     "i"
   ],

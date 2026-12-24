@@ -94,7 +94,7 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
               <rect x="-100" y="-145" width="200" height="270" fill="transparent" />
               <NestArt pattern={pattern.id} stage={stage} changed={changed} />
               <g transform="translate(0 44)">
-                <TileArt label={pattern.label} />
+                <TileArt label={pattern.label} picture={pattern.signPicture} />
               </g>
               {chosen === pattern.id && (
                 <g transform="translate(66 -84)">

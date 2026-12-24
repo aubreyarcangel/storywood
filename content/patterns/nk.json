@@ -6,7 +6,8 @@
   "label": "nk",
   "spokenName": "n and k together.",
   "clearing": "two-letters-one-sound",
-  "example": "pink",
+  "example": "bunk",
+  "signPicture": "bunk",
   "graphemes": [
     "n k"
   ],

@@ -110,6 +110,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Kings, queens and crowns, which the owner does not want | `kind-words.test.ts` for words, content 1 for pictures |
 | Jobs and roles followed a gender stereotype | content 8 |
 | A pronunciation or a picture was not American | `content/american.mjs`, American 6 and 7 |
+| Every nest had the same egg, so a child who could not read the signs could not tell them apart | `eggs.test.ts`, `signs.test.ts` |
+| The word on a nest's sign did not have the sign's letters, so "flag" stood beside "fr cl" | `signs.test.ts` |
 | A new lesson was left out of the recordings and checks, because it was not on the list of patterns | `content.test.ts` |
 
 ### Voice

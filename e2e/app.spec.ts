@@ -100,9 +100,9 @@ test('a child goes from the wood to a pattern, taps its word and comes back', as
   const other = page.getByRole('button', { name: 'Short e, i, o and u.' })
   // The first tap says its name and an example. Only a second tap on the same nest opens it.
   await nest.click()
-  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Short a.', 'cat'])
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Short a.', 'hat'])
   await other.click()
-  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Short e, i, o and u.', 'pig'])
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Short e, i, o and u.', 'bug'])
   await expect(other).toHaveAttribute('aria-pressed', 'true')
   await expect(nest).toHaveAttribute('aria-pressed', 'false')
   // A double tap only says the name.

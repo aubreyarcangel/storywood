@@ -6,7 +6,8 @@
   "label": "-es",
   "spokenName": "Add e s.",
   "clearing": "word-endings",
-  "example": "boxes",
+  "example": "foxes",
+  "signPicture": "foxes",
   "graphemes": [
     "+e +s"
   ],

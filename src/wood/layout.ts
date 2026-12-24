@@ -298,6 +298,37 @@ function insideCrowdedClearing(width: number, nestCount: number, top: number): I
   return { size, nests, pond: { x: width / 2, y: pondY } }
 }
 
+/** How wide each letter is on a sign, when nothing is made smaller to fit. */
+const LETTER = 33
+const LETTERS: Readonly<Record<string, number>> = { ' ': 15, i: 18, j: 18, l: 18, '-': 25, f: 23, r: 26, s: 27, t: 24, m: 46, w: 41 }
+const SIGN_PICTURE = 60
+/** In a crowded clearing on a phone, a wider sign would touch the next one. */
+export const WIDEST_SIGN = 200
+
+export interface Sign {
+  width: number
+  /** What the letters and the picture are drawn at, so that a long sign fits. */
+  scale: number
+  /** The middle of the picture and of the letters, from the middle of the sign, and the picture's room, all at `scale` 1. */
+  pictureAt: number
+  lettersAt: number
+  room: number
+}
+
+/** A sign with a picture beside its letters. */
+export function signWithPicture(label: string): Sign {
+  const letters = [...label].reduce((sum, letter) => sum + (LETTERS[letter] ?? LETTER), 0)
+  const natural = 12 + SIGN_PICTURE + 10 + letters + 14
+  const scale = Math.min(1, WIDEST_SIGN / natural)
+  return {
+    width: natural * scale,
+    scale,
+    pictureAt: -natural / 2 + 12 + SIGN_PICTURE / 2,
+    lettersAt: natural / 2 - 14 - letters / 2,
+    room: SIGN_PICTURE,
+  }
+}
+
 export interface Seat extends Point {
   size: number
 }
