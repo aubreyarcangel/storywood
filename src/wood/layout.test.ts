@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { patterns } from '../content'
-import { HEIGHT, insideClearing, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, wholeWood } from './layout'
+import { HEIGHT, insideClearing, isCrowded, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, wholeWood } from './layout'
 
 const SPOTS = spotsOf(false)
 
@@ -21,6 +21,11 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
         expect(y + wood.radius * 0.62).toBeLessThanOrEqual(HEIGHT)
       }
       expect(wood.radius * 2 * 0.62 * pixels).toBeGreaterThanOrEqual(64)
+    })
+
+    test('no clearing is under the buttons at the top', () => {
+      // They reach 80 pixels down, and the child's name can be half the screen wide.
+      for (const [spot, { x, y }] of wood.spots) if (spot !== 'treehouse') expect((y - wood.radius * 0.53) * pixels, `${spot} at ${x}`).toBeGreaterThanOrEqual(80)
     })
 
     test('clearings do not overlap', () => {
@@ -55,7 +60,7 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
       ...nests.map(({ x, y }) => ({ x, y: y - 33 * size, w: 200 * size, h: 316 * size })),
       { x: pond.x, y: pond.y, w: 300 * size, h: 116 * size },
     ]
-    if (count > 4) for (const box of boxes) expect(box.y - box.h / 2).toBeGreaterThanOrEqual(top)
+    if (isCrowded(count)) for (const box of boxes) expect(box.y - box.h / 2).toBeGreaterThanOrEqual(top)
     for (const box of boxes) {
       expect(Math.min(box.w, box.h) * pixels).toBeGreaterThanOrEqual(44)
       expect(box.x - box.w / 2).toBeGreaterThanOrEqual(0)

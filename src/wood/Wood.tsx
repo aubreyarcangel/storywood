@@ -6,7 +6,7 @@ import { placeNames } from '../content/lines'
 import { clearingsIn } from './clearings'
 import { Lantern } from './Lantern'
 import { hasLily, type LanternSpot } from './lanternSpot'
-import { HEIGHT, isTall, needsFullWood, seatsFromAbove, wholeWood } from './layout'
+import { HEIGHT, isCrowded, isTall, needsFullWood, seatsFromAbove, wholeWood } from './layout'
 import { fetchAhead, GroundArt, MatArt, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from './pictures'
 import { Tap } from './Tap'
 import { useWidth } from './useWidth'
@@ -32,8 +32,8 @@ export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: W
   useEffect(() => fetchAhead(clearings.keys()), [clearings])
   const everyClearing = useMemo(() => clearingsIn(all), [all])
   const full = needsFullWood(everyClearing.keys())
-  // Past four nests, the tiles would be too small to read from up here, so no clearing shows them, or its pond.
-  const bare = [...everyClearing.values()].some((inside) => inside.length > 4)
+  // Once one is crowded, the tiles would be too small to read from up here, so no clearing shows them, or its pond.
+  const bare = [...everyClearing.values()].some((inside) => isCrowded(inside.length))
   const hasStories = catalog.stories.length > 0
   const { radius, spots, path, trees } = useMemo(() => wholeWood(width, [...clearings.keys(), ...(hasStories ? (['treehouse'] as const) : [])], full), [width, clearings, hasStories, full])
   const treehouse = spots.get('treehouse')
