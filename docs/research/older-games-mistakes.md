@@ -136,6 +136,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Loose tiles for *pig* and a spare g for *hall* made two slurs that the word list did not know | `kind-words.test.ts`, and item 9 of **content** for the ones no list knows |
 | New sentences listed *in* and *on* as tricky words long after a child can sound them out | `content.test.ts` |
 | Words that read badly together stood one under the other | `made-words.test.ts`, `sheet.test.ts`, `word-book.spec.ts` |
+| Taking a word out everywhere also took it out of the lines for grown-ups: *ask your to read* | `sheet.test.ts` |
+| Rows on a printed sheet mocked how people speak, or suggested drugs | `sheet.test.ts` for listed pairs, `docs/content-review.md` 9 for the rest |
 | Two long words on a printed sheet looked like one, and a long sentence ran off the paper | `sheets.spec.ts`, `sheet.test.ts` |
 | The lantern covered a nest, and then the tiles of Mix it up | `layout.test.ts` |
 | A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
@@ -152,6 +154,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 |---|---|
 | Joining two copies of a child's progress dropped a miss, or a practice that misreading asked for | `tricky-words.test.ts` for words, `parts.test.ts` for patterns, checked or misread |
 | Reading first allowed four checks in a row | `offer.test.ts` |
+| Two finished stories would have gone live before the lessons that teach their words | `stories.test.ts`, `drafts.test.ts` |
 | GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
 | A hatching magpie looked like a crow, and a hatching fawn was grayer than when grown | "Pictures match the words" in `docs/content-review.md` |
 | Safari's engine crashed in tests when a recording was loaded and dropped at once | `fakeVoice.ts` loads none |

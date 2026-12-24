@@ -146,11 +146,11 @@ In every set:
   3. the dog naps on its back on a round swim ring in the calm stream, eyes shut and smiling; no splashes.
   4. the dog jumps and splashes, laughing, in a big puddle of brown mud; no stream.
 
-"The clown can scrub the pig in the tub."
+"The cub can scrub the pig in the tub."
 - cards/start3-10.png, a set of four:
-  1. the clown scrubs the giggling pig's back with a big brush. The pig sits in a tin wash tub full of white bubbles.
-  2. the same with the cow instead of the clown.
-  3. the clown hugs the pig in the same tub with both arms; no brush.
+  1. the cub scrubs the giggling pig's back with a big brush. The pig sits in a tin wash tub full of white bubbles.
+  2. the same with the cow instead of the cub.
+  3. the cub hugs the pig in the same tub with both arms; no brush.
   4. the first again with the dog instead of the pig.
 
 "The owl can play in the night."
@@ -272,9 +272,9 @@ In every set:
   3. the first again with the toad instead of the turkey.
   4. the donkey and the turkey sit at a small maple table and hold fans of cards with plain colored shapes on them; no ice.
 
-"The silly donkey can twirl at the party."
+"The lucky donkey can twirl at the party."
 - cards/y_ee-10.png, a set of four:
-  1. the donkey, in a crooked striped party hat, spins on one leg with a goofy grin among balloons and paper chains.
+  1. the donkey, in a crooked striped party hat, spins on one leg with a happy smile among balloons and paper chains.
   2. the same with the turkey instead of the donkey.
   3. the donkey, in the same hat, sleeps on a cushion among the same balloons and paper chains, eyes shut and smiling.
   4. the donkey, in the same hat, spins in a green park with a slide and trees; no balloons and no paper chains.

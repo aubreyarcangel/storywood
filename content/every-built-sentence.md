@@ -279,11 +279,9 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The football is in the tree. | book, fork, tent |
 | The goat has a coin. | corn, cake |
 | The coin is in the jar. | corn, key, pail |
-| The toybox is on the rug. | sandbox, backpack, bed |
 | The toys are on the rug. | rocks, shells, bed |
 | The seeds are in the soil. | shells, sink, pail |
 | The toys are in the box. | rocks, cakes, bed |
-| The dog has a toybox. | backpack |
 | The gold coin is on the book. | bell, box |
 | The fawn is on the lawn. | fan |
 | The cow has a straw. | star, spoon |
