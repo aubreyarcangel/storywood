@@ -7,6 +7,7 @@ import { spelled, spelledInSentence, trickyWord } from './spellings'
 interface WrittenPattern {
   id: string
   approval: string
+  waitsFor?: string
   order: number
   grade: string
   clearing: string
@@ -52,6 +53,7 @@ const approval = (value: string) => oneOf<Approval>(['draft', 'approved'], value
 export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   id: pattern.id,
   approval: approval(pattern.approval),
+  ...(pattern.waitsFor && { waitsFor: oneOf(['pictures'], pattern.waitsFor) }),
   clearing: oneOf(CLEARINGS, pattern.clearing),
   grade: oneOf(GRADES, pattern.grade),
   label: pattern.label,

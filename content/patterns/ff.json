@@ -1,6 +1,7 @@
 {
   "id": "ff",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 15,
   "grade": "1",
   "label": "ff ll",
@@ -81,7 +82,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "bell",
@@ -436,7 +437,7 @@
   "sentences": [
     {
       "id": "ff-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bell is on the hill.",
       "pattern": "ff",
       "patternWords": [
@@ -492,7 +493,7 @@
     },
     {
       "id": "ff-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The doll has a dress.",
       "pattern": "ff",
       "patternWords": [
@@ -550,7 +551,7 @@
     },
     {
       "id": "ff-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog is in the grass.",
       "pattern": "ff",
       "patternWords": [
@@ -607,7 +608,7 @@
     },
     {
       "id": "ff-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The doll is on the bed.",
       "pattern": "ff",
       "patternWords": [
@@ -662,7 +663,7 @@
     },
     {
       "id": "ff-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fox is on the hill.",
       "pattern": "ff",
       "patternWords": [
@@ -717,7 +718,7 @@
     },
     {
       "id": "ff-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The plum is in the glass.",
       "pattern": "ff",
       "patternWords": [
@@ -774,7 +775,7 @@
     },
     {
       "id": "ff-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid has a bell.",
       "pattern": "ff",
       "patternWords": [
@@ -830,7 +831,7 @@
     },
     {
       "id": "ff-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The red bell is on the box.",
       "pattern": "ff",
       "patternWords": [
@@ -885,7 +886,7 @@
     },
     {
       "id": "ff-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog can smell the rose.",
       "pattern": "ff",
       "patternWords": [
@@ -934,7 +935,7 @@
     },
     {
       "id": "ff-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog and the duck ran up the hill.",
       "pattern": "ff",
       "patternWords": [

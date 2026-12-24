@@ -1,6 +1,7 @@
 {
   "id": "start-blends",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 13,
   "grade": "1",
   "label": "fr cl",
@@ -104,7 +105,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "frog",
@@ -466,7 +467,7 @@
   "sentences": [
     {
       "id": "start-blends-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog is on the log.",
       "pattern": "start-blends",
       "patternWords": [
@@ -521,7 +522,7 @@
     },
     {
       "id": "start-blends-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The crab has a drum.",
       "pattern": "start-blends",
       "patternWords": [
@@ -579,7 +580,7 @@
     },
     {
       "id": "start-blends-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog is on the sled.",
       "pattern": "start-blends",
       "patternWords": [
@@ -635,7 +636,7 @@
     },
     {
       "id": "start-blends-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The flag is on the hut.",
       "pattern": "start-blends",
       "patternWords": [
@@ -691,7 +692,7 @@
     },
     {
       "id": "start-blends-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has a plum.",
       "pattern": "start-blends",
       "patternWords": [
@@ -747,7 +748,7 @@
     },
     {
       "id": "start-blends-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The crab is in the tub.",
       "pattern": "start-blends",
       "patternWords": [
@@ -803,7 +804,7 @@
     },
     {
       "id": "start-blends-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The drum is in the truck.",
       "pattern": "start-blends",
       "patternWords": [
@@ -860,7 +861,7 @@
     },
     {
       "id": "start-blends-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog has a red flag.",
       "pattern": "start-blends",
       "patternWords": [
@@ -918,7 +919,7 @@
     },
     {
       "id": "start-blends-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog and the crab swim.",
       "pattern": "start-blends",
       "patternWords": [
@@ -968,7 +969,7 @@
     },
     {
       "id": "start-blends-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat can clap with the frog.",
       "pattern": "start-blends",
       "patternWords": [

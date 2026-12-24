@@ -1,6 +1,7 @@
 {
   "id": "oa",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 27,
   "grade": "1",
   "label": "oa",
@@ -63,7 +64,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "boat",
@@ -312,7 +313,7 @@
   "sentences": [
     {
       "id": "oa-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat is in the boat.",
       "pattern": "oa",
       "patternWords": [
@@ -368,7 +369,7 @@
     },
     {
       "id": "oa-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The toad is on the road.",
       "pattern": "oa",
       "patternWords": [
@@ -424,7 +425,7 @@
     },
     {
       "id": "oa-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat has a coat.",
       "pattern": "oa",
       "patternWords": [
@@ -480,7 +481,7 @@
     },
     {
       "id": "oa-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The soap is in the tub.",
       "pattern": "oa",
       "patternWords": [
@@ -535,7 +536,7 @@
     },
     {
       "id": "oa-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The loaf is on the plate.",
       "pattern": "oa",
       "patternWords": [
@@ -592,7 +593,7 @@
     },
     {
       "id": "oa-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat is on the hill.",
       "pattern": "oa",
       "patternWords": [
@@ -648,7 +649,7 @@
     },
     {
       "id": "oa-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The toad has a red boat.",
       "pattern": "oa",
       "patternWords": [
@@ -705,7 +706,7 @@
     },
     {
       "id": "oa-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The coat is on the bed.",
       "pattern": "oa",
       "patternWords": [
@@ -760,7 +761,7 @@
     },
     {
       "id": "oa-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The toad can float in the lake.",
       "pattern": "oa",
       "patternWords": [
@@ -810,7 +811,7 @@
     },
     {
       "id": "oa-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat and the toad eat toast.",
       "pattern": "oa",
       "patternWords": [

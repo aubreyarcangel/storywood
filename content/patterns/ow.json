@@ -1,6 +1,7 @@
 {
   "id": "ow",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 28,
   "grade": "1",
   "label": "ow oe",
@@ -72,7 +73,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "snow",
@@ -305,7 +306,7 @@
   "sentences": [
     {
       "id": "ow-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The crow is on the snow.",
       "pattern": "ow",
       "patternWords": [
@@ -362,7 +363,7 @@
     },
     {
       "id": "ow-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The crow has a bowl.",
       "pattern": "ow",
       "patternWords": [
@@ -419,7 +420,7 @@
     },
     {
       "id": "ow-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The peach is in the bowl.",
       "pattern": "ow",
       "patternWords": [
@@ -476,7 +477,7 @@
     },
     {
       "id": "ow-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The doe is on the path.",
       "pattern": "ow",
       "patternWords": [
@@ -533,7 +534,7 @@
     },
     {
       "id": "ow-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat is in the snow.",
       "pattern": "ow",
       "patternWords": [
@@ -590,7 +591,7 @@
     },
     {
       "id": "ow-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The queen has a red bowl.",
       "pattern": "ow",
       "patternWords": [
@@ -648,7 +649,7 @@
     },
     {
       "id": "ow-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The crow is in the tree.",
       "pattern": "ow",
       "patternWords": [
@@ -705,7 +706,7 @@
     },
     {
       "id": "ow-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bowl is on the tray.",
       "pattern": "ow",
       "patternWords": [
@@ -762,7 +763,7 @@
     },
     {
       "id": "ow-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The doe and the crow play in the snow.",
       "pattern": "ow",
       "patternWords": [
@@ -813,7 +814,7 @@
     },
     {
       "id": "ow-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub can throw the ball to the crow.",
       "pattern": "ow",
       "patternWords": [

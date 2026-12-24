@@ -1,6 +1,7 @@
 {
   "id": "open",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 23,
   "grade": "1",
   "label": "go he",
@@ -66,7 +67,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "go",
@@ -225,7 +226,7 @@
   "sentences": [
     {
       "id": "open-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "He is on the sled.",
       "pattern": "open",
       "patternWords": [
@@ -281,7 +282,7 @@
     },
     {
       "id": "open-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "She has a red hat.",
       "pattern": "open",
       "patternWords": [
@@ -338,7 +339,7 @@
     },
     {
       "id": "open-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "He has a kite.",
       "pattern": "open",
       "patternWords": [
@@ -394,7 +395,7 @@
     },
     {
       "id": "open-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "She is in the van.",
       "pattern": "open",
       "patternWords": [
@@ -451,7 +452,7 @@
     },
     {
       "id": "open-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "We nap in the tent.",
       "pattern": "open",
       "patternWords": [
@@ -499,7 +500,7 @@
     },
     {
       "id": "open-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "He said hi to the duck.",
       "pattern": "open",
       "patternWords": [
@@ -549,7 +550,7 @@
     },
     {
       "id": "open-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "We go down the slide.",
       "pattern": "open",
       "patternWords": [
@@ -599,7 +600,7 @@
     },
     {
       "id": "open-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "She can hop and he can clap.",
       "pattern": "open",
       "patternWords": [
@@ -649,7 +650,7 @@
     },
     {
       "id": "open-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "We had so much jam.",
       "pattern": "open",
       "patternWords": [
@@ -696,7 +697,7 @@
     },
     {
       "id": "open-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "He can hug the dog and she can hug the cat.",
       "pattern": "open",
       "patternWords": [

@@ -8,7 +8,7 @@ const visible = (content: { approval: Approval }) => __SHOW_DRAFTS__ || content.
 
 /** What a child can see here, with patterns in the order they are taught. */
 export const patterns: readonly Pattern[] = allPatterns
-  .filter(visible)
+  .filter((pattern) => visible(pattern) && (__SHOW_DRAFTS__ || !pattern.waitsFor))
   .map((pattern) => (visible(pattern.closeWords) ? pattern : { ...pattern, closeWords: { ...pattern.closeWords, sets: [] } }))
 /** A sentence is approved by itself, and shown only with its pattern. */
 export const sentences = allSentences.filter((sentence) => visible(sentence) && patterns.some(({ id }) => id === sentence.pattern))

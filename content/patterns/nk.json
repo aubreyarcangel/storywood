@@ -1,6 +1,7 @@
 {
   "id": "nk",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 17,
   "grade": "1",
   "label": "nk",
@@ -66,7 +67,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "think",
@@ -351,7 +352,7 @@
   "sentences": [
     {
       "id": "nk-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The skunk is in the bunk.",
       "pattern": "nk",
       "patternWords": [
@@ -408,7 +409,7 @@
     },
     {
       "id": "nk-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The doll is in the trunk.",
       "pattern": "nk",
       "patternWords": [
@@ -465,7 +466,7 @@
     },
     {
       "id": "nk-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fish is in the tank.",
       "pattern": "nk",
       "patternWords": [
@@ -522,7 +523,7 @@
     },
     {
       "id": "nk-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cup is in the sink.",
       "pattern": "nk",
       "patternWords": [
@@ -577,7 +578,7 @@
     },
     {
       "id": "nk-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has a pink cap.",
       "pattern": "nk",
       "patternWords": [
@@ -634,7 +635,7 @@
     },
     {
       "id": "nk-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The skunk has a plum.",
       "pattern": "nk",
       "patternWords": [
@@ -691,7 +692,7 @@
     },
     {
       "id": "nk-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king is on the bunk.",
       "pattern": "nk",
       "patternWords": [
@@ -747,7 +748,7 @@
     },
     {
       "id": "nk-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bug is on the trunk.",
       "pattern": "nk",
       "patternWords": [
@@ -803,7 +804,7 @@
     },
     {
       "id": "nk-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The skunk can drink the milk.",
       "pattern": "nk",
       "patternWords": [
@@ -853,7 +854,7 @@
     },
     {
       "id": "nk-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king and the skunk wink at the clown.",
       "pattern": "nk",
       "patternWords": [

@@ -1,6 +1,7 @@
 {
   "id": "qu",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 18,
   "grade": "1",
   "label": "qu",
@@ -59,7 +60,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "quick",
@@ -265,7 +266,7 @@
   "sentences": [
     {
       "id": "qu-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck is on the quilt.",
       "pattern": "qu",
       "patternWords": [
@@ -322,7 +323,7 @@
     },
     {
       "id": "qu-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The squid is in the tank.",
       "pattern": "qu",
       "patternWords": [
@@ -379,7 +380,7 @@
     },
     {
       "id": "qu-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king has a quill.",
       "pattern": "qu",
       "patternWords": [
@@ -437,7 +438,7 @@
     },
     {
       "id": "qu-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The squid has a gift.",
       "pattern": "qu",
       "patternWords": [
@@ -494,7 +495,7 @@
     },
     {
       "id": "qu-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The doll is on the quilt.",
       "pattern": "qu",
       "patternWords": [
@@ -551,7 +552,7 @@
     },
     {
       "id": "qu-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck has a pink quilt.",
       "pattern": "qu",
       "patternWords": [
@@ -610,7 +611,7 @@
     },
     {
       "id": "qu-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The squid is in the ship.",
       "pattern": "qu",
       "patternWords": [
@@ -666,7 +667,7 @@
     },
     {
       "id": "qu-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The quilt is on the rock.",
       "pattern": "qu",
       "patternWords": [
@@ -723,7 +724,7 @@
     },
     {
       "id": "qu-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck can quack at the squid.",
       "pattern": "qu",
       "patternWords": [
@@ -772,7 +773,7 @@
     },
     {
       "id": "qu-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The quick fox ran up the hill with the quilt.",
       "pattern": "qu",
       "patternWords": [

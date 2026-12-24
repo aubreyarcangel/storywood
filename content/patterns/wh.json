@@ -1,6 +1,7 @@
 {
   "id": "wh",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 19,
   "grade": "1",
   "label": "wh",
@@ -59,7 +60,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "when",
@@ -210,7 +211,7 @@
   "sentences": [
     {
       "id": "wh-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The whale is in the lake.",
       "pattern": "wh",
       "patternWords": [
@@ -266,7 +267,7 @@
     },
     {
       "id": "wh-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat has a whisk.",
       "pattern": "wh",
       "patternWords": [
@@ -324,7 +325,7 @@
     },
     {
       "id": "wh-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The white cat is on the rug.",
       "pattern": "wh",
       "patternWords": [
@@ -381,7 +382,7 @@
     },
     {
       "id": "wh-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The whale has a hat.",
       "pattern": "wh",
       "patternWords": [
@@ -438,7 +439,7 @@
     },
     {
       "id": "wh-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck has a white hat.",
       "pattern": "wh",
       "patternWords": [
@@ -497,7 +498,7 @@
     },
     {
       "id": "wh-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The whisk is in the glass.",
       "pattern": "wh",
       "patternWords": [
@@ -556,7 +557,7 @@
     },
     {
       "id": "wh-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig is on the whale.",
       "pattern": "wh",
       "patternWords": [
@@ -612,7 +613,7 @@
     },
     {
       "id": "wh-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The white duck is in the pond.",
       "pattern": "wh",
       "patternWords": [
@@ -670,7 +671,7 @@
     },
     {
       "id": "wh-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The whale can swim with the duck.",
       "pattern": "wh",
       "patternWords": [
@@ -721,7 +722,7 @@
     },
     {
       "id": "wh-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king can mix the cake with a whisk.",
       "pattern": "wh",
       "patternWords": [

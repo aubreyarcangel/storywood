@@ -253,13 +253,17 @@ class Speaker:
         return audio
 
     def line(self, phonemes):
-        """A line with a consonant in it, such as "The s says {z}.", is said in parts, with the recorded sound between."""
+        """A line with a consonant in it, such as "The s says {z}.", is said in parts, with the recorded sound between.
+        Sounds written together, such as {f}{r}, follow each other with no gap."""
         parts = SOUND_IN_LINE.split(phonemes)
         gap = np.zeros(RATE // 12, dtype=np.float32)
-        said = []
+        said, joined = [], False
         for i, part in enumerate(parts):
             if i % 2:
-                said += [gap, self.record('sound', part, self.phonemes('sound', part)), gap]
+                sound = self.record('sound', part, self.phonemes('sound', part))
+                said += [*([] if joined else [gap]), sound]
+                joined = parts[i + 1] == ''
+                said += [] if joined else [gap]
             elif re.search(r'\w', part):
                 said.append(self.record('line', part, part.strip(' .,')))
         return np.concatenate(said)

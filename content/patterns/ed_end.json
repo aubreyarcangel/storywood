@@ -1,6 +1,7 @@
 {
   "id": "ed_end",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 30,
   "grade": "1",
   "label": "-ed",
@@ -70,7 +71,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "jumped",
@@ -416,7 +417,7 @@
   "sentences": [
     {
       "id": "ed_end-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat jumped on the bed.",
       "pattern": "ed_end",
       "patternWords": [
@@ -463,7 +464,7 @@
     },
     {
       "id": "ed_end-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog smelled the rose.",
       "pattern": "ed_end",
       "patternWords": [
@@ -512,7 +513,7 @@
     },
     {
       "id": "ed_end-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow kissed the cat.",
       "pattern": "ed_end",
       "patternWords": [
@@ -561,7 +562,7 @@
     },
     {
       "id": "ed_end-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The queen kicked the ball.",
       "pattern": "ed_end",
       "patternWords": [
@@ -613,7 +614,7 @@
     },
     {
       "id": "ed_end-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck rested in the nest.",
       "pattern": "ed_end",
       "patternWords": [
@@ -661,7 +662,7 @@
     },
     {
       "id": "ed_end-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "It rained on the tent.",
       "pattern": "ed_end",
       "patternWords": [
@@ -709,7 +710,7 @@
     },
     {
       "id": "ed_end-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck played in the rain.",
       "pattern": "ed_end",
       "patternWords": [
@@ -758,7 +759,7 @@
     },
     {
       "id": "ed_end-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid painted a tree.",
       "pattern": "ed_end",
       "patternWords": [
@@ -808,7 +809,7 @@
     },
     {
       "id": "ed_end-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The queen filled the bowl with milk.",
       "pattern": "ed_end",
       "patternWords": [
@@ -860,7 +861,7 @@
     },
     {
       "id": "ed_end-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king and the queen waited for the train.",
       "pattern": "ed_end",
       "patternWords": [

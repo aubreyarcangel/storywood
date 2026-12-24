@@ -1,6 +1,7 @@
 {
   "id": "ee",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 24,
   "grade": "1",
   "label": "ee",
@@ -69,7 +70,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "sheep",
@@ -375,7 +376,7 @@
   "sentences": [
     {
       "id": "ee-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bee is in the tree.",
       "pattern": "ee",
       "patternWords": [
@@ -432,7 +433,7 @@
     },
     {
       "id": "ee-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The sheep is in the shed.",
       "pattern": "ee",
       "patternWords": [
@@ -488,7 +489,7 @@
     },
     {
       "id": "ee-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The queen has a green dress.",
       "pattern": "ee",
       "patternWords": [
@@ -548,7 +549,7 @@
     },
     {
       "id": "ee-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hen has three seeds.",
       "pattern": "ee",
       "patternWords": [
@@ -606,7 +607,7 @@
     },
     {
       "id": "ee-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has a wheel.",
       "pattern": "ee",
       "patternWords": [
@@ -663,7 +664,7 @@
     },
     {
       "id": "ee-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bee has a green cup.",
       "pattern": "ee",
       "patternWords": [
@@ -721,7 +722,7 @@
     },
     {
       "id": "ee-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The queen is on the swing.",
       "pattern": "ee",
       "patternWords": [
@@ -779,7 +780,7 @@
     },
     {
       "id": "ee-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The seeds are in the glass.",
       "pattern": "ee",
       "patternWords": [
@@ -838,7 +839,7 @@
     },
     {
       "id": "ee-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The sheep can sleep in the tree.",
       "pattern": "ee",
       "patternWords": [
@@ -889,7 +890,7 @@
     },
     {
       "id": "ee-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king and the queen feed the sheep.",
       "pattern": "ee",
       "patternWords": [

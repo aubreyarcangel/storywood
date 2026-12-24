@@ -1,6 +1,7 @@
 {
   "id": "end-blends",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 14,
   "grade": "1",
   "label": "st mp",
@@ -90,7 +91,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "tent",
@@ -455,7 +456,7 @@
   "sentences": [
     {
       "id": "end-blends-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The ant is on the tent.",
       "pattern": "end-blends",
       "patternWords": [
@@ -512,7 +513,7 @@
     },
     {
       "id": "end-blends-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck is in the pond.",
       "pattern": "end-blends",
       "patternWords": [
@@ -568,7 +569,7 @@
     },
     {
       "id": "end-blends-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hen is in the nest.",
       "pattern": "end-blends",
       "patternWords": [
@@ -623,7 +624,7 @@
     },
     {
       "id": "end-blends-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The lamp is on the desk.",
       "pattern": "end-blends",
       "patternWords": [
@@ -680,7 +681,7 @@
     },
     {
       "id": "end-blends-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog has a gift.",
       "pattern": "end-blends",
       "patternWords": [
@@ -736,7 +737,7 @@
     },
     {
       "id": "end-blends-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog is on the raft.",
       "pattern": "end-blends",
       "patternWords": [
@@ -793,7 +794,7 @@
     },
     {
       "id": "end-blends-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The crab is on the sand.",
       "pattern": "end-blends",
       "patternWords": [
@@ -850,7 +851,7 @@
     },
     {
       "id": "end-blends-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king has a red belt.",
       "pattern": "end-blends",
       "patternWords": [
@@ -907,7 +908,7 @@
     },
     {
       "id": "end-blends-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat can jump on the bed.",
       "pattern": "end-blends",
       "patternWords": [
@@ -954,7 +955,7 @@
     },
     {
       "id": "end-blends-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid has milk and the pig has a plum.",
       "pattern": "end-blends",
       "patternWords": [

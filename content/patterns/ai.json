@@ -1,6 +1,7 @@
 {
   "id": "ai",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 26,
   "grade": "1",
   "label": "ai ay",
@@ -70,7 +71,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "rain",
@@ -347,7 +348,7 @@
   "sentences": [
     {
       "id": "ai-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snail is on the train.",
       "pattern": "ai",
       "patternWords": [
@@ -404,7 +405,7 @@
     },
     {
       "id": "ai-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The shell is in the pail.",
       "pattern": "ai",
       "patternWords": [
@@ -461,7 +462,7 @@
     },
     {
       "id": "ai-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snail has a pail.",
       "pattern": "ai",
       "patternWords": [
@@ -518,7 +519,7 @@
     },
     {
       "id": "ai-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cake is on the tray.",
       "pattern": "ai",
       "patternWords": [
@@ -575,7 +576,7 @@
     },
     {
       "id": "ai-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig is in the train.",
       "pattern": "ai",
       "patternWords": [
@@ -631,7 +632,7 @@
     },
     {
       "id": "ai-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mouse has a gray hat.",
       "pattern": "ai",
       "patternWords": [
@@ -689,7 +690,7 @@
     },
     {
       "id": "ai-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snail is on the leaf.",
       "pattern": "ai",
       "patternWords": [
@@ -746,7 +747,7 @@
     },
     {
       "id": "ai-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pail is on the sand.",
       "pattern": "ai",
       "patternWords": [
@@ -803,7 +804,7 @@
     },
     {
       "id": "ai-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck can play in the rain.",
       "pattern": "ai",
       "patternWords": [
@@ -853,7 +854,7 @@
     },
     {
       "id": "ai-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king and the queen wait for the train.",
       "pattern": "ai",
       "patternWords": [

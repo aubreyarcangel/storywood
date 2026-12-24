@@ -1,6 +1,7 @@
 {
   "id": "ing_end",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 29,
   "grade": "1",
   "label": "-ing",
@@ -67,7 +68,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "jumping",
@@ -356,7 +357,7 @@
   "sentences": [
     {
       "id": "ing_end-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat is jumping.",
       "pattern": "ing_end",
       "patternWords": [
@@ -404,7 +405,7 @@
     },
     {
       "id": "ing_end-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog is singing.",
       "pattern": "ing_end",
       "patternWords": [
@@ -452,7 +453,7 @@
     },
     {
       "id": "ing_end-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig is fishing.",
       "pattern": "ing_end",
       "patternWords": [
@@ -500,7 +501,7 @@
     },
     {
       "id": "ing_end-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The seal is eating.",
       "pattern": "ing_end",
       "patternWords": [
@@ -547,7 +548,7 @@
     },
     {
       "id": "ing_end-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The queen is kicking the ball.",
       "pattern": "ing_end",
       "patternWords": [
@@ -600,7 +601,7 @@
     },
     {
       "id": "ing_end-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king is throwing the ball.",
       "pattern": "ing_end",
       "patternWords": [
@@ -653,7 +654,7 @@
     },
     {
       "id": "ing_end-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck is sleeping in the nest.",
       "pattern": "ing_end",
       "patternWords": [
@@ -704,7 +705,7 @@
     },
     {
       "id": "ing_end-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The sheep is eating the grass.",
       "pattern": "ing_end",
       "patternWords": [
@@ -756,7 +757,7 @@
     },
     {
       "id": "ing_end-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "It is raining on the tent.",
       "pattern": "ing_end",
       "patternWords": [
@@ -805,7 +806,7 @@
     },
     {
       "id": "ing_end-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog and the duck are playing in the snow.",
       "pattern": "ing_end",
       "patternWords": [

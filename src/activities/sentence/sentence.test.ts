@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { allSentences } from '../../content/patterns'
+import { allPatterns, allSentences } from '../../content/patterns'
 import { allPieces as pieces } from '../../content/pieces'
 import type { Sentence } from '../../content/types'
 import { checkSentence } from './checkSentence'
@@ -47,9 +47,10 @@ describe('sentence content', () => {
     expect(missing.map(({ id }) => id)).toEqual([])
   })
 
-  // A draft may wait for its pictures, and shows emoji until then. They are made once the owner has approved the words.
+  // A draft, or a pattern marked `waitsFor`, shows emoji until its pictures are made. The live site leaves both out.
   it('has a picture for every choice of every approved sentence', () => {
-    const missing = allSentences.filter(({ approval }) => approval === 'approved').filter(({ picture, wrong }) => ![picture, ...wrong.map((each) => each.picture)].every(isMade))
+    const waiting = new Set(allPatterns.filter(({ waitsFor }) => waitsFor).map(({ id }) => id))
+    const missing = allSentences.filter(({ approval, pattern }) => approval === 'approved' && !waiting.has(pattern)).filter(({ picture, wrong }) => ![picture, ...wrong.map((each) => each.picture)].every(isMade))
     expect(missing.map(({ id }) => id)).toEqual([])
   })
 

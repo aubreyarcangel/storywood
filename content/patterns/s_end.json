@@ -1,6 +1,7 @@
 {
   "id": "s_end",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 21,
   "grade": "1",
   "label": "-s",
@@ -62,7 +63,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "cats",
@@ -311,7 +312,7 @@
   "sentences": [
     {
       "id": "s_end-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cats are on the rug.",
       "pattern": "s_end",
       "patternWords": [
@@ -367,7 +368,7 @@
     },
     {
       "id": "s_end-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog has two bones.",
       "pattern": "s_end",
       "patternWords": [
@@ -424,7 +425,7 @@
     },
     {
       "id": "s_end-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The ducks are in the pond.",
       "pattern": "s_end",
       "patternWords": [
@@ -481,7 +482,7 @@
     },
     {
       "id": "s_end-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king has two hats.",
       "pattern": "s_end",
       "patternWords": [
@@ -539,7 +540,7 @@
     },
     {
       "id": "s_end-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frogs are on the log.",
       "pattern": "s_end",
       "patternWords": [
@@ -595,7 +596,7 @@
     },
     {
       "id": "s_end-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The shells are on the sand.",
       "pattern": "s_end",
       "patternWords": [
@@ -654,7 +655,7 @@
     },
     {
       "id": "s_end-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pigs are in the mud.",
       "pattern": "s_end",
       "patternWords": [
@@ -709,7 +710,7 @@
     },
     {
       "id": "s_end-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid has two kites.",
       "pattern": "s_end",
       "patternWords": [
@@ -766,7 +767,7 @@
     },
     {
       "id": "s_end-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dogs and the cats nap in the sun.",
       "pattern": "s_end",
       "patternWords": [
@@ -815,7 +816,7 @@
     },
     {
       "id": "s_end-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The ducks and the frogs swim in the lake.",
       "pattern": "s_end",
       "patternWords": [

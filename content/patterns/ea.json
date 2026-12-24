@@ -1,6 +1,7 @@
 {
   "id": "ea",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 25,
   "grade": "1",
   "label": "ea",
@@ -76,7 +77,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "seal",
@@ -380,7 +381,7 @@
   "sentences": [
     {
       "id": "ea-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The seal is on the beach.",
       "pattern": "ea",
       "patternWords": [
@@ -437,7 +438,7 @@
     },
     {
       "id": "ea-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bug is on the leaf.",
       "pattern": "ea",
       "patternWords": [
@@ -492,7 +493,7 @@
     },
     {
       "id": "ea-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has a peach.",
       "pattern": "ea",
       "patternWords": [
@@ -549,7 +550,7 @@
     },
     {
       "id": "ea-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The seal has a drum.",
       "pattern": "ea",
       "patternWords": [
@@ -606,7 +607,7 @@
     },
     {
       "id": "ea-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king is on the seat.",
       "pattern": "ea",
       "patternWords": [
@@ -662,7 +663,7 @@
     },
     {
       "id": "ea-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The peach is in the dish.",
       "pattern": "ea",
       "patternWords": [
@@ -719,7 +720,7 @@
     },
     {
       "id": "ea-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The green leaf is on the path.",
       "pattern": "ea",
       "patternWords": [
@@ -778,7 +779,7 @@
     },
     {
       "id": "ea-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bee is on the peach.",
       "pattern": "ea",
       "patternWords": [
@@ -835,7 +836,7 @@
     },
     {
       "id": "ea-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat and the seal eat a peach.",
       "pattern": "ea",
       "patternWords": [
@@ -886,7 +887,7 @@
     },
     {
       "id": "ea-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king and the queen dream on the beach.",
       "pattern": "ea",
       "patternWords": [

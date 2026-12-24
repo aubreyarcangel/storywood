@@ -1,6 +1,7 @@
 {
   "id": "c_or_k",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 16,
   "grade": "1",
   "label": "c or k",
@@ -66,7 +67,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "kit",
@@ -354,7 +355,7 @@
   "sentences": [
     {
       "id": "c_or_k-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat has a kite.",
       "pattern": "c_or_k",
       "patternWords": [
@@ -412,7 +413,7 @@
     },
     {
       "id": "c_or_k-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid is on the couch.",
       "pattern": "c_or_k",
       "patternWords": [
@@ -470,7 +471,7 @@
     },
     {
       "id": "c_or_k-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cup is on the cake.",
       "pattern": "c_or_k",
       "patternWords": [
@@ -527,7 +528,7 @@
     },
     {
       "id": "c_or_k-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king has a cane.",
       "pattern": "c_or_k",
       "patternWords": [
@@ -586,7 +587,7 @@
     },
     {
       "id": "c_or_k-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow is in the cave.",
       "pattern": "c_or_k",
       "patternWords": [
@@ -644,7 +645,7 @@
     },
     {
       "id": "c_or_k-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub has a cap.",
       "pattern": "c_or_k",
       "patternWords": [
@@ -702,7 +703,7 @@
     },
     {
       "id": "c_or_k-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cap is on the bed.",
       "pattern": "c_or_k",
       "patternWords": [
@@ -758,7 +759,7 @@
     },
     {
       "id": "c_or_k-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid has a black cat.",
       "pattern": "c_or_k",
       "patternWords": [
@@ -818,7 +819,7 @@
     },
     {
       "id": "c_or_k-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow can kiss the cat.",
       "pattern": "c_or_k",
       "patternWords": [
@@ -870,7 +871,7 @@
     },
     {
       "id": "c_or_k-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat and the kid nap on the couch.",
       "pattern": "c_or_k",
       "patternWords": [

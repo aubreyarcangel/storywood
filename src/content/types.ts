@@ -39,6 +39,8 @@ export type Grade = (typeof GRADES)[number]
 export interface Pattern {
   id: PatternId
   approval: Approval
+  /** What an approved pattern still needs before children see it on the live site. */
+  waitsFor?: 'pictures'
   clearing: ClearingId
   grade: Grade
   /** What a child sees on the way in, such as "a" or "sh". */
