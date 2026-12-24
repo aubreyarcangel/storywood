@@ -43,12 +43,12 @@ After changing `content/`, record what is new: `tools/voice/README.md`.
 |---|---|
 | `src/content/` | The shape of the content (`types.ts`), how a word is written (`word.ts`) and the loaders. Nothing outside this folder opens a file in `content/` |
 | `src/record/` | The reading record's rules, with no screen code (`docs/reading-record.md`). `save.ts` is the only module that saves |
-| `src/voice/` | `say(sayWord(word))`, `saySound`, `sayLine`. It answers whether the child heard it. `chime.ts` plays the notes under it |
+| `src/voice/` | `say(sayWord(word))`, `saySound`, `sayLine`. It answers whether the child heard it |
 | `src/activities/` | `pattern/`, `sentence/` and `story/`, the `starting-check/`, and `check/` for the later checks. `questions/` is shared. Each takes `ActivityProps` and knows nothing of the others |
 | `src/activities/pieces/` | The cut-out pictures that stories and sentences share, by name |
 | `src/children/` | Choosing and adding a child, and the page for grown-ups: names, removing, backup |
 | `src/wood/` | The wood |
-| `src/ui/` | Shared pieces, such as `SoundedWord`, `celebrate(around)` for every right answer, and the colors, felt and sizes in `base.css`. Patterns and later checks sit in the pattern's own clearing (`StepsScreen`). There and in sentences, words to read go on felt and letters and words to move on maple |
+| `src/ui/` | Shared pieces, such as `SoundedWord`, and the colors, felt and sizes in `base.css`. Patterns and later checks sit in the pattern's own clearing (`StepsScreen`). There and in sentences, words to read go on felt and letters and words to move on maple |
 | `src/app/` | Joins them together: addresses, the catalog the rules read, and what activities report going into the record |
 | `tools/pictures/` | `npm run pictures` cuts sheets of made pictures into pieces with see-through backgrounds, `npm run felt` makes the felt and thread behind the words, and `npm run icon` makes the home screen icon |
 
