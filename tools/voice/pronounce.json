@@ -93,6 +93,8 @@
     "you're": "jˈʊɹ"
   },
   "takes": {
+    "they": "after yes", "bump": "after yes", "steps": "after yes", "hee": "after yes", "cheered": "after yes", "too": "after yes 0.75", "unloaded": "after yes",
+    "Her daughter thought and thought. Then she had a plan. She asked Robot to unload the truck.": 0.85,
     "biggest": 1.08, "knew": "after yes", "knee": "after yes", "fix": "after yes", "hear": "after yes",
     "digging": "after yes", "bubble": "after yes", "sitting": "after yes", "beat/m-i-d": "after yes 0.75", "beat/n-er": "after yes",
     "beat/d-o-l": "after yes", "Tap knit.": "after yes 0.75", "Yes! knee.": "after yes 0.75", "Make cheer.": "after yes", "Make year.": "after yes 0.75",
@@ -232,6 +234,9 @@
     "At the end, it has ness.": 0.85
   },
   "lines": {
+    "The e and y together say ay.": "The [e](/ˈi/) and [y](/wˈI/) together say [ay](/ˈA/).",
+    "The e and a together say eh.": "The [e](/ˈi/) and [a](/ˈA/) together say {e}.",
+    "Then Octopus went to hide behind a thin tree, and Chameleon counted to eight.": "Then Octopus went [to](/tˈu/) hide behind a thin tree, and Chameleon counted to eight.",
     "Yes! chore.": "Yes! [chore](/ʧˈɔːɹ/).",
     "Yes! catcher.": "Yes! [catcher](/kˈæʧəɹ/).",
     "The e says uh.": "The [e](/ˈi/) says [uh](/ˈʌ/).",
