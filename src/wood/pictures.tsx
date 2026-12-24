@@ -9,7 +9,9 @@ import sizes from './pictures/sizes.json'
 
 type Picture = keyof typeof sizes
 type Land = 'green' | 'birch' | 'plum' | 'autumn' | 'blossom' | 'fir' | 'sand'
-type Creature = 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl' | 'duck' | 'chick' | 'moth' | 'hedgehog' | 'kingfisher' | 'mule'
+type Creature =
+  | 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl' | 'duck' | 'chick' | 'moth' | 'hedgehog' | 'kingfisher' | 'mule'
+  | 'frog' | 'elephant' | 'puffin' | 'camel' | 'skunk' | 'squirrel' | 'whale' | 'wallaby' | 'ducklings' | 'foxes' | 'hippo' | 'bee' | 'seal' | 'snail' | 'goat' | 'crow' | 'starling' | 'red-panda'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 const fileOf = (picture: Picture): string => files[`./pictures/${picture}.webp`]!
@@ -87,6 +89,24 @@ const CREATURES: Record<PatternId, Creature> = {
   i_e: 'hedgehog',
   ng: 'kingfisher',
   u_e: 'mule',
+  'start-blends': 'frog',
+  'end-blends': 'elephant',
+  ff: 'puffin',
+  c_or_k: 'camel',
+  nk: 'skunk',
+  qu: 'squirrel',
+  wh: 'whale',
+  all: 'wallaby',
+  s_end: 'ducklings',
+  es_end: 'foxes',
+  open: 'hippo',
+  ee: 'bee',
+  ea: 'seal',
+  ai: 'snail',
+  oa: 'goat',
+  ow: 'crow',
+  ing_end: 'starling',
+  ed_end: 'red-panda',
 }
 
 /** A creature's three pictures are drawn to one scale, so its growing shows. */

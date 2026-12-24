@@ -3,13 +3,15 @@
  *
  *   npm run pictures
  *
- * A sheet is things in one row on a white background, well apart. `sheets.ts` names what is on each one, from left to
- * right. If a sheet does not hold as many things as it should, nothing is written, so a bad sheet cannot slip through.
+ * A sheet is things in one row or two on a white background, well apart, or a grid of whole pictures with white gaps.
+ * `sheets.ts` names what is on each one, from left to right. If a sheet does not hold as many things as it should, nothing
+ * is written, so a bad sheet cannot slip through. A sheet that is not made yet is named and left out.
  */
+import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
-import { type Mask, backgroundOf, columnsOf, softEdge } from './mask.ts'
-import { sets } from './sheets.ts'
+import { type Mask, backgroundOf, betweenRows, cardsOf, columnsOf, softEdge } from './mask.ts'
+import { type Names, type Several, sets } from './sheets.ts'
 
 const FROM = 'docs/art'
 
@@ -20,16 +22,21 @@ interface Piece {
   height: number
 }
 
-async function cutSheet(file: string, names: readonly string[]): Promise<Piece[]> {
+async function cutSheet(file: string, sheet: Names): Promise<Piece[]> {
+  const rows = typeof sheet[0] === 'string' ? [sheet as readonly string[]] : (sheet as readonly (readonly string[])[])
   const { data, info } = await sharp(`${FROM}/${file}.png`).toColorspace('srgb').ensureAlpha().raw().toBuffer({ resolveWithObject: true })
   const { width, height } = info
   const thing: Mask = { width, height, on: backgroundOf(data, width, height).map((on) => 1 - on) }
-  const columns = columnsOf(thing)
-  if (columns.length !== names.length) throw new Error(`${file}: expected ${names.length} things (${names.join(', ')}) and found ${columns.length}`)
+  const middle = rows.length === 2 ? betweenRows(thing) : height
+  const boxes = rows.flatMap((names, row) => {
+    const columns = row === 0 ? columnsOf(thing, 0, middle) : columnsOf(thing, middle)
+    if (columns.length !== names.length) throw new Error(`${file}: expected ${names.length} things (${names.join(', ')}) and found ${columns.length}`)
+    return columns.flatMap((box, i) => (names[i] === '~' ? [] : { box, name: names[i] }))
+  })
   const alpha = softEdge(thing)
   for (let i = 0; i < alpha.length; i++) data[i * 4 + 3] = alpha[i]!
   return Promise.all(
-    columns.flatMap((box, i) => (names[i] === '~' ? [] : { box, name: names[i] })).map(async ({ box, name }) => {
+    boxes.map(async ({ box, name }) => {
       const { data: webp, info: size } = await sharp(data, { raw: { width, height, channels: 4 } })
         .extract(box)
         .webp({ quality: 86, alphaQuality: 95 })
@@ -37,6 +44,54 @@ async function cutSheet(file: string, names: readonly string[]): Promise<Piece[]
       return { file: `${name}.webp`, webp, width: size.width, height: size.height }
     }),
   )
+}
+
+/** Cuts a grid of whole pictures apart. */
+async function cutCards(file: string, names: readonly string[], widest: number): Promise<Piece[]> {
+  const { data, info } = await sharp(`${FROM}/${file}.png`).toColorspace('srgb').ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+  const { width, height } = info
+  const boxes = cardsOf(data, width, height, names.length / 2, 2)
+  if (!boxes) throw new Error(`${file}: found no straight white gap between its ${names.length} cards`)
+  return Promise.all(
+    boxes.map(async (box, i) => {
+      const { data: webp, info: size } = await sharp(data, { raw: { width, height, channels: 4 } })
+        .removeAlpha()
+        .extract(box)
+        .resize({ width: widest, withoutEnlargement: true })
+        .webp({ quality: 82 })
+        .toBuffer({ resolveWithObject: true })
+      return { file: `${names[i]}.webp`, webp, width: size.width, height: size.height }
+    }),
+  )
+}
+
+/** More than one of something: side by side with every other one turned round, or in a stack. */
+async function gather(name: string, { of, count, as }: Several, pieces: readonly Piece[]): Promise<Piece[]> {
+  const one = pieces.find(({ file }) => file === `${of}.webp`)
+  if (!one) return []
+  const across = as === 'stack' ? 0 : Math.round(one.width * (as === 'friends' ? 0.86 : 1.06))
+  const up = as === 'stack' ? Math.round(one.height * 0.55) : 0
+  const width = one.width + across * (count - 1)
+  const height = one.height + up * (count - 1)
+  const copies = await Promise.all(
+    Array.from({ length: count }, async (_, i) => ({
+      input: await sharp(one.webp).flop(i % 2 === 1).png().toBuffer(),
+      left: i * across,
+      top: height - one.height - i * up,
+    })),
+  )
+  const webp = await sharp({ create: { width, height, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite(copies)
+    .webp({ quality: 86, alphaQuality: 95 })
+    .toBuffer()
+  return [{ file: `${name}.webp`, webp, width, height }]
+}
+
+/** Leaves out what is not made yet, and says so. */
+function made(file: string): boolean {
+  const there = existsSync(`${FROM}/${file}.png`)
+  if (!there) console.log(`not made yet: ${file}`)
+  return there
 }
 
 async function shrinkScene(name: string, widest: number): Promise<Piece> {
@@ -49,15 +104,17 @@ async function shrinkScene(name: string, widest: number): Promise<Piece> {
 
 // Everything is cut before anything is written.
 const cut = await Promise.all(
-  sets.map(async ({ to, sheets, scenes, sceneWidth }) => ({
-    to,
-    pieces: (
+  sets.map(async ({ to, sheets, scenes, sceneWidth, cards = {}, several = {} }) => {
+    const pieces = (
       await Promise.all([
-        ...Object.entries(sheets).map(([file, names]) => cutSheet(file, names)),
+        ...Object.entries(sheets).filter(([file]) => made(file)).map(([file, names]) => cutSheet(file, names)),
+        ...Object.entries(cards).filter(([file]) => made(file)).map(([file, names]) => cutCards(file, names, sceneWidth)),
         ...scenes.map(async (name) => [await shrinkScene(name, sceneWidth)]),
       ])
-    ).flat(),
-  })),
+    ).flat()
+    const gathered = await Promise.all(Object.entries(several).map(([name, group]) => gather(name, group, pieces)))
+    return { to, pieces: [...pieces, ...gathered.flat()] }
+  }),
 )
 
 for (const { to, pieces } of cut) {

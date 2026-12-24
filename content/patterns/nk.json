@@ -1,7 +1,6 @@
 {
   "id": "nk",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 17,
   "grade": "1",
   "label": "nk",

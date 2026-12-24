@@ -1,7 +1,6 @@
 {
   "id": "start-blends",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 13,
   "grade": "1",
   "label": "fr cl",

@@ -119,6 +119,38 @@
     "width": 456,
     "height": 764
   },
+  "sheep": {
+    "width": 519,
+    "height": 590
+  },
+  "skunk": {
+    "width": 561,
+    "height": 573
+  },
+  "whale": {
+    "width": 654,
+    "height": 490
+  },
+  "bee": {
+    "width": 528,
+    "height": 630
+  },
+  "seal": {
+    "width": 589,
+    "height": 531
+  },
+  "snail": {
+    "width": 514,
+    "height": 507
+  },
+  "goat": {
+    "width": 518,
+    "height": 688
+  },
+  "crow": {
+    "width": 511,
+    "height": 613
+  },
   "rat": {
     "width": 293,
     "height": 408
@@ -407,6 +439,14 @@
     "width": 109,
     "height": 842
   },
+  "nest": {
+    "width": 475,
+    "height": 394
+  },
+  "pond": {
+    "width": 633,
+    "height": 389
+  },
   "bag": {
     "width": 404,
     "height": 363
@@ -542,5 +582,445 @@
   "bag-shut": {
     "width": 421,
     "height": 243
+  },
+  "crab": {
+    "width": 362,
+    "height": 302
+  },
+  "ant": {
+    "width": 261,
+    "height": 378
+  },
+  "squid": {
+    "width": 295,
+    "height": 387
+  },
+  "cub": {
+    "width": 315,
+    "height": 372
+  },
+  "toad": {
+    "width": 373,
+    "height": 289
+  },
+  "doe": {
+    "width": 280,
+    "height": 393
+  },
+  "white-cat": {
+    "width": 305,
+    "height": 369
+  },
+  "white-mouse": {
+    "width": 323,
+    "height": 351
+  },
+  "she": {
+    "width": 235,
+    "height": 432
+  },
+  "queen": {
+    "width": 298,
+    "height": 447
+  },
+  "doll": {
+    "width": 331,
+    "height": 396
+  },
+  "white-duck": {
+    "width": 249,
+    "height": 382
+  },
+  "black-duck": {
+    "width": 248,
+    "height": 380
+  },
+  "gift": {
+    "width": 274,
+    "height": 317
+  },
+  "plant": {
+    "width": 289,
+    "height": 387
+  },
+  "drum": {
+    "width": 340,
+    "height": 349
+  },
+  "plum": {
+    "width": 296,
+    "height": 377
+  },
+  "peach": {
+    "width": 317,
+    "height": 374
+  },
+  "seed": {
+    "width": 264,
+    "height": 356
+  },
+  "whisk": {
+    "width": 199,
+    "height": 430
+  },
+  "quill": {
+    "width": 236,
+    "height": 436
+  },
+  "wheel": {
+    "width": 374,
+    "height": 375
+  },
+  "loaf": {
+    "width": 378,
+    "height": 234
+  },
+  "soap": {
+    "width": 310,
+    "height": 271
+  },
+  "tall-lamp": {
+    "width": 265,
+    "height": 398
+  },
+  "brush": {
+    "width": 204,
+    "height": 375
+  },
+  "tall-hat": {
+    "width": 352,
+    "height": 327
+  },
+  "white-sock": {
+    "width": 244,
+    "height": 362
+  },
+  "red-coat": {
+    "width": 353,
+    "height": 386
+  },
+  "red-dress": {
+    "width": 341,
+    "height": 364
+  },
+  "green-dress": {
+    "width": 336,
+    "height": 363
+  },
+  "bell": {
+    "width": 281,
+    "height": 418
+  },
+  "red-bell": {
+    "width": 278,
+    "height": 419
+  },
+  "black-bell": {
+    "width": 278,
+    "height": 419
+  },
+  "green-bell": {
+    "width": 280,
+    "height": 419
+  },
+  "red-flag": {
+    "width": 281,
+    "height": 361
+  },
+  "black-flag": {
+    "width": 280,
+    "height": 361
+  },
+  "red-belt": {
+    "width": 333,
+    "height": 236
+  },
+  "black-belt": {
+    "width": 333,
+    "height": 237
+  },
+  "black-cap": {
+    "width": 262,
+    "height": 287
+  },
+  "pink-cap": {
+    "width": 264,
+    "height": 288
+  },
+  "green-cap": {
+    "width": 265,
+    "height": 287
+  },
+  "gray-cap": {
+    "width": 266,
+    "height": 288
+  },
+  "black-hat": {
+    "width": 324,
+    "height": 230
+  },
+  "white-hat": {
+    "width": 320,
+    "height": 229
+  },
+  "green-hat": {
+    "width": 323,
+    "height": 231
+  },
+  "gray-hat": {
+    "width": 324,
+    "height": 231
+  },
+  "red-ball": {
+    "width": 286,
+    "height": 292
+  },
+  "black-ball": {
+    "width": 293,
+    "height": 297
+  },
+  "pink-cup": {
+    "width": 325,
+    "height": 281
+  },
+  "green-cup": {
+    "width": 327,
+    "height": 284
+  },
+  "red-box": {
+    "width": 326,
+    "height": 249
+  },
+  "black-box": {
+    "width": 326,
+    "height": 248
+  },
+  "red-shell": {
+    "width": 279,
+    "height": 261
+  },
+  "red-bowl": {
+    "width": 313,
+    "height": 251
+  },
+  "green-leaf": {
+    "width": 301,
+    "height": 303
+  },
+  "red-leaf": {
+    "width": 303,
+    "height": 304
+  },
+  "green-bowl": {
+    "width": 305,
+    "height": 240
+  },
+  "pail": {
+    "width": 270,
+    "height": 335
+  },
+  "red-boat": {
+    "width": 331,
+    "height": 146
+  },
+  "green-boat": {
+    "width": 331,
+    "height": 145
+  },
+  "pink-quilt": {
+    "width": 320,
+    "height": 251
+  },
+  "black-quilt": {
+    "width": 320,
+    "height": 250
+  },
+  "sled": {
+    "width": 429,
+    "height": 200
+  },
+  "tent": {
+    "width": 463,
+    "height": 360
+  },
+  "desk": {
+    "width": 434,
+    "height": 271
+  },
+  "raft": {
+    "width": 395,
+    "height": 222
+  },
+  "sand": {
+    "width": 426,
+    "height": 194
+  },
+  "hill": {
+    "width": 519,
+    "height": 238
+  },
+  "grass": {
+    "width": 536,
+    "height": 282
+  },
+  "glass": {
+    "width": 252,
+    "height": 327
+  },
+  "bunk": {
+    "width": 463,
+    "height": 385
+  },
+  "trunk": {
+    "width": 350,
+    "height": 399
+  },
+  "trunk-shut": {
+    "width": 353,
+    "height": 259
+  },
+  "tank": {
+    "width": 407,
+    "height": 318
+  },
+  "sink": {
+    "width": 389,
+    "height": 440
+  },
+  "wall": {
+    "width": 439,
+    "height": 207
+  },
+  "tree": {
+    "width": 407,
+    "height": 444
+  },
+  "beach": {
+    "width": 453,
+    "height": 267
+  },
+  "seat": {
+    "width": 385,
+    "height": 370
+  },
+  "train": {
+    "width": 483,
+    "height": 331
+  },
+  "tray": {
+    "width": 452,
+    "height": 247
+  },
+  "road": {
+    "width": 429,
+    "height": 165
+  },
+  "snow": {
+    "width": 401,
+    "height": 145
+  },
+  "cats": {
+    "width": 647,
+    "height": 449
+  },
+  "dogs": {
+    "width": 670,
+    "height": 399
+  },
+  "ducks": {
+    "width": 876,
+    "height": 651
+  },
+  "frogs": {
+    "width": 541,
+    "height": 350
+  },
+  "pigs": {
+    "width": 679,
+    "height": 429
+  },
+  "hens": {
+    "width": 545,
+    "height": 427
+  },
+  "hats": {
+    "width": 791,
+    "height": 264
+  },
+  "bones": {
+    "width": 488,
+    "height": 148
+  },
+  "rocks": {
+    "width": 787,
+    "height": 283
+  },
+  "shells": {
+    "width": 515,
+    "height": 238
+  },
+  "bells": {
+    "width": 579,
+    "height": 418
+  },
+  "kites": {
+    "width": 484,
+    "height": 440
+  },
+  "cakes": {
+    "width": 569,
+    "height": 335
+  },
+  "cups": {
+    "width": 620,
+    "height": 265
+  },
+  "dresses": {
+    "width": 702,
+    "height": 364
+  },
+  "drums": {
+    "width": 700,
+    "height": 349
+  },
+  "foxes": {
+    "width": 578,
+    "height": 423
+  },
+  "boxes": {
+    "width": 536,
+    "height": 336
+  },
+  "dishes": {
+    "width": 312,
+    "height": 326
+  },
+  "brushes": {
+    "width": 420,
+    "height": 375
+  },
+  "seeds": {
+    "width": 824,
+    "height": 356
+  },
+  "red-boxes": {
+    "width": 672,
+    "height": 249
+  },
+  "black-boxes": {
+    "width": 672,
+    "height": 248
+  },
+  "two-seeds": {
+    "width": 544,
+    "height": 356
+  },
+  "three-seeds": {
+    "width": 824,
+    "height": 356
+  },
+  "three-shells": {
+    "width": 780,
+    "height": 238
   }
 }
