@@ -152,7 +152,7 @@
       "steps": [
         {
           "word": "make",
-          "decoy": "c"
+          "decoy": "b"
         },
         {
           "word": "lake",
@@ -195,16 +195,6 @@
     }
   ],
   "spelling": [
-    {
-      "word": "cake",
-      "tiles": [
-        "e",
-        "a",
-        "o",
-        "k",
-        "c"
-      ]
-    },
     {
       "word": "snake",
       "tiles": [

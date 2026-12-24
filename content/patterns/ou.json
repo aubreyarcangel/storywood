@@ -44,7 +44,6 @@
     "cloud",
     "house",
     "mouse",
-    "couch",
     "crown",
     "cow",
     "owl",
@@ -59,7 +58,6 @@
     "out",
     "our",
     "loud",
-    "mouth",
     "count",
     "crowd",
     "found",
@@ -175,7 +173,7 @@
         "l",
         "u",
         "c",
-        "w",
+        "a",
         "d"
       ]
     },
@@ -184,7 +182,7 @@
       "tiles": [
         "h",
         "s",
-        "w",
+        "a",
         "e",
         "u",
         "o"
@@ -196,26 +194,15 @@
         "o",
         "u",
         "e",
-        "w",
+        "a",
         "s",
         "m"
       ]
     },
     {
-      "word": "couch",
-      "tiles": [
-        "o",
-        "c",
-        "u",
-        "w",
-        "c",
-        "h"
-      ]
-    },
-    {
       "word": "crown",
       "tiles": [
-        "u",
+        "a",
         "o",
         "w",
         "c",
@@ -227,7 +214,7 @@
       "word": "cow",
       "tiles": [
         "w",
-        "u",
+        "a",
         "c",
         "o"
       ]
@@ -236,7 +223,7 @@
       "word": "owl",
       "tiles": [
         "w",
-        "u",
+        "a",
         "l",
         "o"
       ]
@@ -246,7 +233,7 @@
       "tiles": [
         "w",
         "h",
-        "u",
+        "a",
         "l",
         "o"
       ]
@@ -259,7 +246,7 @@
         "n",
         "w",
         "l",
-        "u"
+        "a"
       ]
     },
     {
@@ -269,13 +256,13 @@
         "w",
         "n",
         "o",
-        "u"
+        "a"
       ]
     },
     {
       "word": "town",
       "tiles": [
-        "u",
+        "a",
         "w",
         "t",
         "n",
@@ -288,7 +275,7 @@
         "n",
         "w",
         "g",
-        "u",
+        "a",
         "o"
       ]
     },
@@ -296,7 +283,7 @@
       "word": "brown",
       "tiles": [
         "o",
-        "u",
+        "a",
         "n",
         "b",
         "r",
@@ -308,7 +295,7 @@
       "tiles": [
         "w",
         "n",
-        "u",
+        "a",
         "o"
       ]
     },
@@ -317,7 +304,7 @@
       "tiles": [
         "h",
         "w",
-        "u",
+        "a",
         "o"
       ]
     },
@@ -327,13 +314,13 @@
         "u",
         "o",
         "t",
-        "w"
+        "a"
       ]
     },
     {
       "word": "our",
       "tiles": [
-        "w",
+        "a",
         "u",
         "r",
         "o"
@@ -343,28 +330,17 @@
       "word": "loud",
       "tiles": [
         "u",
-        "w",
+        "a",
         "l",
         "d",
         "o"
       ]
     },
     {
-      "word": "mouth",
-      "tiles": [
-        "o",
-        "m",
-        "t",
-        "w",
-        "h",
-        "u"
-      ]
-    },
-    {
       "word": "count",
       "tiles": [
         "c",
-        "w",
+        "e",
         "t",
         "n",
         "o",
@@ -374,7 +350,7 @@
     {
       "word": "crowd",
       "tiles": [
-        "u",
+        "a",
         "o",
         "w",
         "d",
@@ -543,11 +519,11 @@
     {
       "id": "ou-3",
       "approval": "approved",
-      "text": "The owl is on the couch.",
+      "text": "The owl is on the house.",
       "pattern": "ou",
       "patternWords": [
         "owl",
-        "couch"
+        "house"
       ],
       "needs": [
         "short-vowels",
@@ -561,7 +537,7 @@
         "kind": "scene",
         "who": "owl",
         "relation": "on",
-        "place": "couch"
+        "place": "house"
       },
       "wrong": [
         {
@@ -571,27 +547,27 @@
             "kind": "scene",
             "who": "cow",
             "relation": "on",
-            "place": "couch"
+            "place": "house"
           }
         },
         {
-          "from": "couch",
+          "from": "on",
+          "to": "in",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "in",
+            "place": "house"
+          }
+        },
+        {
+          "from": "house",
           "to": "cloud",
           "picture": {
             "kind": "scene",
             "who": "owl",
             "relation": "on",
             "place": "cloud"
-          }
-        },
-        {
-          "from": "couch",
-          "to": "house",
-          "picture": {
-            "kind": "scene",
-            "who": "owl",
-            "relation": "on",
-            "place": "house"
           }
         }
       ]
@@ -823,11 +799,10 @@
     {
       "id": "ou-8",
       "approval": "approved",
-      "text": "The brown dog is on the couch.",
+      "text": "The brown dog is on the rug.",
       "pattern": "ou",
       "patternWords": [
-        "brown",
-        "couch"
+        "brown"
       ],
       "needs": [
         "short-vowels",
@@ -841,7 +816,7 @@
         "kind": "scene",
         "who": "brown-dog",
         "relation": "on",
-        "place": "couch"
+        "place": "rug"
       },
       "wrong": [
         {
@@ -851,7 +826,7 @@
             "kind": "scene",
             "who": "red-dog",
             "relation": "on",
-            "place": "couch"
+            "place": "rug"
           }
         },
         {
@@ -861,17 +836,17 @@
             "kind": "scene",
             "who": "brown-cat",
             "relation": "on",
-            "place": "couch"
+            "place": "rug"
           }
         },
         {
-          "from": "couch",
-          "to": "cloud",
+          "from": "rug",
+          "to": "bed",
           "picture": {
             "kind": "scene",
             "who": "brown-dog",
             "relation": "on",
-            "place": "cloud"
+            "place": "bed"
           }
         }
       ]
