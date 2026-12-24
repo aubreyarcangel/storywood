@@ -35,7 +35,7 @@ approved these.
 
 ## Pictures
 
-`docs/art/wood/` holds the pictures as they were made. `npm run pictures` cuts them into `src/wood/pictures/`, as
+`docs/art/wood/` holds the pictures as they were made, except the treehouse room, which is in `docs/art/stories/`. `npm run pictures` cuts them into `src/wood/pictures/`, as
 `tools/pictures/sheets.ts` lists them, and `src/wood/pictures.tsx` says how big each piece is and what it stands on.
 
 ## Judgement, not evidence
@@ -46,5 +46,5 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 
 - The voice saying a clearing's name when a child walks in. The names need the owner's approval first.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
-- Room to grow. The next six drafted patterns fill two clearings to their four nests, and the proposed order to the end of second grade needs about ten more clearings. The whole wood is laid out from pieces, so no picture has to be made again, but one screen will not hold fourteen clearings at a size a finger can tap. Look at four nests on screen when those patterns arrive, and settle how the wood grows before a sixth clearing.
+- Room to grow. Patterns 7 to 12 fill two clearings to their four nests, and the proposed order to the end of second grade needs about ten more clearings. The whole wood is laid out from pieces, so no picture has to be made again, but one screen will not hold fourteen clearings at a size a finger can tap. Look at four nests on screen when those patterns arrive, and settle how the wood grows before a sixth clearing.
 - A creature for each new pattern. One without its own picture shows the owl. Pictures are asked for in `docs/art/next-pictures.md`: duck (ck), chick (ch), moth (th), Spike the hedgehog (magic e with i), kingfisher (ng) and mule (magic e with u). The owner has not approved these.

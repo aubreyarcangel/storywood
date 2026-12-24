@@ -2,11 +2,11 @@ import { type Story, type StoryPage, tokens } from '../../content/story'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 
-/** The picture of a page, or of a thing by name. Undefined until it has been made and cut (`npm run pictures`). */
+/** The picture of a thing by name. Undefined until it has been made and cut (`npm run pictures`), as for a page. */
 export const pictureOf = (name: string): string | undefined => files[`./pictures/${name}.webp`]
 
-/** The name of a page's picture, counting pages from 0. */
-export const pagePicture = (story: Story, page: number): string => `${story.id}-${page + 1}`
+/** The picture of a story's page, counting pages from 0. */
+export const pictureOfPage = (story: Story, page: number): string | undefined => pictureOf(`${story.id}-${page + 1}`)
 
 /* Stand-ins for things whose picture is not made yet. They exist so the activity can be played, and are never final. */
 const STAND_INS: Record<string, string> = {

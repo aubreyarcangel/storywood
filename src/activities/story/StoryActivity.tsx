@@ -5,9 +5,10 @@ import type { Story, StoryPage } from '../../content/story'
 import type { ReadingMark } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
+import { usePrompt } from '../../ui/usePrompt'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
-import { pagePicture, pictureOf, standIn, thingsOn } from './pictures'
+import { pictureOf, pictureOfPage, standIn, thingsOn } from './pictures'
 import { advance, newSession, resumed, type StoryEvent, type StorySession } from './session'
 import { StoryText } from './StoryText'
 import './story.css'
@@ -121,7 +122,7 @@ function Book({
   // Turning the page stops the voice, so it never reads one page over another.
   useEffect(() => hush, [session.page, session.stage])
   // The next picture is fetched early, so that turning the page shows it at once.
-  const upNext = pictureOf(pagePicture(story, session.stage === 'pictures' ? session.page + 1 : 0))
+  const upNext = pictureOfPage(story, session.stage === 'pictures' ? session.page + 1 : 0)
   useEffect(() => {
     if (upNext) new Image().src = upNext
   }, [upNext])
@@ -129,10 +130,10 @@ function Book({
   const withPictures = session.stage === 'pictures'
   const last = session.page === story.pages.length - 1
   return (
-    <section className={`story-book${withPictures ? ' has-pictures' : ''}`} aria-label={story.title}>
+    <section className={`story-book${withPictures ? ' shows-pictures' : ''}`} aria-label={story.title}>
       <div className="story-leaf is-picture">
         {withPictures ? (
-          <Scene key={session.page} page={page} picture={pictureOf(pagePicture(story, session.page))} />
+          <Scene key={session.page} page={page} picture={pictureOfPage(story, session.page)} />
         ) : (
           <div className="story-frame is-empty">
             <p>{lines.picturesLater}</p>
@@ -188,19 +189,14 @@ function Question({
 }) {
   const question = story.questions[session.question]
   const missed = session.misses.length > 0 && !session.settled
-  const { ask } = question ?? {}
   const latestSend = useRef(send)
   latestSend.current = send
 
-  const askAloud = (text: string) =>
-    void say(sayLine(text)).then((heard) => {
-      if (heard === 'heard') latestSend.current({ type: 'heard' })
-    })
-  // Asked once when it comes up. The question is remounted for each one.
+  // Asked when it comes up, and again after the iPad was locked in the middle. The question is remounted for each one.
+  const { heard, ask } = usePrompt(...(question ? [sayLine(question.ask)] : []))
   useEffect(() => {
-    if (ask) askAloud(ask)
-    return hush
-  }, [ask])
+    if (heard) latestSend.current({ type: 'heard' })
+  }, [heard])
   useEffect(() => {
     if (missed) void say(sayLine(lines.tryAgain))
   }, [missed])
@@ -229,7 +225,7 @@ function Question({
   return (
     <section className="story-question">
       <div className="story-ask">
-        <button type="button" className="story-hear" onClick={() => askAloud(question.ask)} aria-label={lines.hearAgain}>
+        <button type="button" className="story-hear" onClick={ask} aria-label={lines.hearAgain}>
           <span aria-hidden="true">🔊</span>
         </button>
         <h1>{question.ask}</h1>
