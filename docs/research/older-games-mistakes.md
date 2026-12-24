@@ -57,8 +57,12 @@ are used here. The notes were read in shortened form, and comments in the code w
 | What went wrong | Guard |
 |---|---|
 | Two answers were right, or a wrong picture also fitted | content 2 |
+| A frog was the wrong picture for *it's*, and children call a frog *it* | `sentence.test.ts` |
+| A goat is always drawn with a beard, so every goat fitted "The goat has a beard." | content 2 |
+| A fox was *she* in one lesson and the painter, a *he*, in another | content 10 |
 | Silly sentences put an animal somewhere unkind | `sentence.test.ts`, `build.test.ts`, and the lists of every sentence |
 | *In* and *on* pictures looked the same, here only for a small thing and a bed | `content.test.ts` |
+| A doll had stitched button eyes, which looked creepy | content 5, and `kind-words.test.ts` for the doll |
 | A picture showed another word (a lamp drawn as a light bulb) | content 5 |
 | Numbers in a story did not add up, and a person was called "it" | content 6 |
 
@@ -112,6 +116,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A pronunciation or a picture was not American | `content/american.mjs`, American 6 and 7 |
 | Every nest had the same egg, so a child who could not read the signs could not tell them apart | `eggs.test.ts`, `signs.test.ts` |
 | The word on a nest's sign did not have the sign's letters, so "flag" stood beside "fr cl" | `signs.test.ts` |
+| A red bulb on a sign looked like a warning light, and red and white candy and a striped straw looked like Christmas | "Pictures match the words" in `docs/content-review.md` |
+| Letters could run off a sign, because the test worked from guessed letter widths | "every lesson name fits its sign" in `e2e/ipad.spec.ts` measures them |
 | A new lesson was left out of the recordings and checks, because it was not on the list of patterns | `content.test.ts` |
 
 ### Voice
@@ -120,6 +126,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 |---|---|
 | Lines and words started with a hum | `record.py` listens for it in lines, voice |
 | A word came out as its neighbor, or a new take pleased one listener and was worse for the others | voice, "Checking" |
+| "a and i together say eh" was heard as "say ah", the wrong sound | `pronounce.test.ts` |
 | "s and h together" sounded rude | `pronounce.test.ts`, `tools/voice/listen.py` run by hand |
 | A recording in the list had no file | `clips.test.ts` |
 
@@ -131,10 +138,15 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A question was not asked again after the iPad was locked | `ipad.spec.ts` |
 | A picture that did not load gave the answer away or left a gap | `sentence.spec.ts`, `story.spec.ts` |
 | Long words in the word book ran into each other | `ipad.spec.ts` |
+| Loose tiles for *pig* and a spare g for *hall* made two slurs that the word list did not know | `kind-words.test.ts`, and item 9 of **content** for the ones no list knows |
 | New sentences listed *in* and *on* as tricky words long after a child can sound them out | `content.test.ts` |
 | Words that read badly together stood one under the other | `made-words.test.ts`, `sheet.test.ts`, `word-book.spec.ts` |
+| Taking a word out everywhere also took it out of the lines for grown-ups: *ask your to read* | `sheet.test.ts` |
+| Rows on a printed sheet mocked how people speak, or suggested drugs | `sheet.test.ts` for listed pairs, `docs/content-review.md` 9 for the rest |
+| Two long words on a printed sheet looked like one, and a long sentence ran off the paper | `sheets.spec.ts`, `sheet.test.ts` |
 | The lantern covered a nest, and then the tiles of Mix it up | `layout.test.ts` |
 | A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
+| A long lesson name ran off the screen of a phone, touched the next sign on an iPad, and broke in two in its lesson | `ipad.spec.ts` |
 | A double tap on Back or "To the treehouse" went through to the next screen, and one turned off kindergarten. The same could happen after choosing a name | `app.spec.ts` |
 | The guard against double taps covered the screen again in the middle of a first lesson, because a child was added then | `pattern.spec.ts`, "a child drags the e" |
 | Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
@@ -149,5 +161,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 |---|---|
 | Joining two copies of a child's progress dropped a miss, or a practice that misreading asked for | `tricky-words.test.ts` for words, `parts.test.ts` for patterns, checked or misread |
 | Reading first allowed four checks in a row | `offer.test.ts` |
+| Two finished stories would have gone live before the lessons that teach their words | `stories.test.ts`, `drafts.test.ts` |
 | GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
 | Safari's engine crashed in tests when a recording was loaded and dropped at once | `fakeVoice.ts` loads none |

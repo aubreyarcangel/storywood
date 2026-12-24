@@ -7,16 +7,19 @@ import { usePrompt } from './usePrompt'
 
 interface Props {
   tricky: TrickyWord
+  /** The address of a picture of what the word means, for one whose meaning is explained. */
+  picture?: string | undefined
   /** The child goes on. It counts as taught only if they heard it, but having no sound never stops them reading. */
   onNext: (heard: boolean) => void
 }
 
 /** Teaches one tricky word by itself: the word, what its odd letters say, and the word again. Give each word a `key`. */
-export function TrickyWordCard({ tricky: { word, line, oddAt }, onNext }: Props) {
+export function TrickyWordCard({ tricky: { word, line, oddAt }, picture, onNext }: Props) {
   const { heard, unheard, ask } = usePrompt([sayWord(word), sayLine(line), sayWord(word)])
   return (
     <section className="question">
       <HearButton onHear={ask} unheard={unheard} />
+      {picture && <img className="word-picture" src={picture} alt="" />}
       <h1 className="tricky-word" aria-label={word.text}>
         <OddLetters text={word.text} oddAt={oddAt} />
       </h1>

@@ -4,8 +4,10 @@ import type { Pattern, Word } from '../../content/types'
 import { dayOf, hasMade, hasMet, placeIn, warmUpFor, type Misses, type Place, type ReadingRecord } from '../../record'
 import { StepsScreen } from '../../ui/StepsScreen'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
+import { pictureOf } from '../pieces/pieces'
 import { PairQuestion } from '../questions/PairQuestion'
 import { SpellingQuestion } from '../questions/SpellingQuestion'
+import { SplitQuestion } from '../questions/SplitQuestion'
 import type { ActivityProps } from '../types'
 import { EndStep } from './EndStep'
 import { ChainScreen, EachInTurn, EachQuestion } from './inTurn'
@@ -114,6 +116,12 @@ function StepScreen({ step, pattern, onTrickyTaught, onMiss, onMade, onDone }: S
       return <ChainScreen chain={step.chain} pattern={pattern} onMiss={() => onMiss('chain')} onMade={onMade} onDone={onDone} />
     case 'read':
       return <ReadStep words={step.words} lit={pattern} onDone={onDone} />
+    case 'split':
+      return (
+        <EachQuestion items={[step.first, ...step.words]} onDone={onDone}>
+          {(split, question) => <SplitQuestion split={split} shown={split === step.first} {...question} />}
+        </EachQuestion>
+      )
     case 'spelling':
       return (
         <EachQuestion items={step.words} onDone={onDone}>
@@ -130,6 +138,7 @@ function StepScreen({ step, pattern, onTrickyTaught, onMiss, onMade, onDone }: S
           {(tricky, next) => (
             <TrickyWordCard
               tricky={tricky}
+              picture={pictureOf(tricky)}
               onNext={(heard) => {
                 if (heard) onTrickyTaught(tricky.word.text)
                 next()

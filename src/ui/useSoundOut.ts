@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import type { SoundId } from '../content/sounds'
+import { partsSaid } from '../content/split'
 import type { Word } from '../content/types'
 import { sayLine, saySmooth, saySound, sayWord, type Speech } from '../voice/speech'
 import { canSay, say, saySmoothly, type Heard } from '../voice/voice'
@@ -9,7 +10,7 @@ export type Sounding = number | 'whole' | null
 
 /** A word sounded out and then said whole, for when no letters light with it. */
 export const soundsOf = (word: Word): Speech[] => {
-  const sounds = word.parts.map((part) => part.sound)
+  const sounds = partsSaid(word).map((index) => word.parts[index]!.sound)
   const smooth = saySmooth(sounds)
   return [...(canSay(smooth) ? [smooth] : sounds.map(saySound).filter(canSay)), sayWord(word)]
 }
@@ -31,14 +32,15 @@ export function useSoundOut() {
       if (heard !== 'heard') return heard
     }
     const light = async (sounds: readonly SoundId[]): Promise<Heard> => {
-      const smooth = saySmooth(sounds)
+      const said = partsSaid(word)
+      const smooth = saySmooth(said.map((index) => sounds[index]!))
       if (canSay(smooth)) {
         setSounding(null)
-        return saySmoothly(smooth, setSounding)
+        return saySmoothly(smooth, (nth) => setSounding(said[nth]!))
       }
       // Not recorded in one stretch: one sound at a time.
-      for (const [index, id] of sounds.entries()) {
-        const sound = saySound(id)
+      for (const index of said) {
+        const sound = saySound(sounds[index]!)
         if (!canSay(sound)) continue
         setSounding(index)
         const heard = await say(sound)

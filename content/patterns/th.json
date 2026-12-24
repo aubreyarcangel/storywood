@@ -750,10 +750,10 @@
       "wrong": [
         {
           "from": "cow",
-          "to": "clown",
+          "to": "owl",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "owl",
             "relation": "on",
             "place": "path"
           }

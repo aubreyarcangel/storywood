@@ -540,7 +540,7 @@
     },
     {
       "id": "ed_end-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow kissed the cat.",
       "pattern": "ed_end",
       "patternWords": [
@@ -589,7 +589,7 @@
     },
     {
       "id": "ed_end-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "She kicked the ball.",
       "pattern": "ed_end",
       "patternWords": [
@@ -614,10 +614,10 @@
       "wrong": [
         {
           "from": "she",
-          "to": "he",
+          "to": "we",
           "picture": {
             "kind": "drawn",
-            "id": "he-is-kicking-ball"
+            "id": "we-kicking-ball"
           }
         },
         {
@@ -785,8 +785,8 @@
     },
     {
       "id": "ed_end-8",
-      "approval": "draft",
-      "text": "The kid painted a tree.",
+      "approval": "approved",
+      "text": "The pig painted a tree.",
       "pattern": "ed_end",
       "patternWords": [
         "painted"
@@ -805,15 +805,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "kid-painted-tree"
+        "id": "pig-painted-tree"
       },
       "wrong": [
         {
-          "from": "kid",
-          "to": "pig",
+          "from": "pig",
+          "to": "dog",
           "picture": {
             "kind": "drawn",
-            "id": "pig-painted-tree"
+            "id": "dog-painted-tree"
           }
         },
         {
@@ -821,7 +821,7 @@
           "to": "planted",
           "picture": {
             "kind": "drawn",
-            "id": "kid-planted-tree"
+            "id": "pig-planted-tree"
           }
         },
         {
@@ -829,7 +829,7 @@
           "to": "train",
           "picture": {
             "kind": "drawn",
-            "id": "kid-painted-train"
+            "id": "pig-painted-train"
           }
         }
       ]
@@ -887,7 +887,7 @@
     },
     {
       "id": "ed_end-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snail and the sheep waited for the train.",
       "pattern": "ed_end",
       "patternWords": [

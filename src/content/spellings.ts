@@ -25,6 +25,12 @@ export function spelled(text: string): Word {
   return found
 }
 
+/** A word with these letters and these sounds, if there is one. */
+export function spelledSame(text: string, sounds: readonly string[]): Word | undefined {
+  const found = Object.hasOwn(allWords, text) ? allWords[text] : undefined
+  return found?.parts.map(({ sound }) => sound).join() === sounds.join() ? found : undefined
+}
+
 /** The same for a word in a sentence, which may have a capital only because it comes first. */
 export const spelledInSentence = (text: string): Word => spelled(Object.hasOwn(allWords, text) ? text : text.toLowerCase())
 

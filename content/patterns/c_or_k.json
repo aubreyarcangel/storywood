@@ -842,7 +842,7 @@
     },
     {
       "id": "c_or_k-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow can kiss the cat.",
       "pattern": "c_or_k",
       "patternWords": [

@@ -293,10 +293,10 @@
         },
         {
           "from": "ball",
-          "to": "doll",
+          "to": "drum",
           "picture": {
             "kind": "scene",
-            "who": "doll",
+            "who": "drum",
             "relation": "on",
             "place": "bed"
           }
@@ -628,10 +628,10 @@
       "wrong": [
         {
           "from": "ball",
-          "to": "doll",
+          "to": "bell",
           "picture": {
             "kind": "scene",
-            "who": "doll",
+            "who": "bell",
             "relation": "in",
             "place": "grass"
           }
@@ -661,14 +661,14 @@
     {
       "id": "all-8",
       "approval": "approved",
-      "text": "The clown has a small ball.",
+      "text": "The cub has a small ball.",
       "pattern": "all",
       "patternWords": [
         "small",
         "ball"
       ],
       "needs": [
-        "ou",
+        "short-vowels",
         "start-blends",
         "ff",
         "all"
@@ -680,17 +680,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "clown",
+        "who": "cub",
         "relation": "has",
         "place": "small-ball"
       },
       "wrong": [
         {
-          "from": "clown",
-          "to": "cub",
+          "from": "cub",
+          "to": "cat",
           "picture": {
             "kind": "scene",
-            "who": "cub",
+            "who": "cat",
             "relation": "has",
             "place": "small-ball"
           }
@@ -700,7 +700,7 @@
           "to": "black",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "cub",
             "relation": "has",
             "place": "black-ball"
           }
@@ -710,7 +710,7 @@
           "to": "bell",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "cub",
             "relation": "has",
             "place": "small-bell"
           }

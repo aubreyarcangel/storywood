@@ -201,9 +201,12 @@
 }
 
 /* A long word gets smaller letters, so that the board stays on the screen: jumping, training. */
-/* `MakeStep` counts for itself, because one tile can hold more than one letter. */
+/* `MakeStep` and `ChainQuestion` count for themselves, because one tile can hold more than one letter. So does `SplitQuestion`, to leave
+   room to come apart. */
 .board:has(> :nth-child(6)),
-.board[data-does='take'] {
+.board[data-does='take'],
+.board[data-counted],
+.board.comes-apart {
   --count: 6;
   font-size: min(var(--size), (100vw - 3.5rem - var(--count) * var(--gap)) / (var(--count) * 1.2));
 }
@@ -273,8 +276,54 @@
   opacity: 0.55;
 }
 
-.board-letter[data-hinted] {
+.board-letter[data-hinted],
+.board-letter[data-sounding] {
   background: var(--lantern);
+}
+
+/* A long word that comes apart. The place between two letters is narrow, so it can be tapped up to the middle of the letter on each side. */
+.comes-apart .board-letter {
+  position: relative;
+  transition:
+    margin 320ms ease-out,
+    background-color 120ms;
+}
+
+.comes-apart[data-made] .board-letter[data-second] {
+  margin-left: 0.6em;
+}
+
+.split-place {
+  position: absolute;
+  z-index: 1;
+  top: -0.7rem;
+  bottom: -0.7rem;
+  left: calc(var(--gap) / -2);
+  width: calc(1.15em + var(--gap));
+  transform: translateX(-50%);
+  border: 0;
+  background: none;
+}
+
+.split-place::before {
+  content: '';
+  position: absolute;
+  inset: 18% calc(50% - 2px);
+  border-radius: 4px;
+  background: var(--hollow);
+  opacity: 0.45;
+}
+
+.split-place[data-hinted]::before {
+  inset: 2% calc(50% - 5px);
+  border-radius: 6px;
+  background: var(--lantern-bright);
+  box-shadow: 0 0 0 2px var(--hollow);
+  opacity: 1;
+}
+
+.split-place[data-bounced]::before {
+  animation: wobble 420ms ease-out;
 }
 
 .board-letter[data-lit] {
@@ -385,9 +434,11 @@ button.board-letter::after {
   margin: 0;
   padding: 0.12em 0.45em 0.28em;
   color: var(--pattern);
-  font-size: clamp(3.5rem, min(17vw, 20vh), 8rem);
+  /* A long name, such as old ild ind, is smaller so that it stays on one line. */
+  font-size: min(clamp(3.5rem, min(17vw, 20vh), 8rem), 88vw / (var(--letters) * 0.5 + 0.9));
   font-weight: 700;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .lesson-words {
@@ -399,6 +450,11 @@ button.board-letter::after {
 
 .lesson-word {
   font-size: clamp(2.25rem, 8vw, 4.5rem);
+}
+
+/* Three long words stay in one row on an iPad, so that Next shows without scrolling: sunset, starfish, cupcake. */
+.lesson-words:has(.letters > :nth-child(8)) .lesson-word {
+  font-size: clamp(2.25rem, 6.5vw, 4.5rem);
 }
 
 .lesson-word .sounded-word {
@@ -503,11 +559,22 @@ button.board-letter::after {
   }
 }
 
+.word-picture {
+  height: min(22vh, 14rem);
+  max-width: 80vw;
+  object-fit: contain;
+}
+
 .tricky-word {
   min-width: 2.4em;
   margin: 0;
   padding: 0 0.5em 0.1em;
   font-size: clamp(5rem, min(20vw, 26vh), 11rem);
+}
+
+/* Smaller, so that the button to go on is on the screen too. */
+.word-picture + .tricky-word {
+  font-size: clamp(3rem, min(18vw, 11vh), 7rem);
 }
 
 .tricky-word [data-odd],

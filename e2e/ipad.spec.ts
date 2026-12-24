@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
 import { arrived } from './arrived'
@@ -120,6 +121,49 @@ for (const { name, ...size } of SCREENS) {
     }
   })
 }
+
+test('every lesson name fits its sign, and the longest fits the lesson', async ({ page }, info) => {
+  test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own sizes, so once in each engine is enough')
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  const clearings = new Set(readdirSync('content/patterns').map((file) => (JSON.parse(readFileSync(`content/patterns/${file}`, 'utf8')) as { clearing: string }).clearing))
+  for (const { name, width, height } of SCREENS) {
+    await page.setViewportSize({ width, height })
+    for (const clearing of clearings) {
+      await page.goto(`/#/clearing/${clearing}`)
+      await expect(page.locator('.tile-label').first()).toBeVisible()
+      const problems = () => page.evaluate(() => {
+        const signs = [...document.querySelectorAll('.tile-label')].map((label) => ({
+          name: label.textContent!,
+          words: label.getBoundingClientRect(),
+          picture: label.parentElement!.querySelector('image')?.getBoundingClientRect(),
+          sign: label.parentElement!.parentElement!.querySelector(':scope > .ring:has(+ g > .tile-label)')!.getBoundingClientRect(),
+        }))
+        return signs.flatMap(({ name, words, picture, sign }, i) => [
+          ...(sign.left < 0 || sign.right > innerWidth ? [`${name} runs off the screen`] : []),
+          ...(words.left < sign.left || words.right > sign.right ? [`${name} runs off its sign`] : []),
+          ...(picture && (picture.left < sign.left || picture.right > words.left) ? [`${name} touches its picture`] : []),
+          ...signs.slice(i + 1).filter((other) => sign.left < other.sign.right && other.sign.left < sign.right && sign.top < other.sign.bottom && other.sign.top < sign.bottom).map((other) => `${name} touches ${other.name}`),
+        ])
+      })
+      // The wood is drawn again after the screen changes size.
+      await expect.poll(problems, { message: `${clearing} on: ${name}` }).toEqual([])
+    }
+  }
+  await page.goto('/#/pattern/old')
+  await makeWords(page)
+  for (const { name, width, height } of SCREENS) {
+    await page.setViewportSize({ width, height })
+    const fits = await page.locator('.pattern-letters').evaluate((letters) => {
+      const box = letters.getBoundingClientRect()
+      const words = document.createRange()
+      words.selectNodeContents(letters)
+      const lines = [...words.getClientRects()]
+      return box.left >= 0 && box.right <= innerWidth && lines.length === 1 && lines[0]!.left >= box.left && lines[0]!.right <= box.right
+    })
+    expect(fits, name).toBe(true)
+  }
+})
 
 test('turning the iPad keeps the child where they are', async ({ page }) => {
   await giveVoice(page)

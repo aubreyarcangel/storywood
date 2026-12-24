@@ -29,9 +29,9 @@ it('never lets a listed pair meet, side by side or one under the other', () => {
       if (!texts.includes(first) || !texts.includes(second)) continue
       const rest = texts.filter((text) => text !== first && text !== second)
       for (const at of [0, 3, rest.length]) {
-        const order = [...rest.slice(0, at), first, second, ...rest.slice(at)]
-        expect(new Set(inKindOrder(order))).toEqual(new Set(texts))
-        expect(pairsMeeting(inKindOrder(order), notNeighbors, [1, ...WORDS_IN_A_ROW]), `${id}: ${first} ${second}`).toEqual([])
+        const order = inKindOrder([...rest.slice(0, at), first, second, ...rest.slice(at)])
+        expect(new Set(order)).toEqual(new Set(texts))
+        expect(pairsMeeting(order, notNeighbors, [1, ...WORDS_IN_A_ROW]), `${id}: ${first} ${second}`).toEqual([])
       }
     }
   }

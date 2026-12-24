@@ -70,7 +70,6 @@
     "hog",
     "fog",
     "on",
-    "mom",
     "rod"
   ],
   "pairs": [
@@ -407,7 +406,7 @@
     {
       "id": "short-o-3",
       "approval": "approved",
-      "text": "The man has a pot.",
+      "text": "The cat has a pot.",
       "pattern": "short-o",
       "patternWords": [
         "pot"
@@ -423,13 +422,13 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "man",
+        "who": "cat",
         "relation": "has",
         "place": "pot"
       },
       "wrong": [
         {
-          "from": "man",
+          "from": "cat",
           "to": "dog",
           "picture": {
             "kind": "scene",
@@ -443,7 +442,7 @@
           "to": "pan",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "cat",
             "relation": "has",
             "place": "pan"
           }
@@ -453,7 +452,7 @@
           "to": "box",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "cat",
             "relation": "has",
             "place": "box"
           }
@@ -519,7 +518,7 @@
     {
       "id": "short-o-5",
       "approval": "approved",
-      "text": "The ham is in the pot.",
+      "text": "The yam is in the pot.",
       "pattern": "short-o",
       "patternWords": [
         "pot"
@@ -535,13 +534,13 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "ham",
+        "who": "yam",
         "relation": "in",
         "place": "pot"
       },
       "wrong": [
         {
-          "from": "ham",
+          "from": "yam",
           "to": "jam",
           "picture": {
             "kind": "scene",
@@ -551,11 +550,11 @@
           }
         },
         {
-          "from": "ham",
-          "to": "yam",
+          "from": "yam",
+          "to": "can",
           "picture": {
             "kind": "scene",
-            "who": "yam",
+            "who": "can",
             "relation": "in",
             "place": "pot"
           }
@@ -565,7 +564,7 @@
           "to": "pan",
           "picture": {
             "kind": "scene",
-            "who": "ham",
+            "who": "yam",
             "relation": "in",
             "place": "pan"
           }
@@ -743,14 +742,14 @@
     {
       "id": "short-o-9",
       "approval": "approved",
-      "text": "The man is on the log.",
+      "text": "The pig is on the log.",
       "pattern": "short-o",
       "patternWords": [
         "on",
         "log"
       ],
       "needs": [
-        "short-a",
+        "short-i",
         "short-o"
       ],
       "trickyWords": [
@@ -759,13 +758,13 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "man",
+        "who": "pig",
         "relation": "on",
         "place": "log"
       },
       "wrong": [
         {
-          "from": "man",
+          "from": "pig",
           "to": "kid",
           "picture": {
             "kind": "scene",
@@ -775,7 +774,7 @@
           }
         },
         {
-          "from": "man",
+          "from": "pig",
           "to": "dog",
           "picture": {
             "kind": "scene",
@@ -789,7 +788,7 @@
           "to": "mat",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "pig",
             "relation": "on",
             "place": "mat"
           }

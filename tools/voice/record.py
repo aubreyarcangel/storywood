@@ -26,12 +26,13 @@ STARTS_WITHOUT_VOICE = re.compile('[ˈˌ]?[fsʃθʧtkph]')
 
 # Kokoro cannot say a vowel alone either: its pitch swoops and "ih" slides to "eh". So each vowel is cut out of what it says
 # after "Yes.": this, at this speed. Nothing may come before the vowel: cut from "bow", `ow` was still heard as "bow". Of the
-# endings and speeds tried, these were heard as another word least often, and kept the vowel steady.
+# endings and speeds tried, these were heard as another word least often, and kept the vowel steady. `eh` is `e` without the small
+# breath in front, for a line where `e` was heard as "ay" after "say".
 VOWELS = {
-    'a': ('ˈæt', 0.75), 'e': ('ˈɛ', 0.75), 'i': ('ˈɪt', 0.75), 'o': ('ˈɑd', 0.88), 'u': ('ˈʌ', 0.75), 'uh': ('ˈʌ', 0.75),
-    'uu': ('ˈʊt', 0.75), 'ay': ('ˈA', 0.75), 'ee': ('ˈi', 0.75), 'igh': ('ˈI', 0.75), 'oh': ('ˈO', 0.75), 'you': ('jˈu', 0.88),
-    'oo': ('ˈu', 0.88), 'ow': ('ˈW', 0.75), 'oy': ('ˈYt', 0.75), 'aw': ('ˈɔ', 0.75), 'ar': ('ˈɑɹ', 0.75), 'or': ('ˈɔɹ', 0.88),
-    'er': ('ˈɜɹ', 0.88),
+    'a': ('ˈæt', 0.75), 'e': ('ˈɛ', 0.75), 'eh': ('ˈɛd', 0.88), 'i': ('ˈɪt', 0.75), 'o': ('ˈɑd', 0.88), 'u': ('ˈʌ', 0.75),
+    'uh': ('ˈʌ', 0.75), 'uu': ('ˈʊt', 0.75), 'ay': ('ˈA', 0.75), 'ee': ('ˈi', 0.75), 'igh': ('ˈI', 0.75), 'oh': ('ˈO', 0.75),
+    'you': ('jˈu', 0.88), 'oo': ('ˈu', 0.88), 'ow': ('ˈW', 0.75), 'oy': ('ˈYt', 0.75), 'aw': ('ˈɔ', 0.75), 'ar': ('ˈɑɹ', 0.75),
+    'or': ('ˈɔɹ', 0.88), 'er': ('ˈɜɹ', 0.88),
 }
 # Kokoro cannot say a consonant alone: asked for "sss" it says "uhs". So each one is cut out of speech, where it is said
 # cleanly: the phrase, where the consonant starts and ends in it (milliseconds), and how long to hold it (0: as it is).
@@ -44,8 +45,8 @@ TAKEN = {
     'n': ('fˈʌn nˈʌt.', 830, 1010, 450), 'ng': ('sˈɪŋ ˈɑn.', 805, 865, 450), 'l': ('bˈɛl lˈɪp.', 815, 880, 420),
     'r': ('kˈɑɹ ɹˈʌn.', 825, 885, 420), 'ks': ('bˈɑks.', 1035, 1240, 0), 'ch': ('mˈæʧ.', 1010, 1170, 0),
     'h': ('jˈɛs. hˈʌɡ.', 1235, 1312, 0),
-    # Two sounds said fast, for the lines of the two blend lessons only.
-    'fr': ('fɹˈɑɡ.', 562, 795, 0), 'st': ('nˈɛst.', 915, 1180, 0),
+    # Two or three sounds said fast, for the lines of the blend lessons only.
+    'fr': ('fɹˈɑɡ.', 562, 795, 0), 'st': ('nˈɛst.', 915, 1180, 0), 'str': ('stɹˈɪŋ.', 575, 862, 0),
 }
 # Too weak to hold: longer or louder, th was heard as s. So each is as short as it is in the word: the phrase, where the
 # sound starts and ends in it (milliseconds), and how loud. An earlier f and th were cut from the s of "Yes." by mistake, so
@@ -60,6 +61,14 @@ CLIPPED = {'p': 'p.', 't': 't.', 'k': 'k.'}
 OPENED = {
     'b': ('bˈʌd.', 55), 'd': ('dˈʌɡ.', 55), 'g': ('ɡˈʌm.', 55), 'j': ('ʤˈʌmp.', 45), 'w': ('wˈʌn.', 45),
     'y': ('jˈʌm.', 45), 'kw': ('kwˈɪt.', 45),
+}
+
+# How Kokoro writes each sound, for a beat of a long word such as the "rab" of *rabbit*. A beat is said clearly by itself, so a soft
+# vowel is said as "uh": the "ul" of *camel*.
+WRITTEN = {
+    'a': 'æ', 'e': 'ɛ', 'i': 'ɪ', 'o': 'ɑ', 'u': 'ʌ', 'uh': 'ʌ', 'ay': 'A', 'ee': 'i', 'igh': 'I', 'oh': 'O', 'you': 'ju', 'oo': 'u', 'uu': 'ʊ',
+    'ow': 'W', 'oy': 'Y', 'aw': 'ɔ', 'ar': 'ɑɹ', 'or': 'ɔɹ', 'er': 'ɜɹ',
+    'g': 'ɡ', 'j': 'ʤ', 'ng': 'ŋ', 'r': 'ɹ', 'y': 'j', 'sh': 'ʃ', 'ch': 'ʧ', 'th': 'θ', 'dh': 'ð', 'zh': 'ʒ',
 }
 
 # A sentence that ends in a letter with its sound written out, up to the next one.
@@ -227,8 +236,10 @@ class Speaker:
             if text in VOWELS:
                 return 'jˈɛs. ' + VOWELS[text][0] + '.'
             return CLIPPED[text] if text in CLIPPED else (TAKEN.get(text) or WEAK.get(text) or OPENED[text])[0]
-        if kind == 'word' and text in self.pronounce['words']:
+        if kind in ('word', 'beat') and text in self.pronounce['words']:
             return self.pronounce['words'][text] + '.'
+        if kind == 'beat':
+            return ''.join(('ˈ' if sound in VOWELS else '') + WRITTEN.get(sound, sound) for sound in text.removeprefix('beat/').split('-')) + '.'
         text = self.pronounce['lines'].get(text, text)
         if kind == 'word':
             return self.to_phonemes(text + '.')[0]
@@ -296,7 +307,7 @@ class Speaker:
             return self.line(phonemes)
         if kind == 'line' and text in self.pronounce['takes']:
             return tidy(self.word(text, phonemes))
-        if kind == 'word':
+        if kind in ('word', 'beat'):
             return tidy(self.word(text, phonemes))
         if kind == 'sound' and text in VOWELS:
             return tidy(self.vowel(text), shortest=0.25)
@@ -338,13 +349,13 @@ def main():
     clips, made = {}, 0
     for key, text in sorted(line.split('\t') for line in options.list.read_text('utf8').splitlines()):
         kind, name = key.split('/')
-        text = name if kind in ('sound', 'smooth') else text
+        text = name if kind in ('sound', 'smooth') else key if kind == 'beat' else text
         phonemes = speaker.phonemes(kind, text)
         if kind == 'line' and (lost := lost_marks(speaker.pronounce['lines'].get(text, text), phonemes)):
             raise SystemExit(f'"{text}" would not say {lost}, which pronounce.json writes out: {phonemes}')
         # The name changes with the recording, so a browser never plays an old one.
-        settings = [VOICE, WORD_SPEEDS if kind == 'word' else SPEED, phonemes]
-        if kind == 'word' or (kind == 'line' and text in speaker.pronounce['takes']):
+        settings = [VOICE, WORD_SPEEDS if kind in ('word', 'beat') else SPEED, phonemes]
+        if kind in ('word', 'beat') or (kind == 'line' and text in speaker.pronounce['takes']):
             settings.append(speaker.pronounce['takes'].get(text))
         for sound in [text] if kind == 'sound' else SOUND_IN_LINE.findall(phonemes):
             settings += [TAKEN.get(sound), TAKEN_SPEED, OPENED.get(sound), sound in CLIPPED]
@@ -370,7 +381,7 @@ def main():
         old = [key for key in clips.keys() | before.keys() if clips.get(key) != before.get(key)]
         print('\n'.join(sorted(old)) or f'All {len(clips)} are up to date')
         raise SystemExit(bool(old))
-    for kind in ('sound', 'word', 'line', 'smooth'):
+    for kind in ('sound', 'word', 'line', 'beat', 'smooth'):
         for path in (out / kind).glob('*.mp3'):
             if f'{kind}/{path.name}' not in clips.values():
                 path.unlink()

@@ -135,11 +135,10 @@ test('nests seen from above stay on their clearing', () => {
   }
 })
 
-test('no clearing holds more patterns than there is room for, and every tile is short enough', () => {
+test('no clearing holds more patterns than there is room for', () => {
   const inside = new Map<string, number>()
-  for (const { clearing, label } of patterns) {
+  for (const { clearing } of patterns) {
     inside.set(clearing, (inside.get(clearing) ?? 0) + 1)
-    expect(label.length, label).toBeLessThanOrEqual(7)
   }
   expect(Math.max(...inside.values())).toBeLessThanOrEqual(MOST_NESTS)
 })

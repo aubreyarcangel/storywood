@@ -580,10 +580,10 @@
       "wrong": [
         {
           "from": "hen",
-          "to": "man",
+          "to": "dog",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "dog",
             "relation": "has",
             "place": "red-robe"
           }

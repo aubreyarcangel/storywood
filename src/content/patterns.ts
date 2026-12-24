@@ -19,6 +19,9 @@ interface WrittenPattern {
   graphemes: string[]
   /** For a pattern that is only ever at one end of a word, such as the fr of *frog*. */
   where?: string
+  /** For the pattern that joins two words, as in *sunset*. */
+  joinsWords?: boolean
+  splitsWords?: string
   sounds: string[]
   lesson: { lines: string[]; words: string[] }
   words: string[]
@@ -26,6 +29,8 @@ interface WrittenPattern {
   closeWords?: { approval: string; sets: { word: string; others: string[] }[] }
   otherSound: { line: string; words: string[] } | null
   teaching?: WrittenTeaching
+  /** Words that come apart, with one hint for all in a group. */
+  splitting?: { approval: string; groups: { hint: string; words: string[] }[] }
   chains: { start: string; steps: { word: string; decoy: string | null }[] }[]
   spelling: { word: string; tiles: string[] }[]
   sentences: { id: string; approval?: string; text: string; needs: string[]; trickyWords: string[]; patternWords: string[]; picture: WrittenPicture; wrong: WrittenWrong[] }[]
@@ -99,7 +104,7 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   spokenName: pattern.spokenName,
   example: spelled(pattern.example),
   ...(pattern.signPicture && { signPicture: pattern.signPicture }),
-  spellings: { graphemes: pattern.graphemes, ...(pattern.where && { where: oneOf(['start', 'end'], pattern.where) }) },
+  spellings: { graphemes: pattern.graphemes, ...(pattern.where && { where: oneOf(['start', 'end'], pattern.where) }), ...(pattern.joinsWords && { joinsWords: true }), ...(pattern.splitsWords && { splitsWords: oneOf(['rabbit', 'tiger'], pattern.splitsWords) }) },
   sounds: pattern.sounds.map((sound) => oneOf(Object.keys(SOUNDS) as SoundId[], sound)),
   lesson: { lines: pattern.lesson.lines, words: pattern.lesson.words.map(spelled) },
   words: pattern.words.map(spelled),
@@ -112,6 +117,12 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
     ? { line: pattern.otherSound.line, words: pattern.otherSound.words.map((text) => twoTries(spelled(text), pattern.sounds[0] as SoundId)) }
     : undefined,
   teaching: pattern.teaching && teachingOf(pattern.teaching),
+  ...(pattern.splitting && {
+    splitting: {
+      approval: approval(pattern.splitting.approval),
+      words: pattern.splitting.groups.flatMap(({ hint, words }) => words.map((text) => ({ word: spelled(text), hint }))),
+    },
+  }),
   chains: pattern.chains.map(({ start, steps }) => ({
     start: spelled(start),
     steps: steps.map(({ word, decoy }) => ({ word: spelled(word), decoy })),
