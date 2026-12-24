@@ -1101,23 +1101,31 @@
   },
   "glue": {
     "width": 229,
-    "height": 431
+    "height": 430
   },
   "blue-suit": {
-    "width": 436,
-    "height": 432
+    "width": 320,
+    "height": 317
   },
   "red-suit": {
-    "width": 436,
-    "height": 432
+    "width": 320,
+    "height": 317
   },
   "blue-skirt": {
-    "width": 425,
-    "height": 432
+    "width": 320,
+    "height": 325
+  },
+  "blue-hat": {
+    "width": 309,
+    "height": 220
+  },
+  "ice-cubes": {
+    "width": 316,
+    "height": 367
   },
   "blue-horn": {
-    "width": 444,
-    "height": 253
+    "width": 320,
+    "height": 182
   },
   "blue-kite": {
     "width": 231,

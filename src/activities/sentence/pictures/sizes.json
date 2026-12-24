@@ -987,6 +987,10 @@
     "width": 560,
     "height": 560
   },
+  "crow-filled-bowl-with-jam": {
+    "width": 560,
+    "height": 560
+  },
   "dog-can-dash-to-shed": {
     "width": 560,
     "height": 560
@@ -1060,6 +1064,10 @@
     "height": 560
   },
   "fox-hid-bone": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-filled-bowl-with-milk": {
     "width": 560,
     "height": 560
   },
@@ -1155,11 +1163,19 @@
     "width": 560,
     "height": 560
   },
+  "pig-painted-tree": {
+    "width": 560,
+    "height": 560
+  },
   "rat-and-bat-nap": {
     "width": 560,
     "height": 560
   },
   "rat-and-cat-nap": {
+    "width": 560,
+    "height": 560
+  },
+  "snail-and-sheep-wait-for-train": {
     "width": 560,
     "height": 560
   },
