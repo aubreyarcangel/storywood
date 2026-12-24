@@ -190,7 +190,7 @@ export const sets: readonly PictureSet[] = [
       'pieces/things-7': [['fork', 'spoon', 'broom', 'key'], ['oar', 'horn', 'football', 'wood']],
       'pieces/food-3': [['corn', 'candy', 'jelly', 'cupcake'], ['pancake', 'popcorn', 'yarn', 'wool']],
       'pieces/colors-11': [['green-string', 'gray-string', 'red-light', 'green-light'], ['gray-light', 'red-kite', 'green-kite', 'green-ring']],
-      'pieces/colors-12': [['black-bike', 'gold-ball', 'gold-dress', 'gold-drum'], ['black-crown', 'gold-cup', 'gold-leaf', 'green-ham']],
+      'pieces/colors-12': [['black-bike', 'gold-ball', 'gold-dress', 'gold-drum'], ['gold-cup', 'gold-leaf', 'green-ham']],
       'pieces/colors-13': [['red-car', 'gray-car', 'red-cart', 'red-scarf'], ['red-board', 'green-board', 'red-skirt', 'green-skirt']],
       'pieces/colors-14': [['red-boot', 'green-boot', 'green-book', 'gray-book'], ['red-backpack', 'green-backpack', 'red-pancake', 'moon']],
       'places/more-5': [['stream', 'street', 'string-line'], ['sky', 'barn', 'fort']],
