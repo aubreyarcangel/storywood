@@ -580,10 +580,10 @@
       "wrong": [
         {
           "from": "clown",
-          "to": "king",
+          "to": "cow",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "cow",
             "relation": "has",
             "place": "red-tie"
           }
@@ -835,15 +835,15 @@
     {
       "id": "ie-10",
       "approval": "approved",
-      "text": "The goat and the king run in the field.",
+      "text": "The goat and the cook run in the field.",
       "pattern": "ie",
       "patternWords": [
         "field"
       ],
       "needs": [
         "short-vowels",
-        "ng",
         "oa",
+        "oobook",
         "ie"
       ],
       "trickyWords": [
@@ -852,15 +852,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "goat-and-king-run-in-field"
+        "id": "goat-and-cook-run-in-field"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "cook",
+          "from": "cook",
+          "to": "cow",
           "picture": {
             "kind": "drawn",
-            "id": "goat-and-cook-run-in-field"
+            "id": "goat-and-cow-run-in-field"
           }
         },
         {
@@ -868,7 +868,7 @@
           "to": "sleep",
           "picture": {
             "kind": "drawn",
-            "id": "goat-and-king-sleep-in-field"
+            "id": "goat-and-cook-sleep-in-field"
           }
         },
         {
@@ -876,7 +876,7 @@
           "to": "barn",
           "picture": {
             "kind": "drawn",
-            "id": "goat-and-king-run-in-barn"
+            "id": "goat-and-cook-run-in-barn"
           }
         }
       ]

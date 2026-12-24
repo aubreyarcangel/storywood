@@ -948,10 +948,10 @@
       "wrong": [
         {
           "from": "pig",
-          "to": "king",
+          "to": "dog",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-goat-park-car-at-farm"
+            "id": "dog-and-goat-park-car-at-farm"
           }
         },
         {

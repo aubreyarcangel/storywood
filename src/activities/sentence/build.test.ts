@@ -25,6 +25,33 @@ describe('which sentences can be built', () => {
     ['ck-1', 'the rock could be on the duck'],
   ])('leaves out %s: %s', (id) => expect(extraWords(find(id))).toEqual([]))
 
+  it('never offers "on" with something heavy: the truck is on the pig', () => {
+    const inside = allSentences.filter(({ text }) => /^The (pig|chimp|cow|rat) is in the (truck|train|bus|house|van)\.$/.test(text))
+    expect(inside.length).toBeGreaterThan(0)
+    for (const sentence of inside) expect(extraWords(sentence).map(({ to }) => to)).not.toContain('on')
+  })
+
+  // "The dog can dig in the sun" and "The dog in the sun can dig" are both right.
+  it('has no place that could move next to who or what is there', () => {
+    const couldMove = allSentences.filter((sentence) => extraWords(sentence).length > 0 && / (in|on|under) the \w+\.$/.test(sentence.text))
+      .filter(({ text }) => !/^((The|This|That|My|Eight)( \w+){1,2} (is|are)|(He|She|I|We|They)|\w+'(s|re)|I am) (is |are )?(in|on|under) the \w+\.$/.test(text))
+    expect(couldMove.map(({ text }) => text)).toEqual([])
+  })
+
+  // "The spotless plate is on the desk" and "The plate is on the spotless desk" can both be true of one picture. The words listed
+  // here do not move to the other thing in their picture. Before adding one, move it to the other word and read that too.
+  it('has no describing word that would fit somewhere else', () => {
+    const staysPut = new Set(['blue', 'gold', 'purple', 'silver', 'unzipped', 'unlocked', 'unwrapped', 'unfolded', 'unplugged', 'unrolled', 'sleeveless', 'colorful', 'fitness', 'two', 'three', 'eight', 'this', 'that', 'my', 'daughter', "isn't", "wasn't", 'asleep', 'awake'])
+    const describing = allSentences.filter((sentence) => extraWords(sentence).length > 0).flatMap(({ id, text, picture }) => {
+      if (picture.kind !== 'scene') return []
+      const little = new Set(['the', 'a', 'an', 'is', 'are', 'in', 'on', 'has', 'have'])
+      const words = text.toLowerCase().replace(/[^a-z' ]/g, '').split(' ').filter((word) => !little.has(word))
+      const things = [picture.who, picture.place].map((name) => name.split('-').at(-1)!)
+      return words.length > 2 ? words.slice(0, -1).filter((word) => !things.includes(word) && !staysPut.has(word)).map((word) => `${id}: ${word}`) : []
+    })
+    expect(describing).toEqual([])
+  })
+
   // Run `npm test -- -u` after changing sentences, read the new list through, and give it to the owner.
   it('is on the list for the owner to read', async () => {
     await expect(everyBuiltSentence(allSentences)).toMatchFileSnapshot('../../../content/every-built-sentence.md')

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { patterns } from '../content'
-import { HEIGHT, insideClearing, isCrowded, MIX, mixSize, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, WAY_OUT_REACHES, wholeWood } from './layout'
+import { HEIGHT, insideClearing, isCrowded, lanternSize, MIX, mixSize, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, standsBy, WAY_OUT_REACHES, wholeWood } from './layout'
 
 const SPOTS = spotsOf(false)
 
@@ -53,6 +53,33 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
         const across = Math.max(0, Math.abs(x - mix.x) - w / 2) / wood.radius
         const down = Math.max(0, Math.abs(y - mix.y) - h / 2) / (0.53 * wood.radius)
         expect(Math.hypot(across, down), spot).toBeGreaterThan(1)
+      }
+    })
+
+    test('the lantern is on screen, stands off the tiles of the mix, and covers the middle of no nest', () => {
+      const tall = width < 800
+      const size = lanternSize(tall)
+      const mix = wood.spots.get('mix')!
+      const tiles = { width: MIX.width * mixSize(wood.radius, tall), height: MIX.height * mixSize(wood.radius, tall) }
+      const nests = clearings.flatMap(([, at]) =>
+        // The first wood is left behind before a clearing is crowded.
+        seatsFromAbove(full ? MOST_NESTS : 4).map((seat) => ({ x: at.x + (seat.x * wood.radius) / 190, y: at.y + (seat.y * wood.radius) / 190 })),
+      )
+      for (const [spot] of clearings) {
+        const at = standsBy(spot, wood, tall)!
+        // Written out, and not taken from `lanternRoom`, so that a mistake there shows.
+        const [w, h] = [84 * size, 133 * size]
+        const [x, y] = [at.x, at.y - 20 * size - h / 2]
+        expect(x - w / 2, spot).toBeGreaterThanOrEqual(0)
+        expect(x + w / 2, spot).toBeLessThanOrEqual(width)
+        expect(y + h / 2, spot).toBeLessThanOrEqual(HEIGHT)
+        const besideTiles = Math.abs(mix.x - x) >= (tiles.width + w) / 2 || Math.abs(mix.y - y) >= (tiles.height + h) / 2
+        expect(besideTiles, `by ${spot}, on the mix`).toBe(true)
+        if (spot === 'treehouse') continue
+        for (const [other, mat] of clearings)
+          if (other !== spot && other !== 'treehouse')
+            expect(Math.abs(mat.x - x) < wood.radius * 0.7 + w / 2 && Math.abs(mat.y - y) < wood.radius * 0.35 + h / 2, `by ${spot}, on ${other}`).toBe(false)
+        for (const nest of nests) expect(Math.abs(nest.x - x) < w * 0.4 && Math.abs(nest.y - y) < h / 2, `by ${spot}, on a nest`).toBe(false)
       }
     })
 

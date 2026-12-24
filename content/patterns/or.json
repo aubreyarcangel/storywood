@@ -570,14 +570,14 @@
     {
       "id": "or-5",
       "approval": "approved",
-      "text": "The king has a horn.",
+      "text": "The clown has a horn.",
       "pattern": "or",
       "patternWords": [
         "horn"
       ],
       "needs": [
-        "short-vowels",
-        "ng",
+        "ou",
+        "start-blends",
         "or"
       ],
       "trickyWords": [
@@ -587,17 +587,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "clown",
         "relation": "has",
         "place": "horn"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "queen",
+          "from": "clown",
+          "to": "crow",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "crow",
             "relation": "has",
             "place": "horn"
           }
@@ -607,7 +607,7 @@
           "to": "corn",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "clown",
             "relation": "has",
             "place": "corn"
           }
@@ -617,7 +617,7 @@
           "to": "ham",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "clown",
             "relation": "has",
             "place": "ham"
           }

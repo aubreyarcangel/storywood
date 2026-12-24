@@ -501,10 +501,10 @@
       "wrong": [
         {
           "from": "duck",
-          "to": "king",
+          "to": "doll",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "doll",
             "relation": "has",
             "place": "white-hat"
           }
@@ -757,8 +757,8 @@
     },
     {
       "id": "wh-10",
-      "approval": "approved",
-      "text": "The king can mix the cake with a whisk.",
+      "approval": "draft",
+      "text": "The clown can mix the cake with a whisk.",
       "pattern": "wh",
       "patternWords": [
         "whisk"
@@ -767,8 +767,9 @@
         "short-a",
         "short-vowels",
         "a_e",
+        "ou",
         "th",
-        "ng",
+        "start-blends",
         "end-blends",
         "wh"
       ],
@@ -778,15 +779,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-can-mix-cake-with-whisk"
+        "id": "clown-can-mix-cake-with-whisk"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "clown",
+          "from": "clown",
+          "to": "cow",
           "picture": {
             "kind": "drawn",
-            "id": "clown-can-mix-cake-with-whisk"
+            "id": "cow-can-mix-cake-with-whisk"
           }
         },
         {
@@ -794,7 +795,7 @@
           "to": "jam",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-mix-jam-with-whisk"
+            "id": "clown-can-mix-jam-with-whisk"
           }
         },
         {
@@ -802,7 +803,7 @@
           "to": "stick",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-mix-cake-with-stick"
+            "id": "clown-can-mix-cake-with-stick"
           }
         }
       ]

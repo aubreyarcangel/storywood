@@ -99,10 +99,6 @@
     "width": 560,
     "height": 560
   },
-  "king-can-kiss-cat": {
-    "width": 560,
-    "height": 560
-  },
   "cow-can-ride-cat": {
     "width": 560,
     "height": 560
@@ -143,19 +139,7 @@
     "width": 560,
     "height": 560
   },
-  "king-and-skunk-wink-at-clown": {
-    "width": 560,
-    "height": 560
-  },
   "cow-and-skunk-wink-at-clown": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-duck-wink-at-clown": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-skunk-wink-at-frog": {
     "width": 560,
     "height": 560
   },
@@ -164,10 +148,6 @@
     "height": 560
   },
   "duck-can-quack-at-frog": {
-    "width": 560,
-    "height": 560
-  },
-  "duck-can-quack-at-king": {
     "width": 560,
     "height": 560
   },
@@ -207,19 +187,7 @@
     "width": 560,
     "height": 560
   },
-  "king-can-mix-cake-with-whisk": {
-    "width": 560,
-    "height": 560
-  },
   "clown-can-mix-cake-with-whisk": {
-    "width": 560,
-    "height": 560
-  },
-  "king-can-mix-jam-with-whisk": {
-    "width": 560,
-    "height": 560
-  },
-  "king-can-mix-cake-with-stick": {
     "width": 560,
     "height": 560
   },
@@ -431,22 +399,6 @@
     "width": 560,
     "height": 560
   },
-  "king-and-queen-feed-sheep": {
-    "width": 560,
-    "height": 560
-  },
-  "kid-and-queen-feed-sheep": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-queen-hug-sheep": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-queen-feed-duck": {
-    "width": 560,
-    "height": 560
-  },
   "cat-and-seal-eat-peach": {
     "width": 560,
     "height": 560
@@ -463,22 +415,6 @@
     "width": 560,
     "height": 560
   },
-  "king-and-queen-dream-on-beach": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-bee-dream-on-beach": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-queen-sing-on-beach": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-queen-dream-on-bench": {
-    "width": 560,
-    "height": 560
-  },
   "duck-can-play-in-rain": {
     "width": 560,
     "height": 560
@@ -492,22 +428,6 @@
     "height": 560
   },
   "duck-can-play-in-tent": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-queen-wait-for-train": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-snail-wait-for-train": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-queen-sing-for-train": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-queen-wait-for-bus": {
     "width": 560,
     "height": 560
   },
@@ -623,30 +543,6 @@
     "width": 490,
     "height": 490
   },
-  "queen-is-kicking-ball": {
-    "width": 490,
-    "height": 490
-  },
-  "king-is-kicking-ball": {
-    "width": 490,
-    "height": 490
-  },
-  "queen-is-throwing-ball": {
-    "width": 490,
-    "height": 490
-  },
-  "king-is-throwing-ball": {
-    "width": 490,
-    "height": 490
-  },
-  "queen-is-kicking-bell": {
-    "width": 490,
-    "height": 490
-  },
-  "king-is-throwing-bell": {
-    "width": 490,
-    "height": 490
-  },
   "duck-is-sleeping-in-nest": {
     "width": 560,
     "height": 560
@@ -707,15 +603,7 @@
     "width": 560,
     "height": 560
   },
-  "frog-and-duck-are-playing-in-sand": {
-    "width": 560,
-    "height": 560
-  },
   "kid-painted-tree": {
-    "width": 560,
-    "height": 560
-  },
-  "king-painted-tree": {
     "width": 560,
     "height": 560
   },
@@ -727,19 +615,7 @@
     "width": 560,
     "height": 560
   },
-  "queen-filled-bowl-with-milk": {
-    "width": 560,
-    "height": 560
-  },
   "crow-filled-bowl-with-milk": {
-    "width": 560,
-    "height": 560
-  },
-  "queen-licked-bowl-with-milk": {
-    "width": 560,
-    "height": 560
-  },
-  "queen-filled-bowl-with-jam": {
     "width": 560,
     "height": 560
   },
@@ -927,18 +803,6 @@
     "width": 560,
     "height": 560
   },
-  "cake-for-duck": {
-    "width": 560,
-    "height": 560
-  },
-  "cake-for-kid": {
-    "width": 560,
-    "height": 560
-  },
-  "cake-for-king": {
-    "width": 560,
-    "height": 560
-  },
   "cat-ate-cake": {
     "width": 560,
     "height": 560
@@ -979,15 +843,15 @@
     "width": 560,
     "height": 560
   },
-  "cow-and-chick-sing": {
-    "width": 560,
-    "height": 560
-  },
   "cow-can-ride-bike": {
     "width": 560,
     "height": 560
   },
   "crow-filled-bowl-with-jam": {
+    "width": 560,
+    "height": 560
+  },
+  "crow-licked-bowl-with-milk": {
     "width": 560,
     "height": 560
   },
@@ -1012,10 +876,6 @@
     "height": 560
   },
   "dog-can-run-in-sun": {
-    "width": 560,
-    "height": 560
-  },
-  "dog-found-crown": {
     "width": 560,
     "height": 560
   },
@@ -1067,6 +927,10 @@
     "width": 560,
     "height": 560
   },
+  "frog-and-duck-are-playing-in-sand": {
+    "width": 560,
+    "height": 560
+  },
   "goat-filled-bowl-with-milk": {
     "width": 560,
     "height": 560
@@ -1096,34 +960,6 @@
     "height": 560
   },
   "kid-ran-down-rock-with-dog": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-chick-nap": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-chick-sing": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-chimp-sing": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-cow-sang-tune": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-duck-sang-tune": {
-    "width": 560,
-    "height": 560
-  },
-  "king-and-mule-sang-tune": {
-    "width": 560,
-    "height": 560
-  },
-  "kite-for-king": {
     "width": 560,
     "height": 560
   },
@@ -1172,6 +1008,18 @@
     "height": 560
   },
   "rat-and-cat-nap": {
+    "width": 560,
+    "height": 560
+  },
+  "snail-and-seal-wait-for-train": {
+    "width": 560,
+    "height": 560
+  },
+  "snail-and-sheep-sing-for-train": {
+    "width": 560,
+    "height": 560
+  },
+  "snail-and-sheep-wait-for-bus": {
     "width": 560,
     "height": 560
   },

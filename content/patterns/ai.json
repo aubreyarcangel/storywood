@@ -641,10 +641,10 @@
       "wrong": [
         {
           "from": "pig",
-          "to": "king",
+          "to": "snail",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "snail",
             "relation": "in",
             "place": "train"
           }
@@ -896,17 +896,16 @@
     {
       "id": "ai-10",
       "approval": "approved",
-      "text": "The king and the queen wait for the train.",
+      "text": "The snail and the sheep wait for the train.",
       "pattern": "ai",
       "patternWords": [
+        "snail",
         "wait",
         "train"
       ],
       "needs": [
-        "short-vowels",
-        "ng",
+        "sh",
         "start-blends",
-        "qu",
         "ee",
         "ai"
       ],
@@ -917,15 +916,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-and-queen-wait-for-train"
+        "id": "snail-and-sheep-wait-for-train"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "snail",
+          "from": "sheep",
+          "to": "seal",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-snail-wait-for-train"
+            "id": "snail-and-seal-wait-for-train"
           }
         },
         {
@@ -933,7 +932,7 @@
           "to": "sing",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-queen-sing-for-train"
+            "id": "snail-and-sheep-sing-for-train"
           }
         },
         {
@@ -941,7 +940,7 @@
           "to": "bus",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-queen-wait-for-bus"
+            "id": "snail-and-sheep-wait-for-bus"
           }
         }
       ]

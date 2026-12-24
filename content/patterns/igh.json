@@ -764,7 +764,7 @@
     {
       "id": "igh-10",
       "approval": "approved",
-      "text": "The king can ride the bike at night with a light.",
+      "text": "She can ride the bike at night with a light.",
       "pattern": "igh",
       "patternWords": [
         "night",
@@ -773,9 +773,10 @@
       "needs": [
         "short-a",
         "short-vowels",
+        "sh",
         "th",
         "i_e",
-        "ng",
+        "open",
         "igh"
       ],
       "trickyWords": [
@@ -784,15 +785,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-can-ride-bike-at-night-with-light"
+        "id": "she-can-ride-bike-at-night-with-light"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "queen",
+          "from": "she",
+          "to": "he",
           "picture": {
             "kind": "drawn",
-            "id": "queen-can-ride-bike-at-night-with-light"
+            "id": "he-can-ride-bike-at-night-with-light"
           }
         },
         {
@@ -800,7 +801,7 @@
           "to": "boat",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-ride-boat-at-night-with-light"
+            "id": "she-can-ride-boat-at-night-with-light"
           }
         },
         {
@@ -808,7 +809,7 @@
           "to": "kite",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-ride-bike-at-night-with-kite"
+            "id": "she-can-ride-bike-at-night-with-kite"
           }
         }
       ]

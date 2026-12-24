@@ -716,14 +716,14 @@
     {
       "id": "nk-7",
       "approval": "approved",
-      "text": "The king is on the bunk.",
+      "text": "The man is on the bunk.",
       "pattern": "nk",
       "patternWords": [
         "bunk"
       ],
       "needs": [
+        "short-a",
         "short-vowels",
-        "ng",
         "nk"
       ],
       "trickyWords": [
@@ -732,17 +732,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "man",
         "relation": "on",
         "place": "bunk"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "kid",
+          "from": "man",
+          "to": "mouse",
           "picture": {
             "kind": "scene",
-            "who": "kid",
+            "who": "mouse",
             "relation": "on",
             "place": "bunk"
           }
@@ -752,7 +752,7 @@
           "to": "bench",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "man",
             "relation": "on",
             "place": "bench"
           }
@@ -762,7 +762,7 @@
           "to": "bike",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "man",
             "relation": "on",
             "place": "bike"
           }
@@ -877,8 +877,8 @@
     },
     {
       "id": "nk-10",
-      "approval": "approved",
-      "text": "The king and the skunk wink at the clown.",
+      "approval": "draft",
+      "text": "The cow and the skunk wink at the clown.",
       "pattern": "nk",
       "patternWords": [
         "skunk",
@@ -888,7 +888,6 @@
         "short-a",
         "short-vowels",
         "ou",
-        "ng",
         "start-blends",
         "nk"
       ],
@@ -898,15 +897,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-and-skunk-wink-at-clown"
+        "id": "cow-and-skunk-wink-at-clown"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "cow",
+          "from": "cow",
+          "to": "pig",
           "picture": {
             "kind": "drawn",
-            "id": "cow-and-skunk-wink-at-clown"
+            "id": "pig-and-skunk-wink-at-clown"
           }
         },
         {
@@ -914,7 +913,7 @@
           "to": "duck",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-duck-wink-at-clown"
+            "id": "cow-and-duck-wink-at-clown"
           }
         },
         {
@@ -922,7 +921,7 @@
           "to": "frog",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-skunk-wink-at-frog"
+            "id": "cow-and-skunk-wink-at-frog"
           }
         }
       ]

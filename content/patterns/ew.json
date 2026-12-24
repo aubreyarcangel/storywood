@@ -679,14 +679,14 @@
     {
       "id": "ew-6",
       "approval": "approved",
-      "text": "The newt has a blue crown.",
+      "text": "The newt has a blue hat.",
       "pattern": "ew",
       "patternWords": [
         "newt",
         "blue"
       ],
       "needs": [
-        "ou",
+        "short-a",
         "start-blends",
         "ew"
       ],
@@ -699,7 +699,7 @@
         "kind": "scene",
         "who": "newt",
         "relation": "has",
-        "place": "blue-crown"
+        "place": "blue-hat"
       },
       "wrong": [
         {
@@ -709,7 +709,7 @@
             "kind": "scene",
             "who": "goat",
             "relation": "has",
-            "place": "blue-crown"
+            "place": "blue-hat"
           }
         },
         {
@@ -719,11 +719,11 @@
             "kind": "scene",
             "who": "newt",
             "relation": "has",
-            "place": "red-crown"
+            "place": "red-hat"
           }
         },
         {
-          "from": "crown",
+          "from": "hat",
           "to": "horn",
           "picture": {
             "kind": "scene",

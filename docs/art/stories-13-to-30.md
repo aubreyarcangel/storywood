@@ -6,6 +6,9 @@ one cut-out sheet and ten pages for each story, **61 images**. More lists, in th
 1. The list in this file.
 2. `docs/art/stories-31-to-42.md`: 61 images.
 3. `docs/art/stories-43-to-54.md`: 61 images.
+4. `docs/art/stories-55-to-66.md`: 41 images.
+
+Leave The Tiny Music, the last story of list 3, until list 4 is done: its pictures may be made another way.
 
 When one list is finished, or only pages that must wait are left in it, go straight on with the next. Everything here holds for every list. It is written to be run more than once: each run makes what is still missing. The owner has approved the words of every story.
 
@@ -36,7 +39,7 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 - These instructions and lists can change between runs, and lists are added. Always follow the newest copies: `git fetch origin claude/project-thread-hkrwsv`, then `git show FETCH_HEAD:docs/art/stories-13-to-30.md`, and the same for each list.
 - **Take reference pictures from the newest `claude/project-thread-hkrwsv`** (`git show FETCH_HEAD:docs/art/<path>`), whatever branch a list names, or from your own branch if you made them. Do not add someone else's to yours. **If the sheet for an animal or a person is in neither place yet, leave out the pages that show it, make the others, and say so at the end.** A later run makes them.
 - Commit and push after every image, so that nothing is lost if you are stopped or reach your image limit.
-- At the end of the first run, finished or not, open one pull request from `art/stories-13-to-30` into `claude/project-thread-hkrwsv`. On later runs, update it. Do not merge it.
+- At the end of the first run, finished or not, open one pull request from `art/stories-13-to-30` into `claude/project-thread-hkrwsv`. On later runs, update the one that is open. If the last one is merged, open a new one the same way, for the new pictures only. In its description, count what is made at the very end of the run, not at the start. Do not merge it.
 - Change nothing else in the repository.
 
 ## Make these again
@@ -46,6 +49,7 @@ new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", 
 
 - stories/the-band-on-the-hill-10.png: take out the big, round, smooth green hill behind the frog. It looks like the hill in the story, which has just turned out to be the elk. Put low, distant hills there instead, as in `stories/the-band-on-the-hill-9.png`.
 - stories/a-box-for-hen-3.png: the hen has two paws on the box as well as its wing. Take the paws away. It has only its two wings, and rests the tip of one wing on the edge of the box.
+- stories/chirp-roar-8.png: the leg the cub stands on ends in a plain stump. Give it a whole foot like the cub's other one, flat on the sand.
 
 ## Look
 

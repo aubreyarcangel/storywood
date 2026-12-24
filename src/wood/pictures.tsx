@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 import type { ClearingId, PatternId } from '../content/types'
 import type { PatternView } from '../record'
 import { type Piece as Cutout, pieceNamed } from '../activities/pieces/pieces'
-import { MIX, signFor } from './layout'
+import { LANTERN, MIX, signFor } from './layout'
 import sizes from './pictures/sizes.json'
 
 type Picture = keyof typeof sizes
@@ -281,7 +281,7 @@ export function LanternArt() {
         </radialGradient>
       </defs>
       <circle className="lantern-light" cy="-74" r="150" fill="url(#lantern-light)" />
-      <Piece picture="lantern" width={84} foot={-20} />
+      <Piece picture="lantern" width={LANTERN.width} foot={-LANTERN.foot} />
     </>
   )
 }

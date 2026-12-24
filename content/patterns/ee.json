@@ -64,7 +64,7 @@
     "bee",
     "sheep",
     "wheel",
-    "queen",
+    "jeep",
     "feet",
     "feed",
     "seed",
@@ -237,14 +237,13 @@
       ]
     },
     {
-      "word": "queen",
+      "word": "jeep",
       "tiles": [
-        "q",
         "e",
-        "n",
-        "u",
+        "p",
+        "j",
         "e",
-        "b"
+        "m"
       ]
     },
     {
@@ -520,17 +519,16 @@
     {
       "id": "ee-3",
       "approval": "approved",
-      "text": "The queen has a green dress.",
+      "text": "The sheep has a green hat.",
       "pattern": "ee",
       "patternWords": [
-        "queen",
+        "sheep",
         "green"
       ],
       "needs": [
-        "short-vowels",
+        "short-a",
+        "sh",
         "start-blends",
-        "ff",
-        "qu",
         "ee"
       ],
       "trickyWords": [
@@ -540,19 +538,19 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "queen",
+        "who": "sheep",
         "relation": "has",
-        "place": "green-dress"
+        "place": "green-hat"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "king",
+          "from": "sheep",
+          "to": "snake",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "snake",
             "relation": "has",
-            "place": "green-dress"
+            "place": "green-hat"
           }
         },
         {
@@ -560,17 +558,17 @@
           "to": "red",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "sheep",
             "relation": "has",
-            "place": "red-dress"
+            "place": "red-hat"
           }
         },
         {
-          "from": "dress",
+          "from": "hat",
           "to": "bell",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "sheep",
             "relation": "has",
             "place": "green-bell"
           }
@@ -721,10 +719,10 @@
       "wrong": [
         {
           "from": "bee",
-          "to": "queen",
+          "to": "bat",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "bat",
             "relation": "has",
             "place": "green-cup"
           }
@@ -754,16 +752,15 @@
     {
       "id": "ee-7",
       "approval": "approved",
-      "text": "The queen is on the swing.",
+      "text": "The bee is on the swing.",
       "pattern": "ee",
       "patternWords": [
-        "queen"
+        "bee"
       ],
       "needs": [
         "short-vowels",
         "ng",
         "start-blends",
-        "qu",
         "ee"
       ],
       "trickyWords": [
@@ -772,27 +769,27 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "queen",
+        "who": "bee",
         "relation": "on",
         "place": "swing"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "king",
+          "from": "bee",
+          "to": "sheep",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "sheep",
             "relation": "on",
             "place": "swing"
           }
         },
         {
-          "from": "queen",
-          "to": "bee",
+          "from": "bee",
+          "to": "cub",
           "picture": {
             "kind": "scene",
-            "who": "bee",
+            "who": "cub",
             "relation": "on",
             "place": "swing"
           }
@@ -802,7 +799,7 @@
           "to": "slide",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "bee",
             "relation": "on",
             "place": "slide"
           }
@@ -921,36 +918,33 @@
     },
     {
       "id": "ee-10",
-      "approval": "approved",
-      "text": "The king and the queen feed the sheep.",
+      "approval": "draft",
+      "text": "She can feed the sheep.",
       "pattern": "ee",
       "patternWords": [
-        "queen",
         "feed",
         "sheep"
       ],
       "needs": [
-        "short-vowels",
+        "short-a",
         "sh",
-        "ng",
-        "qu",
+        "open",
         "ee"
       ],
       "trickyWords": [
-        "the",
-        "and"
+        "the"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-and-queen-feed-sheep"
+        "id": "she-can-feed-sheep"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "kid",
+          "from": "she",
+          "to": "he",
           "picture": {
             "kind": "drawn",
-            "id": "kid-and-queen-feed-sheep"
+            "id": "he-can-feed-sheep"
           }
         },
         {
@@ -958,7 +952,7 @@
           "to": "hug",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-queen-hug-sheep"
+            "id": "she-can-hug-sheep"
           }
         },
         {
@@ -966,7 +960,7 @@
           "to": "duck",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-queen-feed-duck"
+            "id": "she-can-feed-duck"
           }
         }
       ]

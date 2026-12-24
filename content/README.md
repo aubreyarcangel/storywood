@@ -75,7 +75,7 @@ Stories have no quoted speech up to pattern 22, and at most two short spoken lin
 *The Note*, *Snake at the Shop* and *The Loud Cave* came before the patterns for blends. They use a few blends that they do
 not list, so they can still be read early.
 
-`check.mjs` holds words to this with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that
+`check.mjs` holds words to this, and to no royalty, with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that
 is kind after all, add the whole line to `allowed` there and say why. Add a word to the list whenever a read-through finds one it missed.
 
 It also looks at each word while it is half spelled: *night* was taken out of spelling because of its first three letters, and children

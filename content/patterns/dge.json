@@ -852,18 +852,20 @@
     {
       "id": "dge-10",
       "approval": "approved",
-      "text": "The hedgehog and the king eat fudge on the bridge.",
+      "text": "The hedgehog and the badger eat fudge on the bridge.",
       "pattern": "dge",
       "patternWords": [
         "hedgehog",
+        "badger",
         "fudge",
         "bridge"
       ],
       "needs": [
+        "short-a",
         "short-vowels",
-        "ng",
         "start-blends",
         "ea",
+        "er",
         "joined",
         "dge"
       ],
@@ -873,11 +875,11 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "hedgehog-and-king-eat-fudge-on-bridge"
+        "id": "hedgehog-and-badger-eat-fudge-on-bridge"
       },
       "wrong": [
         {
-          "from": "king",
+          "from": "badger",
           "to": "kid",
           "picture": {
             "kind": "drawn",
@@ -889,7 +891,7 @@
           "to": "fruit",
           "picture": {
             "kind": "drawn",
-            "id": "hedgehog-and-king-eat-fruit-on-bridge"
+            "id": "hedgehog-and-badger-eat-fruit-on-bridge"
           }
         },
         {
@@ -897,7 +899,7 @@
           "to": "boat",
           "picture": {
             "kind": "drawn",
-            "id": "hedgehog-and-king-eat-fudge-on-boat"
+            "id": "hedgehog-and-badger-eat-fudge-on-boat"
           }
         }
       ]

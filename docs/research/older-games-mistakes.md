@@ -101,11 +101,13 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Something seen late in a story was missing from the earlier pictures | content 5 |
 | Too much quoted speech | `stories.test.ts` |
 | Children were asked to hear *pen* from *pin* | content 2 |
+| Kings, queens and crowns, which the owner does not want | `kind-words.test.ts` for words, content 9 for pictures |
+| Jobs and roles followed a gender stereotype | content 8 |
 | A pronunciation or a picture was not American | `content/american.mjs`, American 6 and 7 |
 | Every nest had the same egg, so a child who could not read the signs could not tell them apart | `eggs.test.ts`, `signs.test.ts` |
 | The word on a nest's sign did not have the sign's letters, so "flag" stood beside "fr cl" | `signs.test.ts` |
 | A red bulb on a sign looked like a warning light, and red and white candy and a striped straw looked like Christmas | "Pictures match the words" in `docs/content-review.md` |
-| Letters could run off a sign, because the test worked from guessed letter widths | "every sign holds its letters" in `e2e/app.spec.ts` measures them |
+| Letters could run off a sign, because the test worked from guessed letter widths | "every lesson name fits its sign" in `e2e/ipad.spec.ts` measures them |
 | A new lesson was left out of the recordings and checks, because it was not on the list of patterns | `content.test.ts` |
 
 ### Voice
@@ -125,9 +127,16 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A question was not asked again after the iPad was locked | `ipad.spec.ts` |
 | A picture that did not load gave the answer away or left a gap | `sentence.spec.ts`, `story.spec.ts` |
 | Long words in the word book ran into each other | `ipad.spec.ts` |
+| New sentences listed *in* and *on* as tricky words long after a child can sound them out | `content.test.ts` |
 | Words that read badly together stood one under the other | `made-words.test.ts`, `sheet.test.ts`, `word-book.spec.ts` |
+| Two long words on a printed sheet looked like one, and a long sentence ran off the paper | `sheets.spec.ts`, `sheet.test.ts` |
+| The lantern covered a nest, and then the tiles of Mix it up | `layout.test.ts` |
+| A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
+| A long lesson name ran off the screen of a phone, touched the next sign on an iPad, and broke in two in its lesson | `ipad.spec.ts` |
+| A double tap on Back or "To the treehouse" went through to the next screen, and one turned off kindergarten | `app.spec.ts` |
 | Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
 | Hearing a question again in the middle of a word left its letters lit | `pattern.spec.ts` |
+| The thread around *jumping* crossed the tails of its letters at the end of a lesson | `pattern.spec.ts` |
 
 ### Building and saving
 

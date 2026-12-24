@@ -35,10 +35,14 @@ test('every sheet keeps its words apart and inside the page', async ({ page }) =
     await openSheet(page, id)
     const wrong = await page.locator('.sheet').evaluate((sheet: SVGSVGElement) => {
       const { width, height } = sheet.viewBox.baseVal
-      const boxes = [...sheet.querySelectorAll('text')].map((text) => ({ says: text.textContent, box: text.getBBox() }))
+      const boxes = [...sheet.querySelectorAll('text')].map((text) => ({ says: text.textContent, size: text.getAttribute('font-size'), box: text.getBBox() }))
       // A line of type is taller than its letters, so only its middle has to be clear of the next.
       const meet = (a: DOMRect, b: DOMRect) => a.x < b.x + b.width + 6 && b.x < a.x + a.width + 6 && Math.abs(a.y + a.height / 2 - b.y - b.height / 2) < 12
+      // Less than two spaces between a row's words, and *snowball* and *lunchbox* look like one.
+      const words = boxes.filter(({ size }) => size === '40')
+      const close = words.filter(({ box }, i) => words[i - 1]?.box.y === box.y && box.x - words[i - 1]!.box.x - words[i - 1]!.box.width < 24)
       return [
+        ...close.map(({ says }) => `${says} is too close to the word before it`),
         ...boxes.filter(({ box }) => box.x < 0 || box.x + box.width > width || box.y + box.height > height + 4).map(({ says }) => `${says} runs off`),
         ...boxes.flatMap((a, i) => boxes.slice(i + 1).filter((b) => meet(a.box, b.box)).map((b) => `${a.says} meets ${b.says}`)),
       ]
