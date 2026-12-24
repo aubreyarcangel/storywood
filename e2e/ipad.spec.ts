@@ -13,9 +13,24 @@ const SCREENS = [
   { name: 'smallest phone', width: 320, height: 454 },
 ]
 
-/** What sticks out sideways, or is covered or cut off so that a finger could never reach it. */
-const unreachable = (page: Page) =>
+/**
+ * What an iPad does to a button that keeps Safari's own look and has a background color: takes away its padding and puts one letter's
+ * width on each side. Safari's engine on other machines leaves this out. Only `appearance: none` stops it (WebKit's RenderThemeIOS.mm).
+ */
+const padLikeAnIPad = (page: Page) =>
   page.evaluate(() => {
+    for (const button of document.querySelectorAll('button')) {
+      if (getComputedStyle(button).appearance !== 'none') button.style.setProperty('padding', '0 1em', 'important')
+    }
+  })
+
+/**
+ * What would trouble a child on an iPad: anything that sticks out sideways, is covered or cut off so that a finger could never reach it,
+ * or is a button whose picture is squeezed small. It pads the page's buttons as an iPad does first.
+ */
+const layoutProblems = async (page: Page) => {
+  await padLikeAnIPad(page)
+  return page.evaluate(() => {
     const problems: string[] = []
     if (document.documentElement.scrollWidth > innerWidth) problems.push('the page is wider than the screen')
     const start = scrollY
@@ -30,10 +45,14 @@ const unreachable = (page: Page) =>
       if (!el.matches('.tap') && (box.left < 0 || box.right > innerWidth + 1)) problems.push(`${name} runs off the side`)
       // Words in a line of reading are as big as the text.
       if (!el.matches('.sounded-word') && Math.min(box.width, box.height) < 40) problems.push(`${name} is too small for a finger`)
+      if (el.matches('button') && getComputedStyle(el).appearance !== 'none') problems.push(`${name} keeps Safari's own button look`)
+      const picture = el.querySelector('img')?.getBoundingClientRect()
+      if (picture && picture.width < box.width / 2) problems.push(`${name} has a picture too small to see`)
     }
     scrollTo(0, start)
     return problems
   })
+}
 
 const PLACES = [
   '#/', '#/children', '#/grown-ups', '#/starting-check', '#/clearing/short-vowels', '#/clearing/gliding-vowels', '#/clearing/two-letters-one-sound', '#/clearing/magic-e',
@@ -48,7 +67,7 @@ for (const { name, ...size } of SCREENS) {
     await addChild(page, 'Ada')
     const look = async (place: string) => {
       if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name} ${size.width} ${place.replace(/\W+/g, '-')}.png` })
-      expect.soft(await unreachable(page), place).toEqual([])
+      expect.soft(await layoutProblems(page), place).toEqual([])
       await expectReadable(page, place)
     }
     for (const place of PLACES) {
@@ -92,10 +111,10 @@ test('turning the iPad keeps the child where they are', async ({ page }) => {
   const { width, height } = page.viewportSize()!
   await page.setViewportSize({ width: height, height: width })
   await expect(page.locator('[data-tapped]')).toHaveCount(1)
-  expect(await unreachable(page)).toEqual([])
+  expect(await layoutProblems(page)).toEqual([])
   await addChild(page, 'Ada')
   await page.setViewportSize({ width, height })
-  await expect.poll(() => unreachable(page)).toEqual([])
+  await expect.poll(() => layoutProblems(page)).toEqual([])
 })
 
 const setHidden = (page: Page, hidden: boolean) =>
