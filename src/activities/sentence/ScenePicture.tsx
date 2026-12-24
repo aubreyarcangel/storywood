@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { allPieces } from '../../content/pieces'
 import type { Picture } from '../../content/types'
 import { type Piece, pieceNamed } from '../pieces/pieces'
 import { type Way, waysIn, waysOn } from './places'
@@ -78,7 +79,8 @@ const BUILD: Readonly<Record<string, number>> = {
 }
 /** A thing somewhere is smaller than an animal there would be. */
 const THING = 0.72
-const LIVING = new Set('cat rat bat pig dog hen fox bug fish snake cow mouse owl duck chick chimp moth mule man kid clown king'.split(' '))
+/** Animals and people, by the plain word: a wet cat is a cat. */
+const LIVING = new Set(allPieces.who.filter(({ kind }) => kind !== 'thing').map(({ id }) => id.split('-').at(-1)!))
 
 function build(name: string): number {
   const plain = name.split('-').at(-1)!
@@ -127,7 +129,8 @@ function positioned(someone: Piece, big: number, way: Way, height: number): { at
     const at = { ...size, x: (left + right - size.width) / 2, y: foot - size.height }
     return inWindow ? { at, shape: `M${left} ${top}H${right}V${bottom}H${left}z` } : { at }
   }
-  const size = fit(someone, way.who * big)
+  // Nobody is much wider than what they go into.
+  const size = fit(someone, way.who * big, way.how === 'rim' ? Math.min(way.who * big * 1.15, way.rx * 280) : undefined)
   const x = way.x * 100
   if (way.how === 'stand') return { at: { ...size, x: x - size.width / 2, y: way.y * height - size.height } }
   const y = way.y * height
