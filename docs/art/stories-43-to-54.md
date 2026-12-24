@@ -12,7 +12,7 @@ On `claude/project-thread-a5vs6w`:
 - Dog, cow or frog: `stories/animals-1.png`. Pig: `stories/animals-2.png`. Bug: `stories/things-3.png`. Snake: `stories/things-4.png`.
 - Owl: the grown one in `wood/creature-owl.png`. Duck, goat, hedgehog or camel: the grown one, on the right, in `creatures/creature-duck.png`, `creatures/creature-goat.png`, `creatures/creature-hedgehog.png` or `creatures/creature-camel.png`.
 
-Being made for the lessons from `docs/art/lessons-43-to-54.md`, and not pushed yet on 2026-12-24 (this line gets their branch when they are):
+On `claude/project-thread-a0t8do`, made for the lessons:
 
 - Fawn, newt, two mice, giraffe, rabbit or tiger: the grown one in `creatures/creature-fawn.png`, `creatures/creature-newt.png`, `creatures/creature-mice.png`, `creatures/creature-giraffe.png`, `creatures/creature-rabbit.png` or `creatures/creature-tiger.png`.
 - Hawk, gerbil or kitten: `pieces/animals-6.png`. Prince or robot: `pieces/people-4.png`.
