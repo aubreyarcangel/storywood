@@ -12,8 +12,9 @@ One US Letter page for each pattern, opened from the page for grown-ups. The wor
 - **The tricky words** of those sentences.
 - **Four leaves** to color, one for each time it is read. They are outlines, and nothing on the page is filled in, to save ink.
 
-Everything comes from the approved content, so a sheet changes when its pattern does. Read it through again then. Words that are fine
-alone can be rude or unkind side by side, as *kiss off* was on a sheet of Spell Book's. Add such a pair to `notBeside`.
+Everything comes from `content/`, and on the live site only what is approved, so a sheet changes when its pattern does. Read it through again then. Words that are fine
+alone can be rude or unkind side by side, as *kiss off* was on a sheet of Spell Book's. Add such a pair to `notBeside`, or to
+`notTogether` for two sentences, and read that pattern's sheet again, because its words move.
 
 ## Why it differs from Spell Book's
 
@@ -26,6 +27,6 @@ numbers, the sizes and the leaves are design judgement.
 
 ## Printing
 
-- The page's shape is a little squatter than US Letter inside any even margin, so it fits on one page. Safari ignores a page's own margins before version 18.2.
+- The page's shape is a little squatter than US Letter inside any even margin, so it fits on one page held upright. Safari ignores a page's own margins before version 18.2.
 - `window.print()` is reported to do nothing in an app opened from an iPad's home screen, and Storywood asks to be opened from there. So there the
   Print button makes a PDF and opens the share sheet, which has a Print of its own. **Nobody has tried either way on a real iPad yet.**

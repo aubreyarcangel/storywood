@@ -82,8 +82,7 @@ test('a sheet as wide as the paper is shorter than the paper', async ({ page }) 
 test('the home screen app, which cannot print, shares a PDF', async ({ page }) => {
   await giveVoice(page)
   await page.addInitScript(() => {
-    const real = window.matchMedia.bind(window)
-    window.matchMedia = (query) => (query === '(display-mode: standalone)' ? Object.assign(real('all'), {}) : real(query))
+    Object.defineProperty(navigator, 'standalone', { value: true })
     navigator.canShare = () => true
     navigator.share = async ({ files }: ShareData = {}) => {
       const [file] = files!

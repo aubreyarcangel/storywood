@@ -1,11 +1,11 @@
 /**
- * Where everything goes on a printed sheet. The screen and the PDF both draw this one list, so they cannot differ.
+ * Where everything goes on a printed sheet. The screen and the PDF both draw this one list, so the words and places are always the same.
  *
  * The size is in CSS pixels, 96 to an inch: 7.5 by 9.3 inches. That is a little squatter than the space left on US Letter, so a
  * page as wide as the paper always fits on one, whatever margins the printer or the browser adds.
  */
 import { sheetLines } from '../content/lines'
-import type { ReadingSheet } from './sheet'
+import { COLUMNS, type ReadingSheet } from './sheet'
 
 export const WIDE = 720
 export const TALL = 893
@@ -35,7 +35,7 @@ export function layOut({ label, example, rows, tricky, sentences }: ReadingSheet
   let y = 74
   for (const row of rows) {
     y += WORD_ROW
-    row.forEach((word, i) => marks.push({ text: apart(word), x: (WIDE / 4) * (i + 0.5), y: y - 14, size: 40, middle: true }))
+    row.forEach((word, i) => marks.push({ text: apart(word), x: (WIDE / COLUMNS) * (i + 0.5), y: y - 14, size: 40, middle: true }))
   }
   y += 14
   marks.push({ path: `M0 0 H${WIDE}`, x: 0, y })

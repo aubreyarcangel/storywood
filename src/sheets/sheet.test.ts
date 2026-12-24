@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { patterns, sentences } from '../content'
-import { notBeside } from '../content/lines'
+import { notBeside, notTogether } from '../content/lines'
 import { onePage } from './pdf'
-import { sheetFor } from './sheet'
+import { COLUMNS, sheetFor } from './sheet'
 
 describe.each(patterns.map((pattern) => [pattern.id, pattern] as const))('the reading sheet for %s', (id, pattern) => {
   const { rows, sentences: shown, tricky } = sheetFor(pattern)
@@ -24,7 +24,7 @@ describe.each(patterns.map((pattern) => [pattern.id, pattern] as const))('the re
   })
 
   it('sets no two words together that read badly', () => {
-    const met = words.flatMap((word, i) => [[word, words[i + 1]], [word, words[i + 4]]])
+    const met = words.flatMap((word, i) => [[word, words[i + 1]], [word, words[i + COLUMNS]]])
     const bad = met.filter((two) => notBeside.some((pair) => pair.every((word) => two.includes(word))))
     expect(bad).toEqual([])
   })
@@ -34,6 +34,14 @@ it('keeps apart only words that one pattern has', () => {
   for (const pair of notBeside) {
     expect(pair).toHaveLength(2)
     expect(patterns.some(({ words }) => pair.every((word) => words.some(({ text }) => text === word))), pair.join(' and ')).toBe(true)
+  }
+})
+
+it('never has two sentences together that read badly', () => {
+  for (const pair of notTogether) {
+    const [first, second] = pair.map((id) => sentences.find((sentence) => sentence.id === id)!)
+    const shown = sheetFor(patterns.find(({ id }) => id === first!.pattern)!).sentences
+    expect(shown.includes(first!.text) && shown.includes(second!.text), pair.join(' and ')).toBe(false)
   }
 })
 

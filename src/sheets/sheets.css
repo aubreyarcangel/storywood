@@ -43,6 +43,7 @@
 /* Only the sheet, as wide as the paper lets it be. Its shape keeps it on one page (`layout.ts`). Safari ignores the margin before version 18.2, and uses the printer's own. */
 @media print {
   @page {
+    size: portrait;
     margin: 0.5in;
   }
 

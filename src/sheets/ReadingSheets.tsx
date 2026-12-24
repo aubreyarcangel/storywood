@@ -6,7 +6,7 @@ import type { Pattern } from '../content/types'
 import { BackToWood } from '../ui/BackToWood'
 import { giveFile } from '../ui/giveFile'
 import { pdfOf } from './pdf'
-import { Sheet } from './Sheet'
+import { SheetPage } from './SheetPage'
 import { sheetFor } from './sheet'
 import './sheets.css'
 
@@ -40,20 +40,28 @@ function AllSheets({ onGo }: { onGo: (route: Route) => void }) {
   )
 }
 
-const inHomeScreenApp = () => matchMedia('(display-mode: standalone)').matches
+/** Only an iPhone or iPad has `standalone`. Apps installed on other devices can print by themselves. */
+const inHomeScreenApp = () => (navigator as { standalone?: boolean }).standalone === true
 
 function OneSheet({ pattern, onGo }: { pattern: Pattern; onGo: (route: Route) => void }) {
   const sheet = useMemo(() => sheetFor(pattern), [pattern])
   const ready = useReadingFont()
   const shares = inHomeScreenApp()
-  const print = () => {
-    if (shares) void giveFile(new File([pdfOf(sheet)], `storywood-${pattern.id}.pdf`, { type: 'application/pdf' }))
-    else window.print()
+  // A second share while the first is open is refused, and would become a download.
+  const [sharing, setSharing] = useState(false)
+  const print = async () => {
+    if (!shares) return window.print()
+    setSharing(true)
+    try {
+      await giveFile(new File([pdfOf(sheet)], `storywood-${pattern.id}.pdf`, { type: 'application/pdf' }))
+    } finally {
+      setSharing(false)
+    }
   }
   return (
     <>
       <div className="row">
-        <button type="button" className="quiet-button" disabled={!ready} onClick={print}>
+        <button type="button" className="quiet-button" disabled={!ready || sharing} onClick={() => void print()}>
           {sheetLines.print}
         </button>
         <button type="button" className="quiet-button" onClick={() => onGo({ place: 'sheets' })}>
@@ -61,7 +69,7 @@ function OneSheet({ pattern, onGo }: { pattern: Pattern; onGo: (route: Route) =>
         </button>
       </div>
       {shares && <p>{sheetLines.shareThenPrint}</p>}
-      <Sheet sheet={sheet} name={`${sheetLines.title}: ${pattern.label}, ${pattern.example.text}`} />
+      <SheetPage sheet={sheet} name={`${sheetLines.title}: ${pattern.label}, ${pattern.example.text}`} />
     </>
   )
 }

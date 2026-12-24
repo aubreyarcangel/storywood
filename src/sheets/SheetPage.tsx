@@ -1,7 +1,7 @@
 import { layOut, TALL, WIDE } from './layout'
 import type { ReadingSheet } from './sheet'
 
-export function Sheet({ sheet, name }: { sheet: ReadingSheet; name: string }) {
+export function SheetPage({ sheet, name }: { sheet: ReadingSheet; name: string }) {
   return (
     <svg className="sheet" viewBox={`0 0 ${WIDE} ${TALL}`} role="img" aria-label={name}>
       {layOut(sheet).map((mark, i) =>
