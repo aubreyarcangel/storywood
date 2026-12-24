@@ -871,6 +871,70 @@
     "width": 560,
     "height": 560
   },
+  "cub-is-biking-to-lake": {
+    "width": 560,
+    "height": 560
+  },
+  "crab-is-biking-to-lake": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-is-hiking-to-lake": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-is-biking-to-cave": {
+    "width": 560,
+    "height": 560
+  },
+  "tiger-and-rabbit-are-racing-to-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "turkey-and-rabbit-are-racing-to-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "tiger-and-robot-are-racing-to-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "tiger-and-rabbit-are-waving-to-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "cook-is-making-cake": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-is-making-cake": {
+    "width": 560,
+    "height": 560
+  },
+  "cook-is-eating-cake": {
+    "width": 560,
+    "height": 560
+  },
+  "cook-is-making-kite": {
+    "width": 560,
+    "height": 560
+  },
+  "bird-is-making-nest": {
+    "width": 560,
+    "height": 560
+  },
+  "bee-is-making-nest": {
+    "width": 560,
+    "height": 560
+  },
+  "bird-is-painting-nest": {
+    "width": 560,
+    "height": 560
+  },
+  "bird-is-making-net": {
+    "width": 560,
+    "height": 560
+  },
   "giraffe-is-taller-than-goat": {
     "width": 560,
     "height": 560
@@ -1092,6 +1156,54 @@
     "height": 560
   },
   "mouse-can-run-under-leaf": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-has-beard": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-has-beard": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-has-bird": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-has-board": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-and-swan-wash-car": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-and-seal-wash-car": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-and-swan-paint-car": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-and-swan-wash-cat": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-watch-worm": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-can-watch-worm": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-wash-worm": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-watch-swan": {
     "width": 560,
     "height": 560
   },

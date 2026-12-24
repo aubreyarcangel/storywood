@@ -2292,6 +2292,16 @@
       "pattern": "a_e"
     },
     {
+      "id": "plain-cake",
+      "word": "cake",
+      "in": [],
+      "on": [
+        "thing"
+      ],
+      "pattern": "a_e",
+      "silly": false
+    },
+    {
       "id": "hole",
       "word": "hole",
       "in": [

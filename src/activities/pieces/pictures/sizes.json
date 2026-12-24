@@ -976,8 +976,8 @@
     "height": 251
   },
   "hammer": {
-    "width": 288,
-    "height": 428
+    "width": 333,
+    "height": 227
   },
   "red-square": {
     "width": 318,
@@ -1012,8 +1012,8 @@
     "height": 305
   },
   "wrench": {
-    "width": 318,
-    "height": 333
+    "width": 333,
+    "height": 108
   },
   "wreath": {
     "width": 318,
@@ -1133,6 +1133,14 @@
   },
   "pony": {
     "width": 427,
+    "height": 558
+  },
+  "plain-cake": {
+    "width": 584,
+    "height": 557
+  },
+  "plain-teacher": {
+    "width": 468,
     "height": 558
   },
   "blue-collar": {

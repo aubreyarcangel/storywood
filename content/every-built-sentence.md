@@ -459,7 +459,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The deer has a scarf. | star |
 | The earmuffs are in the box. | bells, shells, bag |
 | The earmuffs are on the bed. | drums, hats, bench |
-| The goat has a beard. | board |
+| The pig has a beard. | board |
 | The deer can hear the bell. | paint |
 | The swan is in the lake. | boat |
 | The worm is on the leaf. | log |
