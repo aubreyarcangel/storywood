@@ -5,7 +5,10 @@ def rq(m,p,b=None):
     r=urllib.request.Request(D+p,method=m,data=None if b is None else json.dumps(b).encode(),headers={'content-type':'application/json'})
     try: return json.load(urllib.request.urlopen(r,timeout=240))['value']
     except urllib.error.HTTPError as e: raise RuntimeError(e.read().decode()[:400])
-s=rq('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'safari','platformName':'iOS','safari:useSimulator':True,'safari:deviceType':'iPad'}}})
+for go_again in range(4):
+    try:
+        s=rq('POST','/session',{'capabilities':{'alwaysMatch':{'browserName':'safari','platformName':'iOS','safari:useSimulator':True,'safari:deviceUDID':sys.argv[1]}}}); break
+    except Exception as e: print('no session yet',e,flush=True); time.sleep(10)
 print(json.dumps(s['capabilities'])); S='/session/'+s['sessionId']
 def js(c,*a): return rq('POST',S+'/execute/sync',{'script':c,'args':list(a)})
 def tap(css,n=0):
