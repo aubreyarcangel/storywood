@@ -12,7 +12,7 @@ import type { QuestionProps } from './types'
 interface Props extends QuestionProps {
   shown: readonly [Word, Word]
   asked: Word
-  /** The pattern's sounds. Their letters light up once the child has answered. */
+  /** The pattern being taught. Its letters light up once the child has answered. */
   lit?: Pattern | undefined
   /** What the letters of the other word do. A child who taps it hears this. */
   why?: string | undefined

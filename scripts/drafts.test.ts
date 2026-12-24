@@ -5,8 +5,8 @@ const approved = (file: string) => ({ file, approval: 'approved' })
 const draft = (file: string) => ({ file, approval: 'draft' })
 
 it('leaves out drafts that can be missing, and builds', () => {
-  const files = [approved('lines.json'), approved('patterns/sh.json'), draft('patterns/ou.json'), draft('stories/a-story.json'), draft('pieces.json')]
-  expect(liveSite(files)).toEqual({ leftOut: ['patterns/ou.json', 'stories/a-story.json', 'pieces.json'], stops: [] })
+  const files = [approved('lines.json'), approved('patterns/sh.json'), draft('patterns/ou.json'), draft('stories/a-story.json'), draft('pieces.json'), draft('build-sentences.json')]
+  expect(liveSite(files)).toEqual({ leftOut: ['patterns/ou.json', 'stories/a-story.json', 'pieces.json', 'build-sentences.json'], stops: [] })
 })
 
 it('does not build while wording every screen needs is a draft', () => {
@@ -38,6 +38,8 @@ it('leaves out an approved pattern that waits for its pictures, whatever its cle
   const names = { file: 'new-clearing-names.json', approval: 'draft', names: ['long-vowels'] }
   expect(liveSite([approved('patterns/sh.json'), ee, names])).toEqual({ leftOut: ['new-clearing-names.json', 'patterns/ee.json (waits for pictures)'], stops: [] })
   expect(liveSite([ee]).stops).toEqual(['no pattern is approved'])
+  const unread = { ...ee, sentences: [{ id: 'ee-1', approval: 'draft' }] }
+  expect(liveSite([approved('patterns/sh.json'), unread, names]).stops).toEqual([])
 })
 
 it('names the draft parts of an approved pattern', () => {

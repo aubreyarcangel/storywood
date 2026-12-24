@@ -265,7 +265,6 @@
         "ball"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ff",
         "all"
@@ -379,7 +378,6 @@
         "ball"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ff",
         "all"
@@ -554,7 +552,6 @@
         "ball"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ff",
         "all"
@@ -670,7 +667,6 @@
         "ball"
       ],
       "needs": [
-        "short-a",
         "ou",
         "start-blends",
         "ff",
@@ -729,7 +725,6 @@
         "ball"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ck",
         "ff",

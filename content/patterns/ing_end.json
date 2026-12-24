@@ -388,6 +388,7 @@
       "needs": [
         "short-a",
         "short-vowels",
+        "end-blends",
         "ing_end"
       ],
       "trickyWords": [
@@ -577,7 +578,6 @@
         "kicking"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ck",
         "ff",
@@ -630,7 +630,6 @@
         "throwing"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "th",
         "ng",
