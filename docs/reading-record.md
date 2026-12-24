@@ -5,7 +5,7 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
 
 ## Knowing a pattern
 
-- A pattern is **met** when its lesson step ends, or when the starting check finds it.
+- A pattern is **met** when its lesson step ends, or when the starting check finds it. A pattern that is part of a mix is met with the mix (below).
 - The first check comes 1 day after the first lesson is finished, then 2, 4, 7, 14 and 30 days after the last one passed. After
   that it comes every 30 days.
 - It is **known** at the third step, so 7 days after the lesson at the soonest. Checks go on after that, because a
@@ -35,7 +35,7 @@ used.
 - A part that the starting check asked about and the child missed stays new, so they get its lesson.
 - Outside the parts' own sentences, a word such as *pig* counts for the mix only. So later sentences and stories need the mix and not its parts.
 - When the lantern offers any ready sentence (rule 7 below), those of a part the child was never taught come last.
-- When two copies of a record are equally far with a pattern, the one tried last says whether it wants practice.
+- When two copies of a record are equally far with a pattern, the one tried last says whether it wants practice. A copy in which the child did something beats one where the pattern was only found or counted as met.
 
 ## Tricky words
 
@@ -145,7 +145,7 @@ A pattern found this way is met, not known. Its first check comes the next day, 
 - Everything is in the browser's local storage, under one key. A backup file holds every child on the device, names
   included, so it belongs with the grown-up and never in this repository.
 - Restoring a backup joins it with what is there and keeps the furthest of each. Whether a tricky word wants
-  practice comes from the copy where it was tried last. A child is matched by a hidden id, so a
+  practice comes from the copy where it was tried last, and so does a pattern's when both are equally far. A child is matched by a hidden id, so a
   child set up separately on two devices comes back as two children.
 - If the device will not save, or the saved file is damaged or from a newer app, play goes on and `problem` says what a
   grown-up should be told.

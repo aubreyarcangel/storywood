@@ -76,7 +76,7 @@ export function MatArt({ clearing }: { clearing: ClearingId }) {
   )
 }
 
-/** The owner has not approved which creature belongs to which pattern. Each one's name uses its pattern: the hedgehog is Spike. */
+/** Which creature the owner approved for which pattern is in `docs/wood.md`. Each one's name uses its pattern: the hedgehog is Spike. */
 const CREATURES: Record<PatternId, Creature> = {
   'short-a': 'cat',
   'short-i': 'chimp',
