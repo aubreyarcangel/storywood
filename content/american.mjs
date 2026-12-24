@@ -30,6 +30,10 @@ const LOOKED_UP = {
   wind: 'W IH1 N D',
   thirty: 'TH ER1 T IY0',
   sunnier: 'S AH1 N IY0 ER0', // Merriam-Webster, under sunny
+  wiggling: 'W IH1 G L IH0 NG', // Merriam-Webster, under wiggle: two beats or three
+  kangaroo: 'K AE1 NG G AH0 R UW1',
+  octopus: 'AA1 K T AH0 P AH0 S',
+  sloth: 'S L AA1 TH', // Merriam-Webster gives a short o first, and a long o as another way
   reuse: 'R IY0 Y UW1 Z', // Merriam-Webster, to do it. The noun ends in S
   "wasn't": 'W AH1 Z AH0 N T', // Merriam-Webster gives this one first
 };
