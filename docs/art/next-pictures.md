@@ -1,7 +1,7 @@
 # The next pictures
 
 Instructions for an agent that can make pictures and open a pull request: the four newer stories, the pieces and whole
-pictures for the sentences, and the creatures for patterns 7 to 12. It is 130 pictures, so it is written to be run more than
+pictures for the sentences, and the creatures for patterns 7 to 12. It is 131 pictures, so it is written to be run more than
 once: each run makes what is still missing. The words these show are all approved by the owner. The creatures are a proposal.
 
 The owner pastes this:
@@ -27,17 +27,17 @@ or left out.
 ## Git, and how to carry on
 
 - Work on the branch `art/next-pictures`. If it exists, carry on from it. If not, start it from `claude/project-thread-nlkaau`.
-- Every path below is inside `docs/art/`. A picture is finished when its file is there and pushed. Make what is under "Make these again" first, then only what is missing, in the order below.
-- These instructions can change between runs. Read the newest copy on `claude/project-thread-nlkaau`, even if your branch has an older one.
+- Every path below is inside `docs/art/`. First make everything under "Make these again", **even though those files already exist**: for them, a file being there does not mean finished. After that, a picture is finished when its file is there and pushed, so make only what is missing.
+- These instructions can change between runs. Always follow the newest copy, on `claude/project-thread-nlkaau`: `git fetch origin claude/project-thread-nlkaau`, then `git show FETCH_HEAD:docs/art/next-pictures.md`. The copy on `art/next-pictures` is older and has no list of pictures to make again.
 - Commit and push after every group, so that nothing is lost if you are stopped.
 - At the end of the first run, finished or not, open one pull request from `art/next-pictures` into `claude/project-thread-nlkaau`. On later runs, update it. Do not merge it.
 - Change nothing else in the repository.
 
 ## Make these again
 
-These were made, but something in them has to change. Keep everything that is not mentioned as it is: attach the picture that
+The first run made all of these, and something in each has to change. Replace every one. Keep everything that is not mentioned as it is: attach the picture that
 exists as a reference. Save the new one over the old one. Then list it under "Made again" in `next-pictures-made.md`, and on a
-later run leave out what is already listed there.
+later run leave out only what is already listed there. If "Made again" is not in that file yet, none of these are done.
 
 1. `stories/things-3.png`: two changes, and both are in its line in Part 1. The bus must be long, with a row of windows, because it now differs from the van only in color and a child has to tell them apart. The shed must look like a garden shed and not like a cupboard.
 2. `stories/hop-in-1.png` to `stories/hop-in-5.png`: the same scenes with the new long bus.
@@ -48,8 +48,10 @@ later run leave out what is already listed there.
 7. `sentences/dog-can-dash-to-shed.png` and `sentences/pig-can-dash-to-shed.png`: the shed is the new one from `stories/things-3.png`.
 8. `stories/snake-at-the-shop-8.png`: the dog is in the rug, rolled up in it with only its happy face and front paws showing, still rolling, while the snake cheers.
 9. `creatures/creature-moth.png`: a moth's face with no beak, as its line in Part 2 now says. It looks like the owl.
-10. `sentences/duck-sat-with-moth.png` and `sentences/chimp-sat-with-moth.png`, if they were made with the old moth.
+10. `sentences/duck-sat-with-moth.png` and `sentences/chimp-sat-with-moth.png`: the moth becomes the new one from item 9.
 11. `pieces/food-2.png`: only the tin can changes, to shiny metal. It looks like a spool of thread.
+
+Then make the one picture that is new since the first run: `places/hive.png`, in Part 2.
 
 ## Look
 
@@ -176,6 +178,7 @@ The app puts an animal in, or on, each of these. So where the list says OPEN, ma
 - places/ground-1.png: a round brown mud puddle, a blue lake with a grassy edge, a round hole in a low grassy mound, OPEN. All seen from slightly above.
 - places/homes-1.png: a small house with a very wide OPEN doorway and a FLAT-topped roof ridge; a round hut with a straw roof and a very wide OPEN doorway; a small green shed with a pointed roof, the same as the one in stories/things-3.png, with its one door wide OPEN.
 - places/homes-2.png: a little shop with a striped awning and one very wide OPEN front; a round gray cave with flowers round its very wide OPEN mouth.
+- places/hive.png: one round beehive of coiled golden straw, as wide as it is tall, with a very wide OPEN round doorway in front, dark inside and empty. No bees. A cut-out like the others here.
 - places/ride-1.png: a small red plane seen from the side with a big OPEN seat; a blue truck seen from the side with a big OPEN back.
 - places/ride-2.png: a sailing ship seen from the side with a big OPEN deck and a low rail; a playground slide seen from the side; a swing with a wide maple seat in its frame.
 - places/flat-1.png: a green mat, a cream plate, a gray paving stone, a big rounded boulder with a FLAT top. The first three lie flat, seen from slightly above.
@@ -299,5 +302,5 @@ request what is still wrong with it.
 
 - Save every picture as PNG with the names above, moving them from wherever your image tool puts them.
 - Add `docs/art/next-pictures-made.md` with the image model you used and anything you changed from these instructions.
-- Pull request title: "Add the next pictures". Its description starts with how many of the 130 pictures are made and which are missing. Then it shows them by part, so they can be seen on a phone without opening files. Embed each as a Markdown image whose address is `https://raw.githubusercontent.com/aubreyarcangel/storywood/art/next-pictures/docs/art/` followed by its path above.
+- Pull request title: "Add the next pictures". Its description starts with how many of the 131 pictures are made and which are missing. Then it shows them by part, so they can be seen on a phone without opening files. Embed each as a Markdown image whose address is `https://raw.githubusercontent.com/aubreyarcangel/storywood/art/next-pictures/docs/art/` followed by its path above.
 - Last, reply with the pull request link, how many pictures are made, and whether to run this again.
