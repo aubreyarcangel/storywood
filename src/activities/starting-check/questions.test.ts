@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest'
 import { allPatterns } from '../../content/patterns'
+import { partsTaught } from '../../content/uses'
 import { MOST_ABOUT_ONE_PATTERN } from '../../record'
 import { word } from '../../content/word'
 import { startingQuestion } from './questions'
@@ -15,7 +16,7 @@ it.each(allPatterns.map((p) => [p.id, p] as const))('asks fair questions on %s',
     // Two that sound the same, such as *tale* and *tail*, would make a right answer count as a miss.
     expect(new Set(choices.map((c) => c.parts.map((part) => part.sound).join(' '))).size).toBe(choices.length)
     expect(choices).toContain(word)
-    expect(word.parts.some((part) => pattern.sounds.includes(part.sound))).toBe(true)
+    expect(partsTaught(word, pattern).length).toBeGreaterThan(0)
   }
   expect(new Set(questions.map((q) => q.choices.indexOf(q.word))).size).toBeGreaterThan(1)
 })

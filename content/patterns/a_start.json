@@ -1,0 +1,838 @@
+{
+  "id": "a_start",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 54,
+  "grade": "2",
+  "label": "away",
+  "spokenName": "a at the start, saying uh.",
+  "clearing": "word-endings",
+  "example": "away",
+  "graphemes": [
+    "a"
+  ],
+  "where": "start",
+  "source": "Spell Book, where the owner approved it, without ahead, alone, afraid and again. New here: across, agree, aloud, alike, aboard, awhile, the starting check, the chains and the sentences. It sits with the word endings until the long words clearing is made",
+  "lesson": {
+    "lines": [
+      "At the start of a longer word, a can say uh: way, away."
+    ],
+    "words": [
+      "away",
+      "along",
+      "asleep"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "way",
+        "word": "away",
+        "put": "Drag the a to the start.",
+        "away": "Take the a away."
+      },
+      {
+        "from": "long",
+        "word": "along",
+        "put": "Drag the a to the start."
+      }
+    ],
+    "hint": "At the start of a longer word, a can say uh.",
+    "why": {
+      "away": "It has a at the start, and a says uh.",
+      "way": "It has no a at the start.",
+      "along": "It has a at the start, and a says uh.",
+      "long": "It has no a at the start.",
+      "asleep": "It has a at the start, and a says uh.",
+      "sleep": "It has no a at the start.",
+      "ago": "It has a at the start, and a says uh.",
+      "go": "It has no a at the start."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "uh"
+  ],
+  "words": [
+    "away",
+    "along",
+    "ago",
+    "about",
+    "around",
+    "awake",
+    "asleep",
+    "across",
+    "agree",
+    "aloud",
+    "alike",
+    "aboard",
+    "amount",
+    "awhile"
+  ],
+  "pairs": [
+    {
+      "word": "away",
+      "other": "way"
+    },
+    {
+      "word": "along",
+      "other": "long"
+    },
+    {
+      "word": "asleep",
+      "other": "sleep"
+    },
+    {
+      "word": "ago",
+      "other": "go"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "away",
+        "others": [
+          "way",
+          "wait",
+          "wave"
+        ]
+      },
+      {
+        "word": "asleep",
+        "others": [
+          "sleep",
+          "sheep",
+          "sweep"
+        ]
+      },
+      {
+        "word": "along",
+        "others": [
+          "long",
+          "lung",
+          "land"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "way",
+      "steps": [
+        {
+          "word": "away",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "long",
+      "steps": [
+        {
+          "word": "along",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "sleep",
+      "steps": [
+        {
+          "word": "asleep",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "go",
+      "steps": [
+        {
+          "word": "ago",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "wake",
+      "steps": [
+        {
+          "word": "awake",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "round",
+      "steps": [
+        {
+          "word": "around",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "loud",
+      "steps": [
+        {
+          "word": "aloud",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "away",
+      "tiles": [
+        "a",
+        "m",
+        "a",
+        "y",
+        "w"
+      ]
+    },
+    {
+      "word": "along",
+      "tiles": [
+        "o",
+        "l",
+        "a",
+        "g",
+        "m",
+        "n"
+      ]
+    },
+    {
+      "word": "ago",
+      "tiles": [
+        "v",
+        "a",
+        "o",
+        "g"
+      ]
+    },
+    {
+      "word": "awake",
+      "tiles": [
+        "k",
+        "t",
+        "a",
+        "a",
+        "w",
+        "e"
+      ]
+    },
+    {
+      "word": "asleep",
+      "tiles": [
+        "g",
+        "p",
+        "s",
+        "a",
+        "e",
+        "e",
+        "l"
+      ]
+    },
+    {
+      "word": "across",
+      "tiles": [
+        "o",
+        "s",
+        "s",
+        "c",
+        "a",
+        "v",
+        "r"
+      ]
+    },
+    {
+      "word": "agree",
+      "tiles": [
+        "e",
+        "r",
+        "a",
+        "e",
+        "m",
+        "g"
+      ]
+    },
+    {
+      "word": "alike",
+      "tiles": [
+        "t",
+        "a",
+        "i",
+        "e",
+        "l",
+        "k"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "a_start-1",
+      "approval": "approved",
+      "text": "The fox is asleep on the rug.",
+      "pattern": "a_start",
+      "patternWords": [
+        "asleep"
+      ],
+      "needs": [
+        "short-vowels",
+        "ee",
+        "a_start"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "asleep-fox",
+        "relation": "on",
+        "place": "rug"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-frog",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "asleep",
+          "to": "awake",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-fox",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "rug",
+          "to": "rock",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-fox",
+            "relation": "on",
+            "place": "rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a_start-2",
+      "approval": "approved",
+      "text": "The owl is awake in the tree.",
+      "pattern": "a_start",
+      "patternWords": [
+        "awake"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ou",
+        "start-blends",
+        "ee",
+        "a_start"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "awake-owl",
+        "relation": "in",
+        "place": "tree"
+      },
+      "wrong": [
+        {
+          "from": "owl",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-duck",
+            "relation": "in",
+            "place": "tree"
+          }
+        },
+        {
+          "from": "awake",
+          "to": "asleep",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-owl",
+            "relation": "in",
+            "place": "tree"
+          }
+        },
+        {
+          "from": "tree",
+          "to": "tent",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-owl",
+            "relation": "in",
+            "place": "tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a_start-3",
+      "approval": "approved",
+      "text": "The cub is asleep in the boat.",
+      "pattern": "a_start",
+      "patternWords": [
+        "asleep"
+      ],
+      "needs": [
+        "short-vowels",
+        "ee",
+        "oa",
+        "a_start"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "asleep-cub",
+        "relation": "in",
+        "place": "boat"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-crab",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "asleep",
+          "to": "awake",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-cub",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-cub",
+            "relation": "in",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a_start-4",
+      "approval": "approved",
+      "text": "The kitten is asleep in the wagon.",
+      "pattern": "a_start",
+      "patternWords": [
+        "asleep"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ee",
+        "rabbit",
+        "tiger",
+        "a_start"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "asleep-kitten",
+        "relation": "in",
+        "place": "wagon"
+      },
+      "wrong": [
+        {
+          "from": "kitten",
+          "to": "puppy",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-puppy",
+            "relation": "in",
+            "place": "wagon"
+          }
+        },
+        {
+          "from": "asleep",
+          "to": "awake",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-kitten",
+            "relation": "in",
+            "place": "wagon"
+          }
+        },
+        {
+          "from": "wagon",
+          "to": "basket",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-kitten",
+            "relation": "in",
+            "place": "basket"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a_start-5",
+      "approval": "approved",
+      "text": "The tiger is awake on the couch.",
+      "pattern": "a_start",
+      "patternWords": [
+        "awake"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ou",
+        "ch",
+        "er",
+        "tiger",
+        "a_start"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "awake-tiger",
+        "relation": "on",
+        "place": "couch"
+      },
+      "wrong": [
+        {
+          "from": "tiger",
+          "to": "turkey",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-turkey",
+            "relation": "on",
+            "place": "couch"
+          }
+        },
+        {
+          "from": "awake",
+          "to": "asleep",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-tiger",
+            "relation": "on",
+            "place": "couch"
+          }
+        },
+        {
+          "from": "couch",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-tiger",
+            "relation": "on",
+            "place": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a_start-6",
+      "approval": "approved",
+      "text": "The cook is asleep in the train.",
+      "pattern": "a_start",
+      "patternWords": [
+        "asleep"
+      ],
+      "needs": [
+        "start-blends",
+        "ee",
+        "ai",
+        "oobook",
+        "a_start"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "in"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "asleep-cook",
+        "relation": "in",
+        "place": "train"
+      },
+      "wrong": [
+        {
+          "from": "cook",
+          "to": "cub",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-cub",
+            "relation": "in",
+            "place": "train"
+          }
+        },
+        {
+          "from": "asleep",
+          "to": "awake",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-cook",
+            "relation": "in",
+            "place": "train"
+          }
+        },
+        {
+          "from": "train",
+          "to": "car",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-cook",
+            "relation": "in",
+            "place": "car"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a_start-7",
+      "approval": "approved",
+      "text": "The pig is awake on the log.",
+      "pattern": "a_start",
+      "patternWords": [
+        "awake"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "a_start"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "awake-pig",
+        "relation": "on",
+        "place": "log"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-frog",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "awake",
+          "to": "asleep",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-pig",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "log",
+          "to": "rock",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-pig",
+            "relation": "on",
+            "place": "rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a_start-8",
+      "approval": "approved",
+      "text": "The dog ran around the tree.",
+      "pattern": "a_start",
+      "patternWords": [
+        "around"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "end-blends",
+        "ee",
+        "a_start"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-ran-around-tree"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-ran-around-tree"
+          }
+        },
+        {
+          "from": "around",
+          "to": "up",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-ran-up-tree"
+          }
+        },
+        {
+          "from": "tree",
+          "to": "tent",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-ran-around-tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a_start-9",
+      "approval": "approved",
+      "text": "The bee can fly around the rose.",
+      "pattern": "a_start",
+      "patternWords": [
+        "around"
+      ],
+      "needs": [
+        "short-a",
+        "o_e",
+        "ou",
+        "start-blends",
+        "end-blends",
+        "ee",
+        "y_eye",
+        "a_start"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bee-can-fly-around-rose"
+      },
+      "wrong": [
+        {
+          "from": "bee",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-can-fly-around-rose"
+          }
+        },
+        {
+          "from": "around",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "bee-can-fly-under-rose"
+          }
+        },
+        {
+          "from": "rose",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "bee-can-fly-around-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a_start-10",
+      "approval": "approved",
+      "text": "The mouse ran across the bridge.",
+      "pattern": "a_start",
+      "patternWords": [
+        "across"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "ff",
+        "dge",
+        "a_start"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-ran-across-bridge"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "moose",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-ran-across-bridge"
+          }
+        },
+        {
+          "from": "across",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-ran-under-bridge"
+          }
+        },
+        {
+          "from": "bridge",
+          "to": "beach",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-ran-across-beach"
+          }
+        }
+      ]
+    }
+  ]
+}

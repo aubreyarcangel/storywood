@@ -8,7 +8,13 @@
     ["quit", "quest"], ["eat", "seal"], ["toad", "toast"], ["goat", "toast"], ["throw", "crow"], ["low", "blow"],
     ["dress", "less"], ["doll", "less"], ["sniff", "dress"], ["sniff", "doll"], ["puff", "smell"], ["buzz", "off"], ["pole", "rode"], ["pole", "hole"],
     ["licked", "kissed"], ["thick", "mouth"], ["drinking", "throwing"], ["eating", "throwing"], ["eating", "smelling"], ["belt", "ant"],
-    ["bugs", "beds"], ["she", "he"], ["mug", "cut"], ["red", "men"], ["nut", "fun"], ["nut", "bun"], ["bun", "tug"], ["nut", "tug"], ["rode", "bone"]
+    ["bugs", "beds"], ["she", "he"], ["mug", "cut"], ["red", "men"], ["nut", "fun"], ["nut", "bun"], ["bun", "tug"], ["nut", "tug"], ["rode", "bone"],
+    ["sold", "child"], ["more", "wore"], ["oar", "wore"], ["silly", "turkey"], ["silly", "lucky"], ["pool", "stool"], ["scoop", "stool"], ["spoon", "stool"],
+    ["food", "stool"], ["tool", "stool"], ["loop", "stool"], ["good", "wood"], ["boy", "toy"], ["boys", "toys"], ["boy", "toys"], ["boys", "toy"], ["boy", "enjoy"],
+    ["boy", "joy"], ["boy", "soil"], ["stew", "threw"], ["chew", "threw"], ["fruit", "threw"], ["chief", "tied"], ["chief", "fried"], ["itch", "kitchen"], ["catch", "itch"], ["itch", "stitch"],
+    ["itch", "stretch"], ["fudge", "smudge"], ["fudge", "nudge"], ["ledge", "nudge"], ["edge", "nudge"], ["bridge", "nudge"], ["ridge", "nudge"], ["mice", "juice"], ["mice", "sauce"],
+    ["mice", "rice"], ["mice", "pencil"], ["lady", "melon"], ["baby", "melon"], ["baby", "tiny"], ["bunny", "muffin"], ["puppy", "muffin"], ["kitten", "muffin"], ["jaw", "saw"],
+    ["paw", "saw"], ["paws", "saw"]
   ],
   "notTogether": [["all-8", "all-9"]],
   "sheet": {

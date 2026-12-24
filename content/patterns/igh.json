@@ -1,0 +1,817 @@
+{
+  "id": "igh",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 32,
+  "grade": "1",
+  "label": "igh",
+  "spokenName": "i, g, h.",
+  "clearing": "long-vowels",
+  "example": "light",
+  "graphemes": [
+    "igh"
+  ],
+  "source": "Spell Book, where the owner approved it, without sigh. New here: night, lights, nights, two word pairs and the sentences",
+  "lesson": {
+    "lines": [
+      "i, g and h together say I. The g and h are quiet: light."
+    ],
+    "words": [
+      "light",
+      "night",
+      "high"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "light",
+        "letters": "igh",
+        "put": "Drag i, g, h into the gap."
+      }
+    ],
+    "hint": "i, g, h says I. The g and h are quiet.",
+    "why": {
+      "light": "It has i, g, h together, and they say I.",
+      "lit": "It has an i, and the i says ih.",
+      "sight": "It has i, g, h together, and they say I.",
+      "sit": "It has an i, and the i says ih.",
+      "night": "It has i, g, h together, and they say I.",
+      "net": "It has an e, and the e says eh.",
+      "right": "It has i, g, h together, and they say I.",
+      "rat": "It has an a, and the a says aaa."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "igh"
+  ],
+  "words": [
+    "light",
+    "night",
+    "right",
+    "bright",
+    "high",
+    "sight",
+    "tight",
+    "might",
+    "flight",
+    "lights",
+    "nights"
+  ],
+  "pairs": [
+    {
+      "word": "light",
+      "other": "lit"
+    },
+    {
+      "word": "sight",
+      "other": "sit"
+    },
+    {
+      "word": "night",
+      "other": "net"
+    },
+    {
+      "word": "right",
+      "other": "rat"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "light",
+        "others": [
+          "lit",
+          "late",
+          "let"
+        ]
+      },
+      {
+        "word": "night",
+        "others": [
+          "net",
+          "nut",
+          "nine"
+        ]
+      },
+      {
+        "word": "right",
+        "others": [
+          "rat",
+          "ride",
+          "rug"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "sight",
+      "steps": [
+        {
+          "word": "night",
+          "decoy": "d"
+        },
+        {
+          "word": "light",
+          "decoy": "g"
+        },
+        {
+          "word": "flight",
+          "decoy": "c"
+        }
+      ]
+    },
+    {
+      "start": "tight",
+      "steps": [
+        {
+          "word": "might",
+          "decoy": "v"
+        },
+        {
+          "word": "right",
+          "decoy": "p"
+        },
+        {
+          "word": "bright",
+          "decoy": "d"
+        }
+      ]
+    },
+    {
+      "start": "light",
+      "steps": [
+        {
+          "word": "lights",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "light",
+      "tiles": [
+        "g",
+        "d",
+        "h",
+        "t",
+        "i",
+        "l"
+      ]
+    },
+    {
+      "word": "right",
+      "tiles": [
+        "h",
+        "i",
+        "m",
+        "r",
+        "g",
+        "t"
+      ]
+    },
+    {
+      "word": "bright",
+      "tiles": [
+        "g",
+        "t",
+        "v",
+        "r",
+        "b",
+        "h",
+        "i"
+      ]
+    },
+    {
+      "word": "high",
+      "tiles": [
+        "g",
+        "h",
+        "p",
+        "i",
+        "h"
+      ]
+    },
+    {
+      "word": "sight",
+      "tiles": [
+        "i",
+        "d",
+        "t",
+        "g",
+        "s",
+        "h"
+      ]
+    },
+    {
+      "word": "tight",
+      "tiles": [
+        "o",
+        "i",
+        "g",
+        "t",
+        "t",
+        "h"
+      ]
+    },
+    {
+      "word": "might",
+      "tiles": [
+        "m",
+        "g",
+        "t",
+        "h",
+        "p",
+        "i"
+      ]
+    },
+    {
+      "word": "flight",
+      "tiles": [
+        "t",
+        "d",
+        "g",
+        "f",
+        "i",
+        "h",
+        "l"
+      ]
+    },
+    {
+      "word": "lights",
+      "tiles": [
+        "t",
+        "p",
+        "h",
+        "l",
+        "s",
+        "g",
+        "i"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "igh-1",
+      "approval": "approved",
+      "text": "The light is on the desk.",
+      "pattern": "igh",
+      "patternWords": [
+        "light"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "igh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "light",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "light",
+          "to": "lime",
+          "picture": {
+            "kind": "scene",
+            "who": "lime",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "light",
+          "to": "leaf",
+          "picture": {
+            "kind": "scene",
+            "who": "leaf",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "light",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "igh-2",
+      "approval": "approved",
+      "text": "The bat has a light.",
+      "pattern": "igh",
+      "patternWords": [
+        "light"
+      ],
+      "needs": [
+        "short-a",
+        "igh"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bat",
+        "relation": "has",
+        "place": "light"
+      },
+      "wrong": [
+        {
+          "from": "bat",
+          "to": "rat",
+          "picture": {
+            "kind": "scene",
+            "who": "rat",
+            "relation": "has",
+            "place": "light"
+          }
+        },
+        {
+          "from": "light",
+          "to": "kite",
+          "picture": {
+            "kind": "scene",
+            "who": "bat",
+            "relation": "has",
+            "place": "kite"
+          }
+        },
+        {
+          "from": "light",
+          "to": "leaf",
+          "picture": {
+            "kind": "scene",
+            "who": "bat",
+            "relation": "has",
+            "place": "leaf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "igh-3",
+      "approval": "approved",
+      "text": "The light is in the tent.",
+      "pattern": "igh",
+      "patternWords": [
+        "light"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "igh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "light",
+        "relation": "in",
+        "place": "tent"
+      },
+      "wrong": [
+        {
+          "from": "light",
+          "to": "lime",
+          "picture": {
+            "kind": "scene",
+            "who": "lime",
+            "relation": "in",
+            "place": "tent"
+          }
+        },
+        {
+          "from": "light",
+          "to": "loaf",
+          "picture": {
+            "kind": "scene",
+            "who": "loaf",
+            "relation": "in",
+            "place": "tent"
+          }
+        },
+        {
+          "from": "tent",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "light",
+            "relation": "in",
+            "place": "tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "igh-4",
+      "approval": "approved",
+      "text": "The owl has a red light.",
+      "pattern": "igh",
+      "patternWords": [
+        "light"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "igh"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "owl",
+        "relation": "has",
+        "place": "red-light"
+      },
+      "wrong": [
+        {
+          "from": "owl",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "red-light"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "has",
+            "place": "green-light"
+          }
+        },
+        {
+          "from": "light",
+          "to": "kite",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "has",
+            "place": "red-kite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "igh-5",
+      "approval": "approved",
+      "text": "The light is on the train.",
+      "pattern": "igh",
+      "patternWords": [
+        "light"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ai",
+        "igh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "light",
+        "relation": "on",
+        "place": "train"
+      },
+      "wrong": [
+        {
+          "from": "light",
+          "to": "lime",
+          "picture": {
+            "kind": "scene",
+            "who": "lime",
+            "relation": "on",
+            "place": "train"
+          }
+        },
+        {
+          "from": "light",
+          "to": "kite",
+          "picture": {
+            "kind": "scene",
+            "who": "kite",
+            "relation": "on",
+            "place": "train"
+          }
+        },
+        {
+          "from": "train",
+          "to": "truck",
+          "picture": {
+            "kind": "scene",
+            "who": "light",
+            "relation": "on",
+            "place": "truck"
+          }
+        }
+      ]
+    },
+    {
+      "id": "igh-6",
+      "approval": "approved",
+      "text": "The moth is on the light.",
+      "pattern": "igh",
+      "patternWords": [
+        "light"
+      ],
+      "needs": [
+        "short-vowels",
+        "th",
+        "igh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "moth",
+        "relation": "on",
+        "place": "light"
+      },
+      "wrong": [
+        {
+          "from": "moth",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "on",
+            "place": "light"
+          }
+        },
+        {
+          "from": "light",
+          "to": "leaf",
+          "picture": {
+            "kind": "scene",
+            "who": "moth",
+            "relation": "on",
+            "place": "leaf"
+          }
+        },
+        {
+          "from": "light",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "moth",
+            "relation": "on",
+            "place": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "igh-7",
+      "approval": "approved",
+      "text": "The clown has a green light.",
+      "pattern": "igh",
+      "patternWords": [
+        "light"
+      ],
+      "needs": [
+        "ou",
+        "start-blends",
+        "ee",
+        "igh"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "clown",
+        "relation": "has",
+        "place": "green-light"
+      },
+      "wrong": [
+        {
+          "from": "clown",
+          "to": "crow",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "has",
+            "place": "green-light"
+          }
+        },
+        {
+          "from": "green",
+          "to": "gray",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "has",
+            "place": "gray-light"
+          }
+        },
+        {
+          "from": "light",
+          "to": "lime",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "has",
+            "place": "green-lime"
+          }
+        }
+      ]
+    },
+    {
+      "id": "igh-8",
+      "approval": "approved",
+      "text": "The light is in the cave.",
+      "pattern": "igh",
+      "patternWords": [
+        "light"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "igh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "light",
+        "relation": "in",
+        "place": "cave"
+      },
+      "wrong": [
+        {
+          "from": "light",
+          "to": "leaf",
+          "picture": {
+            "kind": "scene",
+            "who": "leaf",
+            "relation": "in",
+            "place": "cave"
+          }
+        },
+        {
+          "from": "light",
+          "to": "loaf",
+          "picture": {
+            "kind": "scene",
+            "who": "loaf",
+            "relation": "in",
+            "place": "cave"
+          }
+        },
+        {
+          "from": "cave",
+          "to": "van",
+          "picture": {
+            "kind": "scene",
+            "who": "light",
+            "relation": "in",
+            "place": "van"
+          }
+        }
+      ]
+    },
+    {
+      "id": "igh-9",
+      "approval": "approved",
+      "text": "The owl can play in the night.",
+      "pattern": "igh",
+      "patternWords": [
+        "night"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "ai",
+        "igh"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "owl-can-play-in-night"
+      },
+      "wrong": [
+        {
+          "from": "owl",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-play-in-night"
+          }
+        },
+        {
+          "from": "play",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-can-nap-in-night"
+          }
+        },
+        {
+          "from": "night",
+          "to": "rain",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-can-play-in-rain"
+          }
+        }
+      ]
+    },
+    {
+      "id": "igh-10",
+      "approval": "approved",
+      "text": "She can ride the bike at night with a light.",
+      "pattern": "igh",
+      "patternWords": [
+        "night",
+        "light"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "th",
+        "i_e",
+        "open",
+        "igh"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "she-can-ride-bike-at-night-with-light"
+      },
+      "wrong": [
+        {
+          "from": "she",
+          "to": "he",
+          "picture": {
+            "kind": "drawn",
+            "id": "he-can-ride-bike-at-night-with-light"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "she-can-ride-boat-at-night-with-light"
+          }
+        },
+        {
+          "from": "light",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "she-can-ride-bike-at-night-with-kite"
+          }
+        }
+      ]
+    }
+  ]
+}

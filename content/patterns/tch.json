@@ -1,0 +1,922 @@
+{
+  "id": "tch",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 48,
+  "grade": "2",
+  "label": "tch",
+  "spokenName": "t, c, h.",
+  "clearing": "short-vowels",
+  "example": "catch",
+  "graphemes": [
+    "tch"
+  ],
+  "source": "Spell Book, where the owner approved it, without scratch. New here: catching, hatch, hatching, batch, stretch, pitch, stitch, switch, notch, hutch, hopscotch, two word pairs, three chains and the sentences",
+  "lesson": {
+    "lines": [
+      "At the end, right after a short a, e, i, o or u, ch often has a quiet t: catch."
+    ],
+    "words": [
+      "catch",
+      "match",
+      "patch"
+    ]
+  },
+  "ruleBreakers": [
+    "much",
+    "such",
+    "rich",
+    "which"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "catch",
+        "letters": "tch",
+        "put": "Drag t, c, h into the gap."
+      }
+    ],
+    "hint": "At the end, right after a short sound, ch often has a quiet t.",
+    "why": {
+      "catch": "It has t, c, h at the end, and they say ch.",
+      "cash": "It has s and h together, and they say shhh.",
+      "match": "It has t, c, h at the end, and they say ch.",
+      "mash": "It has s and h together, and they say shhh.",
+      "patch": "It has t, c, h at the end, and they say ch.",
+      "path": "It has t and h together, and they say th.",
+      "hutch": "It has t, c, h at the end, and they say ch.",
+      "hush": "It has s and h together, and they say shhh."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They end with c and h, but they have no t. Tap each word to hear it.",
+      "words": {
+        "much": [
+          "ch"
+        ],
+        "such": [
+          "ch"
+        ],
+        "rich": [
+          "ch"
+        ],
+        "which": [
+          "ch"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "ch"
+  ],
+  "words": [
+    "catch",
+    "catching",
+    "match",
+    "hatch",
+    "hatching",
+    "batch",
+    "patch",
+    "latch",
+    "fetch",
+    "sketch",
+    "stretch",
+    "itch",
+    "pitch",
+    "stitch",
+    "switch",
+    "notch",
+    "hutch",
+    "kitchen",
+    "hopscotch"
+  ],
+  "pairs": [
+    {
+      "word": "catch",
+      "other": "cash"
+    },
+    {
+      "word": "match",
+      "other": "mash"
+    },
+    {
+      "word": "patch",
+      "other": "path"
+    },
+    {
+      "word": "hutch",
+      "other": "hush"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "catch",
+        "others": [
+          "cash",
+          "cat",
+          "coach"
+        ]
+      },
+      {
+        "word": "match",
+        "others": [
+          "mash",
+          "much",
+          "math"
+        ]
+      },
+      {
+        "word": "patch",
+        "others": [
+          "path",
+          "pat",
+          "peach"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "match",
+      "steps": [
+        {
+          "word": "patch",
+          "decoy": "d"
+        },
+        {
+          "word": "latch",
+          "decoy": "v"
+        },
+        {
+          "word": "hatch",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "itch",
+      "steps": [
+        {
+          "word": "pitch",
+          "decoy": "z"
+        }
+      ]
+    },
+    {
+      "start": "stitch",
+      "steps": [
+        {
+          "word": "switch",
+          "decoy": "l"
+        }
+      ]
+    },
+    {
+      "start": "hatch",
+      "steps": [
+        {
+          "word": "hutch",
+          "decoy": "e"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "catch",
+      "tiles": [
+        "c",
+        "c",
+        "m",
+        "a",
+        "t",
+        "h"
+      ]
+    },
+    {
+      "word": "match",
+      "tiles": [
+        "l",
+        "t",
+        "m",
+        "c",
+        "a",
+        "h"
+      ]
+    },
+    {
+      "word": "hatch",
+      "tiles": [
+        "a",
+        "h",
+        "t",
+        "c",
+        "h",
+        "l"
+      ]
+    },
+    {
+      "word": "batch",
+      "tiles": [
+        "t",
+        "b",
+        "c",
+        "m",
+        "h",
+        "a"
+      ]
+    },
+    {
+      "word": "patch",
+      "tiles": [
+        "a",
+        "t",
+        "h",
+        "c",
+        "m",
+        "p"
+      ]
+    },
+    {
+      "word": "latch",
+      "tiles": [
+        "t",
+        "d",
+        "l",
+        "h",
+        "a",
+        "c"
+      ]
+    },
+    {
+      "word": "fetch",
+      "tiles": [
+        "h",
+        "e",
+        "c",
+        "f",
+        "m",
+        "t"
+      ]
+    },
+    {
+      "word": "sketch",
+      "tiles": [
+        "k",
+        "c",
+        "t",
+        "d",
+        "s",
+        "h",
+        "e"
+      ]
+    },
+    {
+      "word": "stretch",
+      "tiles": [
+        "s",
+        "r",
+        "h",
+        "t",
+        "t",
+        "e",
+        "m",
+        "c"
+      ]
+    },
+    {
+      "word": "itch",
+      "tiles": [
+        "h",
+        "t",
+        "k",
+        "c",
+        "i"
+      ]
+    },
+    {
+      "word": "pitch",
+      "tiles": [
+        "i",
+        "p",
+        "v",
+        "c",
+        "t",
+        "h"
+      ]
+    },
+    {
+      "word": "stitch",
+      "tiles": [
+        "t",
+        "l",
+        "s",
+        "t",
+        "i",
+        "c",
+        "h"
+      ]
+    },
+    {
+      "word": "switch",
+      "tiles": [
+        "h",
+        "s",
+        "w",
+        "c",
+        "t",
+        "i",
+        "k"
+      ]
+    },
+    {
+      "word": "notch",
+      "tiles": [
+        "n",
+        "t",
+        "o",
+        "v",
+        "c",
+        "h"
+      ]
+    },
+    {
+      "word": "hutch",
+      "tiles": [
+        "h",
+        "h",
+        "c",
+        "d",
+        "t",
+        "u"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "tch-1",
+      "approval": "approved",
+      "text": "The hen is on the hutch.",
+      "pattern": "tch",
+      "patternWords": [
+        "hutch"
+      ],
+      "needs": [
+        "short-vowels",
+        "tch"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hen",
+        "relation": "on",
+        "place": "hutch"
+      },
+      "wrong": [
+        {
+          "from": "hen",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "on",
+            "place": "hutch"
+          }
+        },
+        {
+          "from": "hutch",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "hutch",
+          "to": "stool",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "on",
+            "place": "stool"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tch-2",
+      "approval": "approved",
+      "text": "The cook is in the kitchen.",
+      "pattern": "tch",
+      "patternWords": [
+        "kitchen"
+      ],
+      "needs": [
+        "short-vowels",
+        "oobook",
+        "tch"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cook",
+        "relation": "in",
+        "place": "kitchen"
+      },
+      "wrong": [
+        {
+          "from": "cook",
+          "to": "clown",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "in",
+            "place": "kitchen"
+          }
+        },
+        {
+          "from": "kitchen",
+          "to": "barn",
+          "picture": {
+            "kind": "scene",
+            "who": "cook",
+            "relation": "in",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "kitchen",
+          "to": "boat",
+          "picture": {
+            "kind": "scene",
+            "who": "cook",
+            "relation": "in",
+            "place": "boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tch-3",
+      "approval": "approved",
+      "text": "The coat has a red patch.",
+      "pattern": "tch",
+      "patternWords": [
+        "patch"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "oa",
+        "tch"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "coat",
+        "relation": "has",
+        "place": "red-patch"
+      },
+      "wrong": [
+        {
+          "from": "coat",
+          "to": "quilt",
+          "picture": {
+            "kind": "scene",
+            "who": "quilt",
+            "relation": "has",
+            "place": "red-patch"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "coat",
+            "relation": "has",
+            "place": "green-patch"
+          }
+        },
+        {
+          "from": "patch",
+          "to": "rose",
+          "picture": {
+            "kind": "scene",
+            "who": "coat",
+            "relation": "has",
+            "place": "red-rose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tch-4",
+      "approval": "approved",
+      "text": "The cowboy is in the kitchen.",
+      "pattern": "tch",
+      "patternWords": [
+        "kitchen"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "joined",
+        "oi",
+        "tch"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "in"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cowboy",
+        "relation": "in",
+        "place": "kitchen"
+      },
+      "wrong": [
+        {
+          "from": "cowboy",
+          "to": "clown",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "in",
+            "place": "kitchen"
+          }
+        },
+        {
+          "from": "kitchen",
+          "to": "car",
+          "picture": {
+            "kind": "scene",
+            "who": "cowboy",
+            "relation": "in",
+            "place": "car"
+          }
+        },
+        {
+          "from": "kitchen",
+          "to": "pool",
+          "picture": {
+            "kind": "scene",
+            "who": "cowboy",
+            "relation": "in",
+            "place": "pool"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tch-5",
+      "approval": "approved",
+      "text": "The scarf has a green patch.",
+      "pattern": "tch",
+      "patternWords": [
+        "patch"
+      ],
+      "needs": [
+        "short-a",
+        "start-blends",
+        "ee",
+        "ar",
+        "tch"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "scarf",
+        "relation": "has",
+        "place": "green-patch"
+      },
+      "wrong": [
+        {
+          "from": "scarf",
+          "to": "skirt",
+          "picture": {
+            "kind": "scene",
+            "who": "skirt",
+            "relation": "has",
+            "place": "green-patch"
+          }
+        },
+        {
+          "from": "green",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "scarf",
+            "relation": "has",
+            "place": "red-patch"
+          }
+        },
+        {
+          "from": "patch",
+          "to": "rose",
+          "picture": {
+            "kind": "scene",
+            "who": "scarf",
+            "relation": "has",
+            "place": "green-rose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tch-6",
+      "approval": "approved",
+      "text": "The pie is in the kitchen.",
+      "pattern": "tch",
+      "patternWords": [
+        "kitchen"
+      ],
+      "needs": [
+        "short-vowels",
+        "ie",
+        "tch"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pie",
+        "relation": "in",
+        "place": "kitchen"
+      },
+      "wrong": [
+        {
+          "from": "pie",
+          "to": "pan",
+          "picture": {
+            "kind": "scene",
+            "who": "pan",
+            "relation": "in",
+            "place": "kitchen"
+          }
+        },
+        {
+          "from": "kitchen",
+          "to": "cart",
+          "picture": {
+            "kind": "scene",
+            "who": "pie",
+            "relation": "in",
+            "place": "cart"
+          }
+        },
+        {
+          "from": "kitchen",
+          "to": "cave",
+          "picture": {
+            "kind": "scene",
+            "who": "pie",
+            "relation": "in",
+            "place": "cave"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tch-7",
+      "approval": "approved",
+      "text": "The quilt has a blue patch.",
+      "pattern": "tch",
+      "patternWords": [
+        "patch"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "qu",
+        "ew",
+        "tch"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "quilt",
+        "relation": "has",
+        "place": "blue-patch"
+      },
+      "wrong": [
+        {
+          "from": "quilt",
+          "to": "coat",
+          "picture": {
+            "kind": "scene",
+            "who": "coat",
+            "relation": "has",
+            "place": "blue-patch"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "quilt",
+            "relation": "has",
+            "place": "red-patch"
+          }
+        },
+        {
+          "from": "patch",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "quilt",
+            "relation": "has",
+            "place": "blue-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tch-8",
+      "approval": "approved",
+      "text": "The chick is on the hutch.",
+      "pattern": "tch",
+      "patternWords": [
+        "hutch"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "ch",
+        "tch"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "chick",
+        "relation": "on",
+        "place": "hutch"
+      },
+      "wrong": [
+        {
+          "from": "chick",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "hutch"
+          }
+        },
+        {
+          "from": "chick",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "on",
+            "place": "hutch"
+          }
+        },
+        {
+          "from": "hutch",
+          "to": "swing",
+          "picture": {
+            "kind": "scene",
+            "who": "chick",
+            "relation": "on",
+            "place": "swing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tch-9",
+      "approval": "approved",
+      "text": "The dog can catch the ball in the kitchen.",
+      "pattern": "tch",
+      "patternWords": [
+        "catch",
+        "kitchen"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ff",
+        "all",
+        "tch"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-can-catch-ball-in-kitchen"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-can-catch-ball-in-kitchen"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "boot",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-catch-boot-in-kitchen"
+          }
+        },
+        {
+          "from": "catch",
+          "to": "kick",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-kick-ball-in-kitchen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tch-10",
+      "approval": "approved",
+      "text": "The boy can stretch in the kitchen.",
+      "pattern": "tch",
+      "patternWords": [
+        "stretch",
+        "kitchen"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "start3",
+        "oi",
+        "tch"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "boy-can-stretch-in-kitchen"
+      },
+      "wrong": [
+        {
+          "from": "boy",
+          "to": "cub",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-stretch-in-kitchen"
+          }
+        },
+        {
+          "from": "stretch",
+          "to": "sing",
+          "picture": {
+            "kind": "drawn",
+            "id": "boy-can-sing-in-kitchen"
+          }
+        },
+        {
+          "from": "kitchen",
+          "to": "pool",
+          "picture": {
+            "kind": "drawn",
+            "id": "boy-can-stretch-in-pool"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,10 @@ it('leaves out drafts that can be missing, and builds', () => {
   expect(liveSite(files)).toEqual({ leftOut: ['patterns/ou.json', 'stories/a-story.json', 'pieces.json', 'build-sentences.json', 'cheers.json', 'tricky-word-practice.json', 'lesson-lines.json', 'mix-lines.json', 'word-book-lines.json'], stops: [] })
 })
 
+it('names a splitting part that the owner has not read', () => {
+  expect(draftParts('patterns/joined.json', { approval: 'approved', splitting: { approval: 'draft' } })).toEqual([draft('patterns/joined.json (splitting)')])
+})
+
 it('does not build while wording every screen needs is a draft', () => {
   const files = [approved('patterns/sh.json'), draft('lines.json'), draft('stories/lines.json')]
   expect(liveSite(files).stops).toEqual(['lines.json is a draft', 'stories/lines.json is a draft'])

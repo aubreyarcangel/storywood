@@ -1,0 +1,898 @@
+{
+  "id": "or",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 36,
+  "grade": "1",
+  "label": "or",
+  "spokenName": "o and r together.",
+  "clearing": "vowels-with-r",
+  "example": "corn",
+  "graphemes": [
+    "or"
+  ],
+  "source": "Spell Book, where the owner approved it, without torn and storm. New here: north, porch, torch, sport, stork, port, form, horse, the word pairs, the chains and the sentences",
+  "lesson": {
+    "lines": [
+      "o and r together say or: corn."
+    ],
+    "words": [
+      "corn",
+      "fork",
+      "horse"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "cod",
+        "word": "cord",
+        "put": "Drag the r in, after the o.",
+        "away": "Take the r away."
+      }
+    ],
+    "hint": "o and r together say or.",
+    "why": {
+      "cord": "It has o and r together, and they say or.",
+      "cod": "It has o with no r, so the o says ah.",
+      "port": "It has o and r together, and they say or.",
+      "pot": "It has o with no r, so the o says ah.",
+      "sport": "It has o and r together, and they say or.",
+      "spot": "It has o with no r, so the o says ah.",
+      "stork": "It has o and r together, and they say or.",
+      "stock": "It has o with no r, so the o says ah."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "or"
+  ],
+  "words": [
+    "corn",
+    "horn",
+    "born",
+    "cord",
+    "fork",
+    "for",
+    "fort",
+    "sort",
+    "short",
+    "north",
+    "porch",
+    "torch",
+    "sport",
+    "stork",
+    "port",
+    "form",
+    "horse"
+  ],
+  "pairs": [
+    {
+      "word": "cord",
+      "other": "cod"
+    },
+    {
+      "word": "port",
+      "other": "pot"
+    },
+    {
+      "word": "sport",
+      "other": "spot"
+    },
+    {
+      "word": "stork",
+      "other": "stock"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "corn",
+        "others": [
+          "cone",
+          "barn",
+          "can"
+        ]
+      },
+      {
+        "word": "fork",
+        "others": [
+          "fog",
+          "fox",
+          "foam"
+        ]
+      },
+      {
+        "word": "horse",
+        "others": [
+          "house",
+          "hose"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "born",
+      "steps": [
+        {
+          "word": "horn",
+          "decoy": "d"
+        },
+        {
+          "word": "corn",
+          "decoy": "g"
+        },
+        {
+          "word": "cord",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "for",
+      "steps": [
+        {
+          "word": "fort",
+          "decoy": "p"
+        },
+        {
+          "word": "port",
+          "decoy": "d"
+        },
+        {
+          "word": "sport",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "sort",
+      "steps": [
+        {
+          "word": "short",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "corn",
+      "tiles": [
+        "i",
+        "o",
+        "n",
+        "c",
+        "r"
+      ]
+    },
+    {
+      "word": "horn",
+      "tiles": [
+        "o",
+        "n",
+        "r",
+        "m",
+        "h"
+      ]
+    },
+    {
+      "word": "born",
+      "tiles": [
+        "b",
+        "m",
+        "n",
+        "r",
+        "o"
+      ]
+    },
+    {
+      "word": "cord",
+      "tiles": [
+        "o",
+        "c",
+        "d",
+        "l",
+        "r"
+      ]
+    },
+    {
+      "word": "fork",
+      "tiles": [
+        "f",
+        "r",
+        "o",
+        "k",
+        "l"
+      ]
+    },
+    {
+      "word": "for",
+      "tiles": [
+        "o",
+        "r",
+        "f",
+        "b"
+      ]
+    },
+    {
+      "word": "fort",
+      "tiles": [
+        "o",
+        "f",
+        "r",
+        "t",
+        "i"
+      ]
+    },
+    {
+      "word": "sort",
+      "tiles": [
+        "t",
+        "o",
+        "s",
+        "r",
+        "d"
+      ]
+    },
+    {
+      "word": "short",
+      "tiles": [
+        "h",
+        "s",
+        "r",
+        "o",
+        "g",
+        "t"
+      ]
+    },
+    {
+      "word": "north",
+      "tiles": [
+        "r",
+        "m",
+        "o",
+        "t",
+        "h",
+        "n"
+      ]
+    },
+    {
+      "word": "porch",
+      "tiles": [
+        "h",
+        "g",
+        "p",
+        "r",
+        "c",
+        "o"
+      ]
+    },
+    {
+      "word": "torch",
+      "tiles": [
+        "h",
+        "o",
+        "c",
+        "t",
+        "r",
+        "l"
+      ]
+    },
+    {
+      "word": "sport",
+      "tiles": [
+        "r",
+        "s",
+        "p",
+        "o",
+        "t",
+        "i"
+      ]
+    },
+    {
+      "word": "stork",
+      "tiles": [
+        "r",
+        "s",
+        "k",
+        "m",
+        "o",
+        "t"
+      ]
+    },
+    {
+      "word": "port",
+      "tiles": [
+        "i",
+        "t",
+        "r",
+        "p",
+        "o"
+      ]
+    },
+    {
+      "word": "form",
+      "tiles": [
+        "o",
+        "f",
+        "i",
+        "m",
+        "r"
+      ]
+    },
+    {
+      "word": "horse",
+      "tiles": [
+        "o",
+        "s",
+        "h",
+        "r",
+        "b",
+        "e"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "or-1",
+      "approval": "approved",
+      "text": "The stork has a fork.",
+      "pattern": "or",
+      "patternWords": [
+        "stork",
+        "fork"
+      ],
+      "needs": [
+        "start-blends",
+        "or"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "stork",
+        "relation": "has",
+        "place": "fork"
+      },
+      "wrong": [
+        {
+          "from": "stork",
+          "to": "shark",
+          "picture": {
+            "kind": "scene",
+            "who": "shark",
+            "relation": "has",
+            "place": "fork"
+          }
+        },
+        {
+          "from": "fork",
+          "to": "flag",
+          "picture": {
+            "kind": "scene",
+            "who": "stork",
+            "relation": "has",
+            "place": "flag"
+          }
+        },
+        {
+          "from": "fork",
+          "to": "star",
+          "picture": {
+            "kind": "scene",
+            "who": "stork",
+            "relation": "has",
+            "place": "star"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-2",
+      "approval": "approved",
+      "text": "The corn is on the porch.",
+      "pattern": "or",
+      "patternWords": [
+        "corn",
+        "porch"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "or"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "corn",
+        "relation": "on",
+        "place": "porch"
+      },
+      "wrong": [
+        {
+          "from": "corn",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "cake",
+            "relation": "on",
+            "place": "porch"
+          }
+        },
+        {
+          "from": "corn",
+          "to": "coat",
+          "picture": {
+            "kind": "scene",
+            "who": "coat",
+            "relation": "on",
+            "place": "porch"
+          }
+        },
+        {
+          "from": "porch",
+          "to": "path",
+          "picture": {
+            "kind": "scene",
+            "who": "corn",
+            "relation": "on",
+            "place": "path"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-3",
+      "approval": "approved",
+      "text": "The horse is in the barn.",
+      "pattern": "or",
+      "patternWords": [
+        "horse"
+      ],
+      "needs": [
+        "short-vowels",
+        "ar",
+        "or"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "horse",
+        "relation": "in",
+        "place": "barn"
+      },
+      "wrong": [
+        {
+          "from": "horse",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "in",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "horse",
+          "to": "shark",
+          "picture": {
+            "kind": "scene",
+            "who": "shark",
+            "relation": "in",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "boat",
+          "picture": {
+            "kind": "scene",
+            "who": "horse",
+            "relation": "in",
+            "place": "boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-4",
+      "approval": "approved",
+      "text": "The stork is on the fort.",
+      "pattern": "or",
+      "patternWords": [
+        "stork",
+        "fort"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "or"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "stork",
+        "relation": "on",
+        "place": "fort"
+      },
+      "wrong": [
+        {
+          "from": "stork",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "on",
+            "place": "fort"
+          }
+        },
+        {
+          "from": "stork",
+          "to": "skunk",
+          "picture": {
+            "kind": "scene",
+            "who": "skunk",
+            "relation": "on",
+            "place": "fort"
+          }
+        },
+        {
+          "from": "fort",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "stork",
+            "relation": "on",
+            "place": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-5",
+      "approval": "approved",
+      "text": "The clown has a horn.",
+      "pattern": "or",
+      "patternWords": [
+        "horn"
+      ],
+      "needs": [
+        "ou",
+        "start-blends",
+        "or"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "clown",
+        "relation": "has",
+        "place": "horn"
+      },
+      "wrong": [
+        {
+          "from": "clown",
+          "to": "crow",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "has",
+            "place": "horn"
+          }
+        },
+        {
+          "from": "horn",
+          "to": "corn",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "has",
+            "place": "corn"
+          }
+        },
+        {
+          "from": "horn",
+          "to": "ham",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "has",
+            "place": "ham"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-6",
+      "approval": "approved",
+      "text": "The fork is in the jar.",
+      "pattern": "or",
+      "patternWords": [
+        "fork"
+      ],
+      "needs": [
+        "short-vowels",
+        "ar",
+        "or"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fork",
+        "relation": "in",
+        "place": "jar"
+      },
+      "wrong": [
+        {
+          "from": "fork",
+          "to": "flag",
+          "picture": {
+            "kind": "scene",
+            "who": "flag",
+            "relation": "in",
+            "place": "jar"
+          }
+        },
+        {
+          "from": "fork",
+          "to": "corn",
+          "picture": {
+            "kind": "scene",
+            "who": "corn",
+            "relation": "in",
+            "place": "jar"
+          }
+        },
+        {
+          "from": "jar",
+          "to": "pail",
+          "picture": {
+            "kind": "scene",
+            "who": "fork",
+            "relation": "in",
+            "place": "pail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-7",
+      "approval": "approved",
+      "text": "The horse is on the porch.",
+      "pattern": "or",
+      "patternWords": [
+        "horse",
+        "porch"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "or"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "horse",
+        "relation": "on",
+        "place": "porch"
+      },
+      "wrong": [
+        {
+          "from": "horse",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "on",
+            "place": "porch"
+          }
+        },
+        {
+          "from": "horse",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "on",
+            "place": "porch"
+          }
+        },
+        {
+          "from": "porch",
+          "to": "couch",
+          "picture": {
+            "kind": "scene",
+            "who": "horse",
+            "relation": "on",
+            "place": "couch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-8",
+      "approval": "approved",
+      "text": "The corn is on the plate.",
+      "pattern": "or",
+      "patternWords": [
+        "corn"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "or"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "corn",
+        "relation": "on",
+        "place": "plate"
+      },
+      "wrong": [
+        {
+          "from": "corn",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "cake",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "corn",
+          "to": "loaf",
+          "picture": {
+            "kind": "scene",
+            "who": "loaf",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "plane",
+          "picture": {
+            "kind": "scene",
+            "who": "corn",
+            "relation": "on",
+            "place": "plane"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-9",
+      "approval": "approved",
+      "text": "The horse and the stork eat corn.",
+      "pattern": "or",
+      "patternWords": [
+        "horse",
+        "stork",
+        "corn"
+      ],
+      "needs": [
+        "start-blends",
+        "ea",
+        "or"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "horse-and-stork-eat-corn"
+      },
+      "wrong": [
+        {
+          "from": "horse",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-and-stork-eat-corn"
+          }
+        },
+        {
+          "from": "stork",
+          "to": "shark",
+          "picture": {
+            "kind": "drawn",
+            "id": "horse-and-shark-eat-corn"
+          }
+        },
+        {
+          "from": "corn",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "horse-and-stork-eat-cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "or-10",
+      "approval": "approved",
+      "text": "The pig can sort the socks for the horse.",
+      "pattern": "or",
+      "patternWords": [
+        "sort",
+        "for",
+        "horse"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "s_end",
+        "or"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-can-sort-socks-for-horse"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "kid",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-can-sort-socks-for-horse"
+          }
+        },
+        {
+          "from": "socks",
+          "to": "rocks",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-sort-rocks-for-horse"
+          }
+        },
+        {
+          "from": "horse",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-sort-socks-for-hen"
+          }
+        }
+      ]
+    }
+  ]
+}
