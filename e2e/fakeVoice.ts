@@ -1,4 +1,14 @@
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import type { Page } from '@playwright/test'
+
+/** What each recording says, by the end of its address. A letter sound is written "/k/". */
+const recorded = new Map<string, string>()
+const clips = JSON.parse(readFileSync('src/voice/clips.json', 'utf8')) as Record<string, string>
+for (const row of execFileSync('node', ['scripts/voice-list.mjs'], { encoding: 'utf8' }).trim().split('\n')) {
+  const [key = '', text = ''] = row.split('\t')
+  if (clips[key]) recorded.set(clips[key], key.startsWith('sound/') ? `/${key.slice('sound/'.length)}/` : text)
+}
 
 /** Test browsers have no voice, so this one speaks at once. `spoken` lists what the child was told. */
 export async function giveVoice(page: Page): Promise<{ spoken: () => Promise<string[]>; silence: (on: boolean) => Promise<void> }> {
@@ -27,7 +37,7 @@ export async function giveVoice(page: Page): Promise<{ spoken: () => Promise<str
       if (this.src.startsWith('data:')) return Promise.resolve()
       setTimeout(() => {
         if (state.silent) return this.onerror?.(new Event('error'))
-        state.spoken.push(this.src.replace(/^.*\/sounds\/(.*)\.mp3$/, '/$1/'))
+        state.spoken.push(this.src.replace(/^.*\/voice\//, ''))
         this.onplaying?.(new Event('playing'))
         this.onended?.(new Event('ended'))
       }, 5)
@@ -36,7 +46,10 @@ export async function giveVoice(page: Page): Promise<{ spoken: () => Promise<str
   })
   type Fake = { fakeVoice: { spoken: string[]; silent: boolean } }
   return {
-    spoken: () => page.evaluate(() => (window as unknown as Fake).fakeVoice.spoken),
+    spoken: async () => {
+      const spoken = await page.evaluate(() => (window as unknown as Fake).fakeVoice.spoken)
+      return spoken.map((one) => recorded.get(one) ?? one)
+    },
     silence: (on) => page.evaluate((silent) => void ((window as unknown as Fake).fakeVoice.silent = silent), on),
   }
 }
