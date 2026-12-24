@@ -10,6 +10,8 @@ const NOT_HAPPY = new Set(
   'sad mad bad cry cried afraid scared scary mean hate hurt hit lost stuck alone yell yelled ugh dead die fell fight sick ill ugly dim'.split(' '),
 )/** Written before there was lessons on blends, and still offered before it. Each has a word or two such as *frog* or *went*. */
 const OFFERED_BEFORE_BLENDS = new Set(['the-note', 'snake-at-the-shop', 'the-loud-cave'])
+/** Written before the limit on talking in content/README.md. Add no new story here. */
+const TALKS_FREELY = new Set(['the-cake', 'the-loud-cave', 'got-you', 'hop-in', 'the-note', 'snake-at-the-shop'])
 
 describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_title, story) => {
   const plainWords = wordsIn(story).filter((word) => !story.trickyWords.includes(word))
@@ -34,6 +36,12 @@ describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_
     const asked = story.questions.map((question) => question.ask)
     const words = [story.title, ...story.pages.map((page) => page.text), ...asked].join(' ').toLowerCase().match(/[a-z]+/g) ?? []
     expect(words.filter((word) => NOT_HAPPY.has(word))).toEqual([])
+  })
+
+  it.skipIf(TALKS_FREELY.has(story.id))('keeps talking to a minimum', () => {
+    const lastLesson = Math.max(...patterns.filter(({ id }) => story.patterns.includes(id)).map(({ order }) => order))
+    const spoken = story.pages.flatMap((page) => page.text.match(/["“][^"”]*["”]/g) ?? [])
+    expect(spoken.length, spoken.join(' ')).toBeLessThanOrEqual(lastLesson <= 22 ? 0 : 2)
   })
 
   it('gives every page back unchanged from its words', () => {
