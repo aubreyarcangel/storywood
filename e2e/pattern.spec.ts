@@ -401,6 +401,17 @@ test('a child finds where a long word comes apart', async ({ page }) => {
   await expect(page.locator('.split-place[data-hinted]')).toHaveCount(0)
 })
 
+test('hearing a long word again puts out the letters of the half that was being said', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openAfter(page, 'joined', 5)
+  await expect(page.locator('.split-place[data-hinted]')).toBeVisible()
+  await voice.holdOn('sun')
+  await button(page, 's unset').click()
+  await expect(page.locator('[data-sounding]')).toHaveCount(3)
+  await button(page, 'Hear it again').click()
+  await expect(page.locator('[data-sounding]')).toHaveCount(0)
+})
+
 test('the light that helps with one half of a long word goes out for the next', async ({ page }) => {
   const voice = await giveVoice(page)
   await page.addInitScript(() => (Math.random = () => 0.999))

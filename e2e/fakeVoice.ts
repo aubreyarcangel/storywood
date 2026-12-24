@@ -16,13 +16,15 @@ interface FakeVoice {
   hang: (on: boolean) => Promise<void>
   /** Holds each word that is being sounded out this many milliseconds in. `null` lets it finish. */
   stopAt: (milliseconds: number | null) => Promise<void>
+  /** Never finishes saying this word by itself. */
+  holdOn: (word: string) => Promise<void>
 }
 
 /** Test browsers have no voice, so this one speaks at once. `spoken` lists what the child was told. */
 export async function giveVoice(page: Page): Promise<FakeVoice> {
   await page.addInitScript(() => {
     let waiting: ReturnType<typeof setTimeout> | undefined
-    const state = { spoken: [] as string[], silent: false, hanging: false, stopAt: null as number | null }
+    const state = { spoken: [] as string[], silent: false, hanging: false, stopAt: null as number | null, holdOn: '' }
     Object.assign(window, { fakeVoice: state })
     Object.defineProperty(window, 'speechSynthesis', {
       value: {
@@ -62,6 +64,7 @@ export async function giveVoice(page: Page): Promise<FakeVoice> {
         this.onplaying?.(new Event('playing'))
         const end = () => {
           if (state.stopAt !== null && this.src.includes('/smooth/')) return void setTimeout(end, 5)
+          if (state.holdOn && this.src.includes(`/word/${state.holdOn}.`)) return void setTimeout(end, 5)
           this.onended?.(new Event('ended'))
         }
         end()
@@ -70,7 +73,7 @@ export async function giveVoice(page: Page): Promise<FakeVoice> {
     }
     Object.defineProperty(HTMLMediaElement.prototype, 'currentTime', { get: () => (state.stopAt ?? 0) / 1000 })
   })
-  type Fake = { fakeVoice: { spoken: string[]; silent: boolean; hanging: boolean; stopAt: number | null } }
+  type Fake = { fakeVoice: { spoken: string[]; silent: boolean; hanging: boolean; stopAt: number | null; holdOn: string } }
   return {
     spoken: async () => {
       const spoken = await page.evaluate(() => (window as unknown as Fake).fakeVoice.spoken)
@@ -79,5 +82,6 @@ export async function giveVoice(page: Page): Promise<FakeVoice> {
     silence: (on) => page.evaluate((silent) => void ((window as unknown as Fake).fakeVoice.silent = silent), on),
     hang: (on) => page.evaluate((hanging) => void ((window as unknown as Fake).fakeVoice.hanging = hanging), on),
     stopAt: (at) => page.evaluate((stopAt) => void ((window as unknown as Fake).fakeVoice.stopAt = stopAt), at),
+    holdOn: (word) => page.evaluate((holdOn) => void ((window as unknown as Fake).fakeVoice.holdOn = holdOn), word),
   }
 }
