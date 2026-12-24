@@ -1,0 +1,7 @@
+{
+  "approval": "draft",
+  "note": "Mixed questions from patterns the child has finished. \"name\" is what a screen reader calls the tiles in the wood, \"tiles\" are the letters on them, and \"begin\" is heard and read before the first question. The live site has no mix until this is approved.",
+  "name": "Mix it up",
+  "tiles": "mix",
+  "begin": "Let's mix it up!"
+}

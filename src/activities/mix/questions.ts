@@ -1,0 +1,26 @@
+import type { Pattern, Word } from '../../content/types'
+import { askPairs, type Shuffle } from '../pattern/plan'
+import type { AskedOf } from '../questions/QuestionRound'
+
+/**
+ * Two questions about each pattern: a word to find and a word to spell. The next question is always about another pattern, so
+ * a child has to notice which one a word uses. No word comes twice while there is another.
+ * It takes an odd number of patterns, which is `PATTERNS_IN_A_MIX`.
+ */
+export function mixQuestions(patterns: readonly Pattern[], shuffle: Shuffle): AskedOf[] {
+  const seen = new Set<string>()
+  function fresh<T>(all: readonly T[], wordsOf: (one: T) => readonly Word[]): T {
+    const one = all.find((each) => !wordsOf(each).some(({ text }) => seen.has(text))) ?? all[0]!
+    for (const { text } of wordsOf(one)) seen.add(text)
+    return one
+  }
+
+  // Once around for each kind. With an odd number of patterns the turns fall the other way the second time, so each gets one of both.
+  return [...patterns, ...patterns].map((pattern, i) => ({
+    pattern,
+    question:
+      i % 2 === 0
+        ? { kind: 'pair', ...fresh(askPairs(pattern, shuffle), ({ shown }) => shown) }
+        : { kind: 'spelling', spelling: fresh(shuffle(pattern.spelling), ({ word }) => [word]) },
+  }))
+}

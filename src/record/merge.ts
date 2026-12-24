@@ -61,6 +61,7 @@ function mergePatterns(a: PatternRecord, b: PatternRecord): PatternRecord {
   const knownOn = pick(earlier, a.knownOn, b.knownOn)
   const practicedOn = pick(later, a.practicedOn, b.practicedOn)
   const checkedOn = pick(later, a.checkedOn, b.checkedOn)
+  const mixedOn = pick(later, a.mixedOn, b.mixedOn)
   return {
     ...furthest,
     metOn: earlier(a.metOn, b.metOn),
@@ -69,6 +70,7 @@ function mergePatterns(a: PatternRecord, b: PatternRecord): PatternRecord {
     ...(knownOn && { knownOn }),
     ...(practicedOn && { practicedOn }),
     ...(checkedOn && { checkedOn }),
+    ...(mixedOn && { mixedOn }),
     ...((a.checks || b.checks) && { checks: Math.max(a.checks ?? 0, b.checks ?? 0) }),
   }
 }

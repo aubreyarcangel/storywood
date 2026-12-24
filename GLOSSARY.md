@@ -47,6 +47,10 @@ _Avoid_: Placement test, assessment
 A few questions on a met pattern, on a later day than it was last practiced.
 _Avoid_: Quiz, test, review
 
+**Mix**:
+Six questions that go back and forth between three finished patterns. It takes the place of a check, but decides nothing by itself.
+_Avoid_: Quiz, review, round
+
 **Suggestion**:
 The one next thing the app offers a child, from any activity. The child may always choose something else.
 _Avoid_: Next level, assignment, quest

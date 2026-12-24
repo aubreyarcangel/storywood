@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { patterns } from '../content'
-import { HEIGHT, insideClearing, isCrowded, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, WAY_OUT_REACHES, wholeWood } from './layout'
+import { HEIGHT, insideClearing, isCrowded, MIX, mixSize, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, WAY_OUT_REACHES, wholeWood } from './layout'
 
 const SPOTS = spotsOf(false)
 
@@ -13,9 +13,10 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
 
   describe.each([['the first wood', false], ['the full wood', true]] as const)('%s', (_wood, full) => {
     const wood = wholeWood(width, spotsOf(full), full)
+    const clearings = [...wood.spots].filter(([spot]) => spot !== 'mix')
 
     test('every clearing is fully on screen and big enough for a finger', () => {
-      for (const { x, y } of wood.spots.values()) {
+      for (const [, { x, y }] of clearings) {
         expect(x - wood.radius).toBeGreaterThanOrEqual(0)
         expect(x + wood.radius).toBeLessThanOrEqual(width)
         expect(y + wood.radius * 0.62).toBeLessThanOrEqual(HEIGHT)
@@ -29,13 +30,29 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
     })
 
     test('clearings do not overlap', () => {
-      const at = [...wood.spots.entries()].filter(([spot]) => spot !== 'treehouse').map(([, point]) => point)
+      const at = clearings.filter(([spot]) => spot !== 'treehouse').map(([, point]) => point)
       at.forEach((a, i) =>
         at.slice(i + 1).forEach((b) => {
           const apart = Math.hypot((a.x - b.x) / (2 * wood.radius), (a.y - b.y) / (2 * 0.62 * wood.radius))
           expect(apart).toBeGreaterThan(1)
         }),
       )
+    })
+
+    test('the tiles of the mix are on screen, big enough for a finger, and stand on nothing', () => {
+      const mix = wood.spots.get('mix')!
+      const size = mixSize(wood.radius, width < 800)
+      const [w, h] = [MIX.width * size, MIX.height * size]
+      expect(Math.min(w, h) * pixels).toBeGreaterThanOrEqual(44)
+      expect(mix.x - w / 2).toBeGreaterThanOrEqual(0)
+      expect(mix.x + w / 2).toBeLessThanOrEqual(width)
+      expect(mix.y + h / 2).toBeLessThanOrEqual(HEIGHT + 10)
+      for (const [spot, { x, y }] of clearings) {
+        // The nearest point of the tiles, from the middle of the clearing's oval.
+        const across = Math.max(0, Math.abs(x - mix.x) - w / 2) / wood.radius
+        const down = Math.max(0, Math.abs(y - mix.y) - h / 2) / (0.53 * wood.radius)
+        expect(Math.hypot(across, down), spot).toBeGreaterThan(1)
+      }
     })
 
     // The first wood was looked at by hand: on an iPad held upright, one clearing's empty corner reaches the box around the oak.

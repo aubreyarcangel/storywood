@@ -43,6 +43,43 @@ comes first here too (the owner, 2026-12-24). But a first sentence can bring thr
 only looking at it in one study of kindergartners (Colenbrander and others, 2022, as Story Time's teaching notes report it). The days, the six and the turns are
 design judgement.
 
+## The mix
+
+A **mix** is six questions that go back and forth between three patterns the child has finished: find a word, spell a word, by turns.
+It opens from three wooden tiles beside the path, once three finished patterns show.
+
+- **It starts from the pattern left alone the longest,** then one that is easy to mix up with it (`src/content/alike.ts`), if the child has finished one,
+  then the next longest. Each is asked once to find and once to spell, and never twice in a row.
+- **It takes the place of a check,** so a day is not longer. It counts as one of the day's four, and as one of two in a row. The lantern offers one a week,
+  after two checks, or sooner when no check is due. It never asks about a pattern finished that same day unless the child chooses it.
+- **Both questions right** on a pattern is one right reading, which helps only when that pattern's check is due. Two words are too few to be a check.
+- **A miss** on a pattern is one misreading, and two misreadings in a row bring a pattern back for practice. So one slip changes nothing a child can see.
+- A missed question is not asked again in the mix, as in a check, so it is always six. Leaving early counts for nothing, and only the first mix of a day counts.
+- It gives no score, creature or star. Each right word has the small celebration it always has, and the end says "You did it!".
+
+One a week is a trade. This is a simulation with these rules, for a child who plays 15 minutes every day and has a tricky word come back every day:
+
+| Mixes the lantern offers | Every pattern met | Every pattern known | Most checks waiting |
+|---|---|---|---|
+| None | day 84 | day 133 | 54 |
+| **One a week** | day 84 | day 139 | 56 |
+| One every three days | day 83 | day 146 | 60 |
+| One a day | day 83 | day 160 | 66 |
+
+The evidence for mixing in phonics is thin. In the study nearest to this one, with 417 first graders and six vowel spellings, mixing them all helped right after
+practice, and that was gone at the later test. Putting look-alikes such as *ea* and *oa* together helped during practice, when the other letters varied
+([McMurray and others](https://pmc.ncbi.nlm.nih.gov/articles/PMC8153404)). That is why a mix looks for one look-alike, and why it is kept to one a week.
+The rest is design judgement, after Spell Book, which has the same six questions.
+
+| | Spell Book | Storywood |
+|---|---|---|
+| Questions | 6, and each missed one again | 6, always |
+| Patterns in one | up to 6 | 3, each asked twice |
+| Opens after | 3 finished | 3 finished |
+| Who starts it | the child | the child, or the lantern once a week |
+| Which patterns | look-alikes first, then any | the one left the longest first, then a look-alike |
+| What a miss changes | nothing | one misreading |
+
 ## What a grown-up sees
 
 The page for grown-ups puts every pattern a child has met in one of three places (`progress.ts`), in the order they are taught:
@@ -60,7 +97,7 @@ The first of these that applies:
 
 1. A lesson left unfinished.
 2. A pattern that wants practice.
-3. A check that is due, up to four a day, or three when tricky words have come back. After two in a row, the child reads, learns or practices something before the next.
+3. A check that is due, up to four a day, or three when tricky words have come back. Once a week, a mix takes the place of one. After two in a row, the child reads, learns or practices something before the next.
 4. A sentence for the newest pattern, until three have been read right.
 5. A ready story not read yet.
 6. The next new pattern, up to two a day.
