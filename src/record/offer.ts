@@ -118,8 +118,20 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
     .sort((a, b) => compare(a.lastReadOn, b.lastReadOn))[0]
   if (reread) return { activity: 'story', story: reread.id, why: 'read again' }
 
-  const stalest = longestLeft(met)[0]
+  // One whose check is due only when they all are, because practicing it puts the check off.
+  const left = longestLeft(met)
+  const stalest = left.find((p) => !isCheckDue(p, today)) ?? left[0]
   return stalest && { activity: 'pattern', pattern: stalest.id, why: 'practice' }
+}
+
+/**
+ * Whether a tap on a pattern opens its check. Not when the child was asked to practice first, or when the lantern offers it as
+ * practice, which may be because there have been enough checks for now.
+ */
+export function opensCheck(record: ReadingRecord, id: PatternId, offered: Suggestion | undefined, today: Day): boolean {
+  const pattern = own(record.patterns, id)
+  if (!pattern || pattern.wantsPractice || !isCheckDue(pattern, today)) return false
+  return !(offered?.activity === 'pattern' && offered.pattern === id && offered.why === 'practice')
 }
 
 /** Met patterns for the warm-up before a lesson: those that want practice, then those left alone the longest. */

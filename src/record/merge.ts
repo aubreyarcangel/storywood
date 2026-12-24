@@ -1,5 +1,5 @@
 import { earlier, later, type Day } from './day'
-import { own, type PatternRecord, type ReadingRecord } from './record'
+import { own, type ChecksInARow, type PatternRecord, type ReadingRecord } from './record'
 
 /**
  * Joins two copies of one child's record, such as this device's and a backup's. Everything earned in either is kept.
@@ -20,14 +20,12 @@ export function mergeRecords(a: ReadingRecord, b: ReadingRecord): ReadingRecord 
     })),
     bookmarks: { ...b.bookmarks, ...a.bookmarks },
     trickyWords: mergeEach(a.trickyWords, b.trickyWords, earlier),
-    ...((a.checksInARow || b.checksInARow) && { checksInARow: laterRow(a.checksInARow, b.checksInARow) }),
+    ...((a.checksInARow || b.checksInARow) && { checksInARow: latestChecks(a.checksInARow, b.checksInARow) }),
   }
 }
 
-type Row = ReadingRecord['checksInARow']
-
 /** The later day's, and the longer of two on the same day. */
-function laterRow(a: Row, b: Row): Row {
+function latestChecks(a?: ChecksInARow, b?: ChecksInARow): ChecksInARow | undefined {
   if (!a || !b) return a ?? b
   return b.on > a.on || (b.on === a.on && b.count > a.count) ? b : a
 }

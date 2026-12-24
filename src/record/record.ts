@@ -69,7 +69,12 @@ export interface ReadingRecord {
   /** The day each tricky word was taught. */
   trickyWords: Record<string, Day>
   /** Checks done one after another, with no reading, lesson or practice since. It counts only on that day. */
-  checksInARow?: { on: Day; count: number }
+  checksInARow?: ChecksInARow
+}
+
+export interface ChecksInARow {
+  on: Day
+  count: number
 }
 
 /** Something that happened in an activity. */

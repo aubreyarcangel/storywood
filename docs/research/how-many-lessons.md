@@ -69,12 +69,13 @@ They split some things more finely than we do and others less, so none of them g
 - **Saved progress is safe.** It is kept by pattern, and the 12 live ones keep their names. A child who has met *short e, i, o, u* should count as having met the four new vowel
   lessons, or the lantern would send them back. This needs a small change.
 - **Decide before building.** Splitting a lesson no child has used is free. Splitting one later means changing saved progress.
-- **The daily limit on checks must rise.** The lantern offers two a day. We ran the real rules for a child who learns one new lesson a day, plays every day and gets every check right:
+- **The daily limit on checks must rise.** The lantern offered two a day when this was written. It now offers four, and `docs/reading-record.md` has a later
+  simulation of a child who also reads and misses some checks, so its numbers differ. We ran the real rules for a child who learns one new lesson a day, plays every day and gets every check right:
 
   | Lessons | Checks a day | All known after | Most checks seen waiting (looked at every 60 days) |
   |---|---|---|---|
-  | 55 | 2 (now) | 119 days | 38 |
-  | 82 | 2 (now) | 183 days | 63 |
+  | 55 | 2 | 119 days | 38 |
+  | 82 | 2 | 183 days | 63 |
   | 82 | 3 | 135 days | 41 |
   | 82 | 4 | 110 days | 14 |
 

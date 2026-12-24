@@ -1,6 +1,6 @@
 import { GRADES, type Grade } from '../content/types'
 import { earlier, isDay, type Day } from './day'
-import type { PatternRecord, ReadingRecord, SentenceRecord, StoryRecord } from './record'
+import type { ChecksInARow, PatternRecord, ReadingRecord, SentenceRecord, StoryRecord } from './record'
 
 /** Raise this when an older app could not read what a newer one writes, and teach `readFile` the older shape. */
 const VERSION = 1
@@ -103,7 +103,7 @@ function readingRecord(value: unknown): ReadingRecord {
   }
 }
 
-function checksInARow(value: unknown): ReadingRecord['checksInARow'] {
+function checksInARow(value: unknown): ChecksInARow {
   const raw = object(value)
   return { on: day(raw.on), count: count(raw.count) }
 }

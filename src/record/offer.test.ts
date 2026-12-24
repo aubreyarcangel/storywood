@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { emptyRecord, placeIn, type ReadingRecord, type RecordEvent } from './record'
-import { checkRound, readinessOf, shelfOf, suggest, viewPattern, warmUpFor } from './offer'
+import { checkRound, opensCheck, readinessOf, shelfOf, suggest, viewPattern, warmUpFor } from './offer'
 import { answers, catalog, check, finished, found, jan, play, sentence, taught } from './test-catalog'
 
 const next = (record: ReadingRecord, day: number) => suggest(record, catalog, jan(day))
@@ -79,6 +79,23 @@ describe('the suggestion', () => {
     const thenTwo = play([[2, check('short-vowels')]], readFirst)
     expect(lit(thenTwo, 2)?.activity).toMatch(/sentence|story/)
     expect(lit(play([[2, sentence('short-a-2')]], thenTwo), 2)).toMatchObject({ pattern: 'sh', why: 'check' })
+  })
+
+  it('practices a pattern when nothing else is left, and does not slip in a third check that way', () => {
+    const sentences = catalog.sentences.map(({ id }): [number, RecordEvent] => [1, sentence(id)])
+    const ids = catalog.patterns.map(({ id }) => id)
+    const noStories = { ...catalog, stories: [] }
+    const checked = play([[1, found(...ids)], ...sentences, [2, check(ids[0]!)], [2, check(ids[1]!)]])
+    // Two patterns are left alone the longest, but their checks are due.
+    const offered = suggest(checked, noStories, jan(2))!
+    expect(offered).toMatchObject({ pattern: ids[0], why: 'practice' })
+    expect(opensCheck(checked, ids[2]!, offered, jan(2))).toBe(true)
+
+    // With only those showing, one of them is offered, and its nest opens the lesson.
+    const showing = { ...noStories, patterns: catalog.patterns.slice(2) }
+    const onlyDue = suggest(checked, showing, jan(2))!
+    expect(onlyDue).toMatchObject({ pattern: ids[2], why: 'practice' })
+    expect(opensCheck(checked, ids[2]!, onlyDue, jan(2))).toBe(false)
   })
 
   it('always has something to offer, whatever has been done', () => {

@@ -36,19 +36,20 @@ The first of these that applies:
 6. The next new pattern, up to two a day.
 7. Any other ready sentence.
 8. The next new pattern, even after two.
-9. The story read longest ago, then the pattern left alone the longest.
+9. The story read longest ago, then the pattern left alone the longest, for practice. It opens the lesson even if its check is due.
 
-Four checks a day is what 82 lessons need. This is a simulation with these rules, for a child who plays 15 minutes every day, passes
+Four checks a day suit the 82 patterns best. This is a simulation with these rules, for a child who plays 15 minutes every day, passes
 about nine checks in ten and also reads. How long each thing takes is our guess:
 
-| Checks a day | Every lesson met | Every lesson known | Most checks waiting | Time spent in checks |
+| Checks a day | Every pattern met | Every pattern known | Most checks waiting | Time spent in checks |
 |---|---|---|---|---|
 | 2 | day 52 | day 117 | 74 | 20% |
 | 3 | day 56 | day 96 | 62 | 29% |
 | **4** | day 71 | day 99 | 46 | 32% |
 | 5 | day 84 | day 95 | 16 | 34% |
 
-Two teaches quickly and then leaves most lessons unchecked. More than four slows new lessons and hardly makes them known sooner.
+Two teaches quickly and then leaves most patterns unchecked. Three does as well as four at meeting and knowing them, and four leaves fewer checks
+waiting, which is why it was chosen. More than four slows new lessons and hardly makes them known sooner.
 Four would put about three checks in a row at the start of a day, which can feel like a test, so no more than two come together. A child who
 plays only 10 minutes, five days a week, would spend about half of it in checks at four, against 44% at three. Watch for that.
 
@@ -75,8 +76,8 @@ where they stop. A beginner is done after a few questions, and never gets past t
   choosing between two words, however many are shown. The rules count a right answer without the pattern as 35% likely and a
   slip as 8%, and call a pattern found when they are 85% sure. These are guesses of ours, to check against real use.
 
-In a simulation, a child who never guesses or slips is placed exactly with up to twelve patterns, and at most six too early with
-fifty-five. This is how many beginners in 100 are placed three or more patterns too far ahead, with twelve patterns:
+In a simulation, a child who never guesses or slips is placed exactly with up to twelve patterns, and at most ten too early with
+eighty-two. This is how many beginners in 100 are placed three or more patterns too far ahead, with twelve patterns:
 
 | How the beginner guesses | Words from the pairs | Close-sounding words |
 |---|---|---|
