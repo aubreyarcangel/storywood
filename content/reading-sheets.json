@@ -18,7 +18,7 @@
     ["splat", "street"], ["wild", "behind"], ["old", "behind"], ["cold", "behind"], ["bold", "behind"], ["hold", "behind"], ["shark", "arm"], ["shark", "part"], ["fort", "torch"], ["porch", "torch"], ["corn", "torch"],
     ["edge", "bridge"], ["ledge", "bridge"], ["more", "board"], ["her", "purse"], ["her", "skirt"], ["soon", "stool"], ["noon", "stool"], ["goose", "stool"], ["moose", "stool"], ["moon", "stool"], ["boil", "oil"], ["boil", "toys"], ["boil", "toy"], ["soil", "toys"], ["soil", "toy"], ["enjoy", "soil"],
     ["fawn", "hawk"], ["chew", "bluebird"], ["chewing", "bluebird"], ["stew", "bluebird"], ["stew", "newt"], ["chew", "newt"], ["chewing", "newt"], ["chew", "glue"], ["chewing", "glue"], ["stew", "glue"], ["fetch", "switch"], ["batch", "itch"], ["helmet", "muffin"], ["smelling", "throwing"], ["helping", "throwing"],
-    ["me", "so"], ["me", "no"], ["she", "no"], ["he", "no"], ["ding", "song"], ["ding", "thing"], ["woof", "cook"], ["woof", "good"], ["rode", "poke"], ["sold", "behind"], ["told", "behind"], ["glass", "sniff"], ["glass", "puff"], ["sniff", "puff"], ["itch", "catching"], ["kick", "rock"], ["down", "out"], ["talking", "salty"], ["talked", "salty"], ["soil", "joy"], ["ice", "race"], ["race", "nice"]
+    ["me", "so"], ["me", "no"], ["she", "no"], ["he", "no"], ["ding", "song"], ["ding", "thing"], ["wing", "song"], ["ding", "sang"], ["woof", "cook"], ["woof", "good"], ["rode", "poke"], ["sold", "behind"], ["told", "behind"], ["glass", "sniff"], ["glass", "puff"], ["sniff", "puff"], ["itch", "catching"], ["kick", "rock"], ["down", "out"], ["talking", "salty"], ["talked", "salty"], ["soil", "joy"], ["ice", "race"], ["race", "nice"]
   ],
   "order": {
     "open": "go no we she be so he me",
@@ -26,8 +26,8 @@
     "ou": "house town now our owl mouse gown wow down how loud howl cow out",
     "ck": "duck back rock lick pack tuck pick luck sock kick lock",
     "ff": "off shell less well doll moss puff dress tell kiss bell buzz glass smell fill sniff",
-    "o_e": "hope pole rose bone robe home poke rope nose rode note hole",
-    "ng": "thing rang wing song sing ding sang ring",
+    "o_e": "bone note pole home nose rode hope poke rose rope hole robe",
+    "ng": "ding ring rang thing wing sing sang song",
     "oa": "goat soap oak foam toad soak toast road float load coat goal coast boat loaf coach",
     "ing_end": "jumping picking sleeping smelling kicking eating helping drinking snowing ringing camping raining singing throwing resting playing",
     "igh": "light nights sight right bright tight high night might lights flight",
