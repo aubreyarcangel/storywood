@@ -4,6 +4,7 @@ Everything a child reads or hears about words and sentences. `node content/check
 
 - `words.json`: how each word is split into spellings, with a sound named only when it is not the usual one (`s n ow:oh`).
 - `tricky-words.json`: words taught by themselves, spelled the same way in `parts`. `odd` holds the letters that do not say what they should.
+  A word added after the owner read the file is marked `draft` itself.
 - `patterns/<id>.json`: a pattern's lesson, words, pairs, chains, spelling tiles and sentences. A chain step that takes a
   letter away has no decoy. A wrong tile never lands, so a tray never shows a word that is not in the list.
 - `closeWords` in a pattern holds sets for the starting check. A child hears `word`, and `others` are two or three real words

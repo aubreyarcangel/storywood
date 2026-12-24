@@ -5,6 +5,7 @@ const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
 const trickyWords = load('tricky-words.json').words;
 const tricky = new Set(trickyWords.map((t) => t.word.toLowerCase()));
+const unread = new Set(trickyWords.filter((t) => t.approval === 'draft').map((t) => t.word));
 const pieces = load('pieces.json');
 const patterns = readdirSync(new URL('patterns/', import.meta.url))
   .filter((name) => name.endsWith('.json'))
@@ -86,6 +87,7 @@ for (const p of patterns) {
     const right = tokens(s.text);
     expect(s.patternWords.length > 0, `${s.id}: does not use the pattern`);
     expect(right.every((word) => tricky.has(word) || known(word)), `${s.id}: has a word that cannot be read yet`);
+    if (p.approval === 'approved' && s.approval === 'approved') expect(!right.some((word) => unread.has(word)), `${s.id}: is approved, but has a tricky word that is a draft`);
     expect(s.wrong.length === 3, `${s.id}: needs three wrong pictures`);
     expect(s.wrong.some((w) => s.patternWords.includes(w.from)), `${s.id}: no wrong picture changes a pattern word`);
     expect(new Set(s.wrong.map((w) => w.from)).size > 1, `${s.id}: every wrong picture changes the same word`);

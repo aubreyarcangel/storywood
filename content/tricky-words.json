@@ -1,5 +1,5 @@
 {
-  "approval": "draft",
+  "approval": "approved",
   "words": [
     {
       "word": "the",
@@ -153,6 +153,7 @@
     },
     {
       "word": "my",
+      "approval": "draft",
       "parts": "m y:igh",
       "odd": [
         "y"
@@ -161,6 +162,7 @@
     },
     {
       "word": "go",
+      "approval": "draft",
       "parts": "g o:oh",
       "odd": [
         "o"
@@ -169,6 +171,7 @@
     },
     {
       "word": "for",
+      "approval": "draft",
       "parts": "f or",
       "odd": [
         "or"
