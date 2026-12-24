@@ -1,7 +1,6 @@
 {
   "id": "ing_end",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 29,
   "grade": "1",
   "label": "-ing",
@@ -366,6 +365,7 @@
       "needs": [
         "short-a",
         "short-vowels",
+        "end-blends",
         "ing_end"
       ],
       "trickyWords": [
@@ -555,7 +555,6 @@
         "kicking"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ck",
         "ff",
@@ -608,7 +607,6 @@
         "throwing"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "th",
         "ng",

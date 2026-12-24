@@ -1,7 +1,6 @@
 {
   "id": "all",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 20,
   "grade": "1",
   "label": "all",
@@ -237,7 +236,6 @@
         "ball"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ff",
         "all"
@@ -351,7 +349,6 @@
         "ball"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ff",
         "all"
@@ -526,7 +523,6 @@
         "ball"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ff",
         "all"
@@ -642,7 +638,6 @@
         "ball"
       ],
       "needs": [
-        "short-a",
         "ou",
         "start-blends",
         "ff",
@@ -701,7 +696,6 @@
         "ball"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ck",
         "ff",

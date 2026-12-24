@@ -1,7 +1,6 @@
 {
   "id": "end-blends",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 14,
   "grade": "1",
   "label": "st mp",
@@ -569,7 +568,7 @@
     },
     {
       "id": "end-blends-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hen is in the nest.",
       "pattern": "end-blends",
       "patternWords": [

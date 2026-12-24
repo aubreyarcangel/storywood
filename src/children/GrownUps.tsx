@@ -4,11 +4,12 @@ import { saving, useSaving } from '../app/saving'
 import type { Child } from '../record'
 import { BackToWood } from '../ui/BackToWood'
 import { keepFile } from './backupFile'
+import { HowItIsGoing } from './HowItIsGoing'
 import { nameOf } from './nameOf'
 import { SavingNotice } from './SavingNotice'
 import './children.css'
 
-/** Names, removing a child, and the backup file. */
+/** How each child is doing, names, removing a child, and the backup file. */
 export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route: Route) => void }) {
   const { children } = useSaving()
   return (
@@ -19,7 +20,7 @@ export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route:
       <section>
         <h2>Children</h2>
         {children.length === 0 && <p>No children yet.</p>}
-        <ul>
+        <ul className="children">
           {children.map((child) => (
             <ChildRow key={child.id} child={child} onGo={onGo} />
           ))}
@@ -35,8 +36,9 @@ function ChildRow({ child, onGo }: { child: Child; onGo: (route: Route) => void 
   const close = () => setDoing('nothing')
   return (
     <li>
+      <h3>{nameOf(child)}</h3>
+      <HowItIsGoing child={child} />
       <div className="row">
-        <strong>{nameOf(child)}</strong>
         <button type="button" className="quiet-button" onClick={() => setDoing('renaming')}>
           Rename
         </button>

@@ -316,3 +316,148 @@
   bottom: calc(var(--side) * 0.08);
   font-size: calc(var(--side) * 0.34);
 }
+
+/* Building a sentence: the picture, the board its words go on, and the mixed-up words. */
+.build-sentence {
+  --word: clamp(1.6rem, min(4.2vw, 6vh), 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.75rem, 3vh, 2rem);
+}
+
+.build-picture {
+  --wide: min(34vh, 60vw);
+  width: var(--wide);
+}
+
+.build-picture .scene {
+  /* Inside the border. */
+  --side: calc(var(--wide) - 10px);
+}
+
+/* A small phone has room for all the words only under a smaller picture. */
+@media (max-height: 38rem) and (orientation: portrait) {
+  .build-picture {
+    --wide: 21vh;
+  }
+
+  .build-sentence {
+    gap: 0.6rem;
+  }
+}
+
+.word-board,
+.word-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: var(--word);
+  line-height: 1;
+}
+
+.word-board {
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0.4em 0.5em;
+  border-radius: 1.75rem;
+  background: var(--tile);
+}
+
+/* The picture of a maple block, stretched in the middle so that its corners stay round. */
+.word-board::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border: 30px solid transparent;
+  border-image: var(--maple) 60 fill stretch;
+  filter: drop-shadow(0 3px 2px rgb(60 35 10 / 45%)) drop-shadow(0 8px 8px rgb(20 30 20 / 28%));
+}
+
+/* Every place is as wide as the next, so its size says nothing about the word. */
+.word-slot,
+.placed-word {
+  display: grid;
+  place-items: center;
+  min-width: 2.6em;
+  height: max(1.6em, 2.75rem);
+  padding: 0 0.3em 0.15em;
+  border: 0;
+  border-radius: 0.3em;
+}
+
+.word-slot {
+  background: var(--hollow);
+  box-shadow: inset 0 3px 7px rgb(0 0 0 / 45%);
+  outline: 3px dashed var(--hollow-edge);
+  outline-offset: -6px;
+}
+
+.word-slot[data-next] {
+  background: var(--hollow-next);
+  outline: 5px solid var(--lantern-bright);
+}
+
+.placed-word {
+  background: var(--felt);
+  box-shadow: 0 1px 1px rgb(20 30 20 / 30%), 0 3px 5px rgb(20 30 20 / 25%);
+  color: var(--ink);
+}
+
+.placed-word[data-wrong] {
+  animation: wobble 420ms ease-out;
+  opacity: 0.55;
+}
+
+.full-stop {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.word-tray {
+  gap: 0.35em;
+  max-width: 60rem;
+}
+
+/* Two rows of about the same length, and not one word alone in the second. */
+.word-tray:has(> :nth-child(7)) {
+  max-width: 14em;
+}
+
+.word-tray .tile {
+  min-width: 2.6em;
+  height: max(1.9em, 3rem);
+  padding: 0 0.5em 0.15em;
+  border-radius: 1rem;
+  font-size: 1em;
+}
+
+.build-sentence.is-done .sentence-line {
+  --card-corner: 15px;
+  --thread-out: 3.75px;
+  --thread-wide: 25px;
+  max-width: none;
+  font-size: clamp(2.25rem, 5.5vw, 4rem);
+}
+
+.build-sentence.is-done .build-picture {
+  border-color: var(--right);
+}
+
+/* On a phone on its side, the picture sits beside the words. */
+@media (max-height: 30rem) {
+  .build-sentence {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: center;
+    column-gap: 1.5rem;
+  }
+
+  .build-picture {
+    --wide: min(48vh, 30vw);
+    grid-row: 1 / span 3;
+  }
+}

@@ -1,7 +1,6 @@
 {
   "id": "open",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 23,
   "grade": "1",
   "label": "go he",
@@ -346,7 +345,6 @@
         "he"
       ],
       "needs": [
-        "short-vowels",
         "i_e",
         "open"
       ],
@@ -558,7 +556,6 @@
         "go"
       ],
       "needs": [
-        "short-vowels",
         "ou",
         "i_e",
         "start-blends",
