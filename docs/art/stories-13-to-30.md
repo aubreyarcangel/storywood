@@ -46,6 +46,7 @@ new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", 
 
 - stories/the-band-on-the-hill-10.png: take out the big, round, smooth green hill behind the frog. It looks like the hill in the story, which has just turned out to be the elk. Put low, distant hills there instead, as in `stories/the-band-on-the-hill-9.png`.
 - stories/a-box-for-hen-3.png: the hen has two paws on the box as well as its wing. Take the paws away. It has only its two wings, and rests the tip of one wing on the edge of the box.
+- stories/chirp-roar-8.png: the leg the cub stands on ends in a plain stump. Give it a whole foot like the cub's other one, flat on the sand.
 
 ## Look
 
