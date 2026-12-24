@@ -318,6 +318,18 @@
   box-shadow: inset 0.6rem 0 0 var(--lantern);
   padding-left: 1.5rem;
 }
+/* Two books side by side on a phone. */
+@media (max-width: 30rem) {
+  .shelf-row {
+    gap: 1rem;
+  }
+  .shelf-row.is-shelf {
+    padding: 0;
+  }
+  .story .shelf-book {
+    width: calc(50% - 0.5rem);
+  }
+}
 .story .shelf-book.is-read {
   box-shadow: inset 0.6rem 0 0 var(--wood-mid);
 }

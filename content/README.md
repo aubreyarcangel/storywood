@@ -29,6 +29,9 @@ A name such as `wet-cat` or `red-robe` is a variant of a piece.
 no sadness, anger, fear, meanness, danger, loss, or anyone hurt, stuck or left out. A plot can still pull a child along,
 with a happy puzzle, a surprise or a joke.
 
+**Keep talking to a minimum** (the owner, 2026-12-24). Quoted speech is harder for a new reader, so the pages tell what happens.
+New stories have no quoted speech up to lesson 22, and at most two short spoken lines after that. The first six stories came before this.
+
 `check.mjs` holds words to this with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that
 is kind after all, add the whole line to `allowed` there and say why. Add a word to the list whenever a read-through finds one it missed.
 
@@ -36,7 +39,7 @@ A sentence has its own `approval`, apart from its pattern's, and counts as a dra
 are approved. A sentence that changes, or whose pictures change, goes back to `draft`.
 
 A pattern marked `"waitsFor": "pictures"` is approved but its pictures are not all made. The live site leaves it out. Remove the
-line once its sentences and creature have their pictures.
+line once its sentences and creature have their pictures. A story can have the same line, until every page has its picture.
 
 `approval` is `draft` until the owner has read the file. Only the owner's yes makes it `approved`.
 
