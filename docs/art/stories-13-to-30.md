@@ -37,7 +37,7 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 - Work on the branch `art/stories-13-to-30`. If it exists on GitHub, carry on from it. If not, start it from `claude/project-thread-hkrwsv`.
 - Every path below is inside `docs/art/`. First make everything under "Make these again", even though those files exist. After that, an image is finished when its file is there and pushed, so make only what is missing.
 - These instructions and lists can change between runs, and lists are added. Always follow the newest copies: `git fetch origin claude/project-thread-hkrwsv`, then `git show FETCH_HEAD:docs/art/stories-13-to-30.md`, and the same for each list.
-- **Take reference pictures from the newest `claude/project-thread-hkrwsv`** (`git show FETCH_HEAD:docs/art/<path>`), whatever branch a list names, or from your own branch if you made them. Do not add someone else's to yours. **If the sheet for an animal or a person is in neither place yet, leave out the pages that show it, make the others, and say so at the end.** A later run makes them.
+- **Take reference pictures from the newest `claude/project-thread-hkrwsv`** (`git show FETCH_HEAD:docs/art/<path>`), whatever branch a list names, or from your own branch if you made them. Do not add someone else's to yours. **If the sheet for an animal is in neither place yet, leave out the pages that show it, make the others, and say so at the end.** A later run makes them.
 - Commit and push after every image, so that nothing is lost if you are stopped or reach your image limit.
 - At the end of the first run, finished or not, open one pull request from `art/stories-13-to-30` into `claude/project-thread-hkrwsv`. On later runs, update the one that is open. If the last one is merged, open a new one the same way, for the new pictures only. In its description, count what is made at the very end of the run, not at the start. Do not merge it.
 - Change nothing else in the repository.
@@ -75,7 +75,7 @@ An animal or thing must look exactly the same in every picture: same colors, mar
 
 - The repository is public. Put no person's name, no school and nothing about any real child in files, commits or the pull request.
 - No words, letters, numbers, speech bubbles, music notes, logos, watermarks or borders in any picture. Letters and notes are blank or have only stitched hearts.
-- No people, and no royalty: no king, queen, prince, princess, crown, throne or castle. Do not imitate a named artist, studio, book, toy or film.
+- Read `docs/what-storywood-is.md` on `claude/project-thread-hkrwsv` before the first picture. Every picture fits every line of it, the corners and backgrounds too. Do not imitate a named artist, studio, book, toy or film.
 - Show only the animals and things a line names. Count them.
 
 ## The cut-out sheet
