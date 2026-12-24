@@ -38,7 +38,7 @@
         "put": "Drag k, i, n to the end."
       }
     ],
-    "hint": "Split between the two letters in the middle.",
+    "hint": "Listen for two beats.",
     "why": {
       "sunny": "It has two beats.",
       "sun": "It has one beat.",
@@ -60,7 +60,6 @@
           "rabbit",
           "kitten",
           "mitten",
-          "muffin",
           "puppet",
           "funny",
           "sunny",

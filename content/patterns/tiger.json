@@ -34,7 +34,7 @@
         "away": "Take the y away."
       }
     ],
-    "hint": "Try the first vowel saying its name. If that is not a word, say it short.",
+    "hint": "Listen for two beats.",
     "why": {
       "baby": "It has two beats.",
       "bay": "It has one beat.",
@@ -156,10 +156,6 @@
         {
           "word": "tiny",
           "decoy": "m"
-        },
-        {
-          "word": "tidy",
-          "decoy": "v"
         }
       ]
     },
@@ -177,6 +173,15 @@
       "steps": [
         {
           "word": "seven",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "came",
+      "steps": [
+        {
+          "word": "camel",
           "decoy": "t"
         }
       ]

@@ -42,7 +42,7 @@
         "put": "Drag the a and l into the gap."
       }
     ],
-    "hint": "a and l can say all. In walk and talk, the l is quiet.",
+    "hint": "a and l can say all. Before k, the l is quiet.",
     "why": {
       "walk": "It has a and l together, and the l is quiet.",
       "wake": "It has the magic e, so the a says its name.",

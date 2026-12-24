@@ -31,13 +31,13 @@
       {
         "from": "way",
         "word": "away",
-        "put": "Drag the a to the front.",
+        "put": "Drag the a to the start.",
         "away": "Take the a away."
       },
       {
         "from": "long",
         "word": "along",
-        "put": "Drag the a to the front."
+        "put": "Drag the a to the start."
       }
     ],
     "hint": "At the start of a longer word, a can say uh.",
@@ -216,29 +216,6 @@
       ]
     },
     {
-      "word": "about",
-      "tiles": [
-        "b",
-        "p",
-        "o",
-        "t",
-        "u",
-        "a"
-      ]
-    },
-    {
-      "word": "around",
-      "tiles": [
-        "a",
-        "u",
-        "r",
-        "d",
-        "v",
-        "o",
-        "n"
-      ]
-    },
-    {
       "word": "awake",
       "tiles": [
         "k",
@@ -285,17 +262,6 @@
       ]
     },
     {
-      "word": "aloud",
-      "tiles": [
-        "o",
-        "a",
-        "d",
-        "u",
-        "l",
-        "g"
-      ]
-    },
-    {
       "word": "alike",
       "tiles": [
         "t",
@@ -304,18 +270,6 @@
         "e",
         "l",
         "k"
-      ]
-    },
-    {
-      "word": "amount",
-      "tiles": [
-        "m",
-        "a",
-        "n",
-        "o",
-        "t",
-        "d",
-        "u"
       ]
     }
   ],
