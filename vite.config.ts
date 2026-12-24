@@ -10,5 +10,5 @@ export default defineConfig({
   },
   // iPads that no longer get updates stop at older versions of Safari.
   build: { target: 'safari15' },
-  test: { include: ['src/**/*.test.ts'] },
+  test: { include: ['{src,tools}/**/*.test.ts'] },
 })
