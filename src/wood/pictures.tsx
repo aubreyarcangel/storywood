@@ -12,6 +12,7 @@ type Land = 'green' | 'birch' | 'plum' | 'autumn' | 'blossom' | 'fir' | 'sand'
 type Creature =
   | 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl' | 'duck' | 'chick' | 'moth' | 'hedgehog' | 'kingfisher' | 'mule'
   | 'frog' | 'elephant' | 'puffin' | 'camel' | 'skunk' | 'squirrel' | 'whale' | 'wallaby' | 'ducklings' | 'foxes' | 'hippo' | 'bee' | 'seal' | 'snail' | 'goat' | 'crow' | 'starling' | 'red-panda'
+  | 'chimp' | 'dog' | 'cub' | 'hen'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 const fileOf = (picture: Picture): string => files[`./pictures/${picture}.webp`]!
