@@ -6,7 +6,8 @@
   "label": "ai ay",
   "spokenName": "a and i, a and y.",
   "clearing": "long-vowels",
-  "example": "rain",
+  "example": "train",
+  "signPicture": "train",
   "graphemes": [
     "ai",
     "ay"

@@ -54,9 +54,9 @@ test('every screen opens for a child who has done a little of everything', async
   await saveFor(page, busyRecord())
   for (const place of PLACES) {
     await test.step(place || 'the wood', async () => {
-      await page.goto(`/#/${place}`)
-      // Going to another place on the same page does not start the app again.
-      await page.reload()
+      // Going to another place on the same page does not start the app again, so each has an address of its own. Reloading a page
+      // that is still fetching its pictures made Safari's engine fail about one time in four.
+      await page.goto(`/?open=${encodeURIComponent(place)}#/${place}`)
       await expect(page.getByRole('button').first(), place).toBeVisible()
       expect(await page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].name), place).toBe('Ada')
       expect(errors, place).toEqual([])

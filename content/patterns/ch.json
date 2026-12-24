@@ -6,7 +6,8 @@
   "label": "ch",
   "spokenName": "c and h together.",
   "clearing": "two-letters-one-sound",
-  "example": "chick",
+  "example": "chest",
+  "signPicture": "chest-shut",
   "graphemes": [
     "ch"
   ],

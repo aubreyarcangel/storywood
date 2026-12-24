@@ -20,6 +20,9 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `cheers.json` holds the word shown for a moment when a child finds or spells a word. While it is a draft, the live site shows the sparkles without one.
 - `reading-sheets.json`: the words a printed reading sheet adds to a pattern's own, the screens that open it, and `notBeside`, the words
   that read badly side by side, and `notTogether`, the same for sentences. After changing a pattern's `words` or sentences, read its sheet through: `docs/reading-sheets.md`.
+- `example` in a pattern is the word the voice says after its name, and `signPicture` is the cut-out of that word on its nest's sign. The cut-out
+  is from `src/activities/pieces/pictures/`, and not wood on a wooden sign, or white. Leave it out where no picture shows a word of the lesson clearly, and say so in
+  `src/wood/signs.test.ts`.
 - `partOf` in a pattern names the later one that mixes it with others: *short-i* is part of *short-vowels*. See "A pattern that mixes others" in
   `docs/reading-record.md`. Only the part's own sentences list it in `needs`.
 - `closeWords` in a pattern holds sets for the starting check. A child hears `word`, and `others` are two or three real words

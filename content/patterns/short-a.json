@@ -6,7 +6,8 @@
   "label": "a",
   "spokenName": "Short a.",
   "clearing": "short-vowels",
-  "example": "cat",
+  "example": "hat",
+  "signPicture": "hat",
   "graphemes": [
     "a"
   ],

@@ -10,8 +10,9 @@
 import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
+import { dyeEgg, dyeShell } from './dye.ts'
 import { type Mask, backgroundOf, betweenRows, cardsOf, columnsOf, softEdge } from './mask.ts'
-import { type Names, type Several, sets } from './sheets.ts'
+import { type Names, type PictureSet, type Several, sets } from './sheets.ts'
 
 const FROM = 'docs/art'
 
@@ -22,7 +23,7 @@ interface Piece {
   height: number
 }
 
-async function cutSheet(file: string, sheet: Names): Promise<Piece[]> {
+async function cutSheet(file: string, sheet: Names, eggs: PictureSet['eggs']): Promise<Piece[]> {
   const rows = typeof sheet[0] === 'string' ? [sheet as readonly string[]] : (sheet as readonly (readonly string[])[])
   const { data, info } = await sharp(`${FROM}/${file}.png`).toColorspace('srgb').ensureAlpha().raw().toBuffer({ resolveWithObject: true })
   const { width, height } = info
@@ -35,15 +36,30 @@ async function cutSheet(file: string, sheet: Names): Promise<Piece[]> {
   })
   const alpha = softEdge(thing)
   for (let i = 0; i < alpha.length; i++) data[i * 4 + 3] = alpha[i]!
-  return Promise.all(
-    boxes.map(async ({ box, name }) => {
-      const { data: webp, info: size } = await sharp(data, { raw: { width, height, channels: 4 } })
-        .extract(box)
-        .webp({ quality: 86, alphaQuality: 95 })
-        .toBuffer({ resolveWithObject: true })
-      return { file: `${name}.webp`, webp, width: size.width, height: size.height }
+  const pieces = await Promise.all(
+    boxes.map(async ({ box, name = '' }) => {
+      const cut = await sharp(data, { raw: { width, height, channels: 4 } }).extract(box).png().toBuffer()
+      if (!eggs) return [await pieceOf(name, cut)]
+      if (name === 'egg') return Promise.all(Object.entries(eggs).map(async ([creature, egg]) => pieceOf(`${creature}-egg`, await dyeEgg(cut, egg), EGG_WIDTH)))
+      const creature = /^(.+)-hatching$/.exec(name)?.[1]
+      if (!creature) return [await pieceOf(name, cut)]
+      const egg = eggs[creature]
+      if (!egg) throw new Error(`${creature} has no egg. Add one to tools/pictures/eggs.ts`)
+      return [await pieceOf(name, await dyeShell(cut, egg))]
     }),
   )
+  return pieces.flat()
+}
+
+/** Every egg is on the first screen, and none is drawn wider than this. */
+const EGG_WIDTH = 180
+
+async function pieceOf(name: string, picture: Buffer, widest?: number): Promise<Piece> {
+  const { data: webp, info } = await sharp(picture)
+    .resize({ ...(widest && { width: widest }), withoutEnlargement: true })
+    .webp({ quality: 86, alphaQuality: 95 })
+    .toBuffer({ resolveWithObject: true })
+  return { file: `${name}.webp`, webp, width: info.width, height: info.height }
 }
 
 /** Cuts a grid of whole pictures apart. */
@@ -104,10 +120,10 @@ async function shrinkScene(name: string, widest: number): Promise<Piece> {
 
 // Everything is cut before anything is written.
 const cut = await Promise.all(
-  sets.map(async ({ to, sheets, scenes, sceneWidth, cards = {}, several = {} }) => {
+  sets.map(async ({ to, sheets, scenes, sceneWidth, cards = {}, several = {}, eggs }) => {
     const pieces = (
       await Promise.all([
-        ...Object.entries(sheets).filter(([file]) => made(file)).map(([file, names]) => cutSheet(file, names)),
+        ...Object.entries(sheets).filter(([file]) => made(file)).map(([file, names]) => cutSheet(file, names, eggs)),
         ...Object.entries(cards).filter(([file]) => made(file)).map(([file, names]) => cutCards(file, names, sceneWidth)),
         ...scenes.map(async (name) => [await shrinkScene(name, sceneWidth)]),
       ])

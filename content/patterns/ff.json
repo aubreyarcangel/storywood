@@ -6,7 +6,8 @@
   "label": "ff ll",
   "spokenName": "f f, l l, s s and z z.",
   "clearing": "short-vowels",
-  "example": "hill",
+  "example": "bell",
+  "signPicture": "bell",
   "graphemes": [
     "ff",
     "ll",

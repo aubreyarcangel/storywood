@@ -5,6 +5,8 @@
 import type { ReactNode } from 'react'
 import type { ClearingId, PatternId } from '../content/types'
 import type { PatternView } from '../record'
+import { type Piece as Cutout, pieceNamed } from '../activities/pieces/pieces'
+import { signWithPicture } from './layout'
 import sizes from './pictures/sizes.json'
 
 type Picture = keyof typeof sizes
@@ -76,8 +78,9 @@ export function MatArt({ clearing }: { clearing: ClearingId }) {
   )
 }
 
-/** The owner has not approved which creature belongs to which pattern. Each one's name uses its pattern: the hedgehog is Spike. */
-const CREATURES: Record<PatternId, Creature> = {
+/** The owner has not approved which creature belongs to which pattern. Each one's name uses its pattern: the hedgehog is Spike.
+ *  A new one also needs its egg, in `tools/pictures/eggs.ts`. */
+export const CREATURES: Record<PatternId, Creature> = {
   'short-a': 'cat',
   'short-i': 'chimp',
   'short-o': 'dog',
@@ -118,8 +121,9 @@ const CREATURES: Record<PatternId, Creature> = {
 const CREATURE_SCALE = 0.29
 
 function CreatureArt({ pattern, stage }: { pattern: PatternId; stage: PatternView['creature'] }) {
-  if (stage === 'egg') return <Piece picture="egg" width={74} foot={24} />
-  const picture: Picture = `${CREATURES[pattern] ?? 'owl'}-${({ baby: 'hatching', growing: 'baby', grown: 'grown' } as const)[stage]}`
+  const creature = CREATURES[pattern] ?? 'owl'
+  if (stage === 'egg') return <Piece picture={`${creature}-egg`} width={74} foot={24} />
+  const picture: Picture = `${creature}-${({ baby: 'hatching', growing: 'baby', grown: 'grown' } as const)[stage]}`
   return <Piece picture={picture} width={sizes[picture].width * CREATURE_SCALE} foot={30} />
 }
 
@@ -151,9 +155,12 @@ export function NestArt({ pattern, stage, changed = false }: NestProps) {
 const TILE = 80
 const TILE_END = 22
 
-/** A chunky wooden tile with a pattern's label on it. A wide one stretches the middle and keeps its corners round. */
-export function TileArt({ label }: { label: string }) {
-  const width = Math.max(92, label.length * 26 + 40)
+/** A chunky wooden tile with a pattern's label on it, and a cut-out beside the letters where one is named. A wide tile stretches the middle and
+ *  keeps its corners round. */
+export function TileArt({ label, picture }: { label: string; picture?: string | undefined }) {
+  const piece = picture === undefined ? undefined : pieceNamed(picture)
+  const sign = piece && signWithPicture(label)
+  const width = sign?.width ?? Math.max(92, label.length * 26 + 40)
   const share = (sizes.tile.width * TILE_END) / TILE
   const end = (from: number, x: number) => (
     <svg x={x} width={TILE_END} height={TILE} viewBox={`${from} 0 ${share} ${sizes.tile.height}`} preserveAspectRatio="none">
@@ -166,11 +173,19 @@ export function TileArt({ label }: { label: string }) {
       {end(0, -width / 2)}
       {end(sizes.tile.width - share, width / 2 - TILE_END)}
       <rect className="ring" x={-width / 2} width={width} height={TILE} rx="12" fill="transparent" />
-      <text className="tile-label" y="56">
-        {label}
-      </text>
+      <g transform={sign && `translate(0 ${TILE / 2}) scale(${sign.scale}) translate(0 ${-TILE / 2})`}>
+        {piece && sign && <SignPicture piece={piece} x={sign.pictureAt} room={sign.room} />}
+        <text className="tile-label" x={sign?.lettersAt ?? 0} y="56">
+          {label}
+        </text>
+      </g>
     </>
   )
+}
+
+function SignPicture({ piece: { file, width, height }, x, room }: { piece: Cutout; x: number; room: number }) {
+  const scale = Math.min(room / width, (room - 2) / height)
+  return <image href={file} x={x - (width * scale) / 2} y={TILE / 2 - 1 - (height * scale) / 2} width={width * scale} height={height * scale} />
 }
 
 /** Shows that a chosen nest opens with another tap. It is the arrow of the Next button. */

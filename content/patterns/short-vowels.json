@@ -6,7 +6,8 @@
   "label": "e i o u",
   "spokenName": "Short e, i, o and u.",
   "clearing": "short-vowels",
-  "example": "pig",
+  "example": "bug",
+  "signPicture": "bug",
   "graphemes": [
     "e",
     "i",
