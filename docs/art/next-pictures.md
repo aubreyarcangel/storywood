@@ -27,11 +27,29 @@ or left out.
 ## Git, and how to carry on
 
 - Work on the branch `art/next-pictures`. If it exists, carry on from it. If not, start it from `claude/project-thread-nlkaau`.
-- Every path below is inside `docs/art/`. A picture is finished when its file is there and pushed. Make only what is missing, in the order below.
+- Every path below is inside `docs/art/`. A picture is finished when its file is there and pushed. Make what is under "Make these again" first, then only what is missing, in the order below.
 - These instructions can change between runs. Read the newest copy on `claude/project-thread-nlkaau`, even if your branch has an older one.
 - Commit and push after every group, so that nothing is lost if you are stopped.
 - At the end of the first run, finished or not, open one pull request from `art/next-pictures` into `claude/project-thread-nlkaau`. On later runs, update it. Do not merge it.
 - Change nothing else in the repository.
+
+## Make these again
+
+These were made, but something in them has to change. Keep everything that is not mentioned as it is: attach the picture that
+exists as a reference. Save the new one over the old one. Then list it under "Made again" in `next-pictures-made.md`, and on a
+later run leave out what is already listed there.
+
+1. `stories/things-3.png`: two changes, and both are in its line in Part 1. The bus must be long, with a row of windows, because it now differs from the van only in color and a child has to tell them apart. The shed must look like a garden shed and not like a cupboard.
+2. `stories/hop-in-1.png` to `stories/hop-in-5.png`: the same scenes with the new long bus.
+3. `places/homes-1.png`: only the shed changes, to match the new one, with its door open.
+4. `stories/the-note-7.png`: the shed is the green one with the pointed roof from `stories/the-note-6.png`, with its door open.
+5. `stories/the-note-8.png` and `stories/the-note-9.png`: the friends wear the party hats they have on page 7: pig plum, cow mustard, mouse pale blue. The fox's stays red.
+6. `stories/the-note-10.png`: the fox's hat is red, the pig's plum, the cow's mustard and the mouse's pale blue.
+7. `sentences/dog-can-dash-to-shed.png` and `sentences/pig-can-dash-to-shed.png`: the shed is the new one from `stories/things-3.png`.
+8. `stories/snake-at-the-shop-8.png`: the dog is in the rug, rolled up in it with only its happy face and front paws showing, still rolling, while the snake cheers.
+9. `creatures/creature-moth.png`: a moth's face with no beak, as its line in Part 2 now says. It looks like the owl.
+10. `sentences/duck-sat-with-moth.png` and `sentences/chimp-sat-with-moth.png`, if they were made with the old moth.
+11. `pieces/food-2.png`: only the tin can changes, to shiny metal. It looks like a spool of thread.
 
 ## Look
 
@@ -70,10 +88,8 @@ tell apart at the size of a playing card. Pale things need a slightly darker sti
 
 Two cut-out sheets first:
 
-- stories/things-3.png: a small red felt bug with dark spots and a happy face; a long mustard-yellow bus seen from the side, with a row of four big open windows, an open door at the front and a flat roof; a short sky blue van seen from the side, half as long as the bus, with one very large open window and a flat roof; a small green garden shed with its doors shut and a flat-topped roof.
+- stories/things-3.png: a small red felt bug with dark spots and a happy face; a long mustard-yellow bus seen from the side, with a row of four big open windows, an open door at the front and a flat roof; a short sky blue van seen from the side, half as long as the bus, with one very large open window and a flat roof; a small green garden shed with a pointed, gently sloping roof and one shut maple door, the same as the shed in `stories/the-note-6.png` but with no ribbon or note.
 - stories/things-4.png: the green snake with mustard spots, happy; a big red felt robe with no hanger, standing open at the neck as if someone could pop up out of it; a brown felt rug lying flat; a red rose with a stem and two leaves.
-
-A child has to tell the bus from the van at a glance. If things-3.png already exists with a bus and a van of nearly the same shape, make that sheet again, and any page that shows the old bus.
 
 Then the pages. Each is 1536 x 1024 and fills the whole picture, with no white background. Keep the action in the middle,
 because the edges may be cropped. The bug is tiny, the mouse is small and the cow is the biggest.
@@ -124,7 +140,7 @@ two thirds of the grown height, then grown. All are happy and face us, and stand
 
 - creatures/creature-duck.png: a yellow duck with an orange bill.
 - creatures/creature-chick.png: a round, fluffy, pale yellow chick with a tiny orange beak, plainly different from the duck.
-- creatures/creature-moth.png: a plump, friendly moth with big soft plum and mustard wings and feathery feelers.
+- creatures/creature-moth.png: a plump, friendly moth with big soft plum and mustard wings and feathery feelers. It has a round insect face with big eyes and a small smile, and no beak, so that nobody takes it for the owl.
 - creatures/creature-hedgehog.png: a hedgehog with soft, rounded brown felt spikes and a cream face.
 - creatures/creature-kingfisher.png: a bright blue and orange kingfisher with a long beak.
 - creatures/creature-mule.png: a gray-brown mule with long ears and a short dark mane.
@@ -137,7 +153,7 @@ Animals and people sit or stand facing us, full body, happy, with their hands or
 - pieces/animals-3.png: a brown rat with a long tail, plainly different from the small gray mouse; a purple-gray bat with open wings; an orange fish; a brown chimp.
 - pieces/people.png: four felt dolls: a man in a green sweater, a kid in dungarees with short curly hair, a clown with a red nose and a colorful suit, a king in a plum robe and gold crown. Give each doll a different skin tone and different hair.
 - pieces/food.png: a baked ham, a jar of red jam with no label, an orange yam, a purple grape, a golden potato chip.
-- pieces/food-2.png: a lime, a gray tin can with no label, a cream note with a small stitched heart, an open map with only felt hills, a path and a tree on it.
+- pieces/food-2.png: a lime, a shiny silver metal tin can with ridges round it and no label, a cream note with a small stitched heart, an open map with only felt hills, a path and a tree on it.
 - pieces/clothes.png: a blue cap with a brim, a plum cape, a red party gown, a gold crown, a striped sock.
 - pieces/tools.png: a handheld folding fan, a black frying pan seen from slightly above, a blue pen, a safety pin that is closed, a roll of mustard tape.
 - pieces/tools-2.png: a wooden rake, a striped walking cane, a brass lock, a round clock with dots instead of numbers, a short stick.
@@ -158,7 +174,7 @@ The app puts an animal in, or on, each of these. So where the list says OPEN, ma
 - places/open-1.png: a cloth bag, OPEN at the top; a tin wash tub, OPEN; a white bath with maple feet, OPEN.
 - places/open-2.png: a blue cup, OPEN; a plum cooking pot, OPEN; a sun hat turned upside down, OPEN; a maple treasure chest with its lid up, OPEN.
 - places/ground-1.png: a round brown mud puddle, a blue lake with a grassy edge, a round hole in a low grassy mound, OPEN. All seen from slightly above.
-- places/homes-1.png: a small house with a very wide OPEN doorway and a FLAT-topped roof ridge; a round hut with a straw roof and a very wide OPEN doorway; a small green shed, the same as the one in stories/things-3.png, with its doors wide OPEN.
+- places/homes-1.png: a small house with a very wide OPEN doorway and a FLAT-topped roof ridge; a round hut with a straw roof and a very wide OPEN doorway; a small green shed with a pointed roof, the same as the one in stories/things-3.png, with its one door wide OPEN.
 - places/homes-2.png: a little shop with a striped awning and one very wide OPEN front; a round gray cave with flowers round its very wide OPEN mouth.
 - places/ride-1.png: a small red plane seen from the side with a big OPEN seat; a blue truck seen from the side with a big OPEN back.
 - places/ride-2.png: a sailing ship seen from the side with a big OPEN deck and a low rail; a playground slide seen from the side; a swing with a wide maple seat in its frame.
