@@ -117,7 +117,7 @@ export const waysOn: Readonly<Record<string, Way>> = {
   couch: stand(0.5, 0.74, 66),
   desk: stand(0.5, 0.1, 62),
   donkey: { ...stand(0.7, 0.45, 46), piece: 'donkey-side' },
-  fern: stand(0.5, 0.2, 60),
+  fern: stand(0.5, 0.3, 60),
   fort: stand(0.5, 0.06, 60),
   gate: stand(0.5, 0.09, 60),
   grass: stand(0.5, 0.96, 66),
