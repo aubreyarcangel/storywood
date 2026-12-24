@@ -17,14 +17,15 @@ interview, so read it first. `docs/pattern-order.md` is the approved list of pat
 
 - **Nothing a child sees or hears is negative or rude**: words, stories, questions, spoken lines, wrong tiles and pictures. The
   owner should never have to ask for this check. Every time you write or change content, before you show it to anyone:
-  1. Run `node content/check.mjs`. It fails on negative and rude words, and on those a wrong tile makes.
+  1. Run `node content/check.mjs`. It fails on negative and rude words, on those a wrong tile makes, and on
+     sounds that are not American English.
   2. Read every new line, wrong answer and picture through yourself, against "Read it through" in `content/README.md`. The check cannot see meaning.
   3. Fix what you find, then say in the hand-back that you did both, and what you changed.
 
 ## Before the owner reads new content
 
 1. The three steps above are done.
-2. An agent that did not write it goes through `docs/content-review.md`.
+2. An agent that did not write it goes through `docs/content-review.md`, and then reads it as an American reading specialist, the last part of that page.
 3. The fixes are in. The ask says what changed since the owner last read it.
 
 ## Before a merge

@@ -1,0 +1,23 @@
+import { expect, it } from 'vitest'
+import { notAmerican, voiceNotAmerican } from '../../content/american.mjs'
+
+it('takes the American sounds of a word', () => {
+  for (const [word, parts] of [
+    ['been', 'b ee:i n'], ['tube', 't u_e:oo b'], ['bath', 'b a th'], ['dog', 'd o g'], ['ball', 'b a:aw ll'],
+    ['basket', 'b a s / k e t'], ['rabbit', 'r a b / b i t'], ['beanstalk', 'b ea n | s t al:aw k'],
+  ] as const) expect(notAmerican(word, parts), word).toEqual([])
+})
+
+it('stops British sounds, and words nobody has looked up', () => {
+  for (const [word, parts] of [['been', 'b ee n'], ['tube', 't y:y u_e:oo b'], ['bath', 'b ar th'], ['shone', 'sh o n']] as const) {
+    expect(notAmerican(word, parts), word).toHaveLength(1)
+  }
+  expect(notAmerican('zibble', 'z i b')[0]).toContain('look it up')
+})
+
+it('stops a wrong sound the voice is told to say, in a word or marked in a line', () => {
+  const real = () => true
+  expect(voiceNotAmerican({ words: { buzz: 'bˈʊz' }, lines: {} }, real)).toHaveLength(1)
+  expect(voiceNotAmerican({ words: {}, lines: { 'Spell buzz.': 'Spell [buzz](/bˈʊz/).' } }, real)).toHaveLength(1)
+  expect(voiceNotAmerican({ words: { buzz: 'bˈʌz', seat: 'sˈiːt' }, lines: {} }, real)).toEqual([])
+})

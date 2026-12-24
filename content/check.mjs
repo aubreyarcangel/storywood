@@ -1,5 +1,6 @@
 // Checks everything in this folder. Run: node content/check.mjs
 import { readFileSync, readdirSync } from 'node:fs';
+import { notAmerican, voiceNotAmerican } from './american.mjs';
 import { chainTry, rudeInTiles, spellingTries, wrongWithLine, wrongWithTry } from './kind-words.mjs';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
@@ -243,6 +244,10 @@ for (const { word, parts } of trickyWords) {
   expect(!rudeInTiles(word, spare, tiles), `${word}: the tiles can be read as a rude word`);
 }
 for (const { word } of practice) expect(tricky.has(word.toLowerCase()), `${word}: is in tricky-word-practice.json but is not a tricky word`);
+
+// Every word has the sounds an American dictionary gives it, as the lesson says it and as the voice is told to say it.
+for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) => [t.word, t.parts])]) problems.push(...notAmerican(word, parts));
+problems.push(...voiceNotAmerican(load('../tools/voice/pronounce.json'), real));
 
 problems.forEach((problem) => console.error(problem));
 process.exit(problems.length ? 1 : 0);

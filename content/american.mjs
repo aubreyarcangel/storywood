@@ -1,0 +1,91 @@
+// Holds every word to an American dictionary: CMUdict, made at Carnegie Mellon for American English. check.mjs runs it.
+// It settles which sounds a word has. It cannot settle how a recording sounds: tools/voice/README.md says how to check that.
+import { dictionary } from 'cmu-pronouncing-dictionary';
+import { SOUNDS, USUAL_SOUND } from '../src/content/sounds.ts';
+
+const ARPABET = {
+  a: 'AE', e: 'EH', i: 'IH', o: 'AA', u: 'AH', uh: 'AH', ay: 'EY', ee: 'IY', igh: 'AY', oh: 'OW', you: 'Y UW', oo: 'UW', uu: 'UH', ow: 'AW',
+  oy: 'OY', aw: 'AO', ar: 'AA R', or: 'AO R', er: 'ER', b: 'B', k: 'K', d: 'D', f: 'F', g: 'G', h: 'HH', j: 'JH', l: 'L', m: 'M', n: 'N',
+  ng: 'NG', p: 'P', r: 'R', s: 'S', t: 'T', v: 'V', w: 'W', y: 'Y', z: 'Z', sh: 'SH', ch: 'CH', th: 'TH', dh: 'DH', zh: 'ZH', ks: 'K S', kw: 'K W',
+};
+for (const sound of Object.keys(SOUNDS)) if (!ARPABET[sound]) throw new Error(`american.mjs does not know the sound "${sound}"`);
+
+// The sounds of the voice's own spelling (misaki's), as pronounce.json writes them.
+const VOICE = {
+  A: 'EY', I: 'AY', O: 'OW', W: 'AW', Y: 'OY', i: 'IY', u: 'UW', ɑ: 'AA', ɔ: 'AO', o: 'AO', æ: 'AE', ɛ: 'EH', e: 'EH', ɪ: 'IH', ᵻ: 'IH', ʌ: 'AH',
+  ə: 'AH', ɐ: 'AH', ʊ: 'UH', ɡ: 'G', ŋ: 'NG', ʃ: 'SH', ʧ: 'CH', ʤ: 'JH', θ: 'TH', ð: 'DH', ʒ: 'ZH', j: 'Y', ɹ: 'R', h: 'HH', ɾ: 'T', T: 'T',
+};
+
+/** Words the dictionary lacks, or has another way, with what an American dictionary says. Look a word up before adding it. */
+const LOOKED_UP = {
+  squish: 'S K W IH1 SH', // Merriam-Webster
+  woof: 'W UH1 F', // Merriam-Webster gives the sound of book first, for a dog
+  giraffe: 'JH AH0 R AE1 F', // CMUdict runs its first two sounds into one
+  around: 'AH0 R AW1 N D', // the same
+  // Merriam-Webster has these sounds too. CMUdict lists another way first, or another word spelled the same.
+  our: 'AW1 R',
+  was: 'W AH1 Z',
+  and: 'AE1 N D',
+  wind: 'W IH1 N D',
+  thirty: 'TH ER1 T IY0',
+};
+/** Said near the vowel of its word and not in it, because this voice then sounds right. Three listeners heard each one as its word. */
+const TUNED = new Set(['met', 'step', 'send']);
+
+const bare = (sounds) => sounds.replace(/\d/g, '').split(' ');
+// Americans differ on the vowels of hot and dog, and many use one for both, so either counts.
+const same = (a, b) => a === b || ('AA AO'.includes(a) && 'AA AO'.includes(b));
+// A vowel with no stress goes soft, and dictionaries write it as uh or ih: the end of *basket*, the start of *behind*.
+const SOFT = new Set(['AH', 'IH', 'EH', 'IY']);
+
+function matches(ours, american) {
+  const theirs = american.split(' ');
+  if (ours.length !== theirs.length) return false;
+  return theirs.every((sound, i) => same(ours[i], bare(sound)[0]) || (/^(AH|IH)0$/.test(sound) && SOFT.has(ours[i])));
+}
+
+const known = (word) => LOOKED_UP[word] ?? dictionary[word];
+const soundsOf = (parts) => parts.split(' ').filter((part) => part !== '/').flatMap((part) => {
+  const [spelling, sound] = part.replace('+', '').split(':');
+  return (ARPABET[sound ?? USUAL_SOUND[spelling]] ?? '?').split(' ');
+});
+// *rab bit* writes both b's, and the word is said with one.
+const saidOnce = (parts, sounds) => (parts.includes('/') ? sounds.filter((sound, i) => sound !== sounds[i - 1]) : sounds);
+const spell = (half) => {
+  let quiet = '';
+  return half.split(' ').filter((part) => part !== '/').map((part) => {
+    const letters = part.split(':')[0].replace('+', '');
+    const out = letters.includes('_') ? letters[0] : letters + quiet;
+    quiet = letters.includes('_') ? letters.at(-1) : '';
+    return out;
+  }).join('');
+};
+
+/** What is not American in how a word is split into sounds. The two words in one that the dictionary lacks, such as *beanstalk*, are looked up apart. */
+export function notAmerican(word, parts) {
+  const halves = known(word.toLowerCase()) ? [parts.replace(' | ', ' ')] : parts.split(' | ');
+  return halves.flatMap((half) => {
+    const text = halves.length > 1 ? spell(half) : word.toLowerCase();
+    const american = known(text);
+    if (!american) return [`${text} is not in the American dictionary: look it up in Merriam-Webster, and add it to LOOKED_UP in american.mjs`];
+    const ours = saidOnce(half, soundsOf(half));
+    return matches(ours, american) ? [] : [`${word}: its parts say ${ours.join(' ')}, and American English says ${american}`];
+  });
+}
+
+/** What is not American in a word's own entry in tools/voice/pronounce.json, such as "bˈʊz", which is *buzz* with the vowel of *book*. */
+function saidWrong(word, phonemes) {
+  const american = known(word);
+  if (!american || TUNED.has(word)) return [];
+  const sounds = [...phonemes.replace(/[ˈˌːʰ ]/g, '').replace('oʊ', 'O').replace('Oʊ', 'O').replace(/[ɜə]ɹ/g, 'R')]
+    .map((one) => (one === 'R' ? 'ER' : (VOICE[one] ?? one.toUpperCase())));
+  const ours = sounds.filter((sound, i) => sound !== sounds[i - 1]);
+  return matches(ours, american) ? [] : [`pronounce.json says ${word} as ${phonemes} (${ours.join(' ')}), and American English says ${american}`];
+}
+
+/** Checks the voice's own entries: whole words, and words marked inside a line. `real` keeps out letters and lone sounds. */
+export function voiceNotAmerican({ words, lines }, real) {
+  const marked = Object.values(lines).flatMap((line) => [...line.matchAll(/\[([a-z]{2,})\]\(\/([^)]*)\/\)/gi)].map(([, word, said]) => [word.toLowerCase(), said]));
+  const wrong = [...Object.entries(words), ...marked].filter(([word]) => real(word)).flatMap(([word, said]) => saidWrong(word, said));
+  return [...new Set(wrong)];
+}

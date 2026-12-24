@@ -7,10 +7,13 @@ one soft note after a right answer, in `src/voice/chime.ts`.
 ```sh
 python3.12 -m venv venv && venv/bin/pip install -r tools/voice/requirements.txt && venv/bin/pip install --no-deps misaki==0.9.4
 npm run -s voice:list > list.tsv
+venv/bin/python tools/voice/american.py list.tsv
 venv/bin/python tools/voice/record.py list.tsv
 ```
 
-It needs Python 3.12 or older, because of misaki. Run the last two after any change to `content/`. They record only what is new, delete what is no longer said, and write
+It needs Python 3.12 or older, because of misaki. Run the last three after any change to `content/`. `american.py`
+finds what the voice would say wrongly before anything is recorded: *am* as "A.M.", *catch* as "ketch", "sss" as three letters, and lines
+garbled where a sentence ends in a marked letter. `record.py` records only what is new, deletes what is no longer said, and writes
 `src/voice/clips.json`, which the app reads. Until then the device's own voice says anything that has no recording.
 The first run downloads the model (about 340 MB).
 
