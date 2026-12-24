@@ -5,8 +5,8 @@ const approved = (file: string) => ({ file, approval: 'approved' })
 const draft = (file: string) => ({ file, approval: 'draft' })
 
 it('leaves out drafts that can be missing, and builds', () => {
-  const files = [approved('lines.json'), approved('patterns/sh.json'), draft('patterns/ou.json'), draft('stories/a-story.json'), draft('pieces.json'), draft('build-sentences.json')]
-  expect(liveSite(files)).toEqual({ leftOut: ['patterns/ou.json', 'stories/a-story.json', 'pieces.json', 'build-sentences.json'], stops: [] })
+  const files = [approved('lines.json'), approved('patterns/sh.json'), draft('patterns/ou.json'), draft('stories/a-story.json'), draft('pieces.json'), draft('build-sentences.json'), draft('cheers.json'), draft('tricky-word-practice.json'), draft('lesson-lines.json')]
+  expect(liveSite(files)).toEqual({ leftOut: ['patterns/ou.json', 'stories/a-story.json', 'pieces.json', 'build-sentences.json', 'cheers.json', 'tricky-word-practice.json', 'lesson-lines.json'], stops: [] })
 })
 
 it('does not build while wording every screen needs is a draft', () => {

@@ -1,5 +1,6 @@
 import { Fragment, useRef, useState, type ReactNode } from 'react'
 import type { Chain, Pattern } from '../../content/types'
+import type { Answer } from '../../record'
 import { ChainQuestion } from '../questions/ChainQuestion'
 import type { QuestionProps } from '../questions/types'
 import { firstAsking, moveOn } from './plan'
@@ -18,8 +19,13 @@ export function EachInTurn<T>({ items, onDone, children }: EachProps<T, () => vo
   return <Fragment key={at}>{children(item, () => (at + 1 < items.length ? setAt(at + 1) : onDone()))}</Fragment>
 }
 
+interface OnMiss {
+  /** A question was missed. One that has come back does not count again. */
+  onMiss?: (() => void) | undefined
+}
+
 /** Asks questions one at a time. A missed one comes back once, after the others. */
-export function EachQuestion<Q>({ items, onDone, children }: EachProps<Q, QuestionProps>) {
+export function EachQuestion<Q>({ items, onMiss, onDone, children }: EachProps<Q, QuestionProps> & OnMiss) {
   const [waiting, setWaiting] = useState(() => firstAsking(items))
   const [asked, setAsked] = useState(0)
   const missed = useRef(false)
@@ -34,18 +40,26 @@ export function EachQuestion<Q>({ items, onDone, children }: EachProps<Q, Questi
     setAsked(asked + 1)
   }
 
+  const { question, again } = now
+  function onAnswer(answer: Answer) {
+    missed.current = answer === 'missed'
+    if (missed.current && !again) onMiss?.()
+  }
+
   return (
     <Fragment key={asked}>
-      {children(now.question, { onAnswer: (answer) => (missed.current = answer === 'missed'), onDone: next })}
+      {children(question, { onAnswer, onDone: next })}
     </Fragment>
   )
 }
 
 /** A chain, one change after another. */
-export function ChainScreen({ chain, pattern, onDone }: { chain: Chain; pattern: Pattern; onDone: () => void }) {
+export function ChainScreen({ chain, pattern, onMiss, onDone }: { chain: Chain; pattern: Pattern; onDone: () => void } & OnMiss) {
   return (
     <EachInTurn items={chain.steps.map((step, i) => ({ step, from: chain.steps[i - 1]?.word ?? chain.start }))} onDone={onDone}>
-      {({ step, from }, next) => <ChainQuestion from={from} step={step} pattern={pattern} onDone={next} />}
+      {({ step, from }, next) => (
+        <ChainQuestion from={from} step={step} pattern={pattern} onAnswer={(answer) => answer === 'missed' && onMiss?.()} onDone={next} />
+      )}
     </EachInTurn>
   )
 }

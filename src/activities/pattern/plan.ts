@@ -1,4 +1,5 @@
 import type { TrickyWord } from '../../content/spellings'
+import type { Misses } from '../../record'
 import type { Chain, OtherSound, Pattern, PatternId, RuleBreakers, Sentence, SpellingWord, Word } from '../../content/types'
 
 /** Two words on screen. The voice asks for one of them. */
@@ -84,6 +85,15 @@ export function planSteps({ pattern, warmUpFrom, sentence, together = false, isT
     ...(newTricky.length > 0 ? [{ kind: 'tricky', words: newTricky } as const] : []),
     ...(sentence ? [{ kind: 'sentence', sentence, together } as const] : []),
   ]
+}
+
+/** How many misses a part of the lesson may have and still have gone well. Spell Book's rule. */
+const MISSES_ALLOWED = 1
+
+/** The step after `at`. Rule breakers are only for a child who found the lesson easy enough: one miss at most in the pairs, and one in the chains. */
+export function stepAfter(steps: readonly Step[], at: number, { pair, chain }: Misses): number {
+  const wentWell = pair <= MISSES_ALLOWED && chain <= MISSES_ALLOWED
+  return steps[at + 1]?.kind === 'rule-breakers' && !wentWell ? at + 2 : at + 1
 }
 
 /** A question waiting to be asked. `again` marks one that has come back after a miss. */

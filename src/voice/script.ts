@@ -24,9 +24,11 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
     ...(['lessonTap', 'readAsk', 'sentenceAsk', 'listen', 'done'] as const).map((name) =>
       sayLine(line(name)),
     ),
+    sayLine(pattern.spokenName),
     ...pattern.lesson.lines.map(sayLine),
     ...(pattern.otherSound ? [sayLine(pattern.otherSound.line)] : []),
     ...pairs.flatMap((word) => [about('pairAsk')(word), about('pairMiss')(word)]),
+    ...pattern.closeWords.sets.map(({ word }) => about('pairAsk')(word)),
     ...made.map(about('chainAsk')),
     ...spelled.map(about('spellAsk')),
     ...[...pairs, ...made, ...spelled].map(about('yes')),

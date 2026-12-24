@@ -152,6 +152,16 @@
   width: min(100%, 48rem);
 }
 
+/* Four words, two by two, all on the screen at once. */
+.pair[data-count='4'] {
+  gap: clamp(1.1rem, 3vw, 2rem);
+}
+
+.pair[data-count='4'] .word-card {
+  min-height: clamp(6.5rem, 22vh, 12rem);
+  font-size: clamp(2.5rem, min(11vw, 13vh), 5.5rem);
+}
+
 /* A long word gets smaller letters, and so does the word beside it: helping, help. */
 .pair:has(.letters > :nth-child(6)) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
