@@ -1,6 +1,6 @@
 {
-  "approval": "draft",
-  "note": "The words on a printed reading sheet that do not come from its pattern, and the screens that open it. While this is a draft, the live site has no reading sheets. `notBeside` holds words of one pattern that read badly together. They are never set side by side, or one under the other. `notTogether` holds sentences that are never on the same sheet.",
+  "approval": "approved",
+  "note": "The words on a printed reading sheet that do not come from its pattern, and the screens that open it. The live site has reading sheets only while this is approved. `notBeside` holds words of one pattern that read badly together. They are never set side by side, or one under the other. `notTogether` holds sentences that are never on the same sheet.",
   "notBeside": [
     ["mug", "men"], ["wet", "bed"], ["hush", "shut"], ["bone", "hole"], ["bone", "pole"], ["bone", "poke"], ["pole", "poke"], ["hole", "poke"], ["nose", "poke"], ["back", "luck"], ["lick", "duck"], ["kick", "duck"],
     ["lick", "pick"], ["mine", "wife"], ["bite", "wife"], ["ride", "wife"], ["long", "thing"], ["kiss", "off"], ["smell", "doll"], ["smell", "dress"],
