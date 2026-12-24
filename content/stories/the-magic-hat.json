@@ -7,7 +7,7 @@
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "ch", "th", "i_e", "ng", "u_e", "start-blends", "end-blends", "open", "ee", "ow", "or", "er", "y_ee", "oobook", "soft_c", "soft_g", "rabbit"],
   "trickyWords": ["a", "the", "and", "to", "of", "was"],
   "pages": [
-    { "text": "Rabbit had a magic hat. He set it on the stage. Kitten and Gerbil sat down to see the show.", "picture": "A rabbit on a high wooden stage sets down a tall black hat, and a kitten and a gerbil sit on the grass in front" },
+    { "text": "Rabbit had a magic hat. She set it on the stage. Kitten and Gerbil sat down to see the show.", "picture": "A rabbit on a high wooden stage sets down a tall black hat, and a kitten and a gerbil sit on the grass in front" },
     { "text": "Tap, tap! Out of the hat came a muffin.", "picture": "The rabbit taps the hat, and a muffin rises out of it" },
     { "text": "Tap, tap! Out came an orange. Tap, tap! Out came a mitten.", "picture": "The rabbit holds an orange and a red mitten beside the hat, and the kitten and the gerbil clap" },
     { "text": "Tap, tap! Out came a huge picnic basket. How did it fit in the hat?", "picture": "A picnic basket, far wider than the hat, comes up out of it, and the gerbil stares with its mouth open in a smile" },

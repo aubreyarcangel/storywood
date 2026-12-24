@@ -52,6 +52,11 @@ describe('patterns that are part of one the child has', () => {
     expect(metNow(now)).toEqual(['sh', 'short-a', 'short-i', 'short-vowels'])
   })
 
+  it('leaves out a missed one even when the others were lessons', () => {
+    const learned = play([[1, finished('short-a')], [2, finished('short-i')]], playBefore([]))
+    expect(metNow(play([[5, found('short-vowels')]], learned))).toEqual(['short-a', 'short-i', 'short-vowels'])
+  })
+
   it('does nothing for a child who learns them in order', () => {
     const now = play([[1, finished('short-a')], [1, finished('short-i')]], playBefore([]))
     expect(metNow(now)).toEqual(['short-a', 'short-i'])
@@ -109,5 +114,29 @@ describe('saving them', () => {
     expect(partOf(saving)).toMatchObject({ wantsPractice: true, checkedOn: jan(6) })
     const opened = withParts(learnedBefore, catalog, jan(10))
     expect(mergeRecords(missed, opened).patterns['short-i']!.wantsPractice).toBe(true)
+  })
+
+  it('takes a real lesson over a record made for the child later', () => {
+    const real = play([[8, finished('short-i')]], learnedBefore)
+    const made = withParts(learnedBefore, catalog, jan(10))
+    for (const both of [mergeRecords(real, made), mergeRecords(made, real)]) {
+      expect(both.patterns['short-i']).toMatchObject({ metBy: 'lesson', finishedOn: jan(8), gapFrom: jan(8) })
+    }
+  })
+
+  it('does not ask again for practice that was done later on the day of the miss', () => {
+    const missed = play([[4, check('sh', 3, 3)]], learnedBefore)
+    const practiced = play([[4, finished('sh')]], missed)
+    expect(mergeRecords(missed, practiced).patterns.sh!.wantsPractice).toBe(false)
+    expect(mergeRecords(practiced, missed).patterns.sh!.wantsPractice).toBe(false)
+  })
+
+  it('keeps the practice that misreading asked for, on whichever copy it is', () => {
+    const learned = play([[1, finished('sh')]], playBefore([]))
+    const misread = { type: 'sentence answered', sentence: 'sh-1', answer: 'missed', misread: ['sh'] } as RecordEvent
+    const missed = play([[5, misread], [6, misread]], learned)
+    const played = play([[2, finished('sh')]], learned)
+    expect(missed.patterns.sh!.wantsPractice).toBe(true)
+    for (const both of [mergeRecords(missed, played), mergeRecords(played, missed)]) expect(both.patterns.sh!.wantsPractice).toBe(true)
   })
 })

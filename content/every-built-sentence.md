@@ -251,7 +251,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The horse is in the store. | car, stream |
 | The boat is on the shore. | coat, ship |
 | The bird is on the fern. | barn |
-| The girl has a purse. | peach, pail |
+| The girl can turn the ship. | paint, car |
 | The bird has a shirt. | shell, sock |
 | The purse is in the car. | barn |
 | The fern is in the pot. | fork, corn, pail |

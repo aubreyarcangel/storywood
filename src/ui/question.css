@@ -598,6 +598,24 @@ button.board-letter::after {
   gap: 1rem;
 }
 
+/* The words made so far, and the way to the book they are in. */
+.end-words {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: var(--tap);
+  padding: 0.5rem 1.5rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--felt);
+  box-shadow: var(--lift);
+  color: var(--ink);
+}
+
+.end-words .icon {
+  width: 2.25rem;
+}
+
 /* A phone on its side is short. The board and all its letters must show at once. */
 @media (max-height: 30rem) {
   .question {

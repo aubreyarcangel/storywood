@@ -59,6 +59,8 @@ export interface Pattern {
   spellings: Spellings
   sounds: readonly SoundId[]
   lesson: Lesson
+  /** All its words, for a printed reading sheet. */
+  words: readonly Word[]
   /** Two words that differ only by the pattern. The voice asks for either. */
   pairs: readonly Pair[]
   /** For the starting check. It uses the pairs where there are not enough of these. */

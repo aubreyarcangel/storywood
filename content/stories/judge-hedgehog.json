@@ -9,18 +9,18 @@
   "pages": [
     { "text": "It was the day of the ice dance. Hedgehog was the judge. He had a gold badge for the best dance.", "picture": "A hedgehog sits on a chair at the edge of a sheet of ice and holds up a shiny gold badge" },
     { "text": "The mice came out on the ice. Round and round went the mice, face to face.", "picture": "Two mice hold paws and spin around on the ice" },
-    { "text": "Then came the prince. He did a twirl, and his cape went swish.", "picture": "A young prince twirls on the ice, and his cape swings out" },
+    { "text": "Then came Fox. She did a twirl, and her cape went swish.", "picture": "A fox twirls on the ice, and its cape swings out" },
     { "text": "Then came Goat with a slice of fudge on her nose. Bounce, bounce, bounce! The fudge sat still.", "picture": "A goat bounces across the ice with a square of brown fudge on its nose" },
-    { "text": "Which dance was the best? Hedgehog sat to think. Each dance was so nice!", "picture": "The hedgehog holds the gold badge and thinks, and the two mice, the prince and the goat smile" },
+    { "text": "Which dance was the best? Hedgehog sat to think. Each dance was so nice!", "picture": "The hedgehog holds the gold badge and thinks, and the two mice, the fox and the goat smile" },
     { "text": "Tap, tap, tap went his foot. A judge has to sit still. But his feet had to dance!", "picture": "The hedgehog sits on the chair with the badge, and its feet tap by themselves" },
     { "text": "Zip! Out on the ice went Hedgehog! Round and round and round he went.", "picture": "The hedgehog spins across the ice with a huge smile, and the gold badge waits on the chair" },
     { "text": "He did a twirl. He did a flip. He did a spin with a bounce!", "picture": "The hedgehog does a flip high above the ice" },
-    { "text": "The mice looked at the prince. The prince looked at Goat. Hedgehog did the best dance of the day!", "picture": "The two mice, the prince and the goat look at each other with delight and point at the hedgehog" },
-    { "text": "So the mice gave the gold badge to Hedgehog. And Goat gave them all a slice of fudge!", "picture": "The hedgehog wears the gold badge and beams, and the goat hands fudge to the two mice, the prince and the hedgehog" }
+    { "text": "The mice looked at Fox. Fox looked at Goat. Hedgehog did the best dance of the day!", "picture": "The two mice, the fox and the goat look at each other with delight and point at the hedgehog" },
+    { "text": "So the mice gave the gold badge to Hedgehog. And Goat gave them all a slice of fudge!", "picture": "The hedgehog wears the gold badge and beams, and the goat hands fudge to the two mice, the fox and the hedgehog" }
   ],
   "questions": [
     { "ask": "What did Goat have on her nose?", "answer": "fudge", "wrong": ["badge", "hat", "leaf"] },
-    { "ask": "Who had a cape?", "answer": "prince", "wrong": ["hedgehog", "goat", "mice"] },
-    { "ask": "Who got the gold badge at the end?", "answer": "hedgehog", "wrong": ["mice", "prince", "goat"] }
+    { "ask": "Who had a cape?", "answer": "fox", "wrong": ["hedgehog", "goat", "mice"] },
+    { "ask": "Who got the gold badge at the end?", "answer": "hedgehog", "wrong": ["mice", "fox", "goat"] }
   ]
 }

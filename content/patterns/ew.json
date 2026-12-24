@@ -424,10 +424,10 @@
         },
         {
           "from": "newt",
-          "to": "nurse",
+          "to": "goose",
           "picture": {
             "kind": "scene",
-            "who": "nurse",
+            "who": "goose",
             "relation": "on",
             "place": "rock"
           }
@@ -890,10 +890,10 @@
         },
         {
           "from": "newt",
-          "to": "nurse",
+          "to": "moose",
           "picture": {
             "kind": "drawn",
-            "id": "goose-threw-ball-to-nurse"
+            "id": "goose-threw-ball-to-moose"
           }
         }
       ]

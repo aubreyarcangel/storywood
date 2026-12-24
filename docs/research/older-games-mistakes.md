@@ -29,12 +29,13 @@ are used here. The notes were read in shortened form, and comments in the code w
 |---|---|
 | Speech that was muted, cut off or never played was scored as a miss | `record.test.ts`, `session.test.ts` |
 | Speech started on touch-down, which the iPad blocks (issue 50) | `ipad.spec.ts`, screen 2 |
-| Sounds were said one by one with a vowel added to each, and *jumped* sounded like two beats (issue 104) | `app.spec.ts` for one stretch. **Open** for the added vowel |
+| Sounds were said one by one with a vowel added to each, and *jumped* sounded like two beats (issue 104) | `app.spec.ts` for one stretch. For the added vowel, `record.py` stops |
 | The voice misread a letter or a short word in a line: *a*, *es* | `tools/voice/american.py`, run by hand before recording |
-| It read *am* as "A.M.", and "Now you read" as the past tense | **Open** |
-| Words ran into their neighbors and made another word, or a rude one | **Open** |
+| It read *am* as "A.M.", and "Now you read" as the past tense | `pronounce.test.ts` |
+| Words ran into their neighbors and made another word, or a rude one | `tools/voice/listen.py`, run by hand after recording |
 | *cost*, *log* and *wrong* were said with "aw" beside a line saying o says "ah" | American 6 |
-| Changing how a clip is made did not record it again | **Open** |
+| An f and a th were cut from the *s* of "Yes." | "Checking" in `tools/voice/README.md` |
+| Changing how a clip is made did not record it again | `record.py --check`, run by hand |
 | A line was cut off by the next one, and a picture appeared before the voice had finished | screen 2 |
 | Letters stayed lit after the sound ended | `app.spec.ts` |
 
@@ -49,7 +50,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A limit on checks a day did not hold after a reload | `save.test.ts`, `offer.test.ts` |
 | Practice asked for the same word twice | `starting-check/questions.test.ts`, `check/questions.test.ts` |
 | Taking off an ending accepted only one of two same letters | `chainMove.test.ts` |
-| Look-alike spellings were never mixed for review (issue 107) | Not built here on 2026-12-24 |
+| Look-alike spellings were never mixed for review (issue 107) | `mix.test.ts`, `mix.spec.ts` |
 
 ### Sentences, stories and pictures
 
@@ -109,7 +110,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 |---|---|
 | Lines and words started with a hum | `record.py` listens for it in lines, voice |
 | A word came out as its neighbor, or a new take pleased one listener and was worse for the others | voice, "Checking" |
-| "s and h together" sounded rude | **Open** |
+| "s and h together" sounded rude | `pronounce.test.ts`, `tools/voice/listen.py` run by hand |
 | A recording in the list had no file | `clips.test.ts` |
 
 ### iPad
@@ -119,6 +120,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Story pictures were blank, because the iPad pads a button that keeps Safari's look | `ipad.spec.ts` |
 | A question was not asked again after the iPad was locked | `ipad.spec.ts` |
 | A picture that did not load gave the answer away or left a gap | `sentence.spec.ts`, `story.spec.ts` |
+| Long words in the word book ran into each other | `ipad.spec.ts` |
+| Words that read badly together stood one under the other | `made-words.test.ts`, `sheet.test.ts`, `word-book.spec.ts` |
 | Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
 | Hearing a question again in the middle of a word left its letters lit | `pattern.spec.ts` |
 
@@ -126,7 +129,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 
 | What went wrong | Guard |
 |---|---|
-| Joining two copies of a child's progress dropped a miss | `tricky-words.test.ts` for words, `parts.test.ts` for patterns |
+| Joining two copies of a child's progress dropped a miss | `tricky-words.test.ts` for words, `parts.test.ts` for patterns, checked or misread |
 | Reading first allowed four checks in a row | `offer.test.ts` |
 | GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
 | Safari's engine crashed in tests when a recording was loaded and dropped at once | `fakeVoice.ts` loads none |

@@ -93,7 +93,6 @@
     "turn",
     "curl",
     "surf",
-    "nurse",
     "purse",
     "church"
   ],
@@ -186,11 +185,11 @@
       ]
     },
     {
-      "start": "purse",
+      "start": "fun",
       "steps": [
         {
-          "word": "nurse",
-          "decoy": "g"
+          "word": "fur",
+          "decoy": "v"
         }
       ]
     }
@@ -455,55 +454,48 @@
     {
       "id": "er-2",
       "approval": "approved",
-      "text": "The girl has a purse.",
+      "text": "The girl can turn the ship.",
       "pattern": "er",
       "patternWords": [
         "girl",
-        "purse"
+        "turn"
       ],
       "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
         "er"
       ],
       "trickyWords": [
-        "the",
-        "has",
-        "a"
+        "the"
       ],
       "picture": {
-        "kind": "scene",
-        "who": "girl",
-        "relation": "has",
-        "place": "purse"
+        "kind": "drawn",
+        "id": "girl-can-turn-ship"
       },
       "wrong": [
         {
           "from": "girl",
           "to": "goat",
           "picture": {
-            "kind": "scene",
-            "who": "goat",
-            "relation": "has",
-            "place": "purse"
+            "kind": "drawn",
+            "id": "goat-can-turn-ship"
           }
         },
         {
-          "from": "purse",
-          "to": "peach",
+          "from": "turn",
+          "to": "paint",
           "picture": {
-            "kind": "scene",
-            "who": "girl",
-            "relation": "has",
-            "place": "peach"
+            "kind": "drawn",
+            "id": "girl-can-paint-ship"
           }
         },
         {
-          "from": "purse",
-          "to": "pail",
+          "from": "ship",
+          "to": "car",
           "picture": {
-            "kind": "scene",
-            "who": "girl",
-            "relation": "has",
-            "place": "pail"
+            "kind": "drawn",
+            "id": "girl-can-turn-car"
           }
         }
       ]
@@ -568,56 +560,48 @@
     {
       "id": "er-4",
       "approval": "approved",
-      "text": "The nurse is on the porch.",
+      "text": "The cat can curl up on the porch.",
       "pattern": "er",
       "patternWords": [
-        "nurse"
+        "curl"
       ],
       "needs": [
+        "short-a",
         "short-vowels",
         "ch",
         "or",
         "er"
       ],
       "trickyWords": [
-        "the",
-        "is"
+        "the"
       ],
       "picture": {
-        "kind": "scene",
-        "who": "nurse",
-        "relation": "on",
-        "place": "porch"
+        "kind": "drawn",
+        "id": "cat-can-curl-up-on-porch"
       },
       "wrong": [
         {
-          "from": "nurse",
-          "to": "horse",
+          "from": "cat",
+          "to": "dog",
           "picture": {
-            "kind": "scene",
-            "who": "horse",
-            "relation": "on",
-            "place": "porch"
+            "kind": "drawn",
+            "id": "dog-can-curl-up-on-porch"
           }
         },
         {
-          "from": "nurse",
-          "to": "mouse",
+          "from": "curl",
+          "to": "jump",
           "picture": {
-            "kind": "scene",
-            "who": "mouse",
-            "relation": "on",
-            "place": "porch"
+            "kind": "drawn",
+            "id": "cat-can-jump-up-on-porch"
           }
         },
         {
           "from": "porch",
           "to": "bench",
           "picture": {
-            "kind": "scene",
-            "who": "nurse",
-            "relation": "on",
-            "place": "bench"
+            "kind": "drawn",
+            "id": "cat-can-curl-up-on-bench"
           }
         }
       ]
@@ -850,61 +834,10 @@
     {
       "id": "er-9",
       "approval": "approved",
-      "text": "The girl can twirl with the bird.",
+      "text": "The shark can twirl with the bird.",
       "pattern": "er",
       "patternWords": [
-        "girl",
         "twirl",
-        "bird"
-      ],
-      "needs": [
-        "short-a",
-        "short-vowels",
-        "th",
-        "start-blends",
-        "er"
-      ],
-      "trickyWords": [
-        "the"
-      ],
-      "picture": {
-        "kind": "drawn",
-        "id": "girl-can-twirl-with-bird"
-      },
-      "wrong": [
-        {
-          "from": "girl",
-          "to": "goat",
-          "picture": {
-            "kind": "drawn",
-            "id": "goat-can-twirl-with-bird"
-          }
-        },
-        {
-          "from": "twirl",
-          "to": "swim",
-          "picture": {
-            "kind": "drawn",
-            "id": "girl-can-swim-with-bird"
-          }
-        },
-        {
-          "from": "bird",
-          "to": "bee",
-          "picture": {
-            "kind": "drawn",
-            "id": "girl-can-twirl-with-bee"
-          }
-        }
-      ]
-    },
-    {
-      "id": "er-10",
-      "approval": "approved",
-      "text": "The shark can surf with the bird.",
-      "pattern": "er",
-      "patternWords": [
-        "surf",
         "bird"
       ],
       "needs": [
@@ -912,6 +845,7 @@
         "short-vowels",
         "sh",
         "th",
+        "start-blends",
         "ar",
         "er"
       ],
@@ -920,19 +854,19 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "shark-can-surf-with-bird"
+        "id": "shark-can-twirl-with-bird"
       },
       "wrong": [
         {
           "from": "shark",
-          "to": "stork",
+          "to": "goat",
           "picture": {
             "kind": "drawn",
-            "id": "stork-can-surf-with-bird"
+            "id": "goat-can-twirl-with-bird"
           }
         },
         {
-          "from": "surf",
+          "from": "twirl",
           "to": "sing",
           "picture": {
             "kind": "drawn",
@@ -941,10 +875,60 @@
         },
         {
           "from": "bird",
+          "to": "bee",
+          "picture": {
+            "kind": "drawn",
+            "id": "shark-can-twirl-with-bee"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er-10",
+      "approval": "approved",
+      "text": "The girl can surf with the bird.",
+      "pattern": "er",
+      "patternWords": [
+        "girl",
+        "surf",
+        "bird"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "er"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "girl-can-surf-with-bird"
+      },
+      "wrong": [
+        {
+          "from": "girl",
+          "to": "shark",
+          "picture": {
+            "kind": "drawn",
+            "id": "shark-can-surf-with-bird"
+          }
+        },
+        {
+          "from": "surf",
+          "to": "swim",
+          "picture": {
+            "kind": "drawn",
+            "id": "girl-can-swim-with-bird"
+          }
+        },
+        {
+          "from": "bird",
           "to": "bat",
           "picture": {
             "kind": "drawn",
-            "id": "shark-can-surf-with-bat"
+            "id": "girl-can-surf-with-bat"
           }
         }
       ]

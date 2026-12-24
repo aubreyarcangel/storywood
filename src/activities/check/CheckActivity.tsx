@@ -1,15 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { buttons, checkLines } from '../../content/lines'
 import type { Pattern } from '../../content/types'
-import { hasPassed, type Answer } from '../../record'
-import { StepsScreen } from '../../ui/StepsScreen'
+import { hasPassed } from '../../record'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
-import { ChainQuestion } from '../questions/ChainQuestion'
-import { PairQuestion } from '../questions/PairQuestion'
-import { SpellingQuestion } from '../questions/SpellingQuestion'
+import { QuestionRun } from '../questions/QuestionRun'
 import type { ActivityProps } from '../types'
-import { checkQuestions, type CheckQuestion } from './questions'
+import { checkQuestions } from './questions'
 
 interface Props extends Omit<ActivityProps, 'record'> {
   pattern: Pattern
@@ -21,48 +18,17 @@ interface Props extends Omit<ActivityProps, 'record'> {
 /** What a child remembers of a pattern on a later day. There is no lesson first. Leaving early counts for nothing. */
 export function CheckActivity({ pattern, round, report, onLeave, onPractice }: Props) {
   // Fixed at the start: finishing the check changes the record, and must not change the questions.
-  const [questions] = useState(() => checkQuestions(pattern, round))
-  const [at, setAt] = useState<number | 'opening'>('opening')
-  const answers = useRef<Answer[]>([])
-
-  useEffect(() => {
-    let here = true
-    // With no sound it still goes on, and the first question then waits to be heard.
-    void say(sayLine(checkLines.begin)).then(() => here && setAt(0))
-    return () => {
-      here = false
-    }
-  }, [])
-
-  function next(from: number) {
-    if (from === questions.length - 1) {
-      report({ type: 'check finished', pattern: pattern.id, answers: answers.current })
-    }
-    setAt(from + 1)
-  }
-
-  const question = at === 'opening' ? undefined : questions[at]
-  const done = at === 'opening' ? 0 : at
+  const [questions] = useState(() => checkQuestions(pattern, round).map((question) => ({ question, pattern })))
   return (
-    <StepsScreen clearing={pattern.clearing} done={done} of={questions.length} name="questions" onLeave={onLeave}>
-      {question ? (
-        <Ask
-          key={at}
-          question={question}
-          pattern={pattern}
-          onAnswer={(answer) => answers.current.push(answer)}
-          onDone={() => next(done)}
-        />
-      ) : (
-        <div className="question">
-          {at === 'opening' ? (
-            <h1 className="sign">{checkLines.begin}</h1>
-          ) : (
-            <Result passed={hasPassed(answers.current)} onLeave={onLeave} onPractice={onPractice} />
-          )}
-        </div>
-      )}
-    </StepsScreen>
+    <QuestionRun
+      clearing={pattern.clearing}
+      opening={checkLines.begin}
+      questions={questions}
+      onMade={({ text }) => report({ type: 'word made', word: text })}
+      onFinish={(answers) => report({ type: 'check finished', pattern: pattern.id, answers })}
+      onLeave={onLeave}
+      end={(answers) => <Result passed={hasPassed(answers)} onLeave={onLeave} onPractice={onPractice} />}
+    />
   )
 }
 
@@ -81,22 +47,4 @@ function Result({ passed, onLeave, onPractice }: { passed: boolean; onLeave(): v
       </button>
     </>
   )
-}
-
-interface AskProps {
-  question: CheckQuestion
-  pattern: Pattern
-  onAnswer(answer: Answer): void
-  onDone(): void
-}
-
-function Ask({ question, pattern, ...calls }: AskProps) {
-  switch (question.kind) {
-    case 'pair':
-      return <PairQuestion shown={question.shown} asked={question.asked} why={question.why} lit={pattern} {...calls} />
-    case 'chain':
-      return <ChainQuestion from={question.from} step={question.step} pattern={pattern} {...calls} />
-    case 'spelling':
-      return <SpellingQuestion spelling={question.spelling} pattern={pattern} {...calls} />
-  }
 }

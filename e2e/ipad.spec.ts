@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
-import { makeWords } from './play'
+import { fillWordBook, makeWords, madeEveryShortA } from './play'
 import { expectReadable } from './readable'
 
 /** What Safari leaves for a page on each device, from an iPad mini on its side to the smallest phone. */
@@ -49,6 +49,9 @@ const layoutProblems = async (page: Page) => {
       if (el.matches('button') && getComputedStyle(el).appearance !== 'none') problems.push(`${name} keeps Safari's own button look`)
       const picture = el.querySelector('img')?.getBoundingClientRect()
       if (picture && picture.width < box.width / 2) problems.push(`${name} has a picture too small to see`)
+    }
+    for (const word of document.querySelectorAll('.word-page .sounded-word')) {
+      if (word.getBoundingClientRect().width > word.closest('li')!.getBoundingClientRect().width) problems.push(`${word.textContent} runs into the next word`)
     }
     scrollTo(0, start)
     return problems
@@ -107,6 +110,12 @@ for (const { name, ...size } of SCREENS) {
     // The longest letters that a child drags in a lesson, first beside the board and then on it.
     await page.goto('/#/pattern/ing_end')
     await makeWords(page, (name) => look(`${name}: jumping`))
+    await fillWordBook(page)
+    for (const place of ['#/words', '#/words/short-vowels', '#/words/ing_end', '#/treehouse']) {
+      await page.goto(`/${place}`)
+      await page.waitForTimeout(400)
+      await look(`${place}, with words`)
+    }
   })
 }
 
@@ -235,6 +244,7 @@ test('while the iPad holds the sound back, a quick tap or a drag asks again and 
 
 test('after coming back in silence, a letter tile can be dragged again after one try', async ({ page }) => {
   const voice = await giveVoice(page)
+  await madeEveryShortA(page)
   await page.addInitScript(() => (Math.random = () => 0.999))
   await firstQuestion(page, voice)
   while (!(await page.locator('.tile').first().isVisible())) {

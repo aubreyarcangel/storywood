@@ -92,6 +92,10 @@ const woodSheets = {
   'creatures/creature-rabbit': ages('rabbit'),
   'creatures/creature-tiger': ages('tiger'),
   'creatures/creature-agouti': ages('agouti'),
+  'creatures/creature-chimp': ages('chimp'),
+  'creatures/creature-dog': ages('dog'),
+  'creatures/creature-cub': ages('cub'),
+  'creatures/creature-hen': ages('hen'),
 }
 
 /** Every picture in one folder, for when each is kept whole. */
@@ -122,6 +126,12 @@ export const sets: readonly PictureSet[] = [
       ...pages('hop-in', 5),
       ...pages('snake-at-the-shop', 10),
       ...pages('the-note', 10),
+      ...pages('the-band-on-the-hill', 10),
+      ...pages('the-pink-thing', 10),
+      ...pages('a-box-for-hen', 10),
+      ...pages('three-sheep', 10),
+      ...pages('snail-mail', 10),
+      ...pages('pig-and-the-wind', 10),
     ],
     sceneWidth: 1280,
   },
@@ -135,6 +145,7 @@ export const sets: readonly PictureSet[] = [
       'stories/things-2': ['box', 'log', 'net', 'bone', 'bed'],
       'stories/things-3': ['bug', 'bus', 'van', 'shed'],
       'stories/things-4': ['snake', 'robe', 'rug', 'rose'],
+      'stories/friends-1': ['elk', 'flag'],
       // The grown ones of the wood's creatures.
       'wood/creature-owl': ['~', '~', 'owl'],
       'creatures/creature-duck': ['~', '~', 'duck'],
@@ -350,7 +361,7 @@ export const sets: readonly PictureSet[] = [
       'cards/aw-10': ['kid-can-draw-hawk', 'king-can-draw-hawk', 'kid-can-feed-hawk', 'kid-can-draw-house'],
       'cards/al-9': ['duck-and-fawn-walk-on-beach', 'dog-and-fawn-walk-on-beach', 'duck-and-frog-walk-on-beach', 'duck-and-fawn-nap-on-beach'],
       'cards/al-10': ['cow-can-talk-to-owl-on-sidewalk', 'crow-can-talk-to-owl-on-sidewalk', 'cow-can-talk-to-goat-on-sidewalk', 'cow-can-run-to-owl-on-sidewalk'],
-      'cards/ew-9': ['goose-threw-ball-to-newt', 'goat-threw-ball-to-newt', 'goose-threw-bell-to-newt', 'goose-threw-ball-to-nurse'],
+      'cards/ew-9': ['goose-threw-ball-to-newt', 'goat-threw-ball-to-newt', 'goose-threw-bell-to-newt', 'goose-threw-ball-to-moose'],
       'cards/ew-10': ['pig-and-cow-chew-fruit', 'boy-and-cow-chew-fruit', 'pig-and-cook-chew-fruit', 'pig-and-cow-draw-fruit'],
       'cards/ie-9': ['magpie-can-bake-pie', 'mouse-can-bake-pie', 'magpie-can-eat-pie', 'magpie-can-bake-cake'],
       'cards/ie-10': ['goat-and-king-run-in-field', 'goat-and-cook-run-in-field', 'goat-and-king-sleep-in-field', 'goat-and-king-run-in-barn'],

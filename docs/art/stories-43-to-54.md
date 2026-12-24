@@ -1,31 +1,27 @@
 # The pictures for the six stories in lessons 43 to 54
 
 The list for these stories: one cut-out sheet and ten pages for each of six stories. It is **61 images**. The owner has approved the words, which are in
-`content/stories/`. How to work, the look, the rules, the checks and how to finish are in `docs/art/stories-13-to-30.md`, and hold here too, except that one story here has a person, the prince.
+`content/stories/`. How to work, the look, the rules, the checks and how to finish are in `docs/art/stories-13-to-30.md`, and hold here too.
 
 ## References
 
 Paths are inside `docs/art/`. From the second page of a story on, attach the first page of that story too, for the place.
 
-On `claude/project-thread-a5vs6w`:
-
-- Dog, cow or frog: `stories/animals-1.png`. Pig: `stories/animals-2.png`. Bug: `stories/things-3.png`. Snake: `stories/things-4.png`.
+- Dog, cow or frog: `stories/animals-1.png`. Pig or fox: `stories/animals-2.png`. Bug: `stories/things-3.png`. Snake: `stories/things-4.png`.
 - Owl: the grown one in `wood/creature-owl.png`. Duck, goat, hedgehog or camel: the grown one, on the right, in `creatures/creature-duck.png`, `creatures/creature-goat.png`, `creatures/creature-hedgehog.png` or `creatures/creature-camel.png`.
 
-On `claude/project-thread-a0t8do`, made for the lessons:
+New, and the owner has approved the animals and the robot. Each picture shows one:
 
-- Fawn, newt, two mice, giraffe, rabbit or tiger: the grown one in `creatures/creature-fawn.png`, `creatures/creature-newt.png`, `creatures/creature-mice.png`, `creatures/creature-giraffe.png`, `creatures/creature-rabbit.png` or `creatures/creature-tiger.png`.
-- Hawk, gerbil or kitten: `pieces/animals-6.png`. Prince or robot: `pieces/people-4.png`.
-- Blue suit: `pieces/colors-16.png`. Pie or cookie: `pieces/colors-17.png`. Gold badge: `pieces/colors-18.png`. Fudge: `pieces/colors-19.png`. Orange or red mitten: `pieces/colors-20.png`. Muffin: `pieces/asleep-2.png`.
-- Ice or bridge: `places/more-9.png`. Red wagon or log cabin: `places/more-10.png`.
+- Fawn, newt, giraffe, rabbit, tiger, hawk, gerbil, kitten or robot: `references/<name>.png`, such as `references/fawn.png`. The two mice: `references/mice.png`.
+- Blue suit, gold badge, fudge, muffin, ice, bridge or red wagon: `references/blue-suit.png`, `references/gold-badge.png`, `references/fudge.png`, `references/muffin.png`, `references/ice.png`, `references/bridge.png` or `references/wagon.png`.
+
+No picture shows the pie, the cookie, the mittens or the log cabin: follow the words.
 
 On the cut-out sheet below: the long green sock, the magic hat and the basket with a lid.
 
-If a sheet for an animal or a person is missing, leave out the pages that need it. If one for a thing or a place is missing, follow the words and go on.
-
 ## The cut-out sheet
 
-- stories/friends-43.png: 1536 x 1024 on a plain pure white background, no scenery and no shadow on it. Three things in one row, well apart, not touching, nothing cropped, with complete, crisp outlines and no loose fibers. On the left, one very long, thin, spruce green knitted sock, laid out in a gentle curve, with one square red felt patch near its toe. In the middle, a tall black felt top hat with a mustard band, standing on its brim. On the right, a big, round woven basket with a flat woven lid on it, shut, and no handle.
+- stories/friends-43.png: 1536 x 1024 on a plain pure white background, no scenery and no shadow on it. Three things in one row, well apart, not touching, nothing cropped, with complete, crisp outlines and no loose fibers. On the left, one very long, thin, spruce green knitted sock, laid out in a gentle curve, with one square red felt patch near its toe. In the middle, a tall black felt top hat with a mustard band, standing on its brim. On the right, a big, round woven basket with a flat woven lid on it, shut, and no handle, like `references/basket.png` but with the lid.
 
 ## The pages
 
@@ -70,16 +66,16 @@ A Match for the Sock. A golden, grassy field with a path to the pig's small mapl
 Judge Hedgehog. A wide, smooth sheet of pale blue ice, like a skating rink, in soft snow with fir trees behind it, in bright, warm winter light. The hedgehog's place is a small maple chair on the snow at the edge. The badge is gold with a plain star and two short ribbons. Nobody slips or falls.
 - stories/judge-hedgehog-1.png: the hedgehog sits proudly on the maple chair beside the empty ice and holds up the shiny gold badge.
 - stories/judge-hedgehog-2.png: the two mice hold both paws, face to face, and spin around on the ice. The hedgehog watches from the chair.
-- stories/judge-hedgehog-3.png: the prince twirls on the ice on one foot, and his plum cape swings out around him.
+- stories/judge-hedgehog-3.png: the fox twirls on the ice on one back foot, and its plum cape swings out around it.
 - stories/judge-hedgehog-4.png: the goat bounces across the ice with all four feet off it and one square slice of dark brown fudge balanced on its nose. The hedgehog watches, amazed.
-- stories/judge-hedgehog-5.png: the hedgehog sits on the chair with the badge in one paw and the other paw at its chin, thinking. In front of it stand the two mice, the prince and the goat, all smiling.
+- stories/judge-hedgehog-5.png: the hedgehog sits on the chair with the badge in one paw and the other paw at its chin, thinking. In front of it stand the two mice, the fox in its plum cape and the goat, all smiling.
 - stories/judge-hedgehog-6.png: large and close: the hedgehog sits on the chair with the badge and looks down, surprised and pleased, at its own feet, which are tapping.
 - stories/judge-hedgehog-7.png: the hedgehog spins across the ice with its arms out and a huge smile. The chair behind it is empty except for the gold badge.
 - stories/judge-hedgehog-8.png: the hedgehog does a joyful flip high above the ice, with its arms and legs out.
-- stories/judge-hedgehog-9.png: at the edge of the ice, the two mice, the prince and the goat look at each other, delighted, and point at the hedgehog, who dances behind them.
-- stories/judge-hedgehog-10.png: the hedgehog, in the middle, wears the gold badge and beams. The two mice hold its paws, the prince claps, and the goat holds out a tray with slices of fudge.
+- stories/judge-hedgehog-9.png: at the edge of the ice, the two mice, the fox in its plum cape and the goat look at each other, delighted, and point at the hedgehog, who dances behind them.
+- stories/judge-hedgehog-10.png: the hedgehog, in the middle, wears the gold badge and beams. The two mice hold its paws, the fox in its plum cape claps, and the goat holds out a tray with slices of fudge.
 
-The Magic Hat. A sunny green meadow with a high, round maple stage with plum curtains at the sides and a plum cloth hanging down in front. The hat is a tall, black felt top hat with a mustard band. It stands on its brim in the middle of the stage, and things come out at its top. The giraffe shows on no page before page 5.
+The Magic Hat. A sunny green meadow with a high, round maple stage with plum curtains at the sides and a plum cloth hanging down in front. The hat is a tall, black felt top hat with a mustard band. It stands on its brim in the middle of the stage, and things come out at its top. The rabbit, a she in the story, is the magician. The giraffe shows on no page before page 5.
 - stories/the-magic-hat-1.png: the rabbit, on the stage, sets down the tall black hat. The kitten and the gerbil sit on the grass in front and look up, eager.
 - stories/the-magic-hat-2.png: the rabbit taps the hat with one paw, and a blueberry muffin comes up out of its top.
 - stories/the-magic-hat-3.png: the rabbit holds up an orange in one paw and a red mitten in the other, beside the hat. The kitten and the gerbil clap.
@@ -91,7 +87,7 @@ The Magic Hat. A sunny green meadow with a high, round maple stage with plum cur
 - stories/the-magic-hat-9.png: the gerbil stands on tiptoe on the stage and taps the hat, with nothing in it. The kitten and the giraffe, who now stands on the grass beside the stage, watch. No rabbit.
 - stories/the-magic-hat-10.png: the rabbit pops up out of the hat with a muffin in each paw. On the stage beside it is the open picnic basket. The gerbil, the kitten and the giraffe, on the grass beside the stage, laugh.
 
-The Tiny Music. A sunny green path beside a wide blue river, with a low maple bridge. The tiger pulls a red wagon with four maple wheels. In it is one big, round woven basket with a flat woven lid. The lid stays shut until page 9, and nobody can see what is in it. The robot shows on no page before page 9. It is the robot from its sheet, but small enough to sit in the basket.
+The Tiny Music. A sunny green path beside a wide blue river, with a low maple bridge. The tiger pulls a red wagon with four maple wheels. In it is one big, round woven basket with a flat woven lid. The lid stays shut until page 9, and nobody can see what is in it. The robot shows on no page before page 9. It is the robot from its picture, but small enough to sit in the basket.
 - stories/the-tiny-music-1.png: the tiger walks along the riverbank and pulls the red wagon with the shut basket in it.
 - stories/the-tiny-music-2.png: the tiger has stopped, with one paw behind its ear, and looks around with a curious smile. The wagon is behind it.
 - stories/the-tiny-music-3.png: the tiger bends down at the edge of the grass, well back from the water, and listens to the river. The wagon is behind it.
