@@ -700,22 +700,22 @@
       "wrong": [
         {
           "from": "bug",
-          "to": "moth",
+          "to": "mouse",
           "picture": {
             "kind": "scene",
-            "who": "moth",
+            "who": "mouse",
             "relation": "in",
             "place": "hive"
           }
         },
         {
           "from": "hive",
-          "to": "hole",
+          "to": "hut",
           "picture": {
             "kind": "scene",
             "who": "bug",
             "relation": "in",
-            "place": "hole"
+            "place": "hut"
           }
         },
         {
