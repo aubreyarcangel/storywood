@@ -37,9 +37,11 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 - Work on the branch `art/stories-13-to-30`. If it exists on GitHub, carry on from it. If not, start it from `claude/project-thread-hkrwsv`.
 - Every path below is inside `docs/art/`. First make everything under "Make these again", even though those files exist. After that, an image is finished when its file is there and pushed, so make only what is missing.
 - These instructions and lists can change between runs, and lists are added. Always follow the newest copies: `git fetch origin claude/project-thread-hkrwsv`, then `git show FETCH_HEAD:docs/art/stories-13-to-30.md`, and the same for each list.
-- **Take reference pictures from the newest `claude/project-thread-hkrwsv`** (`git show FETCH_HEAD:docs/art/<path>`), whatever branch a list names, or from your own branch if you made them. Do not add someone else's to yours. **If the sheet for an animal or a person is in neither place yet, leave out the pages that show it, make the others, and say so at the end.** A later run makes them.
+- **Take reference pictures from the newest `claude/project-thread-hkrwsv`** (`git show FETCH_HEAD:docs/art/<path>`), whatever branch a list names, or from your own branch if you made them. Do not add someone else's to yours. **If the sheet for an animal is in neither place yet, leave out the pages that show it, make the others, and say so at the end.** A later run makes them.
 - Commit and push after every image, so that nothing is lost if you are stopped or reach your image limit.
-- At the end of the first run, finished or not, open one pull request from `art/stories-13-to-30` into `claude/project-thread-hkrwsv`. On later runs, update the one that is open. If the last one is merged, open a new one the same way, for the new pictures only. In its description, count what is made at the very end of the run, not at the start. Do not merge it.
+- After the first picture of a run is pushed, open one pull request from `art/stories-13-to-30` into `claude/project-thread-hkrwsv` **as a draft**, or carry on with the one that is open, turned back into a draft. If the last one is merged, open a new one. Do not merge it.
+- Its title is `Story pictures: x of y made`. Count both from the files that are pushed: y is every image in every list above, and x is how many of them exist. Correct the title and the description at the end of the run, or as soon as you see that you are near your limit.
+- **Mark it ready for review only when every picture in every list is made and nothing under "Make these again" is left.** Until then it stays a draft, even when a run ends, so that nobody takes it as finished.
 - Change nothing else in the repository.
 
 ## Make these again
@@ -50,6 +52,8 @@ new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", 
 - stories/the-band-on-the-hill-10.png: take out the big, round, smooth green hill behind the frog. It looks like the hill in the story, which has just turned out to be the elk. Put low, distant hills there instead, as in `stories/the-band-on-the-hill-9.png`.
 - stories/a-box-for-hen-3.png: the hen has two paws on the box as well as its wing. Take the paws away. It has only its two wings, and rests the tip of one wing on the edge of the box.
 - stories/chirp-roar-8.png: the leg the cub stands on ends in a plain stump. Give it a whole foot like the cub's other one, flat on the sand.
+- stories/friends-31.png: two changes. The lit bulbs on the string at the upper right are red, green and pink. Make them yellow, blue and pink in turn, with no red or green one. The chimney of the cake house has red and white stripes. Make it one plain, smooth pink candy chimney, with no stripes and nothing white on top. Keep the other four things exactly as they are. Make this before the three pages below and before any page of The Sticky Key.
+- stories/the-long-string-8.png, stories/the-long-string-9.png and stories/the-long-string-10.png: every lit bulb is yellow, blue or pink, in turn, as on the new `stories/friends-31.png`, and none is red or green. Change the glow around the bulbs to match. Keep everything else exactly as it is, the unlit gray bulbs on page 8 too.
 
 ## Look
 
@@ -75,7 +79,7 @@ An animal or thing must look exactly the same in every picture: same colors, mar
 
 - The repository is public. Put no person's name, no school and nothing about any real child in files, commits or the pull request.
 - No words, letters, numbers, speech bubbles, music notes, logos, watermarks or borders in any picture. Letters and notes are blank or have only stitched hearts.
-- Read `docs/what-storywood-is.md` on the same branch before the first picture. Every picture fits every line of it, the corners and backgrounds too. Do not imitate a named artist, studio, book, toy or film.
+- Read `docs/what-storywood-is.md` on `claude/project-thread-hkrwsv` before the first picture. Every picture fits every line of it, the corners and backgrounds too. Do not imitate a named artist, studio, book, toy or film.
 - Show only the animals and things a line names. Count them.
 
 ## The cut-out sheet
@@ -169,5 +173,5 @@ request what is still wrong with it.
 
 - Save every image as PNG with the names above, moving them from wherever your image tool puts them.
 - Add `docs/art/stories-13-to-30-made.md` with the image model you used and anything you changed from these instructions.
-- Pull request title: "Add the story pictures from lesson 13 on". Its description starts with how many images of each list are made and which are missing. Then it shows them in story order, so they can be seen on a phone without opening files. Embed each as a Markdown image whose address is `https://raw.githubusercontent.com/aubreyarcangel/storywood/art/stories-13-to-30/docs/art/` followed by its path above. List anything that is still wrong.
+- Check the pull request's title and whether it is still a draft, as "Git, and how to carry on" says. Its description starts with how many images of each list are made and which are missing. Then it shows them in story order, so they can be seen on a phone without opening files. Embed each as a Markdown image whose address is `https://raw.githubusercontent.com/aubreyarcangel/storywood/art/stories-13-to-30/docs/art/` followed by its path above. List anything that is still wrong.
 - Last, reply with the pull request link, how many images are made, and whether to run this again.

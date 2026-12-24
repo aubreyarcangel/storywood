@@ -272,9 +272,9 @@ In every set:
   3. the first again with the toad instead of the turkey.
   4. the donkey and the turkey sit at a small maple table and hold fans of cards with plain colored shapes on them; no ice.
 
-"The silly donkey can twirl at the party."
+"The lucky donkey can twirl at the party."
 - cards/y_ee-10.png, a set of four:
-  1. the donkey, in a crooked striped party hat, spins on one leg with a goofy grin among balloons and paper chains.
+  1. the donkey, in a crooked striped party hat, spins on one leg with a happy smile among balloons and paper chains.
   2. the same with the turkey instead of the donkey.
   3. the donkey, in the same hat, sleeps on a cushion among the same balloons and paper chains, eyes shut and smiling.
   4. the donkey, in the same hat, spins in a green park with a slide and trees; no balloons and no paper chains.

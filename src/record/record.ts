@@ -31,7 +31,7 @@ export interface PatternRecord {
   /** The last day a mix asked about it. */
   mixedOn?: Day
   /** The last day that misreading brought it back for practice. Only joining two copies needs it. */
-  misreadOn?: Day
+  broughtBackOn?: Day
   /** How many times the child has remembered it after a gap. Never goes down. */
   steps: number
   /** The day the wait for the next check is counted from. */
@@ -492,7 +492,7 @@ function withMisreading(record: ReadingRecord, ids: readonly PatternId[], today:
     patterns[id] = {
       ...before,
       misreadings,
-      ...(bringsBack && { misreadOn: today }),
+      ...(bringsBack && { broughtBackOn: today }),
       wantsPractice: before.wantsPractice || bringsBack,
       readings: [],
     }

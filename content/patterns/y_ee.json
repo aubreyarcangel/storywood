@@ -884,18 +884,18 @@
     {
       "id": "y_ee-10",
       "approval": "approved",
-      "text": "The silly donkey can twirl at the party.",
+      "text": "The lucky donkey can twirl at the party.",
       "pattern": "y_ee",
       "patternWords": [
-        "silly",
+        "lucky",
         "donkey",
         "party"
       ],
       "needs": [
         "short-a",
         "short-vowels",
+        "ck",
         "start-blends",
-        "ff",
         "nk",
         "ar",
         "er",

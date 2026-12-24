@@ -459,7 +459,7 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "fox",
+        "who": "dog",
         "relation": "in",
         "place": "van"
       },
@@ -469,7 +469,7 @@
           "to": "we",
           "picture": {
             "kind": "scene",
-            "who": "foxes",
+            "who": "dogs",
             "relation": "in",
             "place": "van"
           }
@@ -479,7 +479,7 @@
           "to": "truck",
           "picture": {
             "kind": "scene",
-            "who": "fox",
+            "who": "dog",
             "relation": "in",
             "place": "truck"
           }
@@ -489,7 +489,7 @@
           "to": "shop",
           "picture": {
             "kind": "scene",
-            "who": "fox",
+            "who": "dog",
             "relation": "in",
             "place": "shop"
           }
