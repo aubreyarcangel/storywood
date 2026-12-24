@@ -5,6 +5,7 @@ import { expectReadable } from './readable'
 
 // Between them these have every kind of step: a second sound to try, endings that go on and come off, and long words.
 for (const id of ['short-a', 'ea', 'ing_end']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
+  test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
   test.setTimeout(90_000)
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))

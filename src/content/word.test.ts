@@ -49,6 +49,11 @@ describe('patternsIn', () => {
     expect(patternsIn('in')).toEqual(['short-vowels'])
     expect(patternsIn('said')).toEqual([])
   })
+
+  it('counts a run only when every letter in it makes the sound that is taught', () => {
+    expect(patternsIn('kind')).toContain('old')
+    expect(patternsIn('wind')).not.toContain('old')
+  })
 })
 
 describe('partsSpelled in two words joined', () => {

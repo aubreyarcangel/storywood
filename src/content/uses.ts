@@ -10,14 +10,14 @@ export interface Spellings {
   joinsWords?: true
 }
 
-/** Which parts of the word are one of these spellings, as places in its `parts`. */
-export function partsSpelled(word: Word, { graphemes, where, joinsWords }: Spellings): number[] {
+/** Which parts of the word are one of these spellings, as places in its `parts`. With `sounds`, only those that make one of them. */
+export function partsSpelled(word: Word, { graphemes, where, joinsWords }: Spellings, sounds?: readonly string[]): number[] {
   const parts = graphemesOf(word)
   const second = word.secondWordAt
   if (joinsWords) return second === undefined ? [] : parts.flatMap((_, i) => (i >= second ? [i] : []))
   // Each half of *starfish* starts and ends like a word of its own, and no run crosses from one to the other.
   if (second !== undefined) {
-    const half = (from: number, to?: number) => partsSpelled({ text: word.text, parts: word.parts.slice(from, to) }, { graphemes, ...(where && { where }) }).map((i) => i + from)
+    const half = (from: number, to?: number) => partsSpelled({ text: word.text, parts: word.parts.slice(from, to) }, { graphemes, ...(where && { where }) }, sounds).map((i) => i + from)
     return [...half(0, second), ...half(second)]
   }
   const found = new Set<number>()
@@ -25,7 +25,7 @@ export function partsSpelled(word: Word, { graphemes, where, joinsWords }: Spell
     for (let from = 0; from + run.length <= parts.length; from++) {
       if (where === 'start' && from > 0) break
       if (where === 'end' && from + run.length < parts.length) continue
-      if (run.every((grapheme, i) => parts[from + i] === grapheme)) run.forEach((_, i) => found.add(from + i))
+      if (run.every((grapheme, i) => parts[from + i] === grapheme && (!sounds || sounds.includes(word.parts[from + i]!.sound)))) run.forEach((_, i) => found.add(from + i))
     }
   }
   return [...found].sort((a, b) => a - b)
@@ -37,6 +37,5 @@ export interface Teaches {
   sounds: readonly string[]
 }
 
-/** The same, but only where they make the pattern's sound: the ow of *cow*, not of *snow*. */
-export const partsTaught = (word: Word, { spellings, sounds }: Teaches): number[] =>
-  partsSpelled(word, spellings).filter((part) => spellings.joinsWords || sounds.includes(word.parts[part]!.sound))
+/** The same, but only where they make the pattern's sound: the ow of *cow*, not of *snow*. All of a run must: the ind of *kind*, not of *wind*. */
+export const partsTaught = (word: Word, { spellings, sounds }: Teaches): number[] => partsSpelled(word, spellings, sounds)
