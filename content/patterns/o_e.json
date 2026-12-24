@@ -755,12 +755,12 @@
         },
         {
           "from": "robe",
-          "to": "hole",
+          "to": "tub",
           "picture": {
             "kind": "scene",
             "who": "rat",
             "relation": "in",
-            "place": "hole"
+            "place": "tub"
           }
         }
       ]

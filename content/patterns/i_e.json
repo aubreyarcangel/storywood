@@ -676,12 +676,12 @@
         },
         {
           "from": "hive",
-          "to": "hole",
+          "to": "hut",
           "picture": {
             "kind": "scene",
             "who": "bug",
             "relation": "in",
-            "place": "hole"
+            "place": "hut"
           }
         },
         {

@@ -523,12 +523,12 @@
         },
         {
           "from": "log",
-          "to": "web",
+          "to": "rug",
           "picture": {
             "kind": "scene",
             "who": "bug",
             "relation": "on",
-            "place": "web"
+            "place": "rug"
           }
         }
       ]
