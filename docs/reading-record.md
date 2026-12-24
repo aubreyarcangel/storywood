@@ -24,6 +24,19 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
 Spacing practice out is well supported, but no study tested this schedule. It is close to Spell Book's, which children have
 used.
 
+## A pattern that mixes others
+
+*short-vowels* mixes four patterns that were made after it: *short-i*, *short-o*, *short-u* and *short-e*. Each names it as `partOf` in its file.
+
+- A child who has finished the mix, or was found to know it, counts as having met its parts (`withParts`). They are not sent back to learn them. Each part
+  shows a new egg and is checked from the next day, and a miss brings back that one lesson. Nothing the child had changes.
+- That is the same for a new child who opens the mix first and finishes it. This is a choice: the checks then show which part needs its lesson.
+- The parts count as met on the day the mix was, so the lantern does not take them for the newest lesson. Their wait starts on the day they are added, and is saved at once.
+- A part that the starting check asked about and the child missed stays new, so they get its lesson.
+- Outside the parts' own sentences, a word such as *pig* counts for the mix only. So later sentences and stories need the mix and not its parts.
+- When the lantern offers any ready sentence (rule 7 below), those of a part the child was never taught come last.
+- When two copies of a record are equally far with a pattern, the one tried last says whether it wants practice.
+
 ## Tricky words
 
 - A tricky word is taught on a card, just before the first sentence or story that uses it. It then comes back on later days, one word
@@ -49,6 +62,7 @@ design judgement.
   on the way does not matter. Words only tapped are not kept, and neither are tricky words, which come back in their own way.
 - It decides nothing about what is known, and nothing takes a word away. A word that leaves the lessons stays saved and does not show.
 - Each word is counted in one pattern: the first that asks for it and teaches a spelling in it (`made-words.ts`). *Cat* is a short a word, and *c or k* does not count it again.
+  Only a pattern that mixes others, such as *short-vowels*, also has every word it asks for, and the treehouse's total still counts each once.
 - **A sitting asks for new words first,** as in Spell Book: the two chains with the most words not made yet, then four words to spell, new ones first.
   With 30 lessons a pattern is full after two or three sittings on average, and five at most in a simulation.
 - Words made before this was added were never saved, so a child who has played already starts with an empty book.

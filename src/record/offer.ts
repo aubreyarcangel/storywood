@@ -118,7 +118,11 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   const learnedToday = everMet.filter((p) => p.metBy === 'lesson' && p.metOn === today).length
   if (nextNew && learnedToday < NEW_PATTERNS_SUGGESTED_A_DAY) return learn(nextNew)
 
-  const sentence = catalog.sentences.find((s) => isNextToRead(record, s, today))
+  // Those of a pattern that was only taken as met with a later one are easy for this child, so they come last.
+  const isEasy = ({ home }: SentenceEntry) =>
+    catalog.patterns.some(({ id, partOf }) => id === home && partOf && own(record.patterns, partOf)) && !own(record.patterns, home)?.finishedOn
+  const next = catalog.sentences.filter((s) => isNextToRead(record, s, today))
+  const sentence = next.find((s) => !isEasy(s)) ?? next[0]
   if (sentence) return { activity: 'sentence', sentence: sentence.id, why: 'read' }
 
   if (nextNew) return learn(nextNew)

@@ -1,5 +1,5 @@
 {
-  "approval": "draft",
+  "approval": "approved",
   "note": "The book of words a child has made. A child sees \"title\", the counts and \"empty\". A screen reader says the rest. The live site has no word book until this is approved, but words are kept from the start.",
   "title": "My words",
   "count": "{made} of {all} words",

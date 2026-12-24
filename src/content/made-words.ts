@@ -9,8 +9,10 @@ const askedToMake = ({ teaching, chains, spelling }: Pattern): Word[] => [
 ]
 
 /**
- * The words to collect in each pattern. A word is in one pattern only, so that it is counted once: the first one that asks for it and
+ * The words to collect in each pattern. A word is in one pattern only, so that it is not counted again: the first one that asks for it and
  * teaches a spelling in it, or else the first one that asks for it. So every pattern can be filled by playing it.
+ *
+ * A pattern that mixes others also has every word it asks for, or its parts, which come before it, would leave it none.
  */
 export function wordsToCollect(patterns: readonly Pattern[]): ReadonlyMap<PatternId, readonly Word[]> {
   const homes = new Map<string, { word: Word; home: PatternId; teaches: boolean }>()
@@ -23,5 +25,8 @@ export function wordsToCollect(patterns: readonly Pattern[]): ReadonlyMap<Patter
   }
   const collect = new Map<PatternId, Word[]>(patterns.map(({ id }) => [id, []]))
   for (const { word, home } of homes.values()) collect.get(home)!.push(word)
+  for (const mix of patterns.filter(({ id }) => patterns.some(({ partOf }) => partOf === id))) {
+    collect.set(mix.id, [...new Map(askedToMake(mix).map((word) => [word.text, word])).values()])
+  }
   return collect
 }

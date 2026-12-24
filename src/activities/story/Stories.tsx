@@ -15,7 +15,8 @@ interface Props extends ActivityProps {
   go: (route: Route) => void
 }
 
-const allToCollect = patterns.flatMap(({ id }) => wordsIn(id))
+/** Each once: a pattern that mixes others has some of the same words. */
+const allToCollect = [...new Set(patterns.flatMap(({ id }) => wordsIn(id).map(({ text }) => text)))]
 
 /** The treehouse, and whichever story the child has open. */
 export function Stories({ record, report, onLeave, storyId, go }: Props) {
@@ -28,7 +29,7 @@ export function Stories({ record, report, onLeave, storyId, go }: Props) {
         finished={shelfOf(record)}
         isReady={(one) => readinessOf(record, one).ready}
         onOpen={({ id }) => go({ place: 'story', id })}
-        wordsMade={allToCollect.filter(({ text }) => hasMade(record, text)).length}
+        wordsMade={allToCollect.filter((text) => hasMade(record, text)).length}
         onWords={() => go({ place: 'words' })}
         onLeave={onLeave}
       />
@@ -36,7 +37,7 @@ export function Stories({ record, report, onLeave, storyId, go }: Props) {
   }
 
   const { ready, trickyWordsToTeach } = readinessOf(record, story)
-  const helped = (session: StorySession) => [...new Set(session.helped.flatMap(patternsIn))]
+  const helped = (session: StorySession) => [...new Set(session.helped.flatMap((word) => patternsIn(word)))]
 
   return (
     <StoryActivity

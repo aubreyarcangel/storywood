@@ -43,7 +43,7 @@ export function BuildSentence({ sentence, extra, onAnswer, onNext, onSilly }: Pr
     latest.current = after
     setBuild(after)
 
-    const answer = !before.firstAnswer && answerOfBuild(after, patternsIn)
+    const answer = !before.firstAnswer && answerOfBuild(after, (word) => patternsIn(word, sentence.pattern))
     if (answer) onAnswer(answer)
     if (after.phase === 'done') void say(sayLine(sentence.text))
     if (after.phase !== 'wrong') return

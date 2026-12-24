@@ -203,8 +203,9 @@ export const checksInARow = (record: ReadingRecord, today: Day): number =>
 
 /** The record after something happened. Returns the same object when nothing changed. */
 export function addToRecord(record: ReadingRecord, event: RecordEvent, catalog: Catalog, today: Day): ReadingRecord {
-  const after = withEvent(record, event, catalog, today)
-  if (after === record) return record
+  const changed = withEvent(record, event, catalog, today)
+  if (changed === record) return record
+  const after = withParts(changed, catalog, today)
   switch (event.type) {
     case 'check finished':
       return { ...after, checksInARow: { on: today, count: checksInARow(record, today) + 1 } }
@@ -329,6 +330,33 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       return { ...record, bookmarks: { ...record.bookmarks, [event.story]: event.bookmark } }
   }
 }
+
+/**
+ * A child who has finished a pattern that mixes others, or was found to know it, has met those others too, so the lantern does not
+ * send them back. Each counts as found, not taught: its first check comes the next day, and practice only after a miss.
+ * Returns the same object when there is nothing to add.
+ */
+export function withParts(record: ReadingRecord, catalog: Catalog, today: Day): ReadingRecord {
+  const added = catalog.patterns.flatMap(({ id, partOf }) => {
+    const whole = partOf === undefined ? undefined : own(record.patterns, partOf)
+    if (!whole || own(record.patterns, id) || isLeftOut(record, catalog, partOf!, whole)) return []
+    if (!whole.finishedOn && whole.metBy === 'lesson') return []
+    // Met on the same day as the whole, so that it does not become the child's newest pattern.
+    return [[id, { ...newlyMet('starting check', today), metOn: whole.metOn }] as const]
+  })
+  return added.length === 0 ? record : { ...record, patterns: { ...record.patterns, ...Object.fromEntries(added) } }
+}
+
+/**
+ * Whether the starting check that found the whole also asked about its parts. It then found each one the child has, so one still
+ * without a record was missed, and stays new. A check from before the parts were made found none of them.
+ */
+const isLeftOut = (record: ReadingRecord, catalog: Catalog, whole: PatternId, { metBy, metOn }: PatternRecord): boolean =>
+  metBy === 'starting check' &&
+  catalog.patterns.some(({ id, partOf }) => {
+    const part = partOf === whole ? own(record.patterns, id) : undefined
+    return part?.metBy === 'starting check' && part.metOn === metOn
+  })
 
 function withFound(record: ReadingRecord, found: readonly PatternId[], today: Day): ReadingRecord {
   const fresh = found.filter((id) => !own(record.patterns, id))

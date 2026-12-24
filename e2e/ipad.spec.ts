@@ -332,7 +332,7 @@ test('the first tap plays the recorded sounds, one after another', async ({ page
   await page.getByRole('button', { name: 'Hear it again' }).tap({ force: true })
   await makeWords(page)
   await page.getByRole('button', { name: 'cat', exact: true }).tap()
-  await expect.poll(async () => (await page.evaluate(() => (window as unknown as { played: string[] }).played)).slice(-4)).toEqual(['sound/k', 'sound/a', 'sound/t', 'word/cat'])
+  await expect.poll(async () => (await page.evaluate(() => (window as unknown as { played: string[] }).played)).slice(-2)).toEqual(['smooth/k-a-t', 'word/cat'])
 })
 
 test('it can be added to the home screen as an app of its own', async ({ page, request }) => {

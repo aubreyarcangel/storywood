@@ -7,11 +7,15 @@ one soft note after a right answer, in `src/voice/chime.ts`.
 ```sh
 python3.12 -m venv venv && venv/bin/pip install -r tools/voice/requirements.txt && venv/bin/pip install --no-deps misaki==0.9.4
 npm run -s voice:list > list.tsv
+venv/bin/python tools/voice/american.py list.tsv
 venv/bin/python tools/voice/record.py list.tsv
 ```
 
-It needs Python 3.12 or older, because of misaki. Run the last two after any change to `content/`. They record only what is new, delete what is no longer said, and write
-`src/voice/clips.json`, which the app reads. Until then the device's own voice says anything that has no recording.
+It needs Python 3.12 or older, because of misaki. Run the last three after any change to `content/`. `american.py`
+finds what the voice would say wrongly before anything is recorded: *am* as "A.M.", *catch* as "ketch", and "sss" as three
+letters. `record.py` records only what is new, deletes what is no longer said, and writes
+`src/voice/clips.json` and `src/voice/smooth.json`, which the app reads. Until then the device's own voice says a word or a line that has no
+recording, a letter sound is silent, and a word is sounded out one recorded sound at a time.
 The first run downloads the model (about 340 MB).
 
 - **Letter sounds.** Kokoro cannot say one sound alone: asked for "sss" it adds a vowel in front, and a vowel swoops and
@@ -19,6 +23,13 @@ The first run downloads the model (about 340 MB).
   earlier set and called the vowels, f, v and both th sounds weird. They were remade on 2026-12-24 and nobody has confirmed
   the new ones by ear. The voice's f has the hiss of its s, and sounds like f only next to a vowel, so a lone f has a tone of its own
   (`TONE`), and v borrows it. Least sure: both th sounds, which speech recognition never hears as th, then f, v and `or`.
+- **Sounding a word out** ("hhooop") is one stretch for each word, named by its sounds: `smooth/h-oh-p`. The owner chose it over
+  separate sounds on 2026-12-24. `smooth.py` makes it. Kokoro cannot hold a sound: it fades, or drifts to another vowel. So it says
+  the word at its own length and only the steady middle of each sound is made longer. p, t, k and other quick sounds stay as they
+  are. `src/voice/smooth.json` holds when each sound starts, for the letters to light by. `smooth` in `pronounce.json` gives a word
+  another take: `speed`, `vowel` (its phoneme), `lower` (how far to move the vowel's lowest tones down) and `held_vowel` (seconds).
+  Such an entry stands alone: it also replaces what `SAID` in `smooth.py` does for every short e, i and u. Listen for rude words
+  after any change: a held *wink*, *deck* or *dim* can turn into one.
 - **Letters and sounds inside a line** ("The s says zzz.") are spelled out in `pronounce.json`, or it reads them wrongly.
   `{z}` puts the recorded letter sound there. A changed line needs its entry changed too. `{fr}` and `{st}` are two sounds said
   fast, cut from *frog* and *nest*.

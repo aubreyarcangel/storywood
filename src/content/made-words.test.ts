@@ -9,8 +9,9 @@ const collect = wordsToCollect(allPatterns)
 const textsIn = (id: string) => collect.get(id)!.map(({ text }) => text)
 
 describe('the words to collect', () => {
-  it('are each in one pattern', () => {
-    const all = [...collect.values()].flat().map(({ text }) => text)
+  it('are each in one pattern, apart from one that mixes others', () => {
+    const mixes = allPatterns.flatMap(({ partOf }) => partOf ?? [])
+    const all = [...collect].flatMap(([id, words]) => (mixes.includes(id) ? [] : words.map(({ text }) => text)))
     expect(new Set(all).size).toBe(all.length)
   })
 
@@ -20,6 +21,12 @@ describe('the words to collect', () => {
     // The chains of a_e start from *tap*, but it is a short a word.
     expect(textsIn('a_e')).toContain('tape')
     expect(textsIn('a_e')).not.toContain('tap')
+  })
+
+  it('stay in a pattern that mixes others, whether its parts are there yet or not', () => {
+    const withoutParts = wordsToCollect(allPatterns.filter(({ partOf }) => !partOf))
+    expect(new Set(textsIn('short-vowels'))).toEqual(new Set(withoutParts.get('short-vowels')!.map(({ text }) => text)))
+    expect(textsIn('short-i')).toContain('pig')
   })
 
   it.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s has several, most of them its own, and all can be made in a few sittings', (id, pattern) => {

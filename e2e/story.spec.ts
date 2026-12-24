@@ -26,7 +26,7 @@ test('a child reads a story to someone, answers, sees the pictures and finds it 
   await readTo(page, 5)
 
   await tap(page, 'pig')
-  await expect.poll(voice.spoken).toContain('/i/')
+  await expect.poll(voice.spoken).toContain('/p-i-g/')
   await expect(page.getByText('The pictures come when you have read the story.')).toBeVisible()
   await expect(page.getByRole('img')).toHaveCount(0)
   await readTo(page, 4)
