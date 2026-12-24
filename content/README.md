@@ -4,6 +4,8 @@ Everything a child reads or hears about words and sentences. `node content/check
 
 - `words.json`: how each word is split into spellings, with a sound named only when it is not the usual one (`s n ow:oh`).
   An ending added to a word has a plus (`c a t +s`), so the s of *cats* is not the s of *bus*.
+  A letter doubled for it is one spelling (`h o pp:p +i +ng`), a dropped e leaves the vowel named (`h o:oh p +i +ng`), and a y that turned to i is
+  an i (`p u p / p i:ee +es:z`). Where the ending is a beat of its own, the slash comes first (`t ea ch / +er`).
   Two words in one have a bar between them (`s u n | s e t`). Each half is read as a word of its own.
   The beats of a long word have a slash between them (`r a b / b i t`, `c a m / e:uh l`). Every beat has one vowel sound, and a slash is never
   inside one spelling. A word can have both marks (`s u n | f l ow / er`).

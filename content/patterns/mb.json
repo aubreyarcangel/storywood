@@ -426,6 +426,7 @@
         "short-vowels",
         "ng",
         "tiger",
+        "le",
         "mb"
       ],
       "trickyWords": [
@@ -541,6 +542,7 @@
         "short-vowels",
         "wh",
         "tiger",
+        "le",
         "mb"
       ],
       "trickyWords": [
@@ -657,6 +659,7 @@
         "short-vowels",
         "wh",
         "tiger",
+        "le",
         "mb"
       ],
       "trickyWords": [
@@ -883,6 +886,7 @@
         "wh",
         "soft_c",
         "tiger",
+        "le",
         "mb"
       ],
       "trickyWords": [

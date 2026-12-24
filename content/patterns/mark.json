@@ -717,6 +717,7 @@
         "sh",
         "start-blends",
         "ing_end",
+        "dbl",
         "mark"
       ],
       "trickyWords": [
@@ -767,6 +768,7 @@
         "short-vowels",
         "sh",
         "ing_end",
+        "dbl",
         "mark"
       ],
       "trickyWords": [

@@ -368,6 +368,7 @@
         "ch",
         "ed_end",
         "rabbit",
+        "dbl",
         "un"
       ],
       "trickyWords": [
@@ -488,6 +489,8 @@
         "end-blends",
         "ed_end",
         "rabbit",
+        "dbl",
+        "wr",
         "un"
       ],
       "trickyWords": [
@@ -609,6 +612,7 @@
         "end-blends",
         "ed_end",
         "rabbit",
+        "dbl",
         "un"
       ],
       "trickyWords": [
@@ -848,6 +852,8 @@
         "ou",
         "start-blends",
         "oi",
+        "dbl",
+        "ear",
         "un"
       ],
       "trickyWords": [

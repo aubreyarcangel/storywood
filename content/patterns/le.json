@@ -1,0 +1,993 @@
+{
+  "id": "le",
+  "approval": "draft",
+  "waitsFor": "pictures",
+  "order": 55,
+  "grade": "2",
+  "label": "-le",
+  "spokenName": "l and e at the end.",
+  "clearing": "two-letters-one-sound",
+  "example": "little",
+  "graphemes": [
+    "le"
+  ],
+  "source": "Spell Book, where the owner approved it, without noodle, whose first four letters sound like a rude word, and circle. New here: puddle, paddle, cuddle, beetle, juggle, the lesson word table, three word pairs, the chains, the starting check, taking words apart and the sentences. It sits with two letters, one sound until the long words clearing is made",
+  "lesson": {
+    "lines": [
+      "At the end of a longer word, l and e can say ul: little, apple."
+    ],
+    "words": [
+      "little",
+      "apple",
+      "table"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "little",
+        "letters": "le",
+        "put": "Drag l and e to the end."
+      },
+      {
+        "from": "pick",
+        "word": "pickle",
+        "put": "Drag l and e to the end.",
+        "away": "Take l and e away."
+      }
+    ],
+    "hint": "At the end of a longer word, l and e can say ul.",
+    "why": {
+      "candle": "It ends with l and e, and they say ul.",
+      "handle": "It ends with l and e, and they say ul.",
+      "pickle": "It ends with l and e, and they say ul.",
+      "little": "It ends with l and e, and they say ul.",
+      "candy": "It has y at the end, and y says ee.",
+      "hand": "It has no l and e at the end.",
+      "pick": "It has no l and e at the end.",
+      "lit": "It has no l and e at the end."
+    },
+    "breakers": null
+  },
+  "splitting": {
+    "approval": "draft",
+    "groups": [
+      {
+        "hint": "Split before the letter that comes before l and e.",
+        "words": [
+          "little",
+          "apple",
+          "bottle",
+          "bubble",
+          "puzzle",
+          "middle",
+          "riddle",
+          "puddle",
+          "paddle",
+          "candle",
+          "handle",
+          "table",
+          "beetle",
+          "purple",
+          "simple",
+          "turtle"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "ul"
+  ],
+  "words": [
+    "little",
+    "apple",
+    "bottle",
+    "bubble",
+    "puzzle",
+    "middle",
+    "riddle",
+    "puddle",
+    "paddle",
+    "cuddle",
+    "candle",
+    "handle",
+    "table",
+    "beetle",
+    "purple",
+    "simple",
+    "turtle",
+    "pickle",
+    "tickle",
+    "juggle"
+  ],
+  "pairs": [
+    {
+      "word": "candle",
+      "other": "candy"
+    },
+    {
+      "word": "handle",
+      "other": "hand"
+    },
+    {
+      "word": "pickle",
+      "other": "pick"
+    },
+    {
+      "word": "little",
+      "other": "lit"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "little",
+        "others": [
+          "lit",
+          "list",
+          "lick"
+        ]
+      },
+      {
+        "word": "candle",
+        "others": [
+          "candy",
+          "can",
+          "camel"
+        ]
+      },
+      {
+        "word": "table",
+        "others": [
+          "tail",
+          "take",
+          "tape"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "pick",
+      "steps": [
+        {
+          "word": "pickle",
+          "decoy": "ing"
+        },
+        {
+          "word": "tickle",
+          "decoy": "v"
+        }
+      ]
+    },
+    {
+      "start": "hand",
+      "steps": [
+        {
+          "word": "handle",
+          "decoy": "ing"
+        },
+        {
+          "word": "candle",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "middle",
+      "steps": [
+        {
+          "word": "riddle",
+          "decoy": "v"
+        }
+      ]
+    },
+    {
+      "start": "paddle",
+      "steps": [
+        {
+          "word": "puddle",
+          "decoy": "o"
+        },
+        {
+          "word": "cuddle",
+          "decoy": "v"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "little",
+      "tiles": [
+        "l",
+        "t",
+        "m",
+        "t",
+        "e",
+        "i",
+        "l"
+      ]
+    },
+    {
+      "word": "apple",
+      "tiles": [
+        "e",
+        "p",
+        "l",
+        "g",
+        "a",
+        "p"
+      ]
+    },
+    {
+      "word": "bottle",
+      "tiles": [
+        "b",
+        "t",
+        "o",
+        "d",
+        "e",
+        "t",
+        "l"
+      ]
+    },
+    {
+      "word": "bubble",
+      "tiles": [
+        "u",
+        "b",
+        "k",
+        "b",
+        "b",
+        "e",
+        "l"
+      ]
+    },
+    {
+      "word": "puzzle",
+      "tiles": [
+        "u",
+        "z",
+        "b",
+        "z",
+        "p",
+        "e",
+        "l"
+      ]
+    },
+    {
+      "word": "middle",
+      "tiles": [
+        "e",
+        "d",
+        "l",
+        "f",
+        "m",
+        "i",
+        "d"
+      ]
+    },
+    {
+      "word": "riddle",
+      "tiles": [
+        "f",
+        "r",
+        "d",
+        "e",
+        "i",
+        "l",
+        "d"
+      ]
+    },
+    {
+      "word": "puddle",
+      "tiles": [
+        "l",
+        "p",
+        "d",
+        "d",
+        "e",
+        "u",
+        "w"
+      ]
+    },
+    {
+      "word": "paddle",
+      "tiles": [
+        "d",
+        "e",
+        "a",
+        "p",
+        "l",
+        "d",
+        "k"
+      ]
+    },
+    {
+      "word": "cuddle",
+      "tiles": [
+        "e",
+        "d",
+        "u",
+        "l",
+        "f",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "word": "candle",
+      "tiles": [
+        "e",
+        "n",
+        "b",
+        "d",
+        "l",
+        "c",
+        "a"
+      ]
+    },
+    {
+      "word": "handle",
+      "tiles": [
+        "e",
+        "a",
+        "l",
+        "n",
+        "f",
+        "h",
+        "d"
+      ]
+    },
+    {
+      "word": "table",
+      "tiles": [
+        "v",
+        "e",
+        "l",
+        "a",
+        "b",
+        "t"
+      ]
+    },
+    {
+      "word": "beetle",
+      "tiles": [
+        "b",
+        "t",
+        "e",
+        "e",
+        "n",
+        "l",
+        "e"
+      ]
+    },
+    {
+      "word": "purple",
+      "tiles": [
+        "l",
+        "p",
+        "e",
+        "p",
+        "t",
+        "r",
+        "u"
+      ]
+    },
+    {
+      "word": "turtle",
+      "tiles": [
+        "r",
+        "t",
+        "e",
+        "u",
+        "n",
+        "l",
+        "t"
+      ]
+    },
+    {
+      "word": "pickle",
+      "tiles": [
+        "i",
+        "e",
+        "p",
+        "c",
+        "w",
+        "l",
+        "k"
+      ]
+    },
+    {
+      "word": "tickle",
+      "tiles": [
+        "l",
+        "c",
+        "t",
+        "e",
+        "k",
+        "i",
+        "m"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "le-1",
+      "approval": "draft",
+      "text": "The apple is on the table.",
+      "pattern": "le",
+      "patternWords": [
+        "apple",
+        "table"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "rabbit",
+        "tiger",
+        "le"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "apple",
+        "relation": "on",
+        "place": "table"
+      },
+      "wrong": [
+        {
+          "from": "apple",
+          "to": "ant",
+          "picture": {
+            "kind": "scene",
+            "who": "ant",
+            "relation": "on",
+            "place": "table"
+          }
+        },
+        {
+          "from": "apple",
+          "to": "corn",
+          "picture": {
+            "kind": "scene",
+            "who": "corn",
+            "relation": "on",
+            "place": "table"
+          }
+        },
+        {
+          "from": "table",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "apple",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "le-2",
+      "approval": "draft",
+      "text": "The turtle has a purple hat.",
+      "pattern": "le",
+      "patternWords": [
+        "turtle",
+        "purple"
+      ],
+      "needs": [
+        "short-a",
+        "er",
+        "tiger",
+        "le"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "turtle",
+        "relation": "has",
+        "place": "purple-hat"
+      },
+      "wrong": [
+        {
+          "from": "turtle",
+          "to": "tiger",
+          "picture": {
+            "kind": "scene",
+            "who": "tiger",
+            "relation": "has",
+            "place": "purple-hat"
+          }
+        },
+        {
+          "from": "purple",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "turtle",
+            "relation": "has",
+            "place": "red-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "boot",
+          "picture": {
+            "kind": "scene",
+            "who": "turtle",
+            "relation": "has",
+            "place": "purple-boot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "le-3",
+      "approval": "draft",
+      "text": "The candle is on the cake.",
+      "pattern": "le",
+      "patternWords": [
+        "candle"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "rabbit",
+        "le"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "candle",
+        "relation": "on",
+        "place": "cake"
+      },
+      "wrong": [
+        {
+          "from": "candle",
+          "to": "candy",
+          "picture": {
+            "kind": "scene",
+            "who": "candy",
+            "relation": "on",
+            "place": "cake"
+          }
+        },
+        {
+          "from": "candle",
+          "to": "coin",
+          "picture": {
+            "kind": "scene",
+            "who": "coin",
+            "relation": "on",
+            "place": "cake"
+          }
+        },
+        {
+          "from": "cake",
+          "to": "plate",
+          "picture": {
+            "kind": "scene",
+            "who": "candle",
+            "relation": "on",
+            "place": "plate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "le-4",
+      "approval": "draft",
+      "text": "The duck is in the puddle.",
+      "pattern": "le",
+      "patternWords": [
+        "puddle"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "rabbit",
+        "le"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "duck",
+        "relation": "in",
+        "place": "puddle"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "in",
+            "place": "puddle"
+          }
+        },
+        {
+          "from": "puddle",
+          "to": "pail",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "in",
+            "place": "pail"
+          }
+        },
+        {
+          "from": "puddle",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "in",
+            "place": "tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "le-5",
+      "approval": "draft",
+      "text": "The bottle is on the table.",
+      "pattern": "le",
+      "patternWords": [
+        "bottle",
+        "table"
+      ],
+      "needs": [
+        "short-vowels",
+        "rabbit",
+        "tiger",
+        "le"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bottle",
+        "relation": "on",
+        "place": "table"
+      },
+      "wrong": [
+        {
+          "from": "bottle",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "bell",
+            "relation": "on",
+            "place": "table"
+          }
+        },
+        {
+          "from": "bottle",
+          "to": "book",
+          "picture": {
+            "kind": "scene",
+            "who": "book",
+            "relation": "on",
+            "place": "table"
+          }
+        },
+        {
+          "from": "table",
+          "to": "rug",
+          "picture": {
+            "kind": "scene",
+            "who": "bottle",
+            "relation": "on",
+            "place": "rug"
+          }
+        }
+      ]
+    },
+    {
+      "id": "le-6",
+      "approval": "draft",
+      "text": "The beetle is on the leaf.",
+      "pattern": "le",
+      "patternWords": [
+        "beetle"
+      ],
+      "needs": [
+        "short-vowels",
+        "ee",
+        "ea",
+        "tiger",
+        "le"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "beetle",
+        "relation": "on",
+        "place": "leaf"
+      },
+      "wrong": [
+        {
+          "from": "beetle",
+          "to": "bird",
+          "picture": {
+            "kind": "scene",
+            "who": "bird",
+            "relation": "on",
+            "place": "leaf"
+          }
+        },
+        {
+          "from": "beetle",
+          "to": "bat",
+          "picture": {
+            "kind": "scene",
+            "who": "bat",
+            "relation": "on",
+            "place": "leaf"
+          }
+        },
+        {
+          "from": "leaf",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "beetle",
+            "relation": "on",
+            "place": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "le-7",
+      "approval": "draft",
+      "text": "The turtle is in the puddle.",
+      "pattern": "le",
+      "patternWords": [
+        "turtle",
+        "puddle"
+      ],
+      "needs": [
+        "short-vowels",
+        "er",
+        "rabbit",
+        "tiger",
+        "le"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "turtle",
+        "relation": "in",
+        "place": "puddle"
+      },
+      "wrong": [
+        {
+          "from": "turtle",
+          "to": "turkey",
+          "picture": {
+            "kind": "scene",
+            "who": "turkey",
+            "relation": "in",
+            "place": "puddle"
+          }
+        },
+        {
+          "from": "turtle",
+          "to": "toad",
+          "picture": {
+            "kind": "scene",
+            "who": "toad",
+            "relation": "in",
+            "place": "puddle"
+          }
+        },
+        {
+          "from": "puddle",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "turtle",
+            "relation": "in",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "le-8",
+      "approval": "draft",
+      "text": "The pickle is on the plate.",
+      "pattern": "le",
+      "patternWords": [
+        "pickle"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ck",
+        "start-blends",
+        "le"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pickle",
+        "relation": "on",
+        "place": "plate"
+      },
+      "wrong": [
+        {
+          "from": "pickle",
+          "to": "pie",
+          "picture": {
+            "kind": "scene",
+            "who": "pie",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "pickle",
+          "to": "peach",
+          "picture": {
+            "kind": "scene",
+            "who": "peach",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "pickle",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "le-9",
+      "approval": "draft",
+      "text": "The turtle and the frog paddle the boat.",
+      "pattern": "le",
+      "patternWords": [
+        "turtle",
+        "paddle"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "oa",
+        "er",
+        "rabbit",
+        "tiger",
+        "le"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "turtle-and-frog-paddle-boat"
+      },
+      "wrong": [
+        {
+          "from": "turtle",
+          "to": "tiger",
+          "picture": {
+            "kind": "drawn",
+            "id": "tiger-and-frog-paddle-boat"
+          }
+        },
+        {
+          "from": "frog",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "turtle-and-fox-paddle-boat"
+          }
+        },
+        {
+          "from": "paddle",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "turtle-and-frog-paint-boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "le-10",
+      "approval": "draft",
+      "text": "The king can juggle the balls.",
+      "pattern": "le",
+      "patternWords": [
+        "juggle"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ng",
+        "ff",
+        "all",
+        "s_end",
+        "rabbit",
+        "le"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "king-can-juggle-balls"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "queen",
+          "picture": {
+            "kind": "drawn",
+            "id": "queen-can-juggle-balls"
+          }
+        },
+        {
+          "from": "juggle",
+          "to": "kick",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-can-kick-balls"
+          }
+        },
+        {
+          "from": "balls",
+          "to": "bells",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-can-juggle-bells"
+          }
+        }
+      ]
+    }
+  ]
+}

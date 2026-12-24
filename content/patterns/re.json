@@ -701,6 +701,7 @@
         "ai",
         "er",
         "tiger",
+        "er_end",
         "re"
       ],
       "trickyWords": [
@@ -752,6 +753,7 @@
         "end-blends",
         "er",
         "tiger",
+        "wr",
         "re"
       ],
       "trickyWords": [
