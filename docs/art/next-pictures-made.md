@@ -32,3 +32,4 @@ The cutouts were generated on transparent backgrounds, then flattened onto pure 
 - `stories/snake-at-the-shop-8.png`
 - `creatures/creature-moth.png`
 - `sentences/duck-sat-with-moth.png`
+- `pieces/food-2.png`
