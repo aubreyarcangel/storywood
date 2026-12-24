@@ -287,31 +287,7 @@
     "width": 560,
     "height": 560
   },
-  "we-nap-in-tent": {
-    "width": 560,
-    "height": 560
-  },
-  "he-nap-in-tent": {
-    "width": 560,
-    "height": 560
-  },
-  "we-sing-in-tent": {
-    "width": 560,
-    "height": 560
-  },
-  "we-nap-in-bus": {
-    "width": 560,
-    "height": 560
-  },
-  "he-said-hi-to-duck": {
-    "width": 560,
-    "height": 560
-  },
   "she-said-hi-to-duck": {
-    "width": 560,
-    "height": 560
-  },
-  "he-said-hi-to-frog": {
     "width": 560,
     "height": 560
   },
@@ -663,6 +639,30 @@
     "width": 560,
     "height": 560
   },
+  "cow-and-duck-wink-at-frog": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-and-skunk-wink-at-chick": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-and-skunk-wink-at-frog": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-can-mix-cake-with-stick": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-can-mix-cake-with-whisk": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-can-mix-jam-with-whisk": {
+    "width": 560,
+    "height": 560
+  },
   "cow-can-ride-bike": {
     "width": 560,
     "height": 560
@@ -787,6 +787,22 @@
     "width": 560,
     "height": 560
   },
+  "he-nap-in-tent": {
+    "width": 560,
+    "height": 560
+  },
+  "he-said-hi-to-duck": {
+    "width": 560,
+    "height": 560
+  },
+  "he-said-hi-to-frog": {
+    "width": 560,
+    "height": 560
+  },
+  "he-said-hi-to-hen": {
+    "width": 560,
+    "height": 560
+  },
   "kid-hide-bike": {
     "width": 560,
     "height": 560
@@ -847,11 +863,19 @@
     "width": 560,
     "height": 560
   },
+  "pig-and-skunk-wink-at-frog": {
+    "width": 560,
+    "height": 560
+  },
   "pig-can-dash-to-shed": {
     "width": 560,
     "height": 560
   },
   "pig-can-dig-in-sun": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-can-mix-cake-with-whisk": {
     "width": 560,
     "height": 560
   },
@@ -880,6 +904,18 @@
     "height": 560
   },
   "seal-and-bee-sing-on-beach": {
+    "width": 560,
+    "height": 560
+  },
+  "she-can-feed-duck": {
+    "width": 560,
+    "height": 560
+  },
+  "she-can-feed-sheep": {
+    "width": 560,
+    "height": 560
+  },
+  "she-can-hug-sheep": {
     "width": 560,
     "height": 560
   },
@@ -916,6 +952,26 @@
     "height": 560
   },
   "snake-made-cake": {
+    "width": 560,
+    "height": 560
+  },
+  "we-can-feed-sheep": {
+    "width": 560,
+    "height": 560
+  },
+  "we-nap-in-bus": {
+    "width": 560,
+    "height": 560
+  },
+  "we-nap-in-tent": {
+    "width": 560,
+    "height": 560
+  },
+  "we-said-hi-to-duck": {
+    "width": 560,
+    "height": 560
+  },
+  "we-sing-in-tent": {
     "width": 560,
     "height": 560
   }
