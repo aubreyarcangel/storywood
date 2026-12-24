@@ -19,6 +19,13 @@ The first run downloads the model (about 340 MB).
   earlier set and called the vowels, f, v and both th sounds weird. They were remade on 2026-12-24 and nobody has confirmed
   the new ones by ear. The voice's f has the hiss of its s, and sounds like f only next to a vowel, so a lone f has a tone of its own
   (`TONE`), and v borrows it. Least sure: both th sounds, which speech recognition never hears as th, then f, v and `or`.
+- **Sounding a word out** ("hhooop") is one stretch for each word, named by its sounds: `smooth/h-oh-p`. The owner chose it over
+  separate sounds on 2026-12-24. `smooth.py` makes it. Kokoro cannot hold a sound: it fades, or drifts to another vowel. So it says
+  the word at its own length and only the steady middle of each sound is made longer. p, t, k and other quick sounds stay as they
+  are. `src/voice/smooth.json` holds when each sound starts, for the letters to light by. `smooth` in `pronounce.json` gives a word
+  another take: `speed`, `vowel` (its phoneme), `lower` (how far to move the vowel's lowest tones down) and `held_vowel` (seconds).
+  Such an entry stands alone: it also replaces what `SAID` in `smooth.py` does for every short e, i and u. Listen for rude words
+  after any change: a held *wink*, *deck* or *dim* can turn into one.
 - **Letters and sounds inside a line** ("The s says zzz.") are spelled out in `pronounce.json`, or it reads them wrongly.
   `{z}` puts the recorded letter sound there. A changed line needs its entry changed too. `{fr}` and `{st}` are two sounds said
   fast, cut from *frog* and *nest*.

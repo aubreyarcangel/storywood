@@ -231,8 +231,8 @@ test('a word that does not work with the usual sound is tried with its other one
   await expect.poll(voice.spoken).toContain('Tap each word to hear it.')
   await button(page, 'snow').click()
   await expect(page.locator('[data-tapped]')).toHaveCount(1)
-  expect((await voice.spoken()).slice(-8)).toEqual([
-    '/s/', '/n/', '/ow/', 'ow did not make a word. Try its other sound: oh.', '/s/', '/n/', '/oh/', 'snow',
+  expect((await voice.spoken()).slice(-4)).toEqual([
+    '/s-n-ow/', 'ow did not make a word. Try its other sound: oh.', '/s-n-oh/', 'snow',
   ])
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${test.info().project.name}-other.png` })
 })
