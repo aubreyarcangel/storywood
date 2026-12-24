@@ -35,7 +35,8 @@ Everything the app knows about what one child has learned. There is one per chil
 _Avoid_: Save, profile, score
 
 **Met**:
-Said of a pattern or a tricky word the child has been taught at least once.
+Said of a pattern or a tricky word the child has been taught at least once, or that the starting check found.
+A pattern also counts as met once the child has met a later one that mixes it with others.
 _Avoid_: Seen, started, unlocked
 
 **Known**:
@@ -50,6 +51,10 @@ _Avoid_: Placement test, assessment
 **Check**:
 A few questions on a met pattern, on a later day than it was last practiced.
 _Avoid_: Quiz, test, review
+
+**Mix**:
+Six questions that go back and forth between three hatched patterns. Like a check, it is a way of working with patterns and not another activity, but it decides nothing by itself.
+_Avoid_: Quiz, review, round
 
 **Suggestion**:
 The one next thing the app offers a child, from any activity. The child may always choose something else.
@@ -95,10 +100,14 @@ The part of the wood where stories are read and the shelf stands.
 _Avoid_: Library
 
 **Creature**:
-An animal that hatches when a child first finishes a pattern, or first passes a check on one the starting check found, and
+An animal that hatches when a child first finishes a pattern, or first passes a check on one they were not taught here, and
 grows as the pattern becomes known. It is never sad and
 never leaves.
 _Avoid_: Pet, character, prize
+
+**Word book**:
+Where every word a child has made from letters is kept, on a page for each pattern. It only grows, and decides nothing about what is known.
+_Avoid_: Spell book, collection, score
 
 **Shelf**:
 Where the stories a child has finished are kept to read again.

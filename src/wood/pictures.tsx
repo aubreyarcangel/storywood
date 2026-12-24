@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 import type { ClearingId, PatternId } from '../content/types'
 import type { PatternView } from '../record'
 import { type Piece as Cutout, pieceNamed } from '../activities/pieces/pieces'
-import { signWithPicture } from './layout'
+import { MIX, signWithPicture } from './layout'
 import sizes from './pictures/sizes.json'
 
 type Picture = keyof typeof sizes
@@ -78,7 +78,7 @@ export function MatArt({ clearing }: { clearing: ClearingId }) {
   )
 }
 
-/** The owner has not approved which creature belongs to which pattern. Each one's name uses its pattern: the hedgehog is Spike.
+/** Which creature the owner approved for which pattern is in `docs/wood.md`. Each one's name uses its pattern: the hedgehog is Spike.
  *  A new one also needs its egg, in `tools/pictures/eggs.ts`. */
 export const CREATURES: Record<PatternId, Creature> = {
   'short-a': 'cat',
@@ -186,6 +186,28 @@ export function TileArt({ label, picture }: { label: string; picture?: string | 
 function SignPicture({ piece: { file, width, height }, x, room }: { piece: Cutout; x: number; room: number }) {
   const scale = Math.min(room / width, (room - 2) / height)
   return <image href={file} x={x - (width * scale) / 2} y={TILE / 2 - 1 - (height * scale) / 2} width={width * scale} height={height * scale} />
+}
+
+/** The middle tile is drawn first, so that it covers neither of the others' letters. */
+const MIX_LIES = [
+  { i: 1, at: 'translate(2 -56) rotate(7)' },
+  { i: 0, at: 'translate(-74 -32) rotate(-9)' },
+  { i: 2, at: 'translate(76 -30) rotate(-6)' },
+]
+
+/** Three tiles lying every which way, for mixed questions. `letters` has one for each. */
+export function MixArt({ letters }: { letters: string }) {
+  return (
+    <>
+      <rect x={-MIX.width / 2} y={-MIX.height / 2} width={MIX.width} height={MIX.height} fill="transparent" />
+      <ellipse cy="42" rx="118" ry="20" fill="var(--wood-deep)" opacity=".3" />
+      {MIX_LIES.map(({ i, at }) => (
+        <g key={i} transform={at}>
+          <TileArt label={letters[i] ?? ''} />
+        </g>
+      ))}
+    </>
+  )
 }
 
 /** Shows that a chosen nest opens with another tap. It is the arrow of the Next button. */

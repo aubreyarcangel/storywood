@@ -15,6 +15,11 @@ it('shows letters alone only where the owner knows that no picture fits', () => 
   expect(allPatterns.filter(({ signPicture }) => signPicture === undefined).map(({ id }) => id).sort()).toEqual(['ed_end', 'ing_end', 'open'])
 })
 
+it('shows nothing royal, and no gown or dress', () => {
+  const unwanted = /^(kings?|queens?|princes?|princess(es)?|crowns?|castles?|gowns?|dress(es)?)$/
+  expect(signs.filter(({ example, picture }) => [example, ...picture.split('-')].some((word) => unwanted.test(word)))).toEqual([])
+})
+
 it('never shows one picture twice in a clearing', () => {
   const shown = signs.map(({ clearing, picture }) => `${clearing}: ${picture}`)
   expect(shown.filter((sign, i) => shown.indexOf(sign) !== i)).toEqual([])

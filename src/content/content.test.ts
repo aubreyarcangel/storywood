@@ -47,6 +47,11 @@ describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s'
   })
 })
 
+it('names a real, later pattern as the one that mixes others', () => {
+  const places = allPatterns.map(({ id }) => id as string)
+  for (const { id, partOf } of allPatterns) if (partOf) expect(places.indexOf(partOf), id).toBeGreaterThan(places.indexOf(id))
+})
+
 // The recorder and the American English check read this list, and pass over a pattern that is not on it.
 it('lists every pattern file', () => {
   expect(patternFiles.map(({ id }) => `${id}.json`).sort()).toEqual(readdirSync('content/patterns').sort())

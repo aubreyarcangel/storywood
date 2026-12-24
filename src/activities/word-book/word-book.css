@@ -1,0 +1,147 @@
+/* Colors come from src/ui/base.css. */
+.word-book {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 3vh, 2rem);
+  min-height: 100dvh;
+  padding: max(1rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(1.25rem, env(safe-area-inset-bottom))
+    max(1.25rem, env(safe-area-inset-left));
+}
+
+.word-book > h1.sign {
+  font-size: clamp(1.8rem, 5vw, 2.75rem);
+}
+
+.word-book > p.sign {
+  margin-block: auto;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.word-pages,
+.word-page {
+  margin: 0;
+  list-style: none;
+}
+
+.word-pages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.25rem, 11.5rem));
+  justify-content: center;
+  gap: clamp(0.9rem, 2vw, 1.5rem);
+  width: 100%;
+  max-width: 62rem;
+  padding: 0;
+}
+
+.word-page-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  justify-items: center;
+  width: 100%;
+  padding: 0.5rem 0.75rem 1rem;
+  border: 0;
+  border-radius: var(--card-corner);
+  background: var(--felt);
+  box-shadow: var(--lift);
+  color: var(--ink);
+}
+
+.word-creature {
+  display: block;
+  width: 100%;
+  max-width: 8.5rem;
+}
+
+/* Another arrow than the one that leaves the book. */
+[data-turns='back'] .icon {
+  transform: scaleX(-1);
+}
+
+.word-page-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.word-page-top .word-creature {
+  width: clamp(6rem, 18vh, 9rem);
+}
+
+/* Clear of the way out, which is in the corner. */
+@media (max-width: 37.5rem) {
+  .word-pages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .word-page-top {
+    padding-left: var(--tap);
+    gap: 0.5rem;
+  }
+}
+
+/* One sheet of felt for all the words, sewn once around. A card for each would be a lot to look at. */
+.word-page {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(7.5rem, 40%), 1fr));
+  align-content: center;
+  gap: 0.25rem 1rem;
+  width: 100%;
+  max-width: 56rem;
+  min-height: 14rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--card-corner);
+  background: var(--felt);
+  box-shadow: var(--lift);
+  color: var(--ink);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  text-align: center;
+}
+
+.word-page::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--thread-out));
+  border: var(--thread-wide) solid transparent;
+  border-image: url('../../ui/pictures/thread-gold.svg') 40 round;
+  pointer-events: none;
+}
+
+.word-turns {
+  display: flex;
+  gap: 2rem;
+}
+
+.word-turns .round-button:disabled {
+  visibility: hidden;
+}
+
+/* The smallest phone. */
+@media (max-width: 24rem) {
+  .word-page-top {
+    gap: 0;
+  }
+
+  .word-page-top .word-creature {
+    width: 4.5rem;
+  }
+
+  .word-book .collected {
+    font-size: 1rem;
+  }
+
+  .word-book .collected-thread {
+    min-width: 0;
+  }
+
+  .word-page-card {
+    padding-inline: 0.4rem;
+  }
+
+  .word-book > h1.sign {
+    align-self: flex-end;
+  }
+}

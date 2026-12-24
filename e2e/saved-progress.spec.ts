@@ -28,12 +28,14 @@ function busyRecord() {
     trickyWords: each(tricky, () => day),
     trickyWordChecks: each(tricky, (at) => ({ steps: at % 4, gapFrom: day, checkedOn: day, wantsPractice: at % 2 === 0 })),
     checksInARow: { on: day, count: 2 },
+    // One is in a lesson, and one has left them all.
+    wordsMade: { ship: day, zebra: day },
   }
 }
 
 const PLACES = [
   '', 'children', 'grown-ups', 'treehouse', 'starting-check', 'sentences', 'sentences/sh', 'clearing/short-vowels',
-  'pattern/short-a', 'pattern/short-vowels', 'pattern/sh', 'pattern/a_e', 'check/short-a', 'check/ck', 'story/the-cake', 'story/the-note',
+  'pattern/short-a', 'pattern/short-vowels', 'pattern/sh', 'pattern/a_e', 'check/short-a', 'check/ck', 'mix', 'words', 'words/sh', 'story/the-cake', 'story/the-note',
 ]
 
 async function saveFor(page: Page, record: unknown) {
@@ -52,11 +54,11 @@ test('every screen opens for a child who has done a little of everything', async
   page.on('pageerror', (error) => errors.push(error.message))
   await giveVoice(page)
   await saveFor(page, busyRecord())
-  for (const place of PLACES) {
+  for (const [at, place] of PLACES.entries()) {
     await test.step(place || 'the wood', async () => {
-      // Going to another place on the same page does not start the app again, so each has an address of its own. Reloading a page
-      // that is still fetching its pictures made Safari's engine fail about one time in four.
-      await page.goto(`/?open=${encodeURIComponent(place)}#/${place}`)
+      // Going to another place on the same page does not start the app again, but another address does. Reloading a page that has
+      // only just opened now and then breaks Safari's engine here.
+      await page.goto(`/?${at}#/${place}`)
       await expect(page.getByRole('button').first(), place).toBeVisible()
       expect(await page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].name), place).toBe('Ada')
       expect(errors, place).toEqual([])

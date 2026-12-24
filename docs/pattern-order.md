@@ -13,10 +13,10 @@ The order only decides what the lantern suggests and which words a sentence may 
 | | Pattern | Such as | Around | Spell Book pages | Note |
 |---|---|---|---|---|---|
 | 1 | short a | cat, map | Kindergarten | new |  |
-| 2a | short i | pig, sit | Kindergarten | new | Made, and waits for its creature's pictures |
-| 2b | short o | dog, hop | Kindergarten | new | Made, and waits for its creature's pictures |
-| 2c | short u | sun, cup | Kindergarten | new | Made, and waits for its creature's pictures |
-| 2d | short e | bed, hen | Kindergarten | new | Made, and waits for its creature's pictures |
+| 2a | short i | pig, sit | Kindergarten | new | Made |
+| 2b | short o | dog, hop | Kindergarten | new | Made |
+| 2c | short u | sun, cup | Kindergarten | new | Made |
+| 2d | short e | bed, hen | Kindergarten | new | Made |
 | 2 | short e, i, o, u mixed | pig, sun | Kindergarten | new | Live as *short e, i, o, u* |
 | 3 | sh | ship, fish | Kindergarten | 6 |  |
 | 4 | magic e with a | cake, snake | First grade | 16 |  |

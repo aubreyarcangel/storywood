@@ -1,16 +1,19 @@
 import { useEffect, useMemo } from 'react'
 import { CheckActivity } from '../activities/check/CheckActivity'
+import { MixActivity } from '../activities/mix/MixActivity'
 import { PatternActivity } from '../activities/pattern/PatternActivity'
 import { SentenceActivity } from '../activities/sentence/SentenceActivity'
 import { StartingCheck } from '../activities/starting-check/StartingCheck'
 import { Stories } from '../activities/story/Stories'
 import type { ActivityProps } from '../activities/types'
+import { wordsInBook } from '../activities/word-book/pages'
+import { WordBook } from '../activities/word-book/WordBook'
 import { Children } from '../children/Children'
 import { GrownUps } from '../children/GrownUps'
 import { WhoIsReading } from '../children/WhoIsReading'
 import { findPattern, patterns } from '../content'
-import { showSheets } from '../content/lines'
-import { checkRound, dayOf, emptyRecord, hasMet, opensCheck, suggest } from '../record'
+import { mixLines, showSheets, showsWordBook } from '../content/lines'
+import { checkRound, dayOf, emptyRecord, hasMet, mixFor, opensCheck, suggest } from '../record'
 import { ReadingSheets } from '../sheets/ReadingSheets'
 import { Clearing } from '../wood/Clearing'
 import { clearingsIn, isClearing } from '../wood/clearings'
@@ -35,8 +38,10 @@ export function App() {
   }, [child?.grades])
 
   const inside = route.place === 'clearing' && isClearing(route.id) ? clearingsIn(shown).get(route.id) : undefined
+  // The patterns of the next mix. There is none until enough of what shows is finished.
+  const toMix = route.place === 'mix' ? mixFor(record, catalogShowing(catalog, shown), today) : undefined
   // A clearing whose grades are off is not there. Without this, turning one on would drop the child into it.
-  const nowhere = route.place === 'clearing' && !inside
+  const nowhere = (route.place === 'clearing' && !inside) || (route.place === 'mix' && !toMix)
   useEffect(() => {
     if (nowhere) goInstead({ place: 'wood' })
   }, [nowhere])
@@ -53,8 +58,9 @@ export function App() {
     return <SentenceActivity key={route.id} {...activity} onLeave={leave} pattern={route.id} />
   }
   if (route.place === 'treehouse' || route.place === 'story') {
-    return <Stories {...activity} storyId={route.place === 'story' ? route.id : null} go={go} />
+    return <Stories {...activity} wordsMade={wordsInBook(record)} storyId={route.place === 'story' ? route.id : null} go={go} />
   }
+  if (route.place === 'words' && showsWordBook) return <WordBook record={record} today={today} id={route.id} go={go} />
   if (route.place === 'pattern' || route.place === 'check') {
     const pattern = findPattern(route.id)
     if (pattern) {
@@ -71,8 +77,11 @@ export function App() {
           />
         )
       }
-      return <PatternActivity key={pattern.id} {...activity} onLeave={backToClearing} pattern={pattern} />
+      return <PatternActivity key={pattern.id} {...activity} onLeave={backToClearing} onWords={() => go({ place: 'words', id: pattern.id })} pattern={pattern} />
     }
+  }
+  if (route.place === 'mix' && toMix && mixLines) {
+    return <MixActivity key={child?.id} patterns={toMix.flatMap((id) => findPattern(id) ?? [])} opening={mixLines.begin} report={saving.record} onLeave={activity.onLeave} />
   }
   if (route.place === 'starting-check') return <StartingCheck key={child?.id} {...activity} />
   if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />

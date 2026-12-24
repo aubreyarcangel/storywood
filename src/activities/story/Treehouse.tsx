@@ -1,6 +1,8 @@
 import { lines } from '../../content/stories'
+import { showsWordBook, wordBookLines, wordsMadeLine } from '../../content/lines'
 import type { Story } from '../../content/story'
 import { BackToWood } from '../../ui/BackToWood'
+import { BookIcon } from '../../ui/icons'
 import { MadePicture } from './MadePicture'
 import { pictureOfPage, standIn, thingsOn } from './pictures'
 import './story.css'
@@ -11,17 +13,29 @@ interface Props {
   finished: readonly string[]
   isReady: (story: Story) => boolean
   onOpen: (story: Story) => void
+  /** How many words the child has made. */
+  wordsMade: number
+  onWords: () => void
   onLeave: () => void
 }
 
 /** Where stories live: ones to read, and the shelf of ones already read. Nothing is locked. */
-export function Treehouse({ stories, finished, isReady, onOpen, onLeave }: Props) {
+export function Treehouse({ stories, finished, isReady, onOpen, wordsMade, onWords, onLeave }: Props) {
   const toRead = stories.filter((story) => !finished.includes(story.id))
   const onShelf = stories.filter((story) => finished.includes(story.id))
   return (
     <main className="story treehouse">
       <BackToWood onLeave={onLeave} />
       <h1 className="visually-hidden">{lines.treehouse}</h1>
+      {showsWordBook && (
+        <button type="button" className="word-book-cover" onClick={onWords}>
+          <BookIcon />
+          <span>
+            <span className="word-book-title">{wordBookLines.title}</span>
+            {wordsMade > 0 && <span className="shelf-note">{wordsMadeLine(wordsMade)}</span>}
+          </span>
+        </button>
+      )}
       {toRead.length > 0 && (
         <section>
           <h2>{lines.newStories}</h2>

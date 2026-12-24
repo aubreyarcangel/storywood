@@ -3,6 +3,8 @@ import lessonFile from '../../content/lesson-lines.json'
 import gradeFile from '../../content/grade-lines.json'
 import sentenceFile from '../../content/sentence-lines.json'
 import cheerFile from '../../content/cheers.json'
+import wordBookFile from '../../content/word-book-lines.json'
+import mixFile from '../../content/mix-lines.json'
 import sheetFile from '../../content/reading-sheets.json'
 import newClearings from '../../content/new-clearing-names.json'
 import type { ClearingId, Grade, Word } from './types'
@@ -25,6 +27,16 @@ export const buttons = written.buttons
 
 /** Shown after a right answer, and never said. The live site has none until the owner has approved them. */
 export const cheers: readonly string[] = __SHOW_DRAFTS__ || cheerFile.approval === 'approved' ? cheerFile.cheers : []
+
+/** The book of words a child has made. The live site has none until the owner has approved its words. */
+export const showsWordBook = __SHOW_DRAFTS__ || wordBookFile.approval === 'approved'
+export const wordBookLines = wordBookFile
+export const collectedLine = (made: number, all: number): string => wordBookFile.count.replace('{made}', String(made)).replace('{all}', String(all))
+export const wordsMadeLine = (made: number): string => (made === 1 ? wordBookFile.one : wordBookFile.many.replace('{made}', String(made)))
+
+/** What a mix says and shows. The live site has no mix until the owner has approved them. */
+export const mixLines: { name: string; tiles: string; begin: string } | undefined =
+  __SHOW_DRAFTS__ || mixFile.approval === 'approved' ? { name: mixFile.name, tiles: mixFile.tiles, begin: mixFile.begin } : undefined
 
 /** What the starting check and the later checks say. A child hears each, and reads it too. */
 export const checkLines = written.checks
