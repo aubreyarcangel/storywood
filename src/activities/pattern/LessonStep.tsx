@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from 'react'
 import { line } from '../../content/lines'
-import type { SoundId } from '../../content/sounds'
 import type { OtherSound, Pattern, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { NextButton } from '../../ui/NextButton'
@@ -18,7 +17,7 @@ interface Props {
 export function LessonStep({ pattern, onDone }: Props) {
   const words = pattern.lesson.words.map((word) => ({ word }))
   return (
-    <HearEveryWord says={[...pattern.lesson.lines, line('lessonTap')]} words={words} lit={pattern.sounds} onDone={onDone}>
+    <HearEveryWord says={[...pattern.lesson.lines, line('lessonTap')]} words={words} lit={pattern} onDone={onDone}>
       <p className="pattern-letters reading">{pattern.label.replace('_', '\u2009_\u2009')}</p>
     </HearEveryWord>
   )
@@ -33,7 +32,7 @@ export function OtherSoundStep({ other, onDone }: { other: OtherSound; onDone: (
 interface HearEveryWordProps {
   says: readonly string[]
   words: readonly { word: Word; firstTry?: FirstTry }[]
-  lit?: readonly SoundId[]
+  lit?: Pattern | undefined
   onDone: () => void
   children?: ReactNode
 }

@@ -1,7 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { line } from '../../content/lines'
-import type { SoundId } from '../../content/sounds'
-import type { Word } from '../../content/types'
+import type { Pattern, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { Letters } from '../../ui/Letters'
 import { NextButton } from '../../ui/NextButton'
@@ -14,7 +13,7 @@ const TRY_FIRST_MS = 1500
 
 interface Props {
   words: readonly Word[]
-  lit: readonly SoundId[]
+  lit: Pattern
   onDone: () => void
 }
 
@@ -63,7 +62,7 @@ export function ReadStep({ words, lit, onDone }: Props) {
             >
               {/* A new key plays the wobble again. Only the letters have it, so the outline is not started over. */}
               <span className="read-letters" key={place === read ? early : 0} data-early={(place === read && early > 0 && !ready) || undefined}>
-                <Letters word={word} lit={place < read ? lit : []} />
+                <Letters word={word} lit={place < read ? lit : undefined} />
               </span>
               {place === read && heard && <Outline />}
             </button>

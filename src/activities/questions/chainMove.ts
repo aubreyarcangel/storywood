@@ -16,7 +16,9 @@ export function chainMove(from: Word, to: Word): ChainMove {
       return lettersOf(to, part) === lettersOf(from, before) ? [] : [{ part, before }]
     })
     const [only] = swapped
-    if (swapped.length === 1 && only && only.part.at.length === only.before.at.length) {
+    // Not for magic e, whose letters are apart: *whale* to *while* changes one letter.
+    const together = only?.part.at.every((place, i) => place === only.part.at[0]! + i)
+    if (swapped.length === 1 && only && together && only.part.at.length === only.before.at.length) {
       return { at: only.before.at[0]!, out: only.before.at.length, letters: lettersOf(to, only.part) }
     }
   }
@@ -25,4 +27,11 @@ export function chainMove(from: Word, to: Word): ChainMove {
   let end = 0
   while (end < Math.min(from.text.length, to.text.length) - start && from.text.at(-1 - end) === to.text.at(-1 - end)) end++
   return { at: start, out: from.text.length - start - end, letters: to.text.slice(start, to.text.length - end) }
+}
+
+/** Whether taking the letter at `place` makes the word. Either e of *meet* makes *met*, and any letter of a whole ending will do. */
+export function takesAway(from: Word, to: Word, place: number): boolean {
+  const { at, out } = chainMove(from, to)
+  const without = from.text.slice(0, place) + from.text.slice(place + 1)
+  return without === to.text || (place >= at && place < at + out)
 }

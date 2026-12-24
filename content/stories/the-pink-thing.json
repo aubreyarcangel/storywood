@@ -1,0 +1,26 @@
+{
+  "id": "the-pink-thing",
+  "title": "The Pink Thing",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "th", "ng", "start-blends", "end-blends", "nk", "qu"],
+  "trickyWords": ["to", "the", "a", "was", "and"],
+  "pages": [
+    { "text": "Pig went to the pond to get a drink.", "picture": "A pig trots down to a sunny pond" },
+    { "text": "A pink thing was in the pond! Pig sat down to think.", "picture": "The pig sits by the pond and looks at something pink in the water" },
+    { "text": "Was it a pink fish? It did not swim.", "picture": "The pig looks closer, one hoof on its chin. The pink shape in the water is blurry with ripples" },
+    { "text": "Was it a pink rock? A rock can not blink. Blink, blink went the pink thing!", "picture": "The pig stares at the pink shape, which has two shiny eyes" },
+    { "text": "Pig gave it a wink. The pink thing gave a wink back.", "picture": "The pig winks, and the pink shape in the water winks back" },
+    { "text": "Pig ran to get Skunk. Quick, quick, quick!", "picture": "The pig runs through the grass and calls to a skunk" },
+    { "text": "Pig and Skunk sat on the bank. Now the pond had a pink thing and a black thing in it!", "picture": "The pig and the skunk sit on the bank and look at a pink shape and a black shape in the water" },
+    { "text": "Skunk gave a wink. The black thing gave a wink back.", "picture": "The skunk winks, and the black shape in the water winks back" },
+    { "text": "Pig had a long, long think. The pink thing was Pig! The black thing was Skunk!", "picture": "The pig and the skunk laugh as they see their own reflections, clear in the still pond" },
+    { "text": "Then Duck came and sat on the bank. Now the pond had a pig, a skunk and a duck in it!", "picture": "A duck sits down beside the pig and the skunk, and all three see themselves in the pond" }
+  ],
+  "questions": [
+    { "ask": "Where was the pink thing?", "answer": "pond", "wrong": ["bed", "box", "bus"] },
+    { "ask": "Who did Pig run to get?", "answer": "skunk", "wrong": ["duck", "frog", "hen"] },
+    { "ask": "Who was the pink thing?", "answer": "pig", "wrong": ["fish", "duck", "skunk"] }
+  ]
+}

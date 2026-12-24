@@ -7,7 +7,7 @@ import { usePrompt } from '../../ui/usePrompt'
 import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
-import { chainMove } from './chainMove'
+import { chainMove, takesAway } from './chainMove'
 import type { QuestionProps } from './types'
 
 interface Props extends QuestionProps {
@@ -53,7 +53,7 @@ export function ChainQuestion({ from, step, onAnswer, onDone }: Props) {
               className="board-letter"
               data-wrong={wrong.includes(String(place)) || undefined}
               data-hinted={(wrong.length > 1 && place === at) || undefined}
-              onClick={() => void choose(String(place), place >= at && place < at + out)}
+              onClick={() => void choose(String(place), takesAway(from, word, place))}
             >
               {letter}
             </button>

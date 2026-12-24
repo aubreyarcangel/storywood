@@ -1,0 +1,925 @@
+{
+  "id": "c_or_k",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 16,
+  "grade": "1",
+  "label": "c or k",
+  "spokenName": "c or k.",
+  "clearing": "magic-e",
+  "example": "kid",
+  "graphemes": [
+    "c",
+    "k"
+  ],
+  "where": "start",
+  "choosesSpelling": true,
+  "source": "Spell Book, where the owner approved it. New here: cod, cape, cake, cave, cow, king, kite, kiss, the chains and the sentences",
+  "lesson": {
+    "lines": [
+      "c and k both say kuh. Write c before a, o and u: cat, cup. Write k before e and i: kid, kept."
+    ],
+    "words": [
+      "cat",
+      "cup",
+      "kid"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "k"
+  ],
+  "words": [
+    "cat",
+    "cap",
+    "can",
+    "cot",
+    "cup",
+    "cut",
+    "cub",
+    "cod",
+    "cape",
+    "cake",
+    "cave",
+    "cow",
+    "kid",
+    "kit",
+    "king",
+    "kick",
+    "kept",
+    "kelp",
+    "kite",
+    "kiss"
+  ],
+  "pairs": [
+    {
+      "word": "kit",
+      "other": "cat"
+    },
+    {
+      "word": "kid",
+      "other": "cod"
+    },
+    {
+      "word": "kite",
+      "other": "cake"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "kit",
+        "others": [
+          "cat",
+          "cot",
+          "cut"
+        ]
+      },
+      {
+        "word": "kid",
+        "others": [
+          "cod",
+          "kit",
+          "cub"
+        ]
+      },
+      {
+        "word": "cape",
+        "others": [
+          "cap",
+          "cup",
+          "cake"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "at",
+      "steps": [
+        {
+          "word": "cat",
+          "decoy": "k"
+        },
+        {
+          "word": "cap",
+          "decoy": "b"
+        },
+        {
+          "word": "cup",
+          "decoy": "e"
+        }
+      ]
+    },
+    {
+      "start": "it",
+      "steps": [
+        {
+          "word": "kit",
+          "decoy": "c"
+        },
+        {
+          "word": "kid",
+          "decoy": "g"
+        },
+        {
+          "word": "lid",
+          "decoy": "r"
+        }
+      ]
+    },
+    {
+      "start": "hut",
+      "steps": [
+        {
+          "word": "cut",
+          "decoy": "k"
+        },
+        {
+          "word": "cub",
+          "decoy": "g"
+        },
+        {
+          "word": "cup",
+          "decoy": "d"
+        }
+      ]
+    },
+    {
+      "start": "tick",
+      "steps": [
+        {
+          "word": "kick",
+          "decoy": "c"
+        },
+        {
+          "word": "pick",
+          "decoy": "b"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "cat",
+      "tiles": [
+        "c",
+        "k",
+        "a",
+        "t"
+      ]
+    },
+    {
+      "word": "cap",
+      "tiles": [
+        "p",
+        "a",
+        "c",
+        "k"
+      ]
+    },
+    {
+      "word": "can",
+      "tiles": [
+        "a",
+        "k",
+        "c",
+        "n"
+      ]
+    },
+    {
+      "word": "cot",
+      "tiles": [
+        "k",
+        "t",
+        "o",
+        "c"
+      ]
+    },
+    {
+      "word": "cup",
+      "tiles": [
+        "u",
+        "c",
+        "k",
+        "p"
+      ]
+    },
+    {
+      "word": "cut",
+      "tiles": [
+        "u",
+        "k",
+        "c",
+        "t"
+      ]
+    },
+    {
+      "word": "cub",
+      "tiles": [
+        "u",
+        "k",
+        "c",
+        "b"
+      ]
+    },
+    {
+      "word": "cod",
+      "tiles": [
+        "k",
+        "d",
+        "o",
+        "c"
+      ]
+    },
+    {
+      "word": "cape",
+      "tiles": [
+        "e",
+        "a",
+        "c",
+        "p",
+        "k"
+      ]
+    },
+    {
+      "word": "cake",
+      "tiles": [
+        "e",
+        "c",
+        "a",
+        "g",
+        "k"
+      ]
+    },
+    {
+      "word": "cave",
+      "tiles": [
+        "k",
+        "c",
+        "a",
+        "e",
+        "v"
+      ]
+    },
+    {
+      "word": "cow",
+      "tiles": [
+        "o",
+        "c",
+        "k",
+        "w"
+      ]
+    },
+    {
+      "word": "kid",
+      "tiles": [
+        "c",
+        "i",
+        "k",
+        "d"
+      ]
+    },
+    {
+      "word": "kit",
+      "tiles": [
+        "k",
+        "t",
+        "c",
+        "i"
+      ]
+    },
+    {
+      "word": "king",
+      "tiles": [
+        "c",
+        "k",
+        "i",
+        "g",
+        "n"
+      ]
+    },
+    {
+      "word": "kick",
+      "tiles": [
+        "g",
+        "k",
+        "c",
+        "k",
+        "i"
+      ]
+    },
+    {
+      "word": "kept",
+      "tiles": [
+        "p",
+        "e",
+        "k",
+        "c",
+        "t"
+      ]
+    },
+    {
+      "word": "kelp",
+      "tiles": [
+        "e",
+        "c",
+        "l",
+        "p",
+        "k"
+      ]
+    },
+    {
+      "word": "kite",
+      "tiles": [
+        "i",
+        "t",
+        "c",
+        "k",
+        "e"
+      ]
+    },
+    {
+      "word": "kiss",
+      "tiles": [
+        "c",
+        "s",
+        "k",
+        "s",
+        "i"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "c_or_k-1",
+      "approval": "approved",
+      "text": "The cat has a kite.",
+      "pattern": "c_or_k",
+      "patternWords": [
+        "cat",
+        "kite"
+      ],
+      "needs": [
+        "short-a",
+        "i_e",
+        "c_or_k"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "has",
+        "place": "kite"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "kite"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "cape",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "cape"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_or_k-2",
+      "approval": "approved",
+      "text": "The kid is on the couch.",
+      "pattern": "c_or_k",
+      "patternWords": [
+        "kid",
+        "couch"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "ch",
+        "c_or_k"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kid",
+        "relation": "on",
+        "place": "couch"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "king",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "on",
+            "place": "couch"
+          }
+        },
+        {
+          "from": "kid",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "couch"
+          }
+        },
+        {
+          "from": "couch",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_or_k-3",
+      "approval": "approved",
+      "text": "The cup is on the cake.",
+      "pattern": "c_or_k",
+      "patternWords": [
+        "cup",
+        "cake"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "c_or_k"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cup",
+        "relation": "on",
+        "place": "cake"
+      },
+      "wrong": [
+        {
+          "from": "cup",
+          "to": "cap",
+          "picture": {
+            "kind": "scene",
+            "who": "cap",
+            "relation": "on",
+            "place": "cake"
+          }
+        },
+        {
+          "from": "cup",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "cake"
+          }
+        },
+        {
+          "from": "cake",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "cup",
+            "relation": "on",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_or_k-4",
+      "approval": "approved",
+      "text": "The king has a cane.",
+      "pattern": "c_or_k",
+      "patternWords": [
+        "king",
+        "cane"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ng",
+        "c_or_k"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "king",
+        "relation": "has",
+        "place": "cane"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "kid",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "cane"
+          }
+        },
+        {
+          "from": "cane",
+          "to": "can",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "can"
+          }
+        },
+        {
+          "from": "cane",
+          "to": "cape",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "cape"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_or_k-5",
+      "approval": "approved",
+      "text": "The cow is in the cave.",
+      "pattern": "c_or_k",
+      "patternWords": [
+        "cow",
+        "cave"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ou",
+        "c_or_k"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cow",
+        "relation": "in",
+        "place": "cave"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "in",
+            "place": "cave"
+          }
+        },
+        {
+          "from": "cow",
+          "to": "king",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "in",
+            "place": "cave"
+          }
+        },
+        {
+          "from": "cave",
+          "to": "tent",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "in",
+            "place": "tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_or_k-6",
+      "approval": "approved",
+      "text": "The cub has a cap.",
+      "pattern": "c_or_k",
+      "patternWords": [
+        "cub",
+        "cap"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "c_or_k"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cub",
+        "relation": "has",
+        "place": "cap"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "cap"
+          }
+        },
+        {
+          "from": "cap",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "cub",
+            "relation": "has",
+            "place": "cup"
+          }
+        },
+        {
+          "from": "cap",
+          "to": "kite",
+          "picture": {
+            "kind": "scene",
+            "who": "cub",
+            "relation": "has",
+            "place": "kite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_or_k-7",
+      "approval": "approved",
+      "text": "The cap is on the bed.",
+      "pattern": "c_or_k",
+      "patternWords": [
+        "cap"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "c_or_k"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cap",
+        "relation": "on",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "cap",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "cap",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "cup",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "couch",
+          "picture": {
+            "kind": "scene",
+            "who": "cap",
+            "relation": "on",
+            "place": "couch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_or_k-8",
+      "approval": "approved",
+      "text": "The kid has a black cat.",
+      "pattern": "c_or_k",
+      "patternWords": [
+        "kid",
+        "cat"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "c_or_k"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kid",
+        "relation": "has",
+        "place": "black-cat"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "king",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "black-cat"
+          }
+        },
+        {
+          "from": "black",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "red-cat"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "cap",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "black-cap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_or_k-9",
+      "approval": "approved",
+      "text": "The cow can kiss the cat.",
+      "pattern": "c_or_k",
+      "patternWords": [
+        "cow",
+        "can",
+        "kiss",
+        "cat"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "ff",
+        "c_or_k"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cow-can-kiss-cat"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "king",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-can-kiss-cat"
+          }
+        },
+        {
+          "from": "kiss",
+          "to": "ride",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-ride-cat"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "kid",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-kiss-kid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_or_k-10",
+      "approval": "approved",
+      "text": "The cat and the kid nap on the couch.",
+      "pattern": "c_or_k",
+      "patternWords": [
+        "cat",
+        "kid",
+        "couch"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "ch",
+        "c_or_k"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cat-and-kid-nap-on-couch"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-and-kid-nap-on-couch"
+          }
+        },
+        {
+          "from": "nap",
+          "to": "sing",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-and-kid-sing-on-couch"
+          }
+        },
+        {
+          "from": "couch",
+          "to": "raft",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-and-kid-nap-on-raft"
+          }
+        }
+      ]
+    }
+  ]
+}

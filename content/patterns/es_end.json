@@ -1,0 +1,868 @@
+{
+  "id": "es_end",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 22,
+  "grade": "1",
+  "label": "-es",
+  "spokenName": "Add e s.",
+  "clearing": "word-endings",
+  "example": "boxes",
+  "graphemes": [
+    "+e +s"
+  ],
+  "source": "Spell Book, where the owner approved it. New here: bunches, kisses, the chains and the sentences",
+  "lesson": {
+    "lines": [
+      "After s, x, sh and ch, add es. You can hear a new beat: box, boxes."
+    ],
+    "words": [
+      "boxes",
+      "dishes",
+      "dresses"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "i",
+    "z"
+  ],
+  "words": [
+    "boxes",
+    "foxes",
+    "dishes",
+    "wishes",
+    "buses",
+    "lunches",
+    "bunches",
+    "benches",
+    "glasses",
+    "dresses",
+    "brushes",
+    "kisses"
+  ],
+  "pairs": [
+    {
+      "word": "boxes",
+      "other": "box"
+    },
+    {
+      "word": "foxes",
+      "other": "fox"
+    },
+    {
+      "word": "dishes",
+      "other": "dish"
+    },
+    {
+      "word": "dresses",
+      "other": "dress"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "boxes",
+        "others": [
+          "box",
+          "foxes",
+          "bugs"
+        ]
+      },
+      {
+        "word": "dishes",
+        "others": [
+          "dish",
+          "wishes",
+          "ducks"
+        ]
+      },
+      {
+        "word": "buses",
+        "others": [
+          "bus",
+          "brushes",
+          "bugs"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "box",
+      "steps": [
+        {
+          "word": "boxes",
+          "decoy": "s"
+        },
+        {
+          "word": "foxes",
+          "decoy": "g"
+        },
+        {
+          "word": "fox",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "dish",
+      "steps": [
+        {
+          "word": "dishes",
+          "decoy": "s"
+        },
+        {
+          "word": "wishes",
+          "decoy": "g"
+        },
+        {
+          "word": "wish",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "lunch",
+      "steps": [
+        {
+          "word": "lunches",
+          "decoy": "s"
+        },
+        {
+          "word": "bunches",
+          "decoy": "g"
+        },
+        {
+          "word": "bunch",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "bus",
+      "steps": [
+        {
+          "word": "buses",
+          "decoy": "s"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "boxes",
+      "tiles": [
+        "e",
+        "s",
+        "x",
+        "b",
+        "m",
+        "o"
+      ]
+    },
+    {
+      "word": "foxes",
+      "tiles": [
+        "r",
+        "e",
+        "s",
+        "x",
+        "f",
+        "o"
+      ]
+    },
+    {
+      "word": "dishes",
+      "tiles": [
+        "s",
+        "h",
+        "e",
+        "i",
+        "r",
+        "d",
+        "s"
+      ]
+    },
+    {
+      "word": "wishes",
+      "tiles": [
+        "h",
+        "i",
+        "s",
+        "a",
+        "e",
+        "w",
+        "s"
+      ]
+    },
+    {
+      "word": "buses",
+      "tiles": [
+        "s",
+        "a",
+        "b",
+        "u",
+        "e",
+        "s"
+      ]
+    },
+    {
+      "word": "lunches",
+      "tiles": [
+        "c",
+        "o",
+        "u",
+        "s",
+        "h",
+        "n",
+        "e",
+        "l"
+      ]
+    },
+    {
+      "word": "bunches",
+      "tiles": [
+        "b",
+        "d",
+        "c",
+        "u",
+        "h",
+        "e",
+        "n",
+        "s"
+      ]
+    },
+    {
+      "word": "benches",
+      "tiles": [
+        "s",
+        "h",
+        "e",
+        "e",
+        "v",
+        "b",
+        "c",
+        "n"
+      ]
+    },
+    {
+      "word": "glasses",
+      "tiles": [
+        "e",
+        "l",
+        "w",
+        "s",
+        "a",
+        "g",
+        "s",
+        "s"
+      ]
+    },
+    {
+      "word": "dresses",
+      "tiles": [
+        "e",
+        "s",
+        "o",
+        "s",
+        "e",
+        "s",
+        "d",
+        "r"
+      ]
+    },
+    {
+      "word": "brushes",
+      "tiles": [
+        "u",
+        "m",
+        "s",
+        "e",
+        "h",
+        "r",
+        "s",
+        "b"
+      ]
+    },
+    {
+      "word": "kisses",
+      "tiles": [
+        "s",
+        "s",
+        "o",
+        "e",
+        "i",
+        "s",
+        "k"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "es_end-1",
+      "approval": "approved",
+      "text": "The foxes are on the bed.",
+      "pattern": "es_end",
+      "patternWords": [
+        "foxes"
+      ],
+      "needs": [
+        "short-vowels",
+        "s_end",
+        "es_end"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "foxes",
+        "relation": "on",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "foxes",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "foxes",
+          "to": "dogs",
+          "picture": {
+            "kind": "scene",
+            "who": "dogs",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "rug",
+          "picture": {
+            "kind": "scene",
+            "who": "foxes",
+            "relation": "on",
+            "place": "rug"
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_end-2",
+      "approval": "approved",
+      "text": "The cat has two boxes.",
+      "pattern": "es_end",
+      "patternWords": [
+        "boxes"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "s_end",
+        "es_end"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "two"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "has",
+        "place": "boxes"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "boxes"
+          }
+        },
+        {
+          "from": "boxes",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "box"
+          }
+        },
+        {
+          "from": "boxes",
+          "to": "bells",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "bells"
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_end-3",
+      "approval": "approved",
+      "text": "The dishes are in the sink.",
+      "pattern": "es_end",
+      "patternWords": [
+        "dishes"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "nk",
+        "s_end",
+        "es_end"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dishes",
+        "relation": "in",
+        "place": "sink"
+      },
+      "wrong": [
+        {
+          "from": "dishes",
+          "to": "dish",
+          "picture": {
+            "kind": "scene",
+            "who": "dish",
+            "relation": "in",
+            "place": "sink"
+          }
+        },
+        {
+          "from": "dishes",
+          "to": "cups",
+          "picture": {
+            "kind": "scene",
+            "who": "cups",
+            "relation": "in",
+            "place": "sink"
+          }
+        },
+        {
+          "from": "sink",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "dishes",
+            "relation": "in",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_end-4",
+      "approval": "approved",
+      "text": "The doll has two dresses.",
+      "pattern": "es_end",
+      "patternWords": [
+        "dresses"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "s_end",
+        "es_end"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "two"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "doll",
+        "relation": "has",
+        "place": "dresses"
+      },
+      "wrong": [
+        {
+          "from": "doll",
+          "to": "king",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "dresses"
+          }
+        },
+        {
+          "from": "dresses",
+          "to": "dress",
+          "picture": {
+            "kind": "scene",
+            "who": "doll",
+            "relation": "has",
+            "place": "dress"
+          }
+        },
+        {
+          "from": "dresses",
+          "to": "drums",
+          "picture": {
+            "kind": "scene",
+            "who": "doll",
+            "relation": "has",
+            "place": "drums"
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_end-5",
+      "approval": "approved",
+      "text": "The foxes are in the tent.",
+      "pattern": "es_end",
+      "patternWords": [
+        "foxes"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "s_end",
+        "es_end"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "foxes",
+        "relation": "in",
+        "place": "tent"
+      },
+      "wrong": [
+        {
+          "from": "foxes",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "in",
+            "place": "tent"
+          }
+        },
+        {
+          "from": "foxes",
+          "to": "frogs",
+          "picture": {
+            "kind": "scene",
+            "who": "frogs",
+            "relation": "in",
+            "place": "tent"
+          }
+        },
+        {
+          "from": "tent",
+          "to": "van",
+          "picture": {
+            "kind": "scene",
+            "who": "foxes",
+            "relation": "in",
+            "place": "van"
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_end-6",
+      "approval": "approved",
+      "text": "The brushes are in the cup.",
+      "pattern": "es_end",
+      "patternWords": [
+        "brushes"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "s_end",
+        "es_end"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "brushes",
+        "relation": "in",
+        "place": "cup"
+      },
+      "wrong": [
+        {
+          "from": "brushes",
+          "to": "brush",
+          "picture": {
+            "kind": "scene",
+            "who": "brush",
+            "relation": "in",
+            "place": "cup"
+          }
+        },
+        {
+          "from": "brushes",
+          "to": "shells",
+          "picture": {
+            "kind": "scene",
+            "who": "shells",
+            "relation": "in",
+            "place": "cup"
+          }
+        },
+        {
+          "from": "cup",
+          "to": "bag",
+          "picture": {
+            "kind": "scene",
+            "who": "brushes",
+            "relation": "in",
+            "place": "bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_end-7",
+      "approval": "approved",
+      "text": "The duck has two brushes.",
+      "pattern": "es_end",
+      "patternWords": [
+        "brushes"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ck",
+        "start-blends",
+        "s_end",
+        "es_end"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "two"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "duck",
+        "relation": "has",
+        "place": "brushes"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "has",
+            "place": "brushes"
+          }
+        },
+        {
+          "from": "brushes",
+          "to": "brush",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "has",
+            "place": "brush"
+          }
+        },
+        {
+          "from": "brushes",
+          "to": "rocks",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "has",
+            "place": "rocks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_end-8",
+      "approval": "approved",
+      "text": "The red boxes are on the truck.",
+      "pattern": "es_end",
+      "patternWords": [
+        "boxes"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "s_end",
+        "es_end"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "red-boxes",
+        "relation": "on",
+        "place": "truck"
+      },
+      "wrong": [
+        {
+          "from": "red",
+          "to": "black",
+          "picture": {
+            "kind": "scene",
+            "who": "black-boxes",
+            "relation": "on",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "boxes",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "red-box",
+            "relation": "on",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "truck",
+          "to": "sled",
+          "picture": {
+            "kind": "scene",
+            "who": "red-boxes",
+            "relation": "on",
+            "place": "sled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_end-9",
+      "approval": "approved",
+      "text": "The foxes munch lunch on the bench.",
+      "pattern": "es_end",
+      "patternWords": [
+        "foxes"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "s_end",
+        "es_end"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "foxes-munch-lunch-on-bench"
+      },
+      "wrong": [
+        {
+          "from": "foxes",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-munch-lunch-on-bench"
+          }
+        },
+        {
+          "from": "foxes",
+          "to": "hens",
+          "picture": {
+            "kind": "drawn",
+            "id": "hens-munch-lunch-on-bench"
+          }
+        },
+        {
+          "from": "bench",
+          "to": "raft",
+          "picture": {
+            "kind": "drawn",
+            "id": "foxes-munch-lunch-on-raft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "es_end-10",
+      "approval": "approved",
+      "text": "The foxes and the frogs jump on the boxes.",
+      "pattern": "es_end",
+      "patternWords": [
+        "foxes",
+        "boxes"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "s_end",
+        "es_end"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "foxes-and-frogs-jump-on-boxes"
+      },
+      "wrong": [
+        {
+          "from": "foxes",
+          "to": "dogs",
+          "picture": {
+            "kind": "drawn",
+            "id": "dogs-and-frogs-jump-on-boxes"
+          }
+        },
+        {
+          "from": "jump",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "foxes-and-frogs-nap-on-boxes"
+          }
+        },
+        {
+          "from": "boxes",
+          "to": "box",
+          "picture": {
+            "kind": "drawn",
+            "id": "foxes-and-frogs-jump-on-box"
+          }
+        }
+      ]
+    }
+  ]
+}

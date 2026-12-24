@@ -5,6 +5,8 @@ export interface Story {
   id: StoryId
   title: string
   approval: Approval
+  /** Set until every picture is made. The live site leaves the story out. */
+  waitsFor?: 'pictures'
   /** Where the words came from. For people, never shown. */
   source: string
   /** Every pattern a child must have met for the story to be ready. */

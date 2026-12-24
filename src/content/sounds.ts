@@ -62,6 +62,6 @@ export const USUAL_SOUND: Readonly<Record<string, SoundId>> = {
   o: 'o', p: 'p', qu: 'kw', r: 'r', s: 's', t: 't', u: 'u', v: 'v', w: 'w', x: 'ks', y: 'y', z: 'z',
   ff: 'f', ll: 'l', ss: 's', zz: 'z', ck: 'k', sh: 'sh', ch: 'ch', th: 'th', wh: 'w', ng: 'ng',
   a_e: 'ay', i_e: 'igh', o_e: 'oh', u_e: 'you',
-  ai: 'ay', ay: 'ay', ee: 'ee', ea: 'ee', oa: 'oh', igh: 'igh', oi: 'oy', oy: 'oy', ou: 'ow', ow: 'ow',
+  ai: 'ay', ay: 'ay', ee: 'ee', ea: 'ee', oa: 'oh', oe: 'oh', igh: 'igh', oi: 'oy', oy: 'oy', ou: 'ow', ow: 'ow',
   ar: 'ar', or: 'or', er: 'er', ir: 'er', ur: 'er',
 }

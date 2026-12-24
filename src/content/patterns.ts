@@ -7,12 +7,16 @@ import { spelled, spelledInSentence, trickyWord } from './spellings'
 interface WrittenPattern {
   id: string
   approval: string
+  waitsFor?: string
   order: number
   grade: string
   clearing: string
   label: string
   spokenName: string
   example: string
+  graphemes: string[]
+  /** For a pattern that is only ever at one end of a word, such as the fr of *frog*. */
+  where?: string
   sounds: string[]
   lesson: { lines: string[]; words: string[] }
   pairs: { word: string; other: string }[]
@@ -49,11 +53,13 @@ const approval = (value: string) => oneOf<Approval>(['draft', 'approved'], value
 export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   id: pattern.id,
   approval: approval(pattern.approval),
+  ...(pattern.waitsFor && { waitsFor: oneOf(['pictures'], pattern.waitsFor) }),
   clearing: oneOf(CLEARINGS, pattern.clearing),
   grade: oneOf(GRADES, pattern.grade),
   label: pattern.label,
   spokenName: pattern.spokenName,
   example: spelled(pattern.example),
+  spellings: { graphemes: pattern.graphemes, ...(pattern.where && { where: oneOf(['start', 'end'], pattern.where) }) },
   sounds: pattern.sounds.map((sound) => oneOf(Object.keys(SOUNDS) as SoundId[], sound)),
   lesson: { lines: pattern.lesson.lines, words: pattern.lesson.words.map(spelled) },
   pairs: pattern.pairs.map(({ word, other }) => ({ word: spelled(word), other: spelled(other) })),

@@ -15,23 +15,31 @@ const patterns = readdirSync(new URL('patterns/', import.meta.url))
 
 const problems = [];
 const expect = (ok, message) => ok || problems.push(message);
-const letters = (part) => part.split(':')[0];
+const letters = (part) => part.split(':')[0].replace('+', '');
 const tokens = (text) => text.toLowerCase().replace(/[.,!?]/g, '').split(/\s+/);
 
 function spell(parts) {
-  let end = '';
+  let quiet = '';
   let out = '';
   for (const part of parts.map(letters)) {
-    if (part.endsWith('_e')) {
-      out += part[0];
-      end = 'e';
-    } else out += part;
+    out += part.endsWith('_e') ? part[0] : part + quiet;
+    quiet = part.endsWith('_e') ? 'e' : '';
   }
-  return out + end;
+  return out;
 }
 
 for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) => [t.word, t.parts])]) {
   expect(spell(parts.split(' ')) === word, `${word}: its parts spell ${spell(parts.split(' '))}`);
+}
+
+// Whether a word has one of a pattern's spellings, where the pattern wants it. A spelling such as `f r` is a run of two.
+function uses(p, word) {
+  const parts = words[word]?.split(' ').map((part) => part.split(':')[0]) ?? [];
+  return p.graphemes.some((grapheme) => {
+    const run = grapheme.split(' ');
+    return parts.some((_, i) => run.every((part, j) => parts[i + j] === part)
+      && (p.where !== 'start' || i === 0) && (p.where !== 'end' || i + run.length === parts.length));
+  });
 }
 
 // Letters added, removed or swapped between two words. A chain step or a pair must be one.
@@ -50,13 +58,22 @@ function changes(a, b) {
 }
 
 // Letters a child may fairly pick for the same sound. "noze" is right by ear, so *nose* must not offer a z.
-const soundsLike = { c: 'k', k: 'c', s: 'z' };
+const soundsLike = { c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'], ee: ['a'], ea: ['e'], ai: ['y', 'e'], ay: ['i', 'e'], oa: ['w', 'e'], oe: ['w', 'a'], a: ['o'] };
+// After an s, p, t and k are said like b, d and g: *spell* sounds like "sbell".
+const afterS = { p: 'b', t: 'd', k: 'g', c: 'g', ck: 'g' };
+const endings = ['es', 'ed', 'ing'];
 function alsoRight(word) {
-  return (words[word]?.split(' ') ?? []).flatMap((part) => {
-    const [spelling, sound] = part.split(':');
+  return (words[word]?.split(' ') ?? []).flatMap((part, i, parts) => {
+    const [, sound] = part.split(':');
+    const spelling = letters(part);
+    if (i && letters(parts[i - 1]) === 's' && afterS[spelling]) return [afterS[spelling], ...(soundsLike[spelling] ?? [])];
+    // Many people say *hall* with the o of *doll*.
+    if (spelling === 'a' && sound !== 'aw') return [];
+    if (spelling === 'ow' && sound === 'oh') return ['e', 'a', 'u'];
     if (spelling === 'ou') return ['w'];
     if (spelling === 'ow') return ['u'];
     if (spelling === 's' && sound !== 'z') return [];
+    if (spelling === 'n' && sound === 'ng') return ['g'];
     return soundsLike[spelling] ?? [];
   });
 }
@@ -64,23 +81,24 @@ function alsoRight(word) {
 const taught = new Set('b c d f g h j k l m n p r s t v w x y z ll'.split(' '));
 for (const p of patterns) {
   // A pattern may teach a spelling's other sound too, such as the th of *this* (`th:dh`).
-  for (const g of p.graphemes) [g, ...p.sounds.map((sound) => `${g}:${sound}`)].forEach((part) => taught.add(part));
+  for (const g of p.graphemes.flatMap((grapheme) => grapheme.split(' '))) [g, ...p.sounds.map((sound) => `${g}:${sound}`)].forEach((part) => taught.add(part));
   const known = (word) => words[word]?.split(' ').every((part) => part === 'se:s' || part === 's:z' || taught.has(part));
 
   expect(new Set(p.words).size === p.words.length, `${p.id}: a word is listed twice`);
   for (const word of p.words) {
     expect(known(word), `${p.id}: ${word} needs a spelling that is not taught yet`);
-    expect(words[word]?.split(' ').some((part) => p.graphemes.includes(letters(part))), `${p.id}: ${word} does not use the pattern`);
+    expect(uses(p, word), `${p.id}: ${word} does not use the pattern`);
   }
   for (const { start, steps } of p.chains) {
     [start, ...steps.map((step) => step.word)].forEach((word, i, chain) => {
       expect(words[word], `${p.id}: chain word ${word} has no parts`);
-      if (i) expect(changes(chain[i - 1], word) === 1, `${p.id}: ${chain[i - 1]} to ${word} is not one letter`);
+      const isEnding = endings.some((end) => word === chain[i - 1] + end || word + end === chain[i - 1]);
+      if (i) expect(isEnding || changes(chain[i - 1], word) === 1, `${p.id}: ${chain[i - 1]} to ${word} is not one letter`);
     });
     steps.forEach(({ word, decoy }, i) => {
       const before = i ? steps[i - 1].word : start;
       const put = [...word].find((letter, at) => letter !== before[at]);
-      expect(!(soundsLike[put] === decoy && alsoRight(word).includes(decoy)), `${p.id}: ${decoy} could be right by ear in ${word}`);
+      expect(p.choosesSpelling || !((soundsLike[put]?.includes(decoy) || afterS[put] === decoy) && alsoRight(word).includes(decoy)), `${p.id}: ${decoy} could be right by ear in ${word}`);
     });
   }
   for (const { word, others } of p.closeWords?.sets ?? []) {
@@ -97,13 +115,15 @@ for (const p of patterns) {
     [...word].forEach((letter) => left.splice(left.indexOf(letter), left.includes(letter) ? 1 : 0));
     expect(p.words.includes(word) && left.length === 1 && tiles.length === word.length + 1,
       `${p.id}: the tiles for ${word} are not its letters and one more`);
-    const either = tiles.find((tile) => alsoRight(word).includes(tile));
+    // Choosing between two letters for one sound is what such a pattern teaches, so there the other letter is a fair wrong tile.
+    const either = p.choosesSpelling ? undefined : left.find((tile) => alsoRight(word).includes(tile));
     expect(!either, `${p.id}: ${either} could be right by ear in ${word}`);
     expect(!tiles.join('').startsWith(word), `${p.id}: the tiles for ${word} already spell it`);
   }
 
   for (const s of p.sentences) {
     const right = tokens(s.text);
+    expect(s.patternWords.every((word) => uses(p, word)), `${s.id}: a pattern word does not use the pattern`);
     expect(s.patternWords.length > 0, `${s.id}: does not use the pattern`);
     expect(right.every((word) => tricky.has(word) || known(word)), `${s.id}: has a word that cannot be read yet`);
     if (p.approval === 'approved' && s.approval === 'approved') expect(!right.some((word) => unread.has(word)), `${s.id}: is approved, but has a tricky word that is a draft`);

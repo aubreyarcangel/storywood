@@ -1,0 +1,26 @@
+{
+  "id": "three-sheep",
+  "title": "Three Sheep",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "ch", "th", "i_e", "start-blends", "end-blends", "ff", "s_end", "open", "ee", "ea"],
+  "trickyWords": ["the", "was", "to", "a", "for", "you", "said", "and"],
+  "pages": [
+    { "text": "The sun went down. Bee was in bed, but she did not need to sleep.", "picture": "A bee sits up in a little bed, wide awake and smiling, as the sun goes down" },
+    { "text": "So Bee went to count sheep. Three sheep sat next to a gate.", "picture": "The bee flies up to three sheep sitting beside a gate at dusk" },
+    { "text": "\"We can leap for you,\" said the sheep.", "picture": "The three sheep smile at the bee and point to the gate" },
+    { "text": "Leap! Leap! Leap! That made three.", "picture": "One sheep leaps over the gate, one has just landed and one is about to go, while the bee counts" },
+    { "text": "The sheep ran back. Leap! Leap! Leap! That made six.", "picture": "The three sheep leap over the gate again, and the bee claps" },
+    { "text": "Leap! Leap! Leap! That made nine. It was so much fun that Bee had to leap!", "picture": "The three sheep leap over the gate, and the bee leaps up in the air too" },
+    { "text": "So the three sheep sat in the deep green grass to count. Bee went up to the gate.", "picture": "The three sheep sit in the deep green grass, and the bee stands at the gate, ready to leap" },
+    { "text": "Leap! Leap! Leap! Up and down went Bee.", "picture": "The bee leaps up and down over the gate with a big smile" },
+    { "text": "But the sheep did not count. Bee went to see. Sleep, sleep, sleep. That made three!", "picture": "The bee finds the three sheep fast asleep in the grass, smiling" },
+    { "text": "\"Sweet dreams,\" said Bee. Then she sat with the sheep and went to sleep.", "picture": "The bee sleeps snuggled up with the three sleeping sheep under the stars" }
+  ],
+  "questions": [
+    { "ask": "Who was in bed?", "answer": "bee", "wrong": ["sheep", "seal", "duck"] },
+    { "ask": "What did the sheep leap over?", "answer": "gate", "wrong": ["bus", "boat", "bed"] },
+    { "ask": "Who went to sleep first?", "answer": "sheep", "wrong": ["bee", "queen", "cat"] }
+  ]
+}

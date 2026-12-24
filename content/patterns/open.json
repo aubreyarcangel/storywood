@@ -1,0 +1,749 @@
+{
+  "id": "open",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 23,
+  "grade": "1",
+  "label": "go he",
+  "spokenName": "o, e or i at the end.",
+  "clearing": "long-vowels",
+  "example": "go",
+  "graphemes": [
+    "o",
+    "e",
+    "i"
+  ],
+  "where": "end",
+  "source": "Spell Book, where the owner approved it. New here: one chain and the sentences",
+  "lesson": {
+    "lines": [
+      "At the end of a short word, o, e and i say their names: go, he, hi."
+    ],
+    "words": [
+      "go",
+      "he",
+      "hi"
+    ]
+  },
+  "ruleBreakers": [
+    "do",
+    "to",
+    "two",
+    "who"
+  ],
+  "otherSound": null,
+  "sounds": [
+    "oh",
+    "ee",
+    "igh"
+  ],
+  "words": [
+    "go",
+    "no",
+    "so",
+    "he",
+    "we",
+    "me",
+    "she",
+    "be",
+    "hi"
+  ],
+  "pairs": [
+    {
+      "word": "go",
+      "other": "got"
+    },
+    {
+      "word": "no",
+      "other": "not"
+    },
+    {
+      "word": "we",
+      "other": "wet"
+    },
+    {
+      "word": "he",
+      "other": "hen"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "go",
+        "others": [
+          "got",
+          "get",
+          "gate"
+        ]
+      },
+      {
+        "word": "we",
+        "others": [
+          "wet",
+          "web",
+          "well"
+        ]
+      },
+      {
+        "word": "he",
+        "others": [
+          "hen",
+          "hat",
+          "hide"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "me",
+      "steps": [
+        {
+          "word": "we",
+          "decoy": "d"
+        },
+        {
+          "word": "he",
+          "decoy": "f"
+        },
+        {
+          "word": "she",
+          "decoy": "p"
+        }
+      ]
+    },
+    {
+      "start": "so",
+      "steps": [
+        {
+          "word": "go",
+          "decoy": "f"
+        },
+        {
+          "word": "no",
+          "decoy": "v"
+        },
+        {
+          "word": "not",
+          "decoy": "p"
+        }
+      ]
+    },
+    {
+      "start": "wet",
+      "steps": [
+        {
+          "word": "we",
+          "decoy": null
+        },
+        {
+          "word": "be",
+          "decoy": "f"
+        },
+        {
+          "word": "bed",
+          "decoy": "p"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "go",
+      "tiles": [
+        "m",
+        "o",
+        "g"
+      ]
+    },
+    {
+      "word": "no",
+      "tiles": [
+        "n",
+        "v",
+        "o"
+      ]
+    },
+    {
+      "word": "so",
+      "tiles": [
+        "o",
+        "p",
+        "s"
+      ]
+    },
+    {
+      "word": "he",
+      "tiles": [
+        "h",
+        "n",
+        "e"
+      ]
+    },
+    {
+      "word": "we",
+      "tiles": [
+        "e",
+        "d",
+        "w"
+      ]
+    },
+    {
+      "word": "me",
+      "tiles": [
+        "e",
+        "p",
+        "m"
+      ]
+    },
+    {
+      "word": "she",
+      "tiles": [
+        "v",
+        "h",
+        "e",
+        "s"
+      ]
+    },
+    {
+      "word": "be",
+      "tiles": [
+        "e",
+        "p",
+        "b"
+      ]
+    },
+    {
+      "word": "hi",
+      "tiles": [
+        "i",
+        "h",
+        "n"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "open-1",
+      "approval": "approved",
+      "text": "He is on the sled.",
+      "pattern": "open",
+      "patternWords": [
+        "he"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "open"
+      ],
+      "trickyWords": [
+        "is",
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "he",
+        "relation": "on",
+        "place": "sled"
+      },
+      "wrong": [
+        {
+          "from": "he",
+          "to": "she",
+          "picture": {
+            "kind": "scene",
+            "who": "she",
+            "relation": "on",
+            "place": "sled"
+          }
+        },
+        {
+          "from": "sled",
+          "to": "bike",
+          "picture": {
+            "kind": "scene",
+            "who": "he",
+            "relation": "on",
+            "place": "bike"
+          }
+        },
+        {
+          "from": "sled",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "he",
+            "relation": "on",
+            "place": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-2",
+      "approval": "approved",
+      "text": "She has a red hat.",
+      "pattern": "open",
+      "patternWords": [
+        "she"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "open"
+      ],
+      "trickyWords": [
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "she",
+        "relation": "has",
+        "place": "red-hat"
+      },
+      "wrong": [
+        {
+          "from": "she",
+          "to": "he",
+          "picture": {
+            "kind": "scene",
+            "who": "he",
+            "relation": "has",
+            "place": "red-hat"
+          }
+        },
+        {
+          "from": "red",
+          "to": "black",
+          "picture": {
+            "kind": "scene",
+            "who": "she",
+            "relation": "has",
+            "place": "black-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "she",
+            "relation": "has",
+            "place": "red-cup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-3",
+      "approval": "approved",
+      "text": "He has a kite.",
+      "pattern": "open",
+      "patternWords": [
+        "he"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "open"
+      ],
+      "trickyWords": [
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "he",
+        "relation": "has",
+        "place": "kite"
+      },
+      "wrong": [
+        {
+          "from": "he",
+          "to": "she",
+          "picture": {
+            "kind": "scene",
+            "who": "she",
+            "relation": "has",
+            "place": "kite"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "he",
+            "relation": "has",
+            "place": "cake"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "drum",
+          "picture": {
+            "kind": "scene",
+            "who": "he",
+            "relation": "has",
+            "place": "drum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-4",
+      "approval": "approved",
+      "text": "She is in the van.",
+      "pattern": "open",
+      "patternWords": [
+        "she"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "open"
+      ],
+      "trickyWords": [
+        "is",
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "she",
+        "relation": "in",
+        "place": "van"
+      },
+      "wrong": [
+        {
+          "from": "she",
+          "to": "he",
+          "picture": {
+            "kind": "scene",
+            "who": "he",
+            "relation": "in",
+            "place": "van"
+          }
+        },
+        {
+          "from": "van",
+          "to": "truck",
+          "picture": {
+            "kind": "scene",
+            "who": "she",
+            "relation": "in",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "van",
+          "to": "shop",
+          "picture": {
+            "kind": "scene",
+            "who": "she",
+            "relation": "in",
+            "place": "shop"
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-5",
+      "approval": "approved",
+      "text": "We nap in the tent.",
+      "pattern": "open",
+      "patternWords": [
+        "we"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "open"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "we-nap-in-tent"
+      },
+      "wrong": [
+        {
+          "from": "we",
+          "to": "he",
+          "picture": {
+            "kind": "drawn",
+            "id": "he-nap-in-tent"
+          }
+        },
+        {
+          "from": "nap",
+          "to": "sing",
+          "picture": {
+            "kind": "drawn",
+            "id": "we-sing-in-tent"
+          }
+        },
+        {
+          "from": "tent",
+          "to": "bus",
+          "picture": {
+            "kind": "drawn",
+            "id": "we-nap-in-bus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-6",
+      "approval": "approved",
+      "text": "He said hi to the duck.",
+      "pattern": "open",
+      "patternWords": [
+        "he",
+        "hi"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "open"
+      ],
+      "trickyWords": [
+        "said",
+        "to",
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "he-said-hi-to-duck"
+      },
+      "wrong": [
+        {
+          "from": "he",
+          "to": "she",
+          "picture": {
+            "kind": "drawn",
+            "id": "she-said-hi-to-duck"
+          }
+        },
+        {
+          "from": "duck",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "he-said-hi-to-frog"
+          }
+        },
+        {
+          "from": "duck",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "he-said-hi-to-pig"
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-7",
+      "approval": "approved",
+      "text": "We go down the slide.",
+      "pattern": "open",
+      "patternWords": [
+        "we",
+        "go"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "i_e",
+        "start-blends",
+        "open"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "we-go-down-slide"
+      },
+      "wrong": [
+        {
+          "from": "we",
+          "to": "he",
+          "picture": {
+            "kind": "drawn",
+            "id": "he-go-down-slide"
+          }
+        },
+        {
+          "from": "slide",
+          "to": "hill",
+          "picture": {
+            "kind": "drawn",
+            "id": "we-go-down-hill"
+          }
+        },
+        {
+          "from": "slide",
+          "to": "path",
+          "picture": {
+            "kind": "drawn",
+            "id": "we-go-down-path"
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-8",
+      "approval": "approved",
+      "text": "She can hop and he can clap.",
+      "pattern": "open",
+      "patternWords": [
+        "she",
+        "he"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "open"
+      ],
+      "trickyWords": [
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "she-can-hop-and-he-can-clap"
+      },
+      "wrong": [
+        {
+          "from": "she",
+          "to": "we",
+          "picture": {
+            "kind": "drawn",
+            "id": "we-can-hop-and-he-can-clap"
+          }
+        },
+        {
+          "from": "hop",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "she-can-nap-and-he-can-clap"
+          }
+        },
+        {
+          "from": "clap",
+          "to": "sing",
+          "picture": {
+            "kind": "drawn",
+            "id": "she-can-hop-and-he-can-sing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-9",
+      "approval": "approved",
+      "text": "We had so much jam.",
+      "pattern": "open",
+      "patternWords": [
+        "we",
+        "so"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch",
+        "open"
+      ],
+      "trickyWords": [],
+      "picture": {
+        "kind": "drawn",
+        "id": "we-had-so-much-jam"
+      },
+      "wrong": [
+        {
+          "from": "we",
+          "to": "she",
+          "picture": {
+            "kind": "drawn",
+            "id": "she-had-so-much-jam"
+          }
+        },
+        {
+          "from": "we",
+          "to": "he",
+          "picture": {
+            "kind": "drawn",
+            "id": "he-had-so-much-jam"
+          }
+        },
+        {
+          "from": "jam",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "we-had-so-much-cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "open-10",
+      "approval": "approved",
+      "text": "He can hug the dog and she can hug the cat.",
+      "pattern": "open",
+      "patternWords": [
+        "he",
+        "she"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "open"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "he-can-hug-dog-and-she-can-hug-cat"
+      },
+      "wrong": [
+        {
+          "from": "he",
+          "to": "we",
+          "picture": {
+            "kind": "drawn",
+            "id": "we-can-hug-dog-and-she-can-hug-cat"
+          }
+        },
+        {
+          "from": "dog",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "he-can-hug-duck-and-she-can-hug-cat"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "cub",
+          "picture": {
+            "kind": "drawn",
+            "id": "he-can-hug-dog-and-she-can-hug-cub"
+          }
+        }
+      ]
+    }
+  ]
+}

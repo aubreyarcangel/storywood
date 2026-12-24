@@ -1,11 +1,12 @@
 import type { Pattern, Word } from '../../content/types'
+import { partsTaught } from '../../content/uses'
 
 export interface Question {
   word: Word
   choices: readonly Word[]
 }
 
-const hasPattern = (pattern: Pattern, word: Word) => word.parts.some((part) => pattern.sounds.includes(part.sound))
+const hasPattern = (pattern: Pattern, word: Word) => partsTaught(word, pattern).length > 0
 
 /**
  * One question on a pattern: hear a word and tap it. All the words come from the pattern's own lists, so nothing is made up.

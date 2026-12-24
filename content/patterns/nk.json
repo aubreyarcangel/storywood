@@ -1,0 +1,908 @@
+{
+  "id": "nk",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 17,
+  "grade": "1",
+  "label": "nk",
+  "spokenName": "n and k together.",
+  "clearing": "two-letters-one-sound",
+  "example": "pink",
+  "graphemes": [
+    "n k"
+  ],
+  "source": "Spell Book, where the owner approved it. New here: link, blink, blank, drink, chunk, and the sentences. Skunk and trunk come from its page of blends",
+  "lesson": {
+    "lines": [
+      "When n and k come together, the n says ng and the k says kuh: pink."
+    ],
+    "words": [
+      "pink",
+      "bank",
+      "skunk"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "ng",
+    "k"
+  ],
+  "words": [
+    "pink",
+    "sink",
+    "wink",
+    "ink",
+    "link",
+    "blink",
+    "drink",
+    "think",
+    "bank",
+    "tank",
+    "thank",
+    "blank",
+    "honk",
+    "junk",
+    "bunk",
+    "trunk",
+    "skunk",
+    "chunk"
+  ],
+  "pairs": [
+    {
+      "word": "sink",
+      "other": "sing"
+    },
+    {
+      "word": "think",
+      "other": "thing"
+    },
+    {
+      "word": "wink",
+      "other": "wing"
+    },
+    {
+      "word": "tank",
+      "other": "tan"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "think",
+        "others": [
+          "thing",
+          "thank",
+          "thin"
+        ]
+      },
+      {
+        "word": "pink",
+        "others": [
+          "pick",
+          "pin"
+        ]
+      },
+      {
+        "word": "tank",
+        "others": [
+          "tack",
+          "tan",
+          "thank"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "sink",
+      "steps": [
+        {
+          "word": "pink",
+          "decoy": "b"
+        },
+        {
+          "word": "wink",
+          "decoy": "h"
+        },
+        {
+          "word": "ink",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "bank",
+      "steps": [
+        {
+          "word": "tank",
+          "decoy": "g"
+        },
+        {
+          "word": "thank",
+          "decoy": "v"
+        },
+        {
+          "word": "think",
+          "decoy": "o"
+        },
+        {
+          "word": "thing",
+          "decoy": "d"
+        }
+      ]
+    },
+    {
+      "start": "link",
+      "steps": [
+        {
+          "word": "blink",
+          "decoy": "g"
+        },
+        {
+          "word": "blank",
+          "decoy": "o"
+        }
+      ]
+    },
+    {
+      "start": "pick",
+      "steps": [
+        {
+          "word": "pink",
+          "decoy": "m"
+        },
+        {
+          "word": "pin",
+          "decoy": null
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "pink",
+      "tiles": [
+        "p",
+        "k",
+        "m",
+        "i",
+        "n"
+      ]
+    },
+    {
+      "word": "sink",
+      "tiles": [
+        "k",
+        "n",
+        "s",
+        "l",
+        "i"
+      ]
+    },
+    {
+      "word": "wink",
+      "tiles": [
+        "i",
+        "k",
+        "r",
+        "w",
+        "n"
+      ]
+    },
+    {
+      "word": "ink",
+      "tiles": [
+        "d",
+        "k",
+        "n",
+        "i"
+      ]
+    },
+    {
+      "word": "link",
+      "tiles": [
+        "k",
+        "i",
+        "n",
+        "l",
+        "w"
+      ]
+    },
+    {
+      "word": "blink",
+      "tiles": [
+        "l",
+        "e",
+        "k",
+        "i",
+        "n",
+        "b"
+      ]
+    },
+    {
+      "word": "drink",
+      "tiles": [
+        "k",
+        "l",
+        "i",
+        "d",
+        "r",
+        "n"
+      ]
+    },
+    {
+      "word": "think",
+      "tiles": [
+        "n",
+        "m",
+        "t",
+        "i",
+        "k",
+        "h"
+      ]
+    },
+    {
+      "word": "bank",
+      "tiles": [
+        "a",
+        "k",
+        "l",
+        "n",
+        "b"
+      ]
+    },
+    {
+      "word": "tank",
+      "tiles": [
+        "t",
+        "k",
+        "a",
+        "r",
+        "n"
+      ]
+    },
+    {
+      "word": "thank",
+      "tiles": [
+        "n",
+        "d",
+        "k",
+        "t",
+        "a",
+        "h"
+      ]
+    },
+    {
+      "word": "blank",
+      "tiles": [
+        "e",
+        "n",
+        "l",
+        "k",
+        "b",
+        "a"
+      ]
+    },
+    {
+      "word": "honk",
+      "tiles": [
+        "k",
+        "h",
+        "w",
+        "n",
+        "o"
+      ]
+    },
+    {
+      "word": "junk",
+      "tiles": [
+        "u",
+        "e",
+        "n",
+        "j",
+        "k"
+      ]
+    },
+    {
+      "word": "bunk",
+      "tiles": [
+        "n",
+        "b",
+        "k",
+        "r",
+        "u"
+      ]
+    },
+    {
+      "word": "trunk",
+      "tiles": [
+        "u",
+        "n",
+        "k",
+        "r",
+        "t",
+        "s"
+      ]
+    },
+    {
+      "word": "skunk",
+      "tiles": [
+        "k",
+        "k",
+        "n",
+        "s",
+        "w",
+        "u"
+      ]
+    },
+    {
+      "word": "chunk",
+      "tiles": [
+        "d",
+        "h",
+        "n",
+        "k",
+        "u",
+        "c"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "nk-1",
+      "approval": "approved",
+      "text": "The skunk is in the bunk.",
+      "pattern": "nk",
+      "patternWords": [
+        "skunk",
+        "bunk"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "nk"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "skunk",
+        "relation": "in",
+        "place": "bunk"
+      },
+      "wrong": [
+        {
+          "from": "skunk",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "in",
+            "place": "bunk"
+          }
+        },
+        {
+          "from": "bunk",
+          "to": "bus",
+          "picture": {
+            "kind": "scene",
+            "who": "skunk",
+            "relation": "in",
+            "place": "bus"
+          }
+        },
+        {
+          "from": "bunk",
+          "to": "tent",
+          "picture": {
+            "kind": "scene",
+            "who": "skunk",
+            "relation": "in",
+            "place": "tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nk-2",
+      "approval": "approved",
+      "text": "The doll is in the trunk.",
+      "pattern": "nk",
+      "patternWords": [
+        "trunk"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "nk"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "doll",
+        "relation": "in",
+        "place": "trunk"
+      },
+      "wrong": [
+        {
+          "from": "doll",
+          "to": "drum",
+          "picture": {
+            "kind": "scene",
+            "who": "drum",
+            "relation": "in",
+            "place": "trunk"
+          }
+        },
+        {
+          "from": "trunk",
+          "to": "truck",
+          "picture": {
+            "kind": "scene",
+            "who": "doll",
+            "relation": "in",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "trunk",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "doll",
+            "relation": "in",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nk-3",
+      "approval": "approved",
+      "text": "The fish is in the tank.",
+      "pattern": "nk",
+      "patternWords": [
+        "tank"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "nk"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fish",
+        "relation": "in",
+        "place": "tank"
+      },
+      "wrong": [
+        {
+          "from": "fish",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "in",
+            "place": "tank"
+          }
+        },
+        {
+          "from": "tank",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "fish",
+            "relation": "in",
+            "place": "tub"
+          }
+        },
+        {
+          "from": "tank",
+          "to": "sink",
+          "picture": {
+            "kind": "scene",
+            "who": "fish",
+            "relation": "in",
+            "place": "sink"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nk-4",
+      "approval": "approved",
+      "text": "The cup is in the sink.",
+      "pattern": "nk",
+      "patternWords": [
+        "sink"
+      ],
+      "needs": [
+        "short-vowels",
+        "nk"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cup",
+        "relation": "in",
+        "place": "sink"
+      },
+      "wrong": [
+        {
+          "from": "cup",
+          "to": "dish",
+          "picture": {
+            "kind": "scene",
+            "who": "dish",
+            "relation": "in",
+            "place": "sink"
+          }
+        },
+        {
+          "from": "cup",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "shell",
+            "relation": "in",
+            "place": "sink"
+          }
+        },
+        {
+          "from": "sink",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "cup",
+            "relation": "in",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nk-5",
+      "approval": "approved",
+      "text": "The pig has a pink cap.",
+      "pattern": "nk",
+      "patternWords": [
+        "pink"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "nk"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "pink-cap"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "skunk",
+          "picture": {
+            "kind": "scene",
+            "who": "skunk",
+            "relation": "has",
+            "place": "pink-cap"
+          }
+        },
+        {
+          "from": "pink",
+          "to": "black",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "black-cap"
+          }
+        },
+        {
+          "from": "cap",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "pink-cup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nk-6",
+      "approval": "approved",
+      "text": "The skunk has a plum.",
+      "pattern": "nk",
+      "patternWords": [
+        "skunk"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "nk"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "skunk",
+        "relation": "has",
+        "place": "plum"
+      },
+      "wrong": [
+        {
+          "from": "skunk",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "has",
+            "place": "plum"
+          }
+        },
+        {
+          "from": "plum",
+          "to": "drum",
+          "picture": {
+            "kind": "scene",
+            "who": "skunk",
+            "relation": "has",
+            "place": "drum"
+          }
+        },
+        {
+          "from": "plum",
+          "to": "gift",
+          "picture": {
+            "kind": "scene",
+            "who": "skunk",
+            "relation": "has",
+            "place": "gift"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nk-7",
+      "approval": "approved",
+      "text": "The king is on the bunk.",
+      "pattern": "nk",
+      "patternWords": [
+        "bunk"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "nk"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "king",
+        "relation": "on",
+        "place": "bunk"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "kid",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "on",
+            "place": "bunk"
+          }
+        },
+        {
+          "from": "bunk",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "bunk",
+          "to": "bike",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "on",
+            "place": "bike"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nk-8",
+      "approval": "approved",
+      "text": "The bug is on the trunk.",
+      "pattern": "nk",
+      "patternWords": [
+        "trunk"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "nk"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bug",
+        "relation": "on",
+        "place": "trunk"
+      },
+      "wrong": [
+        {
+          "from": "bug",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "trunk"
+          }
+        },
+        {
+          "from": "trunk",
+          "to": "truck",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "on",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "trunk",
+          "to": "rock",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "on",
+            "place": "rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nk-9",
+      "approval": "approved",
+      "text": "The skunk can drink the milk.",
+      "pattern": "nk",
+      "patternWords": [
+        "skunk",
+        "drink"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "nk"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "skunk-can-drink-milk"
+      },
+      "wrong": [
+        {
+          "from": "skunk",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-drink-milk"
+          }
+        },
+        {
+          "from": "skunk",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-drink-milk"
+          }
+        },
+        {
+          "from": "drink",
+          "to": "hug",
+          "picture": {
+            "kind": "drawn",
+            "id": "skunk-can-hug-milk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nk-10",
+      "approval": "approved",
+      "text": "The king and the skunk wink at the clown.",
+      "pattern": "nk",
+      "patternWords": [
+        "skunk",
+        "wink"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "ng",
+        "start-blends",
+        "nk"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "king-and-skunk-wink-at-clown"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-and-skunk-wink-at-clown"
+          }
+        },
+        {
+          "from": "skunk",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-duck-wink-at-clown"
+          }
+        },
+        {
+          "from": "clown",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-skunk-wink-at-frog"
+          }
+        }
+      ]
+    }
+  ]
+}

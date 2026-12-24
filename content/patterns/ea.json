@@ -1,0 +1,942 @@
+{
+  "id": "ea",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 25,
+  "grade": "1",
+  "label": "ea",
+  "spokenName": "e and a together.",
+  "clearing": "long-vowels",
+  "example": "leaf",
+  "graphemes": [
+    "ea"
+  ],
+  "source": "Spell Book, where the owner approved it, without mean, meat, beat, heat, least, east, speak and stream. New here: sea, tea, cream, dream, treat, beak, bean, leap, and the sentences",
+  "lesson": {
+    "lines": [
+      "e and a together say ee: set, seat."
+    ],
+    "words": [
+      "leaf",
+      "seal",
+      "peach"
+    ]
+  },
+  "ruleBreakers": [
+    "great",
+    "break"
+  ],
+  "otherSound": {
+    "line": "That did not make a word. e and a can say eh too, as in head.",
+    "words": [
+      "thread",
+      "spread"
+    ]
+  },
+  "sounds": [
+    "ee"
+  ],
+  "words": [
+    "leaf",
+    "seal",
+    "sea",
+    "beach",
+    "peach",
+    "reach",
+    "teach",
+    "each",
+    "eat",
+    "seat",
+    "neat",
+    "team",
+    "clean",
+    "cream",
+    "dream",
+    "treat",
+    "beak",
+    "bean",
+    "tea",
+    "leap"
+  ],
+  "pairs": [
+    {
+      "word": "seat",
+      "other": "set"
+    },
+    {
+      "word": "neat",
+      "other": "net"
+    },
+    {
+      "word": "seal",
+      "other": "sell"
+    },
+    {
+      "word": "bean",
+      "other": "bin"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "seal",
+        "others": [
+          "sell",
+          "seat",
+          "sea"
+        ]
+      },
+      {
+        "word": "leaf",
+        "others": [
+          "left",
+          "leap",
+          "life"
+        ]
+      },
+      {
+        "word": "beach",
+        "others": [
+          "bench",
+          "beak",
+          "bunch"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "set",
+      "steps": [
+        {
+          "word": "seat",
+          "decoy": "u"
+        },
+        {
+          "word": "neat",
+          "decoy": "g"
+        },
+        {
+          "word": "net",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "each",
+      "steps": [
+        {
+          "word": "beach",
+          "decoy": "d"
+        },
+        {
+          "word": "peach",
+          "decoy": "f"
+        },
+        {
+          "word": "reach",
+          "decoy": "v"
+        },
+        {
+          "word": "teach",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "sea",
+      "steps": [
+        {
+          "word": "tea",
+          "decoy": "b"
+        },
+        {
+          "word": "team",
+          "decoy": "d"
+        }
+      ]
+    },
+    {
+      "start": "sea",
+      "steps": [
+        {
+          "word": "seal",
+          "decoy": "g"
+        },
+        {
+          "word": "seat",
+          "decoy": "b"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "leaf",
+      "tiles": [
+        "a",
+        "e",
+        "o",
+        "l",
+        "f"
+      ]
+    },
+    {
+      "word": "seal",
+      "tiles": [
+        "a",
+        "r",
+        "e",
+        "s",
+        "l"
+      ]
+    },
+    {
+      "word": "sea",
+      "tiles": [
+        "e",
+        "u",
+        "a",
+        "s"
+      ]
+    },
+    {
+      "word": "beach",
+      "tiles": [
+        "c",
+        "g",
+        "b",
+        "a",
+        "e",
+        "h"
+      ]
+    },
+    {
+      "word": "peach",
+      "tiles": [
+        "e",
+        "m",
+        "a",
+        "p",
+        "c",
+        "h"
+      ]
+    },
+    {
+      "word": "reach",
+      "tiles": [
+        "r",
+        "c",
+        "e",
+        "a",
+        "v",
+        "h"
+      ]
+    },
+    {
+      "word": "teach",
+      "tiles": [
+        "h",
+        "a",
+        "t",
+        "c",
+        "v",
+        "e"
+      ]
+    },
+    {
+      "word": "each",
+      "tiles": [
+        "a",
+        "b",
+        "c",
+        "e",
+        "h"
+      ]
+    },
+    {
+      "word": "eat",
+      "tiles": [
+        "a",
+        "o",
+        "t",
+        "e"
+      ]
+    },
+    {
+      "word": "seat",
+      "tiles": [
+        "r",
+        "a",
+        "t",
+        "e",
+        "s"
+      ]
+    },
+    {
+      "word": "neat",
+      "tiles": [
+        "u",
+        "a",
+        "e",
+        "n",
+        "t"
+      ]
+    },
+    {
+      "word": "team",
+      "tiles": [
+        "a",
+        "d",
+        "e",
+        "t",
+        "m"
+      ]
+    },
+    {
+      "word": "clean",
+      "tiles": [
+        "l",
+        "m",
+        "c",
+        "e",
+        "n",
+        "a"
+      ]
+    },
+    {
+      "word": "cream",
+      "tiles": [
+        "a",
+        "m",
+        "e",
+        "r",
+        "u",
+        "c"
+      ]
+    },
+    {
+      "word": "dream",
+      "tiles": [
+        "e",
+        "a",
+        "d",
+        "m",
+        "r",
+        "b"
+      ]
+    },
+    {
+      "word": "treat",
+      "tiles": [
+        "t",
+        "e",
+        "t",
+        "a",
+        "u",
+        "r"
+      ]
+    },
+    {
+      "word": "beak",
+      "tiles": [
+        "b",
+        "u",
+        "e",
+        "k",
+        "a"
+      ]
+    },
+    {
+      "word": "bean",
+      "tiles": [
+        "b",
+        "a",
+        "e",
+        "g",
+        "n"
+      ]
+    },
+    {
+      "word": "tea",
+      "tiles": [
+        "e",
+        "t",
+        "u",
+        "a"
+      ]
+    },
+    {
+      "word": "leap",
+      "tiles": [
+        "g",
+        "l",
+        "e",
+        "p",
+        "a"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ea-1",
+      "approval": "approved",
+      "text": "The seal is on the beach.",
+      "pattern": "ea",
+      "patternWords": [
+        "seal",
+        "beach"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "ea"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "seal",
+        "relation": "on",
+        "place": "beach"
+      },
+      "wrong": [
+        {
+          "from": "seal",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "shell",
+            "relation": "on",
+            "place": "beach"
+          }
+        },
+        {
+          "from": "beach",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "seal",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "beach",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "seal",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea-2",
+      "approval": "approved",
+      "text": "The bug is on the leaf.",
+      "pattern": "ea",
+      "patternWords": [
+        "leaf"
+      ],
+      "needs": [
+        "short-vowels",
+        "ea"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bug",
+        "relation": "on",
+        "place": "leaf"
+      },
+      "wrong": [
+        {
+          "from": "bug",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "leaf"
+          }
+        },
+        {
+          "from": "leaf",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "leaf",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "on",
+            "place": "cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea-3",
+      "approval": "approved",
+      "text": "The pig has a peach.",
+      "pattern": "ea",
+      "patternWords": [
+        "peach"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "ea"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "peach"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "seal",
+          "picture": {
+            "kind": "scene",
+            "who": "seal",
+            "relation": "has",
+            "place": "peach"
+          }
+        },
+        {
+          "from": "peach",
+          "to": "leaf",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "leaf"
+          }
+        },
+        {
+          "from": "peach",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea-4",
+      "approval": "approved",
+      "text": "The seal has a drum.",
+      "pattern": "ea",
+      "patternWords": [
+        "seal"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ea"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "seal",
+        "relation": "has",
+        "place": "drum"
+      },
+      "wrong": [
+        {
+          "from": "seal",
+          "to": "sheep",
+          "picture": {
+            "kind": "scene",
+            "who": "sheep",
+            "relation": "has",
+            "place": "drum"
+          }
+        },
+        {
+          "from": "drum",
+          "to": "plum",
+          "picture": {
+            "kind": "scene",
+            "who": "seal",
+            "relation": "has",
+            "place": "plum"
+          }
+        },
+        {
+          "from": "drum",
+          "to": "peach",
+          "picture": {
+            "kind": "scene",
+            "who": "seal",
+            "relation": "has",
+            "place": "peach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea-5",
+      "approval": "approved",
+      "text": "The king is on the seat.",
+      "pattern": "ea",
+      "patternWords": [
+        "seat"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "ea"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "king",
+        "relation": "on",
+        "place": "seat"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "queen",
+          "picture": {
+            "kind": "scene",
+            "who": "queen",
+            "relation": "on",
+            "place": "seat"
+          }
+        },
+        {
+          "from": "seat",
+          "to": "sled",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "on",
+            "place": "sled"
+          }
+        },
+        {
+          "from": "seat",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea-6",
+      "approval": "approved",
+      "text": "The peach is in the dish.",
+      "pattern": "ea",
+      "patternWords": [
+        "peach"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ch",
+        "ea"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "peach",
+        "relation": "in",
+        "place": "dish"
+      },
+      "wrong": [
+        {
+          "from": "peach",
+          "to": "leaf",
+          "picture": {
+            "kind": "scene",
+            "who": "leaf",
+            "relation": "in",
+            "place": "dish"
+          }
+        },
+        {
+          "from": "peach",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "shell",
+            "relation": "in",
+            "place": "dish"
+          }
+        },
+        {
+          "from": "dish",
+          "to": "glass",
+          "picture": {
+            "kind": "scene",
+            "who": "peach",
+            "relation": "in",
+            "place": "glass"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea-7",
+      "approval": "approved",
+      "text": "The green leaf is on the path.",
+      "pattern": "ea",
+      "patternWords": [
+        "leaf"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "start-blends",
+        "ee",
+        "ea"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "green-leaf",
+        "relation": "on",
+        "place": "path"
+      },
+      "wrong": [
+        {
+          "from": "green",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "red-leaf",
+            "relation": "on",
+            "place": "path"
+          }
+        },
+        {
+          "from": "leaf",
+          "to": "cap",
+          "picture": {
+            "kind": "scene",
+            "who": "green-cap",
+            "relation": "on",
+            "place": "path"
+          }
+        },
+        {
+          "from": "path",
+          "to": "rock",
+          "picture": {
+            "kind": "scene",
+            "who": "green-leaf",
+            "relation": "on",
+            "place": "rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea-8",
+      "approval": "approved",
+      "text": "The bee is on the peach.",
+      "pattern": "ea",
+      "patternWords": [
+        "peach"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "ee",
+        "ea"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bee",
+        "relation": "on",
+        "place": "peach"
+      },
+      "wrong": [
+        {
+          "from": "bee",
+          "to": "ant",
+          "picture": {
+            "kind": "scene",
+            "who": "ant",
+            "relation": "on",
+            "place": "peach"
+          }
+        },
+        {
+          "from": "peach",
+          "to": "leaf",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "on",
+            "place": "leaf"
+          }
+        },
+        {
+          "from": "peach",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "on",
+            "place": "cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea-9",
+      "approval": "approved",
+      "text": "The cat and the seal eat a peach.",
+      "pattern": "ea",
+      "patternWords": [
+        "seal",
+        "eat",
+        "peach"
+      ],
+      "needs": [
+        "short-a",
+        "ch",
+        "ea"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cat-and-seal-eat-peach"
+      },
+      "wrong": [
+        {
+          "from": "seal",
+          "to": "sheep",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-and-sheep-eat-peach"
+          }
+        },
+        {
+          "from": "eat",
+          "to": "pick",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-and-seal-pick-peach"
+          }
+        },
+        {
+          "from": "peach",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-and-seal-eat-cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea-10",
+      "approval": "approved",
+      "text": "The king and the queen dream on the beach.",
+      "pattern": "ea",
+      "patternWords": [
+        "dream",
+        "beach"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "ng",
+        "start-blends",
+        "qu",
+        "ee",
+        "ea"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "king-and-queen-dream-on-beach"
+      },
+      "wrong": [
+        {
+          "from": "queen",
+          "to": "bee",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-bee-dream-on-beach"
+          }
+        },
+        {
+          "from": "dream",
+          "to": "sing",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-queen-sing-on-beach"
+          }
+        },
+        {
+          "from": "beach",
+          "to": "bench",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-queen-dream-on-bench"
+          }
+        }
+      ]
+    }
+  ]
+}

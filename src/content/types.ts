@@ -6,6 +6,7 @@
  */
 import type { SoundId } from './sounds'
 import type { TrickyWord } from './spellings'
+import type { Spellings } from './uses'
 
 /** Only approved content reaches the site children use. The owner approves it by reading it. */
 export type Approval = 'draft' | 'approved'
@@ -14,6 +15,8 @@ export type Approval = 'draft' | 'approved'
 export interface WordPart {
   sound: SoundId
   at: readonly number[]
+  /** It is an ending added to a whole word, such as the s of *cats*. */
+  ending?: true
 }
 
 export interface Word {
@@ -36,6 +39,8 @@ export type Grade = (typeof GRADES)[number]
 export interface Pattern {
   id: PatternId
   approval: Approval
+  /** What an approved pattern still needs before children see it on the live site. */
+  waitsFor?: 'pictures'
   clearing: ClearingId
   grade: Grade
   /** What a child sees on the way in, such as "a" or "sh". */
@@ -44,7 +49,8 @@ export interface Pattern {
   spokenName: string
   /** The word that stands for the pattern, such as *cat*. */
   example: Word
-  /** The sounds that belong to this pattern. Their letters light up. */
+  /** The spellings and the sounds that belong to this pattern. Letters that are both light up. */
+  spellings: Spellings
   sounds: readonly SoundId[]
   lesson: Lesson
   /** Two words that differ only by the pattern. The voice asks for either. */

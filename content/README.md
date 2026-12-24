@@ -3,10 +3,13 @@
 Everything a child reads or hears about words and sentences. `node content/check.mjs` checks it.
 
 - `words.json`: how each word is split into spellings, with a sound named only when it is not the usual one (`s n ow:oh`).
+  An ending added to a word has a plus (`c a t +s`), so the s of *cats* is not the s of *bus*.
 - `tricky-words.json`: words taught by themselves, spelled the same way in `parts`. `odd` holds the letters that do not say what they should.
   A word added after the owner read the file is marked `draft` itself.
 - `patterns/<id>.json`: a pattern's lesson, words, pairs, chains, spelling tiles and sentences. A chain step that takes a
   letter away has no decoy. A wrong tile never lands, so a tray never shows a word that is not in the list.
+- `graphemes` in a pattern are the spellings it teaches. `f r` is two in a row. `where` keeps them to the `start` or `end` of a word.
+  `choosesSpelling` marks a pattern about which letter to write, *c or k*. Only there may a spare tile make the right sound.
 - `grade` in a pattern is `K`, `1` or `2`, as `docs/pattern-order.md` lists it. `grade-lines.json` holds the buttons that choose grades.
 - `new-clearing-names.json` names the clearings that open after the first twelve patterns.
 - `closeWords` in a pattern holds sets for the starting check. A child hears `word`, and `others` are two or three real words
@@ -44,5 +47,8 @@ The list does not know what a line means. Read each new line, and look at or ima
 
 A sentence has its own `approval`, apart from its pattern's, and counts as a draft without one. The live site shows it only when both
 are approved. A sentence that changes, or whose pictures change, goes back to `draft`.
+
+A pattern marked `"waitsFor": "pictures"` is approved but its pictures are not all made. The live site leaves it out. Remove the
+line once its sentences and creature have their pictures. A story can have the same line, until every page has its picture.
 
 `approval` is `draft` until the owner has read the file. Only the owner's yes makes it `approved`.
