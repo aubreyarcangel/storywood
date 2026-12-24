@@ -23,10 +23,7 @@
       "boy"
     ]
   },
-  "ruleBreakers": [
-    "going",
-    "doing"
-  ],
+  "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
     "approval": "draft",
@@ -53,17 +50,7 @@
       "coin": "It has o and i together, and they say oy.",
       "cone": "It has the magic e, so the o says its name."
     },
-    "breakers": {
-      "line": "Surprise! Rule breakers! They have o and i, but they do not say oy. Tap each word to hear it.",
-      "words": {
-        "going": [
-          "oi"
-        ],
-        "doing": [
-          "oi"
-        ]
-      }
-    }
+    "breakers": null
   },
   "sounds": [
     "oy"

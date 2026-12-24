@@ -53,7 +53,7 @@
       "hook": "It has o and o together, as in book."
     },
     "breakers": {
-      "line": "Surprise! A rule breaker! It has a and u, but they say aaa. Tap it to hear it.",
+      "line": "Surprise! A rule breaker! It has a and u, but they do not say aw. Tap it to hear it.",
       "words": {
         "aunt": [
           "au"
