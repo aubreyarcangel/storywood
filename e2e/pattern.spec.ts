@@ -302,14 +302,20 @@ test('a long word fits the screen before and after it comes apart, with room to 
   }
 })
 
-// The first pair of ing_end, and good with goodness, the widest there is.
+// The first pair of ing_end, and one with an ending of four letters.
 for (const [id, random] of [['ing_end', 0.999], ['ness', 0.5]] as const) test(`a long word in ${id} fits its card, without making it wider than the other`, async ({ page }) => {
   await giveVoice(page)
   // Always the same pair.
   await page.addInitScript((random) => (Math.random = () => random), random)
   await openAfter(page, id, 0)
   await expect(page.locator('.word-card')).toHaveCount(2)
-  for (const size of SMALL_SCREENS) {
+  // The widest pair there is. Only its size matters here, and every letter is on its own.
+  if (id === 'ness') {
+    const letters = page.locator('.word-card', { hasText: 'kindness' }).locator('.letters > *')
+    await expect(letters).toHaveCount(8)
+    await letters.evaluateAll((all) => all.forEach((one, i) => (one.textContent = 'goodness'[i]!)))
+  }
+  for (const size of [{ width: 1080, height: 810 }, ...SMALL_SCREENS]) {
     await page.setViewportSize(size)
     const widths = await page.locator('.word-card').evaluateAll((cards) => cards.map((card) => Math.round(card.getBoundingClientRect().width)))
     expect(widths[0], `the cards at ${size.width} by ${size.height}`).toBe(widths[1])
