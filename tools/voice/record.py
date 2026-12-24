@@ -232,10 +232,10 @@ class Speaker:
             if text in VOWELS:
                 return 'jˈɛs. ' + VOWELS[text][0] + '.'
             return CLIPPED[text] if text in CLIPPED else (TAKEN.get(text) or BREATH.get(text) or HUM.get(text) or OPENED[text])[0]
+        if kind in ('word', 'beat') and text in self.pronounce['words']:
+            return self.pronounce['words'][text] + '.'
         if kind == 'beat':
             return ''.join(('ˈ' if sound in VOWELS else '') + WRITTEN.get(sound, sound) for sound in text.removeprefix('beat/').split('-')) + '.'
-        if kind == 'word' and text in self.pronounce['words']:
-            return self.pronounce['words'][text] + '.'
         text = self.pronounce['lines'].get(text, text)
         if kind == 'word':
             return self.to_phonemes(text + '.')[0]
