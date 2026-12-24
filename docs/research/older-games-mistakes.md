@@ -1,0 +1,130 @@
+# Mistakes already made, and what guards against each
+
+Look up what you are about to build. The first part is from Spell Book, Story Time and Word Magic, the second from Storywood itself.
+No mistake counts as fixed until something guards against it (`AGENTS.md`), so add a row, with its guard, for every new one.
+
+A guard is a test, named by its file, or a line in a review checklist: **content** is `docs/content-review.md`, **read-through** is "Read it through" in
+`content/README.md`, **American** is the last part of the content review, **screen** is `docs/screen-review.md` and **voice** is
+`tools/voice/README.md`. **Open** means nothing guards against it yet. † means the guard was on another branch on 2026-12-24. Remove the mark once it is here.
+
+**Where the first part comes from:** the history notes, issues and pull request descriptions in the `afterschoolgames` repository, whose numbers
+are used here. The notes were read in shortened form, and comments in the code were only searched, so something may be missing.
+
+## From the older games
+
+### We had repeated these
+
+| What went wrong | Guard |
+|---|---|
+| In a long word, misses were counted for the whole word, so help never went away (pull request 96) | `e2e/pattern.spec.ts`, `plan.test.ts` † |
+| Letter tiles side by side read as a rude word, in either direction | `content/check.mjs`, `kind-words.test.ts` † |
+| One more letter made a word that sounds the same as the answer: *red* and *read* | `content/check.mjs` † |
+| Words that follow a later rule were called rule breakers: *word*, *work*, *warm* (issue 106) | content 3 |
+| Words needed a rule taught later (issue 108) | `content/check.mjs`, content 3 |
+| A second damaged save replaced the first one put aside | `save.test.ts` |
+
+### Sound and voice
+
+| What went wrong | Guard |
+|---|---|
+| Speech that was muted, cut off or never played was scored as a miss | `record.test.ts`, `session.test.ts` |
+| Speech started on touch-down, which the iPad blocks (issue 50) | `ipad.spec.ts`, screen 2 |
+| Sounds were said one by one with a vowel added to each, and *jumped* sounded like two beats (issue 104) | `app.spec.ts` † for one stretch. **Open** for the added vowel |
+| The voice misread a letter or a short word in a line: *a*, *es* | `tools/voice/american.py` †, run by hand before recording |
+| It read *am* as "A.M.", and "Now you read" as the past tense | **Open** |
+| Words ran into their neighbors and made another word, or a rude one | **Open** |
+| *cost*, *log* and *wrong* were said with "aw" beside a line saying o says "ah" | American 6 † |
+| Changing how a clip is made did not record it again | **Open** |
+| A line was cut off by the next one, and a picture appeared before the voice had finished | screen 2 |
+| Letters stayed lit after the sound ended | `app.spec.ts` † |
+
+### Lessons and words
+
+| What went wrong | Guard |
+|---|---|
+| Rules were taught without their conditions (issue 105) | American 1 † |
+| Wrong answers were made while the child played, and came out rude, as names, or sounding right | the rule in `AGENTS.md` that a child sees only what the owner has read, `content/check.mjs` |
+| A letter offered only when it was right, a capital, or the shape of *I* and *a* gave the answer away | content 2 |
+| A pattern, once known, was never checked again (issue 107) | `record.test.ts` |
+| A limit on checks a day did not hold after a reload | `save.test.ts`, `offer.test.ts` |
+| Practice asked for the same word twice | `starting-check/questions.test.ts`, `check/questions.test.ts` |
+| Taking off an ending accepted only one of two same letters | `chainMove.test.ts` |
+| Look-alike spellings were never mixed for review (issue 107) | Not built here on 2026-12-24 |
+
+### Sentences, stories and pictures
+
+| What went wrong | Guard |
+|---|---|
+| Two answers were right, or a wrong picture also fitted | content 2 |
+| Silly sentences put an animal somewhere unkind | `sentence.test.ts`, `build.test.ts`, and the lists of every sentence |
+| *In* and *on* pictures looked the same, here only for a small thing and a bed | `content.test.ts` |
+| A picture showed another word (a lamp drawn as a light bulb) | content 5 |
+| Numbers in a story did not add up, and a person was called "it" | content 6 |
+
+### Screens and saving
+
+| What went wrong | Guard |
+|---|---|
+| A whole page stopped working when it opened with saved progress | `saved-progress.spec.ts` |
+| Buttons went below a short screen, a card covered a button, and long words ran out of their boxes | `ipad.spec.ts`, `pattern.spec.ts` |
+| Letters were too close in color to what was behind them | `readable.ts`, used on every screen in `ipad.spec.ts` |
+| The help glow looked like keyboard focus | screen 3 |
+| Letters mixed two shapes of a and g, and "Level 1 · 10 books" was misread | screen 5 |
+| The iPad kept an old version after an update | `updates.spec.ts` |
+| Two tabs overwrote each other, a wrong clock left days in the future, and a damaged save lost everything | `save.test.ts` |
+| Choosing the same level again wiped the run | screen 4 |
+
+### How we work
+
+| What went wrong | Guard |
+|---|---|
+| Some tests could not fail, because they compared the code with itself | screen 7 |
+| Tests were loosened without anyone saying so | screen 8 |
+| Counts in documents went out of date | screen 9 |
+| A request that could mean two things was built the wrong way | screen 1 |
+
+## From Storywood
+
+### Content
+
+| What went wrong | Guard |
+|---|---|
+| A spare tile sounded right: z for *nose*, w for *cloud*, b after an s | `content/check.mjs` |
+| Negative or rude words, and wrong tiles that make them | `content/check.mjs`, `kind-words.test.ts` |
+| A picture or a line was unkind with no bad word in it: a hen in a net | read-through |
+| The start of a word, half spelled, was a bad word | `kind-words.test.ts` † |
+| A word's own tiles spelled it another right way by ear: *nurse* | content 2 |
+| The starting check used spellings taught later | content 3 |
+| "That did not make a word" followed a real word: *head* read as *heed* | content 4 |
+| The plot made a wrong answer true too | content 2 |
+| Something seen late in a story was missing from the earlier pictures | content 5 |
+| Too much quoted speech | `stories.test.ts` |
+| Children were asked to hear *pen* from *pin* | content 2 |
+| A pronunciation or a picture was not American | `content/american.mjs` †, American 6 and 7 † |
+| A new lesson was left out of the recordings and checks, because it was not on the list of patterns | `content.test.ts` |
+
+### Voice
+
+| What went wrong | Guard |
+|---|---|
+| Lines and words started with a hum | `record.py` listens for it in lines, voice |
+| A word came out as its neighbor, or a new take pleased one listener and was worse for the others | voice, "Checking" |
+| "s and h together" sounded rude | **Open** |
+| A recording in the list had no file | `clips.test.ts` |
+
+### iPad
+
+| What went wrong | Guard |
+|---|---|
+| Story pictures were blank, because the iPad pads a button that keeps Safari's look | `ipad.spec.ts` |
+| A question was not asked again after the iPad was locked | `ipad.spec.ts` |
+| A picture that did not load gave the answer away or left a gap | `sentence.spec.ts`, `story.spec.ts` |
+
+### Building and saving
+
+| What went wrong | Guard |
+|---|---|
+| Joining two copies of a child's progress dropped a miss | `tricky-words.test.ts` for words, `parts.test.ts` † for patterns |
+| Reading first allowed four checks in a row | `offer.test.ts` |
+| GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
+| Safari's engine crashed in tests when a recording was loaded and dropped at once | `fakeVoice.ts` loads none |

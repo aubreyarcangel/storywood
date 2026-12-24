@@ -31,7 +31,7 @@ export function Stories({ record, report, onLeave, storyId, go }: Props) {
   }
 
   const { ready, trickyWordsToTeach } = readinessOf(record, story)
-  const helped = (session: StorySession) => [...new Set(session.helped.flatMap(patternsIn))]
+  const helped = (session: StorySession) => [...new Set(session.helped.flatMap((word) => patternsIn(word)))]
 
   return (
     <StoryActivity

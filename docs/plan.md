@@ -52,7 +52,7 @@ stories. A miss can bring a pattern back for practice. It never takes away anyth
 
 ## Rules every activity keeps
 
-- Tapping a word sounds it out.
+- Tapping a word sounds it out in one smooth stretch, then says it. Each letter lights as its sound starts and stays lit.
 - The first answer is the one that counts, and a question the child could not hear is not scored.
 - A question not yet answered is asked again when the child comes back to the app, such as after the iPad was locked.
 - No timers.

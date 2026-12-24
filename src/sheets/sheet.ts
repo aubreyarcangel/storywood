@@ -23,7 +23,7 @@ const LINES = 8
 
 export function sheetFor(pattern: Pattern): ReadingSheet {
   const taught = new Set(allPatterns.slice(0, allPatterns.findIndex(({ id }) => id === pattern.id) + 1).map(({ id }) => id))
-  const readable = (text: string) => patternsIn(text).every((id) => taught.has(id))
+  const readable = (text: string) => patternsIn(text, pattern.id).every((id) => taught.has(id))
   const all = pattern.words.map(({ text }) => text)
   const easy = all.filter(readable)
   const words = scattered(evenlyFrom(easy.length < FEWEST_WORDS ? all : easy))

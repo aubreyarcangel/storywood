@@ -8,7 +8,7 @@
     ["quit", "quest"], ["eat", "seal"], ["toad", "toast"], ["goat", "toast"], ["throw", "crow"], ["low", "blow"],
     ["dress", "less"], ["doll", "less"], ["sniff", "dress"], ["sniff", "doll"], ["puff", "smell"], ["buzz", "off"], ["pole", "rode"], ["pole", "hole"],
     ["licked", "kissed"], ["thick", "mouth"], ["drinking", "throwing"], ["eating", "throwing"], ["eating", "smelling"], ["belt", "ant"],
-    ["bugs", "beds"], ["she", "he"]
+    ["bugs", "beds"], ["she", "he"], ["mug", "cut"], ["red", "men"], ["nut", "fun"], ["nut", "bun"], ["bun", "tug"]
   ],
   "notTogether": [["all-8", "all-9"]],
   "sheet": {

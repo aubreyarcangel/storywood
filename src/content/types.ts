@@ -41,6 +41,8 @@ export interface Pattern {
   approval: Approval
   /** What an approved pattern still needs before children see it on the live site. */
   waitsFor?: 'pictures'
+  /** The later pattern that mixes this one with others: *short-i* is part of *short-vowels*. */
+  partOf?: PatternId
   clearing: ClearingId
   grade: Grade
   /** What a child sees on the way in, such as "a" or "sh". */
