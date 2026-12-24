@@ -13,10 +13,11 @@
     "one-page": "vite build --base ./ --outDir dist-page --assetsInlineLimit 1000000 && node scripts/one-page.mjs dist-page",
     "voice:list": "node scripts/voice-list.mjs",
     "types": "tsc --noEmit",
-    "lint": "oxlint --deny-warnings src e2e",
+    "lint": "oxlint --deny-warnings src e2e tools",
     "test": "vitest run",
     "e2e": "playwright test",
-    "check": "node content/check.mjs && npm run types && npm run lint && npm test && npm run build"
+    "check": "node content/check.mjs && npm run types && npm run lint && npm test && npm run build",
+    "pictures": "node tools/pictures/cut.ts"
   },
   "dependencies": {
     "@fontsource/andika": "5.3.1",
@@ -30,6 +31,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.4.0",
     "oxlint": "1.99.0",
+    "sharp": "0.35.6",
     "typescript": "7.1.2",
     "vite": "8.4.5",
     "vitest": "5.1.2"

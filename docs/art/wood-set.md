@@ -1,10 +1,12 @@
 # The wood's pictures
 
-One prompt for an agent that can make pictures and open a pull request. **Waiting for the owner to pick a look.** It is
-written for felt and wood. For another look, change LOOK and the two reference paths.
+One prompt for an agent that can make pictures and open a pull request. The owner
+chose felt and wood on 2026-12-24, and `docs/art/looks/felt/` holds the pictures that set the style.
 
 The wood fits itself to any screen, so it is built from pieces and not from one big picture. Each piece replaces one
 drawing in `src/wood/standInArt.tsx`. The creatures are a proposal until the owner approves them.
+
+Once the pictures are in `docs/art/wood/`, `npm run pictures` cuts them into pieces in `src/wood/pictures/`.
 
 ```text
 Make 18 pictures for the Storywood app, save them in the repository aubreyarcangel/storywood, and open one pull request. Do all of it in one go without asking me questions. If something is unclear, choose sensibly and note it in the pull request.

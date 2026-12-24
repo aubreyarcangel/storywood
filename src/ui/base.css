@@ -1,16 +1,17 @@
-/* PLACEHOLDER look. The owner picks one of three. Change these names' values, and every activity follows. */
+/* Felt and wood, the look the owner chose. The colors are sampled from `docs/art/looks/felt/`: spruce and plum wool, sky,
+   mustard thread and maple. Change a value here, and every activity follows. */
 :root {
-  --wood-deep: #1f3a34;
-  --wood-mid: #3f6b5c;
-  --page: #e9f0e4;
-  --page-raised: #fbfdf8;
-  --ink: #1b2b27;
-  --ink-soft: #4b5f58;
-  --lantern: #ffc24b;
-  --pattern: #a8325e;
-  --right: #2f7d4f;
-  --tile: #e5b277;
-  --tile-edge: #b57f43;
+  --wood-deep: #1d4237;
+  --wood-mid: #2f6350;
+  --page: #cfe3f1;
+  --page-raised: #f6fafc;
+  --ink: #152c25;
+  --ink-soft: #3b534c;
+  --lantern: #f5bb3d;
+  --pattern: #7d1f52;
+  --right: #23683f;
+  --tile: #e6bb82;
+  --tile-edge: #a9743c;
 
   --font-reading: 'Andika', sans-serif;
   --tap: 4rem;
