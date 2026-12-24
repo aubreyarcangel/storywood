@@ -27,8 +27,11 @@ interface Stand {
   y: number
   who: number
 }
-/** `piece` is the picture to use, when it is not the one with the place's own name. */
-export type Way = (Rim | Opening | Stand) & { piece?: string }
+/**
+ * `piece` is the picture to use, when it is not the one with the place's own name. `until` is how much of the place's width
+ * is shown, when the rest runs off the card so that whoever is in it can be larger.
+ */
+export type Way = (Rim | Opening | Stand) & { piece?: string; until?: number }
 
 const rim = (x: number, y: number, rx: number, ry: number, who: number): Rim => ({ how: 'rim', x, y, rx, ry, who })
 const door = (left: number, top: number, right: number, bottom: number): Opening => ({ how: 'door', left, top, right, bottom })
@@ -40,7 +43,8 @@ export const waysIn: Readonly<Record<string, Way>> = {
   bath: rim(0.5, 0.3, 0.45, 0.12, 60),
   bed: rim(0.5, 0.44, 0.4, 0, 62),
   box: rim(0.45, 0.67, 0.4, 0, 70),
-  bus: window(0.26, 0.18, 0.89, 0.53),
+  // Its windows are small, so they lean out over the sill, and the back of it is off the card.
+  bus: { ...rim(0.355, 0.52, 0.12, 0, 28), until: 0.66 },
   cave: door(0.27, 0.31, 0.73, 0.87),
   chest: rim(0.5, 0.65, 0.4, 0, 62),
   cup: rim(0.38, 0.2, 0.33, 0.15, 62),
@@ -56,7 +60,7 @@ export const waysIn: Readonly<Record<string, Way>> = {
   plane: rim(0.52, 0.28, 0.13, 0.13, 48),
   pot: rim(0.5, 0.2, 0.33, 0.17, 60),
   robe: rim(0.5, 0.13, 0.16, 0.16, 72),
-  shed: { ...door(0.26, 0.32, 0.75, 0.94), piece: 'shed-open' },
+  shed: { ...door(0.21, 0.42, 0.62, 0.93), piece: 'shed-open' },
   ship: rim(0.5, 0.7, 0.42, 0.04, 62),
   shop: rim(0.5, 0.74, 0.34, 0, 56),
   truck: rim(0.73, 0.33, 0.24, 0.02, 45),
@@ -71,7 +75,7 @@ export const waysOn: Readonly<Record<string, Way>> = {
   bike: stand(0.38, 0.62, 66),
   block: stand(0.45, 0.12, 80),
   box: { ...stand(0.5, 0.24, 66), piece: 'box-shut' },
-  bus: stand(0.52, 0.05, 55),
+  bus: stand(0.52, 0.06, 44),
   cake: stand(0.5, 0.4, 72),
   chest: { ...stand(0.5, 0.26, 66), piece: 'chest-shut' },
   cloud: stand(0.5, 0.45, 66),
@@ -92,7 +96,7 @@ export const waysOn: Readonly<Record<string, Way>> = {
   rope: stand(0.5, 0.62, 68),
   rose: stand(0.5, 0.14, 78),
   rug: stand(0.5, 0.62, 78),
-  shed: stand(0.5, 0.07, 60),
+  shed: stand(0.48, 0.09, 60),
   // Up on the mast, because anyone on the deck looks as if they are in the ship.
   ship: stand(0.49, 0.02, 50),
   slide: stand(0.36, 0.66, 58),

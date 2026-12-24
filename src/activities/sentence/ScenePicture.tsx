@@ -59,15 +59,15 @@ interface Box {
   height: number
 }
 
-/** A square drawing, zoomed so that the boxes just fit in it. */
-function Scene({ boxes, children }: { boxes: readonly Box[]; children: React.ReactNode }) {
+/** A square drawing, zoomed so that the boxes just fit in it. If the drawing runs off, it ends where the boxes do on the right. */
+function Scene({ boxes, runsOff = false, children }: { boxes: readonly Box[]; runsOff?: boolean; children: React.ReactNode }) {
   const left = Math.min(...boxes.map((box) => box.x))
   const top = Math.min(...boxes.map((box) => box.y))
   const width = Math.max(...boxes.map((box) => box.x + box.width)) - left
   const height = Math.max(...boxes.map((box) => box.y + box.height)) - top
   const side = Math.max(width, height) * 1.12
   return (
-    <svg className="scene" aria-hidden="true" viewBox={`${left - (side - width) / 2} ${top - (side - height) / 2} ${side} ${side}`}>
+    <svg className="scene" aria-hidden="true" viewBox={`${left - (runsOff ? side - width : (side - width) / 2)} ${top - (side - height) / 2} ${side} ${side}`}>
       {children}
     </svg>
   )
@@ -104,7 +104,7 @@ function Placed({ who, place, way }: { who: string; place: string; way: Way }) {
   // What is hidden is the far end of its handle.
   const turned = who === 'rake' && (way.how === 'rim' || way.how === 'window') ? `rotate(180 ${at.x + at.width / 2} ${at.y + at.height / 2})` : undefined
   return (
-    <Scene boxes={[{ x: 0, y: 0, width, height }, ...(way.how === 'window' ? [] : [{ ...at, height: Math.min(at.height, height - at.y) }])]}>
+    <Scene runsOff={way.until !== undefined} boxes={[{ x: 0, y: 0, width: width * (way.until ?? 1), height }, ...(way.how === 'window' ? [] : [{ ...at, height: Math.min(at.height, height - at.y) }])]}>
       <image href={where.file} width={width} height={height} />
       {shape && (
         <clipPath id={clip}>
@@ -123,7 +123,7 @@ function positioned(someone: Piece, big: number, way: Way, height: number): { at
   if ('left' in way) {
     const [left, top, right, bottom] = [way.left * 100, way.top * height, way.right * 100, way.bottom * height]
     const inWindow = way.how === 'window'
-    const size = fit(someone, (bottom - top) * (inWindow ? 1.9 : 1) * Math.min(1, big), (right - left) * (inWindow ? 0.7 : 0.98))
+    const size = fit(someone, (bottom - top) * (inWindow ? 1.65 : 1) * Math.min(1, big), (right - left) * (inWindow ? 0.7 : 0.98))
     // In a window, someone tall enough is cut off by the sill.
     const foot = bottom + (inWindow ? Math.max(0, size.height - (bottom - top) * 0.94) : 0)
     const at = { ...size, x: (left + right - size.width) / 2, y: foot - size.height }
