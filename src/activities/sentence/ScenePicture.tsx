@@ -7,7 +7,7 @@ import { standInFor } from './standInPictures'
 
 const drawn = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 
-/** Names that share a picture. A ship someone has is a toy, not the one they sail in. */
+/** Names that share a picture. A ship someone has is a toy, not the one they sail in. *She* is the dog and *he* is the cat, and not the other way around, which is a stereotype. */
 const SAME_AS: Readonly<Record<string, string>> = {
   ship: 'toy-ship', he: 'cat', she: 'dog', 'red-robe': 'robe', 'red-rose': 'rose',
   ball: 'red-ball', belt: 'red-belt', boat: 'red-boat', bowl: 'red-bowl', coat: 'red-coat', dress: 'red-dress', flag: 'red-flag', lamp: 'tall-lamp', leaf: 'green-leaf', quilt: 'pink-quilt',
