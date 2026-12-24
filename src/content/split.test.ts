@@ -1,0 +1,45 @@
+import { expect, it } from 'vitest'
+import { allPatterns } from './patterns'
+import { VOWEL_SOUNDS } from './sounds'
+import { beatStarts, halvesOf, partsSaid, placesToTry } from './split'
+import { word } from './word'
+
+const textOf = (written: string) => halvesOf(word(written)).map(({ from, to }) => word(written).text.slice(from, to))
+
+it('takes a word apart between its two words, or between its two beats', () => {
+  expect(textOf('c u p | c a_e k')).toEqual(['cup', 'cake'])
+  expect(textOf('r a b / b i t')).toEqual(['rab', 'bit'])
+  expect(textOf('s u n | f l ow / er')).toEqual(['sun', 'flower'])
+  for (const none of ['c a t', 'b a:uh / n a / n a:uh']) expect(() => halvesOf(word(none))).toThrow('one place')
+})
+
+it('knows the letters that begin a new beat', () => {
+  expect(beatStarts(word('r a b / b i t'))).toEqual([3])
+  expect(beatStarts(word('c u p | c a_e k'))).toEqual([3])
+  expect(beatStarts(word('s u n | f l ow / er'))).toEqual([3, 7])
+  expect(beatStarts(word('c a t'))).toEqual([])
+})
+
+it('says a side as a word only when it sounds like that word', () => {
+  expect(halvesOf(word('s u n | s e t')).map((half) => half.word?.text)).toEqual(['sun', 'set'])
+  // The ten of *kitten* is said "tun".
+  expect(halvesOf(word('k i t / t e:uh n')).map((half) => half.word?.text)).toEqual(['kit', undefined])
+})
+
+it('says a double letter once when a word is sounded out', () => {
+  const said = (written: string) => partsSaid(word(written)).map((i) => word(written).parts[i]!.sound).join('')
+  expect(said('r a b / b i t')).toBe('rabit')
+  expect(said('n a p / k i n')).toBe('napkin')
+})
+
+it('can be tried between spellings, and never inside one', () => {
+  expect(placesToTry(word('s t ar | f i sh'))).toEqual([1, 2, 4, 5, 6])
+  expect(placesToTry(word('c u p | c a_e k'))).toEqual([1, 2, 3, 4])
+})
+
+it.each(allPatterns.flatMap(({ splitting }) => splitting?.words ?? []).map(({ word }) => [word.text, word] as const))('%s has one vowel sound in every beat', (_text, long) => {
+  const starts = [0, long.secondWordAt ?? 0, ...(long.beatsAt ?? [])].sort((a, b) => a - b).filter((at, i, all) => at !== all[i - 1])
+  for (const [i, from] of starts.entries()) {
+    expect(long.parts.slice(from, starts[i + 1]).filter(({ sound }) => VOWEL_SOUNDS.has(sound))).toHaveLength(1)
+  }
+})

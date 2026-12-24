@@ -85,7 +85,7 @@ After changing `content/`, record what is new: `tools/voice/README.md`.
 | `src/wood/` | The wood |
 | `src/ui/` | Shared pieces, such as `SoundedWord`, `celebrate(around)` for a right answer about a word, and the colors, felt and sizes in `base.css`. Patterns and later checks sit in the pattern's own clearing (`StepsScreen`). There and in sentences, words to read go on felt and letters and words to move on maple |
 | `src/app/` | Joins them together: addresses, the catalog the rules read, and what activities report going into the record |
-| `tools/pictures/` | `npm run pictures` cuts sheets of made pictures into pieces with see-through backgrounds, `npm run felt` makes the felt and thread behind the words, and `npm run icon` makes the home screen icon |
+| `tools/pictures/` | `npm run pictures` cuts sheets of made pictures into pieces with see-through backgrounds and dyes each creature's egg as `eggs.ts` says, `npm run felt` makes the felt and thread behind the words, and `npm run icon` makes the home screen icon |
 
 - Content marked `draft` is left out of the live site and shown everywhere else. A draft that cannot be left out, such as the
   words on buttons, stops the live site from building. Only the owner's yes makes it `approved`.

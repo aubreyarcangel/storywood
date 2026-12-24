@@ -1,0 +1,25 @@
+{
+  "id": "the-long-long-scarf",
+  "title": "The Long, Long Scarf",
+  "approval": "approved",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ch", "th", "ng", "start-blends", "end-blends", "ff", "all", "open", "oa", "igh", "old", "ar", "or"],
+  "trickyWords": ["a", "of", "to", "for", "the", "was", "in", "and", "no", "from", "on"],
+  "pages": [
+    { "text": "Stork had a big cart of red yarn. He had a plan to make a scarf for Mouse.", "picture": "A stork stands in a farm yard beside a cart piled with balls of red yarn. A mouse watches" },
+    { "text": "At the start, the scarf was short. It was just right for a mouse.", "picture": "The stork holds up a very short red scarf, the size of the mouse, who claps" },
+    { "text": "But it was fun to make a scarf! Stork did not stop.", "picture": "The stork keeps knitting happily and the scarf reaches the ground" },
+    { "text": "The scarf went past the car. It went in the barn and out of the barn.", "picture": "The long red scarf runs past a small car, in at a barn's wide front opening and out of its side" },
+    { "text": "It went up the yard and down the yard. Then the cart had no yarn left in it.", "picture": "The scarf zigzags all over the yard. The cart is empty and the stork looks pleased" },
+    { "text": "Now the scarf was so long! Mouse got in it. It was hard to find Mouse!", "picture": "A big soft heap of red scarf, with the mouse's laughing face and ears peeking out of the top" },
+    { "text": "The sun went down. Horse came from the barn. Goat came up the path with hot corn for all of them.", "picture": "At dusk a horse comes out of the barn, and a goat brings a tray of warm corn" },
+    { "text": "The scarf went on Mouse. It went on Goat. It went on Horse and Stork.", "picture": "The scarf is wrapped loosely like a blanket around the shoulders of the mouse, the goat, the horse and the stork" },
+    { "text": "It was a cold night, but not in the scarf! Munch, munch, munch went Mouse.", "picture": "Snug in the one scarf under the stars, the four friends eat corn" },
+    { "text": "It was not a scarf for a mouse now. It was a scarf for all of them, and it was just right!", "picture": "The four friends cuddle up in the scarf, and the mouse hugs the stork" }
+  ],
+  "questions": [
+    { "ask": "Who was the scarf for at the start?", "answer": "mouse", "wrong": ["goat", "horse", "stork"] },
+    { "ask": "Where did Horse come from?", "answer": "barn", "wrong": ["pond", "shed", "tent"] },
+    { "ask": "What did Goat bring?", "answer": "corn", "wrong": ["cake", "plum", "jam"] }
+  ]
+}

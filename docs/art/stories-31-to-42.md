@@ -21,15 +21,17 @@ These are new, and the owner has approved the animals. Each picture shows one:
 
 - Stork, donkey, moose, horse, bird, goose or turkey: `references/<name>.png`, such as `references/stork.png`.
 - Red scarf, red car, pull cart, red board, green book, a red boot or corn: `references/red-scarf.png`, `references/red-car.png`, `references/red-cart.png`, `references/red-board.png`, `references/green-book.png`, `references/red-boot.png` or `references/corn.png`.
+- Broom or spoon: `pieces/things-7.png`.
+- Stool: `places/more-6.png`, lower row, middle.
 
-No picture shows the barn, the broom, the spoons or the stools: follow the words, in maple. No sheet shows a tree in these stories either: make it a
+No picture shows the barn: it looks as it does in the pages of The Long, Long Scarf that are made. No sheet shows a tree in these stories either: make it a
 full, round, green felt tree with a thick brown trunk, solid all over.
 
 ## The cut-out sheet
 
 - stories/friends-31.png: 1536 x 1024 on a plain pure white background, no scenery and no shadow on it. Six things in two rows of three, well apart, not touching, nothing cropped, with complete, crisp outlines and no loose fibers.
-  Upper row, left to right: a small, round maple lantern with a handle, glowing warm yellow; a length of thick green string with nine small, round bulbs along it, all unlit and pale gray; exactly that string with its bulbs lit, in turn red, green and pink.
-  Lower row, left to right: an old, curled cream felt map with a stitched path, a small blue pond, a green tree, a hill and one gold spot, and no writing; a big, chunky, shiny red candy key with a round head; a big cake shaped like a little house, with cream walls, a pink icing roof, a red and white candy chimney, a path of popcorn in front and a red candy lock on its door.
+  Upper row, left to right: a small, round maple lantern with a handle, glowing warm yellow; a length of thick green string with nine small, round bulbs along it, all unlit and pale gray; exactly that string with its bulbs lit, in turn yellow, blue and pink.
+  Lower row, left to right: an old, curled cream felt map with a stitched path, a small blue pond, a green tree, a hill and one gold spot, and no writing; a big, chunky, shiny red candy key with a round head; a big cake shaped like a little house, with cream walls, a pink icing roof, a plain pink candy chimney with no stripes, a path of popcorn in front and a red candy lock on its door.
 
 ## The pages
 
@@ -44,8 +46,8 @@ The Long String. A meadow path at night, warm and soft blue with a big moon and 
 - stories/the-long-string-5.png: the string runs up the round hill, and the cat and the frog climb up beside it. The big tree stands at the top.
 - stories/the-long-string-6.png: the string is wound around the trunk of the big tree. The cat and the frog run around the tree, laughing. No owl.
 - stories/the-long-string-7.png: the cat and the frog, at the foot of the tree, look up. The owl sits on a high branch and holds the end of the string in one wing.
-- stories/the-long-string-8.png: large and close: on its branch the owl pulls the string with both wings, beaming, and the first few bulbs beside it light up red, green and pink.
-- stories/the-long-string-9.png: red, green and pink lights glow all over the tree. The owl on its branch, and the cat and the frog below, cheer.
+- stories/the-long-string-8.png: large and close: on its branch the owl pulls the string with both wings, beaming, and the first few bulbs beside it light up yellow, blue and pink.
+- stories/the-long-string-9.png: yellow, blue and pink lights glow all over the tree. The owl on its branch, and the cat and the frog below, cheer.
 - stories/the-long-string-10.png: the lit string runs down the tree, down the hill and past the log. The cat, the frog and the owl sit together under the tree and share a plate of plums and crackers.
 
 The Map to the Gold. Green, rolling country with a blue pond, one big oak tree and a round hill. Sunny daylight on the first six pages, then sunset. The map is the one on `stories/friends-31.png`, and it is always the crow who has it.

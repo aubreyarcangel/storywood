@@ -1,0 +1,6 @@
+{
+  "approval": "approved",
+  "note": "What the voice says when a child takes a long word apart. The live site leaves out every \"splitting\" part of a pattern until this is approved.",
+  "first": "Long words come apart into beats.",
+  "ask": "Tap where it comes apart."
+}

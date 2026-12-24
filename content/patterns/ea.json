@@ -7,6 +7,7 @@
   "spokenName": "e and a together.",
   "clearing": "long-vowels",
   "example": "leaf",
+  "signPicture": "red-leaf",
   "graphemes": [
     "ea"
   ],
@@ -657,17 +658,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "she",
+        "who": "dog",
         "relation": "on",
         "place": "seat"
       },
       "wrong": [
         {
           "from": "she",
-          "to": "he",
+          "to": "we",
           "picture": {
             "kind": "scene",
-            "who": "he",
+            "who": "dogs",
             "relation": "on",
             "place": "seat"
           }
@@ -677,7 +678,7 @@
           "to": "sled",
           "picture": {
             "kind": "scene",
-            "who": "she",
+            "who": "dog",
             "relation": "on",
             "place": "sled"
           }
@@ -687,7 +688,7 @@
           "to": "bed",
           "picture": {
             "kind": "scene",
-            "who": "she",
+            "who": "dog",
             "relation": "on",
             "place": "bed"
           }

@@ -6,7 +6,8 @@
   "label": "ff ll",
   "spokenName": "f f, l l, s s and z z.",
   "clearing": "short-vowels",
-  "example": "hill",
+  "example": "bell",
+  "signPicture": "bell",
   "graphemes": [
     "ff",
     "ll",
@@ -533,15 +534,14 @@
     {
       "id": "ff-2",
       "approval": "approved",
-      "text": "The doll has a dress.",
+      "text": "The dog has a shell.",
       "pattern": "ff",
       "patternWords": [
-        "doll",
-        "dress"
+        "shell"
       ],
       "needs": [
         "short-vowels",
-        "start-blends",
+        "sh",
         "ff"
       ],
       "trickyWords": [
@@ -551,39 +551,39 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "doll",
+        "who": "dog",
         "relation": "has",
-        "place": "dress"
+        "place": "shell"
       },
       "wrong": [
         {
-          "from": "doll",
-          "to": "dog",
+          "from": "dog",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "has",
+            "place": "shell"
+          }
+        },
+        {
+          "from": "shell",
+          "to": "bell",
           "picture": {
             "kind": "scene",
             "who": "dog",
             "relation": "has",
-            "place": "dress"
+            "place": "bell"
           }
         },
         {
-          "from": "dress",
-          "to": "drum",
+          "from": "shell",
+          "to": "sled",
           "picture": {
             "kind": "scene",
-            "who": "doll",
+            "who": "dog",
             "relation": "has",
-            "place": "drum"
-          }
-        },
-        {
-          "from": "dress",
-          "to": "cap",
-          "picture": {
-            "kind": "scene",
-            "who": "doll",
-            "relation": "has",
-            "place": "cap"
+            "place": "sled"
           }
         }
       ]
@@ -648,13 +648,16 @@
     {
       "id": "ff-4",
       "approval": "approved",
-      "text": "The doll is on the bed.",
+      "text": "The glass is on the desk.",
       "pattern": "ff",
       "patternWords": [
-        "doll"
+        "glass"
       ],
       "needs": [
+        "short-a",
         "short-vowels",
+        "start-blends",
+        "end-blends",
         "ff"
       ],
       "trickyWords": [
@@ -663,39 +666,39 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "doll",
+        "who": "glass",
         "relation": "on",
-        "place": "bed"
+        "place": "desk"
       },
       "wrong": [
         {
-          "from": "doll",
-          "to": "dog",
-          "picture": {
-            "kind": "scene",
-            "who": "dog",
-            "relation": "on",
-            "place": "bed"
-          }
-        },
-        {
-          "from": "doll",
+          "from": "glass",
           "to": "bell",
           "picture": {
             "kind": "scene",
             "who": "bell",
             "relation": "on",
-            "place": "bed"
+            "place": "desk"
           }
         },
         {
-          "from": "bed",
-          "to": "grass",
+          "from": "glass",
+          "to": "lamp",
           "picture": {
             "kind": "scene",
-            "who": "doll",
+            "who": "lamp",
             "relation": "on",
-            "place": "grass"
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "glass",
+            "relation": "on",
+            "place": "bed"
           }
         }
       ]

@@ -1,0 +1,891 @@
+{
+  "id": "al",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 45,
+  "grade": "2",
+  "label": "al",
+  "spokenName": "a and l.",
+  "clearing": "gliding-vowels",
+  "example": "salt",
+  "signPicture": "salt",
+  "graphemes": [
+    "a l",
+    "al"
+  ],
+  "source": "Spell Book, where the owner approved it, without halt. New here: salty, walnut, walking, walked, talking, talked, sidewalk, beanstalk, two word pairs, three chains and the sentences",
+  "lesson": {
+    "lines": [
+      "a and l can say all, as in salt. In walk and talk, the l is quiet."
+    ],
+    "words": [
+      "salt",
+      "walk",
+      "talk"
+    ]
+  },
+  "ruleBreakers": [
+    "half",
+    "calf"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "salt",
+        "letters": "al",
+        "put": "Drag the a and l into the gap."
+      },
+      {
+        "word": "walk",
+        "letters": "al",
+        "put": "Drag the a and l into the gap."
+      }
+    ],
+    "hint": "a and l can say all. Before k, the l is quiet.",
+    "why": {
+      "walk": "It has a and l together, and the l is quiet.",
+      "wake": "It has the magic e, so the a says its name.",
+      "talk": "It has a and l together, and the l is quiet.",
+      "take": "It has the magic e, so the a says its name.",
+      "chalk": "It has a and l together, and the l is quiet.",
+      "check": "It has an e, and the e says eh.",
+      "salt": "It has a and l together, and they say all.",
+      "sat": "It has a with no l, so the a says aaa."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have a and l, but they say aaa. Tap each word to hear it.",
+      "words": {
+        "half": [
+          "al"
+        ],
+        "calf": [
+          "al"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "aw",
+    "l"
+  ],
+  "words": [
+    "salt",
+    "salty",
+    "also",
+    "almost",
+    "always",
+    "walnut",
+    "walk",
+    "walking",
+    "walked",
+    "talk",
+    "talking",
+    "talked",
+    "chalk",
+    "sidewalk",
+    "beanstalk"
+  ],
+  "pairs": [
+    {
+      "word": "walk",
+      "other": "wake"
+    },
+    {
+      "word": "talk",
+      "other": "take"
+    },
+    {
+      "word": "chalk",
+      "other": "check"
+    },
+    {
+      "word": "salt",
+      "other": "sat"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "walk",
+        "others": [
+          "wake",
+          "week"
+        ]
+      },
+      {
+        "word": "talk",
+        "others": [
+          "take",
+          "tack",
+          "tick"
+        ]
+      },
+      {
+        "word": "salt",
+        "others": [
+          "sat",
+          "sit",
+          "seat"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "wall",
+      "steps": [
+        {
+          "word": "walk",
+          "decoy": "n"
+        },
+        {
+          "word": "talk",
+          "decoy": "v"
+        }
+      ]
+    },
+    {
+      "start": "walk",
+      "steps": [
+        {
+          "word": "walking",
+          "decoy": "s"
+        }
+      ]
+    },
+    {
+      "start": "talk",
+      "steps": [
+        {
+          "word": "talked",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "salt",
+      "steps": [
+        {
+          "word": "salty",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "salt",
+      "tiles": [
+        "s",
+        "m",
+        "a",
+        "t",
+        "l"
+      ]
+    },
+    {
+      "word": "salty",
+      "tiles": [
+        "a",
+        "t",
+        "v",
+        "y",
+        "l",
+        "s"
+      ]
+    },
+    {
+      "word": "also",
+      "tiles": [
+        "s",
+        "l",
+        "v",
+        "a",
+        "o"
+      ]
+    },
+    {
+      "word": "almost",
+      "tiles": [
+        "l",
+        "o",
+        "s",
+        "m",
+        "t",
+        "a",
+        "v"
+      ]
+    },
+    {
+      "word": "always",
+      "tiles": [
+        "a",
+        "a",
+        "s",
+        "y",
+        "p",
+        "w",
+        "l"
+      ]
+    },
+    {
+      "word": "walnut",
+      "tiles": [
+        "t",
+        "d",
+        "l",
+        "a",
+        "n",
+        "u",
+        "w"
+      ]
+    },
+    {
+      "word": "walk",
+      "tiles": [
+        "m",
+        "l",
+        "k",
+        "a",
+        "w"
+      ]
+    },
+    {
+      "word": "walking",
+      "tiles": [
+        "i",
+        "k",
+        "a",
+        "w",
+        "l",
+        "p",
+        "g",
+        "n"
+      ]
+    },
+    {
+      "word": "walked",
+      "tiles": [
+        "p",
+        "a",
+        "e",
+        "k",
+        "d",
+        "l",
+        "w"
+      ]
+    },
+    {
+      "word": "talk",
+      "tiles": [
+        "k",
+        "l",
+        "a",
+        "t",
+        "v"
+      ]
+    },
+    {
+      "word": "talking",
+      "tiles": [
+        "i",
+        "g",
+        "v",
+        "n",
+        "t",
+        "a",
+        "l",
+        "k"
+      ]
+    },
+    {
+      "word": "talked",
+      "tiles": [
+        "g",
+        "t",
+        "d",
+        "e",
+        "k",
+        "a",
+        "l"
+      ]
+    },
+    {
+      "word": "chalk",
+      "tiles": [
+        "v",
+        "h",
+        "a",
+        "c",
+        "l",
+        "k"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "al-1",
+      "approval": "approved",
+      "text": "The pig has the chalk.",
+      "pattern": "al",
+      "patternWords": [
+        "chalk"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "al"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "chalk"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "crow",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "has",
+            "place": "chalk"
+          }
+        },
+        {
+          "from": "chalk",
+          "to": "clock",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "clock"
+          }
+        },
+        {
+          "from": "chalk",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "al-2",
+      "approval": "approved",
+      "text": "The salt is on the desk.",
+      "pattern": "al",
+      "patternWords": [
+        "salt"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "al"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "salt",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "salt",
+          "to": "soap",
+          "picture": {
+            "kind": "scene",
+            "who": "soap",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "salt",
+          "to": "sock",
+          "picture": {
+            "kind": "scene",
+            "who": "sock",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "salt",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "al-3",
+      "approval": "approved",
+      "text": "The walnut is in the bowl.",
+      "pattern": "al",
+      "patternWords": [
+        "walnut"
+      ],
+      "needs": [
+        "short-vowels",
+        "ow",
+        "al"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "walnut",
+        "relation": "in",
+        "place": "bowl"
+      },
+      "wrong": [
+        {
+          "from": "walnut",
+          "to": "wool",
+          "picture": {
+            "kind": "scene",
+            "who": "wool",
+            "relation": "in",
+            "place": "bowl"
+          }
+        },
+        {
+          "from": "walnut",
+          "to": "peach",
+          "picture": {
+            "kind": "scene",
+            "who": "peach",
+            "relation": "in",
+            "place": "bowl"
+          }
+        },
+        {
+          "from": "bowl",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "walnut",
+            "relation": "in",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "al-4",
+      "approval": "approved",
+      "text": "The chalk is on the sidewalk.",
+      "pattern": "al",
+      "patternWords": [
+        "chalk",
+        "sidewalk"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "i_e",
+        "joined",
+        "al"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "chalk",
+        "relation": "on",
+        "place": "sidewalk"
+      },
+      "wrong": [
+        {
+          "from": "chalk",
+          "to": "coin",
+          "picture": {
+            "kind": "scene",
+            "who": "coin",
+            "relation": "on",
+            "place": "sidewalk"
+          }
+        },
+        {
+          "from": "sidewalk",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "chalk",
+            "relation": "on",
+            "place": "slide"
+          }
+        },
+        {
+          "from": "sidewalk",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "chalk",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "al-5",
+      "approval": "approved",
+      "text": "The cat is on the beanstalk.",
+      "pattern": "al",
+      "patternWords": [
+        "beanstalk"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ea",
+        "joined",
+        "al"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "on",
+        "place": "beanstalk"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "on",
+            "place": "beanstalk"
+          }
+        },
+        {
+          "from": "beanstalk",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "beanstalk",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "al-6",
+      "approval": "approved",
+      "text": "The chalk is in the box.",
+      "pattern": "al",
+      "patternWords": [
+        "chalk"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "al"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "chalk",
+        "relation": "in",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "chalk",
+          "to": "clock",
+          "picture": {
+            "kind": "scene",
+            "who": "clock",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "chalk",
+          "to": "corn",
+          "picture": {
+            "kind": "scene",
+            "who": "corn",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bag",
+          "picture": {
+            "kind": "scene",
+            "who": "chalk",
+            "relation": "in",
+            "place": "bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "al-7",
+      "approval": "approved",
+      "text": "The green chalk is on the book.",
+      "pattern": "al",
+      "patternWords": [
+        "chalk"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "start-blends",
+        "ee",
+        "oobook",
+        "al"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "green-chalk",
+        "relation": "on",
+        "place": "book"
+      },
+      "wrong": [
+        {
+          "from": "green",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "red-chalk",
+            "relation": "on",
+            "place": "book"
+          }
+        },
+        {
+          "from": "chalk",
+          "to": "clock",
+          "picture": {
+            "kind": "scene",
+            "who": "green-clock",
+            "relation": "on",
+            "place": "book"
+          }
+        },
+        {
+          "from": "book",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "green-chalk",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "al-8",
+      "approval": "approved",
+      "text": "The bike is on the sidewalk.",
+      "pattern": "al",
+      "patternWords": [
+        "sidewalk"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "joined",
+        "al"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bike",
+        "relation": "on",
+        "place": "sidewalk"
+      },
+      "wrong": [
+        {
+          "from": "bike",
+          "to": "ball",
+          "picture": {
+            "kind": "scene",
+            "who": "ball",
+            "relation": "on",
+            "place": "sidewalk"
+          }
+        },
+        {
+          "from": "sidewalk",
+          "to": "sled",
+          "picture": {
+            "kind": "scene",
+            "who": "bike",
+            "relation": "on",
+            "place": "sled"
+          }
+        },
+        {
+          "from": "sidewalk",
+          "to": "sand",
+          "picture": {
+            "kind": "scene",
+            "who": "bike",
+            "relation": "on",
+            "place": "sand"
+          }
+        }
+      ]
+    },
+    {
+      "id": "al-9",
+      "approval": "approved",
+      "text": "The duck and the fawn walk on the beach.",
+      "pattern": "al",
+      "patternWords": [
+        "walk"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "ch",
+        "ea",
+        "aw",
+        "al"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-and-fawn-walk-on-beach"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-and-fawn-walk-on-beach"
+          }
+        },
+        {
+          "from": "fawn",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-and-frog-walk-on-beach"
+          }
+        },
+        {
+          "from": "walk",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-and-fawn-nap-on-beach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "al-10",
+      "approval": "approved",
+      "text": "The cow can talk to the owl on the sidewalk.",
+      "pattern": "al",
+      "patternWords": [
+        "talk",
+        "sidewalk"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "i_e",
+        "joined",
+        "al"
+      ],
+      "trickyWords": [
+        "the",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cow-can-talk-to-owl-on-sidewalk"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-can-talk-to-owl-on-sidewalk"
+          }
+        },
+        {
+          "from": "owl",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-talk-to-goat-on-sidewalk"
+          }
+        },
+        {
+          "from": "talk",
+          "to": "run",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-run-to-owl-on-sidewalk"
+          }
+        }
+      ]
+    }
+  ]
+}

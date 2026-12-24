@@ -70,9 +70,20 @@ def lower_vowel(tone, starts, at, by):
         tone[i] = np.exp(np.interp(hz * (1 + (by - 1) * amount[i] * np.interp(hz, [0, 1000, 2200], [1, 1, 0])), hz, np.log(tone[i])))
 
 
+def pitch_of(audio, starts, sounds):
+    """How high the voice is every 5 ms, and 0 where there is none. Looking only where this voice usually is, the search can miss a vowel
+    altogether, as in *smart*. Then it looks wider."""
+    vowels = np.concatenate([np.arange(starts[i] // STEP, starts[i + 1] // STEP) for i, sound in enumerate(sounds) if sound in VOWELS])
+    for lowest in (110, 71):
+        pitch, at = pyworld.harvest(audio, RATE, f0_floor=lowest, f0_ceil=330, frame_period=STEP * 1000 / RATE)
+        if (pitch[vowels.clip(0, len(pitch) - 1)] > 0).mean() > 0.5:
+            break
+    return pitch, at
+
+
 def stretch(audio, starts, sounds, lower=1.0, held_vowel=HELD_VOWEL):
     """`audio` with every sound that can be held made longer, and where each sound starts in it. `starts` has the end as well."""
-    pitch, at = pyworld.harvest(audio, RATE, f0_floor=110, f0_ceil=330, frame_period=STEP * 1000 / RATE)
+    pitch, at = pitch_of(audio, starts, sounds)
     tone, breath = pyworld.cheaptrick(audio, pitch, at, RATE), pyworld.d4c(audio, pitch, at, RATE)
     count = len(pitch)
     level = np.array([np.sqrt((audio[max(0, i * STEP - 240):i * STEP + 240] ** 2).mean()) for i in range(count)])

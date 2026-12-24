@@ -6,7 +6,8 @@
   "label": "-es",
   "spokenName": "Add e s.",
   "clearing": "word-endings",
-  "example": "boxes",
+  "example": "foxes",
+  "signPicture": "foxes",
   "graphemes": [
     "+e +s"
   ],
@@ -498,15 +499,14 @@
     {
       "id": "es_end-4",
       "approval": "approved",
-      "text": "The doll has two dresses.",
+      "text": "The pig has two dishes.",
       "pattern": "es_end",
       "patternWords": [
-        "dresses"
+        "dishes"
       ],
       "needs": [
         "short-vowels",
-        "start-blends",
-        "ff",
+        "sh",
         "s_end",
         "es_end"
       ],
@@ -517,39 +517,39 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "doll",
+        "who": "pig",
         "relation": "has",
-        "place": "dresses"
+        "place": "dishes"
       },
       "wrong": [
         {
-          "from": "doll",
-          "to": "dog",
+          "from": "pig",
+          "to": "fox",
           "picture": {
             "kind": "scene",
-            "who": "dog",
+            "who": "fox",
             "relation": "has",
-            "place": "dresses"
+            "place": "dishes"
           }
         },
         {
-          "from": "dresses",
-          "to": "dress",
+          "from": "dishes",
+          "to": "dish",
           "picture": {
             "kind": "scene",
-            "who": "doll",
+            "who": "pig",
             "relation": "has",
-            "place": "dress"
+            "place": "dish"
           }
         },
         {
-          "from": "dresses",
-          "to": "drums",
+          "from": "dishes",
+          "to": "boxes",
           "picture": {
             "kind": "scene",
-            "who": "doll",
+            "who": "pig",
             "relation": "has",
-            "place": "drums"
+            "place": "boxes"
           }
         }
       ]

@@ -8,6 +8,7 @@ globalThis.__SHOW_DRAFTS__ = true
 const load = async (path) => (await runnerImport(path)).module
 const { allPatterns, allSentences } = await load('/src/content/patterns.ts')
 const { scriptFor } = await load('/src/voice/script.ts')
+const { partsSaid } = await load('/src/content/split.ts')
 const { clipKey, sayLine, saySmooth, saySound } = await load('/src/voice/speech.ts')
 
 const only = process.argv[2]
@@ -24,6 +25,7 @@ if (!only) {
   const { spelled } = await load('/src/content/spellings.ts')
   const { allTrickyWordPractice } = await load('/src/content/tricky-word-practice.ts')
   const { default: words } = await load('/content/words.json')
+  const { default: meanings } = await load('/content/word-meanings.json')
   const { default: tricky } = await load('/content/tricky-words.json')
   const { whoChoices, relationChoices, placeChoices, sillyHalves } = await load('/src/activities/sentence/silly.ts')
 
@@ -38,10 +40,11 @@ if (!only) {
     ...Object.keys(SOUNDS).map(saySound),
     ...everyWord.map((text) => ({ kind: 'word', text })),
     // Every word is sounded out in one stretch, and so is each try that does not make a word.
-    ...everyWord.map((text) => saySmooth(spelled(text).parts.map(({ sound }) => sound))),
+    ...everyWord.map((text) => saySmooth(partsSaid(spelled(text)).map((i) => spelled(text).parts[i].sound))),
     ...allPatterns.flatMap(({ otherSound }) => (otherSound?.words ?? []).map(({ firstTry }) => saySmooth(firstTry))),
     ...[
       ...tricky.words.map(({ line }) => line),
+      ...meanings.words.map(({ line }) => line),
       ...allSentences.map(({ text }) => text),
       ...Object.values(checkLines),
       mixLines.begin,
@@ -62,5 +65,6 @@ if (!only) {
   )
 }
 
-const list = new Map(said.map((one) => [clipKey(one), one.text ?? (one.sounds ? `sounded out: ${one.sounds.join(' ')}` : `the sound ${one.sound}`)]))
+const nameOf = (one) => one.text ?? (one.sounds ? `${one.kind === 'beat' ? 'the beat' : 'sounded out:'} ${one.sounds.join(' ')}` : `the sound ${one.sound}`)
+const list = new Map(said.map((one) => [clipKey(one), nameOf(one)]))
 for (const [key, text] of list) console.log(`${key}\t${text}`)

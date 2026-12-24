@@ -1,0 +1,26 @@
+{
+  "id": "the-sticky-key",
+  "title": "The Sticky Key",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "ch", "th", "i_e", "start-blends", "end-blends", "ff", "nk", "ee", "ed_end", "ar", "or", "er", "y_ee", "joined"],
+  "trickyWords": ["the", "was", "a", "and", "for", "has", "no", "of", "to", "on", "in", "from"],
+  "pages": [
+    { "text": "Donkey had lunch outside. But inside the lunchbox was a key!", "picture": "A donkey sits on the grass with an open lunchbox and holds up a big red key" },
+    { "text": "It was a red key, and it was a bit sticky. Was it for the shed? It did not fit.", "picture": "The donkey tries the key at a wooden shed with a tiny lock" },
+    { "text": "Was it for the beehive? A beehive has no lock! But out came Bee.", "picture": "The donkey holds the key up to a beehive. A bee flies out, smiling" },
+    { "text": "Was it for the bathtub? No! That was silly.", "picture": "The donkey and the bee look all around a bathtub and laugh" },
+    { "text": "Sniff, sniff! That was the smell of cake. Donkey and Bee went up the path to see Turkey.", "picture": "The donkey and the bee lift their noses and go up a path to a little house" },
+    { "text": "Turkey had made a big cake. It was a house! It had a candy chimney and a popcorn path.", "picture": "A turkey shows off a big cake shaped like a house, with a candy chimney and a popcorn path" },
+    { "text": "And the cake house had a red lock on it. In went the key. It fit!", "picture": "The donkey puts the red key into a red candy lock on the front of the cake house" },
+    { "text": "Then Bee licked the key. Yum! It was candy!", "picture": "The bee licks the red key with wide, happy eyes" },
+    { "text": "The key was from Turkey. It was a key to a party!", "picture": "The turkey opens her wings wide, with little flags and cups set out behind her on a table" },
+    { "text": "Donkey, Bee and Turkey had cake outside at sunset. And Bee had the last lick of the key.", "picture": "At sunset the donkey, the bee and the turkey eat cake outside. The bee hugs what is left of the key" }
+  ],
+  "questions": [
+    { "ask": "What was inside the lunchbox?", "answer": "key", "wrong": ["bell", "sock", "cup"] },
+    { "ask": "What was the key made of?", "answer": "candy", "wrong": ["shell", "leaf", "rock"] },
+    { "ask": "Who made the cake?", "answer": "turkey", "wrong": ["donkey", "bee", "snail"] }
+  ]
+}

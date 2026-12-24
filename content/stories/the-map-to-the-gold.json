@@ -1,0 +1,25 @@
+{
+  "id": "the-map-to-the-gold",
+  "title": "The Map to the Gold",
+  "approval": "approved",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "th", "start-blends", "end-blends", "ff", "wh", "s_end", "open", "ee", "oa", "ow", "y_eye", "old"],
+  "trickyWords": ["was", "a", "to", "and", "the", "said", "go", "in", "no", "some", "on", "of"],
+  "pages": [
+    { "text": "Crow had an old, old map. It was a map to find gold!", "picture": "A crow holds up an old, curled map with a gold spot on it" },
+    { "text": "Fox ran up to see it. Then Crow and Fox set out to find the gold.", "picture": "The crow shows a fox the map, and they set out along a path" },
+    { "text": "The map said to go by a pond. Fox ran by the pond. Crow went by in the sky.", "picture": "The fox runs along the edge of a pond and the crow flies above with the map" },
+    { "text": "The map said to find a big oak tree. Was the gold behind the tree?", "picture": "The fox and the crow tiptoe up to a big oak tree. A bit of red shows behind it" },
+    { "text": "No, it was Hen behind the tree! Hen was kind. She gave Fox and Crow some plums.", "picture": "A hen steps out from behind the oak tree with a basket of plums and gives some to the fox and the crow" },
+    { "text": "Then the map said to sit on a hill. Why sit? Why not dig?", "picture": "The fox, the crow and the hen stand on a hill and look at the map, puzzled and smiling" },
+    { "text": "So Fox, Crow and Hen sat on the hill. The sun went down, down, down.", "picture": "The fox, the crow and the hen sit side by side on the hill with their backs to us. The sun is low" },
+    { "text": "Then Fox gave a shout. The sky was gold!", "picture": "The whole sky glows gold, and the fox jumps up with both arms high" },
+    { "text": "The pond was gold. The tree was gold. Hen was gold, and so was Fox!", "picture": "The pond, the oak tree, the hen, the fox and the crow all shine in golden light" },
+    { "text": "It was not gold to hold. But it was the best kind of gold!", "picture": "The fox, the crow and the hen sit close together and smile at the golden sky" }
+  ],
+  "questions": [
+    { "ask": "Who had the map?", "answer": "crow", "wrong": ["fox", "hen", "mouse"] },
+    { "ask": "Who was behind the tree?", "answer": "hen", "wrong": ["frog", "goat", "pig"] },
+    { "ask": "What was gold at the end?", "answer": "sky", "wrong": ["kite", "drum", "sock"] }
+  ]
+}

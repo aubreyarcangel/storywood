@@ -8,6 +8,7 @@ import { useSettled } from '../../ui/useSettled'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { sentenceLines as lines } from '../../content/lines'
+import { pictureOf } from '../pieces/pieces'
 import { StepButton } from './StepButton'
 import { helpFor, type Round, type RoundAction } from './round'
 import { isMade, ScenePicture } from './ScenePicture'
@@ -26,7 +27,7 @@ export function ReadAndChoose({ round, onPlay, onNext, onSilly }: Props) {
 
   if (phase === 'tricky-words') {
     const tricky = round.toTeach[0]!
-    return <TrickyWordCard key={tricky.word.text} tricky={tricky} onNext={(heard) => onPlay({ type: 'taught', heard })} />
+    return <TrickyWordCard key={tricky.word.text} tricky={tricky} picture={pictureOf(tricky)} onNext={(heard) => onPlay({ type: 'taught', heard })} />
   }
 
   return (

@@ -69,6 +69,19 @@ A common word the child cannot yet sound out, such as *said*. It is taught by it
 comes back on later days to be found or built.
 _Avoid_: Sight word, heart word
 
+**Beat**:
+A part of a long word with one vowel sound, such as the *rab* and the *bit* of *rabbit*. A child claps it.
+_Avoid_: Syllable, chunk
+
+**Split**:
+To find the one place where a long word comes apart: between its two short words (*sun, set*), or between its two beats (*rab, bit*).
+_Avoid_: Divide, break
+
+**Explained word**:
+A word a child can sound out but may know as something else, such as *kid*, which is always a baby goat here. It is shown once with its
+picture, on the screen that teaches a tricky word, before the first sentence that has it. It never comes back.
+_Avoid_: Vocabulary word
+
 **Rule breaker**:
 A word that breaks a pattern's rule: it has the letters but not the sound, such as *come* with magic e, or it does without the letters, such as *ran* with -ed. A lesson that went well shows a few, and asks nothing about them.
 _Avoid_: Exception, irregular word

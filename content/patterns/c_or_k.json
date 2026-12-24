@@ -6,7 +6,8 @@
   "label": "c or k",
   "spokenName": "c or k.",
   "clearing": "magic-e",
-  "example": "kid",
+  "example": "cup",
+  "signPicture": "cup",
   "graphemes": [
     "c",
     "k"
@@ -893,7 +894,7 @@
     },
     {
       "id": "c_or_k-10",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The cat and the kid nap on the couch.",
       "pattern": "c_or_k",
       "patternWords": [
