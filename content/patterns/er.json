@@ -93,7 +93,6 @@
     "turn",
     "curl",
     "surf",
-    "nurse",
     "purse",
     "church"
   ],
@@ -186,11 +185,11 @@
       ]
     },
     {
-      "start": "purse",
+      "start": "fun",
       "steps": [
         {
-          "word": "nurse",
-          "decoy": "g"
+          "word": "fur",
+          "decoy": "v"
         }
       ]
     }
@@ -454,56 +453,48 @@
     },
     {
       "id": "er-2",
-      "approval": "approved",
-      "text": "The girl has a purse.",
+      "approval": "draft",
+      "text": "The girl can turn the ship.",
       "pattern": "er",
       "patternWords": [
         "girl",
-        "purse"
+        "turn"
       ],
       "needs": [
+        "short-vowels",
+        "sh",
         "er"
       ],
       "trickyWords": [
-        "the",
-        "has",
-        "a"
+        "the"
       ],
       "picture": {
-        "kind": "scene",
-        "who": "girl",
-        "relation": "has",
-        "place": "purse"
+        "kind": "drawn",
+        "id": "girl-can-turn-ship"
       },
       "wrong": [
         {
           "from": "girl",
           "to": "goat",
           "picture": {
-            "kind": "scene",
-            "who": "goat",
-            "relation": "has",
-            "place": "purse"
+            "kind": "drawn",
+            "id": "goat-can-turn-ship"
           }
         },
         {
-          "from": "purse",
-          "to": "peach",
+          "from": "turn",
+          "to": "paint",
           "picture": {
-            "kind": "scene",
-            "who": "girl",
-            "relation": "has",
-            "place": "peach"
+            "kind": "drawn",
+            "id": "girl-can-paint-ship"
           }
         },
         {
-          "from": "purse",
-          "to": "pail",
+          "from": "ship",
+          "to": "car",
           "picture": {
-            "kind": "scene",
-            "who": "girl",
-            "relation": "has",
-            "place": "pail"
+            "kind": "drawn",
+            "id": "girl-can-turn-car"
           }
         }
       ]
@@ -567,11 +558,11 @@
     },
     {
       "id": "er-4",
-      "approval": "approved",
-      "text": "The nurse is on the porch.",
+      "approval": "draft",
+      "text": "The cat can curl up on the porch.",
       "pattern": "er",
       "patternWords": [
-        "nurse"
+        "curl"
       ],
       "needs": [
         "short-vowels",
@@ -580,44 +571,35 @@
         "er"
       ],
       "trickyWords": [
-        "the",
-        "is"
+        "the"
       ],
       "picture": {
-        "kind": "scene",
-        "who": "nurse",
-        "relation": "on",
-        "place": "porch"
+        "kind": "drawn",
+        "id": "cat-can-curl-up-on-porch"
       },
       "wrong": [
         {
-          "from": "nurse",
-          "to": "horse",
+          "from": "cat",
+          "to": "dog",
           "picture": {
-            "kind": "scene",
-            "who": "horse",
-            "relation": "on",
-            "place": "porch"
+            "kind": "drawn",
+            "id": "dog-can-curl-up-on-porch"
           }
         },
         {
-          "from": "nurse",
-          "to": "mouse",
+          "from": "curl",
+          "to": "jump",
           "picture": {
-            "kind": "scene",
-            "who": "mouse",
-            "relation": "on",
-            "place": "porch"
+            "kind": "drawn",
+            "id": "cat-can-jump-up-on-porch"
           }
         },
         {
           "from": "porch",
           "to": "bench",
           "picture": {
-            "kind": "scene",
-            "who": "nurse",
-            "relation": "on",
-            "place": "bench"
+            "kind": "drawn",
+            "id": "cat-can-curl-up-on-bench"
           }
         }
       ]

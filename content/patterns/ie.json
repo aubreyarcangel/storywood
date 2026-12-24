@@ -694,10 +694,10 @@
       "wrong": [
         {
           "from": "horse",
-          "to": "nurse",
+          "to": "mouse",
           "picture": {
             "kind": "scene",
-            "who": "nurse",
+            "who": "mouse",
             "relation": "has",
             "place": "blue-tie"
           }

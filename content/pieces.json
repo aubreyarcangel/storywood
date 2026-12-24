@@ -1025,13 +1025,6 @@
       "silly": false
     },
     {
-      "id": "nurse",
-      "word": "nurse",
-      "kind": "person",
-      "pattern": "er",
-      "silly": false
-    },
-    {
       "id": "purse",
       "word": "purse",
       "kind": "thing",

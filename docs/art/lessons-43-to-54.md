@@ -54,7 +54,7 @@ few references, join several into one contact sheet, and keep that sheet out of 
 - Always: `looks/felt/a-wood.png`.
 - Mouse, dog, cow or frog: `stories/animals-1.png`. Pig, hen or cat: `stories/animals-2.png`. Child or king: `pieces/people.png`. Queen: `pieces/people-2.png`. Crab, cub or doe: `pieces/animals-4.png`.
 - Owl: the grown one in `wood/creature-owl.png`. Duck, goat, crow, bee or hedgehog: the grown one, on the right, in its sheet in `creatures/`. Fox: the grown ones in `creatures/creature-foxes.png`.
-- Horse, bird, goose, turkey, girl, nurse or cook: `pieces/animals-5.png` and `pieces/people-3.png`. Moose: the grown one in `creatures/creature-moose.png`.
+- Horse, bird, goose, turkey, girl or cook: `pieces/animals-5.png` and `pieces/people-3.png`. Moose: the grown one in `creatures/creature-moose.png`.
 - Fawn, newt, magpie, badger, giraffe, rabbit or tiger: the grown one in its sheet here, once you have made it.
 - Pool, barn: `places/more-6.png` and `places/more-5.png`. Slide: `places/ride-2.png`. Train and tree: `places/more-3.png`. Tent: `places/more-1.png`. Car: `pieces/colors-13.png`. Boat: `pieces/colors-10.png`. Drum: `pieces/things-5.png`. Horn: `pieces/things-7.png`. Ball: `pieces/colors-9.png`. Bell: `pieces/colors-7.png`.
 - Anything else that is on one of your own sheets: that sheet.
@@ -187,7 +187,7 @@ In every set:
   1. the goose has just tossed a red ball, which is in the air on its way to the newt, who holds up both arms to catch it. Both laugh.
   2. the same with the goat instead of the goose.
   3. the first again with a small gold bell in the air instead of the ball.
-  4. the first again with the nurse instead of the newt.
+  4. the first again with the grown moose instead of the newt.
 
 "The pig and the cow chew fruit."
 - cards/ew-10.png, a set of four:

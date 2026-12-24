@@ -282,9 +282,8 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The pig can snore in the store. | sing, car |
 | The cub can roar on the shore. | nap, shed |
 | The bird is on the fern. | barn |
-| The girl has a purse. | peach, pail |
+| The girl can turn the ship. | paint, car |
 | The bird has a shirt. | shell, sock |
-| The nurse is on the porch. | bench |
 | The girl is on the bike. | bed |
 | The purse is in the car. | barn |
 | The fern is in the pot. | fork, corn, pail |
