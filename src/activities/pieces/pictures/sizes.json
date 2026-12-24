@@ -932,8 +932,8 @@
     "height": 420
   },
   "fly": {
-    "width": 326,
-    "height": 316
+    "width": 281,
+    "height": 400
   },
   "turkey": {
     "width": 326,
@@ -948,11 +948,11 @@
     "height": 318
   },
   "cook": {
-    "width": 286,
-    "height": 462
+    "width": 361,
+    "height": 459
   },
   "jar": {
-    "width": 353,
+    "width": 349,
     "height": 430
   },
   "raincoat": {
