@@ -323,7 +323,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-and-chick-sing"
+        "id": "king-and-chick-sing-softly"
       },
       "wrong": [
         {
@@ -331,7 +331,7 @@
           "to": "cow",
           "picture": {
             "kind": "drawn",
-            "id": "cow-and-chick-sing"
+            "id": "cow-and-chick-sing-softly"
           }
         },
         {
@@ -339,7 +339,7 @@
           "to": "chimp",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-chimp-sing"
+            "id": "king-and-chimp-sing-softly"
           }
         },
         {
@@ -374,7 +374,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "pig-can-snore-in-store"
+        "id": "pig-can-snore-loudly-in-store"
       },
       "wrong": [
         {
@@ -382,7 +382,7 @@
           "to": "dog",
           "picture": {
             "kind": "drawn",
-            "id": "dog-can-snore-in-store"
+            "id": "dog-can-snore-loudly-in-store"
           }
         },
         {
@@ -398,7 +398,7 @@
           "to": "car",
           "picture": {
             "kind": "drawn",
-            "id": "pig-can-snore-in-car"
+            "id": "pig-can-snore-loudly-in-car"
           }
         }
       ]
@@ -425,7 +425,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "dog-can-bark-at-star"
+        "id": "dog-can-bark-loudly-at-star"
       },
       "wrong": [
         {
@@ -433,7 +433,7 @@
           "to": "seal",
           "picture": {
             "kind": "drawn",
-            "id": "seal-can-bark-at-star"
+            "id": "seal-can-bark-loudly-at-star"
           }
         },
         {
@@ -449,7 +449,7 @@
           "to": "car",
           "picture": {
             "kind": "drawn",
-            "id": "dog-can-bark-at-car"
+            "id": "dog-can-bark-loudly-at-car"
           }
         }
       ]
@@ -636,7 +636,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "cub-can-roar-on-shore"
+        "id": "cub-can-roar-loudly-on-shore"
       },
       "wrong": [
         {
@@ -644,7 +644,7 @@
           "to": "cat",
           "picture": {
             "kind": "drawn",
-            "id": "cat-can-roar-on-shore"
+            "id": "cat-can-roar-loudly-on-shore"
           }
         },
         {
@@ -660,7 +660,7 @@
           "to": "shed",
           "picture": {
             "kind": "drawn",
-            "id": "cub-can-roar-on-shed"
+            "id": "cub-can-roar-loudly-on-shed"
           }
         }
       ]
