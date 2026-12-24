@@ -96,6 +96,8 @@ describe('picking a reading up again', () => {
   it('starts again when the story has changed, or the saved reading is not one', () => {
     const saved = after(readAll)
     expect(resumed({ ...story, pages: story.pages.slice(1) }, saved)).toBeNull()
+    expect(resumed({ ...story, trickyWords: story.trickyWords.slice(1) }, saved)).toBeNull()
+    expect(resumed({ ...story, pages: [story.pages[1]!, story.pages[0]!, ...story.pages.slice(2)] }, saved)).toBeNull()
     for (const junk of [undefined, null, 'x', {}]) expect(resumed(story, junk)).toBeNull()
   })
 })
