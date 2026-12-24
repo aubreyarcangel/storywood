@@ -7,4 +7,4 @@ The first version is being built. [What the three earlier games do](docs/researc
 
 ## Running it
 
-Needs Node 22. `npm install`, then `npm run dev`.
+Needs Node 22.18 or newer. `npm install`, then `npm run dev`.
