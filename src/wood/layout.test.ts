@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { HEIGHT, insideClearing, SPOTS, wholeWood } from './layout'
 
-const screens = { 'iPad landscape': [1180, 820], 'iPad portrait': [820, 1180], phone: [390, 844], 'phone on its side': [844, 390], computer: [1920, 1080] } as const
+const screens = { 'iPad landscape': [1180, 820], 'iPad portrait': [820, 1180], 'older iPad portrait': [768, 1024], phone: [390, 844], 'phone on its side': [844, 390], computer: [1920, 1080] } as const
 
 describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
   const width = (HEIGHT * across) / down
