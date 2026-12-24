@@ -1,6 +1,8 @@
 {
   "id": "short-e",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "partOf": "short-vowels",
   "order": 1.8,
   "grade": "K",
   "label": "e",
@@ -24,7 +26,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "bed",
@@ -93,7 +95,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "set",
@@ -288,7 +290,7 @@
   "sentences": [
     {
       "id": "short-e-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hen is on the bed.",
       "pattern": "short-e",
       "patternWords": [
@@ -344,7 +346,7 @@
     },
     {
       "id": "short-e-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hen has a pen.",
       "pattern": "short-e",
       "patternWords": [
@@ -400,7 +402,7 @@
     },
     {
       "id": "short-e-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has a red hat.",
       "pattern": "short-e",
       "patternWords": [
@@ -457,7 +459,7 @@
     },
     {
       "id": "short-e-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pen is in the box.",
       "pattern": "short-e",
       "patternWords": [
@@ -513,7 +515,7 @@
     },
     {
       "id": "short-e-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The wet dog is on the mat.",
       "pattern": "short-e",
       "patternWords": [
@@ -569,7 +571,7 @@
     },
     {
       "id": "short-e-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The red cup is on the bed.",
       "pattern": "short-e",
       "patternWords": [
@@ -626,7 +628,7 @@
     },
     {
       "id": "short-e-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid has a red pen.",
       "pattern": "short-e",
       "patternWords": [
@@ -683,7 +685,7 @@
     },
     {
       "id": "short-e-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hen is in the hut.",
       "pattern": "short-e",
       "patternWords": [
@@ -739,7 +741,7 @@
     },
     {
       "id": "short-e-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fox has a red box.",
       "pattern": "short-e",
       "patternWords": [
@@ -795,7 +797,7 @@
     },
     {
       "id": "short-e-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid is in bed.",
       "pattern": "short-e",
       "patternWords": [

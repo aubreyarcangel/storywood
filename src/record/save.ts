@@ -2,7 +2,7 @@ import type { Grade } from '../content/types'
 import type { Catalog } from './catalog'
 import { dayOf, type Day } from './day'
 import { mergeRecords } from './merge'
-import { addToRecord, emptyRecord, type ReadingRecord, type RecordEvent } from './record'
+import { addToRecord, emptyRecord, withParts, type ReadingRecord, type RecordEvent } from './record'
 import { readFile, settleDays, writeFile, type Child, type FileProblem, type SavedFile } from './saved-file'
 
 const KEY = 'storywood'
@@ -87,8 +87,11 @@ export function openSaving({
     if (text === lastText) return
     const result = text === null ? { file: { children: [] } } : readFile(text)
     if ('file' in result) {
-      file = settle(result.file)
+      const settled = settle(result.file)
+      file = countParts(settled)
       lastText = text
+      // Saved at once, or the wait for their first check would start again each time the app opens.
+      if (file !== settled) save()
     } else if (result.problem === 'from a newer app') {
       problem = result.problem
     } else {
@@ -139,6 +142,15 @@ export function openSaving({
     ...from,
     children: from.children.map((c) => ({ ...c, record: settleDays(c.record, today()) })),
   })
+
+  /** The same file when no child has anything to add. */
+  function countParts(from: SavedFile): SavedFile {
+    const children = from.children.map((c) => {
+      const record = withParts(c.record, catalog, today())
+      return record === c.record ? c : { ...c, record }
+    })
+    return children.some((c, i) => c !== from.children[i]) ? { ...from, children } : from
+  }
 
   const editChild = (id: string, edit: (child: Child) => Child) =>
     change((f) => {
@@ -200,7 +212,8 @@ export function openSaving({
         })
         const added = backup.children.filter((c) => !f.children.some((mine) => mine.id === c.id))
         const current = f.current ?? backup.current
-        return { children: [...restored, ...added], ...(current && { current }) }
+        // Only after joining, so that what a child really did comes before what is taken as met.
+        return countParts({ children: [...restored, ...added], ...(current && { current }) })
       })
       return { restored: backup.children.length }
     },

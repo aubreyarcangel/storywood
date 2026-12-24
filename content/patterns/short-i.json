@@ -1,6 +1,8 @@
 {
   "id": "short-i",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "partOf": "short-vowels",
   "order": 1.2,
   "grade": "K",
   "label": "i",
@@ -24,7 +26,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "pig",
@@ -97,7 +99,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "tip",
@@ -303,7 +305,7 @@
   "sentences": [
     {
       "id": "short-i-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig is on the mat.",
       "pattern": "short-i",
       "patternWords": [
@@ -359,7 +361,7 @@
     },
     {
       "id": "short-i-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid has a cap.",
       "pattern": "short-i",
       "patternWords": [
@@ -415,7 +417,7 @@
     },
     {
       "id": "short-i-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has a hat.",
       "pattern": "short-i",
       "patternWords": [
@@ -471,7 +473,7 @@
     },
     {
       "id": "short-i-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid has a map.",
       "pattern": "short-i",
       "patternWords": [
@@ -527,7 +529,7 @@
     },
     {
       "id": "short-i-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig is in the van.",
       "pattern": "short-i",
       "patternWords": [
@@ -583,7 +585,7 @@
     },
     {
       "id": "short-i-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid has jam.",
       "pattern": "short-i",
       "patternWords": [
@@ -638,7 +640,7 @@
     },
     {
       "id": "short-i-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pin is in the bag.",
       "pattern": "short-i",
       "patternWords": [
@@ -694,7 +696,7 @@
     },
     {
       "id": "short-i-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid is on the mat.",
       "pattern": "short-i",
       "patternWords": [
@@ -750,7 +752,7 @@
     },
     {
       "id": "short-i-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has a fan.",
       "pattern": "short-i",
       "patternWords": [
@@ -806,7 +808,7 @@
     },
     {
       "id": "short-i-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig can dig.",
       "pattern": "short-i",
       "patternWords": [

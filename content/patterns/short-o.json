@@ -1,6 +1,8 @@
 {
   "id": "short-o",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "partOf": "short-vowels",
   "order": 1.4,
   "grade": "K",
   "label": "o",
@@ -24,7 +26,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "pot",
@@ -94,7 +96,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "top",
@@ -292,7 +294,7 @@
   "sentences": [
     {
       "id": "short-o-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fox is on the box.",
       "pattern": "short-o",
       "patternWords": [
@@ -348,7 +350,7 @@
     },
     {
       "id": "short-o-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog is on the log.",
       "pattern": "short-o",
       "patternWords": [
@@ -404,7 +406,7 @@
     },
     {
       "id": "short-o-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The man has a pot.",
       "pattern": "short-o",
       "patternWords": [
@@ -460,7 +462,7 @@
     },
     {
       "id": "short-o-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog has a box.",
       "pattern": "short-o",
       "patternWords": [
@@ -516,7 +518,7 @@
     },
     {
       "id": "short-o-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The ham is in the pot.",
       "pattern": "short-o",
       "patternWords": [
@@ -572,7 +574,7 @@
     },
     {
       "id": "short-o-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fox is in the van.",
       "pattern": "short-o",
       "patternWords": [
@@ -628,7 +630,7 @@
     },
     {
       "id": "short-o-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The can is in the box.",
       "pattern": "short-o",
       "patternWords": [
@@ -684,7 +686,7 @@
     },
     {
       "id": "short-o-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat is on the box.",
       "pattern": "short-o",
       "patternWords": [
@@ -740,7 +742,7 @@
     },
     {
       "id": "short-o-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The man is on the log.",
       "pattern": "short-o",
       "patternWords": [
@@ -796,7 +798,7 @@
     },
     {
       "id": "short-o-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog can hop.",
       "pattern": "short-o",
       "patternWords": [

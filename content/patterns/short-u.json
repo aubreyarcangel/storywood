@@ -1,6 +1,8 @@
 {
   "id": "short-u",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "partOf": "short-vowels",
   "order": 1.6,
   "grade": "K",
   "label": "u",
@@ -24,7 +26,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "sun",
@@ -95,7 +97,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "bug",
@@ -297,7 +299,7 @@
   "sentences": [
     {
       "id": "short-u-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub is in the tub.",
       "pattern": "short-u",
       "patternWords": [
@@ -353,7 +355,7 @@
     },
     {
       "id": "short-u-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bug is on the rug.",
       "pattern": "short-u",
       "patternWords": [
@@ -409,7 +411,7 @@
     },
     {
       "id": "short-u-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub has a cup.",
       "pattern": "short-u",
       "patternWords": [
@@ -465,7 +467,7 @@
     },
     {
       "id": "short-u-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog is in the mud.",
       "pattern": "short-u",
       "patternWords": [
@@ -521,7 +523,7 @@
     },
     {
       "id": "short-u-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig is in the hut.",
       "pattern": "short-u",
       "patternWords": [
@@ -576,7 +578,7 @@
     },
     {
       "id": "short-u-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cup is on the rug.",
       "pattern": "short-u",
       "patternWords": [
@@ -632,7 +634,7 @@
     },
     {
       "id": "short-u-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub is on the log.",
       "pattern": "short-u",
       "patternWords": [
@@ -687,7 +689,7 @@
     },
     {
       "id": "short-u-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bug has a cap.",
       "pattern": "short-u",
       "patternWords": [
@@ -743,7 +745,7 @@
     },
     {
       "id": "short-u-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat is in the tub.",
       "pattern": "short-u",
       "patternWords": [
@@ -799,7 +801,7 @@
     },
     {
       "id": "short-u-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bug is in the hut.",
       "pattern": "short-u",
       "patternWords": [
