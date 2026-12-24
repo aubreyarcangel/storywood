@@ -21,6 +21,7 @@ FINE = {
     'send': 'sˈᵻnd', 'met': 'mˈᵻt', 'seal': 'sˈiᵊl', 'before': 'bəfˈɔɹ', 'behind': 'bəhˈInd', 'enjoy': 'ɪnʤˈY', 'giraffe': 'ʤəɹˈæf',
     'around': 'əɹˈWnd', 'orange': 'ˈɔɹᵊnʤ',
 }
+AFTER_LETTER = re.compile(r'(?<=/\)[.!?]) +(?=\S)')
 LONE_SOUND = re.compile(r'\b(aaa|sss|zzz|vvv|fff|lll|mmm|nnn|rrr|shhh|eh|ih|ah|uh|[b-dfghj-np-tvwyz]uh)\b')
 
 
@@ -65,29 +66,19 @@ def main():
         lone = LONE_SOUND.search(re.sub(r'\[[^\]]*\]\([^)]*\)|\{\w+\}', '', written))
         if lone and kind == 'line':
             wrong.setdefault(f'"{lone[0]}" is not a word, and the voice may spell it out. Write the sound in braces, such as {{a}}', text)
-        # A letter marked at the end of one sentence can garble the next, so a line must keep all its words.
-        for token in to_phonemes(written if kind == 'line' else text + '.')[1]:
+        # Sentence by sentence after a marked letter, as record.py says it.
+        parts = AFTER_LETTER.split(written) if kind == 'line' else [text + '.']
+        for token in (token for part in parts for token in to_phonemes(part)[1]):
             word = token.text.lower()
             if word not in words or not token.phonemes or not re.search('[ˈ]', token.phonemes):
                 continue
             said = plain(token.phonemes)
             if token.phonemes != FINE.get(word) and said != words[word] and soft(said) != soft(words[word]):
                 wrong.setdefault(f'{word} is said {token.phonemes}, and the lesson teaches {words[word]}', text)
-        if garbled(written, to_phonemes):
-            wrong.setdefault(f'"{text}" comes out garbled: {to_phonemes(written)[0]}', 'put a semicolon where a sentence ends in a marked letter')
     for what, where in wrong.items():
         print(f'{what}  ({where})')
     print(f'{len(wrong)} to look at')
     raise SystemExit(bool(wrong))
-
-
-def garbled(written, to_phonemes):
-    """Whether marked letters move onto other words: said sentence by sentence, the line would have other sounds."""
-    if '](' not in written:
-        return False
-    apart = re.split(r'(?<=[.!?]) ', written)
-    loose = lambda said: re.sub(r'[^a-zA-Zæɛɪʌɑɔʊŋʃʧʤθðʒɹɡɾəɐᵻᵊ]', '', said)
-    return len(apart) > 1 and loose(to_phonemes(written)[0]) != loose(''.join(to_phonemes(part)[0] for part in apart))
 
 
 if __name__ == '__main__':

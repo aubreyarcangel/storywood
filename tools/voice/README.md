@@ -12,8 +12,8 @@ venv/bin/python tools/voice/record.py list.tsv
 ```
 
 It needs Python 3.12 or older, because of misaki. Run the last three after any change to `content/`. `american.py`
-finds what the voice would say wrongly before anything is recorded: *am* as "A.M.", *catch* as "ketch", "sss" as three letters, and lines
-garbled where a sentence ends in a marked letter. `record.py` records only what is new, deletes what is no longer said, and writes
+finds what the voice would say wrongly before anything is recorded: *am* as "A.M.", *catch* as "ketch", and "sss" as three
+letters. `record.py` records only what is new, deletes what is no longer said, and writes
 `src/voice/clips.json`, which the app reads. Until then the device's own voice says anything that has no recording.
 The first run downloads the model (about 340 MB).
 
