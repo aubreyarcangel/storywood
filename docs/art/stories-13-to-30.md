@@ -7,8 +7,9 @@ one cut-out sheet and ten pages for each story, **61 images**. More lists, in th
 2. `docs/art/stories-31-to-42.md`: 61 images.
 3. `docs/art/stories-43-to-54.md`: 61 images.
 4. `docs/art/stories-55-to-66.md`: 61 images.
+5. `docs/art/stories-67-to-78.md`: 62 images.
 
-Leave The Tiny Music, the last story of list 3, until list 4 is done: its pictures may be made another way.
+Leave The Tiny Music, the last story of list 3, until every other list is done, and make it last.
 
 When one list is finished, or only pages that must wait are left in it, go straight on with the next. Everything here holds for every list. It is written to be run more than once: each run makes what is still missing. The owner has approved the words of every story.
 
