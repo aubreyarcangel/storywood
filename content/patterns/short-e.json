@@ -378,12 +378,12 @@
         },
         {
           "from": "pen",
-          "to": "pan",
+          "to": "cup",
           "picture": {
             "kind": "scene",
             "who": "hen",
             "relation": "has",
-            "place": "pan"
+            "place": "cup"
           }
         },
         {
