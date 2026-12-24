@@ -410,8 +410,6 @@ export const sets: readonly PictureSet[] = [
       'cards/dbl-9': ['rabbit-is-hopping-on-bed', 'robot-is-hopping-on-bed', 'rabbit-is-napping-on-bed', 'rabbit-is-hopping-on-box'],
       'cards/dbl-10': ['robot-is-mopping-kitchen', 'rabbit-is-mopping-kitchen', 'robot-is-painting-kitchen', 'robot-is-mopping-cabin'],
       'cards/drop_e-1': ['chimp-can-ride-bike', 'cow-can-ride-bike', 'chimp-can-hide-bike', 'chimp-can-ride-kite'],
-      'cards/dbl-9': ['rabbit-is-hopping-on-bed', 'robot-is-hopping-on-bed', 'rabbit-is-napping-on-bed', 'rabbit-is-hopping-on-box'],
-      'cards/dbl-10': ['robot-is-mopping-kitchen', 'rabbit-is-mopping-kitchen', 'robot-is-painting-kitchen', 'robot-is-mopping-cabin'],
       'cards/drop_e-3': ['robot-and-pig-are-skating', 'rabbit-and-pig-are-skating', 'robot-and-puppy-are-skating', 'robot-and-pig-are-singing'],
       'cards/drop_e-4': ['mouse-is-waving-at-bee', 'moose-is-waving-at-bee', 'mouse-is-winking-at-bee', 'mouse-is-waving-at-bird'],
       'cards/drop_e-5': ['seal-is-diving-in-pool', 'sheep-is-diving-in-pool', 'seal-is-waving-in-pool', 'seal-is-diving-in-tub'],
