@@ -28,7 +28,7 @@ stuck, lost or left out.
 
 ## Git, and how to carry on
 
-- **The pictures for lessons 13 to 30 come first**, because these use them as references. Run `git fetch origin art/lessons-13-to-30`. If a file named in Part 1 or Part 2 of `docs/art/lessons-13-to-30.md` is missing from that branch, stop and say that those have to be finished first. Its sentence cards may still be missing.
+- **The pictures for lessons 13 to 30 come first**, because these use them as references. Run `git fetch origin art/lessons-13-to-30`, or `git fetch origin claude/project-thread-cbicab` if that branch is gone because its pictures were merged. If a file named in Part 1 or Part 2 of `docs/art/lessons-13-to-30.md` is missing there, stop and say that those have to be finished first. Its sentence cards may still be missing.
 - Take those reference pictures from that branch (right after fetching it, `git show FETCH_HEAD:docs/art/pieces/animals-4.png > /tmp/animals-4.png`), and keep them out of your commits.
 - Work on the branch `art/lessons-31-to-42`. If it exists on GitHub, carry on from it. If not, start it from `claude/project-thread-ahq3zn`.
 - Every path below is inside `docs/art/`. First make everything under "Make these again", even though those files exist. After that, an image is finished when its file is there and pushed, so make only what is missing.
