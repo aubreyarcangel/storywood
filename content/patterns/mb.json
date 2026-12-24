@@ -54,7 +54,7 @@
       "cast": "It ends with t, and you can hear the t."
     },
     "breakers": {
-      "line": "Surprise! A rule breaker! In number, the word does not end after the b, so you hear it. Tap it to hear it.",
+      "line": "Surprise! A rule breaker! In number, the b starts the second beat, so you hear it. Tap it to hear it.",
       "words": {
         "number": [
           "mb"
