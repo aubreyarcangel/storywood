@@ -31,3 +31,4 @@ The cutouts were generated on transparent backgrounds, then flattened onto pure 
 - `sentences/pig-can-dash-to-shed.png`
 - `stories/snake-at-the-shop-8.png`
 - `creatures/creature-moth.png`
+- `sentences/duck-sat-with-moth.png`
