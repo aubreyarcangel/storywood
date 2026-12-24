@@ -6,14 +6,17 @@ import { placeNames } from '../content/lines'
 import { clearingsIn } from './clearings'
 import { Lantern } from './Lantern'
 import { hasLily, type LanternSpot } from './lanternSpot'
-import { HEIGHT, isTall, wholeWood } from './layout'
+import { HEIGHT, isCrowded, isTall, needsFullWood, seatsFromAbove, wholeWood } from './layout'
 import { fetchAhead, GroundArt, MatArt, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from './pictures'
 import { Tap } from './Tap'
 import { useWidth } from './useWidth'
 import './wood.css'
 
 interface WoodProps {
+  /** The patterns whose grades are on. */
   patterns: readonly Pattern[]
+  /** Every pattern there is. They decide the wood's shape, so that nothing moves when a grade is turned off. */
+  all: readonly Pattern[]
   catalog: Catalog
   record: ReadingRecord
   today: Day
@@ -22,13 +25,17 @@ interface WoodProps {
 }
 
 /** The whole wood on one screen. The treehouse is there when it has stories. */
-export function Wood({ patterns, catalog, record, today, lantern, onGo }: WoodProps) {
+export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: WoodProps) {
   const width = useWidth()
   const tall = isTall(width)
   const clearings = useMemo(() => clearingsIn(patterns), [patterns])
   useEffect(() => fetchAhead(clearings.keys()), [clearings])
+  const everyClearing = useMemo(() => clearingsIn(all), [all])
+  const full = needsFullWood(everyClearing.keys())
+  // Once one is crowded, the tiles would be too small to read from up here, so no clearing shows them, or its pond.
+  const bare = [...everyClearing.values()].some((inside) => isCrowded(inside.length))
   const hasStories = catalog.stories.length > 0
-  const { radius, spots, path, trees } = useMemo(() => wholeWood(width, [...clearings.keys(), ...(hasStories ? (['treehouse'] as const) : [])]), [width, clearings, hasStories])
+  const { radius, spots, path, trees } = useMemo(() => wholeWood(width, [...clearings.keys(), ...(hasStories ? (['treehouse'] as const) : [])], full), [width, clearings, hasStories, full])
   const treehouse = spots.get('treehouse')
   const litAt = lantern && spots.get(lantern.in)
 
@@ -50,16 +57,20 @@ export function Wood({ patterns, catalog, record, today, lantern, onGo }: WoodPr
           <Tap key={clearing} name={placeNames[clearing]} x={at.x} y={at.y} size={radius / 190} onTap={() => onGo({ place: 'clearing', id: clearing })}>
             <MatArt clearing={clearing} />
             {inside.map((pattern, i) => (
-              <g key={pattern.id} transform={nestInMiniature(i, inside.length)}>
+              <g key={pattern.id} transform={bare ? seated(i, inside.length) : nestInMiniature(i, inside.length)}>
                 <NestArt pattern={pattern.id} stage={viewPattern(record, pattern.id, today).creature} />
-                <g transform="translate(0 28)">
-                  <TileArt label={pattern.label} />
-                </g>
+                {!bare && (
+                  <g transform="translate(0 28)">
+                    <TileArt label={pattern.label} />
+                  </g>
+                )}
               </g>
             ))}
-            <g transform={inside.length > 1 ? 'translate(14 68) scale(.34)' : 'translate(104 36) scale(.4)'}>
-              <PondArt lily={hasLily(record, catalog, inside)} />
-            </g>
+            {!bare && (
+              <g transform={inside.length > 1 ? 'translate(14 68) scale(.34)' : 'translate(104 36) scale(.4)'}>
+                <PondArt lily={hasLily(record, catalog, inside)} />
+              </g>
+            )}
           </Tap>
         ),
       }
@@ -92,6 +103,11 @@ export function Wood({ patterns, catalog, record, today, lantern, onGo }: WoodPr
       </svg>
     </main>
   )
+}
+
+function seated(index: number, count: number): string {
+  const { x, y, size } = seatsFromAbove(count)[index]!
+  return `translate(${x} ${y}) scale(${size})`
 }
 
 function nestInMiniature(index: number, count: number): string {

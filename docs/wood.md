@@ -62,5 +62,35 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 
 - The voice saying a clearing's name when a child walks in. The names need the owner's approval first.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
-- Room to grow. Patterns 7 to 12 fill two clearings to their four nests, and the proposed order to the end of second grade needs about ten more clearings. The whole wood is laid out from pieces, so no picture has to be made again, but one screen will not hold fourteen clearings at a size a finger can tap. Four nests fit, on an iPad both ways up and on a phone (looked at on 2026-12-24). Settle how the wood grows before a sixth clearing.
+- The eighth clearing, *long words*: its three pictures, then its name in `content/new-clearing-names.json`, its place in `CLEARINGS` and its land in `src/wood/pictures.tsx`. Needed by pattern 40.
 - A creature for each pattern after the twelfth. One without its own picture shows the owl.
+
+## How it grows to 82 patterns
+
+**The owner chose fuller clearings on 2026-12-24,** over many small clearings or a trail to scroll. The whole wood stays on one screen, and any pattern is two taps away.
+`prototypes/wood-growth/` shows it with any number of patterns.
+
+- A clearing holds up to 12 nests. Inside, up to four stand as they always have, and more stand in rows as big as the screen allows, below the way out.
+- The first four clearings keep their places until a pattern opens a fifth. Then the wood is laid out once for all eight, each of the first four as near as it can be to where it was.
+- Once any clearing has more than four nests, the whole wood shows creatures without their tiles or ponds, which would be too small. A child sees them after walking in.
+- All of that goes by the patterns there are, not by the grades that are on, so no clearing jumps when a grade is turned off. The nests inside one do close up.
+- A tile has room for seven letters, counting spaces. `layout.test.ts` holds this, and the 12.
+
+### Which pattern goes where
+
+**A proposal the owner has not approved.** The numbers are from `docs/pattern-order.md`. The first twelve stay where they are.
+
+| Clearing | Land | Patterns | How many |
+|---|---|---|---|
+| Short vowels | Green | 1, 2a to 2d, 2, 7, 13, 14, 15, 31, 48 | 12 |
+| Two letters, one sound | Birch | 3, 8, 9, 11, 17, 18, 19, 65 to 69 | 12 |
+| Magic e | Plum | 4, 5, 10, 12, 16, 49, 50, 51 | 8 |
+| Long vowels | Blossom | 23 to 28, 32, 33, 34, 39, 47, 70 | 12 |
+| Gliding vowels | Autumn | 6, 20, 41 to 46, 71 | 9 |
+| Vowels with r | Sand | 35 to 38, 60, 62, 63, 64 | 8 |
+| Word endings | Fir | 21, 22, 29, 30, 56 to 59, 61, 74, 75, 76 | 12 |
+| Long words | Not made | 40, 52 to 55, 72, 73, 77, 78 | 9 |
+
+- *c or k*, *dge*, soft *c* and soft *g* are with magic e because the letter after the c or g, often an e, decides its sound. *tch* is with the short vowels, like *ck*.
+- *Magic e* and *Gliding vowels* then hold more than their names say. The proposal is to call them *Magic e, c and g* and *Other vowel sounds*. Only a screen reader says these names now.
+- The tiles proposed for patterns 13 to 78 are in `prototypes/wood-growth/data.ts`. A pattern's own file decides its tile.
