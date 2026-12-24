@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
@@ -10,7 +11,7 @@ test('a new child answers the starting check by ear, and it finds what they have
   await page.goto('/')
   await page.getByLabel('Name').fill('Ada')
   await page.getByRole('button', { name: 'Start' }).click()
-  const patterns = 6
+  const patterns = readdirSync('content/patterns').length
   for (let asked = 1; asked <= patterns * 2; asked++) {
     await expect.poll(async () => (await voice.spoken()).length, { intervals: [50] }).toBe(asked)
     const word = (await voice.spoken()).at(-1)!.replace(/^Tap (.*)\.$/, '$1')

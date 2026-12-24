@@ -150,6 +150,30 @@
       "parts": "o n",
       "odd": [],
       "line": "You can sound it out: on."
+    },
+    {
+      "word": "my",
+      "parts": "m y:igh",
+      "odd": [
+        "y"
+      ],
+      "line": "The y says I."
+    },
+    {
+      "word": "go",
+      "parts": "g o:oh",
+      "odd": [
+        "o"
+      ],
+      "line": "The o says its name."
+    },
+    {
+      "word": "for",
+      "parts": "f or",
+      "odd": [
+        "or"
+      ],
+      "line": "The o and r together say or."
     }
   ]
 }
