@@ -815,10 +815,10 @@
         },
         {
           "from": "she",
-          "to": "he",
+          "to": "they",
           "picture": {
             "kind": "drawn",
-            "id": "he-is-throwing-ball"
+            "id": "they-are-throwing-ball"
           }
         },
         {

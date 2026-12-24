@@ -277,10 +277,10 @@
       "wrong": [
         {
           "from": "he's",
-          "to": "we're",
+          "to": "they're",
           "picture": {
             "kind": "scene",
-            "who": "frogs",
+            "who": "ducks",
             "relation": "on",
             "place": "bike"
           }
@@ -334,10 +334,10 @@
       "wrong": [
         {
           "from": "she's",
-          "to": "we're",
+          "to": "they're",
           "picture": {
             "kind": "scene",
-            "who": "dogs",
+            "who": "pigs",
             "relation": "in",
             "place": "truck"
           }
@@ -663,10 +663,10 @@
       "wrong": [
         {
           "from": "he's",
-          "to": "we're",
+          "to": "they're",
           "picture": {
             "kind": "drawn",
-            "id": "we-said-hi-to-duck"
+            "id": "they-said-hi-to-duck"
           }
         },
         {
@@ -715,10 +715,10 @@
       "wrong": [
         {
           "from": "she's",
-          "to": "we're",
+          "to": "they're",
           "picture": {
             "kind": "drawn",
-            "id": "we-can-hop-and-he-can-clap"
+            "id": "they-can-hop-and-he-can-clap"
           }
         },
         {
@@ -766,10 +766,10 @@
       "wrong": [
         {
           "from": "she's",
-          "to": "we're",
+          "to": "they're",
           "picture": {
             "kind": "drawn",
-            "id": "we-kicking-ball"
+            "id": "they-are-kicking-ball"
           }
         },
         {
