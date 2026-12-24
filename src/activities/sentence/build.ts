@@ -43,7 +43,9 @@ export function extraWords(sentence: Sentence): ExtraWord[] {
   if (words.length > MOST_WORDS || words.some((word) => notBuiltWith.has(word)) || words.filter(isLiving).length > 1 || placeCouldMove(words)) return []
   const couldSquash = (word: string) => isHeavy(word) && words.includes('on') && words.some(isLiving)
   if (words.some(couldSquash)) return []
-  return sentence.wrong.filter(({ to }) => !isLiving(to) && !couldSquash(to) && !notBuiltWith.has(to) && !words.includes(to)).map(({ from, to }) => ({ from, to }))
+  // In *The pig is in the truck*, "on" would let the truck go on the pig.
+  const letsSquash = (word: string) => word === 'on' && words.some(isHeavy) && words.some(isLiving)
+  return sentence.wrong.filter(({ to }) => !isLiving(to) && !couldSquash(to) && !letsSquash(to) && !notBuiltWith.has(to) && !words.includes(to)).map(({ from, to }) => ({ from, to }))
 }
 
 export function startBuild(sentence: Sentence, extra: ExtraWord, random: () => number): Build {

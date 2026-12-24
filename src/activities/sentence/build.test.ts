@@ -25,6 +25,12 @@ describe('which sentences can be built', () => {
     ['ck-1', 'the rock could be on the duck'],
   ])('leaves out %s: %s', (id) => expect(extraWords(find(id))).toEqual([]))
 
+  it('never offers "on" with something heavy: the truck is on the pig', () => {
+    const inside = allSentences.filter(({ text }) => /^The (pig|chimp|cow|rat) is in the (truck|train|bus|house|van)\.$/.test(text))
+    expect(inside.length).toBeGreaterThan(0)
+    for (const sentence of inside) expect(extraWords(sentence).map(({ to }) => to)).not.toContain('on')
+  })
+
   // Run `npm test -- -u` after changing sentences, read the new list through, and give it to the owner.
   it('is on the list for the owner to read', async () => {
     await expect(everyBuiltSentence(allSentences)).toMatchFileSnapshot('../../../content/every-built-sentence.md')
