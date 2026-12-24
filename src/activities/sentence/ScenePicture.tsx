@@ -23,7 +23,7 @@ const cutOut = (name: string) => pieceNamed(SAME_AS[name] ?? name)
 
 /** What a cloth thing has is sewn on it, at this point of it. In these its own color is one that every patch shows up on. */
 const CLOTH: Readonly<Record<string, { piece: string; x: number; y: number }>> = {
-  coat: { piece: 'raincoat', x: 0.75, y: 0.74 },
+  coat: { piece: 'raincoat', x: 0.35, y: 0.75 },
   quilt: { piece: 'black-quilt', x: 0.5, y: 0.5 },
   scarf: { piece: 'blue-scarf', x: 0.5, y: 0.5 },
   skirt: { piece: 'blue-skirt', x: 0.5, y: 0.6 },
