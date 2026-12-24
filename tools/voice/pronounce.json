@@ -62,7 +62,8 @@
     "strung": "stɹˈəŋ",
     "shore": "ʃˈoɹ",
     "cupcake": "kˈʌpkˈAk", "rainbow": "ɹˈAnbˌoʊ",
-    "am": "ˈæm"
+    "am": "ˈæm",
+    "awhile": "əwˈIl"
   },
   "takes": {
     "spoons": "after yes",
@@ -547,7 +548,7 @@
     "It has o and o together, as in book.": "It has [o](/ˈO/) and [o](/ˈO/) together, as in book.",
     "It has just one o, so the o says ah.": "It has just one [o](/ˈO/), so the [o](/ˈO/) says {o}.",
     "Make key.": "Make, key.",
-    "Make cupcake.": "Make [cupcake](/kˈʌpkˈAk/).", "Yes! cupcake.": "Yes! [cupcake](/kˈʌpkˈAk/).", "Spell before.": "Spell [before](/bɪfˈɔɹ/).", "Make rainbow.": "Make, rainbow.",
+    "Make cupcake.": "Make [cupcake](/kˈʌpkˈAk/).", "Yes! cupcake.": "Yes! [cupcake](/kˈʌpkˈAk/).", "Spell before.": "Spell [before](/bifˈɔɹ/).", "Make rainbow.": "Make, rainbow.",
     "The Big Drawing": "The Big [drawing](/dɹˈɔɔɪŋ/)",
     "What did the drawing look like from the sky?": "What did the [drawing](/dɹˈɔɪŋ/) look like from the sky?",
     "It was Hawk! The drawing was a big straw hawk.": "It was Hawk! The [drawing](/dɹˈɔɪŋ/) was a big straw hawk.",
@@ -640,7 +641,27 @@
     "o and u, o and w.": "[o](/ˈO/) and [u](/jˈu/), [o](/ˈO/) and [w](/dˈʌbəlju/).",
     "Spell from.": "Spell, [from](/fɹˈʌm/).",
     "The frog had a rope. Hop! Hop! The frog gave a LOUD shout. The loud sound was the frog!": "The frog had a rope. Hop, hop! The frog gave a LOUD shout. The loud sound was the frog!",
-    "Spell are.": "Spell, [are](/ˈɑɹ/)."
+    "Spell are.": "Spell, [are](/ˈɑɹ/).",
+    "i, g, h.": "[i](/ˈI/), [g](/ʤˈi/), [h](/ˈAʧ/);",
+    "y at the end.": "[y](/wˈI/) at the end.",
+    "o, l, d, and i, n, d, and i, l, d.": "[o](/ˈO/), [l](/ˈɛl/), [d](/dˈi/), and [i](/ˈI/), [n](/ˈɛn/), [d](/dˈi/), and [i](/ˈI/), [l](/ˈɛl/), [d](/dˈi/);",
+    "a and r together.": "[a](/ˈA/) and [r](/ˈɑɹ/) together.",
+    "o and r together.": "[o](/ˈO/) and [r](/ˈɑɹ/) together.",
+    "o, r, e, and o, a, r.": "[o](/ˈO/), [r](/ˈɑɹ/), [e](/ˈi/), and [o](/ˈO/), [a](/ˈA/), [r](/ˈɑɹ/);",
+    "e r, i r and u r.": "[e](/ˈi/) [r](/ˈɑɹ/), [i](/ˈI/) [r](/ˈɑɹ/) and [u](/jˈu/) [r](/ˈɑɹ/);",
+    "y at the end of a longer word, and e y.": "[y](/wˈI/) at the end of a longer word, and [e](/ˈi/) [y](/wˈI/);",
+    "o and o together.": "[o](/ˈO/) and [o](/ˈO/) together.",
+    "o and o, as in book.": "[o](/ˈO/) and [o](/ˈO/), as in book.",
+    "o, i, and o, y.": "[o](/ˈO/), [i](/ˈI/), and [o](/ˈO/), [y](/wˈI/);",
+    "a, w, and a, u.": "[a](/ˈA/), [w](/dˈʌbəlju/), and [a](/ˈA/), [u](/jˈu/);",
+    "a and l.": "[a](/ˈA/) and [l](/ˈɛl/);",
+    "e, w, and u, e, and u, i.": "[e](/ˈi/), [w](/dˈʌbəlju/), and [u](/jˈu/), [e](/ˈi/), and [u](/jˈu/), [i](/ˈI/);",
+    "i and e together.": "[i](/ˈI/) and [e](/ˈi/) together.",
+    "t, c, h.": "[t](/tˈi/), [c](/sˈi/), [h](/ˈAʧ/);",
+    "d, g, e.": "[d](/dˈi/), [g](/ʤˈi/), [e](/ˈi/);",
+    "c before e, i or y.": "[c](/sˈi/) before [e](/ˈi/), [i](/ˈI/) or [y](/wˈI/);",
+    "g before e, i or y.": "[g](/ʤˈi/) before [e](/ˈi/), [i](/ˈI/) or [y](/wˈI/);",
+    "a at the start, saying uh.": "[a](/ˈA/) at the start, saying [uh](/ˈʌ/);"
   },
   "smooth": {
     "r-i-d": {
