@@ -1,6 +1,6 @@
 {
   "id": "ck",
-  "approval": "draft",
+  "approval": "approved",
   "order": 7,
   "label": "ck",
   "spokenName": "c and k together.",
@@ -64,7 +64,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "duck",

@@ -1,6 +1,6 @@
 {
   "id": "ng",
-  "approval": "draft",
+  "approval": "approved",
   "order": 11,
   "label": "ng",
   "spokenName": "n and g together.",
@@ -57,7 +57,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "rang",

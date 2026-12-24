@@ -1,6 +1,6 @@
 {
   "id": "ch",
-  "approval": "draft",
+  "approval": "approved",
   "order": 8,
   "label": "ch",
   "spokenName": "c and h together.",
@@ -64,7 +64,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "chip",

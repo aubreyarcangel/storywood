@@ -1,6 +1,6 @@
 {
   "id": "i_e",
-  "approval": "draft",
+  "approval": "approved",
   "order": 10,
   "label": "i_e",
   "spokenName": "Magic e, with i.",
@@ -73,7 +73,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "bike",
@@ -678,6 +678,7 @@
     },
     {
       "id": "i_e-6",
+      "approval": "approved",
       "text": "The bug is in the hive.",
       "pattern": "i_e",
       "patternWords": [
