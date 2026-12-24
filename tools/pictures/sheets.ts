@@ -330,6 +330,8 @@ export const sets: readonly PictureSet[] = [
       'cards/or-10': ['pig-can-sort-socks-for-horse', 'kid-can-sort-socks-for-horse', 'pig-can-sort-rocks-for-horse', 'pig-can-sort-socks-for-hen'],
       'cards/ore-9': ['pig-can-snore-in-store', 'dog-can-snore-in-store', 'pig-can-sing-in-store', 'pig-can-snore-in-car'],
       'cards/ore-10': ['cub-can-roar-on-shore', 'cat-can-roar-on-shore', 'cub-can-nap-on-shore', 'cub-can-roar-on-shed'],
+      'cards/er-2': ['girl-can-turn-ship', 'goat-can-turn-ship', 'girl-can-paint-ship', 'girl-can-turn-car'],
+      'cards/er-4': ['cat-can-curl-up-on-porch', 'dog-can-curl-up-on-porch', 'cat-can-jump-up-on-porch', 'cat-can-curl-up-on-bench'],
       'cards/er-9': ['shark-can-twirl-with-bird', 'goat-can-twirl-with-bird', 'shark-can-sing-with-bird', 'shark-can-twirl-with-bee'],
       'cards/er-10': ['girl-can-surf-with-bird', 'shark-can-surf-with-bird', 'girl-can-swim-with-bird', 'girl-can-surf-with-bat'],
       'cards/y_ee-9': ['donkey-and-turkey-play-hockey', 'dog-and-turkey-play-hockey', 'donkey-and-toad-play-hockey', 'donkey-and-turkey-play-cards'],
