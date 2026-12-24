@@ -1,0 +1,26 @@
+{
+  "id": "the-tall-blue-suit",
+  "title": "The Tall Blue Suit",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "ch", "th", "i_e", "start-blends", "end-blends", "ff", "qu", "all", "s_end", "open", "oa", "ar", "or", "joined", "oobook", "al", "ew"],
+  "trickyWords": ["a", "the", "was", "and", "of", "some"],
+  "pages": [
+    { "text": "Newt had a new blue suit. But the suit was big, and Newt was small.", "picture": "A small orange newt smiles and holds up a big blue suit of jacket and pants, much taller than the newt" },
+    { "text": "Newt had a plan. Frog got in the suit. He was a leg!", "picture": "A frog climbs into one leg of the blue suit, with green feet sticking out, and the newt grins" },
+    { "text": "Duck got in. She was also a leg! Newt sat at the top. Now the suit was tall.", "picture": "The newt's head pokes out of the collar of the blue suit. A frog's green feet stick out of one pant leg and a duck's orange feet out of the other" },
+    { "text": "The tall blue suit went for a walk. Flip, flop, flip, flop!", "picture": "The tall blue suit strolls along a sidewalk with one frog foot and one duck foot in the air" },
+    { "text": "Goat had a cart of fruit on the sidewalk. She gave the tall suit some plums.", "picture": "A goat beside a wooden cart of fruit holds out plums to the tall blue suit, with the newt smiling at the top" },
+    { "text": "Munch, munch went the top. Then munch, munch went a leg! Can a leg chew?", "picture": "The newt chews a plum at the top of the suit, one pant leg bulges, and the goat looks down at the leg in surprise" },
+    { "text": "Then a leg went quack! Now Goat had a clue.", "picture": "The goat grins and looks at the pant leg with the orange duck feet" },
+    { "text": "Zip! Out came Newt. Zip! Out came Duck. Zip! Out came Frog.", "picture": "The newt, the duck and the frog pop out of the blue suit, laughing, and the goat laughs with them" },
+    { "text": "It was such a good joke that Goat got in the suit. Now it had lots of legs!", "picture": "The goat climbs into the blue suit with the newt, the frog and the duck, all grinning" },
+    { "text": "Off went the tall blue suit for a walk! It had a grin at the top and a quack in the leg.", "picture": "The blue suit walks off along the sidewalk with the newt and the goat smiling out of the top, and hoofs, frog feet and duck feet below" }
+  ],
+  "questions": [
+    { "ask": "What was too big for Newt?", "answer": "suit", "wrong": ["hat", "sock", "bed"] },
+    { "ask": "What did Goat give the tall suit?", "answer": "plum", "wrong": ["cake", "fish", "leaf"] },
+    { "ask": "Who went quack?", "answer": "duck", "wrong": ["frog", "goat", "newt"] }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "a-match-for-the-sock",
+  "title": "A Match for the Sock",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "nk", "wh", "all", "s_end", "open", "ee", "oa", "start3", "old", "or", "oobook", "ew", "ie", "tch"],
+  "trickyWords": ["a", "the", "to", "was", "and", "his", "from", "of"],
+  "pages": [
+    { "text": "Dog found a long green sock in the field. It had a red patch on it.", "picture": "A dog in a grassy field holds up one very long green sock with a red patch" },
+    { "text": "Socks need a match! So Dog went to find a match for the green sock.", "picture": "The dog trots along a path with the long green sock over its shoulder" },
+    { "text": "Pig was in the kitchen with a pie. Pig had pink socks. No match!", "picture": "A pig in pink socks takes a golden pie to a kitchen table, and the dog holds up the long green sock" },
+    { "text": "Goat had a blue sock, a black sock, a white sock and a brown sock. No match!", "picture": "A goat proudly shows off four socks, one on each foot: blue, black, white and brown" },
+    { "text": "Bug had a cookie and six small red socks. Six! But still no match.", "picture": "A small round bug holds a cookie and shows off six tiny red socks" },
+    { "text": "Dog sat in the field to think. This sock was so long and so thin!", "picture": "The dog sits in the field and looks at the long green sock stretched out on the grass" },
+    { "text": "Swish, swish went the grass. Out came Snake! Snake was long and thin.", "picture": "A smiling snake peeks out of the tall grass near the dog and the sock" },
+    { "text": "Stretch! Snake got in the sock. It was his sock! It fit from end to end.", "picture": "The snake is snug in the long green sock with its happy face sticking out of the top, and the dog wags its tail" },
+    { "text": "Did Snake need a match? No! A goat needs lots of socks. A snake needs just this sock!", "picture": "The snake in its one long sock beside the goat in its four socks, both laughing" },
+    { "text": "Then Pig came with pie for all of them. Snake was as snug as a bug. And so was Bug!", "picture": "The pig hands out pie on a blanket in the field to the dog, the snake in its sock, the goat and the bug in its tiny socks" }
+  ],
+  "questions": [
+    { "ask": "What did Pig have in the kitchen?", "answer": "pie", "wrong": ["fish", "plum", "leaf"] },
+    { "ask": "Who had six socks?", "answer": "bug", "wrong": ["pig", "goat", "snake"] },
+    { "ask": "Who fit in the long green sock?", "answer": "snake", "wrong": ["dog", "pig", "goat"] }
+  ]
+}
