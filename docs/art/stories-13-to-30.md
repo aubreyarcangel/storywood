@@ -36,7 +36,7 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 - These instructions and lists can change between runs, and lists are added. Always follow the newest copies: `git fetch origin claude/project-thread-hkrwsv`, then `git show FETCH_HEAD:docs/art/stories-13-to-30.md`, and the same for each list.
 - **Take reference pictures from the newest `claude/project-thread-hkrwsv`** (`git show FETCH_HEAD:docs/art/<path>`), whatever branch a list names, or from your own branch if you made them. Do not add someone else's to yours. **If the sheet for an animal or a person is in neither place yet, leave out the pages that show it, make the others, and say so at the end.** A later run makes them.
 - Commit and push after every image, so that nothing is lost if you are stopped or reach your image limit.
-- At the end of the first run, finished or not, open one pull request from `art/stories-13-to-30` into `claude/project-thread-hkrwsv`. On later runs, update it. Do not merge it.
+- At the end of the first run, finished or not, open one pull request from `art/stories-13-to-30` into `claude/project-thread-hkrwsv`. On later runs, update the one that is open. If the last one is merged, open a new one the same way, for the new pictures only. In its description, count what is made at the very end of the run, not at the start. Do not merge it.
 - Change nothing else in the repository.
 
 ## Make these again
