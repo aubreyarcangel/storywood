@@ -1,6 +1,6 @@
 {
   "id": "rabbit",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 52,
   "grade": "2",
@@ -23,6 +23,34 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "sun",
+        "word": "sunny",
+        "put": "Drag n and y to the end.",
+        "away": "Take n and y away."
+      },
+      {
+        "from": "nap",
+        "word": "napkin",
+        "put": "Drag k, i, n to the end."
+      }
+    ],
+    "hint": "Split between the two letters in the middle.",
+    "why": {
+      "sunny": "It has two beats.",
+      "sun": "It has one beat.",
+      "funny": "It has two beats.",
+      "fun": "It has one beat.",
+      "napkin": "It has two beats.",
+      "nap": "It has one beat.",
+      "puppet": "It ends with t, and t says tuh.",
+      "puppy": "It has y at the end, and y says ee."
+    },
+    "breakers": null
+  },
   "sounds": [],
   "words": [
     "rabbit",
@@ -64,7 +92,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "funny",
@@ -341,7 +369,7 @@
   "sentences": [
     {
       "id": "rabbit-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The rabbit has a muffin.",
       "pattern": "rabbit",
       "patternWords": [
@@ -399,7 +427,7 @@
     },
     {
       "id": "rabbit-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kitten is in the basket.",
       "pattern": "rabbit",
       "patternWords": [
@@ -456,7 +484,7 @@
     },
     {
       "id": "rabbit-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The muffin is on the napkin.",
       "pattern": "rabbit",
       "patternWords": [
@@ -513,7 +541,7 @@
     },
     {
       "id": "rabbit-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The puppy has a red mitten.",
       "pattern": "rabbit",
       "patternWords": [
@@ -571,7 +599,7 @@
     },
     {
       "id": "rabbit-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The helmet is in the basket.",
       "pattern": "rabbit",
       "patternWords": [
@@ -628,7 +656,7 @@
     },
     {
       "id": "rabbit-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The puppet is on the stage.",
       "pattern": "rabbit",
       "patternWords": [
@@ -686,7 +714,7 @@
     },
     {
       "id": "rabbit-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bunny has a helmet.",
       "pattern": "rabbit",
       "patternWords": [
@@ -744,7 +772,7 @@
     },
     {
       "id": "rabbit-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The magnet is on the desk.",
       "pattern": "rabbit",
       "patternWords": [
@@ -801,7 +829,7 @@
     },
     {
       "id": "rabbit-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The rabbit and the kitten have a picnic.",
       "pattern": "rabbit",
       "patternWords": [
@@ -853,7 +881,7 @@
     },
     {
       "id": "rabbit-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The puppy can play tennis with the rabbit.",
       "pattern": "rabbit",
       "patternWords": [

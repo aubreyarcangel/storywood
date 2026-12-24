@@ -1,6 +1,6 @@
 {
   "id": "al",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 45,
   "grade": "2",
@@ -28,6 +28,43 @@
     "calf"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "salt",
+        "letters": "al",
+        "put": "Drag the a and l into the gap."
+      },
+      {
+        "word": "walk",
+        "letters": "al",
+        "put": "Drag the a and l into the gap."
+      }
+    ],
+    "hint": "a and l can say all. In walk and talk, the l is quiet.",
+    "why": {
+      "walk": "It has a and l together, and the l is quiet.",
+      "wake": "It has the magic e, so the a says its name.",
+      "talk": "It has a and l together, and the l is quiet.",
+      "take": "It has the magic e, so the a says its name.",
+      "chalk": "It has a and l together, and the l is quiet.",
+      "check": "It has an e, and the e says eh.",
+      "salt": "It has a and l together, and they say all.",
+      "sat": "It has a with no l, so the a says aaa."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have a and l, but they say aaa. Tap each word to hear it.",
+      "words": {
+        "half": [
+          "al"
+        ],
+        "calf": [
+          "al"
+        ]
+      }
+    }
+  },
   "sounds": [
     "aw",
     "l"
@@ -68,7 +105,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "walk",
@@ -290,7 +327,7 @@
   "sentences": [
     {
       "id": "al-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has the chalk.",
       "pattern": "al",
       "patternWords": [
@@ -346,7 +383,7 @@
     },
     {
       "id": "al-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The salt is on the desk.",
       "pattern": "al",
       "patternWords": [
@@ -402,7 +439,7 @@
     },
     {
       "id": "al-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The walnut is in the bowl.",
       "pattern": "al",
       "patternWords": [
@@ -458,7 +495,7 @@
     },
     {
       "id": "al-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The boy is on the sidewalk.",
       "pattern": "al",
       "patternWords": [
@@ -516,7 +553,7 @@
     },
     {
       "id": "al-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat is on the beanstalk.",
       "pattern": "al",
       "patternWords": [
@@ -575,7 +612,7 @@
     },
     {
       "id": "al-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The chalk is in the box.",
       "pattern": "al",
       "patternWords": [
@@ -631,7 +668,7 @@
     },
     {
       "id": "al-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The green chalk is on the book.",
       "pattern": "al",
       "patternWords": [
@@ -690,7 +727,7 @@
     },
     {
       "id": "al-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bike is on the sidewalk.",
       "pattern": "al",
       "patternWords": [
@@ -747,7 +784,7 @@
     },
     {
       "id": "al-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck and the fawn walk on the beach.",
       "pattern": "al",
       "patternWords": [
@@ -798,7 +835,7 @@
     },
     {
       "id": "al-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow can talk to the owl on the sidewalk.",
       "pattern": "al",
       "patternWords": [

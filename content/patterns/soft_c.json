@@ -1,6 +1,6 @@
 {
   "id": "soft_c",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 50,
   "grade": "2",
@@ -27,6 +27,40 @@
     "soccer"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "face",
+        "letters": "c",
+        "put": "Drag the c into the gap."
+      },
+      {
+        "word": "city",
+        "letters": "c",
+        "put": "Drag the c into the gap."
+      }
+    ],
+    "hint": "c before e, i or y says sss.",
+    "why": {
+      "race": "The c comes before e, so it says sss.",
+      "rake": "It has a k, and k says kuh.",
+      "lace": "The c comes before e, so it says sss.",
+      "lake": "It has a k, and k says kuh.",
+      "place": "The c comes before e, so it says sss.",
+      "plate": "It has a t, and t says tuh.",
+      "slice": "The c comes before e, so it says sss.",
+      "slide": "It has a d, and d says duh."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It has c before e, but the c does not say sss. Tap it to hear it.",
+      "words": {
+        "soccer": [
+          "cc"
+        ]
+      }
+    }
+  },
   "sounds": [
     "s"
   ],
@@ -72,7 +106,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "race",
@@ -379,7 +413,7 @@
   "sentences": [
     {
       "id": "soft_c-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mice are on the fence.",
       "pattern": "soft_c",
       "patternWords": [
@@ -436,7 +470,7 @@
     },
     {
       "id": "soft_c-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The prince has a pencil.",
       "pattern": "soft_c",
       "patternWords": [
@@ -494,7 +528,7 @@
     },
     {
       "id": "soft_c-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The rice is in the bowl.",
       "pattern": "soft_c",
       "patternWords": [
@@ -551,7 +585,7 @@
     },
     {
       "id": "soft_c-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The princess is on the ice.",
       "pattern": "soft_c",
       "patternWords": [
@@ -610,7 +644,7 @@
     },
     {
       "id": "soft_c-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The juice is in the glass.",
       "pattern": "soft_c",
       "patternWords": [
@@ -669,7 +703,7 @@
     },
     {
       "id": "soft_c-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat is on the fence.",
       "pattern": "soft_c",
       "patternWords": [
@@ -725,7 +759,7 @@
     },
     {
       "id": "soft_c-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The blue pencil is on the desk.",
       "pattern": "soft_c",
       "patternWords": [
@@ -783,7 +817,7 @@
     },
     {
       "id": "soft_c-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The princess has a green kite.",
       "pattern": "soft_c",
       "patternWords": [
@@ -843,7 +877,7 @@
     },
     {
       "id": "soft_c-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The prince and the mice dance on the ice.",
       "pattern": "soft_c",
       "patternWords": [
@@ -896,7 +930,7 @@
     },
     {
       "id": "soft_c-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat can race the mice to the fence.",
       "pattern": "soft_c",
       "patternWords": [

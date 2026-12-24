@@ -1,6 +1,6 @@
 {
   "id": "oi",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 43,
   "grade": "2",
@@ -28,6 +28,43 @@
     "doing"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "coin",
+        "letters": "oi",
+        "put": "Drag the o and i into the gap."
+      },
+      {
+        "word": "boy",
+        "letters": "oy",
+        "put": "Drag the o and y into the gap."
+      }
+    ],
+    "hint": "o and i say oy. At the end, o and y say oy too.",
+    "why": {
+      "toy": "It has o and y together, and they say oy.",
+      "toe": "It has o and e together, and they say oh.",
+      "soil": "It has o and i together, and they say oy.",
+      "sail": "It has a and i together, and they say ay.",
+      "boil": "It has o and i together, and they say oy.",
+      "bowl": "It has o and w together, and they say oh.",
+      "coin": "It has o and i together, and they say oy.",
+      "cone": "It has the magic e, so the o says its name."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have o and i, but they do not say oy. Tap each word to hear it.",
+      "words": {
+        "going": [
+          "oi"
+        ],
+        "doing": [
+          "oi"
+        ]
+      }
+    }
+  },
   "sounds": [
     "oy"
   ],
@@ -69,7 +106,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "coin",
@@ -316,7 +353,7 @@
   "sentences": [
     {
       "id": "oi-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The boy has a coin.",
       "pattern": "oi",
       "patternWords": [
@@ -372,7 +409,7 @@
     },
     {
       "id": "oi-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The coin is in the jar.",
       "pattern": "oi",
       "patternWords": [
@@ -428,7 +465,7 @@
     },
     {
       "id": "oi-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The boy is on the bike.",
       "pattern": "oi",
       "patternWords": [
@@ -484,7 +521,7 @@
     },
     {
       "id": "oi-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The toys are on the rug.",
       "pattern": "oi",
       "patternWords": [
@@ -540,7 +577,7 @@
     },
     {
       "id": "oi-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The seeds are in the soil.",
       "pattern": "oi",
       "patternWords": [
@@ -597,7 +634,7 @@
     },
     {
       "id": "oi-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The toys are in the box.",
       "pattern": "oi",
       "patternWords": [
@@ -653,7 +690,7 @@
     },
     {
       "id": "oi-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cowboy has a red hat.",
       "pattern": "oi",
       "patternWords": [
@@ -712,7 +749,7 @@
     },
     {
       "id": "oi-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gold coin is on the book.",
       "pattern": "oi",
       "patternWords": [
@@ -769,7 +806,7 @@
     },
     {
       "id": "oi-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The boy and the goose point at the moon.",
       "pattern": "oi",
       "patternWords": [
@@ -819,7 +856,7 @@
     },
     {
       "id": "oi-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cowboy can join the king in the pool.",
       "pattern": "oi",
       "patternWords": [

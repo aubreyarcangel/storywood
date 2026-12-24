@@ -1,6 +1,6 @@
 {
   "id": "tch",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 48,
   "grade": "2",
@@ -29,6 +29,44 @@
     "which"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "catch",
+        "letters": "tch",
+        "put": "Drag t, c, h into the gap."
+      }
+    ],
+    "hint": "At the end, after a short sound, ch often has a quiet t.",
+    "why": {
+      "catch": "It has t, c, h at the end, and they say ch.",
+      "cash": "It has s and h together, and they say shhh.",
+      "match": "It has t, c, h at the end, and they say ch.",
+      "mash": "It has s and h together, and they say shhh.",
+      "patch": "It has t, c, h at the end, and they say ch.",
+      "path": "It has t and h together, and they say th.",
+      "hutch": "It has t, c, h at the end, and they say ch.",
+      "hush": "It has s and h together, and they say shhh."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They end with c and h, but they have no t. Tap each word to hear it.",
+      "words": {
+        "much": [
+          "ch"
+        ],
+        "such": [
+          "ch"
+        ],
+        "rich": [
+          "ch"
+        ],
+        "which": [
+          "ch"
+        ]
+      }
+    }
+  },
   "sounds": [
     "ch"
   ],
@@ -72,7 +110,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "catch",
@@ -320,7 +358,7 @@
   "sentences": [
     {
       "id": "tch-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hen is on the hutch.",
       "pattern": "tch",
       "patternWords": [
@@ -375,7 +413,7 @@
     },
     {
       "id": "tch-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cook is in the kitchen.",
       "pattern": "tch",
       "patternWords": [
@@ -431,7 +469,7 @@
     },
     {
       "id": "tch-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The coat has a red patch.",
       "pattern": "tch",
       "patternWords": [
@@ -489,7 +527,7 @@
     },
     {
       "id": "tch-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king is in the kitchen.",
       "pattern": "tch",
       "patternWords": [
@@ -545,7 +583,7 @@
     },
     {
       "id": "tch-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The scarf has a green patch.",
       "pattern": "tch",
       "patternWords": [
@@ -604,7 +642,7 @@
     },
     {
       "id": "tch-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pie is in the kitchen.",
       "pattern": "tch",
       "patternWords": [
@@ -660,7 +698,7 @@
     },
     {
       "id": "tch-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The quilt has a blue patch.",
       "pattern": "tch",
       "patternWords": [
@@ -721,7 +759,7 @@
     },
     {
       "id": "tch-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The chick is on the hutch.",
       "pattern": "tch",
       "patternWords": [
@@ -778,7 +816,7 @@
     },
     {
       "id": "tch-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog can catch the ball in the kitchen.",
       "pattern": "tch",
       "patternWords": [
@@ -828,7 +866,7 @@
     },
     {
       "id": "tch-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The boy can stretch in the kitchen.",
       "pattern": "tch",
       "patternWords": [

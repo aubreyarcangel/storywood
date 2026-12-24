@@ -1,6 +1,6 @@
 {
   "id": "dge",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 49,
   "grade": "2",
@@ -25,6 +25,28 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "bridge",
+        "letters": "dge",
+        "put": "Drag d, g, e into the gap."
+      }
+    ],
+    "hint": "Right after a short sound, d, g, e says juh.",
+    "why": {
+      "badge": "It ends with d, g, e, and they say juh.",
+      "batch": "It ends with t, c, h, and they say ch.",
+      "ridge": "It ends with d, g, e, and they say juh.",
+      "rich": "It ends with c and h, and they say ch.",
+      "ledge": "It ends with d, g, e, and they say juh.",
+      "leg": "It ends with g, and g says guh.",
+      "lodge": "It ends with d, g, e, and they say juh.",
+      "log": "It ends with g, and g says guh."
+    },
+    "breakers": null
+  },
   "sounds": [
     "j"
   ],
@@ -65,7 +87,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "badge",
@@ -314,7 +336,7 @@
   "sentences": [
     {
       "id": "dge-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hedgehog is on the bridge.",
       "pattern": "dge",
       "patternWords": [
@@ -372,7 +394,7 @@
     },
     {
       "id": "dge-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The badger has a badge.",
       "pattern": "dge",
       "patternWords": [
@@ -430,7 +452,7 @@
     },
     {
       "id": "dge-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The milk is in the fridge.",
       "pattern": "dge",
       "patternWords": [
@@ -487,7 +509,7 @@
     },
     {
       "id": "dge-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fudge is on the plate.",
       "pattern": "dge",
       "patternWords": [
@@ -544,7 +566,7 @@
     },
     {
       "id": "dge-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The car is on the bridge.",
       "pattern": "dge",
       "patternWords": [
@@ -601,7 +623,7 @@
     },
     {
       "id": "dge-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hedgehog has a pie.",
       "pattern": "dge",
       "patternWords": [
@@ -659,7 +681,7 @@
     },
     {
       "id": "dge-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gold badge is in the box.",
       "pattern": "dge",
       "patternWords": [
@@ -716,7 +738,7 @@
     },
     {
       "id": "dge-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The badger is in the lodge.",
       "pattern": "dge",
       "patternWords": [
@@ -774,7 +796,7 @@
     },
     {
       "id": "dge-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The badger can nudge the ball to the hedgehog.",
       "pattern": "dge",
       "patternWords": [
@@ -828,7 +850,7 @@
     },
     {
       "id": "dge-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hedgehog and the king eat fudge on the bridge.",
       "pattern": "dge",
       "patternWords": [

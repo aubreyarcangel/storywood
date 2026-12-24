@@ -1,6 +1,6 @@
 {
   "id": "ew",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 46,
   "grade": "2",
@@ -29,6 +29,48 @@
     "build"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "new",
+        "letters": "ew",
+        "put": "Drag the e and w into the gap."
+      },
+      {
+        "word": "blue",
+        "letters": "ue",
+        "put": "Drag the u and e into the gap."
+      },
+      {
+        "word": "fruit",
+        "letters": "ui",
+        "put": "Drag the u and i into the gap."
+      }
+    ],
+    "hint": "e and w say oo. u and e can say oo too, and so can u and i.",
+    "why": {
+      "grew": "It has e and w together, and they say oo.",
+      "grow": "It has o and w together, and they say oh.",
+      "blew": "It has e and w together, and they say oo.",
+      "blow": "It has o and w together, and they say oh.",
+      "glue": "It has u and e together, and they say oo.",
+      "glow": "It has o and w together, and they say oh.",
+      "suit": "It has u and i together, and they say oo.",
+      "seat": "It has e and a together, and they say ee."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have e and w, or u and i, but they do not say oo. Tap each word to hear it.",
+      "words": {
+        "sew": [
+          "ew"
+        ],
+        "build": [
+          "ui"
+        ]
+      }
+    }
+  },
   "sounds": [
     "oo"
   ],
@@ -73,7 +115,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "flew",
@@ -348,7 +390,7 @@
   "sentences": [
     {
       "id": "ew-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The newt is on the rock.",
       "pattern": "ew",
       "patternWords": [
@@ -404,7 +446,7 @@
     },
     {
       "id": "ew-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The clown has a blue suit.",
       "pattern": "ew",
       "patternWords": [
@@ -462,7 +504,7 @@
     },
     {
       "id": "ew-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fruit is in the bowl.",
       "pattern": "ew",
       "patternWords": [
@@ -519,7 +561,7 @@
     },
     {
       "id": "ew-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The glue is on the desk.",
       "pattern": "ew",
       "patternWords": [
@@ -576,7 +618,7 @@
     },
     {
       "id": "ew-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bluebird is on the roof.",
       "pattern": "ew",
       "patternWords": [
@@ -635,7 +677,7 @@
     },
     {
       "id": "ew-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The newt has a blue crown.",
       "pattern": "ew",
       "patternWords": [
@@ -693,7 +735,7 @@
     },
     {
       "id": "ew-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The blue kite is on the bench.",
       "pattern": "ew",
       "patternWords": [
@@ -751,7 +793,7 @@
     },
     {
       "id": "ew-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The suit is on the bed.",
       "pattern": "ew",
       "patternWords": [
@@ -806,7 +848,7 @@
     },
     {
       "id": "ew-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goose threw the ball to the newt.",
       "pattern": "ew",
       "patternWords": [
@@ -858,7 +900,7 @@
     },
     {
       "id": "ew-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig and the cow chew fruit.",
       "pattern": "ew",
       "patternWords": [

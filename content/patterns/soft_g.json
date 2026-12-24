@@ -1,6 +1,6 @@
 {
   "id": "soft_g",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 51,
   "grade": "2",
@@ -30,6 +30,49 @@
     "give"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "gem",
+        "letters": "g",
+        "put": "Drag the g into the gap."
+      },
+      {
+        "word": "page",
+        "letters": "g",
+        "put": "Drag the g into the gap."
+      }
+    ],
+    "hint": "g before e, i or y often says juh.",
+    "why": {
+      "huge": "The g comes before e, so it says juh.",
+      "hug": "It ends with g, and g says guh.",
+      "page": "The g comes before e, so it says juh.",
+      "pay": "It has a and y together, and they say ay.",
+      "stage": "The g comes before e, so it says juh.",
+      "stay": "It has a and y together, and they say ay.",
+      "barge": "The g comes before e, so it says juh.",
+      "bark": "It ends with k, and k says kuh."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have g before e or i, but the g says guh. Tap each word to hear it.",
+      "words": {
+        "get": [
+          "g"
+        ],
+        "girl": [
+          "g"
+        ],
+        "gift": [
+          "g"
+        ],
+        "give": [
+          "g"
+        ]
+      }
+    }
+  },
   "sounds": [
     "j"
   ],
@@ -69,7 +112,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "page",
@@ -259,7 +302,7 @@
   "sentences": [
     {
       "id": "soft_g-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The giraffe is on the stage.",
       "pattern": "soft_g",
       "patternWords": [
@@ -318,7 +361,7 @@
     },
     {
       "id": "soft_g-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gem is in the box.",
       "pattern": "soft_g",
       "patternWords": [
@@ -373,7 +416,7 @@
     },
     {
       "id": "soft_g-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gerbil has a gem.",
       "pattern": "soft_g",
       "patternWords": [
@@ -431,7 +474,7 @@
     },
     {
       "id": "soft_g-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The orange is on the plate.",
       "pattern": "soft_g",
       "patternWords": [
@@ -489,7 +532,7 @@
     },
     {
       "id": "soft_g-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gerbil is in the boat.",
       "pattern": "soft_g",
       "patternWords": [
@@ -546,7 +589,7 @@
     },
     {
       "id": "soft_g-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gerbil has a large hat.",
       "pattern": "soft_g",
       "patternWords": [
@@ -605,7 +648,7 @@
     },
     {
       "id": "soft_g-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The giraffe is in the barn.",
       "pattern": "soft_g",
       "patternWords": [
@@ -662,7 +705,7 @@
     },
     {
       "id": "soft_g-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The red gem is on the book.",
       "pattern": "soft_g",
       "patternWords": [
@@ -718,7 +761,7 @@
     },
     {
       "id": "soft_g-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The giraffe and the gerbil sing on the stage.",
       "pattern": "soft_g",
       "patternWords": [
@@ -772,7 +815,7 @@
     },
     {
       "id": "soft_g-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gerbil can hold a large gem.",
       "pattern": "soft_g",
       "patternWords": [

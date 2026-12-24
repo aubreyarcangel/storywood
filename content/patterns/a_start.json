@@ -1,6 +1,6 @@
 {
   "id": "a_start",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 54,
   "grade": "2",
@@ -25,6 +25,34 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "way",
+        "word": "away",
+        "put": "Drag the a to the front.",
+        "away": "Take the a away."
+      },
+      {
+        "from": "long",
+        "word": "along",
+        "put": "Drag the a to the front."
+      }
+    ],
+    "hint": "At the start of a longer word, a can say uh.",
+    "why": {
+      "away": "It has a at the start, and a says uh.",
+      "way": "It has no a at the start.",
+      "along": "It has a at the start, and a says uh.",
+      "long": "It has no a at the start.",
+      "asleep": "It has a at the start, and a says uh.",
+      "sleep": "It has no a at the start.",
+      "ago": "It has a at the start, and a says uh.",
+      "go": "It has no a at the start."
+    },
+    "breakers": null
+  },
   "sounds": [
     "uh"
   ],
@@ -63,7 +91,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "away",
@@ -294,7 +322,7 @@
   "sentences": [
     {
       "id": "a_start-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fox is asleep on the rug.",
       "pattern": "a_start",
       "patternWords": [
@@ -350,7 +378,7 @@
     },
     {
       "id": "a_start-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The owl is awake in the tree.",
       "pattern": "a_start",
       "patternWords": [
@@ -409,7 +437,7 @@
     },
     {
       "id": "a_start-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub is asleep in the boat.",
       "pattern": "a_start",
       "patternWords": [
@@ -466,7 +494,7 @@
     },
     {
       "id": "a_start-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kitten is asleep in the wagon.",
       "pattern": "a_start",
       "patternWords": [
@@ -525,7 +553,7 @@
     },
     {
       "id": "a_start-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The tiger is awake on the couch.",
       "pattern": "a_start",
       "patternWords": [
@@ -585,7 +613,7 @@
     },
     {
       "id": "a_start-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The queen is asleep in the train.",
       "pattern": "a_start",
       "patternWords": [
@@ -644,7 +672,7 @@
     },
     {
       "id": "a_start-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig is awake on the log.",
       "pattern": "a_start",
       "patternWords": [
@@ -700,7 +728,7 @@
     },
     {
       "id": "a_start-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog ran around the tree.",
       "pattern": "a_start",
       "patternWords": [
@@ -751,7 +779,7 @@
     },
     {
       "id": "a_start-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bee can fly around the rose.",
       "pattern": "a_start",
       "patternWords": [
@@ -803,7 +831,7 @@
     },
     {
       "id": "a_start-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mouse ran across the bridge.",
       "pattern": "a_start",
       "patternWords": [

@@ -1,6 +1,6 @@
 {
   "id": "ie",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 47,
   "grade": "2",
@@ -26,6 +26,40 @@
     "friend"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "pie",
+        "letters": "ie",
+        "put": "Drag the i and e into the gap."
+      },
+      {
+        "word": "field",
+        "letters": "ie",
+        "put": "Drag the i and e into the gap."
+      }
+    ],
+    "hint": "i and e can say I, or ee.",
+    "why": {
+      "pie": "It has i and e together, and they say I.",
+      "pay": "It has a and y together, and they say ay.",
+      "tie": "It has i and e together, and they say I.",
+      "toe": "It has o and e together, and they say oh.",
+      "field": "It has i and e together, and they say ee.",
+      "fold": "It has o before l, d, so the o says its name.",
+      "chief": "It has i and e together, and they say ee.",
+      "chip": "It has an i, and the i says ih."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It has i and e, but they say eh. Tap it to hear it.",
+      "words": {
+        "friend": [
+          "ie"
+        ]
+      }
+    }
+  },
   "sounds": [
     "igh",
     "ee"
@@ -70,7 +104,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "pie",
@@ -291,7 +325,7 @@
   "sentences": [
     {
       "id": "ie-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has a pie.",
       "pattern": "ie",
       "patternWords": [
@@ -347,7 +381,7 @@
     },
     {
       "id": "ie-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow is in the field.",
       "pattern": "ie",
       "patternWords": [
@@ -403,7 +437,7 @@
     },
     {
       "id": "ie-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The magpie is on the gate.",
       "pattern": "ie",
       "patternWords": [
@@ -461,7 +495,7 @@
     },
     {
       "id": "ie-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cookie is on the plate.",
       "pattern": "ie",
       "patternWords": [
@@ -519,7 +553,7 @@
     },
     {
       "id": "ie-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The clown has a red tie.",
       "pattern": "ie",
       "patternWords": [
@@ -577,7 +611,7 @@
     },
     {
       "id": "ie-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pie is on the stool.",
       "pattern": "ie",
       "patternWords": [
@@ -634,7 +668,7 @@
     },
     {
       "id": "ie-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The horse has a blue tie.",
       "pattern": "ie",
       "patternWords": [
@@ -692,7 +726,7 @@
     },
     {
       "id": "ie-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cookie is in the jar.",
       "pattern": "ie",
       "patternWords": [
@@ -749,7 +783,7 @@
     },
     {
       "id": "ie-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The magpie can bake a pie.",
       "pattern": "ie",
       "patternWords": [
@@ -799,7 +833,7 @@
     },
     {
       "id": "ie-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat and the king run in the field.",
       "pattern": "ie",
       "patternWords": [

@@ -1,6 +1,6 @@
 {
   "id": "aw",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 44,
   "grade": "2",
@@ -27,6 +27,40 @@
     "aunt"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "paw",
+        "letters": "aw",
+        "put": "Drag the a and w into the gap."
+      },
+      {
+        "word": "haul",
+        "letters": "au",
+        "put": "Drag the a and u into the gap."
+      }
+    ],
+    "hint": "a and w say aw. In the middle, a and u can say aw too.",
+    "why": {
+      "paw": "It has a and w together, and they say aw.",
+      "pay": "It has a and y together, and they say ay.",
+      "dawn": "It has a and w together, and they say aw.",
+      "down": "It has o and w together, and they say ow.",
+      "lawn": "It has a and w together, and they say aw.",
+      "lane": "It has the magic e, so the a says its name.",
+      "hawk": "It has a and w together, and they say aw.",
+      "hook": "It has o and o together, as in book."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It has a and u, but they say aaa. Tap it to hear it.",
+      "words": {
+        "aunt": [
+          "au"
+        ]
+      }
+    }
+  },
   "sounds": [
     "aw"
   ],
@@ -71,7 +105,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "saw",
@@ -341,7 +375,7 @@
   "sentences": [
     {
       "id": "aw-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fawn is on the lawn.",
       "pattern": "aw",
       "patternWords": [
@@ -397,7 +431,7 @@
     },
     {
       "id": "aw-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow has a straw.",
       "pattern": "aw",
       "patternWords": [
@@ -455,7 +489,7 @@
     },
     {
       "id": "aw-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hawk is on the barn.",
       "pattern": "aw",
       "patternWords": [
@@ -511,7 +545,7 @@
     },
     {
       "id": "aw-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The queen has a shawl.",
       "pattern": "aw",
       "patternWords": [
@@ -569,7 +603,7 @@
     },
     {
       "id": "aw-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bike is on the lawn.",
       "pattern": "aw",
       "patternWords": [
@@ -625,7 +659,7 @@
     },
     {
       "id": "aw-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The straw is in the glass.",
       "pattern": "aw",
       "patternWords": [
@@ -684,7 +718,7 @@
     },
     {
       "id": "aw-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hawk has a red scarf.",
       "pattern": "aw",
       "patternWords": [
@@ -742,7 +776,7 @@
     },
     {
       "id": "aw-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fawn is in the tent.",
       "pattern": "aw",
       "patternWords": [
@@ -798,7 +832,7 @@
     },
     {
       "id": "aw-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fawn can yawn on the lawn.",
       "pattern": "aw",
       "patternWords": [
@@ -847,7 +881,7 @@
     },
     {
       "id": "aw-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid can draw a hawk.",
       "pattern": "aw",
       "patternWords": [
