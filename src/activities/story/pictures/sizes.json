@@ -1,0 +1,130 @@
+{
+  "mouse": {
+    "width": 321,
+    "height": 359
+  },
+  "dog": {
+    "width": 360,
+    "height": 399
+  },
+  "cow": {
+    "width": 424,
+    "height": 525
+  },
+  "frog": {
+    "width": 291,
+    "height": 350
+  },
+  "pig": {
+    "width": 365,
+    "height": 429
+  },
+  "hen": {
+    "width": 293,
+    "height": 427
+  },
+  "fox": {
+    "width": 311,
+    "height": 423
+  },
+  "cat": {
+    "width": 348,
+    "height": 449
+  },
+  "cake": {
+    "width": 276,
+    "height": 335
+  },
+  "dish": {
+    "width": 312,
+    "height": 210
+  },
+  "rope": {
+    "width": 293,
+    "height": 296
+  },
+  "hat": {
+    "width": 384,
+    "height": 264
+  },
+  "box": {
+    "width": 260,
+    "height": 336
+  },
+  "log": {
+    "width": 272,
+    "height": 248
+  },
+  "net": {
+    "width": 193,
+    "height": 369
+  },
+  "bone": {
+    "width": 237,
+    "height": 148
+  },
+  "bed": {
+    "width": 327,
+    "height": 338
+  },
+  "the-cake-1": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-cake-2": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-cake-3": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-cake-4": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-cake-5": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-loud-cave-1": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-loud-cave-2": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-loud-cave-3": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-loud-cave-4": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-loud-cave-5": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-loud-cave-6": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-loud-cave-7": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-loud-cave-8": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-loud-cave-9": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-loud-cave-10": {
+    "width": 1280,
+    "height": 853
+  }
+}

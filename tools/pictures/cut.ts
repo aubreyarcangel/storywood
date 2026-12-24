@@ -9,10 +9,9 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
 import { type Mask, backgroundOf, columnsOf, softEdge } from './mask.ts'
-import { scenes, sheets } from './sheets.ts'
+import { sets } from './sheets.ts'
 
-const FROM = 'docs/art/wood'
-const TO = 'src/wood/pictures'
+const FROM = 'docs/art'
 
 interface Piece {
   file: string
@@ -40,18 +39,32 @@ async function cutSheet(file: string, names: readonly string[]): Promise<Piece[]
   )
 }
 
-async function shrinkScene(name: string): Promise<Piece> {
-  const { data: webp, info } = await sharp(`${FROM}/${name}.png`).webp({ quality: 82 }).toBuffer({ resolveWithObject: true })
-  return { file: `${name}.webp`, webp, width: info.width, height: info.height }
+async function shrinkScene(name: string, widest: number): Promise<Piece> {
+  const { data: webp, info } = await sharp(`${FROM}/${name}.png`)
+    .resize({ width: widest, withoutEnlargement: true })
+    .webp({ quality: 82 })
+    .toBuffer({ resolveWithObject: true })
+  return { file: `${name.replace(/^.*\//, '')}.webp`, webp, width: info.width, height: info.height }
 }
 
-const pieces = (
-  await Promise.all([...Object.entries(sheets).map(([file, names]) => cutSheet(file, names)), ...scenes.map(async (name) => [await shrinkScene(name)])])
-).flat()
+// Everything is cut before anything is written.
+const cut = await Promise.all(
+  sets.map(async ({ to, sheets, scenes, sceneWidth }) => ({
+    to,
+    pieces: (
+      await Promise.all([
+        ...Object.entries(sheets).map(([file, names]) => cutSheet(file, names)),
+        ...scenes.map(async (name) => [await shrinkScene(name, sceneWidth)]),
+      ])
+    ).flat(),
+  })),
+)
 
-await mkdir(TO, { recursive: true })
-await Promise.all(pieces.map(({ file, webp }) => writeFile(`${TO}/${file}`, webp)))
-const sizes = Object.fromEntries(pieces.map(({ file, width, height }) => [file.replace('.webp', ''), { width, height }]))
-await writeFile(`${TO}/sizes.json`, `${JSON.stringify(sizes, null, 2)}\n`)
-const kilobytes = Math.round(pieces.reduce((sum, { webp }) => sum + webp.length, 0) / 1024)
-console.log(`${pieces.length} pictures, ${kilobytes} KB`)
+for (const { to, pieces } of cut) {
+  await mkdir(to, { recursive: true })
+  await Promise.all(pieces.map(({ file, webp }) => writeFile(`${to}/${file}`, webp)))
+  const sizes = Object.fromEntries(pieces.map(({ file, width, height }) => [file.replace('.webp', ''), { width, height }]))
+  await writeFile(`${to}/sizes.json`, `${JSON.stringify(sizes, null, 2)}\n`)
+  const kilobytes = Math.round(pieces.reduce((sum, { webp }) => sum + webp.length, 0) / 1024)
+  console.log(`${to}: ${pieces.length} pictures, ${kilobytes} KB`)
+}
