@@ -20,7 +20,7 @@ long wood dragged sideways, where far places are off screen.
 |---|---|---|
 | A **nest** in a clearing, with a wooden tile saying its pattern | the pattern, on the second tap. The first says its name and an example, and shows an arrow | An egg, then a creature that grows from baby to grown, as `viewPattern` says |
 | The **pond** in a clearing | sentences, starting from that clearing's patterns | A water lily once one of its sentences has been read right |
-| The **treehouse** | stories | Books to read, and finished ones on the shelf. One that is not ready shows a big and a small person |
+| The **treehouse** | stories, and the word book | Books to read, and finished ones on the shelf. One that is not ready shows a big and a small person |
 | Three jumbled **tiles**, *m i x* | mixed questions (`docs/reading-record.md`) | They lie beside the path once three hatched patterns show |
 | The **lantern** | nothing; it marks the suggestion | It stands beside the clearing, and once inside, beside the exact nest or pond. It also stands by the treehouse or the *mix* tiles. If the suggestion is elsewhere, it waits by the way out |
 

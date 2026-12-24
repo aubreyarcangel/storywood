@@ -1,6 +1,6 @@
 {
   "approval": "approved",
-  "note": "The book of words a child has made. A child sees \"title\", the counts and \"empty\". A screen reader says the rest. \"apart\" lists more words of one lesson that read badly side by side, besides those of `notBeside` in reading-sheets.json. The book keeps both lists apart. The live site has no word book until this is approved, but words are kept from the start.",
+  "note": "The book of words a child has made. A child sees \"title\", the counts and \"empty\". A screen reader says the rest. \"apart\" lists more words of one lesson that read badly side by side or one under the other, besides those of `notBeside` in reading-sheets.json. The book keeps both lists apart. The live site has no word book until this is approved, but words are kept from the start.",
   "title": "My words",
   "count": "{made} of {all} words",
   "one": "1 word",
@@ -14,6 +14,7 @@
     ["tan", "kid"],
     ["zip", "lip"],
     ["thump", "them"],
+    ["thump", "mouth"],
     ["thump", "that"],
     ["need", "weed"],
     ["stamp", "ant"],

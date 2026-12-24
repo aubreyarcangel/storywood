@@ -1,4 +1,4 @@
-.collected {
+.word-count {
   display: grid;
   gap: 0.3rem;
   justify-items: stretch;
@@ -9,7 +9,7 @@
 }
 
 /* Two rows of the same stitches: faint ones for every word there is, and bright ones as far as the child has got. */
-.collected-thread {
+.word-count-thread {
   --stitches: repeating-linear-gradient(90deg, #000 0 0.6rem, transparent 0.6rem 0.9rem);
   position: relative;
   height: 0.4rem;
@@ -19,7 +19,7 @@
   mask: var(--stitches);
 }
 
-.collected-thread::before {
+.word-count-thread::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -27,6 +27,6 @@
   background: #b97a12;
 }
 
-.collected[data-full] .collected-thread::before {
+.word-count[data-full] .word-count-thread::before {
   background: var(--right);
 }

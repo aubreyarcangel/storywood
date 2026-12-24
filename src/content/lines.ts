@@ -31,7 +31,7 @@ export const cheers: readonly string[] = __SHOW_DRAFTS__ || cheerFile.approval =
 /** The book of words a child has made. The live site has none until the owner has approved its words. */
 export const showsWordBook = __SHOW_DRAFTS__ || wordBookFile.approval === 'approved'
 export const wordBookLines = wordBookFile
-export const collectedLine = (made: number, all: number): string => wordBookFile.count.replace('{made}', String(made)).replace('{all}', String(all))
+export const wordCountLine = (made: number, all: number): string => wordBookFile.count.replace('{made}', String(made)).replace('{all}', String(all))
 export const wordsMadeLine = (made: number): string => (made === 1 ? wordBookFile.one : wordBookFile.many.replace('{made}', String(made)))
 
 /** What a mix says and shows. The live site has no mix until the owner has approved them. */
