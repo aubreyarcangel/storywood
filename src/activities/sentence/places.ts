@@ -39,6 +39,7 @@ const window = (left: number, top: number, right: number, bottom: number): Openi
 const stand = (x: number, y: number, who: number): Stand => ({ how: 'stand', x, y, who })
 
 export const waysIn: Readonly<Record<string, Way>> = {
+  airplane: rim(0.51, 0.26, 0.15, 0.13, 44),
   bag: rim(0.5, 0.16, 0.24, 0.09, 55),
   bath: rim(0.5, 0.3, 0.45, 0.12, 60),
   bathtub: { ...rim(0.5, 0.3, 0.45, 0.12, 60), piece: 'bath' },
@@ -69,6 +70,7 @@ export const waysIn: Readonly<Record<string, Way>> = {
   plane: rim(0.52, 0.28, 0.13, 0.13, 48),
   pond: rim(0.5, 0.56, 0.34, 0.08, 52),
   pot: rim(0.5, 0.2, 0.33, 0.17, 60),
+  puddle: rim(0.5, 0.56, 0.32, 0.08, 56),
   robe: rim(0.5, 0.13, 0.16, 0.16, 72),
   shed: { ...door(0.21, 0.42, 0.62, 0.93), piece: 'shed-open' },
   ship: rim(0.5, 0.7, 0.42, 0.04, 62),
@@ -78,6 +80,7 @@ export const waysIn: Readonly<Record<string, Way>> = {
   store: { ...rim(0.5, 0.74, 0.34, 0, 56), piece: 'shop' },
   tank: door(0.08, 0.22, 0.92, 0.84),
   tent: door(0.2, 0.36, 0.8, 0.9),
+  tractor: rim(0.67, 0.36, 0.13, 0.03, 54),
   // Its window is small, so they lean out over the sill.
   train: rim(0.24, 0.55, 0.12, 0, 40),
   tree: door(0.27, 0.24, 0.77, 0.64),
@@ -98,6 +101,7 @@ export const waysOn: Readonly<Record<string, Way>> = {
   bunk: stand(0.45, 0.22, 56),
   bus: stand(0.52, 0.06, 44),
   cake: stand(0.5, 0.4, 72),
+  chair: stand(0.5, 0.6, 84),
   chest: { ...stand(0.5, 0.26, 66), piece: 'chest-shut' },
   cloud: stand(0.5, 0.45, 66),
   couch: stand(0.5, 0.74, 66),
@@ -108,6 +112,7 @@ export const waysOn: Readonly<Record<string, Way>> = {
   hill: stand(0.5, 0.2, 62),
   house: stand(0.5, 0.05, 55),
   hut: stand(0.5, 0.04, 58),
+  ladder: stand(0.5, 0.05, 62),
   leaf: { ...stand(0.5, 0.66, 66), piece: 'green-leaf' },
   log: stand(0.58, 0.46, 72),
   mat: stand(0.5, 0.62, 80),
@@ -115,6 +120,7 @@ export const waysOn: Readonly<Record<string, Way>> = {
   peach: stand(0.4, 0.32, 60),
   // On the nose, clear of the seat.
   plane: stand(0.24, 0.27, 46),
+  'plain-cake': stand(0.5, 0.26, 60),
   plate: stand(0.5, 0.64, 60),
   pole: stand(0.5, 0.08, 130),
   quilt: { ...stand(0.5, 0.66, 74), piece: 'pink-quilt' },
@@ -133,8 +139,10 @@ export const waysOn: Readonly<Record<string, Way>> = {
   sled: stand(0.62, 0.14, 66),
   slide: stand(0.36, 0.66, 58),
   snow: stand(0.5, 0.36, 66),
+  stairs: stand(0.5, 0.05, 50),
   stone: stand(0.5, 0.6, 76),
   swing: stand(0.5, 0.75, 55),
+  table: stand(0.5, 0.24, 62),
   tent: stand(0.5, 0.03, 55),
   train: stand(0.24, 0.05, 48),
   tray: stand(0.5, 0.7, 64),

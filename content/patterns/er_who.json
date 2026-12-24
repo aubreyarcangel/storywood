@@ -527,7 +527,7 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "teacher",
+        "who": "plain-teacher",
         "relation": "has",
         "place": "red-book"
       },
@@ -547,7 +547,7 @@
           "to": "green",
           "picture": {
             "kind": "scene",
-            "who": "teacher",
+            "who": "plain-teacher",
             "relation": "has",
             "place": "green-book"
           }
@@ -557,7 +557,7 @@
           "to": "boot",
           "picture": {
             "kind": "scene",
-            "who": "teacher",
+            "who": "plain-teacher",
             "relation": "has",
             "place": "red-boot"
           }
