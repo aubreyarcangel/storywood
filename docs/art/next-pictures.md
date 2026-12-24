@@ -28,7 +28,7 @@ or left out.
 
 - Work on the branch `art/next-pictures`. If it exists, carry on from it. If not, start it from `claude/project-thread-nlkaau`.
 - Every path below is inside `docs/art/`. A picture is finished when its file is there and pushed. Make only what is missing, in the order below.
-- These instructions can change between runs. Read the newest copy on `claude/project-thread-nlkaau`, even if your branch has an older one. Check the story pages and sentence pictures that are already made against "Keep every scene plain", and make again any that break it.
+- These instructions can change between runs. Read the newest copy on `claude/project-thread-nlkaau`, even if your branch has an older one.
 - Commit and push after every group, so that nothing is lost if you are stopped.
 - At the end of the first run, finished or not, open one pull request from `art/next-pictures` into `claude/project-thread-nlkaau`. On later runs, update it. Do not merge it.
 - Change nothing else in the repository.
@@ -59,17 +59,6 @@ An animal, person or thing must look exactly the same in every picture: same col
 - People are simple felt dolls and look like no real person. Do not imitate a named artist, studio, book, toy or film.
 - Show only the animals, people and things a line names.
 
-## Keep every scene plain
-
-These pictures are for learning to read. In one study, first and second graders understood a story better when details that
-had nothing to do with it were taken out of its pictures (Eng, Godwin and Fisher, 2020,
-https://www.nature.com/articles/s41539-020-00073-5). So in every story page and every sentence picture:
-
-- Show only the characters, what they are doing, and the things its line names. Make them large, in the middle.
-- Put them on a simple background: one plain wall and floor, or one plain field of felt grass and a plain sky. Use soft, quiet colors behind and stronger colors for the characters, so that they stand out.
-- Add no decoration: no flowers, berries, leaves, stones, bushes, clouds, bunting, pictures on walls, shelves, bowls, lanterns or patterned cloth, unless the line names them.
-- Use the reference pictures for the characters, the materials and the light only. Several of them have busy backgrounds. Do not copy those.
-
 ## Cut-out sheets
 
 Every sheet is 1536 x 1024 on a plain pure white background, with no scenery and no shadow on the background. The things
@@ -84,26 +73,26 @@ Two cut-out sheets first:
 - stories/things-3.png: a small red felt bug with dark spots and a happy face; a long mustard-yellow bus seen from the side, with a row of four big open windows, an open door at the front and a flat roof; a short sky blue van seen from the side, half as long as the bus, with one very large open window and a flat roof; a small green garden shed with its doors shut and a flat-topped roof.
 - stories/things-4.png: the green snake with mustard spots, happy; a big red felt robe with no hanger, standing open at the neck as if someone could pop up out of it; a brown felt rug lying flat; a red rose with a stem and two leaves.
 
-A child has to tell the bus from the van at a glance. If things-3.png already exists with a bus and a van of nearly the same shape, make that sheet again before the pages.
+A child has to tell the bus from the van at a glance. If things-3.png already exists with a bus and a van of nearly the same shape, make that sheet again, and any page that shows the old bus.
 
 Then the pages. Each is 1536 x 1024 and fills the whole picture, with no white background. Keep the action in the middle,
-because the edges may be cropped. Follow "Keep every scene plain". The bug is tiny, the mouse is small and the cow is the biggest.
+because the edges may be cropped. The bug is tiny, the mouse is small and the cow is the biggest.
 
-Got You! A friendly game of hide and seek. A bedroom with only the bed in it, and a yard of plain grass, each the same whenever it appears.
+Got You! A friendly game of hide and seek. A cozy maple bedroom and a sunny yard, each the same whenever it appears.
 - stories/got-you-1.png: in the bedroom, the giggling cat peeks out from under the covers of the bed.
 - stories/got-you-2.png: in the yard, the playful dog trots up to the parked van. No cat.
 - stories/got-you-3.png: the dog looks into the open, empty van, smiling. No cat.
 - stories/got-you-4.png: in the bedroom, the dog bounds up to the bed, where the covers have a round lump the size of the cat. The cat itself is hidden.
 - stories/got-you-5.png: the cat pops out of the covers and the cat and the dog laugh together.
 
-Hop In! A plain strip of road, plain grass and sky, and the same long yellow bus on every page.
+Hop In! A sunny lane with green hills, and the same long yellow bus on every page.
 - stories/hop-in-1.png: the cheerful hen climbs into the empty bus.
 - stories/hop-in-2.png: the fox takes the seat next to the hen in the bus, both smiling.
 - stories/hop-in-3.png: the tiny bug on the lane waves up at the open bus door. The hen and the fox look out, pleased.
 - stories/hop-in-4.png: the hen holds out a wing from the bus door to welcome the bug.
 - stories/hop-in-5.png: the hen, the fox and the bug sing together in the bus.
 
-Snake at the Shop. A plain room with one maple counter and nothing else on show, the same on every page. Both animals are playful throughout, and the snake's happy face always shows.
+Snake at the Shop. A bright little clothes shop with a maple counter, the same on every page. Both animals are playful throughout, and the snake's happy face always shows.
 - stories/snake-at-the-shop-1.png: the dog, behind the counter, greets the smiling snake.
 - stories/snake-at-the-shop-2.png: the big red robe has landed over the snake, so that only its happy face shows. The dog grins.
 - stories/snake-at-the-shop-3.png: the snake sits up tall inside the red robe, which looks just like a small red tent.
@@ -115,7 +104,7 @@ Snake at the Shop. A plain room with one maple counter and nothing else on show,
 - stories/snake-at-the-shop-9.png: the dog beams out of the end of the rolled-up rug, and the snake looks at it, curious and happy.
 - stories/snake-at-the-shop-10.png: the dog in the rug and the snake beside it laugh together.
 
-The Note. A trail of notes that leads to a party. A cozy house, a garden gate, a rose bush, a log and a small green shed, all in one plain, grassy garden. Each page shows only the one of these it names. Every note is a small cream felt square, blank or with only a stitched heart.
+The Note. A trail of notes that leads to a party. A cozy house, a garden gate, a rose bush, a log and a small green shed, all in one sunny garden. Every note is a small cream felt square, blank or with only a stitched heart.
 - stories/the-note-1.png: the fox on the doorstep of the house looks at a note pinned to the wall.
 - stories/the-note-2.png: the fox finds a second note tied to the garden gate.
 - stories/the-note-3.png: the fox hops up to one big red rose with a note on its stem.
@@ -170,7 +159,7 @@ The app puts an animal in, or on, each of these. So where the list says OPEN, ma
 - places/open-2.png: a blue cup, OPEN; a plum cooking pot, OPEN; a sun hat turned upside down, OPEN; a maple treasure chest with its lid up, OPEN.
 - places/ground-1.png: a round brown mud puddle, a blue lake with a grassy edge, a round hole in a low grassy mound, OPEN. All seen from slightly above.
 - places/homes-1.png: a small house with a very wide OPEN doorway and a FLAT-topped roof ridge; a round hut with a straw roof and a very wide OPEN doorway; a small green shed, the same as the one in stories/things-3.png, with its doors wide OPEN.
-- places/homes-2.png: a little shop with a striped awning and one very wide OPEN front; a plain round gray cave with a very wide OPEN mouth.
+- places/homes-2.png: a little shop with a striped awning and one very wide OPEN front; a round gray cave with flowers round its very wide OPEN mouth.
 - places/ride-1.png: a small red plane seen from the side with a big OPEN seat; a blue truck seen from the side with a big OPEN back.
 - places/ride-2.png: a sailing ship seen from the side with a big OPEN deck and a low rail; a playground slide seen from the side; a swing with a wide maple seat in its frame.
 - places/flat-1.png: a green mat, a cream plate, a gray paving stone, a big rounded boulder with a FLAT top. The first three lie flat, seen from slightly above.
@@ -183,7 +172,7 @@ The app puts an animal in, or on, each of these. So where the list says OPEN, ma
 These are 1024 x 1024 and fill the whole picture. A child reads the sentence and then picks its picture out of the four in
 its group, shown together as small cards. So:
 
-- Make the who and the what very large and plain, on a plain field of green felt under a plain pale blue sky. Follow "Keep every scene plain".
+- Make the who and the what very large and plain, on a simple meadow of green felt with a pale blue felt sky and almost nothing else.
 - Within a group, keep the same view, place and light. Attach the group's first picture as a reference for the other three. Only what the line says may differ, and that difference must be easy to see.
 - Everyone is happy. Sleepers smile.
 
@@ -286,7 +275,7 @@ its group, shown together as small cards. So:
 ## Check each picture
 
 Open every picture and look at it before you keep it. Make it again, up to three tries, if it has any lettering, a missing or
-extra animal, person or thing, decoration that its line does not name, things touching or cropped on a cut-out sheet, a background that is not plain white there,
+extra animal, person or thing, things touching or cropped on a cut-out sheet, a background that is not plain white there,
 someone who does not match their sheet, or anyone who looks sad, scared or cross. Keep the best try, and say in the pull
 request what is still wrong with it.
 
