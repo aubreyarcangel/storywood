@@ -4,15 +4,17 @@ import { chainTry, rudeInTiles, spellingTries, wrongWith, wrongWithLine, wrongWi
 const real = (word: string) => word === 'as'
 
 it('finds a negative word with any ending', () => {
-  for (const word of ['sad', 'saddest', 'cries', 'hitting', 'scared', 'crying', 'killed']) expect(wrongWith(word), word).toBeTruthy()
+  for (const word of ['sad', 'saddest', 'cries', 'hitting', 'scared', 'crying', 'killed', 'painful']) expect(wrongWith(word), word).toBeTruthy()
 })
 
 it('leaves kind words that look like negative ones', () => {
-  for (const word of ['string', 'sing', 'dishes', 'means', 'class', 'shell', 'skill', 'button', 'hats']) expect(wrongWith(word), word).toBeUndefined()
+  for (const word of ['string', 'sing', 'dishes', 'means', 'class', 'shell', 'skill', 'button', 'hats', 'butter', 'prickly', 'shaggy']) expect(wrongWith(word), word).toBeUndefined()
 })
 
 it('finds words that are negative only together', () => {
   expect(wrongWithLine('"Go away!" said Fox.')).toHaveLength(1)
+  expect(wrongWithLine('The hen is stuck in the mud.')).not.toEqual([])
+  expect(wrongWithLine("the fox's 'bad' hat")).toHaveLength(1)
   expect(wrongWithLine('We go down the slide.')).toEqual([])
 })
 
