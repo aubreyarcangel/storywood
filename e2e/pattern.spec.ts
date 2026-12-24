@@ -256,6 +256,28 @@ test('a child finds where a long word comes apart', async ({ page }) => {
   await expect(page.locator('.split-place[data-hinted]')).toHaveCount(0)
 })
 
+test('the light that helps with one half of a long word goes out for the next', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.addInitScript(() => (Math.random = () => 0.999))
+  await openAfter(page, 'joined', 6)
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Spell sunset.')
+  const [lit, tile] = [page.locator('.tile[data-hinted]'), (letter: string) => page.locator('.tile:not([data-gone])', { hasText: letter }).first()]
+  const missTwice = async () => {
+    await tile('m').click()
+    await expect(lit).toHaveCount(0)
+    await tile('m').click()
+  }
+  await missTwice()
+  for (const letter of 'sun') {
+    await expect(lit).toHaveText(letter)
+    await tile(letter).click()
+  }
+  await expect(page.getByRole('img', { name: 'sun', exact: true })).toBeVisible()
+  await expect(lit).toHaveCount(0)
+  await missTwice()
+  await expect(lit).toHaveText('s')
+})
+
 test('a long word fits the screen before and after it comes apart, with room to tap', async ({ page }) => {
   await giveVoice(page)
   await openAfter(page, 'joined', 5)
