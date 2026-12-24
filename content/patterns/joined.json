@@ -23,6 +23,33 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "sun",
+        "word": "sunset",
+        "put": "Drag set to the end."
+      },
+      {
+        "from": "cup",
+        "word": "cupcake",
+        "put": "Drag cake to the end."
+      }
+    ],
+    "hint": "Look for two short words in it.",
+    "why": {
+      "sunset": "It is two words: sun and set.",
+      "sun": "It is just one short word.",
+      "cupcake": "It is two words: cup and cake.",
+      "cup": "It is just one short word.",
+      "starfish": "It is two words: star and fish.",
+      "star": "It is just one short word.",
+      "rainbow": "It is two words: rain and bow.",
+      "rain": "It is just one short word."
+    },
+    "breakers": null
+  },
   "sounds": [],
   "words": [
     "sunset",

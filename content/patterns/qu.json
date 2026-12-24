@@ -344,7 +344,7 @@
     },
     {
       "id": "qu-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The squid is in the tank.",
       "pattern": "qu",
       "patternWords": [

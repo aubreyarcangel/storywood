@@ -27,6 +27,38 @@
     "floor"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "moon",
+        "letters": "oo",
+        "put": "Drag o and o into the gap."
+      }
+    ],
+    "hint": "o and o together say oo.",
+    "why": {
+      "boot": "It has o and o together, and they say oo.",
+      "boat": "It has o and a together, and they say oh.",
+      "food": "It has o and o together, and they say oo.",
+      "feed": "It has e and e together, and they say ee.",
+      "moon": "It has o and o together, and they say oo.",
+      "man": "It has an a, and the a says aaa.",
+      "cool": "It has o and o together, and they say oo.",
+      "call": "It has a, l, l, and they say all."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have o and o, but they say or. Tap each word to hear it.",
+      "words": {
+        "door": [
+          "oo"
+        ],
+        "floor": [
+          "oo"
+        ]
+      }
+    }
+  },
   "sounds": [
     "oo"
   ],

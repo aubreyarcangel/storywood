@@ -29,6 +29,41 @@
     "wind"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "cod",
+        "word": "cold",
+        "put": "Drag the l in, after the o.",
+        "away": "Take the l away."
+      },
+      {
+        "from": "fin",
+        "word": "find",
+        "put": "Drag the d to the end."
+      }
+    ],
+    "hint": "Before l, d, the o says its name. Before n, d or l, d, the i can too.",
+    "why": {
+      "cold": "It has l and d after the o, so the o says its name.",
+      "cod": "It has o with no l, so the o says ah.",
+      "hold": "It has l and d after the o, so the o says its name.",
+      "hole": "It has the magic e, so the o says its name.",
+      "find": "It has n and d after the i, so the i says its name.",
+      "fin": "It has an i, and the i says ih.",
+      "child": "It has l and d after the i, so the i says its name.",
+      "chill": "It has an i, and the i says ih."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It has i, n, d, but the i does not say its name. Tap it to hear it.",
+      "words": {
+        "wind": [
+          "i"
+        ]
+      }
+    }
+  },
   "sounds": [
     "oh",
     "igh",

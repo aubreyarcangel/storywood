@@ -35,4 +35,5 @@ The first run downloads the model (about 340 MB).
   (`small.en`) finds words that came out as another word, but writes the likelier spelling, "met" for "Matt". Two models that write
   down sounds, trained apart, check the sounds: `wav2vec2-lv-60-espeak-cv-ft` and `wav2vec2-xls-r-300m-timit-phoneme`. A take
   picked to please one of them often overshoots ("desk" as "disk"). The second hears this voice's short e as short a, which is
-  its accent and not a fault. To check a lone consonant, join it to "up" or "eat" and see what is heard.
+  its accent and not a fault. To check a lone consonant, join it to "up" or "eat" and see what is heard. To check a lone
+  vowel, put it after "One." and ask Whisper: several cut from words still sound like them (*ow* as "bow", *ay* as "hey").
