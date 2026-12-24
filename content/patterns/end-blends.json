@@ -1,7 +1,6 @@
 {
   "id": "end-blends",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 14,
   "grade": "1",
   "label": "st mp",

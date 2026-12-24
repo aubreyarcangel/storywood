@@ -663,6 +663,86 @@
     "width": 560,
     "height": 560
   },
+  "sheep-is-eating-grass": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-is-eating-grass": {
+    "width": 560,
+    "height": 560
+  },
+  "sheep-is-smelling-grass": {
+    "width": 560,
+    "height": 560
+  },
+  "sheep-is-eating-leaf": {
+    "width": 560,
+    "height": 560
+  },
+  "it-is-raining-on-tent": {
+    "width": 560,
+    "height": 560
+  },
+  "it-is-snowing-on-tent": {
+    "width": 560,
+    "height": 560
+  },
+  "it-is-raining-on-train": {
+    "width": 560,
+    "height": 560
+  },
+  "it-is-raining-on-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-and-duck-are-playing-in-snow": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-and-duck-are-playing-in-snow": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-and-duck-are-sleeping-in-snow": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-and-duck-are-playing-in-sand": {
+    "width": 560,
+    "height": 560
+  },
+  "kid-painted-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "king-painted-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "kid-planted-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "kid-painted-train": {
+    "width": 560,
+    "height": 560
+  },
+  "queen-filled-bowl-with-milk": {
+    "width": 560,
+    "height": 560
+  },
+  "crow-filled-bowl-with-milk": {
+    "width": 560,
+    "height": 560
+  },
+  "queen-licked-bowl-with-milk": {
+    "width": 560,
+    "height": 560
+  },
+  "queen-filled-bowl-with-jam": {
+    "width": 560,
+    "height": 560
+  },
   "bat-and-cat-nap": {
     "width": 560,
     "height": 560

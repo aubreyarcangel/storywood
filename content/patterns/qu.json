@@ -1,7 +1,6 @@
 {
   "id": "qu",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 18,
   "grade": "1",
   "label": "qu",

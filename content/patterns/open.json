@@ -1,7 +1,6 @@
 {
   "id": "open",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 23,
   "grade": "1",
   "label": "go he",
