@@ -15,6 +15,7 @@ not check. `npm run check` catches part of this and proves none of it.
 4. **True lines.** "That did not make a word" follows only a try that is not a word. *Head* read with a long *e* is *heed*.
 5. **Pictures match the words**: color, number, and who is where. Someone who has not seen the word can name the picture: a lamp was once
    drawn as a light bulb. What a page shows late, such as boots, is in the earlier pictures too. The choices are easy to tell apart.
+   Look at every hand, paw, hoof and tail at four times its size: a donkey was once drawn with fists and fingers in place of hooves, and with two tails.
 6. **The story holds together.** Counts add up, a person is never *it*, and the child has just read the words that answer each question.
 7. **Easy to read.** The pages tell what happens. Quoted speech stays within the limit in `content/README.md`.
 
