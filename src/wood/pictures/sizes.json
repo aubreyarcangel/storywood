@@ -516,16 +516,16 @@
     "height": 627
   },
   "boar-hatching": {
-    "width": 328,
-    "height": 423
+    "width": 205,
+    "height": 300
   },
   "boar-baby": {
-    "width": 421,
-    "height": 463
+    "width": 385,
+    "height": 335
   },
   "boar-grown": {
-    "width": 470,
-    "height": 598
+    "width": 548,
+    "height": 454
   },
   "turtle-hatching": {
     "width": 297,
