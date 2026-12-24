@@ -17,13 +17,22 @@ not check. `npm run check` catches part of this and proves none of it.
    drawn as a light bulb. What a page shows late, such as boots, is in the earlier pictures too. The choices are easy to tell apart.
 6. **The story holds together.** Counts add up, a person is never *it*, and the child has just read the words that answer each question.
 7. **Easy to read.** The pages tell what happens. Quoted speech stays within the limit in `content/README.md`.
-8. **No gender stereotypes**, in words, wrong answers and pictures. Nobody is rescued by a prince: girls and women solve their own
-   problems and have their own adventures. Look at the whole set, not one line. Who leads, makes, fixes, explores and is brave, and who
+8. **No gender stereotypes**, in words, wrong answers and pictures. Nobody is rescued by a prince: every *she* solves her own
+   problems and has her own adventures. Look at the whole set, not one line. Who leads, makes, fixes, explores and is brave, and who
    only helps, dresses up, waits or is looked at? Are jobs, and *he* and *she*, shared out, animals
-   included? Nobody's things or clothes are there because of their gender, such as a purse for a girl. A
+   included? Nobody's things or clothes are there because of their gender, such as a purse for a *she*. A
    picture note says who a doctor, farmer or pilot is, so that it is not left to habit.
 9. **No royalty at all**: no king, queen, prince, princess, crown, throne or castle, in words, tiles, wrong answers, stories, spoken lines
    or pictures. A sandcastle in the corner of a picture counts.
+10. **Nothing racist, sexist or unkind to any group**: race, skin color, culture, religion, gender, body, disability, age, family or money
+   (the owner, 2026-12-24: "infer negative as also being racist, sexist, yada yada"). Judge what a line suggests and not only its
+   words. Does a word have a second meaning that is a slur, or does a wrong tile or a row of tiles make one? Does an animal stand in for
+   a group of people, or is an accent, clothing, food or a body the joke? Is one religion or culture shown as everyone's? Look at the
+   whole set too: who is clever, slow, rich, in charge or laughed at. Read picture notes as well: write *round*, not *fat*.
+11. **Only animals, no people**, in words, wrong answers, stories, spoken lines and pictures (the owner, 2026-12-24). No boy, girl, man, lady, clown,
+   cowboy, fairy, gnome or knight. A kid is a baby goat, and is never beside a goat. Animals do the jobs, each job the same animal
+   everywhere, wearing one plain thing that shows it, with he and she shared out. *He* and *she* are each one animal and *we* is two or
+   more. Nobody can see which animal is a he, so no wrong picture asks a child to. A daughter or a sister is an animal's.
 
 ## As an American reading specialist
 
