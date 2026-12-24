@@ -55,6 +55,9 @@ not list, so they can still be read early.
 `check.mjs` holds words to this with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that
 is kind after all, add the whole line to `allowed` there and say why. Add a word to the list whenever a read-through finds one it missed.
 
+It also looks at each word while it is half spelled: *night* was taken out of spelling because of its first three letters, and children
+still read it. The few left, such as *made*, are named in `keptStarts`.
+
 A sentence has its own `approval`, apart from its pattern's, and counts as a draft without one. The live site shows it only when both
 are approved. A sentence that changes, or whose pictures change, goes back to `draft`.
 
