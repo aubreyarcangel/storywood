@@ -55,7 +55,7 @@ const EMOJI: Readonly<Record<string, string>> = {
   tiger: '🐯', robot: '🤖', camel: '🐫', lady: '👩', lemon: '🍋', melon: '🍈', wagon: '🛒', cabin: '🛖', river: '🏞️', tiny: '🔸', music: '🎵', pilot: '🧑‍✈️', baby: '👶', wave: '👋',
   lamb: '🐏', comb: '🪮', whistle: '😗', crumbs: '🟤', castle: '🏰', climb: '🧗',
   phone: '📱', elephant: '🐘', dolphin: '🐬', trophy: '🏆', photo: '🖼️', laugh: '😄',
-  anchor: '⚓', orchid: '🌸', chameleon: '🦎', school: '🏫', chorus: '🎼',
+  anchor: '⚓', orchid: '🌸', chameleon: '🦎', school: '🏫', mechanic: '🧑‍🔧', chorus: '🎼',
   sleigh: '🎿', eight: '8️⃣', neigh: '💬', weigh: '⚖️',
   bought: '🛍️', taught: '🧑‍🏫', tickled: '🪶', brought: '🫴', daughter: '👧', thought: '💭',
   unzipped: '👐', zipped: '🤐', unlocked: '🔓', locked: '🔒', unwrapped: '🎊', unfolded: '⬜', folded: '🔽', unplugged: '📴', plugged: '🔌', unrolled: '📜', rolled: '🌀', peeled: '🍌', unpack: '📤', disappear: '✨',

@@ -16,7 +16,7 @@
   "lesson": {
     "lines": [
       "ful at the end means full of: joy, joyful. It has just one l.",
-      "less at the end means there are none: spot, spotless."
+      "less at the end means without: spot, spotless."
     ],
     "words": [
       "joyful",
@@ -50,7 +50,7 @@
       "playful": "It has ful at the end.",
       "play": "Nothing is added at the end.",
       "spotless": "It has less at the end.",
-      "spot": "Nothing is added at the end.",
+      "spotted": "It has ed at the end, not less.",
       "endless": "It has less at the end.",
       "end": "Nothing is added at the end."
     },
@@ -127,7 +127,7 @@
     },
     {
       "word": "spotless",
-      "other": "spot"
+      "other": "spotted"
     },
     {
       "word": "endless",

@@ -97,7 +97,7 @@ const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'nes
 // Parts that go on the front as one move.
 const beginnings = ['un', 'dis', 're'];
 // Letters that say something else in just a few words, so they have no pattern of their own: the au of *laugh*, the ou of *you're*.
-const rareParts = ['au:a', 'ou:u', 'ou:oo', 'ar:er', 'a:u', 'oe:u', 'oul:uu', 'are:ar', 'ey:e', 'ey:ay', 'o:u', 'ire:er', 'I:igh', 've:v', 'u:uu'];
+const rareParts = ['au:a', 'ou:u', 'ou:oo', 'ou:uu', 'ar:air', 'ar:er', 'a:u', 'oe:u', 'oul:uu', 'are:ar', 'ey:e', 'ey:ay', 'o:u', 'ire:er', 'I:igh', 've:v', 'u:uu'];
 /** Whether a word is the one before it with an ending, and the change that ending brings: *hop, hopping*, *ride, riding* and *puppy, puppies*. */
 const withEnding = (before, word) => endings.some((end) => word === before + end || word === before + before.at(-1) + end
   || (before.endsWith('e') && word === before.slice(0, -1) + end) || (before.endsWith('y') && word === `${before.slice(0, -1)}i${end}`));

@@ -510,10 +510,10 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The cat is in the school. | pool, shed |
 | The anchor is on the sand. | sled |
 | The orchid is on the desk. | orange, horn, bench |
-| The pig has an orchid. | orange |
+| The mechanic has a wrench. | wreath, whistle |
 | The anchor is on the ship. | cake, shed |
 | The queen is in the school. | store, pool |
-| The orchid is in the glass. | corn, spoon, pail |
+| The mechanic is in the truck. | van, boat |
 | The chameleon is on the log. | rock |
 | The chorus can sing on the stage. | nap, slide |
 | The king is in the sleigh. | ship, train |
@@ -526,9 +526,10 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The horse can neigh at the moon. | wink, star |
 | The cook can weigh the melon. | hug, lemon |
 | My daughter has a kite. | cake |
-| My daughter is on the slide. | sled |
+| The dog brought a ball. | painted, hat |
+| The cow bought a hat. | painted, cake |
 | My daughter is in the boat. | barn |
-| My daughter is on the bike. | bench |
+| The girl thought about the moon. | sang, star |
 | My daughter has the drum. | doll, plum |
 | The pig bought a lamp. | painted |
 | The dog thought about a bone. | sang, phone |

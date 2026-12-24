@@ -41,7 +41,7 @@
     "hint": "l, y at the end can tell how.",
     "why": {
       "slowly": "It has ly at the end: it tells how.",
-      "slow": "Nothing is added at the end.",
+      "slower": "It has er at the end, not ly.",
       "softly": "It has ly at the end: it tells how.",
       "soft": "Nothing is added at the end.",
       "loudly": "It has ly at the end: it tells how.",
@@ -111,7 +111,7 @@
   "pairs": [
     {
       "word": "slowly",
-      "other": "slow"
+      "other": "slower"
     },
     {
       "word": "softly",

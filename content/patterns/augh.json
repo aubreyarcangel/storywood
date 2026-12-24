@@ -82,7 +82,7 @@
     "brought",
     "thought",
     "thoughts",
-    "sought"
+    "ought"
   ],
   "pairs": [
     {
@@ -133,7 +133,7 @@
   },
   "chains": [
     {
-      "start": "sought",
+      "start": "ought",
       "steps": [
         {
           "word": "bought",
@@ -216,14 +216,13 @@
       ]
     },
     {
-      "word": "sought",
+      "word": "ought",
       "tiles": [
-        "g",
-        "t",
         "h",
-        "o",
+        "g",
         "n",
-        "s",
+        "o",
+        "t",
         "u"
       ]
     }
@@ -291,59 +290,49 @@
     {
       "id": "augh-2",
       "approval": "draft",
-      "text": "My daughter has a red hat.",
+      "text": "The dog brought a ball.",
       "pattern": "augh",
       "patternWords": [
-        "daughter"
+        "brought"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
-        "y_eye",
-        "er",
-        "tiger",
-        "er_end",
+        "start-blends",
+        "ff",
+        "all",
         "augh"
       ],
       "trickyWords": [
-        "has",
+        "the",
         "a"
       ],
       "picture": {
-        "kind": "scene",
-        "who": "girl",
-        "relation": "has",
-        "place": "red-hat"
+        "kind": "drawn",
+        "id": "dog-brought-ball"
       },
       "wrong": [
         {
-          "from": "daughter",
-          "to": "duck",
+          "from": "dog",
+          "to": "frog",
           "picture": {
-            "kind": "scene",
-            "who": "duck",
-            "relation": "has",
-            "place": "red-hat"
+            "kind": "drawn",
+            "id": "frog-brought-ball"
           }
         },
         {
-          "from": "red",
-          "to": "green",
+          "from": "brought",
+          "to": "painted",
           "picture": {
-            "kind": "scene",
-            "who": "girl",
-            "relation": "has",
-            "place": "green-hat"
+            "kind": "drawn",
+            "id": "dog-painted-ball"
           }
         },
         {
-          "from": "hat",
-          "to": "cup",
+          "from": "ball",
+          "to": "hat",
           "picture": {
-            "kind": "scene",
-            "who": "girl",
-            "relation": "has",
-            "place": "red-cup"
+            "kind": "drawn",
+            "id": "dog-brought-hat"
           }
         }
       ]
@@ -351,60 +340,47 @@
     {
       "id": "augh-3",
       "approval": "draft",
-      "text": "My daughter is on the slide.",
+      "text": "The cow bought a hat.",
       "pattern": "augh",
       "patternWords": [
-        "daughter"
+        "bought"
       ],
       "needs": [
-        "short-vowels",
-        "i_e",
-        "start-blends",
-        "y_eye",
-        "er",
-        "tiger",
-        "er_end",
+        "short-a",
+        "ou",
         "augh"
       ],
       "trickyWords": [
-        "is",
-        "the"
+        "the",
+        "a"
       ],
       "picture": {
-        "kind": "scene",
-        "who": "girl",
-        "relation": "on",
-        "place": "slide"
+        "kind": "drawn",
+        "id": "cow-bought-hat"
       },
       "wrong": [
         {
-          "from": "daughter",
-          "to": "duck",
+          "from": "cow",
+          "to": "crow",
           "picture": {
-            "kind": "scene",
-            "who": "duck",
-            "relation": "on",
-            "place": "slide"
+            "kind": "drawn",
+            "id": "crow-bought-hat"
           }
         },
         {
-          "from": "daughter",
-          "to": "cat",
+          "from": "bought",
+          "to": "painted",
           "picture": {
-            "kind": "scene",
-            "who": "cat",
-            "relation": "on",
-            "place": "slide"
+            "kind": "drawn",
+            "id": "cow-painted-hat"
           }
         },
         {
-          "from": "slide",
-          "to": "sled",
+          "from": "hat",
+          "to": "cake",
           "picture": {
-            "kind": "scene",
-            "who": "girl",
-            "relation": "on",
-            "place": "sled"
+            "kind": "drawn",
+            "id": "cow-bought-cake"
           }
         }
       ]
@@ -472,59 +448,49 @@
     {
       "id": "augh-5",
       "approval": "draft",
-      "text": "My daughter is on the bike.",
+      "text": "The girl thought about the moon.",
       "pattern": "augh",
       "patternWords": [
-        "daughter"
+        "thought"
       ],
       "needs": [
-        "short-vowels",
-        "i_e",
-        "y_eye",
+        "ou",
+        "th",
         "er",
-        "tiger",
-        "er_end",
+        "oo",
+        "a_start",
         "augh"
       ],
       "trickyWords": [
-        "is",
         "the"
       ],
       "picture": {
-        "kind": "scene",
-        "who": "girl",
-        "relation": "on",
-        "place": "bike"
+        "kind": "drawn",
+        "id": "girl-thought-about-moon"
       },
       "wrong": [
         {
-          "from": "daughter",
-          "to": "duck",
-          "picture": {
-            "kind": "scene",
-            "who": "duck",
-            "relation": "on",
-            "place": "bike"
-          }
-        },
-        {
-          "from": "daughter",
+          "from": "girl",
           "to": "goat",
           "picture": {
-            "kind": "scene",
-            "who": "goat",
-            "relation": "on",
-            "place": "bike"
+            "kind": "drawn",
+            "id": "goat-thought-about-moon"
           }
         },
         {
-          "from": "bike",
-          "to": "bench",
+          "from": "thought",
+          "to": "sang",
           "picture": {
-            "kind": "scene",
-            "who": "girl",
-            "relation": "on",
-            "place": "bench"
+            "kind": "drawn",
+            "id": "girl-sang-about-moon"
+          }
+        },
+        {
+          "from": "moon",
+          "to": "star",
+          "picture": {
+            "kind": "drawn",
+            "id": "girl-thought-about-star"
           }
         }
       ]

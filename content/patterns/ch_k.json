@@ -11,7 +11,7 @@
   "graphemes": [
     "ch"
   ],
-  "source": "Spell Book, where the owner approved it, without ache and stomach.",
+  "source": "Spell Book, where the owner approved it, without ache.",
   "lesson": {
     "lines": [
       "Sometimes c and h say kuh: school, echo."
@@ -44,8 +44,8 @@
       "teach": "It has c and h together, and here they say ch.",
       "chord": "It has c and h together, and here they say kuh.",
       "chore": "It has c and h together, and here they say ch.",
-      "orchid": "It has c and h together, and here they say kuh.",
-      "orchard": "It has c and h together, and here they say ch."
+      "echo": "It has c and h together, and here they say kuh.",
+      "each": "It has c and h together, and here they say ch."
     },
     "breakers": {
       "line": "Surprise! Rule breakers! They have c and h, but they say shhh. Tap each word to hear it.",
@@ -76,7 +76,8 @@
     "echo",
     "chorus",
     "tech",
-    "monarch",
+    "stomach",
+    "character",
     "mechanic",
     "chameleon"
   ],
@@ -94,8 +95,8 @@
       "other": "chore"
     },
     {
-      "word": "orchid",
-      "other": "orchard"
+      "word": "echo",
+      "other": "each"
     }
   ],
   "closeWords": {
@@ -242,45 +243,22 @@
       ]
     },
     {
-      "word": "chord",
-      "tiles": [
-        "c",
-        "d",
-        "r",
-        "h",
-        "o",
-        "n"
-      ]
-    },
-    {
-      "word": "chords",
-      "tiles": [
-        "r",
-        "h",
-        "s",
-        "c",
-        "o",
-        "d",
-        "m"
-      ]
-    },
-    {
       "word": "echo",
       "tiles": [
-        "h",
-        "c",
         "e",
-        "m",
+        "h",
+        "t",
+        "c",
         "o"
       ]
     },
     {
       "word": "tech",
       "tiles": [
-        "d",
         "c",
-        "h",
         "t",
+        "h",
+        "m",
         "e"
       ]
     }
@@ -463,57 +441,59 @@
     {
       "id": "ch_k-4",
       "approval": "draft",
-      "text": "The pig has an orchid.",
+      "text": "The mechanic has a wrench.",
       "pattern": "ch_k",
       "patternWords": [
-        "orchid"
+        "mechanic"
       ],
       "needs": [
         "short-a",
         "short-vowels",
-        "or",
+        "ch",
         "tiger",
+        "wr",
         "ch_k"
       ],
       "trickyWords": [
         "the",
-        "has"
+        "has",
+        "a"
       ],
       "picture": {
         "kind": "scene",
-        "who": "pig",
+        "who": "mechanic",
         "relation": "has",
-        "place": "orchid"
+        "place": "wrench"
       },
       "wrong": [
         {
-          "from": "pig",
-          "to": "king",
+          "from": "mechanic",
+          "to": "mouse",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "mouse",
             "relation": "has",
-            "place": "orchid"
+            "place": "wrench"
           }
         },
         {
-          "from": "orchid",
-          "to": "orange",
+          "from": "wrench",
+          "to": "wreath",
           "picture": {
             "kind": "scene",
-            "who": "pig",
+            "who": "mechanic",
             "relation": "has",
-            "place": "orange"
+            "place": "wreath"
           }
         },
         {
-          "from": "orchid",
-          "to": "ant",
+          "from": "wrench",
+          "to": "whistle",
           "picture": {
             "kind": "scene",
-            "who": "pig",
+            "who": "mechanic",
             "relation": "has",
-            "place": "ant"
+            "place": "whistle"
           }
         }
       ]
@@ -638,17 +618,16 @@
     {
       "id": "ch_k-7",
       "approval": "draft",
-      "text": "The orchid is in the glass.",
+      "text": "The mechanic is in the truck.",
       "pattern": "ch_k",
       "patternWords": [
-        "orchid"
+        "mechanic"
       ],
       "needs": [
         "short-a",
         "short-vowels",
+        "ck",
         "start-blends",
-        "ff",
-        "or",
         "tiger",
         "ch_k"
       ],
@@ -658,39 +637,39 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "orchid",
+        "who": "mechanic",
         "relation": "in",
-        "place": "glass"
+        "place": "truck"
       },
       "wrong": [
         {
-          "from": "orchid",
-          "to": "corn",
+          "from": "mechanic",
+          "to": "mouse",
           "picture": {
             "kind": "scene",
-            "who": "corn",
+            "who": "mouse",
             "relation": "in",
-            "place": "glass"
+            "place": "truck"
           }
         },
         {
-          "from": "orchid",
-          "to": "spoon",
+          "from": "truck",
+          "to": "van",
           "picture": {
             "kind": "scene",
-            "who": "spoon",
+            "who": "mechanic",
             "relation": "in",
-            "place": "glass"
+            "place": "van"
           }
         },
         {
-          "from": "glass",
-          "to": "pail",
+          "from": "truck",
+          "to": "boat",
           "picture": {
             "kind": "scene",
-            "who": "orchid",
+            "who": "mechanic",
             "relation": "in",
-            "place": "pail"
+            "place": "boat"
           }
         }
       ]

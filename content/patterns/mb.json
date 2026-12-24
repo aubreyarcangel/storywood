@@ -15,7 +15,7 @@
   "source": "Spell Book, where the owner approved it, two of its pages in one, without often, which many Americans say with a t.",
   "lesson": {
     "lines": [
-      "Some letters are quiet. At the end, in m, b, the b is quiet: lamb.",
+      "After m, at the end of a word, b is quiet: lamb.",
       "In castle and listen, the t is quiet."
     ],
     "words": [
@@ -54,7 +54,7 @@
       "cast": "It ends with t, and you can hear the t."
     },
     "breakers": {
-      "line": "Surprise! A rule breaker! In number, m and b are in the middle, and you can hear the b. Tap it to hear it.",
+      "line": "Surprise! A rule breaker! In number, the word does not end after the b, so you hear it. Tap it to hear it.",
       "words": {
         "number": [
           "mb"

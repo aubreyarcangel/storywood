@@ -15,7 +15,7 @@
   "source": "Spell Book, where the owner approved it, without redo and rerun.",
   "lesson": {
     "lines": [
-      "re at the start tells you to do it again: fill, refill."
+      "re at the start often means again: fill, refill."
     ],
     "words": [
       "refill",
@@ -38,15 +38,15 @@
         "away": "Take r, e away."
       }
     ],
-    "hint": "At the start, r, e can say do it again.",
+    "hint": "At the start, r, e often means again.",
     "why": {
-      "refill": "It has re at the start: do it again.",
-      "fill": "Nothing is added at the start.",
-      "replay": "It has re at the start: do it again.",
+      "refill": "It has re at the start, then fill.",
+      "refold": "It has re at the start, then fold.",
+      "replay": "It has re at the start, and it means again.",
       "play": "Nothing is added at the start.",
-      "repaint": "It has re at the start: do it again.",
+      "repaint": "It has re at the start, and it means again.",
       "paint": "Nothing is added at the start.",
-      "retell": "It has re at the start: do it again.",
+      "retell": "It has re at the start, and it means again.",
       "tell": "Nothing is added at the start."
     },
     "breakers": {
@@ -109,7 +109,7 @@
   "pairs": [
     {
       "word": "refill",
-      "other": "fill"
+      "other": "refold"
     },
     {
       "word": "replay",
@@ -641,12 +641,13 @@
     {
       "id": "re-6",
       "approval": "draft",
-      "text": "The cook and the cub reread the book.",
+      "text": "The cook and the cub can reread the book.",
       "pattern": "re",
       "patternWords": [
         "reread"
       ],
       "needs": [
+        "short-a",
         "short-vowels",
         "ea",
         "oobook",

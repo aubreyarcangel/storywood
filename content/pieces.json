@@ -1956,6 +1956,13 @@
       "silly": false
     },
     {
+      "id": "mechanic",
+      "word": "mechanic",
+      "kind": "person",
+      "pattern": "ch_k",
+      "silly": false
+    },
+    {
       "id": "chameleon",
       "word": "chameleon",
       "kind": "animal",

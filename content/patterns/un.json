@@ -16,8 +16,8 @@
   "source": "Spell Book, where the owner approved it, two of its pages in one, without unhappy, unlucky, unsafe, unwell, unfit, unclean, unkind, undo, disobey, distrust and disconnect.",
   "lesson": {
     "lines": [
-      "un at the start can turn a word around: lock, unlock.",
-      "dis at the start can say not: agree, disagree."
+      "un at the start often makes the opposite: lock, unlock.",
+      "dis does too: agree, disagree."
     ],
     "words": [
       "unlock",
@@ -48,8 +48,8 @@
     ],
     "hint": "Look for a part at the start.",
     "why": {
-      "unlock": "It has un at the start.",
-      "lock": "Nothing is added at the start.",
+      "unlock": "It has un at the start, then lock.",
+      "unload": "It has un at the start, then load.",
       "unzip": "It has un at the start.",
       "zip": "Nothing is added at the start.",
       "untie": "It has un at the start.",
@@ -120,7 +120,7 @@
   "pairs": [
     {
       "word": "unlock",
-      "other": "lock"
+      "other": "unload"
     },
     {
       "word": "unzip",
@@ -852,7 +852,7 @@
         "ou",
         "start-blends",
         "oi",
-        "dbl",
+        "rabbit",
         "ear",
         "un"
       ],

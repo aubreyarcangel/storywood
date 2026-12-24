@@ -14,7 +14,8 @@
   "source": "Spell Book, where the owner approved it, without sadness.",
   "lesson": {
     "lines": [
-      "ness at the end turns a word into the name of something: kind, kindness."
+      "ness at the end makes a naming word: kind, kindness.",
+      "Kindness is being kind."
     ],
     "words": [
       "kindness",
@@ -22,7 +23,9 @@
       "happiness"
     ]
   },
-  "ruleBreakers": [],
+  "ruleBreakers": [
+    "lioness"
+  ],
   "otherSound": null,
   "teaching": {
     "approval": "draft",
@@ -37,7 +40,7 @@
     "hint": "Look for n, e, s, s at the end.",
     "why": {
       "kindness": "It has ness at the end.",
-      "kind": "Nothing is added at the end.",
+      "kindly": "It has ly at the end, not ness.",
       "softness": "It has ness at the end.",
       "soft": "Nothing is added at the end.",
       "goodness": "It has ness at the end.",
@@ -45,7 +48,14 @@
       "fitness": "It has ness at the end.",
       "fit": "Nothing is added at the end."
     },
-    "breakers": null
+    "breakers": {
+      "line": "Surprise! A rule breaker! In lioness, the n belongs to lion, so ness is not a part you can take off. Tap it to hear it.",
+      "words": {
+        "lioness": [
+          "ness"
+        ]
+      }
+    }
   },
   "splitting": {
     "approval": "draft",
@@ -94,7 +104,7 @@
   "pairs": [
     {
       "word": "kindness",
-      "other": "kind"
+      "other": "kindly"
     },
     {
       "word": "softness",
