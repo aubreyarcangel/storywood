@@ -80,3 +80,10 @@ it('draws no person in an emoji on any screen', () => {
   const files = (readdirSync('src', { recursive: true }) as string[]).filter((file) => /\.tsx?$/.test(file) && !file.includes('.test.'))
   expect(files.filter((file) => people.test(readFileSync(`src/${file}`, 'utf8')))).toEqual([])
 })
+
+// A picture is named after what it shows. A doll is a word to read, and its picture looked like a little girl with creepy eyes.
+it('has no picture of a person, a doll or royalty', () => {
+  const pictures = ['pieces', 'sentence'].flatMap((of) => readdirSync(`src/activities/${of}/pictures`).filter((file) => file.endsWith('.webp')))
+  expect(pictures.length).toBeGreaterThan(0)
+  expect(pictures.filter((file) => /\bdolls?\b/.test(file) || wrongWithLine(file.replace('.webp', '').replaceAll('-', ' ')).length > 0)).toEqual([])
+})
