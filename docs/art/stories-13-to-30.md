@@ -50,11 +50,9 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 Make these again even though their files exist. Attach the picture that exists as a reference, keep everything that is not mentioned, and save the
 new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", and leave out what is already listed there.
 
-- stories/the-long-long-scarf-4.png: the scarf has a fringe in the middle, at the bend in front of the stork, so it looks like two scarves. Take that fringe away, so that it is one unbroken scarf from the needles, past the car and through the barn.
-- stories/the-map-to-the-gold-9.png: the words say that the pond, the tree, the hen and the fox are gold, but the pond is blue and the hen is cream. Make the whole pond shine gold and the sky bright gold as on `stories/the-map-to-the-gold-8.png`, with strong golden light all over the tree, the hen, the fox and the crow. They stay easy to recognize.
-- stories/chirp-roar-8.png: the leg the cub stands on ends in a plain stump. Give it a whole foot like the cub's other one, flat on the sand.
-- stories/friends-31.png: two changes. The lit bulbs on the string at the upper right are red, green and pink. Make them yellow, blue and pink in turn, with no red or green one. The chimney of the cake house has red and white stripes. Make it one plain, smooth pink candy chimney, with no stripes and nothing white on top. Keep the other four things exactly as they are. Make this before the three pages below and before any page of The Sticky Key.
-- stories/the-long-string-8.png, stories/the-long-string-9.png and stories/the-long-string-10.png: every lit bulb is yellow, blue or pink, in turn, as on the new `stories/friends-31.png`, and none is red or green. Change the glow around the bulbs to match. On page 9, also take away the frog's small orange nose, which looks like a beak. Keep everything else exactly as it is, the unlit gray bulbs on page 8 too.
+- stories/friends-31.png: change only the chimney of the cake house. Make it one plain, rounded, glossy pink candy chimney, as shiny and chunky as the red candy key, sitting snugly on the icing roof, with no stripes and nothing white on top. Keep everything else exactly as it is, the yellow, blue and pink bulbs too. Make this before any page of The Sticky Key.
+
+**Attach the picture from the newest `claude/project-thread-hkrwsv`**, not the one on your own branch, for these and for every page of a story that is part made: some were corrected there. Bring in that branch first: `git merge FETCH_HEAD`.
 
 ## Look
 
