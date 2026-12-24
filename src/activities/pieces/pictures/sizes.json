@@ -1247,6 +1247,14 @@
     "width": 441,
     "height": 157
   },
+  "purse-open": {
+    "width": 616,
+    "height": 640
+  },
+  "backpack-open": {
+    "width": 593,
+    "height": 638
+  },
   "camel": {
     "width": 571,
     "height": 619

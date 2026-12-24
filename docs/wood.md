@@ -79,7 +79,7 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 - The voice saying a clearing's name when a child walks in.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
 - The eighth clearing, *long words*: its three pictures, then its name in `content/new-clearing-names.json`, its place in `CLEARINGS` and its land in `src/wood/pictures.tsx`. Needed by pattern 40, which sits with the word endings until then.
-- A creature for each pattern after the thirtieth. One without its own picture shows the owl, and `eggs.test.ts` fails until it has one, with its egg.
+- A creature for each pattern after the fifty-fourth. One without its own picture shows the owl, and `eggs.test.ts` fails until it has one, with its egg.
 
 ## How it grows to 82 patterns
 
