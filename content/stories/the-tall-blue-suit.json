@@ -16,7 +16,7 @@
     { "text": "Then a leg went quack! Now Goat had a clue.", "picture": "The goat grins and looks at the pant leg with the orange duck feet" },
     { "text": "Zip! Out came Newt. Zip! Out came Duck. Zip! Out came Frog.", "picture": "The newt, the duck and the frog pop out of the blue suit, laughing, and the goat laughs with them" },
     { "text": "It was such a good joke that Goat got in the suit. Now it had lots of legs!", "picture": "The goat climbs into the blue suit with the newt, the frog and the duck, all grinning" },
-    { "text": "Off went the tall blue suit for a walk, with a grin at the top and a quack in the leg!", "picture": "The blue suit walks off along the sidewalk with the newt and the goat smiling out of the top, and hoofs, frog feet and duck feet below" }
+    { "text": "Off went the tall blue suit for a walk! It had a grin at the top and a quack in the leg.", "picture": "The blue suit walks off along the sidewalk with the newt and the goat smiling out of the top, and hoofs, frog feet and duck feet below" }
   ],
   "questions": [
     { "ask": "What was too big for Newt?", "answer": "suit", "wrong": ["hat", "sock", "bed"] },

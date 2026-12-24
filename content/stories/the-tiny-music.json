@@ -16,7 +16,7 @@
     { "text": "Tiger went fast, and so did the music. Tiger went slow, and so did the music.", "picture": "The tiger trots along with the wagon bumping behind it, and the camel follows with a grin" },
     { "text": "Then Tiger stood still. Ting, ting, ting! The music was in the wagon!", "picture": "The tiger and the camel both turn and look at the basket in the wagon with wide, happy eyes" },
     { "text": "Camel took the lid off the basket. A tiny robot was asleep in it! It did not snore. It went ting, ting, ting!", "picture": "The camel lifts the lid. A tiny robot sleeps curled up on a soft blanket in the basket with a smile" },
-    { "text": "Now the robot was awake. It had a ride on Camel, and it sang for them all the way home.", "picture": "The tiny robot rides on the camel's back and sings, and the tiger pulls the wagon beside them toward a cabin" }
+    { "text": "Now the robot was awake. It took a ride on Camel, and it sang for them all the way home.", "picture": "The tiny robot rides on the camel's back and sings, and the tiger pulls the wagon beside them toward a cabin" }
   ],
   "questions": [
     { "ask": "Who was asleep in the tree?", "answer": "owl", "wrong": ["tiger", "camel", "robot"] },
