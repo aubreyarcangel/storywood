@@ -135,12 +135,14 @@ test('a kid is shown as a baby goat before the first sentence with one, and all 
   const voice = await giveVoice(page)
   await page.goto('/#/sentences/short-i')
   // The sentence before it, with any picture until the right one.
+  const pictures = page.locator('.pictures button')
   await expect(async () => {
     const next = page.getByRole('button', { name: 'Next' })
     if (await next.isVisible()) await next.click({ timeout: 500 })
-    await page.getByRole('button', { name: 'I read it!' }).click({ timeout: 100 })
+    // On a busy machine a tap can land and still run out of time, so what counts is that the pictures came.
+    await page.getByRole('button', { name: 'I read it!' }).click({ timeout: 300 }).catch(() => {})
+    await expect(pictures.first()).toBeVisible({ timeout: 300 })
   }).toPass({ intervals: [50] })
-  const pictures = page.locator('.pictures button')
   await expect(async () => {
     for (let i = 0; i < 4; i++) if (await pictures.nth(i).isEnabled({ timeout: 100 })) await pictures.nth(i).click({ timeout: 300 }).catch(() => {})
     await expect(page.getByRole('button', { name: 'Next' })).toBeVisible({ timeout: 300 })
