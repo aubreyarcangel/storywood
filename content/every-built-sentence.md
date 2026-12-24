@@ -7,18 +7,16 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 |---|---|
 | The cat is on the mat. | hat |
 | The cat has a hat. | ham, bag |
-| The rat is in the van. | on, hat |
+| The rat is in the van. | hat |
 | The man has a map. | cap, can |
 | The bat has a cap. | can, map |
 | The ham is in the pan. | yam, map, van |
-| The rat is on the bag. | van |
 | The rat has a fan. | pan, can |
 | The cat has ham. | jam |
-| The pig is on the mat. | van |
 | The kid has a cap. | map, can |
 | The pig has a hat. | map, can |
 | The kid has a map. | fan |
-| The pig is in the van. | on, hat |
+| The pig is in the van. | hat |
 | The kid has jam. | ham |
 | The pin is in the bag. | pan, fan, hat |
 | The pig has a fan. | can |
@@ -26,7 +24,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The man has a pot. | pan, box |
 | The dog has a box. | bag |
 | The ham is in the pot. | jam, yam, pan |
-| The fox is in the van. | on, hat |
+| The fox is in the van. | hat |
 | The can is in the box. | pan, cap, bag |
 | The dog can hop. | dig, nap |
 | The cub is in the tub. | mud |
@@ -45,14 +43,14 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The kid is in the hut. | tub, bus |
 | The dog has a pot. | pen |
 | The pen is in the cup. | pin, box, pot |
-| The pig is in the bus. | on, bed |
+| The pig is in the bus. | bed |
 | The fish is in the tub. | shell, dish, bus |
 | The hen is in the shed. | shop, ship |
 | The ham is in the dish. | yam, shell, pan |
 | The dog has a ship. | shell |
 | The shell is on the bed. | ship, dish, rug |
 | The fish has a hat. | bag |
-| The fish is in the ship. | on, shop |
+| The fish is in the ship. | shop |
 | The dog can dash to the shed. | shop, ship |
 | The snake is in the cave. | lake, van |
 | The cat has a cape. | cap, cake |
@@ -60,7 +58,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The snake is in the lake. | rake, cave |
 | The pig has a cake. | rake, cane |
 | The kid has a plate. | plane, tape |
-| The snake is in the plane. | on, cave |
+| The snake is in the plane. | cave |
 | The cake is on the plate. | grape, ham, plane |
 | The dog has a bone. | rose, rope |
 | The fox has a note. | bone, rose |
@@ -70,12 +68,12 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The rope is in the hole. | robe, bone, box |
 | The rat is in the robe. | tub |
 | The dog hid the bone. | note, rope |
-| The cow is in the house. | on, mud |
-| The mouse is in the house. | on, bus |
+| The cow is in the house. | mud |
+| The mouse is in the house. | bus |
 | The owl has a gown. | cloud |
 | The clown is in the tub. | bed |
 | The duck has a sock. | rock, lock |
-| The pig is in the truck. | on, tub |
+| The pig is in the truck. | tub |
 | The sock is in the box. | rock, lock, bag |
 | The clock is on the bed. | lock, block, rug |
 | The dog has a stick. | sock, bone |
@@ -83,8 +81,8 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The duck can pick a rose. | lick, rock |
 | The chimp has a chip. | ship, cap |
 | The map is in the chest. | cap, shell, box |
-| The chick is in the shed. | on, shop |
-| The chimp is in the truck. | on, tub |
+| The chick is in the shed. | shop |
+| The chimp is in the truck. | tub |
 | The duck is in the bath. | bed, truck |
 | The moth is on the hat. | rug, cake |
 | The moth is on the rose. | rope |
@@ -182,7 +180,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The shell is in the pail. | cup, bag |
 | The snail has a pail. | peach, bell |
 | The cake is on the tray. | peach, train |
-| The pig is in the train. | on, van |
+| The pig is in the train. | van |
 | The snail is on the leaf. | tray |
 | The pail is on the sand. | peach, desk |
 | The goat is in the boat. | bus, bed |
@@ -249,7 +247,6 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The shell is on the shore. | bell, shed |
 | The horse is in the store. | car, stream |
 | The boat is on the shore. | coat, ship |
-| The bird is on the fern. | barn |
 | The girl can turn the ship. | paint, car |
 | The bird has a shirt. | shell, sock |
 | The purse is in the car. | barn |
@@ -287,7 +284,6 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The gold coin is on the book. | bell, box |
 | The fawn is on the lawn. | fan |
 | The cow has a straw. | star, spoon |
-| The hawk is on the barn. | hat, bus |
 | The goat has a shawl. | shell, shirt |
 | The bike is on the lawn. | kite, rug, roof |
 | The straw is in the glass. | star, spoon, bowl |
@@ -310,12 +306,10 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The horse has a blue tie. | skirt |
 | The cookie is in the jar. | coin, key, pail |
 | The magpie can bake a pie. | cake |
-| The hen is on the hutch. | stool |
 | The cook is in the kitchen. | barn, boat |
 | The cowboy is in the kitchen. | car, pool |
 | The pie is in the kitchen. | pan, cart, cave |
 | The quilt has a blue patch. | coat, bell |
-| The chick is on the hutch. | swing |
 | The badger has a badge. | book, ball |
 | The milk is in the fridge. | boot, clock, bag |
 | The fudge is on the plate. | fork, flag, bench |
@@ -329,14 +323,11 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The juice is in the glass. | pencil, plant, bowl |
 | The blue pencil is on the desk. | spoon, bed |
 | The ice is in the pail. | rice, juice, bowl |
-| The giraffe is on the stage. | beach |
 | The gem is in the box. | jam, ham, bowl |
 | The gerbil has a gem. | drum, jar |
 | The orange is on the plate. | corn, purse, desk |
 | The gerbil is in the boat. | bed |
-| The gerbil has a large hat. | horn |
 | The giraffe is in the barn. | boat, bath |
-| The gerbil can hold a large gem. | bell |
 | The rabbit has a muffin. | mitten, moon |
 | The kitten is in the basket. | mitten, bathtub |
 | The muffin is on the napkin. | mitten, magnet, plate |
@@ -349,7 +340,6 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The camel is in the cabin. | cave, bus |
 | The lemon is in the bowl. | leaf, lamp, box |
 | The duck is in the river. | boat, tub, bed |
-| The tiger has a tiny hat. | large, horn |
 | The melon is on the stool. | moon, muffin, slide |
 | The dog ran around the tree. | up, tent |
 | The mouse ran across the bridge. | under, beach |

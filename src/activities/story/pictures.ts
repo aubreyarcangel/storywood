@@ -3,8 +3,15 @@ import { type Story, type StoryPage, tokens } from '../../content/story'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 
-/* Things a question names whose cut-out is called something else, because sentences need it in more than one color. */
-const CUT_OUTS: Record<string, string> = { ball: 'red-ball', boat: 'red-boat', coat: 'red-coat', leaf: 'green-leaf' }
+/* Things a question names whose cut-out is called something else: sentences need it in more than one color, or one stands for several. */
+const CUT_OUTS: Record<string, string> = {
+  ball: 'red-ball',
+  boat: 'red-boat',
+  coat: 'red-coat',
+  flags: 'flag',
+  leaf: 'green-leaf',
+  socks: 'sock',
+}
 
 /** The picture of a thing by name. Undefined until it has been made and cut (`npm run pictures`), as for a page. */
 export const pictureOf = (name: string): string | undefined =>
