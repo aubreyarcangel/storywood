@@ -1,4 +1,4 @@
-/** Every pattern file, in the order patterns are taught. A new pattern is added here and nowhere else. */
+/** Every pattern file, in the order patterns are taught. A new pattern is added here. Its creature goes in `src/wood/pictures.tsx`. */
 import magicA from '../../content/patterns/a_e.json'
 import ch from '../../content/patterns/ch.json'
 import ck from '../../content/patterns/ck.json'

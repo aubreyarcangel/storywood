@@ -45,9 +45,25 @@ These limits shape only what the lantern lights. A child can always choose anyth
 
 ## The starting check
 
-It goes through the patterns in order. Two right answers find a pattern, two misses do not, and it ends at the second pattern not
-found. A beginner answers four questions. With twelve patterns, nobody answers more than thirty-six,
-and a strong reader answers about twenty-four, which is long. Each question has three choices, so guessing rarely finds a pattern. It does not say whether an answer was right.
+It never asks more than twelve questions, however many patterns there are. Patterns are taught in order, so the check looks for
+the child's place in that order. It starts at the first pattern, jumps ahead after right answers, and closes in on the place
+where they stop. A beginner is done after a few questions, and never gets past the second pattern.
+
+- Patterns before the child's place are found **without being asked about**. Two right answers must be at a pattern or beyond it.
+- One missed pattern can be a gap, so the check looks past it once and leaves it out. It then has fewer
+  questions left, so it may stop short of the child's place.
+- No pattern is asked about more than three times, so a child is never asked for the same word twice.
+- Each question comes from the pattern's close-sounding sets (`closeWords`) once the owner has approved them. Until then, and
+  where there are too few, it has four words from two of the pattern's pairs. It does not say whether an answer was right.
+- A fourth word helps against blind guesses only. A child who hears the first sound but not the pattern is choosing between two
+  words, however many are shown. So the rules count a right answer without the pattern as 35% likely and a slip as 8%, and
+  call a pattern found when they are 85% sure. These are guesses of ours, to check against real use.
+
+In a simulation, a child who never guesses or slips is placed exactly with up to twelve patterns, and at most six too early with
+fifty-five. With twelve patterns, about 7 in 100 beginners who guess blindly are placed three or more patterns too far ahead. For
+beginners who are always down to two words it is about 40 in 100. About one strong reader in ten starts three or more
+patterns too early. The next days' checks bring a pattern back for practice when it was not really known, at most two a day.
+
 Each find is saved at once, so leaving early keeps it. A child who left before the first answer can still have it, from the page for grown-ups.
 
 A pattern found this way is met, not known. Its first check comes the next day, and passing it hatches the creature.

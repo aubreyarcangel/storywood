@@ -2,7 +2,7 @@
 const ages = (creature: string) => [`${creature}-hatching`, `${creature}-baby`, `${creature}-grown`]
 
 export const sheets: Readonly<Record<string, readonly string[]>> = {
-  trees: ['tree-spruce', 'tree-birch', 'tree-plum', 'tree-autumn'],
+  trees: ['tree-green', 'tree-birch', 'tree-plum', 'tree-autumn'],
   'clearings-1': ['clearing-green', 'clearing-birch'],
   'clearings-2': ['clearing-plum', 'clearing-autumn'],
   nest: ['nest', 'egg', 'tile'],

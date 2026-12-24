@@ -7,7 +7,9 @@ export { allPatterns, allSentences }
 const visible = (content: { approval: Approval }) => __SHOW_DRAFTS__ || content.approval === 'approved'
 
 /** What a child can see here, with patterns in the order they are taught. */
-export const patterns = allPatterns.filter(visible)
+export const patterns: readonly Pattern[] = allPatterns
+  .filter(visible)
+  .map((pattern) => (visible(pattern.closeWords) ? pattern : { ...pattern, closeWords: { ...pattern.closeWords, sets: [] } }))
 export const sentences = allSentences.filter(visible)
 
 export const findPattern = (id: PatternId): Pattern | undefined => patterns.find((pattern) => pattern.id === id)
