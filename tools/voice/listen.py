@@ -7,6 +7,7 @@ downloads a model of about 500 MB.
     venv/bin/python tools/voice/listen.py list.tsv --only word/    every recording whose name starts that way
 """
 import argparse
+import codecs
 import json
 import re
 import subprocess
@@ -20,7 +21,10 @@ ROOT = Path(__file__).parent.parent.parent
 CLIPS = 'src/voice/clips.json'
 RATE = 16000
 # Heard anywhere in a recording, these are wrong however the rest reads. "s and h together" was once heard this way.
-RUDE = re.compile(r'\b(ass|arse|shit|damn|hell|piss|dick|cock|tit|tits|bitch|butt|sex\w*|fuck\w*)\b', re.I)
+# Each letter is moved 13 places along, as in content/kind-words.mjs, so that nobody has to read them here.
+RUDE_WORDS = codecs.decode('nff nefr fuvg qnza uryy cvff qvpx pbpx gvg gvgf ovgpu ohgg', 'rot13').split()
+RUDE_STARTS = codecs.decode('frk shpx', 'rot13').split()
+RUDE = re.compile(rf"\b({'|'.join(RUDE_WORDS)}|({'|'.join(RUDE_STARTS)})\w*)\b", re.I)
 
 
 def letters(text):
