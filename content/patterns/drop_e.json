@@ -181,7 +181,7 @@
       "steps": [
         {
           "word": "baking",
-          "decoy": "king"
+          "decoy": "ting"
         },
         {
           "word": "taking",
@@ -194,7 +194,7 @@
       "steps": [
         {
           "word": "hiking",
-          "decoy": "king"
+          "decoy": "ting"
         },
         {
           "word": "biking",
@@ -514,7 +514,7 @@
     {
       "id": "drop_e-3",
       "approval": "approved",
-      "text": "The queen and the pig are skating.",
+      "text": "The robot and the pig are skating.",
       "pattern": "drop_e",
       "patternWords": [
         "skating"
@@ -522,9 +522,8 @@
       "needs": [
         "short-vowels",
         "start-blends",
-        "qu",
-        "ee",
         "ing_end",
+        "tiger",
         "drop_e"
       ],
       "trickyWords": [
@@ -534,15 +533,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "queen-and-pig-are-skating"
+        "id": "robot-and-pig-are-skating"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "cook",
+          "from": "robot",
+          "to": "rabbit",
           "picture": {
             "kind": "drawn",
-            "id": "cook-and-pig-are-skating"
+            "id": "rabbit-and-pig-are-skating"
           }
         },
         {
@@ -550,7 +549,7 @@
           "to": "puppy",
           "picture": {
             "kind": "drawn",
-            "id": "queen-and-puppy-are-skating"
+            "id": "robot-and-puppy-are-skating"
           }
         },
         {
@@ -558,7 +557,7 @@
           "to": "singing",
           "picture": {
             "kind": "drawn",
-            "id": "queen-and-pig-are-singing"
+            "id": "robot-and-pig-are-singing"
           }
         }
       ]

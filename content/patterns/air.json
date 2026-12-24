@@ -404,13 +404,14 @@
     {
       "id": "air-3",
       "approval": "approved",
-      "text": "The fairy has a crown.",
+      "text": "The fairy has a clock.",
       "pattern": "air",
       "patternWords": [
         "fairy"
       ],
       "needs": [
-        "ou",
+        "short-vowels",
+        "ck",
         "start-blends",
         "y_ee",
         "tiger",
@@ -425,7 +426,7 @@
         "kind": "scene",
         "who": "fairy",
         "relation": "has",
-        "place": "crown"
+        "place": "clock"
       },
       "wrong": [
         {
@@ -435,7 +436,7 @@
             "kind": "scene",
             "who": "frog",
             "relation": "has",
-            "place": "crown"
+            "place": "clock"
           }
         },
         {
@@ -445,17 +446,17 @@
             "kind": "scene",
             "who": "fox",
             "relation": "has",
-            "place": "crown"
+            "place": "clock"
           }
         },
         {
-          "from": "crown",
-          "to": "clock",
+          "from": "clock",
+          "to": "block",
           "picture": {
             "kind": "scene",
             "who": "fairy",
             "relation": "has",
-            "place": "clock"
+            "place": "block"
           }
         }
       ]
@@ -806,7 +807,7 @@
     {
       "id": "air-10",
       "approval": "approved",
-      "text": "The king can brush his hair.",
+      "text": "The boy can brush his hair.",
       "pattern": "air",
       "patternWords": [
         "hair"
@@ -815,8 +816,8 @@
         "short-a",
         "short-vowels",
         "sh",
-        "ng",
         "start-blends",
+        "oi",
         "air"
       ],
       "trickyWords": [
@@ -825,15 +826,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-can-brush-his-hair"
+        "id": "boy-can-brush-his-hair"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "kid",
+          "from": "boy",
+          "to": "baker",
           "picture": {
             "kind": "drawn",
-            "id": "kid-can-brush-his-hair"
+            "id": "baker-can-brush-his-hair"
           }
         },
         {
@@ -841,7 +842,7 @@
           "to": "dry",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-dry-his-hair"
+            "id": "boy-can-dry-his-hair"
           }
         },
         {
@@ -849,7 +850,7 @@
           "to": "hat",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-brush-his-hat"
+            "id": "boy-can-brush-his-hat"
           }
         }
       ]

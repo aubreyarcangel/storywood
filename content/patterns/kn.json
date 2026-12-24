@@ -754,7 +754,7 @@
     {
       "id": "kn-9",
       "approval": "approved",
-      "text": "The queen can knit a scarf.",
+      "text": "The cook can knit a scarf.",
       "pattern": "kn",
       "patternWords": [
         "knit"
@@ -763,9 +763,8 @@
         "short-a",
         "short-vowels",
         "start-blends",
-        "qu",
-        "ee",
         "ar",
+        "oobook",
         "kn"
       ],
       "trickyWords": [
@@ -774,15 +773,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "queen-can-knit-scarf"
+        "id": "cook-can-knit-scarf"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "cook",
+          "from": "cook",
+          "to": "gnome",
           "picture": {
             "kind": "drawn",
-            "id": "cook-can-knit-scarf"
+            "id": "gnome-can-knit-scarf"
           }
         },
         {
@@ -790,7 +789,7 @@
           "to": "wash",
           "picture": {
             "kind": "drawn",
-            "id": "queen-can-wash-scarf"
+            "id": "cook-can-wash-scarf"
           }
         },
         {
@@ -798,7 +797,7 @@
           "to": "sock",
           "picture": {
             "kind": "drawn",
-            "id": "queen-can-knit-sock"
+            "id": "cook-can-knit-sock"
           }
         }
       ]
