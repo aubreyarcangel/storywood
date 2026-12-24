@@ -4,6 +4,7 @@ import type { PatternId, Pieces, Word } from '../../content/types'
 import { spelledInSentence } from '../../content/spellings'
 import { hasMet, type ReadingRecord } from '../../record'
 import { SoundedWord } from '../../ui/SoundedWord'
+import { useAskAgain } from '../../ui/useAskAgain'
 import { useSettled } from '../../ui/useSettled'
 import { sayLine, sayWord, type Speech } from '../../voice/speech'
 import { say } from '../../voice/voice'
@@ -49,6 +50,7 @@ export function SillySentence({ pieces, record, first = '', onDone }: Props) {
   const [asking, setAsking] = useState<Blank | undefined>('who')
   const [options, setOptions] = useState(() => optionsFor(readable, {}, 'who'))
   useEffect(() => void say(sayLine(lines.who)), [])
+  useAskAgain(() => say(sayLine(questionFor(asking ?? 'who', silly))), asking === undefined)
 
   function ask(blank: Blank, from: Silly, ...before: readonly Speech[]) {
     setAsking(blank)
@@ -119,7 +121,7 @@ export function SillySentence({ pieces, record, first = '', onDone }: Props) {
           {lines.another}
         </StepButton>
       )}
-      <button type="button" className="quiet-button" onClick={onDone}>
+      <button type="button" className="quiet-button" data-way-out onClick={onDone}>
         {lines.backToReading}
       </button>
     </div>
