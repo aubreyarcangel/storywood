@@ -529,6 +529,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | Eight ducks are in the pond. | two, tub |
 | The horse is in the sleigh. | ship, car |
 | The cow has eight balls. | two, bells |
+| The blue sleigh is on the snow. | yellow, slide, grass |
 | The sleigh is on the road. | slide, sand |
 | The pig has eight cups. | two, cakes |
 | The horse can neigh at the moon. | wink, star |
