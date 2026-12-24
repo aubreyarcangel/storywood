@@ -7,6 +7,8 @@ export interface NextSentenceInput {
   met: ReadonlySet<PatternId>
   /** When each sentence was last read, by id. Any number that grows with time. */
   lastRead: ReadonlyMap<string, number>
+  /** Never read right, and not tried today. The lantern may be asking for one of these. */
+  toRetry?: ReadonlySet<string>
 }
 
 export interface NextSentence {
@@ -19,11 +21,12 @@ export function isReady(sentence: Sentence, met: ReadonlySet<PatternId>): boolea
   return [sentence.pattern, ...sentence.needs].every((pattern) => met.has(pattern))
 }
 
-/** Unread from the pattern, then unread from any other, then whichever was read longest ago. */
-export function nextSentence({ sentences, pattern, met, lastRead }: NextSentenceInput): NextSentence | undefined {
+/** Unread from the pattern, then missed ones from it, then the same from any other, then whichever was read longest ago. */
+export function nextSentence({ sentences, pattern, met, lastRead, toRetry }: NextSentenceInput): NextSentence | undefined {
   const unread = (sentence: Sentence) => !lastRead.has(sentence.id)
+  const missed = (sentence: Sentence) => toRetry?.has(sentence.id)
   const longestAgo = (list: readonly Sentence[]) =>
-    list.find(unread) ?? [...list].sort((a, b) => lastRead.get(a.id)! - lastRead.get(b.id)!)[0]
+    list.find(unread) ?? list.find(missed) ?? [...list].sort((a, b) => lastRead.get(a.id)! - lastRead.get(b.id)!)[0]
 
   const inPattern = sentences.filter((sentence) => sentence.pattern === pattern)
   const ready = sentences.filter((sentence) => isReady(sentence, met))
@@ -32,6 +35,6 @@ export function nextSentence({ sentences, pattern, met, lastRead }: NextSentence
   if (inPattern.length > 0 && readyInPattern.length === 0) {
     return { sentence: longestAgo(inPattern)!, ready: false }
   }
-  const sentence = readyInPattern.find(unread) ?? longestAgo(ready)
+  const sentence = readyInPattern.find(unread) ?? readyInPattern.find(missed) ?? longestAgo(ready)
   return sentence && { sentence, ready: true }
 }

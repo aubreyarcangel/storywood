@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { line } from '../../content/lines'
+import { emptySpace, line } from '../../content/lines'
 import type { SpellingWord } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { Tile } from '../../ui/Tile'
@@ -45,7 +45,7 @@ export function SpellingQuestion({ spelling: { word, tiles }, onAnswer, onDone }
         data-drop
         data-made={spelled || undefined}
         role="img"
-        aria-label={spelling.landed.map((tile) => tiles[tile]).join('') || 'empty'}
+        aria-label={spelling.landed.map((tile) => tiles[tile]).join('') || emptySpace}
       >
         {[...word.text].map((_, place) => {
           const landed = spelling.landed[place]

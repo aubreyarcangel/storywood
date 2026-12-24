@@ -1,6 +1,6 @@
 {
   "approval": "draft",
-  "note": "Everything the app says or shows between words. {word} is always a word from content/words.json. The voice records each line of \"pattern\" whole, once for each word it is used with. A child reads the lines of \"buttons\". \"children\" is the screen that asks who is playing. \"places\" are names a screen reader says.",
+  "note": "Everything the app says or shows between words. {word} is always a word from content/words.json. The voice records each line of \"pattern\" whole, once for each word it is used with. A child reads the lines of \"buttons\". \"children\" is the screen that asks who is playing. \"places\" are names a screen reader says. \"progress\" is for screen readers.",
   "pattern": {
     "lessonTap": "Tap each word to hear it.",
     "pairAsk": "Tap {word}.",
@@ -36,7 +36,8 @@
     "goBack": "Go back",
     "grownUps": "For grown-ups",
     "change": "Change child",
-    "noName": "No name yet"
+    "noName": "No name yet",
+    "keepSafe": "Grown-ups: on an iPad, add Storywood to the home screen first, and always open it from there. That keeps progress safe."
   },
   "places": {
     "wood": "Storywood",
@@ -46,5 +47,10 @@
     "two-letters-one-sound": "Two letters, one sound",
     "magic-e": "Magic e",
     "gliding-vowels": "Gliding vowels"
+  },
+  "progress": {
+    "steps": "{done} of {all} steps done",
+    "questions": "{done} of {all} questions done",
+    "empty": "empty"
   }
 }

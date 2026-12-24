@@ -140,8 +140,8 @@ describe('the next sentence', () => {
   const a = { ...catOnMat, id: 'a', needs: [] }
   const b = { ...a, id: 'b' }
   const sh = { ...a, id: 'c', pattern: 'sh', needs: ['short-a'] }
-  const next = (pattern: string, met: string[], read: [string, number][] = []) => {
-    const found = nextSentence({ sentences: [a, b, sh], pattern, met: new Set(met), lastRead: new Map(read) })
+  const next = (pattern: string, met: string[], read: [string, number][] = [], toRetry: string[] = []) => {
+    const found = nextSentence({ sentences: [a, b, sh], pattern, met: new Set(met), lastRead: new Map(read), toRetry: new Set(toRetry) })
     return found && [found.sentence.id, found.ready]
   }
 
@@ -151,6 +151,9 @@ describe('the next sentence', () => {
   it('then unread ones from other patterns, if ready', () => {
     expect(next('short-a', ['short-a', 'sh'], [['a', 1], ['b', 2]])).toEqual(['c', true])
     expect(next('short-a', ['short-a'], [['a', 1], ['b', 2]])).toEqual(['a', true])
+  })
+  it('goes back to a missed one before one that was read right', () => {
+    expect(next('short-a', ['short-a'], [['a', 1], ['b', 2]], ['b'])).toEqual(['b', true])
   })
   it('then the one read longest ago', () => {
     expect(next('short-a', ['short-a', 'sh'], [['a', 3], ['b', 1], ['c', 2]])).toEqual(['b', true])

@@ -1,17 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import short_a from '../../content/patterns/short-a.json'
-import short_vowels from '../../content/patterns/short-vowels.json'
-import sh from '../../content/patterns/sh.json'
-import a_e from '../../content/patterns/a_e.json'
-import o_e from '../../content/patterns/o_e.json'
-import ou from '../../content/patterns/ou.json'
 import { pictureNames } from '../activities/story/pictures'
+import { patternFiles as patterns } from './pattern-files'
 import { spelled, trickyWord } from './spellings'
 import { allStories } from './stories'
 import { tokens, wordsIn } from './story'
 import { graphemesOf } from './word'
 
-const patterns = [short_a, short_vowels, sh, a_e, o_e, ou]
 /** A reminder, not a filter: the rule is in content/README.md, and a person has to read for it. */
 const NOT_HAPPY = new Set(
   'sad mad bad cry cried afraid scared scary mean hate hurt hit lost stuck alone yell yelled ugh help dead die fell fight sick ill ugly dim'.split(' '),

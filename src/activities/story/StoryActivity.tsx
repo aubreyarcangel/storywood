@@ -147,7 +147,7 @@ function Book({
           {lines.back}
         </button>
         <span className="story-place">
-          {session.page + 1} of {story.pages.length}
+          {lines.pageOf.replace('{page}', String(session.page + 1)).replace('{pages}', String(story.pages.length))}
         </span>
         <button type="button" className="story-button is-main" onClick={() => send({ type: 'turn', by: 1 })}>
           {last && !withPictures ? lines.finishedReading : lines.next}

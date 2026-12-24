@@ -60,6 +60,38 @@ test('the voice answers a child who tapped a word for help', async ({ page }) =>
   await expect.poll(voice.spoken).toContain('Look at this word again.')
 })
 
+/** Misreads *mat*, after tapping it for help or not, and says how many misreadings of short a that left. */
+async function misreadMat(page: Page, withHelp: boolean): Promise<number> {
+  await giveVoice(page)
+  await page.addInitScript(() => {
+    const day = '2026-01-01'
+    const shortA = {
+      metOn: day, metBy: 'lesson', finishedOn: day, practicedOn: day, steps: 0, gapFrom: day,
+      passedCheck: false, wantsPractice: false, readings: [], misreadings: 0,
+    }
+    const record = { patterns: { 'short-a': shortA }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
+    const children = [{ id: 'x', name: 'Ada', addedOn: day, record }]
+    localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
+  })
+  await openSentence(page)
+  await expect(page.getByRole('button', { name: 'I read it!' })).toBeEnabled()
+  // Both taps at once, so that "I read it!" cuts the word short.
+  await page.evaluate((help) => {
+    if (help) document.querySelector<HTMLElement>('.sentence-line [aria-label="mat"]')!.click()
+    document.querySelector<HTMLElement>('.step-button')!.click()
+  }, withHelp)
+  await picture(page, 'The cat is on the hat.').click()
+  return page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.patterns['short-a'].misreadings)
+}
+
+test('a misreading counts against its pattern', async ({ page }) => {
+  expect(await misreadMat(page, false)).toBe(1)
+})
+
+test('a word tapped for help never counts, even when it was cut short', async ({ page }) => {
+  expect(await misreadMat(page, true)).toBe(0)
+})
+
 test('two misses sound the word out and light the answer', async ({ page }) => {
   const voice = await giveVoice(page)
   await openSentence(page)
