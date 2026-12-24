@@ -6,8 +6,9 @@ export const MOST_STARTING_QUESTIONS = 12
 /** A word is never asked twice, so no pattern is asked about more often than it has words. */
 export const MOST_ABOUT_ONE_PATTERN = 3
 /**
- * How often a child gets a pattern right without having it. A blind guess among four words is right one time in four. A child
- * who hears the first sound but not the pattern is down to two words. This is in between.
+ * How often a child gets a pattern right without having it. A blind guess among four words is right one time in four, and
+ * hearing the first and last sounds helps a little even with close-sounding words. Lower, and more beginners start too far
+ * ahead. Higher, and more strong readers start too early.
  */
 const GUESSED_RIGHT = 0.35
 /** How often a child misses a pattern they do have. */
