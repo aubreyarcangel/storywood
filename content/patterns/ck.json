@@ -358,6 +358,7 @@
   "sentences": [
     {
       "id": "ck-1",
+      "approval": "approved",
       "text": "The duck is on the rock.",
       "pattern": "ck",
       "patternWords": [
@@ -413,6 +414,7 @@
     },
     {
       "id": "ck-2",
+      "approval": "approved",
       "text": "The duck has a sock.",
       "pattern": "ck",
       "patternWords": [
@@ -469,6 +471,7 @@
     },
     {
       "id": "ck-3",
+      "approval": "approved",
       "text": "The pig is in the truck.",
       "pattern": "ck",
       "patternWords": [
@@ -523,6 +526,7 @@
     },
     {
       "id": "ck-4",
+      "approval": "approved",
       "text": "The cat is on the block.",
       "pattern": "ck",
       "patternWords": [
@@ -578,6 +582,7 @@
     },
     {
       "id": "ck-5",
+      "approval": "approved",
       "text": "The sock is in the box.",
       "pattern": "ck",
       "patternWords": [
@@ -632,6 +637,7 @@
     },
     {
       "id": "ck-6",
+      "approval": "approved",
       "text": "The clock is on the bed.",
       "pattern": "ck",
       "patternWords": [
@@ -686,6 +692,7 @@
     },
     {
       "id": "ck-7",
+      "approval": "approved",
       "text": "The dog has a stick.",
       "pattern": "ck",
       "patternWords": [
@@ -741,6 +748,7 @@
     },
     {
       "id": "ck-8",
+      "approval": "approved",
       "text": "The black cat is on the truck.",
       "pattern": "ck",
       "patternWords": [
@@ -797,6 +805,7 @@
     },
     {
       "id": "ck-9",
+      "approval": "approved",
       "text": "The lock is on the gate.",
       "pattern": "ck",
       "patternWords": [
@@ -852,6 +861,7 @@
     },
     {
       "id": "ck-10",
+      "approval": "approved",
       "text": "The duck can pick a rose.",
       "pattern": "ck",
       "patternWords": [

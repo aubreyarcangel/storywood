@@ -3,7 +3,7 @@
  *
  *   npm run drafts
  *
- * A draft pattern, story or picture piece is left out of the live site. Buttons and spoken lines cannot be left out,
+ * A draft pattern, sentence, story or picture piece is left out of the live site. Buttons and spoken lines cannot be left out,
  * because the screens need them. So while any of those is a draft, or no pattern is approved, the live site will not
  * build, and Vercel keeps showing the version before it.
  */
@@ -27,14 +27,25 @@ export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; st
   return { leftOut: drafts.filter(canBeLeftOut), stops }
 }
 
+interface Written {
+  approval?: string
+  sentences?: { id: string; approval?: string }[]
+}
+
+/** The sentences an approved pattern goes live without. A draft pattern takes all of its sentences with it. */
+export const draftSentences = (file: string, { approval, sentences = [] }: Written): ContentFile[] =>
+  approval === 'approved'
+    ? sentences.filter((sentence) => sentence.approval !== 'approved').map(({ id }) => ({ file: `${file} (${id})`, approval: 'draft' }))
+    : []
+
 function contentFiles(): ContentFile[] {
   const folder = join(import.meta.dirname, '../content')
   return readdirSync(folder, { recursive: true, encoding: 'utf8' })
     .filter((file) => file.endsWith('.json'))
     .sort()
     .flatMap((file) => {
-      const { approval } = JSON.parse(readFileSync(join(folder, file), 'utf8')) as { approval?: unknown }
-      return typeof approval === 'string' ? [{ file: file.replaceAll('\\', '/'), approval }] : []
+      const written = JSON.parse(readFileSync(join(folder, file), 'utf8')) as Written
+      return written.approval === undefined ? [] : [{ file: file.replaceAll('\\', '/'), approval: written.approval }, ...draftSentences(file, written)]
     })
 }
 

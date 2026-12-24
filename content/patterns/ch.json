@@ -323,6 +323,7 @@
   "sentences": [
     {
       "id": "ch-1",
+      "approval": "approved",
       "text": "The chick is on the bench.",
       "pattern": "ch",
       "patternWords": [
@@ -379,6 +380,7 @@
     },
     {
       "id": "ch-2",
+      "approval": "approved",
       "text": "The chimp has a chip.",
       "pattern": "ch",
       "patternWords": [
@@ -435,6 +437,7 @@
     },
     {
       "id": "ch-3",
+      "approval": "approved",
       "text": "The chimp is on the couch.",
       "pattern": "ch",
       "patternWords": [
@@ -491,6 +494,7 @@
     },
     {
       "id": "ch-4",
+      "approval": "approved",
       "text": "The map is in the chest.",
       "pattern": "ch",
       "patternWords": [
@@ -546,6 +550,7 @@
     },
     {
       "id": "ch-5",
+      "approval": "approved",
       "text": "The chick is in the shed.",
       "pattern": "ch",
       "patternWords": [
@@ -602,6 +607,7 @@
     },
     {
       "id": "ch-6",
+      "approval": "approved",
       "text": "The kid has a chick.",
       "pattern": "ch",
       "patternWords": [
@@ -658,6 +664,7 @@
     },
     {
       "id": "ch-7",
+      "approval": "approved",
       "text": "The chimp is in the truck.",
       "pattern": "ch",
       "patternWords": [
@@ -713,6 +720,7 @@
     },
     {
       "id": "ch-8",
+      "approval": "approved",
       "text": "The chick is on the chest.",
       "pattern": "ch",
       "patternWords": [
@@ -769,6 +777,7 @@
     },
     {
       "id": "ch-9",
+      "approval": "approved",
       "text": "The brown chimp has a cake.",
       "pattern": "ch",
       "patternWords": [
@@ -826,6 +835,7 @@
     },
     {
       "id": "ch-10",
+      "approval": "approved",
       "text": "The chimp and the chick munch lunch.",
       "pattern": "ch",
       "patternWords": [
