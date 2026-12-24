@@ -27,3 +27,5 @@ The cutouts were generated on transparent backgrounds, then flattened onto pure 
 - `stories/the-note-8.png`
 - `stories/the-note-9.png`
 - `stories/the-note-10.png`
+- `sentences/dog-can-dash-to-shed.png`
+- `sentences/pig-can-dash-to-shed.png`
