@@ -1,6 +1,6 @@
 {
   "id": "dbl",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 56,
   "grade": "2",
@@ -32,7 +32,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "hop",
@@ -117,7 +117,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "hopping",
@@ -334,7 +334,7 @@
   "sentences": [
     {
       "id": "dbl-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog and the crab are swimming.",
       "pattern": "dbl",
       "patternWords": [
@@ -385,7 +385,7 @@
     },
     {
       "id": "dbl-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat is clapping with the frog.",
       "pattern": "dbl",
       "patternWords": [
@@ -436,7 +436,7 @@
     },
     {
       "id": "dbl-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat and the kid are napping on the couch.",
       "pattern": "dbl",
       "patternWords": [
@@ -488,7 +488,7 @@
     },
     {
       "id": "dbl-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog is digging in the sun.",
       "pattern": "dbl",
       "patternWords": [
@@ -536,7 +536,7 @@
     },
     {
       "id": "dbl-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat and the king are running in the field.",
       "pattern": "dbl",
       "patternWords": [
@@ -588,7 +588,7 @@
     },
     {
       "id": "dbl-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat and the kid napped on the couch.",
       "pattern": "dbl",
       "patternWords": [
@@ -639,7 +639,7 @@
     },
     {
       "id": "dbl-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The whale is swimming with the duck.",
       "pattern": "dbl",
       "patternWords": [
@@ -692,7 +692,7 @@
     },
     {
       "id": "dbl-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The ducks and the frogs are swimming in the lake.",
       "pattern": "dbl",
       "patternWords": [
@@ -745,7 +745,7 @@
     },
     {
       "id": "dbl-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The rabbit is hopping on the bed.",
       "pattern": "dbl",
       "patternWords": [
@@ -795,7 +795,7 @@
     },
     {
       "id": "dbl-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The robot is mopping the kitchen.",
       "pattern": "dbl",
       "patternWords": [

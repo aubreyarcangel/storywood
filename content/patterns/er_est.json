@@ -1,6 +1,6 @@
 {
   "id": "er_est",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 58,
   "grade": "2",
@@ -31,7 +31,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "tall",
@@ -112,7 +112,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "taller",
@@ -362,7 +362,7 @@
   "sentences": [
     {
       "id": "er_est-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The giraffe is taller than the goat.",
       "pattern": "er_est",
       "patternWords": [
@@ -414,7 +414,7 @@
     },
     {
       "id": "er_est-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog is bigger than the frog.",
       "pattern": "er_est",
       "patternWords": [
@@ -465,7 +465,7 @@
     },
     {
       "id": "er_est-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The ball is smaller than the box.",
       "pattern": "er_est",
       "patternWords": [
@@ -517,7 +517,7 @@
     },
     {
       "id": "er_est-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The moose is taller than the mouse.",
       "pattern": "er_est",
       "patternWords": [
@@ -569,7 +569,7 @@
     },
     {
       "id": "er_est-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has the tallest hat.",
       "pattern": "er_est",
       "patternWords": [
@@ -620,7 +620,7 @@
     },
     {
       "id": "er_est-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck has the smallest boat.",
       "pattern": "er_est",
       "patternWords": [
@@ -673,7 +673,7 @@
     },
     {
       "id": "er_est-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hen has the biggest egg.",
       "pattern": "er_est",
       "patternWords": [
@@ -722,7 +722,7 @@
     },
     {
       "id": "er_est-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kite is higher than the tree.",
       "pattern": "er_est",
       "patternWords": [
@@ -774,7 +774,7 @@
     },
     {
       "id": "er_est-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The rabbit is faster than the snail.",
       "pattern": "er_est",
       "patternWords": [
@@ -827,7 +827,7 @@
     },
     {
       "id": "er_est-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub can jump higher than the crab.",
       "pattern": "er_est",
       "patternWords": [

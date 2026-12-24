@@ -1,6 +1,6 @@
 {
   "id": "er_who",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 61,
   "grade": "2",
@@ -30,7 +30,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "teach",
@@ -65,7 +65,7 @@
     }
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split before the part at the end.",
@@ -130,7 +130,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "teacher",
@@ -384,7 +384,7 @@
   "sentences": [
     {
       "id": "er_who-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The farmer is in the barn.",
       "pattern": "er_who",
       "patternWords": [
@@ -442,7 +442,7 @@
     },
     {
       "id": "er_who-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The painter is on the ladder.",
       "pattern": "er_who",
       "patternWords": [
@@ -505,7 +505,7 @@
     },
     {
       "id": "er_who-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The teacher has a red book.",
       "pattern": "er_who",
       "patternWords": [
@@ -566,7 +566,7 @@
     },
     {
       "id": "er_who-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The baker has a pie.",
       "pattern": "er_who",
       "patternWords": [
@@ -623,7 +623,7 @@
     },
     {
       "id": "er_who-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The farmer is in the truck.",
       "pattern": "er_who",
       "patternWords": [
@@ -683,7 +683,7 @@
     },
     {
       "id": "er_who-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The painter has a blue hat.",
       "pattern": "er_who",
       "patternWords": [
@@ -745,7 +745,7 @@
     },
     {
       "id": "er_who-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The swimmer is in the pool.",
       "pattern": "er_who",
       "patternWords": [
@@ -804,7 +804,7 @@
     },
     {
       "id": "er_who-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The teacher is on the stage.",
       "pattern": "er_who",
       "patternWords": [
@@ -866,7 +866,7 @@
     },
     {
       "id": "er_who-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The farmer and the teacher dance in the barn.",
       "pattern": "er_who",
       "patternWords": [
@@ -921,7 +921,7 @@
     },
     {
       "id": "er_who-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The baker can make a cake for the painter.",
       "pattern": "er_who",
       "patternWords": [

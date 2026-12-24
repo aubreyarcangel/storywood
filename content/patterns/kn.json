@@ -1,6 +1,6 @@
 {
   "id": "kn",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 65,
   "grade": "2",
@@ -29,7 +29,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "knee",
@@ -112,7 +112,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "knee",
@@ -294,7 +294,7 @@
   "sentences": [
     {
       "id": "kn-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The knight is on the donkey.",
       "pattern": "kn",
       "patternWords": [
@@ -352,7 +352,7 @@
     },
     {
       "id": "kn-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gnome is on the log.",
       "pattern": "kn",
       "patternWords": [
@@ -408,7 +408,7 @@
     },
     {
       "id": "kn-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gnat is on the rose.",
       "pattern": "kn",
       "patternWords": [
@@ -465,7 +465,7 @@
     },
     {
       "id": "kn-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The sign is on the gate.",
       "pattern": "kn",
       "patternWords": [
@@ -521,7 +521,7 @@
     },
     {
       "id": "kn-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The knight has a gem.",
       "pattern": "kn",
       "patternWords": [
@@ -579,7 +579,7 @@
     },
     {
       "id": "kn-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gnome is in the boat.",
       "pattern": "kn",
       "patternWords": [
@@ -636,7 +636,7 @@
     },
     {
       "id": "kn-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gnome has a green hat.",
       "pattern": "kn",
       "patternWords": [
@@ -695,7 +695,7 @@
     },
     {
       "id": "kn-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The knight is in the wagon.",
       "pattern": "kn",
       "patternWords": [
@@ -753,7 +753,7 @@
     },
     {
       "id": "kn-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The queen can knit a scarf.",
       "pattern": "kn",
       "patternWords": [
@@ -805,7 +805,7 @@
     },
     {
       "id": "kn-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gnome can knock on the gate.",
       "pattern": "kn",
       "patternWords": [

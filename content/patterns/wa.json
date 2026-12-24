@@ -1,6 +1,6 @@
 {
   "id": "wa",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 64,
   "grade": "2",
@@ -31,7 +31,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "want",
@@ -118,7 +118,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "want",
@@ -396,7 +396,7 @@
   "sentences": [
     {
       "id": "wa-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The swan is in the lake.",
       "pattern": "wa",
       "patternWords": [
@@ -453,7 +453,7 @@
     },
     {
       "id": "wa-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The worm is on the leaf.",
       "pattern": "wa",
       "patternWords": [
@@ -509,7 +509,7 @@
     },
     {
       "id": "wa-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The watch is in the box.",
       "pattern": "wa",
       "patternWords": [
@@ -565,7 +565,7 @@
     },
     {
       "id": "wa-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fairy has a wand.",
       "pattern": "wa",
       "patternWords": [
@@ -624,7 +624,7 @@
     },
     {
       "id": "wa-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The waffle is on the plate.",
       "pattern": "wa",
       "patternWords": [
@@ -683,7 +683,7 @@
     },
     {
       "id": "wa-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The worm has a red hat.",
       "pattern": "wa",
       "patternWords": [
@@ -740,7 +740,7 @@
     },
     {
       "id": "wa-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The swan is on the sand.",
       "pattern": "wa",
       "patternWords": [
@@ -798,7 +798,7 @@
     },
     {
       "id": "wa-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The wallet is on the desk.",
       "pattern": "wa",
       "patternWords": [
@@ -855,7 +855,7 @@
     },
     {
       "id": "wa-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck and the swan wash the car.",
       "pattern": "wa",
       "patternWords": [
@@ -907,7 +907,7 @@
     },
     {
       "id": "wa-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub can watch the worm.",
       "pattern": "wa",
       "patternWords": [

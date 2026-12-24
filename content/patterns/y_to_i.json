@@ -1,6 +1,6 @@
 {
   "id": "y_to_i",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 59,
   "grade": "2",
@@ -32,7 +32,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "puppies",
@@ -120,7 +120,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "babies",
@@ -359,7 +359,7 @@
   "sentences": [
     {
       "id": "y_to_i-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The puppies are in the basket.",
       "pattern": "y_to_i",
       "patternWords": [
@@ -417,7 +417,7 @@
     },
     {
       "id": "y_to_i-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bunnies are on the bench.",
       "pattern": "y_to_i",
       "patternWords": [
@@ -475,7 +475,7 @@
     },
     {
       "id": "y_to_i-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The ponies are in the barn.",
       "pattern": "y_to_i",
       "patternWords": [
@@ -533,7 +533,7 @@
     },
     {
       "id": "y_to_i-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The ladies are on the stage.",
       "pattern": "y_to_i",
       "patternWords": [
@@ -593,7 +593,7 @@
     },
     {
       "id": "y_to_i-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The candies are in the jar.",
       "pattern": "y_to_i",
       "patternWords": [
@@ -652,7 +652,7 @@
     },
     {
       "id": "y_to_i-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The puppies are on the couch.",
       "pattern": "y_to_i",
       "patternWords": [
@@ -711,7 +711,7 @@
     },
     {
       "id": "y_to_i-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The ponies are in the field.",
       "pattern": "y_to_i",
       "patternWords": [
@@ -769,7 +769,7 @@
     },
     {
       "id": "y_to_i-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bunnies are in the wagon.",
       "pattern": "y_to_i",
       "patternWords": [
@@ -828,7 +828,7 @@
     },
     {
       "id": "y_to_i-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bunnies and the puppies hop on the bed.",
       "pattern": "y_to_i",
       "patternWords": [
@@ -878,7 +878,7 @@
     },
     {
       "id": "y_to_i-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The ladies and the ponies dance on the stage.",
       "pattern": "y_to_i",
       "patternWords": [

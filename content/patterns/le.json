@@ -1,6 +1,6 @@
 {
   "id": "le",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 55,
   "grade": "2",
@@ -25,7 +25,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "little",
@@ -53,7 +53,7 @@
     "breakers": null
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split before the letter that comes before l and e.",
@@ -122,7 +122,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "little",
@@ -395,7 +395,7 @@
   "sentences": [
     {
       "id": "le-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The apple is on the table.",
       "pattern": "le",
       "patternWords": [
@@ -454,7 +454,7 @@
     },
     {
       "id": "le-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The turtle has a purple hat.",
       "pattern": "le",
       "patternWords": [
@@ -513,7 +513,7 @@
     },
     {
       "id": "le-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The candle is on the cake.",
       "pattern": "le",
       "patternWords": [
@@ -571,7 +571,7 @@
     },
     {
       "id": "le-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck is in the puddle.",
       "pattern": "le",
       "patternWords": [
@@ -628,7 +628,7 @@
     },
     {
       "id": "le-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bottle is on the table.",
       "pattern": "le",
       "patternWords": [
@@ -686,7 +686,7 @@
     },
     {
       "id": "le-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The beetle is on the leaf.",
       "pattern": "le",
       "patternWords": [
@@ -744,7 +744,7 @@
     },
     {
       "id": "le-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The turtle is in the puddle.",
       "pattern": "le",
       "patternWords": [
@@ -803,7 +803,7 @@
     },
     {
       "id": "le-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pickle is on the plate.",
       "pattern": "le",
       "patternWords": [
@@ -861,7 +861,7 @@
     },
     {
       "id": "le-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The turtle and the frog paddle the boat.",
       "pattern": "le",
       "patternWords": [
@@ -915,7 +915,7 @@
     },
     {
       "id": "le-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king can juggle the balls.",
       "pattern": "le",
       "patternWords": [

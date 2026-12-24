@@ -1,6 +1,6 @@
 {
   "id": "air",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 62,
   "grade": "2",
@@ -28,7 +28,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "chair",
@@ -104,7 +104,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "chair",
@@ -288,7 +288,7 @@
   "sentences": [
     {
       "id": "air-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat is on the chair.",
       "pattern": "air",
       "patternWords": [
@@ -345,7 +345,7 @@
     },
     {
       "id": "air-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hare is on the stairs.",
       "pattern": "air",
       "patternWords": [
@@ -403,7 +403,7 @@
     },
     {
       "id": "air-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fairy has a crown.",
       "pattern": "air",
       "patternWords": [
@@ -462,7 +462,7 @@
     },
     {
       "id": "air-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig is on the stairs.",
       "pattern": "air",
       "patternWords": [
@@ -519,7 +519,7 @@
     },
     {
       "id": "air-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hat is on the chair.",
       "pattern": "air",
       "patternWords": [
@@ -576,7 +576,7 @@
     },
     {
       "id": "air-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fairy is in the airplane.",
       "pattern": "air",
       "patternWords": [
@@ -637,7 +637,7 @@
     },
     {
       "id": "air-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hare has a red chair.",
       "pattern": "air",
       "patternWords": [
@@ -695,7 +695,7 @@
     },
     {
       "id": "air-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The red square is on the book.",
       "pattern": "air",
       "patternWords": [
@@ -752,7 +752,7 @@
     },
     {
       "id": "air-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hare and the fairy share a cake.",
       "pattern": "air",
       "patternWords": [
@@ -805,7 +805,7 @@
     },
     {
       "id": "air-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king can brush his hair.",
       "pattern": "air",
       "patternWords": [
