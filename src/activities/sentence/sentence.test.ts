@@ -82,6 +82,11 @@ describe('sentence content', () => {
       { picture: { kind: 'scene', who: 'wet-cat', relation: 'in', place: 'bag' } },
       '"wet-cat in bag" may not be shown',
     ],
+    [
+      'a wrong picture that is also true after a not',
+      { words: catOnMat.words.map((word) => (word.text === 'is' ? { ...word, text: "isn't" } : word)) },
+      '"mat" becomes "hat" after a not, so its picture could be right too',
+    ],
   ]
   it.each(broken)('catches %s', (_what, change, problem) => {
     expect(checkSentence({ ...catOnMat, ...change }, pieces)).toContain(problem)
