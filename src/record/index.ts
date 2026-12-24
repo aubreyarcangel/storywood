@@ -24,9 +24,13 @@ export {
   readinessOf,
   shelfOf,
   suggest,
+  trickyWordBack,
   viewPattern,
+  viewTrickyWord,
   warmUpFor,
   type PatternView,
   type Readiness,
   type Suggestion,
+  type TrickyWordBack,
+  type TrickyWordView,
 } from './offer'

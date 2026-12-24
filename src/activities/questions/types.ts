@@ -9,4 +9,6 @@ export interface QuestionProps {
   onAnswer?: (answer: Answer) => void
   /** The right answer has been found and said. */
   onDone: () => void
+  /** Goes on without an answer. Give it where having no sound must not stop the child, and it shows only then. */
+  onSkip?: () => void
 }

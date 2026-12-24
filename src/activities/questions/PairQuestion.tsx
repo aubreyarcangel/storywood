@@ -3,6 +3,7 @@ import { line } from '../../content/lines'
 import type { Pattern, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { Letters } from '../../ui/Letters'
+import { NextButton } from '../../ui/NextButton'
 import { usePrompt } from '../../ui/usePrompt'
 import { useSoundOut } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
@@ -10,16 +11,18 @@ import { say } from '../../voice/voice'
 import type { QuestionProps } from './types'
 
 interface Props extends QuestionProps {
-  shown: readonly [Word, Word]
+  /** Two words, or four. */
+  shown: readonly Word[]
   asked: Word
   /** The pattern's sounds. Their letters light up once the child has answered. */
   lit?: Pattern | undefined
 }
 
 /** Hear a word, and tap it. */
-export function PairQuestion({ shown, asked, lit, onAnswer, onDone }: Props) {
+export function PairQuestion({ shown, asked, lit, onAnswer, onDone, onSkip }: Props) {
   const { sounding, soundOut, settle } = useSoundOut()
-  const [missed, setMissed] = useState(false)
+  const [wrong, setWrong] = useState<readonly string[]>([])
+  const missed = wrong.length > 0
   const [found, setFound] = useState(false)
   const { heard, unheard, ask } = usePrompt([sayLine(line('pairAsk', asked))], found)
 
@@ -33,14 +36,14 @@ export function PairQuestion({ shown, asked, lit, onAnswer, onDone }: Props) {
       if ((await say(sayLine(line('yes', asked)))) !== 'cut') onDone()
       return
     }
-    setMissed(true)
+    setWrong([...wrong, word.text])
     if ((await soundOut(asked, [sayLine(line('pairMiss', word))])) !== 'cut') settle()
   }
 
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} disabled={found} />
-      <div className="pair">
+      <div className="pair" data-count={shown.length}>
         {shown.map((word) => {
           const isAsked = word.text === asked.text
           return (
@@ -50,7 +53,7 @@ export function PairQuestion({ shown, asked, lit, onAnswer, onDone }: Props) {
               className="word-card"
               aria-label={word.text}
               data-found={(isAsked && found) || undefined}
-              data-wrong={(!isAsked && missed) || undefined}
+              data-wrong={wrong.includes(word.text) || undefined}
               data-hinted={(isAsked && missed && !found) || undefined}
               aria-disabled={!heard}
               onClick={() => void choose(word)}
@@ -60,6 +63,7 @@ export function PairQuestion({ shown, asked, lit, onAnswer, onDone }: Props) {
           )
         })}
       </div>
+      {unheard && onSkip && <NextButton onNext={onSkip} />}
     </div>
   )
 }

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { emptySpace, line } from '../../content/lines'
 import type { SpellingWord } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
+import { NextButton } from '../../ui/NextButton'
 import { Tile } from '../../ui/Tile'
 import { usePrompt } from '../../ui/usePrompt'
 import { soundsOf } from '../../ui/useSoundOut'
@@ -15,7 +16,7 @@ interface Props extends QuestionProps {
 }
 
 /** Hear a word, and build it from wooden letters. */
-export function SpellingQuestion({ spelling: { word, tiles }, onAnswer, onDone }: Props) {
+export function SpellingQuestion({ spelling: { word, tiles }, onAnswer, onDone, onSkip }: Props) {
   const [spelling, setSpelling] = useState(() => startSpelling(word.text, tiles))
   const [justMissed, setJustMissed] = useState<number | null>(null)
   const spelled = isSpelled(spelling)
@@ -74,6 +75,7 @@ export function SpellingQuestion({ spelling: { word, tiles }, onAnswer, onDone }
           />
         ))}
       </div>
+      {unheard && onSkip && <NextButton onNext={onSkip} />}
     </div>
   )
 }

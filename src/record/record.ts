@@ -68,8 +68,21 @@ export interface ReadingRecord {
   bookmarks: Record<StoryId, unknown>
   /** The day each tricky word was taught. */
   trickyWords: Record<string, Day>
+  /** How each tricky word has gone since it was taught. One that has not come back yet has no entry. */
+  trickyWordChecks?: Record<string, TrickyWordRecord>
   /** Checks done one after another, with no reading, lesson or practice since. It counts only on that day. */
   checksInARow?: ChecksInARow
+}
+
+export interface TrickyWordRecord {
+  /** How many times the child has remembered it after a gap. Never goes down. */
+  steps: number
+  /** The day the wait for the next time is counted from. */
+  gapFrom: Day
+  /** The last day it was asked, right or not. */
+  checkedOn?: Day
+  practicedOn?: Day
+  wantsPractice: boolean
 }
 
 export interface ChecksInARow {
@@ -91,6 +104,10 @@ export type RecordEvent =
   | { type: 'starting check found'; found: readonly PatternId[] }
   | { type: 'starting check finished'; found: readonly PatternId[] }
   | { type: 'tricky word taught'; word: string }
+  /** A tricky word came back on a later day. Do not send it for a word a grown-up may have helped with. */
+  | { type: 'tricky word asked'; word: string; answer: Answer }
+  /** A tricky word that was missed has been shown and built again. */
+  | { type: 'tricky word practiced'; word: string }
   | {
       type: 'sentence answered'
       sentence: SentenceId
@@ -119,14 +136,29 @@ export function emptyRecord(): ReadingRecord {
   return { patterns: {}, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
 }
 
+/** How a tricky word stands, or undefined before it is taught. */
+export function trickyWordRecord(record: ReadingRecord, word: string): TrickyWordRecord | undefined {
+  const taughtOn = own(record.trickyWords, word)
+  if (taughtOn === undefined) return undefined
+  return own(record.trickyWordChecks ?? {}, word) ?? { steps: 0, gapFrom: taughtOn, wantsPractice: false }
+}
+
 export const hasMet = (record: ReadingRecord, pattern: PatternId): boolean => Object.hasOwn(record.patterns, pattern)
 
 /** The first day a check on this pattern can come, or undefined while its first lesson is unfinished. */
 export function checkDueOn(pattern: PatternRecord): Day | undefined {
   if (!pattern.finishedOn && pattern.metBy === 'lesson') return undefined
-  const gap = CHECK_GAPS[Math.min(pattern.steps, CHECK_GAPS.length - 1)]!
-  return addDays(pattern.gapFrom, gap)
+  return endOfGap(pattern)
 }
+
+/** The day the wait after the last step is over. */
+export function endOfGap({ steps, gapFrom }: Pick<PatternRecord, 'steps' | 'gapFrom'>): Day {
+  return addDays(gapFrom, CHECK_GAPS[Math.min(steps, CHECK_GAPS.length - 1)]!)
+}
+
+/** Like a pattern's check, it must also be on a later day than the last practice and the last try. */
+export const isTrickyWordDue = (word: TrickyWordRecord, today: Day): boolean =>
+  endOfGap(word) <= today && (word.practicedOn ?? '') < today && (word.checkedOn ?? '') < today
 
 /** A check must also be on a later day than the last practice and the last try. */
 export function isCheckDue(pattern: PatternRecord, today: Day): boolean {
@@ -221,6 +253,21 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
     case 'tricky word taught':
       if (own(record.trickyWords, event.word)) return record
       return { ...record, trickyWords: { ...record.trickyWords, [event.word]: today } }
+
+    case 'tricky word asked': {
+      const word = trickyWordRecord(record, event.word)
+      if (!word || event.answer === 'unheard' || !isTrickyWordDue(word, today)) return record
+      return withTrickyWord(record, event.word, {
+        ...word,
+        ...(event.answer === 'right' ? { steps: word.steps + 1, gapFrom: today } : { wantsPractice: true }),
+        checkedOn: today,
+      })
+    }
+
+    case 'tricky word practiced': {
+      const word = trickyWordRecord(record, event.word)
+      return word ? withTrickyWord(record, event.word, { ...word, wantsPractice: false, practicedOn: today }) : record
+    }
 
     case 'sentence answered': {
       const sentence = catalog.sentences.find((s) => s.id === event.sentence)
@@ -351,6 +398,10 @@ function withMisreading(record: ReadingRecord, ids: readonly PatternId[]): Readi
 
 function withPattern(record: ReadingRecord, id: PatternId, pattern: PatternRecord): ReadingRecord {
   return { ...record, patterns: { ...record.patterns, [id]: pattern } }
+}
+
+function withTrickyWord(record: ReadingRecord, text: string, word: TrickyWordRecord): ReadingRecord {
+  return { ...record, trickyWordChecks: { ...record.trickyWordChecks, [text]: word } }
 }
 
 const without = (ids: readonly PatternId[], taken: readonly PatternId[] = []) => ids.filter((id) => !taken.includes(id))

@@ -56,7 +56,8 @@ Said of a sentence or story whose every pattern the child has already met. One t
 _Avoid_: Unlocked, available
 
 **Tricky word**:
-A common word the child cannot yet sound out, such as *said*. It is taught by itself before a sentence or story uses it.
+A common word the child cannot yet sound out, such as *said*. It is taught by itself before a sentence or story uses it, and
+comes back on later days to be found or built.
 _Avoid_: Sight word, heart word
 
 **Read-to-me**:

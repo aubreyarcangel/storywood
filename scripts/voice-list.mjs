@@ -17,9 +17,10 @@ const said = allPatterns
 
 if (!only) {
   const { SOUNDS } = await load('/src/content/sounds.ts')
-  const { checkLines, sentenceLines } = await load('/src/content/lines.ts')
+  const { checkLines, line, sentenceLines } = await load('/src/content/lines.ts')
   const { allPieces } = await load('/src/content/pieces.ts')
   const { allStories, lines: storyLines } = await load('/src/content/stories.ts')
+  const { allTrickyWordPractice } = await load('/src/content/tricky-word-practice.ts')
   const { default: words } = await load('/content/words.json')
   const { default: tricky } = await load('/content/tricky-words.json')
   const { whoChoices, relationChoices, placeChoices, sillyHalves } = await load('/src/activities/sentence/silly.ts')
@@ -37,6 +38,10 @@ if (!only) {
       ...tricky.words.map(({ line }) => line),
       ...allSentences.map(({ text }) => text),
       ...Object.values(checkLines),
+      ...allTrickyWordPractice.flatMap(({ tricky: { word }, others, spelling }) => [
+        ...['pairAsk', 'yes', ...(spelling ? ['spellAsk'] : [])].map((name) => line(name, word)),
+        ...others.map((other) => line('pairMiss', other)),
+      ]),
       ...Object.entries(storyLines).filter(([name, line]) => name !== 'approval' && !line.includes('{')).map(([, line]) => line),
       ...allStories.flatMap(({ title, pages, questions }) => [
         title,

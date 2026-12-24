@@ -7,6 +7,7 @@ import { BackToWood } from '../../ui/BackToWood'
 import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
+import { ComeBack, wordComingBack } from '../questions/ComeBack'
 import type { ActivityProps } from '../types'
 import { sentenceLines as lines } from '../../content/lines'
 import { nextSentence } from './nextSentence'
@@ -28,6 +29,7 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
   const [readNow, setReadNow] = useState<readonly string[]>([])
   const [round, setRound] = useState(() => begin(record, pattern, []))
   const latest = useRef(round)
+  const [back, setBack] = useState(() => backBefore(round, record))
   const [turn, setTurn] = useState(0)
   const [silly, setSilly] = useState(false)
 
@@ -70,7 +72,9 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
 
   function next() {
     hush()
-    show(begin(record, pattern, readNow))
+    const upNext = begin(record, pattern, readNow)
+    show(upNext)
+    setBack(backBefore(upNext, record))
     setTurn(turn + 1)
     setSilly(readNow.length % READ_BEFORE_SILLY === 0)
   }
@@ -80,6 +84,8 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
       <BackToWood onLeave={onLeave} />
       {silly ? (
         <SillySentence pieces={pieces} record={record} first={patterns[0]?.id} onDone={() => setSilly(false)} />
+      ) : back ? (
+        <ComeBack key={turn} back={back} report={report} onDone={() => setBack(undefined)} />
       ) : (
         <ReadAndChoose
           // A new sentence starts from a clean screen. An answer does not, or it would hush what the voice says back.
@@ -97,6 +103,9 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
     </main>
   )
 }
+
+/** No word comes back when the sentence brings new ones to learn. */
+const backBefore = (round: Round | undefined, record: ReadingRecord) => (round?.toTeach.length === 0 ? wordComingBack(record) : undefined)
 
 function begin(record: ReadingRecord, pattern: PatternId | undefined, readNow: readonly string[]): Round | undefined {
   const lastRead = new Map(Object.entries(record.sentences).map(([id, { lastReadOn }]) => [id, Date.parse(lastReadOn)]))

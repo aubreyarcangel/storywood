@@ -6,6 +6,9 @@ Everything a child reads or hears about words and sentences. `node content/check
   An ending added to a word has a plus (`c a t +s`), so the s of *cats* is not the s of *bus*.
 - `tricky-words.json`: words taught by themselves, spelled the same way in `parts`. `odd` holds the letters that do not say what they should.
   A word added after the owner read the file is marked `draft` itself.
+- `tricky-word-practice.json`: how a tricky word comes back on a later day. `others` are three real words it is found beside, and `tiles` are its
+  letters and one more. No tile may be right by ear: no `e` for *said*. *Two* has none, because *to* sounds the same, so it is only ever found. Every tricky word of two letters or more needs an entry.
+  Until the file is `approved`, no word comes back on the live site.
 - `patterns/<id>.json`: a pattern's lesson, words, pairs, chains, spelling tiles and sentences. A chain step that takes a
   letter away has no decoy. A wrong tile never lands, so a tray never shows a word that is not in the list.
 - `graphemes` in a pattern are the spellings it teaches. `f r` is two in a row. `where` keeps them to the `start` or `end` of a word.
