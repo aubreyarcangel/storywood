@@ -11,10 +11,11 @@ const SIZE = 400
 /** How much more than one square is cut, to blend its edges so that they meet when it repeats. */
 const OVER = 100
 
-/** The colors are written again in `question.css` and `base.css`, to show until the pictures arrive. */
+/** The colors are written again in `base.css`, to show until the pictures arrive. */
 const FELTS = {
   cream: { color: [250, 244, 230], strength: 0.45 },
   spruce: { color: [31, 74, 61], strength: 0.8 },
+  water: { color: [143, 195, 228], strength: 0.5 },
 }
 
 /** How much lighter or darker the fibers are than the felt around them. */

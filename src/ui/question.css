@@ -111,6 +111,7 @@
 .tricky-word,
 .pattern-letters,
 .sentence,
+.sentence-line,
 .end-word {
   --thread: url('./pictures/thread-gold.svg');
   position: relative;
@@ -128,6 +129,7 @@
 .tricky-word::after,
 .pattern-letters::after,
 .sentence::after,
+.sentence-line::after,
 .end-word::after {
   content: '';
   position: absolute;
@@ -146,6 +148,7 @@
   .tricky-word,
   .pattern-letters,
   .sentence,
+  .sentence-line,
   .end-word {
     border-radius: 15px;
   }
@@ -157,6 +160,7 @@
   .tricky-word::after,
   .pattern-letters::after,
   .sentence::after,
+  .sentence-line::after,
   .end-word::after {
     inset: -3.75px;
     border-width: 25px;
@@ -214,7 +218,8 @@
 
 /* The picture of a maple block, stretched in the middle so that its corners stay round. */
 .board::before,
-.tile::before {
+.tile::before,
+.word-tile::before {
   content: '';
   position: absolute;
   inset: 0;
