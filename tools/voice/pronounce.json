@@ -84,7 +84,7 @@
     "have": "after yes", "trunk": "after yes", "chimp": "after yes", "koala": "after yes", "lick": "after yes", "cave": "after yes", "break": "after yes", "tent": "after yes",
     "six": "after yes", "love": "after yes 0.88", "I": "after yes 0.88", "blink": "after yes 0.88", "a": "after yes", "pit": 0.88, "bin": 1.12, "bunk": 1.12,
     "at": 0.92, "keep": "after yes 0.88", "quick": "after yes 0.88", "chin": "after yes 0.88", "shall": "after yes 0.96", "Make sit.": 0.88, "Yes! zip.": "after yes 0.75", "Yes! dig.": "after yes 0.75",
-    "fix": "after yes 0.75", "The duck can sing on the swing.": "after yes 0.75", "jeep": "after yes", "Make ding.": "after yes 0.75", "Tap ding.": "after yes 0.75", "Spell ding.": 0.96, "Yes! jeep.": "after yes 0.75"
+    "fix": "after yes 0.75", "The duck can sing on the swing.": "after yes 0.75", "jeep": "after yes", "Make ding.": "after yes 0.75", "Tap ding.": "after yes 0.75", "Spell ding.": 0.96, "Yes! jeep.": "after yes 0.75", "The doe has a red bowl.": "after yes 0.75"
   },
   "lines": {
     "Now you read. Say the word out loud, then tap it to check.": "Now you [read](/ɹˈid/). Say the word out loud, then tap it to check.",
