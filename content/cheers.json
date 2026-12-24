@@ -1,5 +1,5 @@
 {
-  "approval": "draft",
-  "note": "Shown for a moment on a felt tag after a right answer in a pair or in spelling, one after another in this order. Never said: the voice says \"Yes!\" and the word. While this is a draft, the live site shows the sparkles without a tag.",
+  "approval": "approved",
+  "note": "Shown for a moment on a felt tag after a right answer in a pair or in spelling, one after another in this order. Never said: the voice says \"Yes!\" and the word.",
   "cheers": ["Yes!", "Ta-da!", "Hooray!", "Wow!", "Yippee!"]
 }
