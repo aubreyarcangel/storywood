@@ -3,6 +3,7 @@
   background: var(--water);
   display: grid;
   align-items: center;
+  min-height: 100vh;
   min-height: 100dvh;
   padding: var(--below-back) max(1.25rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom))
     max(1.25rem, env(safe-area-inset-left));
@@ -55,14 +56,9 @@
 .is-choosing .sentence-line,
 .is-done .sentence-line,
 .silly-sentence .sentence-line {
-  border-radius: 15px;
-}
-
-.is-choosing .sentence-line::after,
-.is-done .sentence-line::after,
-.silly-sentence .sentence-line::after {
-  inset: -3.75px;
-  border-width: 25px;
+  --card-corner: 15px;
+  --thread-out: 3.75px;
+  --thread-wide: 25px;
 }
 
 .sentence-line .is-glowing .sounded-word {
@@ -124,7 +120,7 @@
 
 .picture.is-glowing {
   border-color: var(--lantern);
-  box-shadow: 0 0 0 8px var(--lantern);
+  box-shadow: 0 0 0 8px var(--lantern), var(--lift);
 }
 
 .picture.is-right {

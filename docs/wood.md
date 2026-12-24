@@ -51,8 +51,8 @@ approved these.
 `docs/art/wood/` holds the pictures as they were made, except the treehouse room, which is in `docs/art/stories/`. `npm run pictures` cuts them into `src/wood/pictures/`, as
 `tools/pictures/sheets.ts` lists them, and `src/wood/pictures.tsx` says how big each piece is and what it stands on.
 
-Patterns, later checks and the starting check show a clearing's picture behind them, and their boards and tiles are the wood's own maple. The felt and thread around their
-words are made out of the wood's pictures too: `npm run felt` writes them to `src/ui/pictures/`.
+Patterns, later checks and the starting check show a clearing's picture behind them, and their boards and tiles are the wood's own maple. The sentence screens
+are on felt the blue of the pond. The felt and thread around the words are made out of the wood's pictures too: `npm run felt` writes them to `src/ui/pictures/`.
 
 ## Judgement, not evidence
 

@@ -371,12 +371,17 @@
 .read-outline rect {
   width: 100%;
   height: 100%;
-  rx: 31px;
-  ry: 31px;
+  rx: calc(var(--card-corner) + 7px);
+  ry: calc(var(--card-corner) + 7px);
   fill: none;
   stroke: var(--lantern-bright);
   stroke-width: 10px;
   stroke-linecap: round;
+  /* Nothing to see until it is measured. */
+  stroke-dasharray: 0 9999px;
+}
+
+.read-outline rect[data-measured] {
   stroke-dasharray: var(--around);
   animation: go-around var(--try-first) linear both;
 }
@@ -409,8 +414,6 @@
 
 @media (max-width: 37.5rem) {
   .read-outline rect {
-    rx: 22px;
-    ry: 22px;
     stroke-width: 7px;
   }
 }
@@ -470,8 +473,8 @@
   }
 
   .hear-button {
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 4rem;
+    height: 4rem;
   }
 
   .board {

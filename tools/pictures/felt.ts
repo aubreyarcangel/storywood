@@ -1,5 +1,5 @@
 /**
- * Makes the felt and the thread that the lesson screens are drawn with, out of the wood's own pictures.
+ * Makes the felt and the thread that the lesson, check and sentence screens are drawn with, out of the wood's own pictures.
  *
  *   npm run felt
  */

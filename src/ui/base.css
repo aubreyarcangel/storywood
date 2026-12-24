@@ -132,7 +132,7 @@ button {
   color: var(--ink);
 }
 
-p.sign {
+.sign[role='alert'] {
   font-size: 1.375rem;
 }
 
