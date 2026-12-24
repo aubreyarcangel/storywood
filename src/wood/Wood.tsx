@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import type { Route } from '../app/route'
 import type { Pattern } from '../content/types'
 import { type Catalog, type Day, type ReadingRecord, viewPattern } from '../record'
@@ -7,7 +7,7 @@ import { clearingsIn } from './clearings'
 import { Lantern } from './Lantern'
 import { hasLily, type LanternSpot } from './lanternSpot'
 import { HEIGHT, isTall, wholeWood } from './layout'
-import { CreatureArt, grassOf, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from './standInArt'
+import { fetchAhead, GroundArt, MatArt, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from './pictures'
 import { Tap } from './Tap'
 import { useWidth } from './useWidth'
 import './wood.css'
@@ -26,6 +26,7 @@ export function Wood({ patterns, catalog, record, today, lantern, onGo }: WoodPr
   const width = useWidth()
   const tall = isTall(width)
   const clearings = useMemo(() => clearingsIn(patterns), [patterns])
+  useEffect(() => fetchAhead(clearings.keys()), [clearings])
   const hasStories = catalog.stories.length > 0
   const { radius, spots, path, trees } = useMemo(() => wholeWood(width, [...clearings.keys(), ...(hasStories ? (['treehouse'] as const) : [])]), [width, clearings, hasStories])
   const treehouse = spots.get('treehouse')
@@ -47,19 +48,16 @@ export function Wood({ patterns, catalog, record, today, lantern, onGo }: WoodPr
         y: at.y,
         art: (
           <Tap key={clearing} name={placeNames[clearing]} x={at.x} y={at.y} size={radius / 190} onTap={() => onGo({ place: 'clearing', id: clearing })}>
-            <ellipse className="ring" rx="190" ry="118" fill={grassOf(clearing)} />
+            <MatArt clearing={clearing} />
             {inside.map((pattern, i) => (
               <g key={pattern.id} transform={nestInMiniature(i, inside.length)}>
-                <NestArt />
-                <g transform="translate(0 6)">
-                  <CreatureArt pattern={pattern.id} stage={viewPattern(record, pattern.id, today).creature} />
-                </g>
+                <NestArt pattern={pattern.id} stage={viewPattern(record, pattern.id, today).creature} />
                 <g transform="translate(0 28)">
                   <TileArt label={pattern.label} />
                 </g>
               </g>
             ))}
-            <g transform={inside.length > 1 ? 'translate(40 78) scale(.4)' : 'translate(104 42) scale(.4)'}>
+            <g transform={inside.length > 1 ? 'translate(14 68) scale(.34)' : 'translate(104 36) scale(.4)'}>
               <PondArt lily={hasLily(record, catalog, inside)} />
             </g>
           </Tap>
@@ -84,7 +82,9 @@ export function Wood({ patterns, catalog, record, today, lantern, onGo }: WoodPr
     <main className="wood">
       <h1 className="visually-hidden">{placeNames.wood}</h1>
       <svg viewBox={`0 0 ${width} ${HEIGHT}`} className="wood-deep">
+        <GroundArt width={width} height={HEIGHT} />
         <path d={path} className="wood-path" strokeWidth={tall ? 34 : 46} />
+        <path d={path} className="wood-stitches" />
         {standing.map(({ art }) => art)}
         {litAt && (
           <Lantern screen="wood" at={{ x: litAt.x - radius * (lantern?.in === 'treehouse' ? 0.6 : 0.98), y: litAt.y + radius * 0.3 }} size={tall ? 0.62 : 0.85} width={width} />

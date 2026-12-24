@@ -18,8 +18,8 @@ import {
   placeChoices,
   readablePieces,
   relationChoices,
+  sillyHalves,
   sillyPicture,
-  sillyText,
   whoChoices,
   type Blank,
   type Silly,
@@ -62,7 +62,7 @@ export function SillySentence({ pieces, record, first = '', onDone }: Props) {
     const blank = nextBlank(after)
     if (blank) return ask(blank, after, sayWord(word))
     setAsking(undefined)
-    void say(sayLine(sillyText(after)))
+    if (isFinished(after)) void say(...sillyHalves(after).map(sayLine))
   }
 
   function startAgain() {

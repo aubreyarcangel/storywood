@@ -1,4 +1,4 @@
-/* Stand-in look. Colors come from src/ui/base.css. */
+/* Colors come from src/ui/base.css. */
 .story {
   position: relative;
   min-height: 100dvh;
@@ -229,9 +229,29 @@
 .treehouse {
   align-content: space-evenly;
   gap: 2rem;
+  background: none;
+  color: var(--ink);
+  isolation: isolate;
+}
+/* The room, out of focus: its painted shelves are too close together to hold these books. */
+.treehouse::before {
+  content: '';
+  position: fixed;
+  inset: -2rem;
+  z-index: -1;
+  background: var(--tile) url('../../wood/pictures/treehouse-inside.webp') center top / cover;
+  filter: blur(7px);
+}
+.story.treehouse button:focus-visible {
+  outline-color: var(--wood-deep);
 }
 .treehouse h2 {
   margin-bottom: 1rem;
+  width: fit-content;
+  padding: 0.2rem 1rem 0.3rem;
+  border-radius: 0.6rem;
+  background: var(--tile);
+  box-shadow: 0 0.25rem 0 var(--tile-edge);
   font-size: 1.75rem;
 }
 .shelf-row {
@@ -243,7 +263,8 @@
 }
 .shelf-row.is-shelf {
   padding: 0 1.5rem;
-  border-bottom: 0.9rem solid var(--tile-edge);
+  border-bottom: 1.1rem solid var(--tile-edge);
+  border-radius: 0 0 0.4rem 0.4rem;
 }
 .shelf-row.is-shelf .story-line {
   align-self: center;

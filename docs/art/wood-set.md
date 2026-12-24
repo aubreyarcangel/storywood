@@ -4,7 +4,7 @@ One prompt for an agent that can make pictures and open a pull request. The owne
 chose felt and wood on 2026-12-24, and `docs/art/looks/felt/` holds the pictures that set the style.
 
 The wood fits itself to any screen, so it is built from pieces and not from one big picture. Each piece replaces one
-drawing in `src/wood/standInArt.tsx`. The creatures are a proposal until the owner approves them.
+drawing in `src/wood/pictures.tsx`. The creatures are a proposal until the owner approves them.
 
 Once the pictures are in `docs/art/wood/`, `npm run pictures` cuts them into pieces in `src/wood/pictures/`.
 

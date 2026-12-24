@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Route } from '../app/route'
 import type { ClearingId, Pattern } from '../content/types'
 import { type Catalog, type Day, type PatternView, type ReadingRecord, hasMet, viewPattern } from '../record'
@@ -6,8 +6,8 @@ import { BackToWood } from '../ui/BackToWood'
 import { placeNames } from '../content/lines'
 import { Lantern } from './Lantern'
 import { hasLily, type LanternSpot } from './lanternSpot'
-import { HEIGHT, insideClearing, isTall, steadyRandom } from './layout'
-import { CreatureArt, grassOf, NestArt, PondArt, TileArt, TreeArt } from './standInArt'
+import { HEIGHT, insideClearing, isTall } from './layout'
+import { InsideArt, NestArt, PondArt, TileArt } from './pictures'
 import { Tap } from './Tap'
 import { useWidth } from './useWidth'
 import './wood.css'
@@ -33,7 +33,6 @@ const lastSeen = new Map<string, PatternView['creature']>()
 export function Clearing({ clearing, patterns, catalog, childId, record, today, lantern, onGo }: ClearingProps) {
   const width = useWidth()
   const { size, nests, pond } = insideClearing(width, patterns.length)
-  const trees = useMemo(() => edge(width), [width])
   const [before] = useState(() => new Map(lastSeen))
   useEffect(() => {
     for (const { id } of patterns) lastSeen.set(`${childId}/${id}`, viewPattern(record, id, today).creature)
@@ -56,13 +55,7 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
       <h1 className="visually-hidden">{placeNames[clearing]}</h1>
       <BackToWood onLeave={() => onGo({ place: 'wood' })} />
       <svg viewBox={`0 0 ${width} ${HEIGHT}`} className="wood-inside">
-        <rect y="420" width={width} height="600" className="wood-far-grass" />
-        <ellipse cx={width / 2} cy="730" rx={width * 0.56} ry="360" fill={grassOf(clearing)} />
-        {trees.map((tree) => (
-          <g key={tree.x} transform={`translate(${tree.x} ${tree.y}) scale(${tree.size})`}>
-            <TreeArt near={clearing} />
-          </g>
-        ))}
+        <InsideArt clearing={clearing} width={width} height={HEIGHT} />
         {patterns.map((pattern, i) => {
           const at = nests[i]
           if (!at) return null
@@ -72,12 +65,7 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
           return (
             <Tap key={pattern.id} name={pattern.spokenName} x={at.x} y={at.y} size={size} onTap={() => onGo({ place: 'pattern', id: pattern.id })}>
               <rect x="-100" y="-145" width="200" height="270" fill="transparent" />
-              <NestArt />
-              <g transform="translate(0 6)">
-                <g className={changed ? 'creature-changed' : undefined}>
-                  <CreatureArt pattern={pattern.id} stage={stage} />
-                </g>
-              </g>
+              <NestArt pattern={pattern.id} stage={stage} changed={changed} />
               <g transform="translate(0 44)">
                 <TileArt label={pattern.label} />
               </g>
@@ -91,15 +79,4 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
       </svg>
     </main>
   )
-}
-
-/** The row of trees at the clearing's far edge. */
-function edge(width: number) {
-  const random = steadyRandom(17)
-  const count = Math.round(width / 82)
-  return Array.from({ length: count + 1 }, (_, i) => ({
-    x: (i * width) / count + random() * 24 - 12,
-    y: 350 + random() * 50 + 90 * Math.abs(i / count - 0.5),
-    size: 1.15 + random() * 0.35,
-  }))
 }

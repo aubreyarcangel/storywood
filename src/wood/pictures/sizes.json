@@ -1,0 +1,154 @@
+{
+  "tree-green": {
+    "width": 375,
+    "height": 540
+  },
+  "tree-birch": {
+    "width": 227,
+    "height": 560
+  },
+  "tree-plum": {
+    "width": 384,
+    "height": 540
+  },
+  "tree-autumn": {
+    "width": 383,
+    "height": 542
+  },
+  "clearing-green": {
+    "width": 699,
+    "height": 344
+  },
+  "clearing-birch": {
+    "width": 697,
+    "height": 345
+  },
+  "clearing-plum": {
+    "width": 683,
+    "height": 424
+  },
+  "clearing-autumn": {
+    "width": 697,
+    "height": 369
+  },
+  "nest": {
+    "width": 475,
+    "height": 394
+  },
+  "egg": {
+    "width": 322,
+    "height": 424
+  },
+  "tile": {
+    "width": 416,
+    "height": 417
+  },
+  "pond": {
+    "width": 633,
+    "height": 389
+  },
+  "pond-lily": {
+    "width": 638,
+    "height": 392
+  },
+  "lantern": {
+    "width": 506,
+    "height": 802
+  },
+  "treehouse": {
+    "width": 1306,
+    "height": 963
+  },
+  "cat-hatching": {
+    "width": 287,
+    "height": 414
+  },
+  "cat-baby": {
+    "width": 350,
+    "height": 443
+  },
+  "cat-grown": {
+    "width": 479,
+    "height": 602
+  },
+  "pig-hatching": {
+    "width": 325,
+    "height": 389
+  },
+  "pig-baby": {
+    "width": 380,
+    "height": 408
+  },
+  "pig-grown": {
+    "width": 524,
+    "height": 551
+  },
+  "sheep-hatching": {
+    "width": 323,
+    "height": 426
+  },
+  "sheep-baby": {
+    "width": 404,
+    "height": 474
+  },
+  "sheep-grown": {
+    "width": 519,
+    "height": 590
+  },
+  "snake-hatching": {
+    "width": 284,
+    "height": 428
+  },
+  "snake-baby": {
+    "width": 356,
+    "height": 486
+  },
+  "snake-grown": {
+    "width": 510,
+    "height": 648
+  },
+  "mole-hatching": {
+    "width": 331,
+    "height": 401
+  },
+  "mole-baby": {
+    "width": 361,
+    "height": 438
+  },
+  "mole-grown": {
+    "width": 512,
+    "height": 590
+  },
+  "owl-hatching": {
+    "width": 302,
+    "height": 419
+  },
+  "owl-baby": {
+    "width": 378,
+    "height": 415
+  },
+  "owl-grown": {
+    "width": 507,
+    "height": 581
+  },
+  "inside-green": {
+    "width": 1536,
+    "height": 1024
+  },
+  "inside-birch": {
+    "width": 1536,
+    "height": 1024
+  },
+  "inside-plum": {
+    "width": 1536,
+    "height": 1024
+  },
+  "inside-autumn": {
+    "width": 1536,
+    "height": 1024
+  },
+  "treehouse-inside": {
+    "width": 1536,
+    "height": 1024
+  }
+}

@@ -1,0 +1,813 @@
+{
+  "id": "th",
+  "approval": "draft",
+  "order": 9,
+  "label": "th",
+  "spokenName": "t and h together.",
+  "clearing": "two-letters-one-sound",
+  "example": "moth",
+  "graphemes": [
+    "th"
+  ],
+  "source": "Spell Book, where the owner approved it, without three, which needs a later pattern. New here: mouth, and the sentences",
+  "lesson": {
+    "lines": [
+      "t and h together say th. Put your tongue between your teeth: thin, this."
+    ],
+    "words": [
+      "thin",
+      "bath",
+      "this"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "th",
+    "dh"
+  ],
+  "words": [
+    "thin",
+    "thick",
+    "bath",
+    "path",
+    "math",
+    "moth",
+    "mouth",
+    "with",
+    "this",
+    "that",
+    "them",
+    "then",
+    "than",
+    "thump"
+  ],
+  "pairs": [
+    {
+      "word": "thin",
+      "other": "tin"
+    },
+    {
+      "word": "bath",
+      "other": "bat"
+    },
+    {
+      "word": "path",
+      "other": "pat"
+    },
+    {
+      "word": "math",
+      "other": "mat"
+    }
+  ],
+  "chains": [
+    {
+      "start": "bath",
+      "steps": [
+        {
+          "word": "path",
+          "decoy": "k"
+        },
+        {
+          "word": "math",
+          "decoy": "w"
+        },
+        {
+          "word": "moth",
+          "decoy": "u"
+        }
+      ]
+    },
+    {
+      "start": "them",
+      "steps": [
+        {
+          "word": "then",
+          "decoy": "p"
+        },
+        {
+          "word": "than",
+          "decoy": "o"
+        },
+        {
+          "word": "that",
+          "decoy": "d"
+        },
+        {
+          "word": "hat",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "tin",
+      "steps": [
+        {
+          "word": "thin",
+          "decoy": "r"
+        },
+        {
+          "word": "than",
+          "decoy": "u"
+        },
+        {
+          "word": "tan",
+          "decoy": null
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "thin",
+      "tiles": [
+        "i",
+        "t",
+        "n",
+        "f",
+        "h"
+      ]
+    },
+    {
+      "word": "thick",
+      "tiles": [
+        "t",
+        "i",
+        "k",
+        "d",
+        "h",
+        "c"
+      ]
+    },
+    {
+      "word": "bath",
+      "tiles": [
+        "h",
+        "a",
+        "t",
+        "f",
+        "b"
+      ]
+    },
+    {
+      "word": "path",
+      "tiles": [
+        "h",
+        "a",
+        "p",
+        "d",
+        "t"
+      ]
+    },
+    {
+      "word": "math",
+      "tiles": [
+        "h",
+        "v",
+        "t",
+        "m",
+        "a"
+      ]
+    },
+    {
+      "word": "moth",
+      "tiles": [
+        "h",
+        "d",
+        "t",
+        "m",
+        "o"
+      ]
+    },
+    {
+      "word": "mouth",
+      "tiles": [
+        "u",
+        "m",
+        "h",
+        "t",
+        "f",
+        "o"
+      ]
+    },
+    {
+      "word": "with",
+      "tiles": [
+        "i",
+        "t",
+        "w",
+        "h",
+        "d"
+      ]
+    },
+    {
+      "word": "this",
+      "tiles": [
+        "h",
+        "f",
+        "s",
+        "t",
+        "i"
+      ]
+    },
+    {
+      "word": "that",
+      "tiles": [
+        "h",
+        "a",
+        "d",
+        "t",
+        "t"
+      ]
+    },
+    {
+      "word": "them",
+      "tiles": [
+        "d",
+        "t",
+        "m",
+        "e",
+        "h"
+      ]
+    },
+    {
+      "word": "then",
+      "tiles": [
+        "e",
+        "h",
+        "n",
+        "f",
+        "t"
+      ]
+    },
+    {
+      "word": "than",
+      "tiles": [
+        "h",
+        "n",
+        "a",
+        "t",
+        "f"
+      ]
+    },
+    {
+      "word": "thump",
+      "tiles": [
+        "p",
+        "f",
+        "m",
+        "t",
+        "u",
+        "h"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "th-1",
+      "text": "The moth is on the path.",
+      "pattern": "th",
+      "patternWords": [
+        "moth",
+        "path"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "moth",
+        "relation": "on",
+        "place": "path"
+      },
+      "wrong": [
+        {
+          "from": "moth",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "on",
+            "place": "path"
+          }
+        },
+        {
+          "from": "moth",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "on",
+            "place": "path"
+          }
+        },
+        {
+          "from": "path",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "moth",
+            "relation": "on",
+            "place": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "th-2",
+      "text": "The duck is in the bath.",
+      "pattern": "th",
+      "patternWords": [
+        "bath"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "th"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "duck",
+        "relation": "in",
+        "place": "bath"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "bath"
+          }
+        },
+        {
+          "from": "bath",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "in",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bath",
+          "to": "truck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "in",
+            "place": "truck"
+          }
+        }
+      ]
+    },
+    {
+      "id": "th-3",
+      "text": "The moth is on the hat.",
+      "pattern": "th",
+      "patternWords": [
+        "moth"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "moth",
+        "relation": "on",
+        "place": "hat"
+      },
+      "wrong": [
+        {
+          "from": "moth",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "on",
+            "place": "hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "rug",
+          "picture": {
+            "kind": "scene",
+            "who": "moth",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "moth",
+            "relation": "on",
+            "place": "cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "th-4",
+      "text": "The pig has a thin stick.",
+      "pattern": "th",
+      "patternWords": [
+        "thin"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "th"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "thin-stick"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "thin-stick"
+          }
+        },
+        {
+          "from": "thin",
+          "to": "thick",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "thick-stick"
+          }
+        },
+        {
+          "from": "stick",
+          "to": "rope",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "thin-rope"
+          }
+        }
+      ]
+    },
+    {
+      "id": "th-5",
+      "text": "The thick rope is on the path.",
+      "pattern": "th",
+      "patternWords": [
+        "thick",
+        "path"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "o_e",
+        "ck",
+        "th"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "thick-rope",
+        "relation": "on",
+        "place": "path"
+      },
+      "wrong": [
+        {
+          "from": "thick",
+          "to": "thin",
+          "picture": {
+            "kind": "scene",
+            "who": "thin-rope",
+            "relation": "on",
+            "place": "path"
+          }
+        },
+        {
+          "from": "rope",
+          "to": "sock",
+          "picture": {
+            "kind": "scene",
+            "who": "thick-sock",
+            "relation": "on",
+            "place": "path"
+          }
+        },
+        {
+          "from": "path",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "thick-rope",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "th-6",
+      "text": "The moth is on the rose.",
+      "pattern": "th",
+      "patternWords": [
+        "moth"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e",
+        "th"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "moth",
+        "relation": "on",
+        "place": "rose"
+      },
+      "wrong": [
+        {
+          "from": "moth",
+          "to": "bug",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "on",
+            "place": "rose"
+          }
+        },
+        {
+          "from": "rose",
+          "to": "rope",
+          "picture": {
+            "kind": "scene",
+            "who": "moth",
+            "relation": "on",
+            "place": "rope"
+          }
+        },
+        {
+          "from": "rose",
+          "to": "stone",
+          "picture": {
+            "kind": "scene",
+            "who": "moth",
+            "relation": "on",
+            "place": "stone"
+          }
+        }
+      ]
+    },
+    {
+      "id": "th-7",
+      "text": "This chimp is in the bath.",
+      "pattern": "th",
+      "patternWords": [
+        "this",
+        "bath"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch",
+        "th"
+      ],
+      "trickyWords": [
+        "is",
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "chimp",
+        "relation": "in",
+        "place": "bath"
+      },
+      "wrong": [
+        {
+          "from": "chimp",
+          "to": "chick",
+          "picture": {
+            "kind": "scene",
+            "who": "chick",
+            "relation": "in",
+            "place": "bath"
+          }
+        },
+        {
+          "from": "bath",
+          "to": "shed",
+          "picture": {
+            "kind": "scene",
+            "who": "chimp",
+            "relation": "in",
+            "place": "shed"
+          }
+        },
+        {
+          "from": "bath",
+          "to": "bus",
+          "picture": {
+            "kind": "scene",
+            "who": "chimp",
+            "relation": "in",
+            "place": "bus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "th-8",
+      "text": "That cow is on the path.",
+      "pattern": "th",
+      "patternWords": [
+        "that",
+        "path"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "th"
+      ],
+      "trickyWords": [
+        "is",
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cow",
+        "relation": "on",
+        "place": "path"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "clown",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "on",
+            "place": "path"
+          }
+        },
+        {
+          "from": "path",
+          "to": "couch",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "on",
+            "place": "couch"
+          }
+        },
+        {
+          "from": "path",
+          "to": "cloud",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "on",
+            "place": "cloud"
+          }
+        }
+      ]
+    },
+    {
+      "id": "th-9",
+      "text": "The duck sat with the moth.",
+      "pattern": "th",
+      "patternWords": [
+        "with",
+        "moth"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "th"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-sat-with-moth"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "chimp",
+          "picture": {
+            "kind": "drawn",
+            "id": "chimp-sat-with-moth"
+          }
+        },
+        {
+          "from": "moth",
+          "to": "mouse",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-sat-with-mouse"
+          }
+        },
+        {
+          "from": "moth",
+          "to": "chick",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-sat-with-chick"
+          }
+        }
+      ]
+    },
+    {
+      "id": "th-10",
+      "text": "The kid ran down the path with the dog.",
+      "pattern": "th",
+      "patternWords": [
+        "path",
+        "with"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "th"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kid-ran-down-path-with-dog"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "chimp",
+          "picture": {
+            "kind": "drawn",
+            "id": "chimp-ran-down-path-with-dog"
+          }
+        },
+        {
+          "from": "path",
+          "to": "rock",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-ran-down-rock-with-dog"
+          }
+        },
+        {
+          "from": "dog",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-ran-down-path-with-duck"
+          }
+        }
+      ]
+    }
+  ]
+}

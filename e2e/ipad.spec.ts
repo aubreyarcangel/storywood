@@ -131,7 +131,7 @@ test('the first tap plays the recorded sounds, one after another', async ({ page
   })
   await page.goto('/#/pattern/short-a')
   await page.getByRole('button', { name: 'cat', exact: true }).tap()
-  await expect.poll(() => page.evaluate(() => (window as unknown as { played: string[] }).played)).toEqual(['k.mp3', 'a.mp3', 't.mp3'])
+  await expect.poll(() => page.evaluate(() => (window as unknown as { played: string[] }).played)).toEqual(['k.mp3', 'a.mp3', 't.mp3', 'cat.mp3'])
 })
 
 test('it can be added to the home screen as an app of its own', async ({ page, request }) => {

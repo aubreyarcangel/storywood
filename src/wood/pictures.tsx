@@ -1,0 +1,172 @@
+/**
+ * The wood's pictures: felt and carved wood, cut out of `docs/art/wood/` by `npm run pictures`. Each piece is drawn around
+ * the point where it stands, so `layout.ts` decides where and this file decides how big.
+ */
+import type { ReactNode } from 'react'
+import type { ClearingId, PatternId } from '../content/types'
+import type { PatternView } from '../record'
+import type { Spot } from './layout'
+import sizes from './pictures/sizes.json'
+
+type Picture = keyof typeof sizes
+type Land = 'green' | 'birch' | 'plum' | 'autumn'
+type Creature = 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl'
+
+const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
+const fileOf = (picture: Picture): string => files[`./pictures/${picture}.webp`]!
+
+const LANDS: Record<ClearingId, Land> = {
+  'short-vowels': 'green',
+  'two-letters-one-sound': 'birch',
+  'magic-e': 'plum',
+  'gliding-vowels': 'autumn',
+}
+
+/** Fetches what the other screens show, so that a clearing is not empty for a moment when a child walks in. */
+export function fetchAhead(clearings: Iterable<ClearingId>) {
+  new Image().src = fileOf('treehouse-inside')
+  for (const clearing of clearings) new Image().src = fileOf(`inside-${LANDS[clearing]}`)
+}
+
+/** A picture `width` wide, with the middle of its bottom edge at `foot`. */
+function Piece({ picture, width, foot = 0 }: { picture: Picture; width: number; foot?: number }) {
+  const { width: across, height: up } = sizes[picture]
+  const height = (width * up) / across
+  return <image href={fileOf(picture)} x={-width / 2} y={foot - height} width={width} height={height} />
+}
+
+/** The dark felt that the whole wood stands on. */
+export function GroundArt({ width, height }: { width: number; height: number }) {
+  return (
+    <>
+      {/* The lower part of this picture is plain felt. */}
+      <image href={fileOf('inside-birch')} y={-height * 0.6} width={width} height={height * 1.6} preserveAspectRatio="xMidYMax slice" />
+      <rect width={width} height={height} className="wood-shade" />
+    </>
+  )
+}
+
+/** A clearing seen from inside, filling the screen, with its trees along the top. */
+export function InsideArt({ clearing, width, height }: { clearing: ClearingId; width: number; height: number }) {
+  return <image href={fileOf(`inside-${LANDS[clearing]}`)} width={width} height={height} preserveAspectRatio="xMidYMin slice" />
+}
+
+const TREE_SCALE = 0.46
+
+export function TreeArt({ near }: { near: Spot }) {
+  const tree: Picture = `tree-${LANDS[near === 'treehouse' ? 'short-vowels' : near]}`
+  return <Piece picture={tree} width={sizes[tree].width * TREE_SCALE} />
+}
+
+/** The felt mat of a clearing. What grows on its far edge stands above the mat. */
+export function MatArt({ clearing }: { clearing: ClearingId }) {
+  return (
+    <>
+      <Piece picture={`clearing-${LANDS[clearing]}`} width={410} foot={104} />
+      <ellipse className="ring" rx="203" ry="101" cy="3" fill="transparent" />
+    </>
+  )
+}
+
+/** The owner has not approved which creature belongs to which pattern. Each one's name uses its pattern. */
+const CREATURES: Record<PatternId, Creature> = {
+  'short-a': 'cat',
+  'short-vowels': 'pig',
+  sh: 'sheep',
+  a_e: 'snake',
+  o_e: 'mole',
+  ou: 'owl',
+}
+
+/** A creature's three pictures are drawn to one scale, so its growing shows. */
+const CREATURE_SCALE = 0.29
+
+function CreatureArt({ pattern, stage }: { pattern: PatternId; stage: PatternView['creature'] }) {
+  if (stage === 'egg') return <Piece picture="egg" width={74} foot={24} />
+  const picture: Picture = `${CREATURES[pattern] ?? 'owl'}-${({ baby: 'hatching', growing: 'baby', grown: 'grown' } as const)[stage]}`
+  return <Piece picture={picture} width={sizes[picture].width * CREATURE_SCALE} foot={30} />
+}
+
+interface NestProps {
+  pattern: PatternId
+  stage: PatternView['creature']
+  /** The creature is not as the child last saw it. */
+  changed?: boolean
+}
+
+/** A creature sitting in its nest: the nest's near rim is drawn again in front of it. */
+export function NestArt({ pattern, stage, changed = false }: NestProps) {
+  const nest: ReactNode = <Piece picture="nest" width={176} foot={74} />
+  return (
+    <>
+      <clipPath id="nest-rim">
+        <path d="M-90-8h32q6 34 58 34t58-34h32v90h-180z" />
+      </clipPath>
+      <ellipse cy="62" rx="94" ry="24" fill="var(--wood-deep)" opacity=".22" />
+      {nest}
+      <g className={changed ? 'creature-changed' : undefined}>
+        <CreatureArt pattern={pattern} stage={stage} />
+      </g>
+      <g clipPath="url(#nest-rim)">{nest}</g>
+    </>
+  )
+}
+
+const TILE = 80
+const TILE_END = 22
+
+/** A chunky wooden tile with a pattern's label on it. A wide one stretches the middle and keeps its corners round. */
+export function TileArt({ label }: { label: string }) {
+  const width = Math.max(92, label.length * 26 + 40)
+  const share = (sizes.tile.width * TILE_END) / TILE
+  const end = (from: number, x: number) => (
+    <svg x={x} width={TILE_END} height={TILE} viewBox={`${from} 0 ${share} ${sizes.tile.height}`} preserveAspectRatio="none">
+      <image href={fileOf('tile')} width={sizes.tile.width} height={sizes.tile.height} />
+    </svg>
+  )
+  return (
+    <>
+      <image href={fileOf('tile')} x={-width / 2} width={width} height={TILE} preserveAspectRatio="none" />
+      {end(0, -width / 2)}
+      {end(sizes.tile.width - share, width / 2 - TILE_END)}
+      <rect className="ring" x={-width / 2} width={width} height={TILE} rx="12" fill="transparent" />
+      <text className="tile-label" y="56">
+        {label}
+      </text>
+    </>
+  )
+}
+
+export function PondArt({ lily }: { lily: boolean }) {
+  return (
+    <>
+      <Piece picture={lily ? 'pond-lily' : 'pond'} width={310} foot={95} />
+      <ellipse className="ring" rx="155" ry="93" fill="transparent" />
+    </>
+  )
+}
+
+export function TreehouseArt() {
+  return (
+    <>
+      <Piece picture="treehouse" width={570} foot={70} />
+      <rect className="ring" x="-150" y="-300" width="300" height="370" rx="40" fill="transparent" />
+    </>
+  )
+}
+
+export function LanternArt() {
+  return (
+    <>
+      <defs>
+        <radialGradient id="lantern-light">
+          <stop offset="0" stopColor="#ffe98f" stopOpacity=".95" />
+          <stop offset=".4" stopColor="#ffd65c" stopOpacity=".4" />
+          <stop offset="1" stopColor="#ffd65c" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle className="lantern-light" cy="-74" r="150" fill="url(#lantern-light)" />
+      <Piece picture="lantern" width={84} foot={-20} />
+    </>
+  )
+}

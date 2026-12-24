@@ -1,0 +1,874 @@
+{
+  "id": "ck",
+  "approval": "draft",
+  "order": 7,
+  "label": "ck",
+  "spokenName": "c and k together.",
+  "clearing": "short-vowels",
+  "example": "duck",
+  "graphemes": [
+    "ck"
+  ],
+  "source": "Spell Book, where the owner approved it, without chick and thick, which come later. New here: pick, and the sentences",
+  "lesson": {
+    "lines": [
+      "c and k together say kuh, as in duck. They come at the end, right after a short a, e, i, o or u."
+    ],
+    "words": [
+      "duck",
+      "sock",
+      "rock"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "k"
+  ],
+  "words": [
+    "duck",
+    "sock",
+    "rock",
+    "lock",
+    "back",
+    "pack",
+    "pick",
+    "lick",
+    "kick",
+    "stick",
+    "luck",
+    "tuck",
+    "truck",
+    "track",
+    "black",
+    "block",
+    "clock",
+    "click"
+  ],
+  "pairs": [
+    {
+      "word": "duck",
+      "other": "dug"
+    },
+    {
+      "word": "back",
+      "other": "bag"
+    },
+    {
+      "word": "lock",
+      "other": "log"
+    },
+    {
+      "word": "pick",
+      "other": "pig"
+    }
+  ],
+  "chains": [
+    {
+      "start": "sock",
+      "steps": [
+        {
+          "word": "rock",
+          "decoy": "g"
+        },
+        {
+          "word": "lock",
+          "decoy": "v"
+        },
+        {
+          "word": "luck",
+          "decoy": "e"
+        },
+        {
+          "word": "duck",
+          "decoy": "w"
+        },
+        {
+          "word": "tuck",
+          "decoy": "j"
+        }
+      ]
+    },
+    {
+      "start": "back",
+      "steps": [
+        {
+          "word": "pack",
+          "decoy": "g"
+        },
+        {
+          "word": "pick",
+          "decoy": "e"
+        },
+        {
+          "word": "lick",
+          "decoy": "v"
+        }
+      ]
+    },
+    {
+      "start": "back",
+      "steps": [
+        {
+          "word": "black",
+          "decoy": "r"
+        },
+        {
+          "word": "block",
+          "decoy": "e"
+        },
+        {
+          "word": "lock",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "tuck",
+      "steps": [
+        {
+          "word": "truck",
+          "decoy": "l"
+        },
+        {
+          "word": "track",
+          "decoy": "e"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "duck",
+      "tiles": [
+        "k",
+        "u",
+        "d",
+        "c",
+        "g"
+      ]
+    },
+    {
+      "word": "sock",
+      "tiles": [
+        "d",
+        "s",
+        "k",
+        "c",
+        "o"
+      ]
+    },
+    {
+      "word": "rock",
+      "tiles": [
+        "o",
+        "k",
+        "g",
+        "c",
+        "r"
+      ]
+    },
+    {
+      "word": "lock",
+      "tiles": [
+        "d",
+        "k",
+        "c",
+        "l",
+        "o"
+      ]
+    },
+    {
+      "word": "back",
+      "tiles": [
+        "k",
+        "b",
+        "a",
+        "g",
+        "c"
+      ]
+    },
+    {
+      "word": "pack",
+      "tiles": [
+        "c",
+        "p",
+        "k",
+        "g",
+        "a"
+      ]
+    },
+    {
+      "word": "pick",
+      "tiles": [
+        "p",
+        "k",
+        "c",
+        "g",
+        "i"
+      ]
+    },
+    {
+      "word": "lick",
+      "tiles": [
+        "i",
+        "l",
+        "g",
+        "k",
+        "c"
+      ]
+    },
+    {
+      "word": "kick",
+      "tiles": [
+        "c",
+        "g",
+        "k",
+        "i",
+        "k"
+      ]
+    },
+    {
+      "word": "stick",
+      "tiles": [
+        "c",
+        "g",
+        "t",
+        "k",
+        "s",
+        "i"
+      ]
+    },
+    {
+      "word": "luck",
+      "tiles": [
+        "k",
+        "u",
+        "l",
+        "g",
+        "c"
+      ]
+    },
+    {
+      "word": "tuck",
+      "tiles": [
+        "c",
+        "t",
+        "u",
+        "k",
+        "d"
+      ]
+    },
+    {
+      "word": "truck",
+      "tiles": [
+        "u",
+        "k",
+        "g",
+        "c",
+        "r",
+        "t"
+      ]
+    },
+    {
+      "word": "track",
+      "tiles": [
+        "c",
+        "t",
+        "r",
+        "g",
+        "a",
+        "k"
+      ]
+    },
+    {
+      "word": "black",
+      "tiles": [
+        "s",
+        "b",
+        "k",
+        "c",
+        "a",
+        "l"
+      ]
+    },
+    {
+      "word": "block",
+      "tiles": [
+        "g",
+        "c",
+        "b",
+        "k",
+        "l",
+        "o"
+      ]
+    },
+    {
+      "word": "clock",
+      "tiles": [
+        "l",
+        "k",
+        "c",
+        "c",
+        "o",
+        "s"
+      ]
+    },
+    {
+      "word": "click",
+      "tiles": [
+        "l",
+        "g",
+        "k",
+        "c",
+        "i",
+        "c"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ck-1",
+      "text": "The duck is on the rock.",
+      "pattern": "ck",
+      "patternWords": [
+        "duck",
+        "rock"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "duck",
+        "relation": "on",
+        "place": "rock"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "on",
+            "place": "rock"
+          }
+        },
+        {
+          "from": "rock",
+          "to": "rug",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "rock",
+          "to": "truck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "on",
+            "place": "truck"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ck-2",
+      "text": "The duck has a sock.",
+      "pattern": "ck",
+      "patternWords": [
+        "duck",
+        "sock"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "duck",
+        "relation": "has",
+        "place": "sock"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "has",
+            "place": "sock"
+          }
+        },
+        {
+          "from": "sock",
+          "to": "rock",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "has",
+            "place": "rock"
+          }
+        },
+        {
+          "from": "sock",
+          "to": "lock",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "has",
+            "place": "lock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ck-3",
+      "text": "The pig is in the truck.",
+      "pattern": "ck",
+      "patternWords": [
+        "truck"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "in",
+        "place": "truck"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "in",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "truck",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "in",
+            "place": "tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ck-4",
+      "text": "The cat is on the block.",
+      "pattern": "ck",
+      "patternWords": [
+        "block"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "on",
+        "place": "block"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "on",
+            "place": "block"
+          }
+        },
+        {
+          "from": "block",
+          "to": "rock",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "rock"
+          }
+        },
+        {
+          "from": "block",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ck-5",
+      "text": "The sock is in the box.",
+      "pattern": "ck",
+      "patternWords": [
+        "sock"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "sock",
+        "relation": "in",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "sock",
+          "to": "rock",
+          "picture": {
+            "kind": "scene",
+            "who": "rock",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "sock",
+          "to": "lock",
+          "picture": {
+            "kind": "scene",
+            "who": "lock",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bag",
+          "picture": {
+            "kind": "scene",
+            "who": "sock",
+            "relation": "in",
+            "place": "bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ck-6",
+      "text": "The clock is on the bed.",
+      "pattern": "ck",
+      "patternWords": [
+        "clock"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "clock",
+        "relation": "on",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "clock",
+          "to": "lock",
+          "picture": {
+            "kind": "scene",
+            "who": "lock",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "clock",
+          "to": "block",
+          "picture": {
+            "kind": "scene",
+            "who": "block",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "rug",
+          "picture": {
+            "kind": "scene",
+            "who": "clock",
+            "relation": "on",
+            "place": "rug"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ck-7",
+      "text": "The dog has a stick.",
+      "pattern": "ck",
+      "patternWords": [
+        "stick"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dog",
+        "relation": "has",
+        "place": "stick"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "has",
+            "place": "stick"
+          }
+        },
+        {
+          "from": "stick",
+          "to": "sock",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "sock"
+          }
+        },
+        {
+          "from": "stick",
+          "to": "bone",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "bone"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ck-8",
+      "text": "The black cat is on the truck.",
+      "pattern": "ck",
+      "patternWords": [
+        "black",
+        "truck"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "black-cat",
+        "relation": "on",
+        "place": "truck"
+      },
+      "wrong": [
+        {
+          "from": "black",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "red-cat",
+            "relation": "on",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "black-dog",
+            "relation": "on",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "truck",
+          "to": "rock",
+          "picture": {
+            "kind": "scene",
+            "who": "black-cat",
+            "relation": "on",
+            "place": "rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ck-9",
+      "text": "The lock is on the gate.",
+      "pattern": "ck",
+      "patternWords": [
+        "lock"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ck"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "lock",
+        "relation": "on",
+        "place": "gate"
+      },
+      "wrong": [
+        {
+          "from": "lock",
+          "to": "sock",
+          "picture": {
+            "kind": "scene",
+            "who": "sock",
+            "relation": "on",
+            "place": "gate"
+          }
+        },
+        {
+          "from": "lock",
+          "to": "clock",
+          "picture": {
+            "kind": "scene",
+            "who": "clock",
+            "relation": "on",
+            "place": "gate"
+          }
+        },
+        {
+          "from": "gate",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "lock",
+            "relation": "on",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ck-10",
+      "text": "The duck can pick a rose.",
+      "pattern": "ck",
+      "patternWords": [
+        "duck",
+        "pick"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "o_e",
+        "ck"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-can-pick-rose"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-pick-rose"
+          }
+        },
+        {
+          "from": "pick",
+          "to": "lick",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-lick-rose"
+          }
+        },
+        {
+          "from": "rose",
+          "to": "rock",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-pick-rock"
+          }
+        }
+      ]
+    }
+  ]
+}
