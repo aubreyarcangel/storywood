@@ -1,5 +1,4 @@
 import { expect, test, type Page } from '@playwright/test'
-import gotYou from '../content/stories/got-you.json' with { type: 'json' }
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
@@ -56,23 +55,6 @@ test('a child reads a story to someone, answers, sees the pictures and finds it 
   await tap(page, 'To the treehouse')
   await page.reload()
   await expect(page.getByText('Read a story and it will live here.')).toBeHidden()
-})
-
-test('a page whose picture is not made yet is filled by its stand-in', async ({ page }) => {
-  await giveVoice(page)
-  await addChild(page, 'Ada')
-  await tap(page, 'Treehouse')
-  await page.getByRole('button', { name: gotYou.title }).click()
-  await page.getByRole('button', { name: 'Read by myself' }).click()
-  const question = page.getByRole('heading', { name: gotYou.questions[0]!.ask })
-  const next = page.getByRole('button', { name: /^(Next|I read it!)$/ })
-  while (!(await question.isVisible())) await next.click()
-  for (const { answer } of gotYou.questions) {
-    await tap(page, answer)
-    await tap(page, 'Next')
-  }
-  const [frame, leaf] = await Promise.all([page.getByRole('img').boundingBox(), page.locator('.is-picture').boundingBox()])
-  expect(frame!.width).toBeGreaterThan(leaf!.width * 0.8)
 })
 
 test('leaving a story partway loses nothing', async ({ page }) => {

@@ -140,10 +140,10 @@
 }
 
 .grade-buttons .wobble {
-  animation: wobble 320ms ease-in-out;
+  animation: grade-wobble 320ms ease-in-out;
 }
 
-@keyframes wobble {
+@keyframes grade-wobble {
   25%,
   75% {
     transform: rotate(-6deg);
