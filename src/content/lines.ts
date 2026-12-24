@@ -3,6 +3,7 @@ import lessonFile from '../../content/lesson-lines.json'
 import gradeFile from '../../content/grade-lines.json'
 import sentenceFile from '../../content/sentence-lines.json'
 import cheerFile from '../../content/cheers.json'
+import sheetFile from '../../content/reading-sheets.json'
 import newClearings from '../../content/new-clearing-names.json'
 import type { ClearingId, Grade, Word } from './types'
 
@@ -41,3 +42,11 @@ export const progressLine = (name: 'steps' | 'questions', done: number, all: num
 
 /** Everything the sentence activity says or shows besides the sentences. */
 export const sentenceLines = { ...sentenceFile.says, ...sentenceFile.both, ...sentenceFile.buttons }
+
+/** The words on a printed reading sheet, and on the screens that open it. The live site has no sheets until the owner has approved them. */
+export const sheetLines = { ...sheetFile.sheet, ...sheetFile.screens }
+/** Words that are fine alone but read badly side by side. */
+export const notBeside: readonly (readonly string[])[] = sheetFile.notBeside
+/** Sentences, by id, that are fine alone but read badly one after the other. */
+export const notTogether: readonly (readonly string[])[] = sheetFile.notTogether
+export const showSheets = __SHOW_DRAFTS__ || sheetFile.approval === 'approved'
