@@ -1,7 +1,7 @@
 {
   "id": "snake-at-the-shop",
   "title": "Snake at the Shop",
-  "approval": "draft",
+  "approval": "approved",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou"],
   "trickyWords": ["the", "a", "and", "to", "was"],
