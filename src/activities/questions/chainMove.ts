@@ -28,3 +28,10 @@ export function chainMove(from: Word, to: Word): ChainMove {
   while (end < Math.min(from.text.length, to.text.length) - start && from.text.at(-1 - end) === to.text.at(-1 - end)) end++
   return { at: start, out: from.text.length - start - end, letters: to.text.slice(start, to.text.length - end) }
 }
+
+/** Whether taking the letter at `place` makes the word. Either e of *meet* makes *met*, and any letter of a whole ending will do. */
+export function takesAway(from: Word, to: Word, place: number): boolean {
+  const { at, out } = chainMove(from, to)
+  const without = from.text.slice(0, place) + from.text.slice(place + 1)
+  return without === to.text || (place >= at && place < at + out)
+}

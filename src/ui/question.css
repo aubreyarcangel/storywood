@@ -175,8 +175,23 @@
   padding: clamp(0.85rem, 2.6vw, 1.6rem);
   border-radius: 1.75rem;
   background: var(--tile);
-  font-size: clamp(2.75rem, min(11.5vw, 18vh), 7rem);
+  --size: clamp(2.75rem, min(11.5vw, 18vh), 7rem);
+  font-size: var(--size);
   line-height: 1;
+}
+
+/* A long word gets smaller letters, so that the board stays on the screen: jumping, training. */
+.board:has(> :nth-child(6)) {
+  --count: 6;
+  font-size: min(var(--size), (100vw - 3.5rem - var(--count) * clamp(0.35rem, 1.2vw, 0.7rem)) / (var(--count) * 1.2));
+}
+
+.board:has(> :nth-child(7)) {
+  --count: 7;
+}
+
+.board:has(> :nth-child(8)) {
+  --count: 8;
 }
 
 /* The picture of a maple block, stretched in the middle so that its corners stay round. */
