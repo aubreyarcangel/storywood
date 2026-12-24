@@ -94,7 +94,7 @@ test('a child plays short a from the lesson to the sentence', async ({ page }, i
     if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-${name}.png` })
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
     expect(wide, `${name} is wider than the screen`).toBeLessThanOrEqual(0)
-    await expectReadable(page)
+    await expectReadable(page, name)
   })
   await expect(page.getByRole('heading', { name: 'You did it!' })).toBeVisible()
   await expectReadable(page)

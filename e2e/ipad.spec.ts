@@ -36,7 +36,7 @@ const unreachable = (page: Page) =>
   })
 
 const PLACES = [
-  '#/', '#/children', '#/grown-ups', '#/starting-check', '#/clearing/short-vowels', '#/clearing/gliding-vowels',
+  '#/', '#/children', '#/grown-ups', '#/starting-check', '#/clearing/short-vowels', '#/clearing/gliding-vowels', '#/clearing/two-letters-one-sound', '#/clearing/magic-e',
   '#/pattern/short-a', '#/pattern/a_e', '#/sentences/short-a', '#/treehouse', '#/story/the-cake', '#/story/the-loud-cave',
 ]
 
@@ -49,7 +49,7 @@ for (const { name, ...size } of SCREENS) {
     const look = async (place: string) => {
       if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name} ${size.width} ${place.replace(/\W+/g, '-')}.png` })
       expect.soft(await unreachable(page), place).toEqual([])
-      await expectReadable(page)
+      await expectReadable(page, place)
     }
     for (const place of PLACES) {
       await page.goto(`/${place}`)

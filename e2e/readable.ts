@@ -2,9 +2,10 @@ import { expect, type Page } from '@playwright/test'
 
 /**
  * Every letter on screen stands out from what is behind it. A light card on a dark page can take on the page's light text,
- * and then letters are there but nobody can see them. Letters over a photo are not looked at.
+ * and then letters are there but nobody can see them. Not looked at: letters over a picture, what is typed in a box, and how
+ * far a thing is faded on purpose, such as a wrong card.
  */
-export async function expectReadable(page: Page): Promise<void> {
+export async function expectReadable(page: Page, place = 'this screen'): Promise<void> {
   const faint = await page.evaluate(() => {
     const numbers = (color: string) => (color.match(/[\d.]+/g) ?? []).map(Number)
     const light = (color: string) => {
@@ -25,6 +26,7 @@ export async function expectReadable(page: Page): Promise<void> {
       const element = texts.currentNode.parentElement!
       // Emoji have their own colors, and the wood's letters are drawn on pictures.
       if (!/[\p{L}\d]/u.test(text) || !element.getClientRects().length || element.closest('svg, .visually-hidden')) continue
+      if (getComputedStyle(element).visibility === 'hidden') continue
       const back = behind(element)
       if (!back) continue
       const [dim, bright] = [light(getComputedStyle(element).color), light(back)].sort((a, b) => a - b) as [number, number]
@@ -33,5 +35,5 @@ export async function expectReadable(page: Page): Promise<void> {
     }
     return found
   })
-  expect(faint, 'letters too faint to see').toEqual([])
+  expect.soft(faint, `letters too faint to see on ${place}`).toEqual([])
 }

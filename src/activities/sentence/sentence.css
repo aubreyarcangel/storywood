@@ -111,10 +111,9 @@
 }
 
 /* It is only waiting out a double tap, so it should not look switched off. */
-.step-button:disabled,
 .word-tile:disabled,
 .picture:disabled {
-  color: inherit;
+  color: var(--ink);
 }
 
 .step-button:disabled {
