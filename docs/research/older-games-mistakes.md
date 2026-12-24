@@ -99,6 +99,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The plot made a wrong answer true too | content 2 |
 | Something seen late in a story was missing from the earlier pictures | content 5 |
 | An animal was drawn with the wrong hands or tail: a donkey with fists, and one with two tails | content 5 |
+| A thing an animal held was broken, with bits floating by it, and a picture's edge cut off an ear | content 5 |
 | Too much quoted speech | `stories.test.ts` |
 | Children were asked to hear *pen* from *pin* | content 2 |
 | A pronunciation or a picture was not American | `content/american.mjs`, American 6 and 7 |
