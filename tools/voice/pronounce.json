@@ -429,8 +429,8 @@
     "w-ee-d": {"speed": 0.9, "held_vowel": 0.34},
     "w-i-f": {"speed": 0.75, "lower": 1.2, "held_vowel": 0.28},
     "w-i-ng-k": {"speed": 0.6, "vowel": "ɪ", "lower": 1.3, "held_vowel": 0.34},
-    "w-i-ng-k-i-ng": {"speed": 0.75, "held_vowel": 0.5},
+    "w-i-ng-k-i-ng": {"speed": 0.75, "lower": 1.15, "held_vowel": 0.45},
     "w-i-ng-k-t": {"speed": 0.9, "vowel": "ɪ", "lower": 1.3, "held_vowel": 0.34},
-    "w-i-sh-i-z": {"speed": 0.75, "held_vowel": 0.5}
+    "w-i-sh-i-z": {"speed": 0.75, "lower": 1.15, "held_vowel": 0.45}
   }
 }

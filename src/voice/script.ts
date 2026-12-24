@@ -1,6 +1,6 @@
 import { lessonLines, line } from '../content/lines'
 import type { Pattern, Sentence, Word } from '../content/types'
-import { clipKey, sayLine, saySound, sayWord, type Speech } from './speech'
+import { clipKey, sayLine, saySmooth, saySound, sayWord, type Speech } from './speech'
 
 /** Everything a child can hear in one pattern: the list to record from, each thing once. */
 export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Speech[] {
@@ -39,6 +39,8 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
           ...(teaching.breakers ? [sayLine(teaching.breakers.line), ...teaching.breakers.words.map(sayWord)] : []),
         ]
       : []),
+    ...words.map((word) => saySmooth(word.parts.map((part) => part.sound))),
+    ...(pattern.otherSound?.words.map(({ firstTry }) => saySmooth(firstTry)) ?? []),
     ...words.flatMap((word) => word.parts.map((part) => saySound(part.sound))),
     ...pattern.sounds.map(saySound),
   ]

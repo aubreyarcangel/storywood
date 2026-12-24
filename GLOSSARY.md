@@ -18,6 +18,10 @@ _Avoid_: Parent, teacher, admin
 One spelling-to-sound rule taught as a unit, such as magic e with o (*hope*) or *sh* (*ship*).
 _Avoid_: Page, lesson, skill, level
 
+**Sounding out**:
+Saying a word's sounds in one smooth stretch, "hhooop", with each letter lit as its sound starts, and then the whole word.
+_Avoid_: Blending, segmenting
+
 **Grade**:
 Around when schools teach a pattern: kindergarten, first or second grade. The wood can show only the patterns of chosen grades.
 _Avoid_: Level, year

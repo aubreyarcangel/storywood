@@ -7,7 +7,7 @@ import { canSay, say, saySmoothly, type Heard } from '../voice/voice'
 /** How far into a word the voice is: the last of its `parts` to start, or all of it said whole. */
 export type Sounding = number | 'whole' | null
 
-/** A word sounded out and then said whole, for when its letters are not on screen. */
+/** A word sounded out and then said whole, for when no letters light with it. */
 export const soundsOf = (word: Word): Speech[] => {
   const sounds = word.parts.map((part) => part.sound)
   const smooth = saySmooth(sounds)
@@ -32,7 +32,10 @@ export function useSoundOut() {
     }
     const light = async (sounds: readonly SoundId[]): Promise<Heard> => {
       const smooth = saySmooth(sounds)
-      if (canSay(smooth)) return saySmoothly(smooth, setSounding)
+      if (canSay(smooth)) {
+        setSounding(null)
+        return saySmoothly(smooth, setSounding)
+      }
       // Not recorded in one stretch: one sound at a time.
       for (const [index, id] of sounds.entries()) {
         const sound = saySound(id)

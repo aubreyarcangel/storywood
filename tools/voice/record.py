@@ -68,6 +68,10 @@ OPENED = {
 SOUND_IN_LINE = re.compile(r'\{(\w+)\}')
 
 
+# An mp3 made here plays this many milliseconds behind what went into it.
+MP3_LATE = 46
+
+
 def pitched(piece):
     piece = piece - piece.mean()
     echo = np.correlate(piece, piece, 'full')[len(piece) - 1:]
@@ -238,7 +242,7 @@ class Speaker:
         """A word sounded out in one stretch, and when each of its sounds starts, in milliseconds."""
         said, starts = sound_out(self.timed, text.split('-'), **self.pronounce['smooth'].get(text, {}))
         said = np.concatenate([tidy(said), np.zeros(int(PAUSE * RATE), dtype=np.float32)])
-        return said, [round(start * 1000 / RATE) for start in starts]
+        return said, [round(start * 1000 / RATE) + MP3_LATE for start in starts]
 
     def phonemes(self, kind, text):
         if kind == 'smooth':
@@ -345,7 +349,9 @@ def main():
     speaker = Speaker(options.models)
     out = ROOT / 'public' / 'voice'
     starts_file = ROOT / 'src' / 'voice' / 'smooth.json'
-    known, starts = json.loads(starts_file.read_text('utf8')), {}
+    clips_file = ROOT / 'src' / 'voice' / 'clips.json'
+    # When the sounds start is known only for the recordings of the last run that finished.
+    before, known, starts = json.loads(clips_file.read_text('utf8')), json.loads(starts_file.read_text('utf8')), {}
     clips, made = {}, 0
     for key, text in sorted(line.split('\t') for line in options.list.read_text('utf8').splitlines()):
         kind, name = key.split('/')
@@ -367,7 +373,7 @@ def main():
         tag = hashlib.sha1(json.dumps(settings).encode()).hexdigest()[:6]
         path = out / kind / f'{name[:60]}.{tag}.mp3'
         clips[key] = f'{kind}/{path.name}'
-        if kind == 'smooth' and path.exists() and key in known:
+        if kind == 'smooth' and path.exists() and key in known and before.get(key) == clips[key]:
             starts[key] = known[key]
         elif kind == 'smooth' or not path.exists():
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -381,7 +387,7 @@ def main():
         for path in (out / kind).glob('*.mp3'):
             if f'{kind}/{path.name}' not in clips.values():
                 path.unlink()
-    (ROOT / 'src' / 'voice' / 'clips.json').write_text(json.dumps(clips, indent=2) + '\n', 'utf8')
+    clips_file.write_text(json.dumps(clips, indent=2) + '\n', 'utf8')
     starts_file.write_text('{\n' + ',\n'.join(f'  {json.dumps(key)}: {json.dumps(starts[key])}' for key in sorted(starts)) + '\n}\n', 'utf8')
     print(f'{made} recorded, {len(clips)} in all')
 

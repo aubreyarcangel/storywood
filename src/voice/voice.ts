@@ -73,8 +73,8 @@ export async function saySmoothly(smooth: Smooth, onSound: (index: number) => vo
   const mine = turn
   const clip = clips[clipKey(smooth)]
   const starts = soundStarts[clipKey(smooth)] ?? []
-  let last = 0
-  onSound(last)
+  // Nothing lights until there is something to hear.
+  let last = -1
   const heard =
     clip !== undefined &&
     (await playClip(clip, (seconds) => {
@@ -90,8 +90,10 @@ export const soundAt = (starts: readonly number[], milliseconds: number): number
   Math.max(0, starts.filter((start) => start <= milliseconds).length - 1)
 
 /** Whether anything can say this. A letter sound, or a word sounded out, cannot be said without its recording. */
-export const canSay = (speech: Speech): boolean =>
-  (speech.kind !== 'sound' && speech.kind !== 'smooth') || clipKey(speech) in clips
+export const canSay = (speech: Speech): boolean => !needsRecording(speech) || clipKey(speech) in clips
+
+const needsRecording = (speech: Speech): speech is Extract<Speech, { kind: 'sound' } | Smooth> =>
+  speech.kind === 'sound' || speech.kind === 'smooth'
 
 /** Stops talking. */
 export function hush(): void {
@@ -103,7 +105,7 @@ function sayOne(speech: Speech): Promise<boolean> {
   const clip = clips[clipKey(speech)]
   if (clip) return playClip(clip)
   // The device's voice reads a letter sound as a letter name, which would teach the wrong thing. Better to say nothing.
-  return speech.kind === 'sound' || speech.kind === 'smooth' ? Promise.resolve(false) : playPieces(speech.text)
+  return needsRecording(speech) ? Promise.resolve(false) : playPieces(speech.text)
 }
 
 /** Sounds as lines write them. The device's voice would read "aaa" as three letter names. */
