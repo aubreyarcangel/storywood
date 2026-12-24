@@ -93,6 +93,9 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A spare tile sounded right: z for *nose*, w for *cloud*, b after an s | `content/check.mjs` |
 | Negative or rude words, and wrong tiles that make them | `content/check.mjs`, `kind-words.test.ts` |
 | A picture or a line was unkind with no bad word in it: a hen in a net | read-through |
+| "Negative" was read too narrowly, so stereotypes, royalty and people came out one at a time, after the owner objected to each | `docs/what-storywood-is.md`, content 1 and 8 |
+| Pictures with boots but no feet were recommended to the owner | content 5 |
+| Hundreds of sentences and pictures had people in them before the owner was asked who lives in Storywood | "Before you make a batch" in `AGENTS.md` |
 | The start of a word, half spelled, was a bad word | `kind-words.test.ts` |
 | A word's own tiles spelled it another right way by ear: *nurse* | content 2 |
 | The starting check used spellings taught later | content 3 |

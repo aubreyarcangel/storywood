@@ -16,7 +16,8 @@ interview, so read it first. `docs/pattern-order.md` is the approved list of pat
 - **A child sees only what the owner has read.** Words, sentences and stories live in `content/` as data. Each file says
   whether the owner has approved it. Do not write child-facing text anywhere else.
 
-- **Nothing a child sees or hears is negative or rude**: words, stories, questions, spoken lines, wrong tiles and pictures. The
+- **Everything a child sees or hears fits `docs/what-storywood-is.md`**: words, stories, questions, spoken lines, wrong tiles and pictures. Read that
+  page before you write, draw or review any. It says what counts as negative, who lives in Storywood and what is left out. The
   owner should never have to ask for this check. Every time you write or change content, before you show it to anyone:
   1. Run `node content/check.mjs`. It fails on negative, rude and royal words, on those a wrong tile makes, and on
      sounds that are not American English.
@@ -27,11 +28,18 @@ interview, so read it first. `docs/pattern-order.md` is the approved list of pat
   test can catch it, add a line to `docs/content-review.md` or `docs/screen-review.md`, or for a recording to "Checking" in
   `tools/voice/README.md`. Then add the mistake and its guard to `docs/research/older-games-mistakes.md`.
 
+## Before you make a batch
+
+A batch is a set of lessons, stories or pictures. Finish one example first, and show it to the owner with a line that names who and what is in it.
+Make the rest after the owner's yes.
+
 ## Before the owner reads new content
 
 1. The three steps above are done.
 2. An agent that did not write it goes through `docs/content-review.md`, and then reads it as an American reading specialist, the last part of that page.
 3. The fixes are in. The ask says what changed since the owner last read it.
+4. The ask is short. It opens with up to three things a parent might object to, or says there are none, and the full list comes after.
+5. You recommend a picture only after looking at it enlarged.
 
 ## Before a merge
 
