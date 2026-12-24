@@ -491,14 +491,14 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The cub in the train wasn't awake. | was, car |
 | The tiger on the couch isn't asleep. | is, log |
 | The dog didn't pick the rose. | did |
-| He's on the bike. | we're, slide, sled |
-| She's in the truck. | we're, van, shop |
+| He's on the bike. | they're, slide, sled |
+| She's in the truck. | they're, van, shop |
 | They're on the sled. | he's, bench, slide |
 | It's on the slide. | they're, sled, bench |
 | We're in the boat. | he's, bus, tent |
 | We'll nap in the tent. | I'll, sing, bus |
 | We'll go down the slide. | I'll, hill, path |
-| He's saying hi to the duck. | we're |
+| He's saying hi to the duck. | they're |
 | The lamb is on the rug. | lamp, bed |
 | The thistle is in the pot. | whistle, fern, pail |
 | The comb is on the desk. | coin, cake, bed |

@@ -28,8 +28,6 @@ export function checkSentence(sentence: Sentence, pieces: Pieces): string[] {
   const no = words.findIndex((word) => word === 'not' || word.endsWith("n't"))
   for (const { from, to } of sentence.wrong) {
     if (no >= 0 && words.indexOf(from) > no) problems.push(`"${from}" becomes "${to}" after a not, so its picture could be right too`)
-    // "We" has her in it, so what she didn't do is still true of the picture.
-    if (no >= 0 && to === 'we') problems.push('"we" could be right too in a sentence with a not')
   }
 
   const pictures = [sentence.picture, ...sentence.wrong.map(({ picture }) => picture)]

@@ -42,6 +42,14 @@ describe('sentence content', () => {
     expect(new Set(pictures.map(standInKey)).size, 'the stand-in pictures all differ').toBe(4)
   })
 
+  it('never offers "we", or he against she, for one animal in lessons 67 to 78', () => {
+    const last = new Set(['nt', 'mark', 'mb', 'ph', 'ch_k', 'eigh', 'augh', 'un', 're', 'ful', 'ly', 'ness'])
+    const unfair = allSentences
+      .filter(({ pattern }) => last.has(pattern))
+      .flatMap(({ id, wrong }) => wrong.filter(({ from, to }) => /^(he|she)\b/i.test(from) && /^(he|she|we)\b/i.test(to)).map(({ to }) => `${id}: ${to}`))
+    expect(unfair).toEqual([])
+  })
+
   it('has a stand-in picture for every piece', () => {
     const missing = [...pieces.who, ...pieces.places].filter(({ id }) => standInFor(id).length !== 1)
     expect(missing.map(({ id }) => id)).toEqual([])
