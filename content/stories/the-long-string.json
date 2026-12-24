@@ -2,7 +2,6 @@
   "id": "the-long-string",
   "title": "The Long String",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "th", "ng", "start-blends", "end-blends", "ff", "nk", "s_end", "open", "ee", "start3", "igh"],
   "trickyWords": ["was", "a", "to", "the", "on", "and", "of", "in"],

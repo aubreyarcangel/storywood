@@ -8,11 +8,11 @@ const EMOJI: Readonly<Record<string, string>> = {
   // Who
   bat: '🦇', bug: '🐞', cat: '🐈', clown: '🤡', cow: '🐄', dog: '🐕', fish: '🐟', fox: '🦊', hen: '🐔', kid: '🧒',
   man: '👨', mouse: '🐭', owl: '🦉', pig: '🐖', rat: '🐀', snake: '🐍',
-  chick: '🐥', chimp: '🐒', duck: '🦆', king: '🤴', moth: '🦋', mule: '🫏',
+  chick: '🐥', chimp: '🐒', duck: '🦆', moth: '🦋', mule: '🫏',
   ant: '🐜', frog: '🐸', crab: '🦀', cub: '🐻', skunk: '🦨', squid: '🦑',
-  bee: '🐝', crow: '🐦‍⬛', doe: '🦌', goat: '🐐', he: '👨', queen: '👸', seal: '🦭', sheep: '🐑', she: '👩', snail: '🐌', toad: '🐊', we: '👯', whale: '🐋',
+  bee: '🐝', crow: '🐦‍⬛', doe: '🦌', goat: '🐐', he: '👨', seal: '🦭', sheep: '🐑', she: '👩', snail: '🐌', toad: '🐊', we: '👯', whale: '🐋',
   // Things
-  bone: '🦴', cake: '🎂', can: '🥫', cane: '🦯', cap: '🧢', cape: '🦸', crown: '👑', dish: '🥣', fan: '🪭', gown: '👗',
+  bone: '🦴', cake: '🎂', can: '🥫', cane: '🦯', cap: '🧢', cape: '🦸', dish: '🥣', fan: '🪭', gown: '👗',
   grape: '🍇', ham: '🍖', jam: '🍓', map: '🗺️', note: '📝', pan: '🍳', pen: '🖊️', pin: '📌', rake: '🧹', robe: '🥋',
   rope: '🪢', rose: '🌹', shell: '🐚', tape: '📼', yam: '🍠',
   block: '🧱', chip: '🍟', clock: '🕰️', cube: '🧊', flute: '🪈', kite: '🪁', lime: '🍋‍🟩', lock: '🔒', ring: '💍', rock: '🗿',
@@ -49,7 +49,7 @@ const EMOJI: Readonly<Record<string, string>> = {
   pie: '🥧', cookie: '🍪', tie: '👔', magpie: '🐦‍⬛', field: '🌾', bake: '🧑‍🍳',
   patch: '🔲', kitchen: '🍽️', hutch: '🏠', catch: '🧤', stretch: '🙆',
   badge: '🎖️', badger: '🦡', hedgehog: '🦔', fudge: '🍫', bridge: '🌉', fridge: '🧊', lodge: '🏕️', nudge: '🫸',
-  mice: '🐭🐭', princess: '👸', rice: '🍚', juice: '🧃', pencil: '✏️', fence: '🚧', ice: '🧊', dance: '💃', race: '🏁',
+  mice: '🐭🐭', rice: '🍚', juice: '🧃', pencil: '✏️', fence: '🚧', ice: '🧊', dance: '💃', race: '🏁',
   giraffe: '🦒', gerbil: '🐹', gem: '💎', orange: '🍊', stage: '🎭', large: '🔶',
   rabbit: '🐰', bunny: '🐇', kitten: '🐱', puppy: '🐶', puppet: '🧦', mitten: '🧤', muffin: '🧁', magnet: '🧲', helmet: '⛑️', basket: '🧺', napkin: '⬜', picnic: '🧺', tennis: '🎾',
   tiger: '🐯', robot: '🤖', camel: '🐫', lady: '👩', lemon: '🍋', melon: '🍈', wagon: '🛒', cabin: '🛖', river: '🏞️', tiny: '🔸', music: '🎵', pilot: '🧑‍✈️', baby: '👶', wave: '👋',

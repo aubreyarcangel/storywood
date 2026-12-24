@@ -188,7 +188,14 @@
     "tick": "after yes",
     "hip": "after yes",
     "six": "after yes",
-    "have": "after yes"
+    "have": "after yes",
+    "jeep": "after yes",
+    "The doe has a red bowl.": "after yes 0.75",
+    "Spell ding.": 0.96,
+    "The duck can sing on the swing.": "after yes 0.75",
+    "Tap ding.": "after yes 0.75",
+    "Make ding.": "after yes 0.75",
+    "Yes! jeep.": "after yes 0.75"
   },
   "lines": {
     "Moose looked at his boots. Moose looked at the book. The moose in the book was Moose!": "Moose looked at his boots. Moose looked at the [book](/bʊk/). The moose in the [book](/bʊk/) was Moose!",
@@ -762,7 +769,10 @@
     "Make tub.": "Make, tub.",
     "Read it to me": "[Read](/ɹˈid/) it to me",
     "Find someone to read this one with you.": "Find someone to [read](/ɹˈid/) this one with you.",
-    "Make hen.": "Make... hen."
+    "Make hen.": "Make... hen.",
+    "Spell ding.": "Spell... [ding](/dˈɪŋ/).",
+    "Tap ding.": "Tap... [ding](/dˈɪŋ/).",
+    "o, l, d, and i, l, d, and i, n, d.": "[o](/ˈO/), [l](/ˈɛl/), [d](/dˈi/), and [i](/ˈI/), [l](/ˈɛl/), [d](/dˈi/), and [i](/ˈI/), [n](/ˈɛn/), [d](/dˈi/);"
   },
   "smooth": {
     "r-i-d": {
@@ -1241,6 +1251,46 @@
       "speed": 0.75,
       "lower": 1.15,
       "held_vowel": 0.45
-    }
+    },
+    "j-u-j": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʌ"},
+    "g-u-p-ee": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ə"},
+    "w-uu-f": {"speed": 0.75, "held_vowel": 0.26, "vowel": "ʊ", "lower": 1.12},
+    "f-ay-s": {"speed": 0.9, "held_vowel": 0.34},
+    "k-u-p-k-ay-k": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʌ"},
+    "i-ch": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ɪ"},
+    "s-oo-t": {"speed": 0.75, "held_vowel": 0.34},
+    "p-l-ay-s": {"speed": 0.75, "held_vowel": 0.34},
+    "b-i-b": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ɪ"},
+    "t-uu-k": {"speed": 0.9, "held_vowel": 0.45, "vowel": "ʊ", "lower": 1.12},
+    "w-i-n-d-ee": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ɪ"},
+    "s-u-n-s-e-t": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʌ"},
+    "l-e-m-uh-n": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ɛ", "lower": 1.3},
+    "sh-aw-l": {"speed": 0.75, "held_vowel": 0.34},
+    "k-ow-b-oy": {"speed": 0.75, "held_vowel": 0.26},
+    "l-u-n-ch-b-o-ks": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʌ", "lower": 1.3},
+    "ch-i-m-n-ee": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ɪ"},
+    "j-er-b-uh-l": {"speed": 0.9, "held_vowel": 0.34},
+    "m-igh-s": {"speed": 0.9, "held_vowel": 0.34},
+    "m-u-f-i-n": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʌ"},
+    "k-uu-k": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʊ"},
+    "j-e-m": {"speed": 0.6, "held_vowel": 0.34, "vowel": "ɛ", "lower": 1.3},
+    "j-e-l-ee": {"speed": 0.9, "held_vowel": 0.34, "vowel": "ɛ", "lower": 1.12},
+    "p-u-p-ee": {"speed": 0.6, "held_vowel": 0.34, "vowel": "ə", "lower": 1.12},
+    "r-igh-s": {"speed": 0.75, "held_vowel": 0.34},
+    "n-e-k-t-igh": {"speed": 0.9, "held_vowel": 0.45, "vowel": "ɛ", "lower": 1.12},
+    "s-igh-t": {"speed": 0.9, "held_vowel": 0.26},
+    "p-i-ch": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ɪ"},
+    "b-a-th-t-u-b": {"speed": 0.9, "held_vowel": 0.34},
+    "igh-s": {"speed": 0.9, "held_vowel": 0.26},
+    "m-e-l-uh-n": {"speed": 0.9, "held_vowel": 0.34, "vowel": "ɛ"},
+    "t-e-n-i-s": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ɛ"},
+    "s-u-n-ee": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʌ"},
+    "k-uu-k-ee-z": {"speed": 0.6, "held_vowel": 0.34, "vowel": "ʊ"},
+    "p-u-p-e-t": {"speed": 0.9, "held_vowel": 0.34, "vowel": "ə", "lower": 0.88},
+    "v-oy-s": {"speed": 0.9, "held_vowel": 0.34},
+    "b-ee-h-igh-v": {"speed": 0.9, "held_vowel": 0.34},
+    "k-uu-k-ee": {"speed": 0.75, "held_vowel": 0.2, "lower": 0.88},
+    "m-i-t-uh-n": {"speed": 0.75, "held_vowel": 0.2},
+    "w-uu-l": {"speed": 0.75, "held_vowel": 0.2}
   }
 }

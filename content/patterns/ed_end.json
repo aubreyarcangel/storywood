@@ -540,7 +540,7 @@
     },
     {
       "id": "ed_end-3",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The cow kissed the cat.",
       "pattern": "ed_end",
       "patternWords": [
@@ -563,10 +563,10 @@
       "wrong": [
         {
           "from": "cow",
-          "to": "king",
+          "to": "cub",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-kiss-cat"
+            "id": "cub-can-kiss-cat"
           }
         },
         {
@@ -589,19 +589,19 @@
     },
     {
       "id": "ed_end-4",
-      "approval": "approved",
-      "text": "The queen kicked the ball.",
+      "approval": "draft",
+      "text": "She kicked the ball.",
       "pattern": "ed_end",
       "patternWords": [
         "kicked"
       ],
       "needs": [
         "short-vowels",
+        "sh",
         "ck",
         "ff",
-        "qu",
         "all",
-        "ee",
+        "open",
         "ed_end"
       ],
       "trickyWords": [
@@ -609,15 +609,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "queen-is-kicking-ball"
+        "id": "she-is-kicking-ball"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "king",
+          "from": "she",
+          "to": "he",
           "picture": {
             "kind": "drawn",
-            "id": "king-is-kicking-ball"
+            "id": "he-is-kicking-ball"
           }
         },
         {
@@ -625,7 +625,7 @@
           "to": "tossed",
           "picture": {
             "kind": "drawn",
-            "id": "queen-is-throwing-ball"
+            "id": "she-is-throwing-ball"
           }
         },
         {
@@ -633,7 +633,7 @@
           "to": "bell",
           "picture": {
             "kind": "drawn",
-            "id": "queen-is-kicking-bell"
+            "id": "she-is-kicking-bell"
           }
         }
       ]
@@ -785,7 +785,7 @@
     },
     {
       "id": "ed_end-8",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The kid painted a tree.",
       "pattern": "ed_end",
       "patternWords": [
@@ -810,10 +810,10 @@
       "wrong": [
         {
           "from": "kid",
-          "to": "king",
+          "to": "pig",
           "picture": {
             "kind": "drawn",
-            "id": "king-painted-tree"
+            "id": "pig-painted-tree"
           }
         },
         {
@@ -837,7 +837,7 @@
     {
       "id": "ed_end-9",
       "approval": "approved",
-      "text": "The queen filled the bowl with milk.",
+      "text": "The crow filled the bowl with milk.",
       "pattern": "ed_end",
       "patternWords": [
         "filled"
@@ -845,10 +845,9 @@
       "needs": [
         "short-vowels",
         "th",
+        "start-blends",
         "end-blends",
         "ff",
-        "qu",
-        "ee",
         "ow",
         "ed_end"
       ],
@@ -857,15 +856,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "queen-filled-bowl-with-milk"
+        "id": "crow-filled-bowl-with-milk"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "crow",
+          "from": "crow",
+          "to": "goat",
           "picture": {
             "kind": "drawn",
-            "id": "crow-filled-bowl-with-milk"
+            "id": "goat-filled-bowl-with-milk"
           }
         },
         {
@@ -873,7 +872,7 @@
           "to": "licked",
           "picture": {
             "kind": "drawn",
-            "id": "queen-licked-bowl-with-milk"
+            "id": "crow-licked-bowl-with-milk"
           }
         },
         {
@@ -881,7 +880,7 @@
           "to": "jam",
           "picture": {
             "kind": "drawn",
-            "id": "queen-filled-bowl-with-jam"
+            "id": "crow-filled-bowl-with-jam"
           }
         }
       ]
@@ -889,16 +888,14 @@
     {
       "id": "ed_end-10",
       "approval": "approved",
-      "text": "The king and the queen waited for the train.",
+      "text": "The snail and the sheep waited for the train.",
       "pattern": "ed_end",
       "patternWords": [
         "waited"
       ],
       "needs": [
-        "short-vowels",
-        "ng",
+        "sh",
         "start-blends",
-        "qu",
         "ee",
         "ai",
         "ed_end"
@@ -910,15 +907,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-and-queen-wait-for-train"
+        "id": "snail-and-sheep-wait-for-train"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "snail",
+          "from": "sheep",
+          "to": "seal",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-snail-wait-for-train"
+            "id": "snail-and-seal-wait-for-train"
           }
         },
         {
@@ -926,7 +923,7 @@
           "to": "sang",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-queen-sing-for-train"
+            "id": "snail-and-sheep-sing-for-train"
           }
         },
         {
@@ -934,7 +931,7 @@
           "to": "bus",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-queen-wait-for-bus"
+            "id": "snail-and-sheep-wait-for-bus"
           }
         }
       ]

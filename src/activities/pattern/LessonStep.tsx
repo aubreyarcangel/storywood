@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import { MakeStep } from './MakeStep'
 import { line } from '../../content/lines'
 import type { OtherSound, Pattern, Word } from '../../content/types'
@@ -23,7 +23,9 @@ export function LessonStep({ pattern, onMade, onDone }: Props) {
   const words = pattern.lesson.words.map((word) => ({ word }))
   return (
     <HearEveryWord says={[...(makes.length === 0 ? pattern.lesson.lines : []), line('lessonTap')]} words={words} lit={pattern} onDone={onDone}>
-      <p className="pattern-letters reading">{pattern.label.replace('_', '\u2009_\u2009')}</p>
+      <p className="pattern-letters reading" style={{ '--letters': pattern.label.length } as CSSProperties}>
+        {pattern.label.replace('_', '\u2009_\u2009')}
+      </p>
     </HearEveryWord>
   )
 }

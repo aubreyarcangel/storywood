@@ -119,6 +119,27 @@ test('hearing the question again puts out the letters of a word that was being s
   await expect(page.locator('[data-sounding]')).toHaveCount(0)
 })
 
+test('the thread around the last word does not cross the tails of its letters', async ({ page }) => {
+  await giveVoice(page)
+  // From the last step, which is the sentence, to the end.
+  await openAfter(page, 'ing_end', 99)
+  await button(page, 'I read it').click()
+  await button(page, 'Next').click()
+  const word = page.locator('.end-word')
+  await expect(word).toHaveText('jumping')
+  const room = await word.evaluate((card) => {
+    const pen = document.createElement('canvas').getContext('2d')!
+    pen.font = getComputedStyle(card).font
+    const { fontBoundingBoxDescent, actualBoundingBoxDescent } = pen.measureText('jumping')
+    const letters = document.createRange()
+    letters.selectNodeContents(card.querySelector('.letters')!.firstElementChild!)
+    const tails = letters.getBoundingClientRect().bottom - fontBoundingBoxDescent + actualBoundingBoxDescent
+    return card.getBoundingClientRect().bottom - tails
+  })
+  // A stitch reaches this far in from the edge.
+  expect(room).toBeGreaterThanOrEqual(10)
+})
+
 test('misses in the pairs still count after the child leaves partway', async ({ page }) => {
   const voice = await giveVoice(page)
   await openAfter(page, 'o_e', 0)
@@ -441,9 +462,9 @@ test('a long word fits its card, without making it wider than the other', async 
 
 test('changing a long word keeps the board on the screen', async ({ page }) => {
   await giveVoice(page)
-  // Always the same two chains. The second one is snow, snowman, snowball.
+  // Always the same two chains. The first one is snow, snowman, snowball: a chain with more new words comes before one with fewer.
   await page.addInitScript(() => (Math.random = () => 0))
-  await openAfter(page, 'joined', 3)
+  await openAfter(page, 'joined', 1)
   const fits = async (word: string) => {
     const board = page.getByRole('img', { name: word, exact: true })
     for (const size of SMALL_SCREENS) {

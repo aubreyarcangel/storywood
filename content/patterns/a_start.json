@@ -568,7 +568,7 @@
     {
       "id": "a_start-6",
       "approval": "approved",
-      "text": "The queen is asleep in the train.",
+      "text": "The cook is asleep in the train.",
       "pattern": "a_start",
       "patternWords": [
         "asleep"
@@ -576,9 +576,9 @@
       "needs": [
         "short-vowels",
         "start-blends",
-        "qu",
         "ee",
         "ai",
+        "oobook",
         "a_start"
       ],
       "trickyWords": [
@@ -587,17 +587,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "asleep-queen",
+        "who": "asleep-cook",
         "relation": "in",
         "place": "train"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "cook",
+          "from": "cook",
+          "to": "cub",
           "picture": {
             "kind": "scene",
-            "who": "asleep-cook",
+            "who": "asleep-cub",
             "relation": "in",
             "place": "train"
           }
@@ -607,7 +607,7 @@
           "to": "awake",
           "picture": {
             "kind": "scene",
-            "who": "awake-queen",
+            "who": "awake-cook",
             "relation": "in",
             "place": "train"
           }
@@ -617,7 +617,7 @@
           "to": "car",
           "picture": {
             "kind": "scene",
-            "who": "asleep-queen",
+            "who": "asleep-cook",
             "relation": "in",
             "place": "car"
           }

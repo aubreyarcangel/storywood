@@ -48,6 +48,9 @@ Each creature's name uses its pattern: *cat*, *pig*, *sheep*, *snake*, *mole*, *
 *ducks*, a pair of *foxes*, *hippo*, *bee*, *seal*, *snail*, *goat*, *crow*, *starling*, *red panda*. The owner has not
 approved these. For *short i, o, u* and *e* the owner approved a *chimp*, a *dog*, a bear *cub* and a *hen* on 2026-12-24.
 
+Patterns 43 to 54 have a *koi*, *fawn*, *walrus*, *newt*, *magpie*, *nuthatch*, *badger*, a pair of *mice*, *giraffe*, *rabbit*, *tiger* and *agouti*. The owner said yes to
+them on 2026-12-24.
+
 ## Pictures
 
 `docs/art/wood/` holds the pictures as they were made, except the treehouse room, which is in `docs/art/stories/`. `npm run pictures` cuts them into `src/wood/pictures/`, as
@@ -65,7 +68,7 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 - The voice saying a clearing's name when a child walks in.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
 - The eighth clearing, *long words*: its three pictures, then its name in `content/new-clearing-names.json`, its place in `CLEARINGS` and its land in `src/wood/pictures.tsx`. Needed by pattern 40, which sits with the word endings until then.
-- A creature for each pattern after the thirtieth. One without its own picture shows the owl.
+- A creature for each pattern after the fifty-fourth. One without its own picture shows the owl.
 
 ## How it grows to 82 patterns
 

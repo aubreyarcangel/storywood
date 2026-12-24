@@ -571,36 +571,36 @@
     },
     {
       "id": "ing_end-5",
-      "approval": "approved",
-      "text": "The queen is kicking the ball.",
+      "approval": "draft",
+      "text": "She is kicking the ball.",
       "pattern": "ing_end",
       "patternWords": [
         "kicking"
       ],
       "needs": [
         "short-vowels",
+        "sh",
         "ck",
         "ff",
-        "qu",
         "all",
-        "ee",
+        "open",
         "ing_end"
       ],
       "trickyWords": [
-        "the",
-        "is"
+        "is",
+        "the"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "queen-is-kicking-ball"
+        "id": "she-is-kicking-ball"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "king",
+          "from": "she",
+          "to": "he",
           "picture": {
             "kind": "drawn",
-            "id": "king-is-kicking-ball"
+            "id": "he-is-kicking-ball"
           }
         },
         {
@@ -608,7 +608,7 @@
           "to": "throwing",
           "picture": {
             "kind": "drawn",
-            "id": "queen-is-throwing-ball"
+            "id": "she-is-throwing-ball"
           }
         },
         {
@@ -616,44 +616,43 @@
           "to": "bell",
           "picture": {
             "kind": "drawn",
-            "id": "queen-is-kicking-bell"
+            "id": "she-is-kicking-bell"
           }
         }
       ]
     },
     {
       "id": "ing_end-6",
-      "approval": "approved",
-      "text": "The king is throwing the ball.",
+      "approval": "draft",
+      "text": "He is throwing the ball.",
       "pattern": "ing_end",
       "patternWords": [
         "throwing"
       ],
       "needs": [
-        "short-vowels",
         "th",
-        "ng",
         "start-blends",
         "ff",
         "all",
+        "open",
         "ow",
         "ing_end"
       ],
       "trickyWords": [
-        "the",
-        "is"
+        "is",
+        "the"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-is-throwing-ball"
+        "id": "he-is-throwing-ball"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "queen",
+          "from": "he",
+          "to": "she",
           "picture": {
             "kind": "drawn",
-            "id": "queen-is-throwing-ball"
+            "id": "she-is-throwing-ball"
           }
         },
         {
@@ -661,7 +660,7 @@
           "to": "kicking",
           "picture": {
             "kind": "drawn",
-            "id": "king-is-kicking-ball"
+            "id": "he-is-kicking-ball"
           }
         },
         {
@@ -669,7 +668,7 @@
           "to": "bell",
           "picture": {
             "kind": "drawn",
-            "id": "king-is-throwing-bell"
+            "id": "he-is-throwing-bell"
           }
         }
       ]
