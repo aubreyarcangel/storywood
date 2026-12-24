@@ -62,8 +62,9 @@ OPENED = {
     'y': ('jˈʌm.', 45), 'kw': ('kwˈɪt.', 45),
 }
 
-# A consonant inside a line, written {z} in pronounce.json.
+# A sentence that ends in a letter with its sound written out, up to the next one.
 AFTER_LETTER = re.compile(r'(?<=/\)[.!?]) +(?=\S)')
+# A sound inside a line, written {z} in pronounce.json.
 SOUND_IN_LINE = re.compile(r'\{(\w+)\}')
 
 
