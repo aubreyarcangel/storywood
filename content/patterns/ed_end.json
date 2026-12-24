@@ -785,7 +785,7 @@
     },
     {
       "id": "ed_end-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid painted a tree.",
       "pattern": "ed_end",
       "patternWords": [

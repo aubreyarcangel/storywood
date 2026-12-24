@@ -6,7 +6,7 @@ import { mixLines, placeNames } from '../content/lines'
 import { clearingsIn } from './clearings'
 import { Lantern } from './Lantern'
 import { hasLily, type LanternSpot } from './lanternSpot'
-import { HEIGHT, isCrowded, isTall, mixSize, needsFullWood, type Point, seatsFromAbove, wholeWood } from './layout'
+import { HEIGHT, isCrowded, isTall, lanternSize, mixSize, needsFullWood, seatsFromAbove, standsBy, wholeWood } from './layout'
 import { fetchAhead, GroundArt, MatArt, MixArt, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from './pictures'
 import { Tap } from './Tap'
 import { useWidth } from './useWidth'
@@ -44,7 +44,7 @@ export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: W
   )
   const mixAt = spots.get('mix')
   const treehouse = spots.get('treehouse')
-  const litAt = lantern && spots.get(lantern.in)
+  const lanternAt = lantern && standsBy(lantern.in, { radius, spots, width, full }, tall)
 
   // What stands lower on the screen is nearer, so it is drawn later.
   const standing = [
@@ -116,19 +116,10 @@ export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: W
         <path d={path} className="wood-path" strokeWidth={tall ? 34 : 46} />
         <path d={path} className="wood-stitches" />
         {standing.map(({ art }) => art)}
-        {lantern && litAt && (
-          <Lantern screen="wood" at={standsBy(lantern.in, litAt, radius, tall)} size={tall ? 0.62 : 0.85} width={width} />
-        )}
+        {lanternAt && <Lantern screen="wood" at={lanternAt} size={lanternSize(tall)} width={width} />}
       </svg>
     </main>
   )
-}
-
-/** Where the lantern stands so that it covers nothing. On a wide screen the tiles of the mix lie close between two clearings, so there it is behind them. */
-function standsBy(spot: LanternSpot['in'], { x, y }: Point, radius: number, tall: boolean): Point {
-  if (spot === 'treehouse') return { x: x - radius * 0.6, y: y + radius * 0.5 }
-  if (spot === 'mix') return tall ? { x: x - radius * 0.95, y: y + radius * 0.2 } : { x, y: y - radius * 0.35 }
-  return { x: x - radius * 1.08, y: y + radius * 0.78 }
 }
 
 function seated(index: number, count: number): string {

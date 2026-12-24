@@ -11,6 +11,7 @@ import { sentenceLines as lines } from '../../content/lines'
 import { StepButton } from './StepButton'
 import { helpFor, type Round, type RoundAction } from './round'
 import { isMade, ScenePicture } from './ScenePicture'
+import { SillyButton } from './SillyButton'
 
 interface Props {
   round: Round
@@ -41,9 +42,7 @@ export function ReadAndChoose({ round, onPlay, onNext, onSilly }: Props) {
             <StepButton onClick={() => onPlay({ type: 'read' })}>
               {lines.readIt}
             </StepButton>
-            <button type="button" className="quiet-button" onClick={onSilly}>
-              {lines.makeSilly}
-            </button>
+            <SillyButton onSilly={onSilly} />
           </>
         )}
         {phase === 'done' && <NextButton onNext={onNext} />}
