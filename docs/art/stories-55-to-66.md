@@ -3,8 +3,6 @@
 One cut-out sheet, then ten pages for each of six stories: **61 images**. Everyone is an animal. The owner has approved the words, which are in
 `content/stories/`. How to work, the look, the rules, the checks and how to finish are in `docs/art/stories-13-to-30.md`, and hold here too.
 
-**Make the first 41 now. The last 20, under "Wait with these", must not be made yet.**
-
 ## References
 
 Paths are inside `docs/art/`. From the second page of a story on, attach the first page of that story too, for the place.
@@ -74,13 +72,11 @@ The Big Blue Worm. Green hills, small farms and a wide, calm river that winds be
 - stories/the-big-blue-worm-9.png: the swan sits on the grass at the edge of the river. The worm, on its back, waves the tip of its tail, and one small, round blue wave curls up from the water like a waving hand.
 - stories/the-big-blue-worm-10.png: at sunset the pink worm sits on its mound with the deer and the swan behind it, and tells its story to a ring of eight smiling worms in many colors.
 
-## Wait with these: The Big Trade and No Knocking!
+## The Big Trade and No Knocking!
 
-**Do not make these 20 until this line is gone.** The owner has not seen the fox painter, the pig baker, the goat farmer, or the otter and the gnat in these stories.
+References, besides the ones above: Hare: `references/hare.png`. Otter: `references/otter.png`. Wren: `references/wren.png`. Painter: `references/fox-painter.png`. Baker: `references/pig-baker.png`. Farmer: `references/goat-farmer.png`. Gnat: `references/gnat.png`. Match the clothes in them on every page.
 
-References, besides the ones above: Hare: `references/hare.png`. Otter: `references/otter.png`. Wren: `references/wren.png`. Painter: `references/fox-painter.png`. Baker: `references/pig-baker.png`. Farmer: `references/goat-farmer.png`. Gnat: `references/gnat.png`. The last four are not here yet.
-
-The Big Trade. A sunny green meadow with a small fair: colored flags and one open maple stand with three wide steps up to it, a table and a plain back wall. The painter is the fox in a plum beret. The baker is the pig in a tall white baker's hat. From page 2 on they have traded hats: the fox wears the white hat and the pig wears the beret. The cake is flat and square with a neat pattern of red and blue squares. The painting is of one round, golden pie, on a plain square canvas.
+The Big Trade. A sunny green meadow with a small fair: colored flags and one open maple stand with three wide steps up to it, a table and a plain back wall. The painter is the fox in a plum beret and an apron with paint spots. The baker is the pig in a round, flat white baker's hat and an apron with blue stripes. From page 2 on they have traded hats only: the fox wears the white hat and the pig wears the beret, and each keeps its own apron. The farmer is the goat in a yellow hat and green overalls, in both stories. The cake is flat and square with a neat pattern of red and blue squares. The painting is of one round, golden pie, on a plain square canvas.
 - stories/the-big-trade-1.png: in front of the stand, the fox in its plum beret holds pots of paint, and the pig in its white hat holds two cake pans. They grin at each other.
 - stories/the-big-trade-2.png: the pig, now in the plum beret, has the paint and a brush, and the fox, now in the white hat, has the pans. Both laugh.
 - stories/the-big-trade-3.png: at the table, the fox in the white hat smiles proudly at the square cake with its red and blue squares.
