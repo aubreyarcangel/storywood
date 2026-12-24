@@ -1,5 +1,5 @@
 {
-  "approval": "draft",
+  "approval": "approved",
   "note": "How a tricky word comes back on a later day. The voice asks for it, and the child finds it beside the three \"others\", which can be read by the time it is first taught, or builds it from \"tiles\", which are its letters and one more. A word of one letter does not come back. *Two* has no tiles, because by ear *to* is right as well.",
   "words": [
     {"word": "the", "others": ["tan", "tap", "hat"], "tiles": ["h", "m", "e", "t"]},

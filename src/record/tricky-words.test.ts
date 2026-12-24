@@ -12,10 +12,10 @@ const back = (record: ReadingRecord, day: number) => trickyWordBack(record, () =
 const many = ['the', 'is', 'was', 'said', 'of', 'you', 'no', 'are']
 
 describe('a tricky word that comes back', () => {
-  it('comes 1, 2 and 4 days apart, found and built in turn, until it is known', () => {
+  it('comes 1, 2 and 4 days apart, built and found in turn, until it is known', () => {
     let record = play([[1, teach('said')]])
     expect(viewTrickyWord(record, 'said')).toEqual({ state: 'met', wantsPractice: false })
-    for (const [day, how] of [[2, 'find'], [4, 'build'], [8, 'find']] as const) {
+    for (const [day, how] of [[2, 'build'], [4, 'find'], [8, 'build']] as const) {
       expect(back(record, day - 1)).toBeUndefined()
       expect(back(record, day)).toEqual({ word: 'said', how })
       expect(viewTrickyWord(record, 'said').state).toBe('met')
@@ -23,7 +23,7 @@ describe('a tricky word that comes back', () => {
     }
     expect(viewTrickyWord(record, 'said').state).toBe('known')
     expect(back(record, 14)).toBeUndefined()
-    expect(back(record, 15)).toEqual({ word: 'said', how: 'build' })
+    expect(back(record, 15)).toEqual({ word: 'said', how: 'find' })
   })
 
   it('takes nothing away after a miss, but is practiced on a later day and asked the day after that', () => {
@@ -33,7 +33,7 @@ describe('a tricky word that comes back', () => {
     expect(back(missed, 5)).toEqual({ word: 'said', how: 'practice' })
     const again = play([[5, practiced('said')]], missed)
     expect(back(again, 5)).toBeUndefined()
-    expect(back(again, 6)).toEqual({ word: 'said', how: 'build' })
+    expect(back(again, 6)).toEqual({ word: 'said', how: 'find' })
   })
 
   it('decides nothing when it was not heard, not due, or never taught', () => {

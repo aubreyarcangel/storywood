@@ -157,7 +157,7 @@ export interface TrickyWordBack {
 
 /**
  * The tricky word to bring back before the child reads, out of those that `canComeBack`. One missed on an earlier day comes first,
- * then the one that has waited longest. Finding and building take turns.
+ * then the one that has waited longest. Building and finding take turns.
  */
 export function trickyWordBack(record: ReadingRecord, canComeBack: (word: string) => boolean, today: Day): TrickyWordBack | undefined {
   if (checksInARow(record, today) >= CHECKS_IN_A_ROW || patternsChecked(record, today) >= CHECKS_SUGGESTED_A_DAY) return undefined
@@ -168,7 +168,7 @@ export function trickyWordBack(record: ReadingRecord, canComeBack: (word: string
     .filter((word) => isTrickyWordDue(word, today))
     .sort((a, b) => Number(b.wantsPractice) - Number(a.wantsPractice) || compare(endOfGap(a), endOfGap(b)))[0]
   if (!due) return undefined
-  return { word: due.word, how: due.wantsPractice ? 'practice' : due.steps % 2 === 0 ? 'find' : 'build' }
+  return { word: due.word, how: due.wantsPractice ? 'practice' : due.steps % 2 === 0 ? 'build' : 'find' }
 }
 
 const patternsChecked = (record: ReadingRecord, today: Day): number =>

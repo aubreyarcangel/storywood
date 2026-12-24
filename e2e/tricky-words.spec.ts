@@ -25,6 +25,9 @@ async function seed(page: Page, word: string, how?: object) {
   }, { word, how })
 }
 
+/** Built once already, so finding it comes next. */
+const built = { steps: 1, gapFrom: '2026-01-02', checkedOn: '2026-01-02', wantsPractice: false }
+
 const saved = (page: Page, word: string) =>
   page.evaluate((one) => JSON.parse(localStorage.getItem('storywood')!).children[0].record.trickyWordChecks?.[one], word)
 
@@ -42,9 +45,9 @@ async function expectAllInView(page: Page, selector: string) {
   }
 }
 
-test('a tricky word comes back before a sentence, and is found among four', async ({ page }, info) => {
+test('the time after it is built, a tricky word is found among four, before a sentence', async ({ page }, info) => {
   const voice = await giveVoice(page)
-  await seed(page, 'said')
+  await seed(page, 'said', built)
   await page.goto('/#/sentences/short-a')
   await expect.poll(voice.spoken).toContain('Tap said.')
   await expect(page.locator('.word-card')).toHaveCount(4)
@@ -54,12 +57,12 @@ test('a tricky word comes back before a sentence, and is found among four', asyn
   await button(page, 'said').click()
   await expect.poll(voice.spoken).toContain('Yes! said.')
   await expect(page.getByRole('button', { name: 'I read it!' })).toBeVisible()
-  expect(await saved(page, 'said')).toMatchObject({ steps: 1, wantsPractice: false })
+  expect(await saved(page, 'said')).toMatchObject({ steps: 2, wantsPractice: false })
 })
 
 test('a word tapped by mistake is named, and the right one can still be found', async ({ page }, info) => {
   const voice = await giveVoice(page)
-  await seed(page, 'said')
+  await seed(page, 'said', built)
   await page.goto('/#/sentences/short-a')
   await expect(button(page, 'sit')).toHaveAttribute('aria-disabled', 'false')
   await button(page, 'sit').click()
@@ -68,16 +71,16 @@ test('a word tapped by mistake is named, and the right one can still be found', 
   await look(page, info.project.name, 'miss')
   await button(page, 'said').click()
   await expect(page.getByRole('button', { name: 'I read it!' })).toBeVisible()
-  expect(await saved(page, 'said')).toMatchObject({ steps: 0, wantsPractice: true })
+  expect(await saved(page, 'said')).toMatchObject({ steps: 1, wantsPractice: true })
 })
 
 async function build(page: Page, word: string) {
   for (const letter of word) await page.locator('.tile:not([data-gone])', { hasText: letter }).first().click()
 }
 
-test('the next time it is built, before a story and its invitation', async ({ page }, info) => {
+test('it is built the first time it comes back, before a story and its invitation', async ({ page }, info) => {
   const voice = await giveVoice(page)
-  await seed(page, 'was', { steps: 1, gapFrom: '2026-01-02', checkedOn: '2026-01-02', wantsPractice: false })
+  await seed(page, 'was')
   await page.goto('/#/story/got-you')
   await expect.poll(voice.spoken).toContain('Spell was.')
   await expect(page.getByRole('button', { name: 'I found someone' })).toHaveCount(0)
@@ -86,7 +89,7 @@ test('the next time it is built, before a story and its invitation', async ({ pa
   await look(page, info.project.name, 'build')
   await build(page, 'was')
   await expect(page.getByRole('button', { name: 'I found someone' })).toBeVisible()
-  expect(await saved(page, 'was')).toMatchObject({ steps: 2 })
+  expect(await saved(page, 'was')).toMatchObject({ steps: 1 })
 })
 
 test('a missed word is looked at and built again first', async ({ page }) => {
