@@ -110,7 +110,7 @@
       "steps": [
         {
           "word": "while",
-          "decoy": "o"
+          "decoy": "u"
         },
         {
           "word": "white",
@@ -506,6 +506,7 @@
       "needs": [
         "short-a",
         "short-vowels",
+        "start-blends",
         "end-blends",
         "ff",
         "wh"

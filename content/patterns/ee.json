@@ -788,6 +788,7 @@
       "needs": [
         "short-a",
         "short-vowels",
+        "start-blends",
         "ff",
         "s_end",
         "ee"

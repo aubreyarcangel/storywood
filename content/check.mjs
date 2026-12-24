@@ -57,12 +57,14 @@ function changes(a, b) {
 }
 
 // Letters a child may fairly pick for the same sound. "noze" is right by ear, so *nose* must not offer a z.
-const soundsLike = { c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'], ee: ['a'], ea: ['e'], ai: ['y', 'e'], ay: ['i', 'e'], oa: ['w', 'e'], oe: ['w', 'a'] };
+const soundsLike = { c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'], ee: ['a'], ea: ['e'], ai: ['y', 'e'], ay: ['i', 'e'], oa: ['w', 'e'], oe: ['w', 'a'], a: ['o'] };
 const endings = ['es', 'ed', 'ing'];
 function alsoRight(word) {
   return (words[word]?.split(' ') ?? []).flatMap((part) => {
     const [, sound] = part.split(':');
     const spelling = letters(part);
+    // Many people say *hall* with the o of *doll*.
+    if (spelling === 'a' && sound !== 'aw') return [];
     if (spelling === 'ow' && sound === 'oh') return ['e', 'a', 'u'];
     if (spelling === 'ou') return ['w'];
     if (spelling === 'ow') return ['u'];

@@ -124,7 +124,7 @@
         },
         {
           "word": "trained",
-          "decoy": "b"
+          "decoy": "p"
         },
         {
           "word": "train",
@@ -295,7 +295,7 @@
         "a",
         "d",
         "c",
-        "o",
+        "g",
         "l",
         "l",
         "e"

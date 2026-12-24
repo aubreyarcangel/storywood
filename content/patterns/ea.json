@@ -25,7 +25,13 @@
     "great",
     "break"
   ],
-  "otherSound": null,
+  "otherSound": {
+    "line": "That did not make a word. e and a can say eh too, as in head.",
+    "words": [
+      "thread",
+      "spread"
+    ]
+  },
   "sounds": [
     "ee"
   ],
@@ -85,7 +91,7 @@
         "others": [
           "left",
           "leap",
-          "loaf"
+          "life"
         ]
       },
       {
@@ -644,12 +650,12 @@
         },
         {
           "from": "seat",
-          "to": "swing",
+          "to": "bed",
           "picture": {
             "kind": "scene",
             "who": "king",
             "relation": "on",
-            "place": "swing"
+            "place": "bed"
           }
         }
       ]
