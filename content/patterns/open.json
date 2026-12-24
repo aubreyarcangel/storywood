@@ -31,6 +31,54 @@
     "who"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "go",
+        "letters": "o",
+        "put": "Drag the o into the gap."
+      },
+      {
+        "word": "he",
+        "letters": "e",
+        "put": "Drag the e into the gap."
+      },
+      {
+        "word": "hi",
+        "letters": "i",
+        "put": "Drag the i into the gap."
+      }
+    ],
+    "hint": "At the end of a short word, o, e and i say their names.",
+    "why": {
+      "go": "The o is at the end, so it says its name.",
+      "no": "The o is at the end, so it says its name.",
+      "got": "The o is not at the end, so it says ah.",
+      "not": "The o is not at the end, so it says ah.",
+      "we": "The e is at the end, so it says its name.",
+      "he": "The e is at the end, so it says its name.",
+      "wet": "The e is not at the end, so it says eh.",
+      "hen": "The e is not at the end, so it says eh."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! The o is at the end, but it does not say its name. Tap each word to hear it.",
+      "words": {
+        "do": [
+          "o"
+        ],
+        "to": [
+          "o"
+        ],
+        "two": [
+          "o"
+        ],
+        "who": [
+          "o"
+        ]
+      }
+    }
+  },
   "sounds": [
     "oh",
     "ee",

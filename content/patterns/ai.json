@@ -28,6 +28,47 @@
     "again"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "ran",
+        "word": "rain",
+        "put": "Drag the i in, after the a.",
+        "away": "Take the i away."
+      },
+      {
+        "word": "day",
+        "letters": "ay",
+        "put": "Drag the a and y into the gap."
+      }
+    ],
+    "hint": "a and i say ay. At the end, a and y say ay.",
+    "why": {
+      "rain": "It has a and i together, and they say ay.",
+      "ran": "It has a with no i, so the a says aaa.",
+      "paint": "It has a and i together, and they say ay.",
+      "pant": "It has a with no i, so the a says aaa.",
+      "sail": "It has a and i together, and they say ay.",
+      "sell": "It has an e, and the e says eh.",
+      "tray": "It has a and y together, and they say ay.",
+      "tree": "It has e and e together, and they say ee."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have a and i, or a and y, but they do not say ay. Tap each word to hear it.",
+      "words": {
+        "said": [
+          "ai"
+        ],
+        "says": [
+          "ay"
+        ],
+        "again": [
+          "ai"
+        ]
+      }
+    }
+  },
   "sounds": [
     "ay"
   ],

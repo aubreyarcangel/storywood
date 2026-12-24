@@ -16,10 +16,12 @@ interface Props extends QuestionProps {
   asked: Word
   /** The pattern being taught. Its letters light up once the child has answered. */
   lit?: Pattern | undefined
+  /** What the letters of the other word do. A child who taps it hears this. */
+  why?: string | undefined
 }
 
 /** Hear a word, and tap it. */
-export function PairQuestion({ shown, asked, lit, onAnswer, onDone, onSkip }: Props) {
+export function PairQuestion({ shown, asked, lit, why, onAnswer, onDone, onSkip }: Props) {
   const { sounding, soundOut, settle } = useSoundOut()
   const [wrong, setWrong] = useState<readonly string[]>([])
   const missed = wrong.length > 0
@@ -37,7 +39,7 @@ export function PairQuestion({ shown, asked, lit, onAnswer, onDone, onSkip }: Pr
       return
     }
     setWrong([...wrong, word.text])
-    if ((await soundOut(asked, [sayLine(line('pairMiss', word))])) !== 'cut') settle()
+    if ((await soundOut(asked, [sayLine(line('pairMiss', word)), ...(why ? [sayLine(why)] : [])])) !== 'cut') settle()
   }
 
   return (

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
+import { makeWords } from './play'
 
 test('the app opens on an iPad that stops at Safari 15', async ({ page }) => {
   await giveVoice(page)
@@ -47,6 +48,7 @@ test('a child goes from the wood to a pattern, taps its word and comes back', as
   await page.getByRole('button', { name: 'Short vowels' }).click()
   await expect(page.getByTestId('lantern')).toBeVisible()
   await page.getByRole('button', { name: 'Short a' }).click()
+  await makeWords(page)
   await page.getByRole('button', { name: 'cat', exact: true }).click()
   await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual(['/k/', '/a/', '/t/', 'cat'])
   await page.getByRole('button', { name: 'Back to the wood' }).click()

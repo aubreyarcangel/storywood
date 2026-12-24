@@ -131,6 +131,15 @@ for (const p of patterns) {
     expect(!tiles.join('').startsWith(word), `${p.id}: the tiles for ${word} already spell it`);
   }
 
+  if (p.teaching) {
+    const { makes, why, breakers } = p.teaching;
+    for (const { word, from } of makes) expect(words[word] && uses(p, word) && (!from || words[from]), `${p.id}: ${from ?? 'the gap'} to ${word} does not make the pattern`);
+    const inPairs = p.pairs.flatMap(({ word, other }) => [word, other]);
+    expect(inPairs.every((word) => why[word]) && Object.keys(why).every((word) => inPairs.includes(word)), `${p.id}: "why" does not have exactly the words of the pairs`);
+    const shown = [...Object.keys(breakers?.words ?? {}), ...(p.otherSound?.words ?? [])];
+    expect((p.ruleBreakers ?? []).every((word) => shown.includes(word)), `${p.id}: a rule breaker is never shown`);
+  }
+
   for (const s of p.sentences) {
     const right = tokens(s.text);
     expect(s.patternWords.every((word) => uses(p, word)), `${s.id}: a pattern word does not use the pattern`);
@@ -191,6 +200,24 @@ for (const p of patterns) {
 
 // A tricky word that comes back. Its odd letters are the point, so the letter that would spell one by ear is not a fair wrong tile.
 const earLetters = { uh: 'u', u: 'u', z: 'z', v: 'v', e: 'e', oo: 'u', igh: 'iy', oh: 'o', you: 'uw', ar: 'r', ow: 'w' };
+// The words beside it must be ones the child can read by the first sentence or story that teaches it.
+const stories = readdirSync(new URL('stories/', import.meta.url)).filter((name) => name !== 'lines.json').map((name) => load(`stories/${name}`));
+const orderOf = new Map(patterns.map((p) => [p.id, p.order]));
+const lastNeeded = (ids) => Math.max(...ids.map((id) => orderOf.get(id)));
+const firstUse = (word) => Math.min(
+  ...patterns.flatMap((p) => p.sentences.filter((s) => s.trickyWords.includes(word)).map((s) => lastNeeded(s.needs))),
+  ...stories.filter((s) => s.trickyWords.includes(word)).map((s) => lastNeeded(s.patterns)),
+);
+const isVowel = (part) => /^[aeiou]/.test(part);
+function readableBy(word, order) {
+  const parts = words[word]?.split(' ') ?? [];
+  const early = patterns.filter((p) => p.order <= order);
+  const spellings = new Set(['b c d f g h j k l m n p r s t v w x y z', ...early.flatMap((p) => p.graphemes)].join(' ').split(' '));
+  const blend = parts.some((part, i) => i > 0 && !isVowel(part) && !isVowel(parts[i - 1]));
+  // Blends come at both ends of words, so they wait until both kinds are taught.
+  const blends = patterns.filter((p) => p.graphemes.some((grapheme) => grapheme.includes(' ')));
+  return parts.length > 0 && parts.every((part) => spellings.has(part)) && (!blend || blends.every((p) => p.order <= order));
+}
 const sameSound = [['to', 'two'], ['for', 'four'], ['no', 'know'], ['our', 'are'], ['in', 'inn']];
 for (const { word, parts } of trickyWords) {
   const [entry, again] = practice.filter((one) => one.word === word);
@@ -199,7 +226,7 @@ for (const { word, parts } of trickyWords) {
   const { others, tiles } = entry;
   expect(others.length === 3 && new Set([word, ...others]).size === 4, `${word}: needs three other words to find it beside`);
   for (const other of others) {
-    expect(words[other] || tricky.has(other), `${word}: ${other} has no parts`);
+    expect(readableBy(other, firstUse(word)), `${word}: ${other} cannot be read yet when ${word} is first taught`);
     expect(!sameSound.some((pair) => pair.includes(word) && pair.includes(other)), `${word}: ${other} sounds the same`);
   }
   if (!tiles) continue;

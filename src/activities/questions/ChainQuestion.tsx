@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { line } from '../../content/lines'
-import type { ChainStep, Word } from '../../content/types'
+import type { ChainStep, Pattern, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { Tile } from '../../ui/Tile'
 import { usePrompt } from '../../ui/usePrompt'
@@ -9,14 +9,16 @@ import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { chainMove, takesAway } from './chainMove'
 import type { QuestionProps } from './types'
+import { whyNot, whyStays } from './whyNot'
 
 interface Props extends QuestionProps {
   from: Word
   step: ChainStep
+  pattern: Pattern
 }
 
 /** Change one word into the next, by putting a tile on the board or taking a letter off it. */
-export function ChainQuestion({ from, step, onAnswer, onDone }: Props) {
+export function ChainQuestion({ from, step, pattern, onAnswer, onDone }: Props) {
   const { word, decoy } = step
   const { at, out, letters } = chainMove(from, word)
   const [rightFirst] = useState(() => Math.random() < 0.5)
@@ -34,7 +36,8 @@ export function ChainQuestion({ from, step, onAnswer, onDone }: Props) {
       return
     }
     setWrong([...wrong, choice])
-    await say(sayLine(line('listen')), ...soundsOf(word))
+    const why = decoy === null ? whyStays(pattern) : whyNot({ pattern, word, at, tried: choice, first: wrong.length === 0 })
+    await say(...why, sayLine(line('listen')), ...soundsOf(word))
   }
 
   const before = from.text.slice(0, at)
