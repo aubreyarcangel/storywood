@@ -592,10 +592,10 @@
       "wrong": [
         {
           "from": "hen",
-          "to": "ant",
+          "to": "frog",
           "picture": {
             "kind": "scene",
-            "who": "ant",
+            "who": "frog",
             "relation": "in",
             "place": "nest"
           }
