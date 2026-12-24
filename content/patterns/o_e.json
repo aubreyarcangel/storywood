@@ -330,10 +330,10 @@
     },
     {
       "id": "o_e-2",
-      "text": "The fox is in the hole.",
+      "text": "The fox has a note.",
       "pattern": "o_e",
       "patternWords": [
-        "hole"
+        "note"
       ],
       "needs": [
         "short-vowels",
@@ -341,13 +341,14 @@
       ],
       "trickyWords": [
         "the",
-        "is"
+        "has",
+        "a"
       ],
       "picture": {
         "kind": "scene",
         "who": "fox",
-        "relation": "in",
-        "place": "hole"
+        "relation": "has",
+        "place": "note"
       },
       "wrong": [
         {
@@ -356,28 +357,28 @@
           "picture": {
             "kind": "scene",
             "who": "dog",
-            "relation": "in",
-            "place": "hole"
+            "relation": "has",
+            "place": "note"
           }
         },
         {
-          "from": "fox",
-          "to": "bug",
-          "picture": {
-            "kind": "scene",
-            "who": "bug",
-            "relation": "in",
-            "place": "hole"
-          }
-        },
-        {
-          "from": "hole",
-          "to": "robe",
+          "from": "note",
+          "to": "bone",
           "picture": {
             "kind": "scene",
             "who": "fox",
-            "relation": "in",
-            "place": "robe"
+            "relation": "has",
+            "place": "bone"
+          }
+        },
+        {
+          "from": "note",
+          "to": "rose",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "has",
+            "place": "rose"
           }
         }
       ]

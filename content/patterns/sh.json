@@ -253,7 +253,7 @@
   "sentences": [
     {
       "id": "sh-1",
-      "text": "The fish is in the net.",
+      "text": "The fish is in the tub.",
       "pattern": "sh",
       "patternWords": [
         "fish"
@@ -270,7 +270,7 @@
         "kind": "scene",
         "who": "fish",
         "relation": "in",
-        "place": "net"
+        "place": "tub"
       },
       "wrong": [
         {
@@ -280,7 +280,7 @@
             "kind": "scene",
             "who": "shell",
             "relation": "in",
-            "place": "net"
+            "place": "tub"
           }
         },
         {
@@ -290,17 +290,17 @@
             "kind": "scene",
             "who": "dish",
             "relation": "in",
-            "place": "net"
+            "place": "tub"
           }
         },
         {
-          "from": "net",
-          "to": "tub",
+          "from": "tub",
+          "to": "bus",
           "picture": {
             "kind": "scene",
             "who": "fish",
             "relation": "in",
-            "place": "tub"
+            "place": "bus"
           }
         }
       ]
