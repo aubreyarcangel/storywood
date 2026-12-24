@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { allPatterns, allSentences } from '../../content/patterns'
 import { firstAsking, lastSentence, moveOn, planSteps, type Shuffle } from './plan'
-import { isSpelled, nextTile, startSpelling, tryTile } from '../questions/spelling'
+import { isSpelled, litTile, nextTile, startSpelling, tryTile } from '../questions/spelling'
 
 const [shortA, shortVowels] = allPatterns as [(typeof allPatterns)[0], (typeof allPatterns)[0]]
 const sentence = allSentences.find(({ id }) => id === shortA.sentence)!
@@ -113,5 +113,20 @@ describe('spelling', () => {
     let dad = startSpelling('dad', ['d', 'a', 'd', 'i'])
     for (const tile of [2, 1]) dad = tryTile(dad, tile)
     expect(nextTile(dad)).toBe(0)
+  })
+
+  it('lights the next tile after two misses, until the beat ends', () => {
+    let sunset = startSpelling('sunset', [...'sunseta'], [3])
+    for (const tile of [6, 6]) sunset = tryTile(sunset, tile)
+    expect(litTile(sunset)).toBe(0)
+    for (const tile of [0, 1]) sunset = tryTile(sunset, tile)
+    expect(litTile(sunset)).toBe(2)
+    sunset = tryTile(sunset, 2)
+    expect(litTile(sunset)).toBeUndefined()
+    expect(sunset.misses).toBe(2)
+    for (const tile of [6, 6]) sunset = tryTile(sunset, tile)
+    expect(litTile(sunset)).toBe(3)
+    // The record goes by this count, so it never starts again: one word is one first answer.
+    expect(sunset.misses).toBe(4)
   })
 })
