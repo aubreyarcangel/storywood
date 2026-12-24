@@ -115,6 +115,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A pronunciation or a picture was not American | `content/american.mjs`, American 6 and 7 |
 | A new lesson was left out of the recordings and checks, because it was not on the list of patterns | `content.test.ts` |
 | An animal was drawn with the wrong hands or tail: a donkey with fists, and one with two tails | **content** 5 |
+| A thing an animal held was broken, with bits floating by it, and a picture's edge cut off an ear | **content** 5 |
 | The gold leaf on the bed sat above the bird's head like a crown, once the two were put together | **content** 5 |
 
 ### Voice

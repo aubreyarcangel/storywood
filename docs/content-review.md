@@ -22,6 +22,7 @@ not check. `npm run check` catches part of this and proves none of it.
    Look at every hand, paw, hoof and tail: a donkey was once drawn with fists in place of hooves, and with two tails. Count legs, ears and tails, because a made picture can have one too many. Feet touch the ground, nothing covers a face, no mouth turns down, and a belly
    patch does not look like a diaper. Look inside holes too: a racket, under a raised arm, between fence boards. A held thing
    is in the paws, a paw has no pointing finger, and footprints are that animal's own. Red and white stripes, or red beside green, look like Christmas.
+   Look at what they hold and at the picture's edges too: a hockey stick once ended in a stump with bits floating by it, and an edge cut off a dog's ear.
    Then look at the finished scene, not only its parts: a sleeping cub's closed eyes were once hidden by the boat, and a gold leaf on the bed sat above the
    bird's head like a crown.
 6. **The story holds together.** Counts add up, a character is never *it*, and the child has just read the words that answer each question.
