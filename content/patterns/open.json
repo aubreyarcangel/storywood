@@ -345,7 +345,6 @@
         "he"
       ],
       "needs": [
-        "short-vowels",
         "i_e",
         "open"
       ],
@@ -557,7 +556,6 @@
         "go"
       ],
       "needs": [
-        "short-vowels",
         "ou",
         "i_e",
         "start-blends",

@@ -425,6 +425,7 @@
       "needs": [
         "short-a",
         "short-vowels",
+        "end-blends",
         "ed_end"
       ],
       "trickyWords": [
@@ -568,7 +569,6 @@
         "kicked"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ck",
         "ff",
@@ -767,6 +767,7 @@
       "needs": [
         "short-vowels",
         "start-blends",
+        "end-blends",
         "ee",
         "ai",
         "ed_end"

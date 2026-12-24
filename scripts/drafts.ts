@@ -39,8 +39,8 @@ export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; st
   const drafts = files.filter(({ approval }) => approval !== 'approved').map(({ file }) => file)
   const stops = drafts.filter((file) => !canBeLeftOut(file)).map((file) => `${file} is a draft`)
   if (!files.some(({ file, approval, waitsFor }) => isPattern(file) && approval === 'approved' && !waitsFor)) stops.push('no pattern is approved')
-  for (const { file, approval, sentences } of files) {
-    if (approval === 'approved' && sentences && !sentences.some((sentence) => sentence.approval === 'approved')) stops.push(`${file} has no approved sentence`)
+  for (const { file, approval, waitsFor, sentences } of files) {
+    if (approval === 'approved' && !waitsFor && sentences && !sentences.some((sentence) => sentence.approval === 'approved')) stops.push(`${file} has no approved sentence`)
   }
   const unnamed = files.filter(({ approval }) => approval !== 'approved').flatMap(({ names = [] }) => names)
   for (const { file, approval, waitsFor, clearing } of files) {
