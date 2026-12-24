@@ -50,8 +50,6 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 Make these again even though their files exist. Attach the picture that exists as a reference, keep everything that is not mentioned, and save the
 new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", and leave out what is already listed there.
 
-- stories/snail-mail-3.png: a third green arm, with no body, holds the right corner of the coat beside the snail. Take it away, and show the corner of the coat and the background there. The toad has only its two arms.
-- stories/the-pink-thing-2.png: the pig has three front legs, one at its chin and two on the bank. Keep the one at its chin and the one on our right. Take away the front leg on our left, below the raised one, and show its belly and its folded back leg there.
 - stories/the-long-long-scarf-4.png: the scarf has a fringe in the middle, at the bend in front of the stork, so it looks like two scarves. Take that fringe away, so that it is one unbroken scarf from the needles, past the car and through the barn.
 - stories/the-map-to-the-gold-9.png: the words say that the pond, the tree, the hen and the fox are gold, but the pond is blue and the hen is cream. Make the whole pond shine gold and the sky bright gold as on `stories/the-map-to-the-gold-8.png`, with strong golden light all over the tree, the hen, the fox and the crow. They stay easy to recognize.
 - stories/chirp-roar-8.png: the leg the cub stands on ends in a plain stump. Give it a whole foot like the cub's other one, flat on the sand.
