@@ -72,6 +72,10 @@ _Avoid_: Sight word, heart word
 A word that breaks a pattern's rule: it has the letters but not the sound, such as *come* with magic e, or it does without the letters, such as *ran* with -ed. A lesson that went well shows a few, and asks nothing about them.
 _Avoid_: Exception, irregular word
 
+**Reading sheet**:
+A printed page of one pattern's words and sentences, for a child to read to a grown-up away from the screen. The reading record knows nothing of it.
+_Avoid_: Worksheet, test
+
 **Read-to-me**:
 An optional moment before a story when the child fetches someone to read aloud to, who can mark how it went.
 _Avoid_: Test, assessment

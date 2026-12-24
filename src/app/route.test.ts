@@ -14,6 +14,8 @@ it('reads back every address it writes', () => {
     { place: 'starting-check' },
     { place: 'children' },
     { place: 'grown-ups' },
+    { place: 'sheets' },
+    { place: 'sheets', id: 'sh' },
   ]
   for (const route of routes) expect(parseRoute(addressOf(route))).toEqual(route)
 })
