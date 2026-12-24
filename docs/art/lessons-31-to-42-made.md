@@ -12,6 +12,6 @@ Made with FLUX.2 klein 4B (Apache 2.0), run on our own machine, in place of the 
 
 ## Changed from the instructions
 
-- The girl wears a T-shirt, shorts and sneakers, and the cook is a woman in pants and an apron.
-- There is no nurse, king, queen, crown or castle in any picture. The sentences changed with them.
-- `pieces/people-3.png` holds three things in its upper row, and `pieces/colors-12.png` three in its lower row.
+- There are only animals, and no people, royalty or snowman in any picture. The sentences changed with them.
+- The cook is a moose in a white hat and a red apron. The cut-out has empty paws, because "The cook has a spoon." has a wrong picture where the cook has a star.
+- `pieces/people-3.png` holds two things in its upper row, and `pieces/colors-12.png` three in its lower row.

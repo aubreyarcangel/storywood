@@ -213,7 +213,7 @@ export const sets: readonly PictureSet[] = [
       'creatures/creature-starfish': ['~', '~', 'starfish'],
       'creatures/creature-moose': ['~', '~', 'moose'],
       'pieces/animals-5': [['horse', 'bird', 'goose', 'fly'], ['turkey', 'donkey-side', 'snowman', 'star']],
-      'pieces/people-3': [['girl', 'cook', 'jar'], ['raincoat', 'shirt', 'purse', 'fern']],
+      'pieces/people-3': [['cook', 'jar'], ['raincoat', 'shirt', 'purse', 'fern']],
       'pieces/things-7': [['fork', 'spoon', 'broom', 'key'], ['oar', 'horn', 'football', 'wood']],
       'pieces/food-3': [['corn', 'candy', 'jelly', 'cupcake'], ['pancake', 'popcorn', 'yarn', 'wool']],
       'pieces/colors-11': [['green-string', 'gray-string', 'red-light', 'green-light'], ['gray-light', 'red-kite', 'green-kite', 'green-ring']],
