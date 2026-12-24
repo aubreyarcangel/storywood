@@ -295,3 +295,38 @@ test('a long word fits its card, without making it wider than the other', async 
     }
   }
 })
+
+test('changing a long word keeps the board on the screen', async ({ page }) => {
+  await giveVoice(page)
+  // Always the same two chains. The second one is snow, snowman, snowball.
+  await page.addInitScript(() => (Math.random = () => 0))
+  await openAfter(page, 'joined', 3)
+  const fits = async (word: string) => {
+    const board = page.getByRole('img', { name: word, exact: true })
+    for (const size of SMALL_SCREENS) {
+      await page.setViewportSize(size)
+      const box = (await board.boundingBox())!
+      expect(box.x, `${word} at ${size.width}`).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.width, `${word} at ${size.width}`).toBeLessThanOrEqual(size.width)
+    }
+  }
+  await fits('snow')
+  await button(page, 'man').click()
+  // The next question starts from it, with its last three letters in one place.
+  await expect(button(page, 'ball')).toBeVisible()
+  await fits('snowman')
+})
+
+test('three long words and Next show at once on an iPad mini', async ({ page }) => {
+  await giveVoice(page)
+  await page.setViewportSize(SMALL_SCREENS[0]!)
+  await page.goto('/#/pattern/joined')
+  // This lesson may start with words to make.
+  await expect(page.locator('.board[data-does], .lesson-words')).toBeVisible()
+  if (await page.locator('.board[data-does]').isVisible()) await makeWords(page)
+  for (const word of ['sunset', 'starfish', 'cupcake']) {
+    await button(page, word).click()
+    await expect(page.locator('[data-tapped]').filter({ has: button(page, word) })).toBeVisible()
+  }
+  await expect(button(page, 'Next')).toBeInViewport({ ratio: 1 })
+})
