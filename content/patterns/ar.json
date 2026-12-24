@@ -1,6 +1,7 @@
 {
   "id": "ar",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 35,
   "grade": "1",
   "label": "ar",
@@ -72,7 +73,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "cart",
@@ -204,7 +205,7 @@
       "tiles": [
         "a",
         "n",
-        "u",
+        "g",
         "b",
         "r"
       ]
@@ -252,7 +253,7 @@
     {
       "word": "hard",
       "tiles": [
-        "n",
+        "u",
         "a",
         "h",
         "r",
@@ -398,7 +399,7 @@
   "sentences": [
     {
       "id": "ar-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The shark is in the car.",
       "pattern": "ar",
       "patternWords": [
@@ -455,7 +456,7 @@
     },
     {
       "id": "ar-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The star is on the barn.",
       "pattern": "ar",
       "patternWords": [
@@ -512,7 +513,7 @@
     },
     {
       "id": "ar-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has a scarf.",
       "pattern": "ar",
       "patternWords": [
@@ -569,7 +570,7 @@
     },
     {
       "id": "ar-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat is in the barn.",
       "pattern": "ar",
       "patternWords": [
@@ -625,7 +626,7 @@
     },
     {
       "id": "ar-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The shark has a star.",
       "pattern": "ar",
       "patternWords": [
@@ -683,7 +684,7 @@
     },
     {
       "id": "ar-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The jar is on the cart.",
       "pattern": "ar",
       "patternWords": [
@@ -739,7 +740,7 @@
     },
     {
       "id": "ar-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The yarn is on the cart.",
       "pattern": "ar",
       "patternWords": [
@@ -795,7 +796,7 @@
     },
     {
       "id": "ar-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The red car is on the road.",
       "pattern": "ar",
       "patternWords": [
@@ -851,7 +852,7 @@
     },
     {
       "id": "ar-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog can bark at the star.",
       "pattern": "ar",
       "patternWords": [
@@ -900,7 +901,7 @@
     },
     {
       "id": "ar-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig and the goat park the car at the farm.",
       "pattern": "ar",
       "patternWords": [

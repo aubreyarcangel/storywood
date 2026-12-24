@@ -1,6 +1,7 @@
 {
   "id": "y_eye",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 33,
   "grade": "1",
   "label": "my",
@@ -59,7 +60,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "fly",
@@ -253,7 +254,7 @@
   "sentences": [
     {
       "id": "y_eye-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kite is in the sky.",
       "pattern": "y_eye",
       "patternWords": [
@@ -310,7 +311,7 @@
     },
     {
       "id": "y_eye-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fly is on my cake.",
       "pattern": "y_eye",
       "patternWords": [
@@ -368,7 +369,7 @@
     },
     {
       "id": "y_eye-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fly has a hat.",
       "pattern": "y_eye",
       "patternWords": [
@@ -425,7 +426,7 @@
     },
     {
       "id": "y_eye-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The owl is in the sky.",
       "pattern": "y_eye",
       "patternWords": [
@@ -482,7 +483,7 @@
     },
     {
       "id": "y_eye-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fly is on my hat.",
       "pattern": "y_eye",
       "patternWords": [
@@ -540,7 +541,7 @@
     },
     {
       "id": "y_eye-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The ball is in the sky.",
       "pattern": "y_eye",
       "patternWords": [
@@ -598,7 +599,7 @@
     },
     {
       "id": "y_eye-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fly is on the swing.",
       "pattern": "y_eye",
       "patternWords": [
@@ -655,7 +656,7 @@
     },
     {
       "id": "y_eye-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The red kite is in the sky.",
       "pattern": "y_eye",
       "patternWords": [
@@ -700,19 +701,19 @@
         },
         {
           "from": "sky",
-          "to": "net",
+          "to": "box",
           "picture": {
             "kind": "scene",
             "who": "red-kite",
             "relation": "in",
-            "place": "net"
+            "place": "box"
           }
         }
       ]
     },
     {
       "id": "y_eye-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck can fly by the tree.",
       "pattern": "y_eye",
       "patternWords": [
@@ -763,7 +764,7 @@
     },
     {
       "id": "y_eye-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow can dry my coat.",
       "pattern": "y_eye",
       "patternWords": [
@@ -795,10 +796,10 @@
         },
         {
           "from": "dry",
-          "to": "drag",
+          "to": "fold",
           "picture": {
             "kind": "drawn",
-            "id": "cow-can-drag-my-coat"
+            "id": "cow-can-fold-my-coat"
           }
         },
         {

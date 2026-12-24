@@ -1,6 +1,7 @@
 {
   "id": "old",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 34,
   "grade": "1",
   "label": "old ind",
@@ -71,7 +72,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "cold",
@@ -313,7 +314,7 @@
   "sentences": [
     {
       "id": "old-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The child is on the sled.",
       "pattern": "old",
       "patternWords": [
@@ -338,20 +339,20 @@
       "wrong": [
         {
           "from": "child",
-          "to": "chimp",
+          "to": "chick",
           "picture": {
             "kind": "scene",
-            "who": "chimp",
+            "who": "chick",
             "relation": "on",
             "place": "sled"
           }
         },
         {
           "from": "child",
-          "to": "chick",
+          "to": "cub",
           "picture": {
             "kind": "scene",
-            "who": "chick",
+            "who": "cub",
             "relation": "on",
             "place": "sled"
           }
@@ -370,7 +371,7 @@
     },
     {
       "id": "old-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king has a gold ring.",
       "pattern": "old",
       "patternWords": [
@@ -427,7 +428,7 @@
     },
     {
       "id": "old-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The child has a kite.",
       "pattern": "old",
       "patternWords": [
@@ -452,20 +453,20 @@
       "wrong": [
         {
           "from": "child",
-          "to": "chimp",
+          "to": "chick",
           "picture": {
             "kind": "scene",
-            "who": "chimp",
+            "who": "chick",
             "relation": "has",
             "place": "kite"
           }
         },
         {
           "from": "child",
-          "to": "chick",
+          "to": "cub",
           "picture": {
             "kind": "scene",
-            "who": "chick",
+            "who": "cub",
             "relation": "has",
             "place": "kite"
           }
@@ -484,7 +485,7 @@
     },
     {
       "id": "old-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gold bell is on the box.",
       "pattern": "old",
       "patternWords": [
@@ -540,7 +541,7 @@
     },
     {
       "id": "old-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The queen has a gold dress.",
       "pattern": "old",
       "patternWords": [
@@ -600,7 +601,7 @@
     },
     {
       "id": "old-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The child is in the boat.",
       "pattern": "old",
       "patternWords": [
@@ -635,10 +636,10 @@
         },
         {
           "from": "child",
-          "to": "chimp",
+          "to": "cub",
           "picture": {
             "kind": "scene",
-            "who": "chimp",
+            "who": "cub",
             "relation": "in",
             "place": "boat"
           }
@@ -657,7 +658,7 @@
     },
     {
       "id": "old-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The crow has a gold crown.",
       "pattern": "old",
       "patternWords": [
@@ -715,7 +716,7 @@
     },
     {
       "id": "old-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gold leaf is on the path.",
       "pattern": "old",
       "patternWords": [
@@ -773,7 +774,7 @@
     },
     {
       "id": "old-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The child can hold the chick.",
       "pattern": "old",
       "patternWords": [
@@ -823,7 +824,7 @@
     },
     {
       "id": "old-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The child can find the cat behind the tree.",
       "pattern": "old",
       "patternWords": [
@@ -849,10 +850,10 @@
       "wrong": [
         {
           "from": "child",
-          "to": "chimp",
+          "to": "chick",
           "picture": {
             "kind": "drawn",
-            "id": "chimp-can-find-cat-behind-tree"
+            "id": "chick-can-find-cat-behind-tree"
           }
         },
         {
@@ -865,10 +866,10 @@
         },
         {
           "from": "tree",
-          "to": "truck",
+          "to": "tent",
           "picture": {
             "kind": "drawn",
-            "id": "child-can-find-cat-behind-truck"
+            "id": "child-can-find-cat-behind-tent"
           }
         }
       ]

@@ -1,6 +1,7 @@
 {
   "id": "er",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 38,
   "grade": "1",
   "label": "er ir",
@@ -73,7 +74,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "bird",
@@ -111,7 +112,7 @@
         },
         {
           "word": "herd",
-          "decoy": "m"
+          "decoy": "v"
         }
       ]
     },
@@ -177,7 +178,7 @@
       "tiles": [
         "e",
         "n",
-        "k",
+        "g",
         "f",
         "r"
       ]
@@ -305,7 +306,7 @@
       "tiles": [
         "r",
         "f",
-        "g",
+        "z",
         "u"
       ]
     },
@@ -355,7 +356,7 @@
   "sentences": [
     {
       "id": "er-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bird is on the fern.",
       "pattern": "er",
       "patternWords": [
@@ -411,7 +412,7 @@
     },
     {
       "id": "er-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The girl has a purse.",
       "pattern": "er",
       "patternWords": [
@@ -467,7 +468,7 @@
     },
     {
       "id": "er-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bird has a shirt.",
       "pattern": "er",
       "patternWords": [
@@ -524,7 +525,7 @@
     },
     {
       "id": "er-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The nurse is on the porch.",
       "pattern": "er",
       "patternWords": [
@@ -581,7 +582,7 @@
     },
     {
       "id": "er-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The girl is on the bike.",
       "pattern": "er",
       "patternWords": [
@@ -637,7 +638,7 @@
     },
     {
       "id": "er-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The purse is in the car.",
       "pattern": "er",
       "patternWords": [
@@ -693,7 +694,7 @@
     },
     {
       "id": "er-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The stork has a red skirt.",
       "pattern": "er",
       "patternWords": [
@@ -751,7 +752,7 @@
     },
     {
       "id": "er-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fern is in the pot.",
       "pattern": "er",
       "patternWords": [
@@ -806,7 +807,7 @@
     },
     {
       "id": "er-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The girl can twirl with the bird.",
       "pattern": "er",
       "patternWords": [
@@ -857,7 +858,7 @@
     },
     {
       "id": "er-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The shark can surf with the bird.",
       "pattern": "er",
       "patternWords": [

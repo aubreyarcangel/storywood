@@ -1,6 +1,7 @@
 {
   "id": "start3",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 31,
   "grade": "1",
   "label": "str spl",
@@ -73,7 +74,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "string",
@@ -362,7 +363,7 @@
   "sentences": [
     {
       "id": "start3-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog is in the stream.",
       "pattern": "start3",
       "patternWords": [
@@ -419,7 +420,7 @@
     },
     {
       "id": "start3-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat has a string.",
       "pattern": "start3",
       "patternWords": [
@@ -478,7 +479,7 @@
     },
     {
       "id": "start3-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bike is on the street.",
       "pattern": "start3",
       "patternWords": [
@@ -536,7 +537,7 @@
     },
     {
       "id": "start3-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snail has a green string.",
       "pattern": "start3",
       "patternWords": [
@@ -596,7 +597,7 @@
     },
     {
       "id": "start3-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bug is on the string.",
       "pattern": "start3",
       "patternWords": [
@@ -653,7 +654,7 @@
     },
     {
       "id": "start3-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The string is in the box.",
       "pattern": "start3",
       "patternWords": [
@@ -710,7 +711,7 @@
     },
     {
       "id": "start3-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The boat is in the stream.",
       "pattern": "start3",
       "patternWords": [
@@ -768,7 +769,7 @@
     },
     {
       "id": "start3-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The red bike is on the street.",
       "pattern": "start3",
       "patternWords": [
@@ -826,7 +827,7 @@
     },
     {
       "id": "start3-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog can splash in the stream.",
       "pattern": "start3",
       "patternWords": [
@@ -877,7 +878,7 @@
     },
     {
       "id": "start3-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king can scrub the pig in the tub.",
       "pattern": "start3",
       "patternWords": [

@@ -1,6 +1,7 @@
 {
   "id": "igh",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 32,
   "grade": "1",
   "label": "igh",
@@ -58,7 +59,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "light",
@@ -260,7 +261,7 @@
   "sentences": [
     {
       "id": "igh-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The light is on the desk.",
       "pattern": "igh",
       "patternWords": [
@@ -316,7 +317,7 @@
     },
     {
       "id": "igh-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bat has a light.",
       "pattern": "igh",
       "patternWords": [
@@ -372,7 +373,7 @@
     },
     {
       "id": "igh-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The light is in the tent.",
       "pattern": "igh",
       "patternWords": [
@@ -428,7 +429,7 @@
     },
     {
       "id": "igh-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The owl has a red light.",
       "pattern": "igh",
       "patternWords": [
@@ -485,7 +486,7 @@
     },
     {
       "id": "igh-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The light is on the train.",
       "pattern": "igh",
       "patternWords": [
@@ -542,7 +543,7 @@
     },
     {
       "id": "igh-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The moth is on the light.",
       "pattern": "igh",
       "patternWords": [
@@ -598,7 +599,7 @@
     },
     {
       "id": "igh-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The clown has a green light.",
       "pattern": "igh",
       "patternWords": [
@@ -656,7 +657,7 @@
     },
     {
       "id": "igh-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The light is in the cave.",
       "pattern": "igh",
       "patternWords": [
@@ -712,7 +713,7 @@
     },
     {
       "id": "igh-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The owl can play in the night.",
       "pattern": "igh",
       "patternWords": [
@@ -762,7 +763,7 @@
     },
     {
       "id": "igh-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king can ride the bike at night with a light.",
       "pattern": "igh",
       "patternWords": [

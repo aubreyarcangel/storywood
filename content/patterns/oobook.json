@@ -1,6 +1,7 @@
 {
   "id": "oobook",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 42,
   "grade": "2",
   "label": "book",
@@ -69,7 +70,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "book",
@@ -171,7 +172,7 @@
         "o",
         "o",
         "c",
-        "m"
+        "a"
       ]
     },
     {
@@ -251,7 +252,7 @@
       "word": "wool",
       "tiles": [
         "o",
-        "a",
+        "i",
         "o",
         "l",
         "w"
@@ -292,7 +293,7 @@
   "sentences": [
     {
       "id": "oobook-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goose is on the book.",
       "pattern": "oobook",
       "patternWords": [
@@ -348,7 +349,7 @@
     },
     {
       "id": "oobook-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The moose has a book.",
       "pattern": "oobook",
       "patternWords": [
@@ -404,7 +405,7 @@
     },
     {
       "id": "oobook-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The book is on the stool.",
       "pattern": "oobook",
       "patternWords": [
@@ -461,7 +462,7 @@
     },
     {
       "id": "oobook-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The wool is in the box.",
       "pattern": "oobook",
       "patternWords": [
@@ -516,7 +517,7 @@
     },
     {
       "id": "oobook-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cook has a spoon.",
       "pattern": "oobook",
       "patternWords": [
@@ -573,7 +574,7 @@
     },
     {
       "id": "oobook-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The wood is on the truck.",
       "pattern": "oobook",
       "patternWords": [
@@ -630,7 +631,7 @@
     },
     {
       "id": "oobook-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bird has a green book.",
       "pattern": "oobook",
       "patternWords": [
@@ -688,7 +689,7 @@
     },
     {
       "id": "oobook-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The football is in the tree.",
       "pattern": "oobook",
       "patternWords": [
@@ -726,10 +727,10 @@
         },
         {
           "from": "football",
-          "to": "fish",
+          "to": "fork",
           "picture": {
             "kind": "scene",
-            "who": "fish",
+            "who": "fork",
             "relation": "in",
             "place": "tree"
           }
@@ -748,7 +749,7 @@
     },
     {
       "id": "oobook-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cook and the cub look at the book.",
       "pattern": "oobook",
       "patternWords": [
@@ -798,7 +799,7 @@
     },
     {
       "id": "oobook-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goose took the cookbook to the pool.",
       "pattern": "oobook",
       "patternWords": [

@@ -1,6 +1,7 @@
 {
   "id": "or",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 36,
   "grade": "1",
   "label": "or",
@@ -67,7 +68,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "corn",
@@ -156,7 +157,7 @@
         "o",
         "n",
         "r",
-        "d",
+        "m",
         "h"
       ]
     },
@@ -227,7 +228,7 @@
         "r",
         "o",
         "t",
-        "d"
+        "g"
       ]
     },
     {
@@ -312,7 +313,7 @@
         "s",
         "h",
         "r",
-        "m",
+        "b",
         "e"
       ]
     }
@@ -320,7 +321,7 @@
   "sentences": [
     {
       "id": "or-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The stork has a fork.",
       "pattern": "or",
       "patternWords": [
@@ -377,7 +378,7 @@
     },
     {
       "id": "or-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The corn is on the porch.",
       "pattern": "or",
       "patternWords": [
@@ -434,7 +435,7 @@
     },
     {
       "id": "or-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The horse is in the barn.",
       "pattern": "or",
       "patternWords": [
@@ -490,7 +491,7 @@
     },
     {
       "id": "or-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The stork is on the fort.",
       "pattern": "or",
       "patternWords": [
@@ -547,7 +548,7 @@
     },
     {
       "id": "or-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king has a horn.",
       "pattern": "or",
       "patternWords": [
@@ -604,7 +605,7 @@
     },
     {
       "id": "or-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fork is in the jar.",
       "pattern": "or",
       "patternWords": [
@@ -660,7 +661,7 @@
     },
     {
       "id": "or-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The horse is on the porch.",
       "pattern": "or",
       "patternWords": [
@@ -717,7 +718,7 @@
     },
     {
       "id": "or-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The corn is on the plate.",
       "pattern": "or",
       "patternWords": [
@@ -774,7 +775,7 @@
     },
     {
       "id": "or-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The horse and the stork eat corn.",
       "pattern": "or",
       "patternWords": [
@@ -824,7 +825,7 @@
     },
     {
       "id": "or-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig can sort the socks for the horse.",
       "pattern": "or",
       "patternWords": [

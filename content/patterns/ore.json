@@ -1,6 +1,7 @@
 {
   "id": "ore",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 37,
   "grade": "1",
   "label": "ore oar",
@@ -60,7 +61,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "store",
@@ -158,7 +159,7 @@
       "tiles": [
         "o",
         "m",
-        "g",
+        "d",
         "e",
         "r"
       ]
@@ -171,7 +172,7 @@
         "h",
         "o",
         "r",
-        "g"
+        "p"
       ]
     },
     {
@@ -179,7 +180,7 @@
       "tiles": [
         "o",
         "e",
-        "d",
+        "p",
         "s",
         "n",
         "r"
@@ -203,7 +204,7 @@
         "c",
         "e",
         "r",
-        "l"
+        "z"
       ]
     },
     {
@@ -213,7 +214,7 @@
         "e",
         "r",
         "o",
-        "z"
+        "i"
       ]
     },
     {
@@ -232,7 +233,7 @@
   "sentences": [
     {
       "id": "ore-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The shark is in the store.",
       "pattern": "ore",
       "patternWords": [
@@ -290,7 +291,7 @@
     },
     {
       "id": "ore-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The crab is on the shore.",
       "pattern": "ore",
       "patternWords": [
@@ -348,7 +349,7 @@
     },
     {
       "id": "ore-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat has two oars.",
       "pattern": "ore",
       "patternWords": [
@@ -405,7 +406,7 @@
     },
     {
       "id": "ore-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The shell is on the shore.",
       "pattern": "ore",
       "patternWords": [
@@ -462,7 +463,7 @@
     },
     {
       "id": "ore-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The horse is in the store.",
       "pattern": "ore",
       "patternWords": [
@@ -519,7 +520,7 @@
     },
     {
       "id": "ore-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The boat is on the shore.",
       "pattern": "ore",
       "patternWords": [
@@ -576,7 +577,7 @@
     },
     {
       "id": "ore-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The red board is on the cart.",
       "pattern": "ore",
       "patternWords": [
@@ -632,7 +633,7 @@
     },
     {
       "id": "ore-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The seal is on the board.",
       "pattern": "ore",
       "patternWords": [
@@ -688,7 +689,7 @@
     },
     {
       "id": "ore-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig can snore in the store.",
       "pattern": "ore",
       "patternWords": [
@@ -737,7 +738,7 @@
     },
     {
       "id": "ore-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub can roar on the shore.",
       "pattern": "ore",
       "patternWords": [

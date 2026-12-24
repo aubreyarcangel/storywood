@@ -1,6 +1,7 @@
 {
   "id": "joined",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 40,
   "grade": "1",
   "label": "sunset",
@@ -64,7 +65,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "sunset",
@@ -309,7 +310,7 @@
   "sentences": [
     {
       "id": "joined-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The starfish has a cupcake.",
       "pattern": "joined",
       "patternWords": [
@@ -370,7 +371,7 @@
     },
     {
       "id": "joined-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pancake is on the plate.",
       "pattern": "joined",
       "patternWords": [
@@ -428,7 +429,7 @@
     },
     {
       "id": "joined-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snowman is on the porch.",
       "pattern": "joined",
       "patternWords": [
@@ -488,7 +489,7 @@
     },
     {
       "id": "joined-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The popcorn is in the backpack.",
       "pattern": "joined",
       "patternWords": [
@@ -547,7 +548,7 @@
     },
     {
       "id": "joined-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snowman has a raincoat.",
       "pattern": "joined",
       "patternWords": [
@@ -608,7 +609,7 @@
     },
     {
       "id": "joined-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid is in the sandbox.",
       "pattern": "joined",
       "patternWords": [
@@ -665,7 +666,7 @@
     },
     {
       "id": "joined-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow is in the bathtub.",
       "pattern": "joined",
       "patternWords": [
@@ -723,7 +724,7 @@
     },
     {
       "id": "joined-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The red backpack is on the bench.",
       "pattern": "joined",
       "patternWords": [
@@ -781,7 +782,7 @@
     },
     {
       "id": "joined-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snowman can throw the snowball.",
       "pattern": "joined",
       "patternWords": [
@@ -833,7 +834,7 @@
     },
     {
       "id": "joined-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The starfish and the crab see the sunset.",
       "pattern": "joined",
       "patternWords": [
