@@ -635,6 +635,22 @@
     "width": 560,
     "height": 560
   },
+  "fawn-can-draw-hawk": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-can-draw-hawk": {
+    "width": 560,
+    "height": 560
+  },
+  "fawn-can-feed-hawk": {
+    "width": 560,
+    "height": 560
+  },
+  "fawn-can-draw-house": {
+    "width": 560,
+    "height": 560
+  },
   "duck-and-fawn-walk-on-beach": {
     "width": 560,
     "height": 560
@@ -680,6 +696,38 @@
     "height": 560
   },
   "goose-threw-ball-to-moose": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-and-cow-chew-fruit": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-and-cow-chew-fruit": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-and-goat-chew-fruit": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-and-cow-draw-fruit": {
+    "width": 560,
+    "height": 560
+  },
+  "magpie-can-bake-pie": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-can-bake-pie": {
+    "width": 560,
+    "height": 560
+  },
+  "magpie-can-eat-pie": {
+    "width": 560,
+    "height": 560
+  },
+  "magpie-can-bake-cake": {
     "width": 560,
     "height": 560
   },
