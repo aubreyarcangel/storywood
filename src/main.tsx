@@ -6,9 +6,10 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './app/App'
 import { keepUpToDate } from './app/updates'
-import { wakeOnFirstTap } from './voice/voice'
+import { stopWhenHidden, wakeOnFirstTap } from './voice/voice'
 
 wakeOnFirstTap()
+stopWhenHidden()
 keepUpToDate()
 
 const root = document.getElementById('root')

@@ -41,9 +41,18 @@ export function wakeOnFirstTap(): void {
   addEventListener('click', wake, true)
 }
 
+/** Stops talking when the app goes out of sight. A question that was being asked counts as unheard. */
+export function stopWhenHidden(): void {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopCurrent?.()
+  })
+}
+
 /** Says these one after another. Whatever was being said stops. */
 export async function say(...speech: readonly Speech[]): Promise<Heard> {
   hush()
+  // Nobody is there to hear it.
+  if (document.hidden) return 'unheard'
   const mine = turn
   for (const one of speech) {
     const heard = await sayOne(one)
@@ -95,7 +104,8 @@ function playClip(url: string): Promise<boolean> {
       stopCurrent = undefined
       resolve(heard)
     })
-    const silence = setTimeout(() => finish(false), SILENCE_MS)
+    // Stopped, so that a slow recording does not start after the app has given up on it.
+    const silence = setTimeout(() => stopCurrent?.(), SILENCE_MS)
     stopCurrent = () => {
       audio.pause()
       finish(false)
