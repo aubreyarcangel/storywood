@@ -1,0 +1,827 @@
+{
+  "id": "ly",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 77,
+  "grade": "2",
+  "label": "-ly",
+  "spokenName": "l, y at the end.",
+  "clearing": "word-endings",
+  "example": "slowly",
+  "graphemes": [
+    "+l +y"
+  ],
+  "source": "Spell Book, where the owner approved it, without sadly and suddenly.",
+  "lesson": {
+    "lines": [
+      "ly at the end can tell how: slow, slowly."
+    ],
+    "words": [
+      "slowly",
+      "softly",
+      "loudly"
+    ]
+  },
+  "ruleBreakers": [
+    "fly",
+    "silly",
+    "jelly"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "slow",
+        "word": "slowly",
+        "put": "Drag l, y to the end.",
+        "away": "Take l, y away."
+      }
+    ],
+    "hint": "l, y at the end can tell how.",
+    "why": {
+      "slowly": "It has ly at the end: it tells how.",
+      "slower": "It has er at the end, not ly.",
+      "softly": "It has ly at the end: it tells how.",
+      "soft": "Nothing is added at the end.",
+      "loudly": "It has ly at the end: it tells how.",
+      "loud": "Nothing is added at the end.",
+      "neatly": "It has ly at the end: it tells how.",
+      "neat": "Nothing is added at the end."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They end with l and y, but they do not tell how. Tap each word to hear it.",
+      "words": {
+        "fly": [
+          "ly"
+        ],
+        "silly": [
+          "ly"
+        ],
+        "jelly": [
+          "ly"
+        ]
+      }
+    }
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split before the part at the end.",
+        "words": [
+          "slowly",
+          "quickly",
+          "softly",
+          "loudly",
+          "neatly",
+          "sweetly",
+          "brightly",
+          "lightly",
+          "kindly",
+          "nicely",
+          "safely",
+          "closely",
+          "smoothly"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "l",
+    "ee"
+  ],
+  "words": [
+    "slowly",
+    "quickly",
+    "softly",
+    "loudly",
+    "neatly",
+    "sweetly",
+    "brightly",
+    "lightly",
+    "kindly",
+    "nicely",
+    "safely",
+    "closely",
+    "gladly",
+    "quietly",
+    "smoothly"
+  ],
+  "pairs": [
+    {
+      "word": "slowly",
+      "other": "slower"
+    },
+    {
+      "word": "softly",
+      "other": "soft"
+    },
+    {
+      "word": "loudly",
+      "other": "loud"
+    },
+    {
+      "word": "neatly",
+      "other": "neat"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "slowly",
+        "others": [
+          "slow",
+          "snowy",
+          "snow"
+        ]
+      },
+      {
+        "word": "loudly",
+        "others": [
+          "loud",
+          "cloud",
+          "lady"
+        ]
+      },
+      {
+        "word": "neatly",
+        "others": [
+          "neat",
+          "seat",
+          "net"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "slow",
+      "steps": [
+        {
+          "word": "slowly",
+          "decoy": "er"
+        }
+      ]
+    },
+    {
+      "start": "soft",
+      "steps": [
+        {
+          "word": "softly",
+          "decoy": "er"
+        }
+      ]
+    },
+    {
+      "start": "loud",
+      "steps": [
+        {
+          "word": "loudly",
+          "decoy": "er"
+        }
+      ]
+    },
+    {
+      "start": "neat",
+      "steps": [
+        {
+          "word": "neatly",
+          "decoy": "er"
+        }
+      ]
+    },
+    {
+      "start": "quick",
+      "steps": [
+        {
+          "word": "quickly",
+          "decoy": "er"
+        }
+      ]
+    },
+    {
+      "start": "kind",
+      "steps": [
+        {
+          "word": "kindly",
+          "decoy": "er"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "slowly",
+      "tiles": [
+        "s",
+        "m",
+        "y",
+        "w",
+        "l",
+        "o",
+        "l"
+      ]
+    },
+    {
+      "word": "softly",
+      "tiles": [
+        "t",
+        "l",
+        "s",
+        "p",
+        "y",
+        "f",
+        "o"
+      ]
+    },
+    {
+      "word": "loudly",
+      "tiles": [
+        "o",
+        "g",
+        "l",
+        "l",
+        "y",
+        "d",
+        "u"
+      ]
+    },
+    {
+      "word": "neatly",
+      "tiles": [
+        "t",
+        "g",
+        "l",
+        "n",
+        "y",
+        "e",
+        "a"
+      ]
+    },
+    {
+      "word": "sweetly",
+      "tiles": [
+        "w",
+        "v",
+        "e",
+        "s",
+        "t",
+        "e",
+        "l",
+        "y"
+      ]
+    },
+    {
+      "word": "safely",
+      "tiles": [
+        "l",
+        "e",
+        "a",
+        "s",
+        "t",
+        "f",
+        "y"
+      ]
+    },
+    {
+      "word": "closely",
+      "tiles": [
+        "y",
+        "t",
+        "o",
+        "s",
+        "l",
+        "l",
+        "c",
+        "e"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ly-1",
+      "approval": "approved",
+      "text": "The cow and the chick sing softly.",
+      "pattern": "ly",
+      "patternWords": [
+        "softly"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "ck",
+        "ch",
+        "ng",
+        "end-blends",
+        "rabbit",
+        "ly"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cow-and-chick-sing-softly"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "clown",
+          "picture": {
+            "kind": "drawn",
+            "id": "clown-and-chick-sing-softly"
+          }
+        },
+        {
+          "from": "chick",
+          "to": "chimp",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-and-chimp-sing-softly"
+          }
+        },
+        {
+          "from": "softly",
+          "to": "loudly",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-and-chick-sing-loudly"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ly-2",
+      "approval": "approved",
+      "text": "The pig can snore loudly in the store.",
+      "pattern": "ly",
+      "patternWords": [
+        "loudly"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "ore",
+        "rabbit",
+        "ly"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-can-snore-loudly-in-store"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-snore-loudly-in-store"
+          }
+        },
+        {
+          "from": "loudly",
+          "to": "softly",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-snore-softly-in-store"
+          }
+        },
+        {
+          "from": "store",
+          "to": "car",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-snore-loudly-in-car"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ly-3",
+      "approval": "approved",
+      "text": "The dog can bark loudly at the star.",
+      "pattern": "ly",
+      "patternWords": [
+        "loudly"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "ar",
+        "rabbit",
+        "ly"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-can-bark-loudly-at-star"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "seal",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-can-bark-loudly-at-star"
+          }
+        },
+        {
+          "from": "loudly",
+          "to": "softly",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-bark-softly-at-star"
+          }
+        },
+        {
+          "from": "star",
+          "to": "car",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-bark-loudly-at-car"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ly-4",
+      "approval": "approved",
+      "text": "The frog and the crab swim slowly.",
+      "pattern": "ly",
+      "patternWords": [
+        "slowly"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ow",
+        "tiger",
+        "ly"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "frog-and-crab-swim"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-and-crab-swim"
+          }
+        },
+        {
+          "from": "crab",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-and-duck-swim"
+          }
+        },
+        {
+          "from": "slowly",
+          "to": "quickly",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-and-crab-swim-quickly"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ly-5",
+      "approval": "approved",
+      "text": "The duck is sleeping quietly in the nest.",
+      "pattern": "ly",
+      "patternWords": [
+        "quietly"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "end-blends",
+        "qu",
+        "ee",
+        "ing_end",
+        "rabbit",
+        "ly"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-is-sleeping-in-nest"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-is-sleeping-in-nest"
+          }
+        },
+        {
+          "from": "quietly",
+          "to": "loudly",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-is-sleeping-loudly-in-nest"
+          }
+        },
+        {
+          "from": "nest",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-is-sleeping-in-boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ly-6",
+      "approval": "approved",
+      "text": "The duck and the fawn walk slowly on the beach.",
+      "pattern": "ly",
+      "patternWords": [
+        "slowly"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "ch",
+        "start-blends",
+        "ea",
+        "ow",
+        "aw",
+        "al",
+        "tiger",
+        "ly"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-and-fawn-walk-on-beach"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-and-fawn-walk-on-beach"
+          }
+        },
+        {
+          "from": "fawn",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-and-frog-walk-on-beach"
+          }
+        },
+        {
+          "from": "slowly",
+          "to": "quickly",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-and-fawn-walk-quickly-on-beach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ly-7",
+      "approval": "approved",
+      "text": "The cub can roar loudly on the shore.",
+      "pattern": "ly",
+      "patternWords": [
+        "loudly"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "ou",
+        "ore",
+        "rabbit",
+        "ly"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cub-can-roar-loudly-on-shore"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-can-roar-loudly-on-shore"
+          }
+        },
+        {
+          "from": "loudly",
+          "to": "softly",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-roar-softly-on-shore"
+          }
+        },
+        {
+          "from": "shore",
+          "to": "shed",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-roar-loudly-on-shed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ly-8",
+      "approval": "approved",
+      "text": "The boy can sing softly in the kitchen.",
+      "pattern": "ly",
+      "patternWords": [
+        "softly"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ng",
+        "end-blends",
+        "oi",
+        "tch",
+        "rabbit",
+        "ly"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "boy-can-sing-softly-in-kitchen"
+      },
+      "wrong": [
+        {
+          "from": "boy",
+          "to": "bee",
+          "picture": {
+            "kind": "drawn",
+            "id": "bee-can-sing-softly-in-kitchen"
+          }
+        },
+        {
+          "from": "softly",
+          "to": "loudly",
+          "picture": {
+            "kind": "drawn",
+            "id": "boy-can-sing-loudly-in-kitchen"
+          }
+        },
+        {
+          "from": "kitchen",
+          "to": "car",
+          "picture": {
+            "kind": "drawn",
+            "id": "boy-can-sing-softly-in-car"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ly-9",
+      "approval": "approved",
+      "text": "The goose can float slowly up to the moon.",
+      "pattern": "ly",
+      "patternWords": [
+        "slowly"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "oa",
+        "ow",
+        "oo",
+        "tiger",
+        "ly"
+      ],
+      "trickyWords": [
+        "the",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goose-can-float-up-to-moon"
+      },
+      "wrong": [
+        {
+          "from": "goose",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-float-up-to-moon"
+          }
+        },
+        {
+          "from": "slowly",
+          "to": "quickly",
+          "picture": {
+            "kind": "drawn",
+            "id": "goose-can-float-quickly-up-to-moon"
+          }
+        },
+        {
+          "from": "moon",
+          "to": "star",
+          "picture": {
+            "kind": "drawn",
+            "id": "goose-can-float-up-to-star"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ly-10",
+      "approval": "approved",
+      "text": "The duck can play the drum loudly.",
+      "pattern": "ly",
+      "patternWords": [
+        "loudly"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "ck",
+        "start-blends",
+        "ai",
+        "rabbit",
+        "ly"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-can-play-drum-loudly"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-play-drum-loudly"
+          }
+        },
+        {
+          "from": "drum",
+          "to": "flute",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-play-flute-loudly"
+          }
+        },
+        {
+          "from": "loudly",
+          "to": "softly",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-play-drum-softly"
+          }
+        }
+      ]
+    }
+  ]
+}

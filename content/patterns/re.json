@@ -1,0 +1,882 @@
+{
+  "id": "re",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 75,
+  "grade": "2",
+  "label": "re",
+  "spokenName": "re at the start.",
+  "clearing": "long-words",
+  "example": "refill",
+  "graphemes": [
+    "r e"
+  ],
+  "where": "start",
+  "source": "Spell Book, where the owner approved it, without redo and rerun.",
+  "lesson": {
+    "lines": [
+      "re at the start often means again: fill, refill."
+    ],
+    "words": [
+      "refill",
+      "repaint",
+      "replay"
+    ]
+  },
+  "ruleBreakers": [
+    "ready",
+    "really"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "fill",
+        "word": "refill",
+        "put": "Drag r, e to the start.",
+        "away": "Take r, e away."
+      }
+    ],
+    "hint": "At the start, r, e often means again.",
+    "why": {
+      "refill": "It has re at the start, then fill.",
+      "refold": "It has re at the start, then fold.",
+      "replay": "It has re at the start, and it means again.",
+      "play": "Nothing is added at the start.",
+      "repaint": "It has re at the start, and it means again.",
+      "paint": "Nothing is added at the start.",
+      "retell": "It has re at the start, and it means again.",
+      "tell": "Nothing is added at the start."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They start with r and e, but r, e is not a part you can take off. Tap each word to hear it.",
+      "words": {
+        "ready": [
+          "re"
+        ],
+        "really": [
+          "re"
+        ]
+      }
+    }
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split after the part at the start.",
+        "words": [
+          "refill",
+          "repaint",
+          "replay",
+          "redraw",
+          "refold",
+          "replant",
+          "reread",
+          "rewrap",
+          "reheat",
+          "reuse",
+          "reload",
+          "retell",
+          "remix",
+          "restart"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "r",
+    "ee"
+  ],
+  "words": [
+    "refill",
+    "repaint",
+    "replay",
+    "redraw",
+    "refold",
+    "replant",
+    "reread",
+    "rewrap",
+    "reheat",
+    "reuse",
+    "reload",
+    "retell",
+    "remix",
+    "restart",
+    "reopen"
+  ],
+  "pairs": [
+    {
+      "word": "refill",
+      "other": "refold"
+    },
+    {
+      "word": "replay",
+      "other": "play"
+    },
+    {
+      "word": "repaint",
+      "other": "paint"
+    },
+    {
+      "word": "retell",
+      "other": "tell"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "refill",
+        "others": [
+          "fill",
+          "feel",
+          "field"
+        ]
+      },
+      {
+        "word": "replay",
+        "others": [
+          "play",
+          "plate",
+          "rail"
+        ]
+      },
+      {
+        "word": "repaint",
+        "others": [
+          "paint",
+          "point",
+          "plant"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "fill",
+      "steps": [
+        {
+          "word": "refill",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "play",
+      "steps": [
+        {
+          "word": "replay",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "paint",
+      "steps": [
+        {
+          "word": "repaint",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "plant",
+      "steps": [
+        {
+          "word": "replant",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "heat",
+      "steps": [
+        {
+          "word": "reheat",
+          "decoy": "un"
+        }
+      ]
+    },
+    {
+      "start": "tell",
+      "steps": [
+        {
+          "word": "retell",
+          "decoy": "un"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "refill",
+      "tiles": [
+        "e",
+        "f",
+        "l",
+        "r",
+        "m",
+        "l",
+        "i"
+      ]
+    },
+    {
+      "word": "repaint",
+      "tiles": [
+        "i",
+        "r",
+        "p",
+        "n",
+        "d",
+        "t",
+        "a",
+        "e"
+      ]
+    },
+    {
+      "word": "replay",
+      "tiles": [
+        "r",
+        "p",
+        "e",
+        "g",
+        "l",
+        "a",
+        "y"
+      ]
+    },
+    {
+      "word": "redraw",
+      "tiles": [
+        "r",
+        "v",
+        "a",
+        "r",
+        "w",
+        "e",
+        "d"
+      ]
+    },
+    {
+      "word": "refold",
+      "tiles": [
+        "o",
+        "f",
+        "t",
+        "r",
+        "d",
+        "l",
+        "e"
+      ]
+    },
+    {
+      "word": "replant",
+      "tiles": [
+        "t",
+        "n",
+        "e",
+        "l",
+        "p",
+        "r",
+        "k",
+        "a"
+      ]
+    },
+    {
+      "word": "reread",
+      "tiles": [
+        "d",
+        "r",
+        "a",
+        "r",
+        "e",
+        "n",
+        "e"
+      ]
+    },
+    {
+      "word": "reheat",
+      "tiles": [
+        "e",
+        "e",
+        "t",
+        "r",
+        "h",
+        "a",
+        "k"
+      ]
+    },
+    {
+      "word": "reload",
+      "tiles": [
+        "d",
+        "r",
+        "e",
+        "l",
+        "o",
+        "a",
+        "m"
+      ]
+    },
+    {
+      "word": "retell",
+      "tiles": [
+        "e",
+        "l",
+        "r",
+        "t",
+        "e",
+        "p",
+        "l"
+      ]
+    },
+    {
+      "word": "remix",
+      "tiles": [
+        "m",
+        "e",
+        "i",
+        "x",
+        "v",
+        "r"
+      ]
+    },
+    {
+      "word": "restart",
+      "tiles": [
+        "r",
+        "a",
+        "s",
+        "t",
+        "t",
+        "e",
+        "b",
+        "r"
+      ]
+    },
+    {
+      "word": "reopen",
+      "tiles": [
+        "r",
+        "t",
+        "p",
+        "e",
+        "o",
+        "e",
+        "n"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "re-1",
+      "approval": "approved",
+      "text": "The crow can refill the bowl with milk.",
+      "pattern": "re",
+      "patternWords": [
+        "refill"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "start-blends",
+        "end-blends",
+        "ff",
+        "ow",
+        "tiger",
+        "re"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "crow-filled-bowl-with-milk"
+      },
+      "wrong": [
+        {
+          "from": "crow",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-filled-bowl-with-milk"
+          }
+        },
+        {
+          "from": "refill",
+          "to": "lick",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-licked-bowl-with-milk"
+          }
+        },
+        {
+          "from": "milk",
+          "to": "jam",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-filled-bowl-with-jam"
+          }
+        }
+      ]
+    },
+    {
+      "id": "re-2",
+      "approval": "approved",
+      "text": "The kid can repaint the train.",
+      "pattern": "re",
+      "patternWords": [
+        "repaint"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "ai",
+        "tiger",
+        "re"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kid-painted-train"
+      },
+      "wrong": [
+        {
+          "from": "train",
+          "to": "tree",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-painted-tree"
+          }
+        },
+        {
+          "from": "kid",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-painted-train"
+          }
+        },
+        {
+          "from": "repaint",
+          "to": "ride",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-ride-train"
+          }
+        }
+      ]
+    },
+    {
+      "id": "re-3",
+      "approval": "approved",
+      "text": "The kid can redraw the hawk.",
+      "pattern": "re",
+      "patternWords": [
+        "redraw"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "aw",
+        "tiger",
+        "re"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kid-can-draw-hawk"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "cook",
+          "picture": {
+            "kind": "drawn",
+            "id": "cook-can-draw-hawk"
+          }
+        },
+        {
+          "from": "redraw",
+          "to": "feed",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-can-feed-hawk"
+          }
+        },
+        {
+          "from": "hawk",
+          "to": "house",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-can-draw-house"
+          }
+        }
+      ]
+    },
+    {
+      "id": "re-4",
+      "approval": "approved",
+      "text": "The kid can replant the tree.",
+      "pattern": "re",
+      "patternWords": [
+        "replant"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "ee",
+        "tiger",
+        "re"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kid-planted-tree"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-planted-tree"
+          }
+        },
+        {
+          "from": "replant",
+          "to": "repaint",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-painted-tree"
+          }
+        },
+        {
+          "from": "tree",
+          "to": "rose",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-planted-rose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "re-5",
+      "approval": "approved",
+      "text": "The cow can refold my coat.",
+      "pattern": "re",
+      "patternWords": [
+        "refold"
+      ],
+      "needs": [
+        "short-a",
+        "ou",
+        "oa",
+        "y_eye",
+        "old",
+        "tiger",
+        "re"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cow-can-fold-my-coat"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-can-fold-my-coat"
+          }
+        },
+        {
+          "from": "refold",
+          "to": "dry",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-dry-my-coat"
+          }
+        },
+        {
+          "from": "coat",
+          "to": "quilt",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-fold-my-quilt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "re-6",
+      "approval": "approved",
+      "text": "The cook and the cub can reread the book.",
+      "pattern": "re",
+      "patternWords": [
+        "reread"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ea",
+        "oobook",
+        "tiger",
+        "re"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cook-and-cub-look-at-book"
+      },
+      "wrong": [
+        {
+          "from": "cook",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-and-cub-look-at-book"
+          }
+        },
+        {
+          "from": "cub",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cook-and-cat-look-at-book"
+          }
+        },
+        {
+          "from": "reread",
+          "to": "wrap",
+          "picture": {
+            "kind": "drawn",
+            "id": "cook-and-cub-wrap-book"
+          }
+        }
+      ]
+    },
+    {
+      "id": "re-7",
+      "approval": "approved",
+      "text": "The robot and the tiger replay the music.",
+      "pattern": "re",
+      "patternWords": [
+        "replay"
+      ],
+      "needs": [
+        "short-vowels",
+        "ai",
+        "er",
+        "tiger",
+        "er_end",
+        "re"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "robot-and-tiger-play-music"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "rabbit",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-and-tiger-play-music"
+          }
+        },
+        {
+          "from": "tiger",
+          "to": "turkey",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-and-turkey-play-music"
+          }
+        },
+        {
+          "from": "replay",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-and-tiger-paint-music"
+          }
+        }
+      ]
+    },
+    {
+      "id": "re-8",
+      "approval": "approved",
+      "text": "The girl can rewrap the gift.",
+      "pattern": "re",
+      "patternWords": [
+        "rewrap"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "er",
+        "tiger",
+        "wr",
+        "re"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "girl-can-wrap-gift"
+      },
+      "wrong": [
+        {
+          "from": "girl",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-wrap-gift"
+          }
+        },
+        {
+          "from": "rewrap",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "girl-can-paint-gift"
+          }
+        },
+        {
+          "from": "gift",
+          "to": "goose",
+          "picture": {
+            "kind": "drawn",
+            "id": "girl-can-wrap-toy-goose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "re-9",
+      "approval": "approved",
+      "text": "The dog can reuse the box.",
+      "pattern": "re",
+      "patternWords": [
+        "reuse"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "u_e",
+        "tiger",
+        "re"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-can-reuse-box"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-can-reuse-box"
+          }
+        },
+        {
+          "from": "reuse",
+          "to": "hug",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-hug-box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "boot",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-reuse-boot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "re-10",
+      "approval": "approved",
+      "text": "The baker can reheat the pie.",
+      "pattern": "re",
+      "patternWords": [
+        "reheat"
+      ],
+      "needs": [
+        "short-a",
+        "ea",
+        "ie",
+        "tiger",
+        "er_est",
+        "er_who",
+        "re"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "baker-can-heat-pie"
+      },
+      "wrong": [
+        {
+          "from": "baker",
+          "to": "cook",
+          "picture": {
+            "kind": "drawn",
+            "id": "cook-can-heat-pie"
+          }
+        },
+        {
+          "from": "reheat",
+          "to": "eat",
+          "picture": {
+            "kind": "drawn",
+            "id": "baker-can-eat-pie"
+          }
+        },
+        {
+          "from": "pie",
+          "to": "peach",
+          "picture": {
+            "kind": "drawn",
+            "id": "baker-can-heat-peach"
+          }
+        }
+      ]
+    }
+  ]
+}

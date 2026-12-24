@@ -1870,6 +1870,153 @@
       "kind": "thing",
       "pattern": "wr",
       "silly": false
+    },
+    {
+      "id": "lamb",
+      "word": "lamb",
+      "kind": "animal",
+      "pattern": "mb",
+      "silly": false
+    },
+    {
+      "id": "whistle",
+      "word": "whistle",
+      "kind": "thing",
+      "pattern": "mb",
+      "silly": false
+    },
+    {
+      "id": "comb",
+      "word": "comb",
+      "kind": "thing",
+      "pattern": "mb",
+      "silly": false
+    },
+    {
+      "id": "crumbs",
+      "word": "crumbs",
+      "kind": "thing",
+      "pattern": "mb",
+      "silly": false
+    },
+    {
+      "id": "elephant",
+      "word": "elephant",
+      "kind": "animal",
+      "pattern": "ph",
+      "silly": false
+    },
+    {
+      "id": "dolphin",
+      "word": "dolphin",
+      "kind": "animal",
+      "pattern": "ph",
+      "silly": false
+    },
+    {
+      "id": "phone",
+      "word": "phone",
+      "kind": "thing",
+      "pattern": "ph",
+      "silly": false
+    },
+    {
+      "id": "trophy",
+      "word": "trophy",
+      "kind": "thing",
+      "pattern": "ph",
+      "silly": false
+    },
+    {
+      "id": "photo",
+      "word": "photo",
+      "kind": "thing",
+      "pattern": "ph",
+      "silly": false
+    },
+    {
+      "id": "anchor",
+      "word": "anchor",
+      "kind": "thing",
+      "pattern": "ch_k",
+      "silly": false
+    },
+    {
+      "id": "orchid",
+      "word": "orchid",
+      "kind": "thing",
+      "pattern": "ch_k",
+      "silly": false
+    },
+    {
+      "id": "mechanic",
+      "word": "mechanic",
+      "kind": "person",
+      "pattern": "ch_k",
+      "silly": false
+    },
+    {
+      "id": "chameleon",
+      "word": "chameleon",
+      "kind": "animal",
+      "pattern": "ch_k",
+      "silly": false
+    },
+    {
+      "id": "sleigh",
+      "word": "sleigh",
+      "kind": "thing",
+      "pattern": "eigh",
+      "silly": false
+    },
+    {
+      "id": "balls",
+      "word": "balls",
+      "kind": "thing",
+      "pattern": "eigh",
+      "silly": false
+    },
+    {
+      "id": "slide",
+      "word": "slide",
+      "kind": "thing",
+      "pattern": "eigh",
+      "silly": false
+    },
+    {
+      "id": "bag",
+      "word": "bag",
+      "kind": "thing",
+      "pattern": "un",
+      "silly": false
+    },
+    {
+      "id": "chest",
+      "word": "chest",
+      "kind": "thing",
+      "pattern": "un",
+      "silly": false
+    },
+    {
+      "id": "plate",
+      "word": "plate",
+      "kind": "thing",
+      "pattern": "ful",
+      "silly": false
+    },
+    {
+      "id": "we",
+      "word": "we",
+      "kind": "person",
+      "pattern": "mark",
+      "silly": false
+    },
+    {
+      "id": "thistle",
+      "word": "thistle",
+      "kind": "thing",
+      "pattern": "mb",
+      "silly": false
     }
   ],
   "places": [
@@ -3349,6 +3496,28 @@
       ],
       "on": [],
       "pattern": "air",
+      "silly": false
+    },
+    {
+      "id": "school",
+      "word": "school",
+      "in": [
+        "animal",
+        "person"
+      ],
+      "on": [],
+      "pattern": "ch_k",
+      "silly": false
+    },
+    {
+      "id": "sleigh",
+      "word": "sleigh",
+      "in": [
+        "animal",
+        "person"
+      ],
+      "on": [],
+      "pattern": "eigh",
       "silly": false
     }
   ]

@@ -4,7 +4,8 @@ import { button, makeWords, playToTheEnd } from './play'
 import { expectReadable } from './readable'
 
 // Between them these have every kind of step: a second sound to try, endings that go on and come off, long words, and words to take apart.
-for (const id of ['short-a', 'ea', 'ing_end', 'joined']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
+// Lesson 67 has the little mark in every word it asks for.
+for (const id of ['short-a', 'ea', 'ing_end', 'joined', 'nt']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
   test.setTimeout(90_000)
   const problems: string[] = []
@@ -256,6 +257,28 @@ test('a child finds where a long word comes apart', async ({ page }) => {
   await expect(page.locator('.split-place[data-hinted]')).toHaveCount(0)
 })
 
+test('the light that helps with one half of a long word goes out for the next', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.addInitScript(() => (Math.random = () => 0.999))
+  await openAfter(page, 'joined', 6)
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Spell sunset.')
+  const [lit, tile] = [page.locator('.tile[data-hinted]'), (letter: string) => page.locator('.tile:not([data-gone])', { hasText: letter }).first()]
+  const missTwice = async () => {
+    await tile('m').click()
+    await expect(lit).toHaveCount(0)
+    await tile('m').click()
+  }
+  await missTwice()
+  for (const letter of 'sun') {
+    await expect(lit).toHaveText(letter)
+    await tile(letter).click()
+  }
+  await expect(page.getByRole('img', { name: 'sun', exact: true })).toBeVisible()
+  await expect(lit).toHaveCount(0)
+  await missTwice()
+  await expect(lit).toHaveText('s')
+})
+
 test('a long word fits the screen before and after it comes apart, with room to tap', async ({ page }) => {
   await giveVoice(page)
   await openAfter(page, 'joined', 5)
@@ -279,13 +302,20 @@ test('a long word fits the screen before and after it comes apart, with room to 
   }
 })
 
-test('a long word fits its card, without making it wider than the other', async ({ page }) => {
+// The first pair of ing_end, and one with an ending of four letters.
+for (const [id, random] of [['ing_end', 0.999], ['ness', 0.5]] as const) test(`a long word in ${id} fits its card, without making it wider than the other`, async ({ page }) => {
   await giveVoice(page)
-  // Always the first pair.
-  await page.addInitScript(() => (Math.random = () => 0.999))
-  await openAfter(page, 'ing_end', 0)
+  // Always the same pair.
+  await page.addInitScript((random) => (Math.random = () => random), random)
+  await openAfter(page, id, 0)
   await expect(page.locator('.word-card')).toHaveCount(2)
-  for (const size of SMALL_SCREENS) {
+  // The widest pair there is. Only its size matters here, and every letter is on its own.
+  if (id === 'ness') {
+    const letters = page.locator('.word-card', { hasText: 'kindness' }).locator('.letters > *')
+    await expect(letters).toHaveCount(8)
+    await letters.evaluateAll((all) => all.forEach((one, i) => (one.textContent = 'goodness'[i]!)))
+  }
+  for (const size of [{ width: 1080, height: 810 }, ...SMALL_SCREENS]) {
     await page.setViewportSize(size)
     const widths = await page.locator('.word-card').evaluateAll((cards) => cards.map((card) => Math.round(card.getBoundingClientRect().width)))
     expect(widths[0], `the cards at ${size.width} by ${size.height}`).toBe(widths[1])
@@ -294,4 +324,39 @@ test('a long word fits its card, without making it wider than the other', async 
       expect(room, `room around ${await card.textContent()} at ${size.width} by ${size.height}`).toBeGreaterThanOrEqual(8)
     }
   }
+})
+
+test('changing a long word keeps the board on the screen', async ({ page }) => {
+  await giveVoice(page)
+  // Always the same two chains. The second one is snow, snowman, snowball.
+  await page.addInitScript(() => (Math.random = () => 0))
+  await openAfter(page, 'joined', 3)
+  const fits = async (word: string) => {
+    const board = page.getByRole('img', { name: word, exact: true })
+    for (const size of SMALL_SCREENS) {
+      await page.setViewportSize(size)
+      const box = (await board.boundingBox())!
+      expect(box.x, `${word} at ${size.width}`).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.width, `${word} at ${size.width}`).toBeLessThanOrEqual(size.width)
+    }
+  }
+  await fits('snow')
+  await button(page, 'man').click()
+  // The next question starts from it, with its last three letters in one place.
+  await expect(button(page, 'ball')).toBeVisible()
+  await fits('snowman')
+})
+
+for (const [id, words] of [['joined', ['sunset', 'starfish', 'cupcake']], ['dbl', ['hopping', 'hopped', 'running']], ['ness', ['kindness', 'softness', 'happiness']]] as const) test(`three long words and Next show at once on an iPad mini: ${id}`, async ({ page }) => {
+  await giveVoice(page)
+  await page.setViewportSize(SMALL_SCREENS[0]!)
+  await page.goto(`/#/pattern/${id}`)
+  // This lesson may start with words to make.
+  await expect(page.locator('.board[data-does], .lesson-words')).toBeVisible()
+  if (await page.locator('.board[data-does]').isVisible()) await makeWords(page)
+  for (const word of words) {
+    await button(page, word).click()
+    await expect(page.locator('[data-tapped]').filter({ has: button(page, word) })).toBeVisible()
+  }
+  await expect(button(page, 'Next')).toBeInViewport({ ratio: 1 })
 })
