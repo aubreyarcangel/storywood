@@ -1,119 +1,29 @@
 import { expect, test, type Page } from '@playwright/test'
 import { giveVoice } from './fakeVoice'
+import { button, playToTheEnd } from './play'
 import { expectReadable } from './readable'
 
-const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
-
-/** Answers whatever is on screen, by listening like a child would, until the end. */
-async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, look: (name: string) => Promise<void>) {
-  const seen = new Set<string>()
-  const lookOnce = async (name: string) => {
-    if (!seen.has(name)) await look(name)
-    seen.add(name)
-  }
-  let answered = 0
-  const nextAsk = async (kind: RegExp) => {
-    let word = ''
-    await expect
-      .poll(async () => {
-        const asks = (await spoken()).filter((said) => /^(Tap|Make|Spell) \w+\.$/.test(said))
-        const last = asks.length > answered ? asks.at(-1)! : ''
-        word = kind.exec(last)?.[1] ?? ''
-        if (word) answered = asks.length
-        return word
-      })
-      .not.toBe('')
-    return word
-  }
-
-  for (let turn = 0; turn < 80; turn++) {
-    const screen = page.locator('.question')
-    if (await screen.locator('.done').isVisible()) return
-    if (await screen.locator('.lesson-words').isVisible()) {
-      await lookOnce('lesson')
-      const words = screen.locator('.sounded-word')
-      for (let i = 0; i < (await words.count()); i++) {
-        await words.nth(i).click()
-        await expect(screen.locator('[data-tapped]')).toHaveCount(i + 1)
-      }
-      await button(page, 'Next').click()
-    } else if (await screen.locator('.pair').isVisible()) {
-      const word = await nextAsk(/^Tap (\w+)\.$/)
-      await lookOnce('pair')
-      await button(page, word).click()
-      await expect.poll(async () => (await spoken()).at(-1)).not.toBe(`Tap ${word}.`)
-    } else if (await screen.locator('.read-words').isVisible()) {
-      await expect(screen.locator('[data-ready]')).toBeVisible({ timeout: 4000 })
-      await lookOnce('read')
-      const words = screen.locator('.read-word')
-      // A word must first be there to try, and only later be ready to check.
-      await screen.locator('.read-words').evaluate((list) => {
-        const tried = new Set([list.querySelector('[data-ready]')])
-        new MutationObserver(() => {
-          const now = list.querySelector('[aria-current]')
-          if (now?.hasAttribute('data-ready') && !tried.has(now)) list.setAttribute('data-too-soon', now.textContent!)
-          tried.add(now)
-        }).observe(list, { attributes: true, subtree: true, attributeFilter: ['aria-current', 'data-ready'] })
-      })
-      for (let i = 0; i < (await words.count()); i++) {
-        await expect(words.nth(i)).toHaveAttribute('data-ready', 'true', { timeout: 4000 })
-        await words.nth(i).click()
-        await expect(words.nth(i)).toHaveAttribute('data-read', 'true')
-      }
-      await expect(screen.locator('[data-too-soon]')).toHaveCount(0)
-      await button(page, 'Next').click()
-    } else if (await screen.locator('.tricky-word').isVisible()) {
-      await lookOnce('tricky')
-      await button(page, 'Next').click()
-    } else if (await screen.locator('.sentence').isVisible()) {
-      await button(page, 'I read it').click()
-      await expect(button(page, 'Next')).toBeVisible()
-      await lookOnce('sentence')
-      await button(page, 'Next').click()
-    } else if (await screen.locator('.board .slot[data-next]').isVisible()) {
-      const word = await nextAsk(/^Spell (\w+)\.$/)
-      for (const [i, letter] of [...word].entries()) {
-        if (i === 1) await lookOnce('spelling')
-        await screen.locator('.tile:not([data-gone])', { hasText: letter }).first().click()
-      }
-    } else if (await screen.locator('.board').isVisible()) {
-      const word = await nextAsk(/^Make (\w+)\.$/)
-      await lookOnce('chain')
-      const board = screen.locator('.board')
-      const [before, after] = await board.evaluate((el) => {
-        const letters = [...el.children]
-        const slot = letters.findIndex((letter) => letter.classList.contains('slot'))
-        const text = (part: Element[]) => part.map((letter) => letter.textContent).join('')
-        return [text(letters.slice(0, slot)), text(letters.slice(slot + 1))]
-      })
-      const letters = word.slice(before!.length, word.length - after!.length)
-      await screen.getByRole('button', { name: letters, exact: true }).click()
-    }
-    await page.waitForTimeout(40)
-  }
-  throw new Error('The lesson never ended')
-}
-
-test('a child plays short a from the lesson to the sentence', async ({ page }, info) => {
+// Between them these have every kind of step: a second sound to try, endings that go on and come off, and long words.
+for (const id of ['short-a', 'ea', 'ing_end']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
   test.setTimeout(90_000)
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
   const voice = await giveVoice(page)
-  await page.goto('/#/pattern/short-a')
+  await page.goto(`/#/pattern/${id}`)
   await playToTheEnd(page, voice.spoken, async (name) => {
-    if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-${name}.png` })
+    if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-${id}-${name}.png` })
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
     expect(wide, `${name} is wider than the screen`).toBeLessThanOrEqual(0)
     await expectReadable(page, name)
   })
   await expect(page.getByRole('heading', { name: 'You did it!' })).toBeVisible()
   await expectReadable(page)
-  if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-end.png` })
+  if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-${id}-end.png` })
   expect(problems).toEqual([])
 
   // The record remembers: a second sitting no longer teaches the same tricky words.
   await page.reload()
-  await expect(page.getByRole('img', { name: '0 of 8 steps done' })).toBeVisible()
+  await expect(page.getByRole('img', { name: /^0 of \d+ steps done$/ })).toBeVisible()
 })
 
 test('nothing can be answered until the child has heard the question', async ({ page }) => {
@@ -160,17 +70,7 @@ test('a child who stops partway goes on from there the same day', async ({ page 
 
 test('a word that does not work with the usual sound is tried with its other one', async ({ page }) => {
   const voice = await giveVoice(page)
-  await page.addInitScript(() => {
-    const on = `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}-${String(new Date().getDate()).padStart(2, '0')}`
-    const ou = {
-      metOn: on, metBy: 'lesson', practicedOn: on, steps: 0, gapFrom: on, passedCheck: false, wantsPractice: false,
-      readings: [], misreadings: 0, place: { on, stepsDone: 6 },
-    }
-    const record = { patterns: { ou }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
-    const children = [{ id: 'x', name: 'Ada', addedOn: on, record }]
-    localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
-  })
-  await page.goto('/#/pattern/ou')
+  await openAfter(page, 'ou', 6)
   await expect.poll(voice.spoken).toContain('Tap each word to hear it.')
   await button(page, 'snow').click()
   await expect(page.locator('[data-tapped]')).toHaveCount(1)
@@ -215,21 +115,23 @@ test('a wrong tile never lands, and the right one can be dragged', async ({ page
   await expect(page.getByRole('img', { name: 'hat' })).toBeVisible()
 })
 
-/** Opens a pattern at the step where the child reads words, as if they had stopped there earlier today. */
-async function openAtReading(page: Page) {
-  await page.addInitScript(() => {
+/** Opens a pattern after so many steps past its lesson, as if the child had stopped there earlier today. */
+async function openAfter(page: Page, id: string, stepsDone: number) {
+  await page.addInitScript(({ id, stepsDone }) => {
     const now = new Date()
     const on = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
     const pattern = {
       metOn: on, metBy: 'lesson', practicedOn: on, steps: 0, gapFrom: on, passedCheck: false, wantsPractice: false,
-      readings: [], misreadings: 0, place: { on, stepsDone: 4 },
+      readings: [], misreadings: 0, place: { on, stepsDone },
     }
-    const record = { patterns: { 'u_e': pattern }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
+    const record = { patterns: { [id]: pattern }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
     const children = [{ id: 'x', name: 'Ada', addedOn: on, record }]
     localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
-  })
-  await page.goto('/#/pattern/u_e')
+  }, { id, stepsDone })
+  await page.goto(`/#/pattern/${id}`)
 }
+
+const openAtReading = (page: Page) => openAfter(page, 'u_e', 4)
 
 test('a golden outline goes around a word, and then it can be tapped', async ({ page }) => {
   await giveVoice(page)
@@ -264,4 +166,35 @@ test('with less motion, the outline shows only when a word can be tapped', async
   await expect(word.locator('.read-outline')).toBeHidden()
   await expect(word).toHaveAttribute('data-ready', 'true')
   await expect(word.locator('.read-outline')).toBeVisible()
+})
+
+/** An iPad mini and a phone, each on its side, and the smallest phone. */
+const SMALL_SCREENS = [{ width: 1024, height: 672 }, { width: 750, height: 342 }, { width: 320, height: 454 }]
+
+test('every letter for a long word shows at once', async ({ page }) => {
+  await giveVoice(page)
+  await openAfter(page, 'ing_end', 5)
+  await expect(page.locator('.tile').first()).toBeVisible()
+  for (const size of SMALL_SCREENS) {
+    await page.setViewportSize(size)
+    const lowest = await page.locator('.tile').evaluateAll((tiles) => Math.max(...tiles.map((tile) => tile.getBoundingClientRect().bottom + scrollY)))
+    expect(Math.floor(lowest), `the lowest letter at ${size.width} by ${size.height}`).toBeLessThanOrEqual(size.height)
+  }
+})
+
+test('a long word fits its card, without making it wider than the other', async ({ page }) => {
+  await giveVoice(page)
+  // Always the first pair.
+  await page.addInitScript(() => (Math.random = () => 0.999))
+  await openAfter(page, 'ing_end', 0)
+  await expect(page.locator('.word-card')).toHaveCount(2)
+  for (const size of SMALL_SCREENS) {
+    await page.setViewportSize(size)
+    const widths = await page.locator('.word-card').evaluateAll((cards) => cards.map((card) => Math.round(card.getBoundingClientRect().width)))
+    expect(widths[0], `the cards at ${size.width} by ${size.height}`).toBe(widths[1])
+    for (const card of await page.locator('.word-card').all()) {
+      const room = await card.evaluate((el) => el.getBoundingClientRect().width - el.querySelector('.letters')!.getBoundingClientRect().width)
+      expect(room, `room around ${await card.textContent()} at ${size.width} by ${size.height}`).toBeGreaterThanOrEqual(8)
+    }
+  }
 })
