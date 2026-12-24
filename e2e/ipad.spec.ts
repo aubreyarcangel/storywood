@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
+import { expectReadable } from './readable'
 
 /** What Safari leaves for a page on each device, from an iPad mini on its side to the smallest phone. */
 const SCREENS = [
@@ -48,6 +49,7 @@ for (const { name, ...size } of SCREENS) {
     const look = async (place: string) => {
       if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name} ${size.width} ${place.replace(/\W+/g, '-')}.png` })
       expect.soft(await unreachable(page), place).toEqual([])
+      await expectReadable(page)
     }
     for (const place of PLACES) {
       await page.goto(`/${place}`)

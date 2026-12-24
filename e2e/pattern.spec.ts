@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { giveVoice } from './fakeVoice'
+import { expectReadable } from './readable'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 
@@ -93,8 +94,10 @@ test('a child plays short a from the lesson to the sentence', async ({ page }, i
     if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-${name}.png` })
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
     expect(wide, `${name} is wider than the screen`).toBeLessThanOrEqual(0)
+    await expectReadable(page)
   })
   await expect(page.getByRole('heading', { name: 'You did it!' })).toBeVisible()
+  await expectReadable(page)
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-end.png` })
   expect(problems).toEqual([])
 

@@ -2,11 +2,16 @@ import { expect, test, type Page } from '@playwright/test'
 import gotYou from '../content/stories/got-you.json' with { type: 'json' }
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
+import { expectReadable } from './readable'
 
 const tap = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click()
 
+/** Goes on this many times, looking at each screen on the way. */
 async function readTo(page: Page, times: number) {
-  for (let i = 0; i < times; i++) await tap(page, 'Next')
+  for (let i = 0; i < times; i++) {
+    await expectReadable(page)
+    await tap(page, 'Next')
+  }
 }
 
 test('a child reads a story to someone, answers, sees the pictures and finds it on the shelf', async ({ page }) => {
@@ -14,6 +19,7 @@ test('a child reads a story to someone, answers, sees the pictures and finds it 
   await addChild(page, 'Ada')
   await tap(page, 'Treehouse')
   await page.getByRole('button', { name: /The Cake/ }).click()
+  await expectReadable(page)
   await page.getByRole('button', { name: 'I found someone' }).click()
 
   // The Cake has six tricky words, each taught before the first page.
@@ -29,8 +35,10 @@ test('a child reads a story to someone, answers, sees the pictures and finds it 
 
   await expect.poll(voice.spoken).toContain('Who made the cake?')
   await tap(page, 'hen')
+  await expectReadable(page)
   await page.getByRole('button', { name: 'Look back' }).click()
   await expect(page.getByText('made a big cake')).toBeVisible()
+  await expectReadable(page)
   await tap(page, 'Close the story')
   await tap(page, 'pig')
   await tap(page, 'Next')
@@ -43,6 +51,7 @@ test('a child reads a story to someone, answers, sees the pictures and finds it 
   await expect(page.getByRole('img')).toHaveJSProperty('tagName', 'IMG')
   await expect.poll(() => page.getByRole('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
   await readTo(page, 5)
+  await expectReadable(page)
   await tap(page, 'With a little help')
   await tap(page, 'To the treehouse')
   await page.reload()
