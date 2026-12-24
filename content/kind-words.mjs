@@ -1,0 +1,131 @@
+// Words a child should never see or hear here, and the check for them. check.mjs runs it on everything in this folder.
+//
+// The owner's rule (2026-12-23) is that nothing is negative, and that it is checked every time something new is made.
+// This list only catches words. It cannot tell that *the hen is in the net* sounds like a caught hen, so a person or an
+// agent still reads the lines through: AGENTS.md says how.
+
+/** Negative words, by what is wrong with them. Endings are added by the check: *hurt* covers *hurting*. */
+const negative = {
+  'sad, angry, afraid or worried': `
+    sad sadly mad angry anger upset cry cries cried weep sob tear afraid fear scare scared scary fright frighten
+    terror horror panic worry worried nervous alone lonely sorry shame ashamed guilt grumpy grump cross sulk
+    moan groan whine frown gloom gloomy miserable unhappy annoy bored boring bore jealous greed greedy hate
+    despise dread yell yelled ugh scream nightmare despair regret misery`,
+  'mean or left out': `
+    mean bully tease rude nasty cruel evil wicked bad badly awful terrible horrible horrid gross yuck yucky ugly
+    stupid dumb dull dope dolt fool foolish idiot moron loser lazy fat fatty brat brute pest liar lie lied cheat
+    steal stole stolen thief thieves rob robbed robber crook sneer scold nag insult mock blame unfair selfish
+    naughty punish spank slap ignore reject useless worthless weak freak crazy shove creep creepy tricked nobody lame ruin spoil spoilt`,
+  'danger, fighting or hurt': `
+    hurt harm pain ache sore wound bleed bled blood bloody bruise scab scar sting stung hit punch smack bash
+    whack clobber wallop fight fought war battle attack gun shoot shot bomb blast knife stab sword dagger spear
+    weapon kill killed murder die died dies dying dead death deadly corpse grave coffin ghost monster zombie
+    demon devil witch skeleton skull burn burnt crash smash wreck explode poison toxic drown choke strangle trap
+    trapped jail prison police arrest danger dangerous threat threaten chase escape snatch grab kidnap whip
+    victim enemy fell caught hunt slip stumble`,
+  'sick, dirty or lost': `
+    sick ill illness disease germ vomit puke fever injured injury hospital filth filthy snot spit rot rotten
+    stink stank stinky smelly lost lose losing loss missing miss missed broke broken fail failed failure wrong
+    mess messy hiss trouble problem starve starving homeless poor`,
+  'not for a child': `
+    beer wine gin rum vodka whisky whiskey drunk booze drug cigar cigarette smoke vape sexy`,
+};
+
+/** Two or more words that are only unkind or sad together. */
+const phrases = [
+  'is stuck', 'are stuck', 'got stuck', 'stuck in', 'laughed at', 'laugh at', 'can not play', "can't play",
+  'beat up', 'go away', 'shut up', 'not fair', 'all alone', 'left out', 'fall down', 'falls down', 'get out', 'no one likes',
+  'not nice', 'not like you', 'give up', 'run away', 'ran away', 'too late', 'in the trash', 'your fault', 'can not find', 'did not come',
+];
+
+/** Words that only look made from a negative one: *means* is not the unkind *mean*. */
+const fine = new Set(['means', 'meaning', 'meant', 'slipper', 'slippers']);
+
+/** Rude words and slurs, each letter moved 13 places along, so that nobody has to read them here. */
+const rude = unscramble(`
+  pevccyr anmv ohyyfuvg penccl qnea
+  nany nahf nefr nff onfgneq ovgpu oybbql obbo obbof obax obare ohttre ohz ohgg pyvg pbpx pbba penc phz phag
+  qntb qnza qvpx qvxr qvyqb qbat qbex qlxr snt sneg sbbx shpx tbbx tlc uryy ubr ubzb ubne uber ubeal uhzc wnc
+  wrex wvmm xvxr xabo xenhg xhag yrfob yhfg anxrq arteb avt avttn avttre ahqr betl cnxv crr cravf cvff cbb cbbc
+  cbbs cbea cevpx chor chff chffl dhrre encr ergneq fphz frzra frk funt fung fuvg fuvgr fxnax fynt fyhg fcnm
+  fcrez fcvp fdhnj fhpx grng gneq gvg gvggl genzc gheq gjng gjvg intvan jnax juber jbt jbc`);
+
+/**
+ * Lines the owner's rule allows although a word in them is on the list. `text` is the whole line, so another line with
+ * the same word is still caught. `why` says what makes it kind.
+ */
+const allowed = [];
+
+function unscramble(text) {
+  return text.replace(/[a-z]/g, (letter) => String.fromCharCode(((letter.charCodeAt(0) - 97 + 13) % 26) + 97)).split(/\s+/).filter(Boolean);
+}
+
+const why = new Map();
+for (const [reason, list] of Object.entries(negative)) for (const word of list.split(/\s+/).filter(Boolean)) why.set(word, reason);
+for (const word of rude) why.set(word, 'rude');
+
+/** The words this one may be made from: *hitting* is *hit*, *scared* is *scare*, *cries* is *cry*. */
+function roots(word) {
+  const found = new Set([word]);
+  for (const [, stem, ending] of [/^(.+?)(s)$/, /^(.+?)(es|ed|er|est|ing|y|ly|ness|ful|less)$/].map((one) => word.match(one)).filter(Boolean)) {
+    if (stem.length < 2) continue;
+    found.add(stem);
+    if (stem.at(-1) === stem.at(-2)) found.add(stem.slice(0, -1));
+    if (!['s', 'ly', 'ness', 'ful', 'less'].includes(ending)) found.add(`${stem}e`);
+    if (stem.endsWith('i')) found.add(`${stem.slice(0, -1)}y`);
+  }
+  return found;
+}
+
+/** Why one word may not be used, or undefined. */
+export function wrongWith(word) {
+  if (fine.has(word)) return;
+  for (const root of roots(word.toLowerCase())) {
+    // *Butter* and *prickly* are not made from the rude words inside them.
+    if (why.get(root) === 'rude' && /(er|est|y|ly|ness|ful|less)$/.test(word) && root !== word) continue;
+    if (why.has(root)) return why.get(root);
+  }
+}
+
+/** How a made-up word sounds, near enough: *kil* is *kill* and *dik* is what it sounds like. */
+const bySound = (word) => word.replace(/ph/g, 'f').replace(/c(?![eiyh])/g, 'k').replace(/kk/g, 'k').replace(/([b-df-hj-np-tv-z])\1/g, '$1');
+const sounds = new Map([...why].map(([word, reason]) => [bySound(word), reason]));
+
+/** Why a try with a wrong tile may not be offered. `real` says whether a word is one the child reads anyway. */
+export function wrongWithTry(made, real) {
+  return wrongWith(made) ?? (real(made) ? undefined : sounds.get(bySound(made)));
+}
+
+/** Everything wrong with a line a child sees or hears, as `word (reason)`. */
+export function wrongWithLine(text) {
+  if (allowed.some((one) => one.text === text)) return [];
+  const words = text.toLowerCase().replace(/’/g, "'").match(/[a-z]+(?:'[a-z]+)*/g) ?? [];
+  const line = ` ${words.join(' ')} `;
+  return [
+    ...words.flatMap((word) => (wrongWith(word) ? [`${word} (${wrongWith(word)})`] : [])),
+    ...phrases.filter((phrase) => line.includes(` ${phrase} `)).map((phrase) => `${phrase} (negative together)`),
+  ];
+}
+
+/** What stands on the screen if the wrong letters go in where the right ones belong, between two words of a chain. */
+export function chainTry(before, word, decoy) {
+  let start = 0;
+  while (start < before.length && before[start] === word[start]) start++;
+  let end = 0;
+  while (end < Math.min(before.length, word.length) - start && before.at(-1 - end) === word.at(-1 - end)) end++;
+  return word.slice(0, start) + decoy + word.slice(word.length - end);
+}
+
+/** What the spare tile makes in place of each letter of a word. `only` keeps it to the places of one letter. */
+export function spellingTries(word, spare, only) {
+  return [...word].flatMap((letter, i) => (!only || only === letter ? [word.slice(0, i) + spare + word.slice(i + 1)] : []));
+}
+
+/** Three or more letters a child may read as a rude word: side by side in the tray, or put in so far with the spare next. */
+export function rudeInTiles(word, spare, tiles) {
+  const tray = tiles.join('');
+  // Not the right letters alone: the start of *pool* cannot be helped, and more letters follow.
+  const seen = [...word].map((_, i) => word.slice(0, i) + spare);
+  for (let i = 0; i < tray.length; i++) for (let size = 3; i + size <= tray.length; size++) seen.push(tray.slice(i, i + size));
+  return seen.find((made) => made.length > 2 && rude.includes(made));
+}

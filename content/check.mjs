@@ -1,5 +1,6 @@
-// Checks the words and sentences. Run: node content/check.mjs
+// Checks everything in this folder. Run: node content/check.mjs
 import { readFileSync, readdirSync } from 'node:fs';
+import { chainTry, rudeInTiles, spellingTries, wrongWithLine, wrongWithTry } from './kind-words.mjs';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
@@ -77,6 +78,13 @@ function alsoRight(word) {
   });
 }
 
+/** The tiles a word does not need. */
+function spareTiles(word, tiles) {
+  const left = [...tiles];
+  [...word].forEach((letter) => left.splice(left.indexOf(letter), left.includes(letter) ? 1 : 0));
+  return left;
+}
+
 const taught = new Set('b c d f g h j k l m n p r s t v w x y z ll'.split(' '));
 for (const p of patterns) {
   // A pattern may teach a spelling's other sound too, such as the th of *this* (`th:dh`).
@@ -110,8 +118,7 @@ for (const p of patterns) {
     expect(words[word] && words[other], `${p.id}: ${word} or ${other} has no parts`);
   }
   for (const { word, tiles } of p.spelling) {
-    const left = [...tiles];
-    [...word].forEach((letter) => left.splice(left.indexOf(letter), left.includes(letter) ? 1 : 0));
+    const left = spareTiles(word, tiles);
     expect(p.words.includes(word) && left.length === 1 && tiles.length === word.length + 1,
       `${p.id}: the tiles for ${word} are not its letters and one more`);
     // Choosing between two letters for one sound is what such a pattern teaches, so there the other letter is a fair wrong tile.
@@ -147,6 +154,35 @@ for (const p of patterns) {
     }
   }
   console.log(`${p.id}: ${p.words.length} words, ${p.chains.length} chains, ${p.sentences.length} sentences (${p.approval})`);
+}
+
+// Nothing a child sees or hears is negative or rude. Notes and sources are for whoever works on the content.
+const forUs = new Set(['note', 'source', 'approval']);
+function readThrough(file, value, key) {
+  if (forUs.has(key)) return;
+  if (typeof value === 'string') wrongWithLine(value).forEach((wrong) => problems.push(`${file}: "${value}" has ${wrong}`));
+  else if (value && typeof value === 'object') Object.entries(value).forEach(([name, inside]) => readThrough(file, inside, name));
+}
+for (const file of readdirSync(new URL('.', import.meta.url), { recursive: true }).filter((name) => name.endsWith('.json'))) readThrough(file, load(file));
+readThrough('words.json', Object.keys(words));
+
+// Nor is a word that a wrong tile makes, or seems to make.
+const real = (word) => word in words || tricky.has(word);
+for (const p of patterns) {
+  const tryOut = (made, where) => {
+    const wrong = wrongWithTry(made, real);
+    expect(!wrong, `${p.id}: ${where} makes ${made} (${wrong})`);
+  };
+  for (const { start, steps } of p.chains) {
+    steps.forEach(({ word, decoy }, i) => decoy && tryOut(chainTry(i ? steps[i - 1].word : start, word, decoy), `${decoy} for ${word}`));
+  }
+  for (const { word, tiles } of p.spelling) {
+    const [spare] = spareTiles(word, tiles);
+    // *c or k* offers the other letter on purpose, so there it only stands in for its partner.
+    const partner = p.choosesSpelling ? { c: 'k', k: 'c' }[spare] : undefined;
+    if (spare) spellingTries(word, spare, partner).forEach((made) => tryOut(made, `the spare ${spare} for ${word}`));
+    if (spare) expect(!rudeInTiles(word, spare, tiles), `${p.id}: the tiles for ${word} can be read as a rude word`);
+  }
 }
 
 problems.forEach((problem) => console.error(problem));

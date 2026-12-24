@@ -64,10 +64,6 @@
       "other": "note"
     },
     {
-      "word": "rob",
-      "other": "robe"
-    },
-    {
       "word": "rod",
       "other": "rode"
     }
@@ -114,10 +110,6 @@
         {
           "word": "robe",
           "decoy": "d"
-        },
-        {
-          "word": "rob",
-          "decoy": null
         }
       ]
     },
