@@ -24,6 +24,8 @@ export interface Word {
   parts: readonly WordPart[]
   /** For two words in one, such as *sunset*: the place in `parts` where the second begins. */
   secondWordAt?: number
+  /** The places in `parts` where a new beat begins, such as the second b of *rabbit*. A bar is not one of them. */
+  beatsAt?: readonly number[]
 }
 
 export type PatternId = string
@@ -64,6 +66,8 @@ export interface Pattern {
   otherSound: OtherSound | undefined
   /** What the child makes in the lesson, the reasons after a miss, and the words that break the rule. Missing where the owner has not approved it yet. */
   teaching?: Teaching | undefined
+  /** Long words to take apart. Missing in a pattern that has none, or where the owner has not approved it yet. */
+  splitting?: Splitting | undefined
   /** Words to spell, with their tiles in the order they are laid out. */
   spelling: readonly SpellingWord[]
   /** The sentence that ends the activity. */
@@ -113,6 +117,19 @@ export interface Make {
   put: string
   /** Asks for the letters to be taken off again, to hear the difference. Then they go back. */
   away?: string | undefined
+}
+
+/** Approved apart from the pattern, because it was written after it. */
+export interface Splitting {
+  approval: Approval
+  words: readonly SplitWord[]
+}
+
+/** A long word that comes apart in one place. The child finds the place. */
+export interface SplitWord {
+  word: Word
+  /** Where it comes apart, for a child who tapped another place. */
+  hint: string
 }
 
 /** Words that have the pattern's letters and break its rule, such as *come*. The child taps each to hear it. */

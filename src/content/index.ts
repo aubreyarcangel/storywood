@@ -1,4 +1,4 @@
-import { lessonLinesApproved } from './lines'
+import { lessonLinesApproved, splittingLinesApproved } from './lines'
 import { allPatterns, allSentences } from './patterns'
 import { allPieces, piecesApproved } from './pieces'
 import type { Approval, Pattern, PatternId, Pieces } from './types'
@@ -12,6 +12,7 @@ export const patterns: readonly Pattern[] = allPatterns
   .filter((pattern) => visible(pattern) && (__SHOW_DRAFTS__ || !pattern.waitsFor))
   .map((pattern) => (visible(pattern.closeWords) ? pattern : { ...pattern, closeWords: { ...pattern.closeWords, sets: [] } }))
   .map((pattern) => (pattern.teaching && visible(pattern.teaching) && (__SHOW_DRAFTS__ || lessonLinesApproved) ? pattern : { ...pattern, teaching: undefined }))
+  .map((pattern) => (pattern.splitting && visible(pattern.splitting) && (__SHOW_DRAFTS__ || splittingLinesApproved) ? pattern : { ...pattern, splitting: undefined }))
 /** A sentence is approved by itself, and shown only with its pattern. */
 export const sentences = allSentences.filter((sentence) => visible(sentence) && patterns.some(({ id }) => id === sentence.pattern))
 

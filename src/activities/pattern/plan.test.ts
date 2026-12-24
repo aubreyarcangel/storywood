@@ -51,6 +51,20 @@ describe('one sitting', () => {
     expect(kinds({ pattern: { ...magicO, teaching: undefined } })).not.toContain('rule-breakers')
   })
 
+  it('takes the example apart first, then three other long words, before the spelling', () => {
+    const joined = allPatterns.find(({ id }) => id === 'joined')!
+    const steps = planSteps({ pattern: joined, warmUpFrom: [], sentence, isTaught: () => true, shuffle: inOrder })
+    const at = steps.findIndex(({ kind }) => kind === 'split')
+    const step = steps[at]
+    expect(steps[at + 1]?.kind).toBe('spelling')
+    expect(step?.kind === 'split' && [step.first, ...step.words].map(({ word }) => word.text)).toEqual(['sunset', 'cupcake', 'pancake', 'popcorn'])
+    expect(kinds({ pattern: { ...joined, splitting: undefined } })).not.toContain('split')
+  })
+
+  it('has no pairs in a pattern without any', () => {
+    expect(kinds({ pattern: { ...shortA, pairs: [] } })).not.toContain('pair')
+  })
+
   it('knows why the other word of a pair was not the one asked for', () => {
     const step = planSteps({ pattern: shortA, warmUpFrom: [], sentence, isTaught: () => true, shuffle: inOrder }).find(({ kind }) => kind === 'pair')
     expect(step?.kind === 'pair' && step.items[0]).toMatchObject({ asked: { text: 'cat' }, why: 'It has u in the middle, and u says uh.' })

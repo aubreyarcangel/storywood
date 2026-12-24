@@ -37,6 +37,13 @@ describe('word', () => {
     for (const bad of ['| s u n', 's u n |', 'a | b | c', 'c a_e | k']) expect(() => word(bad)).toThrow()
   })
 
+  it('knows where each beat of a long word begins', () => {
+    expect(word('r a b / b i t')).toMatchObject({ text: 'rabbit', beatsAt: [3] })
+    expect(word('b a:uh / n a / n a:uh').beatsAt).toEqual([2, 4])
+    expect(word('s u n | f l ow / er')).toMatchObject({ secondWordAt: 3, beatsAt: [6] })
+    for (const bad of ['/ r a b', 'r a b /', 'r a / / b', 'r a | / b', 'c a_e / k']) expect(() => word(bad)).toThrow()
+  })
+
   it('refuses a spelling with no sound, and a quiet e with nowhere to land', () => {
     expect(() => word('c ae t')).toThrow('No sound for "ae"')
     expect(() => word('h o_e')).toThrow('quiet letter')

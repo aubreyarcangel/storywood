@@ -25,6 +25,8 @@ interface WrittenPattern {
   closeWords?: { approval: string; sets: { word: string; others: string[] }[] }
   otherSound: { line: string; words: string[] } | null
   teaching?: WrittenTeaching
+  /** Words that come apart, with one hint for all in a group. */
+  splitting?: { approval: string; groups: { hint: string; words: string[] }[] }
   chains: { start: string; steps: { word: string; decoy: string | null }[] }[]
   spelling: { word: string; tiles: string[] }[]
   sentences: { id: string; approval?: string; text: string; needs: string[]; trickyWords: string[]; patternWords: string[]; picture: WrittenPicture; wrong: WrittenWrong[] }[]
@@ -108,6 +110,12 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
     ? { line: pattern.otherSound.line, words: pattern.otherSound.words.map((text) => twoTries(spelled(text), pattern.sounds[0] as SoundId)) }
     : undefined,
   teaching: pattern.teaching && teachingOf(pattern.teaching),
+  ...(pattern.splitting && {
+    splitting: {
+      approval: approval(pattern.splitting.approval),
+      words: pattern.splitting.groups.flatMap(({ hint, words }) => words.map((text) => ({ word: spelled(text), hint }))),
+    },
+  }),
   chains: pattern.chains.map(({ start, steps }) => ({
     start: spelled(start),
     steps: steps.map(({ word, decoy }) => ({ word: spelled(word), decoy })),

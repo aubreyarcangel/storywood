@@ -50,7 +50,8 @@
     "windy": "after yes", "wore": "after yes", "hook": "after yes 0.8", "took": "after yes 0.8", "her": "after yes 0.8", "strung": "after yes 0.8",
     "shore": "after yes 1.0", "porch": 0.92, "pancake": "after yes", "strum": 1.08, "Make yard.": "after yes", "Spell stir.": "after yes",
     "That one is sit. Listen.": "after yes", "Yes! sprout.": 1.0, "Yes! strung.": "after yes", "Yes! wool.": "after yes", "Tap sit.": "after yes",
-    "That one is find. Listen.": 0.84, "Yes! mild.": "after yes", "Yes! stir.": "after yes", "Make cook.": 1.08, "Make strung.": 0.85
+    "That one is find. Listen.": 0.84, "Yes! mild.": "after yes", "Yes! stir.": "after yes", "Make cook.": 1.08, "Make strung.": 0.85,
+    "beat/b-oh": "after yes 1.0"
   },
   "lines": {
     "The e says uh.": "The [e](/ˈi/) says [uh](/ˈʌ/).",

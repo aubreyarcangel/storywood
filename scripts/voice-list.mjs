@@ -51,5 +51,5 @@ if (!only) {
   )
 }
 
-const list = new Map(said.map((one) => [clipKey(one), one.text ?? `the sound ${one.sound}`]))
+const list = new Map(said.map((one) => [clipKey(one), one.text ?? (one.sounds ? `the beat ${one.sounds.join(' ')}` : `the sound ${one.sound}`)]))
 for (const [key, text] of list) console.log(`${key}\t${text}`)

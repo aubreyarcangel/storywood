@@ -14,6 +14,8 @@ const patterns = readdirSync(new URL('patterns/', import.meta.url))
   .sort((a, b) => a.order - b.order);
 
 const problems = [];
+// A word's spellings, without the slashes between its beats. The bar between two whole words stays.
+const partsOf = (word) => words[word]?.split(' ').filter((part) => part !== '/');
 const expect = (ok, message) => ok || problems.push(message);
 const letters = (part) => part.split(':')[0].replace('+', '');
 const tokens = (text) => text.toLowerCase().replace(/[.,!?]/g, '').split(/\s+/);
@@ -21,7 +23,7 @@ const tokens = (text) => text.toLowerCase().replace(/[.,!?]/g, '').split(/\s+/);
 function spell(parts) {
   let quiet = '';
   let out = '';
-  for (const part of parts.filter((one) => one !== '|').map(letters)) {
+  for (const part of parts.filter((one) => one !== '|' && one !== '/').map(letters)) {
     out += part.endsWith('_e') ? part[0] : part + quiet;
     quiet = part.endsWith('_e') ? 'e' : '';
   }
@@ -31,6 +33,9 @@ function spell(parts) {
 for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) => [t.word, t.parts])]) {
   expect(spell(parts.split(' ')) === word, `${word}: its parts spell ${spell(parts.split(' '))}`);
 }
+
+// Where a word comes apart: at its bar, or else at its slashes.
+const halvesOf = (word) => (words[word] ?? '').split(words[word]?.includes('|') ? ' | ' : ' / ').map((half) => spell(half.split(' ')));
 
 // Whether two words share their first word, as *snow, snowman, snowball* do, so that one move puts the second word on.
 const joinedTo = (before, word) => {
@@ -46,7 +51,7 @@ function uses(p, word) {
 }
 
 function halfUses(p, half) {
-  const parts = half.split(' ').map((part) => part.split(':')[0]);
+  const parts = half.split(' ').filter((part) => part !== '/').map((part) => part.split(':')[0]);
   const added = parts.findIndex((part) => part.startsWith('+'));
   return p.graphemes.some((grapheme) => {
     const run = grapheme.split(' ');
@@ -77,7 +82,7 @@ const soundsLike = { igh: ['y', 'e'], y: ['i', 'e'], oo: ['u', 'e'], or: ['e', '
 const afterS = { p: 'b', t: 'd', k: 'g', c: 'g', ck: 'g' };
 const endings = ['es', 'ed', 'ing'];
 function alsoRight(word) {
-  return (words[word]?.split(' ') ?? []).flatMap((part, i, parts) => {
+  return (partsOf(word) ?? []).flatMap((part, i, parts) => {
     const [, sound] = part.split(':');
     const spelling = letters(part);
     if (i && letters(parts[i - 1]) === 's' && afterS[spelling]) return [afterS[spelling], ...(soundsLike[spelling] ?? [])];
@@ -104,7 +109,7 @@ for (const p of patterns) {
   // A pattern may teach a spelling's other sound too, such as the th of *this* (`th:dh`).
   if (p.joinsWords) taught.add('|');
   for (const g of p.graphemes.flatMap((grapheme) => grapheme.split(' '))) [g, ...p.sounds.map((sound) => `${g}:${sound}`)].forEach((part) => taught.add(part));
-  const known = (word) => words[word]?.split(' ').every((part) => part === 'se:s' || part === 's:z' || taught.has(part));
+  const known = (word) => partsOf(word)?.every((part) => part === 'se:s' || part === 's:z' || taught.has(part));
 
   expect(new Set(p.words).size === p.words.length, `${p.id}: a word is listed twice`);
   for (const word of p.words) {
@@ -141,6 +146,19 @@ for (const p of patterns) {
     const either = p.choosesSpelling ? undefined : left.find((tile) => alsoRight(word).includes(tile));
     expect(!either, `${p.id}: ${either} could be right by ear in ${word}`);
     expect(!tiles.join('').startsWith(word), `${p.id}: the tiles for ${word} already spell it`);
+  }
+
+  for (const { words: apart } of p.splitting?.groups ?? []) {
+    for (const word of apart) {
+      expect(p.words.includes(word), `${p.id}: ${word} comes apart, but is not one of its words`);
+      const halves = halvesOf(word);
+      expect(halves.length === 2, `${p.id}: ${word} does not come apart in one place`);
+      // A child sees each half by itself for a moment.
+      for (const half of halves) {
+        const wrong = wrongWithTry(half, (made) => made in words);
+        expect(!wrong, `${p.id}: ${word} comes apart into ${half} (${wrong})`);
+      }
+    }
   }
 
   if (p.teaching) {
