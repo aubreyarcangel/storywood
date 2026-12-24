@@ -1297,7 +1297,7 @@
   },
   "asleep-fox": {
     "width": 332,
-    "height": 216
+    "height": 367
   },
   "asleep-frog": {
     "width": 332,
@@ -1305,11 +1305,11 @@
   },
   "asleep-owl": {
     "width": 332,
-    "height": 316
+    "height": 388
   },
   "asleep-cub": {
     "width": 332,
-    "height": 295
+    "height": 397
   },
   "asleep-crab": {
     "width": 332,
@@ -1342,6 +1342,10 @@
   "red-muffin": {
     "width": 462,
     "height": 419
+  },
+  "blue-scarf": {
+    "width": 930,
+    "height": 776
   },
   "coin": {
     "width": 320,
@@ -1381,7 +1385,7 @@
   },
   "walnut": {
     "width": 320,
-    "height": 332
+    "height": 346
   },
   "fruit": {
     "width": 320,
@@ -1540,8 +1544,8 @@
     "height": 224
   },
   "lawn": {
-    "width": 442,
-    "height": 221
+    "width": 438,
+    "height": 219
   },
   "sidewalk": {
     "width": 444,
