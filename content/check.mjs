@@ -58,11 +58,14 @@ function changes(a, b) {
 
 // Letters a child may fairly pick for the same sound. "noze" is right by ear, so *nose* must not offer a z.
 const soundsLike = { c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'], ee: ['a'], ea: ['e'], ai: ['y', 'e'], ay: ['i', 'e'], oa: ['w', 'e'], oe: ['w', 'a'], a: ['o'] };
+// After an s, p, t and k are said like b, d and g: *spell* sounds like "sbell".
+const afterS = { p: 'b', t: 'd', k: 'g', c: 'g', ck: 'g' };
 const endings = ['es', 'ed', 'ing'];
 function alsoRight(word) {
-  return (words[word]?.split(' ') ?? []).flatMap((part) => {
+  return (words[word]?.split(' ') ?? []).flatMap((part, i, parts) => {
     const [, sound] = part.split(':');
     const spelling = letters(part);
+    if (i && letters(parts[i - 1]) === 's' && afterS[spelling]) return [afterS[spelling], ...(soundsLike[spelling] ?? [])];
     // Many people say *hall* with the o of *doll*.
     if (spelling === 'a' && sound !== 'aw') return [];
     if (spelling === 'ow' && sound === 'oh') return ['e', 'a', 'u'];
@@ -94,7 +97,7 @@ for (const p of patterns) {
     steps.forEach(({ word, decoy }, i) => {
       const before = i ? steps[i - 1].word : start;
       const put = [...word].find((letter, at) => letter !== before[at]);
-      expect(p.choosesSpelling || !(soundsLike[put]?.includes(decoy) && alsoRight(word).includes(decoy)), `${p.id}: ${decoy} could be right by ear in ${word}`);
+      expect(p.choosesSpelling || !((soundsLike[put]?.includes(decoy) || afterS[put] === decoy) && alsoRight(word).includes(decoy)), `${p.id}: ${decoy} could be right by ear in ${word}`);
     });
   }
   for (const { word, others } of p.closeWords?.sets ?? []) {

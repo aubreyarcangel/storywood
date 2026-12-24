@@ -257,7 +257,7 @@
         "g",
         "s",
         "n",
-        "d",
+        "m",
         "t",
         "i",
         "e"
@@ -612,6 +612,7 @@
         "short-vowels",
         "th",
         "ng",
+        "start-blends",
         "ff",
         "all",
         "ow",
