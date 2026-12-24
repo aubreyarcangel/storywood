@@ -60,6 +60,11 @@
     "cupcake": "kˈʌpkˈAk", "rainbow": "ɹˈAnbˌoʊ"
   },
   "takes": {
+    "spoons": "after yes",
+    "Who had the map?": "after yes",
+    "And Goose had a book for Moose. She had made it!": "after yes",
+    "What did Goat bring?": "after yes 0.8",
+    "And the cake house had a red lock on it. In went the key. It fit!": 0.86,
     "fish": 1.06, "dish": 1.06, "hush": 0.76, "cake": 1.12, "lane": 1.12, "nose": 1.12, "sat": 1.12, "robe": 0.88,
     "grape": 0.88, "mop": 0.88, "pot": 0.94, "sit": 1.06, "up": 0.94, "hop": 0.94, "hole": 1.06, "cane": "after yes",
     "hut": "after yes", "mouth": "after yes", "no": "after yes", "sip": "after yes", "cot": "after yes", "chick": "after yes", "chip": "after yes", "kick": "after yes",
@@ -92,6 +97,8 @@
     "herd": "after yes", "cupcake": "after yes", "before": "after yes", "rainbow": "after yes", "Make cupcake.": "after yes", "Yes! cupcake.": "after yes", "Spell before.": 1.08, "Make rainbow.": 1.0
   },
   "lines": {
+    "Moose looked at his boots. Moose looked at the book. The moose in the book was Moose!": "Moose looked at his boots. Moose looked at the [book](/bʊk/). The moose in the [book](/bʊk/) was Moose!",
+    "And the cake house had a red lock on it. In went the key. It fit!": "And the cake house had a red lock on it. [In](/ˈɪn/) went the key. It fit!",
     "The e says uh.": "The [e](/ˈi/) says [uh](/ˈʌ/).",
     "It says uh.": "It says [uh](/ˈʌ/).",
     "The s says zzz.": "The [s](/ˈɛs/) says {z}.",

@@ -1,0 +1,26 @@
+{
+  "id": "chirp-roar",
+  "title": "Chirp! Roar!",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ch", "th", "i_e", "ng", "start-blends", "end-blends", "open", "ee", "ed_end", "ore", "er"],
+  "trickyWords": ["and", "on", "the", "a", "was", "for", "his", "to", "in", "from", "no"],
+  "pages": [
+    { "text": "Cub and Bird sat on the shore. Cub had a plan. It was time for his first big roar!", "picture": "A honey-brown bear cub and a small sky-blue bird sit on a sandy shore, and the cub looks excited" },
+    { "text": "Cub got up on a board. He got set to roar. But out came a chirp!", "picture": "The cub stands on a red board on the sand with his mouth open in a tiny round shape, and his eyes are wide and merry" },
+    { "text": "Chirp? Cub had a big grin. That was a sound for a bird!", "picture": "The cub giggles with a paw to his mouth, and the bird giggles with him" },
+    { "text": "Then Bird got her turn. She got up on the board to chirp.", "picture": "The bird stands on the red board with her chest out, and the cub sits and listens" },
+    { "text": "But out came a ROAR! The sand went up in a swirl.", "picture": "The tiny bird sings out with her beak wide open. The sand puffs up in a swirl and the cub's fur blows back as he laughs" },
+    { "text": "Crab ran up to see. Was that roar from Cub? No, it was from Bird!", "picture": "A crab hurries over the sand and looks at the cub. The cub points to the proud little bird" },
+    { "text": "Chirp, chirp, chirp went Cub. Roar, roar, roar went Bird. It was a song!", "picture": "The cub and the bird sing side by side on the board" },
+    { "text": "Crab did a twirl. So Cub and Bird did a twirl. Turn, turn, turn!", "picture": "The crab, the cub and the bird spin and dance on the sand" },
+    { "text": "Then the sun went down. Cub, Bird and Crab curled up on the shore.", "picture": "At sunset the cub, the bird and the crab are curled up together on a blanket, sleepy and smiling" },
+    { "text": "Chirp went Cub in his sleep. And Bird? It was the best snore on the shore. ROAR!", "picture": "All three are asleep under the stars. The little bird's beak is open in a huge snore, and a leaf floats up above her" }
+  ],
+  "questions": [
+    { "ask": "Who made the sand swirl with a roar?", "answer": "bird", "wrong": ["cub", "crab", "shark"] },
+    { "ask": "Who made a chirp at first?", "answer": "cub", "wrong": ["bird", "crab", "shark"] },
+    { "ask": "Who ran up to see?", "answer": "crab", "wrong": ["duck", "fish", "seal"] }
+  ]
+}
