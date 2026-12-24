@@ -919,6 +919,298 @@
     "width": 401,
     "height": 145
   },
+  "camel": {
+    "width": 571,
+    "height": 619
+  },
+  "hedgehog": {
+    "width": 509,
+    "height": 588
+  },
+  "fawn": {
+    "width": 467,
+    "height": 637
+  },
+  "newt": {
+    "width": 473,
+    "height": 638
+  },
+  "magpie": {
+    "width": 602,
+    "height": 637
+  },
+  "badger": {
+    "width": 546,
+    "height": 637
+  },
+  "giraffe": {
+    "width": 542,
+    "height": 638
+  },
+  "rabbit": {
+    "width": 385,
+    "height": 637
+  },
+  "tiger": {
+    "width": 510,
+    "height": 637
+  },
+  "coin": {
+    "width": 320,
+    "height": 322
+  },
+  "red-coin": {
+    "width": 320,
+    "height": 322
+  },
+  "straw": {
+    "width": 183,
+    "height": 432
+  },
+  "shawl": {
+    "width": 320,
+    "height": 194
+  },
+  "chalk": {
+    "width": 249,
+    "height": 432
+  },
+  "green-chalk": {
+    "width": 249,
+    "height": 432
+  },
+  "red-chalk": {
+    "width": 249,
+    "height": 432
+  },
+  "green-clock": {
+    "width": 320,
+    "height": 418
+  },
+  "salt": {
+    "width": 289,
+    "height": 432
+  },
+  "walnut": {
+    "width": 320,
+    "height": 332
+  },
+  "fruit": {
+    "width": 320,
+    "height": 283
+  },
+  "glue": {
+    "width": 229,
+    "height": 431
+  },
+  "blue-suit": {
+    "width": 436,
+    "height": 432
+  },
+  "red-suit": {
+    "width": 436,
+    "height": 432
+  },
+  "blue-skirt": {
+    "width": 425,
+    "height": 432
+  },
+  "blue-horn": {
+    "width": 444,
+    "height": 253
+  },
+  "blue-kite": {
+    "width": 231,
+    "height": 432
+  },
+  "blue-key": {
+    "width": 213,
+    "height": 432
+  },
+  "pie": {
+    "width": 320,
+    "height": 221
+  },
+  "cookie": {
+    "width": 320,
+    "height": 313
+  },
+  "red-tie": {
+    "width": 151,
+    "height": 432
+  },
+  "green-tie": {
+    "width": 151,
+    "height": 432
+  },
+  "blue-tie": {
+    "width": 151,
+    "height": 432
+  },
+  "red-patch": {
+    "width": 320,
+    "height": 283
+  },
+  "green-patch": {
+    "width": 320,
+    "height": 283
+  },
+  "blue-patch": {
+    "width": 320,
+    "height": 283
+  },
+  "green-rose": {
+    "width": 274,
+    "height": 432
+  },
+  "blue-bell": {
+    "width": 287,
+    "height": 432
+  },
+  "green-scarf": {
+    "width": 320,
+    "height": 267
+  },
+  "gold-badge": {
+    "width": 320,
+    "height": 355
+  },
+  "blue-badge": {
+    "width": 320,
+    "height": 355
+  },
+  "fudge": {
+    "width": 320,
+    "height": 368
+  },
+  "milk": {
+    "width": 201,
+    "height": 432
+  },
+  "pencil": {
+    "width": 66,
+    "height": 432
+  },
+  "blue-pencil": {
+    "width": 66,
+    "height": 432
+  },
+  "red-pencil": {
+    "width": 66,
+    "height": 432
+  },
+  "blue-spoon": {
+    "width": 125,
+    "height": 432
+  },
+  "green-bike": {
+    "width": 320,
+    "height": 239
+  },
+  "rice": {
+    "width": 320,
+    "height": 214
+  },
+  "juice": {
+    "width": 246,
+    "height": 432
+  },
+  "red-gem": {
+    "width": 320,
+    "height": 280
+  },
+  "green-gem": {
+    "width": 320,
+    "height": 280
+  },
+  "orange": {
+    "width": 320,
+    "height": 366
+  },
+  "red-mitten": {
+    "width": 320,
+    "height": 413
+  },
+  "blue-mitten": {
+    "width": 320,
+    "height": 413
+  },
+  "magnet": {
+    "width": 320,
+    "height": 395
+  },
+  "planter": {
+    "width": 444,
+    "height": 224
+  },
+  "lawn": {
+    "width": 442,
+    "height": 221
+  },
+  "sidewalk": {
+    "width": 444,
+    "height": 174
+  },
+  "beanstalk": {
+    "width": 335,
+    "height": 432
+  },
+  "field": {
+    "width": 444,
+    "height": 215
+  },
+  "hutch": {
+    "width": 444,
+    "height": 305
+  },
+  "kitchen": {
+    "width": 444,
+    "height": 281
+  },
+  "bridge": {
+    "width": 444,
+    "height": 173
+  },
+  "fridge": {
+    "width": 441,
+    "height": 432
+  },
+  "lodge": {
+    "width": 444,
+    "height": 282
+  },
+  "fence": {
+    "width": 444,
+    "height": 255
+  },
+  "ice": {
+    "width": 444,
+    "height": 292
+  },
+  "stage": {
+    "width": 444,
+    "height": 354
+  },
+  "basket": {
+    "width": 444,
+    "height": 367
+  },
+  "napkin": {
+    "width": 444,
+    "height": 221
+  },
+  "wagon": {
+    "width": 444,
+    "height": 191
+  },
+  "cabin": {
+    "width": 444,
+    "height": 373
+  },
+  "river": {
+    "width": 444,
+    "height": 267
+  },
   "cats": {
     "width": 647,
     "height": 449
@@ -1022,5 +1314,9 @@
   "three-shells": {
     "width": 780,
     "height": 238
+  },
+  "mice": {
+    "width": 597,
+    "height": 359
   }
 }

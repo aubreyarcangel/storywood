@@ -443,6 +443,150 @@
     "width": 534,
     "height": 588
   },
+  "koi-hatching": {
+    "width": 345,
+    "height": 428
+  },
+  "koi-baby": {
+    "width": 389,
+    "height": 428
+  },
+  "koi-grown": {
+    "width": 580,
+    "height": 636
+  },
+  "fawn-hatching": {
+    "width": 262,
+    "height": 428
+  },
+  "fawn-baby": {
+    "width": 309,
+    "height": 428
+  },
+  "fawn-grown": {
+    "width": 467,
+    "height": 637
+  },
+  "walrus-hatching": {
+    "width": 314,
+    "height": 428
+  },
+  "walrus-baby": {
+    "width": 405,
+    "height": 428
+  },
+  "walrus-grown": {
+    "width": 618,
+    "height": 556
+  },
+  "newt-hatching": {
+    "width": 356,
+    "height": 410
+  },
+  "newt-baby": {
+    "width": 292,
+    "height": 428
+  },
+  "newt-grown": {
+    "width": 473,
+    "height": 638
+  },
+  "magpie-hatching": {
+    "width": 310,
+    "height": 428
+  },
+  "magpie-baby": {
+    "width": 340,
+    "height": 428
+  },
+  "magpie-grown": {
+    "width": 602,
+    "height": 637
+  },
+  "nuthatch-hatching": {
+    "width": 293,
+    "height": 428
+  },
+  "nuthatch-baby": {
+    "width": 334,
+    "height": 428
+  },
+  "nuthatch-grown": {
+    "width": 524,
+    "height": 637
+  },
+  "badger-hatching": {
+    "width": 327,
+    "height": 428
+  },
+  "badger-baby": {
+    "width": 365,
+    "height": 428
+  },
+  "badger-grown": {
+    "width": 546,
+    "height": 637
+  },
+  "mice-hatching": {
+    "width": 359,
+    "height": 348
+  },
+  "mice-baby": {
+    "width": 410,
+    "height": 270
+  },
+  "mice-grown": {
+    "width": 620,
+    "height": 410
+  },
+  "giraffe-hatching": {
+    "width": 263,
+    "height": 428
+  },
+  "giraffe-baby": {
+    "width": 362,
+    "height": 428
+  },
+  "giraffe-grown": {
+    "width": 542,
+    "height": 638
+  },
+  "rabbit-hatching": {
+    "width": 247,
+    "height": 428
+  },
+  "rabbit-baby": {
+    "width": 238,
+    "height": 428
+  },
+  "rabbit-grown": {
+    "width": 385,
+    "height": 637
+  },
+  "tiger-hatching": {
+    "width": 286,
+    "height": 428
+  },
+  "tiger-baby": {
+    "width": 321,
+    "height": 428
+  },
+  "tiger-grown": {
+    "width": 510,
+    "height": 637
+  },
+  "agouti-hatching": {
+    "width": 317,
+    "height": 428
+  },
+  "agouti-baby": {
+    "width": 321,
+    "height": 428
+  },
+  "agouti-grown": {
+    "width": 496,
+    "height": 637
+  },
   "inside-green": {
     "width": 1536,
     "height": 1024
