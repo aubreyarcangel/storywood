@@ -4,21 +4,21 @@
   "approval": "approved",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou"],
-  "trickyWords": ["the", "a", "and", "is", "to", "I", "said", "you", "no", "are"],
+  "trickyWords": ["the", "a", "and", "to", "was"],
   "pages": [
-    { "text": "Dog had a shop. Snake came in. \"I wish to get a robe,\" said Snake.", "picture": "A dog behind the counter of a bright clothes shop greets a smiling snake" },
+    { "text": "Dog had a shop. Snake came in to get a robe.", "picture": "A dog behind the counter of a bright clothes shop greets a smiling snake" },
     { "text": "Dog got a big red robe. The robe came down on Snake.", "picture": "A big red robe lands over the snake so only its happy face shows" },
-    { "text": "\"I am a tent!\" said Snake.", "picture": "The snake sits up tall in the robe, which looks just like a red tent" },
-    { "text": "Dog got a hat. The hat came down on Snake. \"Now I am in a cave!\" said Snake.", "picture": "The snake grins out from under a very big hat" },
+    { "text": "Snake sat up. Now the robe was a tent!", "picture": "The snake sits up tall in the robe, which looks just like a red tent" },
+    { "text": "Dog got a hat. The hat came down on Snake. Now the hat was a cave!", "picture": "The snake grins out from under a very big hat" },
     { "text": "Dog got a brown rug. Snake got in. Round and round and round went Snake!", "picture": "The snake rolls itself up in a brown rug" },
-    { "text": "\"I am a hot dog!\" said Snake.", "picture": "The snake, rolled in the brown rug, looks just like a hot dog in a bun" },
-    { "text": "\"No,\" said Dog. \"You are a snake. I am the dog!\"", "picture": "The dog points at itself and laughs" },
-    { "text": "\"Get in the rug,\" said Snake. Dog got in. Round and round and round went Dog!", "picture": "The dog rolls up in the rug while the snake cheers" },
-    { "text": "\"Is it fun?\" said Snake. \"Yes!\" said Dog. \"And it is hot in the rug.\"", "picture": "The dog beams out of the end of the rolled-up rug" },
-    { "text": "\"Now I am a HOT dog!\" said Dog.", "picture": "The dog in the rug and the snake laugh together" }
+    { "text": "Now Snake was a hot dog!", "picture": "The snake, rolled in the brown rug, looks just like a hot dog in a bun" },
+    { "text": "But Snake was not a dog. Dog was the dog!", "picture": "The dog points at itself and laughs" },
+    { "text": "Now Dog got in the rug. Round and round and round went Dog!", "picture": "The dog rolls up in the rug while the snake cheers" },
+    { "text": "Was it fun? Yes! And it was hot in the rug.", "picture": "The dog beams out of the end of the rolled-up rug" },
+    { "text": "Now Dog was a HOT dog!", "picture": "The dog in the rug and the snake laugh together" }
   ],
   "questions": [
-    { "ask": "What did Snake wish to get?", "answer": "robe", "wrong": ["hat", "box", "bed"] },
+    { "ask": "What did Snake come in to get?", "answer": "robe", "wrong": ["hat", "box", "bed"] },
     { "ask": "What went round and round with Snake in it?", "answer": "rug", "wrong": ["robe", "hat", "bus"] },
     { "ask": "Who got in the rug last?", "answer": "dog", "wrong": ["snake", "pig", "cat"] }
   ]

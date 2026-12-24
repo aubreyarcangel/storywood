@@ -11,8 +11,6 @@ const NOT_HAPPY = new Set(
 )
 /** Written before the patterns for blends, and still offered before them. Each has a word or two such as *frog* or *went*. */
 const OFFERED_BEFORE_BLENDS = new Set(['the-note', 'snake-at-the-shop', 'the-loud-cave'])
-/** Written before the limit on talking in content/README.md. Add no new story here. */
-const TALKS_FREELY = new Set(['the-cake', 'the-loud-cave', 'got-you', 'hop-in', 'the-note', 'snake-at-the-shop'])
 
 describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_title, story) => {
   const plainWords = wordsIn(story).filter((word) => !story.trickyWords.includes(word))
@@ -39,7 +37,7 @@ describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_
     expect(words.filter((word) => NOT_HAPPY.has(word))).toEqual([])
   })
 
-  it.skipIf(TALKS_FREELY.has(story.id))('keeps talking to a minimum', () => {
+  it('keeps talking to a minimum', () => {
     const lastPattern = Math.max(...patterns.filter(({ id }) => story.patterns.includes(id)).map(({ order }) => order))
     const spoken = story.pages.flatMap((page) => page.text.match(/["“][^"”]*["”]/g) ?? [])
     expect(spoken.length, spoken.join(' ')).toBeLessThanOrEqual(lastPattern <= 22 ? 0 : 2)

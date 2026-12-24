@@ -9,6 +9,7 @@ export {
   hasPassed,
   placeIn,
   type Answer,
+  type Misses,
   type ReadingMark,
   type ReadingRecord,
   type RecordEvent,
