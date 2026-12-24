@@ -13,3 +13,7 @@ The cutouts were generated on transparent backgrounds, then flattened onto pure 
 - In *The Note* the house, shed roof and door vary across views. The party hats have different trim.
 - The red toy ship has red sails and trim with a natural maple hull. The cat and dog color variants retain contrasting stitches and facial details.
 - Small differences remain in the animals’ scale and markings, the angle of the props and the position of the horizon across cards.
+
+## Made again
+
+- `stories/things-3.png`
