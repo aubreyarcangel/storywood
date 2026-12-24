@@ -222,6 +222,7 @@
     "e, i, g, h together can say ay: eight.": "after yes 0.75",
     "e, i, g, h can say ay. The g and h are quiet.": "after yes 0.75",
     "Drag n, e, s, s to the end.": 0.9,
+    "The goat thought about the moon.": "after yes 0.9",
     "At the end, it has ness.": 0.85
   },
   "lines": {

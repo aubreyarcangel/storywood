@@ -142,7 +142,7 @@
         "others": [
           "loud",
           "cloud",
-          "lady"
+          "lately"
         ]
       },
       {
@@ -329,10 +329,10 @@
       "wrong": [
         {
           "from": "cow",
-          "to": "clown",
+          "to": "crow",
           "picture": {
             "kind": "drawn",
-            "id": "clown-and-chick-sing-softly"
+            "id": "crow-and-chick-sing-softly"
           }
         },
         {
@@ -669,7 +669,7 @@
     {
       "id": "ly-8",
       "approval": "approved",
-      "text": "The boy can sing softly in the kitchen.",
+      "text": "The mouse can sing softly in the kitchen.",
       "pattern": "ly",
       "patternWords": [
         "softly"
@@ -677,23 +677,24 @@
       "needs": [
         "short-a",
         "short-vowels",
+        "ou",
         "ng",
         "end-blends",
-        "oi",
         "tch",
         "rabbit",
         "ly"
       ],
       "trickyWords": [
-        "the"
+        "the",
+        "in"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "boy-can-sing-softly-in-kitchen"
+        "id": "mouse-can-sing-softly-in-kitchen"
       },
       "wrong": [
         {
-          "from": "boy",
+          "from": "mouse",
           "to": "bee",
           "picture": {
             "kind": "drawn",
@@ -705,7 +706,7 @@
           "to": "loudly",
           "picture": {
             "kind": "drawn",
-            "id": "boy-can-sing-loudly-in-kitchen"
+            "id": "mouse-can-sing-loudly-in-kitchen"
           }
         },
         {
@@ -713,7 +714,7 @@
           "to": "car",
           "picture": {
             "kind": "drawn",
-            "id": "boy-can-sing-softly-in-car"
+            "id": "mouse-can-sing-softly-in-car"
           }
         }
       ]

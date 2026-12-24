@@ -270,17 +270,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "he",
+        "who": "frog",
         "relation": "on",
         "place": "bike"
       },
       "wrong": [
         {
           "from": "he's",
-          "to": "she's",
+          "to": "we're",
           "picture": {
             "kind": "scene",
-            "who": "she",
+            "who": "frogs",
             "relation": "on",
             "place": "bike"
           }
@@ -290,7 +290,7 @@
           "to": "slide",
           "picture": {
             "kind": "scene",
-            "who": "he",
+            "who": "frog",
             "relation": "on",
             "place": "slide"
           }
@@ -300,7 +300,7 @@
           "to": "sled",
           "picture": {
             "kind": "scene",
-            "who": "he",
+            "who": "frog",
             "relation": "on",
             "place": "sled"
           }
@@ -327,17 +327,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "she",
+        "who": "fox",
         "relation": "in",
         "place": "truck"
       },
       "wrong": [
         {
           "from": "she's",
-          "to": "he's",
+          "to": "we're",
           "picture": {
             "kind": "scene",
-            "who": "he",
+            "who": "foxes",
             "relation": "in",
             "place": "truck"
           }
@@ -347,7 +347,7 @@
           "to": "van",
           "picture": {
             "kind": "scene",
-            "who": "she",
+            "who": "fox",
             "relation": "in",
             "place": "van"
           }
@@ -357,7 +357,7 @@
           "to": "shop",
           "picture": {
             "kind": "scene",
-            "who": "she",
+            "who": "fox",
             "relation": "in",
             "place": "shop"
           }
@@ -383,7 +383,7 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "we",
+        "who": "dogs",
         "relation": "on",
         "place": "sled"
       },
@@ -393,19 +393,19 @@
           "to": "he's",
           "picture": {
             "kind": "scene",
-            "who": "he",
+            "who": "dog",
             "relation": "on",
             "place": "sled"
           }
         },
         {
-          "from": "they're",
-          "to": "she's",
+          "from": "sled",
+          "to": "bench",
           "picture": {
             "kind": "scene",
-            "who": "she",
+            "who": "dogs",
             "relation": "on",
-            "place": "sled"
+            "place": "bench"
           }
         },
         {
@@ -413,7 +413,7 @@
           "to": "slide",
           "picture": {
             "kind": "scene",
-            "who": "we",
+            "who": "dogs",
             "relation": "on",
             "place": "slide"
           }
@@ -449,17 +449,17 @@
           "to": "he's",
           "picture": {
             "kind": "scene",
-            "who": "he",
+            "who": "frog",
             "relation": "on",
             "place": "slide"
           }
         },
         {
           "from": "it's",
-          "to": "she's",
+          "to": "they're",
           "picture": {
             "kind": "scene",
-            "who": "she",
+            "who": "frogs",
             "relation": "on",
             "place": "slide"
           }
@@ -494,7 +494,7 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "we",
+        "who": "ducks",
         "relation": "in",
         "place": "boat"
       },
@@ -504,17 +504,7 @@
           "to": "he's",
           "picture": {
             "kind": "scene",
-            "who": "he",
-            "relation": "in",
-            "place": "boat"
-          }
-        },
-        {
-          "from": "we're",
-          "to": "she's",
-          "picture": {
-            "kind": "scene",
-            "who": "she",
+            "who": "duck",
             "relation": "in",
             "place": "boat"
           }
@@ -524,9 +514,19 @@
           "to": "bus",
           "picture": {
             "kind": "scene",
-            "who": "we",
+            "who": "ducks",
             "relation": "in",
             "place": "bus"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "tent",
+          "picture": {
+            "kind": "scene",
+            "who": "ducks",
+            "relation": "in",
+            "place": "tent"
           }
         }
       ]
@@ -598,32 +598,40 @@
         "the"
       ],
       "picture": {
-        "kind": "drawn",
-        "id": "we-go-down-slide"
+        "kind": "scene",
+        "who": "pigs",
+        "relation": "on",
+        "place": "slide"
       },
       "wrong": [
         {
           "from": "we'll",
           "to": "I'll",
           "picture": {
-            "kind": "drawn",
-            "id": "he-go-down-slide"
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "slide"
           }
         },
         {
           "from": "slide",
           "to": "hill",
           "picture": {
-            "kind": "drawn",
-            "id": "we-go-down-hill"
+            "kind": "scene",
+            "who": "pigs",
+            "relation": "on",
+            "place": "hill"
           }
         },
         {
           "from": "slide",
           "to": "path",
           "picture": {
-            "kind": "drawn",
-            "id": "we-go-down-path"
+            "kind": "scene",
+            "who": "pigs",
+            "relation": "on",
+            "place": "path"
           }
         }
       ]
@@ -655,10 +663,10 @@
       "wrong": [
         {
           "from": "he's",
-          "to": "she's",
+          "to": "we're",
           "picture": {
             "kind": "drawn",
-            "id": "she-said-hi-to-duck"
+            "id": "we-said-hi-to-duck"
           }
         },
         {
@@ -671,10 +679,10 @@
         },
         {
           "from": "duck",
-          "to": "pig",
+          "to": "hen",
           "picture": {
             "kind": "drawn",
-            "id": "he-said-hi-to-pig"
+            "id": "he-said-hi-to-hen"
           }
         }
       ]
@@ -734,51 +742,50 @@
     {
       "id": "mark-10",
       "approval": "approved",
-      "text": "He's hugging the dog and she's hugging the cat.",
+      "text": "She's kicking the ball.",
       "pattern": "mark",
       "patternWords": [
-        "he's",
         "she's"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "sh",
+        "ck",
+        "ff",
+        "all",
         "ing_end",
-        "dbl",
         "mark"
       ],
       "trickyWords": [
-        "the",
-        "and"
+        "the"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "he-can-hug-dog-and-she-can-hug-cat"
+        "id": "she-is-kicking-ball"
       },
       "wrong": [
         {
-          "from": "he's",
+          "from": "she's",
           "to": "we're",
           "picture": {
             "kind": "drawn",
-            "id": "we-can-hug-dog-and-she-can-hug-cat"
+            "id": "we-kicking-ball"
           }
         },
         {
-          "from": "dog",
-          "to": "duck",
+          "from": "kicking",
+          "to": "throwing",
           "picture": {
             "kind": "drawn",
-            "id": "he-can-hug-duck-and-she-can-hug-cat"
+            "id": "she-is-throwing-ball"
           }
         },
         {
-          "from": "cat",
-          "to": "cub",
+          "from": "ball",
+          "to": "bell",
           "picture": {
             "kind": "drawn",
-            "id": "he-can-hug-dog-and-she-can-hug-cub"
+            "id": "she-is-kicking-bell"
           }
         }
       ]

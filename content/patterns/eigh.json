@@ -541,14 +541,13 @@
     {
       "id": "eigh-5",
       "approval": "approved",
-      "text": "The clown has eight balls.",
+      "text": "The cow has eight balls.",
       "pattern": "eigh",
       "patternWords": [
         "eight"
       ],
       "needs": [
         "ou",
-        "start-blends",
         "ff",
         "all",
         "s_end",
@@ -560,17 +559,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "clown",
+        "who": "cow",
         "relation": "has",
         "place": "eight-balls"
       },
       "wrong": [
         {
-          "from": "clown",
-          "to": "cow",
+          "from": "cow",
+          "to": "crow",
           "picture": {
             "kind": "scene",
-            "who": "cow",
+            "who": "crow",
             "relation": "has",
             "place": "eight-balls"
           }
@@ -580,7 +579,7 @@
           "to": "two",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "cow",
             "relation": "has",
             "place": "two-balls"
           }
@@ -590,7 +589,7 @@
           "to": "bells",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "cow",
             "relation": "has",
             "place": "eight-bells"
           }

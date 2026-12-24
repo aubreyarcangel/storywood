@@ -488,17 +488,17 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The owl isn't asleep. | is |
 | The pig isn't awake. | is |
 | The cub in the boat isn't awake. | is, bed |
-| The cook in the train wasn't awake. | was, car |
+| The cub in the train wasn't awake. | was, car |
 | The tiger on the couch isn't asleep. | is, log |
 | The dog didn't pick the rose. | did, cake |
-| He's on the bike. | she's, slide, sled |
-| She's in the truck. | he's, van, shop |
-| They're on the sled. | he's, she's, slide |
-| It's on the slide. | he's, she's, sled |
-| We're in the boat. | he's, she's, bus |
+| He's on the bike. | we're, slide, sled |
+| She's in the truck. | we're, van, shop |
+| They're on the sled. | he's, bench, slide |
+| It's on the slide. | he's, they're, sled |
+| We're in the boat. | he's, bus, tent |
 | We'll nap in the tent. | I'll, sing, bus |
 | We'll go down the slide. | I'll, hill, path |
-| He's saying hi to the duck. | she's |
+| He's saying hi to the duck. | we're |
 | The lamb is on the rug. | lamp, bed |
 | The thistle is in the pot. | whistle, fern, pail |
 | The comb is on the desk. | coin, cake, bed |
@@ -528,17 +528,15 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The hen has eight seeds. | two, shells |
 | Eight ducks are in the pond. | two, tub |
 | The horse is in the sleigh. | ship, car |
-| The clown has eight balls. | two, bells |
+| The cow has eight balls. | two, bells |
 | The sleigh is on the road. | slide, sand |
 | The pig has eight cups. | two, cakes |
 | The horse can neigh at the moon. | wink, star |
 | The cook can weigh the melon. | hug, lemon |
-| My daughter has a kite. | cake |
 | The dog brought a ball. | painted, hat |
 | The cow bought a hat. | painted, cake |
-| My daughter is in the boat. | barn |
-| The girl thought about the moon. | sang, star |
-| My daughter has the drum. | doll, plum |
+| The crab brought a drum. | plum, painted |
+| The goat thought about the moon. | sang, star |
 | The pig bought a lamp. | painted |
 | The dog thought about a bone. | sang, phone |
 | The unzipped bag is on the bench. | zipped, bed, desk |
@@ -548,11 +546,11 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The unplugged lamp is on the desk. | plugged, fan, bed |
 | The unrolled map is on the rug. | rolled, desk, raft |
 | The unlocked box is in the van. | locked, barn, tent |
-| The clown can make the coin disappear. | corn, float |
-| The kid can repaint the train. | tree, ride |
-| The kid can replant the tree. | repaint, rose |
+| The rabbit can make the coin disappear. | corn, float |
+| The pig can repaint the train. | tree, ride |
+| The pig can replant the tree. | repaint, rose |
 | The cow can refold my coat. | dry, quilt |
-| The girl can rewrap the gift. | paint |
+| The goat can rewrap the gift. | paint, bike |
 | The dog can reuse the box. | hug, boot |
 | The baker can reheat the pie. | peach |
 | The colorful kite is in the sky. | bike, box |
@@ -562,5 +560,5 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The pig is on the fitness mat. | bike |
 | The elephant has a fitness ball. | bell |
 | The cat is full of happiness. | sleepiness |
-| The clown is full of silliness. | sleepiness, fluffiness |
+| The goose is full of silliness. | sleepiness, fluffiness |
 | The puppy is full of sleepiness. | silliness |

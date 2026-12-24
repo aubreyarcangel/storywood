@@ -267,7 +267,7 @@
         "t",
         "'",
         "n",
-        "g",
+        "l",
         "e",
         "v"
       ]
@@ -447,16 +447,16 @@
     {
       "id": "nt-4",
       "approval": "approved",
-      "text": "The cook in the train wasn't awake.",
+      "text": "The cub in the train wasn't awake.",
       "pattern": "nt",
       "patternWords": [
         "wasn't"
       ],
       "needs": [
+        "short-vowels",
         "a_e",
         "start-blends",
         "ai",
-        "oobook",
         "a_start",
         "nt"
       ],
@@ -466,7 +466,7 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "asleep-cook",
+        "who": "asleep-cub",
         "relation": "in",
         "place": "train"
       },
@@ -476,17 +476,17 @@
           "to": "was",
           "picture": {
             "kind": "scene",
-            "who": "awake-cook",
+            "who": "awake-cub",
             "relation": "in",
             "place": "train"
           }
         },
         {
-          "from": "cook",
-          "to": "cub",
+          "from": "cub",
+          "to": "owl",
           "picture": {
             "kind": "scene",
-            "who": "asleep-cub",
+            "who": "asleep-owl",
             "relation": "in",
             "place": "train"
           }
@@ -496,7 +496,7 @@
           "to": "car",
           "picture": {
             "kind": "scene",
-            "who": "asleep-cook",
+            "who": "asleep-cub",
             "relation": "in",
             "place": "car"
           }
@@ -815,10 +815,10 @@
         },
         {
           "from": "she",
-          "to": "he",
+          "to": "we",
           "picture": {
             "kind": "drawn",
-            "id": "he-is-throwing-ball"
+            "id": "we-throwing-ball"
           }
         },
         {
