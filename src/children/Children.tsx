@@ -25,6 +25,8 @@ export function Children({ onGo }: { onGo: (route: Route) => void }) {
           <GrownUps onGo={onGo} />
         </div>
         <SavingNotice />
+        {/* Before play starts, because the browser and the home screen keep separate progress. */}
+        {children.length === 0 && !matchMedia('(display-mode: standalone)').matches && <p>{childrenLines.keepSafe}</p>}
       </main>
     )
   }

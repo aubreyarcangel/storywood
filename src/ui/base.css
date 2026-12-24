@@ -96,6 +96,13 @@ button {
   background: var(--lantern);
 }
 
+.ask {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  text-align: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

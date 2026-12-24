@@ -20,6 +20,11 @@ export const checkLines = written.checks
 /** What the app says and shows about who is playing, and names for the places in the wood. */
 export const childrenLines = written.children
 export const placeNames = written.places
+export const emptySpace = written.progress.empty
+
+/** How far along the child is, for a screen reader. */
+export const progressLine = (name: 'steps' | 'questions', done: number, all: number): string =>
+  written.progress[name].replace('{done}', String(done)).replace('{all}', String(all))
 
 /** Everything the sentence activity says or shows besides the sentences. */
 export const sentenceLines = { ...sentenceFile.says, ...sentenceFile.both, ...sentenceFile.buttons }

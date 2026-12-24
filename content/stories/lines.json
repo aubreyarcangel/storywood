@@ -23,5 +23,6 @@
   "newStories": "Stories to read",
   "withGrownUp": "With a grown-up",
   "shelf": "My shelf",
-  "emptyShelf": "Read a story and it will live here."
+  "emptyShelf": "Read a story and it will live here.",
+  "pageOf": "{page} of {pages}"
 }

@@ -1,5 +1,5 @@
-/* The questions are shared with the checks, so nothing here depends on the activity around them. */
-.pattern-activity {
+/* A screen that goes in steps, with the trail on top. */
+.in-steps {
   display: grid;
   grid-template-rows: auto 1fr;
   min-height: 100dvh;
@@ -7,7 +7,7 @@
     max(1rem, env(safe-area-inset-left));
 }
 
-.pattern-activity > header {
+.in-steps > header {
   display: flex;
   align-items: center;
   gap: 1rem;
