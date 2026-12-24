@@ -8,7 +8,7 @@ import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { usePrompt } from '../../ui/usePrompt'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
-import { pagePicture, pictureOf, standIn, thingsOn } from './pictures'
+import { pictureOf, pictureOfPage, standIn, thingsOn } from './pictures'
 import { advance, newSession, resumed, type StoryEvent, type StorySession } from './session'
 import { StoryText } from './StoryText'
 import './story.css'
@@ -122,7 +122,7 @@ function Book({
   // Turning the page stops the voice, so it never reads one page over another.
   useEffect(() => hush, [session.page, session.stage])
   // The next picture is fetched early, so that turning the page shows it at once.
-  const upNext = pictureOf(pagePicture(story, session.stage === 'pictures' ? session.page + 1 : 0))
+  const upNext = pictureOfPage(story, session.stage === 'pictures' ? session.page + 1 : 0)
   useEffect(() => {
     if (upNext) new Image().src = upNext
   }, [upNext])
@@ -130,10 +130,10 @@ function Book({
   const withPictures = session.stage === 'pictures'
   const last = session.page === story.pages.length - 1
   return (
-    <section className={`story-book${withPictures ? ' has-pictures' : ''}`} aria-label={story.title}>
+    <section className={`story-book${withPictures ? ' shows-pictures' : ''}`} aria-label={story.title}>
       <div className="story-leaf is-picture">
         {withPictures ? (
-          <Scene key={session.page} page={page} picture={pictureOf(pagePicture(story, session.page))} />
+          <Scene key={session.page} page={page} picture={pictureOfPage(story, session.page)} />
         ) : (
           <div className="story-frame is-empty">
             <p>{lines.picturesLater}</p>

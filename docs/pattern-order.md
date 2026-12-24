@@ -13,12 +13,12 @@ The order only decides what the lantern suggests and which words a sentence may 
 | 4 | magic e with a | cake, snake | First grade | 16 |  |
 | 5 | magic e with o | rope, bone | First grade | 18 |  |
 | 6 | ou, ow | cloud, cow | Second grade | 53 | Early on purpose, as one of the first six |
-| 7 | ck | duck, sock | Kindergarten | 4 | Drafted |
-| 8 | ch | chick, bench | Kindergarten | 7 | Drafted |
-| 9 | th | moth, this | Kindergarten | 8 | Drafted |
-| 10 | magic e with i | kite, slide | First grade | 17 | Drafted |
-| 11 | ng | king, ring | First grade | 11 | Drafted |
-| 12 | magic e with u | cube, flute | First grade | 19 | Drafted |
+| 7 | ck | duck, sock | Kindergarten | 4 |  |
+| 8 | ch | chick, bench | Kindergarten | 7 |  |
+| 9 | th | moth, this | Kindergarten | 8 |  |
+| 10 | magic e with i | kite, slide | First grade | 17 |  |
+| 11 | ng | king, ring | First grade | 11 |  |
+| 12 | magic e with u | cube, flute | First grade | 19 |  |
 | 13 | blends at the start | frog, clap | First grade | 13 | The first six already use a few, such as *frog* |
 | 14 | blends at the end | nest, lamp | First grade | 14 |  |
 | 15 | ff, ll, ss, zz | hill, dress | First grade | 2 |  |
