@@ -104,7 +104,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Something seen late in a story was missing from the earlier pictures | content 5 |
 | Too much quoted speech | `stories.test.ts` |
 | Children were asked to hear *pen* from *pin* | content 2 |
-| Kings, queens and crowns, which the owner does not want | `kind-words.test.ts` for words, content 9 for pictures |
+| Kings, queens and crowns, which the owner does not want | `kind-words.test.ts` for words, content 1 for pictures |
 | Jobs and roles followed a gender stereotype | content 8 |
 | A pronunciation or a picture was not American | `content/american.mjs`, American 6 and 7 |
 | A new lesson was left out of the recordings and checks, because it was not on the list of patterns | `content.test.ts` |
