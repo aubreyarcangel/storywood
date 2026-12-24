@@ -22,7 +22,7 @@ const PAUSE_MS = 500
  */
 export function HearAndPick({ word, choices, opening, onAnswer }: Props) {
   const [picked, setPicked] = useState<Word>()
-  const { heard, unheard, ask } = usePrompt([sayLine(line('pairAsk', word))], picked !== undefined, opening === undefined ? undefined : sayLine(opening))
+  const { heard, unheard, ask } = usePrompt([sayLine(line('pairAsk', word))], picked !== undefined, opening ? sayLine(opening) : undefined)
   const next = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(next.current), [])
 

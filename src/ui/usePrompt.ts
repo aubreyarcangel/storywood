@@ -8,6 +8,7 @@ import { useAskAgain } from './useAskAgain'
  * heard all of it. Until then nothing may be answered or scored. A child who leaves the app and comes back hears it
  * again until it is `answered`. Without that, there is nothing to answer, and it is said again only if they had not heard it all.
  * `opening` is said before it, once: never again after anything has sounded here, not even when the child cuts it short.
+ * If it alone cannot be played, the question is asked without it.
  */
 export function usePrompt(speech: readonly Speech[], answered?: boolean, opening?: Speech) {
   const [heard, setHeard] = useState(false)
@@ -21,8 +22,8 @@ export function usePrompt(speech: readonly Speech[], answered?: boolean, opening
   const ask = useCallback(async () => {
     setUnheard(false)
     const { speech, opening } = latest.current
-    const opens = opening && soundsStarted() === soundsBefore
-    const result = await say(...(opens ? [opening] : []), ...speech)
+    if (opening && soundsStarted() === soundsBefore && (await say(opening)) === 'cut') return 'cut'
+    const result = await say(...speech)
     if (result === 'heard') setHeard(true)
     if (result === 'unheard') setUnheard(true)
     return result

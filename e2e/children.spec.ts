@@ -50,6 +50,7 @@ test('the welcome is said once: hearing it again repeats only the question', asy
   const again = page.getByRole('button', { name: 'Hear it again' })
   await again.click()
   await expect.poll(voice.spoken).toEqual([WELCOME, expect.stringMatching(/^Tap \w+\.$/)])
+  await expect(page.locator('.word-choice').first()).toBeDisabled()
   await voice.hold(false)
   await expect(page.locator('.word-choice').first()).toBeEnabled()
   await again.click()
@@ -70,6 +71,35 @@ test('leaving during the welcome says nothing more, and the check can be had lat
   await page.waitForTimeout(300)
   expect(await voice.spoken()).toEqual([WELCOME])
   expect((await savedChildren(page))[0].record.startingCheckOn).toBeUndefined()
+  await page.goto('/#/starting-check')
+  await expect.poll(voice.spoken).toEqual([WELCOME, WELCOME, expect.stringMatching(/^Tap \w+\.$/)])
+})
+
+test('after the iPad is locked during the welcome, only the question is asked', async ({ page }) => {
+  const voice = await giveVoice(page)
+  const hide = (hidden: boolean) =>
+    page.evaluate((hidden) => {
+      Object.defineProperty(document, 'hidden', { value: hidden, configurable: true })
+      document.dispatchEvent(new Event('visibilitychange'))
+    }, hidden)
+  await page.goto('/')
+  await voice.hold(true)
+  await page.getByRole('button', { name: 'Start' }).click()
+  await expect.poll(voice.spoken).toEqual([WELCOME])
+  await hide(true)
+  await voice.hold(false)
+  await hide(false)
+  await expect(page.locator('.word-choice').first()).toBeEnabled()
+  expect(await voice.spoken()).toEqual([WELCOME, expect.stringMatching(/^Tap \w+\.$/)])
+})
+
+test('a welcome that cannot be played does not hold up the question', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/')
+  await voice.silence('lets-find-a-good-place')
+  await page.getByRole('button', { name: 'Start' }).click()
+  await expect(page.locator('.word-choice').first()).toBeEnabled()
+  expect(await voice.spoken()).toEqual([expect.stringMatching(/^Tap \w+\.$/)])
 })
 
 test('the starting check waits when there is no sound', async ({ page }) => {
