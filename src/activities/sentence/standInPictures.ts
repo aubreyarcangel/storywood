@@ -31,7 +31,9 @@ const EMOJI: Readonly<Record<string, string>> = {
 
 /** The emoji for a name such as *cat*, *wet-cat* or *dog-can-dig-in-mud*, in order. */
 export function standInFor(name: string): string[] {
-  return name.split('-').flatMap((word) => EMOJI[word] ?? [])
+  const words = name.split('-')
+  // In *dog-can-dig-in-sun* it is not the can on a shelf, which only ever ends a name.
+  return words.flatMap((word, i) => (word === 'can' && i < words.length - 1 ? [] : (EMOJI[word] ?? [])))
 }
 
 /** Two pictures with the same key look the same. */

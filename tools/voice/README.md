@@ -13,8 +13,10 @@ Run the last two after any change to `content/`. They record only what is new, d
 `src/voice/clips.json`, which the app reads. Until then the device's own voice says anything that has no recording.
 The first run downloads the model (about 340 MB).
 
-- **Letter sounds.** Kokoro cannot say most consonants alone: asked for "sss" it adds a vowel in front. So each is cut out
-  of a word, and one that can be held is made longer. The table in `record.py` says where. The owner checks sounds by ear.
+- **Letter sounds.** Kokoro cannot say one sound alone: asked for "sss" it adds a vowel in front, and a vowel swoops and
+  drifts. So each is cut out of a word, and some are made longer. The tables in `record.py` say where. The owner heard an
+  earlier set and called the vowels, f, v and both th sounds weird. They were remade on 2026-12-24 and nobody has confirmed
+  the new ones by ear. Least sure: `or`, then f and the th of *thin*, which this voice says almost alike.
 - **Letters and sounds inside a line** ("The s says zzz.") are spelled out in `pronounce.json`, or it reads them wrongly.
   `{z}` puts the recorded letter sound there. A changed line needs its entry changed too.
 - **Words on their own** can start with a hum or come out as a neighbour ("cane" as "tan"). `takes` in `pronounce.json` gives

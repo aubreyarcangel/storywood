@@ -12,7 +12,7 @@
   "source": "Spell Book, where the owner approved it, without three, which needs a later pattern. New here: mouth, and the sentences",
   "lesson": {
     "lines": [
-      "t and h together say th. Put your tongue between your teeth: thin, this."
+      "Put your tongue between your teeth. t and h together have two sounds: thin, this."
     ],
     "words": [
       "thin",
@@ -60,6 +60,35 @@
       "other": "mat"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "bath",
+        "others": [
+          "both",
+          "bat",
+          "back"
+        ]
+      },
+      {
+        "word": "math",
+        "others": [
+          "moth",
+          "mash",
+          "mat"
+        ]
+      },
+      {
+        "word": "thick",
+        "others": [
+          "tick",
+          "kick",
+          "chick"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "bath",
@@ -265,6 +294,7 @@
   "sentences": [
     {
       "id": "th-1",
+      "approval": "approved",
       "text": "The moth is on the path.",
       "pattern": "th",
       "patternWords": [
@@ -321,6 +351,7 @@
     },
     {
       "id": "th-2",
+      "approval": "approved",
       "text": "The duck is in the bath.",
       "pattern": "th",
       "patternWords": [
@@ -377,6 +408,7 @@
     },
     {
       "id": "th-3",
+      "approval": "approved",
       "text": "The moth is on the hat.",
       "pattern": "th",
       "patternWords": [
@@ -432,6 +464,7 @@
     },
     {
       "id": "th-4",
+      "approval": "approved",
       "text": "The pig has a thin stick.",
       "pattern": "th",
       "patternWords": [
@@ -488,6 +521,7 @@
     },
     {
       "id": "th-5",
+      "approval": "approved",
       "text": "The thick rope is on the path.",
       "pattern": "th",
       "patternWords": [
@@ -546,6 +580,7 @@
     },
     {
       "id": "th-6",
+      "approval": "approved",
       "text": "The moth is on the rose.",
       "pattern": "th",
       "patternWords": [
@@ -601,6 +636,7 @@
     },
     {
       "id": "th-7",
+      "approval": "approved",
       "text": "This chimp is in the bath.",
       "pattern": "th",
       "patternWords": [
@@ -658,6 +694,7 @@
     },
     {
       "id": "th-8",
+      "approval": "approved",
       "text": "That cow is on the path.",
       "pattern": "th",
       "patternWords": [
@@ -715,6 +752,7 @@
     },
     {
       "id": "th-9",
+      "approval": "approved",
       "text": "The duck sat with the moth.",
       "pattern": "th",
       "patternWords": [
@@ -763,6 +801,7 @@
     },
     {
       "id": "th-10",
+      "approval": "approved",
       "text": "The kid ran down the path with the dog.",
       "pattern": "th",
       "patternWords": [

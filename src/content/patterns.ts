@@ -19,7 +19,7 @@ interface WrittenPattern {
   otherSound: { line: string; words: string[] } | null
   chains: { start: string; steps: { word: string; decoy: string | null }[] }[]
   spelling: { word: string; tiles: string[] }[]
-  sentences: { id: string; text: string; needs: string[]; trickyWords: string[]; patternWords: string[]; picture: WrittenPicture; wrong: WrittenWrong[] }[]
+  sentences: { id: string; approval?: string; text: string; needs: string[]; trickyWords: string[]; patternWords: string[]; picture: WrittenPicture; wrong: WrittenWrong[] }[]
 }
 
 type WrittenPicture = { kind: string; id?: string; who?: string; relation?: string; place?: string }
@@ -71,9 +71,9 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
 }))
 
 export const allSentences: readonly Sentence[] = written.flatMap((pattern) =>
-  pattern.sentences.map(({ id, text, needs, trickyWords, patternWords, picture, wrong }) => ({
+  pattern.sentences.map(({ id, approval: sentenceApproval = 'draft', text, needs, trickyWords, patternWords, picture, wrong }) => ({
     id,
-    approval: approval(pattern.approval),
+    approval: approval(sentenceApproval),
     pattern: pattern.id,
     needs,
     text,

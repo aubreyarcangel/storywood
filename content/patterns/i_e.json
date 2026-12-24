@@ -72,6 +72,35 @@
       "other": "fine"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "bike",
+        "others": [
+          "bake",
+          "back",
+          "book"
+        ]
+      },
+      {
+        "word": "ride",
+        "others": [
+          "rid",
+          "red",
+          "rod"
+        ]
+      },
+      {
+        "word": "bite",
+        "others": [
+          "bit",
+          "bat",
+          "but"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "kit",
@@ -369,6 +398,7 @@
   "sentences": [
     {
       "id": "i_e-1",
+      "approval": "approved",
       "text": "The kite is on the slide.",
       "pattern": "i_e",
       "patternWords": [
@@ -424,6 +454,7 @@
     },
     {
       "id": "i_e-2",
+      "approval": "approved",
       "text": "The dog has a bike.",
       "pattern": "i_e",
       "patternWords": [
@@ -479,6 +510,7 @@
     },
     {
       "id": "i_e-3",
+      "approval": "approved",
       "text": "The cat is on the slide.",
       "pattern": "i_e",
       "patternWords": [
@@ -534,6 +566,7 @@
     },
     {
       "id": "i_e-4",
+      "approval": "approved",
       "text": "The lime is on the plate.",
       "pattern": "i_e",
       "patternWords": [
@@ -589,6 +622,7 @@
     },
     {
       "id": "i_e-5",
+      "approval": "approved",
       "text": "The pig has a lime.",
       "pattern": "i_e",
       "patternWords": [
@@ -666,22 +700,22 @@
       "wrong": [
         {
           "from": "bug",
-          "to": "moth",
+          "to": "mouse",
           "picture": {
             "kind": "scene",
-            "who": "moth",
+            "who": "mouse",
             "relation": "in",
             "place": "hive"
           }
         },
         {
           "from": "hive",
-          "to": "hole",
+          "to": "hut",
           "picture": {
             "kind": "scene",
             "who": "bug",
             "relation": "in",
-            "place": "hole"
+            "place": "hut"
           }
         },
         {
@@ -698,6 +732,7 @@
     },
     {
       "id": "i_e-7",
+      "approval": "approved",
       "text": "The duck is on the bike.",
       "pattern": "i_e",
       "patternWords": [
@@ -753,6 +788,7 @@
     },
     {
       "id": "i_e-8",
+      "approval": "approved",
       "text": "The fox has a kite.",
       "pattern": "i_e",
       "patternWords": [
@@ -808,6 +844,7 @@
     },
     {
       "id": "i_e-9",
+      "approval": "approved",
       "text": "The chimp can ride a bike.",
       "pattern": "i_e",
       "patternWords": [
@@ -857,6 +894,7 @@
     },
     {
       "id": "i_e-10",
+      "approval": "approved",
       "text": "I like my bike.",
       "pattern": "i_e",
       "patternWords": [

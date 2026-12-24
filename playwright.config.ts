@@ -1,5 +1,12 @@
 import { defineConfig, devices } from '@playwright/test'
 
+// `npm run e2e` plays in Chrome's engine. SAFARI=1 plays in Safari's as well, which needs `npx playwright install webkit`.
+const safari = [
+  { name: 'ipad-safari', use: devices['iPad (gen 7) landscape'] },
+  { name: 'old-ipad-safari', use: devices['iPad Mini'] },
+  { name: 'phone-safari', use: devices['iPhone 13'] },
+]
+
 const chromium = { browserName: 'chromium', defaultBrowserType: 'chromium' } as const
 
 export default defineConfig({
@@ -10,5 +17,6 @@ export default defineConfig({
   projects: [
     { name: 'ipad', use: { ...devices['iPad (gen 7) landscape'], ...chromium } },
     { name: 'phone', use: { ...devices['iPhone 13'], ...chromium } },
+    ...(process.env.SAFARI ? safari : []),
   ],
 })

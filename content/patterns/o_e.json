@@ -1,6 +1,6 @@
 {
   "id": "o_e",
-  "approval": "draft",
+  "approval": "approved",
   "order": 5,
   "label": "o_e",
   "spokenName": "Magic e, with o.",
@@ -71,6 +71,33 @@
       "other": "rode"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "note",
+        "others": [
+          "not",
+          "nut",
+          "net"
+        ]
+      },
+      {
+        "word": "hope",
+        "others": [
+          "hop",
+          "hip"
+        ]
+      },
+      {
+        "word": "robe",
+        "others": [
+          "rub",
+          "rib"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "hop",
@@ -102,7 +129,7 @@
         },
         {
           "word": "nose",
-          "decoy": "z"
+          "decoy": "b"
         },
         {
           "word": "rose",
@@ -119,7 +146,7 @@
         },
         {
           "word": "poke",
-          "decoy": "c"
+          "decoy": "b"
         },
         {
           "word": "joke",
@@ -274,6 +301,7 @@
   "sentences": [
     {
       "id": "o_e-1",
+      "approval": "approved",
       "text": "The dog has a bone.",
       "pattern": "o_e",
       "patternWords": [
@@ -329,6 +357,7 @@
     },
     {
       "id": "o_e-2",
+      "approval": "approved",
       "text": "The fox has a note.",
       "pattern": "o_e",
       "patternWords": [
@@ -384,6 +413,7 @@
     },
     {
       "id": "o_e-3",
+      "approval": "approved",
       "text": "The cat is on the stone.",
       "pattern": "o_e",
       "patternWords": [
@@ -439,6 +469,7 @@
     },
     {
       "id": "o_e-4",
+      "approval": "approved",
       "text": "The pig has a rose.",
       "pattern": "o_e",
       "patternWords": [
@@ -494,6 +525,7 @@
     },
     {
       "id": "o_e-5",
+      "approval": "approved",
       "text": "The hen has a red robe.",
       "pattern": "o_e",
       "patternWords": [
@@ -549,6 +581,7 @@
     },
     {
       "id": "o_e-6",
+      "approval": "approved",
       "text": "The note is on the bed.",
       "pattern": "o_e",
       "patternWords": [
@@ -603,6 +636,7 @@
     },
     {
       "id": "o_e-7",
+      "approval": "approved",
       "text": "The bug is on the rope.",
       "pattern": "o_e",
       "patternWords": [
@@ -657,6 +691,7 @@
     },
     {
       "id": "o_e-8",
+      "approval": "approved",
       "text": "The rope is in the hole.",
       "pattern": "o_e",
       "patternWords": [
@@ -712,6 +747,7 @@
     },
     {
       "id": "o_e-9",
+      "approval": "approved",
       "text": "The rat is in the robe.",
       "pattern": "o_e",
       "patternWords": [
@@ -755,18 +791,19 @@
         },
         {
           "from": "robe",
-          "to": "hole",
+          "to": "tub",
           "picture": {
             "kind": "scene",
             "who": "rat",
             "relation": "in",
-            "place": "hole"
+            "place": "tub"
           }
         }
       ]
     },
     {
       "id": "o_e-10",
+      "approval": "approved",
       "text": "The dog hid the bone.",
       "pattern": "o_e",
       "patternWords": [

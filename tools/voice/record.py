@@ -9,6 +9,7 @@ from pathlib import Path
 import lameenc
 import numpy as np
 import onnxruntime
+import pyworld
 from kokoro_onnx import Kokoro
 from misaki import en, espeak
 
@@ -22,22 +23,30 @@ VOICE, SPEED, RATE = 'af_heart', 0.92, 24000
 WORD_SPEEDS = (1.0, 0.97, 1.03, 0.94, 1.06, 0.91, 1.09, 0.88, 1.12)
 STARTS_WITHOUT_VOICE = re.compile('[ˈˌ]?[fsʃθʧtkph]')
 
-# The vowels, in Kokoro's phonemes. It says these well on their own.
+# Kokoro cannot say a vowel alone either: its pitch swoops and "ih" slides to "eh". So each vowel is cut out of a word said
+# after "Yes.": this word, at this speed. Of several words, these came closest to how the voice says the vowel in others.
 VOWELS = {
-    'a': 'ˈæ', 'e': 'ˈɛ', 'i': 'ˈɪ', 'o': 'ˈɑ', 'u': 'ˈʌ', 'ay': 'ˈA', 'ee': 'ˈi', 'igh': 'ˈI', 'oh': 'ˈO', 'you': 'jˈu',
-    'oo': 'ˈu', 'uu': 'ˈʊ', 'ow': 'ˈW', 'oy': 'ˈY', 'aw': 'ˈɔ', 'ar': 'ˈɑɹ', 'or': 'ˈɔɹ', 'er': 'ˈɜɹ', 'uh': 'ˈʌ',
+    'a': ('bˈæd', 0.88), 'e': ('hˈɛt', 0.75), 'i': ('hˈɪd', 0.75), 'o': ('hˈɑt', 0.75), 'u': ('bˈʌd', 0.75), 'uh': ('bˈʌd', 0.75),
+    'uu': ('bˈʊd', 0.88), 'ay': ('hˈA', 0.88), 'ee': ('hˈi', 0.88), 'igh': ('bˈI', 0.88), 'oh': ('bˈO', 0.88), 'you': ('jˈu', 0.88),
+    'oo': ('ˈu', 0.88), 'ow': ('bˈW', 0.88), 'oy': ('bˈY', 0.88), 'aw': ('sˈɔ', 0.88), 'ar': ('bˈɑɹ', 0.88), 'or': ('bˈɔɹ', 0.88),
+    'er': ('bˈɜɹ', 0.88),
 }
 # Kokoro cannot say a consonant alone: asked for "sss" it says "uhs". So each one is cut out of speech, where it is said
 # cleanly: the phrase, where the consonant starts and ends in it (milliseconds), and how long to hold it (0: as it is).
 # The times belong to this voice and TAKEN_SPEED. Find them again if either changes.
 TAKEN_SPEED = 0.7
 TAKEN = {
-    'f': ('stˈʌf fˈʌn.', 880, 990, 420), 's': ('mˈɪs sˈʌn.', 780, 980, 450), 'sh': ('fˈɪʃ ʃˈɪp.', 820, 1020, 450),
-    'th': ('mˈæθ θˈɪŋ.', 890, 990, 420), 'v': ('ɡˈɪv vˈæn.', 800, 860, 420), 'z': ('bˈʌz zˈɪp.', 830, 940, 450),
-    'dh': ('smˈuð ðˈɛm.', 920, 1000, 400), 'zh': ('vˈɪʒən.', 810, 860, 420), 'm': ('hˈæm mˈæn.', 850, 915, 450),
+    's': ('mˈɪs sˈʌn.', 780, 980, 450), 'sh': ('fˈɪʃ ʃˈɪp.', 820, 1020, 450),
+    'z': ('bˈʌz zˈɪp.', 830, 940, 450),
+    'zh': ('vˈɪʒən.', 810, 860, 420), 'm': ('hˈæm mˈæn.', 850, 915, 450),
     'n': ('fˈʌn nˈʌt.', 830, 1010, 450), 'ng': ('sˈɪŋ ˈɑn.', 805, 865, 450), 'l': ('bˈɛl lˈɪp.', 815, 880, 420),
     'r': ('kˈɑɹ ɹˈʌn.', 825, 885, 420), 'ks': ('bˈɑks.', 1035, 1240, 0), 'ch': ('mˈæʧ.', 1010, 1170, 0),
 }
+# Said for too short a time to hold that way, which buzzes. The breath in them is new noise with the same tone as the
+# voice's own: where that is (phrase, speed, start and end ms), and how loud. A sound with a hum in it has the hum as well.
+BREATH = {'f': ('jˈɛs. ˈɪf.', 0.7, 955, 1105, 0.05), 'th': ('jˈɛs. bˈæθ.', 0.7, 905, 1045, 0.045)}
+HUM = {'v': ('hˈiv vˈɑn.', 0.7, 845, 925, 'f', 0.018), 'dh': ('ðə ðˈɛm.', 0.88, 550, 625, 'th', 0.016)}
+HELD = 430
 # A sound that is over at once. With no voice in it, it ends where the vowel starts. The others are the start of a word,
 # kept until this many milliseconds after the mouth opens, or they would not be heard at all.
 CLIPPED = {'p': 'p.', 't': 't.', 'k': 'k.', 'h': 'hh.'}
@@ -115,7 +124,55 @@ def hold(piece, milliseconds):
     return (out * fade * 0.1).astype(np.float32)
 
 
-def tidy(audio, shortest=0.0):
+def vowel_in(audio, open_end):
+    """The vowel of the only word in `audio`: loud, pitched and more than a low hum. With `open_end`, up to where it fades."""
+    step, window = RATE // 100, RATE * 3 // 100
+    pieces = [audio[at:at + window] for at in range(0, len(audio) - window, step)]
+    level = np.array([np.sqrt((piece ** 2).mean()) for piece in pieces])
+
+    def in_vowel(i):
+        power = np.abs(np.fft.rfft(pieces[i] * np.hanning(window))) ** 2
+        return level[i] > 0.35 * level.max() and pitched(pieces[i]) and (open_end or power[:450 * window // RATE].sum() < 0.9 * power.sum())
+
+    first = last = int(np.argmax(level))
+    while first > 0 and in_vowel(first - 1):
+        first -= 1
+    while last < len(pieces) - 1 and (level[last + 1] > 0.2 * level.max() if open_end else in_vowel(last + 1)):
+        last += 1
+    vowel = audio[(first + 1) * step:(last + 1) * step].copy()
+    rise, fall = np.arange(len(vowel)) / (RATE * 0.012), np.arange(len(vowel))[::-1] / (RATE * 0.05)
+    return vowel * np.minimum(1, np.minimum(rise, fall)).astype(np.float32)
+
+
+def swell(count, rise, fall):
+    at = np.arange(count) / RATE
+    return 0.5 - 0.5 * np.cos(np.pi * np.clip(np.minimum(at / rise, (count / RATE - at) / fall), 0, 1))
+
+
+def new_noise(piece, count):
+    """Noise with the average tone of `piece`. It never repeats, so it cannot buzz. Its loudness is 1."""
+    size = 512
+    tone = np.mean([np.abs(np.fft.rfft(piece[at:at + size] * np.hanning(size))) ** 2 for at in range(0, len(piece) - size, 128)], axis=0)
+    tone = np.convolve(tone, np.ones(7) / 7, 'same')
+    waves = np.fft.rfft(np.random.default_rng(3).normal(size=count))
+    noise = np.fft.irfft(waves * np.sqrt(np.interp(np.linspace(0, size // 2, len(waves)), np.arange(size // 2 + 1), tone)), count)
+    return noise / np.sqrt((noise ** 2).mean())
+
+
+def held_hum(piece, milliseconds):
+    """The voice in `piece`, held, with a pitch that falls a little as a person's does."""
+    piece = piece.astype(np.float64)
+    pitch, at = pyworld.harvest(piece, RATE, f0_floor=120, f0_ceil=350, frame_period=5)
+    tone, breath = pyworld.cheaptrick(piece, pitch, at, RATE), pyworld.d4c(piece, pitch, at, RATE)
+    frames = milliseconds // 5
+    along = np.linspace(0, 1, frames)
+    source = np.linspace(int(len(pitch) * 0.1), int(len(pitch) * 0.9) - 1, frames).round().astype(int)
+    even = tone[source] / tone[source].sum(axis=1, keepdims=True) * tone[source].sum(axis=1).mean()
+    hum = pyworld.synthesize(222 - 26 * along, even.copy(order='C'), np.clip(breath[source], 1e-6, 1).copy(order='C'), RATE, 5)
+    return hum / np.sqrt((hum ** 2).mean())
+
+
+def tidy(audio, shortest=0.0, loudness=0.1):
     """Trims the silence, evens the loudness and softens the edges."""
     loud = np.flatnonzero(np.abs(audio) > 0.006)
     if not len(loud):
@@ -123,7 +180,7 @@ def tidy(audio, shortest=0.0):
     audio = audio[max(0, loud[0] - RATE // 50):loud[-1] + RATE // 12].copy()
     frames = audio[:len(audio) // 240 * 240].reshape(-1, 240)
     level = np.sqrt((frames ** 2).mean(axis=1))
-    audio *= min(0.1 / np.sqrt((level[level > 0.01] ** 2).mean()) if (level > 0.01).any() else 1, 0.95 / np.abs(audio).max())
+    audio *= min(loudness / np.sqrt((level[level > 0.01] ** 2).mean()) if (level > 0.01).any() else 1, 0.95 / np.abs(audio).max())
     edge = np.linspace(0, 1, RATE // 125, dtype=np.float32)
     audio[:len(edge)] *= edge
     audio[-len(edge):] *= edge[::-1]
@@ -154,8 +211,8 @@ class Speaker:
     def phonemes(self, kind, text):
         if kind == 'sound':
             if text in VOWELS:
-                return VOWELS[text] + '.'
-            return CLIPPED[text] if text in CLIPPED else (TAKEN.get(text) or OPENED[text])[0]
+                return 'jˈɛs. ' + VOWELS[text][0] + '.'
+            return CLIPPED[text] if text in CLIPPED else (TAKEN.get(text) or BREATH.get(text) or HUM.get(text) or OPENED[text])[0]
         if kind == 'word' and text in self.pronounce['words']:
             return self.pronounce['words'][text] + '.'
         text = self.pronounce['lines'].get(text, text)
@@ -163,6 +220,25 @@ class Speaker:
             return self.to_phonemes(text + '.')[0]
         parts = SOUND_IN_LINE.split(text)
         return ''.join('{' + part + '}' if i % 2 else self.to_phonemes(part)[0] for i, part in enumerate(parts))
+
+    def cut(self, phrase, speed, start, end):
+        audio = self.kokoro.create(phrase, voice=VOICE, speed=speed, is_phonemes=True, trim=False)[0]
+        return np.asarray(audio[start * RATE // 1000:end * RATE // 1000], dtype=np.float64)
+
+    def vowel(self, text):
+        phonemes, speed = VOWELS[text]
+        audio = self.kokoro.create(self.phonemes('sound', text), voice=VOICE, speed=speed, is_phonemes=True)[0]
+        return vowel_in(np.asarray(after_pause(audio), dtype=np.float32), open_end=phonemes[-1] not in 'dt')
+
+    def breath(self, text):
+        count = HELD * RATE // 1000
+        return (new_noise(self.cut(*BREATH[text][:4]), count) * swell(count, 0.09, 0.14)).astype(np.float32)
+
+    def hum(self, text):
+        *where, breath, amount = HUM[text]
+        hum = held_hum(self.cut(*where), HELD) * 0.075
+        noise = new_noise(self.cut(*BREATH[breath][:4]), len(hum)) * amount
+        return ((hum + noise) * swell(len(hum), 0.05, 0.1)).astype(np.float32)
 
     def word(self, text, phonemes):
         take = self.pronounce['takes'].get(text)
@@ -193,6 +269,12 @@ class Speaker:
             return self.line(phonemes)
         if kind == 'word':
             return tidy(self.word(text, phonemes))
+        if kind == 'sound' and text in VOWELS:
+            return tidy(self.vowel(text), shortest=0.25)
+        if kind == 'sound' and text in BREATH:
+            return tidy(self.breath(text), loudness=BREATH[text][4])
+        if kind == 'sound' and text in HUM:
+            return tidy(self.hum(text), loudness=0.08)
         taken = TAKEN.get(text) if kind == 'sound' else None
         audio = np.asarray(self.kokoro.create(phonemes, voice=VOICE, speed=TAKEN_SPEED if taken else SPEED,
                                               is_phonemes=True, trim=not taken)[0], dtype=np.float32)
@@ -227,6 +309,8 @@ def main():
             settings.append(speaker.pronounce['takes'].get(text))
         for sound in [text] if kind == 'sound' else SOUND_IN_LINE.findall(phonemes):
             settings += [TAKEN.get(sound), TAKEN_SPEED, OPENED.get(sound), sound in CLIPPED]
+            if sound in VOWELS or sound in BREATH or sound in HUM:
+                settings += [VOWELS.get(sound), BREATH.get(sound), HUM.get(sound), HELD]
         tag = hashlib.sha1(json.dumps(settings).encode()).hexdigest()[:6]
         path = out / kind / f'{name[:60]}.{tag}.mp3'
         clips[key] = f'{kind}/{path.name}'

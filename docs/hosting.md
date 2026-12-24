@@ -10,9 +10,10 @@ Storywood is hosted on Vercel. `vercel.json` holds every setting, so there is no
   live by itself**, so the owner's yes has to come before the merge.
 - Every other branch gets a preview, which shows drafts. A new project's previews ask for a Vercel sign-in
   ([Vercel](https://vercel.com/docs/deployment-protection)). Leave that on.
-- `npm run drafts` prints what the live site leaves out and what stops it. Draft patterns, stories and picture pieces are left
-  out. Buttons and spoken lines cannot be, so while one of those files is a draft, or no pattern is approved, the live build
-  stops with a message. Vercel then keeps showing the version before it. `scripts/drafts.ts` holds the rule.
+- `npm run drafts` prints what the live site leaves out and what stops it. Draft patterns, sentences, stories, close
+  words and picture pieces are left out. Buttons and spoken lines cannot be, so while one of those files is a draft, no
+  pattern is approved, or an approved pattern has no approved sentence, the live build stops with a message. Vercel then keeps
+  showing the version before it. `scripts/drafts.ts` holds the rule.
 - The check knows only about words. Pictures and recordings have no `approval`, so ask the owner about those.
 
 ## The address is for keeps

@@ -56,6 +56,35 @@
       "other": "ran"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "rang",
+        "others": [
+          "ring",
+          "rung",
+          "ran"
+        ]
+      },
+      {
+        "word": "swing",
+        "others": [
+          "swung",
+          "swim",
+          "wing"
+        ]
+      },
+      {
+        "word": "long",
+        "others": [
+          "lung",
+          "log",
+          "lot"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "sing",
@@ -227,6 +256,7 @@
   "sentences": [
     {
       "id": "ng-1",
+      "approval": "approved",
       "text": "The king has a ring.",
       "pattern": "ng",
       "patternWords": [
@@ -283,6 +313,7 @@
     },
     {
       "id": "ng-2",
+      "approval": "approved",
       "text": "The king is on the swing.",
       "pattern": "ng",
       "patternWords": [
@@ -338,6 +369,7 @@
     },
     {
       "id": "ng-3",
+      "approval": "approved",
       "text": "The duck is on the swing.",
       "pattern": "ng",
       "patternWords": [
@@ -393,6 +425,7 @@
     },
     {
       "id": "ng-4",
+      "approval": "approved",
       "text": "The ring is in the box.",
       "pattern": "ng",
       "patternWords": [
@@ -447,6 +480,7 @@
     },
     {
       "id": "ng-5",
+      "approval": "approved",
       "text": "The king is in the bath.",
       "pattern": "ng",
       "patternWords": [
@@ -503,6 +537,7 @@
     },
     {
       "id": "ng-6",
+      "approval": "approved",
       "text": "The king has a long robe.",
       "pattern": "ng",
       "patternWords": [
@@ -560,6 +595,7 @@
     },
     {
       "id": "ng-7",
+      "approval": "approved",
       "text": "The mouse has a ring.",
       "pattern": "ng",
       "patternWords": [
@@ -616,6 +652,7 @@
     },
     {
       "id": "ng-8",
+      "approval": "approved",
       "text": "The king and the chick sing.",
       "pattern": "ng",
       "patternWords": [
@@ -665,6 +702,7 @@
     },
     {
       "id": "ng-9",
+      "approval": "approved",
       "text": "The ring is on the rock.",
       "pattern": "ng",
       "patternWords": [
@@ -720,6 +758,7 @@
     },
     {
       "id": "ng-10",
+      "approval": "approved",
       "text": "The cake is for the king.",
       "pattern": "ng",
       "patternWords": [
