@@ -953,7 +953,7 @@
     },
     {
       "id": "ou-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog found a mouse.",
       "pattern": "ou",
       "patternWords": [
