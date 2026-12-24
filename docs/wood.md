@@ -51,7 +51,7 @@ The owner asked how a child tells one nest from another without tapping, and cho
   page's egg had its own color but the same spots. `tools/pictures/eggs.ts` holds them, and says how to add one.
   `eggs.test.ts` fails when a lesson has none, or when two look alike, in color or in gray.
 - **Pictures on the tiles inside a clearing.** The cut-out shows the word the voice says on the first tap, which is `example` in the pattern's file, so some
-  examples changed to a word with a clear picture. *go he*, *-ing* and *-ed* have letters alone. Spell Book's tiles had only letters.
+  examples changed to a word with a clear picture. *go he*, *-ing*, *-ed*, *old ind*, *sunset*, *aw au*, *tch* and *away* have letters alone, because no picture we have shows one of their words clearly. Spell Book's tiles had only letters.
 - The whole wood shows no tiles once a clearing is crowded, so there the eggs do the work.
 
 This is design judgement, not evidence. Watch whether a child uses the picture and stops looking at the letters.
@@ -79,7 +79,7 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 - The voice saying a clearing's name when a child walks in.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
 - The eighth clearing, *long words*: its three pictures, then its name in `content/new-clearing-names.json`, its place in `CLEARINGS` and its land in `src/wood/pictures.tsx`. Needed by pattern 40, which sits with the word endings until then.
-- A creature for each pattern after the fifty-fourth. One without its own picture shows the owl, and `eggs.test.ts` fails until it has one, with its egg.
+- A creature for each pattern after the fifty-fourth. One without its own picture shows the owl, and once it no longer waits for its pictures, `eggs.test.ts` fails until it has one, with its egg.
 
 ## How it grows to 82 patterns
 
