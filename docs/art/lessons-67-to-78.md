@@ -3,7 +3,7 @@
 Not started. Lessons 31 to 54 come first, then 55 to 66, because these use their pictures. The words and sentences are approved. The pictures are not:
 the owner sees them before they go live.
 
-They are made with the free picture tool on our own machine: 12 creatures, 32 pieces and 146 sentence cards. Code adds sound lines to 11 more. Another 66 cards
+They are made with the free picture tool on our own machine: 12 creatures, 32 pieces, 146 sentence cards and three pictures for the long words clearing. Code adds sound lines to 11 more. Another 66 cards
 are shared with earlier lessons under the same name, so make those once, with the earlier lesson. The rest of the sentences are put together by the app
 from pieces. `content/patterns/` holds every picture's name, in each sentence's `picture` and `wrong`. If a picture here already exists, skip it.
 
@@ -126,8 +126,14 @@ Slowly is a relaxed step. Quickly is a wide stride with three wind lines behind.
 
 ## 4. The long words clearing
 
-Three pictures, only if the owner says yes to its look: the tree, the mat with acorns on its far edge, and the row of trees seen from inside. Sizes and layout are in
-`docs/art/new-clearings.md`.
+The owner approved its look. The app has mock-ups, drawn with code from our own felt. **Remake these three in the final felt style before the clearing goes live**, at the sizes
+and layouts in `docs/art/new-clearings.md`, matching the other seven. The mock-ups are the guides: `src/wood/pictures/` holds them under the same names.
+
+- `tree-puff`: a mint green tree of three round puffs stacked up, largest at the bottom, with mustard stitches and a maple trunk. It is a tree, not a snowman: no face, arms or hat.
+- `clearing-puff`: an empty oval mat of apricot orange felt, with three brown acorns on its far edge.
+- `inside-puff`: the same land from inside, with a row of those trees and a few acorns under a strip of blue sky, and plain apricot ground below.
+
+Give each one its line in `tools/pictures/sheets.ts` when it is made.
 
 ## Look at every picture for
 

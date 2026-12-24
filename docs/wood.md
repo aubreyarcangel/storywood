@@ -63,7 +63,7 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 
 - The voice saying a clearing's name when a child walks in.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
-- The eighth clearing, *long words*: its three pictures, then its name in `content/new-clearing-names.json`, its place in `CLEARINGS` and its land in `src/wood/pictures.tsx`. Needed by pattern 40, whose draft sits with the word endings until then.
+- The eighth clearing, *long words*, is in the app with three mock-up pictures. The owner approved its look on 2026-12-24. Remake them in the final felt before it goes live (`docs/art/lessons-67-to-78.md`, part 4).
 - A creature for each pattern after the thirtieth. One without its own picture shows the owl.
 
 ## How it grows to 82 patterns
@@ -90,7 +90,7 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 | Other vowel sounds | Autumn | 6, 20, 41 to 46, 73 | 9 |
 | Vowels with r | Sand | 35 to 38, 60, 62, 63, 64 | 8 |
 | Word endings | Fir | 21, 22, 29, 30, 56 to 59, 61, 76, 77, 78 | 12 |
-| Long words | Not made | 40, 52 to 55, 67, 68, 74, 75 | 9 |
+| Long words | Puff: mint trees of three stacked puffs, apricot ground, acorns | 40, 52 to 55, 67, 68, 74, 75 | 9 |
 
 - *c or k*, *dge*, soft *c* and soft *g* are with magic e because the letter after the c or g, often an e, decides its sound. *tch* is with the short vowels, like *ck*.
 - *Magic e, c and g* was called *Magic e*, and *Other vowel sounds* was *Gliding vowels*, until they had to hold more. Their ids are still `magic-e` and `gliding-vowels`. Only a screen reader says these names now.
