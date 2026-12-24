@@ -7,3 +7,7 @@ I used OpenAI ImageGen. The tool did not report a model version. I used temporar
 16 of 61 PNGs are complete. The cutout sheet, all ten pages of The Band on the Hill and pages 1–5 of The Pink Thing were reviewed and pushed. All are 1536 × 1024.
 
 Image generation reached its usage limit on page 6 of The Pink Thing. Resume there. All references were available, including those on the lesson art branch. No changes to the story content were needed.
+
+## Made again
+
+- `stories/the-band-on-the-hill-10.png` replaces the round mound behind the frog with low, distant hills.
