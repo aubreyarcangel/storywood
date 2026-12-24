@@ -23,4 +23,7 @@ A name such as `wet-cat` or `red-robe` is a variant of a piece.
 no sadness, anger, fear, meanness, danger, loss, or anyone hurt, stuck or left out. A plot can still pull a child along,
 with a happy puzzle, a surprise or a joke.
 
+A sentence has its own `approval`, apart from its pattern's, and counts as a draft without one. The live site shows it only when both
+are approved. A sentence that changes, or whose pictures change, goes back to `draft`.
+
 `approval` is `draft` until the owner has read the file. Only the owner's yes makes it `approved`.
