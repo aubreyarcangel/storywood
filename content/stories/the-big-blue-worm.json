@@ -16,7 +16,7 @@
     { "text": "Then Worm saw a big blue worm! It went wiggling past the farms and around the hills. It was the biggest worm in the world!", "picture": "From high above, over the worm's shoulder: a long, winding, shiny blue shape wiggles between the farms and the hills, with no banks or boats to be seen" },
     { "text": "Swan went down for a better look. It was not a worm. It was a river!", "picture": "The swan glides low, and the blue shape is now plainly a river, with reeds, stones and a small bridge. The worm leans out to look, amazed and happy" },
     { "text": "Worm gave the river a wave. Splash! The river gave Worm a wave back!", "picture": "The worm waves the tip of its tail from the swan's back at the edge of the river, and one small, round blue wave curls up like a hand" },
-    { "text": "Then Swan took Worm home. All the worms came to hear about the world, and the big blue worm that can wave!", "picture": "At sunset the worm sits on its mound with the deer and the swan beside it, and tells its tale to a ring of smiling worms in many colors" }
+    { "text": "Then Swan took Worm home. All the worms came to hear about the big blue worm that waved!", "picture": "At sunset the worm sits on its mound with the deer and the swan beside it, and tells its tale to a ring of smiling worms in many colors" }
   ],
   "questions": [
     { "ask": "Who let Worm sit next to her ear?", "answer": "deer", "wrong": ["swan", "cow", "hare"] },

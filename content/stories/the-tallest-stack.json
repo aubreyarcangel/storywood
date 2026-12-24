@@ -4,7 +4,7 @@
   "approval": "draft",
   "waitsFor": "pictures",
   "source": "New for Storywood.",
-  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "ch", "th", "start-blends", "end-blends", "ff", "qu", "all", "s_end", "open", "ee", "oa", "ing_end", "ed_end", "igh", "or", "er", "joined", "oo", "oobook", "soft_g", "tiger", "dbl", "drop_e", "er_est"],
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "ch", "th", "start-blends", "end-blends", "ff", "qu", "all", "s_end", "open", "ee", "oa", "ing_end", "ed_end", "igh", "or", "er", "joined", "oo", "oobook", "soft_g", "rabbit", "tiger", "le", "dbl", "drop_e", "er_est"],
   "trickyWords": ["was", "to", "the", "and", "a", "of", "are"],
   "pages": [
     { "text": "Moose was making pancakes. Flip, flip, flip! He was hoping to make the tallest stack ever.", "picture": "A moose in a kitchen smiles and flips a pancake in the air from a pan. A small stack of pancakes sits on a big plate on the floor" },
@@ -12,14 +12,14 @@
     { "text": "Flip, flip, flip! Soon it was even taller than Moose!", "picture": "The moose stands on a box and lays one more pancake on a stack that is taller than he is" },
     { "text": "It just needed a grape on top. But now the top was so high!", "picture": "The moose holds up one plump purple grape and looks up at the top of the very tall stack" },
     { "text": "Goat jumped with the grape. She jumped higher and higher, but the stack was still taller.", "picture": "The goat jumps high beside the stack with the grape on her nose, smiling, but does not reach the top" },
-    { "text": "Then Giraffe came in, smiling. She was the tallest of them all. But the stack was a bit taller still!", "picture": "A giraffe stretches her long neck up beside the stack. Her head comes almost to the top of it" },
+    { "text": "Then Giraffe came in, smiling. She was the tallest of them all. But the stack was still a little taller!", "picture": "A giraffe stretches her long neck up beside the stack. Her head comes almost to the top of it" },
     { "text": "Now Mouse had a plan. He was the smallest. He took the grape and ran up Giraffe!", "picture": "A tiny mouse with the grape under one arm runs up the giraffe's long neck, and the giraffe smiles" },
-    { "text": "Up, up, up! Hop! Mouse set the grape on the tip top. Now the smallest was the highest!", "picture": "The mouse stands proudly on top of the stack beside the grape, higher than the giraffe, the moose and the goat" },
+    { "text": "Up, up, up! Hop! Mouse set the grape on top. Now the smallest was the highest!", "picture": "The mouse stands proudly on top of the stack beside the grape, higher than the giraffe, the moose and the goat" },
     { "text": "But pancakes are soft. Squish! Down went the stack, with Mouse riding on top and smiling.", "picture": "The soft stack sinks and spreads out like a cushion, and the mouse rides down on top of it with both arms up, laughing" },
     { "text": "It was not the tallest stack now. It was the widest! It was just right for a big lunch.", "picture": "The moose, the goat, the giraffe and the mouse eat from a low, very wide heap of pancakes, and the mouse hugs the grape" }
   ],
   "questions": [
-    { "ask": "What did the stack need on top?", "answer": "grape", "wrong": ["plum", "candle", "apple"] },
+    { "ask": "What did the stack need on top?", "answer": "grape", "wrong": ["peach", "candle", "apple"] },
     { "ask": "Who took the grape to the top?", "answer": "mouse", "wrong": ["moose", "goat", "giraffe"] },
     { "ask": "Who was making the pancakes?", "answer": "moose", "wrong": ["mouse", "goat", "giraffe"] }
   ]
