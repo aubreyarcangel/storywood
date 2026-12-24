@@ -27,6 +27,10 @@ export function halvesOf(word: Word): [Half, Half] {
   return [half(0, letter, word.parts.slice(0, at)), half(letter, word.text.length, word.parts.slice(at))]
 }
 
+/** The letters' places where a new beat or a new word begins: 3 in *rabbit* and in *sunset*. */
+export const beatStarts = ({ parts, secondWordAt, beatsAt = [] }: Word): number[] =>
+  [secondWordAt, ...beatsAt].flatMap((at) => (at === undefined ? [] : (parts[at]?.at[0] ?? [])))
+
 /** Whether a part repeats the sound just before it, across a split: the second b of *rabbit*. Sounding the word out says it once. */
 export const isSaidAlready = ({ parts, beatsAt = [] }: Word, index: number): boolean => beatsAt.includes(index) && parts[index]?.sound === parts[index - 1]?.sound
 

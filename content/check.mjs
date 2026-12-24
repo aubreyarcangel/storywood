@@ -129,6 +129,11 @@ function alsoRight(word) {
   });
 }
 
+/** A letter still to come in the word that sounds right too soon, after an s: the d of *stood*, which a child may put in for the t. */
+function ownAfterS(word) {
+  return [...word].map((letter, i) => (word[i - 1] === 's' ? afterS[letter] : undefined)).find((close, i) => close && word.includes(close, i + 1));
+}
+
 /** The tiles a word does not need. */
 function spareTiles(word, tiles) {
   const left = [...tiles];
@@ -180,6 +185,8 @@ for (const p of patterns) {
     // Choosing between two letters for one sound is what such a pattern teaches, so there the other letter is a fair wrong tile.
     const either = p.choosesSpelling ? undefined : left.find((tile) => alsoRight(word).includes(tile));
     expect(!either, `${p.id}: ${either} could be right by ear in ${word}`);
+    const own = ownAfterS(word);
+    expect(!own, `${p.id}: the ${own} in ${word} could be right by ear after the s, so read it but do not spell it`);
     expect(!left.some((tile) => addedLetter[word]?.includes(tile)), `${p.id}: with its spare letter, ${word} makes another word with the same sound`);
     expect(!tiles.join('').startsWith(word), `${p.id}: the tiles for ${word} already spell it`);
     const odd = onTrickyWord(word) ? undefined : partsOf(word)?.find((part) => isRare(word, part) && !taught.has(part));

@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { allPatterns } from './patterns'
 import { VOWEL_SOUNDS } from './sounds'
-import { halvesOf, isSaidAlready, placesToTry } from './split'
+import { beatStarts, halvesOf, isSaidAlready, placesToTry } from './split'
 import { word } from './word'
 
 const textOf = (written: string) => halvesOf(word(written)).map(({ from, to }) => word(written).text.slice(from, to))
@@ -11,6 +11,13 @@ it('takes a word apart between its two words, or between its two beats', () => {
   expect(textOf('r a b / b i t')).toEqual(['rab', 'bit'])
   expect(textOf('s u n | f l ow / er')).toEqual(['sun', 'flower'])
   for (const none of ['c a t', 'b a:uh / n a / n a:uh']) expect(() => halvesOf(word(none))).toThrow('one place')
+})
+
+it('knows the letters that begin a new beat', () => {
+  expect(beatStarts(word('r a b / b i t'))).toEqual([3])
+  expect(beatStarts(word('c u p | c a_e k'))).toEqual([3])
+  expect(beatStarts(word('s u n | f l ow / er'))).toEqual([3, 7])
+  expect(beatStarts(word('c a t'))).toEqual([])
 })
 
 it('says a side as a word only when it sounds like that word', () => {

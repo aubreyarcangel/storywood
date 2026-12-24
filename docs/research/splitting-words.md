@@ -16,6 +16,7 @@ The step comes before spelling, with the lesson's example and three more words.
 | Pages with it | 15 | 1 so far: *two words in one*. Lessons 52 to 54 come next |
 | The first word is shown | In the lesson, before any other step | At the start of the step |
 | Spelling a long word one beat at a time | Yes | Not yet |
+| In spelling, the light that shows the next letter goes out when a new beat begins | Help is counted for each beat | Yes |
 | Sorting words by how they split | Yes, on *tiger* and *beats* | No |
 
 ## What the evidence says
