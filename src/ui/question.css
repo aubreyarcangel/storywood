@@ -559,11 +559,22 @@ button.board-letter::after {
   }
 }
 
+.word-picture {
+  height: min(22vh, 14rem);
+  max-width: 80vw;
+  object-fit: contain;
+}
+
 .tricky-word {
   min-width: 2.4em;
   margin: 0;
   padding: 0 0.5em 0.1em;
   font-size: clamp(5rem, min(20vw, 26vh), 11rem);
+}
+
+/* Smaller, so that the button to go on is on the screen too. */
+.word-picture + .tricky-word {
+  font-size: clamp(3rem, min(18vw, 11vh), 7rem);
 }
 
 .tricky-word [data-odd],

@@ -1,0 +1,7 @@
+{
+  "approval": "approved",
+  "note": "What the voice says the first time each child meets a word in a sentence that they may know as something else. The child sees the word and the picture piece it names.",
+  "words": [
+    { "word": "kid", "line": "A baby goat is called a kid, too.", "picture": "kid" }
+  ]
+}

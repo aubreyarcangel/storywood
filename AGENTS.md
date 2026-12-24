@@ -16,30 +16,42 @@ interview, so read it first. `docs/pattern-order.md` is the approved list of pat
 - **A child sees only what the owner has read.** Words, sentences and stories live in `content/` as data. Each file says
   whether the owner has approved it. Do not write child-facing text anywhere else.
 
-- **Nothing a child sees or hears is negative or rude**, and nothing is racist, sexist or unkind to any group of people: words, stories,
-  questions, spoken lines, wrong tiles and pictures. Work out what a line suggests, not only what its words say. The owner should never have to ask for this check. Every time you write or change content, before you show it to anyone:
-  1. Run `node content/check.mjs`. It fails on negative, rude and royal words and slurs, on those a wrong tile makes, and on
+- **Everything a child sees or hears fits `docs/what-storywood-is.md`**: words, stories, questions, spoken lines, wrong tiles and pictures. Read that
+  page before you write, draw or review any. It says what counts as negative, who lives in Storywood and what is left out. The
+  owner should never have to ask for this check. Every time you write or change content, before you show it to anyone:
+  1. Run `node content/check.mjs`. It fails on negative, rude and royal words, on those a wrong tile makes, and on
      sounds that are not American English.
   2. Read every new line, wrong answer and picture through yourself, against "Read it through" in `content/README.md`. The check cannot see meaning.
   3. Fix what you find, then say in the hand-back that you did both, and what you changed.
 
-- **Only animals, no people** (the owner, 2026-12-24), in words and pictures. Animals do the jobs. Item 11 of `docs/content-review.md` says how.
-
 - **No mistake counts as fixed until something guards against it** (the owner, 2026-12-24): a test that fails without the fix. If no
   test can catch it, add a line to `docs/content-review.md` or `docs/screen-review.md`, or for a recording to "Checking" in
   `tools/voice/README.md`. Then add the mistake and its guard to `docs/research/older-games-mistakes.md`.
+
+## Before you make a batch
+
+A batch is a set of lessons, stories or pictures. Finish one example first, and show it to the owner with a line that names who and what is in it.
+Make the rest after the owner's yes.
+
+- **Finish a set before starting the next.** A set is finished when its words, voice and pictures are joined into the shared branch. Until then, help finish it.
+- **When a rule changes, pause the work it touches.** Write the change in the repository once, then start again from there.
+- **Give counts and lists from finished, pushed work.** A pull request whose pictures are still being made is a draft, with "x of y made" in its title.
 
 ## Before the owner reads new content
 
 1. The three steps above are done.
 2. An agent that did not write it goes through `docs/content-review.md`, and then reads it as an American reading specialist, the last part of that page.
 3. The fixes are in. The ask says what changed since the owner last read it.
+4. The ask is short. It opens with up to three things a parent might object to, or says there are none, and the full list comes after.
+5. You recommend a picture only after looking at it enlarged.
 
 ## Before a merge
 
 - The owner said yes to this pull request.
 - The `code-review` skill has covered the whole branch. Each finding is fixed, or listed in the pull request with the reason.
 - An agent that did not write it went through `docs/screen-review.md`, if a screen, a sound or a test changed.
+- If anything a child uses changed, an agent played the finished update from start to finish as a child would: a careful one, one who often misses, one who taps
+  everything twice, and one who comes back the next day with saved progress. Every serious bug is fixed and played again.
 - The `pr` skill wrote the description, with screenshots of anything a person will see change.
 - `npm run ready` passed on your own machine, and then the run named `check` says `success` on the last commit. See Code for when it runs.
 

@@ -166,7 +166,7 @@ async function openBuilding(page: Page) {
 }
 
 const tile = (page: Page, word: string) => page.locator('.word-tray .tile:not([data-gone])').filter({ hasText: new RegExp(`^${word}$`) })
-const extraTile = (page: Page) => page.locator('.word-tray .tile').filter({ hasText: /^(ham|bag)$/ })
+const extraTile = (page: Page) => page.locator('.word-tray .tile').filter({ hasText: /^(map|bag)$/ })
 
 test('a child builds a sentence, puts in the wrong word twice, and is shown the right one', async ({ page }) => {
   const voice = await giveVoice(page)

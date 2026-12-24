@@ -1,5 +1,6 @@
+import { readdirSync, readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
-import { badInTiles, chainTry, peopleIn, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from '../../content/kind-words.mjs'
+import { badInTiles, chainTry, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from '../../content/kind-words.mjs'
 
 const real = (word: string) => word === 'as'
 
@@ -30,9 +31,14 @@ it('finds words unkind to a group of people, in a word, a tray and a wrong tile'
   expect(badInTiles('hall', 'r', ['l', 'r', 'h', 'a', 'l'])).toBeUndefined()
 })
 
-it('finds words for people, and leaves animals and their jobs', () => {
-  expect(peopleIn('The boys and the lady wave at the clown.')).toEqual(['boys', 'lady', 'clown'])
-  expect(peopleIn('The kid, the baker and the robot thank Goat and her daughter.')).toEqual([])
+it('leaves people and meat out of every line, but not animals, their jobs and their families', () => {
+  const person = 'a person, and only animals live here'
+  expect(wrongWithLine('The boys and the lady wave at the clown.')).toEqual([`boys (${person})`, `lady (${person})`, `clown (${person})`])
+  expect(wrongWithLine('The pig is fishing for ham.')).toEqual(['fishing (meat)', 'ham (meat)'])
+  expect(wrongWithLine('I am a hot dog!')).not.toEqual([])
+  expect(wrongWithLine('The kid, the baker and the robot thank Goat and her daughter.')).toEqual([])
+  // A wrong tile may make one. It is a word that does not fit, and nothing unkind.
+  expect(wrongWithTry('man', () => false)).toBeUndefined()
 })
 
 it('finds words that are negative only together', () => {
@@ -66,4 +72,11 @@ it('finds a bad word in the start of a kind one', () => {
   expect(wrongStart('butter')).toBe('butt')
   expect(wrongStart('light')).toBeUndefined()
   expect(wrongStart('bad')).toBeUndefined()
+})
+
+// Emoji stand in for a picture that is not made yet or does not load, so a child can see them.
+it('draws no person in an emoji on any screen', () => {
+  const people = /[\u{1F466}-\u{1F478}\u{1F47C}\u{1F481}-\u{1F483}\u{1F486}\u{1F487}\u{1F574}\u{1F57A}\u{1F645}-\u{1F647}\u{1F64B}-\u{1F64E}\u{1F6A3}\u{1F6B4}-\u{1F6B6}\u{1F6B8}\u{1F6C0}\u{1F926}\u{1F930}\u{1F931}\u{1F934}-\u{1F93E}\u{1F9B8}\u{1F9B9}\u{1F9CD}-\u{1F9DF}\u{1F385}\u{1F3C2}-\u{1F3C4}\u{1F3C7}\u{1F3CA}-\u{1F3CC}\u{26F7}\u{26F9}\u{26C4}]/u
+  const files = (readdirSync('src', { recursive: true }) as string[]).filter((file) => /\.tsx?$/.test(file) && !file.includes('.test.'))
+  expect(files.filter((file) => people.test(readFileSync(`src/${file}`, 'utf8')))).toEqual([])
 })

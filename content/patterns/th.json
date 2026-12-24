@@ -749,10 +749,10 @@
       "wrong": [
         {
           "from": "cow",
-          "to": "clown",
+          "to": "owl",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "owl",
             "relation": "on",
             "place": "path"
           }
@@ -830,7 +830,7 @@
     },
     {
       "id": "th-10",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The kid ran down the path with the dog.",
       "pattern": "th",
       "patternWords": [

@@ -290,17 +290,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "he",
+        "who": "frog",
         "relation": "on",
         "place": "sled"
       },
       "wrong": [
         {
           "from": "he",
-          "to": "she",
+          "to": "we",
           "picture": {
             "kind": "scene",
-            "who": "she",
+            "who": "frogs",
             "relation": "on",
             "place": "sled"
           }
@@ -310,7 +310,7 @@
           "to": "bike",
           "picture": {
             "kind": "scene",
-            "who": "he",
+            "who": "frog",
             "relation": "on",
             "place": "bike"
           }
@@ -320,7 +320,7 @@
           "to": "slide",
           "picture": {
             "kind": "scene",
-            "who": "he",
+            "who": "frog",
             "relation": "on",
             "place": "slide"
           }
@@ -347,17 +347,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "she",
+        "who": "hen",
         "relation": "has",
         "place": "red-hat"
       },
       "wrong": [
         {
           "from": "she",
-          "to": "he",
+          "to": "we",
           "picture": {
             "kind": "scene",
-            "who": "he",
+            "who": "hens",
             "relation": "has",
             "place": "red-hat"
           }
@@ -367,7 +367,7 @@
           "to": "black",
           "picture": {
             "kind": "scene",
-            "who": "she",
+            "who": "hen",
             "relation": "has",
             "place": "black-hat"
           }
@@ -377,7 +377,7 @@
           "to": "cup",
           "picture": {
             "kind": "scene",
-            "who": "she",
+            "who": "hen",
             "relation": "has",
             "place": "red-cup"
           }
@@ -402,17 +402,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "he",
+        "who": "cat",
         "relation": "has",
         "place": "kite"
       },
       "wrong": [
         {
           "from": "he",
-          "to": "she",
+          "to": "we",
           "picture": {
             "kind": "scene",
-            "who": "she",
+            "who": "cats",
             "relation": "has",
             "place": "kite"
           }
@@ -422,7 +422,7 @@
           "to": "cake",
           "picture": {
             "kind": "scene",
-            "who": "he",
+            "who": "cat",
             "relation": "has",
             "place": "cake"
           }
@@ -432,7 +432,7 @@
           "to": "drum",
           "picture": {
             "kind": "scene",
-            "who": "he",
+            "who": "cat",
             "relation": "has",
             "place": "drum"
           }
@@ -459,17 +459,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "she",
+        "who": "fox",
         "relation": "in",
         "place": "van"
       },
       "wrong": [
         {
           "from": "she",
-          "to": "he",
+          "to": "we",
           "picture": {
             "kind": "scene",
-            "who": "he",
+            "who": "foxes",
             "relation": "in",
             "place": "van"
           }
@@ -479,7 +479,7 @@
           "to": "truck",
           "picture": {
             "kind": "scene",
-            "who": "she",
+            "who": "fox",
             "relation": "in",
             "place": "truck"
           }
@@ -489,7 +489,7 @@
           "to": "shop",
           "picture": {
             "kind": "scene",
-            "who": "she",
+            "who": "fox",
             "relation": "in",
             "place": "shop"
           }
@@ -498,7 +498,7 @@
     },
     {
       "id": "open-5",
-      "approval": "approved",
+      "approval": "draft",
       "text": "We nap in the tent.",
       "pattern": "open",
       "patternWords": [
@@ -546,7 +546,7 @@
     },
     {
       "id": "open-6",
-      "approval": "approved",
+      "approval": "draft",
       "text": "He said hi to the duck.",
       "pattern": "open",
       "patternWords": [
@@ -570,10 +570,10 @@
       "wrong": [
         {
           "from": "he",
-          "to": "she",
+          "to": "we",
           "picture": {
             "kind": "drawn",
-            "id": "she-said-hi-to-duck"
+            "id": "we-said-hi-to-duck"
           }
         },
         {
@@ -586,10 +586,10 @@
         },
         {
           "from": "duck",
-          "to": "pig",
+          "to": "hen",
           "picture": {
             "kind": "drawn",
-            "id": "he-said-hi-to-pig"
+            "id": "he-said-hi-to-hen"
           }
         }
       ]
@@ -613,39 +613,47 @@
         "the"
       ],
       "picture": {
-        "kind": "drawn",
-        "id": "we-go-down-slide"
+        "kind": "scene",
+        "who": "pigs",
+        "relation": "on",
+        "place": "slide"
       },
       "wrong": [
         {
           "from": "we",
           "to": "he",
           "picture": {
-            "kind": "drawn",
-            "id": "he-go-down-slide"
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "slide"
           }
         },
         {
           "from": "slide",
           "to": "hill",
           "picture": {
-            "kind": "drawn",
-            "id": "we-go-down-hill"
+            "kind": "scene",
+            "who": "pigs",
+            "relation": "on",
+            "place": "hill"
           }
         },
         {
           "from": "slide",
           "to": "path",
           "picture": {
-            "kind": "drawn",
-            "id": "we-go-down-path"
+            "kind": "scene",
+            "who": "pigs",
+            "relation": "on",
+            "place": "path"
           }
         }
       ]
     },
     {
       "id": "open-8",
-      "approval": "approved",
+      "approval": "draft",
       "text": "She can hop and he can clap.",
       "pattern": "open",
       "patternWords": [
@@ -695,7 +703,7 @@
     },
     {
       "id": "open-9",
-      "approval": "approved",
+      "approval": "draft",
       "text": "We had so much jam.",
       "pattern": "open",
       "patternWords": [
@@ -716,14 +724,6 @@
       "wrong": [
         {
           "from": "we",
-          "to": "she",
-          "picture": {
-            "kind": "drawn",
-            "id": "she-had-so-much-jam"
-          }
-        },
-        {
-          "from": "we",
           "to": "he",
           "picture": {
             "kind": "drawn",
@@ -737,31 +737,41 @@
             "kind": "drawn",
             "id": "we-had-so-much-cake"
           }
+        },
+        {
+          "from": "jam",
+          "to": "milk",
+          "picture": {
+            "kind": "drawn",
+            "id": "we-had-so-much-milk"
+          }
         }
       ]
     },
     {
       "id": "open-10",
-      "approval": "approved",
-      "text": "He can hug the dog and she can hug the cat.",
+      "approval": "draft",
+      "text": "He has a kite and she has a ball.",
       "pattern": "open",
       "patternWords": [
         "he",
         "she"
       ],
       "needs": [
-        "short-a",
-        "short-vowels",
         "sh",
+        "i_e",
+        "ff",
+        "all",
         "open"
       ],
       "trickyWords": [
-        "the",
+        "has",
+        "a",
         "and"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "he-can-hug-dog-and-she-can-hug-cat"
+        "id": "he-has-kite-and-she-has-ball"
       },
       "wrong": [
         {
@@ -769,23 +779,23 @@
           "to": "we",
           "picture": {
             "kind": "drawn",
-            "id": "we-can-hug-dog-and-she-can-hug-cat"
+            "id": "we-have-kite-and-she-has-ball"
           }
         },
         {
-          "from": "dog",
-          "to": "duck",
+          "from": "kite",
+          "to": "bike",
           "picture": {
             "kind": "drawn",
-            "id": "he-can-hug-duck-and-she-can-hug-cat"
+            "id": "he-has-bike-and-she-has-ball"
           }
         },
         {
-          "from": "cat",
-          "to": "cub",
+          "from": "ball",
+          "to": "bell",
           "picture": {
             "kind": "drawn",
-            "id": "he-can-hug-dog-and-she-can-hug-cub"
+            "id": "he-has-kite-and-she-has-bell"
           }
         }
       ]

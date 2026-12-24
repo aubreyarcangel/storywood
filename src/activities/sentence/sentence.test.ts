@@ -97,6 +97,13 @@ describe('a round', () => {
     expect(play(round, { type: 'taught', heard: true }).phase).toBe('reading')
   })
 
+  it('explains that a kid is a baby goat before the first sentence that has one, and never again', () => {
+    const kid = find('short-i-2')
+    const first = start(kid, ['the', 'has', 'a'])
+    expect(first.toTeach.map(({ word, line, picture }) => [word.text, line, picture])).toEqual([['kid', 'A baby goat is called a kid, too.', 'kid']])
+    expect(start(kid, ['the', 'has', 'a', 'kid']).phase).toBe('reading')
+  })
+
   it('ignores a pick before the child has said they read it', () => {
     const round = start()
     expect(play(round, pick(round))).toBe(round)
@@ -104,9 +111,9 @@ describe('a round', () => {
 
   it('says what each picture shows, one word away from the sentence', () => {
     expect(start().choices.map(({ meaning }) => meaning).sort()).toEqual([
+      'The bat is on the mat.',
       'The cat is on the hat.',
       'The cat is on the mat.',
-      'The man is on the mat.',
       'The rat is on the mat.',
     ])
   })
