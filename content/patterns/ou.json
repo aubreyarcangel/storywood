@@ -81,6 +81,34 @@
       "other": "cot"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "clown",
+        "others": [
+          "clone",
+          "clan",
+          "clean"
+        ]
+      },
+      {
+        "word": "town",
+        "others": [
+          "tan",
+          "ten",
+          "tune"
+        ]
+      },
+      {
+        "word": "mouth",
+        "others": [
+          "moth",
+          "math"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "cow",

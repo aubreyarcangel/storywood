@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Answer } from './record'
-import { MOST_STARTING_QUESTIONS, nextInStartingCheck, type StartingCheckAnswer } from './starting-check'
+import { MOST_ABOUT_ONE_PATTERN, MOST_STARTING_QUESTIONS, nextInStartingCheck, type StartingCheckAnswer } from './starting-check'
 
 const patternsOf = (count: number) => Array.from({ length: count }, (_, i) => `p${i}`)
 
@@ -13,6 +13,7 @@ function run(count: number, answer: (at: number, question: number, asked: number
     const step = nextInStartingCheck(catalog, given)
     expect(step.found, 'a find is never taken back').toEqual(expect.arrayContaining(before))
     before = step.found
+    if (!step.done) expect(step.question).toBeLessThan(MOST_ABOUT_ONE_PATTERN)
     if (step.done) return { found: step.found, asked: given.map(({ pattern }) => Number(pattern.slice(1))) }
     given.push({ pattern: step.ask, answer: answer(Number(step.ask.slice(1)), step.question, given.length) })
   }
@@ -27,7 +28,7 @@ describe.each([1, 4, 6, 12, 55])('with %i patterns', (count) => {
       expect(asked.length).toBeLessThanOrEqual(MOST_STARTING_QUESTIONS)
       expect(found).toEqual(patternsOf(found.length))
       expect(found.length).toBeLessThanOrEqual(known)
-      expect(found.length, `knows ${known}`).toBeGreaterThanOrEqual(known - (count > 12 ? 4 : 0))
+      expect(found.length, `knows ${known}`).toBeGreaterThanOrEqual(known - (count > 12 ? 6 : 0))
     }
   })
 
@@ -53,9 +54,8 @@ it('finds nothing from one lucky guess', () => {
 
 it('looks past one gap and leaves it out', () => {
   const { found } = run(12, (at) => (at === 2 ? 'missed' : 'right'))
-  // The questions run out just before the end, so the last two may be left for the lantern.
-  expect(found.slice(0, 9)).toEqual(['p0', 'p1', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9'])
-  expect(found).not.toContain('p2')
+  // The questions run out before the end, and what is left is for the lantern to offer.
+  expect(found).toEqual(['p0', 'p1', 'p3', 'p4', 'p5'])
 })
 
 it('asks again when a question was not heard, and gives up on sound that never plays', () => {

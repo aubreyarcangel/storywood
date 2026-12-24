@@ -31,7 +31,6 @@
     "line": "The o did not make a word. Try its other sound.",
     "words": [
       "some",
-      "come",
       "done"
     ]
   },
@@ -72,6 +71,33 @@
       "other": "rode"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "note",
+        "others": [
+          "not",
+          "nut",
+          "net"
+        ]
+      },
+      {
+        "word": "hope",
+        "others": [
+          "hop",
+          "hip"
+        ]
+      },
+      {
+        "word": "robe",
+        "others": [
+          "rub",
+          "rib"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "hop",

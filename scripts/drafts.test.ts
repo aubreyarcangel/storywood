@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { liveSite } from './drafts'
+import { draftSentences, liveSite } from './drafts'
 
 const approved = (file: string) => ({ file, approval: 'approved' })
 const draft = (file: string) => ({ file, approval: 'draft' })
@@ -16,4 +16,11 @@ it('does not build while wording every screen needs is a draft', () => {
 
 it('does not build with no pattern to learn', () => {
   expect(liveSite([draft('patterns/sh.json'), approved('stories/a-story.json')]).stops).toEqual(['no pattern is approved'])
+})
+
+it('names the draft sentences of an approved pattern', () => {
+  const sentences = [{ id: 'sh-1', approval: 'approved' }, { id: 'sh-2', approval: 'draft' }, { id: 'sh-3' }]
+  const names = (approval: string) => draftSentences('patterns/sh.json', { approval, sentences }).map(({ file }) => file)
+  expect(names('approved')).toEqual(['patterns/sh.json (sh-2)', 'patterns/sh.json (sh-3)'])
+  expect(names('draft')).toEqual([])
 })

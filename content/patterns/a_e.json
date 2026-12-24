@@ -79,6 +79,35 @@
       "other": "plane"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "tape",
+        "others": [
+          "tap",
+          "top",
+          "tip"
+        ]
+      },
+      {
+        "word": "gate",
+        "others": [
+          "get",
+          "got",
+          "goat"
+        ]
+      },
+      {
+        "word": "lake",
+        "others": [
+          "like",
+          "lock",
+          "lick"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "cap",

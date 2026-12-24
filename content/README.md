@@ -6,6 +6,9 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `tricky-words.json`: words taught by themselves, spelled the same way in `parts`. `odd` holds the letters that do not say what they should.
 - `patterns/<id>.json`: a pattern's lesson, words, pairs, chains, spelling tiles and sentences. A chain step that takes a
   letter away has no decoy. A wrong tile never lands, so a tray never shows a word that is not in the list.
+- `closeWords` in a pattern holds sets for the starting check. A child hears `word`, and `others` are two or three real words
+  that only the pattern tells apart from it (*cat*, not *cut* or *cot*). It has its own `approval`. Until that is
+  `approved`, or where there are fewer than three sets, the check uses the pairs.
 - `pieces.json`: who and where the pictures and silly sentences can use. A place lists who may be in it or on it. What is not
   listed is not allowed. `"silly": false` keeps a piece out of silly sentences. `every-silly-sentence.md` lists all of those.
 
@@ -19,5 +22,8 @@ A name such as `wet-cat` or `red-robe` is a variant of a piece.
 **Nothing here is negative, in a story or a sentence** (the owner, 2026-12-23). That covers its words, questions, wrong answers and pictures:
 no sadness, anger, fear, meanness, danger, loss, or anyone hurt, stuck or left out. A plot can still pull a child along,
 with a happy puzzle, a surprise or a joke.
+
+A sentence has its own `approval`, apart from its pattern's, and counts as a draft without one. The live site shows it only when both
+are approved. A sentence that changes, or whose pictures change, goes back to `draft`.
 
 `approval` is `draft` until the owner has read the file. Only the owner's yes makes it `approved`.

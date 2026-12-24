@@ -65,6 +65,12 @@ for (const p of patterns) {
       if (i) expect(changes(chain[i - 1], word) === 1, `${p.id}: ${chain[i - 1]} to ${word} is not one letter`);
     });
   }
+  for (const { word, others } of p.closeWords?.sets ?? []) {
+    const all = [word, ...others];
+    expect(others.length === 2 || others.length === 3, `${p.id}: ${word} needs two or three close words`);
+    expect(new Set(all).size === all.length, `${p.id}: a close word for ${word} is there twice`);
+    for (const one of all) expect(words[one], `${p.id}: close word ${one} has no parts`);
+  }
   for (const { word, other } of p.pairs) {
     expect(words[word] && words[other], `${p.id}: ${word} or ${other} has no parts`);
   }

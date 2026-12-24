@@ -49,6 +49,35 @@
       "other": "tube"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "cube",
+        "others": [
+          "cub",
+          "cob",
+          "cab"
+        ]
+      },
+      {
+        "word": "tune",
+        "others": [
+          "tone",
+          "ten",
+          "tan"
+        ]
+      },
+      {
+        "word": "cute",
+        "others": [
+          "cut",
+          "cot",
+          "cat"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "cub",
@@ -157,6 +186,7 @@
   "sentences": [
     {
       "id": "u_e-1",
+      "approval": "approved",
       "text": "The mule has a flute.",
       "pattern": "u_e",
       "patternWords": [
@@ -212,6 +242,7 @@
     },
     {
       "id": "u_e-2",
+      "approval": "approved",
       "text": "The mule is on the path.",
       "pattern": "u_e",
       "patternWords": [
@@ -268,6 +299,7 @@
     },
     {
       "id": "u_e-3",
+      "approval": "approved",
       "text": "The duck has a cube.",
       "pattern": "u_e",
       "patternWords": [
@@ -324,6 +356,7 @@
     },
     {
       "id": "u_e-4",
+      "approval": "approved",
       "text": "The flute is on the bed.",
       "pattern": "u_e",
       "patternWords": [
@@ -378,6 +411,7 @@
     },
     {
       "id": "u_e-5",
+      "approval": "approved",
       "text": "The red cube is in the box.",
       "pattern": "u_e",
       "patternWords": [
@@ -432,6 +466,7 @@
     },
     {
       "id": "u_e-6",
+      "approval": "approved",
       "text": "The cute chick has a cap.",
       "pattern": "u_e",
       "patternWords": [
@@ -490,6 +525,7 @@
     },
     {
       "id": "u_e-7",
+      "approval": "approved",
       "text": "The mule is in the bath.",
       "pattern": "u_e",
       "patternWords": [
@@ -546,6 +582,7 @@
     },
     {
       "id": "u_e-8",
+      "approval": "approved",
       "text": "The king has a tube.",
       "pattern": "u_e",
       "patternWords": [
@@ -602,6 +639,7 @@
     },
     {
       "id": "u_e-9",
+      "approval": "approved",
       "text": "The mule can go up the slide.",
       "pattern": "u_e",
       "patternWords": [
@@ -650,6 +688,7 @@
     },
     {
       "id": "u_e-10",
+      "approval": "approved",
       "text": "The king and the mule sang a tune.",
       "pattern": "u_e",
       "patternWords": [

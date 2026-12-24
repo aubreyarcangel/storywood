@@ -3,8 +3,13 @@ import type { Answer } from './record'
 
 /** However many patterns there are, the check ends here with what it has found by then. */
 export const MOST_STARTING_QUESTIONS = 12
-/** How often a child gets a pattern right without having it, by guessing among three words. */
-const GUESSED_RIGHT = 1 / 3
+/** A word is never asked twice, so no pattern is asked about more often than it has words. */
+export const MOST_ABOUT_ONE_PATTERN = 3
+/**
+ * How often a child gets a pattern right without having it. A blind guess among four words is right one time in four. A child
+ * who hears the first sound but not the pattern is down to two words. This is in between.
+ */
+const GUESSED_RIGHT = 0.35
 /** How often a child misses a pattern they do have. */
 const SLIPPED = 0.08
 /**
@@ -43,10 +48,16 @@ export function nextInStartingCheck(catalog: Catalog, answers: readonly Starting
   const outOfQuestions = heard.length >= MOST_STARTING_QUESTIONS || answers.length - heard.length >= UNHEARD_TO_STOP
   const left = withoutGap(ids, heard)
   const places = placesAfter(left, heard)
-  if (outOfQuestions || left.length === 0 || settledPlace(places) !== undefined) return { done: true, found }
+  if (outOfQuestions || settledPlace(places) !== undefined) return { done: true, found }
 
-  const ask = left[middleOf(places, Math.max(-1, ...rightPlaces(left, heard)))]!
-  return { done: false, ask, question: answers.filter(({ pattern }) => pattern === ask).length, found }
+  const askedAbout = (id: PatternId) => answers.filter(({ pattern }) => pattern === id).length
+  // It starts at the first pattern and goes only so far past the last right answer, so a beginner meets nothing hard.
+  const [furthest = -1] = rightPlaces(left, heard)
+  const open = left.slice(0, furthest * 2 + 3).filter((id) => askedAbout(id) < MOST_ABOUT_ONE_PATTERN)
+  // The answer that tells the most is on the pattern the child is as likely to have as not.
+  const doubt = (id: PatternId) => Math.abs(chanceOf(places, left.indexOf(id)) - 0.5)
+  const [ask] = open.sort((a, b) => doubt(a) - doubt(b))
+  return ask === undefined ? { done: true, found } : { done: false, ask, question: askedAbout(ask), found }
 }
 
 /**
@@ -85,19 +96,6 @@ function placesAfter(ids: readonly PatternId[], heard: readonly StartingCheckAns
 
 /** How likely it is that the child has the pattern at `at`. */
 const chanceOf = (places: readonly number[], at: number) => places.slice(at + 1).reduce((sum, chance) => sum + chance, 0)
-
-/**
- * The pattern whose answer tells the most: the child is as likely to have it as not. It starts at the first pattern and
- * goes only so far past the last right answer, so a beginner meets nothing hard.
- */
-function middleOf(places: readonly number[], furthest: number): number {
-  const last = Math.min(furthest * 2 + 2, places.length - 2)
-  let middle = 0
-  for (let at = 1; at <= last; at += 1) {
-    if (Math.abs(chanceOf(places, at) - 0.5) < Math.abs(chanceOf(places, middle) - 0.5)) middle = at
-  }
-  return middle
-}
 
 /** Where the right answers are, furthest first. */
 const rightPlaces = (ids: readonly PatternId[], heard: readonly StartingCheckAnswer[]) =>

@@ -1,7 +1,7 @@
 {
   "id": "the-note",
   "title": "The Note",
-  "approval": "draft",
+  "approval": "approved",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou"],
   "trickyWords": ["the", "a", "and", "his", "to", "was", "said", "you", "are"],
