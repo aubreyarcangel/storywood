@@ -947,6 +947,10 @@
     "width": 334,
     "height": 318
   },
+  "cook": {
+    "width": 286,
+    "height": 462
+  },
   "jar": {
     "width": 353,
     "height": 430
@@ -1297,7 +1301,7 @@
   },
   "asleep-fox": {
     "width": 332,
-    "height": 367
+    "height": 365
   },
   "asleep-frog": {
     "width": 332,
