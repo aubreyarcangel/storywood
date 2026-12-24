@@ -56,7 +56,7 @@ function Pictures({ round, onPlay }: Pick<Props, 'round' | 'onPlay'>) {
   const help = helpFor(round)
   const [failed, setFailed] = useState(false)
   // One picture in another style would stand out, so all four are pictures or none is.
-  const allReady = !failed && choices.every(({ picture }) => isMade(picture))
+  const allMade = !failed && choices.every(({ picture }) => isMade(picture))
   return (
     <div className="pictures" onErrorCapture={() => setFailed(true)}>
       {choices.map((choice, i) => {
@@ -76,7 +76,7 @@ function Pictures({ round, onPlay }: Pick<Props, 'round' | 'onPlay'>) {
             disabled={!settled || faded.includes(i) || phase === 'done'}
             onClick={() => onPlay({ type: 'pick', choice: i })}
           >
-            <ScenePicture picture={choice.picture} standIn={!allReady} />
+            <ScenePicture picture={choice.picture} standIn={!allMade} />
           </button>
         )
       })}
