@@ -27,6 +27,45 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "bed",
+        "letters": "e",
+        "put": "Drag the e into the gap."
+      },
+      {
+        "word": "pig",
+        "letters": "i",
+        "put": "Drag the i into the gap."
+      },
+      {
+        "word": "pot",
+        "letters": "o",
+        "put": "Drag the o into the gap."
+      },
+      {
+        "word": "sun",
+        "letters": "u",
+        "put": "Drag the u into the gap."
+      }
+    ],
+    "hint": "Listen for the short sound: eh, ih, ah or uh.",
+    "why": {
+      "bug": "It has u in the middle, and u says uh.",
+      "big": "It has i in the middle, and i says ih.",
+      "cup": "It has u in the middle, and u says uh.",
+      "cap": "It has a in the middle, and a says aaa.",
+      "pen": "It has e in the middle, and e says eh.",
+      "pin": "It has i in the middle, and i says ih.",
+      "hot": "It has o in the middle, and o says ah.",
+      "hat": "It has a in the middle, and a says aaa.",
+      "log": "It has o in the middle, and o says ah.",
+      "leg": "It has e in the middle, and e says eh."
+    },
+    "breakers": null
+  },
   "sounds": [
     "e",
     "i",

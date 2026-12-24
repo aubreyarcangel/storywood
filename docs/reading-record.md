@@ -24,6 +24,17 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
 Spacing practice out is well supported, but no study tested this schedule. It is close to Spell Book's, which children have
 used.
 
+## What a grown-up sees
+
+The page for grown-ups puts every pattern a child has met in one of three places (`progress.ts`), in the order they are taught:
+
+- **Good to practice:** it wants practice now, whether or not it was known before.
+- **Knows well:** known, so remembered on three later days or more.
+- **Still learning:** met, and not known yet. What the starting check found is here until later checks show it.
+
+It shows patterns of every grade, also those turned off in the wood. A child may look at the page too, so its words are kind
+and it gives no scores.
+
 ## The suggestion
 
 The first of these that applies:

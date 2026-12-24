@@ -23,6 +23,28 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "quack",
+        "letters": "qu",
+        "put": "Drag the q and u into the gap."
+      }
+    ],
+    "hint": "q and u stick together and say kwuh.",
+    "why": {
+      "quick": "It has q and u together, and they say kwuh.",
+      "quit": "It has q and u together, and they say kwuh.",
+      "quite": "It has q and u together, and they say kwuh.",
+      "quack": "It has q and u together, and they say kwuh.",
+      "kick": "It starts with k, and k says kuh.",
+      "kit": "It starts with k, and k says kuh.",
+      "kite": "It starts with k, and k says kuh.",
+      "back": "It starts with b, and b says buh."
+    },
+    "breakers": null
+  },
   "sounds": [
     "kw"
   ],
@@ -322,7 +344,7 @@
     },
     {
       "id": "qu-2",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The squid is in the tank.",
       "pattern": "qu",
       "patternWords": [
@@ -357,10 +379,10 @@
         },
         {
           "from": "squid",
-          "to": "skunk",
+          "to": "fish",
           "picture": {
             "kind": "scene",
-            "who": "skunk",
+            "who": "fish",
             "relation": "in",
             "place": "tank"
           }

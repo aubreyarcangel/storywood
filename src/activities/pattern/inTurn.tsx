@@ -1,5 +1,5 @@
 import { Fragment, useRef, useState, type ReactNode } from 'react'
-import type { Chain } from '../../content/types'
+import type { Chain, Pattern } from '../../content/types'
 import { ChainQuestion } from '../questions/ChainQuestion'
 import type { QuestionProps } from '../questions/types'
 import { firstAsking, moveOn } from './plan'
@@ -42,10 +42,10 @@ export function EachQuestion<Q>({ items, onDone, children }: EachProps<Q, Questi
 }
 
 /** A chain, one change after another. */
-export function ChainScreen({ chain, onDone }: { chain: Chain; onDone: () => void }) {
+export function ChainScreen({ chain, pattern, onDone }: { chain: Chain; pattern: Pattern; onDone: () => void }) {
   return (
     <EachInTurn items={chain.steps.map((step, i) => ({ step, from: chain.steps[i - 1]?.word ?? chain.start }))} onDone={onDone}>
-      {({ step, from }, next) => <ChainQuestion from={from} step={step} onDone={next} />}
+      {({ step, from }, next) => <ChainQuestion from={from} step={step} pattern={pattern} onDone={next} />}
     </EachInTurn>
   )
 }

@@ -5,7 +5,7 @@ inspired by three earlier web games: Spell Book, Story Time and Word Magic. What
 carrying over, is in `docs/research/source-games.md`. Take ideas from them, not code.
 
 **Status:** live. Every merge to the default branch publishes (`docs/hosting.md`). `docs/plan.md` holds the decisions from the design
-interview, so read it first. `docs/pattern-order.md` is the approved list of lessons.
+interview, so read it first. `docs/pattern-order.md` is the approved list of patterns.
 
 ## Rules
 

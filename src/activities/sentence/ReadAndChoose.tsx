@@ -90,17 +90,17 @@ function Pictures({ round, onPlay }: Pick<Props, 'round' | 'onPlay'>) {
 
 interface SentenceLineProps {
   sentence: Sentence
-  glowing: string | undefined
-  onHeard(word: string): void
+  glowing?: string | undefined
+  onHeard?(word: string): void
 }
 
-function SentenceLine({ sentence, glowing, onHeard }: SentenceLineProps) {
+export function SentenceLine({ sentence, glowing, onHeard }: SentenceLineProps) {
   const shown = sentence.text.split(' ')
   return (
     <p className="sentence-line">
       {sentence.words.map((word, i) => (
         <span key={i} className={word.text === glowing ? 'is-glowing' : undefined}>
-          <SoundedWord word={word} shown={shown[i]} onHelped={() => onHeard(word.text)} />
+          <SoundedWord word={word} shown={shown[i]} onHelped={() => onHeard?.(word.text)} />
         </span>
       ))}
     </p>

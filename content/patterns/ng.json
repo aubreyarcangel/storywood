@@ -23,6 +23,28 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "ring",
+        "letters": "ng",
+        "put": "Drag the n and g into the gap."
+      }
+    ],
+    "hint": "n and g together say ng.",
+    "why": {
+      "wing": "It has n and g together, and they say ng.",
+      "win": "It has n with no g, so the n says nnn.",
+      "thing": "It has n and g together, and they say ng.",
+      "thin": "It has n with no g, so the n says nnn.",
+      "long": "It has n and g together, and they say ng.",
+      "log": "It has g with no n, so the g says guh.",
+      "rang": "It has n and g together, and they say ng.",
+      "ran": "It has n with no g, so the n says nnn."
+    },
+    "breakers": null
+  },
   "sounds": [
     "ng"
   ],

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { allPatterns, allSentences } from './patterns'
 import type { Word } from './types'
 import { chainMove } from '../activities/questions/chainMove'
+import { patternsIn } from './spellings'
 import { partsTaught } from './uses'
 
 describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s', (_id, pattern) => {
@@ -48,4 +49,14 @@ it('writes each sentence and its words the same way', () => {
   for (const { text, words } of allSentences) {
     expect(text.toLowerCase().replace(/[^a-z' ]/g, '').split(' ')).toEqual(words.map((word) => word.text.toLowerCase()))
   }
+})
+
+// Early sentences use a few words with patterns taught later, such as the blend in *black*. They may leave those out.
+it.each(allSentences.map((sentence) => [sentence.id, sentence] as const))('%s needs the patterns its words use', (_id, { pattern, words, needs, trickyWords }) => {
+  const orderOf = (id: string) => allPatterns.findIndex((one) => one.id === id)
+  const tricky = trickyWords.map(({ word }) => word.text.toLowerCase())
+  const plain = words.map(({ text }) => text.toLowerCase()).filter((text) => !tricky.includes(text))
+  const used = new Set([pattern, ...plain.flatMap(patternsIn)])
+  expect(needs.filter((id) => !used.has(id)), 'listed, but not used').toEqual([])
+  expect([...used].filter((id) => !needs.includes(id) && orderOf(id) <= orderOf(pattern)), 'used, but not listed').toEqual([])
 })
