@@ -34,12 +34,15 @@ for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) =>
 }
 
 // Whether a word has one of a pattern's spellings, where the pattern wants it. A spelling such as `f r` is a run of two.
+// The app does the same in src/content/uses.ts, so change both.
 function uses(p, word) {
   const parts = words[word]?.split(' ').map((part) => part.split(':')[0]) ?? [];
+  const added = parts.findIndex((part) => part.startsWith('+'));
   return p.graphemes.some((grapheme) => {
     const run = grapheme.split(' ');
+    const end = added < 0 || run[0].startsWith('+') ? parts.length : added;
     return parts.some((_, i) => run.every((part, j) => parts[i + j] === part)
-      && (p.where !== 'start' || i === 0) && (p.where !== 'end' || i + run.length === parts.length));
+      && (p.where !== 'start' || i === 0) && (p.where !== 'end' || i + run.length === end));
   });
 }
 

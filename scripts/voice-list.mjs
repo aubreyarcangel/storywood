@@ -18,6 +18,7 @@ const said = allPatterns
 if (!only) {
   const { SOUNDS } = await load('/src/content/sounds.ts')
   const { checkLines, line, sentenceLines } = await load('/src/content/lines.ts')
+  const { buildLines } = await load('/src/content/building.ts')
   const { allPieces } = await load('/src/content/pieces.ts')
   const { allStories, lines: storyLines } = await load('/src/content/stories.ts')
   const { allTrickyWordPractice } = await load('/src/content/tricky-word-practice.ts')
@@ -49,6 +50,7 @@ if (!only) {
         ...questions.map(({ ask }) => ask),
       ]),
       ...Object.values(sentenceLines),
+      ...Object.values(buildLines),
       ...silly,
     ].map(sayLine),
   )

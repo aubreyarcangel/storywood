@@ -3,8 +3,8 @@
 How the activity behaves and why. The words are from `GLOSSARY.md`; the rules every activity keeps are in `docs/plan.md`.
 The rules here live in `src/activities/sentence/` as plain TypeScript, with tests.
 
-It has two parts. **Read and choose** checks that a child read every word of a sentence. **Silly sentence** lets them make
-one of their own, and nothing in it is scored.
+It has three parts. **Read and choose** checks that a child read every word of a sentence. **Build it** has them put one together
+from mixed-up words. The two take turns. **Silly sentence** lets them make one of their own, and nothing in it is scored.
 
 ## Read and choose
 
@@ -28,6 +28,30 @@ answer and be scored.
 **Which sentence comes next.** Ready sentences of the pattern the child picked that they have not read, then unread ready
 ones from other patterns, then the one read longest ago. If nothing in the picked pattern is ready, a sentence is offered for reading
 with a grown-up. It is never locked, and the report says a grown-up was there.
+
+## Build it
+
+1. **Tricky words first,** as in reading.
+2. **The picture comes first,** because it is what the sentence has to say. Under it are a board with one place for each word, and the words
+   mixed up, with **one extra word** that does not belong.
+3. The child taps a word or drags it to the board, and it goes in the first empty place. Tapping it there takes it back. No word is
+   said on a tap, because a word said aloud need not be read. Every place is the same width, so its size gives nothing away.
+4. **The last place filled is the answer.** Right: the voice reads the sentence, and **Next** appears.
+5. **Wrong, first time:** the wrong words wobble and go back. The words that are right from the start stay.
+6. **Wrong again:** the next word is sounded out and its tile lights up, and so on to the end. Nobody gets stuck.
+
+**When.** Every visit starts with reading, and then the two take turns. A sentence that cannot be built is read, and building waits
+for the next. A sentence for reading with a grown-up, or one whose picture is not made, is never built.
+
+**The extra word** is one that the sentence's wrong pictures already use (*hat* for *mat*), and only one the child can read.
+
+**Which sentences.** Only one order may fit the picture, and no order may be unkind, since a child can put the words in any order. So a
+sentence is only for reading when it has more than seven words, more than one person or animal, or a word listed in
+`content/build-sentences.json`: *The pig has a small hat* could also be *The small pig has a hat*. The extra word is never a person or animal.
+The tests write every sentence that can be built to `content/every-built-sentence.md`. Read that list through when sentences change.
+
+**What gets reported** is the first full board, like the first picture. It counts against the pattern of the word left out only when the extra
+word took its place. Words in the wrong order count against no pattern. *the* in place of *The* is right.
 
 ## Silly sentence
 
@@ -81,5 +105,5 @@ so that none stands out. `ScenePicture` is the only thing that draws either kind
 ## What is judgement and what is evidence
 
 Taken from the earlier Word Magic game, whose teaching page lists its sources: pictures after reading, and wrong pictures
-one word away. The sources support each idea in general. None of them tested this activity. One blank at a time, four
-pictures, and the offer after five sentences are design judgement, to be watched in use.
+one word away, and building a sentence from tiles with one extra. The sources support each idea in general. None of them tested this activity. One blank at a time, four
+pictures, taking turns between reading and building, and the offer after five sentences are design judgement, to be watched in use.

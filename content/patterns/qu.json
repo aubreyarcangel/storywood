@@ -322,7 +322,7 @@
     },
     {
       "id": "qu-2",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The squid is in the tank.",
       "pattern": "qu",
       "patternWords": [
@@ -357,10 +357,10 @@
         },
         {
           "from": "squid",
-          "to": "skunk",
+          "to": "fish",
           "picture": {
             "kind": "scene",
-            "who": "skunk",
+            "who": "fish",
             "relation": "in",
             "place": "tank"
           }

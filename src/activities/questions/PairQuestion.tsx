@@ -14,7 +14,7 @@ interface Props extends QuestionProps {
   /** Two words, or four. */
   shown: readonly Word[]
   asked: Word
-  /** The pattern's sounds. Their letters light up once the child has answered. */
+  /** The pattern being taught. Its letters light up once the child has answered. */
   lit?: Pattern | undefined
 }
 

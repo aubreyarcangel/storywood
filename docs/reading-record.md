@@ -42,6 +42,17 @@ sentence can bring three new words and a story six, so building waits for a late
 only looking at it in one study of kindergartners (Colenbrander and others, 2022, as Story Time's teaching notes report it). The days, the six and the turns are
 design judgement.
 
+## What a grown-up sees
+
+The page for grown-ups puts every pattern a child has met in one of three places (`progress.ts`), in the order they are taught:
+
+- **Good to practice:** it wants practice now, whether or not it was known before.
+- **Knows well:** known, so remembered on three later days or more.
+- **Still learning:** met, and not known yet. What the starting check found is here until later checks show it.
+
+It shows patterns of every grade, also those turned off in the wood. A child may look at the page too, so its words are kind
+and it gives no scores.
+
 ## The suggestion
 
 The first of these that applies:
