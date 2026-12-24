@@ -1,5 +1,5 @@
 {
-  "approval": "draft",
+  "approval": "approved",
   "note": "Everything the app says or shows between words. {word} is always a word from content/words.json. The voice records each line of \"pattern\" whole, once for each word it is used with. A child reads the lines of \"buttons\". \"children\" is the screen that asks who is playing. \"places\" are names a screen reader says. \"progress\" is for screen readers.",
   "pattern": {
     "lessonTap": "Tap each word to hear it.",

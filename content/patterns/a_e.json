@@ -1,6 +1,6 @@
 {
   "id": "a_e",
-  "approval": "draft",
+  "approval": "approved",
   "order": 4,
   "label": "a_e",
   "spokenName": "Magic e, with a.",
@@ -463,6 +463,7 @@
   "sentences": [
     {
       "id": "a_e-1",
+      "approval": "approved",
       "text": "The snake is in the cave.",
       "pattern": "a_e",
       "patternWords": [
@@ -518,6 +519,7 @@
     },
     {
       "id": "a_e-2",
+      "approval": "approved",
       "text": "The cat has a cape.",
       "pattern": "a_e",
       "patternWords": [
@@ -573,6 +575,7 @@
     },
     {
       "id": "a_e-3",
+      "approval": "approved",
       "text": "The grape is on the cake.",
       "pattern": "a_e",
       "patternWords": [
@@ -628,6 +631,7 @@
     },
     {
       "id": "a_e-4",
+      "approval": "approved",
       "text": "The snake is in the lake.",
       "pattern": "a_e",
       "patternWords": [
@@ -683,6 +687,7 @@
     },
     {
       "id": "a_e-5",
+      "approval": "approved",
       "text": "The pig has a cake.",
       "pattern": "a_e",
       "patternWords": [
@@ -738,6 +743,7 @@
     },
     {
       "id": "a_e-6",
+      "approval": "approved",
       "text": "The cat is on the gate.",
       "pattern": "a_e",
       "patternWords": [
@@ -793,6 +799,7 @@
     },
     {
       "id": "a_e-7",
+      "approval": "approved",
       "text": "The kid has a plate.",
       "pattern": "a_e",
       "patternWords": [
@@ -848,6 +855,7 @@
     },
     {
       "id": "a_e-8",
+      "approval": "approved",
       "text": "The snake is in the plane.",
       "pattern": "a_e",
       "patternWords": [
@@ -903,6 +911,7 @@
     },
     {
       "id": "a_e-9",
+      "approval": "approved",
       "text": "The cake is on the plate.",
       "pattern": "a_e",
       "patternWords": [
@@ -958,6 +967,7 @@
     },
     {
       "id": "a_e-10",
+      "approval": "approved",
       "text": "The snake ate the cake.",
       "pattern": "a_e",
       "patternWords": [

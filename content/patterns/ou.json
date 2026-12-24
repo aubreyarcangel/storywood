@@ -1,6 +1,6 @@
 {
   "id": "ou",
-  "approval": "draft",
+  "approval": "approved",
   "order": 6,
   "label": "ou ow",
   "spokenName": "o and u, o and w.",
@@ -430,6 +430,7 @@
   "sentences": [
     {
       "id": "ou-1",
+      "approval": "approved",
       "text": "The cow is in the house.",
       "pattern": "ou",
       "patternWords": [
@@ -485,6 +486,7 @@
     },
     {
       "id": "ou-2",
+      "approval": "approved",
       "text": "The mouse has a crown.",
       "pattern": "ou",
       "patternWords": [
@@ -540,6 +542,7 @@
     },
     {
       "id": "ou-3",
+      "approval": "approved",
       "text": "The owl is on the couch.",
       "pattern": "ou",
       "patternWords": [
@@ -595,6 +598,7 @@
     },
     {
       "id": "ou-4",
+      "approval": "approved",
       "text": "The clown has a mouse.",
       "pattern": "ou",
       "patternWords": [
@@ -650,6 +654,7 @@
     },
     {
       "id": "ou-5",
+      "approval": "approved",
       "text": "The mouse is in the house.",
       "pattern": "ou",
       "patternWords": [
@@ -705,6 +710,7 @@
     },
     {
       "id": "ou-6",
+      "approval": "approved",
       "text": "The owl has a gown.",
       "pattern": "ou",
       "patternWords": [
@@ -760,6 +766,7 @@
     },
     {
       "id": "ou-7",
+      "approval": "approved",
       "text": "The cow is on the cloud.",
       "pattern": "ou",
       "patternWords": [
@@ -815,6 +822,7 @@
     },
     {
       "id": "ou-8",
+      "approval": "approved",
       "text": "The brown dog is on the couch.",
       "pattern": "ou",
       "patternWords": [
@@ -870,6 +878,7 @@
     },
     {
       "id": "ou-9",
+      "approval": "approved",
       "text": "The clown is in the tub.",
       "pattern": "ou",
       "patternWords": [
@@ -924,6 +933,7 @@
     },
     {
       "id": "ou-10",
+      "approval": "approved",
       "text": "The dog found a mouse.",
       "pattern": "ou",
       "patternWords": [
