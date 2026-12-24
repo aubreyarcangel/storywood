@@ -390,7 +390,7 @@
   "sentences": [
     {
       "id": "ew-1",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The newt is on the rock.",
       "pattern": "ew",
       "patternWords": [
@@ -424,10 +424,10 @@
         },
         {
           "from": "newt",
-          "to": "nurse",
+          "to": "goose",
           "picture": {
             "kind": "scene",
-            "who": "nurse",
+            "who": "goose",
             "relation": "on",
             "place": "rock"
           }
@@ -848,7 +848,7 @@
     },
     {
       "id": "ew-9",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The goose threw the ball to the newt.",
       "pattern": "ew",
       "patternWords": [
@@ -890,10 +890,10 @@
         },
         {
           "from": "newt",
-          "to": "nurse",
+          "to": "moose",
           "picture": {
             "kind": "drawn",
-            "id": "goose-threw-ball-to-nurse"
+            "id": "goose-threw-ball-to-moose"
           }
         }
       ]

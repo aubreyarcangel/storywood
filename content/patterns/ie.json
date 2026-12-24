@@ -668,7 +668,7 @@
     },
     {
       "id": "ie-7",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The horse has a blue tie.",
       "pattern": "ie",
       "patternWords": [
@@ -694,10 +694,10 @@
       "wrong": [
         {
           "from": "horse",
-          "to": "nurse",
+          "to": "mouse",
           "picture": {
             "kind": "scene",
-            "who": "nurse",
+            "who": "mouse",
             "relation": "has",
             "place": "blue-tie"
           }
