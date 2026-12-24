@@ -57,10 +57,10 @@
         },
         {
           "text": "A string was on the path! It was long, and it went on and on.",
-          "picture": "The cat finds a long green string lying along the path. It runs out of sight"
+          "picture": "The cat finds a long green string with small unlit bulbs all along it. It runs along the path and out of sight. The bulbs are on the string in every picture"
         },
         {
-          "text": "The string went past a log. On the log sat Frog.",
+          "text": "The string went past a log. Frog sat on the log.",
           "picture": "The string runs past a log. A frog sits on the log and waves to the cat"
         },
         {
@@ -72,11 +72,11 @@
           "picture": "The string runs up a round hill, and the cat and the frog climb beside it"
         },
         {
-          "text": "Round and round a tree went the string. Round and round the tree went Cat and Frog!",
-          "picture": "The string goes round a tree trunk three times. The cat and the frog run round the tree and laugh"
+          "text": "The string went round and round a tree. Cat and Frog went round and round the tree!",
+          "picture": "The string goes around a tree trunk three times. The cat and the frog run around the tree and laugh"
         },
         {
-          "text": "Then the string went up, up, up. High in the tree sat Owl. Owl had the end of the string!",
+          "text": "Then the string went up, up, up. Owl sat high in the tree and had the end of the string!",
           "picture": "The cat and the frog look up. An owl sits high in the tree and holds the end of the string"
         },
         {
@@ -113,11 +113,11 @@
         },
         {
           "ask": "What was on the string?",
-          "answer": "light",
+          "answer": "lights",
           "wrong": [
-            "bell",
-            "flag",
-            "sock"
+            "bells",
+            "flags",
+            "socks"
           ]
         }
       ]
@@ -165,7 +165,7 @@
           "picture": "A crow holds up an old, curled map with a gold spot on it"
         },
         {
-          "text": "Fox had to see it. So Crow and Fox set out to find the gold.",
+          "text": "Fox ran up to see it. Then Crow and Fox set out to find the gold.",
           "picture": "The crow shows a fox the map, and they set out along a path"
         },
         {
@@ -293,7 +293,7 @@
         },
         {
           "text": "Now the scarf was so long! Mouse got in it. It was hard to find Mouse!",
-          "picture": "A big soft heap of red scarf, with the mouse's laughing face and ears peeping out of the top"
+          "picture": "A big soft heap of red scarf, with the mouse's laughing face and ears peeking out of the top"
         },
         {
           "text": "The sun went down. Horse came from the barn. Goat came up the path with hot corn for all of them.",
@@ -301,10 +301,10 @@
         },
         {
           "text": "The scarf went on Mouse. It went on Goat. It went on Horse and Stork.",
-          "picture": "The scarf is wrapped loosely like a blanket round the shoulders of the mouse, the goat, the horse and the stork"
+          "picture": "The scarf is wrapped loosely like a blanket around the shoulders of the mouse, the goat, the horse and the stork"
         },
         {
-          "text": "It was a cold night, but not in the scarf! Munch, munch, munch went the corn.",
+          "text": "It was a cold night, but not in the scarf! Munch, munch, munch went Mouse.",
           "picture": "Snug in the one scarf under the stars, the four friends eat corn"
         },
         {
@@ -314,12 +314,12 @@
       ],
       "questions": [
         {
-          "ask": "What did Stork make?",
-          "answer": "scarf",
+          "ask": "Who was the scarf for at the start?",
+          "answer": "mouse",
           "wrong": [
-            "hat",
-            "robe",
-            "sock"
+            "goat",
+            "horse",
+            "stork"
           ]
         },
         {
@@ -388,11 +388,11 @@
           "picture": "The cub stands on a red board on the sand with his mouth open in a tiny round shape, and his eyes are wide and merry"
         },
         {
-          "text": "Chirp? Cub had to grin. That was a sound for a bird!",
+          "text": "Chirp? Cub had a big grin. That was a sound for a bird!",
           "picture": "The cub giggles with a paw to his mouth, and the bird giggles with him"
         },
         {
-          "text": "Then it was a turn for Bird. She got up on the board to chirp.",
+          "text": "Then Bird got her turn. She got up on the board to chirp.",
           "picture": "The bird stands on the red board with her chest out, and the cub sits and listens"
         },
         {
@@ -408,7 +408,7 @@
           "picture": "The cub and the bird sing side by side on the board"
         },
         {
-          "text": "Crab had to twirl. So Cub and Bird did a twirl. Turn, turn, turn!",
+          "text": "Crab did a twirl. So Cub and Bird did a twirl. Turn, turn, turn!",
           "picture": "The crab, the cub and the bird spin and dance on the sand"
         },
         {
@@ -422,7 +422,7 @@
       ],
       "questions": [
         {
-          "ask": "Who had a big, big roar?",
+          "ask": "Who made the sand swirl with a roar?",
           "answer": "bird",
           "wrong": [
             "cub",
@@ -431,12 +431,12 @@
           ]
         },
         {
-          "ask": "What did Cub get up on?",
-          "answer": "board",
+          "ask": "Who made a chirp at first?",
+          "answer": "cub",
           "wrong": [
-            "rock",
-            "boat",
-            "bike"
+            "bird",
+            "crab",
+            "shark"
           ]
         },
         {
@@ -469,6 +469,7 @@
         "ff",
         "nk",
         "ee",
+        "ed_end",
         "y_eye",
         "ar",
         "or",
@@ -505,7 +506,7 @@
         },
         {
           "text": "Was it for the bathtub? No! That was silly.",
-          "picture": "The donkey and the bee look all round a bathtub and laugh"
+          "picture": "The donkey and the bee look all around a bathtub and laugh"
         },
         {
           "text": "Sniff, sniff! That was the smell of cake. Donkey and Bee went up the path to see Turkey.",
@@ -520,7 +521,7 @@
           "picture": "The donkey puts the red key into a red candy lock on the front of the cake house"
         },
         {
-          "text": "Then Bee had a lick of the key. Yum! It was candy!",
+          "text": "Then Bee licked the key. Yum! It was candy!",
           "picture": "The bee licks the red key with wide, happy eyes"
         },
         {
@@ -571,6 +572,7 @@
         "short-vowels",
         "sh",
         "a_e",
+        "ou",
         "th",
         "i_e",
         "start-blends",
@@ -580,6 +582,7 @@
         "s_end",
         "open",
         "ee",
+        "ow",
         "ed_end",
         "igh",
         "y_eye",
@@ -591,31 +594,31 @@
         "two",
         "to",
         "the",
+        "go",
+        "on",
         "a",
         "and",
         "of",
         "was",
         "for",
-        "go",
-        "on",
         "in",
         "his"
       ],
       "pages": [
         {
-          "text": "Goose took two stools up to the roof. Moose looked up. Why the roof?",
-          "picture": "A goose carries two stools up wide steps to a flat roof with a rail round it. A moose looks up from the grass"
+          "text": "Goose took two stools up to the roof. Moose looked up. Why go up on the roof?",
+          "picture": "A goose carries two stools up wide steps to a flat roof with a rail around it. A moose in big red boots looks up from the grass. He wears the boots in every picture"
         },
         {
-          "text": "Then Goose took up a broom. Sweep, sweep, sweep!",
+          "text": "Then Goose took a broom up. Sweep, sweep, sweep!",
           "picture": "The goose sweeps the flat roof, and the moose watches from below"
         },
         {
-          "text": "Then she took up a hook, a lamp and a soft wool rug. Moose had to think.",
-          "picture": "The goose climbs the steps with a hook, a lamp and a rolled rug. The moose rubs his chin"
+          "text": "Next, she took a hook, a lamp and a soft wool rug. Moose sat down to think.",
+          "picture": "The goose climbs the steps with a hook, a lamp and a rolled rug. The moose sits on the grass and rubs his chin"
         },
         {
-          "text": "Then she took up a scoop, two spoons and lots of food. Was Goose a cook?",
+          "text": "Then she took a scoop, two spoons and lots of food. Was Goose a cook?",
           "picture": "The goose climbs the steps with a scoop, two spoons and a basket of food. The moose smiles and wonders"
         },
         {
@@ -631,12 +634,12 @@
           "picture": "The goose holds out a green book to the moose"
         },
         {
-          "text": "Moose took a look. A moose was in the book! It had big boots and a good, kind grin.",
-          "picture": "The moose looks into the open book. It shows a smiling moose in big boots"
+          "text": "Moose took a look. A moose was in the book! It had big boots and a kind grin.",
+          "picture": "The moose looks into the open book. It shows a smiling moose in big red boots"
         },
         {
           "text": "Moose looked at his boots. Moose looked at the book. The moose in the book was Moose!",
-          "picture": "The moose, in the same big boots, points at the book and at himself, amazed and happy"
+          "picture": "The moose, in the same big red boots, points at the book and at himself, amazed and happy"
         },
         {
           "text": "So Goose and Moose had food, a good book and a big, big moon. It was a good night on the roof.",
