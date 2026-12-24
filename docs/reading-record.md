@@ -53,7 +53,8 @@ where they stop. A beginner is done after a few questions, and never gets past t
 - One missed pattern can be a gap, so the check looks past it once and leaves it out. It then has fewer
   questions left, so it may stop short of the child's place.
 - No pattern is asked about more than three times, so a child is never asked for the same word twice.
-- Each question has four words from two of the pattern's pairs. It does not say whether an answer was right.
+- Each question comes from the pattern's close-sounding sets (`closeWords`) once the owner has approved them. Until then, and
+  where there are too few, it has four words from two of the pattern's pairs. It does not say whether an answer was right.
 - A fourth word helps against blind guesses only. A child who hears the first sound but not the pattern is choosing between two
   words, however many are shown. So the rules count a right answer without the pattern as 35% likely and a slip as 8%, and
   call a pattern found when they are 85% sure. These are guesses of ours, to check against real use.

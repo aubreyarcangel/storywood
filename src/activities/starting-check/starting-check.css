@@ -6,9 +6,19 @@
   width: 100%;
 }
 
-/* One row where it fits. Never three and one, which would point at the odd word out. */
+/* Three words go in a column or a row, never two and one, which would point at the odd one out. */
+.word-choices[data-count='3'] {
+  grid-template-columns: minmax(0, 13rem);
+}
+
+@media (min-width: 45rem) {
+  .word-choices[data-count='3'] {
+    grid-template-columns: repeat(3, minmax(0, 13rem));
+  }
+}
+
 @media (min-width: 60rem) {
-  .word-choices {
+  .word-choices[data-count='4'] {
     grid-template-columns: repeat(4, minmax(0, 13rem));
   }
 }
