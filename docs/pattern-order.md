@@ -63,7 +63,8 @@ The order only decides what the lantern suggests and which words a sentence may 
 | 54 | -ful, -less, -ly, -ness | helpful, slowly | Second grade | 83, 84, 85, 86 |  |
 | 55 | short forms with ' | don't, we'll | Second grade | 88, 89 |  |
 
-"Around" is a rough guide to when schools teach it, not a rule. Every Spell Book page is in the table once. Some share a pattern here
+"Around" is a rough guide to when schools teach it, not a rule. Every page in the Spell Book game is in the table once. Its plan also has a page 20, magic e with e (*these*), which was never built.
+It is left out here on purpose, because few short words use it. *These* can be a tricky word. Some share a pattern here
 because they teach the same idea, and any of them can be split again if it turns out too big.
 
 ## Why this order

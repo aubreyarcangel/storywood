@@ -700,10 +700,10 @@
       "wrong": [
         {
           "from": "bug",
-          "to": "moth",
+          "to": "mouse",
           "picture": {
             "kind": "scene",
-            "who": "moth",
+            "who": "mouse",
             "relation": "in",
             "place": "hive"
           }
