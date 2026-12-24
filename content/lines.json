@@ -45,8 +45,8 @@
     "treehouse": "Treehouse",
     "short-vowels": "Short vowels",
     "two-letters-one-sound": "Two letters, one sound",
-    "magic-e": "Magic e",
-    "gliding-vowels": "Gliding vowels"
+    "magic-e": "Magic e, c and g",
+    "gliding-vowels": "Other vowel sounds"
   },
   "progress": {
     "steps": "{done} of {all} steps done",
