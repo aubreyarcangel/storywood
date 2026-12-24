@@ -1,4 +1,4 @@
-// Checks the words and sentences. Run: node content/check.mjs
+// Checks everything in this folder. Run: node content/check.mjs
 import { readFileSync, readdirSync } from 'node:fs';
 import { chainTry, rudeInTiles, spellingTries, wrongWithLine, wrongWithTry } from './kind-words.mjs';
 
@@ -61,6 +61,13 @@ function alsoRight(word) {
   });
 }
 
+/** The tiles a word does not need. */
+function spareTiles(word, tiles) {
+  const left = [...tiles];
+  [...word].forEach((letter) => left.splice(left.indexOf(letter), left.includes(letter) ? 1 : 0));
+  return left;
+}
+
 const taught = new Set('b c d f g h j k l m n p r s t v w x y z ll'.split(' '));
 for (const p of patterns) {
   // A pattern may teach a spelling's other sound too, such as the th of *this* (`th:dh`).
@@ -93,8 +100,7 @@ for (const p of patterns) {
     expect(words[word] && words[other], `${p.id}: ${word} or ${other} has no parts`);
   }
   for (const { word, tiles } of p.spelling) {
-    const left = [...tiles];
-    [...word].forEach((letter) => left.splice(left.indexOf(letter), left.includes(letter) ? 1 : 0));
+    const left = spareTiles(word, tiles);
     expect(p.words.includes(word) && left.length === 1 && tiles.length === word.length + 1,
       `${p.id}: the tiles for ${word} are not its letters and one more`);
     const either = tiles.find((tile) => alsoRight(word).includes(tile));
@@ -151,9 +157,7 @@ for (const p of patterns) {
     steps.forEach(({ word, decoy }, i) => decoy && tryOut(chainTry(i ? steps[i - 1].word : start, word, decoy), `${decoy} for ${word}`));
   }
   for (const { word, tiles } of p.spelling) {
-    const left = [...tiles];
-    [...word].forEach((letter) => left.splice(left.indexOf(letter), left.includes(letter) ? 1 : 0));
-    const [spare] = left;
+    const [spare] = spareTiles(word, tiles);
     // *c or k* offers the other letter on purpose, so there it only stands in for its partner.
     const partner = p.choosesSpelling ? { c: 'k', k: 'c' }[spare] : undefined;
     if (spare) spellingTries(word, spare, partner).forEach((made) => tryOut(made, `the spare ${spare} for ${word}`));
