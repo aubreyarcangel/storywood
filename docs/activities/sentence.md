@@ -61,8 +61,8 @@ sentence that breaks a rule fails the tests.
 ## Pictures
 
 Six patterns with ten sentences each would be 240 separate pictures if every one were drawn whole. Most should be **put
-together from pieces** instead: one cut-out per creature, person or object, and each place drawn once with its front edge
-as a separate layer, so that something can go in it. The silly sentence needs those same pieces anyway. A sentence with an
+together from pieces** instead: one cut-out per creature, person or object, and each place drawn once. `src/activities/sentence/places.ts` says where
+in each picture someone goes in or on it, and whoever is in it is cut off at its near rim. The silly sentence needs those same pieces anyway. A sentence with an
 action (*The man ran.*) can use a whole picture.
 
 **Who may be where.** Each place lists what may go in it and on it: people, animals or things. What is not listed is not
@@ -75,8 +75,8 @@ and hole are left out, because by chance they could show someone caught, stuck o
 **Reading everything first.** The owner reads all content before a child does. A silly sentence is the child's own, but it
 can only be one from a finite list. The tests write that list to `content/every-silly-sentence.md` for the owner to read.
 
-**Stand-ins.** Every picture is an emoji for now. In this activity `ScenePicture` is the only thing that draws one, so the art replaces that
-file and `standInPictures.ts`.
+**Stand-ins.** A picture that is not made yet is shown in emoji. If one of a question's four is missing, all four are emoji,
+so that none stands out. `ScenePicture` is the only thing that draws either kind.
 
 ## What is judgement and what is evidence
 
