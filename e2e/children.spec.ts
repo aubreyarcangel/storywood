@@ -1,6 +1,8 @@
+import { readdirSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
+import { MOST_STARTING_QUESTIONS } from '../src/record/starting-check'
 
 const savedChildren = (page: Page) =>
   page.evaluate(() => JSON.parse(localStorage.getItem('storywood') ?? '{"children":[]}').children)
@@ -10,13 +12,16 @@ test('a new child answers the starting check by ear, and it finds what they have
   await page.goto('/')
   await page.getByLabel('Name').fill('Ada')
   await page.getByRole('button', { name: 'Start' }).click()
-  const patterns = 6
-  for (let asked = 1; asked <= patterns * 2; asked++) {
+  const patterns = readdirSync('content/patterns').length
+  const thanks = page.getByRole('heading', { name: 'Now I know where we can start.' })
+  for (let asked = 1; asked <= MOST_STARTING_QUESTIONS && !(await thanks.isVisible()); asked++) {
     await expect.poll(async () => (await voice.spoken()).length, { intervals: [50] }).toBe(asked)
+    // The last answer is thanked in place of another question.
+    if (await thanks.isVisible()) break
     const word = (await voice.spoken()).at(-1)!.replace(/^Tap (.*)\.$/, '$1')
     await page.getByRole('button', { name: word, exact: true }).click()
   }
-  await expect(page.getByRole('heading', { name: 'Now I know where we can start.' })).toBeVisible()
+  await expect(thanks).toBeVisible()
   await page.locator('.big-button').click()
   await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
   const { patterns: found } = (await savedChildren(page))[0].record

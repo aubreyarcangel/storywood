@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import type { Point } from './layout'
-import { LanternArt } from './standInArt'
+import { LanternArt } from './pictures'
 
 /** Where the lantern last stood on each screen, as a share of its width, so that it can travel from there. */
 const lastStood = new Map<string, Point>()

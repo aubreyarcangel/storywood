@@ -5,9 +5,11 @@ import './ui/question.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './app/App'
+import { keepUpToDate } from './app/updates'
 import { wakeOnFirstTap } from './voice/voice'
 
 wakeOnFirstTap()
+keepUpToDate()
 
 const root = document.getElementById('root')
 if (!root) throw new Error('index.html has no #root')

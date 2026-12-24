@@ -49,7 +49,8 @@ function changes(a, b) {
 
 const taught = new Set('b c d f g h j k l m n p r s t v w x y z ll'.split(' '));
 for (const p of patterns) {
-  p.graphemes.forEach((g) => taught.add(g));
+  // A pattern may teach a spelling's other sound too, such as the th of *this* (`th:dh`).
+  for (const g of p.graphemes) [g, ...p.sounds.map((sound) => `${g}:${sound}`)].forEach((part) => taught.add(part));
   const known = (word) => words[word]?.split(' ').every((part) => part === 'se:s' || part === 's:z' || taught.has(part) ||
     (['ch', 'th'].includes(part) && p.words.includes(word)));
 
@@ -63,6 +64,12 @@ for (const p of patterns) {
       expect(words[word], `${p.id}: chain word ${word} has no parts`);
       if (i) expect(changes(chain[i - 1], word) === 1, `${p.id}: ${chain[i - 1]} to ${word} is not one letter`);
     });
+  }
+  for (const { word, others } of p.closeWords?.sets ?? []) {
+    const all = [word, ...others];
+    expect(others.length === 2 || others.length === 3, `${p.id}: ${word} needs two or three close words`);
+    expect(new Set(all).size === all.length, `${p.id}: a close word for ${word} is there twice`);
+    for (const one of all) expect(words[one], `${p.id}: close word ${one} has no parts`);
   }
   for (const { word, other } of p.pairs) {
     expect(words[word] && words[other], `${p.id}: ${word} or ${other} has no parts`);

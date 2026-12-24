@@ -12,21 +12,30 @@
 }
 
 .wood-deep {
-  background: #1f5d4e;
+  background: var(--wood-deep);
 }
 
 .wood-inside {
-  background: #a9d8d3;
+  background: var(--wood-mid);
 }
 
-.wood-far-grass {
-  fill: #5f9d5c;
+.wood-shade {
+  fill: var(--wood-deep);
+  opacity: 0.75;
 }
 
 .wood-path {
   fill: none;
   stroke: #e9d9a8;
   stroke-linecap: round;
+}
+
+.wood-stitches {
+  fill: none;
+  stroke: #b98a4a;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 14 16;
 }
 
 .tap {
@@ -51,7 +60,7 @@
 
 .tile-label {
   font: 700 54px var(--font-reading);
-  fill: #4b2a12;
+  fill: var(--ink);
   text-anchor: middle;
 }
 

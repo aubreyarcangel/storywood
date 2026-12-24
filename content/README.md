@@ -6,6 +6,9 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `tricky-words.json`: words taught by themselves, spelled the same way in `parts`. `odd` holds the letters that do not say what they should.
 - `patterns/<id>.json`: a pattern's lesson, words, pairs, chains, spelling tiles and sentences. A chain step that takes a
   letter away has no decoy. A wrong tile never lands, so a tray never shows a word that is not in the list.
+- `closeWords` in a pattern holds sets for the starting check. A child hears `word`, and `others` are two or three real words
+  that only the pattern tells apart from it (*cat*, not *cut* or *cot*). It has its own `approval`. Until that is
+  `approved`, or where there are fewer than three sets, the check uses the pairs.
 - `pieces.json`: who and where the pictures and silly sentences can use. A place lists who may be in it or on it. What is not
   listed is not allowed. `"silly": false` keeps a piece out of silly sentences. `every-silly-sentence.md` lists all of those.
 

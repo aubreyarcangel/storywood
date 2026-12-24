@@ -21,8 +21,9 @@ design interview, so read it first.
 
 `npm run dev` runs the app. `npm run check` runs the types, lint, unit tests and build. `npm run e2e` plays through the app
 at iPad and phone size. Run both before pushing.
-`npm run one-page` builds a page that can be hosted anywhere, in `dist-page/`, to share before there is a live site.
-`npm run voice:list` prints everything to record for the pattern lessons.
+`npm run one-page` builds a page and one file of recordings that can be hosted anywhere, in `dist-page/`, to share before there is a live site.
+`npm run drafts` prints what the live site would leave out, and what stops it from going live (`docs/hosting.md`).
+After changing `content/`, record what is new: `tools/voice/README.md`.
 
 | Folder | What it holds |
 |---|---|
@@ -34,9 +35,10 @@ at iPad and phone size. Run both before pushing.
 | `src/wood/` | The wood |
 | `src/ui/` | Shared pieces, such as `SoundedWord`, and the colors and sizes in `base.css` |
 | `src/app/` | Joins them together: addresses, the catalog the rules read, and what activities report going into the record |
-| `tools/pictures/` | `npm run pictures` cuts sheets of made pictures into pieces with see-through backgrounds |
+| `tools/pictures/` | `npm run pictures` cuts sheets of made pictures into pieces with see-through backgrounds, and `npm run icon` makes the home screen icon |
 
-- Content marked `draft` is left out of the live site and shown everywhere else. The live site cannot be built while a file every activity shares, such as `lines.json`, is a draft. Only the owner's yes makes it `approved`.
+- Content marked `draft` is left out of the live site and shown everywhere else. A draft that cannot be left out, such as the
+  words on buttons, stops the live site from building. Only the owner's yes makes it `approved`.
 - Report only a child's first answer to a question, as `unheard` when `say` did not answer `heard`. The record's rules decide
   what it is worth.
 

@@ -44,7 +44,11 @@ export interface Pattern {
   lesson: Lesson
   /** Two words that differ only by the pattern. The voice asks for either. */
   pairs: readonly Pair[]
+  /** For the starting check. It uses the pairs where there are not enough of these. */
+  closeWords: CloseWords
   chains: readonly Chain[]
+  /** For a pattern whose letters have a second sound: words where the first one does not make a word. */
+  otherSound: OtherSound | undefined
   /** Words to spell, with their tiles in the order they are laid out. */
   spelling: readonly SpellingWord[]
   /** The sentence that ends the activity. */
@@ -56,6 +60,31 @@ export interface Lesson {
   lines: readonly string[]
   /** Words that show the pattern, for the child to tap and hear. */
   words: readonly Word[]
+}
+
+/** Approved apart from the pattern, because they can be written long after it. */
+export interface CloseWords {
+  approval: Approval
+  sets: readonly CloseSet[]
+}
+
+/** Words that sound so alike that only the pattern tells them apart: *cat*, not *cut* or *cot*. */
+export interface CloseSet {
+  word: Word
+  others: readonly Word[]
+}
+
+export interface OtherSound {
+  /** What the voice says when the usual sound has not made a word. */
+  line: string
+  words: readonly TwoTries[]
+}
+
+/** A word to try twice: *snow* with the sound in *cow*, then with its own. */
+export interface TwoTries {
+  word: Word
+  /** The sounds of the first try, one for each part of the word. */
+  firstTry: readonly SoundId[]
 }
 
 export interface Pair {

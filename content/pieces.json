@@ -253,6 +253,146 @@
       "word": "gown",
       "kind": "thing",
       "pattern": "ou"
+    },
+    {
+      "id": "duck",
+      "word": "duck",
+      "kind": "animal",
+      "pattern": "ck",
+      "silly": false
+    },
+    {
+      "id": "sock",
+      "word": "sock",
+      "kind": "thing",
+      "pattern": "ck",
+      "silly": false
+    },
+    {
+      "id": "rock",
+      "word": "rock",
+      "kind": "thing",
+      "pattern": "ck",
+      "silly": false
+    },
+    {
+      "id": "lock",
+      "word": "lock",
+      "kind": "thing",
+      "pattern": "ck",
+      "silly": false
+    },
+    {
+      "id": "clock",
+      "word": "clock",
+      "kind": "thing",
+      "pattern": "ck",
+      "silly": false
+    },
+    {
+      "id": "block",
+      "word": "block",
+      "kind": "thing",
+      "pattern": "ck",
+      "silly": false
+    },
+    {
+      "id": "stick",
+      "word": "stick",
+      "kind": "thing",
+      "pattern": "ck",
+      "silly": false
+    },
+    {
+      "id": "chick",
+      "word": "chick",
+      "kind": "animal",
+      "pattern": "ch",
+      "silly": false
+    },
+    {
+      "id": "chimp",
+      "word": "chimp",
+      "kind": "animal",
+      "pattern": "ch",
+      "silly": false
+    },
+    {
+      "id": "chip",
+      "word": "chip",
+      "kind": "thing",
+      "pattern": "ch",
+      "silly": false
+    },
+    {
+      "id": "moth",
+      "word": "moth",
+      "kind": "animal",
+      "pattern": "th",
+      "silly": false
+    },
+    {
+      "id": "kite",
+      "word": "kite",
+      "kind": "thing",
+      "pattern": "i_e",
+      "silly": false
+    },
+    {
+      "id": "bike",
+      "word": "bike",
+      "kind": "thing",
+      "pattern": "i_e",
+      "silly": false
+    },
+    {
+      "id": "lime",
+      "word": "lime",
+      "kind": "thing",
+      "pattern": "i_e",
+      "silly": false
+    },
+    {
+      "id": "king",
+      "word": "king",
+      "kind": "person",
+      "pattern": "ng",
+      "silly": false
+    },
+    {
+      "id": "ring",
+      "word": "ring",
+      "kind": "thing",
+      "pattern": "ng",
+      "silly": false
+    },
+    {
+      "id": "mule",
+      "word": "mule",
+      "kind": "animal",
+      "pattern": "u_e",
+      "silly": false
+    },
+    {
+      "id": "cube",
+      "word": "cube",
+      "kind": "thing",
+      "pattern": "u_e",
+      "silly": false
+    },
+    {
+      "id": "tube",
+      "word": "tube",
+      "kind": "thing",
+      "pattern": "u_e",
+      "silly": false
+    },
+    {
+      "id": "flute",
+      "word": "flute",
+      "kind": "thing",
+      "pattern": "u_e",
+      "silly": false
     }
   ],
   "places": [
@@ -665,6 +805,138 @@
         "thing"
       ],
       "pattern": "ou"
+    },
+    {
+      "id": "rock",
+      "word": "rock",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "ck",
+      "silly": false
+    },
+    {
+      "id": "truck",
+      "word": "truck",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "ck",
+      "silly": false
+    },
+    {
+      "id": "block",
+      "word": "block",
+      "in": [],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "ck",
+      "silly": false
+    },
+    {
+      "id": "bench",
+      "word": "bench",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "ch",
+      "silly": false
+    },
+    {
+      "id": "chest",
+      "word": "chest",
+      "in": [
+        "thing"
+      ],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "ch",
+      "silly": false
+    },
+    {
+      "id": "bath",
+      "word": "bath",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "th",
+      "silly": false
+    },
+    {
+      "id": "path",
+      "word": "path",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "th",
+      "silly": false
+    },
+    {
+      "id": "slide",
+      "word": "slide",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "i_e",
+      "silly": false
+    },
+    {
+      "id": "bike",
+      "word": "bike",
+      "in": [],
+      "on": [
+        "animal",
+        "person"
+      ],
+      "pattern": "i_e",
+      "silly": false
+    },
+    {
+      "id": "hive",
+      "word": "hive",
+      "in": [
+        "animal"
+      ],
+      "on": [],
+      "pattern": "i_e",
+      "silly": false
+    },
+    {
+      "id": "swing",
+      "word": "swing",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "ng",
+      "silly": false
     }
   ]
 }

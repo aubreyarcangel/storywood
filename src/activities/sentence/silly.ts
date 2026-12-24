@@ -69,8 +69,14 @@ export const isFinished = (silly: Silly): silly is Required<Silly> => nextBlank(
 export function sillyText({ who, relation, place }: Silly): string {
   if (!who) return ''
   if (!relation || !place) return `The ${who.word.text}`
-  return `The ${who.word.text} is ${relation} the ${place.word.text}.`
+  return sillyHalves({ who, relation, place }).join(' ')
 }
+
+/** A finished sentence as the voice says it. It is recorded in two halves, because whole there would be 1,600 of them. */
+export const sillyHalves = ({ who, relation, place }: Required<Silly>): [string, string] => [
+  `The ${who.word.text} is ${relation}`,
+  `the ${place.word.text}.`,
+]
 
 /** The picture of a finished sentence. */
 export const sillyPicture = ({ who, relation, place }: Required<Silly>): Picture => ({
