@@ -160,5 +160,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Reading first allowed four checks in a row | `offer.test.ts` |
 | Two finished stories would have gone live before the lessons that teach their words | `stories.test.ts`, `drafts.test.ts` |
 | GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
+| The moose cook's antlers vanished into his white hat, and his dark, short face could read as a person. The pig is the cook now | "Pictures match the words" in `docs/content-review.md` |
 | A hatching magpie looked like a crow, and a hatching fawn was grayer than when grown | "Pictures match the words" in `docs/content-review.md` |
 | Safari's engine crashed in tests when a recording was loaded and dropped at once | `fakeVoice.ts` loads none |
