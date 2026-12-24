@@ -63,6 +63,35 @@
       "other": "pig"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "duck",
+        "others": [
+          "dock",
+          "deck",
+          "dug"
+        ]
+      },
+      {
+        "word": "lock",
+        "others": [
+          "lick",
+          "lake",
+          "log"
+        ]
+      },
+      {
+        "word": "back",
+        "others": [
+          "bake",
+          "bike",
+          "bag"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "sock",

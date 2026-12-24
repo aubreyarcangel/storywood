@@ -63,6 +63,35 @@
       "other": "cat"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "chip",
+        "others": [
+          "chop",
+          "ship",
+          "sip"
+        ]
+      },
+      {
+        "word": "chin",
+        "others": [
+          "chain",
+          "shin",
+          "thin"
+        ]
+      },
+      {
+        "word": "much",
+        "others": [
+          "match",
+          "mush",
+          "mud"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "shop",

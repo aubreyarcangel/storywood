@@ -107,6 +107,34 @@
       "other": "leg"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "pot",
+        "others": [
+          "pat",
+          "pet",
+          "pit"
+        ]
+      },
+      {
+        "word": "dig",
+        "others": [
+          "dog",
+          "dug"
+        ]
+      },
+      {
+        "word": "net",
+        "others": [
+          "not",
+          "nut",
+          "note"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "pig",

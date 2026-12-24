@@ -71,6 +71,35 @@
       "other": "bug"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "cat",
+        "others": [
+          "cut",
+          "cot",
+          "cute"
+        ]
+      },
+      {
+        "word": "tap",
+        "others": [
+          "top",
+          "tip",
+          "tape"
+        ]
+      },
+      {
+        "word": "fan",
+        "others": [
+          "fin",
+          "fun",
+          "fine"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "cat",
