@@ -88,7 +88,7 @@ export function App() {
   }
   return (
     <>
-      <Wood patterns={shown} catalog={catalog} record={record} today={today} lantern={lantern} onGo={go} />
+      <Wood patterns={shown} all={patterns} catalog={catalog} record={record} today={today} lantern={lantern} onGo={go} />
       <GradeButtons key={child.id} patterns={patterns} chosen={child.grades} onChoose={saving.showGrades} />
       <WhoIsReading onGo={go} />
     </>

@@ -113,8 +113,7 @@ It is left out here on purpose, because few short words use it. *These* can be a
 
 ## What the wood needs
 
-The owner chose seven fuller clearings, of up to 12 nests each. Endings, long words and word parts alone are 22 patterns, so they need two clearings, which makes
-eight. Which patterns share a clearing is not settled.
+Eight clearings of up to 12 nests. Which pattern goes in which is proposed in `docs/wood.md`. Patterns 13 to 39 fit in the seven clearings that have pictures. Pattern 40 needs the eighth.
 
 ## Sources
 

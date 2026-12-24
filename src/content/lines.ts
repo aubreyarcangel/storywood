@@ -1,7 +1,8 @@
 import written from '../../content/lines.json'
 import gradeFile from '../../content/grade-lines.json'
 import sentenceFile from '../../content/sentence-lines.json'
-import type { Grade, Word } from './types'
+import newClearings from '../../content/new-clearing-names.json'
+import type { ClearingId, Grade, Word } from './types'
 
 export type LineName = keyof typeof written.pattern
 
@@ -20,7 +21,7 @@ export const checkLines = written.checks
 
 /** What the app says and shows about who is playing, and names for the places in the wood. */
 export const childrenLines = written.children
-export const placeNames = written.places
+export const placeNames: Record<ClearingId | 'wood' | 'sentences' | 'treehouse', string> = { ...written.places, ...newClearings.names }
 /** The buttons that choose which grades the wood shows. */
 export const gradeLines: Record<Grade, { button: string; name: string }> & { choose: string } = gradeFile
 export const emptySpace = written.progress.empty

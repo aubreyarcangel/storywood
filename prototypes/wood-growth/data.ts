@@ -1,25 +1,48 @@
-/** PROTOTYPE. The approved order of patterns (docs/pattern-order.md), with stand-in tiles and two ways to group them. */
+/** PROTOTYPE. The 82 patterns (docs/pattern-order.md), with proposed tiles and a proposed way to group them. */
 import type { ClearingId, Grade } from '../../src/content/types'
+import type { Spot } from '../../src/wood/layout'
 
-const TILES =
-  'a|e i o u|sh|a_e|o_e|ou ow|ck|ch|th|i_e|ng|u_e|bl fr|nd st|ff ll|nk|qu wh|all|s es|go he|ee|ea|ai ay|oa ow|ing ed|str|igh y|old|ar|or|er ir|y ey|sunset|oo|oo|oi oy|aw au|ew ue|oe ie|tch|ce ge|rabbit|tiger|le|hopping|er est|teacher|air ear|wa wor|kn wr|ph gh|eigh|un re|ful ly|n’t'.split('|')
+/** Every pattern in its order: its number in docs/pattern-order.md, its tile and its grade. The tiles after the twelfth are proposals. */
+const ORDER: readonly (readonly [string, string, Grade])[] = [
+  ['1', 'a', 'K'], ['2a', 'i', 'K'], ['2b', 'o', 'K'], ['2c', 'u', 'K'], ['2d', 'e', 'K'], ['2', 'e i o u', 'K'], ['3', 'sh', 'K'], ['4', 'a_e', '1'], ['5', 'o_e', '1'],
+  ['6', 'ou ow', '2'], ['7', 'ck', 'K'], ['8', 'ch', 'K'], ['9', 'th', 'K'], ['10', 'i_e', '1'], ['11', 'ng', '1'], ['12', 'u_e', '1'],
+  ['13', 'fr cl', '1'], ['14', 'st mp', '1'], ['15', 'ff ll', '1'], ['16', 'c k', '1'], ['17', 'nk', '1'], ['18', 'qu', '1'], ['19', 'wh', '1'], ['20', 'all', '1'],
+  ['21', '-s', '1'], ['22', '-es', '1'], ['23', 'go he', '1'], ['24', 'ee', '1'], ['25', 'ea', '1'], ['26', 'ai ay', '1'], ['27', 'oa', '1'], ['28', 'ow oe', '1'],
+  ['29', '-ing', '1'], ['30', '-ed', '1'], ['31', 'str spl', '1'], ['32', 'igh', '1'], ['33', 'my', '1'], ['34', 'old ind', '1'], ['35', 'ar', '1'], ['36', 'or', '1'],
+  ['37', 'ore oar', '1'], ['38', 'er ir', '1'], ['39', 'y ey', '1'], ['40', 'sunset', '1'], ['41', 'moon', '2'], ['42', 'book', '2'], ['43', 'oi oy', '2'], ['44', 'aw au', '2'],
+  ['45', 'al', '2'], ['46', 'ew ue', '2'], ['47', 'ie', '2'], ['48', 'tch', '2'], ['49', 'dge', '2'], ['50', 'ce ci', '2'], ['51', 'ge gi', '2'], ['52', 'rabbit', '2'],
+  ['53', 'tiger', '2'], ['54', 'away', '2'], ['55', '-le', '2'], ['56', 'hopping', '2'], ['57', 'hoping', '2'], ['58', '-est', '2'], ['59', 'happier', '2'], ['60', 'dollar', '2'],
+  ['61', 'teacher', '2'], ['62', 'air are', '2'], ['63', 'ear eer', '2'], ['64', 'wa wor', '2'], ['65', 'kn gn', '2'], ['66', 'wr', '2'], ['67', 'mb st', '2'], ['68', 'ph gh', '2'],
+  ['69', 'school', '2'], ['70', 'eigh', '2'], ['71', 'ough', '2'], ['72', 'un- dis', '2'], ['73', 're-', '2'], ['74', '-ful', '2'], ['75', '-ly', '2'], ['76', '-ness', '2'],
+  ['77', 'n’t', '2'], ['78', '’ll ’m', '2'],
+]
 
-const KINDERGARTEN = [1, 2, 3, 7, 8, 9]
-const gradeOf = (n: number): Grade => (KINDERGARTEN.includes(n) ? 'K' : n === 6 || n > 33 ? '2' : '1')
+export const EVERY = ORDER.length
 
 /** Only the first twelve have a creature, so the rest borrow one. */
 const DRAWN = ['short-a', 'short-vowels', 'sh', 'a_e', 'o_e', 'ou', 'ck', 'ch', 'th', 'i_e', 'ng', 'u_e']
 
+const IDS: Record<string, string> = { '1': 'short-a', '2': 'short-vowels', '3': 'sh', '4': 'a_e', '5': 'o_e', '6': 'ou', '7': 'ck', '8': 'ch', '9': 'th', '10': 'i_e', '11': 'ng', '12': 'u_e' }
+
+/** The live twelve first, then the others as they will be made: 13 to 78, and the single short vowels last. */
+const MADE = [...ORDER].sort((a, b) => (/[a-d]/.test(a[0]) ? 1000 : Number.parseInt(a[0])) - (/[a-d]/.test(b[0]) ? 1000 : Number.parseInt(b[0]))).map(([number]) => number)
+
 export interface Nest {
+  number: string
+  /** Its place in the order in which patterns are made, from 1. */
   n: number
   label: string
   grade: Grade
   creature: string
 }
 
-export const nest = (n: number): Nest => ({ n, label: TILES[n - 1]!, grade: gradeOf(n), creature: DRAWN[(n - 1 + Math.floor((n - 1) / 12) * 5) % 12]! })
+export function nest(number: string): Nest {
+  const n = MADE.indexOf(number) + 1
+  const [, label, grade] = ORDER.find(([one]) => one === number)!
+  return { number, n, label, grade, creature: IDS[number] ?? DRAWN[(n - 1 + Math.floor((n - 1) / 12) * 5) % 12]! }
+}
 
-/** A made picture. The two versions with fourteen clearings tint some to stand in for pictures that were never made. */
+/** A made picture, tinted where there is none yet. */
 export interface Land {
   base: ClearingId
   trees?: string
@@ -32,47 +55,24 @@ const GREEN: Land = { base: 'short-vowels' }
 const BIRCH: Land = { base: 'two-letters-one-sound' }
 const PLUM: Land = { base: 'magic-e' }
 const AUTUMN: Land = { base: 'gliding-vowels' }
-const BLOSSOM: Land = { base: 'magic-e', trees: 'hue-rotate(12deg) brightness(2.1) saturate(.75)', grass: 'hue-rotate(-95deg) brightness(1.35) saturate(.7)' }
-const LAKE: Land = { base: 'two-letters-one-sound', trees: 'hue-rotate(45deg) brightness(1.7) saturate(1.3)', grass: 'hue-rotate(40deg) brightness(1.7) saturate(1.2)' }
-const SAND: Land = { base: 'gliding-vowels', trees: 'hue-rotate(-28deg) saturate(1.1) brightness(.85)', grass: 'hue-rotate(-42deg) brightness(1.25) saturate(.8)' }
-const LILAC: Land = { base: 'magic-e', trees: 'hue-rotate(-55deg) brightness(1.7) saturate(.8)', grass: 'hue-rotate(170deg) brightness(1.3) saturate(.5)' }
 const LIME: Land = { base: 'short-vowels', trees: 'hue-rotate(-12deg) brightness(1.8)', grass: 'hue-rotate(-20deg) brightness(1.3)' }
-const SNOW: Land = { base: 'two-letters-one-sound', trees: 'saturate(.35) brightness(2.3)', grass: 'saturate(.3) brightness(2.6)' }
-const TEAL: Land = { base: 'short-vowels', trees: 'hue-rotate(75deg) brightness(1.25)', grass: 'hue-rotate(80deg) brightness(1.05) saturate(.8)' }
-const RED: Land = { base: 'gliding-vowels', trees: 'hue-rotate(-42deg) brightness(.75) saturate(1.2)', grass: 'hue-rotate(-60deg) brightness(1) saturate(.7)' }
-const ROSE: Land = { base: 'magic-e', trees: 'hue-rotate(35deg) brightness(1.6)', grass: 'hue-rotate(-75deg) brightness(1.1) saturate(.8)' }
-const NIGHT: Land = { base: 'two-letters-one-sound', trees: 'hue-rotate(90deg) brightness(1.3)', grass: 'hue-rotate(80deg) brightness(1.2)' }
 
 export interface Group {
+  spot: Exclude<Spot, 'treehouse'>
   land: Land
-  patterns: readonly number[]
+  patterns: readonly string[]
 }
 
-/** Seven clearings by kind of spelling. The four that exist keep their patterns. */
-export const SEVEN: readonly Group[] = [
-  { land: GREEN, patterns: [1, 2, 7, 13, 14, 15, 18, 26] },
-  { land: BIRCH, patterns: [3, 8, 9, 11, 16, 17, 40, 41, 50, 51] },
-  { land: PLUM, patterns: [4, 5, 10, 12, 20, 27, 28, 32] },
-  { land: { base: 'short-vowels', made: 'blossom' }, patterns: [21, 22, 23, 24, 39, 52] },
-  { land: { base: 'short-vowels', made: 'sand' }, patterns: [29, 30, 31, 48, 49] },
-  { land: AUTUMN, patterns: [6, 34, 35, 36, 37, 38] },
-  { land: { base: 'short-vowels', made: 'fir' }, patterns: [19, 25, 33, 42, 43, 44, 45, 46, 47, 53, 54, 55] },
-]
+const group = (spot: Group['spot'], land: Land, patterns: string): Group => ({ spot, land, patterns: patterns.split(' ') })
 
-/** Fourteen clearings of up to four, as today. */
-export const FOURTEEN: readonly Group[] = [
-  { land: GREEN, patterns: [1, 2, 7, 18] },
-  { land: BIRCH, patterns: [3, 8, 9, 11] },
-  { land: PLUM, patterns: [4, 5, 10, 12] },
-  { land: AUTUMN, patterns: [6, 36, 39, 52] },
-  { land: LIME, patterns: [13, 14, 15, 26] },
-  { land: LAKE, patterns: [16, 17, 40, 41] },
-  { land: BLOSSOM, patterns: [21, 22, 23, 24] },
-  { land: SAND, patterns: [19, 25, 45, 46] },
-  { land: NIGHT, patterns: [20, 27, 28, 32] },
-  { land: ROSE, patterns: [29, 30, 31, 48] },
-  { land: SNOW, patterns: [33, 42, 43, 44] },
-  { land: TEAL, patterns: [34, 35, 37, 38] },
-  { land: LILAC, patterns: [47, 53, 54, 55] },
-  { land: RED, patterns: [49, 50, 51] },
+/** Eight clearings by kind of spelling. The four that exist keep their patterns. The last one's pictures are not made. */
+export const EIGHT: readonly Group[] = [
+  group('short-vowels', GREEN, '1 2a 2b 2c 2d 2 7 13 14 15 31 48'),
+  group('two-letters-one-sound', BIRCH, '3 8 9 11 17 18 19 65 66 67 68 69'),
+  group('magic-e', PLUM, '4 5 10 12 16 49 50 51'),
+  group('long-vowels', { base: 'short-vowels', made: 'blossom' }, '23 24 25 26 27 28 32 33 34 39 47 70'),
+  group('gliding-vowels', AUTUMN, '6 20 41 42 43 44 45 46 71'),
+  group('vowels-with-r', { base: 'short-vowels', made: 'sand' }, '35 36 37 38 60 62 63 64'),
+  group('word-endings', { base: 'short-vowels', made: 'fir' }, '21 22 29 30 56 57 58 59 61 74 75 76'),
+  group('long-words', LIME, '40 52 53 54 55 72 73 77 78'),
 ]

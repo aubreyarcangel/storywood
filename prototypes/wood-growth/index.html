@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <!--
-  PROTOTYPE, throw away. The question: how does the wood grow from 12 patterns to 55?
-  Run `npm run dev` and open /prototypes/wood-growth/?version=full&patterns=55
-    version   full (seven clearings that fill up), small (fourteen small clearings), trail (a tall wood to scroll)
-    patterns  any number up to 55
-    inside    a clearing's number, to walk into it (full only)
-    whole     draws all of the trail at once (trail only)
-  Tinted trees and grass, repeated creatures and the new tiles are stand-ins. Nothing here has been approved for a child to read.
+  PROTOTYPE, throw away. What the wood looks like with more patterns than there are. Places and sizes come from the app's own `src/wood/layout.ts`.
+  Run `npm run dev` and open /prototypes/wood-growth/?patterns=82
+    patterns  how many, in the order they will be made, up to 82
+    inside    a clearing to walk into, such as short-vowels
+    grades    such as K or 1,2
+    app       draws it with the app's own Wood and Clearing instead, which have no eighth clearing yet
+  The eighth clearing, long-words, has no pictures yet, so it borrows tinted ones. Creatures repeat after the twelfth pattern. The tiles
+  after the twelfth and the groups have not been approved. The two other versions the owner chose from are in this folder's history (c864209).
 -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Storywood: how the wood grows</title>
+    <title>Storywood: the wood with 82 patterns</title>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
   </head>
   <body>

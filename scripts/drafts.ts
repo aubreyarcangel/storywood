@@ -16,6 +16,10 @@ export interface ContentFile {
   approval: string
   /** A pattern's sentences. */
   sentences?: readonly WrittenSentence[]
+  /** The clearing a pattern is in. */
+  clearing?: string
+  /** The clearings that this file names. */
+  names?: readonly string[]
 }
 
 interface WrittenSentence {
@@ -25,7 +29,7 @@ interface WrittenSentence {
 
 const isPattern = (file: string) => file.startsWith('patterns/')
 /** What `src/content/` hides when it is a draft. */
-const canBeLeftOut = (file: string) => isPattern(file) || file === 'pieces.json' || (file.startsWith('stories/') && file !== 'stories/lines.json')
+const canBeLeftOut = (file: string) => isPattern(file) || file === 'pieces.json' || file === 'new-clearing-names.json' || (file.startsWith('stories/') && file !== 'stories/lines.json')
 
 export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; stops: string[] } {
   const drafts = files.filter(({ approval }) => approval !== 'approved').map(({ file }) => file)
@@ -34,6 +38,10 @@ export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; st
   for (const { file, approval, sentences } of files) {
     if (approval === 'approved' && sentences && !sentences.some((sentence) => sentence.approval === 'approved')) stops.push(`${file} has no approved sentence`)
   }
+  const unnamed = files.filter(({ approval }) => approval !== 'approved').flatMap(({ names = [] }) => names)
+  for (const { file, approval, clearing } of files) {
+    if (approval === 'approved' && clearing && unnamed.includes(clearing)) stops.push(`${file} is in a clearing whose name is a draft`)
+  }
   return { leftOut: drafts.filter(canBeLeftOut), stops }
 }
 
@@ -41,6 +49,8 @@ interface Written {
   approval?: string
   sentences?: WrittenSentence[]
   closeWords?: { approval: string }
+  clearing?: string
+  names?: Record<string, string>
 }
 
 /** What an approved pattern goes live without. A draft pattern takes all of its own with it. */
@@ -58,7 +68,7 @@ function contentFiles(): ContentFile[] {
     .sort()
     .flatMap((file) => {
       const written = JSON.parse(readFileSync(join(folder, file), 'utf8')) as Written
-      return written.approval === undefined ? [] : [{ file: file.replaceAll('\\', '/'), approval: written.approval, sentences: written.sentences }, ...draftParts(file, written)]
+      return written.approval === undefined ? [] : [{ file: file.replaceAll('\\', '/'), approval: written.approval, sentences: written.sentences, clearing: written.clearing, names: written.names && Object.keys(written.names) }, ...draftParts(file, written)]
     })
 }
 
