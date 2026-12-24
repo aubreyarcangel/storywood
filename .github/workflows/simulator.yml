@@ -7,7 +7,7 @@ permissions:
 jobs:
   ipad:
     runs-on: macos-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -19,7 +19,7 @@ jobs:
       - run: |
           mkdir shots
           ID=$(xcrun simctl list devices available | grep 'iPad (A16)' | head -1 | grep -oE '[0-9A-F-]{36}')
-          xcrun simctl boot $ID; xcrun simctl bootstatus $ID | tail -1; open -a Simulator
+          xcrun simctl boot $ID; xcrun simctl bootstatus $ID | tail -1; open -a Simulator; sleep 60
           export PATH=$PATH:/tmp/v/bin
           python3 sim/play.py $ID
       - if: always()

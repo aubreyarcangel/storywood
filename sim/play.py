@@ -21,7 +21,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         self.send_response(204); self.end_headers()
 s=http.server.ThreadingHTTPServer(('',4173),functools.partial(H,directory='dist')); threading.Thread(target=s.serve_forever,daemon=True).start()
 def sh(*a):
-    r=subprocess.run(a,capture_output=True,text=True,timeout=60)
+    r=subprocess.run(a,capture_output=True,text=True,timeout=240)
     if r.returncode: print('  sh',a[:4],r.stderr[-300:])
 def shot(n): sh('xcrun','simctl','io',ID,'screenshot',f'shots/{n}.png')
 def open_(h): sh('xcrun','simctl','openurl',ID,'http://localhost:4173/#/'+h); time.sleep(5)
@@ -36,7 +36,9 @@ def out(n):
 def step(n,f):
     try: f()
     except Exception as e: print('!!',n,repr(e)[:300])
-    out(n); shot(n)
+    out(n)
+    try: shot(n)
+    except Exception as e: print('no picture',repr(e)[:80])
 def new():
     open_(''); time.sleep(8); print(state.get('inner')); tap('input'); time.sleep(2); sh('idb','ui','text','--udid',ID,'Ada'); time.sleep(1); shot('typing'); out('typed'); tap('.big-button'); time.sleep(5)
 def check():
@@ -55,4 +57,10 @@ def away():
 def lock():
     tap('.hear-button'); time.sleep(.3); sh('idb','ui','button','--udid',ID,'LOCK'); time.sleep(4); sh('idb','ui','button','--udid',ID,'LOCK'); time.sleep(1); sh('idb','ui','button','--udid',ID,'HOME'); time.sleep(5)
 def wood(): open_(''); tap('.tap',0); time.sleep(3)
+for i in range(6):
+    try: open_('')
+    except Exception as e: print('slow start',repr(e)[:80])
+    time.sleep(15)
+    if state: break
+print('page reporting',bool(state),flush=True)
 for n,f in [('new-child',new),('check',check),('lesson',lesson),('held-word',held),('away-and-back',away),('wood',wood),('lock-and-back',lock)]: step(n,f)
