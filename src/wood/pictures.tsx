@@ -208,11 +208,13 @@ export function TileArt({ label, picture }: { label: string; picture?: string | 
   )
 }
 
-/** Leans a long, thin thing, such as a pencil, so that it is bigger on its sign. */
+/** A tall, thin thing, such as a pencil, leans this far, so that it is bigger on its sign. */
 const LEAN = 35
+/** How wide for its height a thing is when it counts as thin. */
+const THIN = 0.3
 
 function SignPicture({ piece: { file, width, height }, x, room }: { piece: Cutout; x: number; room: number }) {
-  const lean = width < height * 0.3 ? LEAN : 0
+  const lean = width < height * THIN ? LEAN : 0
   const [across, up] = [Math.cos((lean * Math.PI) / 180), Math.sin((lean * Math.PI) / 180)]
   const scale = Math.min(room / (width * across + height * up), (room - 2) / (width * up + height * across))
   return <image href={file} transform={`translate(${x} ${TILE / 2 - 1}) rotate(${lean})`} x={(-width * scale) / 2} y={(-height * scale) / 2} width={width * scale} height={height * scale} />

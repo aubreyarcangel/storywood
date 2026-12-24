@@ -1391,10 +1391,6 @@
     "width": 320,
     "height": 322
   },
-  "straw": {
-    "width": 183,
-    "height": 432
-  },
   "shawl": {
     "width": 320,
     "height": 194
@@ -1582,6 +1578,10 @@
   "purple-candy": {
     "width": 316,
     "height": 181
+  },
+  "straw": {
+    "width": 183,
+    "height": 432
   },
   "planter": {
     "width": 444,

@@ -104,6 +104,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A pronunciation or a picture was not American | `content/american.mjs`, American 6 and 7 |
 | Every nest had the same egg, so a child who could not read the signs could not tell them apart | `eggs.test.ts`, `signs.test.ts` |
 | The word on a nest's sign did not have the sign's letters, so "flag" stood beside "fr cl" | `signs.test.ts` |
+| A red bulb on a sign looked like a warning light, and red and white candy and a striped straw looked like Christmas | "Pictures match the words" in `docs/content-review.md` |
+| Letters could run off a sign, because the test worked from guessed letter widths | "every sign holds its letters" in `e2e/app.spec.ts` measures them |
 | A new lesson was left out of the recordings and checks, because it was not on the list of patterns | `content.test.ts` |
 
 ### Voice

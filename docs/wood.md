@@ -49,7 +49,7 @@ The owner asked how a child tells one nest from another without tapping, and cho
 
 - **Eggs.** Each has its creature's colors and marks, such as green with yellow spots for the snake. When it hatches, the broken shell matches. In Spell Book every
   page's egg had its own color but the same spots. `tools/pictures/eggs.ts` holds them, and says how to add one.
-  `eggs.test.ts` fails when a lesson has none, or when two look alike, in color or in gray.
+  `eggs.test.ts` fails when a lesson has none, or when two look alike, in color or in gray. A lesson after 54 that waits for its pictures may have none until it gets a creature.
 - **Pictures on the tiles inside a clearing.** The cut-out shows the word the voice says on the first tap, which is `example` in the pattern's file, so some
   examples changed to a word with a clear picture. *go he*, *-ing*, *-ed*, *old ild ind*, *sunset*, *aw au*, *tch* and *away* have letters alone, because no picture we have shows one of their words clearly. Spell Book's tiles had only letters.
 - The whole wood shows no tiles once a clearing is crowded, so there the eggs do the work.
@@ -61,6 +61,8 @@ This is design judgement, not evidence. Watch whether a child uses the picture a
 Each creature's name uses its pattern: *cat*, *pig*, *sheep*, *snake*, *mole*, *owl*, *duck*, *chick*, *moth*, *Spike* the hedgehog, *kingfisher*, *mule*, *frog*, *elephant*, *puffin*, *camel*, *skunk*, *squirrel*, *whale*, *wallaby*, a pair of
 *ducks*, a pair of *foxes*, *hippo*, *bee*, *seal*, *snail*, *goat*, *crow*, *starling*, *red panda*. The owner has not
 approved these. For *short i, o, u* and *e* the owner approved a *chimp*, a *dog*, a bear *cub* and a *hen* on 2026-12-24.
+For lessons 31 to 54, which the owner approved the same day: *springbok*, *nightingale*, *butterfly*, *goldfish*, *shark*, *stork*, *boar*, *turtle*, *donkey*, *starfish*, *moose*, *woodpecker*, *koi*, *fawn*, *walrus*, *newt*,
+*magpie*, *nuthatch*, *badger*, a pair of *mice*, *giraffe*, *rabbit*, *tiger*, *agouti*.
 
 ## Pictures
 
@@ -91,7 +93,7 @@ Since then a nest's first tap says its name, which makes it three.
 - The first four clearings keep their places until a pattern opens a fifth. Then the wood is laid out once for all eight, each of the first four as near as it can be to where it was.
 - Once any clearing has more than four nests, the whole wood shows creatures without their tiles or ponds, which would be too small. A child sees them after walking in.
 - All of that goes by the patterns there are, not by the grades that are on, so no clearing jumps when a grade is turned off. The nests inside one do close up.
-- A tile has room for seven letters, counting spaces. `layout.test.ts` holds this, and the 12.
+- A tile grows with its letters up to a widest size. Longer signs, such as *old ild ind*, are drawn smaller to fit. `signs.test.ts` holds how small, and `layout.test.ts` holds the 12.
 
 ### Which pattern goes where
 

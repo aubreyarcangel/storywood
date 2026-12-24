@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { pieceNamed } from '../activities/pieces/pieces'
 import { allPatterns } from '../content/patterns'
-import { signFor, WIDEST_SIGN } from './layout'
+import { signFor } from './layout'
 
 const signs = allPatterns.flatMap(({ id, clearing, label, example, signPicture }) => (signPicture === undefined ? [] : [{ id, clearing, label, example: example.text, picture: signPicture }]))
 
@@ -16,6 +16,7 @@ it.each(signs.map((sign) => [sign.id, sign] as const))('the sign for %s shows th
 
 // A flag once stood beside "fr cl", which points a child who can't read the letters yet to the wrong sound.
 it.each(signs.map(({ label, example }) => [label, example]))('the word for "%s" is spelled with its letters: %s', (label, example) => {
+  // The sign says *my*, but the lesson is a y at the end of any word, such as *fly*.
   const spellings = label.replace(' or ', ' ').split(' ').map((part) => new RegExp(part === 'my' ? 'y$' : part.startsWith('-') ? `${part.slice(1)}$` : part.replace('_', '.')))
   expect(spellings.some((spelling) => spelling.test(example))).toBe(true)
 })
@@ -35,9 +36,9 @@ it('never shows one picture twice in a clearing', () => {
   expect(shown.filter((sign, i) => shown.indexOf(sign) !== i)).toEqual([])
 })
 
-it.each(allPatterns.map(({ label, signPicture }) => [label, signPicture] as const))('the sign "%s" fits and stays easy to read', (label, picture) => {
-  const { width, scale } = signFor(label, picture !== undefined)
-  expect(width).toBeLessThanOrEqual(WIDEST_SIGN)
-  // *ew ue ui* is the smallest, at 0.63, looked at on a phone.
-  expect(scale).toBeGreaterThanOrEqual(0.63)
+/** Long names the owner chose. Each was looked at on a phone at this size. */
+const SMALLER: Record<string, number> = { 'ew ue ui': 0.63, 'old ild ind': 0.67, 'ore oar': 0.67, 'er ir ur': 0.69 }
+
+it.each(allPatterns.map(({ label, signPicture }) => [label, signPicture] as const))('the sign "%s" is big enough to read', (label, picture) => {
+  expect(signFor(label, picture !== undefined).scale).toBeGreaterThanOrEqual(SMALLER[label] ?? 0.75)
 })
