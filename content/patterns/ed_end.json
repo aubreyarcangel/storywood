@@ -887,7 +887,7 @@
     },
     {
       "id": "ed_end-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snail and the sheep waited for the train.",
       "pattern": "ed_end",
       "patternWords": [
