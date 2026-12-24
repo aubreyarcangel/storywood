@@ -14,6 +14,33 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The rat is on the bag. | van |
 | The rat has a fan. | pan, can |
 | The cat has ham. | jam |
+| The pig is on the mat. | van |
+| The kid has a cap. | map, can |
+| The pig has a hat. | map, can |
+| The kid has a map. | fan |
+| The pig is in the van. | on, hat |
+| The kid has jam. | ham |
+| The pin is in the bag. | pan, fan, hat |
+| The pig has a fan. | can |
+| The pig can dig. | sip |
+| The man has a pot. | pan, box |
+| The dog has a box. | bag |
+| The ham is in the pot. | jam, yam, pan |
+| The fox is in the van. | on, hat |
+| The can is in the box. | pan, cap, bag |
+| The dog can hop. | dig, nap |
+| The cub is in the tub. | mud |
+| The cub has a cup. | cap, pot |
+| The dog is in the mud. | tub |
+| The pig is in the hut. | van |
+| The cup is on the rug. | cap, can, log |
+| The bug has a cap. | cup, can |
+| The cat is in the tub. | hut, van |
+| The bug is in the hut. | van |
+| The hen has a pen. | cup, can |
+| The pen is in the box. | pan, can, cup |
+| The hen is in the hut. | van |
+| The kid is in bed. | tub |
 | The pig is in the mud. | tub |
 | The kid is in the hut. | tub, bus |
 | The dog has a pot. | pen |

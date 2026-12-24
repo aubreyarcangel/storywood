@@ -8,6 +8,8 @@ export type { PatternId, SentenceId, StoryId }
 
 export interface PatternEntry {
   id: PatternId
+  /** The later pattern that mixes this one with others. A child who has that one has met this one. */
+  partOf?: PatternId
 }
 
 export interface SentenceEntry {

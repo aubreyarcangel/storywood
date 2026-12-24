@@ -66,7 +66,7 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
     if (action.type === 'read') void say(sayLine(lines.whichPicture))
     if (action.type !== 'pick') return
 
-    const answer = !before.firstAnswer && answerOf(after, patternsIn)
+    const answer = !before.firstAnswer && answerOf(after, (word) => patternsIn(word, after.sentence.pattern))
     if (answer) answered(answer)
     const help = helpFor(after)
     if (after.phase === 'done') void say(sayLine(after.sentence.text))
@@ -153,7 +153,7 @@ function begin(record: ReadingRecord, pattern: PatternId | undefined, readNow: r
 function extraFor({ sentence, ready }: Round, record: ReadingRecord): ExtraWord | undefined {
   if (!canBuild || !ready || !isMade(sentence.picture)) return undefined
   const canRead = (word: string) => {
-    const needed = patternsIn(word)
+    const needed = patternsIn(word, sentence.pattern)
     return Object.hasOwn(record.trickyWords, word) || (needed.length > 0 && needed.every((id) => hasMet(record, id)))
   }
   return shuffle(extraWords(sentence).filter(({ to }) => canRead(to)))[0]

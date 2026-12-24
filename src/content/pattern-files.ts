@@ -24,6 +24,10 @@ import qu from '../../content/patterns/qu.json'
 import addS from '../../content/patterns/s_end.json'
 import sh from '../../content/patterns/sh.json'
 import shortA from '../../content/patterns/short-a.json'
+import shortE from '../../content/patterns/short-e.json'
+import shortI from '../../content/patterns/short-i.json'
+import shortO from '../../content/patterns/short-o.json'
+import shortU from '../../content/patterns/short-u.json'
 import shortVowels from '../../content/patterns/short-vowels.json'
 import startBlends from '../../content/patterns/start-blends.json'
 import th from '../../content/patterns/th.json'
@@ -31,7 +35,7 @@ import magicU from '../../content/patterns/u_e.json'
 import wh from '../../content/patterns/wh.json'
 
 export const patternFiles = [
-  shortA, shortVowels, sh, magicA, magicO, ouOw, ck, ch, th, magicI, ng, magicU,
+  shortA, shortI, shortO, shortU, shortE, shortVowels, sh, magicA, magicO, ouOw, ck, ch, th, magicI, ng, magicU,
   startBlends, endBlends, doubles, cOrK, nk, qu,
   wh, all, addS, addEs, openVowels, ee, ea, ai, oa, owOe, addIng, addEd,
 ].sort((a, b) => a.order - b.order)
