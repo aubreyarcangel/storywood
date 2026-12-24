@@ -12,16 +12,16 @@
     "kn",
     "gn"
   ],
-  "source": "Spell Book, where the owner approved it. Two Spell Book pages in one. Without knife and design. New here: knees, knitted, knitting, knots, knocked, knocking, kneeling, known, knight, two word pairs, the chains, the starting check and the sentences. Words that sound like another word (knot, know, knew, knight) are read and not spelled",
+  "source": "Spell Book, where the owner approved it. Two Spell Book pages in one. Without knife, design, knight and gnome. New here: knees, knitted, knitting, knots, knocked, knocking, kneeling, known, two word pairs, the chains, the starting check and the sentences. Words that sound like another word (knot, know, knew) are read and not spelled",
   "lesson": {
     "lines": [
       "At the start, k and n say nnn: knee. The k is quiet.",
-      "g and n can say nnn too: gnome, sign."
+      "g and n can say nnn too: gnat, sign."
     ],
     "words": [
       "knee",
       "knit",
-      "gnome"
+      "gnat"
     ]
   },
   "ruleBreakers": [
@@ -43,7 +43,7 @@
         "away": "Take the n away."
       },
       {
-        "word": "gnome",
+        "word": "gnat",
         "letters": "gn",
         "put": "Drag g and n into the gap."
       }
@@ -87,8 +87,6 @@
     "know",
     "known",
     "knew",
-    "knight",
-    "gnome",
     "gnat",
     "gnaw",
     "sign"
@@ -131,11 +129,11 @@
         ]
       },
       {
-        "word": "gnome",
+        "word": "gnat",
         "others": [
-          "game",
-          "home",
-          "note"
+          "not",
+          "net",
+          "neat"
         ]
       }
     ]
@@ -250,17 +248,6 @@
       ]
     },
     {
-      "word": "gnome",
-      "tiles": [
-        "t",
-        "m",
-        "n",
-        "e",
-        "o",
-        "g"
-      ]
-    },
-    {
       "word": "gnat",
       "tiles": [
         "g",
@@ -295,68 +282,10 @@
     {
       "id": "kn-1",
       "approval": "approved",
-      "text": "The knight is on the donkey.",
+      "text": "The rope has a knot.",
       "pattern": "kn",
       "patternWords": [
-        "knight"
-      ],
-      "needs": [
-        "short-vowels",
-        "nk",
-        "igh",
-        "y_ee",
-        "kn"
-      ],
-      "trickyWords": [
-        "the",
-        "is"
-      ],
-      "picture": {
-        "kind": "scene",
-        "who": "knight",
-        "relation": "on",
-        "place": "donkey"
-      },
-      "wrong": [
-        {
-          "from": "knight",
-          "to": "kid",
-          "picture": {
-            "kind": "scene",
-            "who": "kid",
-            "relation": "on",
-            "place": "donkey"
-          }
-        },
-        {
-          "from": "knight",
-          "to": "kitten",
-          "picture": {
-            "kind": "scene",
-            "who": "kitten",
-            "relation": "on",
-            "place": "donkey"
-          }
-        },
-        {
-          "from": "donkey",
-          "to": "bench",
-          "picture": {
-            "kind": "scene",
-            "who": "knight",
-            "relation": "on",
-            "place": "bench"
-          }
-        }
-      ]
-    },
-    {
-      "id": "kn-2",
-      "approval": "approved",
-      "text": "The gnome is on the log.",
-      "pattern": "kn",
-      "patternWords": [
-        "gnome"
+        "knot"
       ],
       "needs": [
         "short-vowels",
@@ -365,17 +294,67 @@
       ],
       "trickyWords": [
         "the",
-        "is"
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "rope-has-knot"
+      },
+      "wrong": [
+        {
+          "from": "rope",
+          "to": "scarf",
+          "picture": {
+            "kind": "drawn",
+            "id": "scarf-has-knot"
+          }
+        },
+        {
+          "from": "knot",
+          "to": "ring",
+          "picture": {
+            "kind": "drawn",
+            "id": "rope-has-ring"
+          }
+        },
+        {
+          "from": "knot",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "rope-has-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kn-2",
+      "approval": "approved",
+      "text": "The gnat is on the log.",
+      "pattern": "kn",
+      "patternWords": [
+        "gnat"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "kn"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "on"
       ],
       "picture": {
         "kind": "scene",
-        "who": "gnome",
+        "who": "gnat",
         "relation": "on",
         "place": "log"
       },
       "wrong": [
         {
-          "from": "gnome",
+          "from": "gnat",
           "to": "goat",
           "picture": {
             "kind": "scene",
@@ -385,7 +364,7 @@
           }
         },
         {
-          "from": "gnome",
+          "from": "gnat",
           "to": "goose",
           "picture": {
             "kind": "scene",
@@ -399,7 +378,7 @@
           "to": "bed",
           "picture": {
             "kind": "scene",
-            "who": "gnome",
+            "who": "gnat",
             "relation": "on",
             "place": "bed"
           }
@@ -522,57 +501,50 @@
     {
       "id": "kn-5",
       "approval": "approved",
-      "text": "The knight has a gem.",
+      "text": "The cow can kneel by the pond.",
       "pattern": "kn",
       "patternWords": [
-        "knight"
+        "kneel"
       ],
       "needs": [
+        "short-a",
         "short-vowels",
-        "igh",
-        "soft_g",
+        "ou",
+        "end-blends",
+        "ee",
+        "y_eye",
         "kn"
       ],
       "trickyWords": [
-        "the",
-        "has",
-        "a"
+        "the"
       ],
       "picture": {
-        "kind": "scene",
-        "who": "knight",
-        "relation": "has",
-        "place": "gem"
+        "kind": "drawn",
+        "id": "cow-can-kneel-by-pond"
       },
       "wrong": [
         {
-          "from": "knight",
-          "to": "kid",
+          "from": "cow",
+          "to": "crow",
           "picture": {
-            "kind": "scene",
-            "who": "kid",
-            "relation": "has",
-            "place": "gem"
+            "kind": "drawn",
+            "id": "crow-can-kneel-by-pond"
           }
         },
         {
-          "from": "knight",
-          "to": "kitten",
+          "from": "kneel",
+          "to": "jump",
           "picture": {
-            "kind": "scene",
-            "who": "kitten",
-            "relation": "has",
-            "place": "gem"
+            "kind": "drawn",
+            "id": "cow-can-jump-by-pond"
           }
         },
         {
-          "from": "gem",
-          "to": "drum",
+          "from": "pond",
+          "to": "gate",
           "picture": {
-            "kind": "scene",
-            "who": "knight",
-            "relation": "has",
-            "place": "drum"
+            "kind": "drawn",
+            "id": "cow-can-kneel-by-gate"
           }
         }
       ]
@@ -580,40 +552,39 @@
     {
       "id": "kn-6",
       "approval": "approved",
-      "text": "The gnome is in the boat.",
+      "text": "The sign is in the boat.",
       "pattern": "kn",
       "patternWords": [
-        "gnome"
+        "sign"
       ],
       "needs": [
-        "short-vowels",
-        "o_e",
         "oa",
         "kn"
       ],
       "trickyWords": [
         "the",
-        "is"
+        "is",
+        "in"
       ],
       "picture": {
         "kind": "scene",
-        "who": "gnome",
+        "who": "sign",
         "relation": "in",
         "place": "boat"
       },
       "wrong": [
         {
-          "from": "gnome",
-          "to": "goat",
+          "from": "sign",
+          "to": "gnat",
           "picture": {
             "kind": "scene",
-            "who": "goat",
+            "who": "gnat",
             "relation": "in",
             "place": "boat"
           }
         },
         {
-          "from": "gnome",
+          "from": "sign",
           "to": "goose",
           "picture": {
             "kind": "scene",
@@ -627,7 +598,7 @@
           "to": "bath",
           "picture": {
             "kind": "scene",
-            "who": "gnome",
+            "who": "sign",
             "relation": "in",
             "place": "bath"
           }
@@ -637,14 +608,13 @@
     {
       "id": "kn-7",
       "approval": "approved",
-      "text": "The gnome has a green hat.",
+      "text": "The gnat has a green hat.",
       "pattern": "kn",
       "patternWords": [
-        "gnome"
+        "gnat"
       ],
       "needs": [
         "short-a",
-        "o_e",
         "start-blends",
         "ee",
         "kn"
@@ -656,13 +626,13 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "gnome",
+        "who": "gnat",
         "relation": "has",
         "place": "green-hat"
       },
       "wrong": [
         {
-          "from": "gnome",
+          "from": "gnat",
           "to": "goose",
           "picture": {
             "kind": "scene",
@@ -676,7 +646,7 @@
           "to": "red",
           "picture": {
             "kind": "scene",
-            "who": "gnome",
+            "who": "gnat",
             "relation": "has",
             "place": "red-hat"
           }
@@ -686,7 +656,7 @@
           "to": "cap",
           "picture": {
             "kind": "scene",
-            "who": "gnome",
+            "who": "gnat",
             "relation": "has",
             "place": "green-cap"
           }
@@ -696,57 +666,48 @@
     {
       "id": "kn-8",
       "approval": "approved",
-      "text": "The knight is in the wagon.",
+      "text": "The cub can knit a mitten.",
       "pattern": "kn",
       "patternWords": [
-        "knight"
+        "knit"
       ],
       "needs": [
         "short-a",
         "short-vowels",
-        "igh",
-        "tiger",
+        "rabbit",
         "kn"
       ],
       "trickyWords": [
         "the",
-        "is"
+        "a"
       ],
       "picture": {
-        "kind": "scene",
-        "who": "knight",
-        "relation": "in",
-        "place": "wagon"
+        "kind": "drawn",
+        "id": "cub-can-knit-mitten"
       },
       "wrong": [
         {
-          "from": "knight",
-          "to": "kitten",
+          "from": "cub",
+          "to": "crow",
           "picture": {
-            "kind": "scene",
-            "who": "kitten",
-            "relation": "in",
-            "place": "wagon"
+            "kind": "drawn",
+            "id": "crow-can-knit-mitten"
           }
         },
         {
-          "from": "knight",
-          "to": "kid",
+          "from": "knit",
+          "to": "wash",
           "picture": {
-            "kind": "scene",
-            "who": "kid",
-            "relation": "in",
-            "place": "wagon"
+            "kind": "drawn",
+            "id": "cub-can-wash-mitten"
           }
         },
         {
-          "from": "wagon",
-          "to": "van",
+          "from": "mitten",
+          "to": "hat",
           "picture": {
-            "kind": "scene",
-            "who": "knight",
-            "relation": "in",
-            "place": "van"
+            "kind": "drawn",
+            "id": "cub-can-knit-hat"
           }
         }
       ]
@@ -778,10 +739,10 @@
       "wrong": [
         {
           "from": "cook",
-          "to": "gnome",
+          "to": "goat",
           "picture": {
             "kind": "drawn",
-            "id": "gnome-can-knit-scarf"
+            "id": "goat-can-knit-scarf"
           }
         },
         {
@@ -805,34 +766,34 @@
     {
       "id": "kn-10",
       "approval": "approved",
-      "text": "The gnome can knock on the gate.",
+      "text": "The goat can knock on the gate.",
       "pattern": "kn",
       "patternWords": [
-        "gnome",
         "knock"
       ],
       "needs": [
         "short-a",
         "short-vowels",
         "a_e",
-        "o_e",
         "ck",
+        "oa",
         "kn"
       ],
       "trickyWords": [
-        "the"
+        "the",
+        "on"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "gnome-can-knock-on-gate"
+        "id": "goat-can-knock-on-gate"
       },
       "wrong": [
         {
-          "from": "gnome",
-          "to": "goat",
+          "from": "goat",
+          "to": "hen",
           "picture": {
             "kind": "drawn",
-            "id": "goat-can-knock-on-gate"
+            "id": "hen-can-knock-on-gate"
           }
         },
         {
@@ -840,7 +801,7 @@
           "to": "sit",
           "picture": {
             "kind": "drawn",
-            "id": "gnome-can-sit-on-gate"
+            "id": "goat-can-sit-on-gate"
           }
         },
         {
@@ -848,7 +809,7 @@
           "to": "drum",
           "picture": {
             "kind": "drawn",
-            "id": "gnome-can-knock-on-drum"
+            "id": "goat-can-knock-on-drum"
           }
         }
       ]

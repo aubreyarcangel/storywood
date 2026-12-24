@@ -388,10 +388,10 @@
       "wrong": [
         {
           "from": "giraffe",
-          "to": "girl",
+          "to": "horse",
           "picture": {
             "kind": "drawn",
-            "id": "girl-is-taller-than-goat"
+            "id": "horse-is-taller-than-goat"
           }
         },
         {

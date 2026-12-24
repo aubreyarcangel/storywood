@@ -411,14 +411,14 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The beetle is on the leaf. | log |
 | The turtle is in the puddle. | bed |
 | The pickle is on the plate. | pie, peach, bench |
-| The clown can juggle the balls. | bells |
+| The turtle can juggle the balls. | bells |
 | The dog is digging in the sun. | running, mud |
 | The rabbit is hopping on the bed. | napping, box |
 | The robot is mopping the kitchen. | painting, cabin |
 | The chimp is riding a bike. | hiding, kite |
 | The magpie is baking a pie. | cake |
 | The seal is diving in the pool. | waving, tub |
-| The girl is sliding down the hill. | running, path |
+| The goat is sliding down the hill. | running, path |
 | The cub is biking to the lake. | hiking, cave |
 | The cook is making a cake. | kite |
 | The bird is making a nest. | painting |
@@ -427,7 +427,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The puppies are in the basket. | bathtub |
 | The bunnies are on the bench. | bed |
 | The ponies are in the barn. | boat |
-| The ladies are in the boat. | barn |
+| The ponies are in the boat. | field |
 | The candies are in the jar. | candy, cookies, bag |
 | The puppies are on the couch. | cloud |
 | The ponies are in the field. | fort |
@@ -435,9 +435,9 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The doctor is in the tractor. | train |
 | The letter is in the box. | lemon, leaf, bag |
 | The sailor is in the boat. | bath |
-| The dollar is in the purse. | doll, dish, pail |
+| The dollar is in the purse. | collar, dish, pail |
 | The ladder is on the truck. | lamp, leaf, train |
-| The hammer is on the desk. | ham, hat, bed |
+| The hammer is on the desk. | jam, hat, bed |
 | The sailor has a silver ring. | bell |
 | The mouse can run under the ladder. | up, leaf |
 | The farmer is in the barn. | bus |
@@ -449,33 +449,34 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The teacher is on the stage. | slide |
 | The cat is on the chair. | chest, bed |
 | The hare is on the stairs. | stone |
-| The fairy has a clock. | block |
+| The hare has a clock. | block |
 | The pig is on the stairs. | stage, slide |
-| The hat is on the chair. | ham, chest, box |
-| The fairy is in the airplane. | train |
-| The boy can brush his hair. | dry, hat |
+| The hat is on the chair. | jam, chest, box |
+| The hare is in the airplane. | train |
+| The horse can brush his hair. | dry, hat |
 | The deer is in the field. | fort |
 | The deer is on the bridge. | bed |
 | The deer has a scarf. | star |
 | The earmuffs are in the box. | bells, shells, bag |
 | The earmuffs are on the bed. | drums, hats, bench |
-| The clown has a beard. | board |
+| The goat has a beard. | board |
 | The deer can hear the bell. | paint |
 | The swan is in the lake. | boat |
 | The worm is on the leaf. | log |
 | The watch is in the box. | whisk, wheel, bag |
-| The fairy has a wand. | wheel, watch |
+| The fox has a wand. | wheel, watch |
 | The waffle is on the plate. | walnut, pie, napkin |
 | The swan is on the sand. | sled |
 | The wallet is on the desk. | walnut, watch, bed |
-| The gnome is on the log. | bed |
+| The rope has a knot. | scarf, ring, bell |
+| The gnat is on the log. | bed |
 | The gnat is on the rose. | rock |
 | The sign is on the gate. | sock, bell, wall |
-| The knight has a gem. | drum |
-| The gnome is in the boat. | bath |
-| The knight is in the wagon. | van |
+| The cow can kneel by the pond. | jump, gate |
+| The sign is in the boat. | bath |
+| The cub can knit a mitten. | wash, hat |
 | The cook can knit a scarf. | wash, sock |
-| The gnome can knock on the gate. | sit, drum |
+| The goat can knock on the gate. | sit, drum |
 | The wren is in the nest. | tree |
 | The wrench is on the desk. | whisk, wheel, rug |
 | The wreath is on the gate. | wheel, leaf, bed |

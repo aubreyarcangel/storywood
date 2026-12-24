@@ -1627,13 +1627,6 @@
       "silly": false
     },
     {
-      "id": "ladies",
-      "word": "ladies",
-      "kind": "person",
-      "pattern": "y_to_i",
-      "silly": false
-    },
-    {
       "id": "candies",
       "word": "candies",
       "kind": "thing",
@@ -1685,49 +1678,49 @@
     {
       "id": "doctor",
       "word": "doctor",
-      "kind": "person",
+      "kind": "animal",
       "pattern": "er_end",
       "silly": false
     },
     {
       "id": "sailor",
       "word": "sailor",
-      "kind": "person",
+      "kind": "animal",
       "pattern": "er_end",
       "silly": false
     },
     {
       "id": "teacher",
       "word": "teacher",
-      "kind": "person",
+      "kind": "animal",
       "pattern": "er_who",
       "silly": false
     },
     {
       "id": "farmer",
       "word": "farmer",
-      "kind": "person",
+      "kind": "animal",
       "pattern": "er_who",
       "silly": false
     },
     {
       "id": "painter",
       "word": "painter",
-      "kind": "person",
+      "kind": "animal",
       "pattern": "er_who",
       "silly": false
     },
     {
       "id": "baker",
       "word": "baker",
-      "kind": "person",
+      "kind": "animal",
       "pattern": "er_who",
       "silly": false
     },
     {
       "id": "swimmer",
       "word": "swimmer",
-      "kind": "person",
+      "kind": "animal",
       "pattern": "er_who",
       "silly": false
     },
@@ -1735,13 +1728,6 @@
       "id": "hare",
       "word": "hare",
       "kind": "animal",
-      "pattern": "air",
-      "silly": false
-    },
-    {
-      "id": "fairy",
-      "word": "fairy",
-      "kind": "person",
       "pattern": "air",
       "silly": false
     },
@@ -1820,20 +1806,6 @@
       "word": "wallet",
       "kind": "thing",
       "pattern": "wa",
-      "silly": false
-    },
-    {
-      "id": "knight",
-      "word": "knight",
-      "kind": "person",
-      "pattern": "kn",
-      "silly": false
-    },
-    {
-      "id": "gnome",
-      "word": "gnome",
-      "kind": "person",
-      "pattern": "kn",
       "silly": false
     },
     {

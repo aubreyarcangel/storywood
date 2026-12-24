@@ -537,35 +537,36 @@
     {
       "id": "dbl-5",
       "approval": "approved",
-      "text": "The goat and the cook are running in the field.",
+      "text": "The goat and the cow are running in the field.",
       "pattern": "dbl",
       "patternWords": [
         "running"
       ],
       "needs": [
         "short-vowels",
+        "ou",
         "oa",
         "ing_end",
-        "oobook",
         "ie",
         "dbl"
       ],
       "trickyWords": [
         "the",
         "and",
-        "are"
+        "are",
+        "in"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "goat-and-cook-run-in-field"
+        "id": "goat-and-cow-run-in-field"
       },
       "wrong": [
         {
-          "from": "cook",
-          "to": "cow",
+          "from": "cow",
+          "to": "crow",
           "picture": {
             "kind": "drawn",
-            "id": "goat-and-cow-run-in-field"
+            "id": "goat-and-crow-run-in-field"
           }
         },
         {
@@ -573,7 +574,7 @@
           "to": "sleeping",
           "picture": {
             "kind": "drawn",
-            "id": "goat-and-cook-sleep-in-field"
+            "id": "goat-and-cow-sleep-in-field"
           }
         },
         {
@@ -581,7 +582,7 @@
           "to": "barn",
           "picture": {
             "kind": "drawn",
-            "id": "goat-and-cook-run-in-barn"
+            "id": "goat-and-cow-run-in-barn"
           }
         }
       ]

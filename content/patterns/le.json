@@ -916,20 +916,21 @@
     {
       "id": "le-10",
       "approval": "approved",
-      "text": "The clown can juggle the balls.",
+      "text": "The turtle can juggle the balls.",
       "pattern": "le",
       "patternWords": [
+        "turtle",
         "juggle"
       ],
       "needs": [
         "short-a",
         "short-vowels",
-        "ou",
-        "start-blends",
         "ff",
         "all",
         "s_end",
+        "er",
         "rabbit",
+        "tiger",
         "le"
       ],
       "trickyWords": [
@@ -937,15 +938,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "clown-can-juggle-balls"
+        "id": "turtle-can-juggle-balls"
       },
       "wrong": [
         {
-          "from": "clown",
-          "to": "cook",
+          "from": "turtle",
+          "to": "beetle",
           "picture": {
             "kind": "drawn",
-            "id": "cook-can-juggle-balls"
+            "id": "beetle-can-juggle-balls"
           }
         },
         {
@@ -953,7 +954,7 @@
           "to": "kick",
           "picture": {
             "kind": "drawn",
-            "id": "clown-can-kick-balls"
+            "id": "turtle-can-kick-balls"
           }
         },
         {
@@ -961,7 +962,7 @@
           "to": "bells",
           "picture": {
             "kind": "drawn",
-            "id": "clown-can-juggle-bells"
+            "id": "turtle-can-juggle-bells"
           }
         }
       ]
