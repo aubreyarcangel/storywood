@@ -541,15 +541,15 @@
     {
       "id": "eigh-5",
       "approval": "approved",
-      "text": "The cow has eight balls.",
+      "text": "The cow has eight bells.",
       "pattern": "eigh",
       "patternWords": [
         "eight"
       ],
       "needs": [
+        "short-vowels",
         "ou",
         "ff",
-        "all",
         "s_end",
         "eigh"
       ],
@@ -561,7 +561,7 @@
         "kind": "scene",
         "who": "cow",
         "relation": "has",
-        "place": "eight-balls"
+        "place": "eight-bells"
       },
       "wrong": [
         {
@@ -571,7 +571,7 @@
             "kind": "scene",
             "who": "crow",
             "relation": "has",
-            "place": "eight-balls"
+            "place": "eight-bells"
           }
         },
         {
@@ -581,17 +581,17 @@
             "kind": "scene",
             "who": "cow",
             "relation": "has",
-            "place": "two-balls"
+            "place": "bells"
           }
         },
         {
-          "from": "balls",
-          "to": "bells",
+          "from": "bells",
+          "to": "shells",
           "picture": {
             "kind": "scene",
             "who": "cow",
             "relation": "has",
-            "place": "eight-bells"
+            "place": "eight-shells"
           }
         }
       ]

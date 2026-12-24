@@ -576,14 +576,15 @@
     {
       "id": "re-5",
       "approval": "approved",
-      "text": "The cow can refold my coat.",
+      "text": "The frog can refold my coat.",
       "pattern": "re",
       "patternWords": [
         "refold"
       ],
       "needs": [
         "short-a",
-        "ou",
+        "short-vowels",
+        "start-blends",
         "oa",
         "y_eye",
         "old",
@@ -595,15 +596,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "cow-can-fold-my-coat"
+        "id": "frog-can-fold-my-coat"
       },
       "wrong": [
         {
-          "from": "cow",
-          "to": "crow",
+          "from": "frog",
+          "to": "fox",
           "picture": {
             "kind": "drawn",
-            "id": "crow-can-fold-my-coat"
+            "id": "fox-can-fold-my-coat"
           }
         },
         {
@@ -611,7 +612,7 @@
           "to": "dry",
           "picture": {
             "kind": "drawn",
-            "id": "cow-can-dry-my-coat"
+            "id": "frog-can-dry-my-coat"
           }
         },
         {
@@ -619,7 +620,7 @@
           "to": "quilt",
           "picture": {
             "kind": "drawn",
-            "id": "cow-can-fold-my-quilt"
+            "id": "frog-can-fold-my-quilt"
           }
         }
       ]

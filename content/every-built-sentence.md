@@ -528,7 +528,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The hen has eight seeds. | two, shells |
 | Eight ducks are in the pond. | two, tub |
 | The horse is in the sleigh. | ship, car |
-| The cow has eight balls. | two, bells |
+| The cow has eight bells. | two, shells |
 | The blue sleigh is on the snow. | yellow, slide, grass |
 | The sleigh is on the road. | slide, sand |
 | The pig has eight cups. | two, cakes |
@@ -550,7 +550,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The rabbit can make the coin disappear. | corn, float |
 | The pig can repaint the train. | tree, ride |
 | The pig can replant the tree. | repaint, rose |
-| The cow can refold my coat. | dry, quilt |
+| The frog can refold my coat. | dry, quilt |
 | The goat can rewrap the gift. | paint, bike |
 | The dog can reuse the box. | hug, boot |
 | The baker can reheat the pie. | peach |
