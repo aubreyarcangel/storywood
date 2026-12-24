@@ -123,7 +123,14 @@
     "Make gem.": "after yes 1.0", "Make newt.": "after yes 0.75", "Yes! fringe.": "after yes", "fudge": "after yes 0.75", "puppet": "after yes 1.0",
     "drawing": "after yes", "beat/p-u-p": "after yes", "beat/p-i-k": "after yes 0.75", "walk": "after yes 1.0", "Yes! kitten.": "after yes", "beat/er": "after yes",
     "bib": "after yes 0.75", "chalk": "after yes 0.75", "Yes! hinge.": "after yes 0.75", "brief": "after yes", "beat/t-i-k": "after yes 0.75",
-    "Tap chalk.": "after yes 0.75", "beat/n-ee": "after yes", "grew": "after yes"
+    "Tap chalk.": "after yes 0.75", "beat/n-ee": "after yes", "grew": "after yes",
+    "The Big Drawing": "after yes",
+    "Judge Hedgehog": "after yes",
+    "trick": "after yes 1.0",
+    "swish": "after yes",
+    "flop": "after yes",
+    "The tall blue suit went for a walk. Flip, flop, flip, flop!": "after yes",
+    "Tap, tap! Out came an orange. Tap, tap! Out came a mitten.": "after yes"
   },
   "lines": {
     "Yes! catcher.": "Yes! [catcher](/kˈæʧəɹ/).",
@@ -487,7 +494,7 @@
     "One letter in the middle? Split before it, and the first vowel says its name: ti, ger.": "One letter in the middle? Split before it, and the first vowel says its name: [tie](/tˈI/), [ger](/ɡˈɜɹ/).",
     "If that is not a word, split after it, and say it short: cam, el.": "If that is not a word, split after it, and say it short: [cam](/kˈæm/), [el](/ˈʌl/).",
     "Spell drawing.": "Spell [drawing](/dɹˈɔɪŋ/).",
-    "Yes! drawing.": "Yes! [drawing](/dɹˈɔɪŋ/).",
+    "Yes! drawing.": "Yes! [drawing](/dɹˈɔɔɪŋ/).",
     "Tap catch.": "Tap [catch](/kˈæʧ/).",
     "That one is catch. Listen.": "That one is [catch](/kˈæʧ/). Listen.",
     "Spell catch.": "Spell [catch](/kˈæʧ/).",
@@ -593,6 +600,10 @@
     "Remember the quiet w.": "Remember the quiet [w](/dˈʌbəlju/).",
     "It has w and r at the start, and the w is quiet.": "It has [w](/dˈʌbəlju/) and [r](/ˈɑɹ/) at the start, and the [w](/dˈʌbəlju/) is quiet.",
     "It starts with n, and n says nnn.": "It starts with [n](/ˈɛn/), and [n](/ˈɛn/) says {n}.",
-    "Drag w and r into the gap.": "Drag [w](/dˈʌbəlju/) and [r](/ˈɑɹ/) into the gap."
+    "Drag w and r into the gap.": "Drag [w](/dˈʌbəlju/) and [r](/ˈɑɹ/) into the gap.",
+    "The Big Drawing": "The Big [drawing](/dɹˈɔɔɪŋ/)",
+    "It was a drawing! But it was so big that Frog and Cow did not see it.": "It was a [drawing](/dɹˈɔɪŋ/)! But it was so big that Frog and Cow did not see it.",
+    "It was Hawk! The drawing was a big straw hawk.": "It was Hawk! The [drawing](/dɹˈɔɪŋ/) was a big straw hawk.",
+    "What did the drawing look like from the sky?": "What did the [drawing](/dɹˈɔɪŋ/) look like from the sky?"
   }
 }
