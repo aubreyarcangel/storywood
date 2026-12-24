@@ -37,6 +37,14 @@ describe('one sitting', () => {
     expect(kinds()).toEqual(['lesson', 'pair', 'chain', 'read', 'chain', 'read', 'spelling', 'tricky', 'sentence'])
   })
 
+  it('tries the other sound only in a pattern that has one', () => {
+    const cloud = allPatterns.find(({ id }) => id === 'ou')!
+    const step = planSteps({ pattern: cloud, warmUpFrom: [], sentence: undefined, isTaught: () => true, shuffle: inOrder }).at(-1)
+    const snow = step?.kind === 'other-sound' ? step.other.words.find(({ word }) => word.text === 'snow') : undefined
+    expect(snow?.firstTry).toEqual(['s', 'n', 'ow'])
+    expect(snow?.word.parts.map(({ sound }) => sound)).toEqual(['s', 'n', 'oh'])
+  })
+
   it('starts with a warm-up once another pattern is met', () => {
     expect(kinds({ warmUpFrom: [shortVowels] })[0]).toBe('warm-up')
   })

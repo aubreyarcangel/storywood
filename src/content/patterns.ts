@@ -1,7 +1,7 @@
 /** Reads `content/patterns/*.json`, and refuses to start the app on a word or sound that does not exist. */
 import { patternFiles } from './pattern-files'
-import { SOUNDS, type SoundId } from './sounds'
-import { CLEARINGS, type Approval, type Pattern, type Picture, type Sentence } from './types'
+import { SOUNDS, VOWEL_SOUNDS, type SoundId } from './sounds'
+import { CLEARINGS, type Approval, type Pattern, type Picture, type Sentence, type TwoTries, type Word } from './types'
 import { spelled, spelledInSentence, trickyWord } from './spellings'
 
 interface WrittenPattern {
@@ -15,6 +15,7 @@ interface WrittenPattern {
   sounds: string[]
   lesson: { lines: string[]; words: string[] }
   pairs: { word: string; other: string }[]
+  otherSound: { line: string; words: string[] } | null
   chains: { start: string; steps: { word: string; decoy: string | null }[] }[]
   spelling: { word: string; tiles: string[] }[]
   sentences: { id: string; text: string; needs: string[]; trickyWords: string[]; patternWords: string[]; picture: WrittenPicture; wrong: WrittenWrong[] }[]
@@ -35,6 +36,12 @@ function pictureOf({ kind, id, who, relation, place }: WrittenPicture): Picture 
   if (kind === 'scene' && who && relation && place) return { kind, who, relation: oneOf(['in', 'on', 'has'], relation), place }
   throw new Error(`A picture is missing something: ${JSON.stringify({ kind, id, who, relation, place })}`)
 }
+/** The first try puts the pattern's own sound where the word's vowel is. */
+function twoTries(word: Word, usual: SoundId): TwoTries {
+  if (word.parts.filter(({ sound }) => VOWEL_SOUNDS.has(sound)).length !== 1) throw new Error(`"${word.text}" needs one vowel sound to try twice`)
+  return { word, firstTry: word.parts.map(({ sound }) => (VOWEL_SOUNDS.has(sound) ? usual : sound)) }
+}
+
 const approval = (value: string) => oneOf<Approval>(['draft', 'approved'], value)
 
 export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
@@ -47,6 +54,9 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   sounds: pattern.sounds.map((sound) => oneOf(Object.keys(SOUNDS) as SoundId[], sound)),
   lesson: { lines: pattern.lesson.lines, words: pattern.lesson.words.map(spelled) },
   pairs: pattern.pairs.map(({ word, other }) => ({ word: spelled(word), other: spelled(other) })),
+  otherSound: pattern.otherSound
+    ? { line: pattern.otherSound.line, words: pattern.otherSound.words.map((text) => twoTries(spelled(text), pattern.sounds[0] as SoundId)) }
+    : undefined,
   chains: pattern.chains.map(({ start, steps }) => ({
     start: spelled(start),
     steps: steps.map(({ word, decoy }) => ({ word: spelled(word), decoy })),
