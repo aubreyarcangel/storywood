@@ -236,6 +236,24 @@ test('everything for building a sentence shows at once', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
 
+test('long words to build with go in two rows on an iPad', async ({ page }) => {
+  await giveVoice(page)
+  await openBuilding(page)
+  const tray = page.locator('.word-tray')
+  for (const words of ['in the The sandbox cow is bathtub', 'is in backpack popcorn The the pancake duck']) {
+    // Only their sizes matter here.
+    await tray.evaluate((el, words) => {
+      const tile = el.querySelector('.tile')!
+      el.replaceChildren(...words.split(' ').map((word) => Object.assign(tile.cloneNode() as HTMLElement, { textContent: word })))
+    }, words)
+    for (const size of [{ width: 1080, height: 810 }, { width: 1024, height: 672 }, { width: 768, height: 928 }]) {
+      await page.setViewportSize(size)
+      const tops = await tray.locator('.tile').evaluateAll((tiles) => new Set(tiles.map((one) => Math.round(one.getBoundingClientRect().top))).size)
+      expect(tops, `rows for "${words}" at ${size.width}`).toBe(2)
+    }
+  }
+})
+
 test('nothing runs off the side of the screen', async ({ page }) => {
   await giveVoice(page)
   await openSentence(page)

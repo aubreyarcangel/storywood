@@ -422,9 +422,10 @@
   max-width: 60rem;
 }
 
-/* Two rows of about the same length, and not one word alone in the second. */
+/* Two rows, and not one word alone in the second. Any narrower, and long words such as sandbox and bathtub make a third row, below
+   the screen of an iPad. */
 .word-tray:has(> :nth-child(7)) {
-  max-width: 14em;
+  max-width: 17em;
 }
 
 .word-tray .tile {
