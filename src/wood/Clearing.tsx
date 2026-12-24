@@ -6,7 +6,7 @@ import { BackToWood } from '../ui/BackToWood'
 import { placeNames } from '../content/lines'
 import { Lantern } from './Lantern'
 import { hasLily, type LanternSpot } from './lanternSpot'
-import { HEIGHT, insideClearing, isCrowded, isTall } from './layout'
+import { HEIGHT, insideClearing, isCrowded, isTall, WAY_OUT_REACHES } from './layout'
 import { InsideArt, NestArt, PondArt, TileArt } from './pictures'
 import { Tap } from './Tap'
 import { useWidth } from './useWidth'
@@ -34,7 +34,7 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
   const width = useWidth()
   // The way out is sized in pixels.
   const pixel = HEIGHT / innerHeight
-  const { size, nests, pond } = insideClearing(width, patterns.length, 88 * pixel)
+  const { size, nests, pond } = insideClearing(width, patterns.length, WAY_OUT_REACHES * pixel)
   const [before] = useState(() => new Map(lastSeen))
   useEffect(() => {
     for (const { id } of patterns) lastSeen.set(`${childId}/${id}`, viewPattern(record, id, today).creature)
