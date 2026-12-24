@@ -1,14 +1,23 @@
 # The order of the patterns
 
-**The owner approved this order on 2026-12-24.** It goes from short words to the end of second grade. Patterns 1 to 6 are the
-first version. Patterns 7 to 12 are in `content/patterns/`. The rest have no words yet.
+**82 patterns, and each is one lesson. The owner approved this list on 2026-12-24**, in place of an earlier one of 55. It goes from short
+words to the end of second grade. Why 82, and what it asks of the app, is in `docs/research/how-many-lessons.md`.
+
+Patterns 1 to 12 are live and in `content/patterns/`. They keep their numbers. 2a to 2d come before 2 when they are made. The rest have no words yet.
+
+**The rule for a new one:** a lesson teaches one new thing, and has enough words to practice it. Spellings share a lesson only when the
+place in the word says which to use, when the move is the same, or when one is rare and has a partner with the same sound.
 
 The order only decides what the lantern suggests and which words a sentence may use. A child can open any pattern.
 
 | | Pattern | Such as | Around | Spell Book pages | Note |
 |---|---|---|---|---|---|
 | 1 | short a | cat, map | Kindergarten | new |  |
-| 2 | short e, i, o, u | pig, sun | Kindergarten | new |  |
+| 2a | short i | pig, sit | Kindergarten | new | Not made yet, and can be made last |
+| 2b | short o | dog, hop | Kindergarten | new | Not made yet, and can be made last |
+| 2c | short u | sun, cup | Kindergarten | new | Not made yet, and can be made last |
+| 2d | short e | bed, hen | Kindergarten | new | Not made yet, and can be made last |
+| 2 | short e, i, o, u mixed | pig, sun | Kindergarten | new | Live as *short e, i, o, u* |
 | 3 | sh | ship, fish | Kindergarten | 6 |  |
 | 4 | magic e with a | cake, snake | First grade | 16 |  |
 | 5 | magic e with o | rope, bone | First grade | 18 |  |
@@ -22,50 +31,72 @@ The order only decides what the lantern suggests and which words a sentence may 
 | 13 | blends at the start | frog, clap | First grade | 13 | The first six already use a few, such as *frog* |
 | 14 | blends at the end | nest, lamp | First grade | 14 |  |
 | 15 | ff, ll, ss, zz | hill, dress | First grade | 2 |  |
-| 16 | nk | pink, bank | First grade | 12 |  |
-| 17 | qu and wh | queen, whale | First grade | 1, 9 |  |
-| 18 | all | ball, small | First grade | 3 |  |
-| 19 | -s and -es | cats, wishes | First grade | 24, 25 | Lets sentences say more than one |
-| 20 | o, e, i at the end | go, he, hi | First grade | 21 | *go* stops being tricky |
-| 21 | ee | tree, sheep | First grade | 32 |  |
-| 22 | ea | leaf, eat | First grade | 33 |  |
-| 23 | ai, ay | rain, day | First grade | 31 |  |
-| 24 | oa, ow | boat, snow | First grade | 35, 36 | *ow* gets its second sound |
-| 25 | -ing and -ed | jumping, jumped | First grade | 26, 27 |  |
-| 26 | three-letter blends | string, splash | First grade | 15 |  |
-| 27 | igh, and y as in my | light, my | First grade | 40, 41 | *my* stops being tricky |
-| 28 | old, ind, ild | gold, kind | First grade | 22, 23 |  |
-| 29 | ar | car, star | First grade | 54 |  |
-| 30 | or, ore, oar | corn, store | First grade | 55, 56 | *for* stops being tricky |
-| 31 | er, ir, ur | her, bird | First grade | 57 |  |
-| 32 | y as in happy, and ey | happy, key | First grade | 34, 42 |  |
-| 33 | two words in one, and beats | sunset, cupcake | First grade | 74, 75 | The way into long words |
-| 34 | oo as in moon | moon, spoon | Second grade | 44 |  |
-| 35 | oo as in book | book, look | Second grade | 45 |  |
-| 36 | oi, oy | coin, toy | Second grade | 52 |  |
-| 37 | aw, au, al | paw, walk | Second grade | 47, 49 |  |
-| 38 | ew, ue, ui | new, blue | Second grade | 46 |  |
-| 39 | oe, ie | toe, pie | Second grade | 37, 38, 39 |  |
-| 40 | tch and dge | match, bridge | Second grade | 65, 66 |  |
-| 41 | soft c and soft g | face, giraffe | Second grade | 5, 63, 64 | Also when to write c or k |
-| 42 | rabbit words | rabbit, kitten | Second grade | 76 |  |
-| 43 | tiger words, and a as in away | tiger, away | Second grade | 77, 78 |  |
-| 44 | -le | little, apple | Second grade | 67 |  |
-| 45 | doubling and dropping the e | hopping, hoping | Second grade | 28, 29 |  |
-| 46 | -er, -est and y to i | taller, funniest | Second grade | 30, 43 |  |
-| 47 | er and ar at the end, and one who | never, dollar, teacher | Second grade | 59, 79, 87 |  |
-| 48 | air, are, ear, eer | chair, deer | Second grade | 60, 61 |  |
-| 49 | wa and wor | water, word | Second grade | 50, 58 |  |
-| 50 | quiet letters | knee, write, lamb | Second grade | 68, 69, 70, 71, 72 |  |
-| 51 | ph, gh, and ch as in school | phone, laugh | Second grade | 10, 62, 73 |  |
-| 52 | eigh, augh, ough | eight, taught | Second grade | 48, 51 | Rare, so near the end |
-| 53 | un-, re-, dis- | unlock, redo | Second grade | 80, 81, 82 |  |
-| 54 | -ful, -less, -ly, -ness | helpful, slowly | Second grade | 83, 84, 85, 86 |  |
-| 55 | short forms with ' | don't, we'll | Second grade | 88, 89 |  |
+| 16 | c or k | cat, kid | First grade | 5 | When to write which |
+| 17 | nk | pink, bank | First grade | 12 |  |
+| 18 | qu | queen, quick | First grade | 1 | *x*, on the same Spell Book page, is met in short vowel words such as *box* |
+| 19 | wh | whale, wheel | First grade | 9 |  |
+| 20 | all | ball, small | First grade | 3 |  |
+| 21 | -s | cats, dogs | First grade | 24 | Lets sentences say more than one |
+| 22 | -es | boxes, wishes | First grade | 25 |  |
+| 23 | o, e, i at the end | go, he, hi | First grade | 21 | *go* stops being tricky |
+| 24 | ee | tree, sheep | First grade | 32 |  |
+| 25 | ea | leaf, eat | First grade | 33 |  |
+| 26 | ai, ay | rain, day | First grade | 31 |  |
+| 27 | oa | boat, goat | First grade | 35 |  |
+| 28 | ow, oe | snow, toe | First grade | 36, 37 | *ow* gets its second sound |
+| 29 | -ing | jumping | First grade | 27 |  |
+| 30 | -ed | jumped, landed | First grade | 26 | Three sounds |
+| 31 | three-letter blends | string, splash | First grade | 15 |  |
+| 32 | igh | light, night | First grade | 40 |  |
+| 33 | y as in my | my, fly | First grade | 41 | *my* stops being tricky |
+| 34 | old, ind, ild | gold, kind | First grade | 22, 23 |  |
+| 35 | ar | car, star | First grade | 54 |  |
+| 36 | or | corn, fork | First grade | 55 | *for* stops being tricky |
+| 37 | ore, oar | store, roar | First grade | 56 |  |
+| 38 | er, ir, ur | her, bird | First grade | 57 |  |
+| 39 | y as in happy, and ey | happy, key | First grade | 34, 42 |  |
+| 40 | two words in one, and beats | sunset, cupcake | First grade | 74, 75 | The way into long words |
+| 41 | oo as in moon | moon, spoon | Second grade | 44 |  |
+| 42 | oo as in book | book, look | Second grade | 45 |  |
+| 43 | oi, oy | coin, toy | Second grade | 52 |  |
+| 44 | aw, au | paw, haul | Second grade | 47 |  |
+| 45 | al | walk, salt | Second grade | 49 |  |
+| 46 | ew, ue, ui | new, blue | Second grade | 46 |  |
+| 47 | ie | pie, field | Second grade | 38, 39 | *pie* first, then its other sound |
+| 48 | tch | match, catch | Second grade | 65 |  |
+| 49 | dge | bridge, badge | Second grade | 66 |  |
+| 50 | soft c | face, city | Second grade | 63 |  |
+| 51 | soft g | giraffe, page | Second grade | 64 |  |
+| 52 | rabbit words | rabbit, kitten | Second grade | 76 |  |
+| 53 | tiger words | tiger, camel | Second grade | 77 |  |
+| 54 | a as in away | away, along | Second grade | 78 |  |
+| 55 | -le | little, apple | Second grade | 67 |  |
+| 56 | doubling the last letter | hopping | Second grade | 28 |  |
+| 57 | dropping the e | hoping | Second grade | 29 |  |
+| 58 | -er, -est | taller, tallest | Second grade | 30 |  |
+| 59 | y to i | funniest, happier | Second grade | 43 |  |
+| 60 | er, ar, or at the end | never, dollar | Second grade | 59, 79 |  |
+| 61 | -er, one who | teacher | Second grade | 87 |  |
+| 62 | air, are | chair, care | Second grade | 60 |  |
+| 63 | ear, eer | near, deer | Second grade | 61 |  |
+| 64 | wa and wor | water, word | Second grade | 50, 58 |  |
+| 65 | kn, gn | knee, gnat | Second grade | 68, 71 |  |
+| 66 | wr | write, wrap | Second grade | 69 |  |
+| 67 | quiet b and t | lamb, castle | Second grade | 70, 72 |  |
+| 68 | ph, gh | phone, laugh | Second grade | 10, 73 |  |
+| 69 | ch as in school | school | Second grade | 62 |  |
+| 70 | eigh | eight | Second grade | 51 | Rare, so near the end |
+| 71 | augh, ough | taught, thought | Second grade | 48 | Rare, so near the end |
+| 72 | un-, dis- | unlock, dislike | Second grade | 80, 82 |  |
+| 73 | re- | redo | Second grade | 81 |  |
+| 74 | -ful, -less | helpful, spotless | Second grade | 83, 84 |  |
+| 75 | -ly | slowly | Second grade | 85 |  |
+| 76 | -ness | kindness | Second grade | 86 |  |
+| 77 | n't | don't | Second grade | 88 |  |
+| 78 | 'll, 're, 's, 'm | we'll, I'm | Second grade | 89 |  |
 
 "Around" is a rough guide to when schools teach it, not a rule. Every page in the Spell Book game is in the table once. Its plan also has a page 20, magic e with e (*these*), which was never built.
-It is left out here on purpose, because few short words use it. *These* can be a tricky word. Some share a pattern here
-because they teach the same idea, and any of them can be split again if it turns out too big.
+It is left out here on purpose, because few short words use it. *These* can be a tricky word.
 
 ## Why this order
 
@@ -82,8 +113,8 @@ because they teach the same idea, and any of them can be split again if it turns
 
 ## What the wood needs
 
-The wood has four clearings with room for four nests each. Patterns 7 to 12 fit. *Two letters, one sound* and *Magic e* are then full,
-and *Short vowels* and *Gliding vowels* have room for one and three more. All 55 patterns need about ten more clearings, or bigger ones.
+The owner chose seven fuller clearings, of up to 12 nests each. Endings, long words and word parts alone are 22 patterns, so they need two clearings, which makes
+eight. Which patterns share a clearing is not settled.
 
 ## Sources
 
