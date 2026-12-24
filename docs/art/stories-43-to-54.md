@@ -67,6 +67,8 @@ A Match for the Sock. A golden, grassy field with a path to the pig's small mapl
 - stories/a-match-for-the-sock-9.png: the snake in its one long green sock and the goat in its four socks stand side by side and laugh.
 - stories/a-match-for-the-sock-10.png: a picnic on a plum blanket in the field: the pig hands slices of pie to the dog, the goat, the snake in its long green sock and the bug in its six tiny red socks.
 
+**On hold: make no Judge Hedgehog pages yet.** The prince may change or leave the story. This line goes away when that is settled.
+
 Judge Hedgehog. A wide, smooth sheet of pale blue ice, like a skating rink, in soft snow with fir trees behind it, in bright, warm winter light. The hedgehog's place is a small maple chair on the snow at the edge. The badge is gold with a plain star and two short ribbons. Nobody slips or falls.
 - stories/judge-hedgehog-1.png: the hedgehog sits proudly on the maple chair beside the empty ice and holds up the shiny gold badge.
 - stories/judge-hedgehog-2.png: the two mice hold both paws, face to face, and spin around on the ice. The hedgehog watches from the chair.
