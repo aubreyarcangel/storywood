@@ -1,7 +1,7 @@
 {
   "id": "the-big-elephant-photo",
   "title": "The Big Elephant Photo",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "ch", "th", "i_e", "start-blends", "end-blends", "ff", "nk", "s_end", "open", "ee", "ea", "ai", "ed_end", "ar", "or", "er", "oo", "oobook", "ew", "rabbit", "tiger", "le", "dbl", "er_end", "ear", "wa", "kn", "mb", "ph"],

@@ -185,7 +185,6 @@
     },
     {
       "word": "they",
-      "approval": "draft",
       "parts": "th:dh ey:ay",
       "odd": [
         "ey"
@@ -194,7 +193,6 @@
     },
     {
       "word": "ready",
-      "approval": "draft",
       "parts": "r ea:e d / y:ee",
       "odd": [
         "ea"

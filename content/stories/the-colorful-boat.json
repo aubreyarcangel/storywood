@@ -1,7 +1,7 @@
 {
   "id": "the-colorful-boat",
   "title": "The Colorful Boat",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "ch", "th", "start-blends", "end-blends", "ff", "all", "s_end", "open", "ee", "ea", "ai", "oa", "ow", "ed_end", "igh", "y_eye", "old", "or", "er", "oo", "oi", "ew", "soft_g", "rabbit", "tiger", "le", "er_end", "air", "nt", "ph", "augh", "re", "ful"],

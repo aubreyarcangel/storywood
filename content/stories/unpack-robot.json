@@ -1,7 +1,7 @@
 {
   "id": "unpack-robot",
   "title": "Unpack, Robot!",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "ch", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "all", "s_end", "open", "ai", "oa", "ed_end", "igh", "y_eye", "old", "or", "er", "oo", "oobook", "rabbit", "tiger", "er_end", "ph", "augh", "un"],

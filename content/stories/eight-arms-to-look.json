@@ -1,7 +1,7 @@
 {
   "id": "eight-arms-to-look",
   "title": "Eight Arms to Look",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "ou", "ck", "ch", "th", "i_e", "start-blends", "end-blends", "nk", "wh", "s_end", "open", "ee", "ea", "ai", "ow", "ed_end", "y_eye", "old", "ar", "or", "er", "oo", "oobook", "ew", "rabbit", "tiger", "dbl", "er_end", "nt", "mark", "ph", "ch_k", "eigh"],
