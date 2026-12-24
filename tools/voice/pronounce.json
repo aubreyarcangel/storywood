@@ -1,5 +1,6 @@
 {
   "words": {
+    "photo": "fˈOtˌO", "unless": "ʌnlˈɛs",
     "knew": "nˈuː", "knit": "nˈɪːt", "gnome": "nˈoʊm", "know": "nˈoʊ",
     "knitted": "nˈɪːTᵻd", "known": "nˈoʊn", "written": "ɹˈɪtᵊn", "beat/m-oh": "mˈOː",
     "beat/p-u-d": "pˈʌːd",
@@ -169,7 +170,7 @@
     "Make aren't.": 0.85,
     "Spell unhook.": "after yes 0.65",
     "Spell retell.": "after yes 0.65",
-    "Yes! chore.": "after yes 0.65",
+    "Yes! chore.": "after yes 1.0",
     "Yes! taught.": "after yes 0.65",
     "Yes! bought.": "after yes 0.75",
     "Make she's.": "after yes 0.75",
@@ -182,7 +183,7 @@
     "taught": "after yes 0.75",
     "that's": "after yes 0.75",
     "graph": "after yes",
-    "unless": "after yes",
+    "unless": "after yes 0.75",
     "Make it's.": "after yes",
     "Spell unroll.": "after yes",
     "Yes! end.": "after yes 0.75",
@@ -217,9 +218,13 @@
     "ought": "after yes 0.65",
     "rustle": "after yes 0.65",
     "Spell rustle.": "after yes 0.65",
-    "whistles": "after yes 1.0"
+    "whistles": "after yes 1.0",
+    "e, i, g, h together can say ay: eight.": "after yes 0.75",
+    "e, i, g, h can say ay. The g and h are quiet.": "after yes 0.75",
+    "Drag n, e, s, s to the end.": 0.8
   },
   "lines": {
+    "Yes! chore.": "Yes! [chore](/ʧˈɔːɹ/).",
     "Yes! catcher.": "Yes! [catcher](/kˈæʧəɹ/).",
     "The e says uh.": "The [e](/ˈi/) says [uh](/ˈʌ/).",
     "It says uh.": "It says [uh](/ˈʌ/).",
@@ -590,9 +595,9 @@
     "The dog can catch the ball in the kitchen.": "The dog can [catch](/kˈæʧ/) the ball in the kitchen.",
     "Yes! fawn.": "Yes. [fawn](/fˈɔɔn/).",
     "Yes! fringe.": "Yes, [fringe](/fɹˈɪːnʤ/).",
-    "n't is a short way to say not: is not, isn't.": "[n't](/ˈᵊnt/) is a short way to say not: is not, isn't.",
+    "n't is a short way to say not: is not, isn't.": "[n't](/ˈɛn tˈi/) is a short way to say not: is not, isn't.",
     "The little mark is an apostrophe. It shows where the o was taken out.": "The little mark is an apostrophe. It shows where the [o](/ˈO/) was taken out.",
-    "n't is short for not. The little mark goes where the o was.": "[n't](/ˈᵊnt/) is short for not. The little mark goes where the [o](/ˈO/) was.",
+    "n't is short for not. The little mark goes where the o was.": "[n't](/ˈɛn tˈi/) is short for not. The little mark goes where the [o](/ˈO/) was.",
     "It ends with n't: is not.": "It ends with [n't](/ˈᵊnt/): is not.",
     "It ends with n't: did not.": "It ends with [n't](/ˈᵊnt/): did not.",
     "It ends with n't: has not.": "It ends with [n't](/ˈᵊnt/): has not.",
