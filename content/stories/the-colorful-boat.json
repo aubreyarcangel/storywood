@@ -1,0 +1,26 @@
+{
+  "id": "the-colorful-boat",
+  "title": "The Colorful Boat",
+  "approval": "draft",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "ch", "th", "start-blends", "end-blends", "ff", "all", "s_end", "open", "ee", "ea", "ai", "oa", "ow", "ed_end", "igh", "y_eye", "old", "or", "er", "oo", "oi", "ew", "soft_g", "rabbit", "tiger", "le", "er_end", "air", "nt", "ph", "augh", "re", "ful"],
+  "trickyWords": ["was", "and", "to", "the", "his", "a", "go", "is", "from", "of"],
+  "pages": [
+    { "text": "Panda had an old boat. He was careful, and he painted it blue. Then he went home to bed, as joyful as can be.", "picture": "A panda in a paint apron holds a brush and admires a small wooden boat, freshly painted blue, on the grass by a lake at sunset" },
+    { "text": "The next day, the boat was yellow! Did the sun turn it yellow?", "picture": "In the morning the same boat is bright yellow. The panda stands beside it with wide eyes and an amused smile" },
+    { "text": "Panda got his brush and repainted the boat. Now it was blue, and it was spotless.", "picture": "The panda brushes blue paint over the last yellow bit of the boat" },
+    { "text": "But the next day, it was back to yellow! Was it a magic boat? Panda had to laugh.", "picture": "The boat is yellow again in the morning light, and the panda laughs and scratches its head" },
+    { "text": "He repainted the boat. But that night, he didn't go home. He hid behind a bush to see.", "picture": "At dusk the panda sits behind a round bush, wrapped in a cozy quilt, and peeks out at the blue boat" },
+    { "text": "The moon was up in a cloudless sky. Swish, swish went a brush. It was Owl, and she had yellow paint!", "picture": "Under a bright moon an owl brushes yellow paint on the blue boat. The panda peeks over the bush, delighted" },
+    { "text": "Owl is up at night. Each night, she had painted the boat yellow. And each night, it was back to blue! Owl thought it was a magic boat too.", "picture": "The owl holds the yellow brush and laughs, and the panda steps out from behind the bush with the blue brush. They point at each other's brushes" },
+    { "text": "So Panda painted from this end, and Owl painted from that end. They met in the middle, and the paint mixed.", "picture": "The panda brushes blue paint at one end of the boat and the owl brushes yellow paint at the other. In the middle, where the two meet, the paint is green" },
+    { "text": "Blue and yellow made green! It was the best color yet. They painted all of the boat green.", "picture": "The panda and the owl stand beside a boat that is green all over, and give each other a high five as the sun comes up" },
+    { "text": "The next day, the boat wasn't spotless. It had orange spots! And Frog had orange paint on his feet.", "picture": "The green boat floats on the lake with a trail of small orange frog footprints across its side. A frog with orange feet sits on the front and grins, and the panda and the owl laugh in the boat" }
+  ],
+  "questions": [
+    { "ask": "Who painted the boat yellow?", "answer": "owl", "wrong": ["panda", "frog", "duck"] },
+    { "ask": "Where did Panda hide?", "answer": "bush", "wrong": ["shed", "tree", "bed"] },
+    { "ask": "Who had orange paint on his feet?", "answer": "frog", "wrong": ["owl", "panda", "duck"] }
+  ]
+}

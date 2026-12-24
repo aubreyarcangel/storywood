@@ -1,0 +1,26 @@
+{
+  "id": "unpack-robot",
+  "title": "Unpack, Robot!",
+  "approval": "draft",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "ch", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "all", "s_end", "open", "ai", "oa", "ed_end", "igh", "y_eye", "old", "or", "er", "oo", "oobook", "rabbit", "tiger", "er_end", "ph", "augh", "un"],
+  "trickyWords": ["and", "to", "for", "a", "the", "no", "was", "of", "said"],
+  "pages": [
+    { "text": "Kangaroo and her daughter had to pack for a trip to the lake. Robot came to help. Robot likes to help!", "picture": "A kangaroo and her young daughter stand by a small red truck in front of a house, and a smiling robot rolls up and waves" },
+    { "text": "Kangaroo asked Robot to pack the bag. But Robot unpacked it! Up went the socks and the hats.", "picture": "The robot happily tosses socks and hats up out of a blue bag. The kangaroo's daughter wears a sock on one ear and laughs" },
+    { "text": "She asked him to roll up the rug. But Robot unrolled it, all the way down the path!", "picture": "The robot gives a striped rug a push, and it unrolls along a garden path. The kangaroo watches with a surprised smile" },
+    { "text": "She asked him to load the truck. But Robot unloaded it! Kangaroo had to laugh.", "picture": "The robot lifts the last box out of the back of the red truck. Boxes and bags are all around on the grass, and the kangaroo laughs with a paw on her tummy" },
+    { "text": "Her daughter thought and thought. Then she had a plan. She asked Robot to unload the truck.", "picture": "The kangaroo's daughter whispers to the robot beside the red truck, with a sly, happy grin" },
+    { "text": "And Robot loaded it! She asked him to unroll the rug, and he rolled it up. She asked him to unpack the bag, and he packed it!", "picture": "The robot puts the rolled-up rug into the back of the red truck beside the boxes and the full blue bag. The kangaroo's daughter claps" },
+    { "text": "So off they went to the lake. Kangaroo asked Robot to fold up the tent. Did he fold it?", "picture": "By a blue lake, the kangaroo hands the robot a flat, folded orange tent and winks at her daughter" },
+    { "text": "No, he unfolded it! Then she asked him to pack up the lunch.", "picture": "The robot stands proudly beside the open orange tent, and the kangaroo points to a shut picnic basket" },
+    { "text": "He unpacked it! It was a good lunch by the lake. Robot was the best help of all.", "picture": "The robot sets sandwiches and plums from the picnic basket on the striped rug by the lake, and the kangaroo and her daughter clap" },
+    { "text": "Then the sun went down. \"Good night, Robot,\" said Kangaroo. \"Good morning!\" said Robot.", "picture": "At sunset the kangaroo and her daughter are tucked under a quilt in the open tent, smiling, and the robot stands beside the tent and waves with a bright, wide-awake grin" }
+  ],
+  "questions": [
+    { "ask": "Where did Kangaroo and her daughter go?", "answer": "lake", "wrong": ["school", "barn", "hill"] },
+    { "ask": "What did Robot unload?", "answer": "truck", "wrong": ["wagon", "boat", "sled"] },
+    { "ask": "What did Robot unfold?", "answer": "tent", "wrong": ["rug", "hat", "map"] }
+  ]
+}

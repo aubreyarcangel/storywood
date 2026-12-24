@@ -1,0 +1,26 @@
+{
+  "id": "shadows-on-the-tent",
+  "title": "Shadows on the Tent",
+  "approval": "draft",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "ch", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "all", "s_end", "open", "ee", "ea", "ai", "ow", "ing_end", "ed_end", "igh", "ar", "or", "ore", "joined", "oo", "oobook", "aw", "soft_g", "rabbit", "tiger", "dbl", "drop_e", "ear", "wa", "nt", "mark"],
+  "trickyWords": ["was", "a", "the", "and", "to", "two", "some", "his", "for", "have", "my", "said", "of"],
+  "pages": [
+    { "text": "It was night, but it wasn't dark. A lamp was glowing inside the yellow tent. Dog and Duck sat on the grass to see it.", "picture": "A yellow tent glows softly from a lamp inside it, under a big, bright moon. A dog and a duck sit on the grass in front of it, seen from behind and to one side. The fox inside does not show yet" },
+    { "text": "A shadow came up on the tent. It had two long ears! Was it Rabbit?", "picture": "A soft shadow of a rabbit's head with two long ears shows on the glowing tent wall, and the dog and the duck point at it" },
+    { "text": "Then the shadow changed. Now it had a long neck and a beak. Was it Swan?", "picture": "The shadow on the tent wall is now a swan's curved neck, head and beak. The dog tips its head to one side and smiles" },
+    { "text": "Then it changed some more. Now it had a round shell. Was it Snail?", "picture": "The shadow on the tent wall is now a snail with a round shell. The duck puts a wing to its beak and giggles" },
+    { "text": "Dog and Duck couldn't get it. How can a rabbit be a swan? How can a swan be a snail?", "picture": "The dog and the duck look at each other with puzzled smiles in front of the glowing tent, which has no shadow on it now" },
+    { "text": "Zip! They looked inside. It was just Fox! He was making the shadows with his paws.", "picture": "The tent is open. Inside, a fox sits by a lamp and holds up its two paws to make a snail shadow on the wall. The dog and the duck peek in, delighted" },
+    { "text": "Then Dog and Duck made shadows too. Dog made a duck, and Duck made a dog!", "picture": "Inside the tent, the dog holds up its paws and makes the shadow of a duck, and the duck holds up its wings and makes the shadow of a dog. The fox laughs" },
+    { "text": "Next, a tall, tall shadow came up on the tent. It had a long, long neck. Dog and Duck clapped for Fox.", "picture": "Inside the tent, the tall shadow of a giraffe's head and long neck fills the back wall, with the bright moon behind it. The dog and the duck clap and look at the fox" },
+    { "text": "But Fox didn't have his paws up. \"That isn't my shadow,\" he said.", "picture": "The fox sits with both paws in its lap and looks up at the tall giraffe shadow with a surprised smile. The dog and the duck look at the fox's paws" },
+    { "text": "\"It's not just a shadow. I'm Giraffe!\" said Giraffe. She had popcorn for all of them, and she was just in time for the show.", "picture": "A smiling giraffe pokes its head in at the open front of the tent and holds out a big bowl of popcorn, and the fox, the dog and the duck cheer" }
+  ],
+  "questions": [
+    { "ask": "Who was inside the tent at the start?", "answer": "fox", "wrong": ["dog", "duck", "giraffe"] },
+    { "ask": "What shadow did Dog make?", "answer": "duck", "wrong": ["rabbit", "snail", "swan"] },
+    { "ask": "Who had popcorn for all of them?", "answer": "giraffe", "wrong": ["fox", "dog", "duck"] }
+  ]
+}
