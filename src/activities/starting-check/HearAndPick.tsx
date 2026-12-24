@@ -33,7 +33,7 @@ export function HearAndPick({ word, choices, onAnswer }: Props) {
   return (
     <>
       <HearButton onHear={ask} unheard={unheard} />
-      {unheard && <p role="alert">{checkLines.noSound}</p>}
+      {unheard && <p className="sign" role="alert">{checkLines.noSound}</p>}
       <div className="word-choices" data-count={choices.length}>
         {choices.map((choice) => (
           <button

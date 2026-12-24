@@ -22,10 +22,13 @@ const LANDS: Record<ClearingId, Land> = {
   'gliding-vowels': 'autumn',
 }
 
+/** A clearing seen from inside, for a screen that sets its own size. */
+export const clearingPicture = (clearing: ClearingId): string => fileOf(`inside-${LANDS[clearing]}`)
+
 /** Fetches what the other screens show, so that a clearing is not empty for a moment when a child walks in. */
 export function fetchAhead(clearings: Iterable<ClearingId>) {
   new Image().src = fileOf('treehouse-room')
-  for (const clearing of clearings) new Image().src = fileOf(`inside-${LANDS[clearing]}`)
+  for (const clearing of clearings) new Image().src = clearingPicture(clearing)
 }
 
 /** A picture `width` wide, with the middle of its bottom edge at `foot`. */
@@ -48,7 +51,7 @@ export function GroundArt({ width, height }: { width: number; height: number }) 
 
 /** A clearing seen from inside, filling the screen, with its trees along the top. */
 export function InsideArt({ clearing, width, height }: { clearing: ClearingId; width: number; height: number }) {
-  return <image href={fileOf(`inside-${LANDS[clearing]}`)} width={width} height={height} preserveAspectRatio="xMidYMin slice" />
+  return <image href={clearingPicture(clearing)} width={width} height={height} preserveAspectRatio="xMidYMin slice" />
 }
 
 const TREE_SCALE = 0.46

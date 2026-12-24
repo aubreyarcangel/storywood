@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { buttons, checkLines } from '../../content/lines'
 import type { Pattern } from '../../content/types'
 import { hasPassed, type Answer } from '../../record'
-import { BackToWood } from '../../ui/BackToWood'
-import { Trail } from '../../ui/Trail'
+import { StepsScreen } from '../../ui/StepsScreen'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
 import { ChainQuestion } from '../questions/ChainQuestion'
@@ -11,7 +10,6 @@ import { PairQuestion } from '../questions/PairQuestion'
 import { SpellingQuestion } from '../questions/SpellingQuestion'
 import type { ActivityProps } from '../types'
 import { checkQuestions, type CheckQuestion } from './questions'
-import '../../ui/steps.css'
 
 interface Props extends Omit<ActivityProps, 'record'> {
   pattern: Pattern
@@ -46,11 +44,7 @@ export function CheckActivity({ pattern, round, report, onLeave, onPractice }: P
   const question = at === 'opening' ? undefined : questions[at]
   const done = at === 'opening' ? 0 : at
   return (
-    <main className="in-steps">
-      <header>
-        <BackToWood onLeave={onLeave} />
-        <Trail done={done} of={questions.length} name="questions" />
-      </header>
+    <StepsScreen clearing={pattern.clearing} done={done} of={questions.length} name="questions" onLeave={onLeave}>
       {question ? (
         <Ask
           key={at}
@@ -62,13 +56,13 @@ export function CheckActivity({ pattern, round, report, onLeave, onPractice }: P
       ) : (
         <div className="question">
           {at === 'opening' ? (
-            <h1>{checkLines.begin}</h1>
+            <h1 className="sign">{checkLines.begin}</h1>
           ) : (
             <Result passed={hasPassed(answers.current)} onLeave={onLeave} onPractice={onPractice} />
           )}
         </div>
       )}
-    </main>
+    </StepsScreen>
   )
 }
 
@@ -81,7 +75,7 @@ function Result({ passed, onLeave, onPractice }: { passed: boolean; onLeave(): v
   }, [result])
   return (
     <>
-      <h1>{result}</h1>
+      <h1 className="sign">{result}</h1>
       <button type="button" className="big-button" onClick={passed ? onLeave : onPractice}>
         {passed ? buttons.wood : buttons.practice}
       </button>

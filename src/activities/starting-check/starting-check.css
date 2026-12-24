@@ -26,15 +26,7 @@
 .word-choice {
   min-height: 7rem;
   padding: 0 0.5rem;
-  border: 4px solid transparent;
-  border-radius: 1.5rem;
-  background: var(--page-raised);
-  color: var(--ink);
   font-size: clamp(2.5rem, 11vw, 3.5rem);
-}
-
-.word-choice[aria-pressed='true'] {
-  border-color: var(--lantern);
 }
 
 .word-choice:disabled {

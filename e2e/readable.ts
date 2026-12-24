@@ -16,8 +16,10 @@ export async function expectReadable(page: Page, place = 'this screen'): Promise
       if (!element) return 'rgb(255, 255, 255)'
       const over = getComputedStyle(element, '::before')
       const own = getComputedStyle(element)
+      // Felt has a color of its own under its picture, which is made from that color.
+      if ((numbers(own.backgroundColor)[3] ?? 1) === 1) return own.backgroundColor
       if (own.backgroundImage !== 'none' || over.backgroundImage !== 'none') return undefined
-      return (numbers(own.backgroundColor)[3] ?? 1) === 1 ? own.backgroundColor : behind(element.parentElement)
+      return behind(element.parentElement)
     }
     const found: string[] = []
     const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)

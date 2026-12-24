@@ -16,6 +16,13 @@
   --tile: #e6bb82;
   --tile-edge: #a9743c;
 
+  /* Felt and maple. Each color shows until its picture arrives. `npm run felt` makes the felt and the thread. */
+  --felt: #faf4e6 url('./pictures/felt-cream.webp') 0 0 / 200px;
+  --felt-dark: #1f4a3d url('./pictures/felt-spruce.webp') 0 0 / 200px;
+  --maple: url('../wood/pictures/tile.webp');
+  --maple-rim: #e9c98f;
+  --lift: 0 2px 2px rgb(20 30 20 / 22%), 0 8px 14px rgb(20 30 20 / 24%);
+
   --font-reading: 'Andika', sans-serif;
   --tap: 4rem;
   /* Where a screen's content can start: below the way back, which itself sits below a phone's camera. */
@@ -89,6 +96,24 @@ button {
   top: max(1rem, env(safe-area-inset-top));
   left: max(1rem, env(safe-area-inset-left));
   z-index: 1;
+}
+
+/* What a child is told in words, on a screen with a picture behind it. */
+.sign {
+  margin: 0;
+  padding: 0.2em 0.7em 0.3em;
+  border-radius: 1.25rem;
+  background: var(--felt);
+  box-shadow: var(--lift);
+  color: var(--ink);
+}
+
+/* Larger than the screen and moved up, so that the trees stay above the question. Not a fixed background, which an iPad does not have. */
+.clearing-behind {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--wood-mid) center -7vh / max(100vw, 172vh) auto no-repeat;
 }
 
 .sounded-word {

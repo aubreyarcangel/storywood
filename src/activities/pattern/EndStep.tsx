@@ -16,7 +16,7 @@ export function EndStep({ pattern, onAgain, onLeave }: Props) {
   usePrompt([sayLine(line('done'))])
   return (
     <div className="question">
-      <h1 className="done">{line('done')}</h1>
+      <h1 className="sign done">{line('done')}</h1>
       <p className="end-word">
         <Letters word={pattern.example} lit={pattern.sounds} />
       </p>
