@@ -447,6 +447,166 @@
     "width": 560,
     "height": 560
   },
+  "fox-and-goose-point-at-moon": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-and-goose-point-at-moon": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-and-goose-jump-at-moon": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-and-goose-point-at-star": {
+    "width": 560,
+    "height": 560
+  },
+  "fawn-can-yawn-on-lawn": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-can-yawn-on-lawn": {
+    "width": 560,
+    "height": 560
+  },
+  "fawn-can-jump-on-lawn": {
+    "width": 560,
+    "height": 560
+  },
+  "fawn-can-yawn-on-bed": {
+    "width": 560,
+    "height": 560
+  },
+  "fawn-can-draw-hawk": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-can-draw-hawk": {
+    "width": 560,
+    "height": 560
+  },
+  "fawn-can-feed-hawk": {
+    "width": 560,
+    "height": 560
+  },
+  "fawn-can-draw-house": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-and-fawn-walk-on-beach": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-and-fawn-walk-on-beach": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-and-frog-walk-on-beach": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-and-fawn-nap-on-beach": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-can-talk-to-owl-on-sidewalk": {
+    "width": 560,
+    "height": 560
+  },
+  "crow-can-talk-to-owl-on-sidewalk": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-can-talk-to-goat-on-sidewalk": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-can-run-to-owl-on-sidewalk": {
+    "width": 560,
+    "height": 560
+  },
+  "goose-threw-ball-to-newt": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-threw-ball-to-newt": {
+    "width": 560,
+    "height": 560
+  },
+  "goose-threw-bell-to-newt": {
+    "width": 560,
+    "height": 560
+  },
+  "goose-threw-ball-to-moose": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-and-cow-chew-fruit": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-and-cow-chew-fruit": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-and-goat-chew-fruit": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-and-cow-draw-fruit": {
+    "width": 560,
+    "height": 560
+  },
+  "magpie-can-bake-pie": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-can-bake-pie": {
+    "width": 560,
+    "height": 560
+  },
+  "magpie-can-eat-pie": {
+    "width": 560,
+    "height": 560
+  },
+  "magpie-can-bake-cake": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-can-catch-ball-in-kitchen": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-can-catch-ball-in-kitchen": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-can-catch-boot-in-kitchen": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-can-kick-ball-in-kitchen": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-stretch-in-kitchen": {
+    "width": 560,
+    "height": 560
+  },
+  "crow-can-stretch-in-kitchen": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-sing-in-kitchen": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-stretch-in-pool": {
+    "width": 560,
+    "height": 560
+  },
   "badger-can-nudge-ball-to-hedgehog": {
     "width": 560,
     "height": 560
@@ -464,6 +624,10 @@
     "height": 560
   },
   "hedgehog-and-badger-eat-fudge-on-bridge": {
+    "width": 560,
+    "height": 560
+  },
+  "hedgehog-and-frog-eat-fudge-on-bridge": {
     "width": 560,
     "height": 560
   },
@@ -527,6 +691,10 @@
     "width": 560,
     "height": 560
   },
+  "pig-can-hold-large-gem": {
+    "width": 560,
+    "height": 560
+  },
   "gerbil-can-hold-small-gem": {
     "width": 560,
     "height": 560
@@ -563,6 +731,10 @@
     "width": 560,
     "height": 560
   },
+  "puppy-can-play-tennis-with-goat": {
+    "width": 560,
+    "height": 560
+  },
   "robot-and-tiger-play-music": {
     "width": 560,
     "height": 560
@@ -576,6 +748,22 @@
     "height": 560
   },
   "robot-and-tiger-play-tennis": {
+    "width": 560,
+    "height": 560
+  },
+  "pilot-and-tiger-wave-from-plane": {
+    "width": 560,
+    "height": 560
+  },
+  "cook-and-tiger-wave-from-plane": {
+    "width": 560,
+    "height": 560
+  },
+  "pilot-and-puppy-wave-from-plane": {
+    "width": 560,
+    "height": 560
+  },
+  "pilot-and-tiger-wave-from-train": {
     "width": 560,
     "height": 560
   },

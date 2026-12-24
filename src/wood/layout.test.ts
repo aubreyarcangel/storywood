@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { patterns } from '../content'
-import { HEIGHT, insideClearing, isCrowded, lanternSize, MIX, mixSize, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, standsBy, WAY_OUT_REACHES, wholeWood } from './layout'
+import { HEIGHT, insideClearing, isCrowded, lanternSize, MIX, mixSize, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, standsBy, treeWidth, WAY_OUT_REACHES, wholeWood } from './layout'
 
 const SPOTS = spotsOf(false)
 
@@ -27,6 +27,31 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
     test('no clearing is under the buttons at the top', () => {
       // They reach 80 pixels down, and the child's name can be half the screen wide.
       for (const [spot, { x, y }] of wood.spots) if (spot !== 'treehouse') expect((y - wood.radius * 0.53) * pixels, `${spot} at ${x}`).toBeGreaterThanOrEqual(80)
+    })
+
+    test('no tree hides a nest, however many a clearing holds', () => {
+      const hidden: string[] = []
+      for (const [spot, at] of clearings) {
+        if (spot === 'treehouse') continue
+        const counts = Array.from({ length: full ? MOST_NESTS : 4 }, (_, i) => i + 1)
+        for (const seat of counts.flatMap(seatsFromAbove)) {
+          // A nest and the tallest creature in it, as `pictures.tsx` draws them.
+          const scale = wood.radius / 190
+          const x = at.x + seat.x * scale
+          const [top, bottom] = [-191, 74].map((edge) => at.y + (seat.y + edge * seat.size) * scale) as [number, number]
+          for (const tree of wood.trees) {
+            // What stands lower on the screen is drawn over what is behind it.
+            if (tree.y <= at.y) continue
+            const beside = Math.abs(tree.x - x) >= 88 * seat.size * scale + (treeWidth(tree.near) / 2) * tree.size
+            if (!beside && tree.y > top && tree.y - 270 * tree.size < bottom) hidden.push(`${spot} by the tree at ${Math.round(tree.x)},${Math.round(tree.y)}`)
+          }
+        }
+      }
+      expect([...new Set(hidden)]).toEqual([])
+    })
+
+    test('it is still a wood', () => {
+      expect(wood.trees.length).toBeGreaterThanOrEqual(15)
     })
 
     test('clearings do not overlap', () => {
