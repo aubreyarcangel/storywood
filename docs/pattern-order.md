@@ -1,7 +1,7 @@
 # The order of the patterns
 
-**Proposed on 2026-12-24, and waiting for the owner.** It goes from short words to the end of second grade. Patterns 1 to 6 are the
-first version. Patterns 7 to 12 are drafted in `content/patterns/`. The rest have no words yet.
+**The owner approved this order on 2026-12-24.** It goes from short words to the end of second grade. Patterns 1 to 6 are the
+first version. Patterns 7 to 12 are in `content/patterns/`. The rest have no words yet.
 
 The order only decides what the lantern suggests and which words a sentence may use. A child can open any pattern.
 
