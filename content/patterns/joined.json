@@ -139,7 +139,7 @@
     }
   ],
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "It comes apart between the two short words.",
