@@ -134,12 +134,14 @@ test('having no sound asks nothing, and does not keep a child from reading', asy
 test('a kid is shown as a baby goat before the first sentence with one, and all of it fits', async ({ page }) => {
   const voice = await giveVoice(page)
   await page.goto('/#/sentences/short-i')
+  const readIt = page.getByRole('button', { name: 'I read it!' })
   // The sentence before it, with any picture until the right one.
   await expect(async () => {
     const next = page.getByRole('button', { name: 'Next' })
     if (await next.isVisible()) await next.click({ timeout: 500 })
-    await page.getByRole('button', { name: 'I read it!' }).click({ timeout: 100 })
+    await expect(readIt).toBeVisible({ timeout: 100 })
   }).toPass({ intervals: [50] })
+  await readIt.click()
   const pictures = page.locator('.pictures button')
   await expect(async () => {
     for (let i = 0; i < 4; i++) if (await pictures.nth(i).isEnabled({ timeout: 100 })) await pictures.nth(i).click({ timeout: 300 }).catch(() => {})
