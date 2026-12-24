@@ -5,6 +5,8 @@ const STAND_INS: Record<string, string> = {
   bed: '🛏️',
   bone: '🦴',
   box: '📦',
+  bug: '🐞',
+  bus: '🚌',
   cake: '🎂',
   cat: '🐱',
   cow: '🐮',
@@ -18,8 +20,14 @@ const STAND_INS: Record<string, string> = {
   mouse: '🐭',
   net: '🥅',
   pig: '🐷',
+  robe: '👘',
   rope: '🪢',
+  rose: '🌹',
+  rug: '🟫',
+  shed: '🛖',
+  snake: '🐍',
   sun: '☀️',
+  van: '🚐',
 }
 
 export const pictureNames = Object.keys(STAND_INS)
