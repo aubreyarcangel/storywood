@@ -1032,8 +1032,8 @@
     "height": 290
   },
   "wool": {
-    "width": 316,
-    "height": 300
+    "width": 342,
+    "height": 220
   },
   "green-string": {
     "width": 397,
@@ -1090,6 +1090,10 @@
   "gold-leaf": {
     "width": 413,
     "height": 415
+  },
+  "red-drum": {
+    "width": 319,
+    "height": 327
   },
   "red-car": {
     "width": 317,
