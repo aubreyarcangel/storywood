@@ -1,5 +1,7 @@
 import storyLines from '../../content/stories/lines.json'
 import aBoxForHen from '../../content/stories/a-box-for-hen.json'
+import chirpRoar from '../../content/stories/chirp-roar.json'
+import gooseOnTheRoof from '../../content/stories/goose-on-the-roof.json'
 import gotYou from '../../content/stories/got-you.json'
 import hopIn from '../../content/stories/hop-in.json'
 import pigAndTheWind from '../../content/stories/pig-and-the-wind.json'
@@ -7,9 +9,13 @@ import snailMail from '../../content/stories/snail-mail.json'
 import snakeAtTheShop from '../../content/stories/snake-at-the-shop.json'
 import theBandOnTheHill from '../../content/stories/the-band-on-the-hill.json'
 import theCake from '../../content/stories/the-cake.json'
+import theLongLongScarf from '../../content/stories/the-long-long-scarf.json'
+import theLongString from '../../content/stories/the-long-string.json'
 import theLoudCave from '../../content/stories/the-loud-cave.json'
+import theMapToTheGold from '../../content/stories/the-map-to-the-gold.json'
 import theNote from '../../content/stories/the-note.json'
 import thePinkThing from '../../content/stories/the-pink-thing.json'
+import theStickyKey from '../../content/stories/the-sticky-key.json'
 import threeSheep from '../../content/stories/three-sheep.json'
 import type { Story } from './story'
 
@@ -27,6 +33,12 @@ export const allStories = [
   threeSheep,
   snailMail,
   pigAndTheWind,
+  theLongString,
+  theMapToTheGold,
+  theLongLongScarf,
+  chirpRoar,
+  theStickyKey,
+  gooseOnTheRoof,
 ] as readonly Story[]
 
 /** What a child can see here. */
