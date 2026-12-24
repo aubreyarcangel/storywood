@@ -17,7 +17,8 @@ not check. `npm run check` catches part of this and proves none of it.
    drawn as a light bulb. What a page shows late, such as boots, is in the earlier pictures too. The choices are easy to tell apart.
    Look at each one enlarged: hands, feet, clothes, faces, stray marks, and what it suggests about anyone. Read picture notes too: write *round*, not *fat*.
    Count legs, ears and tails, because a made picture can have one too many. Then look at the finished scene, not only its parts: a sleeping cub's
-   closed eyes were once hidden by the boat. Red and white stripes, or red beside green, look like Christmas.
+   closed eyes were once hidden by the boat. Look inside holes too: a racket, under a raised arm, between fence boards. A held thing
+   is in the paws, and footprints are that animal's own. Red and white stripes, or red beside green, look like Christmas.
 6. **The story holds together.** Counts add up, a character is never *it*, and the child has just read the words that answer each question.
 7. **Easy to read.** The pages tell what happens. Quoted speech stays within the limit in `content/README.md`.
 8. **Fair across the whole set**, not only line by line. Count who leads, makes, fixes, explores and is brave, and who only helps, dresses up, waits or is
