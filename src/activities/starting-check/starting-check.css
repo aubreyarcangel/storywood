@@ -1,18 +1,35 @@
 .word-choices {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 13rem));
   justify-content: center;
-  gap: 1.5rem;
+  gap: clamp(1rem, 3vw, 1.5rem);
+  width: 100%;
+}
+
+/* Three words go in a column or a row, never two and one, which would point at the odd one out. */
+.word-choices[data-count='3'] {
+  grid-template-columns: minmax(0, 13rem);
+}
+
+@media (min-width: 45rem) {
+  .word-choices[data-count='3'] {
+    grid-template-columns: repeat(3, minmax(0, 13rem));
+  }
+}
+
+@media (min-width: 60rem) {
+  .word-choices[data-count='4'] {
+    grid-template-columns: repeat(4, minmax(0, 13rem));
+  }
 }
 
 .word-choice {
-  min-width: 11rem;
   min-height: 7rem;
-  padding: 0 1.5rem;
+  padding: 0 0.5rem;
   border: 4px solid transparent;
   border-radius: 1.5rem;
   background: var(--page-raised);
-  font-size: 3.5rem;
+  font-size: clamp(2.5rem, 11vw, 3.5rem);
 }
 
 .word-choice[aria-pressed='true'] {
