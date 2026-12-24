@@ -18,7 +18,7 @@ export interface PictureSet {
   /** The folder the cut pictures go in. */
   to: string
   sheets: Readonly<Record<string, Names>>
-  /** Whole pictures in a grid of two rows, with the names along each row in turn. */
+  /** Whole pictures in a grid of two rows, with the names along each row in turn. What is named `~` is not cut. */
   cards?: Readonly<Record<string, readonly string[]>>
   several?: Readonly<Record<string, Several>>
   /** Pictures that are kept whole. */
@@ -330,29 +330,31 @@ export const sets: readonly PictureSet[] = [
       'cards/ed_end-8': ['kid-painted-tree', 'king-painted-tree', 'kid-planted-tree', 'kid-painted-train'],
       'cards/ed_end-9': ['queen-filled-bowl-with-milk', 'crow-filled-bowl-with-milk', 'queen-licked-bowl-with-milk', 'queen-filled-bowl-with-jam'],
       'cards/start3-9': ['dog-can-splash-in-stream', 'frog-can-splash-in-stream', 'dog-can-nap-in-stream', 'dog-can-splash-in-mud'],
-      'cards/start3-10': ['clown-can-scrub-pig-in-tub', 'cow-can-scrub-pig-in-tub', 'clown-can-hug-pig-in-tub', 'clown-can-scrub-dog-in-tub'],
+      'cards/start3-10': ['cow-can-scrub-pig-in-tub', 'cub-can-scrub-pig-in-tub', 'cow-can-hug-pig-in-tub', 'cow-can-scrub-dog-in-tub'],
       'cards/igh-9': ['owl-can-play-in-night', 'cow-can-play-in-night', 'owl-can-nap-in-night', 'owl-can-play-in-rain'],
-      'cards/igh-10': ['she-can-ride-bike-at-night-with-light', 'he-can-ride-bike-at-night-with-light', 'she-can-ride-boat-at-night-with-light', 'she-can-ride-bike-at-night-with-kite'],
+      'cards/igh-10': ['she-can-ride-bike-at-night-with-light', 'we-can-ride-bike-at-night-with-light', 'she-can-ride-boat-at-night-with-light', 'she-can-ride-bike-at-night-with-kite'],
       'cards/y_eye-9': ['duck-can-fly-by-tree', 'bug-can-fly-by-tree', 'duck-can-sleep-by-tree', 'duck-can-fly-by-train'],
       'cards/y_eye-10': ['cow-can-dry-my-coat', 'crow-can-dry-my-coat', 'cow-can-fold-my-coat', 'cow-can-dry-my-boat'],
-      'cards/old-9': ['child-can-hold-chick', 'clown-can-hold-chick', 'child-can-feed-chick', 'child-can-hold-duck'],
-      'cards/old-10': ['child-can-find-cat-behind-tree', 'chick-can-find-cat-behind-tree', 'child-can-find-coat-behind-tree', 'child-can-find-cat-behind-tent'],
+      'cards/old-9': ['cub-can-hold-chick', 'owl-can-hold-chick', 'cub-can-feed-chick', 'cub-can-hold-duck'],
+      'cards/old-1': ['cat-behind-box', 'cow-behind-box', 'cat-behind-bed', '~'],
+      'cards/old-6': ['goat-behind-tree', 'toad-behind-tree', 'goat-in-tree', 'goat-behind-tent'],
+      'cards/old-10': ['dog-can-find-cat-behind-tree', 'chick-can-find-cat-behind-tree', 'dog-can-hold-cat-behind-tree', 'dog-can-find-cat-behind-tent'],
       'cards/ar-9': ['dog-can-bark-at-star', 'seal-can-bark-at-star', 'dog-can-wink-at-star', 'dog-can-bark-at-car'],
       'cards/ar-10': ['pig-and-goat-park-car-at-farm', 'dog-and-goat-park-car-at-farm', 'pig-and-crow-park-car-at-farm', 'pig-and-goat-park-cart-at-farm'],
       'cards/or-9': ['horse-and-stork-eat-corn', 'hen-and-stork-eat-corn', 'horse-and-shark-eat-corn', 'horse-and-stork-eat-cake'],
-      'cards/or-10': ['pig-can-sort-socks-for-horse', 'kid-can-sort-socks-for-horse', 'pig-can-sort-rocks-for-horse', 'pig-can-sort-socks-for-hen'],
+      'cards/or-10': ['pig-can-sort-socks-for-horse', 'cub-can-sort-socks-for-horse', 'pig-can-sort-rocks-for-horse', 'pig-can-sort-socks-for-hen'],
       'cards/ore-9': ['pig-can-snore-in-store', 'dog-can-snore-in-store', 'pig-can-sing-in-store', 'pig-can-snore-in-car'],
       'cards/ore-10': ['cub-can-roar-on-shore', 'cat-can-roar-on-shore', 'cub-can-nap-on-shore', 'cub-can-roar-on-shed'],
-      'cards/er-2': ['girl-can-turn-ship', 'goat-can-turn-ship', 'girl-can-paint-ship', 'girl-can-turn-car'],
+      'cards/er-2': ['bird-can-turn-ship', 'goat-can-turn-ship', 'bird-can-paint-ship', 'bird-can-turn-car'],
       'cards/er-4': ['cat-can-curl-up-on-porch', 'dog-can-curl-up-on-porch', 'cat-can-jump-up-on-porch', 'cat-can-curl-up-on-bench'],
       'cards/er-9': ['shark-can-twirl-with-bird', 'goat-can-twirl-with-bird', 'shark-can-sing-with-bird', 'shark-can-twirl-with-bee'],
-      'cards/er-10': ['girl-can-surf-with-bird', 'shark-can-surf-with-bird', 'girl-can-swim-with-bird', 'girl-can-surf-with-bat'],
+      'cards/er-10': ['horse-can-surf-with-bird', 'crab-can-surf-with-bird', 'horse-can-swim-with-bird', 'horse-can-surf-with-bat'],
       'cards/y_ee-9': ['donkey-and-turkey-play-hockey', 'dog-and-turkey-play-hockey', 'donkey-and-toad-play-hockey', 'donkey-and-turkey-play-cards'],
       'cards/y_ee-10': ['silly-donkey-can-twirl-at-party', 'silly-turkey-can-twirl-at-party', 'silly-donkey-can-sleep-at-party', 'silly-donkey-can-twirl-at-park'],
-      'cards/joined-9': ['snowman-can-throw-snowball', 'man-can-throw-snowball', 'snowman-can-kick-snowball', 'snowman-can-throw-ball'],
+      'cards/joined-9': ['cub-can-throw-snowball', 'crow-can-throw-snowball', 'cub-can-kick-snowball', 'cub-can-throw-ball'],
       'cards/joined-10': ['starfish-and-crab-see-sunset', 'stork-and-crab-see-sunset', 'starfish-and-crow-see-sunset', 'starfish-and-crab-see-rainbow'],
       'cards/oo-9': ['moose-can-sweep-room-with-broom', 'mouse-can-sweep-room-with-broom', 'moose-can-sweep-roof-with-broom', 'moose-can-sweep-room-with-brush'],
-      'cards/oo-10': ['goose-can-hop-up-to-moon', 'goat-can-hop-up-to-moon', 'goose-can-float-up-to-moon', 'goose-can-hop-up-to-man'],
+      'cards/oo-10': ['goose-can-hop-up-to-moon', 'goat-can-hop-up-to-moon', 'goose-can-float-up-to-moon', 'goose-can-hop-up-to-kite'],
       'cards/oobook-9': ['cook-and-cub-look-at-book', 'cow-and-cub-look-at-book', 'cook-and-cat-look-at-book', 'cook-and-cub-look-at-boot'],
       'cards/oobook-10': ['goose-took-cookbook-to-pool', 'goat-took-cookbook-to-pool', 'goose-took-cupcake-to-pool', 'goose-took-cookbook-to-store'],
       'cards/oi-9': ['boy-and-goose-point-at-moon', 'girl-and-goose-point-at-moon', 'boy-and-goat-point-at-moon', 'boy-and-goose-point-at-star'],
