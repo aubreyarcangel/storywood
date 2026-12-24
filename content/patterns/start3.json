@@ -28,6 +28,29 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "steam",
+        "word": "stream",
+        "put": "Drag the r in, after the t.",
+        "away": "Take the r away."
+      }
+    ],
+    "hint": "Listen for three sounds at the start.",
+    "why": {
+      "stream": "It has three sounds at the start, said fast.",
+      "steam": "It has just two sounds at the start.",
+      "strong": "It has three sounds at the start, said fast.",
+      "song": "It has just one sound at the start.",
+      "scrub": "It has three sounds at the start, said fast.",
+      "rub": "It has just one sound at the start.",
+      "sprint": "It has three sounds at the start, said fast.",
+      "print": "It has just two sounds at the start."
+    },
+    "breakers": null
+  },
   "sounds": [
     "s",
     "t",

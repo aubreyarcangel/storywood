@@ -116,7 +116,7 @@ test('two misses sound the word out and light the answer', async ({ page }) => {
   await picture(page, 'The rat is on the mat.').click()
   await picture(page, 'The cat is on the hat.').click()
   await expect(picture(page, RIGHT)).toHaveClass(/is-glowing/)
-  await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual(['/m/', '/a/', '/t/', 'mat'])
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['/m-a-t/', 'mat'])
 })
 
 test('a double tap on Next does not skip the reading', async ({ page }) => {
@@ -183,7 +183,7 @@ test('a child builds a sentence, puts in the wrong word twice, and is shown the 
   await expect(page.locator('.tile[data-hinted]')).toHaveCount(0)
   await extraTile(page).click()
   await expect(page.locator('.tile[data-hinted]')).toHaveText('hat')
-  await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual(['/h/', '/a/', '/t/', 'hat'])
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['/h-a-t/', 'hat'])
   await tile(page, 'hat').click()
 
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('The cat has a hat.')
@@ -234,6 +234,24 @@ test('everything for building a sentence shows at once', async ({ page }) => {
   const bottom = await page.locator('.build-sentence').evaluate((all) => all.getBoundingClientRect().bottom)
   expect(bottom).toBeLessThanOrEqual(await page.evaluate(() => innerHeight))
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})
+
+test('long words to build with go in two rows on an iPad', async ({ page }) => {
+  await giveVoice(page)
+  await openBuilding(page)
+  const tray = page.locator('.word-tray')
+  for (const words of ['in the The sandbox cow is bathtub', 'is in backpack popcorn The the pancake duck']) {
+    // Only their sizes matter here.
+    await tray.evaluate((el, words) => {
+      const tile = el.querySelector('.tile')!
+      el.replaceChildren(...words.split(' ').map((word) => Object.assign(tile.cloneNode() as HTMLElement, { textContent: word })))
+    }, words)
+    for (const size of [{ width: 1080, height: 810 }, { width: 1024, height: 672 }, { width: 768, height: 928 }]) {
+      await page.setViewportSize(size)
+      const tops = await tray.locator('.tile').evaluateAll((tiles) => new Set(tiles.map((one) => Math.round(one.getBoundingClientRect().top))).size)
+      expect(tops, `rows for "${words}" at ${size.width}`).toBe(2)
+    }
+  }
 })
 
 test('nothing runs off the side of the screen', async ({ page }) => {

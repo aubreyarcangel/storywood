@@ -57,6 +57,13 @@ describe('patternsIn', () => {
     expect(patternsIn('said')).toEqual([])
   })
 
+  it('counts a short vowel for its own lesson only in that lesson and the ones beside it', () => {
+    expect(patternsIn('pig')).toEqual(['short-vowels'])
+    expect(patternsIn('pig', 'sh')).toEqual(['short-vowels'])
+    expect(patternsIn('pig', 'short-i')).toEqual(['short-i'])
+    expect(patternsIn('pig', 'short-o')).toEqual(['short-i'])
+  })
+
   it('counts a run only when every letter in it makes the sound that is taught', () => {
     expect(patternsIn('kind')).toContain('old')
     expect(patternsIn('wind')).not.toContain('old')

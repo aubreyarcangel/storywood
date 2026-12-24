@@ -54,7 +54,7 @@ few references, join several into one contact sheet, and keep that sheet out of 
 - Always: `looks/felt/a-wood.png`.
 - Mouse, dog, cow or frog: `stories/animals-1.png`. Pig, hen or cat: `stories/animals-2.png`. Child or king: `pieces/people.png`. Queen: `pieces/people-2.png`. Crab, cub or doe: `pieces/animals-4.png`.
 - Owl: the grown one in `wood/creature-owl.png`. Duck, goat, crow, bee or hedgehog: the grown one, on the right, in its sheet in `creatures/`. Fox: the grown ones in `creatures/creature-foxes.png`.
-- Horse, bird, goose, turkey, girl, nurse or cook: `pieces/animals-5.png` and `pieces/people-3.png`. Moose: the grown one in `creatures/creature-moose.png`.
+- Horse, bird, goose, turkey, girl or cook: `pieces/animals-5.png` and `pieces/people-3.png`. Moose: the grown one in `creatures/creature-moose.png`.
 - Fawn, newt, magpie, badger, giraffe, rabbit or tiger: the grown one in its sheet here, once you have made it.
 - Pool, barn: `places/more-6.png` and `places/more-5.png`. Slide: `places/ride-2.png`. Train and tree: `places/more-3.png`. Tent: `places/more-1.png`. Car: `pieces/colors-13.png`. Boat: `pieces/colors-10.png`. Drum: `pieces/things-5.png`. Horn: `pieces/things-7.png`. Ball: `pieces/colors-9.png`. Bell: `pieces/colors-7.png`.
 - Anything else that is on one of your own sheets: that sheet.
@@ -99,12 +99,12 @@ given: the upper row from left to right, then the lower row. The app's tool cuts
 
 Every outline is complete and crisp, with no loose fibers. Anything white or pale is a warm off-white with a gray or mustard stitched edge all round, so that it stands out from the background.
 
-### Animals, people and things: four in each row
+### Animals, people and things: four in each row, but three in the upper row of people-4
 
 Animals and people sit or stand facing us, full body, happy, with their hands or paws free, unless the line says otherwise. Where a line says "exactly that" thing in another color, only the color differs.
 
 - pieces/animals-6.png: upper row: a proud, friendly brown hawk with a cream speckled chest and a short curved beak, plainly different from the owl and the crow; a small, bright blue bird with a rusty orange chest, plainly deeper blue than the pale bird in `pieces/animals-5.png`; a tiny sandy gerbil with big dark eyes and a long tufted tail, plainly not a mouse; a small gray striped kitten with a big head, plainly younger than and a different color from the cat. Lower row: a small floppy-eared puppy, cream with one brown ear, plainly different from the dog; the grown camel from `creatures/creature-camel.png` seen from the side, standing on all four legs, with a plum blanket that makes the top of its back broad and FLAT; a round, shiny plum bicycle helmet with mustard stripes and a chin strap; a whole round green melon with darker stripes.
-- pieces/people-4.png: upper row: a boy with short curly dark brown hair, brown skin, a green striped shirt and blue shorts, plainly different from the kid in dungarees and the girl; a grown cowboy with a brown mustache, a plum neckerchief, a tan vest and boots, and NO hat; a young prince in a sky-blue jacket with a gold sash and a thin gold band on his black hair, plainly younger than the king and with no beard; a young princess in a pink gown with a thin gold band on her long red hair, plainly different from the queen. Lower row: an older lady with a white bun, light brown skin, round glasses and a long mustard dress; a chunky, friendly robot of pale maple blocks with round dark eyes, a stitched smile and one bobble on its head; a hand puppet of a green dragon with button eyes, a felt smile and an empty sleeve at the bottom, plainly a toy; a neat pile of toys in one solid shape: a ball, a block, a small train and a spinning top.
+- pieces/people-4.png: upper row: a boy with short curly dark brown hair, brown skin, a green striped shirt and blue shorts, plainly different from the kid in dungarees and the girl; a grown cowboy with a brown mustache, a plum neckerchief, a tan vest and boots, and NO hat; a young princess in a pink gown with a thin gold band on her long red hair, plainly different from the queen. Lower row: an older lady with a white bun, light brown skin, round glasses and a long mustard dress; a chunky, friendly robot of pale maple blocks with round dark eyes, a stitched smile and one bobble on its head; a hand puppet of a green dragon with button eyes, a felt smile and an empty sleeve at the bottom, plainly a toy; a neat pile of toys in one solid shape: a ball, a block, a small train and a spinning top.
 - pieces/asleep-1.png: everyone here is fast asleep and smiling, eyes shut as two curved stitches, curled up or lying with the head on the paws, so that the shape is plainly not that of someone sitting up. Upper row: the fox; the frog; the owl, sitting low and round with its head sunk into its feathers and both eyes shut; the cub. Lower row: the crab, flat, with its claws folded under its chin; the kitten; the puppy; the pig.
 - pieces/asleep-2.png: three in each row. Upper row: the tiger, the queen and the cook, all fast asleep and smiling, eyes shut as two curved stitches: the tiger curled up, the queen and the cook sitting on the ground, leaning to one side with the head resting on folded hands. Lower row: a bright yellow lemon with a pointed end; a golden-brown blueberry muffin in a mustard paper cup, with a plain round top and no swirl, plainly not the cupcake; exactly that muffin all red.
 - pieces/colors-15.png: upper row: one big, thick, round gold coin with a plain leaf pressed into it and no numbers; exactly that coin in red; one thick drinking straw with red and cream stripes and a bend near the top; a wide, triangular plum shawl with fringes, spread out, plainly not a scarf. Lower row: one fat stick of white chalk with a gray stitched edge; exactly that chalk in green; exactly that chalk in red; the clock from `pieces/tools-2.png` in the same shape, all green, no numbers.
@@ -187,7 +187,7 @@ In every set:
   1. the goose has just tossed a red ball, which is in the air on its way to the newt, who holds up both arms to catch it. Both laugh.
   2. the same with the goat instead of the goose.
   3. the first again with a small gold bell in the air instead of the ball.
-  4. the first again with the nurse instead of the newt.
+  4. the first again with the grown moose instead of the newt.
 
 "The pig and the cow chew fruit."
 - cards/ew-10.png, a set of four:
@@ -238,12 +238,12 @@ In every set:
   3. the first again with a red apple and a yellow banana instead of the fudge.
   4. the hedgehog and the king sit side by side in a red boat on calm water, each eating a square piece of fudge; no bridge.
 
-"The prince and the mice dance on the ice."
+"The nice dog and the mice dance on the ice."
 - cards/soft_c-9.png, a set of four:
-  1. the prince and the two mice dance on pale blue ice with snow round it, arms up and each on one foot, mouths shut in big smiles.
-  2. the same with the cook instead of the prince.
+  1. the dog and the two mice dance on pale blue ice with snow round it, arms up and each on one foot, mouths shut in big smiles.
+  2. the same with the pig instead of the dog.
   3. the first again with two ducks instead of the mice.
-  4. the prince and the two mice stand still in a row on the same ice and sing, mouths wide open and arms by their sides.
+  4. the dog and the two mice stand still in a row on the same ice and sing, mouths wide open and arms by their sides.
 
 "The goat can race the mice to the fence."
 - cards/soft_c-10.png, a set of four:

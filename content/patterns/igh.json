@@ -24,6 +24,28 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "light",
+        "letters": "igh",
+        "put": "Drag i, g, h into the gap."
+      }
+    ],
+    "hint": "i, g, h says I. The g and h are quiet.",
+    "why": {
+      "light": "It has i, g, h together, and they say I.",
+      "lit": "It has an i, and the i says ih.",
+      "sight": "It has i, g, h together, and they say I.",
+      "sit": "It has an i, and the i says ih.",
+      "night": "It has i, g, h together, and they say I.",
+      "net": "It has an e, and the e says eh.",
+      "right": "It has i, g, h together, and they say I.",
+      "rat": "It has an a, and the a says aaa."
+    },
+    "breakers": null
+  },
   "sounds": [
     "igh"
   ],

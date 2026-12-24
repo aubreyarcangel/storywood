@@ -99,6 +99,14 @@
     "width": 230,
     "height": 362
   },
+  "elk": {
+    "width": 699,
+    "height": 911
+  },
+  "flag": {
+    "width": 414,
+    "height": 594
+  },
   "owl": {
     "width": 507,
     "height": 581
@@ -987,18 +995,6 @@
     "width": 332,
     "height": 347
   },
-  "boy": {
-    "width": 236,
-    "height": 430
-  },
-  "cowboy": {
-    "width": 236,
-    "height": 429
-  },
-  "lady": {
-    "width": 229,
-    "height": 428
-  },
   "robot": {
     "width": 357,
     "height": 428
@@ -1045,10 +1041,6 @@
   },
   "asleep-tiger": {
     "width": 424,
-    "height": 427
-  },
-  "asleep-cook": {
-    "width": 288,
     "height": 427
   },
   "lemon": {

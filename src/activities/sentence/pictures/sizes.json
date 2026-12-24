@@ -743,6 +743,186 @@
     "width": 560,
     "height": 560
   },
+  "badger-can-nudge-ball-to-hedgehog": {
+    "width": 560,
+    "height": 560
+  },
+  "bird-can-nudge-ball-to-hedgehog": {
+    "width": 560,
+    "height": 560
+  },
+  "badger-can-nudge-box-to-hedgehog": {
+    "width": 560,
+    "height": 560
+  },
+  "badger-can-nudge-ball-to-horse": {
+    "width": 560,
+    "height": 560
+  },
+  "hedgehog-and-badger-eat-fudge-on-bridge": {
+    "width": 560,
+    "height": 560
+  },
+  "hedgehog-and-badger-eat-fruit-on-bridge": {
+    "width": 560,
+    "height": 560
+  },
+  "hedgehog-and-badger-eat-fudge-on-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "nice-dog-and-mice-dance-on-ice": {
+    "width": 560,
+    "height": 560
+  },
+  "nice-pig-and-mice-dance-on-ice": {
+    "width": 560,
+    "height": 560
+  },
+  "nice-dog-and-ducks-dance-on-ice": {
+    "width": 560,
+    "height": 560
+  },
+  "nice-dog-and-mice-sing-on-ice": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-can-race-mice-to-fence": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-can-race-mice-to-fence": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-can-race-ducks-to-fence": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-can-race-mice-to-slide": {
+    "width": 560,
+    "height": 560
+  },
+  "giraffe-and-gerbil-sing-on-stage": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-and-gerbil-sing-on-stage": {
+    "width": 560,
+    "height": 560
+  },
+  "giraffe-and-goose-sing-on-stage": {
+    "width": 560,
+    "height": 560
+  },
+  "giraffe-and-gerbil-nap-on-stage": {
+    "width": 560,
+    "height": 560
+  },
+  "gerbil-can-hold-large-gem": {
+    "width": 560,
+    "height": 560
+  },
+  "gerbil-can-hold-small-gem": {
+    "width": 560,
+    "height": 560
+  },
+  "gerbil-can-hold-large-bell": {
+    "width": 560,
+    "height": 560
+  },
+  "rabbit-and-kitten-have-picnic": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-and-kitten-have-picnic": {
+    "width": 560,
+    "height": 560
+  },
+  "rabbit-and-puppy-have-picnic": {
+    "width": 560,
+    "height": 560
+  },
+  "rabbit-and-kitten-have-nap": {
+    "width": 560,
+    "height": 560
+  },
+  "puppy-can-play-tennis-with-rabbit": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-can-play-tennis-with-rabbit": {
+    "width": 560,
+    "height": 560
+  },
+  "puppy-can-play-cards-with-rabbit": {
+    "width": 560,
+    "height": 560
+  },
+  "robot-and-tiger-play-music": {
+    "width": 560,
+    "height": 560
+  },
+  "rabbit-and-tiger-play-music": {
+    "width": 560,
+    "height": 560
+  },
+  "robot-and-turkey-play-music": {
+    "width": 560,
+    "height": 560
+  },
+  "robot-and-tiger-play-tennis": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-ran-around-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-ran-around-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-ran-up-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-ran-around-tent": {
+    "width": 560,
+    "height": 560
+  },
+  "bee-can-fly-around-rose": {
+    "width": 560,
+    "height": 560
+  },
+  "crow-can-fly-around-rose": {
+    "width": 560,
+    "height": 560
+  },
+  "bee-can-fly-under-rose": {
+    "width": 560,
+    "height": 560
+  },
+  "bee-can-fly-around-bell": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-ran-across-bridge": {
+    "width": 560,
+    "height": 560
+  },
+  "moose-ran-across-bridge": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-ran-under-bridge": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-ran-across-beach": {
+    "width": 560,
+    "height": 560
+  },
   "bat-and-cat-nap": {
     "width": 560,
     "height": 560

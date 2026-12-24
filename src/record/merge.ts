@@ -1,5 +1,5 @@
 import { earlier, later, type Day } from './day'
-import { own, type ChecksInARow, type PatternRecord, type ReadingRecord } from './record'
+import { own, type ChecksInARow, type PatternRecord, type ReadingRecord, type TrickyWordRecord } from './record'
 
 /**
  * Joins two copies of one child's record, such as this device's and a backup's. Everything earned in either is kept.
@@ -20,6 +20,10 @@ export function mergeRecords(a: ReadingRecord, b: ReadingRecord): ReadingRecord 
     })),
     bookmarks: { ...b.bookmarks, ...a.bookmarks },
     trickyWords: mergeEach(a.trickyWords, b.trickyWords, earlier),
+    ...((a.trickyWordChecks || b.trickyWordChecks) && {
+      trickyWordChecks: mergeEach(a.trickyWordChecks ?? {}, b.trickyWordChecks ?? {}, mergeTrickyWords),
+    }),
+    ...((a.wordsMade || b.wordsMade) && { wordsMade: mergeEach(a.wordsMade ?? {}, b.wordsMade ?? {}, earlier) }),
     ...((a.checksInARow || b.checksInARow) && { checksInARow: latestChecks(a.checksInARow, b.checksInARow) }),
   }
 }
@@ -30,20 +34,59 @@ function latestChecks(a?: ChecksInARow, b?: ChecksInARow): ChecksInARow | undefi
   return b.on > a.on || (b.on === a.on && b.count > a.count) ? b : a
 }
 
+/** The one with more steps, or with the later last step. */
+const furthestOf = <T extends { steps: number; gapFrom: Day }>(a: T, b: T): T =>
+  b.steps > a.steps || (b.steps === a.steps && b.gapFrom > a.gapFrom) ? b : a
+
+function mergeTrickyWords(a: TrickyWordRecord, b: TrickyWordRecord): TrickyWordRecord {
+  const checkedOn = pick(later, a.checkedOn, b.checkedOn)
+  const practicedOn = pick(later, a.practicedOn, b.practicedOn)
+  return {
+    ...furthestOf(a, b),
+    wantsPractice: latestTried(a, b).wantsPractice,
+    ...(checkedOn && { checkedOn }),
+    ...(practicedOn && { practicedOn }),
+  }
+}
+
+type Tried = Pick<TrickyWordRecord, 'checkedOn' | 'practicedOn' | 'wantsPractice'> & Pick<PatternRecord, 'misreadOn'>
+
+/** The one asked, misread or practiced last. A miss on the same day wins, so that the child sees it again. */
+function latestTried<T extends Tried>(a: T, b: T): T {
+  const lastTry = ({ checkedOn = '', practicedOn = '', misreadOn = '' }: Tried) => [checkedOn, practicedOn, misreadOn].sort().at(-1)!
+  if (lastTry(a) === lastTry(b)) {
+    // The same check in both, and practice after it in one.
+    if (a.checkedOn === b.checkedOn && a.practicedOn !== b.practicedOn) return (a.practicedOn ?? '') > (b.practicedOn ?? '') ? a : b
+    return a.wantsPractice ? a : b
+  }
+  return lastTry(a) > lastTry(b) ? a : b
+}
+
+/** Found or counted as met, and nothing done with it since. */
+const isUntouched = (p: PatternRecord) =>
+  p.metBy === 'starting check' && p.steps === 0 && !p.finishedOn && !p.practicedOn && !p.checkedOn && p.readings.length === 0
+
 function mergePatterns(a: PatternRecord, b: PatternRecord): PatternRecord {
-  const furthest = b.steps > a.steps || (b.steps === a.steps && b.gapFrom > a.gapFrom) ? b : a
+  // What the child really did says more than a record that was only made for them, however new that one is.
+  const furthest = isUntouched(a) === isUntouched(b) ? furthestOf(a, b) : isUntouched(a) ? b : a
   const finishedOn = pick(earlier, a.finishedOn, b.finishedOn)
   const knownOn = pick(earlier, a.knownOn, b.knownOn)
   const practicedOn = pick(later, a.practicedOn, b.practicedOn)
   const checkedOn = pick(later, a.checkedOn, b.checkedOn)
+  const mixedOn = pick(later, a.mixedOn, b.mixedOn)
+  const misreadOn = pick(later, a.misreadOn, b.misreadOn)
   return {
     ...furthest,
+    // As far along in both, so the last try says whether it wants practice.
+    wantsPractice: a.steps === b.steps ? latestTried(a, b).wantsPractice : furthest.wantsPractice,
     metOn: earlier(a.metOn, b.metOn),
     passedCheck: a.passedCheck || b.passedCheck,
     ...(finishedOn && { finishedOn }),
     ...(knownOn && { knownOn }),
     ...(practicedOn && { practicedOn }),
     ...(checkedOn && { checkedOn }),
+    ...(mixedOn && { mixedOn }),
+    ...(misreadOn && { misreadOn }),
     ...((a.checks || b.checks) && { checks: Math.max(a.checks ?? 0, b.checks ?? 0) }),
   }
 }

@@ -1,5 +1,5 @@
 import type { PatternId, Sentence, WrongPicture } from '../../content/types'
-import { isLiving, notBuiltWith } from '../../content/building'
+import { isHeavy, isLiving, notBuiltWith } from '../../content/building'
 import { shuffle } from '../shuffle'
 import type { SentenceAnswered } from './round'
 
@@ -30,14 +30,20 @@ const wordsOf = ({ text }: Sentence) => text.replace(/[^A-Za-z' ]/g, '').split('
 /** "the" for "The" is still the right word. */
 const same = (a: string | undefined, b: string | undefined) => a?.toLowerCase() === b?.toLowerCase()
 
+/** *The duck is sleeping in the nest* could also be *The duck in the nest is sleeping*. After *is*, the place can only come last. */
+const placeCouldMove = (words: readonly string[]) => words.some((word, i) => /^(in|on|up|down)$/.test(word) && !/^(is|are)$/.test(words[i - 1] ?? ''))
+
 /**
  * The extra words that may be offered with this sentence, or none when it cannot be built. Only one order may fit the
- * picture, and no order may be unkind, so there is never more than one person or animal among the tiles.
+ * picture, and no order may be unkind, so there is never more than one person or animal among the tiles, nor anything
+ * heavy to put on top of them.
  */
 export function extraWords(sentence: Sentence): ExtraWord[] {
   const words = wordsOf(sentence).map((word) => word.toLowerCase())
-  if (words.length > MOST_WORDS || words.some((word) => notBuiltWith.has(word)) || words.filter(isLiving).length > 1) return []
-  return sentence.wrong.filter(({ to }) => !isLiving(to) && !notBuiltWith.has(to) && !words.includes(to)).map(({ from, to }) => ({ from, to }))
+  if (words.length > MOST_WORDS || words.some((word) => notBuiltWith.has(word)) || words.filter(isLiving).length > 1 || placeCouldMove(words)) return []
+  const couldSquash = (word: string) => isHeavy(word) && words.includes('on') && words.some(isLiving)
+  if (words.some(couldSquash)) return []
+  return sentence.wrong.filter(({ to }) => !isLiving(to) && !couldSquash(to) && !notBuiltWith.has(to) && !words.includes(to)).map(({ from, to }) => ({ from, to }))
 }
 
 export function startBuild(sentence: Sentence, extra: ExtraWord, random: () => number): Build {
@@ -66,8 +72,8 @@ export function playBuild(build: Build, action: BuildAction): Build {
       const after = { ...build, board: board.map((tile, i) => (i === place ? action.tile : tile)) }
       if (after.board.includes(undefined)) return after
       const right = rightSoFar(after) === board.length
-      const leftOut = tiles.find((_, tile) => !after.board.includes(tile))
-      const firstAnswer = build.firstAnswer ?? { right, misread: !right && same(leftOut, extra.from) }
+      const tookItsPlace = wordsOf(build.sentence).some((word, i) => same(word, extra.from) && same(tiles[after.board[i] ?? -1], extra.to))
+      const firstAnswer = build.firstAnswer ?? { right, misread: tookItsPlace }
       return right ? { ...after, firstAnswer, phase: 'done' } : { ...after, firstAnswer, phase: 'wrong', misses: build.misses + 1 }
     }
     case 'take':

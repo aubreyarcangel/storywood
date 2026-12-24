@@ -1,0 +1,50 @@
+import { expect, test } from 'vitest'
+import pronounce from '../../tools/voice/pronounce.json'
+import clips from './clips.json'
+import { clipKey, sayLine } from './speech'
+
+// Each has two ways to say it, and the voice picks one by itself. "Now you read" once came out as "Now you red".
+const TWO_WAYS = new Set(
+  (
+    'bass bow bows close content desert does dove excuse invite lead live lives minute object perfect permit polish present ' +
+    'project read record refuse row separate sow tear tears use uses wind winds wound'
+  ).split(' '),
+)
+const written = new Map(Object.entries(pronounce.lines).map(([text, says]) => [clipKey(sayLine(text)), says]))
+
+/** The words in `key`, such as "line/i-read-it", that have two ways and none chosen in pronounce.json. */
+function notChosen(key: string, says: string | undefined): string[] {
+  const [kind = '', name = ''] = key.split('/')
+  if (kind === 'word') return TWO_WAYS.has(name) && !(name in pronounce.words) ? [name] : []
+  if (kind !== 'line') return []
+  // A chosen way is written [read](/ɹˈid/). Each time the word comes needs its own.
+  const left = name.split('-').filter((word) => TWO_WAYS.has(word))
+  for (const [, word = ''] of (says ?? '').matchAll(/\[(\w+)\]\(\//g)) {
+    const at = left.indexOf(word.toLowerCase())
+    if (at >= 0) left.splice(at, 1)
+  }
+  return left
+}
+
+test('a word with two ways to say it has one chosen, wherever the voice says it', () => {
+  const missing = Object.keys(clips).flatMap((key) => notChosen(key, written.get(key)).map((word) => `${key}: ${word}`))
+  expect(missing).toEqual([])
+})
+
+test('a word with two ways is found, once for each time it comes', () => {
+  expect(notChosen('line/i-read-it', undefined)).toEqual(['read'])
+  expect(notChosen('line/read-it-or-read-this', '[Read](/ɹˈid/) it or read this')).toEqual(['read'])
+  expect(notChosen('line/i-read-it', 'I [read](/ɹˈɛd/) it')).toEqual([])
+  expect(notChosen('word/tear', undefined)).toEqual(['tear'])
+})
+
+// Right after these words the plain letter name was heard as a rude word. A comma before it, or "ˈɛss", keeps it a letter.
+test('the letter s does not run into the word before it', () => {
+  const runsOn = Object.entries(pronounce.lines).filter(([, says]) => /\b(has|with) \[s\]\(\/ˈɛs\/\)/.test(says))
+  expect(runsOn).toEqual([])
+})
+
+test('the small words that came out as something else are written out', () => {
+  // "am" was said as the letters A.M.
+  expect(pronounce.words).toMatchObject({ am: 'ˈæm', a: 'ˈʌ' })
+})

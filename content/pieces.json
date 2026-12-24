@@ -1025,13 +1025,6 @@
       "silly": false
     },
     {
-      "id": "nurse",
-      "word": "nurse",
-      "kind": "person",
-      "pattern": "er",
-      "silly": false
-    },
-    {
       "id": "purse",
       "word": "purse",
       "kind": "thing",
@@ -1385,13 +1378,6 @@
       "id": "mice",
       "word": "mice",
       "kind": "animal",
-      "pattern": "soft_c",
-      "silly": false
-    },
-    {
-      "id": "prince",
-      "word": "prince",
-      "kind": "person",
       "pattern": "soft_c",
       "silly": false
     },

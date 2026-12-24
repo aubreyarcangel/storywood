@@ -18,7 +18,7 @@ export interface PictureSet {
   /** The folder the cut pictures go in. */
   to: string
   sheets: Readonly<Record<string, Names>>
-  /** Whole pictures in a grid of two rows, with the names along each row in turn. */
+  /** Whole pictures in a grid of two rows, with the names along each row in turn. What is named `~` is not cut. */
   cards?: Readonly<Record<string, readonly string[]>>
   several?: Readonly<Record<string, Several>>
   /** Pictures that are kept whole. */
@@ -92,6 +92,10 @@ const woodSheets = {
   'creatures/creature-rabbit': ages('rabbit'),
   'creatures/creature-tiger': ages('tiger'),
   'creatures/creature-agouti': ages('agouti'),
+  'creatures/creature-chimp': ages('chimp'),
+  'creatures/creature-dog': ages('dog'),
+  'creatures/creature-cub': ages('cub'),
+  'creatures/creature-hen': ages('hen'),
 }
 
 /** Every picture in one folder, for when each is kept whole. */
@@ -122,6 +126,12 @@ export const sets: readonly PictureSet[] = [
       ...pages('hop-in', 5),
       ...pages('snake-at-the-shop', 10),
       ...pages('the-note', 10),
+      ...pages('the-band-on-the-hill', 10),
+      ...pages('the-pink-thing', 10),
+      ...pages('a-box-for-hen', 10),
+      ...pages('three-sheep', 10),
+      ...pages('snail-mail', 10),
+      ...pages('pig-and-the-wind', 10),
     ],
     sceneWidth: 1280,
   },
@@ -135,6 +145,7 @@ export const sets: readonly PictureSet[] = [
       'stories/things-2': ['box', 'log', 'net', 'bone', 'bed'],
       'stories/things-3': ['bug', 'bus', 'van', 'shed'],
       'stories/things-4': ['snake', 'robe', 'rug', 'rose'],
+      'stories/friends-1': ['elk', 'flag'],
       // The grown ones of the wood's creatures.
       'wood/creature-owl': ['~', '~', 'owl'],
       'creatures/creature-duck': ['~', '~', 'duck'],
@@ -198,7 +209,7 @@ export const sets: readonly PictureSet[] = [
       'creatures/creature-starfish': ['~', '~', 'starfish'],
       'creatures/creature-moose': ['~', '~', 'moose'],
       'pieces/animals-5': [['horse', 'bird', 'goose', 'fly'], ['turkey', 'donkey-side', 'snowman', 'star']],
-      'pieces/people-3': [['girl', 'nurse', 'cook', 'jar'], ['raincoat', 'shirt', 'purse', 'fern']],
+      'pieces/people-3': [['girl', 'cook', 'jar'], ['raincoat', 'shirt', 'purse', 'fern']],
       'pieces/things-7': [['fork', 'spoon', 'broom', 'key'], ['oar', 'horn', 'football', 'wood']],
       'pieces/food-3': [['corn', 'candy', 'jelly', 'cupcake'], ['pancake', 'popcorn', 'yarn', 'wool']],
       'pieces/colors-11': [['green-string', 'gray-string', 'red-light', 'green-light'], ['gray-light', 'red-kite', 'green-kite', 'green-ring']],
@@ -218,9 +229,9 @@ export const sets: readonly PictureSet[] = [
       'creatures/creature-rabbit': ['~', '~', 'rabbit'],
       'creatures/creature-tiger': ['~', '~', 'tiger'],
       'pieces/animals-6': [['hawk', 'bluebird', 'gerbil', 'kitten'], ['puppy', 'camel-side', 'helmet', 'melon']],
-      'pieces/people-4': [['boy', 'cowboy', 'lady'], ['robot', 'puppet', 'toys']],
+      'pieces/things-8': ['robot', 'puppet', 'toys'],
       'pieces/asleep-1': [['asleep-fox', 'asleep-frog', 'asleep-owl', 'asleep-cub'], ['asleep-crab', 'asleep-kitten', 'asleep-puppy', 'asleep-pig']],
-      'pieces/asleep-2': [['asleep-tiger', 'asleep-cook'], ['lemon', 'muffin', 'red-muffin']],
+      'pieces/asleep-2': [['asleep-tiger'], ['lemon', 'muffin', 'red-muffin']],
       'pieces/colors-15': [['coin', 'red-coin', 'straw', 'shawl'], ['chalk', 'green-chalk', 'red-chalk', 'green-clock']],
       'pieces/colors-16': [['salt', 'walnut', 'fruit', 'glue'], ['blue-suit', 'red-suit', 'blue-skirt']],
       'pieces/colors-17': [['blue-horn', 'blue-kite', 'blue-key'], ['pie', 'cookie', 'red-tie', 'green-tie']],
@@ -330,8 +341,10 @@ export const sets: readonly PictureSet[] = [
       'cards/or-10': ['pig-can-sort-socks-for-horse', 'kid-can-sort-socks-for-horse', 'pig-can-sort-rocks-for-horse', 'pig-can-sort-socks-for-hen'],
       'cards/ore-9': ['pig-can-snore-in-store', 'dog-can-snore-in-store', 'pig-can-sing-in-store', 'pig-can-snore-in-car'],
       'cards/ore-10': ['cub-can-roar-on-shore', 'cat-can-roar-on-shore', 'cub-can-nap-on-shore', 'cub-can-roar-on-shed'],
-      'cards/er-9': ['girl-can-twirl-with-bird', 'goat-can-twirl-with-bird', 'girl-can-swim-with-bird', 'girl-can-twirl-with-bee'],
-      'cards/er-10': ['shark-can-surf-with-bird', 'stork-can-surf-with-bird', 'shark-can-sing-with-bird', 'shark-can-surf-with-bat'],
+      'cards/er-2': ['girl-can-turn-ship', 'goat-can-turn-ship', 'girl-can-paint-ship', 'girl-can-turn-car'],
+      'cards/er-4': ['cat-can-curl-up-on-porch', 'dog-can-curl-up-on-porch', 'cat-can-jump-up-on-porch', 'cat-can-curl-up-on-bench'],
+      'cards/er-9': ['shark-can-twirl-with-bird', 'goat-can-twirl-with-bird', 'shark-can-sing-with-bird', 'shark-can-twirl-with-bee'],
+      'cards/er-10': ['girl-can-surf-with-bird', 'shark-can-surf-with-bird', 'girl-can-swim-with-bird', 'girl-can-surf-with-bat'],
       'cards/y_ee-9': ['donkey-and-turkey-play-hockey', 'dog-and-turkey-play-hockey', 'donkey-and-king-play-hockey', 'donkey-and-turkey-play-cards'],
       'cards/y_ee-10': ['silly-donkey-can-twirl-at-party', 'silly-turkey-can-twirl-at-party', 'silly-donkey-can-sleep-at-party', 'silly-donkey-can-twirl-at-park'],
       'cards/joined-9': ['snowman-can-throw-snowball', 'man-can-throw-snowball', 'snowman-can-kick-snowball', 'snowman-can-throw-ball'],
@@ -346,20 +359,20 @@ export const sets: readonly PictureSet[] = [
       'cards/aw-10': ['kid-can-draw-hawk', 'king-can-draw-hawk', 'kid-can-feed-hawk', 'kid-can-draw-house'],
       'cards/al-9': ['duck-and-fawn-walk-on-beach', 'dog-and-fawn-walk-on-beach', 'duck-and-frog-walk-on-beach', 'duck-and-fawn-nap-on-beach'],
       'cards/al-10': ['cow-can-talk-to-owl-on-sidewalk', 'crow-can-talk-to-owl-on-sidewalk', 'cow-can-talk-to-goat-on-sidewalk', 'cow-can-run-to-owl-on-sidewalk'],
-      'cards/ew-9': ['goose-threw-ball-to-newt', 'goat-threw-ball-to-newt', 'goose-threw-bell-to-newt', 'goose-threw-ball-to-nurse'],
+      'cards/ew-9': ['goose-threw-ball-to-newt', 'goat-threw-ball-to-newt', 'goose-threw-bell-to-newt', 'goose-threw-ball-to-moose'],
       'cards/ew-10': ['pig-and-cow-chew-fruit', 'boy-and-cow-chew-fruit', 'pig-and-cook-chew-fruit', 'pig-and-cow-draw-fruit'],
       'cards/ie-9': ['magpie-can-bake-pie', 'mouse-can-bake-pie', 'magpie-can-eat-pie', 'magpie-can-bake-cake'],
       'cards/ie-10': ['goat-and-king-run-in-field', 'goat-and-cook-run-in-field', 'goat-and-king-sleep-in-field', 'goat-and-king-run-in-barn'],
       'cards/tch-9': ['dog-can-catch-ball-in-kitchen', 'frog-can-catch-ball-in-kitchen', 'dog-can-catch-boot-in-kitchen', 'dog-can-kick-ball-in-kitchen'],
       'cards/tch-10': ['boy-can-stretch-in-kitchen', 'cub-can-stretch-in-kitchen', 'boy-can-sing-in-kitchen', 'boy-can-stretch-in-pool'],
       'cards/dge-9': ['badger-can-nudge-ball-to-hedgehog', 'bird-can-nudge-ball-to-hedgehog', 'badger-can-nudge-box-to-hedgehog', 'badger-can-nudge-ball-to-horse'],
-      'cards/dge-10': ['hedgehog-and-king-eat-fudge-on-bridge', 'hedgehog-and-kid-eat-fudge-on-bridge', 'hedgehog-and-king-eat-fruit-on-bridge', 'hedgehog-and-king-eat-fudge-on-boat'],
-      'cards/soft_c-9': ['prince-and-mice-dance-on-ice', 'cook-and-mice-dance-on-ice', 'prince-and-ducks-dance-on-ice', 'prince-and-mice-sing-on-ice'],
+      'cards/dge-10': ['hedgehog-and-badger-eat-fudge-on-bridge', '~', 'hedgehog-and-badger-eat-fruit-on-bridge', 'hedgehog-and-badger-eat-fudge-on-boat'],
+      'cards/soft_c-9': ['nice-dog-and-mice-dance-on-ice', 'nice-pig-and-mice-dance-on-ice', 'nice-dog-and-ducks-dance-on-ice', 'nice-dog-and-mice-sing-on-ice'],
       'cards/soft_c-10': ['goat-can-race-mice-to-fence', 'frog-can-race-mice-to-fence', 'goat-can-race-ducks-to-fence', 'goat-can-race-mice-to-slide'],
       'cards/soft_g-9': ['giraffe-and-gerbil-sing-on-stage', 'goat-and-gerbil-sing-on-stage', 'giraffe-and-goose-sing-on-stage', 'giraffe-and-gerbil-nap-on-stage'],
-      'cards/soft_g-10': ['gerbil-can-hold-large-gem', 'girl-can-hold-large-gem', 'gerbil-can-hold-small-gem', 'gerbil-can-hold-large-bell'],
+      'cards/soft_g-10': ['gerbil-can-hold-large-gem', '~', 'gerbil-can-hold-small-gem', 'gerbil-can-hold-large-bell'],
       'cards/rabbit-9': ['rabbit-and-kitten-have-picnic', 'goat-and-kitten-have-picnic', 'rabbit-and-puppy-have-picnic', 'rabbit-and-kitten-have-nap'],
-      'cards/rabbit-10': ['puppy-can-play-tennis-with-rabbit', 'pig-can-play-tennis-with-rabbit', 'puppy-can-play-cards-with-rabbit', 'puppy-can-play-tennis-with-cook'],
+      'cards/rabbit-10': ['puppy-can-play-tennis-with-rabbit', 'pig-can-play-tennis-with-rabbit', 'puppy-can-play-cards-with-rabbit', '~'],
       'cards/tiger-9': ['robot-and-tiger-play-music', 'rabbit-and-tiger-play-music', 'robot-and-turkey-play-music', 'robot-and-tiger-play-tennis'],
       'cards/tiger-10': ['pilot-and-baby-wave-from-plane', 'cook-and-baby-wave-from-plane', 'pilot-and-puppy-wave-from-plane', 'pilot-and-baby-wave-from-train'],
       'cards/a_start-8': ['dog-ran-around-tree', 'frog-ran-around-tree', 'dog-ran-up-tree', 'dog-ran-around-tent'],

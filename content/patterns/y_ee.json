@@ -29,6 +29,44 @@
     "reply"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "rain",
+        "word": "rainy",
+        "put": "Drag the y to the end.",
+        "away": "Take the y away."
+      },
+      {
+        "word": "key",
+        "letters": "ey",
+        "put": "Drag the e and y into the gap."
+      }
+    ],
+    "hint": "At the end of a longer word, y can say ee. So can e and y.",
+    "why": {
+      "rainy": "It has y at the end, and the y says ee.",
+      "rain": "It has no y at the end.",
+      "sandy": "It has y at the end, and the y says ee.",
+      "sand": "It has no y at the end.",
+      "fluffy": "It has y at the end, and the y says ee.",
+      "fluff": "It has no y at the end.",
+      "key": "It has e and y together, and they say ee.",
+      "kit": "It has an i, and the i says ih."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They end with y, but the y does not say ee. Tap each word to hear it.",
+      "words": {
+        "they": [
+          "ey"
+        ],
+        "reply": [
+          "y"
+        ]
+      }
+    }
+  },
   "sounds": [
     "ee"
   ],

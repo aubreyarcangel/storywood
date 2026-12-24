@@ -45,11 +45,13 @@ export interface Pattern {
   approval: Approval
   /** What an approved pattern still needs before children see it on the live site. */
   waitsFor?: 'pictures'
+  /** The later pattern that mixes this one with others: *short-i* is part of *short-vowels*. */
+  partOf?: PatternId
   clearing: ClearingId
   grade: Grade
   /** What a child sees on the way in, such as "a" or "sh". */
   label: string
-  /** What the voice calls it. */
+  /** What the voice calls it, when its nest is tapped. The example word is said after it. */
   spokenName: string
   /** The word that stands for the pattern, such as *cat*. */
   example: Word
@@ -57,6 +59,8 @@ export interface Pattern {
   spellings: Spellings
   sounds: readonly SoundId[]
   lesson: Lesson
+  /** All its words, for a printed reading sheet. */
+  words: readonly Word[]
   /** Two words that differ only by the pattern. The voice asks for either. */
   pairs: readonly Pair[]
   /** For the starting check. It uses the pairs where there are not enough of these. */
@@ -132,7 +136,7 @@ export interface SplitWord {
   hint: string
 }
 
-/** Words that have the pattern's letters and break its rule, such as *come*. The child taps each to hear it. */
+/** Words that break the pattern's rule, such as *come* for magic e, or *ran* for -ed. The child taps each to hear it. */
 export interface RuleBreakers {
   line: string
   words: readonly RuleBreaker[]

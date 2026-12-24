@@ -2,7 +2,6 @@
   "id": "a-box-for-hen",
   "title": "A Box for Hen",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "th", "ng", "start-blends", "end-blends", "ff", "all", "s_end", "es_end"],
   "trickyWords": ["a", "for", "and", "was", "the", "from", "of"],

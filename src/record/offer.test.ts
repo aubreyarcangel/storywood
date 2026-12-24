@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { emptyRecord, placeIn, type ReadingRecord, type RecordEvent } from './record'
-import { checkRound, opensCheck, readinessOf, shelfOf, suggest, viewPattern, warmUpFor } from './offer'
-import { answers, catalog, check, finished, found, jan, play, sentence, taught } from './test-catalog'
+import { checkRound, mixFor, opensCheck, readinessOf, shelfOf, suggest, viewPattern, warmUpFor } from './offer'
+import { answers, catalog, check, finished, found, jan, mixed, play, sentence, taught } from './test-catalog'
 
 const next = (record: ReadingRecord, day: number) => suggest(record, catalog, jan(day))
 const story = (id: string): RecordEvent => ({ type: 'story finished', story: id, answers: answers(3) })
@@ -103,7 +103,7 @@ describe('the suggestion', () => {
     const reasons = new Set<string>()
     for (let turn = 0; turn < 300; turn += 1) {
       const day = 1 + Math.floor(turn / 12)
-      const s = next(record, day)
+      const s = suggest(record, { ...catalog, mixes: true }, jan(day))
       expect(s).toBeDefined()
       reasons.add(`${s!.activity} ${s!.why}`)
       const event =
@@ -111,9 +111,11 @@ describe('the suggestion', () => {
           ? sentence(s!.sentence)
           : s!.activity === 'story'
             ? story(s!.story)
-            : s!.why === 'check'
-              ? check(s!.pattern)
-              : finished(s!.pattern)
+            : s!.activity === 'mix'
+              ? mixed(...mixFor(record, { ...catalog, mixes: true }, jan(day))!)
+              : s!.why === 'check'
+                ? check(s!.pattern)
+                : finished(s!.pattern)
       record = play([[day, event]], record)
     }
     expect(catalog.patterns.every((p) => record.patterns[p.id]?.knownOn)).toBe(true)
@@ -160,8 +162,8 @@ it('asks for sentences of the newest pattern only, before a story', () => {
 })
 
 it('keeps a place in a pattern for the day, until it is finished', () => {
-  const paused = play([[1, taught('sh')], [1, { type: 'pattern paused', pattern: 'sh', stepsDone: 3 }]])
-  expect(placeIn(paused, 'sh', jan(1))).toBe(3)
+  const paused = play([[1, taught('sh')], [1, { type: 'pattern paused', pattern: 'sh', stepsDone: 3, misses: { pair: 2, chain: 0 } }]])
+  expect(placeIn(paused, 'sh', jan(1))).toMatchObject({ stepsDone: 3, misses: { pair: 2, chain: 0 } })
   expect(placeIn(paused, 'sh', jan(2))).toBeUndefined()
   expect(placeIn(play([[1, finished('sh')]], paused), 'sh', jan(1))).toBeUndefined()
 })
