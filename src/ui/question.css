@@ -108,7 +108,7 @@
   --thread: url('./pictures/thread-gold.svg');
   position: relative;
   border: 0;
-  border-radius: 24px;
+  border-radius: var(--card-corner);
   background: var(--felt);
   box-shadow: var(--lift);
   color: var(--ink);
@@ -125,38 +125,10 @@
 .end-word::after {
   content: '';
   position: absolute;
-  inset: -6px;
-  border: 40px solid transparent;
+  inset: calc(-1 * var(--thread-out));
+  border: var(--thread-wide) solid transparent;
   border-image: var(--thread) 40 round;
   pointer-events: none;
-}
-
-/* A phone's cards are small, so their corners and thread are too. */
-@media (max-width: 37.5rem) {
-  .word-card,
-  .word-choice,
-  .lesson-word,
-  .read-word,
-  .tricky-word,
-  .pattern-letters,
-  .sentence,
-  .sentence-line,
-  .end-word {
-    border-radius: 15px;
-  }
-
-  .word-card::after,
-  .word-choice::after,
-  .lesson-word::after,
-  .read-word::after,
-  .tricky-word::after,
-  .pattern-letters::after,
-  .sentence::after,
-  .sentence-line::after,
-  .end-word::after {
-    inset: -3.75px;
-    border-width: 25px;
-  }
 }
 
 /* The thread turns green, and the edge goes solid too, for a child who does not tell green from gold. */
@@ -169,7 +141,7 @@
 
 .word-card[data-hinted],
 .word-choice[aria-pressed='true'] {
-  box-shadow: inset 0 0 0 6px var(--lantern), var(--lift);
+  box-shadow: 0 0 0 8px var(--lantern-bright), 0 0 0 1.1rem var(--lantern-glow), var(--lift);
 }
 
 /* Two words, one to tap */
@@ -240,15 +212,20 @@
 }
 
 .board-letter.slot:not([data-filled]) {
-  background: #7a4c1c;
+  background: var(--hollow);
   box-shadow: inset 0 3px 7px rgb(0 0 0 / 45%);
-  outline: 3px dashed #ffe9bd;
+  outline: 3px dashed var(--hollow-edge);
   outline-offset: -7px;
-  color: #fff;
+  color: var(--page-raised);
 }
 
+/* A whole, thick line and a lighter hollow, and not only another color. */
 .board-letter.slot[data-next] {
-  outline-color: var(--lantern);
+  outline: 6px solid var(--lantern-bright);
+}
+
+.board-letter.slot[data-next]:not([data-filled]) {
+  background: var(--hollow-next);
 }
 
 .board[data-made] {
@@ -306,7 +283,7 @@
 
 .tile[data-hinted] {
   background: var(--lantern);
-  box-shadow: 0 0 0 5px #fff6dc, var(--lift);
+  box-shadow: 0 0 0 5px var(--felt-edge), var(--lift);
 }
 
 .tile[data-hinted]::before {
@@ -507,5 +484,10 @@
 
   .tile {
     height: 4.5rem;
+  }
+
+  .sentence {
+    padding-block: 0.1em 0.2em;
+    font-size: 2.5rem;
   }
 }

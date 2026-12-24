@@ -24,6 +24,18 @@
   --water: #8fc3e4 url('./pictures/felt-water.webp') 0 0 / 200px;
   --maple: url('../wood/pictures/tile.webp');
   --maple-rim: #e9c98f;
+  /* Where a letter goes on the board, and where the next one goes. */
+  --hollow: #7a4c1c;
+  --hollow-next: #a06a2c;
+  --hollow-edge: #ffe9bd;
+  --felt-edge: #fff6dc;
+  /* The dots of the trail, on maple. */
+  --trail: #6b4216;
+  --trail-now: #fff3b8;
+  /* Felt cards. The thread's picture is cut 40 in from each side, with the card's edge 6 in and a corner of 24 (`felt.ts`). */
+  --card-corner: 24px;
+  --thread-out: 6px;
+  --thread-wide: 40px;
   --lift: 0 2px 2px rgb(20 30 20 / 22%), 0 8px 14px rgb(20 30 20 / 24%);
 
   --font-reading: 'Andika', sans-serif;
@@ -101,6 +113,15 @@ button {
   z-index: 1;
 }
 
+/* A phone's cards are small, so their corners and thread are too. */
+@media (max-width: 37.5rem) {
+  :root {
+    --card-corner: 15px;
+    --thread-out: 3.75px;
+    --thread-wide: 25px;
+  }
+}
+
 /* What a child is told in words, on a screen with a picture behind it. */
 .sign {
   margin: 0;
@@ -109,6 +130,10 @@ button {
   background: var(--felt);
   box-shadow: var(--lift);
   color: var(--ink);
+}
+
+p.sign {
+  font-size: 1.375rem;
 }
 
 /* Larger than the screen and moved up, so that the trees stay above the question. Not a fixed background, which an iPad does not have. */

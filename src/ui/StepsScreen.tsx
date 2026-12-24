@@ -15,7 +15,7 @@ interface Props {
   children: ReactNode
 }
 
-/** A lesson or a check: one thing at a time in the pattern's own clearing, with the trail on top. */
+/** A pattern or a later check: one thing at a time in the pattern's own clearing, with the trail on top. */
 export function StepsScreen({ clearing, done, of, name, onLeave, children }: Props) {
   return (
     <main className="in-steps">

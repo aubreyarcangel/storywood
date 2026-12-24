@@ -1,5 +1,4 @@
 .trail {
-  --trail: #6b4216;
   display: flex;
   flex: 0 1 auto;
   justify-content: center;
@@ -28,5 +27,5 @@
 }
 
 .trail li[data-now] {
-  background: #fff3b8;
+  background: var(--trail-now);
 }
