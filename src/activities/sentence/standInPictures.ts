@@ -42,6 +42,18 @@ const EMOJI: Readonly<Record<string, string>> = {
   oar: '🛶', board: '🏄', store: '🏬', shore: '🐚', snore: '😴', roar: '📣', bird: '🐦', girl: '👧', shirt: '👕', skirt: '🩳', nurse: '🧑‍⚕️', purse: '👛', fern: '🌾', twirl: '💃', surf: '🏄',
   candy: '🍬', jelly: '🍇', key: '🔑', donkey: '🫏', turkey: '🦃', hockey: '🏒', card: '🃏', silly: '🤪', party: '🎉', cupcake: '🧁', starfish: '🌟', pancake: '🥞', popcorn: '🍿', raincoat: '🧥', snowman: '⛄', backpack: '🎒', sandbox: '⏳', bathtub: '🛀', snowball: '⚪', sunset: '🌇', rainbow: '🌈',
   moon: '🌙', spoon: '🥄', boot: '👢', broom: '🧹', goose: '🪿', moose: '🫎', roof: '🛕', pool: '🏊', stool: '🪑', sweep: '🧽', room: '🚪', book: '📕', football: '🏈', wood: '🪵', wool: '🐑', cook: '🧑‍🍳', look: '👀', took: '🫴', cookbook: '📖',
+  boy: '👦', cowboy: '🤠', coin: '🪙', toy: '🧸', soil: '🟫', point: '👉', join: '🤝',
+  fawn: '🦌', hawk: '🦅', lawn: '🌱', straw: '🥤', shawl: '🧣', yawn: '🥱', draw: '✏️',
+  salt: '🧂', walnut: '🌰', chalk: '🖍️', sidewalk: '🚸', beanstalk: '🌿', walk: '🚶', talk: '💬',
+  newt: '🦎', bluebird: '🐦', blue: '🟦', fruit: '🍎', glue: '🧴', suit: '🤵', threw: '🤾', chew: '😋',
+  pie: '🥧', cookie: '🍪', tie: '👔', magpie: '🐦‍⬛', field: '🌾', bake: '🧑‍🍳',
+  patch: '🔲', kitchen: '🍽️', hutch: '🏠', catch: '🧤', stretch: '🙆',
+  badge: '🎖️', badger: '🦡', hedgehog: '🦔', fudge: '🍫', bridge: '🌉', fridge: '🧊', lodge: '🏕️', nudge: '🫸',
+  mice: '🐭🐭', prince: '🤴', princess: '👸', rice: '🍚', juice: '🧃', pencil: '✏️', fence: '🚧', ice: '🧊', dance: '💃', race: '🏁',
+  giraffe: '🦒', gerbil: '🐹', gem: '💎', orange: '🍊', stage: '🎭', large: '🔶',
+  rabbit: '🐰', bunny: '🐇', kitten: '🐱', puppy: '🐶', puppet: '🧦', mitten: '🧤', muffin: '🧁', magnet: '🧲', helmet: '⛑️', basket: '🧺', napkin: '⬜', picnic: '🧺', tennis: '🎾',
+  tiger: '🐯', robot: '🤖', camel: '🐫', lady: '👩', lemon: '🍋', melon: '🍈', wagon: '🛒', cabin: '🛖', river: '🏞️', tiny: '🔸', music: '🎵', pilot: '🧑‍✈️', baby: '👶', wave: '👋',
+  asleep: '💤', awake: '👀', around: '🔄', across: '↔️', under: '⬇️',
 }
 
 /** More than one of something is shown twice. */

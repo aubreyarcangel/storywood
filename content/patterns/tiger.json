@@ -9,7 +9,7 @@
   "clearing": "word-endings",
   "example": "tiger",
   "graphemes": [],
-  "split": "tiger",
+  "splitsWords": "tiger",
   "source": "Spell Book, where the owner approved it, without human, silent, visit, level and metal. New here: baby, lady, tiny, even, melon, cabin, planet, the word pairs, the starting check, the chains and the sentences. It sits with the word endings until the long words clearing is made",
   "lesson": {
     "lines": [
@@ -46,6 +46,39 @@
       "came": "It has one beat."
     },
     "breakers": null
+  },
+  "splitting": {
+    "approval": "draft",
+    "groups": [
+      {
+        "hint": "Split before the letter in the middle. The first vowel says its name.",
+        "words": [
+          "tiger",
+          "robot",
+          "paper",
+          "spider",
+          "pilot",
+          "open",
+          "baby",
+          "lady",
+          "tiny",
+          "even"
+        ]
+      },
+      {
+        "hint": "Split after the letter in the middle. The first vowel is short.",
+        "words": [
+          "camel",
+          "lemon",
+          "melon",
+          "seven",
+          "cabin",
+          "planet",
+          "wagon",
+          "river"
+        ]
+      }
+    ]
   },
   "sounds": [],
   "words": [
@@ -123,6 +156,10 @@
         {
           "word": "tiny",
           "decoy": "m"
+        },
+        {
+          "word": "tidy",
+          "decoy": "v"
         }
       ]
     },

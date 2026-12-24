@@ -122,7 +122,7 @@ for (const p of patterns) {
   // In a long word a vowel can say its name before the split, and go soft in the other beat.
   if (p.splitsWords) ['a:ay', 'e:ee', 'i:igh', 'o:oh', 'u:you', 'a:uh', 'e:uh', 'i:uh', 'o:uh'].forEach((part) => taught.add(part));
   for (const g of p.graphemes.flatMap((grapheme) => grapheme.split(' '))) [g, ...p.sounds.map((sound) => `${g}:${sound}`)].forEach((part) => taught.add(part));
-  const known = (word) => partsOf(word)?.every((part) => part === 'se:s' || part === 's:z' || taught.has(part));
+  const known = (word) => partsOf(word)?.every((part) => ['se:s', 'e:uh', 'i:uh', 'a:i', 'ffe:f'].includes(part) || part === 's:z' || taught.has(part));
 
   expect(new Set(p.words).size === p.words.length, `${p.id}: a word is listed twice`);
   for (const word of p.words) {

@@ -9,7 +9,7 @@
   "clearing": "word-endings",
   "example": "rabbit",
   "graphemes": [],
-  "split": "rabbit",
+  "splitsWords": "rabbit",
   "source": "Spell Book, where the owner approved it, without dentist, happen and until. New here: mitten, puppet, puppy, guppy, happy, funny, sunny, bunny, helmet, insect, the word pairs, the starting check, the chains and the sentences. It sits with the word endings until the long words clearing is made",
   "lesson": {
     "lines": [
@@ -50,6 +50,30 @@
       "puppy": "It has y at the end, and y says ee."
     },
     "breakers": null
+  },
+  "splitting": {
+    "approval": "draft",
+    "groups": [
+      {
+        "hint": "Split between the two letters in the middle.",
+        "words": [
+          "rabbit",
+          "kitten",
+          "mitten",
+          "muffin",
+          "puppet",
+          "funny",
+          "sunny",
+          "bunny",
+          "tennis",
+          "napkin",
+          "basket",
+          "magnet",
+          "picnic",
+          "plastic"
+        ]
+      }
+    ]
   },
   "sounds": [],
   "words": [
