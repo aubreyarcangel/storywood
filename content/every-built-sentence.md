@@ -464,9 +464,9 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The deer is on the bridge. | bed |
 | The deer has a scarf. | star |
 | The earmuffs are in the box. | bells, shells, bag |
-| The deer is in the boat. | bath |
+| The dog has big ears. | bones |
 | The earmuffs are on the bed. | drums, hats, bench |
-| The gear is on the book. | key, bell, bench |
+| The king has a beard. | board |
 | The deer can hear the bell. | hold |
 | The swan is in the lake. | boat |
 | The worm is on the leaf. | log |

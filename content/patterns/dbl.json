@@ -18,8 +18,7 @@
   "source": "Spell Book, where the owner approved it, with a rule that also covers e, d. The word pairs hoping/hopping and taping/tapping wait for lesson 57, when hoping is taught. New here: mopping, tapping, napping, clapping, flapping, shopping, skipping, winning, grinning, spinning, hugging, humming, the word pairs, the chains, the starting check and the sentences",
   "lesson": {
     "lines": [
-      "One short sound, then one letter at the end? Double that letter before you add i, n, g or e, d: hop, hopping, hopped.",
-      "Jump ends with two letters, so nothing is doubled: jumping."
+      "One short vowel, then one letter at the end? Double that letter before you add i, n, g or e, d: hop, hopping, hopped."
     ],
     "words": [
       "hopping",
@@ -38,16 +37,16 @@
       {
         "from": "hop",
         "word": "hopping",
-        "put": "Drag p, i, n, g to the end.",
+        "put": "Double the p, then add i, n, g.",
         "away": "Take p, i, n, g away."
       },
       {
         "from": "sit",
         "word": "sitting",
-        "put": "Drag t, i, n, g to the end."
+        "put": "Double the t, then add i, n, g."
       }
     ],
-    "hint": "One short sound, then one letter? Double it.",
+    "hint": "One short vowel, then one letter? Double it.",
     "why": {
       "hopping": "The p is doubled, and i, n, g is added.",
       "running": "The n is doubled, and i, n, g is added.",

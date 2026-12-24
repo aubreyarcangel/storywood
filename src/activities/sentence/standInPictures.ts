@@ -61,7 +61,7 @@ const EMOJI: Readonly<Record<string, string>> = {
   letter: '✉️', dollar: '💵', collar: '⭕', hammer: '🔨', ladder: '🪜', doctor: '🧑‍⚕️', sailor: '⚓', tractor: '🚜', silver: '⬜', dinner: '🍝',
   teacher: '🧑‍🏫', farmer: '🧑‍🌾', painter: '🧑‍🎨', baker: '👩‍🍳', swimmer: '🏊',
   hare: '🐇', fairy: '🧚', square: '🟧', chair: '🪑', stairs: '🪜', airplane: '✈️', share: '🤝', hair: '💇',
-  deer: '🦌', earmuffs: '🎧', gear: '⚙️', hear: '👂', cheer: '🎉', swan: '🦢', worm: '🪱', watch: '⌚', wand: '🪄', waffle: '🧇', wallet: '👝', wash: '🧼',
+  deer: '🦌', earmuffs: '🎧', beard: '🧔', ears: '👂', hear: '👂', cheer: '🎉', swan: '🦢', worm: '🪱', watch: '⌚', wand: '🪄', waffle: '🧇', wallet: '👝', wash: '🧼',
   knight: '🛡️', gnome: '🧙', gnat: '🦟', sign: '🪧', knit: '🧶', knock: '✊', wren: '🐦', wrench: '🔧', wreath: '🎄', wrap: '🎀', write: '✍️',
 }
 

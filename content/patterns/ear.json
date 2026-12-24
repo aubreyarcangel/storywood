@@ -620,55 +620,47 @@
     {
       "id": "ear-6",
       "approval": "draft",
-      "text": "The deer is in the boat.",
+      "text": "The dog has big ears.",
       "pattern": "ear",
       "patternWords": [
-        "deer"
+        "ears"
       ],
       "needs": [
         "short-vowels",
-        "oa",
+        "s_end",
         "ear"
       ],
       "trickyWords": [
         "the",
-        "is"
+        "has"
       ],
       "picture": {
-        "kind": "scene",
-        "who": "deer",
-        "relation": "in",
-        "place": "boat"
+        "kind": "drawn",
+        "id": "dog-has-big-ears"
       },
       "wrong": [
         {
-          "from": "deer",
-          "to": "dog",
+          "from": "dog",
+          "to": "goat",
           "picture": {
-            "kind": "scene",
-            "who": "dog",
-            "relation": "in",
-            "place": "boat"
+            "kind": "drawn",
+            "id": "goat-has-big-ears"
           }
         },
         {
-          "from": "deer",
-          "to": "donkey",
+          "from": "big",
+          "to": "small",
           "picture": {
-            "kind": "scene",
-            "who": "donkey",
-            "relation": "in",
-            "place": "boat"
+            "kind": "drawn",
+            "id": "dog-has-small-ears"
           }
         },
         {
-          "from": "boat",
-          "to": "bath",
+          "from": "ears",
+          "to": "bones",
           "picture": {
-            "kind": "scene",
-            "who": "deer",
-            "relation": "in",
-            "place": "bath"
+            "kind": "drawn",
+            "id": "dog-has-big-bones"
           }
         }
       ]
@@ -734,55 +726,48 @@
     {
       "id": "ear-8",
       "approval": "draft",
-      "text": "The gear is on the book.",
+      "text": "The king has a beard.",
       "pattern": "ear",
       "patternWords": [
-        "gear"
+        "beard"
       ],
       "needs": [
         "short-vowels",
-        "oobook",
+        "ng",
         "ear"
       ],
       "trickyWords": [
         "the",
-        "is"
+        "has",
+        "a"
       ],
       "picture": {
-        "kind": "scene",
-        "who": "gear",
-        "relation": "on",
-        "place": "book"
+        "kind": "drawn",
+        "id": "king-has-beard"
       },
       "wrong": [
         {
-          "from": "gear",
-          "to": "key",
+          "from": "king",
+          "to": "cook",
           "picture": {
-            "kind": "scene",
-            "who": "key",
-            "relation": "on",
-            "place": "book"
+            "kind": "drawn",
+            "id": "cook-has-beard"
           }
         },
         {
-          "from": "gear",
-          "to": "bell",
+          "from": "beard",
+          "to": "bird",
           "picture": {
-            "kind": "scene",
-            "who": "bell",
-            "relation": "on",
-            "place": "book"
+            "kind": "drawn",
+            "id": "king-has-bird"
           }
         },
         {
-          "from": "book",
-          "to": "bench",
+          "from": "beard",
+          "to": "board",
           "picture": {
-            "kind": "scene",
-            "who": "gear",
-            "relation": "on",
-            "place": "bench"
+            "kind": "drawn",
+            "id": "king-has-board"
           }
         }
       ]
