@@ -53,6 +53,16 @@ const EMOJI: Readonly<Record<string, string>> = {
   giraffe: '🦒', gerbil: '🐹', gem: '💎', orange: '🍊', stage: '🎭', large: '🔶',
   rabbit: '🐰', bunny: '🐇', kitten: '🐱', puppy: '🐶', puppet: '🧦', mitten: '🧤', muffin: '🧁', magnet: '🧲', helmet: '⛑️', basket: '🧺', napkin: '⬜', picnic: '🧺', tennis: '🎾',
   tiger: '🐯', robot: '🤖', camel: '🐫', lady: '👩', lemon: '🍋', melon: '🍈', wagon: '🛒', cabin: '🛖', river: '🏞️', tiny: '🔸', music: '🎵', pilot: '🧑‍✈️', baby: '👶', wave: '👋',
+  lamb: '🐏', comb: '🪮', whistle: '😗', crumbs: '🟤', castle: '🏰', climb: '🧗', paint: '🎨',
+  phone: '📱', elephant: '🐘', dolphin: '🐬', trophy: '🏆', photo: '🖼️', laugh: '😄',
+  anchor: '⚓', orchid: '🌸', chameleon: '🦎', school: '🏫', chorus: '🎼',
+  sleigh: '🎿', eight: '8️⃣', neigh: '💬', weigh: '⚖️',
+  bought: '🛍️', taught: '🧑‍🏫', tickled: '🪶', brought: '🫴', daughter: '👧', thought: '💭',
+  unzipped: '👐', zipped: '🤐', unlocked: '🔓', locked: '🔒', unwrapped: '🎊', unfolded: '⬜', folded: '🔽', unplugged: '📴', plugged: '🔌', unrolled: '📜', rolled: '🌀', peeled: '🍌', unpack: '📤', disappear: '✨',
+  wrap: '🎀', reuse: '♻️', heat: '♨️',
+  colorful: '🌈', spotted: '🔴', playful: '🎲', sleeveless: '🎽', striped: '🦓', cloudless: '☀️', cloudy: '☁️', cheerful: '😀', joyful: '😀', sleepy: '😴',
+  loudly: '🔊', softly: '🔉', quickly: '⚡',
+  fitness: '🏋️', fluffy: '☁️', feel: '✋', soft: '🪶', share: '🤝', showed: '🎁', kindness: '💗', see: '👀', dark: '⬛',
   asleep: '💤', awake: '👀', around: '🔄', across: '↔️', under: '⬇️',
 }
 

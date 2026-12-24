@@ -53,6 +53,18 @@ import magicU from '../../content/patterns/u_e.json'
 import wh from '../../content/patterns/wh.json'
 import yInCandy from '../../content/patterns/y_ee.json'
 import yInMy from '../../content/patterns/y_eye.json'
+import quietBT from '../../content/patterns/mb.json'
+import phGh from '../../content/patterns/ph.json'
+import chInSchool from '../../content/patterns/ch_k.json'
+import eigh from '../../content/patterns/eigh.json'
+import aughOugh from '../../content/patterns/augh.json'
+import unDis from '../../content/patterns/un.json'
+import re from '../../content/patterns/re.json'
+import fulLess from '../../content/patterns/ful.json'
+import ly from '../../content/patterns/ly.json'
+import ness from '../../content/patterns/ness.json'
+import notShort from '../../content/patterns/nt.json'
+import littleMark from '../../content/patterns/mark.json'
 
 export const patternFiles = [
   shortA, shortVowels, sh, magicA, magicO, ouOw, ck, ch, th, magicI, ng, magicU,
@@ -60,4 +72,5 @@ export const patternFiles = [
   wh, all, addS, addEs, openVowels, ee, ea, ai, oa, owOe, addIng, addEd,
   threeAtStart, igh, yInMy, oldInd, ar, or, oreOar, erIrUr, yInCandy, joined, ooInMoon, ooInBook,
   oiOy, awAu, al, ewUeUi, ie, tch, dge, softC, softG, rabbitWords, tigerWords, aInAway,
+  quietBT, phGh, chInSchool, eigh, aughOugh, unDis, re, fulLess, ly, ness, notShort, littleMark,
 ].sort((a, b) => a.order - b.order)

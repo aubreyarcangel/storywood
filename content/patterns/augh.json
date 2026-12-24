@@ -1,0 +1,790 @@
+{
+  "id": "augh",
+  "approval": "draft",
+  "waitsFor": "pictures",
+  "order": 71,
+  "grade": "2",
+  "label": "augh",
+  "spokenName": "a, u, g, h and o, u, g, h.",
+  "clearing": "gliding-vowels",
+  "example": "taught",
+  "graphemes": [
+    "augh",
+    "ough"
+  ],
+  "source": "Spell Book, where the owner approved it, without caught.",
+  "lesson": {
+    "lines": [
+      "a, u, g, h can say aw: taught.",
+      "o, u, g, h can say aw too: thought."
+    ],
+    "words": [
+      "taught",
+      "thought",
+      "daughter"
+    ]
+  },
+  "ruleBreakers": [
+    "though",
+    "through",
+    "laugh"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "taught",
+        "letters": "augh",
+        "put": "Drag a, u, g, h into the gap."
+      },
+      {
+        "word": "thought",
+        "letters": "ough",
+        "put": "Drag o, u, g, h into the gap."
+      }
+    ],
+    "hint": "a, u, g, h can say aw. So can o, u, g, h.",
+    "why": {
+      "taught": "It has a, u, g, h together, and they say aw.",
+      "tight": "It has i, g, h together, and they say I.",
+      "bought": "It has o, u, g, h together, and they say aw.",
+      "boat": "It has o and a together, and they say oh.",
+      "brought": "It has o, u, g, h together, and they say aw.",
+      "bright": "It has i, g, h together, and they say I.",
+      "thought": "It has o, u, g, h together, and they say aw.",
+      "throat": "It has o and a together, and they say oh."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have u, g, h, but they do not say aw. Tap each word to hear it.",
+      "words": {
+        "though": [
+          "ough"
+        ],
+        "through": [
+          "ough"
+        ],
+        "laugh": [
+          "augh"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "aw"
+  ],
+  "words": [
+    "taught",
+    "daughter",
+    "daughters",
+    "granddaughter",
+    "bought",
+    "brought",
+    "thought",
+    "thoughts",
+    "sought"
+  ],
+  "pairs": [
+    {
+      "word": "taught",
+      "other": "tight"
+    },
+    {
+      "word": "bought",
+      "other": "boat"
+    },
+    {
+      "word": "brought",
+      "other": "bright"
+    },
+    {
+      "word": "thought",
+      "other": "throat"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "taught",
+        "others": [
+          "tight",
+          "tent",
+          "toast"
+        ]
+      },
+      {
+        "word": "bought",
+        "others": [
+          "boat",
+          "boot",
+          "bat"
+        ]
+      },
+      {
+        "word": "brought",
+        "others": [
+          "bright",
+          "bring",
+          "broom"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "sought",
+      "steps": [
+        {
+          "word": "bought",
+          "decoy": "m"
+        },
+        {
+          "word": "brought",
+          "decoy": "l"
+        }
+      ]
+    },
+    {
+      "start": "thought",
+      "steps": [
+        {
+          "word": "thoughts",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "daughter",
+      "steps": [
+        {
+          "word": "daughters",
+          "decoy": "p"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "taught",
+      "tiles": [
+        "t",
+        "m",
+        "t",
+        "g",
+        "a",
+        "u",
+        "h"
+      ]
+    },
+    {
+      "word": "bought",
+      "tiles": [
+        "g",
+        "h",
+        "b",
+        "p",
+        "t",
+        "u",
+        "o"
+      ]
+    },
+    {
+      "word": "brought",
+      "tiles": [
+        "g",
+        "r",
+        "b",
+        "o",
+        "d",
+        "u",
+        "h",
+        "t"
+      ]
+    },
+    {
+      "word": "thought",
+      "tiles": [
+        "u",
+        "b",
+        "g",
+        "t",
+        "o",
+        "h",
+        "h",
+        "t"
+      ]
+    },
+    {
+      "word": "sought",
+      "tiles": [
+        "g",
+        "t",
+        "h",
+        "o",
+        "n",
+        "s",
+        "u"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "augh-1",
+      "approval": "draft",
+      "text": "My daughter has a kite.",
+      "pattern": "augh",
+      "patternWords": [
+        "daughter"
+      ],
+      "needs": [
+        "i_e",
+        "y_eye",
+        "er",
+        "tiger",
+        "augh"
+      ],
+      "trickyWords": [
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "girl",
+        "relation": "has",
+        "place": "kite"
+      },
+      "wrong": [
+        {
+          "from": "daughter",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "kite"
+          }
+        },
+        {
+          "from": "daughter",
+          "to": "donkey",
+          "picture": {
+            "kind": "scene",
+            "who": "donkey",
+            "relation": "has",
+            "place": "kite"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "girl",
+            "relation": "has",
+            "place": "cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-2",
+      "approval": "draft",
+      "text": "My daughter has a red hat.",
+      "pattern": "augh",
+      "patternWords": [
+        "daughter"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "y_eye",
+        "er",
+        "tiger",
+        "augh"
+      ],
+      "trickyWords": [
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "girl",
+        "relation": "has",
+        "place": "red-hat"
+      },
+      "wrong": [
+        {
+          "from": "daughter",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "has",
+            "place": "red-hat"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "girl",
+            "relation": "has",
+            "place": "green-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "girl",
+            "relation": "has",
+            "place": "red-cup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-3",
+      "approval": "draft",
+      "text": "My daughter is on the slide.",
+      "pattern": "augh",
+      "patternWords": [
+        "daughter"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "start-blends",
+        "y_eye",
+        "er",
+        "tiger",
+        "augh"
+      ],
+      "trickyWords": [
+        "is",
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "girl",
+        "relation": "on",
+        "place": "slide"
+      },
+      "wrong": [
+        {
+          "from": "daughter",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "on",
+            "place": "slide"
+          }
+        },
+        {
+          "from": "daughter",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "slide"
+          }
+        },
+        {
+          "from": "slide",
+          "to": "sled",
+          "picture": {
+            "kind": "scene",
+            "who": "girl",
+            "relation": "on",
+            "place": "sled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-4",
+      "approval": "draft",
+      "text": "My daughter is in the boat.",
+      "pattern": "augh",
+      "patternWords": [
+        "daughter"
+      ],
+      "needs": [
+        "short-vowels",
+        "oa",
+        "y_eye",
+        "er",
+        "tiger",
+        "augh"
+      ],
+      "trickyWords": [
+        "is",
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "girl",
+        "relation": "in",
+        "place": "boat"
+      },
+      "wrong": [
+        {
+          "from": "daughter",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "daughter",
+          "to": "toad",
+          "picture": {
+            "kind": "scene",
+            "who": "toad",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "barn",
+          "picture": {
+            "kind": "scene",
+            "who": "girl",
+            "relation": "in",
+            "place": "barn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-5",
+      "approval": "draft",
+      "text": "My daughter is on the bike.",
+      "pattern": "augh",
+      "patternWords": [
+        "daughter"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "y_eye",
+        "er",
+        "tiger",
+        "augh"
+      ],
+      "trickyWords": [
+        "is",
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "girl",
+        "relation": "on",
+        "place": "bike"
+      },
+      "wrong": [
+        {
+          "from": "daughter",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "on",
+            "place": "bike"
+          }
+        },
+        {
+          "from": "daughter",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "on",
+            "place": "bike"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "girl",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-6",
+      "approval": "draft",
+      "text": "My daughter has the drum.",
+      "pattern": "augh",
+      "patternWords": [
+        "daughter"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "y_eye",
+        "er",
+        "tiger",
+        "augh"
+      ],
+      "trickyWords": [
+        "has",
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "girl",
+        "relation": "has",
+        "place": "drum"
+      },
+      "wrong": [
+        {
+          "from": "daughter",
+          "to": "doll",
+          "picture": {
+            "kind": "scene",
+            "who": "doll",
+            "relation": "has",
+            "place": "drum"
+          }
+        },
+        {
+          "from": "daughter",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "has",
+            "place": "drum"
+          }
+        },
+        {
+          "from": "drum",
+          "to": "plum",
+          "picture": {
+            "kind": "scene",
+            "who": "girl",
+            "relation": "has",
+            "place": "plum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-7",
+      "approval": "draft",
+      "text": "The pig bought a lamp.",
+      "pattern": "augh",
+      "patternWords": [
+        "bought"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "augh"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-bought-lamp"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "king",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-bought-lamp"
+          }
+        },
+        {
+          "from": "bought",
+          "to": "painted",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-painted-lamp"
+          }
+        },
+        {
+          "from": "lamp",
+          "to": "lamb",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-bought-toy-lamb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-8",
+      "approval": "draft",
+      "text": "The owl taught the frogs.",
+      "pattern": "augh",
+      "patternWords": [
+        "taught"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "s_end",
+        "augh"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "owl-taught-frogs"
+      },
+      "wrong": [
+        {
+          "from": "owl",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-taught-frogs"
+          }
+        },
+        {
+          "from": "taught",
+          "to": "tickled",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-tickled-frogs"
+          }
+        },
+        {
+          "from": "frogs",
+          "to": "dogs",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-taught-dogs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-9",
+      "approval": "draft",
+      "text": "The king brought his daughter a gift.",
+      "pattern": "augh",
+      "patternWords": [
+        "brought",
+        "daughter"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "start-blends",
+        "end-blends",
+        "er",
+        "tiger",
+        "augh"
+      ],
+      "trickyWords": [
+        "the",
+        "his",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "king-brought-daughter-gift"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "queen",
+          "picture": {
+            "kind": "drawn",
+            "id": "queen-brought-daughter-gift"
+          }
+        },
+        {
+          "from": "daughter",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-brought-dog-gift"
+          }
+        },
+        {
+          "from": "gift",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-brought-daughter-goat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-10",
+      "approval": "draft",
+      "text": "The dog thought about a bone.",
+      "pattern": "augh",
+      "patternWords": [
+        "thought"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e",
+        "ou",
+        "th",
+        "a_start",
+        "augh"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-thought-about-bone"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-thought-about-bone"
+          }
+        },
+        {
+          "from": "thought",
+          "to": "sang",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-sang-about-bone"
+          }
+        },
+        {
+          "from": "bone",
+          "to": "phone",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-thought-about-phone"
+          }
+        }
+      ]
+    }
+  ]
+}

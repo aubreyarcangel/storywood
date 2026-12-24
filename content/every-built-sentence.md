@@ -406,3 +406,88 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The pig is awake on the log. | asleep, rock |
 | The dog ran around the tree. | up, tent |
 | The mouse ran across the bridge. | under, beach |
+| The lamb is on the rug. | lamp, bed |
+| The king is in the castle. | car, cave |
+| The comb is on the desk. | coin, cake, bed |
+| The lamb has a whistle. | whisk, wheel |
+| The crumbs are on the plate. | cups, cakes, desk |
+| The whistle is in the box. | whisk, wheel, bowl |
+| The lamb is in the barn. | lamp, boat |
+| The queen has a blue comb. | kite |
+| The cub can climb the hill. | paint, slide |
+| The phone is on the desk. | bone, bowl, bed |
+| The elephant has a phone. | bone, flute |
+| The dolphin is in the lake. | tub |
+| The elephant is in the pool. | barn |
+| The trophy is on the box. | drum, bed |
+| The photo is in the box. | phone, football, bag |
+| The elephant has a gold trophy. | drum, crown |
+| The cat is in the school. | pool, shed |
+| The anchor is on the sand. | sled |
+| The orchid is on the desk. | orange, horn, bench |
+| The pig has an orchid. | orange |
+| The anchor is on the ship. | cake, shed |
+| The queen is in the school. | store, pool |
+| The orchid is in the glass. | corn, spoon, pail |
+| The chameleon is on the log. | rock |
+| The chorus can sing on the stage. | nap, slide |
+| The king is in the sleigh. | ship, train |
+| The hen has eight seeds. | two, shells |
+| Eight ducks are in the pond. | two, tub |
+| The horse is in the sleigh. | ship, car |
+| The clown has eight balls. | two, bells |
+| The sleigh is on the road. | slide, sand |
+| The pig has eight cups. | two, cakes |
+| The horse can neigh at the moon. | wink, star |
+| The cook can weigh the melon. | hug, lemon |
+| My daughter has a kite. | cake |
+| My daughter is on the slide. | sled |
+| My daughter is in the boat. | barn |
+| My daughter is on the bike. | bench |
+| My daughter has the drum. | doll, plum |
+| The pig bought a lamp. | painted |
+| The dog thought about a bone. | sang, phone |
+| The unzipped bag is on the bench. | zipped, bed, desk |
+| The unlocked chest is in the cave. | locked, car, shed |
+| The unwrapped gift is on the bed. | wrapped, bench, desk |
+| The unfolded quilt is on the couch. | folded, coat, bed |
+| The unplugged lamp is on the desk. | plugged, fan, bed |
+| The unrolled map is on the rug. | rolled, desk, raft |
+| The pig has an unpeeled orange. | peeled, lemon |
+| The unlocked box is in the van. | locked, barn, tent |
+| The clown can make the coin disappear. | corn, float |
+| The kid can repaint the train. | tree, ride |
+| The kid can replant the tree. | repaint, rose |
+| The cow can refold my coat. | dry, quilt |
+| The girl can rewrap the gift. | paint |
+| The dog can reuse the box. | paint, boot |
+| The king can reheat the pie. | peach |
+| The colorful kite is in the sky. | bike, box |
+| The spotless plate is on the desk. | spotted, cup, bed |
+| The playful puppy has a ball. | sleepy, bell |
+| The sleeveless shirt is on the bed. | striped, skirt, bench |
+| The spotless car is on the road. | spotted, cart, beach |
+| The kite is in the cloudless sky. | bike, moon, cloudy |
+| The restful fox is on the log. | playful, rug |
+| The helpful cub has a broom. | sleepy, book |
+| The duck can play the drum loudly. | flute, softly |
+| The owl can play in the darkness. | nap, rain |
+| The pig is on the fitness mat. | bike |
+| The queen has a fitness ball. | bell |
+| The cat is full of happiness. | sleepiness |
+| The clown is full of silliness. | sleepiness, fluffiness |
+| The puppy is full of sleepiness. | silliness |
+| The owl isn't asleep. | is |
+| The pig isn't awake. | is |
+| The cub in the boat isn't awake. | is, bed |
+| The queen in the train wasn't awake. | was, car |
+| The tiger on the couch isn't asleep. | is, log |
+| The dog didn't pick the rose. | did, cake |
+| He's on the bike. | she's, slide, sled |
+| She's in the truck. | he's, van, shop |
+| They're on the sled. | he's, she's, slide |
+| It's on the slide. | he's, she's, sled |
+| We're in the boat. | he's, she's, bus |
+| We'll nap in the tent. | I'll, sing, bus |
+| We'll go down the slide. | I'll, hill, path |
+| He's saying hi to the duck. | she's |
