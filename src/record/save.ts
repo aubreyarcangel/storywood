@@ -9,7 +9,7 @@ const KEY = 'storywood'
 const DAMAGED_KEY = 'storywood-damaged'
 
 /** The part of `localStorage` that saving needs. */
-export type Shelf = Pick<Storage, 'getItem' | 'setItem'>
+export type DeviceStorage = Pick<Storage, 'getItem' | 'setItem'>
 
 export interface SavingState {
   children: readonly Child[]
@@ -50,7 +50,7 @@ export interface Saving {
 export interface SavingOptions {
   catalog: Catalog
   /** Usually `() => window.localStorage`. A function, because a browser can refuse even to hand it over. */
-  shelf: () => Shelf
+  shelf: () => DeviceStorage
   now?: () => Date
   newId?: () => string
 }

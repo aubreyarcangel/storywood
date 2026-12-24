@@ -1,6 +1,7 @@
 import type { PatternId, Picture, Sentence } from '../../content/types'
 import type { TrickyWord } from '../../content/spellings'
 import type { RecordEvent } from '../../record'
+import { shuffle } from '../shuffle'
 
 type SentenceAnswered = Extract<RecordEvent, { type: 'sentence answered' }>
 
@@ -116,11 +117,4 @@ export function answerOf(round: Round, patternsIn: (word: string) => PatternId[]
     helped: [...new Set(heard.flatMap(patternsIn))],
     withGrownUp: !ready,
   }
-}
-
-export function shuffle<T>(items: readonly T[], random: () => number): T[] {
-  const left = [...items]
-  const out: T[] = []
-  while (left.length > 0) out.push(...left.splice(Math.floor(random() * left.length), 1))
-  return out
 }

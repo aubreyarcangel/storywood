@@ -11,7 +11,7 @@ import { PairQuestion } from '../questions/PairQuestion'
 import { SpellingQuestion } from '../questions/SpellingQuestion'
 import type { ActivityProps } from '../types'
 import { checkQuestions, type CheckQuestion } from './questions'
-import '../pattern/pattern.css'
+import '../../ui/steps.css'
 
 interface Props extends Omit<ActivityProps, 'record'> {
   pattern: Pattern
@@ -46,7 +46,7 @@ export function CheckActivity({ pattern, round, report, onLeave, onPractice }: P
   const question = at === 'opening' ? undefined : questions[at]
   const done = at === 'opening' ? 0 : at
   return (
-    <main className="pattern-activity">
+    <main className="in-steps">
       <header>
         <BackToWood onLeave={onLeave} />
         <Trail done={done} of={questions.length} name="questions" />

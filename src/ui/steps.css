@@ -1,0 +1,17 @@
+/* A screen that goes in steps, with the trail on top. */
+.in-steps {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+}
+
+.in-steps > header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: var(--tap);
+  padding-inline: calc(var(--tap) + 1rem);
+}
+

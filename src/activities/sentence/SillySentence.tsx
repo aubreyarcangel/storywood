@@ -9,7 +9,7 @@ import { sayLine, sayWord, type Speech } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { sentenceLines as lines } from '../../content/lines'
 import { StepButton } from './StepButton'
-import { shuffle } from './round'
+import { shuffle } from '../shuffle'
 import { LonePicture, ScenePicture } from './ScenePicture'
 import {
   fill,

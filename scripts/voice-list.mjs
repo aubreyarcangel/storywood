@@ -37,7 +37,7 @@ if (!only) {
       ...tricky.words.map(({ line }) => line),
       ...allSentences.map(({ text }) => text),
       ...Object.values(checkLines),
-      ...Object.values(storyLines),
+      ...Object.values(storyLines).filter((line) => !line.includes('{')),
       ...allStories.flatMap(({ title, pages, questions }) => [
         title,
         ...pages.map(({ text }) => text),

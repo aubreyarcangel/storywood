@@ -34,8 +34,9 @@ a pattern needs it, such as *cloud* and *snow*, not as a step in every lesson.
 **Sentence.** Read a sentence, then choose the picture it matches. Each wrong picture differs by one word. There are about
 ten fixed sentences for each pattern. A child can also build a silly sentence of their own, which is never scored.
 
-**Story.** Before it starts, the child is invited to go and find someone to read to, and can skip that. Pictures come after
-reading. Then come three questions with picture answers, and the story goes on the shelf. Stories are the best of Story
+**Story.** Before it starts, the child is invited to go and find someone to read to, and can skip that. Three
+questions with picture answers come after reading. Then come the pictures, which would give the answers away, and the story
+goes on the shelf. Stories are the best of Story
 Time's tales plus new ones with more plot, matched to patterns. A story that is not ready is offered for reading with a
 grown-up.
 

@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.18"
   },
   "scripts": {
     "dev": "vite",
@@ -13,10 +13,12 @@
     "one-page": "vite build --base ./ --outDir dist-page --assetsInlineLimit 1000000 && node scripts/one-page.mjs dist-page",
     "voice:list": "node scripts/voice-list.mjs",
     "types": "tsc --noEmit",
-    "lint": "oxlint --deny-warnings src e2e tools",
+    "lint": "oxlint --deny-warnings src e2e tools scripts",
     "test": "vitest run",
     "e2e": "playwright test",
     "check": "node content/check.mjs && npm run types && npm run lint && npm test && npm run build",
+    "drafts": "node scripts/drafts.ts",
+    "icon": "node tools/pictures/icon.ts",
     "pictures": "node tools/pictures/cut.ts"
   },
   "dependencies": {

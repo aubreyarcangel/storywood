@@ -17,7 +17,7 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
   alone cannot make a pattern known. At least one real check must be passed, because a picture can be guessed.
 - A story is one reading when two of its three questions are right. The questions test understanding, so that shows only
   that it was really read. If someone listened and marked it, the mark decides: smooth is worth a whole check, and help
-  is worth nothing.
+  is worth nothing. A step the story had already completed stays, because nothing earned is taken away.
 - Words the child tapped to hear, and anything read with a grown-up, earn nothing and cost nothing.
 - Two misreadings in a row bring a pattern back for practice.
 
@@ -37,6 +37,9 @@ The first of these that applies:
 7. Any other ready sentence.
 8. The next new pattern, even after two.
 9. The story read longest ago, then the pattern left alone the longest.
+
+A pattern stopped partway goes on from the same step for the rest of that day. On a later day it starts from the warm-up and the
+lesson again, because by then they are worth hearing again. What was learned is kept either way.
 
 These limits shape only what the lantern lights. A child can always choose anything.
 
