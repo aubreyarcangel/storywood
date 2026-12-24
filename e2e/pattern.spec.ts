@@ -46,11 +46,21 @@ async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, look: (
       await expect(screen.locator('[data-ready]')).toBeVisible({ timeout: 4000 })
       await lookOnce('read')
       const words = screen.locator('.read-word')
+      // A word must first be there to try, and only later be ready to check.
+      await screen.locator('.read-words').evaluate((list) => {
+        const tried = new Set([list.querySelector('[data-ready]')])
+        new MutationObserver(() => {
+          const now = list.querySelector('[aria-current]')
+          if (now?.hasAttribute('data-ready') && !tried.has(now)) list.setAttribute('data-too-soon', now.textContent!)
+          tried.add(now)
+        }).observe(list, { attributes: true, subtree: true, attributeFilter: ['aria-current', 'data-ready'] })
+      })
       for (let i = 0; i < (await words.count()); i++) {
         await expect(words.nth(i)).toHaveAttribute('data-ready', 'true', { timeout: 4000 })
         await words.nth(i).click()
         await expect(words.nth(i)).toHaveAttribute('data-read', 'true')
       }
+      await expect(screen.locator('[data-too-soon]')).toHaveCount(0)
       await button(page, 'Next').click()
     } else if (await screen.locator('.tricky-word').isVisible()) {
       await lookOnce('tricky')
