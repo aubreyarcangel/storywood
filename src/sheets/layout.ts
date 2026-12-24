@@ -44,7 +44,7 @@ export function layOut({ label, example, columns, rows, tricky, sentences }: Rea
     // A little in from the edge, because the tail of a *y* reaches back past where the letter starts.
     { text: apart(label), x: 4, y: 48, size: label.length > LONG_LABEL ? 36 : 46, bold: true },
     // *moon* is both the name of its pattern and the example.
-    ...(example === label ? [] : [{ text: example, x: 190, y: 48, size: 30 }]),
+    ...(example === label ? [] : [{ text: example, x: label.length > LONG_LABEL ? 205 : 190, y: 48, size: 30 }]),
     { text: sheetLines.name, x: 370, y: 48, size: 18 },
     { path: `M0 0 H${WIDE - 430}`, x: 430, y: 52 },
     { path: `M0 0 H${WIDE}`, x: 0, y: 74 },

@@ -17,7 +17,7 @@
     ["paw", "saw"], ["paws", "saw"],
     ["splat", "street"], ["wild", "behind"], ["old", "behind"], ["cold", "behind"], ["bold", "behind"], ["hold", "behind"], ["shark", "arm"], ["shark", "part"], ["fort", "torch"], ["porch", "torch"], ["corn", "torch"],
     ["edge", "bridge"], ["ledge", "bridge"], ["more", "board"], ["her", "purse"], ["her", "skirt"], ["soon", "stool"], ["noon", "stool"], ["goose", "stool"], ["moose", "stool"], ["moon", "stool"], ["boil", "oil"], ["boil", "toys"], ["boil", "toy"], ["soil", "toys"], ["soil", "toy"], ["enjoy", "soil"],
-    ["fawn", "hawk"], ["chew", "bluebird"], ["chewing", "bluebird"], ["stew", "bluebird"], ["stew", "newt"], ["chew", "newt"], ["chewing", "newt"], ["chew", "glue"], ["chewing", "glue"], ["stew", "glue"], ["fetch", "switch"], ["batch", "itch"], ["helmet", "muffin"]
+    ["fawn", "hawk"], ["chew", "bluebird"], ["chewing", "bluebird"], ["stew", "bluebird"], ["stew", "newt"], ["chew", "newt"], ["chewing", "newt"], ["chew", "glue"], ["chewing", "glue"], ["stew", "glue"], ["fetch", "switch"], ["batch", "itch"], ["helmet", "muffin"], ["smelling", "throwing"], ["helping", "throwing"]
   ],
   "order": {
     "igh": "light nights sight right bright tight high night might lights flight",
@@ -44,13 +44,13 @@
     "tricky": "Tricky words",
     "leaves": "Color a leaf each time you read this page.",
     "howTo": [
-      "For the grown-up: ask your to read each word, then each sentence. There is no hurry.",
-      "If a word is hard, say its sounds together, then read the word. If a tricky word is hard, tell your the word."
+      "For the grown-up: ask your child to read each word, then each sentence. There is no hurry.",
+      "If a word is hard, say its sounds together, then read the word. If a tricky word is hard, tell your child the word."
     ]
   },
   "screens": {
     "title": "Reading sheets",
-    "about": "A page to print for each lesson, with some of its words and sentences. Print a sheet after your has played its lesson.",
+    "about": "A page to print for each lesson, with some of its words and sentences. Print a sheet after your child has played its lesson.",
     "open": "See the sheets",
     "print": "Print",
     "all": "All sheets",

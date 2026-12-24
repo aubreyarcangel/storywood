@@ -129,6 +129,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Loose tiles for *pig* and a spare g for *hall* made two slurs that the word list did not know | `kind-words.test.ts`, and item 9 of **content** for the ones no list knows |
 | New sentences listed *in* and *on* as tricky words long after a child can sound them out | `content.test.ts` |
 | Words that read badly together stood one under the other | `made-words.test.ts`, `sheet.test.ts`, `word-book.spec.ts` |
+| Taking a word out everywhere also took it out of the lines for grown-ups: *ask your to read* | `sheet.test.ts` |
 | Two long words on a printed sheet looked like one, and a long sentence ran off the paper | `sheets.spec.ts`, `sheet.test.ts` |
 | The lantern covered a nest, and then the tiles of Mix it up | `layout.test.ts` |
 | A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
