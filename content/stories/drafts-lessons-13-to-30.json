@@ -167,7 +167,7 @@
           ]
         },
         {
-          "ask": "What did the sheep leap?",
+          "ask": "What did the sheep leap over?",
           "answer": "gate",
           "wrong": [
             "bus",
