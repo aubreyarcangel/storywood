@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
+import { patternFiles } from './pattern-files'
 import { allPatterns, allSentences } from './patterns'
 import type { Word } from './types'
 import { chainMove } from '../activities/questions/chainMove'
+import { graphemesOf } from './word'
 
 describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s', (_id, pattern) => {
   const hasPattern = (word: Word) => word.parts.some((part) => pattern.sounds.includes(part.sound))
@@ -29,6 +31,23 @@ describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s'
       expect(left.length, word.text).toBeGreaterThan(0)
       expect(tiles.join('')).not.toContain(word.text)
     }
+  })
+
+  // Letters are lit by sound, so the c of *clock* would light up in a lesson on ck.
+  it('lights up only its own spellings', () => {
+    const { graphemes } = patternFiles.find(({ id }) => id === pattern.id)!
+    const shown = [
+      pattern.example,
+      ...pattern.lesson.words,
+      ...pattern.pairs.flatMap(({ word, other }) => [word, other]),
+      ...pattern.chains.flatMap(({ start, steps }) => [start, ...steps.map((step) => step.word)]),
+      ...allSentences.find(({ id }) => id === pattern.sentence)!.words,
+    ]
+    const wrong = shown.filter((word) => {
+      const spellings = graphemesOf(word)
+      return word.parts.some((part, i) => pattern.sounds.includes(part.sound) && !graphemes.includes(spellings[i]!))
+    })
+    expect(wrong.map((word) => word.text)).toEqual([])
   })
 
   it('ends on a sentence that uses it', () => {

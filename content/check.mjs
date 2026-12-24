@@ -49,7 +49,8 @@ function changes(a, b) {
 
 const taught = new Set('b c d f g h j k l m n p r s t v w x y z ll'.split(' '));
 for (const p of patterns) {
-  p.graphemes.forEach((g) => taught.add(g));
+  // A pattern may teach a spelling's other sound too, such as the th of *this* (`th:dh`).
+  for (const g of p.graphemes) [g, ...p.sounds.map((sound) => `${g}:${sound}`)].forEach((part) => taught.add(part));
   const known = (word) => words[word]?.split(' ').every((part) => part === 'se:s' || part === 's:z' || taught.has(part) ||
     (['ch', 'th'].includes(part) && p.words.includes(word)));
 

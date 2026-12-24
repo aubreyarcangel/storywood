@@ -7,7 +7,7 @@ export function pictureKey(picture: Picture): string {
 /** Every way a sentence breaks the content rules in docs/activities/sentence.md. Empty means it is sound. */
 export function checkSentence(sentence: Sentence, pieces: Pieces): string[] {
   const problems: string[] = []
-  const words = sentence.words.map(({ text }) => text)
+  const words = sentence.words.map(({ text }) => text.toLowerCase())
   const count = (word: string) => words.filter((one) => one === word).length
 
   if (sentence.patternWords.length === 0) problems.push('no word uses the pattern')

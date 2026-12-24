@@ -1,0 +1,905 @@
+{
+  "id": "i_e",
+  "approval": "draft",
+  "order": 10,
+  "label": "i_e",
+  "spokenName": "Magic e, with i.",
+  "clearing": "magic-e",
+  "example": "kite",
+  "graphemes": [
+    "i_e"
+  ],
+  "source": "Spell Book, where the owner approved it, without white and quite, which need later patterns. New here: the sentences",
+  "lesson": {
+    "lines": [
+      "Magic e! The e makes the i say its name: kit, kite."
+    ],
+    "words": [
+      "kite",
+      "bike",
+      "five"
+    ]
+  },
+  "ruleBreakers": [
+    "give"
+  ],
+  "otherSound": {
+    "line": "The i did not make a word. Try its other sound.",
+    "words": [
+      "give"
+    ]
+  },
+  "sounds": [
+    "igh"
+  ],
+  "words": [
+    "kite",
+    "bike",
+    "slide",
+    "smile",
+    "five",
+    "pine",
+    "line",
+    "lime",
+    "time",
+    "ride",
+    "hide",
+    "side",
+    "bite",
+    "mine",
+    "nine",
+    "fine",
+    "hive",
+    "hike",
+    "wife",
+    "like"
+  ],
+  "pairs": [
+    {
+      "word": "kit",
+      "other": "kite"
+    },
+    {
+      "word": "pin",
+      "other": "pine"
+    },
+    {
+      "word": "rid",
+      "other": "ride"
+    },
+    {
+      "word": "fin",
+      "other": "fine"
+    }
+  ],
+  "chains": [
+    {
+      "start": "kit",
+      "steps": [
+        {
+          "word": "kite",
+          "decoy": "a"
+        },
+        {
+          "word": "bite",
+          "decoy": "v"
+        },
+        {
+          "word": "bit",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "pin",
+      "steps": [
+        {
+          "word": "pine",
+          "decoy": "o"
+        },
+        {
+          "word": "line",
+          "decoy": "g"
+        },
+        {
+          "word": "lime",
+          "decoy": "p"
+        },
+        {
+          "word": "time",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "rid",
+      "steps": [
+        {
+          "word": "ride",
+          "decoy": "a"
+        },
+        {
+          "word": "hide",
+          "decoy": "f"
+        },
+        {
+          "word": "side",
+          "decoy": "z"
+        },
+        {
+          "word": "slide",
+          "decoy": "r"
+        }
+      ]
+    },
+    {
+      "start": "fin",
+      "steps": [
+        {
+          "word": "fine",
+          "decoy": "u"
+        },
+        {
+          "word": "five",
+          "decoy": "g"
+        },
+        {
+          "word": "hive",
+          "decoy": "b"
+        },
+        {
+          "word": "hike",
+          "decoy": "p"
+        },
+        {
+          "word": "bike",
+          "decoy": "g"
+        },
+        {
+          "word": "like",
+          "decoy": "f"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "kite",
+      "tiles": [
+        "t",
+        "k",
+        "o",
+        "i",
+        "e"
+      ]
+    },
+    {
+      "word": "bike",
+      "tiles": [
+        "k",
+        "b",
+        "o",
+        "e",
+        "i"
+      ]
+    },
+    {
+      "word": "slide",
+      "tiles": [
+        "l",
+        "d",
+        "s",
+        "e",
+        "o",
+        "i"
+      ]
+    },
+    {
+      "word": "smile",
+      "tiles": [
+        "e",
+        "i",
+        "m",
+        "s",
+        "l",
+        "a"
+      ]
+    },
+    {
+      "word": "five",
+      "tiles": [
+        "v",
+        "f",
+        "e",
+        "i",
+        "o"
+      ]
+    },
+    {
+      "word": "pine",
+      "tiles": [
+        "i",
+        "e",
+        "a",
+        "p",
+        "n"
+      ]
+    },
+    {
+      "word": "line",
+      "tiles": [
+        "i",
+        "e",
+        "u",
+        "l",
+        "n"
+      ]
+    },
+    {
+      "word": "lime",
+      "tiles": [
+        "m",
+        "i",
+        "e",
+        "u",
+        "l"
+      ]
+    },
+    {
+      "word": "time",
+      "tiles": [
+        "m",
+        "i",
+        "e",
+        "u",
+        "t"
+      ]
+    },
+    {
+      "word": "ride",
+      "tiles": [
+        "i",
+        "o",
+        "e",
+        "d",
+        "r"
+      ]
+    },
+    {
+      "word": "hide",
+      "tiles": [
+        "e",
+        "i",
+        "a",
+        "h",
+        "d"
+      ]
+    },
+    {
+      "word": "side",
+      "tiles": [
+        "e",
+        "s",
+        "d",
+        "a",
+        "i"
+      ]
+    },
+    {
+      "word": "bite",
+      "tiles": [
+        "t",
+        "b",
+        "o",
+        "i",
+        "e"
+      ]
+    },
+    {
+      "word": "mine",
+      "tiles": [
+        "e",
+        "i",
+        "m",
+        "n",
+        "o"
+      ]
+    },
+    {
+      "word": "nine",
+      "tiles": [
+        "i",
+        "u",
+        "e",
+        "n",
+        "n"
+      ]
+    },
+    {
+      "word": "fine",
+      "tiles": [
+        "n",
+        "f",
+        "e",
+        "o",
+        "i"
+      ]
+    },
+    {
+      "word": "hive",
+      "tiles": [
+        "e",
+        "i",
+        "a",
+        "h",
+        "v"
+      ]
+    },
+    {
+      "word": "hike",
+      "tiles": [
+        "k",
+        "i",
+        "e",
+        "h",
+        "a"
+      ]
+    },
+    {
+      "word": "wife",
+      "tiles": [
+        "o",
+        "e",
+        "w",
+        "f",
+        "i"
+      ]
+    },
+    {
+      "word": "like",
+      "tiles": [
+        "i",
+        "l",
+        "k",
+        "o",
+        "e"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "i_e-1",
+      "text": "The kite is on the slide.",
+      "pattern": "i_e",
+      "patternWords": [
+        "kite",
+        "slide"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kite",
+        "relation": "on",
+        "place": "slide"
+      },
+      "wrong": [
+        {
+          "from": "kite",
+          "to": "bike",
+          "picture": {
+            "kind": "scene",
+            "who": "bike",
+            "relation": "on",
+            "place": "slide"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "lime",
+          "picture": {
+            "kind": "scene",
+            "who": "lime",
+            "relation": "on",
+            "place": "slide"
+          }
+        },
+        {
+          "from": "slide",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "kite",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_e-2",
+      "text": "The dog has a bike.",
+      "pattern": "i_e",
+      "patternWords": [
+        "bike"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dog",
+        "relation": "has",
+        "place": "bike"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "chimp",
+          "picture": {
+            "kind": "scene",
+            "who": "chimp",
+            "relation": "has",
+            "place": "bike"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "kite",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "kite"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "bone",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "bone"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_e-3",
+      "text": "The cat is on the slide.",
+      "pattern": "i_e",
+      "patternWords": [
+        "slide"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "i_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "on",
+        "place": "slide"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "chick",
+          "picture": {
+            "kind": "scene",
+            "who": "chick",
+            "relation": "on",
+            "place": "slide"
+          }
+        },
+        {
+          "from": "slide",
+          "to": "bike",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "bike"
+          }
+        },
+        {
+          "from": "slide",
+          "to": "gate",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "gate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_e-4",
+      "text": "The lime is on the plate.",
+      "pattern": "i_e",
+      "patternWords": [
+        "lime"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "i_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "lime",
+        "relation": "on",
+        "place": "plate"
+      },
+      "wrong": [
+        {
+          "from": "lime",
+          "to": "grape",
+          "picture": {
+            "kind": "scene",
+            "who": "grape",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "lime",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "cake",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "lime",
+            "relation": "on",
+            "place": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_e-5",
+      "text": "The pig has a lime.",
+      "pattern": "i_e",
+      "patternWords": [
+        "lime"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "lime"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "owl",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "has",
+            "place": "lime"
+          }
+        },
+        {
+          "from": "lime",
+          "to": "kite",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "kite"
+          }
+        },
+        {
+          "from": "lime",
+          "to": "rose",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "rose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_e-6",
+      "text": "The bug is in the hive.",
+      "pattern": "i_e",
+      "patternWords": [
+        "hive"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bug",
+        "relation": "in",
+        "place": "hive"
+      },
+      "wrong": [
+        {
+          "from": "bug",
+          "to": "moth",
+          "picture": {
+            "kind": "scene",
+            "who": "moth",
+            "relation": "in",
+            "place": "hive"
+          }
+        },
+        {
+          "from": "hive",
+          "to": "hole",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "in",
+            "place": "hole"
+          }
+        },
+        {
+          "from": "hive",
+          "to": "house",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "in",
+            "place": "house"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_e-7",
+      "text": "The duck is on the bike.",
+      "pattern": "i_e",
+      "patternWords": [
+        "bike"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "i_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "duck",
+        "relation": "on",
+        "place": "bike"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "chimp",
+          "picture": {
+            "kind": "scene",
+            "who": "chimp",
+            "relation": "on",
+            "place": "bike"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "on",
+            "place": "slide"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_e-8",
+      "text": "The fox has a kite.",
+      "pattern": "i_e",
+      "patternWords": [
+        "kite"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fox",
+        "relation": "has",
+        "place": "kite"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "has",
+            "place": "kite"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "bike",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "has",
+            "place": "bike"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "cape",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "has",
+            "place": "cape"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_e-9",
+      "text": "The chimp can ride a bike.",
+      "pattern": "i_e",
+      "patternWords": [
+        "ride",
+        "bike"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch",
+        "i_e"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "chimp-can-ride-bike"
+      },
+      "wrong": [
+        {
+          "from": "chimp",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-ride-bike"
+          }
+        },
+        {
+          "from": "ride",
+          "to": "hide",
+          "picture": {
+            "kind": "drawn",
+            "id": "chimp-can-hide-bike"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "chimp-can-ride-kite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_e-10",
+      "text": "I like my bike.",
+      "pattern": "i_e",
+      "patternWords": [
+        "like",
+        "bike"
+      ],
+      "needs": [
+        "i_e"
+      ],
+      "trickyWords": [
+        "I",
+        "my"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kid-like-bike"
+      },
+      "wrong": [
+        {
+          "from": "like",
+          "to": "hide",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-hide-bike"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-like-kite"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-like-dog"
+          }
+        }
+      ]
+    }
+  ]
+}
