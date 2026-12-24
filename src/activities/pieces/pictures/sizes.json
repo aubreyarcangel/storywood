@@ -1103,10 +1103,6 @@
     "width": 463,
     "height": 416
   },
-  "peeled-orange": {
-    "width": 448,
-    "height": 415
-  },
   "school": {
     "width": 565,
     "height": 417
@@ -1114,6 +1110,10 @@
   "sleigh": {
     "width": 686,
     "height": 416
+  },
+  "peeled-orange": {
+    "width": 900,
+    "height": 913
   },
   "apple": {
     "width": 318,
