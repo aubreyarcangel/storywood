@@ -1,11 +1,24 @@
 import type { Catalog, PatternEntry, PatternId, SentenceEntry, SentenceId, StoryEntry, StoryId } from './catalog'
 import type { Day } from './day'
-import { checkDueOn, checksInARow, isCheckDue, own, STEPS_TO_KNOWN, type ReadingRecord } from './record'
+import {
+  CHECK_QUESTIONS,
+  checkDueOn,
+  checksInARow,
+  endOfGap,
+  isCheckDue,
+  isTrickyWordDue,
+  own,
+  STEPS_TO_KNOWN,
+  trickyWordRecord,
+  type ReadingRecord,
+} from './record'
 
 /** The lantern offers no more checks than this in a day. The rest wait, and a child can still choose them. */
 export const CHECKS_SUGGESTED_A_DAY = 4
 /** After this many checks in a row, the child reads, learns or practices something before the lantern offers another. */
 export const CHECKS_IN_A_ROW = 2
+/** All the tricky words that come back in a day are together one of its checks, so there are no more than a check has questions. */
+export const TRICKY_WORDS_A_DAY = CHECK_QUESTIONS
 /** After this many new patterns in a day, the lantern prefers reading. */
 export const NEW_PATTERNS_SUGGESTED_A_DAY = 2
 /** How many of a pattern's sentences the lantern offers before moving on. */
@@ -85,7 +98,7 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   if (wanted) return { activity: 'pattern', pattern: wanted.id, why: 'practice' }
 
   const everMet = Object.values(record.patterns)
-  const checkedToday = everMet.filter((p) => p.checkedOn === today).length
+  const checkedToday = patternsChecked(record, today) + (trickyWordsToday(record, today) > 0 ? 1 : 0)
   if (checkedToday < CHECKS_SUGGESTED_A_DAY && checksInARow(record, today) < CHECKS_IN_A_ROW) {
     const due = met.filter((p) => isCheckDue(p, today)).sort((a, b) => compare(checkDueOn(a)!, checkDueOn(b)!))[0]
     if (due) return { activity: 'pattern', pattern: due.id, why: 'check' }
@@ -105,7 +118,11 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   const learnedToday = everMet.filter((p) => p.metBy === 'lesson' && p.metOn === today).length
   if (nextNew && learnedToday < NEW_PATTERNS_SUGGESTED_A_DAY) return learn(nextNew)
 
-  const sentence = catalog.sentences.find((s) => isNextToRead(record, s, today))
+  // Those of a pattern that was only taken as met with a later one are easy for this child, so they come last.
+  const isEasy = ({ home }: SentenceEntry) =>
+    catalog.patterns.some(({ id, partOf }) => id === home && partOf && own(record.patterns, partOf)) && !own(record.patterns, home)?.finishedOn
+  const next = catalog.sentences.filter((s) => isNextToRead(record, s, today))
+  const sentence = next.find((s) => !isEasy(s)) ?? next[0]
   if (sentence) return { activity: 'sentence', sentence: sentence.id, why: 'read' }
 
   if (nextNew) return learn(nextNew)
@@ -123,6 +140,46 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   const stalest = left.find((p) => !isCheckDue(p, today)) ?? left[0]
   return stalest && { activity: 'pattern', pattern: stalest.id, why: 'practice' }
 }
+
+export interface TrickyWordView {
+  state: 'new' | 'met' | 'known'
+  wantsPractice: boolean
+}
+
+/** How one tricky word is going. A known one stays known. */
+export function viewTrickyWord(record: ReadingRecord, word: string): TrickyWordView {
+  const found = trickyWordRecord(record, word)
+  if (!found) return { state: 'new', wantsPractice: false }
+  return { state: found.steps >= STEPS_TO_KNOWN ? 'known' : 'met', wantsPractice: found.wantsPractice }
+}
+
+export interface TrickyWordBack {
+  word: string
+  /** `find` it beside other words, `build` it from letters, or `practice`: look at its card, then build it (or find it, if it is only ever found), after a miss. */
+  how: 'find' | 'build' | 'practice'
+}
+
+/**
+ * The tricky word to bring back before the child reads, out of those that `canComeBack`. One missed on an earlier day comes first,
+ * then the one that has waited longest. Building and finding take turns.
+ */
+export function trickyWordBack(record: ReadingRecord, canComeBack: (word: string) => boolean, today: Day): TrickyWordBack | undefined {
+  if (checksInARow(record, today) >= CHECKS_IN_A_ROW || patternsChecked(record, today) >= CHECKS_SUGGESTED_A_DAY) return undefined
+  if (trickyWordsToday(record, today) >= TRICKY_WORDS_A_DAY) return undefined
+  const due = Object.keys(record.trickyWords)
+    .filter(canComeBack)
+    .map((word) => ({ word, ...trickyWordRecord(record, word)! }))
+    .filter((word) => isTrickyWordDue(word, today))
+    .sort((a, b) => Number(b.wantsPractice) - Number(a.wantsPractice) || compare(endOfGap(a), endOfGap(b)))[0]
+  if (!due) return undefined
+  return { word: due.word, how: due.wantsPractice ? 'practice' : due.steps % 2 === 0 ? 'build' : 'find' }
+}
+
+const patternsChecked = (record: ReadingRecord, today: Day): number =>
+  Object.values(record.patterns).filter((pattern) => pattern.checkedOn === today).length
+
+const trickyWordsToday = (record: ReadingRecord, today: Day): number =>
+  Object.values(record.trickyWordChecks ?? {}).filter((word) => word.checkedOn === today || word.practicedOn === today).length
 
 /**
  * Whether a tap on a pattern opens its check. Not when the child was asked to practice first, or when the lantern offers it as

@@ -20,20 +20,33 @@ writeFileSync(page, html)
 
 for (const name of readdirSync(join(folder, 'assets'))) if (/\.(js|css)$/.test(name)) rmSync(join(folder, 'assets', name))
 
-// Some of those hosts take only a few hundred files, so the recordings go in one. The app starts once it has them.
+// Some of those hosts take only a few hundred files, so the recordings go in a few big ones. The app starts once it has them.
 const voice = join(folder, 'voice')
 const recordings = readdirSync(voice, { recursive: true }).map((name) => name.replaceAll('\\', '/')).filter((name) => name.endsWith('.mp3'))
-writeFileSync(
-  join(folder, 'voice.json'),
-  `[\n${recordings.map((name) => JSON.stringify([name, readFileSync(join(voice, name), 'base64')])).join(',\n')}\n]\n`,
-)
+const LARGEST = 24_000_000
+const parts = [[]]
+let size = 0
+for (const name of recordings) {
+  const row = JSON.stringify([name, readFileSync(join(voice, name), 'base64')])
+  if (size + row.length > LARGEST) {
+    parts.push([])
+    size = 0
+  }
+  parts.at(-1).push(row)
+  size += row.length
+}
+const files = parts.map((rows, index) => {
+  writeFileSync(join(folder, `voice-${index + 1}.json`), `[\n${rows.join(',\n')}\n]\n`)
+  return `./voice-${index + 1}.json`
+})
 rmSync(voice, { recursive: true })
 
 const unpack = `
 document.getElementById('root').textContent = 'Loading…'
 const recordings = new Map()
 try {
-  for (const [name, sound] of await (await fetch('./voice.json')).json()) {
+  const parts = await Promise.all(${JSON.stringify(files)}.map(async (file) => (await fetch(file)).json()))
+  for (const [name, sound] of parts.flat()) {
     recordings.set('./voice/' + name, URL.createObjectURL(new Blob([Uint8Array.from(atob(sound), (c) => c.charCodeAt(0))], { type: 'audio/mpeg' })))
   }
 } catch (error) {

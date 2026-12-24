@@ -8,6 +8,7 @@ import { BackToWood } from '../../ui/BackToWood'
 import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
+import { ComeBack, wordComingBack } from '../questions/ComeBack'
 import type { ActivityProps } from '../types'
 import { shuffle } from '../shuffle'
 import { sentenceLines as lines } from '../../content/lines'
@@ -33,6 +34,7 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
   const [readNow, setReadNow] = useState<readonly string[]>([])
   const [round, setRound] = useState(() => begin(record, pattern, []))
   const latest = useRef(round)
+  const [back, setBack] = useState(() => backBefore(round, record))
   const [turn, setTurn] = useState(0)
   const [silly, setSilly] = useState(false)
   // Reading and building take turns, and reading is first. A sentence that cannot be built is read, and building waits for the next.
@@ -64,7 +66,7 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
     if (action.type === 'read') void say(sayLine(lines.whichPicture))
     if (action.type !== 'pick') return
 
-    const answer = !before.firstAnswer && answerOf(after, patternsIn)
+    const answer = !before.firstAnswer && answerOf(after, (word) => patternsIn(word, after.sentence.pattern))
     if (answer) answered(answer)
     const help = helpFor(after)
     if (after.phase === 'done') void say(sayLine(after.sentence.text))
@@ -81,6 +83,7 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
     hush()
     const upNext = begin(record, pattern, readNow)
     show(upNext)
+    setBack(backBefore(upNext, record))
     setExtra(extra || !upNext ? undefined : extraFor(upNext, record))
     setTurn(turn + 1)
     setSilly(readNow.length % READ_BEFORE_SILLY === 0)
@@ -96,6 +99,8 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
       <BackToWood onLeave={onLeave} />
       {silly ? (
         <SillySentence pieces={pieces} record={record} first={patterns[0]?.id} onDone={() => setSilly(false)} />
+      ) : back ? (
+        <ComeBack key={turn} back={back} report={report} onDone={() => setBack(undefined)} />
       ) : extra && round.phase !== 'tricky-words' ? (
         <BuildSentence
           key={turn}
@@ -121,6 +126,10 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
   )
 }
 
+/** No word comes back when the sentence brings new ones to learn, or is one to read with a grown-up, who may help. */
+const backBefore = (round: Round | undefined, record: ReadingRecord) =>
+  round?.ready && round.toTeach.length === 0 ? wordComingBack(record) : undefined
+
 function begin(record: ReadingRecord, pattern: PatternId | undefined, readNow: readonly string[]): Round | undefined {
   const lastRead = new Map(Object.entries(record.sentences).map(([id, { lastReadOn }]) => [id, Date.parse(lastReadOn)]))
   readNow.forEach((id, order) => lastRead.set(id, Date.now() + order))
@@ -144,7 +153,7 @@ function begin(record: ReadingRecord, pattern: PatternId | undefined, readNow: r
 function extraFor({ sentence, ready }: Round, record: ReadingRecord): ExtraWord | undefined {
   if (!canBuild || !ready || !isMade(sentence.picture)) return undefined
   const canRead = (word: string) => {
-    const needed = patternsIn(word)
+    const needed = patternsIn(word, sentence.pattern)
     return Object.hasOwn(record.trickyWords, word) || (needed.length > 0 && needed.every((id) => hasMet(record, id)))
   }
   return shuffle(extraWords(sentence).filter(({ to }) => canRead(to)))[0]

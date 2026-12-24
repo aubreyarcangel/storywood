@@ -1,0 +1,905 @@
+{
+  "id": "dge",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 49,
+  "grade": "2",
+  "label": "dge",
+  "spokenName": "d, g, e.",
+  "clearing": "magic-e",
+  "example": "bridge",
+  "graphemes": [
+    "dge",
+    "dg"
+  ],
+  "source": "Spell Book, where the owner approved it. New here: badger, hedgehog, wedge, fridge, budge, smudge, lodge, the word pairs, two chains and the sentences",
+  "lesson": {
+    "lines": [
+      "Right after a short a, e, i, o or u, d, g and e together say juh: bridge."
+    ],
+    "words": [
+      "bridge",
+      "badge",
+      "fudge"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "bridge",
+        "letters": "dge",
+        "put": "Drag d, g, e into the gap."
+      }
+    ],
+    "hint": "Right after a short sound, d, g, e says juh.",
+    "why": {
+      "badge": "It ends with d, g, e, and they say juh.",
+      "batch": "It ends with t, c, h, and they say ch.",
+      "ridge": "It ends with d, g, e, and they say juh.",
+      "rich": "It ends with c and h, and they say ch.",
+      "ledge": "It ends with d, g, e, and they say juh.",
+      "leg": "It ends with g, and g says guh.",
+      "lodge": "It ends with d, g, e, and they say juh.",
+      "log": "It ends with g, and g says guh."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "j"
+  ],
+  "words": [
+    "badge",
+    "badger",
+    "edge",
+    "hedge",
+    "hedgehog",
+    "ledge",
+    "wedge",
+    "bridge",
+    "ridge",
+    "fridge",
+    "fudge",
+    "judge",
+    "nudge",
+    "budge",
+    "smudge",
+    "lodge"
+  ],
+  "pairs": [
+    {
+      "word": "badge",
+      "other": "batch"
+    },
+    {
+      "word": "ridge",
+      "other": "rich"
+    },
+    {
+      "word": "ledge",
+      "other": "leg"
+    },
+    {
+      "word": "lodge",
+      "other": "log"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "badge",
+        "others": [
+          "batch",
+          "back",
+          "bag"
+        ]
+      },
+      {
+        "word": "bridge",
+        "others": [
+          "brick",
+          "bring"
+        ]
+      },
+      {
+        "word": "lodge",
+        "others": [
+          "log",
+          "lock",
+          "long"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "edge",
+      "steps": [
+        {
+          "word": "hedge",
+          "decoy": "p"
+        },
+        {
+          "word": "ledge",
+          "decoy": "m"
+        },
+        {
+          "word": "wedge",
+          "decoy": "k"
+        }
+      ]
+    },
+    {
+      "start": "badge",
+      "steps": [
+        {
+          "word": "budge",
+          "decoy": "i"
+        },
+        {
+          "word": "nudge",
+          "decoy": "t"
+        },
+        {
+          "word": "judge",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "ridge",
+      "steps": [
+        {
+          "word": "bridge",
+          "decoy": "p"
+        },
+        {
+          "word": "fridge",
+          "decoy": "g"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "badge",
+      "tiles": [
+        "e",
+        "a",
+        "k",
+        "g",
+        "d",
+        "b"
+      ]
+    },
+    {
+      "word": "badger",
+      "tiles": [
+        "a",
+        "g",
+        "d",
+        "b",
+        "r",
+        "e",
+        "v"
+      ]
+    },
+    {
+      "word": "edge",
+      "tiles": [
+        "v",
+        "e",
+        "e",
+        "d",
+        "g"
+      ]
+    },
+    {
+      "word": "hedge",
+      "tiles": [
+        "h",
+        "g",
+        "d",
+        "e",
+        "p",
+        "e"
+      ]
+    },
+    {
+      "word": "ledge",
+      "tiles": [
+        "e",
+        "m",
+        "l",
+        "g",
+        "d",
+        "e"
+      ]
+    },
+    {
+      "word": "wedge",
+      "tiles": [
+        "g",
+        "d",
+        "e",
+        "w",
+        "e",
+        "k"
+      ]
+    },
+    {
+      "word": "bridge",
+      "tiles": [
+        "r",
+        "b",
+        "g",
+        "d",
+        "e",
+        "v",
+        "i"
+      ]
+    },
+    {
+      "word": "ridge",
+      "tiles": [
+        "e",
+        "r",
+        "d",
+        "i",
+        "g",
+        "p"
+      ]
+    },
+    {
+      "word": "fridge",
+      "tiles": [
+        "d",
+        "r",
+        "f",
+        "e",
+        "m",
+        "i",
+        "g"
+      ]
+    },
+    {
+      "word": "fudge",
+      "tiles": [
+        "f",
+        "m",
+        "g",
+        "e",
+        "d",
+        "u"
+      ]
+    },
+    {
+      "word": "judge",
+      "tiles": [
+        "j",
+        "d",
+        "u",
+        "t",
+        "g",
+        "e"
+      ]
+    },
+    {
+      "word": "nudge",
+      "tiles": [
+        "u",
+        "g",
+        "d",
+        "n",
+        "e",
+        "v"
+      ]
+    },
+    {
+      "word": "budge",
+      "tiles": [
+        "d",
+        "g",
+        "e",
+        "v",
+        "u",
+        "b"
+      ]
+    },
+    {
+      "word": "smudge",
+      "tiles": [
+        "d",
+        "g",
+        "m",
+        "v",
+        "u",
+        "e",
+        "s"
+      ]
+    },
+    {
+      "word": "lodge",
+      "tiles": [
+        "m",
+        "d",
+        "e",
+        "o",
+        "g",
+        "l"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "dge-1",
+      "approval": "approved",
+      "text": "The hedgehog is on the bridge.",
+      "pattern": "dge",
+      "patternWords": [
+        "hedgehog",
+        "bridge"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "joined",
+        "dge"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hedgehog",
+        "relation": "on",
+        "place": "bridge"
+      },
+      "wrong": [
+        {
+          "from": "hedgehog",
+          "to": "horse",
+          "picture": {
+            "kind": "scene",
+            "who": "horse",
+            "relation": "on",
+            "place": "bridge"
+          }
+        },
+        {
+          "from": "hedgehog",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "on",
+            "place": "bridge"
+          }
+        },
+        {
+          "from": "bridge",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "hedgehog",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dge-2",
+      "approval": "approved",
+      "text": "The badger has a badge.",
+      "pattern": "dge",
+      "patternWords": [
+        "badger",
+        "badge"
+      ],
+      "needs": [
+        "short-a",
+        "er",
+        "dge"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "badger",
+        "relation": "has",
+        "place": "badge"
+      },
+      "wrong": [
+        {
+          "from": "badger",
+          "to": "bat",
+          "picture": {
+            "kind": "scene",
+            "who": "bat",
+            "relation": "has",
+            "place": "badge"
+          }
+        },
+        {
+          "from": "badge",
+          "to": "book",
+          "picture": {
+            "kind": "scene",
+            "who": "badger",
+            "relation": "has",
+            "place": "book"
+          }
+        },
+        {
+          "from": "badge",
+          "to": "ball",
+          "picture": {
+            "kind": "scene",
+            "who": "badger",
+            "relation": "has",
+            "place": "ball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dge-3",
+      "approval": "approved",
+      "text": "The milk is in the fridge.",
+      "pattern": "dge",
+      "patternWords": [
+        "fridge"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "dge"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "milk",
+        "relation": "in",
+        "place": "fridge"
+      },
+      "wrong": [
+        {
+          "from": "milk",
+          "to": "boot",
+          "picture": {
+            "kind": "scene",
+            "who": "boot",
+            "relation": "in",
+            "place": "fridge"
+          }
+        },
+        {
+          "from": "milk",
+          "to": "clock",
+          "picture": {
+            "kind": "scene",
+            "who": "clock",
+            "relation": "in",
+            "place": "fridge"
+          }
+        },
+        {
+          "from": "fridge",
+          "to": "bag",
+          "picture": {
+            "kind": "scene",
+            "who": "milk",
+            "relation": "in",
+            "place": "bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dge-4",
+      "approval": "approved",
+      "text": "The fudge is on the plate.",
+      "pattern": "dge",
+      "patternWords": [
+        "fudge"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "dge"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fudge",
+        "relation": "on",
+        "place": "plate"
+      },
+      "wrong": [
+        {
+          "from": "fudge",
+          "to": "fork",
+          "picture": {
+            "kind": "scene",
+            "who": "fork",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "fudge",
+          "to": "flag",
+          "picture": {
+            "kind": "scene",
+            "who": "flag",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "fudge",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dge-5",
+      "approval": "approved",
+      "text": "The car is on the bridge.",
+      "pattern": "dge",
+      "patternWords": [
+        "bridge"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ar",
+        "dge"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "car",
+        "relation": "on",
+        "place": "bridge"
+      },
+      "wrong": [
+        {
+          "from": "car",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "bridge"
+          }
+        },
+        {
+          "from": "bridge",
+          "to": "beach",
+          "picture": {
+            "kind": "scene",
+            "who": "car",
+            "relation": "on",
+            "place": "beach"
+          }
+        },
+        {
+          "from": "bridge",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "car",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dge-6",
+      "approval": "approved",
+      "text": "The hedgehog has a pie.",
+      "pattern": "dge",
+      "patternWords": [
+        "hedgehog"
+      ],
+      "needs": [
+        "short-vowels",
+        "joined",
+        "ie",
+        "dge"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hedgehog",
+        "relation": "has",
+        "place": "pie"
+      },
+      "wrong": [
+        {
+          "from": "hedgehog",
+          "to": "horse",
+          "picture": {
+            "kind": "scene",
+            "who": "horse",
+            "relation": "has",
+            "place": "pie"
+          }
+        },
+        {
+          "from": "hedgehog",
+          "to": "hawk",
+          "picture": {
+            "kind": "scene",
+            "who": "hawk",
+            "relation": "has",
+            "place": "pie"
+          }
+        },
+        {
+          "from": "pie",
+          "to": "tie",
+          "picture": {
+            "kind": "scene",
+            "who": "hedgehog",
+            "relation": "has",
+            "place": "tie"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dge-7",
+      "approval": "approved",
+      "text": "The gold badge is in the box.",
+      "pattern": "dge",
+      "patternWords": [
+        "badge"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "old",
+        "dge"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "gold-badge",
+        "relation": "in",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "gold",
+          "to": "blue",
+          "picture": {
+            "kind": "scene",
+            "who": "blue-badge",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "badge",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "gold-bell",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "purse",
+          "picture": {
+            "kind": "scene",
+            "who": "gold-badge",
+            "relation": "in",
+            "place": "purse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dge-8",
+      "approval": "approved",
+      "text": "The badger is in the lodge.",
+      "pattern": "dge",
+      "patternWords": [
+        "badger",
+        "lodge"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "er",
+        "dge"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "badger",
+        "relation": "in",
+        "place": "lodge"
+      },
+      "wrong": [
+        {
+          "from": "badger",
+          "to": "bird",
+          "picture": {
+            "kind": "scene",
+            "who": "bird",
+            "relation": "in",
+            "place": "lodge"
+          }
+        },
+        {
+          "from": "lodge",
+          "to": "tent",
+          "picture": {
+            "kind": "scene",
+            "who": "badger",
+            "relation": "in",
+            "place": "tent"
+          }
+        },
+        {
+          "from": "lodge",
+          "to": "car",
+          "picture": {
+            "kind": "scene",
+            "who": "badger",
+            "relation": "in",
+            "place": "car"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dge-9",
+      "approval": "approved",
+      "text": "The badger can nudge the ball to the hedgehog.",
+      "pattern": "dge",
+      "patternWords": [
+        "badger",
+        "nudge",
+        "hedgehog"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ff",
+        "all",
+        "er",
+        "joined",
+        "dge"
+      ],
+      "trickyWords": [
+        "the",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "badger-can-nudge-ball-to-hedgehog"
+      },
+      "wrong": [
+        {
+          "from": "badger",
+          "to": "bird",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-can-nudge-ball-to-hedgehog"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "box",
+          "picture": {
+            "kind": "drawn",
+            "id": "badger-can-nudge-box-to-hedgehog"
+          }
+        },
+        {
+          "from": "hedgehog",
+          "to": "horse",
+          "picture": {
+            "kind": "drawn",
+            "id": "badger-can-nudge-ball-to-horse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dge-10",
+      "approval": "approved",
+      "text": "The hedgehog and the king eat fudge on the bridge.",
+      "pattern": "dge",
+      "patternWords": [
+        "hedgehog",
+        "fudge",
+        "bridge"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "start-blends",
+        "ea",
+        "joined",
+        "dge"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "hedgehog-and-king-eat-fudge-on-bridge"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "kid",
+          "picture": {
+            "kind": "drawn",
+            "id": "hedgehog-and-kid-eat-fudge-on-bridge"
+          }
+        },
+        {
+          "from": "fudge",
+          "to": "fruit",
+          "picture": {
+            "kind": "drawn",
+            "id": "hedgehog-and-king-eat-fruit-on-bridge"
+          }
+        },
+        {
+          "from": "bridge",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "hedgehog-and-king-eat-fudge-on-boat"
+          }
+        }
+      ]
+    }
+  ]
+}

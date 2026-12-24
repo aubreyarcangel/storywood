@@ -1,3 +1,4 @@
+import { VOWEL_SOUNDS } from './sounds'
 import type { Word } from './types'
 import { graphemesOf } from './word'
 
@@ -8,13 +9,16 @@ export interface Spellings {
   where?: 'start' | 'end'
   /** For the pattern that joins two words, as in *sunset*. Its part of a word is the second one. */
   joinsWords?: true
+  /** For the patterns about where beats come apart: between two consonants as in *rabbit*, or beside one as in *tiger* and *camel*. */
+  splitsWords?: 'rabbit' | 'tiger'
 }
 
 /** Which parts of the word are one of these spellings, as places in its `parts`. With `sounds`, only those that make one of them. */
-export function partsSpelled(word: Word, { graphemes, where, joinsWords }: Spellings, sounds?: readonly string[]): number[] {
+export function partsSpelled(word: Word, { graphemes, where, joinsWords, splitsWords }: Spellings, sounds?: readonly string[]): number[] {
   const parts = graphemesOf(word)
   const second = word.secondWordAt
   if (joinsWords) return second === undefined ? [] : parts.flatMap((_, i) => (i >= second ? [i] : []))
+  if (splitsWords) return partsAfterSplit(word, splitsWords)
   // Each half of *starfish* starts and ends like a word of its own, and no run crosses from one to the other.
   if (second !== undefined) {
     const half = (from: number, to?: number) => partsSpelled({ text: word.text, parts: word.parts.slice(from, to) }, { graphemes, ...(where && { where }) }, sounds).map((i) => i + from)
@@ -31,6 +35,14 @@ export function partsSpelled(word: Word, { graphemes, where, joinsWords }: Spell
     }
   }
   return [...found].sort((a, b) => a - b)
+}
+
+/** The parts of the last beat. A soft first beat, as in *away*, has its own pattern. */
+function partsAfterSplit({ parts, beatsAt = [] }: Word, kind: 'rabbit' | 'tiger'): number[] {
+  const at = beatsAt.at(-1)
+  if (at === undefined || parts[at - 1]!.sound === 'uh') return []
+  const isBetweenTwo = [parts[at - 1]!, parts[at]!].every(({ sound }) => !VOWEL_SOUNDS.has(sound))
+  return isBetweenTwo === (kind === 'rabbit') ? parts.flatMap((_, i) => (i >= at ? [i] : [])) : []
 }
 
 /** What a pattern teaches: some spellings and the sounds they make in it. */

@@ -7,7 +7,7 @@
 /** Negative words, by what is wrong with them. Endings are added by the check: *hurt* covers *hurting*. */
 const negative = {
   'sad, angry, afraid or worried': `
-    sad sadly mad angry anger upset cry cries cried weep sob tear afraid fear scare scared scary fright frighten
+    sad sadly mad angry anger rage upset cry cries cried weep sob tear afraid fear scare scared scary fright frighten
     terror horror panic worry worried nervous alone lonely sorry shame ashamed guilt grumpy grump cross sulk
     moan groan whine frown gloom gloomy miserable unhappy annoy bored boring bore jealous greed greedy hate
     despise dread yell yelled ugh scream nightmare despair regret misery`,
@@ -50,11 +50,33 @@ const rude = unscramble(`
   cbbs cbea cevpx chor chff chffl dhrre encr ergneq fphz frzra frk funt fung fuvg fuvgr fxnax fynt fyhg fcnm
   fcrez fcvp fdhnj fhpx grng gneq gvg gvggl genzc gheq gjng gjvg intvan jnax juber jbt jbc`);
 
+/** Bits that only read as rude in a row of loose tiles, moved along in the same way. A kind word may hold them: *lucky* does. */
+const rudeInTray = new Set([...rude, ...unscramble(`
+  nany nmm ones pbp pbx qvp qvx qbat szy shp shx tvg urpx ubr ubrf ube uber ubf wnc xhz xhag xlxr avc avcf abt
+  bzt cnxv cvf cbbu chor chf fbq fhx gvgr ghfu hpx int jrr jbt jbc`)]);
+
 /**
  * Lines the owner's rule allows although a word in them is on the list. `text` is the whole line, so another line with
  * the same word is still caught. `why` says what makes it kind.
  */
 const allowed = [];
+
+/**
+ * Spelling words that show a word from the lists while they are half built: *made* shows *mad* until the e goes in.
+ * Nobody says it, and the next letter ends it. A new one stops the check until it is spelled no more or is put here, which is the owner's to say.
+ * These were found on 2026-12-24 and wait for that answer.
+ */
+export const keptStarts = {
+  made: 'mad',
+  robe: 'rob',
+  paint: 'pain',
+  painted: 'pain',
+  scarf: 'scar',
+  pool: 'poo',
+  badge: 'bad',
+  badger: 'bad',
+  robot: 'rob',
+};
 
 function unscramble(text) {
   return text.replace(/[a-z]/g, (letter) => String.fromCharCode(((letter.charCodeAt(0) - 97 + 13) % 26) + 97)).split(/\s+/).filter(Boolean);
@@ -121,11 +143,17 @@ export function spellingTries(word, spare, only) {
   return [...word].flatMap((letter, i) => (!only || only === letter ? [word.slice(0, i) + spare + word.slice(i + 1)] : []));
 }
 
-/** Three or more letters a child may read as a rude word: side by side in the tray, or put in so far with the spare next. */
-export function rudeInTiles(word, spare, tiles) {
-  const tray = tiles.join('');
-  // Not the right letters alone: the start of *pool* cannot be helped, and more letters follow.
-  const seen = [...word].map((_, i) => word.slice(0, i) + spare);
-  for (let i = 0; i < tray.length; i++) for (let size = 3; i + size <= tray.length; size++) seen.push(tray.slice(i, i + size));
-  return seen.find((made) => made.length > 2 && rude.includes(made));
+/** The first start of a word that is itself a word from the lists, as a child sees it with some letters still to come. */
+export function wrongStart(word) {
+  return [...word].map((_, i) => word.slice(0, i)).find((start) => start.length > 1 && wrongWith(start));
+}
+
+/** Three or more letters a child may read as a bad word: side by side in the tray, from either end, or put in so far with the spare next. */
+export function badInTiles(word, spare, tiles) {
+  // Not the right letters alone: `wrongStart` looks at those.
+  const seen = [...word].map((_, i) => word.slice(0, i) + spare).filter((made) => rude.includes(made));
+  for (const tray of [tiles.join(''), tiles.toReversed().join('')]) {
+    for (let i = 0; i < tray.length; i++) for (let size = 3; i + size <= tray.length; size++) seen.push(tray.slice(i, i + size));
+  }
+  return seen.find((made) => made.length > 2 && (rudeInTray.has(made) || wrongWith(made)));
 }

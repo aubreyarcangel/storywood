@@ -1,0 +1,26 @@
+{
+  "id": "goose-on-the-roof",
+  "title": "Goose on the Roof",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "th", "i_e", "start-blends", "end-blends", "nk", "wh", "s_end", "open", "ee", "ed_end", "igh", "y_eye", "old", "oo", "oobook"],
+  "trickyWords": ["two", "to", "the", "go", "on", "a", "and", "of", "was", "for", "in", "his"],
+  "pages": [
+    { "text": "Goose took two stools up to the roof. Moose looked up. Why go up on the roof?", "picture": "A goose carries two stools up wide steps to a flat roof with a rail around it. A moose in big red boots looks up from the grass. He wears the boots in every picture" },
+    { "text": "Then Goose took a broom up. Sweep, sweep, sweep!", "picture": "The goose sweeps the flat roof, and the moose watches from below" },
+    { "text": "Next, she took a hook, a lamp and a soft wool rug. Moose sat down to think.", "picture": "The goose climbs the steps with a hook, a lamp and a rolled rug. The moose sits on the grass and rubs his chin" },
+    { "text": "Then she took a scoop, two spoons and lots of food. Was Goose a cook?", "picture": "The goose climbs the steps with a scoop, two spoons and a basket of food. The moose smiles and wonders" },
+    { "text": "Soon the moon was up. Honk, honk went Goose! It was time for Moose to go up.", "picture": "Under a big moon the goose calls from the roof and waves. The moose starts up the steps" },
+    { "text": "It was not just a roof. It was a room! It had a rug, two stools and a lamp on a hook.", "picture": "The moose finds a cozy room on the roof: a wool rug, two stools and a glowing lamp on a hook" },
+    { "text": "And Goose had a book for Moose. She had made it!", "picture": "The goose holds out a green book to the moose" },
+    { "text": "Moose took a look. A moose was in the book! It had big boots and a kind grin.", "picture": "The moose looks into the open book. It shows a smiling moose in big red boots" },
+    { "text": "Moose looked at his boots. Moose looked at the book. The moose in the book was Moose!", "picture": "The moose, in the same big red boots, points at the book and at himself, amazed and happy" },
+    { "text": "So Goose and Moose had food, a good book and a big, big moon. It was a good night on the roof.", "picture": "The goose and the moose sit on the stools with their snack and the book, under the big moon" }
+  ],
+  "questions": [
+    { "ask": "Where did Goose take the stools?", "answer": "roof", "wrong": ["pool", "barn", "shed"] },
+    { "ask": "What did Goose sweep with?", "answer": "broom", "wrong": ["spoon", "book", "boot"] },
+    { "ask": "Who was in the book?", "answer": "moose", "wrong": ["goose", "cub", "owl"] }
+  ]
+}

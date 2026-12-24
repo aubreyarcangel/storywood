@@ -1,17 +1,19 @@
 import { useCallback, useState } from 'react'
 import type { SoundId } from '../content/sounds'
+import { partsSaid } from '../content/split'
 import type { Word } from '../content/types'
-import { sayLine, saySound, sayWord, type Speech } from '../voice/speech'
-import { canSay, say, type Heard } from '../voice/voice'
+import { sayLine, saySmooth, saySound, sayWord, type Speech } from '../voice/speech'
+import { canSay, say, saySmoothly, type Heard } from '../voice/voice'
 
-/** Which part of a word is being said: a place in its `parts`, or all of it. */
+/** How far into a word the voice is: the last of its `parts` to start, or all of it said whole. */
 export type Sounding = number | 'whole' | null
 
-/** A word sounded out and then said whole, for when its letters are not on screen. */
-export const soundsOf = (word: Word): Speech[] => [
-  ...word.parts.map((part) => saySound(part.sound)).filter(canSay),
-  sayWord(word),
-]
+/** A word sounded out and then said whole, for when no letters light with it. */
+export const soundsOf = (word: Word): Speech[] => {
+  const sounds = partsSaid(word).map((index) => word.parts[index]!.sound)
+  const smooth = saySmooth(sounds)
+  return [...(canSay(smooth) ? [smooth] : sounds.map(saySound).filter(canSay)), sayWord(word)]
+}
 
 export interface FirstTry {
   sounds: readonly SoundId[]
@@ -19,7 +21,7 @@ export interface FirstTry {
   line: string
 }
 
-/** Sounds a word out, one spelling at a time and then whole, and says where it has got to so the letters can light. */
+/** Sounds a word out in one stretch and then says it whole, and tells where it has got to so the letters can light. */
 export function useSoundOut() {
   const [sounding, setSounding] = useState<Sounding>(null)
 
@@ -30,8 +32,15 @@ export function useSoundOut() {
       if (heard !== 'heard') return heard
     }
     const light = async (sounds: readonly SoundId[]): Promise<Heard> => {
-      for (const [index, id] of sounds.entries()) {
-        const sound = saySound(id)
+      const said = partsSaid(word)
+      const smooth = saySmooth(said.map((index) => sounds[index]!))
+      if (canSay(smooth)) {
+        setSounding(null)
+        return saySmoothly(smooth, (nth) => setSounding(said[nth]!))
+      }
+      // Not recorded in one stretch: one sound at a time.
+      for (const index of said) {
+        const sound = saySound(sounds[index]!)
         if (!canSay(sound)) continue
         setSounding(index)
         const heard = await say(sound)

@@ -1,16 +1,21 @@
 # The voice
 
 Kokoro-82M v1.0 (Apache 2.0), voice `af_heart`, which the owner chose on 2026-12-23. Everything is recorded ahead of time.
-Nothing is made while a child plays.
+No word or sound of speech is made while a child plays. The only thing that is made then is
+one soft note after a right answer, in `src/voice/chime.ts`.
 
 ```sh
 python3.12 -m venv venv && venv/bin/pip install -r tools/voice/requirements.txt && venv/bin/pip install --no-deps misaki==0.9.4
 npm run -s voice:list > list.tsv
+venv/bin/python tools/voice/american.py list.tsv
 venv/bin/python tools/voice/record.py list.tsv
 ```
 
-It needs Python 3.12 or older, because of misaki. Run the last two after any change to `content/`. They record only what is new, delete what is no longer said, and write
-`src/voice/clips.json`, which the app reads. Until then the device's own voice says anything that has no recording.
+It needs Python 3.12 or older, because of misaki. Run the last three after any change to `content/`. `american.py`
+finds what the voice would say wrongly before anything is recorded: *am* as "A.M.", *catch* as "ketch", and "sss" as three
+letters. `record.py` records only what is new, deletes what is no longer said, and writes
+`src/voice/clips.json` and `src/voice/smooth.json`, which the app reads. Until then the device's own voice says a word or a line that has no
+recording, a letter sound is silent, and a word is sounded out one recorded sound at a time.
 The first run downloads the model (about 340 MB).
 
 - **Letter sounds.** Kokoro cannot say one sound alone: asked for "sss" it adds a vowel in front, and a vowel swoops and
@@ -18,6 +23,13 @@ The first run downloads the model (about 340 MB).
   earlier set and called the vowels, f, v and both th sounds weird. They were remade on 2026-12-24 and nobody has confirmed
   the new ones by ear. The voice's f has the hiss of its s, and sounds like f only next to a vowel, so a lone f has a tone of its own
   (`TONE`), and v borrows it. Least sure: both th sounds, which speech recognition never hears as th, then f, v and `or`.
+- **Sounding a word out** ("hhooop") is one stretch for each word, named by its sounds: `smooth/h-oh-p`. The owner chose it over
+  separate sounds on 2026-12-24. `smooth.py` makes it. Kokoro cannot hold a sound: it fades, or drifts to another vowel. So it says
+  the word at its own length and only the steady middle of each sound is made longer. p, t, k and other quick sounds stay as they
+  are. `src/voice/smooth.json` holds when each sound starts, for the letters to light by. `smooth` in `pronounce.json` gives a word
+  another take: `speed`, `vowel` (its phoneme), `lower` (how far to move the vowel's lowest tones down) and `held_vowel` (seconds).
+  Such an entry stands alone: it also replaces what `SAID` in `smooth.py` does for every short e, i and u. Listen for rude words
+  after any change: a held *wink*, *deck* or *dim* can turn into one.
 - **Letters and sounds inside a line** ("The s says zzz.") are spelled out in `pronounce.json`, or it reads them wrongly.
   The letter I just before a full stop is read together with the stop, and what follows is doubled,
   so write `[eye](/ˈI/).` there. `{z}` puts the recorded letter sound there. A changed line needs its entry changed too. `{fr}`, `{st}` and `{str}` are sounds said
@@ -25,6 +37,8 @@ The first run downloads the model (about 340 MB).
 - **Words on their own** can start with a hum or come out as a neighbour ("cane" as "tan"). `takes` in `pronounce.json` gives
   such a word another speed, or `"after yes"`: it is said after "Yes.",
   and only the word is kept. `"after yes 0.8"` says it at that speed, for a word that loses its start the first way ("hook" as "k").
+- **Beats** are the parts of a long word that are not words themselves, such as the "rab" of *rabbit*. Each is made from its sounds, so it
+  needs no entry in `pronounce.json`. `takes` can still name one, as `beat/r-a-b`.
 - **Lines** can start with a hum too ("a-Spell nest."). `record.py` finds that and says the line after "Yes." instead, but only when
   it records: a line recorded before 2026-12-24 keeps its hum until its file is deleted. Lines take entries in `takes` as well.
   Where two words run together ("Make kit." as "Make it."), a comma after the first one in `lines` parts them.
@@ -34,4 +48,4 @@ The first run downloads the model (about 340 MB).
   down sounds, trained apart, check the sounds: `wav2vec2-lv-60-espeak-cv-ft` and `wav2vec2-xls-r-300m-timit-phoneme`. A take
   picked to please one of them often overshoots ("desk" as "disk"). The second hears this voice's short e as short a, which is
   its accent and not a fault. To check a lone consonant, join it to "up" or "eat" and see what is heard. To check a lone
-  vowel, put it after "One." and ask Whisper: several cut from words still sound like them (*ow* as "bow", *ay* as "hey").
+  vowel, put it after "One." and ask Whisper: one cut from a word that starts with a consonant still sounds like that word.

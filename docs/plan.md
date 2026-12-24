@@ -26,9 +26,10 @@ One wood that a child wanders through, three activities, and one reading record 
 3. Warm-up pair.
 4. Word chain (*hop, hope, rope*).
 5. Read the words aloud, tapping each to check it. A golden outline goes around the word while the child tries it, and it can be tapped once the outline is whole.
-6. Spell with chunky wooden letter tiles.
-7. Words that break the rule (*come*, *love*), where there are some. The child taps to hear them, and nothing is asked.
-8. *New:* read one sentence that uses the pattern.
+6. In a lesson on long words, split some: the child hears *sunset* and taps the place where it comes apart (`docs/research/splitting-words.md`).
+7. Spell with chunky wooden letter tiles.
+8. Words that break the rule (*come*, *love*), where there are some. The child taps to hear them, and nothing is asked.
+9. *New:* read one sentence that uses the pattern.
 
 A wrong answer is told why, in kind words, and never called wrong: what the word tapped says ("It has no magic e, so the o says ah"), or the sound
 of the letter chosen. Spell Book does the same.
@@ -52,10 +53,11 @@ stories. A miss can bring a pattern back for practice. It never takes away anyth
 
 ## Rules every activity keeps
 
-- Tapping a word sounds it out.
+- Tapping a word sounds it out in one smooth stretch, then says it. Each letter lights as its sound starts and stays lit.
 - The first answer is the one that counts, and a question the child could not hear is not scored.
 - A question not yet answered is asked again when the child comes back to the app, such as after the iPad was locked.
 - No timers.
+- A right answer about a word gets a few small sparkles and one soft note, and in pairs and spelling a short word too. The warm-up from earlier patterns and the starting check have none of it. It is no bigger, longer or more frequent than in Spell Book, because the owner likes how subtle it is there. The lesson never waits for it, and with less motion set on the device nothing moves.
 - Tricky words are taught before they are needed.
 - The owner reads everything a child will read, see or hear before a child does. Nothing is made up while the app runs.
 - A child can do everything alone.

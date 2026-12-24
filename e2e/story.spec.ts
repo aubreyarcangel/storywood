@@ -21,12 +21,12 @@ test('a child reads a story to someone, answers, sees the pictures and finds it 
   await expectReadable(page)
   await page.getByRole('button', { name: 'I found someone' }).click()
 
-  // The Cake has six tricky words, each taught before the first page.
+  // The Cake has five tricky words, each taught before the first page.
   await expect(page.getByRole('heading', { name: 'a', exact: true })).toBeVisible()
-  await readTo(page, 6)
+  await readTo(page, 5)
 
   await tap(page, 'pig')
-  await expect.poll(voice.spoken).toContain('/i/')
+  await expect.poll(voice.spoken).toContain('/p-i-g/')
   await expect(page.getByText('The pictures come when you have read the story.')).toBeVisible()
   await expect(page.getByRole('img')).toHaveCount(0)
   await readTo(page, 4)
@@ -84,7 +84,7 @@ test('leaving a story partway loses nothing', async ({ page }) => {
   await tap(page, 'Treehouse')
   await page.getByRole('button', { name: /The Cake/ }).click()
   await page.getByRole('button', { name: 'Read by myself' }).click()
-  await readTo(page, 7)
+  await readTo(page, 6)
   await expect(page.getByText('2 of 5')).toBeVisible()
   await tap(page, 'Back to the wood')
   await page.reload()
@@ -100,7 +100,7 @@ test('having no sound does not keep a child from reading, and teaches no tricky 
   await tap(page, 'Treehouse')
   await page.getByRole('button', { name: /The Cake/ }).click()
   await page.getByRole('button', { name: 'I found someone' }).click()
-  await readTo(page, 6)
+  await readTo(page, 5)
   await expect(page.getByText('The pictures come when you have read the story.')).toBeVisible()
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('storywood') ?? '{}'))
   expect(saved.children[0].record.trickyWords).toEqual({})

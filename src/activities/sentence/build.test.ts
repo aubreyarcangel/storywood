@@ -21,6 +21,8 @@ describe('which sentences can be built', () => {
     ['short-a-10', 'two animals, in either order'],
     ['all-4', 'a small hat, or a small pig'],
     ['a_e-10', 'the cake could eat the snake'],
+    ['short-vowels-10', 'the dog in the sun can dig'],
+    ['ck-1', 'the rock could be on the duck'],
   ])('leaves out %s: %s', (id) => expect(extraWords(find(id))).toEqual([]))
 
   // Run `npm test -- -u` after changing sentences, read the new list through, and give it to the owner.
@@ -70,6 +72,8 @@ describe('building a sentence', () => {
 
   it('does not hold words in the wrong order against a pattern', () => {
     expect(answerOfBuild(place(start(), 'The mat is on the cat'), patternsIn)).toMatchObject({ answer: 'missed', misread: [] })
+    // The extra word is used, but in the place of another one.
+    expect(answerOfBuild(place(start(), 'The hat is on the cat'), patternsIn)).toMatchObject({ answer: 'missed', misread: [] })
   })
 
   it('shows the next word after two misses, but not past a wrong one', () => {

@@ -1205,6 +1205,349 @@
       "kind": "person",
       "pattern": "oobook",
       "silly": false
+    },
+    {
+      "id": "boy",
+      "word": "boy",
+      "kind": "person",
+      "pattern": "oi",
+      "silly": false
+    },
+    {
+      "id": "cowboy",
+      "word": "cowboy",
+      "kind": "person",
+      "pattern": "oi",
+      "silly": false
+    },
+    {
+      "id": "coin",
+      "word": "coin",
+      "kind": "thing",
+      "pattern": "oi",
+      "silly": false
+    },
+    {
+      "id": "toys",
+      "word": "toys",
+      "kind": "thing",
+      "pattern": "oi",
+      "silly": false
+    },
+    {
+      "id": "fawn",
+      "word": "fawn",
+      "kind": "animal",
+      "pattern": "aw",
+      "silly": false
+    },
+    {
+      "id": "hawk",
+      "word": "hawk",
+      "kind": "animal",
+      "pattern": "aw",
+      "silly": false
+    },
+    {
+      "id": "straw",
+      "word": "straw",
+      "kind": "thing",
+      "pattern": "aw",
+      "silly": false
+    },
+    {
+      "id": "shawl",
+      "word": "shawl",
+      "kind": "thing",
+      "pattern": "aw",
+      "silly": false
+    },
+    {
+      "id": "chalk",
+      "word": "chalk",
+      "kind": "thing",
+      "pattern": "al",
+      "silly": false
+    },
+    {
+      "id": "salt",
+      "word": "salt",
+      "kind": "thing",
+      "pattern": "al",
+      "silly": false
+    },
+    {
+      "id": "walnut",
+      "word": "walnut",
+      "kind": "thing",
+      "pattern": "al",
+      "silly": false
+    },
+    {
+      "id": "newt",
+      "word": "newt",
+      "kind": "animal",
+      "pattern": "ew",
+      "silly": false
+    },
+    {
+      "id": "bluebird",
+      "word": "bluebird",
+      "kind": "animal",
+      "pattern": "ew",
+      "silly": false
+    },
+    {
+      "id": "fruit",
+      "word": "fruit",
+      "kind": "thing",
+      "pattern": "ew",
+      "silly": false
+    },
+    {
+      "id": "glue",
+      "word": "glue",
+      "kind": "thing",
+      "pattern": "ew",
+      "silly": false
+    },
+    {
+      "id": "suit",
+      "word": "suit",
+      "kind": "thing",
+      "pattern": "ew",
+      "silly": false
+    },
+    {
+      "id": "pie",
+      "word": "pie",
+      "kind": "thing",
+      "pattern": "ie",
+      "silly": false
+    },
+    {
+      "id": "tie",
+      "word": "tie",
+      "kind": "thing",
+      "pattern": "ie",
+      "silly": false
+    },
+    {
+      "id": "cookie",
+      "word": "cookie",
+      "kind": "thing",
+      "pattern": "ie",
+      "silly": false
+    },
+    {
+      "id": "magpie",
+      "word": "magpie",
+      "kind": "animal",
+      "pattern": "ie",
+      "silly": false
+    },
+    {
+      "id": "patch",
+      "word": "patch",
+      "kind": "thing",
+      "pattern": "tch",
+      "silly": false
+    },
+    {
+      "id": "badge",
+      "word": "badge",
+      "kind": "thing",
+      "pattern": "dge",
+      "silly": false
+    },
+    {
+      "id": "badger",
+      "word": "badger",
+      "kind": "animal",
+      "pattern": "dge",
+      "silly": false
+    },
+    {
+      "id": "hedgehog",
+      "word": "hedgehog",
+      "kind": "animal",
+      "pattern": "dge",
+      "silly": false
+    },
+    {
+      "id": "fudge",
+      "word": "fudge",
+      "kind": "thing",
+      "pattern": "dge",
+      "silly": false
+    },
+    {
+      "id": "mice",
+      "word": "mice",
+      "kind": "animal",
+      "pattern": "soft_c",
+      "silly": false
+    },
+    {
+      "id": "princess",
+      "word": "princess",
+      "kind": "person",
+      "pattern": "soft_c",
+      "silly": false
+    },
+    {
+      "id": "pencil",
+      "word": "pencil",
+      "kind": "thing",
+      "pattern": "soft_c",
+      "silly": false
+    },
+    {
+      "id": "rice",
+      "word": "rice",
+      "kind": "thing",
+      "pattern": "soft_c",
+      "silly": false
+    },
+    {
+      "id": "juice",
+      "word": "juice",
+      "kind": "thing",
+      "pattern": "soft_c",
+      "silly": false
+    },
+    {
+      "id": "giraffe",
+      "word": "giraffe",
+      "kind": "animal",
+      "pattern": "soft_g",
+      "silly": false
+    },
+    {
+      "id": "gerbil",
+      "word": "gerbil",
+      "kind": "animal",
+      "pattern": "soft_g",
+      "silly": false
+    },
+    {
+      "id": "gem",
+      "word": "gem",
+      "kind": "thing",
+      "pattern": "soft_g",
+      "silly": false
+    },
+    {
+      "id": "orange",
+      "word": "orange",
+      "kind": "thing",
+      "pattern": "soft_g",
+      "silly": false
+    },
+    {
+      "id": "rabbit",
+      "word": "rabbit",
+      "kind": "animal",
+      "pattern": "rabbit",
+      "silly": false
+    },
+    {
+      "id": "kitten",
+      "word": "kitten",
+      "kind": "animal",
+      "pattern": "rabbit",
+      "silly": false
+    },
+    {
+      "id": "bunny",
+      "word": "bunny",
+      "kind": "animal",
+      "pattern": "rabbit",
+      "silly": false
+    },
+    {
+      "id": "puppy",
+      "word": "puppy",
+      "kind": "animal",
+      "pattern": "rabbit",
+      "silly": false
+    },
+    {
+      "id": "mitten",
+      "word": "mitten",
+      "kind": "thing",
+      "pattern": "rabbit",
+      "silly": false
+    },
+    {
+      "id": "muffin",
+      "word": "muffin",
+      "kind": "thing",
+      "pattern": "rabbit",
+      "silly": false
+    },
+    {
+      "id": "puppet",
+      "word": "puppet",
+      "kind": "thing",
+      "pattern": "rabbit",
+      "silly": false
+    },
+    {
+      "id": "helmet",
+      "word": "helmet",
+      "kind": "thing",
+      "pattern": "rabbit",
+      "silly": false
+    },
+    {
+      "id": "magnet",
+      "word": "magnet",
+      "kind": "thing",
+      "pattern": "rabbit",
+      "silly": false
+    },
+    {
+      "id": "tiger",
+      "word": "tiger",
+      "kind": "animal",
+      "pattern": "tiger",
+      "silly": false
+    },
+    {
+      "id": "camel",
+      "word": "camel",
+      "kind": "animal",
+      "pattern": "tiger",
+      "silly": false
+    },
+    {
+      "id": "robot",
+      "word": "robot",
+      "kind": "person",
+      "pattern": "tiger",
+      "silly": false
+    },
+    {
+      "id": "lady",
+      "word": "lady",
+      "kind": "person",
+      "pattern": "tiger",
+      "silly": false
+    },
+    {
+      "id": "lemon",
+      "word": "lemon",
+      "kind": "thing",
+      "pattern": "tiger",
+      "silly": false
+    },
+    {
+      "id": "melon",
+      "word": "melon",
+      "kind": "thing",
+      "pattern": "tiger",
+      "silly": false
     }
   ],
   "places": [
@@ -2381,6 +2724,227 @@
         "thing"
       ],
       "pattern": "oobook",
+      "silly": false
+    },
+    {
+      "id": "soil",
+      "word": "soil",
+      "in": [
+        "thing"
+      ],
+      "on": [],
+      "pattern": "oi",
+      "silly": false
+    },
+    {
+      "id": "lawn",
+      "word": "lawn",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "aw",
+      "silly": false
+    },
+    {
+      "id": "sidewalk",
+      "word": "sidewalk",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "al",
+      "silly": false
+    },
+    {
+      "id": "beanstalk",
+      "word": "beanstalk",
+      "in": [],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "al",
+      "silly": false
+    },
+    {
+      "id": "field",
+      "word": "field",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "ie",
+      "silly": false
+    },
+    {
+      "id": "kitchen",
+      "word": "kitchen",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "tch",
+      "silly": false
+    },
+    {
+      "id": "hutch",
+      "word": "hutch",
+      "in": [
+        "animal"
+      ],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "tch",
+      "silly": false
+    },
+    {
+      "id": "bridge",
+      "word": "bridge",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "dge",
+      "silly": false
+    },
+    {
+      "id": "fridge",
+      "word": "fridge",
+      "in": [
+        "thing"
+      ],
+      "on": [],
+      "pattern": "dge",
+      "silly": false
+    },
+    {
+      "id": "lodge",
+      "word": "lodge",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "dge",
+      "silly": false
+    },
+    {
+      "id": "fence",
+      "word": "fence",
+      "in": [],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "soft_c",
+      "silly": false
+    },
+    {
+      "id": "ice",
+      "word": "ice",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "soft_c",
+      "silly": false
+    },
+    {
+      "id": "stage",
+      "word": "stage",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "soft_g",
+      "silly": false
+    },
+    {
+      "id": "basket",
+      "word": "basket",
+      "in": [
+        "animal",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "rabbit",
+      "silly": false
+    },
+    {
+      "id": "napkin",
+      "word": "napkin",
+      "in": [],
+      "on": [
+        "thing"
+      ],
+      "pattern": "rabbit",
+      "silly": false
+    },
+    {
+      "id": "camel",
+      "word": "camel",
+      "in": [],
+      "on": [
+        "animal",
+        "person"
+      ],
+      "pattern": "tiger",
+      "silly": false
+    },
+    {
+      "id": "wagon",
+      "word": "wagon",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "tiger",
+      "silly": false
+    },
+    {
+      "id": "cabin",
+      "word": "cabin",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "tiger",
+      "silly": false
+    },
+    {
+      "id": "river",
+      "word": "river",
+      "in": [
+        "animal",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "tiger",
       "silly": false
     }
   ]
