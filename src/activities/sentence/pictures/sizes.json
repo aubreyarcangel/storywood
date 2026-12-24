@@ -743,6 +743,262 @@
     "width": 560,
     "height": 560
   },
+  "turtle-and-frog-paddle-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "tiger-and-frog-paddle-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "turtle-and-fox-paddle-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "turtle-and-frog-paint-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "turtle-can-juggle-balls": {
+    "width": 560,
+    "height": 560
+  },
+  "beetle-can-juggle-balls": {
+    "width": 560,
+    "height": 560
+  },
+  "turtle-can-kick-balls": {
+    "width": 560,
+    "height": 560
+  },
+  "turtle-can-juggle-bells": {
+    "width": 560,
+    "height": 560
+  },
+  "giraffe-is-taller-than-goat": {
+    "width": 560,
+    "height": 560
+  },
+  "horse-is-taller-than-goat": {
+    "width": 560,
+    "height": 560
+  },
+  "giraffe-is-smaller-than-goat": {
+    "width": 560,
+    "height": 560
+  },
+  "giraffe-is-taller-than-duck": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-is-bigger-than-frog": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-is-bigger-than-frog": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-is-smaller-than-frog": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-is-bigger-than-fox": {
+    "width": 560,
+    "height": 560
+  },
+  "ball-is-smaller-than-box": {
+    "width": 560,
+    "height": 560
+  },
+  "bell-is-smaller-than-box": {
+    "width": 560,
+    "height": 560
+  },
+  "ball-is-bigger-than-box": {
+    "width": 560,
+    "height": 560
+  },
+  "ball-is-smaller-than-bag": {
+    "width": 560,
+    "height": 560
+  },
+  "moose-is-taller-than-mouse": {
+    "width": 560,
+    "height": 560
+  },
+  "goose-is-taller-than-mouse": {
+    "width": 560,
+    "height": 560
+  },
+  "moose-is-smaller-than-mouse": {
+    "width": 560,
+    "height": 560
+  },
+  "moose-is-taller-than-house": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-has-tallest-hat": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-has-tallest-hat": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-has-smallest-hat": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-has-tallest-cake": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-has-smallest-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-has-smallest-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-has-biggest-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-has-smallest-bed": {
+    "width": 560,
+    "height": 560
+  },
+  "hen-has-biggest-egg": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-has-biggest-egg": {
+    "width": 560,
+    "height": 560
+  },
+  "hen-has-smallest-egg": {
+    "width": 560,
+    "height": 560
+  },
+  "hen-has-biggest-bed": {
+    "width": 560,
+    "height": 560
+  },
+  "kite-is-higher-than-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "bee-is-higher-than-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "kite-is-lower-than-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "kite-is-higher-than-house": {
+    "width": 560,
+    "height": 560
+  },
+  "rabbit-is-faster-than-snail": {
+    "width": 560,
+    "height": 560
+  },
+  "robot-is-faster-than-snail": {
+    "width": 560,
+    "height": 560
+  },
+  "rabbit-is-slower-than-snail": {
+    "width": 560,
+    "height": 560
+  },
+  "rabbit-is-faster-than-seal": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-jump-higher-than-crab": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-can-jump-higher-than-crab": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-jump-lower-than-crab": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-jump-higher-than-dog": {
+    "width": 560,
+    "height": 560
+  },
+  "bunnies-and-puppies-hop-on-bed": {
+    "width": 560,
+    "height": 560
+  },
+  "ducks-and-puppies-hop-on-bed": {
+    "width": 560,
+    "height": 560
+  },
+  "bunnies-and-pigs-hop-on-bed": {
+    "width": 560,
+    "height": 560
+  },
+  "bunnies-and-puppies-hop-on-box": {
+    "width": 560,
+    "height": 560
+  },
+  "bunnies-and-ponies-race-on-beach": {
+    "width": 560,
+    "height": 560
+  },
+  "frogs-and-ponies-race-on-beach": {
+    "width": 560,
+    "height": 560
+  },
+  "bunnies-and-puppies-race-on-beach": {
+    "width": 560,
+    "height": 560
+  },
+  "bunnies-and-ponies-race-on-bridge": {
+    "width": 560,
+    "height": 560
+  },
+  "doctor-and-sailor-eat-dinner": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-and-sailor-eat-dinner": {
+    "width": 560,
+    "height": 560
+  },
+  "doctor-and-snake-eat-dinner": {
+    "width": 560,
+    "height": 560
+  },
+  "doctor-and-sailor-make-dinner": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-can-run-under-ladder": {
+    "width": 560,
+    "height": 560
+  },
+  "snail-can-run-under-ladder": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-can-run-up-ladder": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-can-run-under-leaf": {
+    "width": 560,
+    "height": 560
+  },
   "bat-and-cat-nap": {
     "width": 560,
     "height": 560
