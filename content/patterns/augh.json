@@ -671,10 +671,10 @@
         },
         {
           "from": "brought",
-          "to": "drew",
+          "to": "wrapped",
           "picture": {
             "kind": "drawn",
-            "id": "dog-drew-doctor-gift"
+            "id": "dog-wrapped-doctor-gift"
           }
         },
         {

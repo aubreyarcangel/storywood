@@ -55,6 +55,14 @@
     "width": 692,
     "height": 400
   },
+  "tree-puff": {
+    "width": 231,
+    "height": 593
+  },
+  "clearing-puff": {
+    "width": 698,
+    "height": 406
+  },
   "nest": {
     "width": 475,
     "height": 394
@@ -443,6 +451,150 @@
     "width": 534,
     "height": 588
   },
+  "penguin-hatching": {
+    "width": 360,
+    "height": 418
+  },
+  "penguin-baby": {
+    "width": 280,
+    "height": 408
+  },
+  "penguin-grown": {
+    "width": 413,
+    "height": 536
+  },
+  "parrot-hatching": {
+    "width": 359,
+    "height": 418
+  },
+  "parrot-baby": {
+    "width": 305,
+    "height": 418
+  },
+  "parrot-grown": {
+    "width": 453,
+    "height": 556
+  },
+  "koala-hatching": {
+    "width": 349,
+    "height": 428
+  },
+  "koala-baby": {
+    "width": 451,
+    "height": 438
+  },
+  "koala-grown": {
+    "width": 481,
+    "height": 536
+  },
+  "dolphin-hatching": {
+    "width": 339,
+    "height": 418
+  },
+  "dolphin-baby": {
+    "width": 399,
+    "height": 428
+  },
+  "dolphin-grown": {
+    "width": 496,
+    "height": 556
+  },
+  "chameleon-hatching": {
+    "width": 343,
+    "height": 438
+  },
+  "chameleon-baby": {
+    "width": 402,
+    "height": 398
+  },
+  "chameleon-grown": {
+    "width": 542,
+    "height": 496
+  },
+  "octopus-hatching": {
+    "width": 348,
+    "height": 428
+  },
+  "octopus-baby": {
+    "width": 353,
+    "height": 378
+  },
+  "octopus-grown": {
+    "width": 520,
+    "height": 497
+  },
+  "kangaroo-hatching": {
+    "width": 341,
+    "height": 458
+  },
+  "kangaroo-baby": {
+    "width": 315,
+    "height": 478
+  },
+  "kangaroo-grown": {
+    "width": 453,
+    "height": 636
+  },
+  "armadillo-hatching": {
+    "width": 358,
+    "height": 428
+  },
+  "armadillo-baby": {
+    "width": 445,
+    "height": 378
+  },
+  "armadillo-grown": {
+    "width": 595,
+    "height": 476
+  },
+  "retriever-hatching": {
+    "width": 399,
+    "height": 428
+  },
+  "retriever-baby": {
+    "width": 470,
+    "height": 462
+  },
+  "retriever-grown": {
+    "width": 486,
+    "height": 596
+  },
+  "panda-hatching": {
+    "width": 357,
+    "height": 428
+  },
+  "panda-baby": {
+    "width": 400,
+    "height": 463
+  },
+  "panda-grown": {
+    "width": 491,
+    "height": 596
+  },
+  "sloth-hatching": {
+    "width": 359,
+    "height": 428
+  },
+  "sloth-baby": {
+    "width": 292,
+    "height": 428
+  },
+  "sloth-grown": {
+    "width": 453,
+    "height": 556
+  },
+  "alpaca-hatching": {
+    "width": 355,
+    "height": 448
+  },
+  "alpaca-baby": {
+    "width": 364,
+    "height": 468
+  },
+  "alpaca-grown": {
+    "width": 421,
+    "height": 617
+  },
   "inside-green": {
     "width": 1536,
     "height": 1024
@@ -471,19 +623,11 @@
     "width": 1536,
     "height": 1024
   },
-  "treehouse-room": {
+  "inside-puff": {
     "width": 1536,
     "height": 1024
   },
-  "tree-puff": {
-    "width": 266,
-    "height": 583
-  },
-  "clearing-puff": {
-    "width": 699,
-    "height": 406
-  },
-  "inside-puff": {
+  "treehouse-room": {
     "width": 1536,
     "height": 1024
   }

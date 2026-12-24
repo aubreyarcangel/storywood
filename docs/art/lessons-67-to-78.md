@@ -1,7 +1,7 @@
 # The pictures for lessons 67 to 78
 
-The pieces are being drawn. The cards wait for lessons 31 to 66, because they use their pictures. The words and sentences are approved. The pictures are not:
-the owner sees them before they go live.
+**Made and in the app:** the 12 creatures (the owner approved them), the 30 pieces, the counted and colored ones, and the long words clearing. The owner has not
+approved the pieces or the clearing's final pictures yet. **Still to draw:** the sentence cards. They wait for lessons 31 to 66, because they use their pictures.
 
 They are made with the free picture tool on our own machine: 12 creatures, 30 pieces, 146 sentence cards and three pictures for the long words clearing. Code adds sound lines to 11 more. Another 66 cards
 are shared with earlier lessons under the same name, so make those once, with the earlier lesson. The rest of the sentences are put together by the app
@@ -13,8 +13,12 @@ words, letters, numbers or music notes, except the notes this file asks for.
 **There is no royalty in Storywood: no king, queen, prince or princess, no crown and no castle.**
 
 **There are no people in Storywood, only animals, and animals do the jobs** (the owner, 2026-12-24). Draw no person from this list. The sentences that have
-people in them are being rewritten, so leave every card with a person until the new sentence is in. The animals with jobs, the mechanic included, are drawn
-with lessons 55 to 66.
+people in them have been rewritten and approved. **Section 3 still describes some of the old ones.** Where it differs from the sentence in `content/patterns/`, the sentence
+wins: draw what that says, and take the animals with jobs from lessons 55 to 66. For three of the new wrong cards:
+
+- 73, sentence 4: the crab paints the drum with a brush.
+- 73, sentence 9: the dog wraps the gift at a table, with paper and ribbon, the gift half wrapped, and the doctor waits.
+- 75, sentence 10: the bird that takes the baker's place has no tall hat and no apron.
 
 ## 1. Creatures
 
@@ -87,7 +91,7 @@ What is after "Changes" replaces the thing it differs from. A star marks a set, 
 - 5. The girl sits on a hill, chin in hand, with a thought cloud that holds the moon. No moon in the sky. *Changes:* the goat; the girl sings with a wide mouth, same cloud; a star in the cloud.
 - 7. The pig, at the same counter, hands over a coin and holds a lamp. *Changes:* the cub; the pig paints the lamp, no shop; a toy lamb with a button on its side.
 - 8. The owl points to a picture of a leaf on an easel, and three frogs sit and watch. *Changes:* the cow; the owl tickles the frogs, all laughing; three dogs.
-- 9. The girl holds out a gift to the doctor, who smiles. *Changes:* the dog for the girl; the cook for the doctor; a small goat with a bow for the gift.
+- 9. See the sentence and the note at the top.
 - 10. The dog sits with a thought cloud that holds a bone. *Changes:* the duck; the dog sings, same cloud; a phone in the cloud.
 
 **74.**
@@ -133,14 +137,11 @@ Slowly is a relaxed step. Quickly is a wide stride with three wind lines behind.
 
 ## 4. The long words clearing
 
-The owner approved its look. The app has mock-ups, drawn with code from our own felt. **Remake these three in the final felt style before the clearing goes live**, at the sizes
-and layouts in `docs/art/new-clearings.md`, matching the other seven. The mock-ups are the guides: `src/wood/pictures/` holds them under the same names.
+Made in the final felt style and in the app, with their lines in `tools/pictures/sheets.ts`. What each one shows:
 
 - `tree-puff`: a mint green tree of three round puffs stacked up, largest at the bottom, with mustard stitches and a maple trunk. It is a tree, not a snowman: no face, arms or hat.
 - `clearing-puff`: an empty oval mat of apricot orange felt, with three brown acorns on its far edge.
 - `inside-puff`: the same land from inside, with a row of those trees and a few acorns under a strip of blue sky, and plain apricot ground below.
-
-Give each one its line in `tools/pictures/sheets.ts` when it is made.
 
 ## Look at every picture for
 

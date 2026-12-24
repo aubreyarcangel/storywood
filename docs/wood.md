@@ -63,7 +63,6 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 
 - The voice saying a clearing's name when a child walks in.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
-- The eighth clearing, *long words*, is in the app with three mock-up pictures. The owner approved its look on 2026-12-24. Remake them in the final felt before it goes live (`docs/art/lessons-67-to-78.md`, part 4).
 - A creature for each pattern after the thirtieth. One without its own picture shows the owl.
 
 ## How it grows to 82 patterns

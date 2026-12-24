@@ -12,6 +12,7 @@ type Land = 'green' | 'birch' | 'plum' | 'autumn' | 'blossom' | 'fir' | 'sand' |
 type Creature =
   | 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl' | 'duck' | 'chick' | 'moth' | 'hedgehog' | 'kingfisher' | 'mule'
   | 'frog' | 'elephant' | 'puffin' | 'camel' | 'skunk' | 'squirrel' | 'whale' | 'wallaby' | 'ducklings' | 'foxes' | 'hippo' | 'bee' | 'seal' | 'snail' | 'goat' | 'crow' | 'starling' | 'red-panda'
+  | 'penguin' | 'parrot' | 'koala' | 'dolphin' | 'chameleon' | 'octopus' | 'kangaroo' | 'armadillo' | 'retriever' | 'panda' | 'sloth' | 'alpaca'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 const fileOf = (picture: Picture): string => files[`./pictures/${picture}.webp`]!
@@ -108,6 +109,18 @@ const CREATURES: Record<PatternId, Creature> = {
   ow: 'crow',
   ing_end: 'starling',
   ed_end: 'red-panda',
+  nt: 'penguin',
+  mark: 'parrot',
+  mb: 'koala',
+  ph: 'dolphin',
+  ch_k: 'chameleon',
+  eigh: 'octopus',
+  augh: 'kangaroo',
+  un: 'armadillo',
+  re: 'retriever',
+  ful: 'panda',
+  ly: 'sloth',
+  ness: 'alpaca',
 }
 
 /** A creature's three pictures are drawn to one scale, so its growing shows. */

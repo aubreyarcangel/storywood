@@ -919,6 +919,346 @@
     "width": 401,
     "height": 145
   },
+  "camel": {
+    "width": 571,
+    "height": 619
+  },
+  "hedgehog": {
+    "width": 509,
+    "height": 588
+  },
+  "zipped-bag": {
+    "width": 317,
+    "height": 315
+  },
+  "unzipped-bag": {
+    "width": 317,
+    "height": 324
+  },
+  "folded-quilt": {
+    "width": 317,
+    "height": 248
+  },
+  "unfolded-quilt": {
+    "width": 317,
+    "height": 247
+  },
+  "locked-chest": {
+    "width": 342,
+    "height": 281
+  },
+  "unlocked-chest": {
+    "width": 342,
+    "height": 281
+  },
+  "locked-box": {
+    "width": 342,
+    "height": 279
+  },
+  "unlocked-box": {
+    "width": 342,
+    "height": 279
+  },
+  "unplugged-lamp": {
+    "width": 267,
+    "height": 416
+  },
+  "plugged-lamp": {
+    "width": 318,
+    "height": 375
+  },
+  "unplugged-fan": {
+    "width": 294,
+    "height": 415
+  },
+  "unwrapped-gift": {
+    "width": 317,
+    "height": 239
+  },
+  "rolled-map": {
+    "width": 441,
+    "height": 234
+  },
+  "unrolled-map": {
+    "width": 441,
+    "height": 329
+  },
+  "green-ball": {
+    "width": 405,
+    "height": 414
+  },
+  "white-kite": {
+    "width": 226,
+    "height": 416
+  },
+  "colorful-kite": {
+    "width": 222,
+    "height": 416
+  },
+  "colorful-bike": {
+    "width": 551,
+    "height": 409
+  },
+  "spotted-plate": {
+    "width": 439,
+    "height": 320
+  },
+  "spotted-car": {
+    "width": 440,
+    "height": 316
+  },
+  "red-slide": {
+    "width": 441,
+    "height": 367
+  },
+  "blue-comb": {
+    "width": 441,
+    "height": 297
+  },
+  "red-comb": {
+    "width": 440,
+    "height": 297
+  },
+  "gold-trophy": {
+    "width": 388,
+    "height": 416
+  },
+  "green-sleigh": {
+    "width": 684,
+    "height": 415
+  },
+  "red-sleigh": {
+    "width": 685,
+    "height": 416
+  },
+  "lamb": {
+    "width": 317,
+    "height": 371
+  },
+  "playful-puppy": {
+    "width": 317,
+    "height": 275
+  },
+  "playful-pig": {
+    "width": 317,
+    "height": 265
+  },
+  "playful-fox": {
+    "width": 317,
+    "height": 280
+  },
+  "dolphin": {
+    "width": 317,
+    "height": 355
+  },
+  "chameleon": {
+    "width": 317,
+    "height": 290
+  },
+  "thistle": {
+    "width": 292,
+    "height": 416
+  },
+  "orchid": {
+    "width": 309,
+    "height": 416
+  },
+  "trophy": {
+    "width": 316,
+    "height": 340
+  },
+  "comb": {
+    "width": 317,
+    "height": 213
+  },
+  "whistle": {
+    "width": 317,
+    "height": 286
+  },
+  "crumbs": {
+    "width": 317,
+    "height": 264
+  },
+  "phone": {
+    "width": 211,
+    "height": 415
+  },
+  "photo": {
+    "width": 317,
+    "height": 354
+  },
+  "anchor": {
+    "width": 317,
+    "height": 348
+  },
+  "fitness-ball": {
+    "width": 317,
+    "height": 316
+  },
+  "sleeveless-shirt": {
+    "width": 269,
+    "height": 416
+  },
+  "striped-shirt": {
+    "width": 463,
+    "height": 416
+  },
+  "peeled-orange": {
+    "width": 448,
+    "height": 415
+  },
+  "school": {
+    "width": 565,
+    "height": 417
+  },
+  "sleigh": {
+    "width": 686,
+    "height": 416
+  },
+  "apple": {
+    "width": 318,
+    "height": 383
+  },
+  "candle": {
+    "width": 231,
+    "height": 428
+  },
+  "bottle": {
+    "width": 184,
+    "height": 429
+  },
+  "pickle": {
+    "width": 318,
+    "height": 248
+  },
+  "letter": {
+    "width": 317,
+    "height": 217
+  },
+  "dollar": {
+    "width": 318,
+    "height": 156
+  },
+  "red-collar": {
+    "width": 318,
+    "height": 251
+  },
+  "hammer": {
+    "width": 288,
+    "height": 428
+  },
+  "red-square": {
+    "width": 318,
+    "height": 312
+  },
+  "chair": {
+    "width": 318,
+    "height": 378
+  },
+  "red-earmuffs": {
+    "width": 318,
+    "height": 222
+  },
+  "watch": {
+    "width": 211,
+    "height": 432
+  },
+  "wand": {
+    "width": 318,
+    "height": 365
+  },
+  "waffle": {
+    "width": 317,
+    "height": 302
+  },
+  "wallet": {
+    "width": 318,
+    "height": 210
+  },
+  "sign": {
+    "width": 318,
+    "height": 305
+  },
+  "wrench": {
+    "width": 318,
+    "height": 333
+  },
+  "wreath": {
+    "width": 318,
+    "height": 319
+  },
+  "paddle": {
+    "width": 138,
+    "height": 429
+  },
+  "twig": {
+    "width": 318,
+    "height": 339
+  },
+  "worm": {
+    "width": 318,
+    "height": 339
+  },
+  "gnat": {
+    "width": 318,
+    "height": 316
+  },
+  "sponge": {
+    "width": 318,
+    "height": 278
+  },
+  "skates": {
+    "width": 318,
+    "height": 246
+  },
+  "mop": {
+    "width": 349,
+    "height": 430
+  },
+  "dinner": {
+    "width": 441,
+    "height": 284
+  },
+  "cut-cake": {
+    "width": 435,
+    "height": 238
+  },
+  "knitting-scarf": {
+    "width": 442,
+    "height": 425
+  },
+  "knitting-sock": {
+    "width": 442,
+    "height": 419
+  },
+  "half-gift": {
+    "width": 415,
+    "height": 296
+  },
+  "table": {
+    "width": 442,
+    "height": 253
+  },
+  "puddle": {
+    "width": 441,
+    "height": 256
+  },
+  "tractor": {
+    "width": 442,
+    "height": 313
+  },
+  "ladder": {
+    "width": 401,
+    "height": 428
+  },
+  "stairs": {
+    "width": 441,
+    "height": 270
+  },
+  "half-bike": {
+    "width": 442,
+    "height": 310
+  },
   "cats": {
     "width": 647,
     "height": 449
@@ -1022,5 +1362,53 @@
   "three-shells": {
     "width": 780,
     "height": 238
+  },
+  "mice": {
+    "width": 597,
+    "height": 359
+  },
+  "two-balls": {
+    "width": 589,
+    "height": 292
+  },
+  "two-cups": {
+    "width": 620,
+    "height": 265
+  },
+  "two-ducks": {
+    "width": 970,
+    "height": 651
+  },
+  "eight-balls": {
+    "width": 872,
+    "height": 428
+  },
+  "eight-bells": {
+    "width": 872,
+    "height": 626
+  },
+  "eight-cakes": {
+    "width": 872,
+    "height": 510
+  },
+  "eight-cups": {
+    "width": 872,
+    "height": 370
+  },
+  "eight-ducks": {
+    "width": 872,
+    "height": 580
+  },
+  "eight-dogs": {
+    "width": 872,
+    "height": 466
+  },
+  "eight-seeds": {
+    "width": 872,
+    "height": 567
+  },
+  "eight-shells": {
+    "width": 872,
+    "height": 399
   }
 }
