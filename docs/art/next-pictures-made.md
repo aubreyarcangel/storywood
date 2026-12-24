@@ -8,7 +8,7 @@ The cutouts were generated on transparent backgrounds, then flattened onto pure 
 
 ## Revision progress
 
-The revised brief has 131 targets. I replaced 17 pictures using each original as a reference. The 18th replacement and the new hive are pending because generation reached its limit. The old chimp and moth card is still present.
+The revised brief has 131 targets. I replaced 17 pictures using each original as a reference. Two replacements and the new hive are pending, because generation reached its limit: the chimp with the moth, and the duck licking a rose, which was added to the list later. The old chimp and moth card is still present.
 
 ## Differences from the brief
 

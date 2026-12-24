@@ -79,8 +79,8 @@ const BUILD: Readonly<Record<string, number>> = {
 }
 /** A thing somewhere is smaller than an animal there would be. */
 const THING = 0.72
-/** Animals and people, by the plain word: a wet cat is a cat. */
-const LIVING = new Set(allPieces.who.filter(({ kind }) => kind !== 'thing').map(({ id }) => id.split('-').at(-1)!))
+/** Animals and people. */
+const LIVING = new Set(allPieces.who.filter(({ kind }) => kind !== 'thing').map(({ id }) => id))
 
 function build(name: string): number {
   const plain = name.split('-').at(-1)!
