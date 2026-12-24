@@ -115,10 +115,6 @@
     "width": 507,
     "height": 581
   },
-  "kid": {
-    "width": 418,
-    "height": 528
-  },
   "duck": {
     "width": 471,
     "height": 651
@@ -606,6 +602,10 @@
   "white-mouse": {
     "width": 323,
     "height": 351
+  },
+  "kid": {
+    "width": 418,
+    "height": 528
   },
   "white-duck": {
     "width": 249,
@@ -1219,126 +1219,6 @@
     "width": 509,
     "height": 588
   },
-  "cats": {
-    "width": 647,
-    "height": 449
-  },
-  "dogs": {
-    "width": 670,
-    "height": 399
-  },
-  "ducks": {
-    "width": 876,
-    "height": 651
-  },
-  "frogs": {
-    "width": 541,
-    "height": 350
-  },
-  "pigs": {
-    "width": 679,
-    "height": 429
-  },
-  "hens": {
-    "width": 545,
-    "height": 427
-  },
-  "hats": {
-    "width": 791,
-    "height": 264
-  },
-  "bones": {
-    "width": 488,
-    "height": 148
-  },
-  "rocks": {
-    "width": 787,
-    "height": 283
-  },
-  "shells": {
-    "width": 515,
-    "height": 238
-  },
-  "bells": {
-    "width": 579,
-    "height": 418
-  },
-  "kites": {
-    "width": 484,
-    "height": 440
-  },
-  "cakes": {
-    "width": 569,
-    "height": 335
-  },
-  "cups": {
-    "width": 620,
-    "height": 265
-  },
-  "dresses": {
-    "width": 702,
-    "height": 364
-  },
-  "drums": {
-    "width": 700,
-    "height": 349
-  },
-  "foxes": {
-    "width": 578,
-    "height": 423
-  },
-  "boxes": {
-    "width": 536,
-    "height": 336
-  },
-  "dishes": {
-    "width": 312,
-    "height": 326
-  },
-  "brushes": {
-    "width": 420,
-    "height": 375
-  },
-  "seeds": {
-    "width": 824,
-    "height": 356
-  },
-  "red-boxes": {
-    "width": 672,
-    "height": 249
-  },
-  "black-boxes": {
-    "width": 672,
-    "height": 248
-  },
-  "two-seeds": {
-    "width": 544,
-    "height": 356
-  },
-  "three-seeds": {
-    "width": 824,
-    "height": 356
-  },
-  "three-shells": {
-    "width": 780,
-    "height": 238
-  },
-  "oars": {
-    "width": 218,
-    "height": 416
-  },
-  "three-oars": {
-    "width": 330,
-    "height": 416
-  },
-  "cars": {
-    "width": 653,
-    "height": 229
-  },
-  "mice": {
-    "width": 597,
-    "height": 359
-  },
   "fawn": {
     "width": 467,
     "height": 637
@@ -1497,7 +1377,7 @@
   },
   "walnut": {
     "width": 320,
-    "height": 332
+    "height": 346
   },
   "fruit": {
     "width": 320,
@@ -1656,8 +1536,8 @@
     "height": 224
   },
   "lawn": {
-    "width": 442,
-    "height": 221
+    "width": 438,
+    "height": 219
   },
   "sidewalk": {
     "width": 444,
@@ -1722,5 +1602,125 @@
   "river": {
     "width": 444,
     "height": 267
+  },
+  "cats": {
+    "width": 647,
+    "height": 449
+  },
+  "dogs": {
+    "width": 670,
+    "height": 399
+  },
+  "ducks": {
+    "width": 876,
+    "height": 651
+  },
+  "frogs": {
+    "width": 541,
+    "height": 350
+  },
+  "pigs": {
+    "width": 679,
+    "height": 429
+  },
+  "hens": {
+    "width": 545,
+    "height": 427
+  },
+  "hats": {
+    "width": 791,
+    "height": 264
+  },
+  "bones": {
+    "width": 488,
+    "height": 148
+  },
+  "rocks": {
+    "width": 787,
+    "height": 283
+  },
+  "shells": {
+    "width": 515,
+    "height": 238
+  },
+  "bells": {
+    "width": 579,
+    "height": 418
+  },
+  "kites": {
+    "width": 484,
+    "height": 440
+  },
+  "cakes": {
+    "width": 569,
+    "height": 335
+  },
+  "cups": {
+    "width": 620,
+    "height": 265
+  },
+  "dresses": {
+    "width": 702,
+    "height": 364
+  },
+  "drums": {
+    "width": 700,
+    "height": 349
+  },
+  "foxes": {
+    "width": 578,
+    "height": 423
+  },
+  "boxes": {
+    "width": 536,
+    "height": 336
+  },
+  "dishes": {
+    "width": 312,
+    "height": 326
+  },
+  "brushes": {
+    "width": 420,
+    "height": 375
+  },
+  "seeds": {
+    "width": 824,
+    "height": 356
+  },
+  "red-boxes": {
+    "width": 672,
+    "height": 249
+  },
+  "black-boxes": {
+    "width": 672,
+    "height": 248
+  },
+  "two-seeds": {
+    "width": 544,
+    "height": 356
+  },
+  "three-seeds": {
+    "width": 824,
+    "height": 356
+  },
+  "three-shells": {
+    "width": 780,
+    "height": 238
+  },
+  "oars": {
+    "width": 218,
+    "height": 416
+  },
+  "three-oars": {
+    "width": 330,
+    "height": 416
+  },
+  "cars": {
+    "width": 653,
+    "height": 229
+  },
+  "mice": {
+    "width": 597,
+    "height": 359
   }
 }
