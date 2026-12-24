@@ -5,6 +5,7 @@ one cut-out sheet and ten pages for each story, **61 images**. More lists, in th
 
 1. The list in this file.
 2. `docs/art/stories-31-to-42.md`: 61 images.
+3. `docs/art/stories-43-to-54.md`: 61 images.
 
 When one list is finished, or only pages that must wait are left in it, go straight on with the next. Everything here holds for every list. It is written to be run more than once: each run makes what is still missing. The owner has approved the words of every story.
 

@@ -9,7 +9,7 @@ This is only the list. The prompt, the git steps, the look, the rules, how to ch
 
 Attach these when a page shows them. An animal or thing must look exactly the same in every picture.
 
-These exist now, on `claude/project-thread-len4pv` and `claude/project-thread-1e6nn7`:
+These have been here longer:
 
 - Cat, hen or fox: `stories/animals-2.png`. Mouse (gray) or frog: `stories/animals-1.png`.
 - Owl: the grown one, on the right, in `wood/creature-owl.png`.
@@ -17,15 +17,13 @@ These exist now, on `claude/project-thread-len4pv` and `claude/project-thread-1e
 - Cub: the honey-brown bear cub in `pieces/animals-4.png`. Crab: the same sheet.
 - Log: `stories/things-2.png`. Shed: `stories/things-3.png`. Lamp in Goose on the Roof: `pieces/things-6.png`. Beehive: `places/hive.png`. Bathtub: `places/open-1.png`.
 
-These are described in `lessons-31-to-42.md` and are being made for those lessons. They are on `claude/project-thread-hkrwsv` once they are made:
+These are new, and the owner has approved the animals. Each picture shows one:
 
-- Stork, donkey or moose: the grown one in `creatures/creature-stork.png`, `creatures/creature-donkey.png` or `creatures/creature-moose.png`.
-- Horse, bird, goose or turkey: `pieces/animals-5.png`.
-- Red scarf, red car, pull cart or red board: `pieces/colors-13.png`. Barn: `places/more-5.png`.
-- Corn: `pieces/food-3.png`. Broom or spoon: `pieces/things-7.png`. Stool: `places/more-6.png`. Green book and red boots: `pieces/colors-14.png`.
+- Stork, donkey, moose, horse, bird, goose or turkey: `references/<name>.png`, such as `references/stork.png`.
+- Red scarf, red car, pull cart, red board, green book, a red boot or corn: `references/red-scarf.png`, `references/red-car.png`, `references/red-cart.png`, `references/red-board.png`, `references/green-book.png`, `references/red-boot.png` or `references/corn.png`.
 
-The Long String, The Map to the Gold and the sheet below need nothing from the second list, so they can be made first. No sheet shows
-a tree in these stories: make it a full, round, green felt tree with a thick brown trunk, solid all over.
+No picture shows the barn, the broom, the spoons or the stools: follow the words, in maple. No sheet shows a tree in these stories either: make it a
+full, round, green felt tree with a thick brown trunk, solid all over.
 
 ## The cut-out sheet
 
@@ -62,7 +60,7 @@ The Map to the Gold. Green, rolling country with a blue pond, one big oak tree a
 - stories/the-map-to-the-gold-9.png: from the hill, everything shines gold: the pond, the oak tree, the hen, the fox and the crow. They look at each other and laugh.
 - stories/the-map-to-the-gold-10.png: the fox, the crow and the hen sit close together on the hill, seen from the front, with contented smiles in the golden light. The map lies beside them.
 
-The Long, Long Scarf. A farm yard with green grass, a red barn, the red car and a path. The scarf is the red one in `pieces/colors-13.png`, only its length changes. It never goes around anyone's neck: it lies over shoulders and laps like a blanket. The stork knits with two short, blunt maple needles.
+The Long, Long Scarf. A farm yard with green grass, a red barn, the red car and a path. The scarf is the red one in `references/red-scarf.png`, only its length changes. It never goes around anyone's neck: it lies over shoulders and laps like a blanket. The stork, a he in the story, knits with two short, blunt maple needles.
 - stories/the-long-long-scarf-1.png: the stork stands beside the pull cart, which is piled high with balls of red yarn, and holds up two needles. The mouse looks on, delighted.
 - stories/the-long-long-scarf-2.png: the stork holds up a very short red scarf, just as long as the mouse is tall. The mouse claps.
 - stories/the-long-long-scarf-3.png: the stork knits and hums, eyes shut with pleasure. The scarf now hangs down to the grass and trails away. The cart is half full of yarn.
@@ -98,7 +96,7 @@ The Sticky Key. A sunny, breezy garden with a path to the turkey's little maple 
 - stories/the-sticky-key-9.png: the turkey spreads its wings wide in welcome. The table with the cake house now has small bright flags above it and three cups. The donkey and the bee cheer.
 - stories/the-sticky-key-10.png: at sunset, the donkey, the bee and the turkey eat slices of the cake at the table outside. The bee hugs a small last piece of the red key.
 
-Goose on the Roof. A chunky maple house with wide steps up its side to a flat roof, which has a sturdy rail all around it. Green grass in front. The moose wears the big red boots from `pieces/colors-14.png` on every page, and the goose wears nothing.
+Goose on the Roof. A chunky maple house with wide steps up its side to a flat roof, which has a sturdy rail all around it. Green grass in front. The moose wears the big red boots like the one in `references/red-boot.png` on every page, and the goose wears nothing.
 - stories/goose-on-the-roof-1.png: the goose carries two stools up the steps to the roof. The moose, on the grass, looks up, curious.
 - stories/goose-on-the-roof-2.png: the goose sweeps the flat roof with the broom. The moose watches from the grass.
 - stories/goose-on-the-roof-3.png: the goose goes up the steps with a rolled cream wool rug, a lamp and a big, blunt maple hook. The moose sits on the grass, chin on one hoof, thinking.
