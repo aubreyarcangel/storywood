@@ -310,7 +310,8 @@ def main():
         for sound in [text] if kind == 'sound' else SOUND_IN_LINE.findall(phonemes):
             settings += [TAKEN.get(sound), TAKEN_SPEED, OPENED.get(sound), sound in CLIPPED]
             if sound in VOWELS or sound in BREATH or sound in HUM:
-                settings += [VOWELS.get(sound), BREATH.get(sound), HUM.get(sound), HELD]
+                breath = HUM[sound][4] if sound in HUM else sound
+                settings += [VOWELS.get(sound), BREATH.get(breath), HUM.get(sound), HELD]
         tag = hashlib.sha1(json.dumps(settings).encode()).hexdigest()[:6]
         path = out / kind / f'{name[:60]}.{tag}.mp3'
         clips[key] = f'{kind}/{path.name}'
