@@ -3,14 +3,9 @@
 What to make with the free picture tool, which draws one thing at a time. The owner has approved the words, sentences and wrong pictures.
 **Make the pictures for lessons 31 to 54 first**, because these use their animals, people and places.
 
-It is **103 pictures**: 67 single things on white, and 12 creatures at three ages. The 128 sentence cards are not drawn one by one:
+It is **121 pictures**: 85 single things on white, and 12 creatures at three ages. The 160 sentence cards are not drawn one by one:
 code puts them together from these and from what the app has, which also keeps everyone looking the same. If a card put together looks stiff,
 have the tool redraw that card, with the layout as its first reference.
-
-## Waiting for new sentences
-
-The owner wants no royalty: no king, queen, prince, princess or crown, on anyone. Make nothing for these until the new sentences are approved:
-le-10 (lesson 55), drop_e-3 (lesson 57), air-10 (lesson 62), ear-8 (lesson 63), ear-10 (lesson 63), kn-9 (lesson 65), wr-9 (lesson 66), wr-10 (lesson 66), dbl-5 (lesson 56, an earlier lesson's cards) and air-3 (lesson 62, the crown).
 
 ## Rules
 
@@ -18,7 +13,7 @@ le-10 (lesson 55), drop_e-3 (lesson 57), air-10 (lesson 62), ear-8 (lesson 63), 
 - Everyone is happy. Nothing sad, cross, scary or unsafe: the knight has no sword, the candle stands on its cake with nobody near the flame, the hammer is a mallet.
 - Look: thick wool felt with mustard stitches, chunky painted maple for furniture and vehicles, pink cheeks, dark shiny eyes, soft light from the left.
 - One thing on plain white, whole, facing us unless the line says otherwise. White things get a gray stitched edge.
-- No crowns, gowns or thrones, the fairy included.
+- No king, queen, prince or princess, and no crowns, gowns or thrones, on anyone.
 - Nobody but the painter and the baker has a brush, an apron or a baker's hat, except on a card that says so.
 - FLAT: someone is put on it. OPEN: someone is put in it. Keep that part clear and the front edge smooth.
 - Look at each for extra arms and legs, a second animal, and eyes that are both shut in a wink.
@@ -29,7 +24,7 @@ le-10 (lesson 55), drop_e-3 (lesson 57), air-10 (lesson 62), ear-8 (lesson 63), 
 - **Another color, with code:** purple-hat from hat, purple-boot from red-boot, blue-hat from hat, silver-ring from ring, red-ring from ring, silver-bell from bell, red-book from green-book, blue-collar from red-collar, blue-square from red-square, red-chair from chair, blue-chair from chair, green-earmuffs from red-earmuffs, red-socks from sock, twice.
 - **Two of one, with code:** ponies from pony, puppies from puppy, bunnies from rabbit, ladies from lady, candies from candy, cookies from cookie.
 - **From a creature below, grown:** beetle, pony, hare, swan, wren.
-- **The 10 sentences (one of them waiting) whose cards an earlier lesson already needs:** all of lesson 56 but its last two, and the first two of lesson 57.
+- **The 10 sentences whose cards an earlier lesson already needs:** all of lesson 56 but its last two, and the first two of lesson 57. "The goat and the cook are running in the field." uses the new cards of lesson 47, `ie-10`.
 
 ## 1. Creatures (12, each hatching from the cream egg with plum spots, as a baby, and grown)
 
@@ -96,24 +91,34 @@ Grown-ups are as tall as the cook. They must be easy to tell apart, by shape and
 - ladder: a maple stepladder standing open, with wide FLAT steps and room to run beneath it.
 - stairs: three wide maple steps seen from the front, each FLAT, plum carpet down the middle.
 
-## 6. Things for the cards (6)
+## 6. Things for the cards (11)
 
 - paddle: one short maple paddle.
 - mop: a mop with a soft cream head, and a small blue pail.
+- skates: a pair of white ice skates, side by side, blades hidden in a mustard edge.
 - twig: one short twig with two leaves.
 - dinner: a plate of dinner: peas, carrots and a slice of pie.
 - cut-cake: a round pink cake cut in two equal halves, a little apart.
 - sponge: a yellow sponge with a heap of white felt foam.
+- knitting-scarf: two maple knitting needles with half a red scarf hanging from them, and a ball of wool.
+- knitting-sock: the same needles and wool, with half a red sock.
+- half-gift: the gift from the app, half wrapped, with a roll of paper and loose ribbon.
+- half-bike: the red bike from the app, its back half wrapped in the same paper.
 
-## 7. Someone we have, doing something (26)
+## 7. Someone we have, doing something (39)
 
-Use the live cut-out as the first reference. Only what the line says changes.
+Use the cut-out we have, or the person from section 2, as the first reference. Only what the line says changes.
 
-- cook: **cook-eating**, a fork in one hand and full cheeks.
-- boy: **boy-waving**, one arm or flipper high, hand open; **boy-winking**, arms down, one eye shut and one open.
+- clown: **clown-arms-up**, both arms high, laughing; **clown-kicking**, one foot swung forward; **clown-with-beard**, a big, soft gray beard, chin to chest, the mouth plainly smiling.
+- cook: **cook-arms-up**, both arms high, laughing; **cook-eating**, a fork in one hand and full cheeks; **cook-with-beard**, a big, soft gray beard, chin to chest, the mouth plainly smiling.
+- doctor: **doctor-arms-up**, both arms high, laughing.
+- teacher: **teacher-arms-up**, both arms high, laughing.
+- baker: **baker-brushing-hair**, brushes his hair with a hairbrush, no hat on.
+- boy: **boy-waving**, one arm or flipper high, hand open; **boy-winking**, arms down, one eye shut and one open; **boy-brushing-hair**, brushes his hair with a hairbrush, no hat on; **boy-drying-hair**, rubs his hair with a plum towel, no hat on; **boy-brushing-hat**, holds a plum hat and brushes it with the same hairbrush.
 - girl: **girl-waving**, one arm or flipper high, hand open; **girl-sliding**, sitting, legs forward, arms up; **girl-running**, seen from the side, legs stretched wide.
+- pig: **pig-singing**, mouth wide open, arms by the side.
 - rabbit: **rabbit-asleep**, curled up, eyes shut and smiling; **rabbit-running**, seen from the side, legs stretched wide; **rabbit-waving**, one arm or flipper high, hand open.
-- robot: **robot-running**, seen from the side, legs stretched wide.
+- robot: **robot-running**, seen from the side, legs stretched wide; **robot-singing**, mouth wide open, arms by the side.
 - tiger: **tiger-running**, seen from the side, legs stretched wide; **tiger-waving**, one arm or flipper high, hand open.
 - turkey: **turkey-running**, seen from the side, legs stretched wide.
 - seal: **seal-diving**, seen from the side, head down, arms together in front; **seal-waving**, one arm or flipper high, hand open.
@@ -125,7 +130,7 @@ Use the live cut-out as the first reference. Only what the line says changes.
 - gnome: **gnome-knocking**, one hand or hoof raised in a fist, seen from the side.
 - dog: **dog-big-ears**, ears three times as big, standing up; **dog-small-ears**, ears plainly tiny.
 
-## 8. Cards, put together with code (32 sets of four)
+## 8. Cards, put together with code (40 sets of four)
 
 Each set goes in `docs/art/cards/<name>.png`, two across and two down with a white gap of 24 between, as in `lessons-43-to-54.md`. The ground is the plain green meadow and pale blue sky.
 All four cards have the same size, place and light. The first card fits the sentence, and each line after it says only what changes from the first.
@@ -135,6 +140,12 @@ All four cards have the same size, place and light. The first card fits the sent
 2. tiger for the turtle.
 3. fox for the frog.
 4. the same boat on grass, a brush for each paddle and green paint on half of the boat.
+
+"The clown can juggle the balls." cards/le-10.png
+1. clown-arms-up under an arc of four red-balls.
+2. cook-arms-up.
+3. clown-kicking, three red-balls rolling away on the grass.
+4. four bells in the arc.
 
 "The rabbit is hopping on the bed." cards/dbl-9.png
 1. rabbit above the bed, with its shadow on it and three curved stitches below.
@@ -147,6 +158,12 @@ All four cards have the same size, place and light. The first card fits the sent
 2. rabbit.
 3. robot with a brush, half of the back wall blue, no mop.
 4. robot with the mop in front of cabin.
+
+"The robot and the pig are skating." cards/drop_e-3.png
+1. robot and pig on ice, in skates, leaning, with curved lines behind them.
+2. rabbit for the robot.
+3. puppy for the pig.
+4. robot-singing and pig-singing on the ice, no skates and no lines.
 
 "The boy is waving at the bee." cards/drop_e-4.png
 1. boy-waving, and a large bee in the air.
@@ -292,17 +309,35 @@ All four cards have the same size, place and light. The first card fits the sent
 3. frog for the fairy.
 4. hare and fairy hold one kite between them, no cake.
 
+"The boy can brush his hair." cards/air-10.png
+1. boy-brushing-hair.
+2. baker-brushing-hair.
+3. boy-drying-hair.
+4. boy-brushing-hat.
+
 "The dog has big ears." cards/ear-6.png
 1. dog-big-ears.
 2. goat-big-ears.
 3. dog-small-ears.
 4. dog-small-ears with two huge bones.
 
+"The clown has a beard." cards/ear-8.png
+1. clown-with-beard, large.
+2. cook-with-beard.
+3. clown with no beard, holding the bird.
+4. clown with no beard, holding the red-board.
+
 "The deer can hear the bell." cards/ear-9.png
 1. doe with its head toward a swinging bell, three curved lines on each side of the bell.
 2. duck.
 3. doe with a brush, the bell half blue and still, no lines.
 4. a bird, beak open, with the same curved lines, for the bell.
+
+"The doctor and the teacher cheer for the deer." cards/ear-10.png
+1. doctor-arms-up and teacher-arms-up beside a doe with a gold ribbon.
+2. cook-arms-up for the doctor.
+3. doctor and teacher stand still, arms down, a clock on a pole beside them, the doe far off.
+4. duck with the ribbon for the doe.
 
 "The duck and the swan wash the car." cards/wa-9.png
 1. duck and swan beside red-car, each with a sponge, foam on the car.
@@ -316,8 +351,26 @@ All four cards have the same size, place and light. The first card fits the sent
 3. cub with a sponge, the worm deep in foam up to its smile.
 4. swan for the worm.
 
+"The cook can knit a scarf." cards/kn-9.png
+1. cook with knitting-scarf.
+2. gnome with knitting-scarf.
+3. cook with the red-scarf in a tub of foam, no needles.
+4. cook with knitting-sock.
+
 "The gnome can knock on the gate." cards/kn-10.png
 1. gnome-knocking at the gate, three short lines at its hand.
 2. goat-knocking.
 3. gnome sits on top of the gate.
 4. gnome-knocking on a large drum.
+
+"The teacher can wrap the gift." cards/wr-9.png
+1. teacher behind half-gift.
+2. kid.
+3. teacher lifts a bush of green-leaf and finds the finished gift behind it.
+4. teacher behind half-bike.
+
+"The gnome can write a letter to the doctor." cards/wr-10.png
+1. gnome at the table with a pencil and a sheet with wavy lines, doctor beside it, waiting.
+2. goat for the gnome.
+3. the gnome's letter flies through the air to the doctor, no table.
+4. cook for the doctor.

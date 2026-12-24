@@ -414,7 +414,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The beetle is on the leaf. | log |
 | The turtle is in the puddle. | bed |
 | The pickle is on the plate. | pie, peach, bench |
-| The king can juggle the balls. | bells |
+| The clown can juggle the balls. | bells |
 | The dog is digging in the sun. | running, mud |
 | The rabbit is hopping on the bed. | napping, box |
 | The robot is mopping the kitchen. | painting, cabin |
@@ -455,18 +455,18 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The teacher is on the stage. | slide |
 | The cat is on the chair. | chest, bed |
 | The hare is on the stairs. | stone |
-| The fairy has a crown. | clock |
+| The fairy has a clock. | block |
 | The pig is on the stairs. | stage, slide |
 | The hat is on the chair. | ham, chest, box |
 | The fairy is in the airplane. | train |
-| The king can brush his hair. | dry, hat |
+| The boy can brush his hair. | dry, hat |
 | The deer is in the field. | fort |
 | The deer is on the bridge. | bed |
 | The deer has a scarf. | star |
 | The earmuffs are in the box. | bells, shells, bag |
 | The dog has big ears. | bones |
 | The earmuffs are on the bed. | drums, hats, bench |
-| The king has a beard. | board |
+| The clown has a beard. | board |
 | The deer can hear the bell. | paint |
 | The swan is in the lake. | boat |
 | The worm is on the leaf. | log |
@@ -481,7 +481,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The knight has a gem. | drum |
 | The gnome is in the boat. | bath |
 | The knight is in the wagon. | van |
-| The queen can knit a scarf. | wash, sock |
+| The cook can knit a scarf. | wash, sock |
 | The gnome can knock on the gate. | sit, drum |
 | The wren is in the nest. | tree |
 | The wrench is on the desk. | whisk, wheel, rug |
@@ -490,4 +490,4 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The wrench is in the truck. | whisk, fork, train |
 | The robot has a wrench. | whisk, wheel |
 | The wreath is in the box. | wheel, leaf, bag |
-| The king can wrap the gift. | find, bike |
+| The teacher can wrap the gift. | find, bike |

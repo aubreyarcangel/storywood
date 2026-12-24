@@ -774,7 +774,7 @@
     {
       "id": "wr-9",
       "approval": "approved",
-      "text": "The king can wrap the gift.",
+      "text": "The teacher can wrap the gift.",
       "pattern": "wr",
       "patternWords": [
         "wrap"
@@ -782,8 +782,12 @@
       "needs": [
         "short-a",
         "short-vowels",
-        "ng",
+        "ch",
         "end-blends",
+        "ea",
+        "tiger",
+        "er_est",
+        "er_who",
         "wr"
       ],
       "trickyWords": [
@@ -791,11 +795,11 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-can-wrap-gift"
+        "id": "teacher-can-wrap-gift"
       },
       "wrong": [
         {
-          "from": "king",
+          "from": "teacher",
           "to": "kid",
           "picture": {
             "kind": "drawn",
@@ -807,7 +811,7 @@
           "to": "find",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-find-gift"
+            "id": "teacher-can-find-gift"
           }
         },
         {
@@ -815,7 +819,7 @@
           "to": "bike",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-wrap-bike"
+            "id": "teacher-can-wrap-bike"
           }
         }
       ]
@@ -823,7 +827,7 @@
     {
       "id": "wr-10",
       "approval": "approved",
-      "text": "The gnome can write a letter to the queen.",
+      "text": "The gnome can write a letter to the doctor.",
       "pattern": "wr",
       "patternWords": [
         "write"
@@ -833,8 +837,6 @@
         "short-vowels",
         "o_e",
         "i_e",
-        "qu",
-        "ee",
         "er",
         "rabbit",
         "er_end",
@@ -848,7 +850,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "gnome-can-write-letter-to-queen"
+        "id": "gnome-can-write-letter-to-doctor"
       },
       "wrong": [
         {
@@ -856,7 +858,7 @@
           "to": "goat",
           "picture": {
             "kind": "drawn",
-            "id": "goat-can-write-letter-to-queen"
+            "id": "goat-can-write-letter-to-doctor"
           }
         },
         {
@@ -864,11 +866,11 @@
           "to": "throw",
           "picture": {
             "kind": "drawn",
-            "id": "gnome-can-throw-letter-to-queen"
+            "id": "gnome-can-throw-letter-to-doctor"
           }
         },
         {
-          "from": "queen",
+          "from": "doctor",
           "to": "cook",
           "picture": {
             "kind": "drawn",
