@@ -89,7 +89,6 @@ const STAND_INS: Record<string, string> = {
   plum: '🟣',
   pond: '💧',
   pool: '🏊',
-  prince: '🤴',
   queen: '👸',
   rabbit: '🐰',
   robe: '👘',
