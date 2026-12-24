@@ -199,6 +199,7 @@ export const sets: readonly PictureSet[] = [
       'pieces/changed-1': [['zipped-bag', 'unzipped-bag', 'folded-quilt', 'unfolded-quilt'], ['locked-chest', 'unlocked-chest', 'locked-box', 'unlocked-box']],
       'pieces/changed-2': [['unplugged-lamp', 'plugged-lamp', 'unplugged-fan', 'unwrapped-gift'], ['rolled-map', 'unrolled-map', 'green-ball']],
       'pieces/changed-3': [['white-kite', 'colorful-kite', 'colorful-bike'], ['spotted-plate', 'spotted-car', 'red-slide']],
+      'pieces/changed-4': [['blue-comb', 'red-comb', 'gold-trophy'], ['green-sleigh', 'red-sleigh']],
     },
     several: {
       cats: { of: 'cat', count: 2, as: 'friends' },
