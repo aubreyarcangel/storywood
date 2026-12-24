@@ -27,9 +27,9 @@ STARTS_WITHOUT_VOICE = re.compile('[ˈˌ]?[fsʃθʧtkph]')
 # after "Yes.": this word, at this speed. Of several words, these came closest to how the voice says the vowel in others.
 VOWELS = {
     'a': ('bˈæd', 0.88), 'e': ('hˈɛt', 0.75), 'i': ('hˈɪd', 0.75), 'o': ('hˈɑt', 0.75), 'u': ('bˈʌd', 0.75), 'uh': ('bˈʌd', 0.75),
-    'uu': ('bˈʊd', 0.88), 'ay': ('hˈA', 0.88), 'ee': ('hˈi', 0.88), 'igh': ('bˈI', 0.88), 'oh': ('bˈO', 0.88), 'you': ('jˈu', 0.88),
+    'uu': ('bˈʊd', 0.88), 'ay': ('hˈA', 0.88), 'ee': ('hˈi', 0.88), 'igh': ('bˈI', 0.88), 'oh': ('nˈO', 0.75), 'you': ('jˈu', 0.88),
     'oo': ('ˈu', 0.88), 'ow': ('bˈW', 0.88), 'oy': ('bˈY', 0.88), 'aw': ('sˈɔ', 0.88), 'ar': ('bˈɑɹ', 0.88), 'or': ('bˈɔɹ', 0.88),
-    'er': ('bˈɜɹ', 0.88),
+    'er': ('sˈɜɹ', 0.88),
 }
 # Kokoro cannot say a consonant alone: asked for "sss" it says "uhs". So each one is cut out of speech, where it is said
 # cleanly: the phrase, where the consonant starts and ends in it (milliseconds), and how long to hold it (0: as it is).
@@ -41,17 +41,21 @@ TAKEN = {
     'zh': ('vˈɪʒən.', 810, 860, 420), 'm': ('hˈæm mˈæn.', 850, 915, 450),
     'n': ('fˈʌn nˈʌt.', 830, 1010, 450), 'ng': ('sˈɪŋ ˈɑn.', 805, 865, 450), 'l': ('bˈɛl lˈɪp.', 815, 880, 420),
     'r': ('kˈɑɹ ɹˈʌn.', 825, 885, 420), 'ks': ('bˈɑks.', 1035, 1240, 0), 'ch': ('mˈæʧ.', 1010, 1170, 0),
+    'h': ('jˈɛs. hˈʌɡ.', 1235, 1312, 0),
     # Two sounds said fast, for the lines of the two blend lessons only.
     'fr': ('fɹˈɑɡ.', 562, 795, 0), 'st': ('nˈɛst.', 915, 1180, 0),
 }
 # Said for too short a time to hold that way, which buzzes. The breath in them is new noise with the same tone as the
 # voice's own: where that is (phrase, speed, start and end ms), and how loud. A sound with a hum in it has the hum as well.
 BREATH = {'f': ('jˈɛs. ˈɪf.', 0.7, 955, 1105, 0.05), 'th': ('jˈɛs. bˈæθ.', 0.7, 905, 1045, 0.045)}
-HUM = {'v': ('hˈiv vˈɑn.', 0.7, 845, 925, 'f', 0.018), 'dh': ('ðə ðˈɛm.', 0.88, 550, 625, 'th', 0.016)}
+# The voice's own f has the high hiss of its s, and is only an f next to a vowel. So the breath of a lone f gets this tone
+# instead: (cycles a second, decibels). Of the ones tried, two speech recognizers heard this as f in front of "up" and "eat".
+TONE = {'f': ((0, -30), (500, -4), (1500, 0), (5000, -3), (8000, -6), (12000, -12))}
+HUM = {'v': ('hˈiv vˈɑn.', 0.7, 845, 925, 'f', 0.06), 'dh': ('ðə ðˈɛm.', 0.88, 550, 625, 'th', 0.016)}
 HELD = 430
 # A sound that is over at once. With no voice in it, it ends where the vowel starts. The others are the start of a word,
 # kept until this many milliseconds after the mouth opens, or they would not be heard at all.
-CLIPPED = {'p': 'p.', 't': 't.', 'k': 'k.', 'h': 'hh.'}
+CLIPPED = {'p': 'p.', 't': 't.', 'k': 'k.'}
 OPENED = {
     'b': ('bˈʌd.', 55), 'd': ('dˈʌɡ.', 55), 'g': ('ɡˈʌm.', 55), 'j': ('ʤˈʌmp.', 45), 'w': ('wˈʌn.', 45),
     'y': ('jˈʌm.', 45), 'kw': ('kwˈɪt.', 45),
@@ -170,6 +174,13 @@ def new_noise(piece, count):
     return noise / np.sqrt((noise ** 2).mean())
 
 
+def shaped_noise(tone, count):
+    """New noise with the given tone. Its loudness is 1."""
+    waves = np.fft.rfft(np.random.default_rng(3).normal(size=count))
+    noise = np.fft.irfft(waves * 10 ** (np.interp(np.fft.rfftfreq(count, 1 / RATE), *zip(*tone)) / 20), count)
+    return noise / np.sqrt((noise ** 2).mean())
+
+
 def held_hum(piece, milliseconds):
     """The voice in `piece`, held, with a pitch that falls a little as a person's does."""
     piece = piece.astype(np.float64)
@@ -241,14 +252,17 @@ class Speaker:
         audio = self.kokoro.create(self.phonemes('sound', text), voice=VOICE, speed=speed, is_phonemes=True)[0]
         return vowel_in(np.asarray(after_pause(audio), dtype=np.float32), open_end=phonemes[-1] not in 'dt')
 
+    def noise(self, text, count):
+        return shaped_noise(TONE[text], count) if text in TONE else new_noise(self.cut(*BREATH[text][:4]), count)
+
     def breath(self, text):
         count = HELD * RATE // 1000
-        return (new_noise(self.cut(*BREATH[text][:4]), count) * swell(count, 0.09, 0.14)).astype(np.float32)
+        return (self.noise(text, count) * swell(count, 0.09, 0.14)).astype(np.float32)
 
     def hum(self, text):
         *where, breath, amount = HUM[text]
         hum = held_hum(self.cut(*where), HELD) * 0.075
-        noise = new_noise(self.cut(*BREATH[breath][:4]), len(hum)) * amount
+        noise = self.noise(breath, len(hum)) * amount
         return ((hum + noise) * swell(len(hum), 0.05, 0.1)).astype(np.float32)
 
     def after_yes(self, phonemes, speed, cut):
@@ -332,6 +346,8 @@ def main():
             if sound in VOWELS or sound in BREATH or sound in HUM:
                 breath = HUM[sound][4] if sound in HUM else sound
                 settings += [VOWELS.get(sound), BREATH.get(breath), HUM.get(sound), HELD]
+                if breath in TONE:
+                    settings.append(TONE[breath])
         tag = hashlib.sha1(json.dumps(settings).encode()).hexdigest()[:6]
         path = out / kind / f'{name[:60]}.{tag}.mp3'
         clips[key] = f'{kind}/{path.name}'

@@ -16,7 +16,8 @@ The first run downloads the model (about 340 MB).
 - **Letter sounds.** Kokoro cannot say one sound alone: asked for "sss" it adds a vowel in front, and a vowel swoops and
   drifts. So each is cut out of a word, and some are made longer. The tables in `record.py` say where. The owner heard an
   earlier set and called the vowels, f, v and both th sounds weird. They were remade on 2026-12-24 and nobody has confirmed
-  the new ones by ear. Least sure: `or`, then f and the th of *thin*, which this voice says almost alike.
+  the new ones by ear. The voice's f has the hiss of its s, and sounds like f only next to a vowel, so a lone f has a tone of its own
+  (`TONE`), and v borrows it. Least sure: both th sounds, which speech recognition never hears as th, then f, v and `or`.
 - **Letters and sounds inside a line** ("The s says zzz.") are spelled out in `pronounce.json`, or it reads them wrongly.
   `{z}` puts the recorded letter sound there. A changed line needs its entry changed too. `{fr}` and `{st}` are two sounds said
   fast, cut from *frog* and *nest*.
@@ -26,6 +27,8 @@ The first run downloads the model (about 340 MB).
   it records: a line recorded before 2026-12-24 keeps its hum until its file is deleted. Lines take entries in `takes` as well.
   Where two words run together ("Make kit." as "Make it."), a comma after the first one in `lines` parts them.
 - **Silly sentences** are recorded in two halves, "The cat is in" and "the van.", because whole there are 1,600.
-- **Checking.** Speech recognition (Whisper `small.en`) finds words that came out as another word. It writes down the likelier
-  spelling, so it takes "met" for "Matt" when nothing is wrong. A model that writes down sounds
-  (`wav2vec2-lv-60-espeak-cv-ft`) settles those. Neither can judge a letter sound on its own.
+- **Checking.** Use three listeners, and keep a new take only when more of them hear it right than heard the old one. Whisper
+  (`small.en`) finds words that came out as another word, but writes the likelier spelling, "met" for "Matt". Two models that write
+  down sounds, trained apart, check the sounds: `wav2vec2-lv-60-espeak-cv-ft` and `wav2vec2-xls-r-300m-timit-phoneme`. A take
+  picked to please one of them often overshoots ("desk" as "disk"). The second hears this voice's short e as short a, which is
+  its accent and not a fault. To check a lone consonant, join it to "up" or "eat" and see what is heard.
