@@ -23,6 +23,20 @@ async function seen(file: string, gray = false): Promise<number[]> {
 /** The usual difference between two pictures, from 0 to 255. */
 const apart = (a: readonly number[], b: readonly number[]) => Math.sqrt(a.reduce((sum, value, i) => sum + (value - b[i]!) ** 2, 0) / a.length)
 
+/** The foot of an egg, or of a shell, in a few rows of colors. Where they sit is measured from the bottom, because a shell has lost its top. */
+async function lowerPart(file: string): Promise<number[]> {
+  const { width, height } = await sharp(`${FOLDER}/${file}.webp`).metadata()
+  const { data } = await sharp(`${FOLDER}/${file}.webp`)
+    .extract({ left: Math.round(width * 0.24), top: Math.round(height - width * 0.5), width: Math.round(width * 0.52), height: Math.round(width * 0.43) })
+    .flatten({ background: '#6b4a32' })
+    .resize(9, 7, { fit: 'fill' })
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  return [...data]
+}
+
+const LIKE_ITS_EGG = 40
+
 const creatures = Object.values(CREATURES)
 
 async function closest(gray: boolean) {
@@ -38,18 +52,13 @@ describe.each(allPatterns.map(({ id }) => [id, CREATURES[id]] as const))('%s', (
   })
 
   it('hatches from its own egg', async () => {
-    const foot = async (age: string) => {
-      const file = `${FOLDER}/${creature}-${age}.webp`
-      const { width, height } = await sharp(file).metadata()
-      const { data } = await sharp(file)
-        .extract({ left: Math.round(width * 0.4), top: Math.round(height - width * 0.13), width: Math.round(width * 0.2), height: Math.round(width * 0.05) })
-        .removeAlpha()
-        .resize(1, 1, { fit: 'fill' })
-        .raw()
-        .toBuffer({ resolveWithObject: true })
-      return [...data]
-    }
-    expect(apart(await foot('egg'), await foot('hatching')), 'run npm run pictures').toBeLessThan(35)
+    const shell = await lowerPart(`${creature}-hatching`)
+    const others = await Promise.all(creatures.map(async (other) => ({ other, apart: apart(shell, await lowerPart(`${other}-egg`)) })))
+    const own = others.find(({ other }) => other === creature)!.apart
+    // The plain spotted shell that they all had is further than this from every egg but the mole's and the hedgehog's.
+    expect(own, 'run npm run pictures').toBeLessThan(LIKE_ITS_EGG)
+    // Two eggs can have the same foot, such as the hedgehog's and the owl's, so another may be nearer.
+    expect(others.filter((other) => other.apart < own - 12).map(({ other }) => other), 'looks more like these').toEqual([])
   })
 })
 

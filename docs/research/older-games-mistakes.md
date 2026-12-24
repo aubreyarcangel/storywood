@@ -101,6 +101,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Too much quoted speech | `stories.test.ts` |
 | Children were asked to hear *pen* from *pin* | content 2 |
 | A pronunciation or a picture was not American | `content/american.mjs`, American 6 and 7 |
+| Every nest had the same egg, so a child who could not read the signs could not tell them apart | `eggs.test.ts`, `signs.test.ts` |
 | A new lesson was left out of the recordings and checks, because it was not on the list of patterns | `content.test.ts` |
 
 ### Voice
@@ -130,3 +131,4 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Reading first allowed four checks in a row | `offer.test.ts` |
 | GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
 | Safari's engine crashed in tests when a recording was loaded and dropped at once | `fakeVoice.ts` loads none |
+| Safari's engine failed about one time in four when a test reloaded a page still fetching pictures | `saved-progress.spec.ts` opens each page fresh |

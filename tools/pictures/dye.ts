@@ -111,7 +111,8 @@ function feltOf(raw: Raw, shell: Uint8Array, largestSpot: number): { light: Floa
   const light = new Float32Array(count)
   for (let i = 0; i < count; i++) {
     const around = weight[i]! > 0.001 ? sum[i]! / weight[i]! : usual
-    light[i] = Math.min(1.12, Math.max(0.35, (kept[i] ? lit[i]! : around + soft[i]!) / usual))
+    // Never much darker than what is around it, which would be the seam round a spot.
+    light[i] = Math.min(1.12, Math.max(0.35, (kept[i] ? Math.max(lit[i]!, around * 0.78) : around + soft[i]!) / usual))
   }
   return { light, thread }
 }
