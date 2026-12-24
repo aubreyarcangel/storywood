@@ -11,3 +11,4 @@ Image generation reached its usage limit on page 6 of The Pink Thing. Resume the
 ## Made again
 
 - `stories/the-band-on-the-hill-10.png` replaces the round mound behind the frog with low, distant hills.
+- `stories/a-box-for-hen-3.png` removes the two extra paws. One wingtip rests on the box.
