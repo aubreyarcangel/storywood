@@ -1,0 +1,1023 @@
+{
+  "id": "start-blends",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 13,
+  "grade": "1",
+  "label": "fr cl",
+  "spokenName": "Two sounds at the start.",
+  "clearing": "short-vowels",
+  "example": "frog",
+  "graphemes": [
+    "b l",
+    "b r",
+    "c l",
+    "c r",
+    "d r",
+    "f l",
+    "f r",
+    "g l",
+    "g r",
+    "p l",
+    "p r",
+    "s c",
+    "s k",
+    "s l",
+    "s m",
+    "s n",
+    "s p",
+    "s t",
+    "s w",
+    "th r",
+    "t r",
+    "t w"
+  ],
+  "where": "start",
+  "source": "Spell Book, where the owner approved it, without slip, trip, trap, grab, spit and sting (nothing negative), bring, and skunk and trunk, which come later. New here: grin, spin, snap, plum, twig, twin, brush, snack, and the sentences",
+  "lesson": {
+    "lines": [
+      "Two letters, two sounds, said fast: f, r, fr, as in frog."
+    ],
+    "words": [
+      "frog",
+      "flag",
+      "drum"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "b",
+    "r",
+    "k",
+    "l",
+    "d",
+    "f",
+    "g",
+    "p",
+    "s",
+    "m",
+    "n",
+    "t",
+    "w"
+  ],
+  "words": [
+    "frog",
+    "flag",
+    "crab",
+    "drum",
+    "sled",
+    "clap",
+    "flap",
+    "flip",
+    "skip",
+    "drip",
+    "grip",
+    "grin",
+    "spin",
+    "spot",
+    "stop",
+    "step",
+    "swim",
+    "snap",
+    "plan",
+    "plum",
+    "drag",
+    "twig",
+    "twin",
+    "swing",
+    "brush",
+    "snack"
+  ],
+  "pairs": [
+    {
+      "word": "frog",
+      "other": "fog"
+    },
+    {
+      "word": "stop",
+      "other": "top"
+    },
+    {
+      "word": "crab",
+      "other": "cab"
+    },
+    {
+      "word": "clap",
+      "other": "cap"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "frog",
+        "others": [
+          "fog",
+          "flag",
+          "fig"
+        ]
+      },
+      {
+        "word": "stop",
+        "others": [
+          "step",
+          "spot",
+          "shop"
+        ]
+      },
+      {
+        "word": "clap",
+        "others": [
+          "cap",
+          "flap",
+          "clip"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "lap",
+      "steps": [
+        {
+          "word": "clap",
+          "decoy": "m"
+        },
+        {
+          "word": "flap",
+          "decoy": "d"
+        },
+        {
+          "word": "flip",
+          "decoy": "e"
+        },
+        {
+          "word": "lip",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "top",
+      "steps": [
+        {
+          "word": "stop",
+          "decoy": "d"
+        },
+        {
+          "word": "step",
+          "decoy": "u"
+        }
+      ]
+    },
+    {
+      "start": "pin",
+      "steps": [
+        {
+          "word": "spin",
+          "decoy": "g"
+        },
+        {
+          "word": "skin",
+          "decoy": "t"
+        },
+        {
+          "word": "skip",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "drip",
+      "steps": [
+        {
+          "word": "grip",
+          "decoy": "b"
+        },
+        {
+          "word": "grin",
+          "decoy": "f"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "frog",
+      "tiles": [
+        "r",
+        "f",
+        "g",
+        "w",
+        "o"
+      ]
+    },
+    {
+      "word": "flag",
+      "tiles": [
+        "g",
+        "a",
+        "f",
+        "m",
+        "l"
+      ]
+    },
+    {
+      "word": "crab",
+      "tiles": [
+        "h",
+        "b",
+        "a",
+        "c",
+        "r"
+      ]
+    },
+    {
+      "word": "drum",
+      "tiles": [
+        "p",
+        "m",
+        "r",
+        "d",
+        "u"
+      ]
+    },
+    {
+      "word": "sled",
+      "tiles": [
+        "e",
+        "d",
+        "l",
+        "s",
+        "o"
+      ]
+    },
+    {
+      "word": "clap",
+      "tiles": [
+        "o",
+        "p",
+        "l",
+        "a",
+        "c"
+      ]
+    },
+    {
+      "word": "flap",
+      "tiles": [
+        "p",
+        "f",
+        "g",
+        "a",
+        "l"
+      ]
+    },
+    {
+      "word": "flip",
+      "tiles": [
+        "l",
+        "f",
+        "a",
+        "i",
+        "p"
+      ]
+    },
+    {
+      "word": "skip",
+      "tiles": [
+        "s",
+        "i",
+        "p",
+        "k",
+        "b"
+      ]
+    },
+    {
+      "word": "drip",
+      "tiles": [
+        "i",
+        "d",
+        "p",
+        "r",
+        "w"
+      ]
+    },
+    {
+      "word": "grip",
+      "tiles": [
+        "g",
+        "p",
+        "m",
+        "i",
+        "r"
+      ]
+    },
+    {
+      "word": "grin",
+      "tiles": [
+        "g",
+        "h",
+        "i",
+        "r",
+        "n"
+      ]
+    },
+    {
+      "word": "spin",
+      "tiles": [
+        "n",
+        "s",
+        "i",
+        "p",
+        "h"
+      ]
+    },
+    {
+      "word": "spot",
+      "tiles": [
+        "d",
+        "t",
+        "s",
+        "o",
+        "p"
+      ]
+    },
+    {
+      "word": "stop",
+      "tiles": [
+        "o",
+        "s",
+        "t",
+        "g",
+        "p"
+      ]
+    },
+    {
+      "word": "step",
+      "tiles": [
+        "t",
+        "e",
+        "o",
+        "s",
+        "p"
+      ]
+    },
+    {
+      "word": "swim",
+      "tiles": [
+        "s",
+        "h",
+        "i",
+        "m",
+        "w"
+      ]
+    },
+    {
+      "word": "snap",
+      "tiles": [
+        "s",
+        "p",
+        "b",
+        "n",
+        "a"
+      ]
+    },
+    {
+      "word": "plan",
+      "tiles": [
+        "n",
+        "p",
+        "a",
+        "l",
+        "w"
+      ]
+    },
+    {
+      "word": "plum",
+      "tiles": [
+        "o",
+        "p",
+        "u",
+        "l",
+        "m"
+      ]
+    },
+    {
+      "word": "drag",
+      "tiles": [
+        "g",
+        "a",
+        "r",
+        "d",
+        "b"
+      ]
+    },
+    {
+      "word": "twig",
+      "tiles": [
+        "a",
+        "g",
+        "t",
+        "i",
+        "w"
+      ]
+    },
+    {
+      "word": "twin",
+      "tiles": [
+        "w",
+        "i",
+        "n",
+        "t",
+        "o"
+      ]
+    },
+    {
+      "word": "swing",
+      "tiles": [
+        "g",
+        "i",
+        "w",
+        "b",
+        "n",
+        "s"
+      ]
+    },
+    {
+      "word": "brush",
+      "tiles": [
+        "u",
+        "r",
+        "s",
+        "h",
+        "b",
+        "o"
+      ]
+    },
+    {
+      "word": "snack",
+      "tiles": [
+        "k",
+        "f",
+        "n",
+        "a",
+        "c",
+        "s"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "start-blends-1",
+      "approval": "approved",
+      "text": "The frog is on the log.",
+      "pattern": "start-blends",
+      "patternWords": [
+        "frog"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "frog",
+        "relation": "on",
+        "place": "log"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "log",
+          "to": "rug",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "log",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-blends-2",
+      "approval": "approved",
+      "text": "The crab has a drum.",
+      "pattern": "start-blends",
+      "patternWords": [
+        "crab",
+        "drum"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "crab",
+        "relation": "has",
+        "place": "drum"
+      },
+      "wrong": [
+        {
+          "from": "crab",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "drum"
+          }
+        },
+        {
+          "from": "drum",
+          "to": "plum",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "has",
+            "place": "plum"
+          }
+        },
+        {
+          "from": "drum",
+          "to": "flag",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "has",
+            "place": "flag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-blends-3",
+      "approval": "approved",
+      "text": "The frog is on the sled.",
+      "pattern": "start-blends",
+      "patternWords": [
+        "frog",
+        "sled"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "frog",
+        "relation": "on",
+        "place": "sled"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "on",
+            "place": "sled"
+          }
+        },
+        {
+          "from": "sled",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "sled",
+          "to": "shed",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "shed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-blends-4",
+      "approval": "approved",
+      "text": "The flag is on the hut.",
+      "pattern": "start-blends",
+      "patternWords": [
+        "flag"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "flag",
+        "relation": "on",
+        "place": "hut"
+      },
+      "wrong": [
+        {
+          "from": "flag",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "hut"
+          }
+        },
+        {
+          "from": "flag",
+          "to": "fan",
+          "picture": {
+            "kind": "scene",
+            "who": "fan",
+            "relation": "on",
+            "place": "hut"
+          }
+        },
+        {
+          "from": "hut",
+          "to": "ship",
+          "picture": {
+            "kind": "scene",
+            "who": "flag",
+            "relation": "on",
+            "place": "ship"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-blends-5",
+      "approval": "approved",
+      "text": "The pig has a plum.",
+      "pattern": "start-blends",
+      "patternWords": [
+        "plum"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "plum"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "has",
+            "place": "plum"
+          }
+        },
+        {
+          "from": "plum",
+          "to": "drum",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "drum"
+          }
+        },
+        {
+          "from": "plum",
+          "to": "rose",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "rose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-blends-6",
+      "approval": "approved",
+      "text": "The crab is in the tub.",
+      "pattern": "start-blends",
+      "patternWords": [
+        "crab"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "crab",
+        "relation": "in",
+        "place": "tub"
+      },
+      "wrong": [
+        {
+          "from": "crab",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "in",
+            "place": "tub"
+          }
+        },
+        {
+          "from": "tub",
+          "to": "mud",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "in",
+            "place": "mud"
+          }
+        },
+        {
+          "from": "crab",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "in",
+            "place": "tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-blends-7",
+      "approval": "approved",
+      "text": "The drum is in the truck.",
+      "pattern": "start-blends",
+      "patternWords": [
+        "drum",
+        "truck"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "start-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "drum",
+        "relation": "in",
+        "place": "truck"
+      },
+      "wrong": [
+        {
+          "from": "drum",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "in",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "scene",
+            "who": "drum",
+            "relation": "on",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "truck",
+          "to": "bus",
+          "picture": {
+            "kind": "scene",
+            "who": "drum",
+            "relation": "in",
+            "place": "bus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-blends-8",
+      "approval": "approved",
+      "text": "The frog has a red flag.",
+      "pattern": "start-blends",
+      "patternWords": [
+        "frog",
+        "flag"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "frog",
+        "relation": "has",
+        "place": "red-flag"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "has",
+            "place": "red-flag"
+          }
+        },
+        {
+          "from": "red",
+          "to": "black",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "has",
+            "place": "black-flag"
+          }
+        },
+        {
+          "from": "flag",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "has",
+            "place": "red-cup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-blends-9",
+      "approval": "approved",
+      "text": "The frog and the crab swim.",
+      "pattern": "start-blends",
+      "patternWords": [
+        "frog",
+        "crab",
+        "swim"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "frog-and-crab-swim"
+      },
+      "wrong": [
+        {
+          "from": "crab",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-and-duck-swim"
+          }
+        },
+        {
+          "from": "swim",
+          "to": "clap",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-and-crab-clap"
+          }
+        },
+        {
+          "from": "frog",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-and-crab-swim"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-blends-10",
+      "approval": "approved",
+      "text": "The cat can clap with the frog.",
+      "pattern": "start-blends",
+      "patternWords": [
+        "clap",
+        "frog"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "start-blends"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cat-can-clap-with-frog"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "crab",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-can-clap-with-frog"
+          }
+        },
+        {
+          "from": "clap",
+          "to": "swim",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-can-swim-with-frog"
+          }
+        },
+        {
+          "from": "frog",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-can-clap-with-dog"
+          }
+        }
+      ]
+    }
+  ]
+}

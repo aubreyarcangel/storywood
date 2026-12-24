@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { buttons, line, sentenceLines } from '../../content/lines'
-import type { SoundId } from '../../content/sounds'
-import type { Sentence } from '../../content/types'
+import type { Pattern, Sentence } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { NextButton } from '../../ui/NextButton'
 import { SoundedWord } from '../../ui/SoundedWord'
@@ -13,7 +12,7 @@ interface Props {
   sentence: Sentence
   /** It has a pattern the child has not met. */
   together: boolean
-  lit: readonly SoundId[]
+  lit: Pattern
   onDone: () => void
 }
 
@@ -39,7 +38,7 @@ export function SentenceStep({ sentence, together, lit, onDone }: Props) {
       {together && <p className="sign ask">{sentenceLines.readTogether}</p>}
       <p className="sentence">
         {sentence.words.map((word, place) => (
-          <SoundedWord key={place} word={word} shown={written[place]} lit={state === 'checked' ? lit : []} />
+          <SoundedWord key={place} word={word} shown={written[place]} lit={state === 'checked' ? lit : undefined} />
         ))}
       </p>
       <div className="next-place">

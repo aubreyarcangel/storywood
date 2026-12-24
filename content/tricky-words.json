@@ -174,6 +174,14 @@
         "or"
       ],
       "line": "The o and r together say or."
+    },
+    {
+      "word": "two",
+      "parts": "t wo:oo",
+      "odd": [
+        "wo"
+      ],
+      "line": "The w and o together say oo."
     }
   ]
 }

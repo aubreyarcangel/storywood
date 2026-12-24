@@ -87,7 +87,7 @@ function StepScreen({ step, pattern, onTrickyTaught, onDone }: StepProps) {
       return (
         <EachQuestion items={step.items} onDone={onDone}>
           {(item, question) => (
-            <PairQuestion {...item} {...question} lit={step.kind === 'pair' ? pattern.sounds : undefined} />
+            <PairQuestion {...item} {...question} lit={step.kind === 'pair' ? pattern : undefined} />
           )}
         </EachQuestion>
       )
@@ -96,7 +96,7 @@ function StepScreen({ step, pattern, onTrickyTaught, onDone }: StepProps) {
     case 'chain':
       return <ChainScreen chain={step.chain} onDone={onDone} />
     case 'read':
-      return <ReadStep words={step.words} lit={pattern.sounds} onDone={onDone} />
+      return <ReadStep words={step.words} lit={pattern} onDone={onDone} />
     case 'spelling':
       return (
         <EachQuestion items={step.words} onDone={onDone}>
@@ -120,6 +120,6 @@ function StepScreen({ step, pattern, onTrickyTaught, onDone }: StepProps) {
         </EachInTurn>
       )
     case 'sentence':
-      return <SentenceStep sentence={step.sentence} together={step.together} lit={pattern.sounds} onDone={onDone} />
+      return <SentenceStep sentence={step.sentence} together={step.together} lit={pattern} onDone={onDone} />
   }
 }

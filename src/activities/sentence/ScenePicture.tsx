@@ -8,7 +8,7 @@ import { standInFor } from './standInPictures'
 const drawn = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 
 /** Names that share a picture. A ship someone has is a toy, not the one they sail in. */
-const SAME_AS: Readonly<Record<string, string>> = { ship: 'toy-ship', 'red-robe': 'robe', 'red-rose': 'rose' }
+const SAME_AS: Readonly<Record<string, string>> = { ship: 'toy-ship', he: 'man', 'red-robe': 'robe', 'red-rose': 'rose' }
 const cutOut = (name: string) => pieceNamed(SAME_AS[name] ?? name)
 
 /** Whether every part of this picture has been made. Until then it is shown in emoji. */

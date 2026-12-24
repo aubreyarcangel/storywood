@@ -1,0 +1,916 @@
+{
+  "id": "ed_end",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 30,
+  "grade": "1",
+  "label": "-ed",
+  "spokenName": "Add e d.",
+  "clearing": "word-endings",
+  "example": "jumped",
+  "graphemes": [
+    "+ed",
+    "+e +d"
+  ],
+  "source": "Spell Book, where the owner approved it, without yelled, spilled, melted, printed and ended. New here: picked, licked, winked, brushed, kissed, smelled, played, rained, handed, planted, painted, the chains and the sentences",
+  "lesson": {
+    "lines": [
+      "ed means it already happened. It can say t, d or ed: jumped, filled, landed."
+    ],
+    "words": [
+      "jumped",
+      "filled",
+      "landed"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "t",
+    "d",
+    "i"
+  ],
+  "words": [
+    "jumped",
+    "kicked",
+    "picked",
+    "licked",
+    "packed",
+    "helped",
+    "winked",
+    "brushed",
+    "kissed",
+    "filled",
+    "called",
+    "smelled",
+    "played",
+    "rained",
+    "landed",
+    "handed",
+    "lifted",
+    "rested",
+    "planted",
+    "painted"
+  ],
+  "pairs": [
+    {
+      "word": "jumped",
+      "other": "jump"
+    },
+    {
+      "word": "kicked",
+      "other": "kick"
+    },
+    {
+      "word": "filled",
+      "other": "fill"
+    },
+    {
+      "word": "landed",
+      "other": "land"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "jumped",
+        "others": [
+          "jump",
+          "jumps",
+          "jumping"
+        ]
+      },
+      {
+        "word": "kicked",
+        "others": [
+          "kick",
+          "picked",
+          "kicking"
+        ]
+      },
+      {
+        "word": "landed",
+        "others": [
+          "land",
+          "handed"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "kick",
+      "steps": [
+        {
+          "word": "kicked",
+          "decoy": "ing"
+        },
+        {
+          "word": "picked",
+          "decoy": "g"
+        },
+        {
+          "word": "pick",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "rain",
+      "steps": [
+        {
+          "word": "rained",
+          "decoy": "ing"
+        },
+        {
+          "word": "trained",
+          "decoy": "p"
+        },
+        {
+          "word": "train",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "land",
+      "steps": [
+        {
+          "word": "landed",
+          "decoy": "ing"
+        },
+        {
+          "word": "handed",
+          "decoy": "g"
+        },
+        {
+          "word": "hand",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "wink",
+      "steps": [
+        {
+          "word": "winked",
+          "decoy": "ing"
+        },
+        {
+          "word": "linked",
+          "decoy": "g"
+        },
+        {
+          "word": "link",
+          "decoy": null
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "jumped",
+      "tiles": [
+        "u",
+        "p",
+        "d",
+        "j",
+        "o",
+        "m",
+        "e"
+      ]
+    },
+    {
+      "word": "kicked",
+      "tiles": [
+        "i",
+        "d",
+        "m",
+        "e",
+        "k",
+        "k",
+        "c"
+      ]
+    },
+    {
+      "word": "picked",
+      "tiles": [
+        "d",
+        "c",
+        "e",
+        "i",
+        "v",
+        "k",
+        "p"
+      ]
+    },
+    {
+      "word": "licked",
+      "tiles": [
+        "l",
+        "g",
+        "c",
+        "k",
+        "d",
+        "e",
+        "i"
+      ]
+    },
+    {
+      "word": "packed",
+      "tiles": [
+        "c",
+        "a",
+        "w",
+        "d",
+        "k",
+        "p",
+        "e"
+      ]
+    },
+    {
+      "word": "helped",
+      "tiles": [
+        "d",
+        "e",
+        "l",
+        "h",
+        "e",
+        "p",
+        "o"
+      ]
+    },
+    {
+      "word": "winked",
+      "tiles": [
+        "n",
+        "o",
+        "i",
+        "k",
+        "w",
+        "e",
+        "d"
+      ]
+    },
+    {
+      "word": "brushed",
+      "tiles": [
+        "r",
+        "e",
+        "s",
+        "b",
+        "v",
+        "d",
+        "u",
+        "h"
+      ]
+    },
+    {
+      "word": "kissed",
+      "tiles": [
+        "s",
+        "g",
+        "i",
+        "e",
+        "k",
+        "s",
+        "d"
+      ]
+    },
+    {
+      "word": "filled",
+      "tiles": [
+        "f",
+        "d",
+        "l",
+        "l",
+        "m",
+        "e",
+        "i"
+      ]
+    },
+    {
+      "word": "called",
+      "tiles": [
+        "a",
+        "d",
+        "c",
+        "g",
+        "l",
+        "l",
+        "e"
+      ]
+    },
+    {
+      "word": "smelled",
+      "tiles": [
+        "l",
+        "s",
+        "l",
+        "w",
+        "d",
+        "m",
+        "e",
+        "e"
+      ]
+    },
+    {
+      "word": "played",
+      "tiles": [
+        "p",
+        "v",
+        "e",
+        "d",
+        "a",
+        "y",
+        "l"
+      ]
+    },
+    {
+      "word": "rained",
+      "tiles": [
+        "n",
+        "r",
+        "d",
+        "a",
+        "e",
+        "g",
+        "i"
+      ]
+    },
+    {
+      "word": "landed",
+      "tiles": [
+        "a",
+        "d",
+        "d",
+        "l",
+        "w",
+        "e",
+        "n"
+      ]
+    },
+    {
+      "word": "handed",
+      "tiles": [
+        "d",
+        "a",
+        "d",
+        "o",
+        "e",
+        "n",
+        "h"
+      ]
+    },
+    {
+      "word": "lifted",
+      "tiles": [
+        "d",
+        "i",
+        "f",
+        "l",
+        "e",
+        "t",
+        "o"
+      ]
+    },
+    {
+      "word": "rested",
+      "tiles": [
+        "v",
+        "e",
+        "s",
+        "t",
+        "e",
+        "r",
+        "d"
+      ]
+    },
+    {
+      "word": "planted",
+      "tiles": [
+        "a",
+        "p",
+        "d",
+        "e",
+        "l",
+        "g",
+        "n",
+        "t"
+      ]
+    },
+    {
+      "word": "painted",
+      "tiles": [
+        "w",
+        "t",
+        "i",
+        "n",
+        "a",
+        "p",
+        "d",
+        "e"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ed_end-1",
+      "approval": "approved",
+      "text": "The cat jumped on the bed.",
+      "pattern": "ed_end",
+      "patternWords": [
+        "jumped"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ed_end"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cat-can-jump-on-bed"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-jump-on-bed"
+          }
+        },
+        {
+          "from": "jumped",
+          "to": "rested",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-can-nap-on-bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "raft",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-can-jump-on-raft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed_end-2",
+      "approval": "approved",
+      "text": "The dog smelled the rose.",
+      "pattern": "ed_end",
+      "patternWords": [
+        "smelled"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e",
+        "start-blends",
+        "ff",
+        "ed_end"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-can-smell-rose"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-can-smell-rose"
+          }
+        },
+        {
+          "from": "smelled",
+          "to": "picked",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-pick-rose"
+          }
+        },
+        {
+          "from": "rose",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-smell-cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed_end-3",
+      "approval": "approved",
+      "text": "The cow kissed the cat.",
+      "pattern": "ed_end",
+      "patternWords": [
+        "kissed"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "ff",
+        "ed_end"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cow-can-kiss-cat"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "king",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-can-kiss-cat"
+          }
+        },
+        {
+          "from": "kissed",
+          "to": "rode",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-ride-cat"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "kid",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-kiss-kid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed_end-4",
+      "approval": "approved",
+      "text": "The queen kicked the ball.",
+      "pattern": "ed_end",
+      "patternWords": [
+        "kicked"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "ff",
+        "qu",
+        "all",
+        "ee",
+        "ed_end"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "queen-is-kicking-ball"
+      },
+      "wrong": [
+        {
+          "from": "queen",
+          "to": "king",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-is-kicking-ball"
+          }
+        },
+        {
+          "from": "kicked",
+          "to": "tossed",
+          "picture": {
+            "kind": "drawn",
+            "id": "queen-is-throwing-ball"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "queen-is-kicking-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed_end-5",
+      "approval": "approved",
+      "text": "The duck rested in the nest.",
+      "pattern": "ed_end",
+      "patternWords": [
+        "rested"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "end-blends",
+        "ed_end"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-is-sleeping-in-nest"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-is-sleeping-in-nest"
+          }
+        },
+        {
+          "from": "rested",
+          "to": "sang",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-is-singing-in-nest"
+          }
+        },
+        {
+          "from": "nest",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-is-sleeping-in-boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed_end-6",
+      "approval": "approved",
+      "text": "It rained on the tent.",
+      "pattern": "ed_end",
+      "patternWords": [
+        "rained"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "ai",
+        "ed_end"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "it-is-raining-on-tent"
+      },
+      "wrong": [
+        {
+          "from": "rained",
+          "to": "snowed",
+          "picture": {
+            "kind": "drawn",
+            "id": "it-is-snowing-on-tent"
+          }
+        },
+        {
+          "from": "tent",
+          "to": "train",
+          "picture": {
+            "kind": "drawn",
+            "id": "it-is-raining-on-train"
+          }
+        },
+        {
+          "from": "tent",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "it-is-raining-on-boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed_end-7",
+      "approval": "approved",
+      "text": "The duck played in the rain.",
+      "pattern": "ed_end",
+      "patternWords": [
+        "played"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "ai",
+        "ed_end"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-can-play-in-rain"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "snail",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-can-play-in-rain"
+          }
+        },
+        {
+          "from": "played",
+          "to": "rested",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-nap-in-rain"
+          }
+        },
+        {
+          "from": "rain",
+          "to": "tent",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-play-in-tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed_end-8",
+      "approval": "approved",
+      "text": "The kid painted a tree.",
+      "pattern": "ed_end",
+      "patternWords": [
+        "painted"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ee",
+        "ai",
+        "ed_end"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kid-painted-tree"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "king",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-painted-tree"
+          }
+        },
+        {
+          "from": "painted",
+          "to": "planted",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-planted-tree"
+          }
+        },
+        {
+          "from": "tree",
+          "to": "train",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-painted-train"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed_end-9",
+      "approval": "approved",
+      "text": "The queen filled the bowl with milk.",
+      "pattern": "ed_end",
+      "patternWords": [
+        "filled"
+      ],
+      "needs": [
+        "short-vowels",
+        "th",
+        "end-blends",
+        "ff",
+        "qu",
+        "ee",
+        "ow",
+        "ed_end"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "queen-filled-bowl-with-milk"
+      },
+      "wrong": [
+        {
+          "from": "queen",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-filled-bowl-with-milk"
+          }
+        },
+        {
+          "from": "filled",
+          "to": "licked",
+          "picture": {
+            "kind": "drawn",
+            "id": "queen-licked-bowl-with-milk"
+          }
+        },
+        {
+          "from": "milk",
+          "to": "jam",
+          "picture": {
+            "kind": "drawn",
+            "id": "queen-filled-bowl-with-jam"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed_end-10",
+      "approval": "approved",
+      "text": "The king and the queen waited for the train.",
+      "pattern": "ed_end",
+      "patternWords": [
+        "waited"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "start-blends",
+        "qu",
+        "ee",
+        "ai",
+        "ed_end"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "for"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "king-and-queen-wait-for-train"
+      },
+      "wrong": [
+        {
+          "from": "queen",
+          "to": "snail",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-snail-wait-for-train"
+          }
+        },
+        {
+          "from": "waited",
+          "to": "sang",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-queen-sing-for-train"
+          }
+        },
+        {
+          "from": "train",
+          "to": "bus",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-queen-wait-for-bus"
+          }
+        }
+      ]
+    }
+  ]
+}

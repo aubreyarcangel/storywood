@@ -1,13 +1,12 @@
 import { useEffect, useRef } from 'react'
-import type { SoundId } from '../content/sounds'
-import type { Word } from '../content/types'
+import type { Pattern, Word } from '../content/types'
 import { hush } from '../voice/voice'
 import { Letters } from './Letters'
 import { useSoundOut, type FirstTry } from './useSoundOut'
 
 interface Props {
   word: Word
-  lit?: readonly SoundId[]
+  lit?: Pattern | undefined
   shown?: string
   /** Sounds to try before the word's own. */
   firstTry?: FirstTry

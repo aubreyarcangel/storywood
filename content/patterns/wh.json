@@ -1,0 +1,776 @@
+{
+  "id": "wh",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 19,
+  "grade": "1",
+  "label": "wh",
+  "spokenName": "w and h together.",
+  "clearing": "two-letters-one-sound",
+  "example": "whale",
+  "graphemes": [
+    "wh"
+  ],
+  "source": "Spell Book, where the owner approved it, without whip, and without wheel, which needs ee. New here: while, white, whiff, whiz, and the sentences",
+  "lesson": {
+    "lines": [
+      "w and h together say wuh, as in whale."
+    ],
+    "words": [
+      "whale",
+      "when",
+      "white"
+    ]
+  },
+  "ruleBreakers": [
+    "who",
+    "whose",
+    "whole"
+  ],
+  "otherSound": null,
+  "sounds": [
+    "w"
+  ],
+  "words": [
+    "whale",
+    "when",
+    "which",
+    "while",
+    "white",
+    "whisk",
+    "whiff",
+    "whiz"
+  ],
+  "pairs": [
+    {
+      "word": "when",
+      "other": "hen"
+    },
+    {
+      "word": "which",
+      "other": "rich"
+    },
+    {
+      "word": "white",
+      "other": "bite"
+    },
+    {
+      "word": "whisk",
+      "other": "disk"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "when",
+        "others": [
+          "hen",
+          "then",
+          "went"
+        ]
+      },
+      {
+        "word": "white",
+        "others": [
+          "bite",
+          "kite",
+          "wide"
+        ]
+      },
+      {
+        "word": "whale",
+        "others": [
+          "wave",
+          "wake",
+          "while"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "hen",
+      "steps": [
+        {
+          "word": "when",
+          "decoy": "p"
+        },
+        {
+          "word": "then",
+          "decoy": "s"
+        },
+        {
+          "word": "them",
+          "decoy": "p"
+        }
+      ]
+    },
+    {
+      "start": "whale",
+      "steps": [
+        {
+          "word": "while",
+          "decoy": "u"
+        },
+        {
+          "word": "white",
+          "decoy": "d"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "whale",
+      "tiles": [
+        "h",
+        "l",
+        "a",
+        "e",
+        "w",
+        "m"
+      ]
+    },
+    {
+      "word": "when",
+      "tiles": [
+        "w",
+        "n",
+        "e",
+        "h",
+        "r"
+      ]
+    },
+    {
+      "word": "which",
+      "tiles": [
+        "b",
+        "h",
+        "h",
+        "c",
+        "i",
+        "w"
+      ]
+    },
+    {
+      "word": "while",
+      "tiles": [
+        "h",
+        "l",
+        "d",
+        "e",
+        "i",
+        "w"
+      ]
+    },
+    {
+      "word": "white",
+      "tiles": [
+        "t",
+        "e",
+        "i",
+        "g",
+        "h",
+        "w"
+      ]
+    },
+    {
+      "word": "whisk",
+      "tiles": [
+        "i",
+        "n",
+        "h",
+        "k",
+        "w",
+        "s"
+      ]
+    },
+    {
+      "word": "whiff",
+      "tiles": [
+        "m",
+        "i",
+        "h",
+        "f",
+        "f",
+        "w"
+      ]
+    },
+    {
+      "word": "whiz",
+      "tiles": [
+        "w",
+        "z",
+        "r",
+        "h",
+        "i"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "wh-1",
+      "approval": "approved",
+      "text": "The whale is in the lake.",
+      "pattern": "wh",
+      "patternWords": [
+        "whale"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "wh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "whale",
+        "relation": "in",
+        "place": "lake"
+      },
+      "wrong": [
+        {
+          "from": "whale",
+          "to": "snake",
+          "picture": {
+            "kind": "scene",
+            "who": "snake",
+            "relation": "in",
+            "place": "lake"
+          }
+        },
+        {
+          "from": "whale",
+          "to": "ship",
+          "picture": {
+            "kind": "scene",
+            "who": "ship",
+            "relation": "in",
+            "place": "lake"
+          }
+        },
+        {
+          "from": "lake",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "whale",
+            "relation": "in",
+            "place": "tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wh-2",
+      "approval": "approved",
+      "text": "The cat has a whisk.",
+      "pattern": "wh",
+      "patternWords": [
+        "whisk"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "wh"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "has",
+        "place": "whisk"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "whale",
+          "picture": {
+            "kind": "scene",
+            "who": "whale",
+            "relation": "has",
+            "place": "whisk"
+          }
+        },
+        {
+          "from": "whisk",
+          "to": "fish",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "fish"
+          }
+        },
+        {
+          "from": "whisk",
+          "to": "drum",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "drum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wh-3",
+      "approval": "approved",
+      "text": "The white cat is on the rug.",
+      "pattern": "wh",
+      "patternWords": [
+        "white"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "i_e",
+        "wh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "white-cat",
+        "relation": "on",
+        "place": "rug"
+      },
+      "wrong": [
+        {
+          "from": "white",
+          "to": "black",
+          "picture": {
+            "kind": "scene",
+            "who": "black-cat",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "white",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "red-cat",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "rug",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "white-cat",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wh-4",
+      "approval": "approved",
+      "text": "The whale has a hat.",
+      "pattern": "wh",
+      "patternWords": [
+        "whale"
+      ],
+      "needs": [
+        "short-a",
+        "a_e",
+        "wh"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "whale",
+        "relation": "has",
+        "place": "hat"
+      },
+      "wrong": [
+        {
+          "from": "whale",
+          "to": "mule",
+          "picture": {
+            "kind": "scene",
+            "who": "mule",
+            "relation": "has",
+            "place": "hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "flag",
+          "picture": {
+            "kind": "scene",
+            "who": "whale",
+            "relation": "has",
+            "place": "flag"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "whale",
+            "relation": "has",
+            "place": "bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wh-5",
+      "approval": "approved",
+      "text": "The duck has a white hat.",
+      "pattern": "wh",
+      "patternWords": [
+        "white"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "i_e",
+        "wh"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "duck",
+        "relation": "has",
+        "place": "white-hat"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "king",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "white-hat"
+          }
+        },
+        {
+          "from": "white",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "has",
+            "place": "red-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "sock",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "has",
+            "place": "white-sock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wh-6",
+      "approval": "approved",
+      "text": "The whisk is in the glass.",
+      "pattern": "wh",
+      "patternWords": [
+        "whisk"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "ff",
+        "wh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "whisk",
+        "relation": "in",
+        "place": "glass"
+      },
+      "wrong": [
+        {
+          "from": "whisk",
+          "to": "plum",
+          "picture": {
+            "kind": "scene",
+            "who": "plum",
+            "relation": "in",
+            "place": "glass"
+          }
+        },
+        {
+          "from": "whisk",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "bell",
+            "relation": "in",
+            "place": "glass"
+          }
+        },
+        {
+          "from": "glass",
+          "to": "pan",
+          "picture": {
+            "kind": "scene",
+            "who": "whisk",
+            "relation": "in",
+            "place": "pan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wh-7",
+      "approval": "approved",
+      "text": "The pig is on the whale.",
+      "pattern": "wh",
+      "patternWords": [
+        "whale"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "wh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "on",
+        "place": "whale"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "whale"
+          }
+        },
+        {
+          "from": "whale",
+          "to": "raft",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "raft"
+          }
+        },
+        {
+          "from": "whale",
+          "to": "hill",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "hill"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wh-8",
+      "approval": "approved",
+      "text": "The white duck is in the pond.",
+      "pattern": "wh",
+      "patternWords": [
+        "white"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "i_e",
+        "end-blends",
+        "wh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "white-duck",
+        "relation": "in",
+        "place": "pond"
+      },
+      "wrong": [
+        {
+          "from": "white",
+          "to": "black",
+          "picture": {
+            "kind": "scene",
+            "who": "black-duck",
+            "relation": "in",
+            "place": "pond"
+          }
+        },
+        {
+          "from": "duck",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "white-mouse",
+            "relation": "in",
+            "place": "pond"
+          }
+        },
+        {
+          "from": "pond",
+          "to": "nest",
+          "picture": {
+            "kind": "scene",
+            "who": "white-duck",
+            "relation": "in",
+            "place": "nest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wh-9",
+      "approval": "approved",
+      "text": "The whale can swim with the duck.",
+      "pattern": "wh",
+      "patternWords": [
+        "whale"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "ck",
+        "th",
+        "start-blends",
+        "wh"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "whale-can-swim-with-duck"
+      },
+      "wrong": [
+        {
+          "from": "whale",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-can-swim-with-duck"
+          }
+        },
+        {
+          "from": "swim",
+          "to": "sing",
+          "picture": {
+            "kind": "drawn",
+            "id": "whale-can-sing-with-duck"
+          }
+        },
+        {
+          "from": "duck",
+          "to": "crab",
+          "picture": {
+            "kind": "drawn",
+            "id": "whale-can-swim-with-crab"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wh-10",
+      "approval": "approved",
+      "text": "The king can mix the cake with a whisk.",
+      "pattern": "wh",
+      "patternWords": [
+        "whisk"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "th",
+        "ng",
+        "end-blends",
+        "wh"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "king-can-mix-cake-with-whisk"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "clown",
+          "picture": {
+            "kind": "drawn",
+            "id": "clown-can-mix-cake-with-whisk"
+          }
+        },
+        {
+          "from": "cake",
+          "to": "jam",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-can-mix-jam-with-whisk"
+          }
+        },
+        {
+          "from": "whisk",
+          "to": "stick",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-can-mix-cake-with-stick"
+          }
+        }
+      ]
+    }
+  ]
+}

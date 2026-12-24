@@ -1,0 +1,797 @@
+{
+  "id": "all",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 20,
+  "grade": "1",
+  "label": "all",
+  "spokenName": "a, l, l.",
+  "clearing": "gliding-vowels",
+  "example": "ball",
+  "graphemes": [
+    "a ll"
+  ],
+  "where": "end",
+  "source": "Spell Book, where the owner approved it, without fall. New here: two word pairs and the sentences",
+  "lesson": {
+    "lines": [
+      "a, l, l says all, as in ball."
+    ],
+    "words": [
+      "ball",
+      "tall",
+      "small"
+    ]
+  },
+  "ruleBreakers": [
+    "shall"
+  ],
+  "otherSound": null,
+  "sounds": [
+    "aw",
+    "l"
+  ],
+  "words": [
+    "all",
+    "ball",
+    "call",
+    "hall",
+    "mall",
+    "tall",
+    "wall",
+    "small"
+  ],
+  "pairs": [
+    {
+      "word": "ball",
+      "other": "bell"
+    },
+    {
+      "word": "tall",
+      "other": "tell"
+    },
+    {
+      "word": "wall",
+      "other": "well"
+    },
+    {
+      "word": "hall",
+      "other": "hill"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "ball",
+        "others": [
+          "bell",
+          "bill",
+          "bat"
+        ]
+      },
+      {
+        "word": "tall",
+        "others": [
+          "tell",
+          "tap",
+          "ten"
+        ]
+      },
+      {
+        "word": "wall",
+        "others": [
+          "well",
+          "will",
+          "wag"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "all",
+      "steps": [
+        {
+          "word": "ball",
+          "decoy": "n"
+        },
+        {
+          "word": "call",
+          "decoy": "d"
+        },
+        {
+          "word": "hall",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "tall",
+      "steps": [
+        {
+          "word": "wall",
+          "decoy": "n"
+        },
+        {
+          "word": "mall",
+          "decoy": "d"
+        },
+        {
+          "word": "small",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "ball",
+      "steps": [
+        {
+          "word": "bell",
+          "decoy": "o"
+        },
+        {
+          "word": "bill",
+          "decoy": "o"
+        },
+        {
+          "word": "hill",
+          "decoy": "n"
+        },
+        {
+          "word": "hall",
+          "decoy": "u"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "all",
+      "tiles": [
+        "l",
+        "a",
+        "n",
+        "l"
+      ]
+    },
+    {
+      "word": "ball",
+      "tiles": [
+        "r",
+        "l",
+        "b",
+        "a",
+        "l"
+      ]
+    },
+    {
+      "word": "call",
+      "tiles": [
+        "a",
+        "l",
+        "d",
+        "c",
+        "l"
+      ]
+    },
+    {
+      "word": "hall",
+      "tiles": [
+        "l",
+        "g",
+        "h",
+        "a",
+        "l"
+      ]
+    },
+    {
+      "word": "mall",
+      "tiles": [
+        "l",
+        "m",
+        "a",
+        "p",
+        "l"
+      ]
+    },
+    {
+      "word": "tall",
+      "tiles": [
+        "l",
+        "t",
+        "a",
+        "l",
+        "e"
+      ]
+    },
+    {
+      "word": "wall",
+      "tiles": [
+        "l",
+        "l",
+        "w",
+        "n",
+        "a"
+      ]
+    },
+    {
+      "word": "small",
+      "tiles": [
+        "l",
+        "a",
+        "l",
+        "m",
+        "r",
+        "s"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "all-1",
+      "approval": "approved",
+      "text": "The ball is on the bed.",
+      "pattern": "all",
+      "patternWords": [
+        "ball"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ff",
+        "all"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "ball",
+        "relation": "on",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "ball",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "bell",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "doll",
+          "picture": {
+            "kind": "scene",
+            "who": "doll",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "ball",
+            "relation": "on",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "all-2",
+      "approval": "approved",
+      "text": "The cat is on the wall.",
+      "pattern": "all",
+      "patternWords": [
+        "wall"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ff",
+        "all"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "on",
+        "place": "wall"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "on",
+            "place": "wall"
+          }
+        },
+        {
+          "from": "wall",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "wall",
+          "to": "hill",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "hill"
+          }
+        }
+      ]
+    },
+    {
+      "id": "all-3",
+      "approval": "approved",
+      "text": "The dog has a ball.",
+      "pattern": "all",
+      "patternWords": [
+        "ball"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ff",
+        "all"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dog",
+        "relation": "has",
+        "place": "ball"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "has",
+            "place": "ball"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "bone",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "bone"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "all-4",
+      "approval": "approved",
+      "text": "The pig has a small hat.",
+      "pattern": "all",
+      "patternWords": [
+        "small"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "all"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "small-hat"
+      },
+      "wrong": [
+        {
+          "from": "small",
+          "to": "tall",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "tall-hat"
+          }
+        },
+        {
+          "from": "pig",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "has",
+            "place": "small-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "drum",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "small-drum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "all-5",
+      "approval": "approved",
+      "text": "The tall hat is on the desk.",
+      "pattern": "all",
+      "patternWords": [
+        "tall"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "ff",
+        "all"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "tall-hat",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "tall",
+          "to": "small",
+          "picture": {
+            "kind": "scene",
+            "who": "small-hat",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "lamp",
+          "picture": {
+            "kind": "scene",
+            "who": "tall-lamp",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "tall-hat",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "all-6",
+      "approval": "approved",
+      "text": "The red ball is in the tub.",
+      "pattern": "all",
+      "patternWords": [
+        "ball"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ff",
+        "all"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "red-ball",
+        "relation": "in",
+        "place": "tub"
+      },
+      "wrong": [
+        {
+          "from": "red",
+          "to": "black",
+          "picture": {
+            "kind": "scene",
+            "who": "black-ball",
+            "relation": "in",
+            "place": "tub"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "red-bell",
+            "relation": "in",
+            "place": "tub"
+          }
+        },
+        {
+          "from": "tub",
+          "to": "net",
+          "picture": {
+            "kind": "scene",
+            "who": "red-ball",
+            "relation": "in",
+            "place": "net"
+          }
+        }
+      ]
+    },
+    {
+      "id": "all-7",
+      "approval": "approved",
+      "text": "The ball is in the grass.",
+      "pattern": "all",
+      "patternWords": [
+        "ball"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "all"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "ball",
+        "relation": "in",
+        "place": "grass"
+      },
+      "wrong": [
+        {
+          "from": "ball",
+          "to": "doll",
+          "picture": {
+            "kind": "scene",
+            "who": "doll",
+            "relation": "in",
+            "place": "grass"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "drum",
+          "picture": {
+            "kind": "scene",
+            "who": "drum",
+            "relation": "in",
+            "place": "grass"
+          }
+        },
+        {
+          "from": "grass",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "ball",
+            "relation": "in",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "all-8",
+      "approval": "approved",
+      "text": "The clown has a small ball.",
+      "pattern": "all",
+      "patternWords": [
+        "small",
+        "ball"
+      ],
+      "needs": [
+        "short-a",
+        "ou",
+        "start-blends",
+        "ff",
+        "all"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "clown",
+        "relation": "has",
+        "place": "small-ball"
+      },
+      "wrong": [
+        {
+          "from": "clown",
+          "to": "cub",
+          "picture": {
+            "kind": "scene",
+            "who": "cub",
+            "relation": "has",
+            "place": "small-ball"
+          }
+        },
+        {
+          "from": "small",
+          "to": "black",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "has",
+            "place": "black-ball"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "has",
+            "place": "small-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "all-9",
+      "approval": "approved",
+      "text": "The dog and the cub kick the ball.",
+      "pattern": "all",
+      "patternWords": [
+        "ball"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "ff",
+        "all"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-and-cub-kick-ball"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-and-cub-kick-ball"
+          }
+        },
+        {
+          "from": "cub",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-and-cat-kick-ball"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "rock",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-and-cub-kick-rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "all-10",
+      "approval": "approved",
+      "text": "The kid can jump up on the small wall.",
+      "pattern": "all",
+      "patternWords": [
+        "small",
+        "wall"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "ff",
+        "all"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kid-can-jump-up-on-small-wall"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "cub",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-jump-up-on-small-wall"
+          }
+        },
+        {
+          "from": "jump",
+          "to": "sit",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-can-sit-up-on-small-wall"
+          }
+        },
+        {
+          "from": "small",
+          "to": "tall",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-can-jump-up-on-tall-wall"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,827 @@
+{
+  "id": "qu",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 18,
+  "grade": "1",
+  "label": "qu",
+  "spokenName": "q and u together.",
+  "clearing": "two-letters-one-sound",
+  "example": "quack",
+  "graphemes": [
+    "qu"
+  ],
+  "source": "Spell Book, where the owner approved it, without queen, which needs ee. New here: quill, quite, quest, quote, squid, squish, squint, and the sentences",
+  "lesson": {
+    "lines": [
+      "q and u stick together and say kwuh, as in quack."
+    ],
+    "words": [
+      "quack",
+      "quick",
+      "quilt"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "kw"
+  ],
+  "words": [
+    "quack",
+    "quick",
+    "quit",
+    "quiz",
+    "quilt",
+    "quill",
+    "quite",
+    "quest",
+    "quote",
+    "squid",
+    "squish",
+    "squint"
+  ],
+  "pairs": [
+    {
+      "word": "quick",
+      "other": "kick"
+    },
+    {
+      "word": "quit",
+      "other": "kit"
+    },
+    {
+      "word": "quite",
+      "other": "kite"
+    },
+    {
+      "word": "quack",
+      "other": "back"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "quick",
+        "others": [
+          "kick",
+          "quack",
+          "quit"
+        ]
+      },
+      {
+        "word": "quit",
+        "others": [
+          "kit",
+          "quiz",
+          "quilt"
+        ]
+      },
+      {
+        "word": "quite",
+        "others": [
+          "kite",
+          "quote",
+          "quit"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "quill",
+      "steps": [
+        {
+          "word": "quilt",
+          "decoy": "d"
+        },
+        {
+          "word": "quit",
+          "decoy": null
+        },
+        {
+          "word": "quiz",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "quack",
+      "steps": [
+        {
+          "word": "quick",
+          "decoy": "o"
+        }
+      ]
+    },
+    {
+      "start": "quiz",
+      "steps": [
+        {
+          "word": "quit",
+          "decoy": "m"
+        },
+        {
+          "word": "quite",
+          "decoy": "a"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "quack",
+      "tiles": [
+        "a",
+        "k",
+        "g",
+        "c",
+        "q",
+        "u"
+      ]
+    },
+    {
+      "word": "quick",
+      "tiles": [
+        "i",
+        "b",
+        "q",
+        "k",
+        "c",
+        "u"
+      ]
+    },
+    {
+      "word": "quit",
+      "tiles": [
+        "p",
+        "q",
+        "u",
+        "t",
+        "i"
+      ]
+    },
+    {
+      "word": "quiz",
+      "tiles": [
+        "a",
+        "z",
+        "u",
+        "q",
+        "i"
+      ]
+    },
+    {
+      "word": "quilt",
+      "tiles": [
+        "i",
+        "l",
+        "q",
+        "t",
+        "m",
+        "u"
+      ]
+    },
+    {
+      "word": "quill",
+      "tiles": [
+        "q",
+        "l",
+        "i",
+        "u",
+        "r",
+        "l"
+      ]
+    },
+    {
+      "word": "quite",
+      "tiles": [
+        "t",
+        "o",
+        "q",
+        "e",
+        "i",
+        "u"
+      ]
+    },
+    {
+      "word": "quest",
+      "tiles": [
+        "q",
+        "t",
+        "e",
+        "g",
+        "u",
+        "s"
+      ]
+    },
+    {
+      "word": "quote",
+      "tiles": [
+        "q",
+        "t",
+        "u",
+        "o",
+        "m",
+        "e"
+      ]
+    },
+    {
+      "word": "squid",
+      "tiles": [
+        "i",
+        "p",
+        "q",
+        "u",
+        "s",
+        "d"
+      ]
+    },
+    {
+      "word": "squish",
+      "tiles": [
+        "a",
+        "s",
+        "u",
+        "h",
+        "s",
+        "i",
+        "q"
+      ]
+    },
+    {
+      "word": "squint",
+      "tiles": [
+        "s",
+        "m",
+        "i",
+        "u",
+        "n",
+        "q",
+        "t"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "qu-1",
+      "approval": "approved",
+      "text": "The duck is on the quilt.",
+      "pattern": "qu",
+      "patternWords": [
+        "quilt"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "end-blends",
+        "qu"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "duck",
+        "relation": "on",
+        "place": "quilt"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "doll",
+          "picture": {
+            "kind": "scene",
+            "who": "doll",
+            "relation": "on",
+            "place": "quilt"
+          }
+        },
+        {
+          "from": "quilt",
+          "to": "raft",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "on",
+            "place": "raft"
+          }
+        },
+        {
+          "from": "quilt",
+          "to": "hill",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "on",
+            "place": "hill"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qu-2",
+      "approval": "approved",
+      "text": "The squid is in the tank.",
+      "pattern": "qu",
+      "patternWords": [
+        "squid"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "nk",
+        "qu"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "squid",
+        "relation": "in",
+        "place": "tank"
+      },
+      "wrong": [
+        {
+          "from": "squid",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "in",
+            "place": "tank"
+          }
+        },
+        {
+          "from": "squid",
+          "to": "skunk",
+          "picture": {
+            "kind": "scene",
+            "who": "skunk",
+            "relation": "in",
+            "place": "tank"
+          }
+        },
+        {
+          "from": "tank",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "squid",
+            "relation": "in",
+            "place": "tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qu-3",
+      "approval": "approved",
+      "text": "The king has a quill.",
+      "pattern": "qu",
+      "patternWords": [
+        "quill"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "ff",
+        "qu"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "king",
+        "relation": "has",
+        "place": "quill"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "kid",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "quill"
+          }
+        },
+        {
+          "from": "quill",
+          "to": "quilt",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "quilt"
+          }
+        },
+        {
+          "from": "quill",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qu-4",
+      "approval": "approved",
+      "text": "The squid has a gift.",
+      "pattern": "qu",
+      "patternWords": [
+        "squid"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "qu"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "squid",
+        "relation": "has",
+        "place": "gift"
+      },
+      "wrong": [
+        {
+          "from": "squid",
+          "to": "skunk",
+          "picture": {
+            "kind": "scene",
+            "who": "skunk",
+            "relation": "has",
+            "place": "gift"
+          }
+        },
+        {
+          "from": "squid",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "has",
+            "place": "gift"
+          }
+        },
+        {
+          "from": "gift",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "squid",
+            "relation": "has",
+            "place": "bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qu-5",
+      "approval": "approved",
+      "text": "The doll is on the quilt.",
+      "pattern": "qu",
+      "patternWords": [
+        "quilt"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "ff",
+        "qu"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "doll",
+        "relation": "on",
+        "place": "quilt"
+      },
+      "wrong": [
+        {
+          "from": "doll",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "on",
+            "place": "quilt"
+          }
+        },
+        {
+          "from": "quilt",
+          "to": "grass",
+          "picture": {
+            "kind": "scene",
+            "who": "doll",
+            "relation": "on",
+            "place": "grass"
+          }
+        },
+        {
+          "from": "quilt",
+          "to": "couch",
+          "picture": {
+            "kind": "scene",
+            "who": "doll",
+            "relation": "on",
+            "place": "couch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qu-6",
+      "approval": "approved",
+      "text": "The duck has a pink quilt.",
+      "pattern": "qu",
+      "patternWords": [
+        "quilt"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "end-blends",
+        "nk",
+        "qu"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "duck",
+        "relation": "has",
+        "place": "pink-quilt"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "has",
+            "place": "pink-quilt"
+          }
+        },
+        {
+          "from": "pink",
+          "to": "black",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "has",
+            "place": "black-quilt"
+          }
+        },
+        {
+          "from": "quilt",
+          "to": "cap",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "has",
+            "place": "pink-cap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qu-7",
+      "approval": "approved",
+      "text": "The squid is in the ship.",
+      "pattern": "qu",
+      "patternWords": [
+        "squid"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "qu"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "squid",
+        "relation": "in",
+        "place": "ship"
+      },
+      "wrong": [
+        {
+          "from": "squid",
+          "to": "king",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "in",
+            "place": "ship"
+          }
+        },
+        {
+          "from": "squid",
+          "to": "fish",
+          "picture": {
+            "kind": "scene",
+            "who": "fish",
+            "relation": "in",
+            "place": "ship"
+          }
+        },
+        {
+          "from": "ship",
+          "to": "shop",
+          "picture": {
+            "kind": "scene",
+            "who": "squid",
+            "relation": "in",
+            "place": "shop"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qu-8",
+      "approval": "approved",
+      "text": "The quilt is on the rock.",
+      "pattern": "qu",
+      "patternWords": [
+        "quilt"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "end-blends",
+        "qu"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "quilt",
+        "relation": "on",
+        "place": "rock"
+      },
+      "wrong": [
+        {
+          "from": "quilt",
+          "to": "doll",
+          "picture": {
+            "kind": "scene",
+            "who": "doll",
+            "relation": "on",
+            "place": "rock"
+          }
+        },
+        {
+          "from": "quilt",
+          "to": "belt",
+          "picture": {
+            "kind": "scene",
+            "who": "belt",
+            "relation": "on",
+            "place": "rock"
+          }
+        },
+        {
+          "from": "rock",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "quilt",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qu-9",
+      "approval": "approved",
+      "text": "The duck can quack at the squid.",
+      "pattern": "qu",
+      "patternWords": [
+        "quack",
+        "squid"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "qu"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-can-quack-at-squid"
+      },
+      "wrong": [
+        {
+          "from": "squid",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-quack-at-frog"
+          }
+        },
+        {
+          "from": "squid",
+          "to": "king",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-quack-at-king"
+          }
+        },
+        {
+          "from": "duck",
+          "to": "chick",
+          "picture": {
+            "kind": "drawn",
+            "id": "chick-can-quack-at-squid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qu-10",
+      "approval": "approved",
+      "text": "The quick fox ran up the hill with the quilt.",
+      "pattern": "qu",
+      "patternWords": [
+        "quick",
+        "quilt"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "th",
+        "end-blends",
+        "ff",
+        "qu"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "quick-fox-ran-up-hill-with-quilt"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "chimp",
+          "picture": {
+            "kind": "drawn",
+            "id": "quick-chimp-ran-up-hill-with-quilt"
+          }
+        },
+        {
+          "from": "hill",
+          "to": "slide",
+          "picture": {
+            "kind": "drawn",
+            "id": "quick-fox-ran-up-slide-with-quilt"
+          }
+        },
+        {
+          "from": "quilt",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "quick-fox-ran-up-hill-with-kite"
+          }
+        }
+      ]
+    }
+  ]
+}

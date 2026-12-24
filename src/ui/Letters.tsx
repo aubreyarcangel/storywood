@@ -1,23 +1,24 @@
-import type { SoundId } from '../content/sounds'
-import type { Word } from '../content/types'
+import type { Pattern, Word } from '../content/types'
+import { partsTaught } from '../content/uses'
 import type { Sounding } from './useSoundOut'
 
 interface Props {
   word: Word
-  /** Letters that make one of these sounds are lit. */
-  lit?: readonly SoundId[]
+  /** The letters that are this pattern's are lit. */
+  lit?: Pattern | undefined
   sounding?: Sounding
   /** How to write the word when a sentence needs a capital or a full stop. The letters must stay in the same places. */
   shown?: string
 }
 
-export function Letters({ word, lit = [], sounding = null, shown = word.text }: Props) {
+export function Letters({ word, lit, sounding = null, shown = word.text }: Props) {
+  const litParts = lit ? partsTaught(word, lit) : []
   return (
     <span className="letters reading">
       {[...shown].map((letter, place) => {
         const index = word.parts.findIndex((part) => part.at.includes(place))
         const part = word.parts[index]
-        const isLit = part !== undefined && lit.includes(part.sound)
+        const isLit = litParts.includes(index)
         const isSounding = part !== undefined && (sounding === 'whole' || sounding === index)
         return (
           <span key={place} data-lit={isLit || undefined} data-sounding={isSounding || undefined}>

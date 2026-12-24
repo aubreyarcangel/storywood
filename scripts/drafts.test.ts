@@ -33,6 +33,13 @@ it('does not build when an approved pattern is in a clearing whose name is a dra
   expect(liveSite([sh, inside('draft'), names('draft')]).stops).toEqual([])
 })
 
+it('leaves out an approved pattern that waits for its pictures, whatever its clearing', () => {
+  const ee = { file: 'patterns/ee.json', approval: 'approved', waitsFor: 'pictures', clearing: 'long-vowels' }
+  const names = { file: 'new-clearing-names.json', approval: 'draft', names: ['long-vowels'] }
+  expect(liveSite([approved('patterns/sh.json'), ee, names])).toEqual({ leftOut: ['new-clearing-names.json', 'patterns/ee.json (waits for pictures)'], stops: [] })
+  expect(liveSite([ee]).stops).toEqual(['no pattern is approved'])
+})
+
 it('names the draft parts of an approved pattern', () => {
   const sentences = [{ id: 'sh-1', approval: 'approved' }, { id: 'sh-2', approval: 'draft' }, { id: 'sh-3' }]
   const names = (approval: string) => draftParts('patterns/sh.json', { approval, sentences, closeWords: { approval: 'draft' } }).map(({ file }) => file)
