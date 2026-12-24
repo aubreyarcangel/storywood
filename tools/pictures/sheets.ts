@@ -233,6 +233,11 @@ export const sets: readonly PictureSet[] = [
       'places/more-8': [['planter', 'lawn', 'sidewalk'], ['beanstalk', 'field', 'hutch']],
       'places/more-9': [['kitchen', 'bridge', 'fridge'], ['lodge', 'fence', 'ice']],
       'places/more-10': [['stage', 'basket', 'napkin'], ['wagon', 'cabin', 'river']],
+      'pieces/things-55-1': [['apple', 'candle', 'bottle', 'pickle'], ['letter', 'dollar', 'red-collar', 'hammer']],
+      'pieces/things-55-2': [['red-square', 'chair', 'red-earmuffs', 'watch'], ['wand', 'waffle', 'wallet', 'sign']],
+      'pieces/things-55-3': [['wrench', 'wreath', 'paddle', 'twig'], ['worm', 'gnat', 'sponge', 'skates']],
+      'pieces/things-55-4': [['mop', 'dinner', 'cut-cake'], ['knitting-scarf', 'knitting-sock', 'half-gift']],
+      'places/places-55-1': [['table', 'puddle', 'tractor'], ['ladder', 'stairs', 'half-bike']],
     },
     several: {
       cats: { of: 'cat', count: 2, as: 'friends' },

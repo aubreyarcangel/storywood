@@ -26,7 +26,7 @@
     ]
   },
   "ruleBreakers": [
-    "boys",
+    "toys",
     "days",
     "keys"
   ],
@@ -59,7 +59,7 @@
     "breakers": {
       "line": "Surprise! After a, e or o, the y stays the same. Tap each word to hear it.",
       "words": {
-        "boys": [
+        "toys": [
           "y"
         ],
         "days": [
@@ -85,7 +85,7 @@
     "babies",
     "bunnies",
     "ponies",
-    "ladies",
+    "pennies",
     "parties",
     "candies",
     "cities",
@@ -534,13 +534,12 @@
     {
       "id": "y_to_i-4",
       "approval": "approved",
-      "text": "The ladies are in the boat.",
+      "text": "The ponies are in the boat.",
       "pattern": "y_to_i",
       "patternWords": [
-        "ladies"
+        "ponies"
       ],
       "needs": [
-        "short-vowels",
         "open",
         "oa",
         "tiger",
@@ -548,27 +547,28 @@
       ],
       "trickyWords": [
         "the",
-        "are"
+        "are",
+        "in"
       ],
       "picture": {
         "kind": "scene",
-        "who": "ladies",
+        "who": "ponies",
         "relation": "in",
         "place": "boat"
       },
       "wrong": [
         {
-          "from": "ladies",
-          "to": "lady",
+          "from": "ponies",
+          "to": "pony",
           "picture": {
             "kind": "scene",
-            "who": "lady",
+            "who": "pony",
             "relation": "in",
             "place": "boat"
           }
         },
         {
-          "from": "ladies",
+          "from": "ponies",
           "to": "puppies",
           "picture": {
             "kind": "scene",
@@ -579,12 +579,12 @@
         },
         {
           "from": "boat",
-          "to": "barn",
+          "to": "field",
           "picture": {
             "kind": "scene",
-            "who": "ladies",
+            "who": "ponies",
             "relation": "in",
-            "place": "barn"
+            "place": "field"
           }
         }
       ]
@@ -877,10 +877,10 @@
     {
       "id": "y_to_i-10",
       "approval": "approved",
-      "text": "The ladies and the ponies race on the beach.",
+      "text": "The bunnies and the ponies race on the beach.",
       "pattern": "y_to_i",
       "patternWords": [
-        "ladies",
+        "bunnies",
         "ponies"
       ],
       "needs": [
@@ -890,24 +890,26 @@
         "open",
         "ea",
         "soft_c",
+        "rabbit",
         "tiger",
         "y_to_i"
       ],
       "trickyWords": [
         "the",
-        "and"
+        "and",
+        "on"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "ladies-and-ponies-race-on-beach"
+        "id": "bunnies-and-ponies-race-on-beach"
       },
       "wrong": [
         {
-          "from": "ladies",
-          "to": "bunnies",
+          "from": "bunnies",
+          "to": "frogs",
           "picture": {
             "kind": "drawn",
-            "id": "bunnies-and-ponies-race-on-beach"
+            "id": "frogs-and-ponies-race-on-beach"
           }
         },
         {
@@ -915,7 +917,7 @@
           "to": "puppies",
           "picture": {
             "kind": "drawn",
-            "id": "ladies-and-puppies-race-on-beach"
+            "id": "bunnies-and-puppies-race-on-beach"
           }
         },
         {
@@ -923,7 +925,7 @@
           "to": "bridge",
           "picture": {
             "kind": "drawn",
-            "id": "ladies-and-ponies-race-on-bridge"
+            "id": "bunnies-and-ponies-race-on-bridge"
           }
         }
       ]

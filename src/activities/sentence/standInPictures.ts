@@ -6,7 +6,7 @@ import type { Picture } from '../../content/types'
  */
 const EMOJI: Readonly<Record<string, string>> = {
   // Who
-  bat: '🦇', bug: '🐞', cat: '🐈', clown: '🤡', cow: '🐄', dog: '🐕', fish: '🐟', fox: '🦊', hen: '🐔', kid: '🧒',
+  bat: '🦇', bug: '🐞', cat: '🐈', clown: '🤡', cow: '🐄', dog: '🐕', fish: '🐟', fox: '🦊', hen: '🐔', kid: '🐐',
   man: '👨', mouse: '🐭', owl: '🦉', pig: '🐖', rat: '🐀', snake: '🐍',
   chick: '🐥', chimp: '🐒', duck: '🦆', king: '🤴', moth: '🦋', mule: '🫏',
   ant: '🐜', frog: '🐸', crab: '🦀', cub: '🐻', skunk: '🦨', squid: '🦑',
@@ -67,12 +67,12 @@ const EMOJI: Readonly<Record<string, string>> = {
   apple: '🍎', bottle: '🍼', candle: '🕯️', pickle: '🥒', turtle: '🐢', beetle: '🪲', table: '🔲', puddle: '💧', paddle: '🛶', paint: '🎨', juggle: '🤹', purple: '🟪',
   hopping: '🐇', napping: '💤', mopping: '🧽', painting: '🎨', skating: '⛸️', waving: '👋', winking: '😉', diving: '🤿', sliding: '🛝', running: '🏃', biking: '🚲', hiking: '🥾', racing: '🏁', making: '🧑‍🍳', hiding: '🙈',
   taller: '🔺', tallest: '🔺', smaller: '🔹', smallest: '🔹', bigger: '🔶', biggest: '🔶', higher: '⬆️', lower: '⬇️', slower: '🦥', faster: '⚡', egg: '🥚',
-  pony: '🎠', ponies: '🎠🎠', puppies: '🐶🐶', bunnies: '🐇🐇', ladies: '👩👩', candies: '🍬🍬',
+  pony: '🎠', ponies: '🎠🎠', puppies: '🐶🐶', bunnies: '🐇🐇', candies: '🍬🍬',
   letter: '✉️', dollar: '💵', collar: '⭕', hammer: '🔨', ladder: '🪜', doctor: '🧑‍⚕️', sailor: '⚓', tractor: '🚜', silver: '⬜', dinner: '🍝',
-  teacher: '🧑‍🏫', farmer: '🧑‍🌾', painter: '🧑‍🎨', baker: '👩‍🍳', swimmer: '🏊',
-  hare: '🐇', fairy: '🧚', square: '🟧', chair: '🪑', stairs: '🪜', airplane: '✈️', share: '🤝', hair: '💇',
+  teacher: '🦉', farmer: '🐐', painter: '🦊', baker: '🐖', swimmer: '🦦',
+  hare: '🐇', square: '🟧', chair: '🪑', stairs: '🪜', airplane: '✈️', share: '🤝', hair: '💇',
   deer: '🦌', earmuffs: '🎧', beard: '🧔', ears: '👂', hear: '👂', cheer: '🎉', swan: '🦢', worm: '🪱', watch: '⌚', wand: '🪄', waffle: '🧇', wallet: '👝', wash: '🧼',
-  knight: '🛡️', gnome: '🧙', gnat: '🦟', sign: '🪧', knit: '🧶', knock: '✊', wren: '🐦', wrench: '🔧', wreath: '🎄', wrap: '🎀', write: '✍️',
+  gnat: '🦟', sign: '🪧', knit: '🧶', knock: '✊', wren: '🐦', wrench: '🔧', wreath: '🎄', wrap: '🎀', write: '✍️',
 }
 
 /** More than one of something is shown twice. */

@@ -1,7 +1,7 @@
 {
   "words": {
     "photo": "fˈOtˌO", "unless": "ʌnlˈɛs",
-    "knew": "nˈuː", "knit": "nˈɪːt", "gnome": "nˈoʊm", "know": "nˈoʊ",
+    "knew": "nˈuː", "knit": "nˈɪːt", "know": "nˈoʊ",
     "knitted": "nˈɪːTᵻd", "known": "nˈoʊn", "written": "ɹˈɪtᵊn", "beat/m-oh": "mˈOː",
     "beat/p-u-d": "pˈʌːd",
     "near": "nˈɪɹ",
@@ -97,8 +97,8 @@
     "digging": "after yes", "bubble": "after yes", "sitting": "after yes", "beat/m-i-d": "after yes 0.75", "beat/n-er": "after yes",
     "beat/d-o-l": "after yes", "Tap knit.": "after yes 0.75", "Yes! knee.": "after yes 0.75", "Make cheer.": "after yes", "Make year.": "after yes 0.75",
     "Yes! hair.": "after yes 0.75", "Yes! hare.": "after yes 0.75", "Tap singer.": "after yes 0.75", "knit": 1.08, "puddle": "after yes 0.75",
-    "gnome": "after yes", "hair": "after yes", "hare": "after yes", "humming": "after yes", "hugging": "after yes",
-    "taping": "after yes", "beat/b-u-b": "after yes 0.75", "beat/m-er": "after yes 0.75", "Make knit.": "after yes 0.75", "Make gnome.": "after yes 0.75",
+    "hair": "after yes", "hare": "after yes", "humming": "after yes", "hugging": "after yes",
+    "taping": "after yes", "beat/b-u-b": "after yes 0.75", "beat/m-er": "after yes 0.75", "Make knit.": "after yes 0.75", "The cub can knit a mitten.": "after yes",
     "Tap want.": "after yes", "Tap let.": "after yes 0.75", "Make fair.": "after yes", "know": "after yes", "knitted": 0.92,
     "wreath": "after yes", "cities": "after yes 0.75", "wren": "after yes", "heat": "after yes", "helper": "after yes 0.75",
     "wander": "after yes", "beat/h-a-n": "after yes", "beat/m-oh": "after yes 0.8", "Spell knit.": "after yes 0.75", "Yes! knit.": "after yes 0.75",
@@ -839,7 +839,7 @@
     "Drag o and r into the gap.": "Drag [o](/ˈO/) and [r](/ˈɑɹ/) into the gap.",
     "Surprise! Rule breakers! They have a after w, but the a says aaa. Tap each word to hear it.": "Surprise! Rule breakers! They have [a](/ˈA/) after [w](/dˈʌbəlju/), but the [a](/ˈA/) says {a}. Tap each word to hear it.",
     "At the start, k and n say nnn: knee. The k is quiet.": "At the start, [k](/kˈA/) and [n](/ˈɛn/) say {n}: knee. The [k](/kˈA/) is quiet.",
-    "g and n can say nnn too: gnome, sign.": "[g](/ʤˈi/) and [n](/ˈɛn/) can say {n} too: gnome, sign.",
+    "g and n can say nnn too: gnat, sign.": "[g](/ʤˈi/) and [n](/ˈɛn/) can say {n} too: gnat, sign.",
     "Remember the quiet letter: k, n or g, n.": "Remember the quiet letter: [k](/kˈA/), [n](/ˈɛn/) or [g](/ʤˈi/), [n](/ˈɛn/).",
     "It has k and n at the start, and the k is quiet.": "It has [k](/kˈA/) and [n](/ˈɛn/) at the start, and the [k](/kˈA/) is quiet.",
     "It has no n after the k, so you hear the k.": "It has no [n](/ˈɛn/) after the [k](/kˈA/), so you hear the [k](/kˈA/).",

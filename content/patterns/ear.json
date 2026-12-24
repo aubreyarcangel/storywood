@@ -713,14 +713,13 @@
     {
       "id": "ear-8",
       "approval": "approved",
-      "text": "The clown has a beard.",
+      "text": "The goat has a beard.",
       "pattern": "ear",
       "patternWords": [
         "beard"
       ],
       "needs": [
-        "ou",
-        "start-blends",
+        "oa",
         "ear"
       ],
       "trickyWords": [
@@ -730,15 +729,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "clown-has-beard"
+        "id": "goat-has-beard"
       },
       "wrong": [
         {
-          "from": "clown",
-          "to": "cook",
+          "from": "goat",
+          "to": "cow",
           "picture": {
             "kind": "drawn",
-            "id": "cook-has-beard"
+            "id": "cow-has-beard"
           }
         },
         {
@@ -746,7 +745,7 @@
           "to": "bird",
           "picture": {
             "kind": "drawn",
-            "id": "clown-has-bird"
+            "id": "goat-has-bird"
           }
         },
         {
@@ -754,7 +753,7 @@
           "to": "board",
           "picture": {
             "kind": "drawn",
-            "id": "clown-has-board"
+            "id": "goat-has-board"
           }
         }
       ]

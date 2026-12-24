@@ -3,7 +3,7 @@
 What to make with the free picture tool, which draws one thing at a time. The owner has approved the words, sentences and wrong pictures.
 **Make the pictures for lessons 31 to 54 first**, because these use their animals, people and places.
 
-It is **121 pictures**: 85 single things on white, and 12 creatures at three ages. The 160 sentence cards are not drawn one by one:
+It is **122 pictures**: 86 single things on white, and 12 creatures at three ages. The 160 sentence cards are not drawn one by one:
 code puts them together from these and from what the app has, which also keeps everyone looking the same. If a card put together looks stiff,
 have the tool redraw that card, with the layout as its first reference.
 
@@ -14,7 +14,7 @@ have the tool redraw that card, with the layout as its first reference.
 - Look: thick wool felt with mustard stitches, chunky painted maple for furniture and vehicles, pink cheeks, dark shiny eyes, soft light from the left.
 - One thing on plain white, whole, facing us unless the line says otherwise. White things get a gray stitched edge.
 - No king, queen, prince or princess, and no crowns, gowns or thrones, on anyone.
-- Nobody but the painter and the baker has a brush, an apron or a baker's hat, except on a card that says so.
+- Nobody but the painter and the baker has a brush, an apron or a white cap, except on a card that says so.
 - FLAT: someone is put on it. OPEN: someone is put in it. Keep that part clear and the front edge smooth.
 - Look at each for extra arms and legs, a second animal, and eyes that are both shut in a wink.
 
@@ -37,37 +37,38 @@ Draw the grown one first and use it as the reference for the other two. Make bee
 - creature-beaver (lesson 60): a stout, warm brown beaver with a wide, flat, dark tail with a stitched grid, and two small front teeth in a closed smile. Plainly not the badger.
 - creature-grasshopper (lesson 61): a bright green grasshopper with long folded back legs and two feelers.
 - creature-hare (lesson 62): a long, slim, sandy hare with very long ears with dark tips and long legs. Plainly not the soft brown rabbit.
-- creature-reindeer (lesson 63): a gray-brown reindeer with a cream neck, a red nose band and two short, round, felt antlers. Plainly not the spotted doe.
+- creature-reindeer (lesson 63): a gray-brown reindeer with a cream neck and two short, round, felt antlers. Plainly not the spotted doe.
 - creature-swan (lesson 64): a white swan with a long curved neck, an orange beak and a gray stitched edge all round.
 - creature-gnu (lesson 65): a gnu, a big dark gray animal with a shaggy mane and beard, short curved horns with round tips and a kind face.
 - creature-wren (lesson 66): a tiny, round, brown wren with a pale stripe over its eye and a short tail that sticks up.
 
-## 2. People (10)
+## 2. People (11)
 
 Grown-ups are as tall as the cook. They must be easy to tell apart, by shape and color, at the size of a thumb.
 
-- doctor: a grown woman with brown skin, short black hair, a white coat over plum pants and a stethoscope round her neck.
-- sailor: a grown woman with light skin and short red curls, a navy and white striped shirt, wide navy pants and a round white sailor cap.
+- doctor: a grown woman with brown skin, round, curly black hair, a cream coat over plum pants and a stethoscope round her neck.
+- sailor: a grown woman with light skin and long red curls, a navy and white striped shirt, wide navy pants and a round white sailor cap.
 - farmer: a grown woman with tan skin and a gray braid, a straw hat, a checked red shirt and green overalls.
 - teacher: a grown man with dark brown skin, round glasses, a mustard cardigan and a plum bow tie.
-- painter: a grown woman with light brown skin, a long black braid, a plum beret, pants and a smock with spots of paint.
-- baker: a grown man with a round belly, tan skin, a mustache, a tall white baker's hat and a white apron.
-- swimmer: a girl with brown skin, a blue swimsuit with sleeves and with legs to the knee, a red swimming cap and goggles on her forehead.
-- fairy: a small fairy with dark curly hair, a pale green top, pants and little brown boots, and two round, pale blue wings.
-- knight: a young woman in soft gray felt armor with a plum plume, face plainly seen, no sword and no shield.
+- painter: a grown woman with light brown skin, a long black braid, a plum beret, blue pants and a cream smock with round spots of paint.
+- baker: a grown man with a round belly, tan skin, a mustache, a flat white cap and an apron with blue and white stripes, plainly not the cook.
+- pilot: a grown woman with light skin and straight brown hair, a brown cap with goggles pushed up on it, a brown jacket and navy pants (for lesson 53).
+- swimmer: a girl with brown skin and two short braids, a red swimming cap with blue goggles pushed up on it, a blue swim shirt with a yellow stripe and navy swim shorts.
+- fairy: a small fairy with long dark hair, a leaf green top, dark green pants and little brown boots, and two round, pale blue wings.
+- knight: a young woman in soft gray felt armor with a plum pompom on the helmet and a gold star on the chest, face plainly seen, no sword and no shield.
 - gnome: a short, round garden gnome with a long white beard, a tall pointed red hat and blue pants.
 
 ## 3. Animals (2)
 
-- worm: a chubby pink worm with a smile, half sitting up.
+- worm: a short, round pink worm with a smile, half sitting up.
 - gnat: a tiny gnat with a round gray body, two big clear wings, six thin legs and a smile. Plainly not the bee or the fly.
 
 ## 4. Things (18)
 
 - apple: one red apple with a green leaf.
-- candle: a short, fat cream candle with one small, round, felt flame.
+- candle: a short, wide cream candle with one small, round, felt flame.
 - bottle: an empty blue glass bottle with a cork.
-- pickle: one fat, bumpy green pickle.
+- pickle: one plump, bumpy green pickle.
 - letter: a closed cream envelope with a red round seal, no writing.
 - dollar: one flat, green paper bill with a plain leaf in the middle, no numbers and no face.
 - red-collar: a red dog collar with a gold buckle, standing in a ring.
@@ -81,7 +82,7 @@ Grown-ups are as tall as the cook. They must be easy to tell apart, by shape and
 - wallet: a folded brown wallet, closed.
 - sign: a blank maple arrow on a short post, no writing.
 - wrench: one chunky gray wrench.
-- wreath: a round green wreath with red berries and a plum bow.
+- wreath: a round wreath of green leaves with small yellow flowers, plainly not a holiday one.
 
 ## 5. Places (5)
 

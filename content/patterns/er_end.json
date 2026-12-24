@@ -567,14 +567,14 @@
         "sailor"
       ],
       "needs": [
-        "short-vowels",
         "ai",
         "oa",
         "er_end"
       ],
       "trickyWords": [
         "the",
-        "is"
+        "is",
+        "in"
       ],
       "picture": {
         "kind": "scene",
@@ -585,10 +585,10 @@
       "wrong": [
         {
           "from": "sailor",
-          "to": "seal",
+          "to": "snake",
           "picture": {
             "kind": "scene",
-            "who": "seal",
+            "who": "snake",
             "relation": "in",
             "place": "boat"
           }
@@ -688,7 +688,8 @@
       ],
       "trickyWords": [
         "the",
-        "is"
+        "is",
+        "in"
       ],
       "picture": {
         "kind": "scene",
@@ -699,10 +700,10 @@
       "wrong": [
         {
           "from": "dollar",
-          "to": "doll",
+          "to": "collar",
           "picture": {
             "kind": "scene",
-            "who": "doll",
+            "who": "collar",
             "relation": "in",
             "place": "purse"
           }
@@ -807,7 +808,8 @@
       ],
       "trickyWords": [
         "the",
-        "is"
+        "is",
+        "on"
       ],
       "picture": {
         "kind": "scene",
@@ -818,10 +820,10 @@
       "wrong": [
         {
           "from": "hammer",
-          "to": "ham",
+          "to": "jam",
           "picture": {
             "kind": "scene",
-            "who": "ham",
+            "who": "jam",
             "relation": "on",
             "place": "desk"
           }
@@ -879,10 +881,10 @@
       "wrong": [
         {
           "from": "sailor",
-          "to": "seal",
+          "to": "snake",
           "picture": {
             "kind": "scene",
-            "who": "seal",
+            "who": "snake",
             "relation": "has",
             "place": "silver-ring"
           }
@@ -946,10 +948,10 @@
         },
         {
           "from": "sailor",
-          "to": "seal",
+          "to": "snake",
           "picture": {
             "kind": "drawn",
-            "id": "doctor-and-seal-eat-dinner"
+            "id": "doctor-and-snake-eat-dinner"
           }
         },
         {

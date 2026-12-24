@@ -566,16 +566,14 @@
     {
       "id": "wa-4",
       "approval": "approved",
-      "text": "The fairy has a wand.",
+      "text": "The fox has a wand.",
       "pattern": "wa",
       "patternWords": [
         "wand"
       ],
       "needs": [
+        "short-vowels",
         "end-blends",
-        "y_ee",
-        "tiger",
-        "air",
         "wa"
       ],
       "trickyWords": [
@@ -585,17 +583,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "fairy",
+        "who": "fox",
         "relation": "has",
         "place": "wand"
       },
       "wrong": [
         {
-          "from": "fairy",
-          "to": "fox",
+          "from": "fox",
+          "to": "swan",
           "picture": {
             "kind": "scene",
-            "who": "fox",
+            "who": "swan",
             "relation": "has",
             "place": "wand"
           }
@@ -605,7 +603,7 @@
           "to": "wheel",
           "picture": {
             "kind": "scene",
-            "who": "fairy",
+            "who": "fox",
             "relation": "has",
             "place": "wheel"
           }
@@ -615,7 +613,7 @@
           "to": "watch",
           "picture": {
             "kind": "scene",
-            "who": "fairy",
+            "who": "fox",
             "relation": "has",
             "place": "watch"
           }

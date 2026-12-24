@@ -12,7 +12,7 @@
     "air",
     "are"
   ],
-  "source": "Spell Book, where the owner approved it, without dare and scare. New here: fairy, airplane, armchair, upstairs, repair, hare, spare, rare, two word pairs, the chains, the starting check and the sentences",
+  "source": "Spell Book, where the owner approved it, without fairy, dare and scare. New here: airplane, airport, armchair, upstairs, repair, hare, spare, rare, two word pairs, the chains, the starting check and the sentences",
   "lesson": {
     "lines": [
       "a, i, r and a, r, e can both say air: chair, care."
@@ -72,7 +72,7 @@
     "pair",
     "chair",
     "stairs",
-    "fairy",
+    "airport",
     "airplane",
     "armchair",
     "upstairs",
@@ -213,17 +213,6 @@
         "a",
         "s",
         "t"
-      ]
-    },
-    {
-      "word": "fairy",
-      "tiles": [
-        "i",
-        "y",
-        "a",
-        "f",
-        "m",
-        "r"
       ]
     },
     {
@@ -404,17 +393,15 @@
     {
       "id": "air-3",
       "approval": "approved",
-      "text": "The fairy has a clock.",
+      "text": "The hare has a clock.",
       "pattern": "air",
       "patternWords": [
-        "fairy"
+        "hare"
       ],
       "needs": [
         "short-vowels",
         "ck",
         "start-blends",
-        "y_ee",
-        "tiger",
         "air"
       ],
       "trickyWords": [
@@ -424,13 +411,23 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "fairy",
+        "who": "hare",
         "relation": "has",
         "place": "clock"
       },
       "wrong": [
         {
-          "from": "fairy",
+          "from": "hare",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "clock"
+          }
+        },
+        {
+          "from": "hare",
           "to": "frog",
           "picture": {
             "kind": "scene",
@@ -440,21 +437,11 @@
           }
         },
         {
-          "from": "fairy",
-          "to": "fox",
-          "picture": {
-            "kind": "scene",
-            "who": "fox",
-            "relation": "has",
-            "place": "clock"
-          }
-        },
-        {
           "from": "clock",
           "to": "block",
           "picture": {
             "kind": "scene",
-            "who": "fairy",
+            "who": "hare",
             "relation": "has",
             "place": "block"
           }
@@ -528,13 +515,13 @@
       ],
       "needs": [
         "short-a",
-        "short-vowels",
         "ch",
         "air"
       ],
       "trickyWords": [
         "the",
-        "is"
+        "is",
+        "on"
       ],
       "picture": {
         "kind": "scene",
@@ -545,10 +532,10 @@
       "wrong": [
         {
           "from": "hat",
-          "to": "ham",
+          "to": "jam",
           "picture": {
             "kind": "scene",
-            "who": "ham",
+            "who": "jam",
             "relation": "on",
             "place": "chair"
           }
@@ -578,44 +565,42 @@
     {
       "id": "air-6",
       "approval": "approved",
-      "text": "The fairy is in the airplane.",
+      "text": "The hare is in the airplane.",
       "pattern": "air",
       "patternWords": [
-        "fairy",
+        "hare",
         "airplane"
       ],
       "needs": [
-        "short-vowels",
         "a_e",
         "start-blends",
-        "y_ee",
         "joined",
-        "tiger",
         "air"
       ],
       "trickyWords": [
         "the",
-        "is"
+        "is",
+        "in"
       ],
       "picture": {
         "kind": "scene",
-        "who": "fairy",
+        "who": "hare",
         "relation": "in",
         "place": "airplane"
       },
       "wrong": [
         {
-          "from": "fairy",
-          "to": "fawn",
+          "from": "hare",
+          "to": "hen",
           "picture": {
             "kind": "scene",
-            "who": "fawn",
+            "who": "hen",
             "relation": "in",
             "place": "airplane"
           }
         },
         {
-          "from": "fairy",
+          "from": "hare",
           "to": "fox",
           "picture": {
             "kind": "scene",
@@ -629,7 +614,7 @@
           "to": "train",
           "picture": {
             "kind": "scene",
-            "who": "fairy",
+            "who": "hare",
             "relation": "in",
             "place": "train"
           }
@@ -754,18 +739,16 @@
     {
       "id": "air-9",
       "approval": "approved",
-      "text": "The hare and the fairy share a cake.",
+      "text": "The hare and the fox share a cake.",
       "pattern": "air",
       "patternWords": [
         "hare",
-        "fairy",
         "share"
       ],
       "needs": [
+        "short-vowels",
         "sh",
         "a_e",
-        "y_ee",
-        "tiger",
         "air"
       ],
       "trickyWords": [
@@ -775,7 +758,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "hare-and-fairy-share-cake"
+        "id": "hare-and-fox-share-cake"
       },
       "wrong": [
         {
@@ -783,11 +766,11 @@
           "to": "hen",
           "picture": {
             "kind": "drawn",
-            "id": "hen-and-fairy-share-cake"
+            "id": "hen-and-fox-share-cake"
           }
         },
         {
-          "from": "fairy",
+          "from": "fox",
           "to": "frog",
           "picture": {
             "kind": "drawn",
@@ -799,7 +782,7 @@
           "to": "kite",
           "picture": {
             "kind": "drawn",
-            "id": "hare-and-fairy-share-kite"
+            "id": "hare-and-fox-share-kite"
           }
         }
       ]
@@ -807,7 +790,7 @@
     {
       "id": "air-10",
       "approval": "approved",
-      "text": "The boy can brush his hair.",
+      "text": "The horse can brush his hair.",
       "pattern": "air",
       "patternWords": [
         "hair"
@@ -817,7 +800,7 @@
         "short-vowels",
         "sh",
         "start-blends",
-        "oi",
+        "or",
         "air"
       ],
       "trickyWords": [
@@ -826,15 +809,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "boy-can-brush-his-hair"
+        "id": "horse-can-brush-his-hair"
       },
       "wrong": [
         {
-          "from": "boy",
-          "to": "baker",
+          "from": "horse",
+          "to": "goat",
           "picture": {
             "kind": "drawn",
-            "id": "baker-can-brush-his-hair"
+            "id": "goat-can-brush-his-hair"
           }
         },
         {
@@ -842,7 +825,7 @@
           "to": "dry",
           "picture": {
             "kind": "drawn",
-            "id": "boy-can-dry-his-hair"
+            "id": "horse-can-dry-his-hair"
           }
         },
         {
@@ -850,7 +833,7 @@
           "to": "hat",
           "picture": {
             "kind": "drawn",
-            "id": "boy-can-brush-his-hat"
+            "id": "horse-can-brush-his-hat"
           }
         }
       ]

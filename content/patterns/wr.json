@@ -800,10 +800,10 @@
       "wrong": [
         {
           "from": "teacher",
-          "to": "kid",
+          "to": "wren",
           "picture": {
             "kind": "drawn",
-            "id": "kid-can-wrap-gift"
+            "id": "wren-can-wrap-gift"
           }
         },
         {
@@ -827,20 +827,19 @@
     {
       "id": "wr-10",
       "approval": "approved",
-      "text": "The gnome can write a letter to the doctor.",
+      "text": "The wren can write a letter to the doctor.",
       "pattern": "wr",
       "patternWords": [
+        "wren",
         "write"
       ],
       "needs": [
         "short-a",
         "short-vowels",
-        "o_e",
         "i_e",
         "er",
         "rabbit",
         "er_end",
-        "kn",
         "wr"
       ],
       "trickyWords": [
@@ -850,11 +849,11 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "gnome-can-write-letter-to-doctor"
+        "id": "wren-can-write-letter-to-doctor"
       },
       "wrong": [
         {
-          "from": "gnome",
+          "from": "wren",
           "to": "goat",
           "picture": {
             "kind": "drawn",
@@ -866,7 +865,7 @@
           "to": "throw",
           "picture": {
             "kind": "drawn",
-            "id": "gnome-can-throw-letter-to-doctor"
+            "id": "wren-can-throw-letter-to-doctor"
           }
         },
         {
@@ -874,7 +873,7 @@
           "to": "cook",
           "picture": {
             "kind": "drawn",
-            "id": "gnome-can-write-letter-to-cook"
+            "id": "wren-can-write-letter-to-cook"
           }
         }
       ]

@@ -241,7 +241,7 @@
       "tiles": [
         "e",
         "i",
-        "k",
+        "t",
         "n",
         "r",
         "g",
@@ -391,7 +391,6 @@
         "farmer"
       ],
       "needs": [
-        "short-vowels",
         "ar",
         "tiger",
         "er_est",
@@ -399,7 +398,8 @@
       ],
       "trickyWords": [
         "the",
-        "is"
+        "is",
+        "in"
       ],
       "picture": {
         "kind": "scene",
@@ -420,10 +420,10 @@
         },
         {
           "from": "farmer",
-          "to": "fox",
+          "to": "frog",
           "picture": {
             "kind": "scene",
-            "who": "fox",
+            "who": "frog",
             "relation": "in",
             "place": "barn"
           }
@@ -450,7 +450,6 @@
       ],
       "needs": [
         "short-a",
-        "short-vowels",
         "end-blends",
         "ai",
         "er",
@@ -462,7 +461,8 @@
       ],
       "trickyWords": [
         "the",
-        "is"
+        "is",
+        "on"
       ],
       "picture": {
         "kind": "scene",
@@ -473,10 +473,10 @@
       "wrong": [
         {
           "from": "painter",
-          "to": "pig",
+          "to": "puppy",
           "picture": {
             "kind": "scene",
-            "who": "pig",
+            "who": "puppy",
             "relation": "on",
             "place": "ladder"
           }
@@ -591,10 +591,10 @@
       "wrong": [
         {
           "from": "baker",
-          "to": "badger",
+          "to": "beetle",
           "picture": {
             "kind": "scene",
-            "who": "badger",
+            "who": "beetle",
             "relation": "has",
             "place": "pie"
           }
@@ -933,14 +933,14 @@
         "a_e",
         "end-blends",
         "ai",
-        "or",
         "tiger",
         "er_est",
         "er_who"
       ],
       "trickyWords": [
         "the",
-        "a"
+        "a",
+        "for"
       ],
       "picture": {
         "kind": "drawn",
@@ -949,10 +949,10 @@
       "wrong": [
         {
           "from": "baker",
-          "to": "badger",
+          "to": "bird",
           "picture": {
             "kind": "drawn",
-            "id": "badger-can-make-cake-for-painter"
+            "id": "bird-can-make-cake-for-painter"
           }
         },
         {

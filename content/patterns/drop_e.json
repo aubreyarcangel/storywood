@@ -565,16 +565,16 @@
     {
       "id": "drop_e-4",
       "approval": "approved",
-      "text": "The boy is waving at the bee.",
+      "text": "The mouse is waving at the bee.",
       "pattern": "drop_e",
       "patternWords": [
         "waving"
       ],
       "needs": [
         "short-a",
+        "ou",
         "ee",
         "ing_end",
-        "oi",
         "drop_e"
       ],
       "trickyWords": [
@@ -583,15 +583,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "boy-is-waving-at-bee"
+        "id": "mouse-is-waving-at-bee"
       },
       "wrong": [
         {
-          "from": "boy",
-          "to": "girl",
+          "from": "mouse",
+          "to": "moose",
           "picture": {
             "kind": "drawn",
-            "id": "girl-is-waving-at-bee"
+            "id": "moose-is-waving-at-bee"
           }
         },
         {
@@ -599,7 +599,7 @@
           "to": "winking",
           "picture": {
             "kind": "drawn",
-            "id": "boy-is-winking-at-bee"
+            "id": "mouse-is-winking-at-bee"
           }
         },
         {
@@ -607,7 +607,7 @@
           "to": "bird",
           "picture": {
             "kind": "drawn",
-            "id": "boy-is-waving-at-bird"
+            "id": "mouse-is-waving-at-bird"
           }
         }
       ]
@@ -665,7 +665,7 @@
     {
       "id": "drop_e-6",
       "approval": "approved",
-      "text": "The girl is sliding down the hill.",
+      "text": "The goat is sliding down the hill.",
       "pattern": "drop_e",
       "patternWords": [
         "sliding"
@@ -675,8 +675,8 @@
         "ou",
         "start-blends",
         "ff",
+        "oa",
         "ing_end",
-        "er",
         "drop_e"
       ],
       "trickyWords": [
@@ -685,15 +685,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "girl-is-sliding-down-hill"
+        "id": "goat-is-sliding-down-hill"
       },
       "wrong": [
         {
-          "from": "girl",
-          "to": "goat",
+          "from": "goat",
+          "to": "goose",
           "picture": {
             "kind": "drawn",
-            "id": "goat-is-sliding-down-hill"
+            "id": "goose-is-sliding-down-hill"
           }
         },
         {
@@ -701,7 +701,7 @@
           "to": "running",
           "picture": {
             "kind": "drawn",
-            "id": "girl-is-running-down-hill"
+            "id": "goat-is-running-down-hill"
           }
         },
         {
@@ -709,7 +709,7 @@
           "to": "path",
           "picture": {
             "kind": "drawn",
-            "id": "girl-is-sliding-down-path"
+            "id": "goat-is-sliding-down-path"
           }
         }
       ]
@@ -898,10 +898,10 @@
       "wrong": [
         {
           "from": "bird",
-          "to": "girl",
+          "to": "bee",
           "picture": {
             "kind": "drawn",
-            "id": "girl-is-making-nest"
+            "id": "bee-is-making-nest"
           }
         },
         {
