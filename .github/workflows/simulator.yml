@@ -14,7 +14,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci && npm run build
       - run: |
-          brew tap facebook/fb && brew install idb-companion
+          brew tap facebook/fb && brew trust --formula facebook/fb/idb-companion && brew install idb-companion
           python3 -m venv /tmp/v && /tmp/v/bin/pip -q install fb-idb
       - run: |
           mkdir shots
