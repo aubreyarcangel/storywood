@@ -62,21 +62,21 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 
 - The voice saying a clearing's name when a child walks in. The names need the owner's approval first.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
-- Room to grow: see below. The owner has not chosen yet, and it must be settled before a sixth clearing.
+- Build the fuller clearings described below, before a pattern after the twelfth is added.
 - A creature for each pattern after the twelfth. One without its own picture shows the owl.
 
 ## How it could grow to 55 patterns
 
-Three versions, in `prototypes/wood-growth/`. Its page says how to open each one at any number of patterns. Mats, nests and ponds were measured on an iPad and
+**The owner chose fuller clearings on 2026-12-24.** It is not built yet. These were the three versions, in `prototypes/wood-growth/`. Its page says how to open each one at any number of patterns. Mats, nests and ponds were measured on an iPad and
 a phone at 25 and 55: nothing overlaps, and the smallest mat height is given here.
 
 | Version | Clearings | Whole wood on one screen | Taps to a pattern | Smallest mat, iPad and phone | New lands to draw |
 |---|---|---|---|---|---|
-| **Fuller clearings** (recommended) | 7, with up to 12 nests | Yes | 2 | 141 and 93 pixels | 3 |
+| **Fuller clearings** (chosen) | 7, with up to 12 nests | Yes | 2 | 141 and 93 pixels | 3 |
 | **Many small clearings** | 14, with up to 4 nests | Yes | 2 | 105 and 64 pixels | 10 |
 | **A trail to scroll** | 14, with up to 4 nests | No, about four screens | 2, after scrolling | 166 and 97 pixels | 10 |
 
 - A land is three pictures: its trees, its clearing from above and its clearing from inside. The prototype tints the four there are.
 - Each pattern after the twelfth needs its own creature, in three pictures, whichever version is chosen.
 - The first two show no tiles in the whole wood, because they would be too small to read. A child sees them after walking in.
-- The groupings, new tiles and tints in the prototype are stand-ins that the owner has not approved.
+- The groupings, new tiles and tints in the prototype are stand-ins. Choosing this version did not approve them.
