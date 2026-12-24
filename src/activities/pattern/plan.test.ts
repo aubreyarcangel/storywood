@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { allPatterns, allSentences } from '../../content/patterns'
-import { firstAsking, moveOn, planSteps, type Shuffle } from './plan'
+import { firstAsking, lastSentence, moveOn, planSteps, type Shuffle } from './plan'
 import { isSpelled, nextTile, startSpelling, tryTile } from '../questions/spelling'
 
 const [shortA, shortVowels] = allPatterns as [(typeof allPatterns)[0], (typeof allPatterns)[0]]
@@ -10,6 +10,27 @@ const kinds = (input: Partial<Parameters<typeof planSteps>[0]> = {}) =>
   planSteps({ pattern: shortA, warmUpFrom: [], sentence, isTaught: () => false, shuffle: inOrder, ...input }).map(
     (step) => step.kind,
   )
+
+describe('the sentence at the end', () => {
+  const pick = (id: string, ...met: string[]) =>
+    lastSentence(allPatterns.find((pattern) => pattern.id === id)!, allSentences, (one) => met.includes(one))
+
+  it("is the pattern's own when the child has met everything in it", () => {
+    expect(pick('short-a')).toEqual({ sentence, together: false })
+  })
+
+  it('is another one the child can read when its own is too hard', () => {
+    const { sentence: found, together } = pick('ou')
+    expect(together).toBe(false)
+    expect(found!.pattern).toBe('ou')
+    expect(found!.needs).toEqual(['ou'])
+  })
+
+  it('is one to read with someone when there is no other', () => {
+    expect(pick('sh')).toMatchObject({ sentence: { pattern: 'sh' }, together: true })
+    expect(pick('sh', 'short-a', 'short-vowels').together).toBe(false)
+  })
+})
 
 describe('one sitting', () => {
   it('goes lesson, pairs, chains with reading, spelling, then a sentence', () => {

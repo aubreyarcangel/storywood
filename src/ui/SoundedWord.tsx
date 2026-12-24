@@ -11,10 +11,12 @@ interface Props {
   shown?: string
   /** The child heard it to the end. */
   onSounded?: () => void
+  /** The child heard any of it, even if something else then cut it short. */
+  onHelped?: () => void
 }
 
 /** A word a child can tap to hear sounded out, one spelling at a time, and then said whole. */
-export function SoundedWord({ word, lit, shown, onSounded }: Props) {
+export function SoundedWord({ word, lit, shown, onSounded, onHelped }: Props) {
   const { sounding, soundOut, settle } = useSoundOut()
   const taps = useRef(0)
   useEffect(
@@ -31,6 +33,7 @@ export function SoundedWord({ word, lit, shown, onSounded }: Props) {
     if (mine !== taps.current) return
     settle()
     if (heard === 'heard') onSounded?.()
+    if (heard !== 'unheard') onHelped?.()
   }
 
   return (

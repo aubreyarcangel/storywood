@@ -92,7 +92,7 @@ function SentenceLine({ sentence, glowing, onHeard }: SentenceLineProps) {
     <p className="sentence-line">
       {sentence.words.map((word, i) => (
         <span key={i} className={word.text === glowing ? 'is-glowing' : undefined}>
-          <SoundedWord word={word} shown={shown[i]} onSounded={() => onHeard(word.text)} />
+          <SoundedWord word={word} shown={shown[i]} onHelped={() => onHeard(word.text)} />
         </span>
       ))}
     </p>

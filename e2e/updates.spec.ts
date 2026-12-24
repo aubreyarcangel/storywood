@@ -44,13 +44,3 @@ test('a new version does not start while progress cannot be saved', async ({ pag
   expect(await isOldPage(page)).toBe(true)
   await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
 })
-
-test('a browser on an iPad asks for the home screen before play starts', async ({ page }) => {
-  await page.addInitScript(() => Object.assign(navigator, { standalone: false }))
-  await page.goto('/')
-  await expect(page.getByText('First add Storywood to the home screen')).toBeVisible()
-  await page.addInitScript(() => Object.assign(navigator, { standalone: true }))
-  await page.reload()
-  await expect(page.getByRole('heading', { name: 'Who is reading?' })).toBeVisible()
-  await expect(page.getByText('First add Storywood to the home screen')).toBeHidden()
-})

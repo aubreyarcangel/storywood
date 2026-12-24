@@ -2,7 +2,6 @@ import { useState } from 'react'
 import type { Route } from '../app/route'
 import { saving, useSaving } from '../app/saving'
 import { childrenLines } from '../content/lines'
-import { HomeScreenHint } from './HomeScreenHint'
 import { nameOf } from './nameOf'
 import { SavingNotice } from './SavingNotice'
 import './children.css'
@@ -26,7 +25,8 @@ export function Children({ onGo }: { onGo: (route: Route) => void }) {
           <GrownUps onGo={onGo} />
         </div>
         <SavingNotice />
-        {children.length === 0 && <HomeScreenHint />}
+        {/* Before play starts, because the browser and the home screen keep separate progress. */}
+        {children.length === 0 && !matchMedia('(display-mode: standalone)').matches && <p>{childrenLines.keepSafe}</p>}
       </main>
     )
   }

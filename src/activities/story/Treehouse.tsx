@@ -28,7 +28,16 @@ export function Treehouse({ stories, finished, isReady, onOpen, onLeave }: Props
             {toRead.map((story) => (
               <button key={story.id} type="button" className="shelf-book" onClick={() => onOpen(story)}>
                 <span className="shelf-title">{story.title}</span>
-                {!isReady(story) && <span className="shelf-note">{lines.withGrownUp}</span>}
+                {!isReady(story) && (
+                  <span className="shelf-note">
+                    {/* STAND-IN for a big and a small person. */}
+                    <span className="shelf-people" aria-hidden="true">
+                      <span>🧑</span>
+                      <span>🧒</span>
+                    </span>
+                    {lines.withGrownUp}
+                  </span>
+                )}
               </button>
             ))}
           </div>
