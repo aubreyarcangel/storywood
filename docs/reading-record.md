@@ -55,14 +55,23 @@ where they stop. A beginner is done after a few questions, and never gets past t
 - No pattern is asked about more than three times, so a child is never asked for the same word twice.
 - Each question comes from the pattern's close-sounding sets (`closeWords`) once the owner has approved them. Until then, and
   where there are too few, it has four words from two of the pattern's pairs. It does not say whether an answer was right.
-- A fourth word helps against blind guesses only. A child who hears the first sound but not the pattern is choosing between two
-  words, however many are shown. So the rules count a right answer without the pattern as 35% likely and a slip as 8%, and
-  call a pattern found when they are 85% sure. These are guesses of ours, to check against real use.
+- The close-sounding words are what stop guessing. With words from the pairs, a child who hears only the first sound is often
+  choosing between two words, however many are shown. The rules count a right answer without the pattern as 35% likely and a
+  slip as 8%, and call a pattern found when they are 85% sure. These are guesses of ours, to check against real use.
 
 In a simulation, a child who never guesses or slips is placed exactly with up to twelve patterns, and at most six too early with
-fifty-five. With twelve patterns, about 7 in 100 beginners who guess blindly are placed three or more patterns too far ahead. For
-beginners who are always down to two words it is about 40 in 100. About one strong reader in ten starts three or more
-patterns too early. The next days' checks bring a pattern back for practice when it was not really known, at most two a day.
+fifty-five. This is how many beginners in 100 are placed three or more patterns too far ahead, with twelve patterns:
+
+| How the beginner guesses | Words from the pairs | Close-sounding words |
+|---|---|---|
+| Blindly | 8 | 7 |
+| By the first sound | 48 | 14 |
+| By the first and last sounds | 87 | 16 |
+
+About 12 strong readers in 100 start three or more patterns too early, with either kind of word. We tried counting a lucky right
+answer as anything from 25% to 45% likely. Below 35% more beginners were placed too far ahead, and strong readers gained almost
+nothing until 28%. Above it more strong readers started too early. So it stayed at 35%.
+The next days' checks bring a pattern back for practice when it was not really known, at most two a day.
 
 Each find is saved at once, so leaving early keeps it. A child who left before the first answer can still have it, from the page for grown-ups.
 
