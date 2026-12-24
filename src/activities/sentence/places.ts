@@ -83,7 +83,8 @@ export const waysOn: Readonly<Record<string, Way>> = {
   log: stand(0.58, 0.46, 72),
   mat: stand(0.5, 0.62, 80),
   path: stand(0.36, 0.68, 62),
-  plane: stand(0.52, 0.3, 55),
+  // On the nose, clear of the seat.
+  plane: stand(0.24, 0.27, 46),
   plate: stand(0.5, 0.64, 60),
   pole: stand(0.5, 0.08, 130),
   robe: stand(0.5, 0.62, 62),
@@ -92,8 +93,9 @@ export const waysOn: Readonly<Record<string, Way>> = {
   rose: stand(0.5, 0.14, 78),
   rug: stand(0.5, 0.62, 78),
   shed: stand(0.5, 0.07, 60),
-  ship: stand(0.5, 0.74, 60),
-  slide: stand(0.3, 0.68, 48),
+  // Up on the mast, because anyone on the deck looks as if they are in the ship.
+  ship: stand(0.49, 0.02, 50),
+  slide: stand(0.36, 0.66, 58),
   stone: stand(0.5, 0.6, 76),
   swing: stand(0.5, 0.75, 55),
   truck: stand(0.36, 0.04, 50),

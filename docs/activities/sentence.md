@@ -75,7 +75,7 @@ and hole are left out, because by chance they could show someone caught, stuck o
 **Reading everything first.** The owner reads all content before a child does. A silly sentence is the child's own, but it
 can only be one from a finite list. The tests write that list to `content/every-silly-sentence.md` for the owner to read.
 
-**Stand-ins.** A picture that is not made yet is shown in emoji. If one of a question's four is missing, all four are emoji,
+**Stand-ins.** A picture that is not made yet, or does not load, is shown in emoji. If one of a question's four is missing, all four are emoji,
 so that none stands out. `ScenePicture` is the only thing that draws either kind.
 
 ## What is judgement and what is evidence

@@ -10,6 +10,12 @@ const drawn = import.meta.glob<string>('./pictures/*.webp', { eager: true, query
 const SAME_AS: Readonly<Record<string, string>> = { ship: 'toy-ship', 'red-robe': 'robe', 'red-rose': 'rose' }
 const cutOut = (name: string) => pieceNamed(SAME_AS[name] ?? name)
 
+/** Made, but too like another picture to sit beside it in a question. Take a name out once its picture is made again. */
+const TO_REMAKE: ReadonlySet<string> = new Set(['duck-can-lick-rose'])
+
+/** Whether a question can show this picture. */
+export const isReady = (picture: Picture): boolean => isMade(picture) && !(picture.kind === 'drawn' && TO_REMAKE.has(picture.id))
+
 /** Whether every part of this picture has been made. Until then it is shown in emoji. */
 export function isMade(picture: Picture): boolean {
   if (picture.kind === 'drawn') return `./pictures/${picture.id}.webp` in drawn
@@ -93,8 +99,8 @@ function Placed({ who, place, way }: { who: string; place: string; way: Way }) {
   const width = 100
   const height = (100 * where.height) / where.width
   const { at, shape } = positioned(someone, build(who), way, height)
-  // What sinks in is the far end of its handle.
-  const turned = who === 'rake' && way.how === 'rim' ? `rotate(180 ${at.x + at.width / 2} ${at.y + at.height / 2})` : undefined
+  // What is hidden is the far end of its handle.
+  const turned = who === 'rake' && (way.how === 'rim' || way.how === 'window') ? `rotate(180 ${at.x + at.width / 2} ${at.y + at.height / 2})` : undefined
   return (
     <Scene boxes={[{ x: 0, y: 0, width, height }, ...(way.how === 'window' ? [] : [{ ...at, height: Math.min(at.height, height - at.y) }])]}>
       <image href={where.file} width={width} height={height} />
