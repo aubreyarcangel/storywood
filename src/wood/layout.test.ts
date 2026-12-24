@@ -76,7 +76,10 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
         const besideTiles = Math.abs(mix.x - x) >= (tiles.width + w) / 2 || Math.abs(mix.y - y) >= (tiles.height + h) / 2
         expect(besideTiles, `by ${spot}, on the mix`).toBe(true)
         if (spot === 'treehouse') continue
-        for (const nest of nests) expect(Math.abs(nest.x - x) < w / 2 && Math.abs(nest.y - y) < h / 2, `by ${spot}, on a nest`).toBe(false)
+        for (const [other, mat] of clearings)
+          if (other !== spot && other !== 'treehouse')
+            expect(Math.abs(mat.x - x) < wood.radius * 0.7 + w / 2 && Math.abs(mat.y - y) < wood.radius * 0.35 + h / 2, `by ${spot}, on ${other}`).toBe(false)
+        for (const nest of nests) expect(Math.abs(nest.x - x) < w * 0.4 && Math.abs(nest.y - y) < h / 2, `by ${spot}, on a nest`).toBe(false)
       }
     })
 

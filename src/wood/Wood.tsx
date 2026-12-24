@@ -44,7 +44,7 @@ export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: W
   )
   const mixAt = spots.get('mix')
   const treehouse = spots.get('treehouse')
-  const lanternAt = lantern && standsBy(lantern.in, { radius, spots, full }, tall)
+  const lanternAt = lantern && standsBy(lantern.in, { radius, spots, width, full }, tall)
 
   // What stands lower on the screen is nearer, so it is drawn later.
   const standing = [

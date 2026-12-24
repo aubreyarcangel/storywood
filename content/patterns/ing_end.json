@@ -571,7 +571,7 @@
     },
     {
       "id": "ing_end-5",
-      "approval": "approved",
+      "approval": "draft",
       "text": "She is kicking the ball.",
       "pattern": "ing_end",
       "patternWords": [
@@ -623,7 +623,7 @@
     },
     {
       "id": "ing_end-6",
-      "approval": "approved",
+      "approval": "draft",
       "text": "He is throwing the ball.",
       "pattern": "ing_end",
       "patternWords": [

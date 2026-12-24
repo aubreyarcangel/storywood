@@ -589,7 +589,7 @@
     },
     {
       "id": "ed_end-4",
-      "approval": "approved",
+      "approval": "draft",
       "text": "She kicked the ball.",
       "pattern": "ed_end",
       "patternWords": [
