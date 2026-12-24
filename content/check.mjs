@@ -1,6 +1,6 @@
 // Checks everything in this folder. Run: node content/check.mjs
 import { readFileSync, readdirSync } from 'node:fs';
-import { chainTry, rudeInTiles, spellingTries, wrongWithLine, wrongWithTry } from './kind-words.mjs';
+import { chainTry, keptStarts, rudeInTiles, spellingTries, wrongStart, wrongWithLine, wrongWithTry } from './kind-words.mjs';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
@@ -161,7 +161,10 @@ for (const p of patterns) {
     expect(!tiles.join('').startsWith(word), `${p.id}: the tiles for ${word} already spell it`);
   }
 
-  for (const { words: apart } of p.splitting?.groups ?? []) {
+  // The step shows the pattern's own example first.
+  if (p.splitting) expect(p.splitting.groups.some((group) => group.words.includes(p.example)), `${p.id}: its example ${p.example} is not among the words that come apart`);
+  for (const { hint, words: apart } of p.splitting?.groups ?? []) {
+    expect(hint?.trim(), `${p.id}: ${apart.join(', ')} come apart with no hint for a wrong tap`);
     for (const word of apart) {
       expect(p.words.includes(word), `${p.id}: ${word} comes apart, but is not one of its words`);
       const halves = halvesOf(word);
@@ -240,6 +243,14 @@ for (const p of patterns) {
     if (spare) expect(!rudeInTiles(word, spare, tiles), `${p.id}: the tiles for ${word} can be read as a rude word`);
   }
 }
+
+// Nor is what stands on the board while a word is half spelled.
+const spelled = [...patterns.flatMap((p) => p.spelling.map(({ word }) => word)), ...trickyWords.map(({ word }) => word.toLowerCase())];
+for (const word of new Set(spelled)) {
+  const start = wrongStart(word);
+  expect(start === keptStarts[word], start ? `spelling ${word} shows ${start} on the way` : `${word} no longer needs its place in keptStarts`);
+}
+for (const word of Object.keys(keptStarts)) expect(spelled.includes(word), `${word} is in keptStarts, but nobody spells it`);
 
 problems.forEach((problem) => console.error(problem));
 process.exit(problems.length ? 1 : 0);

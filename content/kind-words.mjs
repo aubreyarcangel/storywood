@@ -56,6 +56,20 @@ const rude = unscramble(`
  */
 const allowed = [];
 
+/**
+ * Spelling words that show a word from the lists while they are half built: *made* shows *mad* until the e goes in.
+ * Nobody says it, and the next letter ends it. A new one stops the check until it is spelled no more or is put here, which is the owner's to say.
+ * These were found on 2026-12-24 and wait for that answer.
+ */
+export const keptStarts = {
+  made: 'mad',
+  robe: 'rob',
+  paint: 'pain',
+  painted: 'pain',
+  scarf: 'scar',
+  pool: 'poo',
+};
+
 function unscramble(text) {
   return text.replace(/[a-z]/g, (letter) => String.fromCharCode(((letter.charCodeAt(0) - 97 + 13) % 26) + 97)).split(/\s+/).filter(Boolean);
 }
@@ -121,10 +135,15 @@ export function spellingTries(word, spare, only) {
   return [...word].flatMap((letter, i) => (!only || only === letter ? [word.slice(0, i) + spare + word.slice(i + 1)] : []));
 }
 
+/** The first start of a word that is itself a word from the lists, as a child sees it with some letters still to come. */
+export function wrongStart(word) {
+  return [...word].map((_, i) => word.slice(0, i)).find((start) => start.length > 1 && wrongWith(start));
+}
+
 /** Three or more letters a child may read as a rude word: side by side in the tray, or put in so far with the spare next. */
 export function rudeInTiles(word, spare, tiles) {
   const tray = tiles.join('');
-  // Not the right letters alone: the start of *pool* cannot be helped, and more letters follow.
+  // Not the right letters alone: `wrongStart` looks at those.
   const seen = [...word].map((_, i) => word.slice(0, i) + spare);
   for (let i = 0; i < tray.length; i++) for (let size = 3; i + size <= tray.length; size++) seen.push(tray.slice(i, i + size));
   return seen.find((made) => made.length > 2 && rude.includes(made));

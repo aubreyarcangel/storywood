@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { chainTry, rudeInTiles, spellingTries, wrongWith, wrongWithLine, wrongWithTry } from '../../content/kind-words.mjs'
+import { chainTry, rudeInTiles, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from '../../content/kind-words.mjs'
 
 const real = (word: string) => word === 'as'
 
@@ -29,4 +29,11 @@ it('finds what a wrong tile makes, by eye and by ear', () => {
 it('reads a tray as a child might, side by side', () => {
   expect(rudeInTiles('fat', 'r', ['f', 'a', 'r', 't'])).toBe('fart')
   expect(rudeInTiles('cat', 'm', ['t', 'm', 'c', 'a'])).toBeUndefined()
+})
+
+it('finds a bad word in the start of a kind one', () => {
+  expect(wrongStart('made')).toBe('mad')
+  expect(wrongStart('butter')).toBe('butt')
+  expect(wrongStart('light')).toBeUndefined()
+  expect(wrongStart('bad')).toBeUndefined()
 })
