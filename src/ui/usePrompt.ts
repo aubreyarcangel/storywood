@@ -1,16 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Speech } from '../voice/speech'
 import { hush, say } from '../voice/voice'
+import { useAskAgain } from './useAskAgain'
 
 /**
  * Asks something out loud when the screen opens, and again when the child wants. `heard` turns true once the child has
- * heard all of it. Until then nothing may be answered or scored.
+ * heard all of it. Until then nothing may be answered or scored. Until it is `answered`, a child who leaves the app and comes
+ * back hears it again.
  */
-export function usePrompt(...speech: readonly Speech[]) {
+export function usePrompt(speech: readonly Speech[], answered = false) {
   const [heard, setHeard] = useState(false)
   const [unheard, setUnheard] = useState(false)
   const latest = useRef(speech)
-  const missed = useRef(false)
   useEffect(() => {
     latest.current = speech
   })
@@ -18,9 +19,9 @@ export function usePrompt(...speech: readonly Speech[]) {
   const ask = useCallback(async () => {
     setUnheard(false)
     const result = await say(...latest.current)
-    if (result !== 'cut') missed.current = result === 'unheard'
     if (result === 'heard') setHeard(true)
     if (result === 'unheard') setUnheard(true)
+    return result
   }, [])
 
   useEffect(() => {
@@ -28,15 +29,7 @@ export function usePrompt(...speech: readonly Speech[]) {
     return hush
   }, [ask])
 
-  // A child who comes back to a question that was cut off hears it again, without having to know to ask. It reads
-  // `missed` and not `unheard`, because an iPad can stop the app before React has drawn the change.
-  useEffect(() => {
-    const comeBack = () => {
-      if (!document.hidden && missed.current) void ask()
-    }
-    document.addEventListener('visibilitychange', comeBack)
-    return () => document.removeEventListener('visibilitychange', comeBack)
-  }, [ask])
+  useAskAgain(ask, answered)
 
   return { heard, unheard, ask: () => void ask() }
 }
