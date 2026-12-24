@@ -10,4 +10,5 @@ function Icon({ d }: { d: string }) {
 export const BackIcon = () => <Icon d="M14.5 5 7.5 12l7 7" />
 export const NextIcon = () => <Icon d="M5 12h13M12.5 6l6 6-6 6" />
 export const HearIcon = () => <Icon d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" />
+export const BookIcon = () => <Icon d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 1.5 8.5 1.5s5-2 8.5-1.5V5C17 4.5 14 5 12 6.5v13" />
 export const AgainIcon = () => <Icon d="M19 12a7 7 0 1 1-2.2-5.1M19 4v4h-4" />

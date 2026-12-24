@@ -457,7 +457,7 @@
     },
     {
       "id": "soft_c-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mice have a pencil.",
       "pattern": "soft_c",
       "patternWords": [
@@ -864,7 +864,7 @@
     },
     {
       "id": "soft_c-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The nice dog and the mice dance on the ice.",
       "pattern": "soft_c",
       "patternWords": [

@@ -390,7 +390,7 @@
   "sentences": [
     {
       "id": "ew-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The newt is on the rock.",
       "pattern": "ew",
       "patternWords": [
@@ -848,7 +848,7 @@
     },
     {
       "id": "ew-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goose threw the ball to the newt.",
       "pattern": "ew",
       "patternWords": [

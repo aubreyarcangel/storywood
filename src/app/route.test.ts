@@ -8,6 +8,8 @@ it('reads back every address it writes', () => {
     { place: 'pattern', id: 'short-a' },
     { place: 'sentences' },
     { place: 'sentences', id: 'sh' },
+    { place: 'words' },
+    { place: 'words', id: 'sh' },
     { place: 'story', id: 'the-fox' },
     { place: 'check', id: 'short-a' },
     { place: 'mix' },

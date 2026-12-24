@@ -78,6 +78,7 @@ export function settleDays(record: ReadingRecord, today: Day): ReadingRecord {
         ...settleOptional('practicedOn', word.practicedOn),
       })),
     }),
+    ...(record.wordsMade && { wordsMade: mapValues(record.wordsMade, settle) }),
     ...(record.checksInARow && { checksInARow: { ...record.checksInARow, on: settle(record.checksInARow.on) } }),
   }
 }
@@ -109,6 +110,7 @@ function readingRecord(value: unknown): ReadingRecord {
     bookmarks: object(raw.bookmarks),
     trickyWords: mapValues(object(raw.trickyWords), day),
     ...(raw.trickyWordChecks !== undefined && { trickyWordChecks: mapValues(object(raw.trickyWordChecks), trickyWordRecord) }),
+    ...(raw.wordsMade !== undefined && { wordsMade: mapValues(object(raw.wordsMade), day) }),
     ...(raw.checksInARow !== undefined && { checksInARow: checksInARow(raw.checksInARow) }),
   }
 }
@@ -153,7 +155,7 @@ function patternRecord(value: unknown): PatternRecord {
 
 function place(value: unknown): PatternRecord['place'] {
   const raw = object(value)
-  return { on: day(raw.on), stepsDone: count(raw.stepsDone), ...(raw.misses !== undefined && { misses: misses(raw.misses) }) }
+  return { on: day(raw.on), stepsDone: count(raw.stepsDone), ...(raw.chains !== undefined && { chains: list(raw.chains).map(count) }), ...(raw.misses !== undefined && { misses: misses(raw.misses) }) }
 }
 
 function misses(value: unknown): Misses {

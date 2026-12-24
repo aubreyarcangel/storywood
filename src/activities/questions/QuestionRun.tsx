@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import type { ClearingId, Pattern } from '../../content/types'
+import type { ClearingId, Pattern, Word } from '../../content/types'
 import type { Answer } from '../../record'
 import { StepsScreen } from '../../ui/StepsScreen'
 import { sayLine } from '../../voice/speech'
@@ -24,13 +24,15 @@ interface Props {
   questions: readonly PatternQuestion[]
   /** The first answer to each question, in order. A child who leaves early never gets here. */
   onFinish(answers: readonly Answer[]): void
+  /** A word the child made from letters, whether or not there was a miss on the way. */
+  onMade(word: Word): void
   onLeave(): void
   /** What shows after the last question. */
   end(answers: readonly Answer[]): ReactNode
 }
 
 /** A few questions one after another, each asked once, with no lesson first. */
-export function QuestionRun({ clearing, opening, questions, onFinish, onLeave, end }: Props) {
+export function QuestionRun({ clearing, opening, questions, onFinish, onMade, onLeave, end }: Props) {
   const [at, setAt] = useState<number | 'opening'>('opening')
   const answers = useRef<Answer[]>([])
 
@@ -53,7 +55,7 @@ export function QuestionRun({ clearing, opening, questions, onFinish, onLeave, e
   return (
     <StepsScreen clearing={clearing} done={done} of={questions.length} name="questions" onLeave={onLeave}>
       {asked ? (
-        <Ask key={at} {...asked} onAnswer={(answer) => answers.current.push(answer)} onDone={() => next(done)} />
+        <Ask key={at} {...asked} onMade={onMade} onAnswer={(answer) => answers.current.push(answer)} onDone={() => next(done)} />
       ) : (
         <div className="question">{at === 'opening' ? <h1 className="sign">{opening}</h1> : end(answers.current)}</div>
       )}
@@ -61,13 +63,13 @@ export function QuestionRun({ clearing, opening, questions, onFinish, onLeave, e
   )
 }
 
-function Ask({ question, pattern, ...calls }: PatternQuestion & QuestionProps) {
+function Ask({ question, pattern, onMade, ...calls }: PatternQuestion & QuestionProps & Pick<Props, 'onMade'>) {
   switch (question.kind) {
     case 'pair':
       return <PairQuestion shown={question.shown} asked={question.asked} why={question.why} lit={pattern} {...calls} />
     case 'chain':
-      return <ChainQuestion from={question.from} step={question.step} pattern={pattern} {...calls} />
+      return <ChainQuestion from={question.from} step={question.step} pattern={pattern} onSolved={() => onMade(question.step.word)} {...calls} />
     case 'spelling':
-      return <SpellingQuestion spelling={question.spelling} pattern={pattern} {...calls} />
+      return <SpellingQuestion spelling={question.spelling} pattern={pattern} onSolved={() => onMade(question.spelling.word)} {...calls} />
   }
 }

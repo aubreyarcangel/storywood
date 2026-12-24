@@ -72,6 +72,10 @@ test('the lantern offers a mix, six questions go back and forth, and it ends wit
   for (let done = 0; done < 6; done++) words.push(await answer(page, voice.spoken, done, done === 0))
   expect(new Set(words).size).toBe(6)
 
+  // The three spelled words, which come second each time, are in the child's word book.
+  const made = await page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.wordsMade)
+  expect(Object.keys(made)).toEqual(words.filter((_, at) => at % 2 === 1))
+
   // A miss does not come back, so there are never more than six.
   await expect(page.getByRole('heading', { name: 'You did it!' })).toBeVisible()
   await expectReadable(page)

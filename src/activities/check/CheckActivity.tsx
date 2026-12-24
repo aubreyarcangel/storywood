@@ -24,6 +24,7 @@ export function CheckActivity({ pattern, round, report, onLeave, onPractice }: P
       clearing={pattern.clearing}
       opening={checkLines.begin}
       questions={questions}
+      onMade={({ text }) => report({ type: 'word made', word: text })}
       onFinish={(answers) => report({ type: 'check finished', pattern: pattern.id, answers })}
       onLeave={onLeave}
       end={(answers) => <Result passed={hasPassed(answers)} onLeave={onLeave} onPractice={onPractice} />}

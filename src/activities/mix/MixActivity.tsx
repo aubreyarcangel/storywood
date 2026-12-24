@@ -25,6 +25,7 @@ export function MixActivity({ patterns, opening, report, onLeave }: Props) {
       opening={opening}
       questions={questions}
       onFinish={(answers) => report({ type: 'mix finished', answers: answers.map((answer, i) => ({ pattern: questions[i]!.pattern.id, answer })) })}
+      onMade={({ text }) => report({ type: 'word made', word: text })}
       onLeave={onLeave}
       end={() => <End onLeave={onLeave} />}
     />

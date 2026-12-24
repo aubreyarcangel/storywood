@@ -28,12 +28,14 @@ function busyRecord() {
     trickyWords: each(tricky, () => day),
     trickyWordChecks: each(tricky, (at) => ({ steps: at % 4, gapFrom: day, checkedOn: day, wantsPractice: at % 2 === 0 })),
     checksInARow: { on: day, count: 2 },
+    // One is in a lesson, and one has left them all.
+    wordsMade: { ship: day, zebra: day },
   }
 }
 
 const PLACES = [
   '', 'children', 'grown-ups', 'treehouse', 'starting-check', 'sentences', 'sentences/sh', 'clearing/short-vowels',
-  'pattern/short-a', 'pattern/short-vowels', 'pattern/sh', 'pattern/a_e', 'check/short-a', 'check/ck', 'mix', 'story/the-cake', 'story/the-note',
+  'pattern/short-a', 'pattern/short-vowels', 'pattern/sh', 'pattern/a_e', 'check/short-a', 'check/ck', 'mix', 'words', 'words/sh', 'story/the-cake', 'story/the-note',
 ]
 
 async function saveFor(page: Page, record: unknown) {

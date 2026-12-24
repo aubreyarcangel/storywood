@@ -56,6 +56,23 @@ comes first here too (the owner, 2026-12-24). But a first sentence can bring thr
 only looking at it in one study of kindergartners (Colenbrander and others, 2022, as Story Time's teaching notes report it). The days, the six and the turns are
 design judgement.
 
+## Words made
+
+- A word is kept the first time a child makes it from letters: in the lesson, in a chain, in the spelling, in a later check or in a mix. A miss
+  on the way does not matter. Words only tapped are not kept, and neither are tricky words, which come back in their own way.
+- It decides nothing about what is known, and nothing takes a word away. A word that leaves the lessons stays saved and does not show.
+- A pattern's words are all those it asks a child to make (`made-words.ts`). Two patterns can share a word, such as *cat* in short a and in *c or k*, and then making it
+  once counts in both. So no count changes when another pattern is added. The treehouse's total counts each word once.
+- A page shows once the child has met its pattern and made a word of it.
+- **A sitting asks for new words first,** as in Spell Book: the two chains with the most words not made yet, then four words to spell, new ones first.
+  `plan.test.ts` holds that every pattern can be filled this way. A sitting that stopped partway keeps its chains.
+- Words made one after another stand side by side, and some would read badly so. The book keeps them apart (`inKindOrder`), from the list the reading
+  sheets use and `apart` in `content/word-book-lines.json`.
+- Words made before this was added were never saved, so a child who has played already starts with an empty book.
+
+Spell Book also keeps words the child only found by ear, shows the newest first and says when a page is full. Here words stand in the order they were made, and a full page has green thread and no message. These are design judgement, to keep it calm. Nobody has studied whether such a collection helps
+children read; it is here because it worked well in Spell Book.
+
 ## The mix
 
 A **mix** is six questions that go back and forth between three patterns: find a word, spell a word, by turns. It opens from three wooden

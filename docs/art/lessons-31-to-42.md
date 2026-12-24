@@ -251,18 +251,18 @@ In every set:
   3. the cat, awake and happy, is in the air, jumping up from the grass onto the same porch.
   4. the cat lies curled up in the same way on a maple bench in the meadow; no house and no porch.
 
-"The girl can twirl with the bird."
+"The shark can twirl with the bird."
 - cards/er-9.png, a set of four:
-  1. the girl spins on her toes, her skirt flaring out, and the bird, large, spins beside her with its wings out.
-  2. the same with the goat instead of the girl.
-  3. the girl and the bird swim side by side in blue water, only their upper halves showing, with little splashes.
+  1. the shark spins round on the tip of its tail, and the bird, large, spins beside it with its wings out.
+  2. the same with the goat instead of the shark.
+  3. the shark and the bird stand side by side on a small round maple stage and sing, mouths open; nobody spins.
   4. the first again with the bee, large, instead of the bird.
 
-"The shark can surf with the bird."
+"The girl can surf with the bird."
 - cards/er-10.png, a set of four:
-  1. the shark and the bird stand together on one yellow surfboard on a small, gentle blue wave, laughing.
-  2. the same with the stork instead of the shark.
-  3. the shark and the bird stand side by side on a small round maple stage and sing; no water and no surfboard.
+  1. the girl and the bird stand together on one yellow surfboard on a small, gentle blue wave, laughing.
+  2. the same with the shark instead of the girl.
+  3. the girl and the bird swim side by side in blue water, only their upper halves showing, with little splashes; no surfboard.
   4. the first again with the bat instead of the bird.
 
 "The donkey and the turkey play hockey."

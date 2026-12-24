@@ -113,6 +113,10 @@ grows as the pattern becomes known. It is never sad and
 never leaves.
 _Avoid_: Pet, character, prize
 
+**Word book**:
+Where every word a child has made from letters is kept, on a page for each pattern. It only grows, and decides nothing about what is known.
+_Avoid_: Spell book, collection, score
+
 **Shelf**:
 Where the stories a child has finished are kept to read again.
 _Avoid_: Library, collection

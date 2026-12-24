@@ -453,7 +453,7 @@
     },
     {
       "id": "er-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The girl can turn the ship.",
       "pattern": "er",
       "patternWords": [
@@ -559,7 +559,7 @@
     },
     {
       "id": "er-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat can curl up on the porch.",
       "pattern": "er",
       "patternWords": [
@@ -834,61 +834,10 @@
     {
       "id": "er-9",
       "approval": "approved",
-      "text": "The girl can twirl with the bird.",
+      "text": "The shark can twirl with the bird.",
       "pattern": "er",
       "patternWords": [
-        "girl",
         "twirl",
-        "bird"
-      ],
-      "needs": [
-        "short-a",
-        "short-vowels",
-        "th",
-        "start-blends",
-        "er"
-      ],
-      "trickyWords": [
-        "the"
-      ],
-      "picture": {
-        "kind": "drawn",
-        "id": "girl-can-twirl-with-bird"
-      },
-      "wrong": [
-        {
-          "from": "girl",
-          "to": "goat",
-          "picture": {
-            "kind": "drawn",
-            "id": "goat-can-twirl-with-bird"
-          }
-        },
-        {
-          "from": "twirl",
-          "to": "swim",
-          "picture": {
-            "kind": "drawn",
-            "id": "girl-can-swim-with-bird"
-          }
-        },
-        {
-          "from": "bird",
-          "to": "bee",
-          "picture": {
-            "kind": "drawn",
-            "id": "girl-can-twirl-with-bee"
-          }
-        }
-      ]
-    },
-    {
-      "id": "er-10",
-      "approval": "approved",
-      "text": "The shark can surf with the bird.",
-      "pattern": "er",
-      "patternWords": [
-        "surf",
         "bird"
       ],
       "needs": [
@@ -896,6 +845,7 @@
         "short-vowels",
         "sh",
         "th",
+        "start-blends",
         "ar",
         "er"
       ],
@@ -904,19 +854,19 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "shark-can-surf-with-bird"
+        "id": "shark-can-twirl-with-bird"
       },
       "wrong": [
         {
           "from": "shark",
-          "to": "stork",
+          "to": "goat",
           "picture": {
             "kind": "drawn",
-            "id": "stork-can-surf-with-bird"
+            "id": "goat-can-twirl-with-bird"
           }
         },
         {
-          "from": "surf",
+          "from": "twirl",
           "to": "sing",
           "picture": {
             "kind": "drawn",
@@ -925,10 +875,60 @@
         },
         {
           "from": "bird",
+          "to": "bee",
+          "picture": {
+            "kind": "drawn",
+            "id": "shark-can-twirl-with-bee"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er-10",
+      "approval": "approved",
+      "text": "The girl can surf with the bird.",
+      "pattern": "er",
+      "patternWords": [
+        "girl",
+        "surf",
+        "bird"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "er"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "girl-can-surf-with-bird"
+      },
+      "wrong": [
+        {
+          "from": "girl",
+          "to": "shark",
+          "picture": {
+            "kind": "drawn",
+            "id": "shark-can-surf-with-bird"
+          }
+        },
+        {
+          "from": "surf",
+          "to": "swim",
+          "picture": {
+            "kind": "drawn",
+            "id": "girl-can-swim-with-bird"
+          }
+        },
+        {
+          "from": "bird",
           "to": "bat",
           "picture": {
             "kind": "drawn",
-            "id": "shark-can-surf-with-bat"
+            "id": "girl-can-surf-with-bat"
           }
         }
       ]
