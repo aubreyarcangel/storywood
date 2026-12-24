@@ -42,7 +42,7 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
     if (after === before) return
     setRound(after)
 
-    if (action.type === 'taught') report({ type: 'tricky word taught', word: before.toTeach[0]!.word.text })
+    if (action.type === 'taught' && action.heard) report({ type: 'tricky word taught', word: before.toTeach[0]!.word.text })
     if (action.type === 'read') void say(sayLine(lines.whichPicture))
     if (action.type !== 'pick') return
 

@@ -6,8 +6,8 @@ import { usePrompt } from './usePrompt'
 
 interface Props {
   tricky: TrickyWord
-  /** The child has heard it and is ready to go on. */
-  onNext: () => void
+  /** The child goes on. It counts as taught only if they heard it, but having no sound never stops them reading. */
+  onNext: (heard: boolean) => void
 }
 
 /** Teaches one tricky word by itself: the word, what its odd letters say, and the word again. Give each word a `key`. */
@@ -23,7 +23,7 @@ export function TrickyWordCard({ tricky: { word, line, oddAt }, onNext }: Props)
           </span>
         ))}
       </h1>
-      <div className="next-place">{heard && <NextButton onNext={onNext} />}</div>
+      <div className="next-place">{(heard || unheard) && <NextButton onNext={() => onNext(heard)} />}</div>
     </section>
   )
 }

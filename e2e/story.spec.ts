@@ -60,3 +60,16 @@ test('leaving a story partway loses nothing', async ({ page }) => {
   await page.getByRole('button', { name: /The Cake/ }).click()
   await expect(page.getByText('2 of 5')).toBeVisible()
 })
+
+test('having no sound does not keep a child from reading, and teaches no tricky words', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await addChild(page, 'Ada')
+  await voice.silence(true)
+  await tap(page, 'Treehouse')
+  await page.getByRole('button', { name: /The Cake/ }).click()
+  await page.getByRole('button', { name: 'I found someone' }).click()
+  await readTo(page, 6)
+  await expect(page.getByText('The pictures come when you have read the story.')).toBeVisible()
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('storywood') ?? '{}'))
+  expect(saved.children[0].record.trickyWords).toEqual({})
+})

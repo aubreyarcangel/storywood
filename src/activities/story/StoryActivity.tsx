@@ -58,8 +58,8 @@ export function StoryActivity(props: Props) {
         <TrickyWordCard
           key={teaching}
           tricky={trickyWord(teaching)}
-          onNext={() => {
-            onWordTaught(teaching)
+          onNext={(heard) => {
+            if (heard) onWordTaught(teaching)
             send({ type: 'word-taught' })
           }}
         />

@@ -112,8 +112,8 @@ function StepScreen({ step, pattern, onTrickyTaught, onDone }: StepProps) {
           {(tricky, next) => (
             <TrickyWordCard
               tricky={tricky}
-              onNext={() => {
-                onTrickyTaught(tricky.word.text)
+              onNext={(heard) => {
+                if (heard) onTrickyTaught(tricky.word.text)
                 next()
               }}
             />

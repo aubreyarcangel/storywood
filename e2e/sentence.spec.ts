@@ -58,6 +58,8 @@ test('a double tap on Next does not skip the reading', async ({ page }) => {
 
 test('a child makes a silly sentence, changes it, and goes back to reading', async ({ page }) => {
   await giveVoice(page)
+  // The same words every time. Some have only one place to be, and then the last blank fills itself.
+  await page.addInitScript(() => (Math.random = () => 0.999))
   await openSentence(page)
   await page.getByRole('button', { name: 'Make a silly sentence' }).click()
   await expect(page.getByText('Who?')).toBeVisible()

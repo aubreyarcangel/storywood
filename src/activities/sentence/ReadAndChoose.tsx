@@ -20,7 +20,7 @@ export function ReadAndChoose({ round, onPlay, onNext, onSilly }: Props) {
 
   if (phase === 'tricky-words') {
     const tricky = round.toTeach[0]!
-    return <TrickyWordCard key={tricky.word.text} tricky={tricky} onNext={() => onPlay({ type: 'taught' })} />
+    return <TrickyWordCard key={tricky.word.text} tricky={tricky} onNext={(heard) => onPlay({ type: 'taught', heard })} />
   }
 
   return (

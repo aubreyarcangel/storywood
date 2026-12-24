@@ -30,7 +30,7 @@ export interface Round {
 }
 
 export type RoundAction =
-  | { type: 'taught' }
+  | { type: 'taught'; heard: boolean }
   | { type: 'heard'; word: string }
   | { type: 'read' }
   | { type: 'pick'; choice: number }
