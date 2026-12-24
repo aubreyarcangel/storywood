@@ -253,6 +253,7 @@ export const sets: readonly PictureSet[] = [
       'pieces/things-55-4': [['mop', 'dinner', 'cut-cake'], ['knitting-scarf', 'knitting-sock', 'half-gift']],
       'pieces/jobs-55-1': [['doctor', 'teacher', 'farmer', 'painter'], ['baker', 'sailor', 'swimmer']],
       'pieces/colors-55-1': [['blue-hat', 'purple-hat', 'purple-boot', 'red-ring', 'silver-ring'], ['silver-bell', 'red-book', 'red-sock', 'pony']],
+      'pieces/colors-55-2': ['blue-collar', 'blue-square', 'green-earmuffs', 'red-chair', 'blue-chair'],
       'places/places-55-1': [['table', 'puddle', 'tractor'], ['ladder', 'stairs', 'half-bike']],
     },
     several: {
