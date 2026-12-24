@@ -852,14 +852,14 @@
       ],
       "needs": [
         "short-a",
+        "short-vowels",
         "ou",
         "joined",
         "oo",
         "oi"
       ],
       "trickyWords": [
-        "the",
-        "in"
+        "the"
       ],
       "picture": {
         "kind": "drawn",

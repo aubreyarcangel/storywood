@@ -579,14 +579,14 @@
         "ice"
       ],
       "needs": [
+        "short-vowels",
         "i_e",
         "oo",
         "soft_c"
       ],
       "trickyWords": [
         "the",
-        "is",
-        "on"
+        "is"
       ],
       "picture": {
         "kind": "scene",
@@ -809,14 +809,14 @@
         "ice"
       ],
       "needs": [
+        "short-vowels",
         "i_e",
         "ai",
         "soft_c"
       ],
       "trickyWords": [
         "the",
-        "is",
-        "in"
+        "is"
       ],
       "picture": {
         "kind": "scene",

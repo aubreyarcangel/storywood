@@ -646,13 +646,13 @@
         "seat"
       ],
       "needs": [
+        "short-vowels",
         "sh",
         "open",
         "ea"
       ],
       "trickyWords": [
         "is",
-        "on",
         "the"
       ],
       "picture": {
@@ -929,6 +929,7 @@
         "beach"
       ],
       "needs": [
+        "short-vowels",
         "ch",
         "start-blends",
         "ee",
@@ -936,8 +937,7 @@
       ],
       "trickyWords": [
         "the",
-        "and",
-        "on"
+        "and"
       ],
       "picture": {
         "kind": "drawn",
