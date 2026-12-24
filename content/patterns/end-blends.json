@@ -1,0 +1,1006 @@
+{
+  "id": "end-blends",
+  "approval": "draft",
+  "order": 14,
+  "grade": "1",
+  "label": "st mp",
+  "spokenName": "Two sounds at the end.",
+  "clearing": "short-vowels",
+  "example": "nest",
+  "graphemes": [
+    "s t",
+    "n d",
+    "m p",
+    "n t",
+    "l k",
+    "f t",
+    "l p",
+    "l t",
+    "s k",
+    "p t"
+  ],
+  "where": "end",
+  "source": "Spell Book, where the owner approved it, without cost, lump and test. New here: sand, land, pond, desk, camp, stamp, belt, raft, and the sentences",
+  "lesson": {
+    "lines": [
+      "Two sounds at the end, said fast: s, t, st, as in nest."
+    ],
+    "words": [
+      "nest",
+      "lamp",
+      "hand"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "s",
+    "t",
+    "n",
+    "d",
+    "m",
+    "p",
+    "l",
+    "k",
+    "f"
+  ],
+  "words": [
+    "nest",
+    "hand",
+    "lamp",
+    "milk",
+    "gift",
+    "tent",
+    "ant",
+    "help",
+    "best",
+    "last",
+    "fast",
+    "send",
+    "jump",
+    "plant",
+    "lift",
+    "list",
+    "band",
+    "sand",
+    "land",
+    "pond",
+    "desk",
+    "camp",
+    "stamp",
+    "belt",
+    "raft"
+  ],
+  "pairs": [
+    {
+      "word": "tent",
+      "other": "ten"
+    },
+    {
+      "word": "lamp",
+      "other": "lap"
+    },
+    {
+      "word": "nest",
+      "other": "net"
+    },
+    {
+      "word": "raft",
+      "other": "rat"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "tent",
+        "others": [
+          "ten",
+          "test"
+        ]
+      },
+      {
+        "word": "lamp",
+        "others": [
+          "lap",
+          "land",
+          "lump"
+        ]
+      },
+      {
+        "word": "nest",
+        "others": [
+          "net",
+          "next",
+          "neck"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "ten",
+      "steps": [
+        {
+          "word": "tent",
+          "decoy": "p"
+        },
+        {
+          "word": "sent",
+          "decoy": "f"
+        },
+        {
+          "word": "send",
+          "decoy": "p"
+        },
+        {
+          "word": "sand",
+          "decoy": "o"
+        },
+        {
+          "word": "hand",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "net",
+      "steps": [
+        {
+          "word": "nest",
+          "decoy": "f"
+        },
+        {
+          "word": "best",
+          "decoy": "d"
+        },
+        {
+          "word": "rest",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "lap",
+      "steps": [
+        {
+          "word": "lamp",
+          "decoy": "n"
+        },
+        {
+          "word": "camp",
+          "decoy": "b"
+        },
+        {
+          "word": "ramp",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "gift",
+      "steps": [
+        {
+          "word": "lift",
+          "decoy": "n"
+        },
+        {
+          "word": "list",
+          "decoy": "m"
+        },
+        {
+          "word": "last",
+          "decoy": "e"
+        },
+        {
+          "word": "fast",
+          "decoy": "g"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "nest",
+      "tiles": [
+        "o",
+        "s",
+        "t",
+        "e",
+        "n"
+      ]
+    },
+    {
+      "word": "hand",
+      "tiles": [
+        "d",
+        "a",
+        "r",
+        "h",
+        "n"
+      ]
+    },
+    {
+      "word": "lamp",
+      "tiles": [
+        "m",
+        "w",
+        "a",
+        "l",
+        "p"
+      ]
+    },
+    {
+      "word": "milk",
+      "tiles": [
+        "m",
+        "k",
+        "i",
+        "u",
+        "l"
+      ]
+    },
+    {
+      "word": "gift",
+      "tiles": [
+        "f",
+        "t",
+        "g",
+        "i",
+        "b"
+      ]
+    },
+    {
+      "word": "tent",
+      "tiles": [
+        "h",
+        "t",
+        "n",
+        "t",
+        "e"
+      ]
+    },
+    {
+      "word": "ant",
+      "tiles": [
+        "g",
+        "n",
+        "t",
+        "a"
+      ]
+    },
+    {
+      "word": "help",
+      "tiles": [
+        "l",
+        "p",
+        "e",
+        "k",
+        "h"
+      ]
+    },
+    {
+      "word": "best",
+      "tiles": [
+        "e",
+        "t",
+        "s",
+        "b",
+        "o"
+      ]
+    },
+    {
+      "word": "last",
+      "tiles": [
+        "a",
+        "t",
+        "l",
+        "s",
+        "o"
+      ]
+    },
+    {
+      "word": "fast",
+      "tiles": [
+        "f",
+        "s",
+        "r",
+        "a",
+        "t"
+      ]
+    },
+    {
+      "word": "send",
+      "tiles": [
+        "s",
+        "n",
+        "d",
+        "e",
+        "w"
+      ]
+    },
+    {
+      "word": "jump",
+      "tiles": [
+        "u",
+        "p",
+        "j",
+        "m",
+        "g"
+      ]
+    },
+    {
+      "word": "plant",
+      "tiles": [
+        "l",
+        "n",
+        "b",
+        "t",
+        "a",
+        "p"
+      ]
+    },
+    {
+      "word": "lift",
+      "tiles": [
+        "h",
+        "f",
+        "l",
+        "t",
+        "i"
+      ]
+    },
+    {
+      "word": "list",
+      "tiles": [
+        "i",
+        "l",
+        "s",
+        "g",
+        "t"
+      ]
+    },
+    {
+      "word": "band",
+      "tiles": [
+        "b",
+        "n",
+        "a",
+        "d",
+        "o"
+      ]
+    },
+    {
+      "word": "sand",
+      "tiles": [
+        "s",
+        "n",
+        "a",
+        "k",
+        "d"
+      ]
+    },
+    {
+      "word": "land",
+      "tiles": [
+        "d",
+        "n",
+        "a",
+        "l",
+        "o"
+      ]
+    },
+    {
+      "word": "pond",
+      "tiles": [
+        "p",
+        "n",
+        "b",
+        "o",
+        "d"
+      ]
+    },
+    {
+      "word": "desk",
+      "tiles": [
+        "b",
+        "s",
+        "k",
+        "e",
+        "d"
+      ]
+    },
+    {
+      "word": "camp",
+      "tiles": [
+        "m",
+        "a",
+        "c",
+        "p",
+        "o"
+      ]
+    },
+    {
+      "word": "stamp",
+      "tiles": [
+        "g",
+        "s",
+        "t",
+        "p",
+        "a",
+        "m"
+      ]
+    },
+    {
+      "word": "belt",
+      "tiles": [
+        "l",
+        "k",
+        "e",
+        "t",
+        "b"
+      ]
+    },
+    {
+      "word": "raft",
+      "tiles": [
+        "a",
+        "f",
+        "o",
+        "r",
+        "t"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "end-blends-1",
+      "approval": "draft",
+      "text": "The ant is on the tent.",
+      "pattern": "end-blends",
+      "patternWords": [
+        "ant",
+        "tent"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "ant",
+        "relation": "on",
+        "place": "tent"
+      },
+      "wrong": [
+        {
+          "from": "ant",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "tent"
+          }
+        },
+        {
+          "from": "tent",
+          "to": "desk",
+          "picture": {
+            "kind": "scene",
+            "who": "ant",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "tent",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "ant",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end-blends-2",
+      "approval": "draft",
+      "text": "The duck is in the pond.",
+      "pattern": "end-blends",
+      "patternWords": [
+        "pond"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "end-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "duck",
+        "relation": "in",
+        "place": "pond"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "in",
+            "place": "pond"
+          }
+        },
+        {
+          "from": "pond",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "in",
+            "place": "tub"
+          }
+        },
+        {
+          "from": "pond",
+          "to": "nest",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "in",
+            "place": "nest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end-blends-3",
+      "approval": "draft",
+      "text": "The hen is in the nest.",
+      "pattern": "end-blends",
+      "patternWords": [
+        "nest"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hen",
+        "relation": "in",
+        "place": "nest"
+      },
+      "wrong": [
+        {
+          "from": "hen",
+          "to": "ant",
+          "picture": {
+            "kind": "scene",
+            "who": "ant",
+            "relation": "in",
+            "place": "nest"
+          }
+        },
+        {
+          "from": "nest",
+          "to": "tent",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "in",
+            "place": "tent"
+          }
+        },
+        {
+          "from": "nest",
+          "to": "net",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "in",
+            "place": "net"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end-blends-4",
+      "approval": "draft",
+      "text": "The lamp is on the desk.",
+      "pattern": "end-blends",
+      "patternWords": [
+        "lamp",
+        "desk"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "lamp",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "lamp",
+          "to": "plant",
+          "picture": {
+            "kind": "scene",
+            "who": "plant",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "lamp",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "rug",
+          "picture": {
+            "kind": "scene",
+            "who": "lamp",
+            "relation": "on",
+            "place": "rug"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end-blends-5",
+      "approval": "draft",
+      "text": "The dog has a gift.",
+      "pattern": "end-blends",
+      "patternWords": [
+        "gift"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dog",
+        "relation": "has",
+        "place": "gift"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "has",
+            "place": "gift"
+          }
+        },
+        {
+          "from": "gift",
+          "to": "plant",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "plant"
+          }
+        },
+        {
+          "from": "gift",
+          "to": "lamp",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "lamp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end-blends-6",
+      "approval": "draft",
+      "text": "The frog is on the raft.",
+      "pattern": "end-blends",
+      "patternWords": [
+        "raft"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "end-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "frog",
+        "relation": "on",
+        "place": "raft"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "ant",
+          "picture": {
+            "kind": "scene",
+            "who": "ant",
+            "relation": "on",
+            "place": "raft"
+          }
+        },
+        {
+          "from": "raft",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "raft",
+          "to": "sled",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "sled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end-blends-7",
+      "approval": "draft",
+      "text": "The crab is on the sand.",
+      "pattern": "end-blends",
+      "patternWords": [
+        "sand"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "end-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "crab",
+        "relation": "on",
+        "place": "sand"
+      },
+      "wrong": [
+        {
+          "from": "crab",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "sand"
+          }
+        },
+        {
+          "from": "sand",
+          "to": "tent",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "on",
+            "place": "tent"
+          }
+        },
+        {
+          "from": "sand",
+          "to": "raft",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "on",
+            "place": "raft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end-blends-8",
+      "approval": "draft",
+      "text": "The king has a red belt.",
+      "pattern": "end-blends",
+      "patternWords": [
+        "belt"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "end-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "king",
+        "relation": "has",
+        "place": "red-belt"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "clown",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "has",
+            "place": "red-belt"
+          }
+        },
+        {
+          "from": "red",
+          "to": "black",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "black-belt"
+          }
+        },
+        {
+          "from": "belt",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "red-cup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end-blends-9",
+      "approval": "draft",
+      "text": "The cat can jump on the bed.",
+      "pattern": "end-blends",
+      "patternWords": [
+        "jump"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cat-can-jump-on-bed"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-jump-on-bed"
+          }
+        },
+        {
+          "from": "jump",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-can-nap-on-bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "raft",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-can-jump-on-raft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "end-blends-10",
+      "approval": "draft",
+      "text": "The kid has milk and the pig has a plum.",
+      "pattern": "end-blends",
+      "patternWords": [
+        "milk"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "end-blends"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "and",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kid-has-milk-and-pig-has-plum"
+      },
+      "wrong": [
+        {
+          "from": "milk",
+          "to": "jam",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-has-jam-and-pig-has-plum"
+          }
+        },
+        {
+          "from": "pig",
+          "to": "chimp",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-has-milk-and-chimp-has-plum"
+          }
+        },
+        {
+          "from": "plum",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-has-milk-and-pig-has-cake"
+          }
+        }
+      ]
+    }
+  ]
+}

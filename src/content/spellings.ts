@@ -2,7 +2,8 @@ import trickyFile from '../../content/tricky-words.json'
 import plain from '../../content/words.json'
 import { patternFiles } from './pattern-files'
 import type { PatternId, Word } from './types'
-import { graphemesOf, word } from './word'
+import { partsSpelled, type Spellings } from './uses'
+import { word } from './word'
 
 export interface TrickyWord {
   word: Word
@@ -40,10 +41,13 @@ export function trickyWord(text: string): TrickyWord {
 
 /**
  * The patterns a child uses to read this word. A word that is only ever tricky has none. *In* and *on* are tricky just
- * until short vowels are taught, so `words.json` lists them too.
+ * until short vowels are taught, so `words.json` lists them too. A pattern about choosing a spelling, such as c or k, is not
+ * needed to read, so no word counts for it.
  */
 export function patternsIn(text: string): PatternId[] {
   if (!Object.hasOwn(plain, text)) return []
-  const graphemes = graphemesOf(spelled(text))
-  return patternFiles.filter((pattern) => graphemes.some((g) => pattern.graphemes.includes(g))).map(({ id }) => id)
+  const found = spelled(text)
+  return patternFiles
+    .filter((pattern) => !('choosesSpelling' in pattern) && partsSpelled(found, pattern as Spellings).length > 0)
+    .map(({ id }) => id)
 }

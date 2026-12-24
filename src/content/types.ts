@@ -6,6 +6,7 @@
  */
 import type { SoundId } from './sounds'
 import type { TrickyWord } from './spellings'
+import type { Spellings } from './uses'
 
 /** Only approved content reaches the site children use. The owner approves it by reading it. */
 export type Approval = 'draft' | 'approved'
@@ -44,7 +45,8 @@ export interface Pattern {
   spokenName: string
   /** The word that stands for the pattern, such as *cat*. */
   example: Word
-  /** The sounds that belong to this pattern. Their letters light up. */
+  /** The spellings and the sounds that belong to this pattern. Letters that are both light up. */
+  spellings: Spellings
   sounds: readonly SoundId[]
   lesson: Lesson
   /** Two words that differ only by the pattern. The voice asks for either. */

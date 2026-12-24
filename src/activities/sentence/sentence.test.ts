@@ -47,8 +47,9 @@ describe('sentence content', () => {
     expect(missing.map(({ id }) => id)).toEqual([])
   })
 
-  it('has a picture for every choice of every sentence', () => {
-    const missing = allSentences.filter(({ picture, wrong }) => ![picture, ...wrong.map((each) => each.picture)].every(isMade))
+  // A draft may wait for its pictures, and shows emoji until then. They are made once the owner has approved the words.
+  it('has a picture for every choice of every approved sentence', () => {
+    const missing = allSentences.filter(({ approval }) => approval === 'approved').filter(({ picture, wrong }) => ![picture, ...wrong.map((each) => each.picture)].every(isMade))
     expect(missing.map(({ id }) => id)).toEqual([])
   })
 

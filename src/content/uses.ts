@@ -1,0 +1,27 @@
+import type { Pattern, Word } from './types'
+import { graphemesOf } from './word'
+
+/** Which spellings are a pattern's own. One written `f r` is a run of two, such as the start of *frog*. */
+export interface Spellings {
+  graphemes: readonly string[]
+  /** For a pattern that is only ever at one end of a word. */
+  where?: 'start' | 'end'
+}
+
+/** Which parts of the word are one of these spellings, as places in its `parts`. */
+export function partsSpelled(word: Word, { graphemes, where }: Spellings): number[] {
+  const parts = graphemesOf(word)
+  const found = new Set<number>()
+  for (const run of graphemes.map((grapheme) => grapheme.split(' '))) {
+    for (let from = 0; from + run.length <= parts.length; from++) {
+      if (where === 'start' && from > 0) break
+      if (where === 'end' && from + run.length < parts.length) continue
+      if (run.every((grapheme, i) => parts[from + i] === grapheme)) run.forEach((_, i) => found.add(from + i))
+    }
+  }
+  return [...found].sort((a, b) => a - b)
+}
+
+/** The same, but only where they make the pattern's sound: the ow of *cow*, not of *snow*. */
+export const partsTaught = (word: Word, pattern: Pattern): number[] =>
+  partsSpelled(word, pattern.spellings).filter((part) => pattern.sounds.includes(word.parts[part]!.sound))

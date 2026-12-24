@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { line } from '../../content/lines'
-import type { SoundId } from '../../content/sounds'
-import type { Word } from '../../content/types'
+import type { Pattern, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { Letters } from '../../ui/Letters'
 import { usePrompt } from '../../ui/usePrompt'
@@ -14,7 +13,7 @@ interface Props extends QuestionProps {
   shown: readonly [Word, Word]
   asked: Word
   /** The pattern's sounds. Their letters light up once the child has answered. */
-  lit?: readonly SoundId[]
+  lit?: Pattern | undefined
 }
 
 /** Hear a word, and tap it. */
@@ -56,7 +55,7 @@ export function PairQuestion({ shown, asked, lit, onAnswer, onDone }: Props) {
               aria-disabled={!heard}
               onClick={() => void choose(word)}
             >
-              <Letters word={word} lit={missed || found ? lit : []} sounding={isAsked ? sounding : null} />
+              <Letters word={word} lit={missed || found ? lit : undefined} sounding={isAsked ? sounding : null} />
             </button>
           )
         })}
