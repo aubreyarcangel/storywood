@@ -743,6 +743,150 @@
     "width": 560,
     "height": 560
   },
+  "cub-can-climb-hill": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-paint-hill": {
+    "width": 560,
+    "height": 560
+  },
+  "crab-can-climb-hill": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-climb-slide": {
+    "width": 560,
+    "height": 560
+  },
+  "baker-can-whistle-and-lamb-can-dance": {
+    "width": 560,
+    "height": 560
+  },
+  "baker-can-yawn-and-lamb-can-dance": {
+    "width": 560,
+    "height": 560
+  },
+  "baker-can-whistle-and-frog-can-dance": {
+    "width": 560,
+    "height": 560
+  },
+  "baker-can-whistle-and-lamb-can-nap": {
+    "width": 560,
+    "height": 560
+  },
+  "elephant-can-laugh-with-frog": {
+    "width": 560,
+    "height": 560
+  },
+  "owl-can-laugh-with-frog": {
+    "width": 560,
+    "height": 560
+  },
+  "elephant-can-nap-with-frog": {
+    "width": 560,
+    "height": 560
+  },
+  "elephant-can-laugh-with-fox": {
+    "width": 560,
+    "height": 560
+  },
+  "dolphin-and-elephant-play-ball": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-and-elephant-play-ball": {
+    "width": 560,
+    "height": 560
+  },
+  "dolphin-and-owl-play-ball": {
+    "width": 560,
+    "height": 560
+  },
+  "dolphin-and-elephant-play-cards": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-can-ride-bike-to-school": {
+    "width": 560,
+    "height": 560
+  },
+  "moose-can-ride-bike-to-school": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-can-ride-horse-to-school": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-can-ride-bike-to-store": {
+    "width": 560,
+    "height": 560
+  },
+  "chorus-can-sing-on-stage": {
+    "width": 560,
+    "height": 560
+  },
+  "horse-can-sing-on-stage": {
+    "width": 560,
+    "height": 560
+  },
+  "chorus-can-nap-on-stage": {
+    "width": 560,
+    "height": 560
+  },
+  "chorus-can-sing-on-slide": {
+    "width": 560,
+    "height": 560
+  },
+  "horse-can-neigh-at-moon": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-can-neigh-at-moon": {
+    "width": 560,
+    "height": 560
+  },
+  "horse-can-wink-at-moon": {
+    "width": 560,
+    "height": 560
+  },
+  "horse-can-neigh-at-star": {
+    "width": 560,
+    "height": 560
+  },
+  "cook-can-weigh-melon": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-can-weigh-melon": {
+    "width": 560,
+    "height": 560
+  },
+  "cook-can-hug-melon": {
+    "width": 560,
+    "height": 560
+  },
+  "cook-can-weigh-lemon": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-thought-about-moon": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-thought-about-moon": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-sang-about-moon": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-thought-about-star": {
+    "width": 560,
+    "height": 560
+  },
   "bat-and-cat-nap": {
     "width": 560,
     "height": 560
@@ -983,6 +1127,10 @@
     "width": 560,
     "height": 560
   },
+  "she-is-throwing-bell": {
+    "width": 560,
+    "height": 560
+  },
   "snake-ate-cake": {
     "width": 560,
     "height": 560
@@ -996,6 +1144,10 @@
     "height": 560
   },
   "snake-made-cake": {
+    "width": 560,
+    "height": 560
+  },
+  "we-said-hi-to-duck": {
     "width": 560,
     "height": 560
   }
