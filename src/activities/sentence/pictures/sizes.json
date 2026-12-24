@@ -543,6 +543,22 @@
     "width": 560,
     "height": 560
   },
+  "cub-can-hold-chick": {
+    "width": 560,
+    "height": 560
+  },
+  "owl-can-hold-chick": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-feed-chick": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-hold-duck": {
+    "width": 560,
+    "height": 560
+  },
   "cat-behind-box": {
     "width": 560,
     "height": 560
@@ -632,6 +648,38 @@
     "height": 560
   },
   "pig-can-sort-socks-for-hen": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-can-snore-in-store": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-can-snore-in-store": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-can-sing-in-store": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-can-snore-in-car": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-roar-on-shore": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-can-roar-on-shore": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-nap-on-shore": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-roar-on-shed": {
     "width": 560,
     "height": 560
   },
