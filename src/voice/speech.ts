@@ -4,7 +4,7 @@ import type { Word } from '../content/types'
 /** One thing the voice says. Each is recorded whole. */
 export type Speech = { kind: 'word'; text: string } | { kind: 'line'; text: string } | { kind: 'sound'; sound: SoundId }
 
-export const sayWord = (word: Word): Speech => ({ kind: 'word', text: word.text })
+export const sayWord = (word: Pick<Word, 'text'>): Speech => ({ kind: 'word', text: word.text })
 export const sayLine = (text: string): Speech => ({ kind: 'line', text })
 export const saySound = (sound: SoundId): Speech => ({ kind: 'sound', sound })
 

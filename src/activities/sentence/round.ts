@@ -3,7 +3,7 @@ import type { TrickyWord } from '../../content/spellings'
 import type { RecordEvent } from '../../record'
 import { shuffle } from '../shuffle'
 
-type SentenceAnswered = Extract<RecordEvent, { type: 'sentence answered' }>
+export type SentenceAnswered = Extract<RecordEvent, { type: 'sentence answered' }>
 
 /** One of the four pictures. */
 export interface Choice {

@@ -3,7 +3,8 @@
  *
  *   npm run drafts
  *
- * A draft pattern, sentence, story or picture piece is left out of the live site. Buttons and spoken lines cannot be left out,
+ * A draft pattern, sentence, story, picture piece or `teaching` part of a pattern is left out of the live site, and so are building sentences
+ * and `lesson-lines.json`, which only those parts use. Other buttons and spoken lines cannot be left out,
  * because the screens need them. So while any of those is a draft, no pattern is approved, an approved pattern has no
  * approved sentence, or it is in a clearing whose name is a draft, the live site will not build, and Vercel keeps showing the version
  * before it.
@@ -32,15 +33,15 @@ interface WrittenSentence {
 
 const isPattern = (file: string) => file.startsWith('patterns/')
 /** What the live site can go without. `src/content/` hides it, or for the names of clearings, nothing uses them yet. */
-const canBeLeftOut = (file: string) => isPattern(file) || file === 'pieces.json' || file === 'new-clearing-names.json' || (file.startsWith('stories/') && file !== 'stories/lines.json')
+const canBeLeftOut = (file: string) => isPattern(file) || file === 'pieces.json' || file === 'build-sentences.json' || file === 'new-clearing-names.json' || file === 'lesson-lines.json' || (file.startsWith('stories/') && file !== 'stories/lines.json')
 
 export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; stops: string[] } {
   const waiting = files.filter(({ approval, waitsFor }) => approval === 'approved' && waitsFor).map(({ file, waitsFor }) => `${file} (waits for ${waitsFor})`)
   const drafts = files.filter(({ approval }) => approval !== 'approved').map(({ file }) => file)
   const stops = drafts.filter((file) => !canBeLeftOut(file)).map((file) => `${file} is a draft`)
   if (!files.some(({ file, approval, waitsFor }) => isPattern(file) && approval === 'approved' && !waitsFor)) stops.push('no pattern is approved')
-  for (const { file, approval, sentences } of files) {
-    if (approval === 'approved' && sentences && !sentences.some((sentence) => sentence.approval === 'approved')) stops.push(`${file} has no approved sentence`)
+  for (const { file, approval, waitsFor, sentences } of files) {
+    if (approval === 'approved' && !waitsFor && sentences && !sentences.some((sentence) => sentence.approval === 'approved')) stops.push(`${file} has no approved sentence`)
   }
   const unnamed = files.filter(({ approval }) => approval !== 'approved').flatMap(({ names = [] }) => names)
   for (const { file, approval, waitsFor, clearing } of files) {
@@ -54,15 +55,17 @@ interface Written {
   waitsFor?: string
   sentences?: WrittenSentence[]
   closeWords?: { approval: string }
+  teaching?: { approval: string }
   clearing?: string
   names?: Record<string, string>
 }
 
 /** What an approved pattern goes live without. A draft pattern takes all of its own with it. */
-export function draftParts(file: string, { approval, sentences = [], closeWords }: Written): ContentFile[] {
+export function draftParts(file: string, { approval, sentences = [], closeWords, teaching }: Written): ContentFile[] {
   if (approval !== 'approved') return []
   const drafts = sentences.filter((sentence) => sentence.approval !== 'approved').map(({ id }) => id)
   if (closeWords && closeWords.approval !== 'approved') drafts.push('close words')
+  if (teaching && teaching.approval !== 'approved') drafts.push('teaching')
   return drafts.map((part) => ({ file: `${file} (${part})`, approval: 'draft' }))
 }
 

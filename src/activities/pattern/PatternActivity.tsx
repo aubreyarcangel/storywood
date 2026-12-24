@@ -10,6 +10,7 @@ import type { ActivityProps } from '../types'
 import { EndStep } from './EndStep'
 import { ChainScreen, EachInTurn, EachQuestion } from './inTurn'
 import { LessonStep, OtherSoundStep } from './LessonStep'
+import { RuleBreakersStep } from './RuleBreakersStep'
 import { lastSentence, planSteps, type Step } from './plan'
 import { ReadStep } from './ReadStep'
 import { SentenceStep } from './SentenceStep'
@@ -94,17 +95,19 @@ function StepScreen({ step, pattern, onTrickyTaught, onDone }: StepProps) {
     case 'lesson':
       return <LessonStep pattern={pattern} onDone={onDone} />
     case 'chain':
-      return <ChainScreen chain={step.chain} onDone={onDone} />
+      return <ChainScreen chain={step.chain} pattern={pattern} onDone={onDone} />
     case 'read':
       return <ReadStep words={step.words} lit={pattern} onDone={onDone} />
     case 'spelling':
       return (
         <EachQuestion items={step.words} onDone={onDone}>
-          {(spelling, question) => <SpellingQuestion spelling={spelling} {...question} />}
+          {(spelling, question) => <SpellingQuestion spelling={spelling} pattern={pattern} {...question} />}
         </EachQuestion>
       )
     case 'other-sound':
       return <OtherSoundStep other={step.other} onDone={onDone} />
+    case 'rule-breakers':
+      return <RuleBreakersStep breakers={step.breakers} onDone={onDone} />
     case 'tricky':
       return (
         <EachInTurn items={step.words} onDone={onDone}>

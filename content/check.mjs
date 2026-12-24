@@ -39,6 +39,7 @@ const joinedTo = (before, word) => {
 };
 
 // Whether a word has one of a pattern's spellings, where the pattern wants it. A spelling such as `f r` is a run of two.
+// The app does the same in src/content/uses.ts, so change both.
 function uses(p, word) {
   if (p.joinsWords) return Boolean(words[word]?.includes('|'));
   return Boolean(words[word]?.split(' | ').some((half) => halfUses(p, half)));
@@ -46,10 +47,12 @@ function uses(p, word) {
 
 function halfUses(p, half) {
   const parts = half.split(' ').map((part) => part.split(':')[0]);
+  const added = parts.findIndex((part) => part.startsWith('+'));
   return p.graphemes.some((grapheme) => {
     const run = grapheme.split(' ');
+    const end = added < 0 || run[0].startsWith('+') ? parts.length : added;
     return parts.some((_, i) => run.every((part, j) => parts[i + j] === part)
-      && (p.where !== 'start' || i === 0) && (p.where !== 'end' || i + run.length === parts.length));
+      && (p.where !== 'start' || i === 0) && (p.where !== 'end' || i + run.length === end));
   });
 }
 
@@ -138,6 +141,15 @@ for (const p of patterns) {
     const either = p.choosesSpelling ? undefined : left.find((tile) => alsoRight(word).includes(tile));
     expect(!either, `${p.id}: ${either} could be right by ear in ${word}`);
     expect(!tiles.join('').startsWith(word), `${p.id}: the tiles for ${word} already spell it`);
+  }
+
+  if (p.teaching) {
+    const { makes, why, breakers } = p.teaching;
+    for (const { word, from } of makes) expect(words[word] && uses(p, word) && (!from || words[from]), `${p.id}: ${from ?? 'the gap'} to ${word} does not make the pattern`);
+    const inPairs = p.pairs.flatMap(({ word, other }) => [word, other]);
+    expect(inPairs.every((word) => why[word]) && Object.keys(why).every((word) => inPairs.includes(word)), `${p.id}: "why" does not have exactly the words of the pairs`);
+    const shown = [...Object.keys(breakers?.words ?? {}), ...(p.otherSound?.words ?? [])];
+    expect((p.ruleBreakers ?? []).every((word) => shown.includes(word)), `${p.id}: a rule breaker is never shown`);
   }
 
   for (const s of p.sentences) {

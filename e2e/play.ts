@@ -2,6 +2,21 @@ import { expect, type Page } from '@playwright/test'
 
 export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 
+/** Makes the lesson's words: puts the letters in, and takes them off when asked. */
+export async function makeWords(page: Page, look: (name: string) => Promise<void> = async () => {}) {
+  const board = page.locator('.board[data-does]')
+  await expect(board).toBeVisible()
+  while (await board.isVisible()) {
+    const tile = page.locator('.question:has([data-does]) .tile[data-hinted]')
+    if (await tile.isVisible()) {
+      await look((await board.getAttribute('data-does')) === 'take' ? 'taking the letters off' : 'making a word')
+      await tile.click({ timeout: 1000 }).catch(() => {})
+    }
+    await page.waitForTimeout(20)
+  }
+  await expect(page.locator('.pattern-letters')).toBeVisible()
+}
+
 /** Answers whatever is on screen, by listening like a child would, until the end. */
 export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, look: (name: string) => Promise<void>) {
   const seen = new Set<string>()
@@ -27,8 +42,11 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
   for (let turn = 0; turn < 80; turn++) {
     const screen = page.locator('.question')
     if (await screen.locator('.done').isVisible()) return
-    if (await screen.locator('.lesson-words').isVisible()) {
-      await lookOnce((await screen.locator('.pattern-letters').isVisible()) ? 'lesson' : 'other sound')
+    if (await screen.locator('.board[data-does]').isVisible()) {
+      await makeWords(page, lookOnce)
+    } else if (await screen.locator('.lesson-words').isVisible()) {
+      const isBreakers = await screen.locator('.rule-breakers').isVisible()
+      await lookOnce(isBreakers ? 'rule breakers' : (await screen.locator('.pattern-letters').isVisible()) ? 'lesson' : 'other sound')
       const words = screen.locator('.sounded-word')
       for (let i = 0; i < (await words.count()); i++) {
         await words.nth(i).click()

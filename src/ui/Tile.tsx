@@ -11,13 +11,15 @@ interface Props {
   hinted?: boolean
   /** It has landed on the board, so its place is empty. */
   gone?: boolean
+  /** It is on the board, and a child drags it off. */
+  comesOff?: boolean
 }
 
 /** A finger that has moved this far, in pixels, is dragging and not tapping. */
 export const DRAG_STARTS_AT = 8
 
-/** A wooden letter. A child can tap it, or drag it onto the element marked `data-drop`. */
-export function Tile({ letters, onChoose, wrong = false, bounced = false, hinted = false, gone = false }: Props) {
+/** A wooden letter. A child can tap it, or drag it onto the element marked `data-drop`, or off it. */
+export function Tile({ letters, onChoose, wrong = false, bounced = false, hinted = false, gone = false, comesOff = false }: Props) {
   const from = useRef<{ x: number; y: number } | null>(null)
   const dragged = useRef(false)
   const [offset, setOffset] = useState<{ x: number; y: number } | null>(null)
@@ -41,7 +43,7 @@ export function Tile({ letters, onChoose, wrong = false, bounced = false, hinted
   function release(event: PointerEvent) {
     const wasDragged = from.current !== null && dragged.current
     letGo()
-    if (wasDragged && isOverBoard(event)) onChoose()
+    if (wasDragged && isOverBoard(event) !== comesOff) onChoose()
   }
 
   function letGo() {

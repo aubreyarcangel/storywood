@@ -1,7 +1,6 @@
 {
   "id": "ed_end",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 30,
   "grade": "1",
   "label": "-ed",
@@ -25,6 +24,45 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "jump",
+        "word": "jumped",
+        "put": "Drag e and d to the end.",
+        "away": "Take e and d away."
+      },
+      {
+        "from": "fill",
+        "word": "filled",
+        "put": "Drag e and d to the end."
+      },
+      {
+        "from": "land",
+        "word": "landed",
+        "put": "Drag e and d to the end."
+      }
+    ],
+    "hint": "Add e and d: it already happened.",
+    "why": {
+      "jumped": "It has e and d at the end: it already happened.",
+      "jump": "Nothing is added at the end.",
+      "kicked": "It has e and d at the end: it already happened.",
+      "kick": "Nothing is added at the end.",
+      "filled": "It has e and d at the end: it already happened.",
+      "fill": "Nothing is added at the end.",
+      "landed": "It has e and d at the end: it already happened.",
+      "land": "Nothing is added at the end."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They already happened, but they have no e and d. Tap each word to hear it.",
+      "words": {
+        "ran": [],
+        "sat": []
+      }
+    }
+  },
   "sounds": [
     "t",
     "d",
@@ -426,6 +464,7 @@
       "needs": [
         "short-a",
         "short-vowels",
+        "end-blends",
         "ed_end"
       ],
       "trickyWords": [
@@ -569,7 +608,6 @@
         "kicked"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ck",
         "ff",
@@ -768,6 +806,7 @@
       "needs": [
         "short-vowels",
         "start-blends",
+        "end-blends",
         "ee",
         "ai",
         "ed_end"

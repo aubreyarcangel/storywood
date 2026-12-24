@@ -106,3 +106,36 @@ test('a grown-up is told when the device will not save, and play goes on', async
   await expectReadable(page)
   await expect(page.getByRole('button', { name: 'Short vowels' })).toBeVisible()
 })
+
+test('a grown-up sees what each child knows and what to practice', async ({ page }, info) => {
+  await giveVoice(page)
+  await page.addInitScript(() => {
+    const day = '2026-01-01'
+    const met = (more: object) => ({
+      metOn: day, metBy: 'lesson', finishedOn: day, steps: 0, gapFrom: day, passedCheck: false, wantsPractice: false, readings: [], misreadings: 0, ...more,
+    })
+    const known = { steps: 3, passedCheck: true, knownOn: day }
+    const patterns = {
+      'short-a': met(known), 'short-vowels': met(known), sh: met(known), a_e: met({ wantsPractice: true, steps: 1 }), o_e: met({}), ou: met({}),
+    }
+    const story = { finishedOn: day, lastReadOn: day }
+    const sentences = Object.fromEntries(['short-a-1', 'short-a-2', 'sh-1'].map((id) => [id, { lastReadOn: day, rightOn: day }]))
+    const empty = { patterns: {}, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
+    const children = [
+      { id: 'x', name: 'Ada', addedOn: day, record: { ...empty, startingCheckOn: day, patterns, sentences, stories: { one: story } } },
+      { id: 'y', name: 'Ben', addedOn: day, record: empty },
+    ]
+    localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
+  })
+  await page.goto('/#/grown-ups')
+  const child = (name: string) => page.locator('.children > li').filter({ has: page.getByRole('heading', { name }) })
+  const lessons = (title: string) => child('Ada').locator('section').filter({ has: page.getByRole('heading', { name: title }) }).getByRole('listitem')
+  await expect(lessons('Good to practice')).toHaveText(['a_e cake'])
+  await expect(lessons('Knows well')).toHaveText(['a cat', 'e i o u pig', 'sh ship'])
+  await expect(lessons('Still learning')).toHaveText(['o_e hope', 'ou ow cloud'])
+  await expect(child('Ada')).toContainText('Read so far: 1 story and 3 sentences.')
+  await expect(child('Ben')).toContainText('Lessons will show here once they begin.')
+  await expectReadable(page)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-grown-ups.png`, fullPage: true })
+})

@@ -1,8 +1,8 @@
 /** Reads `content/patterns/*.json`, and refuses to start the app on a word or sound that does not exist. */
 import { patternFiles } from './pattern-files'
 import { SOUNDS, VOWEL_SOUNDS, type SoundId } from './sounds'
-import { CLEARINGS, GRADES, type Approval, type Pattern, type Picture, type Sentence, type TwoTries, type Word } from './types'
-import { spelled, spelledInSentence, trickyWord } from './spellings'
+import { CLEARINGS, GRADES, type Approval, type Pattern, type Picture, type Make, type Sentence, type Teaching, type TwoTries, type Word } from './types'
+import { oddPlaces, spelled, spelledInSentence, trickyWord } from './spellings'
 
 interface WrittenPattern {
   id: string
@@ -24,9 +24,18 @@ interface WrittenPattern {
   pairs: { word: string; other: string }[]
   closeWords?: { approval: string; sets: { word: string; others: string[] }[] }
   otherSound: { line: string; words: string[] } | null
+  teaching?: WrittenTeaching
   chains: { start: string; steps: { word: string; decoy: string | null }[] }[]
   spelling: { word: string; tiles: string[] }[]
   sentences: { id: string; approval?: string; text: string; needs: string[]; trickyWords: string[]; patternWords: string[]; picture: WrittenPicture; wrong: WrittenWrong[] }[]
+}
+
+interface WrittenTeaching {
+  approval: string
+  makes: { from?: string; word: string; letters?: string; put: string; away?: string }[]
+  hint: string
+  why: Record<string, string>
+  breakers: { line: string; words: Record<string, string[]> } | null
 }
 
 type WrittenPicture = { kind: string; id?: string; who?: string; relation?: string; place?: string }
@@ -50,6 +59,32 @@ function twoTries(word: Word, usual: SoundId): TwoTries {
   return { word, firstTry: word.parts.map(({ sound }) => (VOWEL_SOUNDS.has(sound) ? usual : sound)) }
 }
 
+/** A make is written with the word before it, or with the letters that fill the gap. */
+function makeOf({ from, word, letters, put, away }: WrittenTeaching['makes'][number]): Make {
+  const made = spelled(word)
+  if (from) {
+    const more = word.length - from.length
+    // From the end, so that the second e of *feed* is the new one: "in, after the e".
+    let place = from.length
+    while (place >= 0 && word.slice(0, place) + word.slice(place + more) !== from) place--
+    if (more < 1 || place < 0) throw new Error(`"${from}" does not turn into "${word}" by putting letters in`)
+    return { word: made, from: spelled(from), letters: word.slice(place, place + more), at: place, put, away }
+  }
+  const at = letters ? word.indexOf(letters) : -1
+  if (!letters || at < 0 || away) throw new Error(`"${word}" needs the letters that fill its gap, and nothing to take away`)
+  return { word: made, letters, at, put }
+}
+
+const teachingOf = ({ approval: own, makes, hint, why, breakers }: WrittenTeaching): Teaching => ({
+  approval: approval(own),
+  makes: makes.map(makeOf),
+  hint,
+  why,
+  breakers: breakers
+    ? { line: breakers.line, words: Object.entries(breakers.words).map(([text, odd]) => ({ text, oddAt: oddPlaces(text, odd) })) }
+    : undefined,
+})
+
 const approval = (value: string) => oneOf<Approval>(['draft', 'approved'], value)
 
 export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
@@ -72,6 +107,7 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   otherSound: pattern.otherSound
     ? { line: pattern.otherSound.line, words: pattern.otherSound.words.map((text) => twoTries(spelled(text), pattern.sounds[0] as SoundId)) }
     : undefined,
+  teaching: pattern.teaching && teachingOf(pattern.teaching),
   chains: pattern.chains.map(({ start, steps }) => ({
     start: spelled(start),
     steps: steps.map(({ word, decoy }) => ({ word: spelled(word), decoy })),
