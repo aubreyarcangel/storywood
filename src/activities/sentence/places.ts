@@ -126,7 +126,7 @@ export const waysOn: Readonly<Record<string, Way>> = {
   house: stand(0.5, 0.05, 55),
   hut: stand(0.5, 0.04, 58),
   leaf: { ...stand(0.5, 0.66, 66), piece: 'green-leaf' },
-  light: { ...stand(0.5, 0.08, 60), piece: 'red-light' },
+  light: { ...stand(0.5, 0.08, 90), piece: 'red-light' },
   log: stand(0.58, 0.46, 72),
   mat: stand(0.5, 0.62, 80),
   moon: stand(0.5, 0.54, 56),
