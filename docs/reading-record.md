@@ -24,6 +24,25 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
 Spacing practice out is well supported, but no study tested this schedule. It is close to Spell Book's, which children have
 used.
 
+## Tricky words
+
+- A tricky word is taught on a card, just before the first sentence or story that uses it. It then comes back on later days, one word
+  just before a sentence, or before a story's invitation, and never as a check of its own.
+- It waits the same days as a pattern: 1 after it was taught, then 2, 4, 7, 14 and 30 after the last time it was remembered. It is known at the third step.
+- The child **builds** it from its letters and one more, and the next time **finds** it beside three other words. The two take turns. *Two* is only ever found, because by ear *to* is right as well.
+- A miss takes nothing away. On a later day the child looks at the word's card and builds it (*two* is found instead), and it is asked again the day after that at the soonest.
+- **It fits inside the four checks a day.** At most six words come back in a day, as many as a check has questions, and together they count as one of the
+  four. No word comes back after four checks, or straight after two in a row. A word by itself does not count as something else between two checks,
+  and it is not counted as one of the two in a row, because it is a single question.
+- No word comes back before a sentence or story that has new tricky words to teach, or before a sentence to read with a grown-up, who may help.
+- With no sound, nothing is asked or counted, and the child can go on to read.
+- A word of one letter (*a*, *I*) does not come back. A word taught before this was added counts from the day it was taught.
+
+This follows Story Time, where a child builds the word when it is first met and then finds it 4, 11 and 25 stories later, one before a story. Building
+comes first here too (the owner, 2026-12-24). But a first sentence can bring three new words and a story six, so it waits for a later day, and the two keep taking turns. Having children spell a word worked better than
+only looking at it in one study of kindergartners (Colenbrander and others, 2022, as Story Time's teaching notes report it). The days, the six and the turns are
+design judgement.
+
 ## What a grown-up sees
 
 The page for grown-ups puts every pattern a child has met in one of three places (`progress.ts`), in the order they are taught:
@@ -41,7 +60,7 @@ The first of these that applies:
 
 1. A lesson left unfinished.
 2. A pattern that wants practice.
-3. A check that is due, up to four a day. After two in a row, the child reads, learns or practices something before the next.
+3. A check that is due, up to four a day, or three when tricky words have come back. After two in a row, the child reads, learns or practices something before the next.
 4. A sentence for the newest pattern, until three have been read right.
 5. A ready story not read yet.
 6. The next new pattern, up to two a day.

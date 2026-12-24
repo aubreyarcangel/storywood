@@ -1,5 +1,5 @@
 import { earlier, later, type Day } from './day'
-import { own, type ChecksInARow, type PatternRecord, type ReadingRecord } from './record'
+import { own, type ChecksInARow, type PatternRecord, type ReadingRecord, type TrickyWordRecord } from './record'
 
 /**
  * Joins two copies of one child's record, such as this device's and a backup's. Everything earned in either is kept.
@@ -20,6 +20,9 @@ export function mergeRecords(a: ReadingRecord, b: ReadingRecord): ReadingRecord 
     })),
     bookmarks: { ...b.bookmarks, ...a.bookmarks },
     trickyWords: mergeEach(a.trickyWords, b.trickyWords, earlier),
+    ...((a.trickyWordChecks || b.trickyWordChecks) && {
+      trickyWordChecks: mergeEach(a.trickyWordChecks ?? {}, b.trickyWordChecks ?? {}, mergeTrickyWords),
+    }),
     ...((a.checksInARow || b.checksInARow) && { checksInARow: latestChecks(a.checksInARow, b.checksInARow) }),
   }
 }
@@ -30,8 +33,30 @@ function latestChecks(a?: ChecksInARow, b?: ChecksInARow): ChecksInARow | undefi
   return b.on > a.on || (b.on === a.on && b.count > a.count) ? b : a
 }
 
+/** The one with more steps, or with the later last step. */
+const furthestOf = <T extends { steps: number; gapFrom: Day }>(a: T, b: T): T =>
+  b.steps > a.steps || (b.steps === a.steps && b.gapFrom > a.gapFrom) ? b : a
+
+function mergeTrickyWords(a: TrickyWordRecord, b: TrickyWordRecord): TrickyWordRecord {
+  const checkedOn = pick(later, a.checkedOn, b.checkedOn)
+  const practicedOn = pick(later, a.practicedOn, b.practicedOn)
+  return {
+    ...furthestOf(a, b),
+    wantsPractice: latestTried(a, b).wantsPractice,
+    ...(checkedOn && { checkedOn }),
+    ...(practicedOn && { practicedOn }),
+  }
+}
+
+/** The one asked or practiced last. A miss on the same day wins, so that the child sees the word's card again. */
+function latestTried(a: TrickyWordRecord, b: TrickyWordRecord): TrickyWordRecord {
+  const lastTry = ({ checkedOn = '', practicedOn = '' }: TrickyWordRecord) => (checkedOn > practicedOn ? checkedOn : practicedOn)
+  if (lastTry(a) === lastTry(b)) return a.wantsPractice ? a : b
+  return lastTry(a) > lastTry(b) ? a : b
+}
+
 function mergePatterns(a: PatternRecord, b: PatternRecord): PatternRecord {
-  const furthest = b.steps > a.steps || (b.steps === a.steps && b.gapFrom > a.gapFrom) ? b : a
+  const furthest = furthestOf(a, b)
   const finishedOn = pick(earlier, a.finishedOn, b.finishedOn)
   const knownOn = pick(earlier, a.knownOn, b.knownOn)
   const practicedOn = pick(later, a.practicedOn, b.practicedOn)

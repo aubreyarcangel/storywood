@@ -31,11 +31,11 @@ Everything the app knows about what one child has learned. There is one per chil
 _Avoid_: Save, profile, score
 
 **Met**:
-Said of a pattern the child has been taught at least once.
+Said of a pattern or a tricky word the child has been taught at least once.
 _Avoid_: Seen, started, unlocked
 
 **Known**:
-Said of a pattern the child has shown they remember on later days. Once known, a pattern stays known.
+Said of a pattern or a tricky word the child has shown they remember on later days. Once known, it stays known.
 _Avoid_: Mastered, passed, complete
 
 **Starting check**:
@@ -56,7 +56,8 @@ Said of a sentence or story whose every pattern the child has already met. One t
 _Avoid_: Unlocked, available
 
 **Tricky word**:
-A common word the child cannot yet sound out, such as *said*. It is taught by itself before a sentence or story uses it.
+A common word the child cannot yet sound out, such as *said*. It is taught by itself before a sentence or story uses it, and
+comes back on later days to be found or built.
 _Avoid_: Sight word, heart word
 
 **Rule breaker**:

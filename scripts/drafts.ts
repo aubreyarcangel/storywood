@@ -33,7 +33,7 @@ interface WrittenSentence {
 
 const isPattern = (file: string) => file.startsWith('patterns/')
 /** What the live site can go without. `src/content/` hides it, or for the names of clearings, nothing uses them yet. */
-const canBeLeftOut = (file: string) => isPattern(file) || file === 'pieces.json' || file === 'cheers.json' || file === 'build-sentences.json' || file === 'new-clearing-names.json' || file === 'lesson-lines.json' || (file.startsWith('stories/') && file !== 'stories/lines.json')
+const canBeLeftOut = (file: string) => isPattern(file) || file === 'pieces.json' || file === 'cheers.json' || file === 'build-sentences.json' || file === 'tricky-word-practice.json' || file === 'new-clearing-names.json' || file === 'lesson-lines.json' || (file.startsWith('stories/') && file !== 'stories/lines.json')
 
 export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; stops: string[] } {
   const waiting = files.filter(({ approval, waitsFor }) => approval === 'approved' && waitsFor).map(({ file, waitsFor }) => `${file} (waits for ${waitsFor})`)

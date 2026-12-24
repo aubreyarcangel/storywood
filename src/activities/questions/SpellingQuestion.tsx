@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { emptySpace, line } from '../../content/lines'
 import type { Pattern, SpellingWord } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
+import { NextButton } from '../../ui/NextButton'
 import { Tile } from '../../ui/Tile'
 import { usePrompt } from '../../ui/usePrompt'
 import { soundsOf } from '../../ui/useSoundOut'
@@ -14,11 +15,12 @@ import { whyNot } from './whyNot'
 
 interface Props extends QuestionProps {
   spelling: SpellingWord
-  pattern: Pattern
+  /** The pattern being taught. Without one, a wrong tile gets no reason. */
+  pattern?: Pattern
 }
 
 /** Hear a word, and build it from wooden letters. */
-export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer, onDone }: Props) {
+export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer, onSolved, onDone, onSkip }: Props) {
   const [spelling, setSpelling] = useState(() => startSpelling(word.text, tiles))
   const [justMissed, setJustMissed] = useState<number | null>(null)
   const board = useRef<HTMLDivElement>(null)
@@ -34,13 +36,14 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
       if (after.misses === 1) onAnswer?.('missed')
       const at = spelling.landed.length
       const tried = tiles[tile]!
-      const why = whyNot({ pattern, word, at, tried, comesLater: word.text.includes(tried, at + 1), first: after.misses === 1 })
+      const why = pattern ? whyNot({ pattern, word, at, tried, comesLater: word.text.includes(tried, at + 1), first: after.misses === 1 }) : []
       await say(...why, sayLine(line('listen')), ...soundsOf(word))
       return
     }
     setJustMissed(null)
     if (!isSpelled(after)) return
     if (after.misses === 0) onAnswer?.('right')
+    onSolved?.()
     if ((await sayYes(word, board.current, 'cheer')) !== 'cut') onDone()
   }
 
@@ -82,6 +85,7 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
           />
         ))}
       </div>
+      {unheard && onSkip && <NextButton onNext={onSkip} />}
     </div>
   )
 }

@@ -3,6 +3,7 @@ import { line } from '../../content/lines'
 import type { Pattern, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { Letters } from '../../ui/Letters'
+import { NextButton } from '../../ui/NextButton'
 import { usePrompt } from '../../ui/usePrompt'
 import { useSoundOut } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
@@ -10,7 +11,8 @@ import { sayYes } from './sayYes'
 import type { QuestionProps } from './types'
 
 interface Props extends QuestionProps {
-  shown: readonly [Word, Word]
+  /** Two words, or four. */
+  shown: readonly Word[]
   asked: Word
   /** The pattern being taught. Its letters light up once the child has answered. */
   lit?: Pattern | undefined
@@ -21,9 +23,10 @@ interface Props extends QuestionProps {
 }
 
 /** Hear a word, and tap it. */
-export function PairQuestion({ shown, asked, lit, why, quiet = false, onAnswer, onDone }: Props) {
+export function PairQuestion({ shown, asked, lit, why, quiet = false, onAnswer, onSolved, onDone, onSkip }: Props) {
   const { sounding, soundOut, settle } = useSoundOut()
-  const [missed, setMissed] = useState(false)
+  const [wrong, setWrong] = useState<readonly string[]>([])
+  const missed = wrong.length > 0
   const [found, setFound] = useState(false)
   const { heard, unheard, ask } = usePrompt([sayLine(line('pairAsk', asked))], found)
 
@@ -33,18 +36,19 @@ export function PairQuestion({ shown, asked, lit, why, quiet = false, onAnswer, 
     if (!missed) onAnswer?.(right ? 'right' : 'missed')
     if (right) {
       setFound(true)
+      onSolved?.()
       settle()
       if ((await sayYes(asked, card, quiet ? 'quiet' : 'cheer')) !== 'cut') onDone()
       return
     }
-    setMissed(true)
+    setWrong([...wrong, word.text])
     if ((await soundOut(asked, [sayLine(line('pairMiss', word)), ...(why ? [sayLine(why)] : [])])) !== 'cut') settle()
   }
 
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} disabled={found} />
-      <div className="pair">
+      <div className="pair" data-count={shown.length}>
         {shown.map((word) => {
           const isAsked = word.text === asked.text
           return (
@@ -54,7 +58,7 @@ export function PairQuestion({ shown, asked, lit, why, quiet = false, onAnswer, 
               className="word-card"
               aria-label={word.text}
               data-found={(isAsked && found) || undefined}
-              data-wrong={(!isAsked && missed) || undefined}
+              data-wrong={wrong.includes(word.text) || undefined}
               data-hinted={(isAsked && missed && !found) || undefined}
               aria-disabled={!heard}
               onClick={({ currentTarget }) => void choose(word, currentTarget)}
@@ -64,6 +68,7 @@ export function PairQuestion({ shown, asked, lit, why, quiet = false, onAnswer, 
           )
         })}
       </div>
+      {unheard && onSkip && <NextButton onNext={onSkip} />}
     </div>
   )
 }
