@@ -667,6 +667,10 @@
     "width": 560,
     "height": 560
   },
+  "crow-filled-bowl-with-jam": {
+    "width": 560,
+    "height": 560
+  },
   "dog-can-dash-to-shed": {
     "width": 560,
     "height": 560
@@ -739,6 +743,26 @@
     "width": 560,
     "height": 560
   },
+  "frog-and-duck-are-playing-in-sand": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-filled-bowl-with-milk": {
+    "width": 560,
+    "height": 560
+  },
+  "he-is-kicking-ball": {
+    "width": 560,
+    "height": 560
+  },
+  "he-is-throwing-ball": {
+    "width": 560,
+    "height": 560
+  },
+  "he-is-throwing-bell": {
+    "width": 560,
+    "height": 560
+  },
   "kid-hide-bike": {
     "width": 560,
     "height": 560
@@ -803,11 +827,31 @@
     "width": 560,
     "height": 560
   },
+  "pig-painted-tree": {
+    "width": 560,
+    "height": 560
+  },
   "rat-and-bat-nap": {
     "width": 560,
     "height": 560
   },
   "rat-and-cat-nap": {
+    "width": 560,
+    "height": 560
+  },
+  "she-is-kicking-ball": {
+    "width": 560,
+    "height": 560
+  },
+  "she-is-kicking-bell": {
+    "width": 560,
+    "height": 560
+  },
+  "she-is-throwing-ball": {
+    "width": 560,
+    "height": 560
+  },
+  "snail-and-sheep-wait-for-train": {
     "width": 560,
     "height": 560
   },

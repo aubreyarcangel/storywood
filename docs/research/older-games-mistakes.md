@@ -101,6 +101,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Something seen late in a story was missing from the earlier pictures | content 5 |
 | Too much quoted speech | `stories.test.ts` |
 | Children were asked to hear *pen* from *pin* | content 2 |
+| Kings, queens and crowns, which the owner does not want | `kind-words.test.ts` for words, content 9 for pictures |
+| Jobs and roles followed a gender stereotype | content 8 |
 | A pronunciation or a picture was not American | `content/american.mjs`, American 6 and 7 |
 | A new lesson was left out of the recordings and checks, because it was not on the list of patterns | `content.test.ts` |
 
@@ -123,6 +125,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Long words in the word book ran into each other | `ipad.spec.ts` |
 | New sentences listed *in* and *on* as tricky words long after a child can sound them out | `content.test.ts` |
 | Words that read badly together stood one under the other | `made-words.test.ts`, `sheet.test.ts`, `word-book.spec.ts` |
+| The lantern covered a nest, and then the tiles of Mix it up | `layout.test.ts` |
+| A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
 | Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
 | Hearing a question again in the middle of a word left its letters lit | `pattern.spec.ts` |
 

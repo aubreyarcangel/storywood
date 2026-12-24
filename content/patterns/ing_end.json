@@ -571,7 +571,7 @@
     },
     {
       "id": "ing_end-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "She is kicking the ball.",
       "pattern": "ing_end",
       "patternWords": [
@@ -623,7 +623,7 @@
     },
     {
       "id": "ing_end-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "He is throwing the ball.",
       "pattern": "ing_end",
       "patternWords": [
@@ -827,7 +827,7 @@
     },
     {
       "id": "ing_end-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog and the duck are playing in the snow.",
       "pattern": "ing_end",
       "patternWords": [

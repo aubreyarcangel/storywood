@@ -84,6 +84,8 @@ export interface WholeWood {
   spots: ReadonlyMap<Spot, Point>
   path: string
   trees: readonly Tree[]
+  /** Whether it has room for all eight clearings. */
+  full: boolean
 }
 
 /**
@@ -98,7 +100,7 @@ export function wholeWood(width: number, shown: readonly Spot[], full = false): 
   const all = new Map(Object.entries(places).map(([spot, { x, y }]) => [spot as Spot, { x: x * width, y: y * HEIGHT }]))
   const spots = new Map([...all].filter(([spot]) => shown.includes(spot)))
   const { path, along } = pathThrough([{ x: -40, y: 960 }, ...[...spots].flatMap(([spot, at]) => (spot === 'mix' ? [] : [at]))])
-  return { radius, spots, path, trees: plant(width, tall, radius, spots, along, all) }
+  return { radius, spots, path, full, trees: plant(width, tall, radius, spots, along, all) }
 }
 
 function pathThrough(stops: readonly Point[]): { path: string; along: Point[] } {
@@ -124,6 +126,47 @@ function pathThrough(stops: readonly Point[]): { path: string; along: Point[] } 
 /** The tiles of the mix with the room a finger needs around them, at size 1. Their place is the middle of it. */
 export const MIX = { width: 250, height: 165 }
 export const mixSize = (radius: number, tall: boolean): number => radius / (tall ? 165 : 235)
+
+/** The lantern's own shape at size 1. It hangs `foot` above its place. */
+export const LANTERN = { width: 84, height: 133, foot: 20 }
+export const lanternSize = (tall: boolean): number => (tall ? 0.62 : 0.85)
+
+/** The room the lantern takes when it stands here. Its place is the middle of it. */
+export function lanternRoom({ x, y }: Point, tall: boolean): Point & { width: number; height: number } {
+  const size = lanternSize(tall)
+  const height = LANTERN.height * size
+  return { x, y: y - LANTERN.foot * size - height / 2, width: LANTERN.width * size, height }
+}
+
+/**
+ * Where the lantern stands so that it covers nothing: at a clearing's lower left, or else a little lower or on the right, off the
+ * tiles of the mix and the nests next door. By the mix on a wide screen it is behind the tiles, which lie close between two clearings.
+ */
+export function standsBy(spot: Spot, { radius, spots, full }: Pick<WholeWood, 'radius' | 'spots' | 'full'>, tall: boolean): Point | undefined {
+  const at = spots.get(spot)
+  if (!at) return undefined
+  const { x, y } = at
+  if (spot === 'treehouse') return { x: x - radius * 0.6, y: y + radius * 0.5 }
+  if (spot === 'mix') return tall ? { x: x - radius * 0.95, y: y + radius * 0.2 } : { x, y: y - radius * 0.35 }
+  const room = lanternRoom(at, tall)
+  const mix = spots.get('mix')
+  // The first wood is left behind before a clearing is crowded.
+  const seats = seatsFromAbove(full ? MOST_NESTS : 4)
+  const nests = [...spots].flatMap(([other, { x, y }]) =>
+    other === 'mix' || other === 'treehouse' ? [] : seats.map((seat) => ({ x: x + (seat.x * radius) / 190, y: y + (seat.y * radius) / 190 })),
+  )
+  const isClear = (place: Point) => {
+    const box = lanternRoom(place, tall)
+    const covers = (thing: Point, width = 0, height = 0) =>
+      Math.abs(thing.x - box.x) < (width + box.width) / 2 && Math.abs(thing.y - box.y) < (height + box.height) / 2
+    return !(mix && covers(mix, MIX.width * mixSize(radius, tall), MIX.height * mixSize(radius, tall))) && !nests.some((nest) => covers(nest))
+  }
+  const lowest = HEIGHT + LANTERN.foot * lanternSize(tall)
+  const places = [-1, 1].flatMap((side) =>
+    [0.78, 1.1].map((down) => ({ x: Math.max(room.width / 2, x + side * radius * 1.08), y: Math.min(lowest, y + radius * down) })),
+  )
+  return places.find(isClear) ?? places[0]
+}
 
 /** A tree's height at size 1. Its place is the foot of its trunk. */
 const TREE_HEIGHT = 250

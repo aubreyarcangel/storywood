@@ -78,6 +78,22 @@ test('pictures that do not load give way to their stand-ins', async ({ page }) =
   await expect(page.locator('.shelf-book.is-read .shelf-picture')).toContainText('🐷')
 })
 
+test('a double tap on Next or Back turns one page', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.goto('/#/story/the-cake')
+  await tap(page, 'Read by myself')
+  await readTo(page, 5)
+  await expect(page.getByText('1 of 5')).toBeVisible()
+  const next = page.getByRole('button', { name: 'Next', exact: true })
+  await next.dblclick()
+  await expect(page.getByText('2 of 5')).toBeVisible()
+  await next.dblclick()
+  await expect(page.getByText('3 of 5')).toBeVisible()
+  await page.getByRole('button', { name: 'Back', exact: true }).dblclick()
+  await expect(page.getByText('2 of 5')).toBeVisible()
+})
+
 test('leaving a story partway loses nothing', async ({ page }) => {
   await giveVoice(page)
   await addChild(page, 'Ada')
