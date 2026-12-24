@@ -15,12 +15,12 @@
     { "text": "Up came a neck. Up, up, up! It was a long, long neck.", "picture": "The giraffe's long neck rises high out of the hat, up above the stage" },
     { "text": "It was Giraffe! How did Giraffe fit in the hat? Kitten and Gerbil had to look under the stage.", "picture": "The kitten and the gerbil lift the cloth at the front of the stage to peek under it, with the giraffe's neck above" },
     { "text": "Under the stage was the rest of Giraffe! The magic hat had no top, and the stage had a gap in it.", "picture": "A cutaway of the stage: the giraffe sits comfortably on cushions in a roomy space below, with its neck up through a gap in the stage and through the hat" },
-    { "text": "It was such a funny trick! Then Gerbil gave the hat a tap.", "picture": "The gerbil, up on the stage, reaches up on tiptoe and taps the hat, and the kitten and the giraffe watch. The rabbit is nowhere to be seen" },
-    { "text": "Tap, tap! Out of the hat came Rabbit! And then it was time for the picnic.", "picture": "The rabbit pops up out of the hat with a muffin, and the giraffe, the kitten and the gerbil laugh around the open picnic basket" }
+    { "text": "It was such a funny trick! Then Gerbil gave the hat a tap.", "picture": "The gerbil, up on the stage, reaches up on tiptoe and taps the hat, while the kitten and the giraffe, now standing on the grass beside the stage, watch. The rabbit is not in the picture" },
+    { "text": "Tap, tap! Out of the hat came Rabbit! And then it was time for the picnic.", "picture": "The rabbit pops up out of the hat with a muffin, and the giraffe beside the stage, the kitten and the gerbil laugh around the open picnic basket" }
   ],
   "questions": [
     { "ask": "What came out of the hat first?", "answer": "muffin", "wrong": ["orange", "mitten", "basket"] },
-    { "ask": "Who was under the stage?", "answer": "giraffe", "wrong": ["rabbit", "kitten", "gerbil"] },
+    { "ask": "Whose long neck came out of the hat?", "answer": "giraffe", "wrong": ["rabbit", "kitten", "gerbil"] },
     { "ask": "Who came out of the hat last?", "answer": "rabbit", "wrong": ["giraffe", "gerbil", "kitten"] }
   ]
 }
