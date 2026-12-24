@@ -54,6 +54,25 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await expect(page.locator('[data-wrong]')).toBeVisible()
 })
 
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`a right answer is celebrated, and a wrong one is not (motion: ${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion })
+    const voice = await giveVoice(page)
+    await openAfter(page, 'short-a', 0)
+    const card = page.locator('.word-card')
+    await expect(card.first()).toHaveAttribute('aria-disabled', 'false')
+    const asked = /^Tap (\w+)\.$/.exec((await voice.spoken()).at(-1)!)![1]!
+    await card.filter({ hasNotText: new RegExp(`^${asked}$`) }).click()
+    await expect(page.locator('[data-wrong]')).toBeVisible()
+    await expect(page.locator('.celebration')).toHaveCount(0)
+
+    await watchForCelebration(page)
+    await button(page, asked).click()
+    await expect(page.locator('body')).toHaveAttribute('data-celebrated', `Yes! ${reducedMotion === 'reduce' ? 0 : 8} none`)
+    await expect(page.locator('.celebration')).toHaveCount(0)
+  })
+}
+
 test('a child who stops partway goes on from there the same day', async ({ page }) => {
   await giveVoice(page)
   await page.goto('/#/pattern/short-a')
@@ -109,12 +128,27 @@ test('a wrong tile never lands, and the right one can be dragged', async ({ page
     const box = (await what.boundingBox())!
     return [box.x + box.width / 2, box.y + box.height / 2] as const
   }
+  await watchForCelebration(page)
   await page.mouse.move(...(await middle(right)))
   await page.mouse.down()
   await page.mouse.move(...(await middle(board)), { steps: 5 })
   await page.mouse.up()
   await expect(page.getByRole('img', { name: 'hat' })).toBeVisible()
+  // Making the next word in a chain has the sparkles and no word, as in Spell Book.
+  await expect(page.locator('body')).toHaveAttribute('data-celebrated', 'no word 8 none')
 })
+
+/** Notes on the page what a celebration showed, because it is gone again in about a second. */
+async function watchForCelebration(page: Page) {
+  await page.evaluate(() => {
+    new MutationObserver((changes) => {
+      const layer = changes.flatMap(({ addedNodes }) => [...addedNodes]).find((node) => node instanceof Element && node.matches('.celebration'))
+      if (!(layer instanceof Element)) return
+      const moving = [...layer.querySelectorAll('.sparkle')].filter((sparkle) => getComputedStyle(sparkle).animationName !== 'none').length
+      document.body.dataset.celebrated = `${layer.querySelector('.cheer')?.textContent ?? 'no word'} ${moving} ${getComputedStyle(layer).pointerEvents}`
+    }).observe(document.body, { childList: true })
+  })
+}
 
 /** Opens a pattern after so many steps past its lesson, as if the child had stopped there earlier today. */
 async function openAfter(page: Page, id: string, stepsDone: number) {

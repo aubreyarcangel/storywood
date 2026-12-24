@@ -1,0 +1,73 @@
+/* What shows for a moment around a right answer. `celebrate.ts` places it, and takes it away after 1.4 seconds or sooner. */
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The color of the gold thread. */
+.sparkle {
+  position: absolute;
+  width: 1.75rem;
+  aspect-ratio: 1;
+  animation: sparkle 900ms ease-out both;
+}
+
+.sparkle svg {
+  display: block;
+  fill: var(--lantern-bright);
+  stroke: var(--tile-edge);
+  stroke-width: 1;
+}
+
+@keyframes sparkle {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)));
+  }
+}
+
+/* A small tag of cream felt over the top edge. The hear-again button is under it, and has nothing left to say by then. */
+.cheer {
+  position: absolute;
+  margin: 0;
+  padding: 0 0.6em 0.1em;
+  border-radius: 0.5em;
+  background: var(--felt);
+  box-shadow: var(--lift);
+  color: var(--ink);
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 1rem));
+  animation: cheer 1400ms ease-out both;
+}
+
+@keyframes cheer {
+  from,
+  to {
+    opacity: 0;
+  }
+  12%,
+  60% {
+    opacity: 1;
+  }
+}
+
+/* With less motion nothing moves or fades. It is simply there, and then not. */
+@media (prefers-reduced-motion: reduce) {
+  .sparkle {
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)));
+  }
+
+  .sparkle,
+  .cheer {
+    animation: none;
+  }
+}
