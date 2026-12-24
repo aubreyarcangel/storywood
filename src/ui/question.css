@@ -172,8 +172,7 @@
 }
 
 .word-card[data-hinted],
-.word-choice[aria-pressed='true'],
-.read-word[data-ready] {
+.word-choice[aria-pressed='true'] {
   box-shadow: inset 0 0 0 6px var(--lantern), var(--lift);
 }
 
@@ -304,7 +303,7 @@
 
 .tile[data-wrong],
 .tile[data-bounced],
-.read-word[data-early] {
+.read-letters[data-early] {
   animation: wobble 420ms ease-out;
 }
 
@@ -378,6 +377,75 @@
 /* Not sewn on until the child gets to it. */
 .read-word:disabled::after {
   content: none;
+}
+
+.read-letters {
+  display: inline-block;
+}
+
+/* Goes around the outside of the card while the child tries the word. All the way around means it can be tapped. */
+.read-outline {
+  position: absolute;
+  inset: -7px;
+  z-index: 1;
+  width: calc(100% + 14px);
+  height: calc(100% + 14px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.read-outline rect {
+  width: 100%;
+  height: 100%;
+  rx: 31px;
+  ry: 31px;
+  fill: none;
+  stroke: var(--lantern-bright);
+  stroke-width: 10px;
+  stroke-linecap: round;
+  stroke-dasharray: var(--around);
+  animation: go-around var(--try-first) linear both;
+}
+
+@keyframes go-around {
+  from {
+    stroke-dashoffset: var(--around);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.read-word[data-ready] {
+  animation: ready 420ms ease-out;
+  box-shadow: 0 0 0 1.1rem var(--lantern-glow), var(--lift);
+}
+
+/* Whole even if the iPad was locked partway around. */
+.read-word[data-ready] .read-outline rect {
+  animation: none;
+  stroke-dasharray: none;
+}
+
+@keyframes ready {
+  45% {
+    transform: scale(1.07);
+  }
+}
+
+@media (max-width: 37.5rem) {
+  .read-outline rect {
+    rx: 22px;
+    ry: 22px;
+    stroke-width: 7px;
+  }
+}
+
+/* With less motion the outline comes all at once, and only when the word can be tapped. */
+@media (prefers-reduced-motion: reduce) {
+  .read-word:not([data-ready]) .read-outline {
+    visibility: hidden;
+  }
 }
 
 .tricky-word {

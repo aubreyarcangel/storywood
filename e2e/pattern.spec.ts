@@ -214,3 +214,54 @@ test('a wrong tile never lands, and the right one can be dragged', async ({ page
   await page.mouse.up()
   await expect(page.getByRole('img', { name: 'hat' })).toBeVisible()
 })
+
+/** Opens a pattern at the step where the child reads words, as if they had stopped there earlier today. */
+async function openAtReading(page: Page) {
+  await page.addInitScript(() => {
+    const now = new Date()
+    const on = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+    const pattern = {
+      metOn: on, metBy: 'lesson', practicedOn: on, steps: 0, gapFrom: on, passedCheck: false, wantsPractice: false,
+      readings: [], misreadings: 0, place: { on, stepsDone: 4 },
+    }
+    const record = { patterns: { 'u_e': pattern }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
+    const children = [{ id: 'x', name: 'Ada', addedOn: on, record }]
+    localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
+  })
+  await page.goto('/#/pattern/u_e')
+}
+
+test('a golden outline goes around a word, and then it can be tapped', async ({ page }) => {
+  await giveVoice(page)
+  await openAtReading(page)
+  const word = page.locator('.read-word').first()
+  const outline = word.locator('.read-outline')
+  await expect(outline).toBeVisible()
+  await expect(page.locator('.read-outline')).toHaveCount(1)
+  const left = () => outline.locator('rect').evaluate((rect) => parseFloat(getComputedStyle(rect).strokeDashoffset))
+  const early = await left()
+  expect(early).toBeGreaterThan(0)
+
+  // Too soon: the letters wobble, nothing is checked, and the outline goes on from where it was.
+  await word.click()
+  await expect(word.locator('[data-early]')).toBeVisible()
+  await expect(word).not.toHaveAttribute('data-read')
+  expect(await left()).toBeLessThan(early)
+
+  await expect(word).toHaveAttribute('data-ready', 'true')
+  await word.click()
+  await expect(word).toHaveAttribute('data-read', 'true')
+  await expect(word.locator('.read-outline')).toHaveCount(0)
+  await expect(page.locator('.read-word').nth(1).locator('.read-outline')).toBeVisible()
+})
+
+test('with less motion, the outline shows only when a word can be tapped', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await giveVoice(page)
+  await openAtReading(page)
+  const word = page.locator('.read-word').first()
+  await expect(word.locator('.read-outline')).toBeAttached()
+  await expect(word.locator('.read-outline')).toBeHidden()
+  await expect(word).toHaveAttribute('data-ready', 'true')
+  await expect(word.locator('.read-outline')).toBeVisible()
+})
