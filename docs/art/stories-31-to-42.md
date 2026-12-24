@@ -31,7 +31,7 @@ full, round, green felt tree with a thick brown trunk, solid all over.
 
 - stories/friends-31.png: 1536 x 1024 on a plain pure white background, no scenery and no shadow on it. Six things in two rows of three, well apart, not touching, nothing cropped, with complete, crisp outlines and no loose fibers.
   Upper row, left to right: a small, round maple lantern with a handle, glowing warm yellow; a length of thick green string with nine small, round bulbs along it, all unlit and pale gray; exactly that string with its bulbs lit, in turn red, green and pink.
-  Lower row, left to right: an old, curled cream felt map with a stitched path, a small blue pond, a green tree, a hill and one gold spot, and no writing; a big, chunky, shiny red candy key with a round head; a big cake shaped like a little house, with cream walls, a pink icing roof, a red and white candy chimney, a path of popcorn in front and a red candy lock on its door.
+  Lower row, left to right: an old, curled cream felt map with a stitched path, a small blue pond, a green tree, a hill and one gold spot, and no writing; a big, chunky, shiny red candy key with a round head; a big cake shaped like a little house, with cream walls, a pink icing roof, a plain pink candy chimney with no stripes, a path of popcorn in front and a red candy lock on its door.
 
 ## The pages
 
