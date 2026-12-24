@@ -46,7 +46,7 @@ export const SOUNDS = {
   dh: 'this',
   zh: 'treasure',
   ks: 'fox',
-  kw: 'queen',
+  kw: 'quick',
   uh: 'the',
 } as const
 
