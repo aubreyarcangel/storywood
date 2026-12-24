@@ -13,6 +13,7 @@ type Land = 'green' | 'birch' | 'plum' | 'autumn' | 'blossom' | 'fir' | 'sand'
 type Creature =
   | 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl' | 'duck' | 'chick' | 'moth' | 'hedgehog' | 'kingfisher' | 'mule'
   | 'frog' | 'elephant' | 'puffin' | 'camel' | 'skunk' | 'squirrel' | 'whale' | 'wallaby' | 'ducklings' | 'foxes' | 'hippo' | 'bee' | 'seal' | 'snail' | 'goat' | 'crow' | 'starling' | 'red-panda'
+  | 'chimp' | 'dog' | 'cub' | 'hen'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 const fileOf = (picture: Picture): string => files[`./pictures/${picture}.webp`]!
@@ -76,9 +77,13 @@ export function MatArt({ clearing }: { clearing: ClearingId }) {
   )
 }
 
-/** The owner has not approved which creature belongs to which pattern. Each one's name uses its pattern: the hedgehog is Spike. */
+/** Which creature the owner approved for which pattern is in `docs/wood.md`. Each one's name uses its pattern: the hedgehog is Spike. */
 const CREATURES: Record<PatternId, Creature> = {
   'short-a': 'cat',
+  'short-i': 'chimp',
+  'short-o': 'dog',
+  'short-u': 'cub',
+  'short-e': 'hen',
   'short-vowels': 'pig',
   sh: 'sheep',
   a_e: 'snake',

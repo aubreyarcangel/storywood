@@ -35,7 +35,8 @@ Everything the app knows about what one child has learned. There is one per chil
 _Avoid_: Save, profile, score
 
 **Met**:
-Said of a pattern or a tricky word the child has been taught at least once.
+Said of a pattern or a tricky word the child has been taught at least once, or that the starting check found.
+A pattern also counts as met once the child has met a later one that mixes it with others.
 _Avoid_: Seen, started, unlocked
 
 **Known**:
@@ -99,7 +100,7 @@ The part of the wood where stories are read and the shelf stands.
 _Avoid_: Library
 
 **Creature**:
-An animal that hatches when a child first finishes a pattern, or first passes a check on one the starting check found, and
+An animal that hatches when a child first finishes a pattern, or first passes a check on one they were not taught here, and
 grows as the pattern becomes known. It is never sad and
 never leaves.
 _Avoid_: Pet, character, prize

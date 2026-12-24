@@ -1,7 +1,7 @@
 # Creatures for lessons 2a to 2d
 
-What to make, not a prompt. The owner approved the four animals on 2026-12-24. The grown one of each already exists as a sentence piece in
-`src/activities/pieces/pictures/`, so eight pictures are missing: one hatching and one baby for each.
+What each picture shows. The owner approved the four animals on 2026-12-24. The grown one of each already exists as a sentence piece in
+`src/activities/pieces/pictures/`, so eight were made: one hatching and one baby for each.
 
 Every picture follows `docs/art/creatures/`: stitched felt, front view, one animal, happy face, plain background that cuts away, nothing else in
 the picture and no letters. All three pictures of an animal are drawn to one scale, so that its growing shows.
@@ -20,4 +20,4 @@ the picture and no letters. All three pictures of an animal are drawn to one sca
 - Files: `chimp-hatching`, `chimp-baby`, `dog-hatching`, `dog-baby`, `cub-hatching`, `cub-baby`, `hen-hatching`, `hen-baby`. The grown one is made from the piece.
 - The clearing already has the cat, pig, duck, frog, elephant and puffin. None should be mistaken for another when small.
 - Look at each one at the size of a nest on a phone before it goes in.
-- Then add them to `tools/pictures/sheets.ts` and `CREATURES` in `src/wood/pictures.tsx`, and take `waitsFor` out of the four patterns.
+- Made on 2026-12-24 with FLUX.2 klein. The sheets are in `docs/art/creatures/`.

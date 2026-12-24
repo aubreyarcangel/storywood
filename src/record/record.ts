@@ -361,13 +361,13 @@ export function withParts(record: ReadingRecord, catalog: Catalog, today: Day): 
 
 /**
  * Whether the starting check that found the whole also asked about its parts. It then found each one the child has, so one still
- * without a record was missed, and stays new. A check from before the parts were made found none of them.
+ * without a record was missed, and stays new. A part met by the day of that check, in any way, shows that the parts were made by then.
  */
 const isLeftOut = (record: ReadingRecord, catalog: Catalog, whole: PatternId, { metBy, metOn }: PatternRecord): boolean =>
   metBy === 'starting check' &&
   catalog.patterns.some(({ id, partOf }) => {
     const part = partOf === whole ? own(record.patterns, id) : undefined
-    return part?.metBy === 'starting check' && part.metOn === metOn
+    return part !== undefined && part.metOn <= metOn
   })
 
 function withFound(record: ReadingRecord, found: readonly PatternId[], today: Day): ReadingRecord {
