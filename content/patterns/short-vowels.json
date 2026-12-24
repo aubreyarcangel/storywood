@@ -606,7 +606,7 @@
     },
     {
       "id": "short-vowels-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid is in the hut.",
       "pattern": "short-vowels",
       "patternWords": [

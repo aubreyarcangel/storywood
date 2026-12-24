@@ -460,7 +460,7 @@
     },
     {
       "id": "short-o-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog has a box.",
       "pattern": "short-o",
       "patternWords": [
@@ -740,7 +740,7 @@
     },
     {
       "id": "short-o-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig is on the log.",
       "pattern": "short-o",
       "patternWords": [

@@ -626,7 +626,7 @@
     },
     {
       "id": "short-e-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid has a red pen.",
       "pattern": "short-e",
       "patternWords": [
@@ -683,7 +683,7 @@
     },
     {
       "id": "short-e-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hen is in the hut.",
       "pattern": "short-e",
       "patternWords": [
@@ -795,7 +795,7 @@
     },
     {
       "id": "short-e-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid is in bed.",
       "pattern": "short-e",
       "patternWords": [
