@@ -3449,7 +3449,8 @@
       "in": [],
       "on": [
         "animal",
-        "person"
+        "person",
+        "thing"
       ],
       "pattern": "er_end",
       "silly": false

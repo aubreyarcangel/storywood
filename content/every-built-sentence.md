@@ -433,7 +433,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The puppies are in the basket. | bathtub |
 | The bunnies are on the bench. | bed |
 | The ponies are in the barn. | boat |
-| The ladies are on the stage. | slide |
+| The ladies are in the boat. | barn |
 | The candies are in the jar. | candy, cookies, bag |
 | The puppies are on the couch. | cloud |
 | The ponies are in the field. | fort |
@@ -447,7 +447,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The sailor has a silver ring. | bell |
 | The mouse can run under the ladder. | up, leaf |
 | The farmer is in the barn. | bus |
-| The painter is on the ladder. | slide |
+| The painter is on the ladder. | puppet, slide |
 | The baker has a pie. | pencil |
 | The farmer is in the truck. | train |
 | The painter has a blue hat. | horn |
