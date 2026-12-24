@@ -111,7 +111,7 @@ test('two misses sound the word out and light the answer', async ({ page }) => {
   await picture(page, 'The rat is on the mat.').click()
   await picture(page, 'The cat is on the hat.').click()
   await expect(picture(page, RIGHT)).toHaveClass(/is-glowing/)
-  await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual(['/m/', '/a/', '/t/', 'mat'])
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['/m-a-t/', 'mat'])
 })
 
 test('a double tap on Next does not skip the reading', async ({ page }) => {

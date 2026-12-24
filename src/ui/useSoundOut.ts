@@ -1,17 +1,18 @@
 import { useCallback, useState } from 'react'
 import type { SoundId } from '../content/sounds'
 import type { Word } from '../content/types'
-import { sayLine, saySound, sayWord, type Speech } from '../voice/speech'
-import { canSay, say, type Heard } from '../voice/voice'
+import { sayLine, saySmooth, saySound, sayWord, type Speech } from '../voice/speech'
+import { canSay, say, saySmoothly, type Heard } from '../voice/voice'
 
-/** Which part of a word is being said: a place in its `parts`, or all of it. */
+/** How far into a word the voice is: the last of its `parts` to start, or all of it said whole. */
 export type Sounding = number | 'whole' | null
 
 /** A word sounded out and then said whole, for when its letters are not on screen. */
-export const soundsOf = (word: Word): Speech[] => [
-  ...word.parts.map((part) => saySound(part.sound)).filter(canSay),
-  sayWord(word),
-]
+export const soundsOf = (word: Word): Speech[] => {
+  const sounds = word.parts.map((part) => part.sound)
+  const smooth = saySmooth(sounds)
+  return [...(canSay(smooth) ? [smooth] : sounds.map(saySound).filter(canSay)), sayWord(word)]
+}
 
 export interface FirstTry {
   sounds: readonly SoundId[]
@@ -19,7 +20,7 @@ export interface FirstTry {
   line: string
 }
 
-/** Sounds a word out, one spelling at a time and then whole, and says where it has got to so the letters can light. */
+/** Sounds a word out in one stretch and then says it whole, and tells where it has got to so the letters can light. */
 export function useSoundOut() {
   const [sounding, setSounding] = useState<Sounding>(null)
 
@@ -30,6 +31,9 @@ export function useSoundOut() {
       if (heard !== 'heard') return heard
     }
     const light = async (sounds: readonly SoundId[]): Promise<Heard> => {
+      const smooth = saySmooth(sounds)
+      if (canSay(smooth)) return saySmoothly(smooth, setSounding)
+      // Not recorded in one stretch: one sound at a time.
       for (const [index, id] of sounds.entries()) {
         const sound = saySound(id)
         if (!canSay(sound)) continue

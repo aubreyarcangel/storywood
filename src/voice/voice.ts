@@ -1,6 +1,6 @@
 import type { SoundId } from '../content/sounds'
-import { clips } from './clips'
-import { clipKey, type Speech } from './speech'
+import { clips, soundStarts } from './clips'
+import { clipKey, type Smooth, type Speech } from './speech'
 
 /**
  * How it went. `unheard` means the child heard nothing or only part of it, so a question asked this way must not be
@@ -66,8 +66,32 @@ export async function say(...speech: readonly Speech[]): Promise<Heard> {
   return 'heard'
 }
 
-/** Whether anything can say this. A letter sound with no recording cannot be said. */
-export const canSay = (speech: Speech): boolean => speech.kind !== 'sound' || clipKey(speech) in clips
+/** Sounds a word out in one stretch, and tells which of its sounds has started, from 0. */
+export async function saySmoothly(smooth: Smooth, onSound: (index: number) => void): Promise<Heard> {
+  hush()
+  if (document.hidden) return 'unheard'
+  const mine = turn
+  const clip = clips[clipKey(smooth)]
+  const starts = soundStarts[clipKey(smooth)] ?? []
+  let last = 0
+  onSound(last)
+  const heard =
+    clip !== undefined &&
+    (await playClip(clip, (seconds) => {
+      const now = soundAt(starts, seconds * 1000)
+      if (now > last) onSound((last = now))
+    }))
+  if (mine !== turn) return 'cut'
+  return heard ? 'heard' : 'unheard'
+}
+
+/** The last sound that has started. `starts` is in order. */
+export const soundAt = (starts: readonly number[], milliseconds: number): number =>
+  Math.max(0, starts.filter((start) => start <= milliseconds).length - 1)
+
+/** Whether anything can say this. A letter sound, or a word sounded out, cannot be said without its recording. */
+export const canSay = (speech: Speech): boolean =>
+  (speech.kind !== 'sound' && speech.kind !== 'smooth') || clipKey(speech) in clips
 
 /** Stops talking. */
 export function hush(): void {
@@ -79,7 +103,7 @@ function sayOne(speech: Speech): Promise<boolean> {
   const clip = clips[clipKey(speech)]
   if (clip) return playClip(clip)
   // The device's voice reads a letter sound as a letter name, which would teach the wrong thing. Better to say nothing.
-  return speech.kind === 'sound' ? Promise.resolve(false) : playPieces(speech.text)
+  return speech.kind === 'sound' || speech.kind === 'smooth' ? Promise.resolve(false) : playPieces(speech.text)
 }
 
 /** Sounds as lines write them. The device's voice would read "aaa" as three letter names. */
@@ -97,13 +121,20 @@ async function playPieces(text: string): Promise<boolean> {
   return true
 }
 
-function playClip(url: string): Promise<boolean> {
+/** Plays a recording. `follow` is told how far it has got, in seconds, before each time the screen is drawn. */
+function playClip(url: string, follow?: (seconds: number) => void): Promise<boolean> {
   return new Promise((resolve) => {
     const audio = (player ??= new Audio())
     let ending: ReturnType<typeof setTimeout> | undefined
+    let drawing = 0
+    const watch = () => {
+      follow?.(audio.currentTime)
+      drawing = requestAnimationFrame(watch)
+    }
     const finish = once((heard: boolean) => {
       clearTimeout(silence)
       clearTimeout(ending)
+      cancelAnimationFrame(drawing)
       audio.onplaying = audio.onended = audio.onerror = null
       stopCurrent = undefined
       resolve(heard)
@@ -120,6 +151,11 @@ function playClip(url: string): Promise<boolean> {
       clearTimeout(ending)
       // Locking an iPad or taking a call can pause a recording for good. The child then has to be able to ask again.
       ending = setTimeout(() => stopCurrent?.(), LONGEST_CLIP_MS)
+      if (follow) {
+        // It can start more than once, when it had to wait for the network.
+        cancelAnimationFrame(drawing)
+        watch()
+      }
     }
     audio.onended = () => finish(true)
     audio.onerror = () => finish(false)

@@ -13,6 +13,8 @@ import pyworld
 from kokoro_onnx import Kokoro
 from misaki import en, espeak
 
+from smooth import SETTINGS, TimedKokoro, sound_out
+
 HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
 MODEL_URL = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
@@ -218,8 +220,16 @@ class Speaker:
         self.kokoro = Kokoro.from_session(session, str(models / MODEL_FILES[1]))
         self.to_phonemes = en.G2P(trf=False, british=False, fallback=espeak.EspeakFallback(british=False))
         self.pronounce = json.loads((HERE / 'pronounce.json').read_text('utf8'))
+        self.timed = TimedKokoro(self.kokoro, models / MODEL_FILES[0], VOICE)
+
+    def smooth(self, text):
+        """A word sounded out in one stretch, and when each of its sounds starts, in milliseconds."""
+        said, starts = sound_out(self.timed, text.split('-'), **self.pronounce['smooth'].get(text, {}))
+        return tidy(said), [round(start * 1000 / RATE) for start in starts]
 
     def phonemes(self, kind, text):
+        if kind == 'smooth':
+            return text
         if kind == 'sound':
             if text in VOWELS:
                 return 'jˈɛs. ' + VOWELS[text][0] + '.'
@@ -318,10 +328,12 @@ def main():
 
     speaker = Speaker(options.models)
     out = ROOT / 'public' / 'voice'
+    starts_file = ROOT / 'src' / 'voice' / 'smooth.json'
+    known, starts = json.loads(starts_file.read_text('utf8')), {}
     clips, made = {}, 0
     for key, text in sorted(line.split('\t') for line in options.list.read_text('utf8').splitlines()):
         kind, name = key.split('/')
-        text = name if kind == 'sound' else text
+        text = name if kind in ('sound', 'smooth') else text
         phonemes = speaker.phonemes(kind, text)
         # The name changes with the recording, so a browser never plays an old one.
         settings = [VOICE, WORD_SPEEDS if kind == 'word' else SPEED, phonemes]
@@ -332,18 +344,27 @@ def main():
             if sound in VOWELS or sound in BREATH or sound in HUM:
                 breath = HUM[sound][4] if sound in HUM else sound
                 settings += [VOWELS.get(sound), BREATH.get(breath), HUM.get(sound), HELD]
+        if kind == 'smooth':
+            settings = [VOICE, SETTINGS, text, speaker.pronounce['smooth'].get(text)]
         tag = hashlib.sha1(json.dumps(settings).encode()).hexdigest()[:6]
         path = out / kind / f'{name[:60]}.{tag}.mp3'
         clips[key] = f'{kind}/{path.name}'
-        if not path.exists():
+        if kind == 'smooth' and path.exists() and key in known:
+            starts[key] = known[key]
+        elif kind == 'smooth' or not path.exists():
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(mp3(speaker.record(kind, text, phonemes)))
+            if kind == 'smooth':
+                audio, starts[key] = speaker.smooth(text)
+            else:
+                audio = speaker.record(kind, text, phonemes)
+            path.write_bytes(mp3(audio))
             made += 1
-    for kind in ('sound', 'word', 'line'):
+    for kind in ('sound', 'word', 'line', 'smooth'):
         for path in (out / kind).glob('*.mp3'):
             if f'{kind}/{path.name}' not in clips.values():
                 path.unlink()
     (ROOT / 'src' / 'voice' / 'clips.json').write_text(json.dumps(clips, indent=2) + '\n', 'utf8')
+    starts_file.write_text('{\n' + ',\n'.join(f'  {json.dumps(key)}: {json.dumps(starts[key])}' for key in sorted(starts)) + '\n}\n', 'utf8')
     print(f'{made} recorded, {len(clips)} in all')
 
 
