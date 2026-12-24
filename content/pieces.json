@@ -83,8 +83,7 @@
       "id": "kid",
       "word": "kid",
       "kind": "animal",
-      "pattern": "short-vowels",
-      "silly": false
+      "pattern": "short-vowels"
     },
     {
       "id": "jam",

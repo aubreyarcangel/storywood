@@ -2,7 +2,7 @@
 
 The tests write this file from `pieces.json`. Each sentence is *The ___ is in the ___.* or *The ___ is on the ___.* Nothing goes in or on itself.
 
-- **Animals:** cat, rat, bat, pig, dog, hen, fox, bug, fish, snake, cow, mouse, owl
+- **Animals:** cat, rat, bat, pig, dog, hen, fox, bug, fish, snake, cow, mouse, owl, kid
 - **Things:** jam, yam, map, can, fan, pan, cap, pen, shell, dish, ship, cake, grape, tape, rake, cape, cane, rope, robe, bone, note, rose, gown
 
 | Place | In it | On it |

@@ -360,7 +360,7 @@
     },
     {
       "id": "short-i-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid has a cap.",
       "pattern": "short-i",
       "patternWords": [
@@ -696,7 +696,7 @@
     },
     {
       "id": "short-i-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid is on the mat.",
       "pattern": "short-i",
       "patternWords": [
@@ -752,7 +752,7 @@
     },
     {
       "id": "short-i-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has a fan.",
       "pattern": "short-i",
       "patternWords": [
