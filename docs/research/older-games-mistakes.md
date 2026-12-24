@@ -145,6 +145,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A double tap on Back or "To the treehouse" went through to the next screen, and one turned off kindergarten. The same could happen after choosing a name | `app.spec.ts` |
 | The guard against double taps covered the screen again in the middle of a first lesson, because a child was added then | `pattern.spec.ts`, "a child drags the e" |
 | Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
+| Trees hid the nests at the edges of a full clearing | `layout.test.ts` |
+| New lessons were not listed with the ones they look like, so a mix never asked about them side by side | `questions.test.ts` |
 | Hearing a question again in the middle of a word left its letters lit | `pattern.spec.ts` |
 | The thread around *jumping* crossed the tails of its letters at the end of a lesson | `pattern.spec.ts` |
 

@@ -5,11 +5,10 @@
 import type { ReactNode } from 'react'
 import type { ClearingId, PatternId } from '../content/types'
 import type { PatternView } from '../record'
-import { LANTERN, MIX, NEST } from './layout'
+import { LANDS, LANTERN, MIX, NEST, TREE_SCALE } from './layout'
 import sizes from './pictures/sizes.json'
 
 type Picture = keyof typeof sizes
-type Land = 'green' | 'birch' | 'plum' | 'autumn' | 'blossom' | 'fir' | 'sand'
 type Creature =
   | 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl' | 'duck' | 'chick' | 'moth' | 'hedgehog' | 'kingfisher' | 'mule'
   | 'frog' | 'elephant' | 'puffin' | 'camel' | 'skunk' | 'squirrel' | 'whale' | 'wallaby' | 'ducklings' | 'foxes' | 'hippo' | 'bee' | 'seal' | 'snail' | 'goat' | 'crow' | 'starling' | 'red-panda'
@@ -19,16 +18,6 @@ type Creature =
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 const fileOf = (picture: Picture): string => files[`./pictures/${picture}.webp`]!
-
-const LANDS: Record<ClearingId, Land> = {
-  'short-vowels': 'green',
-  'two-letters-one-sound': 'birch',
-  'magic-e': 'plum',
-  'gliding-vowels': 'autumn',
-  'long-vowels': 'blossom',
-  'vowels-with-r': 'sand',
-  'word-endings': 'fir',
-}
 
 /** A clearing seen from inside, for a screen that sets its own size. */
 export const clearingPicture = (clearing: ClearingId): string => fileOf(`inside-${LANDS[clearing]}`)
@@ -61,8 +50,6 @@ export function GroundArt({ width, height }: { width: number; height: number }) 
 export function InsideArt({ clearing, width, height }: { clearing: ClearingId; width: number; height: number }) {
   return <image href={clearingPicture(clearing)} width={width} height={height} preserveAspectRatio="xMidYMin slice" />
 }
-
-const TREE_SCALE = 0.46
 
 export function TreeArt({ near }: { near: ClearingId }) {
   const tree: Picture = `tree-${LANDS[near]}`
