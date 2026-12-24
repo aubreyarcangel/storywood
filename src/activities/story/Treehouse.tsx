@@ -1,6 +1,7 @@
 import { lines } from '../../content/stories'
 import type { Story } from '../../content/story'
 import { BackToWood } from '../../ui/BackToWood'
+import { MadePicture } from './MadePicture'
 import { pictureOfPage, standIn, thingsOn } from './pictures'
 import './story.css'
 
@@ -47,21 +48,16 @@ export function Treehouse({ stories, finished, isReady, onOpen, onLeave }: Props
         <h2>{lines.shelf}</h2>
         <div className="shelf-row is-shelf">
           {onShelf.length === 0 && <p className="story-line">{lines.emptyShelf}</p>}
-          {onShelf.map((story) => {
-            const cover = pictureOfPage(story, 0)
-            return (
-              <button key={story.id} type="button" className="shelf-book is-read" onClick={() => onOpen(story)}>
-                {cover ? (
-                  <img className="shelf-cover" src={cover} alt="" />
-                ) : (
-                  <span className="shelf-picture" aria-hidden="true">
-                    {story.pages.flatMap(thingsOn).slice(0, 2).map(standIn).join('')}
-                  </span>
-                )}
-                <span className="shelf-title">{story.title}</span>
-              </button>
-            )
-          })}
+          {onShelf.map((story) => (
+            <button key={story.id} type="button" className="shelf-book is-read" onClick={() => onOpen(story)}>
+              <MadePicture className="shelf-cover" src={pictureOfPage(story, 0)} alt="">
+                <span className="shelf-picture" aria-hidden="true">
+                  {story.pages.flatMap(thingsOn).slice(0, 2).map(standIn).join('')}
+                </span>
+              </MadePicture>
+              <span className="shelf-title">{story.title}</span>
+            </button>
+          ))}
         </div>
       </section>
     </main>

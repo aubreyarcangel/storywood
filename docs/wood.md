@@ -28,9 +28,22 @@ long wood dragged sideways, where far places are off screen.
 - Each clearing has its own trees and color, so a child who cannot read its tiles can still find it again.
 - Everything a child can tap is big enough for a finger, and nothing overlaps. `layout.test.ts` checks this on five screens.
 
+## Choosing grades
+
+Buttons at the top left of the whole wood, one for each grade: K, 1st and 2nd. The idea is Spell Book's, and the owner asked for it. Each turns its
+grade on or off, all are on to begin with, and the last one on wobbles and stays. The choice is kept for each child.
+
+- Only nests of the chosen grades show. A clearing with none left gives way to trees, and comes back with its creatures as they were.
+- The lantern suggests only patterns and sentences that show. A check on a hidden pattern waits until its grade is on again.
+- When a pattern's own sentences are read, its pond goes on to any the child is ready for, also from a hidden grade. They have met those patterns, so it is practice.
+- Restoring a backup keeps the choice a child already has on this device.
+- The treehouse always shows, because a story mixes patterns from several grades.
+- Each pattern's grade is in its file in `content/patterns/`, from the approved list in `docs/pattern-order.md`. It says around when schools
+  teach the pattern, not what a child in that grade should know.
+
 ## Creatures
 
-Each creature's name uses its pattern: *cat*, *pig*, *sheep*, *snake*, *mole*, *owl*. The owner has not
+Each creature's name uses its pattern: *cat*, *pig*, *sheep*, *snake*, *mole*, *owl*, *duck*, *chick*, *moth*, *Spike* the hedgehog, *kingfisher*, *mule*. The owner has not
 approved these.
 
 ## Pictures
@@ -47,4 +60,4 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 - The voice saying a clearing's name when a child walks in. The names need the owner's approval first.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
 - Room to grow. Patterns 7 to 12 fill two clearings to their four nests, and the proposed order to the end of second grade needs about ten more clearings. The whole wood is laid out from pieces, so no picture has to be made again, but one screen will not hold fourteen clearings at a size a finger can tap. Four nests fit, on an iPad both ways up and on a phone (looked at on 2026-12-24). Settle how the wood grows before a sixth clearing.
-- A creature for each new pattern. One without its own picture shows the owl. Pictures are asked for in `docs/art/next-pictures.md`: duck (ck), chick (ch), moth (th), Spike the hedgehog (magic e with i), kingfisher (ng) and mule (magic e with u). The owner has not approved these.
+- A creature for each pattern after the twelfth. One without its own picture shows the owl.

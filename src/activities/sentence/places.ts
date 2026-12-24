@@ -1,0 +1,103 @@
+/**
+ * Where someone goes in each place, and on it. A place is drawn 100 wide. Points are shares of the picture's own width and
+ * height, from its top left, read off the pictures in `../pieces/pictures/`. `who` is how tall someone stands there.
+ */
+
+/** Rising out of an opening, behind its near rim. The rim is the lower half of an oval, or a straight edge if `ry` is 0. */
+interface Rim {
+  how: 'rim'
+  x: number
+  y: number
+  rx: number
+  ry: number
+  who: number
+}
+/** Seen through a doorway or a window, which is as large as they can be. In a window, only their upper part shows. */
+interface Opening {
+  how: 'door' | 'window'
+  left: number
+  top: number
+  right: number
+  bottom: number
+}
+/** Standing at a point. */
+interface Stand {
+  how: 'stand'
+  x: number
+  y: number
+  who: number
+}
+/** `piece` is the picture to use, when it is not the one with the place's own name. */
+export type Way = (Rim | Opening | Stand) & { piece?: string }
+
+const rim = (x: number, y: number, rx: number, ry: number, who: number): Rim => ({ how: 'rim', x, y, rx, ry, who })
+const door = (left: number, top: number, right: number, bottom: number): Opening => ({ how: 'door', left, top, right, bottom })
+const window = (left: number, top: number, right: number, bottom: number): Opening => ({ how: 'window', left, top, right, bottom })
+const stand = (x: number, y: number, who: number): Stand => ({ how: 'stand', x, y, who })
+
+export const waysIn: Readonly<Record<string, Way>> = {
+  bag: rim(0.5, 0.16, 0.24, 0.09, 55),
+  bath: rim(0.5, 0.3, 0.45, 0.12, 60),
+  bed: rim(0.5, 0.44, 0.4, 0, 62),
+  box: rim(0.45, 0.67, 0.4, 0, 70),
+  bus: window(0.26, 0.18, 0.89, 0.53),
+  cave: door(0.27, 0.31, 0.73, 0.87),
+  chest: rim(0.5, 0.65, 0.4, 0, 62),
+  cup: rim(0.38, 0.2, 0.33, 0.15, 62),
+  dish: stand(0.5, 0.41, 50),
+  hat: { ...rim(0.5, 0.32, 0.28, 0.21, 55), piece: 'hat-open' },
+  hole: rim(0.5, 0.27, 0.22, 0.2, 50),
+  house: door(0.31, 0.32, 0.69, 0.88),
+  hut: door(0.25, 0.47, 0.76, 0.9),
+  lake: rim(0.5, 0.52, 0.3, 0.06, 55),
+  mud: rim(0.5, 0.52, 0.3, 0.06, 65),
+  net: stand(0.5, 0.42, 80),
+  pan: stand(0.42, 0.8, 58),
+  plane: rim(0.52, 0.28, 0.13, 0.13, 48),
+  pot: rim(0.5, 0.2, 0.33, 0.17, 60),
+  robe: rim(0.5, 0.13, 0.16, 0.16, 72),
+  shed: { ...door(0.26, 0.32, 0.75, 0.94), piece: 'shed-open' },
+  ship: rim(0.5, 0.7, 0.42, 0.04, 62),
+  shop: rim(0.5, 0.74, 0.34, 0, 56),
+  truck: rim(0.73, 0.33, 0.24, 0.02, 45),
+  tub: rim(0.5, 0.22, 0.36, 0.2, 68),
+  van: window(0.29, 0.18, 0.89, 0.53),
+}
+
+export const waysOn: Readonly<Record<string, Way>> = {
+  bag: { ...stand(0.55, 0.5, 60), piece: 'bag-shut' },
+  bed: stand(0.5, 0.66, 66),
+  bench: stand(0.5, 0.62, 68),
+  bike: stand(0.38, 0.62, 66),
+  block: stand(0.45, 0.12, 80),
+  box: { ...stand(0.5, 0.24, 66), piece: 'box-shut' },
+  bus: stand(0.52, 0.05, 55),
+  cake: stand(0.5, 0.4, 72),
+  chest: { ...stand(0.5, 0.26, 66), piece: 'chest-shut' },
+  cloud: stand(0.5, 0.45, 66),
+  couch: stand(0.5, 0.74, 66),
+  gate: stand(0.5, 0.09, 60),
+  hat: stand(0.48, 0.07, 58),
+  house: stand(0.5, 0.05, 55),
+  hut: stand(0.5, 0.04, 58),
+  log: stand(0.58, 0.46, 72),
+  mat: stand(0.5, 0.62, 80),
+  path: stand(0.36, 0.68, 62),
+  // On the nose, clear of the seat.
+  plane: stand(0.24, 0.27, 46),
+  plate: stand(0.5, 0.64, 60),
+  pole: stand(0.5, 0.08, 130),
+  robe: stand(0.5, 0.62, 62),
+  rock: stand(0.5, 0.18, 66),
+  rope: stand(0.5, 0.62, 68),
+  rose: stand(0.5, 0.14, 78),
+  rug: stand(0.5, 0.62, 78),
+  shed: stand(0.5, 0.07, 60),
+  // Up on the mast, because anyone on the deck looks as if they are in the ship.
+  ship: stand(0.49, 0.02, 50),
+  slide: stand(0.36, 0.66, 58),
+  stone: stand(0.5, 0.6, 76),
+  swing: stand(0.5, 0.75, 55),
+  truck: stand(0.36, 0.04, 50),
+  van: stand(0.56, 0.05, 55),
+}

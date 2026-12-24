@@ -1,5 +1,4 @@
 import { expect, test, type Page } from '@playwright/test'
-import gotYou from '../content/stories/got-you.json' with { type: 'json' }
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
@@ -58,21 +57,25 @@ test('a child reads a story to someone, answers, sees the pictures and finds it 
   await expect(page.getByText('Read a story and it will live here.')).toBeHidden()
 })
 
-test('a page whose picture is not made yet is filled by its stand-in', async ({ page }) => {
+test('pictures that do not load give way to their stand-ins', async ({ page }) => {
   await giveVoice(page)
   await addChild(page, 'Ada')
-  await tap(page, 'Treehouse')
-  await page.getByRole('button', { name: gotYou.title }).click()
-  await page.getByRole('button', { name: 'Read by myself' }).click()
-  const question = page.getByRole('heading', { name: gotYou.questions[0]!.ask })
-  const next = page.getByRole('button', { name: /^(Next|I read it!)$/ })
-  while (!(await question.isVisible())) await next.click()
-  for (const { answer } of gotYou.questions) {
+  await page.route('**/*.webp', (route) => route.abort())
+  await page.goto('/#/story/the-cake')
+  await tap(page, 'Read by myself')
+  const finished = page.getByRole('button', { name: 'I read it!' })
+  while (!(await finished.isVisible())) await tap(page, 'Next')
+  await finished.click()
+  await expect(page.getByRole('button', { name: 'pig', exact: true })).toHaveText('🐷')
+  await expect(page.locator('.story-choice img')).toHaveCount(0)
+  for (const answer of ['pig', 'dish', 'hen']) {
     await tap(page, answer)
     await tap(page, 'Next')
   }
-  const [frame, leaf] = await Promise.all([page.getByRole('img').boundingBox(), page.locator('.is-picture').boundingBox()])
-  expect(frame!.width).toBeGreaterThan(leaf!.width * 0.8)
+  await expect(page.getByRole('img').getByText('🎂')).toBeVisible()
+  await readTo(page, 5)
+  await tap(page, 'To the treehouse')
+  await expect(page.locator('.shelf-book.is-read .shelf-picture')).toContainText('🐷')
 })
 
 test('leaving a story partway loses nothing', async ({ page }) => {

@@ -87,7 +87,7 @@ export function Wood({ patterns, catalog, record, today, lantern, onGo }: WoodPr
         <path d={path} className="wood-stitches" />
         {standing.map(({ art }) => art)}
         {litAt && (
-          <Lantern screen="wood" at={{ x: litAt.x - radius * (lantern?.in === 'treehouse' ? 0.6 : 0.98), y: litAt.y + radius * 0.3 }} size={tall ? 0.62 : 0.85} width={width} />
+          <Lantern screen="wood" at={{ x: litAt.x - radius * (lantern?.in === 'treehouse' ? 0.6 : 1.1), y: litAt.y + radius * 0.5 }} size={tall ? 0.62 : 0.85} width={width} />
         )}
       </svg>
     </main>
@@ -97,5 +97,5 @@ export function Wood({ patterns, catalog, record, today, lantern, onGo }: WoodPr
 function nestInMiniature(index: number, count: number): string {
   if (count === 1) return 'translate(-46 -24) scale(.72)'
   if (count === 2) return index === 0 ? 'translate(-78 -58) scale(.72)' : 'translate(62 -46) scale(.72)'
-  return `translate(${(index - (count - 1) / 2) * (300 / count)} -40) scale(${1.5 / count})`
+  return `translate(${(index - (count - 1) / 2) * (360 / count)} -32) scale(${1.85 / count})`
 }

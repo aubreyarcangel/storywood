@@ -1,8 +1,8 @@
 import type { Picture } from '../../content/types'
 
 /**
- * STAND-IN pictures until the art is made. An emoji for each piece, and for each word in the name of a picture that will
- * be drawn whole. Only `ScenePicture` reads this, so the art replaces both.
+ * STAND-IN pictures, for when a picture is not made yet or does not load. An emoji for each piece, and for each word in the
+ * name of a picture that is drawn whole.
  */
 const EMOJI: Readonly<Record<string, string>> = {
   // Who

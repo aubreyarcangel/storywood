@@ -4,10 +4,12 @@ import { lines } from '../../content/stories'
 import type { Story, StoryPage } from '../../content/story'
 import type { ReadingMark } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
+import { HearIcon } from '../../ui/icons'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { usePrompt } from '../../ui/usePrompt'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
+import { MadePicture } from './MadePicture'
 import { pictureOf, pictureOfPage, standIn, thingsOn } from './pictures'
 import { advance, newSession, resumed, type StoryEvent, type StorySession } from './session'
 import { StoryText } from './StoryText'
@@ -144,7 +146,7 @@ function Book({
         <StoryText key={page.text} text={page.text} onSoundOut={onSoundOut} />
         {withPictures && (
           <button type="button" className="story-button is-small" onClick={() => void say(sayLine(page.text))}>
-            <span aria-hidden="true">🔊</span> {lines.hearPage}
+            <HearIcon /> {lines.hearPage}
           </button>
         )}
       </div>
@@ -164,15 +166,16 @@ function Book({
 }
 
 function Scene({ page, picture }: { page: StoryPage; picture: string | undefined }) {
-  if (picture) return <img className="story-scene" src={picture} alt={page.picture} />
   return (
-    <div className="story-frame" role="img" aria-label={page.picture}>
-      {thingsOn(page).map((name) => (
-        <span key={name} className="story-thing">
-          {standIn(name)}
-        </span>
-      ))}
-    </div>
+    <MadePicture className="story-scene" src={picture} alt={page.picture}>
+      <div className="story-frame" role="img" aria-label={page.picture}>
+        {thingsOn(page).map((name) => (
+          <span key={name} className="story-thing">
+            {standIn(name)}
+          </span>
+        ))}
+      </div>
+    </MadePicture>
   )
 }
 
@@ -189,6 +192,7 @@ function Question({
 }) {
   const question = story.questions[session.question]
   const missed = session.misses.length > 0 && !session.settled
+  const [failed, setFailed] = useState(false)
   const latestSend = useRef(send)
   latestSend.current = send
 
@@ -219,14 +223,14 @@ function Question({
   }
 
   const choices = session.choices[session.question] ?? []
-  // A made picture among stand-ins would stand out, so a question shows one kind or the other.
-  const allMade = choices.every(pictureOf)
+  // A made picture among stand-ins would stand out, so a question shows one kind or the other. One that does not load counts as not made.
+  const allMade = !failed && choices.every(pictureOf)
 
   return (
     <section className="story-question">
       <div className="story-ask">
         <button type="button" className="story-hear" onClick={ask} aria-label={lines.hearAgain}>
-          <span aria-hidden="true">🔊</span>
+          <HearIcon />
         </button>
         <h1>{question.ask}</h1>
       </div>
@@ -243,7 +247,7 @@ function Question({
               aria-label={name}
               onClick={() => send({ type: 'pick', picture: name })}
             >
-              {allMade ? <img src={pictureOf(name)} alt="" /> : <span aria-hidden="true">{standIn(name)}</span>}
+              {allMade ? <img src={pictureOf(name)} alt="" onError={() => setFailed(true)} /> : <span aria-hidden="true">{standIn(name)}</span>}
             </button>
           )
         })}

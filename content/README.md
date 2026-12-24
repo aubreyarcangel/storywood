@@ -7,6 +7,7 @@ Everything a child reads or hears about words and sentences. `node content/check
   A word added after the owner read the file is marked `draft` itself.
 - `patterns/<id>.json`: a pattern's lesson, words, pairs, chains, spelling tiles and sentences. A chain step that takes a
   letter away has no decoy. A wrong tile never lands, so a tray never shows a word that is not in the list.
+- `grade` in a pattern is `K`, `1` or `2`, as `docs/pattern-order.md` lists it. `grade-lines.json` holds the buttons that choose grades.
 - `closeWords` in a pattern holds sets for the starting check. A child hears `word`, and `others` are two or three real words
   that only the pattern tells apart from it (*cat*, not *cut* or *cot*). It has its own `approval`. Until that is
   `approved`, or where there are fewer than three sets, the check uses the pairs.

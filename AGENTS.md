@@ -21,7 +21,7 @@ design interview, so read it first.
 
 `npm run dev` runs the app. `npm run check` runs the types, lint, unit tests and build. `npm run e2e` plays through the app
 at iPad and phone size. Run both before pushing. GitHub's check also plays it in Safari's engine: `SAFARI=1 npm run e2e`.
-`npm run one-page` builds a page and one file of recordings that can be hosted anywhere, in `dist-page/`, to share before there is a live site.
+`npm run one-page` builds a page, its large pictures and one file of recordings that can be hosted anywhere, in `dist-page/`, to share before there is a live site.
 `npm run drafts` prints what the live site would leave out, and what stops it from going live (`docs/hosting.md`).
 After changing `content/`, record what is new: `tools/voice/README.md`.
 
@@ -31,6 +31,7 @@ After changing `content/`, record what is new: `tools/voice/README.md`.
 | `src/record/` | The reading record's rules, with no screen code (`docs/reading-record.md`). `save.ts` is the only module that saves |
 | `src/voice/` | `say(sayWord(word))`, `saySound`, `sayLine`. It answers whether the child heard it |
 | `src/activities/` | `pattern/`, `sentence/` and `story/`, the `starting-check/`, and `check/` for the later checks. `questions/` is shared. Each takes `ActivityProps` and knows nothing of the others |
+| `src/activities/pieces/` | The cut-out pictures that stories and sentences share, by name |
 | `src/children/` | Choosing and adding a child, and the page for grown-ups: names, removing, backup |
 | `src/wood/` | The wood |
 | `src/ui/` | Shared pieces, such as `SoundedWord`, and the colors and sizes in `base.css` |

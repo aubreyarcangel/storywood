@@ -1,3 +1,4 @@
+import { useEffect, useMemo } from 'react'
 import { CheckActivity } from '../activities/check/CheckActivity'
 import { PatternActivity } from '../activities/pattern/PatternActivity'
 import { SentenceActivity } from '../activities/sentence/SentenceActivity'
@@ -11,21 +12,32 @@ import { findPattern, patterns } from '../content'
 import { checkRound, dayOf, emptyRecord, hasMet, suggest, viewPattern } from '../record'
 import { Clearing } from '../wood/Clearing'
 import { clearingsIn, isClearing } from '../wood/clearings'
+import { GradeButtons } from '../wood/GradeButtons'
+import { catalogShowing, gradesOn } from '../wood/grades'
 import { lanternSpot } from '../wood/lanternSpot'
 import { Wood } from '../wood/Wood'
-import { go, type Route, useRoute } from './route'
+import { go, goInstead, type Route, useRoute } from './route'
 import { catalog, saving, useSaving } from './saving'
 import { useToday } from './useToday'
 
 const nothingYet = emptyRecord()
-
-const clearings = clearingsIn(patterns)
 
 export function App() {
   const route = useRoute()
   const today = useToday()
   const { children, current: child } = useSaving()
   const record = child?.record ?? nothingYet
+  const shown = useMemo(() => {
+    const grades = gradesOn(patterns, child?.grades)
+    return patterns.filter(({ grade }) => grades.includes(grade))
+  }, [child?.grades])
+
+  const inside = route.place === 'clearing' && isClearing(route.id) ? clearingsIn(shown).get(route.id) : undefined
+  // A clearing whose grades are off is not there. Without this, turning one on would drop the child into it.
+  const nowhere = route.place === 'clearing' && !inside
+  useEffect(() => {
+    if (nowhere) goInstead({ place: 'wood' })
+  }, [nowhere])
 
   const activity: ActivityProps = {
     record,
@@ -65,21 +77,19 @@ export function App() {
   // A new device asks who is reading before it shows a wood.
   if (route.place === 'children' || children.length === 0 || !child) return <Children onGo={go} />
 
-  const lantern = lanternSpot(suggest(record, catalog, today), catalog, patterns)
+  const lantern = lanternSpot(suggest(record, catalogShowing(catalog, shown), today), catalog, shown)
   /** A nest whose check is due opens the check, unless the child was asked to practice first. */
   const goFromClearing = (to: Route) => {
     const view = to.place === 'pattern' ? viewPattern(record, to.id, dayOf(new Date())) : undefined
     go(to.place === 'pattern' && view?.checkDue && !view.wantsPractice ? { place: 'check', id: to.id } : to)
   }
-  if (route.place === 'clearing' && isClearing(route.id)) {
-    const inside = clearings.get(route.id)
-    if (inside) {
-      return <Clearing key={route.id} clearing={route.id} patterns={inside} catalog={catalog} childId={child.id} record={record} today={today} lantern={lantern} onGo={goFromClearing} />
-    }
+  if (route.place === 'clearing' && isClearing(route.id) && inside) {
+    return <Clearing key={route.id} clearing={route.id} patterns={inside} catalog={catalog} childId={child.id} record={record} today={today} lantern={lantern} onGo={goFromClearing} />
   }
   return (
     <>
-      <Wood patterns={patterns} catalog={catalog} record={record} today={today} lantern={lantern} onGo={go} />
+      <Wood patterns={shown} catalog={catalog} record={record} today={today} lantern={lantern} onGo={go} />
+      <GradeButtons key={child.id} patterns={patterns} chosen={child.grades} onChoose={saving.showGrades} />
       <WhoIsReading onGo={go} />
     </>
   )

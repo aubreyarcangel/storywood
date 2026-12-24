@@ -35,6 +35,9 @@ export const go = (route: Route): void => {
   location.hash = addressOf(route)
 }
 
+/** Goes there in place of the address now, so that Back does not return to it. */
+export const goInstead = (route: Route): void => location.replace(addressOf(route))
+
 function subscribe(onChange: () => void) {
   addEventListener('hashchange', onChange)
   return () => removeEventListener('hashchange', onChange)

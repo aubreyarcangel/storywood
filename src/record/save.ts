@@ -1,3 +1,4 @@
+import type { Grade } from '../content/types'
 import type { Catalog } from './catalog'
 import { dayOf, type Day } from './day'
 import { mergeRecords } from './merge'
@@ -34,6 +35,8 @@ export interface Saving {
   /** Cannot be undone without a backup. Ask a grown-up first. */
   removeChild(id: string): void
   chooseChild(id: string): void
+  /** Which grades the current child's wood shows. Undefined shows every grade. */
+  showGrades(grades: readonly Grade[] | undefined): void
   /**
    * Adds what happened to the current child's record and saves it. With no child yet it adds one with no name, so play
    * can start before a grown-up has set anything up.
@@ -169,6 +172,10 @@ export function openSaving({
       if (!file.children.some((c) => c.id === id)) return
       currentId = id
       change((f) => (f.current === id ? f : { ...f, current: id }))
+    },
+    showGrades(grades) {
+      if (!state.current) return
+      editChild(state.current.id, ({ grades: _before, ...child }) => (grades ? { ...child, grades } : child))
     },
     record(event) {
       const { id } = state.current ?? saving.addChild('')
