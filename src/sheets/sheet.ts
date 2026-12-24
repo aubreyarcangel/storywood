@@ -1,7 +1,7 @@
 /** What goes on a pattern's printed reading sheet. Every word and sentence is one of that pattern's own, from `content/`. */
 import { allPatterns, sentences } from '../content'
 import { isPairIn, keptApart } from '../content/apart'
-import { notBeside, notTogether } from '../content/lines'
+import { notBeside, notTogether, sheetOrder } from '../content/lines'
 import { patternsIn } from '../content/spellings'
 import type { Pattern, Sentence } from '../content/types'
 
@@ -34,7 +34,8 @@ export function sheetFor(pattern: Pattern): ReadingSheet {
   const all = pattern.words.map(({ text }) => text).filter((text) => text.length <= MOST_LETTERS)
   const easy = all.filter(readable)
   const columns = pattern.spellings.joinsWords ? COLUMNS_FOR_JOINED : COLUMNS
-  const words = scattered(evenlyFrom(easy.length < FEWEST_WORDS ? all : easy, columns), columns)
+  const some = evenlyFrom(easy.length < FEWEST_WORDS ? all : easy, columns)
+  const words = inWrittenOrder(some, pattern.id) ?? scattered(some, columns)
   const rows = Array.from({ length: Math.ceil(words.length / columns) }, (_, row) => words.slice(row * columns, (row + 1) * columns))
 
   const own = sentences.filter((sentence) => sentence.pattern === pattern.id)
@@ -53,6 +54,13 @@ export function sheetFor(pattern: Pattern): ReadingSheet {
 function evenlyFrom(all: readonly string[], columns: number): string[] {
   const most = Math.min(MOST_ROWS * columns, all.length % columns === 1 ? all.length - 1 : all.length)
   return Array.from({ length: most }, (_, i) => all[Math.floor((i * all.length) / most)]!)
+}
+
+/** The order somebody chose for this sheet. Its words change with the pattern, and then the order has to be written again. */
+function inWrittenOrder(words: readonly string[], id: string): string[] | undefined {
+  const order = sheetOrder[id]?.split(' ')
+  if (order && [...order].sort().join() !== [...words].sort().join()) throw new Error(`"order" in content/reading-sheets.json needs these words for ${id}: ${words.join(' ')}`)
+  return order
 }
 
 /**

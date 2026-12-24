@@ -1,6 +1,6 @@
 {
   "approval": "approved",
-  "note": "The words on a printed reading sheet that do not come from its pattern, and the screens that open it. The live site has reading sheets only while this is approved. `notBeside` holds words of one pattern that read badly together. They are never set side by side, or one under the other. `notTogether` holds sentences that are never on the same sheet.",
+  "note": "The words on a printed reading sheet that do not come from its pattern, and the screens that open it. The live site has reading sheets only while this is approved. `notBeside` holds words of one pattern that read badly together. They are never set side by side, or one under the other. `order` holds the words of a sheet in the order they are printed, four to a row, where the usual order sets rhymes together. `notTogether` holds sentences that are never on the same sheet.",
   "notBeside": [
     ["mug", "men"], ["wet", "bed"], ["hush", "shut"], ["bone", "hole"], ["bone", "pole"], ["bone", "poke"], ["pole", "poke"], ["hole", "poke"], ["nose", "poke"], ["back", "luck"], ["lick", "duck"], ["kick", "duck"],
     ["lick", "pick"], ["long", "thing"], ["kiss", "off"], ["smell", "doll"], ["smell", "dress"],
@@ -19,6 +19,25 @@
     ["purse", "girl"], ["twirl", "girl"], ["edge", "bridge"], ["ledge", "bridge"], ["more", "board"], ["her", "purse"], ["her", "skirt"], ["girl", "skirt"], ["soon", "stool"], ["noon", "stool"], ["goose", "stool"], ["moose", "stool"], ["moon", "stool"], ["boy", "boil"], ["boys", "boil"], ["boil", "oil"], ["boil", "toys"], ["boil", "toy"], ["soil", "toys"], ["soil", "toy"], ["enjoy", "soil"], ["enjoy", "boys"],
     ["fawn", "hawk"], ["chew", "bluebird"], ["chewing", "bluebird"], ["stew", "bluebird"], ["stew", "newt"], ["chew", "newt"], ["chewing", "newt"], ["chew", "glue"], ["chewing", "glue"], ["stew", "glue"], ["fetch", "switch"], ["batch", "itch"], ["helmet", "muffin"]
   ],
+  "order": {
+    "igh": "light nights sight right bright tight high night might lights flight",
+    "y_eye": "my flying fry try spy by drying sky dry trying fly why",
+    "old": "old kind mild bold sold wild cold find behind fold mind gold told child hold",
+    "ar": "car yard bark scarf smart farm cart barn arm march star shark chart far part yarn",
+    "or": "corn short horn sport for north port cord porch stork born sort form fort fork torch",
+    "er": "her surf stir swirl twirl shirt girl perch purse curl fern first turn herd skirt chirp",
+    "y_ee": "candy sleepy sandy valley snowy jelly hockey windy silly twenty turkey fuzzy key handy lucky thirty",
+    "oo": "moon scoop roof noon boot pool spoon tool room goose food broom loop soon tooth stool",
+    "oobook": "book looking took wool foot wood football look hood woof cook good cookbook books stood hook",
+    "oi": "coin boil enjoy pointing soil joy foil boy point joining toys oil coins toy join boys",
+    "aw": "saw drawing yawning launch shawl yawn haul jaw fawn draw paws dawn paw hawk drawn crawl",
+    "ew": "new stew chewing grew glue fruit flew bluebird suit true newt drew chew news threw blue",
+    "ie": "pie skies chief cookies field tied cookie ties tried brief tie fried pies necktie dried shield",
+    "tch": "catch hutch batch switch stitch hatch notch stretch sketch itch hatching latch match catching patch pitch",
+    "dge": "badge ledge fudge hedge edge fridge lodge smudge ridge hedgehog budge bridge badger nudge wedge judge",
+    "soft_c": "ice race twice pencil face nice sauce rice city juice circus space fence lace mice dance",
+    "rabbit": "rabbit puppy sunny helmet puppet bunny plastic tennis muffin picnic mitten funny magnet kitten happy basket"
+  },
   "notTogether": [["all-8", "all-9"]],
   "sheet": {
     "name": "Name",

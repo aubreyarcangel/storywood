@@ -15,7 +15,8 @@ One US Letter page for each pattern, opened from the page for grown-ups. The wor
 
 Everything comes from `content/`, and on the live site only what is approved, so a sheet changes when its pattern does. Read it through again then. Words that are fine
 alone can be rude or unkind side by side, as *kiss off* was on a sheet of Spell Book's. Add such a pair to `notBeside`, or to
-`notTogether` for two sentences, and read that pattern's sheet again, because its words move. Read across, from the end of a row to the start of the next, and down.
+`notTogether` for two sentences, and read that pattern's sheet again, because its words move. Rhymes that touch let a child guess the second word from
+the first. Where many do, write that sheet's words in a better order in `order`. Read across, from the end of a row to the start of the next, and down.
 
 ## Why it differs from Spell Book's
 

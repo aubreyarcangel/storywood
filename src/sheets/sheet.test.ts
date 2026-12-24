@@ -25,6 +25,11 @@ describe.each(patterns.map((pattern) => [pattern.id, pattern] as const))('the re
     expect([...tricky].sort()).toEqual([...new Set(own.flatMap((sentence) => sentence!.trickyWords.map(({ word }) => word.text)))].sort())
   })
 
+  it('never sets a word beside the same word with an ending', () => {
+    const endings = ['s', 'es', 'ed', 'ing'].flatMap((ending) => words.map((word) => [word, word + ending]))
+    expect(pairsMeeting(words, endings, [1, columns])).toEqual([])
+  })
+
   it('sets no two words together that read badly', () => {
     expect(pairsMeeting(words, notBeside, [1, columns])).toEqual([])
   })
