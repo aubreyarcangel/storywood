@@ -87,7 +87,7 @@ for (const { name, ...size } of SCREENS) {
     }
     await page.goto('/#/story/the-cake')
     await page.getByRole('button', { name: 'Read by myself' }).click()
-    for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Next', exact: true }).click()
+    for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Next', exact: true }).click()
     await look('a page of a story')
     for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next', exact: true }).click()
     await page.getByRole('button', { name: 'I read it!' }).click()

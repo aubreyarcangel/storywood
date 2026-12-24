@@ -20,14 +20,14 @@ long wood dragged sideways, where far places are off screen.
 |---|---|---|
 | A **nest** in a clearing, with a wooden tile saying its pattern and, inside the clearing, showing its example word | the pattern, on the second tap. The first says its name and that word, and shows an arrow | An egg that hints at who is inside, then a creature that grows from baby to grown, as `viewPattern` says |
 | The **pond** in a clearing | sentences, starting from that clearing's patterns | A water lily once one of its sentences has been read right |
-| The **treehouse** | stories, and the word book | Books to read, and finished ones on the shelf. One that is not ready shows a big and a small person |
+| The **treehouse** | stories, and the word book | Books to read, and finished ones on the shelf. One that is not ready shows an owl and a chick |
 | Three jumbled **tiles**, *m i x* | mixed questions (`docs/reading-record.md`) | They lie beside the path once three hatched patterns show |
 | The **lantern** | nothing; it marks the suggestion | It stands beside the clearing, and once inside, beside the exact nest or pond. It also stands by the treehouse or the *mix* tiles. If the suggestion is elsewhere, it waits by the way out |
 
 - When the suggestion changes, the lantern travels to its new place. That is the only thing in the wood that moves by itself.
 - Nothing is grayed out, crossed out or locked. An egg looks as inviting as a creature.
 - Each clearing has its own trees and color, so a child who cannot read its tiles can still find it again.
-- Every egg and every tile's picture is different, so a child can tell the nests in a clearing apart before any egg hatches. See "Telling nests apart".
+- Every egg is different, and so is every tile's picture within a clearing, so a child can tell the nests in a clearing apart before any egg hatches. See "Telling nests apart".
 - Everything a child can tap is big enough for a finger, and nothing overlaps. `layout.test.ts` checks this on five screens.
 
 ## Choosing grades

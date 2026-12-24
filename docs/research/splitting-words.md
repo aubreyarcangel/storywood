@@ -13,7 +13,7 @@ The step comes before spelling, with the lesson's example and three more words.
 | | Spell Book | Storywood |
 |---|---|---|
 | Words to split in a sitting | 6 (a later check asks 3, or 5 for rabbit words) | 4, the first one shown (later checks do not ask) |
-| Pages with it | 15 | 1 so far: *two words in one*. Lessons 52 to 54 come next |
+| Pages with it | 15 | 3: *two words in one*, rabbit words and tiger words |
 | The first word is shown | In the lesson, before any other step | At the start of the step |
 | Spelling a long word one beat at a time | Yes | Not yet |
 | In spelling, the light that shows the next letter goes out when a new beat begins | Help is counted for each beat | Yes |

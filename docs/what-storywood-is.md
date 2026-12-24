@@ -5,8 +5,6 @@ place they are written down, so other pages point here. The owner agreed to it o
 
 **Judge what a line or picture suggests, not only its words.** "The queen has a gold dress" has no bad word in it.
 
-The first 30 lessons still have a few people and ham, from before. The update that replaces them comes next.
-
 ## What it is
 
 - **Calm, warm and funny.** A problem in a story is a puzzle, a surprise or a joke, and it ends well for everyone.

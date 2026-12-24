@@ -1,4 +1,5 @@
 import { CLEARINGS, type ClearingId } from '../content/types'
+import sizes from './pictures/sizes.json'
 
 /**
  * Where things stand in the wood. Plain arithmetic, no screen code.
@@ -173,8 +174,25 @@ export function standsBy(spot: Spot, { radius, spots, width, full }: Pick<WholeW
   return places.find(isClear) ?? places[0]
 }
 
+/** Each clearing's colors and trees. */
+export const LANDS = {
+  'short-vowels': 'green',
+  'two-letters-one-sound': 'birch',
+  'magic-e': 'plum',
+  'gliding-vowels': 'autumn',
+  'long-vowels': 'blossom',
+  'vowels-with-r': 'sand',
+  'word-endings': 'fir',
+} as const satisfies Record<ClearingId, string>
+
 /** A tree's height at size 1. Its place is the foot of its trunk. */
 const TREE_HEIGHT = 250
+/** A tree's width at size 1. Some kinds are twice as wide as others. */
+export const treeWidth = (near: ClearingId): number => sizes[`tree-${LANDS[near]}`].width * TREE_SCALE
+/** How big a tree's picture is drawn at size 1. */
+export const TREE_SCALE = 0.46
+/** How far from the middle of a clearing its nests reach, for a clearing half as wide as 1. They stick out a little over its edge. */
+const NESTS_REACH = 1.02
 
 function plant(
   width: number,
@@ -195,16 +213,19 @@ function plant(
     const crown = TREE_HEIGHT * size
     if (path.some((point) => Math.hypot(point.x - x, point.y - y + 30) < fromPath)) continue
     if (trees.some((tree) => Math.hypot(tree.x - x, (tree.y - y) * 1.5) < apart)) continue
+    const far = (land: Point) => Math.hypot(land.x - x, land.y - y)
+    const near = lands.reduce((a, b) => (far(b) < far(a) ? b : a)).clearing
     const covers = [...spots].some(([spot, at]) => {
       const across = Math.abs(at.x - x)
       const below = y - at.y
       if (spot === 'mix') return across < MIX.width * mixSize(radius, tall) * 0.6 + 60 * size && below > -20 && below < 40 + crown
       if (spot === 'treehouse') return across < radius * 1.05 && below > -radius * 2.2 && below < radius * 0.35 + crown
-      return across < radius + 30 * size && below > -radius * 0.55 && below < radius * 0.5 + crown
+      // One standing behind a clearing may reach over its edge. One in front would hide a nest.
+      const room = below > 0 ? radius * NESTS_REACH + (treeWidth(near) / 2) * size : radius + 30 * size
+      return across < room && below > -radius * 0.55 && below < radius * 0.5 + crown
     })
     if (covers) continue
-    const far = (land: Point) => Math.hypot(land.x - x, land.y - y)
-    trees.push({ x, y, size, near: lands.reduce((a, b) => (far(b) < far(a) ? b : a)).clearing })
+    trees.push({ x, y, size, near })
   }
   return trees
 }

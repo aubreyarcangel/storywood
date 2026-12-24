@@ -25,7 +25,7 @@ it('shows letters alone only where the owner knows that no picture fits', () => 
   expect(allPatterns.filter(({ signPicture }) => signPicture === undefined).map(({ id }) => id).sort()).toEqual(['a_start', 'aw', 'ed_end', 'ing_end', 'joined', 'old', 'open', 'tch'])
 })
 
-// A kid is a baby goat, but the picture of one so far is a child.
+// A kid is a baby goat, so its sign would look like the goat's.
 it('shows no person, nothing royal, and no gown or dress', () => {
   const unwanted = /^(kid|man|girl|boy|she|he|cook|lady|clown|cowboy|kings?|queens?|princes?|princess(es)?|crowns?|castles?|gowns?|dress(es)?)$/
   expect(signs.filter(({ example, picture }) => [example, ...picture.split('-')].some((word) => unwanted.test(word)))).toEqual([])

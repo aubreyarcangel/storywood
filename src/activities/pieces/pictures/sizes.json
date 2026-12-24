@@ -947,6 +947,10 @@
     "width": 334,
     "height": 318
   },
+  "cook": {
+    "width": 286,
+    "height": 462
+  },
   "jar": {
     "width": 353,
     "height": 430
@@ -1291,9 +1295,13 @@
     "width": 462,
     "height": 394
   },
+  "toybox": {
+    "width": 662,
+    "height": 772
+  },
   "asleep-fox": {
     "width": 332,
-    "height": 216
+    "height": 365
   },
   "asleep-frog": {
     "width": 332,
@@ -1301,11 +1309,11 @@
   },
   "asleep-owl": {
     "width": 332,
-    "height": 316
+    "height": 388
   },
   "asleep-cub": {
     "width": 332,
-    "height": 295
+    "height": 397
   },
   "asleep-crab": {
     "width": 332,
@@ -1338,6 +1346,10 @@
   "red-muffin": {
     "width": 462,
     "height": 419
+  },
+  "blue-scarf": {
+    "width": 930,
+    "height": 776
   },
   "coin": {
     "width": 320,

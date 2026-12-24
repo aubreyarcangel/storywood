@@ -920,10 +920,10 @@
         },
         {
           "from": "waited",
-          "to": "sang",
+          "to": "packed",
           "picture": {
             "kind": "drawn",
-            "id": "snail-and-sheep-sing-for-train"
+            "id": "snail-and-sheep-pack-for-train"
           }
         },
         {

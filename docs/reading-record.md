@@ -168,6 +168,9 @@ toward the limits. Nothing in the record changes, and any child can turn the gra
 
 ## The starting check
 
+It opens with one spoken line, so that a child who meets words they cannot read knows that is fine. The line is said once, and
+"Hear it again" repeats only the question.
+
 It never asks more than twelve questions, however many patterns there are. Patterns are taught in order, so the check looks for
 the child's place in that order. It starts at the first pattern, jumps ahead after right answers, and closes in on the place
 where they stop. A beginner is done after a few questions, and never gets past the second pattern.

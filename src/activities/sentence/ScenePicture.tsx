@@ -15,17 +15,25 @@ const SAME_AS: Readonly<Record<string, string>> = {
   'gold-bell': 'bell', 'gold-loaf': 'loaf', 'gold-ring': 'ring', 'green-lime': 'lime', 'red-bike': 'bike',
   'small-ball': 'red-ball', 'small-bell': 'bell', 'small-drum': 'drum', 'small-hat': 'hat',
   'large-hat': 'hat', 'large-horn': 'horn', 'tiny-hat': 'hat', 'tiny-horn': 'horn',
-  badge: 'gold-badge', bunny: 'rabbit', gem: 'red-gem', 'gold-coin': 'coin', mitten: 'red-mitten', skirt: 'red-skirt', suit: 'blue-suit', tie: 'red-tie',
+  backpack: 'green-backpack', ice: 'ice-cubes', badge: 'gold-badge', bunny: 'rabbit', gem: 'red-gem', 'gold-coin': 'coin', mitten: 'red-mitten', skirt: 'red-skirt', suit: 'blue-suit', tie: 'red-tie',
   'awake-cub': 'cub', 'awake-duck': 'duck', 'awake-fox': 'fox', 'awake-frog': 'frog', 'awake-kitten': 'kitten', 'awake-owl': 'owl', 'awake-pig': 'pig',
   'awake-cook': 'cook', 'awake-tiger': 'tiger', 'awake-turkey': 'turkey',
 }
 const cutOut = (name: string) => pieceNamed(SAME_AS[name] ?? name)
 
+/** What a cloth thing has is sewn on it, at this point of it. In these its own color is one that every patch shows up on. */
+const CLOTH: Readonly<Record<string, { piece: string; x: number; y: number }>> = {
+  coat: { piece: 'raincoat', x: 0.35, y: 0.75 },
+  quilt: { piece: 'black-quilt', x: 0.5, y: 0.5 },
+  scarf: { piece: 'blue-scarf', x: 0.5, y: 0.5 },
+  skirt: { piece: 'blue-skirt', x: 0.5, y: 0.6 },
+}
+
 /** Whether every part of this picture has been made. Until then it is shown in emoji. */
 export function isMade(picture: Picture): boolean {
   if (picture.kind === 'drawn') return `./pictures/${picture.id}.webp` in drawn
+  if (picture.relation === 'has') return cutOut(CLOTH[picture.who]?.piece ?? picture.who) !== undefined && cutOut(picture.place) !== undefined
   if (!cutOut(picture.who)) return false
-  if (picture.relation === 'has') return cutOut(picture.place) !== undefined
   const way = (picture.relation === 'in' ? waysIn : waysOn)[picture.place]
   return way !== undefined && pieceNamed(way.piece ?? picture.place) !== undefined
 }
@@ -34,6 +42,7 @@ export function isMade(picture: Picture): boolean {
 export function ScenePicture({ picture, standIn = false }: { picture: Picture; standIn?: boolean }) {
   if (standIn || !isMade(picture)) return <StandIn picture={picture} />
   if (picture.kind === 'drawn') return <img className="scene is-whole" src={drawn[`./pictures/${picture.id}.webp`]} alt="" />
+  if (picture.relation === 'has' && picture.who in CLOTH) return <SewnOn cloth={picture.who} thing={picture.place} />
   if (picture.relation === 'has') return <Beside who={picture.who} thing={picture.place} />
   return <Placed who={picture.who} place={picture.place} way={(picture.relation === 'in' ? waysIn : waysOn)[picture.place]!} />
 }
@@ -170,6 +179,20 @@ function Beside({ who, thing }: { who: string; thing: string }) {
     <Scene boxes={[left, right]}>
       <image href={someone.file} {...left} />
       <image href={something.file} {...right} />
+    </Scene>
+  )
+}
+
+/** Something made of cloth, with a thing on it. */
+function SewnOn({ cloth, thing }: { cloth: string; thing: string }) {
+  const { piece, x, y } = CLOTH[cloth]!
+  const [under, over] = [cutOut(piece)!, cutOut(thing)!]
+  const size = fit(under, 100)
+  const small = fit(over, 27)
+  return (
+    <Scene boxes={[{ ...size, x: 0, y: 0 }]}>
+      <image href={under.file} {...size} />
+      <image href={over.file} {...small} x={x * size.width - small.width / 2} y={y * size.height - small.height / 2} />
     </Scene>
   )
 }
