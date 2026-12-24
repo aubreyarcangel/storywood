@@ -20,8 +20,8 @@ test('the wood shows only the grades that are on, and remembers them for each ch
   await grade('Kindergarten').click()
   await grade('First grade').click()
   await expect(grade('Kindergarten')).toHaveAttribute('aria-pressed', 'false')
-  await expect(page.getByRole('button', { name: 'Short vowels' })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Magic e, c and g' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Two letters, one sound' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Vowels with r' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Treehouse' })).toBeVisible()
   // The last one stays on.
   await grade('Second grade').click()
@@ -33,13 +33,13 @@ test('the wood shows only the grades that are on, and remembers them for each ch
   await page.getByRole('button', { name: 'Back to the wood' }).click()
 
   // The address of a hidden clearing leads to the wood, and turning its grade on does not open it.
-  await page.goto('/#/clearing/short-vowels')
+  await page.goto('/#/clearing/two-letters-one-sound')
   await expect(page).toHaveURL(/#\/$/)
   await grade('Kindergarten').click()
-  await expect(page.getByRole('button', { name: 'Short vowels' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Two letters, one sound' })).toBeVisible()
 
   await addChild(page, 'Ben')
-  await expect(page.getByRole('button', { name: 'Short vowels' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Two letters, one sound' })).toBeVisible()
 })
 
 test('a child goes from the wood to a pattern, taps its word and comes back', async ({ page }) => {
