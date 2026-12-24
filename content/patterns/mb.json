@@ -50,8 +50,8 @@
       "thump": "It ends with m and p, and you can hear the p.",
       "comb": "It ends with m and b, and the b is quiet.",
       "cone": "It has the magic e, so the o says its name.",
-      "listen": "It has a t in the middle, and the t is quiet.",
-      "list": "It ends with t, and you can hear the t."
+      "fasten": "It has a t in the middle, and the t is quiet.",
+      "fast": "It ends with t, and you can hear the t."
     },
     "breakers": {
       "line": "Surprise! A rule breaker! In number, the b starts the second beat, so you hear it. Tap it to hear it.",
@@ -101,8 +101,8 @@
       "other": "cone"
     },
     {
-      "word": "listen",
-      "other": "list"
+      "word": "fasten",
+      "other": "fast"
     }
   ],
   "closeWords": {

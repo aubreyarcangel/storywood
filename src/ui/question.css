@@ -161,6 +161,10 @@
   font-size: clamp(1.9rem, 9vw, 5.25rem);
 }
 
+.pair:has(.letters > :nth-child(8)) .word-card {
+  font-size: clamp(1.65rem, 7.2vw, 4.4rem);
+}
+
 .word-card {
   min-height: clamp(9rem, 32vh, 16rem);
   padding: 0 0.5rem;
@@ -191,9 +195,11 @@
 }
 
 /* A long word gets smaller letters, so that the board stays on the screen: jumping, training. */
-/* `MakeStep` counts for itself, because one tile can hold more than one letter. So does `SplitQuestion`, to leave room to come apart. */
+/* `MakeStep` and `ChainQuestion` count for themselves, because one tile can hold more than one letter. So does `SplitQuestion`, to leave
+   room to come apart. */
 .board:has(> :nth-child(6)),
 .board[data-does='take'],
+.board[data-counted],
 .board.comes-apart {
   --count: 6;
   font-size: min(var(--size), (100vw - 3.5rem - var(--count) * var(--gap)) / (var(--count) * 1.2));
@@ -436,6 +442,14 @@ button.board-letter::after {
 
 .lesson-word {
   font-size: clamp(2.25rem, 8vw, 4.5rem);
+}
+
+/* Three long words stay in one row on an iPad, so that Next shows without scrolling: kindness, softness, happiness. `LessonStep` counts
+   their letters. */
+@media (min-width: 60rem) {
+  .lesson-word {
+    font-size: min(4.5rem, (100vw - 7rem) / (var(--letters) * 0.57 + 2.4));
+  }
 }
 
 .lesson-word .sounded-word {

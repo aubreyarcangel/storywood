@@ -916,7 +916,7 @@
     {
       "id": "le-10",
       "approval": "approved",
-      "text": "The king can juggle the balls.",
+      "text": "The clown can juggle the balls.",
       "pattern": "le",
       "patternWords": [
         "juggle"
@@ -924,7 +924,8 @@
       "needs": [
         "short-a",
         "short-vowels",
-        "ng",
+        "ou",
+        "start-blends",
         "ff",
         "all",
         "s_end",
@@ -936,15 +937,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-can-juggle-balls"
+        "id": "clown-can-juggle-balls"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "queen",
+          "from": "clown",
+          "to": "cook",
           "picture": {
             "kind": "drawn",
-            "id": "queen-can-juggle-balls"
+            "id": "cook-can-juggle-balls"
           }
         },
         {
@@ -952,7 +953,7 @@
           "to": "kick",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-kick-balls"
+            "id": "clown-can-kick-balls"
           }
         },
         {
@@ -960,7 +961,7 @@
           "to": "bells",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-juggle-bells"
+            "id": "clown-can-juggle-bells"
           }
         }
       ]

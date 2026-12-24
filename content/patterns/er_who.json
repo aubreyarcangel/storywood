@@ -200,7 +200,7 @@
       "steps": [
         {
           "word": "runner",
-          "decoy": "er"
+          "decoy": "ing"
         }
       ]
     },
@@ -209,7 +209,7 @@
       "steps": [
         {
           "word": "swimmer",
-          "decoy": "er"
+          "decoy": "ing"
         }
       ]
     },

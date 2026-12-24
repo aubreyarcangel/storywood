@@ -21,6 +21,21 @@ describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s'
     }
   })
 
+  // "That one says er" is no help in *bigger*, which does end in er. The lesson's rule has to say what is missing.
+  it('has a wrong tile that the reason after a miss can explain', () => {
+    const hint = pattern.teaching?.hint ?? ''
+    for (const { start, steps } of pattern.chains) {
+      let before = start
+      for (const { word, decoy } of steps) {
+        const { at, out, letters } = chainMove(before, word)
+        const taken = before.text.slice(at, at + out)
+        if (decoy && decoy.length > 1 && letters.endsWith(decoy)) expect(hint, `${decoy} is the end of ${word.text}`).toMatch(/double/i)
+        if (decoy && taken === 'y' && letters.startsWith('i')) expect(decoy, `${word.text}: a tile with i has changed the y already`).toMatch(/^y/)
+        before = word
+      }
+    }
+  })
+
   it('has tiles that hold the word and more, without giving it away', () => {
     for (const { word, tiles } of pattern.spelling) {
       const left = [...tiles]

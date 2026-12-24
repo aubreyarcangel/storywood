@@ -713,14 +713,14 @@
     {
       "id": "ear-8",
       "approval": "approved",
-      "text": "The king has a beard.",
+      "text": "The clown has a beard.",
       "pattern": "ear",
       "patternWords": [
         "beard"
       ],
       "needs": [
-        "short-vowels",
-        "ng",
+        "ou",
+        "start-blends",
         "ear"
       ],
       "trickyWords": [
@@ -730,11 +730,11 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-has-beard"
+        "id": "clown-has-beard"
       },
       "wrong": [
         {
-          "from": "king",
+          "from": "clown",
           "to": "cook",
           "picture": {
             "kind": "drawn",
@@ -746,7 +746,7 @@
           "to": "bird",
           "picture": {
             "kind": "drawn",
-            "id": "king-has-bird"
+            "id": "clown-has-bird"
           }
         },
         {
@@ -754,7 +754,7 @@
           "to": "board",
           "picture": {
             "kind": "drawn",
-            "id": "king-has-board"
+            "id": "clown-has-board"
           }
         }
       ]
@@ -811,7 +811,7 @@
     {
       "id": "ear-10",
       "approval": "approved",
-      "text": "The king and the queen cheer for the deer.",
+      "text": "The doctor and the teacher cheer for the deer.",
       "pattern": "ear",
       "patternWords": [
         "cheer",
@@ -820,10 +820,13 @@
       "needs": [
         "short-vowels",
         "ch",
-        "ng",
-        "qu",
-        "ee",
+        "ea",
         "or",
+        "rabbit",
+        "tiger",
+        "er_est",
+        "er_end",
+        "er_who",
         "ear"
       ],
       "trickyWords": [
@@ -832,15 +835,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-and-queen-cheer-for-deer"
+        "id": "doctor-and-teacher-cheer-for-deer"
       },
       "wrong": [
         {
-          "from": "queen",
+          "from": "doctor",
           "to": "cook",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-cook-cheer-for-deer"
+            "id": "cook-and-teacher-cheer-for-deer"
           }
         },
         {
@@ -848,7 +851,7 @@
           "to": "wait",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-queen-wait-for-deer"
+            "id": "doctor-and-teacher-wait-for-deer"
           }
         },
         {
@@ -856,7 +859,7 @@
           "to": "duck",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-queen-cheer-for-duck"
+            "id": "doctor-and-teacher-cheer-for-duck"
           }
         }
       ]

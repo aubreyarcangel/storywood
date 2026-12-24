@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { line } from '../../content/lines'
 import type { ChainStep, Pattern, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
@@ -36,13 +36,16 @@ export function ChainQuestion({ from, step, pattern, onAnswer, onDone }: Props) 
       return
     }
     setWrong([...wrong, choice])
-    const why = decoy === null ? whyStays(pattern) : whyNot({ pattern, word, at, tried: choice, first: wrong.length === 0 })
+    const why = decoy === null ? whyStays(pattern) : whyNot({ pattern, word, at, count: letters.length, tried: choice, first: wrong.length === 0 })
     await say(...why, sayLine(line('listen')), ...soundsOf(word))
   }
 
   const before = from.text.slice(0, at)
   const after = from.text.slice(at + out)
   const tiles = decoy === null ? [] : rightFirst ? [letters, decoy] : [decoy, letters]
+
+  // For the size of the letters, the same before and after the change. The ones that share a place sit closer together than letters on their own.
+  const count = Math.max(from.text.length - Math.floor(out / 2), word.text.length - Math.floor(letters.length / 2))
 
   return (
     <div className="question">
@@ -63,7 +66,15 @@ export function ChainQuestion({ from, step, pattern, onAnswer, onDone }: Props) 
           ))}
         </div>
       ) : (
-        <div className="board reading" data-drop data-made={made || undefined} role="img" aria-label={made ? word.text : from.text}>
+        <div
+          className="board reading"
+          data-drop
+          data-made={made || undefined}
+          data-counted
+          role="img"
+          aria-label={made ? word.text : from.text}
+          style={{ '--count': count } as CSSProperties}
+        >
           {[...before].map((letter, i) => (
             <span className="board-letter" key={`before-${i}`}>
               {letter}

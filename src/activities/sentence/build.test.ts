@@ -21,7 +21,26 @@ describe('which sentences can be built', () => {
     ['short-a-10', 'two animals, in either order'],
     ['all-4', 'a small hat, or a small pig'],
     ['a_e-10', 'the cake could eat the snake'],
+    ['er_est-5', 'the tallest hat, or the tallest pig'],
+    ['ear-6', 'big ears, or a big dog'],
+    ['un-7', 'an unpeeled orange, or an unpeeled pig'],
+    ['ful-2', 'a spotless plate, or a spotless desk'],
+    ['ly-10', 'loudly fits in two places'],
   ])('leaves out %s: %s', (id) => expect(extraWords(find(id))).toEqual([]))
+
+  // "The spotless plate is on the desk" and "The plate is on the spotless desk" can both be true of one picture. The words listed
+  // here do not move to the other thing in their picture. Before adding one, move it to the other word and read that too.
+  it('has no describing word that would fit somewhere else', () => {
+    const staysPut = new Set(['blue', 'gold', 'purple', 'silver', 'unzipped', 'unlocked', 'unwrapped', 'unfolded', 'unplugged', 'unrolled', 'sleeveless', 'colorful', 'fitness', 'two', 'three', 'eight', 'this', 'that', 'my', 'daughter', "isn't", "wasn't", 'asleep', 'awake'])
+    const describing = allSentences.filter((sentence) => extraWords(sentence).length > 0).flatMap(({ id, text, picture }) => {
+      if (picture.kind !== 'scene') return []
+      const little = new Set(['the', 'a', 'an', 'is', 'are', 'in', 'on', 'has'])
+      const words = text.toLowerCase().replace(/[^a-z' ]/g, '').split(' ').filter((word) => !little.has(word))
+      const things = [picture.who, picture.place].map((name) => name.split('-').at(-1)!)
+      return words.length > 2 ? words.slice(0, -1).filter((word) => !things.includes(word) && !staysPut.has(word)).map((word) => `${id}: ${word}`) : []
+    })
+    expect(describing).toEqual([])
+  })
 
   // Run `npm test -- -u` after changing sentences, read the new list through, and give it to the owner.
   it('is on the list for the owner to read', async () => {
