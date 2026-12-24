@@ -48,7 +48,7 @@ These 30. One thing each, on white, with a flat drawing as the guide for anythin
 - **Animals (5):** elephant (already drawn, in `src/wood/pictures`); lamb (small, white and curly, plainly younger than the sheep); the puppy playing, the pig playing and the fox playing
   (front down, tail up, laughing).
 - **Places (2):** school (maple, a bell on the roof, a very big open doorway, no sign); sleigh (plum, gold runners, open top, empty).
-- **Things (13):** thistle (a round, purple, prickly flower on a green stem, plainly not the fern); phone (a flat one with a plain, dark screen); trophy (silver, two handles); comb (mustard, wide teeth); whistle (red, on a cord); crumbs (six, big, sewn onto one flat patch); anchor (navy);
+- **Things (13):** thistle (a round, purple, prickly flower on a green stem, plainly not the fern); phone (a flat one with a plain, dark screen); trophy (silver, two handles); comb (mustard, wide teeth); whistle (red, on a cord); crumbs (six in a low heap, with specks, and nothing under them); anchor (navy);
   orchid (pink, in a small pot); photo (a print with a white edge: the cat, smiling); fitness ball (big, sky blue, with ridges round it, never red); sleeveless shirt (green); striped shirt (the same with long sleeves and stripes); peeled orange (segments showing, peel beside it).
 - **Changed ones (10), each made from the piece that exists:** the bag with its zipper wide open; the bag zipped; the chest with an open padlock hanging on it; the box with an open padlock; the gift out of its paper
   (a toy train on torn-open paper and ribbon); the quilt spread flat; the quilt folded in a square; the lamp, dark, with its plug lying loose in front; the fan, still, with its plug loose; the map rolled up and tied.
@@ -56,7 +56,7 @@ These 30. One thing each, on white, with a flat drawing as the guide for anythin
 Make the rest with code, from pieces that exist, so that the shape stays the same:
 
 - Eight bells, cakes, cups, ducks, dogs, seeds and shells, and two bells, cups and ducks: copies in two clear rows of four, or one of two. A child must be able to count them.
-- Locked chest and box: the shut one with the padlock closed. Plugged lamp: `tall-lamp`, lit, with its cord going out of sight. Unrolled map: `map`.
+- Locked chest and box: the shut one with the padlock closed. Plugged lamp: `tall-lamp`, lit, with its plug in a wall outlet beside it. Unrolled map: `map`.
 - Colors: blue and red comb, gold trophy, blue and yellow sleigh (never red, which looks like Christmas), green ball, red slide, white kite. The colorful kite and bike have a patch each of red, mustard, blue and green.
 - Spotted plate and car: big plum dots, neat like a pattern. It must not look like dirt.
 
