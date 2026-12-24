@@ -6,7 +6,7 @@ import { BackToWood } from '../ui/BackToWood'
 import { placeNames } from '../content/lines'
 import { Lantern } from './Lantern'
 import { hasLily, type LanternSpot } from './lanternSpot'
-import { HEIGHT, insideClearing, isTall } from './layout'
+import { HEIGHT, insideClearing, isCrowded, isTall, WAY_OUT_REACHES } from './layout'
 import { InsideArt, NestArt, PondArt, TileArt } from './pictures'
 import { Tap } from './Tap'
 import { useWidth } from './useWidth'
@@ -32,7 +32,9 @@ const lastSeen = new Map<string, PatternView['creature']>()
 /** Inside one clearing: a nest for each pattern, and the pond for sentences. */
 export function Clearing({ clearing, patterns, catalog, childId, record, today, lantern, onGo }: ClearingProps) {
   const width = useWidth()
-  const { size, nests, pond } = insideClearing(width, patterns.length)
+  // The way out is sized in pixels.
+  const pixel = HEIGHT / innerHeight
+  const { size, nests, pond } = insideClearing(width, patterns.length, WAY_OUT_REACHES * pixel)
   const [before] = useState(() => new Map(lastSeen))
   useEffect(() => {
     for (const { id } of patterns) lastSeen.set(`${childId}/${id}`, viewPattern(record, id, today).creature)
@@ -42,12 +44,19 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
   const suggested = lantern && 'pattern' in lantern ? patterns.find(({ id }) => id === lantern.pattern) : undefined
   const home = suggested ?? patterns.filter(({ id }) => hasMet(record, id)).at(-1) ?? patterns[0]
   const tall = isTall(width)
-  // When the suggestion is somewhere else, the lantern waits by the way out, whose button is sized in pixels.
-  const pixel = HEIGHT / innerHeight
-  let lit = { x: 128 * pixel, y: Math.max(170, 80 * pixel) }
+  // When the suggestion is somewhere else, the lantern waits by the way out.
+  const crowded = isCrowded(patterns.length)
+  let lit = { x: 128 * pixel, y: crowded ? 84 * pixel : Math.max(170, 80 * pixel) }
+  let lanternSize = tall ? 0.8 : 1.05
+  // A crowded clearing's first nests start just below the way out, so there the lantern is no taller than its button.
+  if (crowded) lanternSize = Math.min(lanternSize, 0.44 * pixel)
   if (lantern?.in === clearing) {
     const nest = nests[patterns.findIndex(({ id }) => id === lantern.by)]
     lit = nest ? { x: nest.x - 120 * size, y: nest.y + 66 * size } : { x: pond.x - 165 * size, y: pond.y + 26 * size }
+    if (crowded) {
+      lanternSize = size * 0.8
+      lit.x = Math.max(lit.x, 40 * size)
+    }
   }
 
   return (
@@ -75,7 +84,7 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
         <Tap name={placeNames.sentences} x={pond.x} y={pond.y} size={size} onTap={() => onGo({ place: 'sentences', ...(home && { id: home.id }) })}>
           <PondArt lily={hasLily(record, catalog, patterns)} />
         </Tap>
-        {lantern && <Lantern screen={clearing} at={lit} size={tall ? 0.8 : 1.05} width={width} />}
+        {lantern && <Lantern screen={clearing} at={lit} size={lanternSize} width={width} />}
       </svg>
     </main>
   )

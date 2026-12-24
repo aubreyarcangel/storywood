@@ -1,9 +1,11 @@
 import type { Catalog, PatternEntry, PatternId, SentenceEntry, SentenceId, StoryEntry, StoryId } from './catalog'
 import type { Day } from './day'
-import { checkDueOn, isCheckDue, own, STEPS_TO_KNOWN, type ReadingRecord } from './record'
+import { checkDueOn, checksInARow, isCheckDue, own, STEPS_TO_KNOWN, type ReadingRecord } from './record'
 
 /** The lantern offers no more checks than this in a day. The rest wait, and a child can still choose them. */
-export const CHECKS_SUGGESTED_A_DAY = 2
+export const CHECKS_SUGGESTED_A_DAY = 4
+/** After this many checks in a row, the child reads, learns or practices something before the lantern offers another. */
+export const CHECKS_IN_A_ROW = 2
 /** After this many new patterns in a day, the lantern prefers reading. */
 export const NEW_PATTERNS_SUGGESTED_A_DAY = 2
 /** How many of a pattern's sentences the lantern offers before moving on. */
@@ -84,7 +86,7 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
 
   const everMet = Object.values(record.patterns)
   const checkedToday = everMet.filter((p) => p.checkedOn === today).length
-  if (checkedToday < CHECKS_SUGGESTED_A_DAY) {
+  if (checkedToday < CHECKS_SUGGESTED_A_DAY && checksInARow(record, today) < CHECKS_IN_A_ROW) {
     const due = met.filter((p) => isCheckDue(p, today)).sort((a, b) => compare(checkDueOn(a)!, checkDueOn(b)!))[0]
     if (due) return { activity: 'pattern', pattern: due.id, why: 'check' }
   }
@@ -116,8 +118,20 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
     .sort((a, b) => compare(a.lastReadOn, b.lastReadOn))[0]
   if (reread) return { activity: 'story', story: reread.id, why: 'read again' }
 
-  const stalest = longestLeft(met)[0]
+  // One whose check is due only when they all are, because practicing it puts the check off.
+  const left = longestLeft(met)
+  const stalest = left.find((p) => !isCheckDue(p, today)) ?? left[0]
   return stalest && { activity: 'pattern', pattern: stalest.id, why: 'practice' }
+}
+
+/**
+ * Whether a tap on a pattern opens its check. Not when the child was asked to practice first, or when the lantern offers it as
+ * practice, which may be because there have been enough checks for now.
+ */
+export function opensCheck(record: ReadingRecord, id: PatternId, offered: Suggestion | undefined, today: Day): boolean {
+  const { checkDue, wantsPractice } = viewPattern(record, id, today)
+  if (!checkDue || wantsPractice) return false
+  return !(offered?.activity === 'pattern' && offered.pattern === id && offered.why === 'practice')
 }
 
 /** Met patterns for the warm-up before a lesson: those that want practice, then those left alone the longest. */

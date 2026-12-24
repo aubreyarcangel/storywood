@@ -34,6 +34,26 @@ describe('saving on the device', () => {
     expect(again.children.map((c) => Object.keys(c.record.patterns))).toEqual([['short-a'], ['sh']])
   })
 
+  it('still knows how many checks came in a row after the app is closed', () => {
+    const { open, clock } = device()
+    const saving = open()
+    saving.addChild('One')
+    for (const id of ['short-a', 'sh']) saving.record(finished(id))
+    clock.now = new Date(2027, 0, 2, 12)
+    for (const id of ['short-a', 'sh']) saving.record(check(id))
+    expect(open().getState().current!.record.checksInARow).toEqual({ on: jan(2), count: 2 })
+  })
+
+  it('keeps the latest checks in a row when two copies meet', () => {
+    const one = play([[1, finished('short-a')], [1, finished('sh')], [2, check('short-a')]])
+    const two = play([[2, check('sh')]], one)
+    const later = play([[1, finished('a_e')], [3, check('a_e')]])
+    expect(mergeRecords(one, two).checksInARow).toEqual({ on: jan(2), count: 2 })
+    expect(mergeRecords(two, one).checksInARow).toEqual({ on: jan(2), count: 2 })
+    expect(mergeRecords(two, later).checksInARow).toEqual({ on: jan(3), count: 1 })
+    expect(mergeRecords(play([]), play([]))).not.toHaveProperty('checksInARow')
+  })
+
   it('renames and removes a child', () => {
     const { open } = device()
     const saving = open()

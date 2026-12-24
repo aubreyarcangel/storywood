@@ -9,7 +9,7 @@ import { Children } from '../children/Children'
 import { GrownUps } from '../children/GrownUps'
 import { WhoIsReading } from '../children/WhoIsReading'
 import { findPattern, patterns } from '../content'
-import { checkRound, dayOf, emptyRecord, hasMet, suggest, viewPattern } from '../record'
+import { checkRound, dayOf, emptyRecord, hasMet, opensCheck, suggest } from '../record'
 import { Clearing } from '../wood/Clearing'
 import { clearingsIn, isClearing } from '../wood/clearings'
 import { GradeButtons } from '../wood/GradeButtons'
@@ -77,18 +77,17 @@ export function App() {
   // A new device asks who is reading before it shows a wood.
   if (route.place === 'children' || children.length === 0 || !child) return <Children onGo={go} />
 
-  const lantern = lanternSpot(suggest(record, catalogShowing(catalog, shown), today), catalog, shown)
-  /** A nest whose check is due opens the check, unless the child was asked to practice first. */
+  const offered = suggest(record, catalogShowing(catalog, shown), today)
+  const lantern = lanternSpot(offered, catalog, shown)
   const goFromClearing = (to: Route) => {
-    const view = to.place === 'pattern' ? viewPattern(record, to.id, dayOf(new Date())) : undefined
-    go(to.place === 'pattern' && view?.checkDue && !view.wantsPractice ? { place: 'check', id: to.id } : to)
+    go(to.place === 'pattern' && opensCheck(record, to.id, offered, dayOf(new Date())) ? { place: 'check', id: to.id } : to)
   }
   if (route.place === 'clearing' && isClearing(route.id) && inside) {
     return <Clearing key={route.id} clearing={route.id} patterns={inside} catalog={catalog} childId={child.id} record={record} today={today} lantern={lantern} onGo={goFromClearing} />
   }
   return (
     <>
-      <Wood patterns={shown} catalog={catalog} record={record} today={today} lantern={lantern} onGo={go} />
+      <Wood patterns={shown} all={patterns} catalog={catalog} record={record} today={today} lantern={lantern} onGo={go} />
       <GradeButtons key={child.id} patterns={patterns} chosen={child.grades} onChoose={saving.showGrades} />
       <WhoIsReading onGo={go} />
     </>

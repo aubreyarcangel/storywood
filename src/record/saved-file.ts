@@ -1,6 +1,6 @@
 import { GRADES, type Grade } from '../content/types'
 import { earlier, isDay, type Day } from './day'
-import type { PatternRecord, ReadingRecord, SentenceRecord, StoryRecord } from './record'
+import type { ChecksInARow, PatternRecord, ReadingRecord, SentenceRecord, StoryRecord } from './record'
 
 /** Raise this when an older app could not read what a newer one writes, and teach `readFile` the older shape. */
 const VERSION = 1
@@ -69,6 +69,7 @@ export function settleDays(record: ReadingRecord, today: Day): ReadingRecord {
     })),
     stories: mapValues(record.stories, (s) => ({ finishedOn: settle(s.finishedOn), lastReadOn: settle(s.lastReadOn) })),
     trickyWords: mapValues(record.trickyWords, settle),
+    ...(record.checksInARow && { checksInARow: { ...record.checksInARow, on: settle(record.checksInARow.on) } }),
   }
 }
 
@@ -98,7 +99,13 @@ function readingRecord(value: unknown): ReadingRecord {
     stories: mapValues(object(raw.stories), storyRecord),
     bookmarks: object(raw.bookmarks),
     trickyWords: mapValues(object(raw.trickyWords), day),
+    ...(raw.checksInARow !== undefined && { checksInARow: checksInARow(raw.checksInARow) }),
   }
+}
+
+function checksInARow(value: unknown): ChecksInARow {
+  const raw = object(value)
+  return { on: day(raw.on), count: count(raw.count) }
 }
 
 function patternRecord(value: unknown): PatternRecord {
