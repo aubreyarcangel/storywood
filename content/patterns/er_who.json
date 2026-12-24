@@ -483,10 +483,10 @@
         },
         {
           "from": "painter",
-          "to": "prince",
+          "to": "robot",
           "picture": {
             "kind": "scene",
-            "who": "prince",
+            "who": "robot",
             "relation": "on",
             "place": "ladder"
           }

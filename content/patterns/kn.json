@@ -731,10 +731,10 @@
         },
         {
           "from": "knight",
-          "to": "nurse",
+          "to": "kid",
           "picture": {
             "kind": "scene",
-            "who": "nurse",
+            "who": "kid",
             "relation": "in",
             "place": "wagon"
           }
