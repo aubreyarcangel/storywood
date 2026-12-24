@@ -1,4 +1,4 @@
-import bookFile from '../../content/word-book-lines.json'
+import { notBeside, wordBookLines } from './lines'
 import type { Pattern, Word } from './types'
 
 /**
@@ -14,16 +14,26 @@ export function wordsToMake({ teaching, chains, spelling }: Pattern): Word[] {
   return [...new Map(asked.map((word) => [word.text, word])).values()]
 }
 
-const apart = new Set(bookFile.apart.map((pair) => pair.join(' ')))
-const goTogether = (first: string | undefined, second: string | undefined) => !apart.has(`${first} ${second}`)
+/** Pairs that read badly side by side, in either order. The reading sheets keep the first ones apart too. */
+export const notNeighbors: readonly (readonly string[])[] = [...notBeside, ...wordBookLines.apart]
+const readWell = (one: string | undefined, other: string | undefined) => !notNeighbors.some((pair) => pair.includes(one!) && pair.includes(other!))
 
-/** The words in the order they were made, except that one that would read badly right after another goes in a little earlier. */
+/** The words in the order they were made, except that one that would read badly beside the word before it goes in earlier, or waits for more words. */
 export function inKindOrder(texts: readonly string[]): string[] {
   const placed: string[] = []
+  let waiting: string[] = []
   for (const text of texts) {
-    let at = placed.length
-    while (at > 0 && !(goTogether(placed[at - 1], text) && goTogether(text, placed[at]))) at--
-    placed.splice(at === 0 && !goTogether(text, placed[0]) ? placed.length : at, 0, text)
+    waiting = [...waiting, text].filter((word) => !putIn(placed, word))
   }
-  return placed
+  return [...placed, ...waiting]
+}
+
+/** Puts it in the last place where it reads well. False when there is none. */
+function putIn(placed: string[], word: string): boolean {
+  for (let at = placed.length; at >= 0; at--) {
+    if (!readWell(placed[at - 1], word) || !readWell(word, placed[at])) continue
+    placed.splice(at, 0, word)
+    return true
+  }
+  return false
 }

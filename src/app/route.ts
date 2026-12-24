@@ -16,13 +16,15 @@ export type Route =
   | { place: 'starting-check' }
   | { place: 'children' }
   | { place: 'grown-ups' }
+  /** The reading sheets to print, or one pattern's. */
+  | { place: 'sheets'; id?: string }
 
 export function parseRoute(hash: string): Route {
   const [place, id] = hash.replace(/^#\/?/, '').split('/')
   if (place === 'clearing' && id) return { place, id }
   if (place === 'pattern' && id) return { place, id }
   if (place === 'story' && id) return { place, id }
-  if (place === 'sentences' || place === 'words') return id ? { place, id } : { place }
+  if (place === 'sentences' || place === 'words' || place === 'sheets') return id ? { place, id } : { place }
   if (place === 'check' && id) return { place, id }
   if (place === 'treehouse' || place === 'starting-check' || place === 'children' || place === 'grown-ups') return { place }
   return { place: 'wood' }

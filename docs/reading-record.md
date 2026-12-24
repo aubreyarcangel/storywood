@@ -66,7 +66,8 @@ design judgement.
 - A page shows once the child has met its pattern and made a word of it.
 - **A sitting asks for new words first,** as in Spell Book: the two chains with the most words not made yet, then four words to spell, new ones first.
   `plan.test.ts` holds that every pattern can be filled this way. A sitting that stopped partway keeps its chains.
-- Words made one after another stand side by side, and some would read badly so. `apart` in `content/word-book-lines.json` lists them, and the book puts the second one earlier.
+- Words made one after another stand side by side, and some would read badly so. The book keeps them apart (`inKindOrder`), from the list the reading
+  sheets use and `apart` in `content/word-book-lines.json`.
 - Words made before this was added were never saved, so a child who has played already starts with an empty book.
 
 Spell Book also keeps words the child only found by ear, shows the newest first and says when a page is full. Here words stand in the order they were made, and a full page has green thread and no message. These are design judgement, to keep it calm. Nobody has studied whether such a collection helps

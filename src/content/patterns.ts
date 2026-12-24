@@ -20,6 +20,7 @@ interface WrittenPattern {
   where?: string
   sounds: string[]
   lesson: { lines: string[]; words: string[] }
+  words: string[]
   pairs: { word: string; other: string }[]
   closeWords?: { approval: string; sets: { word: string; others: string[] }[] }
   otherSound: { line: string; words: string[] } | null
@@ -99,6 +100,7 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   spellings: { graphemes: pattern.graphemes, ...(pattern.where && { where: oneOf(['start', 'end'], pattern.where) }) },
   sounds: pattern.sounds.map((sound) => oneOf(Object.keys(SOUNDS) as SoundId[], sound)),
   lesson: { lines: pattern.lesson.lines, words: pattern.lesson.words.map(spelled) },
+  words: pattern.words.map(spelled),
   pairs: pattern.pairs.map(({ word, other }) => ({ word: spelled(word), other: spelled(other) })),
   closeWords: {
     approval: approval(pattern.closeWords?.approval ?? 'draft'),
