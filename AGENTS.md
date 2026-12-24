@@ -20,7 +20,14 @@ design interview, so read it first.
 ## Code
 
 `npm run dev` runs the app. `npm run check` runs the types, lint, unit tests and build. `npm run e2e` plays through the app
-at iPad and phone size. Run both before pushing. GitHub's check also plays it in Safari's engine: `SAFARI=1 npm run e2e`.
+at iPad and phone size. Run both before pushing. `npm run ready` does all of it and plays in Safari's engine too, on your own
+machine, in about six minutes. Run it before asking for a merge.
+
+GitHub's minutes are limited, so its check runs once, just before a merge. Open a pull request as a draft, which starts nothing, and
+mark it ready only when the work is finished, reviewed and through `npm run ready`. After that every push starts the check again, so
+turn it back into a draft for more work. A pull request that changes only docs or art has no check. Never add a temporary workflow or
+use GitHub's Mac machines, which cost ten times as much.
+
 `npm run one-page` builds a page, its large pictures and one file of recordings that can be hosted anywhere, in `dist-page/`, to share before there is a live site.
 `npm run drafts` prints what the live site would leave out, and what stops it from going live (`docs/hosting.md`).
 After changing `content/`, record what is new: `tools/voice/README.md`.

@@ -1,6 +1,11 @@
 name: Check
+# Minutes on GitHub's machines are limited once this repository is private, so this runs once, just before a merge. A draft pull
+# request, or one that changes only these paths, does not start it. The same tests run on your own machine: `npm run ready`.
+# Mac machines use up the allowance ten times as fast. Never start one.
 on:
   pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+    paths-ignore: ['docs/**', 'prototypes/**', 'third_party/**', '.agents/**', '.claude/**', '*.md']
 permissions:
   contents: read
 concurrency:
@@ -8,18 +13,27 @@ concurrency:
   cancel-in-progress: true
 jobs:
   check:
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
+      # Without the large sheets of made pictures, which nothing here opens.
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            /*
+            !/docs/art/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run check
-      - run: npx playwright install --with-deps chromium webkit
-      - run: npm run e2e
+      - run: npx playwright install --with-deps webkit
+      # Safari's engine only, because the children play on iPads. Two at a time: a private repository's machine has two processors, and
+      # Playwright would otherwise use one.
+      - run: npm run e2e -- --project='*-safari' --workers=2
         env:
           SAFARI: '1'
       # What was on the page when a test failed. Some failures in Safari's engine cannot be made to happen again.
