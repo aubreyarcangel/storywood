@@ -14,6 +14,7 @@ type Creature =
   | 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl' | 'duck' | 'chick' | 'moth' | 'hedgehog' | 'kingfisher' | 'mule'
   | 'frog' | 'elephant' | 'puffin' | 'camel' | 'skunk' | 'squirrel' | 'whale' | 'wallaby' | 'ducklings' | 'foxes' | 'hippo' | 'bee' | 'seal' | 'snail' | 'goat' | 'crow' | 'starling' | 'red-panda'
   | 'springbok' | 'nightingale' | 'butterfly' | 'goldfish' | 'shark' | 'stork' | 'boar' | 'turtle' | 'donkey' | 'starfish' | 'moose' | 'woodpecker'
+  | 'koi' | 'fawn' | 'walrus' | 'newt' | 'magpie' | 'nuthatch' | 'badger' | 'mice' | 'giraffe' | 'rabbit' | 'tiger' | 'agouti'
   | 'chimp' | 'dog' | 'cub' | 'hen'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
@@ -126,6 +127,18 @@ const CREATURES: Record<PatternId, Creature> = {
   joined: 'starfish',
   oo: 'moose',
   oobook: 'woodpecker',
+  oi: 'koi',
+  aw: 'fawn',
+  al: 'walrus',
+  ew: 'newt',
+  ie: 'magpie',
+  tch: 'nuthatch',
+  dge: 'badger',
+  soft_c: 'mice',
+  soft_g: 'giraffe',
+  rabbit: 'rabbit',
+  tiger: 'tiger',
+  a_start: 'agouti',
 }
 
 /** A creature's three pictures are drawn to one scale, so its growing shows. */

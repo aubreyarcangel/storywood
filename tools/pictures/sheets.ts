@@ -18,7 +18,7 @@ export interface PictureSet {
   /** The folder the cut pictures go in. */
   to: string
   sheets: Readonly<Record<string, Names>>
-  /** Whole pictures in a grid of two rows, with the names along each row in turn. */
+  /** Whole pictures in a grid of two rows, with the names along each row in turn. What is named `~` is not cut. */
   cards?: Readonly<Record<string, readonly string[]>>
   several?: Readonly<Record<string, Several>>
   /** Pictures that are kept whole. */
@@ -235,12 +235,12 @@ export const sets: readonly PictureSet[] = [
       'creatures/creature-rabbit': ['~', '~', 'rabbit'],
       'creatures/creature-tiger': ['~', '~', 'tiger'],
       'pieces/animals-6': [['hawk', 'bluebird', 'gerbil', 'kitten'], ['puppy', 'camel-side', 'helmet', 'melon']],
-      'pieces/people-4': [['boy', 'cowboy'], ['lady', 'robot', 'puppet', 'toys']],
+      'pieces/things-8': ['robot', 'puppet', 'toys'],
       'pieces/asleep-1': [['asleep-fox', 'asleep-frog', 'asleep-owl', 'asleep-cub'], ['asleep-crab', 'asleep-kitten', 'asleep-puppy', 'asleep-pig']],
-      'pieces/asleep-2': [['asleep-tiger', 'asleep-cook'], ['lemon', 'muffin', 'red-muffin']],
+      'pieces/asleep-2': [['asleep-tiger'], ['lemon', 'muffin', 'red-muffin']],
       'pieces/colors-15': [['coin', 'red-coin', 'straw', 'shawl'], ['chalk', 'green-chalk', 'red-chalk', 'green-clock']],
       'pieces/colors-16': [['salt', 'walnut', 'fruit', 'glue'], ['blue-suit', 'red-suit', 'blue-skirt', 'blue-hat']],
-      'pieces/colors-17': [['blue-horn', 'blue-kite', 'blue-key'], ['pie', 'cookie', 'red-tie', 'green-tie']],
+      'pieces/colors-17': [['ice-cubes', 'blue-horn', 'blue-kite', 'blue-key'], ['pie', 'cookie', 'red-tie', 'green-tie']],
       'pieces/colors-18': [['blue-tie', 'red-patch', 'green-patch', 'blue-patch'], ['green-rose', 'blue-bell', 'green-scarf', 'gold-badge']],
       'pieces/colors-19': [['blue-badge', 'fudge', 'milk', 'pencil'], ['blue-pencil', 'red-pencil', 'blue-spoon', 'green-bike']],
       'pieces/colors-20': [['rice', 'juice', 'red-gem', 'green-gem'], ['orange', 'red-mitten', 'blue-mitten', 'magnet']],
@@ -368,13 +368,13 @@ export const sets: readonly PictureSet[] = [
       'cards/tch-9': ['dog-can-catch-ball-in-kitchen', 'frog-can-catch-ball-in-kitchen', 'dog-can-catch-boot-in-kitchen', 'dog-can-kick-ball-in-kitchen'],
       'cards/tch-10': ['boy-can-stretch-in-kitchen', 'cub-can-stretch-in-kitchen', 'boy-can-sing-in-kitchen', 'boy-can-stretch-in-pool'],
       'cards/dge-9': ['badger-can-nudge-ball-to-hedgehog', 'bird-can-nudge-ball-to-hedgehog', 'badger-can-nudge-box-to-hedgehog', 'badger-can-nudge-ball-to-horse'],
-      'cards/dge-10': ['hedgehog-and-badger-eat-fudge-on-bridge', 'hedgehog-and-kid-eat-fudge-on-bridge', 'hedgehog-and-badger-eat-fruit-on-bridge', 'hedgehog-and-badger-eat-fudge-on-boat'],
+      'cards/dge-10': ['hedgehog-and-badger-eat-fudge-on-bridge', '~', 'hedgehog-and-badger-eat-fruit-on-bridge', 'hedgehog-and-badger-eat-fudge-on-boat'],
       'cards/soft_c-9': ['nice-dog-and-mice-dance-on-ice', 'nice-pig-and-mice-dance-on-ice', 'nice-dog-and-ducks-dance-on-ice', 'nice-dog-and-mice-sing-on-ice'],
       'cards/soft_c-10': ['goat-can-race-mice-to-fence', 'frog-can-race-mice-to-fence', 'goat-can-race-ducks-to-fence', 'goat-can-race-mice-to-slide'],
       'cards/soft_g-9': ['giraffe-and-gerbil-sing-on-stage', 'goat-and-gerbil-sing-on-stage', 'giraffe-and-goose-sing-on-stage', 'giraffe-and-gerbil-nap-on-stage'],
-      'cards/soft_g-10': ['gerbil-can-hold-large-gem', 'girl-can-hold-large-gem', 'gerbil-can-hold-small-gem', 'gerbil-can-hold-large-bell'],
+      'cards/soft_g-10': ['gerbil-can-hold-large-gem', '~', 'gerbil-can-hold-small-gem', 'gerbil-can-hold-large-bell'],
       'cards/rabbit-9': ['rabbit-and-kitten-have-picnic', 'goat-and-kitten-have-picnic', 'rabbit-and-puppy-have-picnic', 'rabbit-and-kitten-have-nap'],
-      'cards/rabbit-10': ['puppy-can-play-tennis-with-rabbit', 'pig-can-play-tennis-with-rabbit', 'puppy-can-play-cards-with-rabbit', 'puppy-can-play-tennis-with-cook'],
+      'cards/rabbit-10': ['puppy-can-play-tennis-with-rabbit', 'pig-can-play-tennis-with-rabbit', 'puppy-can-play-cards-with-rabbit', '~'],
       'cards/tiger-9': ['robot-and-tiger-play-music', 'rabbit-and-tiger-play-music', 'robot-and-turkey-play-music', 'robot-and-tiger-play-tennis'],
       'cards/tiger-10': ['pilot-and-baby-wave-from-plane', 'cook-and-baby-wave-from-plane', 'pilot-and-puppy-wave-from-plane', 'pilot-and-baby-wave-from-train'],
       'cards/a_start-8': ['dog-ran-around-tree', 'frog-ran-around-tree', 'dog-ran-up-tree', 'dog-ran-around-tent'],
