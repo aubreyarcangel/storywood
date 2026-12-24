@@ -74,7 +74,7 @@ function Scene({ boxes, runsOff = false, children }: { boxes: readonly Box[]; ru
 /** How big each is next to the others. Anyone not listed is 1, and so is a thing next to other things. */
 const BUILD: Readonly<Record<string, number>> = {
   bug: 0.62, mouse: 0.8, chick: 0.8, rat: 0.88, moth: 0.88, fish: 0.75, cow: 1.12, mule: 1.15, man: 1.15, king: 1.18, clown: 1.12,
-  ant: 0.6, bee: 0.7, snail: 0.75, crab: 0.8, toad: 0.8, crow: 0.88, squid: 0.9, doe: 1.1, whale: 1.25, she: 1.13, queen: 1.17,
+  ant: 0.8, bee: 0.7, snail: 0.75, crab: 0.8, toad: 0.8, crow: 0.88, squid: 0.9, doe: 1.1, whale: 1.25, she: 1.13, queen: 1.17,
 }
 /** How much smaller a small thing is than a plain one. */
 const SMALL = 0.6

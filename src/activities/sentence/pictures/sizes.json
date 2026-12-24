@@ -1,4 +1,132 @@
 {
+  "frog-and-crab-swim": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-and-duck-swim": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-and-crab-clap": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-and-crab-swim": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-can-clap-with-frog": {
+    "width": 560,
+    "height": 560
+  },
+  "crab-can-clap-with-frog": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-can-swim-with-frog": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-can-clap-with-dog": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-can-jump-on-bed": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-can-jump-on-bed": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-can-nap-on-bed": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-can-jump-on-raft": {
+    "width": 560,
+    "height": 560
+  },
+  "kid-has-milk-and-pig-has-plum": {
+    "width": 560,
+    "height": 560
+  },
+  "kid-has-jam-and-pig-has-plum": {
+    "width": 560,
+    "height": 560
+  },
+  "kid-has-milk-and-chimp-has-plum": {
+    "width": 560,
+    "height": 560
+  },
+  "kid-has-milk-and-pig-has-cake": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-can-smell-rose": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-can-smell-rose": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-can-pick-rose": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-can-smell-cake": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-and-duck-ran-up-hill": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-and-duck-ran-up-hill": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-and-frog-ran-up-hill": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-and-duck-ran-up-slide": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-can-kiss-cat": {
+    "width": 560,
+    "height": 560
+  },
+  "king-can-kiss-cat": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-can-ride-cat": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-can-kiss-kid": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-and-kid-nap-on-couch": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-and-kid-nap-on-couch": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-and-kid-sing-on-couch": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-and-kid-nap-on-raft": {
+    "width": 560,
+    "height": 560
+  },
   "bat-and-cat-nap": {
     "width": 560,
     "height": 560
