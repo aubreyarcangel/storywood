@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { allPatterns, allSentences } from '../../content/patterns'
+import type { Word } from '../../content/types'
+import { wordsToMake } from '../../content/made-words'
+import { shuffle } from '../shuffle'
 import { firstAsking, lastSentence, moveOn, planSteps, stepAfter, type Shuffle } from './plan'
 import { isSpelled, nextTile, startSpelling, tryTile } from '../questions/spelling'
 
@@ -73,6 +76,26 @@ describe('one sitting', () => {
     const steps = planSteps({ pattern: shortA, warmUpFrom: [], sentence, isTaught: () => true, toMake: fresh, shuffle: inOrder })
     expect(steps.flatMap((step) => (step.kind === 'chain' ? [step.chain] : []))[0]).toBe(last)
     expect(steps.flatMap((step) => (step.kind === 'spelling' ? step.words : [])).map(({ word }) => word.text)).toContain(fresh.at(-1))
+  })
+
+  it('goes on with the chains it began with, though their words are made by then', () => {
+    const chains = (made: Partial<Parameters<typeof planSteps>[0]>) =>
+      planSteps({ pattern: shortA, warmUpFrom: [], sentence, isTaught: () => true, shuffle: inOrder, ...made }).flatMap((step) => (step.kind === 'chain' ? [step.chain] : []))
+    expect(chains({ chosen: [2, 0], toMake: wordsToMake(shortA).map(({ text }) => text) })).toEqual([shortA.chains[2], shortA.chains[0]])
+  })
+
+  it.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('has asked for every word of %s after a few sittings', (_id, pattern) => {
+    let left = wordsToMake(pattern).map(({ text }) => text)
+    let sittings = 0
+    for (; left.length > 0 && sittings < 10; sittings++) {
+      const asked = planSteps({ pattern, warmUpFrom: [], sentence: undefined, isTaught: () => true, toMake: left, shuffle }).flatMap((step): readonly { word: Word }[] => {
+        if (step.kind === 'lesson') return pattern.teaching?.makes ?? []
+        if (step.kind === 'chain') return step.chain.steps
+        return step.kind === 'spelling' ? step.words : []
+      })
+      left = left.filter((text) => !asked.some(({ word }) => word.text === text))
+    }
+    expect(left).toEqual([])
   })
 
   it('starts with a warm-up once another pattern is met', () => {

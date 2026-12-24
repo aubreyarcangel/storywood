@@ -12,6 +12,7 @@ export {
   wordsMade,
   type Answer,
   type Misses,
+  type Place,
   type ReadingMark,
   type ReadingRecord,
   type RecordEvent,

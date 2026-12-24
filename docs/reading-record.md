@@ -61,14 +61,15 @@ design judgement.
 - A word is kept the first time a child makes it from letters: in the lesson, in a chain, in the spelling, or in a later check. A miss
   on the way does not matter. Words only tapped are not kept, and neither are tricky words, which come back in their own way.
 - It decides nothing about what is known, and nothing takes a word away. A word that leaves the lessons stays saved and does not show.
-- Each word is counted in one pattern: the first that asks for it and teaches a spelling in it (`made-words.ts`). *Cat* is a short a word, and *c or k* does not count it again.
-  Only a pattern that mixes others, such as *short-vowels*, also has every word it asks for, and the treehouse's total still counts each once.
+- A pattern's words are all those it asks a child to make (`made-words.ts`). Two patterns can share a word, such as *cat* in short a and in *c or k*, and then making it
+  once counts in both. So no count changes when another pattern is added. The treehouse's total counts each word once.
+- A page shows once the child has met its pattern and made a word of it.
 - **A sitting asks for new words first,** as in Spell Book: the two chains with the most words not made yet, then four words to spell, new ones first.
-  With 30 lessons a pattern is full after two or three sittings on average, and five at most in a simulation.
+  `plan.test.ts` holds that every pattern can be filled this way. A sitting that stopped partway keeps its chains.
+- Words made one after another stand side by side, and some would read badly so. `apart` in `content/word-book-lines.json` lists them, and the book puts the second one earlier.
 - Words made before this was added were never saved, so a child who has played already starts with an empty book.
 
-Spell Book also keeps words the child only found by ear, shows the newest first and says when a page is full. Here a word keeps its place on the
-page, and a full page has green thread and no message. These are design judgement, to keep it calm. Nobody has studied whether such a collection helps
+Spell Book also keeps words the child only found by ear, shows the newest first and says when a page is full. Here words stand in the order they were made, and a full page has green thread and no message. These are design judgement, to keep it calm. Nobody has studied whether such a collection helps
 children read; it is here because it worked well in Spell Book.
 
 ## What a grown-up sees

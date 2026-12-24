@@ -19,6 +19,7 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `new-clearing-names.json` names the clearings that open after the first twelve patterns.
 - `cheers.json` holds the word shown for a moment when a child finds or spells a word. While it is a draft, the live site shows the sparkles without one.
 - `word-book-lines.json` holds what the book of words a child has made says. While it is a draft, the live site has no book and no count, but words are kept.
+  A new pattern's words can come in any order in the book, so read them in pairs, and add to `apart` any two that would read badly together, such as *wet bed*.
 - `partOf` in a pattern names the later one that mixes it with others: *short-i* is part of *short-vowels*. See "A pattern that mixes others" in
   `docs/reading-record.md`. Only the part's own sentences list it in `needs`.
 - `closeWords` in a pattern holds sets for the starting check. A child hears `word`, and `others` are two or three real words

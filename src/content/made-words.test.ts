@@ -1,53 +1,46 @@
-import { describe, expect, it } from 'vitest'
-import { planSteps } from '../activities/pattern/plan'
-import { shuffle } from '../activities/shuffle'
-import { wordsToCollect } from './made-words'
+import { expect, it } from 'vitest'
+import bookFile from '../../content/word-book-lines.json'
+import { inKindOrder, wordsToMake } from './made-words'
 import { allPatterns } from './patterns'
-import { partsTaught } from './uses'
 
-const collect = wordsToCollect(allPatterns)
-const textsIn = (id: string) => collect.get(id)!.map(({ text }) => text)
+const textsIn = (id: string) => wordsToMake(allPatterns.find((pattern) => pattern.id === id)!).map(({ text }) => text)
 
-describe('the words to collect', () => {
-  it('are each in one pattern, apart from one that mixes others', () => {
-    const mixes = allPatterns.flatMap(({ partOf }) => partOf ?? [])
-    const all = [...collect].flatMap(([id, words]) => (mixes.includes(id) ? [] : words.map(({ text }) => text)))
-    expect(new Set(all).size).toBe(all.length)
-  })
+it('collects every word a pattern asks for once, also one that another pattern asks for', () => {
+  expect(textsIn('short-a')).toContain('cat')
+  expect(textsIn('c_or_k')).toContain('cat')
+  for (const { id } of allPatterns) {
+    expect(new Set(textsIn(id)).size).toBe(textsIn(id).length)
+    expect(textsIn(id).length, id).toBeGreaterThanOrEqual(5)
+  }
+})
 
-  it('go to the first pattern that teaches a spelling in them', () => {
-    expect(textsIn('short-a')).toContain('cat')
-    expect(textsIn('c_or_k')).not.toContain('cat')
-    // The chains of a_e start from *tap*, but it is a short a word.
-    expect(textsIn('a_e')).toContain('tape')
-    expect(textsIn('a_e')).not.toContain('tap')
-  })
+it('keeps words in the order they were made, and moves only one that would read badly', () => {
+  expect(inKindOrder(['cat', 'hat', 'map'])).toEqual(['cat', 'hat', 'map'])
+  expect(inKindOrder(['ten', 'wet', 'bed', 'pen'])).toEqual(['ten', 'bed', 'wet', 'pen'])
+  expect(inKindOrder(['wet', 'bed'])).toEqual(['bed', 'wet'])
+})
 
-  it('stay in a pattern that mixes others, whether its parts are there yet or not', () => {
-    const withoutParts = wordsToCollect(allPatterns.filter(({ partOf }) => !partOf))
-    expect(new Set(textsIn('short-vowels'))).toEqual(new Set(withoutParts.get('short-vowels')!.map(({ text }) => text)))
-    expect(textsIn('short-i')).toContain('pig')
-  })
-
-  it.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s has several, most of them its own, and all can be made in a few sittings', (id, pattern) => {
-    const words = collect.get(id)!
-    expect(words.length).toBeGreaterThanOrEqual(5)
-    expect(words.filter((word) => partsTaught(word, pattern).length > 0).length * 2).toBeGreaterThan(words.length)
-
-    let left = textsIn(id)
-    let sittings = 0
-    for (; left.length > 0 && sittings < 10; sittings++) {
-      const made = new Set(
-        planSteps({ pattern, warmUpFrom: [], sentence: undefined, isTaught: () => true, toMake: left, shuffle }).flatMap((step) =>
-          step.kind === 'lesson' ? (pattern.teaching?.makes ?? []).map(({ word }) => word.text)
-          : step.kind === 'chain' ? step.chain.steps.map(({ word }) => word.text)
-          : step.kind === 'spelling' ? step.words.map(({ word }) => word.text)
-          : [],
-        ),
-      )
-      left = left.filter((text) => !made.has(text))
+// Each order puts every word beside another one, so between them they try every pair that is listed.
+it('never puts a listed pair side by side', () => {
+  const listed = bookFile.apart.map((pair) => pair.join(' '))
+  const badly = (texts: string[]) => texts.slice(1).map((text, i) => `${texts[i]} ${text}`).filter((pair) => listed.includes(pair))
+  for (const { id } of allPatterns) {
+    const texts = textsIn(id)
+    expect(badly(inKindOrder(texts)), id).toEqual([])
+    for (const [first, second] of bookFile.apart as [string, string][]) {
+      if (!texts.includes(first) || !texts.includes(second)) continue
+      const rest = texts.filter((text) => text !== first && text !== second)
+      for (const at of [0, 3, rest.length]) {
+        const order = [...rest.slice(0, at), first, second, ...rest.slice(at)]
+        expect(new Set(inKindOrder(order))).toEqual(new Set(texts))
+        expect(badly(inKindOrder(order)), `${id}: ${first} ${second}`).toEqual([])
+      }
     }
-    if (process.env.COUNT) console.log(id, words.length, 'words', sittings, 'sittings')
-    expect(left).toEqual([])
-  })
+  }
+})
+
+it('lists only pairs that share a page', () => {
+  for (const [first, second] of bookFile.apart as [string, string][]) {
+    expect(allPatterns.some(({ id }) => textsIn(id).includes(first) && textsIn(id).includes(second)), `${first} ${second}`).toBe(true)
+  }
 })

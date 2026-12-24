@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { findPattern, patterns, sentences, wordsIn } from '../../content'
 import type { Pattern, Word } from '../../content/types'
-import { dayOf, hasMade, hasMet, placeIn, warmUpFor, type Misses, type ReadingRecord } from '../../record'
+import { dayOf, hasMade, hasMet, placeIn, warmUpFor, type Misses, type Place, type ReadingRecord } from '../../record'
 import { StepsScreen } from '../../ui/StepsScreen'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { PairQuestion } from '../questions/PairQuestion'
@@ -29,11 +29,12 @@ export function PatternActivity(props: Props) {
 }
 
 function Sitting({ pattern, record, report, onLeave, onWords, onAgain }: Props & { onAgain: () => void }) {
-  // Planned once, so that what the child does along the way does not change the steps under them.
-  const [steps] = useState(() => plan(pattern, record))
-  const lessonAt = steps.findIndex(({ kind }) => kind === 'lesson')
   // A child who stopped partway today goes on from there.
   const [place] = useState(() => placeIn(record, pattern.id, dayOf(new Date())))
+  // Planned once, so that what the child does along the way does not change the steps under them.
+  const [steps] = useState(() => plan(pattern, record, place?.chains))
+  const lessonAt = steps.findIndex(({ kind }) => kind === 'lesson')
+  const chains = steps.flatMap((step) => (step.kind === 'chain' ? pattern.chains.indexOf(step.chain) : []))
   const [at, setAt] = useState(place ? Math.min(lessonAt + 1 + place.stepsDone, steps.length - 1) : 0)
   const misses = useRef<Misses>(place?.misses ?? { pair: 0, chain: 0 })
   const step = steps[at]
@@ -41,14 +42,14 @@ function Sitting({ pattern, record, report, onLeave, onWords, onAgain }: Props &
   /** Reported at once, because a child who leaves before the step is done would otherwise start again with none. */
   function miss(part: keyof Misses) {
     misses.current = { ...misses.current, [part]: misses.current[part] + 1 }
-    report({ type: 'pattern paused', pattern: pattern.id, stepsDone: at - lessonAt - 1, misses: misses.current })
+    report({ type: 'pattern paused', pattern: pattern.id, stepsDone: at - lessonAt - 1, chains, misses: misses.current })
   }
 
   function finishStep() {
     const next = stepAfter(steps, at, misses.current)
     if (step?.kind === 'lesson') report({ type: 'pattern taught', pattern: pattern.id })
     else if (next >= steps.length) report({ type: 'pattern finished', pattern: pattern.id })
-    else if (at > lessonAt) report({ type: 'pattern paused', pattern: pattern.id, stepsDone: next - lessonAt - 1, misses: misses.current })
+    else if (at > lessonAt) report({ type: 'pattern paused', pattern: pattern.id, stepsDone: next - lessonAt - 1, chains, misses: misses.current })
     setAt(next)
   }
 
@@ -71,7 +72,7 @@ function Sitting({ pattern, record, report, onLeave, onWords, onAgain }: Props &
   )
 }
 
-function plan(pattern: Pattern, record: ReadingRecord): Step[] {
+function plan(pattern: Pattern, record: ReadingRecord, chosen: Place['chains']): Step[] {
   const warmUpFrom = warmUpFor(record, { patterns, sentences: [], stories: [] }, pattern.id).flatMap(
     (id) => findPattern(id) ?? [],
   )
@@ -81,6 +82,7 @@ function plan(pattern: Pattern, record: ReadingRecord): Step[] {
     ...lastSentence(pattern, sentences, (id) => hasMet(record, id)),
     isTaught: (word) => Object.hasOwn(record.trickyWords, word),
     toMake: wordsIn(pattern.id).map(({ text }) => text).filter((text) => !hasMade(record, text)),
+    chosen,
     shuffle,
   })
 }

@@ -36,6 +36,7 @@
 
 .word-page-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
   justify-items: center;
   width: 100%;
@@ -116,4 +117,31 @@
 
 .word-turns .round-button:disabled {
   visibility: hidden;
+}
+
+/* The smallest phone. */
+@media (max-width: 24rem) {
+  .word-page-top {
+    gap: 0;
+  }
+
+  .word-page-top .word-creature {
+    width: 4.5rem;
+  }
+
+  .word-book .collected {
+    font-size: 1rem;
+  }
+
+  .word-book .collected-thread {
+    min-width: 0;
+  }
+
+  .word-page-card {
+    padding-inline: 0.4rem;
+  }
+
+  .word-book > h1.sign {
+    align-self: flex-end;
+  }
 }

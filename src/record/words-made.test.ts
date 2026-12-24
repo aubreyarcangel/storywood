@@ -39,3 +39,10 @@ it('joins two copies without losing a word', () => {
 it('brings a day after today back to today', () => {
   expect(settleDays(play([[9, made('ship')]]), jan(2)).wordsMade).toEqual({ ship: jan(2) })
 })
+
+it('keeps which chains a sitting has, and reads a place saved before it did', () => {
+  const paused = play([[1, finished('sh')], [1, { type: 'pattern paused', pattern: 'sh', stepsDone: 2, chains: [1, 0] }], [1, finished('a_e')], [1, { type: 'pattern paused', pattern: 'a_e', stepsDone: 1 }]])
+  expect(paused.patterns['sh']!.place).toEqual({ on: jan(1), stepsDone: 2, chains: [1, 0] })
+  const file = { children: [{ id: 'x', name: 'One', addedOn: jan(1), record: paused }] }
+  expect(readFile(writeFile(file))).toEqual({ file })
+})

@@ -1,8 +1,7 @@
 import type { Route } from '../../app/route'
-import { patterns, wordsIn } from '../../content'
 import { patternsIn } from '../../content/spellings'
 import { stories } from '../../content/stories'
-import { hasMade, readinessOf, shelfOf } from '../../record'
+import { readinessOf, shelfOf } from '../../record'
 import { wordComingBack } from '../questions/ComeBack'
 import type { ActivityProps } from '../types'
 import { answersOf, type StorySession } from './session'
@@ -12,14 +11,13 @@ import { Treehouse } from './Treehouse'
 interface Props extends ActivityProps {
   /** The open story, or null in the treehouse. */
   storyId: string | null
+  /** How many words are in the word book. */
+  wordsMade: number
   go: (route: Route) => void
 }
 
-/** Each once: a pattern that mixes others has some of the same words. */
-const allToCollect = [...new Set(patterns.flatMap(({ id }) => wordsIn(id).map(({ text }) => text)))]
-
 /** The treehouse, and whichever story the child has open. */
-export function Stories({ record, report, onLeave, storyId, go }: Props) {
+export function Stories({ record, report, onLeave, storyId, wordsMade, go }: Props) {
   const story = stories.find(({ id }) => id === storyId)
 
   if (!story) {
@@ -29,7 +27,7 @@ export function Stories({ record, report, onLeave, storyId, go }: Props) {
         finished={shelfOf(record)}
         isReady={(one) => readinessOf(record, one).ready}
         onOpen={({ id }) => go({ place: 'story', id })}
-        wordsMade={allToCollect.filter((text) => hasMade(record, text)).length}
+        wordsMade={wordsMade}
         onWords={() => go({ place: 'words' })}
         onLeave={onLeave}
       />

@@ -40,6 +40,8 @@ interface Input {
   isTaught: (trickyWord: string) => boolean
   /** Words of this pattern the child has not made yet. A sitting asks for these first. */
   toMake?: readonly string[]
+  /** The chains of a sitting that goes on, by their place in the pattern's list. */
+  chosen?: readonly number[] | undefined
   shuffle: Shuffle
 }
 
@@ -67,14 +69,14 @@ export function lastSentence(
 }
 
 /** Works out one sitting of the pattern activity. */
-export function planSteps({ pattern, warmUpFrom, sentence, together = false, isTaught, toMake = [], shuffle }: Input): Step[] {
+export function planSteps({ pattern, warmUpFrom, sentence, together = false, isTaught, toMake = [], chosen, shuffle }: Input): Step[] {
   const warmUps = warmUpFrom.flatMap((one) => askPairs(one, shuffle, WARM_UPS_EACH))
   const newTricky = sentence?.trickyWords.filter(({ word }) => !isTaught(word.text)) ?? []
 
   // As in Spell Book: the chains with the most new words, then new words to spell. Those already made come after, in any order.
   const makesOf = ({ steps }: Chain) => steps.map(({ word }) => word.text)
   const newIn = (chain: Chain) => new Set(makesOf(chain).filter((text) => toMake.includes(text))).size
-  const chains = shuffle(pattern.chains).sort((a, b) => newIn(b) - newIn(a)).slice(0, CHAINS)
+  const chains = chosen?.flatMap((at) => pattern.chains[at] ?? []) ?? shuffle(pattern.chains).sort((a, b) => newIn(b) - newIn(a)).slice(0, CHAINS)
   const inChains = new Set(chains.flatMap(makesOf))
   const isNew = ({ word }: SpellingWord) => Number(toMake.includes(word.text) && !inChains.has(word.text))
   const spelling = shuffle(pattern.spelling).sort((a, b) => isNew(b) - isNew(a)).slice(0, SPELLINGS)

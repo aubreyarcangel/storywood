@@ -1,32 +1,29 @@
-import type { Pattern, PatternId, Word } from './types'
-import { partsTaught } from './uses'
-
-/** Every word a pattern asks a child to make from letters: in the lesson, in the chains and in the spelling. */
-const askedToMake = ({ teaching, chains, spelling }: Pattern): Word[] => [
-  ...(teaching?.makes ?? []).map(({ word }) => word),
-  ...chains.flatMap(({ steps }) => steps.map(({ word }) => word)),
-  ...spelling.map(({ word }) => word),
-]
+import bookFile from '../../content/word-book-lines.json'
+import type { Pattern, Word } from './types'
 
 /**
- * The words to collect in each pattern. A word is in one pattern only, so that it is not counted again: the first one that asks for it and
- * teaches a spelling in it, or else the first one that asks for it. So every pattern can be filled by playing it.
- *
- * A pattern that mixes others also has every word it asks for, or its parts, which come before it, would leave it none.
+ * Every word a pattern asks a child to make from letters: in the lesson, in the chains and in the spelling. Two patterns can ask for the
+ * same word, and it is then in both, so that a pattern has the same words whatever other patterns there are.
  */
-export function wordsToCollect(patterns: readonly Pattern[]): ReadonlyMap<PatternId, readonly Word[]> {
-  const homes = new Map<string, { word: Word; home: PatternId; teaches: boolean }>()
-  for (const pattern of patterns) {
-    for (const word of askedToMake(pattern)) {
-      const teaches = partsTaught(word, pattern).length > 0
-      const before = homes.get(word.text)
-      if (!before || (teaches && !before.teaches)) homes.set(word.text, { word, home: pattern.id, teaches })
-    }
+export function wordsToMake({ teaching, chains, spelling }: Pattern): Word[] {
+  const asked = [
+    ...(teaching?.makes ?? []).map(({ word }) => word),
+    ...chains.flatMap(({ steps }) => steps.map(({ word }) => word)),
+    ...spelling.map(({ word }) => word),
+  ]
+  return [...new Map(asked.map((word) => [word.text, word])).values()]
+}
+
+const apart = new Set(bookFile.apart.map((pair) => pair.join(' ')))
+const goTogether = (first: string | undefined, second: string | undefined) => !apart.has(`${first} ${second}`)
+
+/** The words in the order they were made, except that one that would read badly right after another goes in a little earlier. */
+export function inKindOrder(texts: readonly string[]): string[] {
+  const placed: string[] = []
+  for (const text of texts) {
+    let at = placed.length
+    while (at > 0 && !(goTogether(placed[at - 1], text) && goTogether(text, placed[at]))) at--
+    placed.splice(at === 0 && !goTogether(text, placed[0]) ? placed.length : at, 0, text)
   }
-  const collect = new Map<PatternId, Word[]>(patterns.map(({ id }) => [id, []]))
-  for (const { word, home } of homes.values()) collect.get(home)!.push(word)
-  for (const mix of patterns.filter(({ id }) => patterns.some(({ partOf }) => partOf === id))) {
-    collect.set(mix.id, [...new Map(askedToMake(mix).map((word) => [word.text, word])).values()])
-  }
-  return collect
+  return placed
 }

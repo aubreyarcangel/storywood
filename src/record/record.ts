@@ -47,6 +47,8 @@ export interface PatternRecord {
 
 export interface Place {
   stepsDone: number
+  /** Which of the pattern's chains that sitting has, by their place in its list, so that going on does not bring others. */
+  chains?: readonly number[]
   /** Questions missed so far in that sitting. Nothing in the record is worth less for them. */
   misses?: Misses
 }
@@ -231,10 +233,10 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       })
 
     case 'pattern paused': {
-      const { stepsDone, misses } = event
+      const { stepsDone, chains, misses } = event
       const before = own(record.patterns, event.pattern)
       return before
-        ? withPattern(record, event.pattern, { ...before, place: { on: today, stepsDone, ...(misses && { misses }) } })
+        ? withPattern(record, event.pattern, { ...before, place: { on: today, stepsDone, ...(chains && { chains }), ...(misses && { misses }) } })
         : record
     }
 

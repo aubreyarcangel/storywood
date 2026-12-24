@@ -1,5 +1,5 @@
 import type { Pattern } from '../../content/types'
-import { buttons, line, showsWordBook } from '../../content/lines'
+import { buttons, line, showsWordBook, wordBookLines } from '../../content/lines'
 import { Letters } from '../../ui/Letters'
 import type { ReadingRecord } from '../../record'
 import { Collected } from '../../ui/Collected'
@@ -27,6 +27,7 @@ export function EndStep({ pattern, record, onWords, onAgain, onLeave }: Props) {
       {showsWordBook && (
         <button type="button" className="end-words" onClick={onWords}>
           <BookIcon />
+          <span className="visually-hidden">{wordBookLines.title}</span>
           <Collected pattern={pattern.id} record={record} />
         </button>
       )}

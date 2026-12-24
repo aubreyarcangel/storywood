@@ -5,6 +5,7 @@ import { SentenceActivity } from '../activities/sentence/SentenceActivity'
 import { StartingCheck } from '../activities/starting-check/StartingCheck'
 import { Stories } from '../activities/story/Stories'
 import type { ActivityProps } from '../activities/types'
+import { wordsInBook } from '../activities/word-book/pages'
 import { WordBook } from '../activities/word-book/WordBook'
 import { Children } from '../children/Children'
 import { GrownUps } from '../children/GrownUps'
@@ -53,7 +54,7 @@ export function App() {
     return <SentenceActivity key={route.id} {...activity} onLeave={leave} pattern={route.id} />
   }
   if (route.place === 'treehouse' || route.place === 'story') {
-    return <Stories {...activity} storyId={route.place === 'story' ? route.id : null} go={go} />
+    return <Stories {...activity} wordsMade={wordsInBook(record)} storyId={route.place === 'story' ? route.id : null} go={go} />
   }
   if (route.place === 'words' && showsWordBook) return <WordBook record={record} today={today} id={route.id} go={go} />
   if (route.place === 'pattern' || route.place === 'check') {

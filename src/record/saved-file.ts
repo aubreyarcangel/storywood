@@ -153,7 +153,7 @@ function patternRecord(value: unknown): PatternRecord {
 
 function place(value: unknown): PatternRecord['place'] {
   const raw = object(value)
-  return { on: day(raw.on), stepsDone: count(raw.stepsDone), ...(raw.misses !== undefined && { misses: misses(raw.misses) }) }
+  return { on: day(raw.on), stepsDone: count(raw.stepsDone), ...(raw.chains !== undefined && { chains: list(raw.chains).map(count) }), ...(raw.misses !== undefined && { misses: misses(raw.misses) }) }
 }
 
 function misses(value: unknown): Misses {

@@ -1,15 +1,16 @@
 import { useEffect, type ReactNode } from 'react'
 import type { Route } from '../../app/route'
-import { patterns, wordsIn } from '../../content'
+import { inKindOrder, patterns, wordsIn } from '../../content'
 import { wordBookLines } from '../../content/lines'
 import type { Pattern } from '../../content/types'
-import { hasMade, viewPattern, wordsMade, type Day, type ReadingRecord } from '../../record'
+import { viewPattern, wordsMade, type Day, type ReadingRecord } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
 import { ClearingBehind } from '../../ui/ClearingBehind'
 import { Collected } from '../../ui/Collected'
 import { BookIcon, NextIcon } from '../../ui/icons'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { NestArt, TileArt } from '../../wood/pictures'
+import { pagesOf } from './pages'
 import './word-book.css'
 
 interface Props {
@@ -20,9 +21,9 @@ interface Props {
   go: (route: Route) => void
 }
 
-/** Every word a child has made, on a page for each pattern. A page is there once it has a word, whatever grades the wood shows. */
+/** Every word a child has made, on a page for each pattern they have met, whatever grades the wood shows. */
 export function WordBook({ record, today, id, go }: Props) {
-  const pages = patterns.filter((pattern) => wordsIn(pattern.id).some(({ text }) => hasMade(record, text)))
+  const pages = pagesOf(record)
   const at = pages.findIndex((pattern) => pattern.id === id)
   const open = pages[at]
   const turnTo = (pattern: Pattern) => go({ place: 'words', id: pattern.id })
@@ -31,14 +32,15 @@ export function WordBook({ record, today, id, go }: Props) {
   return (
     <main className="word-book">
       <ClearingBehind clearing={(open ?? pages[0] ?? patterns[0]!).clearing} />
-      <BackToWood onLeave={() => go({ place: 'wood' })} />
+      {/* To the clearing, as from the lesson, because that is where a new creature is seen to hatch. */}
+      <BackToWood onLeave={() => go(open ? { place: 'clearing', id: open.clearing } : { place: 'wood' })} />
       {open ? (
-        <Page key={open.id} pattern={open} record={record} today={today}>
-          <TurnButton name={wordBookLines.back} to={pages[at - 1]} onTurn={turnTo} />
+        <Page pattern={open} record={record} today={today}>
+          <TurnButton turns="back" to={pages[at - 1]} onTurn={turnTo} />
           <button type="button" className="round-button" aria-label={wordBookLines.allPages} onClick={() => go({ place: 'words' })}>
             <BookIcon />
           </button>
-          <TurnButton name={wordBookLines.next} to={pages[at + 1]} onTurn={turnTo} />
+          <TurnButton turns="next" to={pages[at + 1]} onTurn={turnTo} />
         </Page>
       ) : (
         <>
@@ -67,10 +69,10 @@ interface PageProps {
   children: ReactNode
 }
 
-/** One pattern's words, in the order they were made, so that none moves when another joins them. */
+/** One pattern's words, in the order they were made, so that they keep their places when another joins them. */
 function Page({ pattern, record, today, children }: PageProps) {
   const words = new Map(wordsIn(pattern.id).map((word) => [word.text, word]))
-  const made = wordsMade(record).flatMap((text) => words.get(text) ?? [])
+  const made = inKindOrder(wordsMade(record).filter((text) => words.has(text))).map((text) => words.get(text)!)
   return (
     <>
       <header className="word-page-top">
@@ -92,9 +94,9 @@ function Page({ pattern, record, today, children }: PageProps) {
   )
 }
 
-function TurnButton({ name, to, onTurn }: { name: string; to: Pattern | undefined; onTurn: (pattern: Pattern) => void }) {
+function TurnButton({ turns, to, onTurn }: { turns: 'back' | 'next'; to: Pattern | undefined; onTurn: (pattern: Pattern) => void }) {
   return (
-    <button type="button" className="round-button" data-turns={name === wordBookLines.back ? 'back' : 'on'} aria-label={name} disabled={!to} onClick={() => to && onTurn(to)}>
+    <button type="button" className="round-button" data-turns={turns} aria-label={wordBookLines[turns]} disabled={!to} onClick={() => to && onTurn(to)}>
       <NextIcon />
     </button>
   )
