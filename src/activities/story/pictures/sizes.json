@@ -67,6 +67,38 @@
     "width": 327,
     "height": 338
   },
+  "bug": {
+    "width": 245,
+    "height": 221
+  },
+  "bus": {
+    "width": 417,
+    "height": 275
+  },
+  "van": {
+    "width": 418,
+    "height": 274
+  },
+  "shed": {
+    "width": 282,
+    "height": 269
+  },
+  "snake": {
+    "width": 331,
+    "height": 425
+  },
+  "robe": {
+    "width": 349,
+    "height": 398
+  },
+  "rug": {
+    "width": 415,
+    "height": 260
+  },
+  "rose": {
+    "width": 230,
+    "height": 362
+  },
   "the-cake-1": {
     "width": 1280,
     "height": 853
@@ -124,6 +156,126 @@
     "height": 853
   },
   "the-loud-cave-10": {
+    "width": 1280,
+    "height": 853
+  },
+  "got-you-1": {
+    "width": 1280,
+    "height": 853
+  },
+  "got-you-2": {
+    "width": 1280,
+    "height": 853
+  },
+  "got-you-3": {
+    "width": 1280,
+    "height": 853
+  },
+  "got-you-4": {
+    "width": 1280,
+    "height": 853
+  },
+  "got-you-5": {
+    "width": 1280,
+    "height": 853
+  },
+  "hop-in-1": {
+    "width": 1280,
+    "height": 853
+  },
+  "hop-in-2": {
+    "width": 1280,
+    "height": 853
+  },
+  "hop-in-3": {
+    "width": 1280,
+    "height": 853
+  },
+  "hop-in-4": {
+    "width": 1280,
+    "height": 853
+  },
+  "hop-in-5": {
+    "width": 1280,
+    "height": 853
+  },
+  "snake-at-the-shop-1": {
+    "width": 1280,
+    "height": 853
+  },
+  "snake-at-the-shop-2": {
+    "width": 1280,
+    "height": 853
+  },
+  "snake-at-the-shop-3": {
+    "width": 1280,
+    "height": 853
+  },
+  "snake-at-the-shop-4": {
+    "width": 1280,
+    "height": 853
+  },
+  "snake-at-the-shop-5": {
+    "width": 1280,
+    "height": 853
+  },
+  "snake-at-the-shop-6": {
+    "width": 1280,
+    "height": 853
+  },
+  "snake-at-the-shop-7": {
+    "width": 1280,
+    "height": 853
+  },
+  "snake-at-the-shop-8": {
+    "width": 1280,
+    "height": 853
+  },
+  "snake-at-the-shop-9": {
+    "width": 1280,
+    "height": 853
+  },
+  "snake-at-the-shop-10": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-note-1": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-note-2": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-note-3": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-note-4": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-note-5": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-note-6": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-note-7": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-note-8": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-note-9": {
+    "width": 1280,
+    "height": 853
+  },
+  "the-note-10": {
     "width": 1280,
     "height": 853
   }

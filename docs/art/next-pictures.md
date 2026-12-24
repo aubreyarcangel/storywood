@@ -28,6 +28,7 @@ or left out.
 
 - Work on the branch `art/next-pictures`. If it exists, carry on from it. If not, start it from `claude/project-thread-nlkaau`.
 - Every path below is inside `docs/art/`. A picture is finished when its file is there and pushed. Make only what is missing, in the order below.
+- These instructions can change between runs. Read the newest copy on `claude/project-thread-nlkaau`, even if your branch has an older one.
 - Commit and push after every group, so that nothing is lost if you are stopped.
 - At the end of the first run, finished or not, open one pull request from `art/next-pictures` into `claude/project-thread-nlkaau`. On later runs, update it. Do not merge it.
 - Change nothing else in the repository.
@@ -69,8 +70,10 @@ tell apart at the size of a playing card. Pale things need a slightly darker sti
 
 Two cut-out sheets first:
 
-- stories/things-3.png: a small red felt bug with dark spots and a happy face; a small mustard-yellow bus seen from the side, with one very large open window and a flat roof; a sky blue van seen from the side, with one very large open window and a flat roof; a small green garden shed with its doors shut and a flat-topped roof.
+- stories/things-3.png: a small red felt bug with dark spots and a happy face; a long mustard-yellow bus seen from the side, with a row of four big open windows, an open door at the front and a flat roof; a short sky blue van seen from the side, half as long as the bus, with one very large open window and a flat roof; a small green garden shed with its doors shut and a flat-topped roof.
 - stories/things-4.png: the green snake with mustard spots, happy; a big red felt robe with no hanger, standing open at the neck as if someone could pop up out of it; a brown felt rug lying flat; a red rose with a stem and two leaves.
+
+A child has to tell the bus from the van at a glance. If things-3.png already exists with a bus and a van of nearly the same shape, make that sheet again, and any page that shows the old bus.
 
 Then the pages. Each is 1536 x 1024 and fills the whole picture, with no white background. Keep the action in the middle,
 because the edges may be cropped. The bug is tiny, the mouse is small and the cow is the biggest.
@@ -82,7 +85,7 @@ Got You! A friendly game of hide and seek. A cozy maple bedroom and a sunny yard
 - stories/got-you-4.png: in the bedroom, the dog bounds up to the bed, where the covers have a round lump the size of the cat. The cat itself is hidden.
 - stories/got-you-5.png: the cat pops out of the covers and the cat and the dog laugh together.
 
-Hop In! A sunny lane with green hills, and the same small yellow bus on every page.
+Hop In! A sunny lane with green hills, and the same long yellow bus on every page.
 - stories/hop-in-1.png: the cheerful hen climbs into the empty bus.
 - stories/hop-in-2.png: the fox takes the seat next to the hen in the bus, both smiling.
 - stories/hop-in-3.png: the tiny bug on the lane waves up at the open bus door. The hen and the fox look out, pleased.
