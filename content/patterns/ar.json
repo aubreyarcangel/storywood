@@ -26,6 +26,36 @@
     "warm"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "cat",
+        "word": "cart",
+        "put": "Drag the r in, after the a.",
+        "away": "Take the r away."
+      }
+    ],
+    "hint": "a and r together say ar.",
+    "why": {
+      "cart": "It has a and r together, and they say ar.",
+      "cat": "It has a with no r, so the a says aaa.",
+      "hard": "It has a and r together, and they say ar.",
+      "had": "It has a with no r, so the a says aaa.",
+      "chart": "It has a and r together, and they say ar.",
+      "chat": "It has a with no r, so the a says aaa.",
+      "bark": "It has a and r together, and they say ar.",
+      "back": "It has a with no r, so the a says aaa."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It has a and r, but they say or. Tap it to hear it.",
+      "words": {
+        "warm": [
+          "ar"
+        ]
+      }
+    }
+  },
   "sounds": [
     "ar"
   ],
