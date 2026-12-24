@@ -4,12 +4,14 @@ Everything a child reads or hears about words and sentences. `node content/check
 
 - `words.json`: how each word is split into spellings, with a sound named only when it is not the usual one (`s n ow:oh`).
   An ending added to a word has a plus (`c a t +s`), so the s of *cats* is not the s of *bus*.
+  Two words in one have a bar between them (`s u n | s e t`). Each half is read as a word of its own.
 - `tricky-words.json`: words taught by themselves, spelled the same way in `parts`. `odd` holds the letters that do not say what they should.
   A word added after the owner read the file is marked `draft` itself.
 - `patterns/<id>.json`: a pattern's lesson, words, pairs, chains, spelling tiles and sentences. A chain step that takes a
   letter away has no decoy. A wrong tile never lands, so a tray never shows a word that is not in the list.
 - `graphemes` in a pattern are the spellings it teaches. `f r` is two in a row. `where` keeps them to the `start` or `end` of a word.
   `choosesSpelling` marks a pattern about which letter to write, *c or k*. Only there may a spare tile make the right sound.
+  `joinsWords` marks the pattern that puts two words together. It has no `graphemes`: the second word is its part.
 - `grade` in a pattern is `K`, `1` or `2`, as `docs/pattern-order.md` lists it. `grade-lines.json` holds the buttons that choose grades.
 - `new-clearing-names.json` names the clearings that open after the first twelve patterns.
 - `closeWords` in a pattern holds sets for the starting check. A child hears `word`, and `others` are two or three real words

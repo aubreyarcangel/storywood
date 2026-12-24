@@ -6,11 +6,20 @@ export interface Spellings {
   graphemes: readonly string[]
   /** For a pattern that is only ever at one end of a word. */
   where?: 'start' | 'end'
+  /** For the pattern that joins two words, as in *sunset*. Its part of a word is the second one. */
+  joinsWords?: true
 }
 
 /** Which parts of the word are one of these spellings, as places in its `parts`. */
-export function partsSpelled(word: Word, { graphemes, where }: Spellings): number[] {
+export function partsSpelled(word: Word, { graphemes, where, joinsWords }: Spellings): number[] {
   const parts = graphemesOf(word)
+  const second = word.secondWordAt
+  if (joinsWords) return second === undefined ? [] : parts.flatMap((_, i) => (i >= second ? [i] : []))
+  // Each half of *starfish* starts and ends like a word of its own, and no run crosses from one to the other.
+  if (second !== undefined) {
+    const half = (from: number, to?: number) => partsSpelled({ text: word.text, parts: word.parts.slice(from, to) }, { graphemes, ...(where && { where }) }).map((i) => i + from)
+    return [...half(0, second), ...half(second)]
+  }
   const found = new Set<number>()
   for (const run of graphemes.map((grapheme) => grapheme.split(' '))) {
     for (let from = 0; from + run.length <= parts.length; from++) {
@@ -30,4 +39,4 @@ export interface Teaches {
 
 /** The same, but only where they make the pattern's sound: the ow of *cow*, not of *snow*. */
 export const partsTaught = (word: Word, { spellings, sounds }: Teaches): number[] =>
-  partsSpelled(word, spellings).filter((part) => sounds.includes(word.parts[part]!.sound))
+  partsSpelled(word, spellings).filter((part) => spellings.joinsWords || sounds.includes(word.parts[part]!.sound))

@@ -5,14 +5,21 @@ import type { Word, WordPart } from './types'
  * Writes a word as its spellings, with a space between each: `word('c a t')`, `word('sh i p')`.
  * Magic e is one spelling split in two: `word('h o_e p')` is *hope*.
  * An ending added to a word has a plus: `word('c a t +s')`. That tells the s of *cats* from the s of *bus*.
+ * Two words in one have a bar between them: `word('s u n | s e t')`.
  * Add the sound where a spelling does not make its usual one: `word('s n ow:oh')`.
  */
 export function word(spellings: string): Word {
   const letters: string[] = []
   const parts: WordPart[] = []
+  let secondWordAt: number | undefined
   let waiting: { letter: string; at: number[] } | null = null
 
   for (const spelling of spellings.split(' ')) {
+    if (spelling === '|') {
+      if (waiting || parts.length === 0 || secondWordAt !== undefined) throw new Error(`The bar in "${spellings}" is not between two words`)
+      secondWordAt = parts.length
+      continue
+    }
     const [marked = '', named] = spelling.split(':')
     const ending = marked.startsWith('+')
     const written = ending ? marked.slice(1) : marked
@@ -32,7 +39,8 @@ export function word(spellings: string): Word {
     if (back) waiting = { letter: back, at }
   }
   if (waiting) throw new Error(`"${spellings}" ends before its quiet letter lands`)
-  return { text: letters.join(''), parts }
+  if (secondWordAt === parts.length) throw new Error(`"${spellings}" has nothing after its bar`)
+  return { text: letters.join(''), parts, ...(secondWordAt !== undefined && { secondWordAt }) }
 }
 
 function isSound(name: string | undefined): name is SoundId {

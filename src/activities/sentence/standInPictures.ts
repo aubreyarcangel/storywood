@@ -37,6 +37,11 @@ const EMOJI: Readonly<Record<string, string>> = {
   sang: '🎶', eating: '🍴', drinking: '🧋', fishing: '🎣', jumping: '🤸', kicking: '🦵', playing: '🎲', raining: '🌧️', singing: '🎤', sleeping: '💤', smelling: '👃', snowing: '❄️', throwing: '🤾',
   dream: '💭', eat: '🍴', feed: '🥣', filled: '🫗', float: '🛟', gray: '🩶', green: '🟩', hi: '👋', hop: '🐇', kick: '🦵', licked: '👅', mix: '🥣', painted: '🎨', planted: '🌱', play: '🎲', sit: '🪑',
   sleep: '💤', small: '🔹', tall: '🔺', throw: '🤾', toast: '🍞', two: '2️⃣', three: '3️⃣', wait: '⌚', white: '⬜', clap: '👏', drink: '🧋', hug: '🤗', jump: '🤸', kiss: '😘', pink: '🩷', quack: '🗯️', quick: '⚡', smell: '👃', swim: '🏊', wink: '😉', sing: '🎤', tune: '🎵', up: '⬆️',
+  string: '➿', stream: '💦', street: '🚏', splash: '🌊', scrub: '🫧', light: '🔦', night: '🌃', bright: '🌟', fly: '🪰', sky: '🌌', dry: '♨️', drag: '🪝', child: '👦', gold: '🟨', hold: '🤲', find: '🔎', behind: '🔙',
+  car: '🚗', star: '⭐', jar: '🫙', barn: '🛖', cart: '🛒', shark: '🦈', scarf: '🧣', yarn: '🧵', bark: '💬', park: '🅿️', farm: '🚜', corn: '🌽', horn: '📯', fork: '🍽️', horse: '🐎', stork: '🦩', fort: '🏰', porch: '🏡', sort: '🗂️',
+  oar: '🛶', board: '🏄', store: '🏬', shore: '🐚', snore: '😴', roar: '📣', bird: '🐦', girl: '👧', shirt: '👕', skirt: '🩳', nurse: '🧑‍⚕️', purse: '👛', fern: '🌾', twirl: '💃', surf: '🏄',
+  candy: '🍬', jelly: '🍇', key: '🔑', donkey: '🫏', turkey: '🦃', hockey: '🏒', card: '🃏', silly: '🤪', party: '🎉', cupcake: '🧁', starfish: '🌟', pancake: '🥞', popcorn: '🍿', raincoat: '🧥', snowman: '⛄', backpack: '🎒', sandbox: '⏳', bathtub: '🛀', snowball: '⚪', sunset: '🌇', rainbow: '🌈',
+  moon: '🌙', spoon: '🥄', boot: '👢', broom: '🧹', goose: '🪿', moose: '🫎', roof: '🛕', pool: '🏊', stool: '🪑', sweep: '🧽', room: '🚪', book: '📕', football: '🏈', wood: '🪵', wool: '🐑', cook: '🧑‍🍳', look: '👀', took: '🫴', cookbook: '📖',
 }
 
 /** More than one of something is shown twice. */
