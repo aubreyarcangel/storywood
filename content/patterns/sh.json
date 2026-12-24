@@ -92,7 +92,7 @@
       "steps": [
         {
           "word": "dash",
-          "decoy": "b"
+          "decoy": "n"
         },
         {
           "word": "dish",
@@ -151,7 +151,7 @@
       "word": "shop",
       "tiles": [
         "h",
-        "t",
+        "n",
         "p",
         "s",
         "o"
@@ -273,7 +273,7 @@
       "word": "shut",
       "tiles": [
         "t",
-        "a",
+        "p",
         "h",
         "s",
         "u"
