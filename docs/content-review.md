@@ -18,7 +18,7 @@ not check. `npm run check` catches part of this and proves none of it.
    drawn as a light bulb. What a page shows late, such as boots, is in the earlier pictures too. The choices are easy to tell apart.
    A creature is the same animal at every age and in every card of a set, with no white ring round its eyes: put hatching, baby and grown side by side, and match its colors, markings and stitching.
    Look at each one at four times its size: hands, feet, clothes, faces, stray marks, and what it suggests about anyone. Read picture notes too: write *round*, not *fat*.
-   Count legs, ears and tails, because a made picture can have one too many. Feet touch the ground, nothing covers a face, no mouth turns down, and a belly
+   Look at every hand, paw, hoof and tail: a donkey was once drawn with fists in place of hooves, and with two tails. Count legs, ears and tails, because a made picture can have one too many. Feet touch the ground, nothing covers a face, no mouth turns down, and a belly
    patch does not look like a diaper. Look inside holes too: a racket, under a raised arm, between fence boards. A held thing
    is in the paws, a paw has no pointing finger, and footprints are that animal's own. Red and white stripes, or red beside green, look like Christmas.
    Then look at the finished scene, not only its parts: a sleeping cub's closed eyes were once hidden by the boat, and a gold leaf on the bed sat above the
