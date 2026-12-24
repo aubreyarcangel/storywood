@@ -61,6 +61,7 @@ export const waysIn: Readonly<Record<string, Way>> = {
   house: door(0.31, 0.32, 0.69, 0.88),
   hut: door(0.25, 0.47, 0.76, 0.9),
   lake: rim(0.5, 0.52, 0.3, 0.06, 55),
+  'light-nest': rim(0.5, 0.42, 0.31, 0.24, 62),
   mud: rim(0.5, 0.52, 0.3, 0.06, 65),
   nest: rim(0.5, 0.42, 0.31, 0.24, 62),
   net: stand(0.5, 0.42, 80),

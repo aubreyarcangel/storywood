@@ -335,7 +335,7 @@
         "kind": "scene",
         "who": "wren",
         "relation": "in",
-        "place": "nest"
+        "place": "light-nest"
       },
       "wrong": [
         {
@@ -345,7 +345,7 @@
             "kind": "scene",
             "who": "hen",
             "relation": "in",
-            "place": "nest"
+            "place": "light-nest"
           }
         },
         {
@@ -355,7 +355,7 @@
             "kind": "scene",
             "who": "crab",
             "relation": "in",
-            "place": "nest"
+            "place": "light-nest"
           }
         },
         {
