@@ -43,7 +43,7 @@ export const wordsMadeLine = (made: number): string => (made === 1 ? wordBookFil
 export const mixLines: { name: string; tiles: string; begin: string } | undefined =
   __SHOW_DRAFTS__ || mixFile.approval === 'approved' ? { name: mixFile.name, tiles: mixFile.tiles, begin: mixFile.begin } : undefined
 
-/** What the starting check and the later checks say. A child hears each, and reads it too. */
+/** What the starting check and the later checks say. A child hears each, and reads it too, except `startingBegin`, which is only said. */
 export const checkLines = written.checks
 
 /** What the app says and shows about who is playing, and names for the places in the wood. */
