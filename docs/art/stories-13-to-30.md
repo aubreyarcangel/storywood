@@ -6,7 +6,7 @@ one cut-out sheet and ten pages for each story, **61 images**. More lists, in th
 1. The list in this file.
 2. `docs/art/stories-31-to-42.md`: 61 images.
 3. `docs/art/stories-43-to-54.md`: 61 images.
-4. `docs/art/stories-55-to-66.md`: 41 images. Its last 20, under "Wait with these", must not be made or counted yet.
+4. `docs/art/stories-55-to-66.md`: 61 images.
 
 Leave The Tiny Music, the last story of list 3, until list 4 is done: its pictures may be made another way.
 
@@ -40,8 +40,8 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 - **Take reference pictures from the newest `claude/project-thread-hkrwsv`** (`git show FETCH_HEAD:docs/art/<path>`), whatever branch a list names, or from your own branch if you made them. Do not add someone else's to yours. **If the sheet for an animal is in neither place yet, leave out the pages that show it, make the others, and say so at the end.** A later run makes them.
 - Commit and push after every image, so that nothing is lost if you are stopped or reach your image limit.
 - After the first picture of a run is pushed, open one pull request from `art/stories-13-to-30` into `claude/project-thread-hkrwsv` **as a draft**, or carry on with the one that is open, turned back into a draft. If the last one is merged, open a new one. Do not merge it.
-- Its title is `Story pictures: x of y made`. Count both from the files that are pushed: y is every image in every list above except those that must wait, and x is how many of them exist. Correct the title and the description at the end of the run, or as soon as you see that you are near your limit.
-- **Mark it ready for review only when every one of those pictures is made and nothing under "Make these again" is left.** Until then it stays a draft, even when a run ends, so that nobody takes it as finished.
+- Its title is `Story pictures: x of y made`. Count both from the files that are pushed: y is every image in every list above, and x is how many of them exist. Correct the title and the description at the end of the run, or as soon as you see that you are near your limit.
+- **Mark it ready for review only when every picture in every list is made and nothing under "Make these again" is left.** Until then it stays a draft, even when a run ends, so that nobody takes it as finished.
 - Change nothing else in the repository.
 
 ## Make these again
