@@ -3,6 +3,7 @@ import { findPattern, patterns } from '../../content'
 import { buttons, checkLines } from '../../content/lines'
 import { nextInStartingCheck, type StartingCheckAnswer } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
+import { ClearingBehind } from '../../ui/ClearingBehind'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import type { ActivityProps } from '../types'
@@ -42,6 +43,7 @@ export function StartingCheck({ report, onLeave }: Omit<ActivityProps, 'record'>
   const pattern = step.done ? undefined : findPattern(step.ask)
   return (
     <main className="screen">
+      <ClearingBehind clearing="short-vowels" />
       <BackToWood
         onLeave={() => {
           finish()
@@ -56,7 +58,7 @@ export function StartingCheck({ report, onLeave }: Omit<ActivityProps, 'record'>
         />
       ) : (
         <>
-          <h1>{checkLines.startingDone}</h1>
+          <h1 className="sign">{checkLines.startingDone}</h1>
           <button type="button" className="big-button" onClick={onLeave}>
             {buttons.wood}
           </button>

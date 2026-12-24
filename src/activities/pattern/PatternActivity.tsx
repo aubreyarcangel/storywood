@@ -1,10 +1,8 @@
-import '../../ui/steps.css'
 import { useState } from 'react'
 import { findPattern, patterns, sentences } from '../../content'
 import type { Pattern } from '../../content/types'
 import { dayOf, hasMet, placeIn, warmUpFor, type ReadingRecord } from '../../record'
-import { BackToWood } from '../../ui/BackToWood'
-import { Trail } from '../../ui/Trail'
+import { StepsScreen } from '../../ui/StepsScreen'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { PairQuestion } from '../questions/PairQuestion'
 import { SpellingQuestion } from '../questions/SpellingQuestion'
@@ -46,11 +44,7 @@ function Sitting({ pattern, record, report, onLeave, onAgain }: Props & { onAgai
   }
 
   return (
-    <main className="in-steps">
-      <header>
-        <BackToWood onLeave={onLeave} />
-        <Trail done={at} of={steps.length} name="steps" />
-      </header>
+    <StepsScreen clearing={pattern.clearing} done={at} of={steps.length} name="steps" onLeave={onLeave}>
       {step ? (
         <StepScreen
           key={at}
@@ -62,7 +56,7 @@ function Sitting({ pattern, record, report, onLeave, onAgain }: Props & { onAgai
       ) : (
         <EndStep pattern={pattern} onAgain={onAgain} onLeave={onLeave} />
       )}
-    </main>
+    </StepsScreen>
   )
 }
 

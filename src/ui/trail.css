@@ -1,27 +1,31 @@
 .trail {
   display: flex;
-  flex: 1;
+  flex: 0 1 auto;
   justify-content: center;
   gap: clamp(0.2rem, 1.4vw, 0.9rem);
   min-width: 0;
-  margin: 0;
-  padding: 0;
+  margin: 0 auto;
+  padding: 0.55rem clamp(0.6rem, 1.6vw, 1rem) 0.7rem;
+  border-radius: 1rem;
+  background: var(--tile);
+  box-shadow: var(--lift);
   list-style: none;
 }
 
 .trail li {
   /* A long trail on a small phone shrinks its dots to stay on the screen. */
-  flex: 0 1 clamp(0.7rem, 2vw, 1rem);
+  flex: 0 1 auto;
+  width: clamp(0.75rem, 2vw, 1.15rem);
   min-width: 0;
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 3px solid var(--wood-mid);
+  border: clamp(2px, 0.4vw, 3px) solid var(--trail);
 }
 
 .trail li[data-done] {
-  background: var(--wood-mid);
+  background: var(--trail);
 }
 
 .trail li[data-now] {
-  background: var(--lantern);
+  background: var(--trail-now);
 }
