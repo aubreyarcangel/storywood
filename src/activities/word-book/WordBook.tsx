@@ -6,7 +6,7 @@ import type { Pattern } from '../../content/types'
 import { viewPattern, wordsMade, type Day, type ReadingRecord } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
 import { ClearingBehind } from '../../ui/ClearingBehind'
-import { Collected } from '../../ui/Collected'
+import { WordCount } from '../../ui/WordCount'
 import { BookIcon, NextIcon } from '../../ui/icons'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { NestArt, TileArt } from '../../wood/pictures'
@@ -51,7 +51,7 @@ export function WordBook({ record, today, id, go }: Props) {
               <li key={pattern.id}>
                 <button type="button" className="word-page-card" onClick={() => turnTo(pattern)}>
                   <Creature pattern={pattern} record={record} today={today} />
-                  <Collected pattern={pattern.id} record={record} />
+                  <WordCount pattern={pattern.id} record={record} />
                 </button>
               </li>
             ))}
@@ -79,7 +79,7 @@ function Page({ pattern, record, today, children }: PageProps) {
         <h1 className="visually-hidden">{pattern.spokenName}</h1>
         <Creature pattern={pattern} record={record} today={today} />
         <p className="sign">
-          <Collected pattern={pattern.id} record={record} />
+          <WordCount pattern={pattern.id} record={record} />
         </p>
       </header>
       <ul className="word-page">

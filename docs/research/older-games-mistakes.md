@@ -34,6 +34,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | It read *am* as "A.M.", and "Now you read" as the past tense | `pronounce.test.ts` |
 | Words ran into their neighbors and made another word, or a rude one | `tools/voice/listen.py`, run by hand after recording |
 | *cost*, *log* and *wrong* were said with "aw" beside a line saying o says "ah" | American 6 |
+| An f and a th were cut from the *s* of "Yes." | "Checking" in `tools/voice/README.md` |
 | Changing how a clip is made did not record it again | `record.py --check`, run by hand |
 | A line was cut off by the next one, and a picture appeared before the voice had finished | screen 2 |
 | Letters stayed lit after the sound ended | `app.spec.ts` |
@@ -119,6 +120,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Story pictures were blank, because the iPad pads a button that keeps Safari's look | `ipad.spec.ts` |
 | A question was not asked again after the iPad was locked | `ipad.spec.ts` |
 | A picture that did not load gave the answer away or left a gap | `sentence.spec.ts`, `story.spec.ts` |
+| Long words in the word book ran into each other | `ipad.spec.ts` |
+| Words that read badly together stood one under the other | `made-words.test.ts`, `sheet.test.ts`, `word-book.spec.ts` |
 | Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
 | Hearing a question again in the middle of a word left its letters lit | `pattern.spec.ts` |
 
@@ -126,7 +129,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 
 | What went wrong | Guard |
 |---|---|
-| Joining two copies of a child's progress dropped a miss | `tricky-words.test.ts` for words, `parts.test.ts` for patterns |
+| Joining two copies of a child's progress dropped a miss | `tricky-words.test.ts` for words, `parts.test.ts` for patterns, checked or misread |
 | Reading first allowed four checks in a row | `offer.test.ts` |
 | GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
 | Safari's engine crashed in tests when a recording was loaded and dropped at once | `fakeVoice.ts` loads none |

@@ -30,6 +30,8 @@ export interface PatternRecord {
   checkedOn?: Day
   /** The last day a mix asked about it. */
   mixedOn?: Day
+  /** The last day it was misread. Only joining two copies needs it. */
+  misreadOn?: Day
   /** How many times the child has remembered it after a gap. Never goes down. */
   steps: number
   /** The day the wait for the next check is counted from. */
@@ -86,7 +88,7 @@ export interface ReadingRecord {
   trickyWords: Record<string, Day>
   /** How each tricky word has gone since it was taught. One that has not come back yet has no entry. */
   trickyWordChecks?: Record<string, TrickyWordRecord>
-  /** The day each word was first made from letters. It is what a child has collected, and decides nothing else. */
+  /** The day each word was first made from letters. It is the child's word book, and decides nothing else. */
   wordsMade?: Record<string, Day>
   /** Checks and mixes done one after another, with no reading, lesson or practice since. It counts only on that day. */
   checksInARow?: ChecksInARow
@@ -331,7 +333,7 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       const sentenceRecord = { lastReadOn: today, ...(rightOn && { rightOn }) }
       const read = { ...record, sentences: { ...record.sentences, [sentence.id]: sentenceRecord } }
       if (event.withGrownUp) return read
-      if (!right) return withMisreading(read, without(event.misread ?? [], event.helped))
+      if (!right) return withMisreading(read, without(event.misread ?? [], event.helped), today)
       return withReading(read, without(sentence.asks, event.helped), `sentence:${sentence.id}`, 1, today)
     }
 
@@ -465,7 +467,7 @@ function withMix(record: ReadingRecord, answers: readonly MixAnswer[], today: Da
   for (const id of new Set(answers.map(({ pattern }) => pattern))) {
     const heard = answers.filter(({ pattern, answer }) => pattern === id && answer !== 'unheard')
     if (heard.length === 0 || !own(after.patterns, id)) continue
-    after = heard.some(({ answer }) => answer === 'missed') ? withMisreading(after, [id]) : withReading(after, [id], `mix:${today}`, 1, today)
+    after = heard.some(({ answer }) => answer === 'missed') ? withMisreading(after, [id], today) : withReading(after, [id], `mix:${today}`, 1, today)
     after = withPattern(after, id, { ...after.patterns[id]!, mixedOn: today })
   }
   return after
@@ -480,14 +482,14 @@ function withoutReading(record: ReadingRecord, source: string): ReadingRecord {
   return { ...record, patterns: Object.fromEntries(patterns) }
 }
 
-function withMisreading(record: ReadingRecord, ids: readonly PatternId[]): ReadingRecord {
+function withMisreading(record: ReadingRecord, ids: readonly PatternId[], today: Day): ReadingRecord {
   const patterns = { ...record.patterns }
   for (const id of new Set(ids)) {
     const before = own(patterns, id)
     if (!before) continue
     const misreadings = before.misreadings + 1
     const wantsPractice = before.wantsPractice || misreadings >= MISREADINGS_FOR_PRACTICE
-    patterns[id] = { ...before, misreadings, wantsPractice, readings: [] }
+    patterns[id] = { ...before, misreadings, misreadOn: today, wantsPractice, readings: [] }
   }
   return { ...record, patterns }
 }

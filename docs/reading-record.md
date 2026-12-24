@@ -5,7 +5,7 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
 
 ## Knowing a pattern
 
-- A pattern is **met** when its lesson step ends, or when the starting check finds it. A pattern that is part of a mix is met with the mix (below).
+- A pattern is **met** when its lesson step ends, or when the starting check finds it. A pattern that is part of another is met with it (below).
 - The first check comes 1 day after the first lesson is finished, then 2, 4, 7, 14 and 30 days after the last one passed. After
   that it comes every 30 days.
 - It is **known** at the third step, so 7 days after the lesson at the soonest. Checks go on after that, because a
@@ -28,14 +28,14 @@ used.
 
 *short-vowels* mixes four patterns that were made after it: *short-i*, *short-o*, *short-u* and *short-e*. Each names it as `partOf` in its file.
 
-- A child who has finished the mix, or was found to know it, counts as having met its parts (`withParts`). They are not sent back to learn them. Each part
+- A child who has finished *short-vowels*, or was found to know it, counts as having met its parts (`withParts`). They are not sent back to learn them. Each part
   shows a new egg and is checked from the next day, and a miss brings back that one lesson. Nothing the child had changes.
-- That is the same for a new child who opens the mix first and finishes it. This is a choice: the checks then show which part needs its lesson.
-- The parts count as met on the day the mix was, so the lantern does not take them for the newest lesson. Their wait starts on the day they are added, and is saved at once.
+- That is the same for a new child who opens *short-vowels* first and finishes it. This is a choice: the checks then show which part needs its lesson.
+- The parts count as met on the day *short-vowels* was, so the lantern does not take them for the newest lesson. Their wait starts on the day they are added, and is saved at once.
 - A part that the starting check asked about and the child missed stays new, so they get its lesson.
-- Outside the parts' own sentences, a word such as *pig* counts for the mix only. So later sentences and stories need the mix and not its parts.
+- Outside the parts' own sentences, a word such as *pig* counts for *short-vowels* only. So later sentences and stories need that and not its parts.
 - When the lantern offers any ready sentence (rule 7 below), those of a part the child was never taught come last.
-- When two copies of a record are equally far with a pattern, the one tried last says whether it wants practice. A copy in which the child did something beats one where the pattern was only found or counted as met.
+- When two copies of a record are equally far with a pattern, the one tried or misread last says whether it wants practice. A copy in which the child did something beats one where the pattern was only found or counted as met.
 
 ## Tricky words
 
@@ -59,15 +59,15 @@ design judgement.
 ## Words made
 
 - A word is kept the first time a child makes it from letters: in the lesson, in a chain, in the spelling, in a later check or in a mix. A miss
-  on the way does not matter. Words only tapped are not kept, and neither are tricky words, which come back in their own way.
+  on the way does not matter. Words only tapped are not kept, and neither are tricky words learned as such, which come back in their own way. *Go* and *no* are kept when the lesson on open vowels asks for them.
 - It decides nothing about what is known, and nothing takes a word away. A word that leaves the lessons stays saved and does not show.
 - A pattern's words are all those it asks a child to make (`made-words.ts`). Two patterns can share a word, such as *cat* in short a and in *c or k*, and then making it
   once counts in both. So no count changes when another pattern is added. The treehouse's total counts each word once.
 - A page shows once the child has met its pattern and made a word of it.
 - **A sitting asks for new words first,** as in Spell Book: the two chains with the most words not made yet, then four words to spell, new ones first.
   `plan.test.ts` holds that every pattern can be filled this way. A sitting that stopped partway keeps its chains.
-- Words made one after another stand side by side, and some would read badly so. The book keeps them apart (`inKindOrder`), from the list the reading
-  sheets use and `apart` in `content/word-book-lines.json`.
+- Some words would read badly side by side, or one under the other. The book has four words in a row, or two on a narrow screen, so that it can
+  keep them apart in both (`inKindOrder`). It takes the pairs from the list the reading sheets use and `apart` in `content/word-book-lines.json`.
 - Words made before this was added were never saved, so a child who has played already starts with an empty book.
 
 Spell Book also keeps words the child only found by ear, shows the newest first and says when a page is full. Here words stand in the order they were made, and a full page has green thread and no message. These are design judgement, to keep it calm. Nobody has studied whether such a collection helps

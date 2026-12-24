@@ -2,7 +2,7 @@ import type { Pattern } from '../../content/types'
 import { buttons, line, showsWordBook, wordBookLines } from '../../content/lines'
 import { Letters } from '../../ui/Letters'
 import type { ReadingRecord } from '../../record'
-import { Collected } from '../../ui/Collected'
+import { WordCount } from '../../ui/WordCount'
 import { AgainIcon, BookIcon } from '../../ui/icons'
 import { usePrompt } from '../../ui/usePrompt'
 import { sayLine } from '../../voice/speech'
@@ -28,7 +28,7 @@ export function EndStep({ pattern, record, onWords, onAgain, onLeave }: Props) {
         <button type="button" className="end-words" onClick={onWords}>
           <BookIcon />
           <span className="visually-hidden">{wordBookLines.title}</span>
-          <Collected pattern={pattern.id} record={record} />
+          <WordCount pattern={pattern.id} record={record} />
         </button>
       )}
       <div className="end-choices">

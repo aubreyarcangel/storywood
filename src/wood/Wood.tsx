@@ -128,7 +128,7 @@ export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: W
 function standsBy(spot: LanternSpot['in'], { x, y }: Point, radius: number, tall: boolean): Point {
   if (spot === 'treehouse') return { x: x - radius * 0.6, y: y + radius * 0.5 }
   if (spot === 'mix') return tall ? { x: x - radius * 0.95, y: y + radius * 0.2 } : { x, y: y - radius * 0.35 }
-  return { x: x - radius * 1.1, y: y + radius * 0.5 }
+  return { x: x - radius * 1.08, y: y + radius * 0.78 }
 }
 
 function seated(index: number, count: number): string {

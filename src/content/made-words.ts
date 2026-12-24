@@ -1,3 +1,4 @@
+import { pairsMeeting, WORDS_IN_A_ROW, type Pairs } from './apart'
 import { notBeside, wordBookLines } from './lines'
 import type { Pattern, Word } from './types'
 
@@ -14,26 +15,38 @@ export function wordsToMake({ teaching, chains, spelling }: Pattern): Word[] {
   return [...new Map(asked.map((word) => [word.text, word])).values()]
 }
 
-/** Pairs that read badly side by side, in either order. The reading sheets keep the first ones apart too. */
-export const notNeighbors: readonly (readonly string[])[] = [...notBeside, ...wordBookLines.apart]
-const readWell = (one: string | undefined, other: string | undefined) => !notNeighbors.some((pair) => pair.includes(one!) && pair.includes(other!))
+/** Pairs that read badly together, in either order. The reading sheets keep the first ones apart too. */
+export const notNeighbors: Pairs = [...notBeside, ...wordBookLines.apart]
 
-/** The words in the order they were made, except that one that would read badly beside the word before it goes in earlier, or waits for more words. */
+/** How badly a list reads on the page, where words meet side by side or one under the other. Side by side counts twice. */
+const badness = (words: readonly string[], pairs: Pairs): number =>
+  pairsMeeting(words, pairs, [1]).length + pairsMeeting(words, pairs, [1, ...WORDS_IN_A_ROW]).length
+
+/**
+ * The words in the order they were made, except that two change places while that keeps apart words that read badly together. A page
+ * of very few words may have no order that does, and then this is the best there is.
+ */
 export function inKindOrder(texts: readonly string[]): string[] {
-  const placed: string[] = []
-  let waiting: string[] = []
-  for (const text of texts) {
-    waiting = [...waiting, text].filter((word) => !putIn(placed, word))
+  const pairs = notNeighbors.filter((pair) => pair.every((text) => texts.includes(text)))
+  let best = [...texts]
+  // Now and then no change of two helps, and then the same words are tried from another start.
+  for (let start = 0; start < texts.length && badness(best, pairs) > 0; start++) {
+    const order = changedAbout([...texts.slice(start), ...texts.slice(0, start)], pairs)
+    if (badness(order, pairs) < badness(best, pairs)) best = order
   }
-  return [...placed, ...waiting]
+  return best
 }
 
-/** Puts it in the last place where it reads well. False when there is none. */
-function putIn(placed: string[], word: string): boolean {
-  for (let at = placed.length; at >= 0; at--) {
-    if (!readWell(placed[at - 1], word) || !readWell(word, placed[at])) continue
-    placed.splice(at, 0, word)
-    return true
+/** Makes the change of two words that helps most, until none helps. */
+function changedAbout(words: string[], pairs: Pairs): string[] {
+  let best = { order: words, badness: badness(words, pairs) }
+  for (let one = 0; one < words.length; one++) {
+    for (let other = one + 1; other < words.length; other++) {
+      const order = [...words]
+      ;[order[one], order[other]] = [words[other]!, words[one]!]
+      const now = badness(order, pairs)
+      if (now < best.badness) best = { order, badness: now }
+    }
   }
-  return false
+  return best.order === words ? words : changedAbout(best.order, pairs)
 }

@@ -2,7 +2,6 @@
   "id": "three-sheep",
   "title": "Three Sheep",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "ch", "th", "i_e", "start-blends", "end-blends", "ff", "s_end", "open", "ee", "ea"],
   "trickyWords": ["the", "was", "to", "a", "for", "you", "said", "and"],
@@ -21,6 +20,6 @@
   "questions": [
     { "ask": "Who was in bed?", "answer": "bee", "wrong": ["sheep", "seal", "duck"] },
     { "ask": "What did the sheep leap over?", "answer": "gate", "wrong": ["bus", "boat", "bed"] },
-    { "ask": "Who went to sleep first?", "answer": "sheep", "wrong": ["bee", "queen", "cat"] }
+    { "ask": "Who went to sleep first?", "answer": "sheep", "wrong": ["bee", "snail", "cat"] }
   ]
 }

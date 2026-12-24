@@ -50,6 +50,9 @@ const layoutProblems = async (page: Page) => {
       const picture = el.querySelector('img')?.getBoundingClientRect()
       if (picture && picture.width < box.width / 2) problems.push(`${name} has a picture too small to see`)
     }
+    for (const word of document.querySelectorAll('.word-page .sounded-word')) {
+      if (word.getBoundingClientRect().width > word.closest('li')!.getBoundingClientRect().width) problems.push(`${word.textContent} runs into the next word`)
+    }
     scrollTo(0, start)
     return problems
   })
