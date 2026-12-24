@@ -84,7 +84,8 @@
     "have": "after yes", "trunk": "after yes", "chimp": "after yes", "koala": "after yes", "lick": "after yes", "cave": "after yes", "break": "after yes", "tent": "after yes",
     "six": "after yes", "love": "after yes 0.88", "I": "after yes 0.88", "blink": "after yes 0.88", "a": "after yes", "pit": 0.88, "bin": 1.12, "bunk": 1.12,
     "at": 0.92, "keep": "after yes 0.88", "quick": "after yes 0.88", "chin": "after yes 0.88", "shall": "after yes 0.96", "Make sit.": 0.88, "Yes! zip.": "after yes 0.75", "Yes! dig.": "after yes 0.75",
-    "fix": "after yes 0.75", "The duck can sing on the swing.": "after yes 0.75", "jeep": "after yes", "Make ding.": "after yes 0.75", "Tap ding.": "after yes 0.75", "Spell ding.": 0.96, "Yes! jeep.": "after yes 0.75", "The doe has a red bowl.": "after yes 0.75"
+    "fix": "after yes 0.75", "The duck can sing on the swing.": "after yes 0.75", "jeep": "after yes", "Make ding.": "after yes 0.75", "Tap ding.": "after yes 0.75", "Spell ding.": 0.96, "Yes! jeep.": "after yes 0.75", "The doe has a red bowl.": "after yes 0.75",
+    "Make had.": "after yes 0.75"
   },
   "lines": {
     "Now you read. Say the word out loud, then tap it to check.": "Now you [read](/ɹˈid/). Say the word out loud, then tap it to check.",
@@ -97,7 +98,7 @@
     "The s says zzz.": "The [s](/ˈɛs/) says {z}.",
     "The o says oo.": "The [o](/ˈO/) says [oo](/ˈu/).",
     "The a says uh and the s says zzz.": "The [a](/ˈA/) says [uh](/ˈʌ/), and the [s](/ˈɛss/) says {z}.",
-    "The a and i together say eh.": "The [a](/ˈA/) and [i](/ˈI/) together say [eh](/ˈɛ/).",
+    "The a and i together say eh.": "The [a](/ˈA/) and [i](/ˈI/) together say {eh}.",
     "The o says uh and the f says vvv.": "The [o](/ˈO/) says [uh](/ˈʌ/), and the [f](/ˈɛf/) says {v}.",
     "It sounds like the letter u.": "It sounds like the letter [u](/jˈu/).",
     "The o says its name.": "The [o](/ˈO/) says its name.",
@@ -140,7 +141,7 @@
     "At the end of a short word, o, e and i say their names: go, he, hi.": "At the end of a short word, [o](/ˈO/), [e](/ˈi/) and [i](/ˈI/) say their names: [go](/ɡˈO/), [he](/hˈi/), hi.",
     "e and e together say ee: fed, feed.": "[e](/ˈi/) and [e](/ˈi/) together say [ee](/ˈi/): fed, feed.",
     "e and a together say ee: set, seat.": "[e](/ˈi/) and [a](/ˈA/) together say [ee](/ˈi/): set, seat.",
-    "That did not make a word. e and a can say eh too, as in head.": "That did not make a word. [e](/ˈi/) and [a](/ˈA/) can say [eh](/ˈɛ/) too, as in head.",
+    "That did not make a word. e and a can say eh too, as in head.": "That did not make a word. [e](/ˈi/) and [a](/ˈA/) can say {eh} too, as in head.",
     "a and i say ay: ran, rain. At the end, a and y say ay: day.": "[a](/ˈA/) and [i](/ˈI/) say [ay](/ˈA/): ran, rain. At the end, [a](/ˈA/) and [y](/wˈI/) say [ay](/ˈA/): day.",
     "o and a together say oh: got, goat.": "[o](/ˈO/) and [a](/ˈA/) together say [oh](/ˈO/): got, goat.",
     "o and w can say oh, as in snow. At the end, o and e can say oh too: toe.": "[o](/ˈO/) and [w](/dˈʌbəlju/) can say [oh](/ˈO/), as in snow. At the end, [o](/ˈO/) and [e](/ˈi/) can say [oh](/ˈO/) too: toe.",
