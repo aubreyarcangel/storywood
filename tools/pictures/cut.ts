@@ -145,5 +145,5 @@ for (const { to, pieces, copies } of cut) {
   const sizes = Object.fromEntries(pieces.map(({ file, width, height }) => [file.replace('.webp', ''), { width, height }]))
   await writeFile(`${to}/sizes.json`, `${JSON.stringify(sizes, null, 2)}\n`)
   const kilobytes = Math.round([...pieces, ...copies].reduce((sum, { webp }) => sum + webp.length, 0) / 1024)
-  console.log(`${to}: ${pieces.length} pictures, ${kilobytes} KB`)
+  console.log(`${to}: ${pieces.length} pictures and ${copies.length} small copies, ${kilobytes} KB`)
 }

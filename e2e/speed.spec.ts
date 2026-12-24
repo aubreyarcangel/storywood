@@ -60,12 +60,35 @@ test('the wood and the shelf show small pictures, and the wood does not share th
   expect(covers.filter((name) => !name.endsWith('-small'))).toEqual([])
 })
 
+test('a creature up close is its small copy only until the full picture is here', async ({ page }) => {
+  await giveVoice(page)
+  await seedEverything(page)
+  let letGo = () => {}
+  const held = new Promise<void>((go) => (letGo = go))
+  await page.route('**/*-grown-*.webp', async (route) => {
+    if (nameOf(route.request().url()).endsWith('-grown')) await held
+    await route.continue()
+  })
+  await page.goto('/#/clearing/short-vowels', { waitUntil: 'commit' })
+  const creatures = async () => (await pictures(page, '.wood-inside image')).map(nameOf).filter((name) => name.includes('-grown'))
+  await expect.poll(creatures).toContain('cat-grown-small')
+  letGo()
+  await expect.poll(async () => (await creatures()).filter((name) => name.endsWith('-small'))).toEqual([])
+  expect(await creatures()).toContain('cat-grown')
+})
+
 test('nothing inside the drawing of the wood or a clearing moves without end', async ({ page }) => {
   await giveVoice(page)
   await seedEverything(page)
   for (const place of ['/', '/#/clearing/short-vowels']) {
     await page.goto(place)
     await expect(page.getByTestId('lantern')).toBeVisible()
+    // The lantern lies over the drawing, and a tap goes through it.
+    const caught = await page.getByTestId('lantern').evaluate((lantern) => {
+      const { x, y, width, height } = lantern.getBoundingClientRect()
+      return lantern.contains(document.elementFromPoint(x + width / 2, y + height / 2))
+    })
+    expect(caught).toBe(false)
     // Each step of something moving in there paints the whole drawing again.
     const endless = await page.evaluate(() =>
       document.getAnimations().flatMap(({ effect }) => {

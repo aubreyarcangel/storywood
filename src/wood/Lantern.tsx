@@ -1,12 +1,10 @@
 import { useLayoutEffect, useRef } from 'react'
-import { HEIGHT, LANTERN, type Point } from './layout'
+import { HEIGHT, LANTERN, LIGHT, type Point } from './layout'
 import { LanternLight, lanternPicture } from './pictures'
 
 /** Where the lantern last stood on each screen, as a share of its width, so that it can travel from there. */
 const lastStood = new Map<string, Point>()
 
-/** Half the width of the light at size 1, and how far its middle is above the lantern's place. */
-const LIGHT = { radius: 150, up: 74 }
 const share = (part: number, whole: number) => `${(100 * part) / whole}%`
 
 /**

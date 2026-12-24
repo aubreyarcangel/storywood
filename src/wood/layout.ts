@@ -130,6 +130,8 @@ export const mixSize = (radius: number, tall: boolean): number => radius / (tall
 
 /** The lantern's own shape at size 1. It hangs `foot` above its place. */
 export const LANTERN = { width: 84, height: 133, foot: 20 }
+/** The light around it: half its width at size 1, and how far its middle is above the lantern's place. */
+export const LIGHT = { radius: 150, up: 74 }
 /** Smaller beside a small clearing, or it would hide a nest. */
 export const lanternSize = (radius: number, tall: boolean): number => Math.min(tall ? 0.62 : 0.85, radius * 0.0055)
 

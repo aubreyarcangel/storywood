@@ -6,7 +6,7 @@ import { type ReactNode, useEffect, useState } from 'react'
 import type { ClearingId, PatternId } from '../content/types'
 import type { PatternView } from '../record'
 import { type Piece as Cutout, pieceNamed } from '../activities/pieces/pieces'
-import { MIX, signWithPicture } from './layout'
+import { LIGHT, MIX, signWithPicture } from './layout'
 import sizes from './pictures/sizes.json'
 
 type Picture = keyof typeof sizes
@@ -32,7 +32,7 @@ const LANDS: Record<ClearingId, Land> = {
 /** A clearing seen from inside, for a screen that sets its own size. */
 export const clearingPicture = (clearing: ClearingId): string => fileOf(`inside-${LANDS[clearing]}`)
 
-/** Full pictures that have been fetched. */
+/** Pictures that have been fetched. */
 const arrived = new Set<string>()
 
 /** Fetches a picture. One that cannot be fetched counts as done, so that nothing waits for it. */
@@ -51,7 +51,7 @@ function fetchPicture(file: string): Promise<void> {
 
 /**
  * Fetches what the other screens show, so that a clearing is not empty for a moment when a child walks in. It waits for every picture in
- * the wood, which would otherwise share a slow connection with it. Calling what it returns stops it from fetching more.
+ * the drawing of the wood, which would otherwise share a slow connection with these. Calling what it returns stops it from fetching more.
  */
 export function fetchAhead(wood: Element, clearings: Iterable<ClearingId>, creatures: readonly Pick<NestProps, 'pattern' | 'stage'>[]): () => void {
   let stopped = false
@@ -158,18 +158,21 @@ function creatureAt(pattern: PatternId, stage: PatternView['creature']): Picture
   return `${CREATURES[pattern] ?? 'owl'}-${({ egg: 'egg', baby: 'hatching', growing: 'baby', grown: 'grown' } as const)[stage]}`
 }
 
-function CreatureArt({ pattern, stage, fromAbove }: Pick<NestProps, 'pattern' | 'stage' | 'fromAbove'>) {
-  const picture = creatureAt(pattern, stage)
-  const full = fileOf(picture)
-  // An egg has no small copy. It is small already.
-  const small = files[`./pictures/${picture}-small.webp`] ?? full
-  const [, setFetched] = useState('')
-  const waits = !fromAbove && small !== full && !arrived.has(full)
-  // The small copy, which the wood has shown, stands in until the full picture is here.
+/** The full picture once it is here, and its small copy until then. */
+function useSharpest(small: string, full: string): string {
+  const [fetched, setFetched] = useState<string>()
+  const waits = small !== full && fetched !== full && !arrived.has(full)
   useEffect(() => {
     if (waits) void fetchPicture(full).then(() => setFetched(full))
   }, [waits, full])
-  const file = fromAbove || waits ? small : full
+  return waits ? small : full
+}
+
+function CreatureArt({ pattern, stage, fromAbove }: Pick<NestProps, 'pattern' | 'stage' | 'fromAbove'>) {
+  const picture = creatureAt(pattern, stage)
+  // An egg has no small copy. It is small already.
+  const small = files[`./pictures/${picture}-small.webp`] ?? fileOf(picture)
+  const file = useSharpest(small, fromAbove ? small : fileOf(picture))
   if (stage === 'egg') return <Piece picture={picture} width={74} foot={24} />
   return <Piece picture={picture} file={file} width={sizes[picture].width * CREATURE_SCALE} foot={30} />
 }
@@ -293,7 +296,7 @@ export const lanternPicture = fileOf('lantern')
  *  painted again for every step. */
 export function LanternLight() {
   return (
-    <svg className="lantern-light" viewBox="-150 -150 300 300" aria-hidden="true">
+    <svg className="lantern-light" viewBox={`${-LIGHT.radius} ${-LIGHT.radius} ${LIGHT.radius * 2} ${LIGHT.radius * 2}`} aria-hidden="true">
       <defs>
         <radialGradient id="lantern-light">
           <stop offset="0" stopColor="#ffe98f" stopOpacity=".95" />
@@ -301,7 +304,7 @@ export function LanternLight() {
           <stop offset="1" stopColor="#ffd65c" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <circle r="150" fill="url(#lantern-light)" />
+      <circle r={LIGHT.radius} fill="url(#lantern-light)" />
     </svg>
   )
 }
