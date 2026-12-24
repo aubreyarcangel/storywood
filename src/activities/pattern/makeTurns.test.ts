@@ -5,7 +5,7 @@ import { makeTurns } from './makeTurns'
 
 const turns = (id: string) => {
   const pattern = allPatterns.find((one) => one.id === id)!
-  return makeTurns(pattern.teaching!.makes, pattern).map(({ does, says }) => [does, ...says.map((one) => ('text' in one ? one.text : clipKey(one)))])
+  return makeTurns(pattern.teaching!.makes, pattern).map(({ does, says }) => [does, ...says.map((one) => ('text' in one ? one.text : clipKey(one).split('/')[1]))])
 }
 
 it('makes the word, says the rule, takes the letters off and puts them back', () => {

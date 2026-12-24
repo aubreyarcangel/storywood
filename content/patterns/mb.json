@@ -113,7 +113,7 @@
         "others": [
           "lamp",
           "land",
-          "ham"
+          "jam"
         ]
       },
       {
@@ -431,8 +431,7 @@
       ],
       "trickyWords": [
         "the",
-        "is",
-        "in"
+        "is"
       ],
       "picture": {
         "kind": "scene",

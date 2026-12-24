@@ -116,7 +116,7 @@ test('two misses sound the word out and light the answer', async ({ page }) => {
   await picture(page, 'The rat is on the mat.').click()
   await picture(page, 'The cat is on the hat.').click()
   await expect(picture(page, RIGHT)).toHaveClass(/is-glowing/)
-  await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual(['/m/', '/a/', '/t/', 'mat'])
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['/m-a-t/', 'mat'])
 })
 
 test('a double tap on Next does not skip the reading', async ({ page }) => {
@@ -166,7 +166,7 @@ async function openBuilding(page: Page) {
 }
 
 const tile = (page: Page, word: string) => page.locator('.word-tray .tile:not([data-gone])').filter({ hasText: new RegExp(`^${word}$`) })
-const extraTile = (page: Page) => page.locator('.word-tray .tile').filter({ hasText: /^(ham|bag)$/ })
+const extraTile = (page: Page) => page.locator('.word-tray .tile').filter({ hasText: /^(map|bag)$/ })
 
 test('a child builds a sentence, puts in the wrong word twice, and is shown the right one', async ({ page }) => {
   const voice = await giveVoice(page)
@@ -183,7 +183,7 @@ test('a child builds a sentence, puts in the wrong word twice, and is shown the 
   await expect(page.locator('.tile[data-hinted]')).toHaveCount(0)
   await extraTile(page).click()
   await expect(page.locator('.tile[data-hinted]')).toHaveText('hat')
-  await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual(['/h/', '/a/', '/t/', 'hat'])
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['/h-a-t/', 'hat'])
   await tile(page, 'hat').click()
 
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('The cat has a hat.')
@@ -196,6 +196,17 @@ test('a child builds a sentence, puts in the wrong word twice, and is shown the 
   // Then one to read again.
   await page.getByRole('button', { name: 'Next' }).click()
   await expect(page.locator('.word-tray')).toHaveCount(0)
+})
+
+test('a double tap on "Back to reading" does not open the silly sentence again', async ({ page }) => {
+  await giveVoice(page)
+  await openBuilding(page)
+  await page.getByRole('button', { name: 'Make a silly sentence' }).click()
+  await page.getByRole('button', { name: 'Back to reading' }).dblclick()
+  await expect(page.locator('.word-tray')).toBeVisible()
+  await page.waitForTimeout(600)
+  await expect(page.getByText('Who?')).toHaveCount(0)
+  await expect(page.locator('.word-tray')).toBeVisible()
 })
 
 test('the first answer stands when a child makes a silly sentence before trying again', async ({ page }) => {

@@ -1,0 +1,26 @@
+{
+  "id": "the-long-string",
+  "title": "The Long String",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "th", "ng", "start-blends", "end-blends", "ff", "nk", "s_end", "open", "ee", "start3", "igh"],
+  "trickyWords": ["was", "a", "to", "the", "on", "and", "of", "in"],
+  "pages": [
+    { "text": "It was night. Cat had a lamp to light the path.", "picture": "A cat walks along a path in soft blue moonlight and holds up a glowing lamp" },
+    { "text": "A string was on the path! It was long, and it went on and on.", "picture": "The cat finds a long green string with small unlit bulbs all along it. It runs along the path and out of sight. The bulbs are on the string in every picture" },
+    { "text": "The string went past a log. Frog sat on the log.", "picture": "The string runs past a log. A frog sits on the log and waves to the cat" },
+    { "text": "Frog had to see the end of the string. Sprint, sprint, sprint went Cat and Frog!", "picture": "The cat, with the lamp, and the frog run happily beside the string" },
+    { "text": "The string went up a hill. So Cat and Frog went up the hill.", "picture": "The string runs up a round hill, and the cat and the frog climb beside it" },
+    { "text": "The string went round and round a tree. Cat and Frog went round and round the tree!", "picture": "The string goes around a tree trunk three times. The cat and the frog run around the tree and laugh" },
+    { "text": "Then the string went up, up, up. Owl sat high in the tree and had the end of the string!", "picture": "The cat and the frog look up. An owl sits high in the tree and holds the end of the string" },
+    { "text": "Owl gave the string a strong tug. Flash!", "picture": "The owl pulls the string with a big smile, and the first soft glow starts at the top of the tree" },
+    { "text": "Lights! Pink lights, bright lights, lots and lots of lights! It was a string of lights.", "picture": "Yellow, blue and pink lights glow all over the tree. The cat, the frog and the owl cheer" },
+    { "text": "The lights went down the tree, down the hill and past the log. Then the three pals had a snack in the bright, bright night.", "picture": "The glowing string runs down the hill to the log. The cat, the frog and the owl share a snack under the tree" }
+  ],
+  "questions": [
+    { "ask": "Who was on the log?", "answer": "frog", "wrong": ["owl", "duck", "pig"] },
+    { "ask": "Who had the end of the string?", "answer": "owl", "wrong": ["cat", "frog", "hen"] },
+    { "ask": "What was on the string?", "answer": "lights", "wrong": ["bells", "flags", "socks"] }
+  ]
+}

@@ -26,7 +26,7 @@ test('a child reads a story to someone, answers, sees the pictures and finds it 
   await readTo(page, 6)
 
   await tap(page, 'pig')
-  await expect.poll(voice.spoken).toContain('/i/')
+  await expect.poll(voice.spoken).toContain('/p-i-g/')
   await expect(page.getByText('The pictures come when you have read the story.')).toBeVisible()
   await expect(page.getByRole('img')).toHaveCount(0)
   await readTo(page, 4)
@@ -76,6 +76,22 @@ test('pictures that do not load give way to their stand-ins', async ({ page }) =
   await readTo(page, 5)
   await tap(page, 'To the treehouse')
   await expect(page.locator('.shelf-book.is-read .shelf-picture')).toContainText('🐷')
+})
+
+test('a double tap on Next or Back turns one page', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.goto('/#/story/the-cake')
+  await tap(page, 'Read by myself')
+  await readTo(page, 6)
+  await expect(page.getByText('1 of 5')).toBeVisible()
+  const next = page.getByRole('button', { name: 'Next', exact: true })
+  await next.dblclick()
+  await expect(page.getByText('2 of 5')).toBeVisible()
+  await next.dblclick()
+  await expect(page.getByText('3 of 5')).toBeVisible()
+  await page.getByRole('button', { name: 'Back', exact: true }).dblclick()
+  await expect(page.getByText('2 of 5')).toBeVisible()
 })
 
 test('leaving a story partway loses nothing', async ({ page }) => {

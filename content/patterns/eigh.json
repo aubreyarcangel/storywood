@@ -318,14 +318,14 @@
         "sleigh"
       ],
       "needs": [
+        "short-vowels",
         "start-blends",
         "oo",
         "eigh"
       ],
       "trickyWords": [
         "the",
-        "is",
-        "in"
+        "is"
       ],
       "picture": {
         "kind": "scene",
@@ -541,16 +541,15 @@
     {
       "id": "eigh-5",
       "approval": "approved",
-      "text": "The clown has eight balls.",
+      "text": "The cow has eight bells.",
       "pattern": "eigh",
       "patternWords": [
         "eight"
       ],
       "needs": [
+        "short-vowels",
         "ou",
-        "start-blends",
         "ff",
-        "all",
         "s_end",
         "eigh"
       ],
@@ -560,19 +559,19 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "clown",
+        "who": "cow",
         "relation": "has",
-        "place": "eight-balls"
+        "place": "eight-bells"
       },
       "wrong": [
         {
-          "from": "clown",
-          "to": "cow",
+          "from": "cow",
+          "to": "crow",
           "picture": {
             "kind": "scene",
-            "who": "cow",
+            "who": "crow",
             "relation": "has",
-            "place": "eight-balls"
+            "place": "eight-bells"
           }
         },
         {
@@ -580,19 +579,19 @@
           "to": "two",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "cow",
             "relation": "has",
-            "place": "two-balls"
+            "place": "bells"
           }
         },
         {
-          "from": "balls",
-          "to": "bells",
+          "from": "bells",
+          "to": "shells",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "cow",
             "relation": "has",
-            "place": "eight-bells"
+            "place": "eight-shells"
           }
         }
       ]
@@ -600,7 +599,7 @@
     {
       "id": "eigh-6",
       "approval": "approved",
-      "text": "The red sleigh is on the snow.",
+      "text": "The blue sleigh is on the snow.",
       "pattern": "eigh",
       "patternWords": [
         "sleigh"
@@ -609,6 +608,7 @@
         "short-vowels",
         "start-blends",
         "ow",
+        "ew",
         "eigh"
       ],
       "trickyWords": [
@@ -617,17 +617,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "red-sleigh",
+        "who": "blue-sleigh",
         "relation": "on",
         "place": "snow"
       },
       "wrong": [
         {
-          "from": "red",
-          "to": "green",
+          "from": "blue",
+          "to": "yellow",
           "picture": {
             "kind": "scene",
-            "who": "green-sleigh",
+            "who": "yellow-sleigh",
             "relation": "on",
             "place": "snow"
           }
@@ -637,7 +637,7 @@
           "to": "slide",
           "picture": {
             "kind": "scene",
-            "who": "red-slide",
+            "who": "slide",
             "relation": "on",
             "place": "snow"
           }
@@ -647,7 +647,7 @@
           "to": "grass",
           "picture": {
             "kind": "scene",
-            "who": "red-sleigh",
+            "who": "blue-sleigh",
             "relation": "on",
             "place": "grass"
           }

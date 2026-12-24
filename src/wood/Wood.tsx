@@ -1,13 +1,13 @@
 import { useEffect, useMemo } from 'react'
 import type { Route } from '../app/route'
 import type { Pattern } from '../content/types'
-import { type Catalog, type Day, type ReadingRecord, viewPattern } from '../record'
-import { placeNames } from '../content/lines'
+import { type Catalog, type Day, type ReadingRecord, mixFor, viewPattern } from '../record'
+import { mixLines, placeNames } from '../content/lines'
 import { clearingsIn } from './clearings'
 import { Lantern } from './Lantern'
 import { hasLily, type LanternSpot } from './lanternSpot'
-import { HEIGHT, isCrowded, isTall, needsFullWood, seatsFromAbove, wholeWood } from './layout'
-import { fetchAhead, GroundArt, MatArt, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from './pictures'
+import { HEIGHT, isCrowded, isTall, lanternSize, mixSize, needsFullWood, seatsFromAbove, standsBy, wholeWood } from './layout'
+import { fetchAhead, GroundArt, MatArt, MixArt, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from './pictures'
 import { Tap } from './Tap'
 import { useWidth } from './useWidth'
 import './wood.css'
@@ -35,9 +35,16 @@ export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: W
   // Once one is crowded, the tiles would be too small to read from up here, so no clearing shows them, or its pond.
   const bare = [...everyClearing.values()].some((inside) => isCrowded(inside.length))
   const hasStories = catalog.stories.length > 0
-  const { radius, spots, path, trees } = useMemo(() => wholeWood(width, [...clearings.keys(), ...(hasStories ? (['treehouse'] as const) : [])], full), [width, clearings, hasStories, full])
+  // The same patterns as in the wood, so that a mix has only those whose grades are on.
+  const mix = mixFor(record, { patterns, mixes: catalog.mixes }, today) && mixLines
+  const hasMix = mix !== undefined
+  const { radius, spots, path, trees } = useMemo(
+    () => wholeWood(width, [...clearings.keys(), ...(hasStories ? (['treehouse'] as const) : []), ...(hasMix ? (['mix'] as const) : [])], full),
+    [width, clearings, hasStories, hasMix, full],
+  )
+  const mixAt = spots.get('mix')
   const treehouse = spots.get('treehouse')
-  const litAt = lantern && spots.get(lantern.in)
+  const lanternAt = lantern && standsBy(lantern.in, { radius, spots, width, full }, tall)
 
   // What stands lower on the screen is nearer, so it is drawn later.
   const standing = [
@@ -87,6 +94,18 @@ export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: W
           },
         ]
       : []),
+    ...(mixAt && mix
+      ? [
+          {
+            y: mixAt.y + 40,
+            art: (
+              <Tap key="mix" name={mix.name} x={mixAt.x} y={mixAt.y} size={mixSize(radius, tall)} onTap={() => onGo({ place: 'mix' })}>
+                <MixArt letters={mix.tiles} />
+              </Tap>
+            ),
+          },
+        ]
+      : []),
   ].sort((a, b) => a.y - b.y)
 
   return (
@@ -97,9 +116,7 @@ export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: W
         <path d={path} className="wood-path" strokeWidth={tall ? 34 : 46} />
         <path d={path} className="wood-stitches" />
         {standing.map(({ art }) => art)}
-        {litAt && (
-          <Lantern screen="wood" at={{ x: litAt.x - radius * (lantern?.in === 'treehouse' ? 0.6 : 1.1), y: litAt.y + radius * 0.5 }} size={tall ? 0.62 : 0.85} width={width} />
-        )}
+        {lanternAt && <Lantern screen="wood" at={lanternAt} size={lanternSize(radius, tall)} width={width} />}
       </svg>
     </main>
   )

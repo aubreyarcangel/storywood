@@ -1,0 +1,853 @@
+{
+  "id": "short-e",
+  "approval": "approved",
+  "partOf": "short-vowels",
+  "order": 1.8,
+  "grade": "K",
+  "label": "e",
+  "spokenName": "Short e.",
+  "clearing": "short-vowels",
+  "example": "bed",
+  "signPicture": "bed",
+  "graphemes": [
+    "e"
+  ],
+  "source": "new",
+  "lesson": {
+    "lines": [
+      "This is e. It says eh, as in bed."
+    ],
+    "words": [
+      "bed",
+      "web",
+      "net"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "bed",
+        "letters": "e",
+        "put": "Drag the e into the gap."
+      }
+    ],
+    "hint": "e says eh, as in bed.",
+    "why": {
+      "set": "It has e in the middle, and e says eh.",
+      "sit": "It has i in the middle, and i says ih.",
+      "net": "It has e in the middle, and e says eh.",
+      "nut": "It has u in the middle, and u says uh.",
+      "pet": "It has e in the middle, and e says eh.",
+      "pot": "It has o in the middle, and o says ah.",
+      "led": "It has e in the middle, and e says eh.",
+      "lid": "It has i in the middle, and i says ih.",
+      "get": "It has e in the middle, and e says eh.",
+      "got": "It has o in the middle, and o says ah."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "e"
+  ],
+  "words": [
+    "bed",
+    "red",
+    "led",
+    "hen",
+    "pen",
+    "ten",
+    "net",
+    "wet",
+    "jet",
+    "pet",
+    "get",
+    "let",
+    "set",
+    "met",
+    "leg",
+    "web",
+    "yes"
+  ],
+  "pairs": [
+    {
+      "word": "set",
+      "other": "sit"
+    },
+    {
+      "word": "net",
+      "other": "nut"
+    },
+    {
+      "word": "pet",
+      "other": "pot"
+    },
+    {
+      "word": "led",
+      "other": "lid"
+    },
+    {
+      "word": "get",
+      "other": "got"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "set",
+        "others": [
+          "sat",
+          "sit"
+        ]
+      },
+      {
+        "word": "red",
+        "others": [
+          "rid",
+          "rod"
+        ]
+      },
+      {
+        "word": "pet",
+        "others": [
+          "pat",
+          "pit",
+          "pot"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "pan",
+      "steps": [
+        {
+          "word": "pen",
+          "decoy": "o"
+        },
+        {
+          "word": "hen",
+          "decoy": "d"
+        },
+        {
+          "word": "ten",
+          "decoy": "y"
+        }
+      ]
+    },
+    {
+      "start": "nut",
+      "steps": [
+        {
+          "word": "net",
+          "decoy": "a"
+        },
+        {
+          "word": "wet",
+          "decoy": "g"
+        },
+        {
+          "word": "pet",
+          "decoy": "v"
+        },
+        {
+          "word": "pot",
+          "decoy": "a"
+        }
+      ]
+    },
+    {
+      "start": "lid",
+      "steps": [
+        {
+          "word": "led",
+          "decoy": "a"
+        },
+        {
+          "word": "red",
+          "decoy": "w"
+        },
+        {
+          "word": "bed",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "sit",
+      "steps": [
+        {
+          "word": "set",
+          "decoy": "a"
+        },
+        {
+          "word": "jet",
+          "decoy": "m"
+        },
+        {
+          "word": "get",
+          "decoy": "v"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "bed",
+      "tiles": [
+        "d",
+        "e",
+        "b",
+        "u"
+      ]
+    },
+    {
+      "word": "red",
+      "tiles": [
+        "d",
+        "e",
+        "r",
+        "o"
+      ]
+    },
+    {
+      "word": "hen",
+      "tiles": [
+        "n",
+        "a",
+        "h",
+        "e"
+      ]
+    },
+    {
+      "word": "pen",
+      "tiles": [
+        "n",
+        "p",
+        "e",
+        "o"
+      ]
+    },
+    {
+      "word": "net",
+      "tiles": [
+        "t",
+        "u",
+        "e",
+        "n"
+      ]
+    },
+    {
+      "word": "wet",
+      "tiles": [
+        "t",
+        "e",
+        "w",
+        "i"
+      ]
+    },
+    {
+      "word": "ten",
+      "tiles": [
+        "n",
+        "e",
+        "t",
+        "o"
+      ]
+    },
+    {
+      "word": "jet",
+      "tiles": [
+        "t",
+        "e",
+        "j",
+        "a"
+      ]
+    },
+    {
+      "word": "pet",
+      "tiles": [
+        "t",
+        "e",
+        "p",
+        "o"
+      ]
+    },
+    {
+      "word": "web",
+      "tiles": [
+        "b",
+        "e",
+        "w",
+        "a"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "short-e-1",
+      "approval": "approved",
+      "text": "The hen is on the bed.",
+      "pattern": "short-e",
+      "patternWords": [
+        "hen",
+        "bed"
+      ],
+      "needs": [
+        "short-o",
+        "short-e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hen",
+        "relation": "on",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "hen",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "hen",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "rug",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "on",
+            "place": "rug"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-e-2",
+      "approval": "approved",
+      "text": "The hen has a pen.",
+      "pattern": "short-e",
+      "patternWords": [
+        "hen",
+        "pen"
+      ],
+      "needs": [
+        "short-e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hen",
+        "relation": "has",
+        "place": "pen"
+      },
+      "wrong": [
+        {
+          "from": "hen",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "pen"
+          }
+        },
+        {
+          "from": "pen",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "cup"
+          }
+        },
+        {
+          "from": "pen",
+          "to": "can",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "can"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-e-3",
+      "approval": "approved",
+      "text": "The pig has a red hat.",
+      "pattern": "short-e",
+      "patternWords": [
+        "red"
+      ],
+      "needs": [
+        "short-a",
+        "short-i",
+        "short-e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "red-hat"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "red-hat"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "green-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "red-cup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-e-4",
+      "approval": "approved",
+      "text": "The pen is in the box.",
+      "pattern": "short-e",
+      "patternWords": [
+        "pen"
+      ],
+      "needs": [
+        "short-i",
+        "short-o",
+        "short-e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pen",
+        "relation": "in",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "pen",
+          "to": "pan",
+          "picture": {
+            "kind": "scene",
+            "who": "pan",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "pen",
+          "to": "can",
+          "picture": {
+            "kind": "scene",
+            "who": "can",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "pen",
+            "relation": "in",
+            "place": "cup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-e-5",
+      "approval": "approved",
+      "text": "The wet dog is on the mat.",
+      "pattern": "short-e",
+      "patternWords": [
+        "wet"
+      ],
+      "needs": [
+        "short-a",
+        "short-o",
+        "short-e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "wet-dog",
+        "relation": "on",
+        "place": "mat"
+      },
+      "wrong": [
+        {
+          "from": "wet",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "red-dog",
+            "relation": "on",
+            "place": "mat"
+          }
+        },
+        {
+          "from": "dog",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "wet-cat",
+            "relation": "on",
+            "place": "mat"
+          }
+        },
+        {
+          "from": "mat",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "wet-dog",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-e-6",
+      "approval": "approved",
+      "text": "The red cup is on the bed.",
+      "pattern": "short-e",
+      "patternWords": [
+        "red",
+        "bed"
+      ],
+      "needs": [
+        "short-o",
+        "short-u",
+        "short-e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "red-cup",
+        "relation": "on",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "green-cup",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "cup",
+          "to": "pen",
+          "picture": {
+            "kind": "scene",
+            "who": "red-pen",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "red-cup",
+            "relation": "on",
+            "place": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-e-7",
+      "approval": "approved",
+      "text": "The kid has a red pen.",
+      "pattern": "short-e",
+      "patternWords": [
+        "red",
+        "pen"
+      ],
+      "needs": [
+        "short-i",
+        "short-e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kid",
+        "relation": "has",
+        "place": "red-pen"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "red-pen"
+          }
+        },
+        {
+          "from": "pen",
+          "to": "hat",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "red-hat"
+          }
+        },
+        {
+          "from": "pen",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "red-cup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-e-8",
+      "approval": "approved",
+      "text": "The hen is in the hut.",
+      "pattern": "short-e",
+      "patternWords": [
+        "hen"
+      ],
+      "needs": [
+        "short-i",
+        "short-u",
+        "short-e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hen",
+        "relation": "in",
+        "place": "hut"
+      },
+      "wrong": [
+        {
+          "from": "hen",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "in",
+            "place": "hut"
+          }
+        },
+        {
+          "from": "hen",
+          "to": "kid",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "in",
+            "place": "hut"
+          }
+        },
+        {
+          "from": "hut",
+          "to": "van",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "in",
+            "place": "van"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-e-9",
+      "approval": "approved",
+      "text": "The fox has a red box.",
+      "pattern": "short-e",
+      "patternWords": [
+        "red"
+      ],
+      "needs": [
+        "short-o",
+        "short-e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fox",
+        "relation": "has",
+        "place": "red-box"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "red-box"
+          }
+        },
+        {
+          "from": "red",
+          "to": "black",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "has",
+            "place": "black-box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "has",
+            "place": "red-cup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-e-10",
+      "approval": "approved",
+      "text": "The kid is in bed.",
+      "pattern": "short-e",
+      "patternWords": [
+        "bed"
+      ],
+      "needs": [
+        "short-i",
+        "short-e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kid",
+        "relation": "in",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "kid",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "in",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "in",
+            "place": "tub"
+          }
+        }
+      ]
+    }
+  ]
+}

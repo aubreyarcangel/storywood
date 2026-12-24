@@ -2,13 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { trickyWord } from '../../content/spellings'
 import { lines } from '../../content/stories'
 import type { Story, StoryPage } from '../../content/story'
-import type { ReadingMark } from '../../record'
+import type { ReadingMark, RecordEvent, TrickyWordBack } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
 import { HearIcon } from '../../ui/icons'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { usePrompt } from '../../ui/usePrompt'
+import { useSettled } from '../../ui/useSettled'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
+import { ComeBack } from '../questions/ComeBack'
 import { MadePicture } from './MadePicture'
 import { pictureOf, pictureOfPage, standIn, thingsOn } from './pictures'
 import { advance, newSession, resumed, type StoryEvent, type StorySession } from './session'
@@ -26,6 +28,9 @@ interface Props {
   /** Called after every step before the end, so that stopping loses nothing. */
   onPause: (session: StorySession) => void
   onWordTaught: (word: string) => void
+  /** A tricky word from an earlier day, for before a new reading. None when the story has new ones to learn. */
+  back: TrickyWordBack | undefined
+  report: (event: RecordEvent) => void
   /** Called once, when the story is finished and goes on the shelf. */
   onFinish: (session: StorySession) => void
   /** Called when someone says how the reading went, after the story is finished. */
@@ -36,9 +41,11 @@ interface Props {
 
 /** One story, from the invitation to the shelf. */
 export function StoryActivity(props: Props) {
-  const { story, ready, taught, saved, onPause, onWordTaught, onFinish, onMark, onTreehouse, onLeave } = props
+  const { story, ready, taught, saved, onPause, onWordTaught, back, report, onFinish, onMark, onTreehouse, onLeave } = props
   const [session, setSession] = useState(() => resumed(story, saved) ?? newSession(story, taught))
   const latest = useRef(session)
+  // Kept from when the story was opened, because answering changes what is due.
+  const [comingBack, setComingBack] = useState(session.stage === 'invitation' ? back : undefined)
 
   const send = (event: StoryEvent) => {
     const before = latest.current
@@ -52,6 +59,16 @@ export function StoryActivity(props: Props) {
 
   const soundOut = (word: string) => send({ type: 'sound-out', word })
   const teaching = session.toTeach[0]
+
+  // Before the invitation, so that whoever the child fetches is not kept waiting and cannot help.
+  if (comingBack) {
+    return (
+      <main className="story">
+        <BackToWood onLeave={onLeave} />
+        <ComeBack back={comingBack} report={report} onDone={() => setComingBack(undefined)} />
+      </main>
+    )
+  }
 
   return (
     <main className="story" data-stage={session.stage}>
@@ -99,7 +116,7 @@ function Invitation({ story, ready, send }: { story: Story; ready: boolean; send
       <p className="story-line">{line}</p>
       <div className="story-actions">
         <button type="button" className="story-button is-main" onClick={() => send({ type: 'begin', readingTo: 'someone' })}>
-          <span aria-hidden="true">🧑‍🤝‍🧑</span> {lines.foundSomeone}
+          <span aria-hidden="true">🦉🐥</span> {lines.foundSomeone}
         </button>
         <button type="button" className="story-button" onClick={() => send({ type: 'begin', readingTo: 'nobody' })}>
           <span aria-hidden="true">🙂</span> {lines.readAlone}
@@ -128,6 +145,9 @@ function Book({
   useEffect(() => {
     if (upNext) new Image().src = upNext
   }, [upNext])
+  // Both buttons stay where they are, so the second tap of a double tap must not turn another page.
+  const settled = useSettled(`${session.stage} ${session.page}`)
+  const turn = (by: 1 | -1) => settled && send({ type: 'turn', by })
   if (!page) return null
   const withPictures = session.stage === 'pictures'
   const last = session.page === story.pages.length - 1
@@ -151,13 +171,13 @@ function Book({
         )}
       </div>
       <nav className="story-turn">
-        <button type="button" className="story-button" disabled={session.page === 0} onClick={() => send({ type: 'turn', by: -1 })}>
+        <button type="button" className="story-button" disabled={session.page === 0} aria-disabled={!settled} onClick={() => turn(-1)}>
           {lines.back}
         </button>
         <span className="story-place">
           {lines.pageOf.replace('{page}', String(session.page + 1)).replace('{pages}', String(story.pages.length))}
         </span>
-        <button type="button" className="story-button is-main" onClick={() => send({ type: 'turn', by: 1 })}>
+        <button type="button" className="story-button is-main" aria-disabled={!settled} onClick={() => turn(1)}>
           {last && !withPictures ? lines.finishedReading : lines.next}
         </button>
       </nav>

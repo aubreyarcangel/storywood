@@ -20,9 +20,21 @@ export function checkSentence(sentence: Sentence, pieces: Pieces): string[] {
     if (count(from) !== 1) problems.push(`"${from}" must be in the sentence exactly once`)
     if (from === to) problems.push(`"${from}" becomes itself`)
   }
+  // Children call one animal *it* too, so a picture of one also fits.
+  if (/^it('s)?$/.test(words[0] ?? '')) {
+    for (const { to, picture } of sentence.wrong) {
+      if (/^s?he('s)?$/.test(to)) problems.push(`the picture for "${to}" also fits "${words[0]}": ${pictureKey(picture)}`)
+    }
+  }
   const changed = new Set(sentence.wrong.map(({ from }) => from))
   if (changed.size < 2) problems.push('only one word ever changes, so the rest need not be read')
   if (!sentence.patternWords.some((word) => changed.has(word))) problems.push('no wrong picture changes a pattern word')
+
+  // A dog smelling a cake didn't pick the rose either. Only another animal, or the word with n't, makes such a picture wrong.
+  const no = words.findIndex((word) => word === 'not' || word.endsWith("n't"))
+  for (const { from, to } of sentence.wrong) {
+    if (no >= 0 && words.indexOf(from) > no) problems.push(`"${from}" becomes "${to}" after a not, so its picture could be right too`)
+  }
 
   const pictures = [sentence.picture, ...sentence.wrong.map(({ picture }) => picture)]
   if (new Set(pictures.map(pictureKey)).size !== pictures.length) problems.push('two of the pictures are the same')

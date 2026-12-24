@@ -1,13 +1,13 @@
 {
   "id": "rabbit",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 52,
   "grade": "2",
   "label": "rabbit",
   "spokenName": "Rabbit words.",
   "clearing": "long-words",
   "example": "rabbit",
+  "signPicture": "rabbit",
   "graphemes": [],
   "splitsWords": "rabbit",
   "source": "Spell Book, where the owner approved it, without dentist, happen and until. New here: mitten, puppet, puppy, guppy, happy, funny, sunny, bunny, helmet, insect, the word pairs, the starting check, the chains and the sentences. It sits with the word endings until the long words clearing is made",
@@ -418,10 +418,10 @@
       "wrong": [
         {
           "from": "rabbit",
-          "to": "girl",
+          "to": "goat",
           "picture": {
             "kind": "scene",
-            "who": "girl",
+            "who": "goat",
             "relation": "has",
             "place": "muffin"
           }
@@ -947,10 +947,10 @@
         },
         {
           "from": "rabbit",
-          "to": "cook",
+          "to": "goat",
           "picture": {
             "kind": "drawn",
-            "id": "puppy-can-play-tennis-with-cook"
+            "id": "puppy-can-play-tennis-with-goat"
           }
         }
       ]

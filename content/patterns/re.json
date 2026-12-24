@@ -426,7 +426,7 @@
     {
       "id": "re-2",
       "approval": "approved",
-      "text": "The kid can repaint the train.",
+      "text": "The pig can repaint the train.",
       "pattern": "re",
       "patternWords": [
         "repaint"
@@ -445,7 +445,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "kid-painted-train"
+        "id": "pig-painted-train"
       },
       "wrong": [
         {
@@ -453,15 +453,15 @@
           "to": "tree",
           "picture": {
             "kind": "drawn",
-            "id": "kid-painted-tree"
+            "id": "pig-painted-tree"
           }
         },
         {
-          "from": "kid",
-          "to": "pig",
+          "from": "pig",
+          "to": "dog",
           "picture": {
             "kind": "drawn",
-            "id": "pig-painted-train"
+            "id": "dog-painted-train"
           }
         },
         {
@@ -469,7 +469,7 @@
           "to": "ride",
           "picture": {
             "kind": "drawn",
-            "id": "kid-ride-train"
+            "id": "pig-ride-train"
           }
         }
       ]
@@ -477,14 +477,13 @@
     {
       "id": "re-3",
       "approval": "approved",
-      "text": "The kid can redraw the hawk.",
+      "text": "The fawn can redraw the hawk.",
       "pattern": "re",
       "patternWords": [
         "redraw"
       ],
       "needs": [
         "short-a",
-        "short-vowels",
         "aw",
         "tiger",
         "re"
@@ -494,15 +493,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "kid-can-draw-hawk"
+        "id": "fawn-can-draw-hawk"
       },
       "wrong": [
         {
-          "from": "kid",
-          "to": "cook",
+          "from": "fawn",
+          "to": "fox",
           "picture": {
             "kind": "drawn",
-            "id": "cook-can-draw-hawk"
+            "id": "fox-can-draw-hawk"
           }
         },
         {
@@ -510,7 +509,7 @@
           "to": "feed",
           "picture": {
             "kind": "drawn",
-            "id": "kid-can-feed-hawk"
+            "id": "fawn-can-feed-hawk"
           }
         },
         {
@@ -518,7 +517,7 @@
           "to": "house",
           "picture": {
             "kind": "drawn",
-            "id": "kid-can-draw-house"
+            "id": "fawn-can-draw-house"
           }
         }
       ]
@@ -526,7 +525,7 @@
     {
       "id": "re-4",
       "approval": "approved",
-      "text": "The kid can replant the tree.",
+      "text": "The pig can replant the tree.",
       "pattern": "re",
       "patternWords": [
         "replant"
@@ -545,15 +544,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "kid-planted-tree"
+        "id": "pig-planted-tree"
       },
       "wrong": [
         {
-          "from": "kid",
-          "to": "pig",
+          "from": "pig",
+          "to": "dog",
           "picture": {
             "kind": "drawn",
-            "id": "pig-planted-tree"
+            "id": "dog-planted-tree"
           }
         },
         {
@@ -561,7 +560,7 @@
           "to": "repaint",
           "picture": {
             "kind": "drawn",
-            "id": "kid-painted-tree"
+            "id": "pig-painted-tree"
           }
         },
         {
@@ -569,7 +568,7 @@
           "to": "rose",
           "picture": {
             "kind": "drawn",
-            "id": "kid-planted-rose"
+            "id": "pig-planted-rose"
           }
         }
       ]
@@ -577,14 +576,15 @@
     {
       "id": "re-5",
       "approval": "approved",
-      "text": "The cow can refold my coat.",
+      "text": "The frog can refold my coat.",
       "pattern": "re",
       "patternWords": [
         "refold"
       ],
       "needs": [
         "short-a",
-        "ou",
+        "short-vowels",
+        "start-blends",
         "oa",
         "y_eye",
         "old",
@@ -596,15 +596,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "cow-can-fold-my-coat"
+        "id": "frog-can-fold-my-coat"
       },
       "wrong": [
         {
-          "from": "cow",
-          "to": "crow",
+          "from": "frog",
+          "to": "fox",
           "picture": {
             "kind": "drawn",
-            "id": "crow-can-fold-my-coat"
+            "id": "fox-can-fold-my-coat"
           }
         },
         {
@@ -612,7 +612,7 @@
           "to": "dry",
           "picture": {
             "kind": "drawn",
-            "id": "cow-can-dry-my-coat"
+            "id": "frog-can-dry-my-coat"
           }
         },
         {
@@ -620,7 +620,7 @@
           "to": "quilt",
           "picture": {
             "kind": "drawn",
-            "id": "cow-can-fold-my-quilt"
+            "id": "frog-can-fold-my-quilt"
           }
         }
       ]
@@ -689,7 +689,6 @@
         "ai",
         "er",
         "tiger",
-        "er_end",
         "re"
       ],
       "trickyWords": [
@@ -730,7 +729,7 @@
     {
       "id": "re-8",
       "approval": "approved",
-      "text": "The girl can rewrap the gift.",
+      "text": "The goat can rewrap the gift.",
       "pattern": "re",
       "patternWords": [
         "rewrap"
@@ -739,7 +738,7 @@
         "short-a",
         "short-vowels",
         "end-blends",
-        "er",
+        "oa",
         "tiger",
         "wr",
         "re"
@@ -749,15 +748,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "girl-can-wrap-gift"
+        "id": "goat-can-wrap-gift"
       },
       "wrong": [
         {
-          "from": "girl",
-          "to": "goat",
+          "from": "goat",
+          "to": "wren",
           "picture": {
             "kind": "drawn",
-            "id": "goat-can-wrap-gift"
+            "id": "wren-can-wrap-gift"
           }
         },
         {
@@ -765,15 +764,15 @@
           "to": "paint",
           "picture": {
             "kind": "drawn",
-            "id": "girl-can-paint-gift"
+            "id": "goat-can-paint-gift"
           }
         },
         {
           "from": "gift",
-          "to": "goose",
+          "to": "bike",
           "picture": {
             "kind": "drawn",
-            "id": "girl-can-wrap-toy-goose"
+            "id": "goat-can-wrap-bike"
           }
         }
       ]
@@ -854,10 +853,10 @@
       "wrong": [
         {
           "from": "baker",
-          "to": "cook",
+          "to": "bird",
           "picture": {
             "kind": "drawn",
-            "id": "cook-can-heat-pie"
+            "id": "bird-can-heat-pie"
           }
         },
         {

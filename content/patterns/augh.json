@@ -231,58 +231,52 @@
     {
       "id": "augh-1",
       "approval": "approved",
-      "text": "My daughter has a kite.",
+      "text": "The pig and his daughter have a kite.",
       "pattern": "augh",
       "patternWords": [
         "daughter"
       ],
       "needs": [
+        "short-vowels",
         "i_e",
-        "y_eye",
         "er",
         "tiger",
-        "er_end",
         "augh"
       ],
       "trickyWords": [
-        "has",
+        "the",
+        "and",
+        "his",
+        "have",
         "a"
       ],
       "picture": {
-        "kind": "scene",
-        "who": "girl",
-        "relation": "has",
-        "place": "kite"
+        "kind": "drawn",
+        "id": "pig-and-daughter-have-kite"
       },
       "wrong": [
         {
-          "from": "daughter",
+          "from": "pig",
           "to": "dog",
           "picture": {
-            "kind": "scene",
-            "who": "dog",
-            "relation": "has",
-            "place": "kite"
+            "kind": "drawn",
+            "id": "dog-and-daughter-have-kite"
           }
         },
         {
           "from": "daughter",
-          "to": "donkey",
+          "to": "duck",
           "picture": {
-            "kind": "scene",
-            "who": "donkey",
-            "relation": "has",
-            "place": "kite"
+            "kind": "drawn",
+            "id": "pig-and-duck-have-kite"
           }
         },
         {
           "from": "kite",
           "to": "cake",
           "picture": {
-            "kind": "scene",
-            "who": "girl",
-            "relation": "has",
-            "place": "cake"
+            "kind": "drawn",
+            "id": "pig-and-daughter-have-cake"
           }
         }
       ]
@@ -388,157 +382,34 @@
     {
       "id": "augh-4",
       "approval": "approved",
-      "text": "My daughter is in the boat.",
+      "text": "The crab brought a drum.",
       "pattern": "augh",
       "patternWords": [
-        "daughter"
+        "brought"
       ],
       "needs": [
-        "short-vowels",
-        "oa",
-        "y_eye",
-        "er",
-        "tiger",
-        "er_end",
-        "augh"
-      ],
-      "trickyWords": [
-        "is",
-        "the"
-      ],
-      "picture": {
-        "kind": "scene",
-        "who": "girl",
-        "relation": "in",
-        "place": "boat"
-      },
-      "wrong": [
-        {
-          "from": "daughter",
-          "to": "goat",
-          "picture": {
-            "kind": "scene",
-            "who": "goat",
-            "relation": "in",
-            "place": "boat"
-          }
-        },
-        {
-          "from": "daughter",
-          "to": "toad",
-          "picture": {
-            "kind": "scene",
-            "who": "toad",
-            "relation": "in",
-            "place": "boat"
-          }
-        },
-        {
-          "from": "boat",
-          "to": "barn",
-          "picture": {
-            "kind": "scene",
-            "who": "girl",
-            "relation": "in",
-            "place": "barn"
-          }
-        }
-      ]
-    },
-    {
-      "id": "augh-5",
-      "approval": "approved",
-      "text": "The girl thought about the moon.",
-      "pattern": "augh",
-      "patternWords": [
-        "thought"
-      ],
-      "needs": [
-        "ou",
-        "th",
-        "er",
-        "oo",
-        "a_start",
-        "augh"
-      ],
-      "trickyWords": [
-        "the"
-      ],
-      "picture": {
-        "kind": "drawn",
-        "id": "girl-thought-about-moon"
-      },
-      "wrong": [
-        {
-          "from": "girl",
-          "to": "goat",
-          "picture": {
-            "kind": "drawn",
-            "id": "goat-thought-about-moon"
-          }
-        },
-        {
-          "from": "thought",
-          "to": "sang",
-          "picture": {
-            "kind": "drawn",
-            "id": "girl-sang-about-moon"
-          }
-        },
-        {
-          "from": "moon",
-          "to": "star",
-          "picture": {
-            "kind": "drawn",
-            "id": "girl-thought-about-star"
-          }
-        }
-      ]
-    },
-    {
-      "id": "augh-6",
-      "approval": "approved",
-      "text": "My daughter has the drum.",
-      "pattern": "augh",
-      "patternWords": [
-        "daughter"
-      ],
-      "needs": [
+        "short-a",
         "short-vowels",
         "start-blends",
-        "y_eye",
-        "er",
-        "tiger",
-        "er_end",
         "augh"
       ],
       "trickyWords": [
-        "has",
-        "the"
+        "the",
+        "a"
       ],
       "picture": {
         "kind": "scene",
-        "who": "girl",
+        "who": "crab",
         "relation": "has",
         "place": "drum"
       },
       "wrong": [
         {
-          "from": "daughter",
-          "to": "doll",
+          "from": "crab",
+          "to": "crow",
           "picture": {
             "kind": "scene",
-            "who": "doll",
-            "relation": "has",
-            "place": "drum"
-          }
-        },
-        {
-          "from": "daughter",
-          "to": "crab",
-          "picture": {
-            "kind": "scene",
-            "who": "crab",
+            "who": "crow",
             "relation": "has",
             "place": "drum"
           }
@@ -548,9 +419,119 @@
           "to": "plum",
           "picture": {
             "kind": "scene",
-            "who": "girl",
+            "who": "crab",
             "relation": "has",
             "place": "plum"
+          }
+        },
+        {
+          "from": "brought",
+          "to": "painted",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-painted-drum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-5",
+      "approval": "approved",
+      "text": "The goat thought about the moon.",
+      "pattern": "augh",
+      "patternWords": [
+        "thought"
+      ],
+      "needs": [
+        "ou",
+        "th",
+        "oa",
+        "oo",
+        "a_start",
+        "augh"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-thought-about-moon"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-thought-about-moon"
+          }
+        },
+        {
+          "from": "thought",
+          "to": "sang",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-sang-about-moon"
+          }
+        },
+        {
+          "from": "moon",
+          "to": "star",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-thought-about-star"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-6",
+      "approval": "approved",
+      "text": "The sheep and her daughter sing.",
+      "pattern": "augh",
+      "patternWords": [
+        "daughter"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ng",
+        "ee",
+        "er",
+        "tiger",
+        "augh"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sheep-and-lamb-sing"
+      },
+      "wrong": [
+        {
+          "from": "daughter",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-and-dog-sing"
+          }
+        },
+        {
+          "from": "sheep",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-and-lamb-sing"
+          }
+        },
+        {
+          "from": "sing",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-and-lamb-nap"
           }
         }
       ]
@@ -656,54 +637,50 @@
     {
       "id": "augh-9",
       "approval": "approved",
-      "text": "My daughter brought the doctor a gift.",
+      "text": "The dog brought the doctor a gift.",
       "pattern": "augh",
       "patternWords": [
-        "daughter",
         "brought"
       ],
       "needs": [
         "short-vowels",
         "start-blends",
         "end-blends",
-        "er",
         "rabbit",
-        "tiger",
         "er_end",
         "augh"
       ],
       "trickyWords": [
-        "my",
         "the",
         "a"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "daughter-brought-doctor-gift"
+        "id": "dog-brought-doctor-gift"
       },
       "wrong": [
         {
-          "from": "daughter",
-          "to": "dog",
+          "from": "dog",
+          "to": "duck",
           "picture": {
             "kind": "drawn",
-            "id": "dog-brought-doctor-gift"
+            "id": "duck-brought-doctor-gift"
           }
         },
         {
-          "from": "doctor",
-          "to": "cook",
+          "from": "brought",
+          "to": "wrapped",
           "picture": {
             "kind": "drawn",
-            "id": "daughter-brought-cook-gift"
+            "id": "dog-wrapped-doctor-gift"
           }
         },
         {
           "from": "gift",
-          "to": "goat",
+          "to": "book",
           "picture": {
             "kind": "drawn",
-            "id": "daughter-brought-doctor-goat"
+            "id": "dog-brought-doctor-book"
           }
         }
       ]

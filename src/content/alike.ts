@@ -1,0 +1,53 @@
+import type { PatternId } from './types'
+
+/**
+ * Patterns that are easy to mix up: the same sound spelled two ways (*cake, rain*), or letters that look alike (*snow, cow*),
+ * or the same step with another letter (*sh, ch*, or the short vowels).
+ * A mix asks about them side by side. Add a new pattern here when it is like one that is already taught.
+ */
+export const LOOK_ALIKES: readonly (readonly PatternId[])[] = [
+  ['short-a', 'short-i', 'short-o', 'short-u', 'short-e', 'short-vowels'],
+  ['a_e', 'ai'],
+  ['o_e', 'oa', 'ow'],
+  ['ee', 'ea', 'y_ee', 'ie'],
+  ['ou', 'ow'],
+  ['ck', 'c_or_k'],
+  ['sh', 'ch', 'th', 'wh'],
+  ['ch', 'tch'],
+  ['ng', 'nk'],
+  ['s_end', 'es_end'],
+  ['a_e', 'o_e', 'i_e', 'u_e'],
+  ['i_e', 'igh', 'y_eye'],
+  ['y_eye', 'y_ee'],
+  ['open', 'old'],
+  ['u_e', 'oo', 'ew'],
+  ['oo', 'oobook'],
+  ['oa', 'oi'],
+  ['all', 'al', 'aw'],
+  ['ar', 'or', 'ore', 'er'],
+  ['start-blends', 'start3'],
+  ['c_or_k', 'soft_c'],
+  ['dge', 'soft_g'],
+  ['rabbit', 'tiger'],
+  ['ing_end', 'dbl', 'drop_e'],
+  ['es_end', 'y_to_i'],
+  ['er', 'er_end', 'er_who', 'er_est'],
+  ['air', 'ear'],
+  ['or', 'wa'],
+  ['kn', 'wr', 'mb'],
+  ['nt', 'mark'],
+  ['ch', 'ch_k'],
+  ['ff', 'ph'],
+  ['ai', 'eigh'],
+  ['aw', 'augh'],
+  ['un', 're'],
+  ['ful', 'ly', 'ness'],
+]
+
+/** Patterns that are like no other. Every pattern is here or in a set above, so that a new one is not forgotten. */
+export const LIKE_NO_OTHER: readonly PatternId[] = ['end-blends', 'qu', 'ed_end', 'joined', 'a_start', 'le']
+
+/** Every pattern in a set with this one. */
+export const alikeTo = (id: PatternId): PatternId[] => [
+  ...new Set(LOOK_ALIKES.filter((set) => set.includes(id)).flatMap((set) => set.filter((other) => other !== id))),
+]

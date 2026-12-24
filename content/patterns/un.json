@@ -736,10 +736,10 @@
       "wrong": [
         {
           "from": "pig",
-          "to": "clown",
+          "to": "cow",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "cow",
             "relation": "has",
             "place": "orange"
           }
@@ -828,7 +828,7 @@
     {
       "id": "un-9",
       "approval": "approved",
-      "text": "The clown can make the coin disappear.",
+      "text": "The rabbit can make the coin disappear.",
       "pattern": "un",
       "patternWords": [
         "disappear"
@@ -837,8 +837,6 @@
         "short-a",
         "short-vowels",
         "a_e",
-        "ou",
-        "start-blends",
         "oi",
         "rabbit",
         "ear",
@@ -849,11 +847,11 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "clown-can-make-coin-disappear"
+        "id": "rabbit-can-make-coin-disappear"
       },
       "wrong": [
         {
-          "from": "clown",
+          "from": "rabbit",
           "to": "cow",
           "picture": {
             "kind": "drawn",
@@ -865,7 +863,7 @@
           "to": "corn",
           "picture": {
             "kind": "drawn",
-            "id": "clown-can-make-corn-disappear"
+            "id": "rabbit-can-make-corn-disappear"
           }
         },
         {
@@ -873,7 +871,7 @@
           "to": "float",
           "picture": {
             "kind": "drawn",
-            "id": "clown-can-make-coin-float"
+            "id": "rabbit-can-make-coin-float"
           }
         }
       ]

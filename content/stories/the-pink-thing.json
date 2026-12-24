@@ -2,7 +2,6 @@
   "id": "the-pink-thing",
   "title": "The Pink Thing",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "th", "ng", "start-blends", "end-blends", "nk", "qu"],
   "trickyWords": ["to", "the", "a", "was", "and"],

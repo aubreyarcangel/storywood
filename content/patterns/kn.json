@@ -343,8 +343,7 @@
       ],
       "trickyWords": [
         "the",
-        "is",
-        "on"
+        "is"
       ],
       "picture": {
         "kind": "scene",
@@ -558,13 +557,13 @@
         "sign"
       ],
       "needs": [
+        "short-vowels",
         "oa",
         "kn"
       ],
       "trickyWords": [
         "the",
-        "is",
-        "in"
+        "is"
       ],
       "picture": {
         "kind": "scene",
@@ -780,8 +779,7 @@
         "kn"
       ],
       "trickyWords": [
-        "the",
-        "on"
+        "the"
       ],
       "picture": {
         "kind": "drawn",

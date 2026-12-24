@@ -18,6 +18,10 @@ _Avoid_: Parent, teacher, admin
 One spelling-to-sound rule taught as a unit, such as magic e with o (*hope*) or *sh* (*ship*).
 _Avoid_: Page, lesson, skill, level
 
+**Sounding out**:
+Saying a word's sounds in one smooth stretch, "hhooop", with each letter lit as its sound starts, and then the whole word.
+_Avoid_: Blending, segmenting
+
 **Grade**:
 Around when schools teach a pattern: kindergarten, first or second grade. The wood can show only the patterns of chosen grades.
 _Avoid_: Level, year
@@ -31,11 +35,12 @@ Everything the app knows about what one child has learned. There is one per chil
 _Avoid_: Save, profile, score
 
 **Met**:
-Said of a pattern the child has been taught at least once.
+Said of a pattern or a tricky word the child has been taught at least once, or that the starting check found.
+A pattern also counts as met once the child has met a later one that mixes it with others.
 _Avoid_: Seen, started, unlocked
 
 **Known**:
-Said of a pattern the child has shown they remember on later days. Once known, a pattern stays known.
+Said of a pattern or a tricky word the child has shown they remember on later days. Once known, it stays known.
 _Avoid_: Mastered, passed, complete
 
 **Starting check**:
@@ -47,6 +52,10 @@ _Avoid_: Placement test, assessment
 A few questions on a met pattern, on a later day than it was last practiced.
 _Avoid_: Quiz, test, review
 
+**Mix**:
+Six questions that go back and forth between three hatched patterns. Like a check, it is a way of working with patterns and not another activity, but it decides nothing by itself.
+_Avoid_: Quiz, review, round
+
 **Suggestion**:
 The one next thing the app offers a child, from any activity. The child may always choose something else.
 _Avoid_: Next level, assignment, quest
@@ -56,7 +65,8 @@ Said of a sentence or story whose every pattern the child has already met. One t
 _Avoid_: Unlocked, available
 
 **Tricky word**:
-A common word the child cannot yet sound out, such as *said*. It is taught by itself before a sentence or story uses it.
+A common word the child cannot yet sound out, such as *said*. It is taught by itself before a sentence or story uses it, and
+comes back on later days to be found or built.
 _Avoid_: Sight word, heart word
 
 **Beat**:
@@ -67,9 +77,18 @@ _Avoid_: Syllable, chunk
 To find the one place where a long word comes apart: between its two short words (*sun, set*), or between its two beats (*rab, bit*).
 _Avoid_: Divide, break
 
+**Explained word**:
+A word a child can sound out but may know as something else, such as *kid*, which is always a baby goat here. It is shown once with its
+picture, on the screen that teaches a tricky word, before the first sentence that has it. It never comes back.
+_Avoid_: Vocabulary word
+
 **Rule breaker**:
-A word that has a pattern's letters but not its sound, such as *come* with magic e. A lesson shows a few, and asks nothing about them.
+A word that breaks a pattern's rule: it has the letters but not the sound, such as *come* with magic e, or it does without the letters, such as *ran* with -ed. A lesson that went well shows a few, and asks nothing about them.
 _Avoid_: Exception, irregular word
+
+**Reading sheet**:
+A printed page of one pattern's words and sentences, for a child to read to a grown-up away from the screen. The reading record knows nothing of it.
+_Avoid_: Worksheet, test
 
 **Read-to-me**:
 An optional moment before a story when the child fetches someone to read aloud to, who can mark how it went.
@@ -94,10 +113,14 @@ The part of the wood where stories are read and the shelf stands.
 _Avoid_: Library
 
 **Creature**:
-An animal that hatches when a child first finishes a pattern, or first passes a check on one the starting check found, and
+An animal that hatches when a child first finishes a pattern, or first passes a check on one they were not taught here, and
 grows as the pattern becomes known. It is never sad and
 never leaves.
 _Avoid_: Pet, character, prize
+
+**Word book**:
+Where every word a child has made from letters is kept, on a page for each pattern. It only grows, and decides nothing about what is known.
+_Avoid_: Spell book, collection, score
 
 **Shelf**:
 Where the stories a child has finished are kept to read again.

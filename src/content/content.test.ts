@@ -1,9 +1,21 @@
+import { readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import trickyFile from '../../content/tricky-words.json'
+import { withoutGaps } from '.'
+import { patternFiles } from './pattern-files'
 import { allPatterns, allSentences } from './patterns'
 import type { Word } from './types'
 import { chainMove } from '../activities/questions/chainMove'
 import { patternsIn } from './spellings'
 import { partsTaught } from './uses'
+
+const trickyWordNames = new Set(trickyFile.words.map(({ word }) => word.toLowerCase()))
+
+it('goes live lesson by lesson, and stops at the first that is not ready', () => {
+  const ready = (...missing: string[]) => withoutGaps(allPatterns, ({ id }) => !missing.includes(id))
+  expect(ready()).toEqual(allPatterns)
+  expect(ready('start3', 'oo').map(({ id }) => id)).toEqual(allPatterns.slice(0, allPatterns.findIndex(({ id }) => id === 'start3')).map(({ id }) => id))
+})
 
 describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s', (_id, pattern) => {
   const hasPattern = (word: Word) => partsTaught(word, pattern).length > 0
@@ -60,10 +72,41 @@ describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s'
   })
 })
 
+it('names a real, later pattern as the one that mixes others', () => {
+  const places = allPatterns.map(({ id }) => id as string)
+  for (const { id, partOf } of allPatterns) if (partOf) expect(places.indexOf(partOf), id).toBeGreaterThan(places.indexOf(id))
+})
+
+// The recorder and the American English check read this list, and pass over a pattern that is not on it.
+it('lists every pattern file', () => {
+  expect(patternFiles.map(({ id }) => `${id}.json`).sort()).toEqual(readdirSync('content/patterns').sort())
+})
+
+// A small thing in a bed is drawn almost the same as on it, so a child could not tell which picture is right.
+it('never asks a child to tell in the bed from on the bed', () => {
+  const sameBed = allSentences.filter(({ picture, wrong }) => {
+    const beds = [picture, ...wrong.map((one) => one.picture)].flatMap((one) => (one.kind === 'scene' && one.place === 'bed' && one.relation !== 'has' ? [one] : []))
+    return beds.some((one) => beds.some((other) => other.who === one.who && other.relation !== one.relation))
+  })
+  expect(sameBed.map(({ text }) => text)).toEqual([])
+})
+
 it('writes each sentence and its words the same way', () => {
   for (const { text, words } of allSentences) {
     expect(text.toLowerCase().replace(/[^a-z' ]/g, '').split(' ')).toEqual(words.map((word) => word.text.toLowerCase()))
   }
+})
+
+// *In* and *on* are tricky only until their letters are taught, as *for* and *my* are. After that a child sounds them out.
+it.each(allSentences.map((sentence) => [sentence.id, sentence] as const))('%s lists a tricky word only until a child can sound out its letters', (_id, { pattern, words, trickyWords }) => {
+  const orderOf = (id: string) => allPatterns.findIndex((one) => one.id === id)
+  const listed = trickyWords.map(({ word }) => word.text.toLowerCase())
+  const readable = (text: string) => {
+    const patterns = patternsIn(text, pattern)
+    return patterns.length > 0 && patterns.every((id) => orderOf(id) <= orderOf(pattern))
+  }
+  const tricky = words.map(({ text }) => text.toLowerCase()).filter((text) => trickyWordNames.has(text) && !readable(text))
+  expect([...listed].sort()).toEqual([...new Set(tricky)].sort())
 })
 
 // Early sentences use a few words with patterns taught later, such as the blend in *black*. They may leave those out.
@@ -71,7 +114,7 @@ it.each(allSentences.map((sentence) => [sentence.id, sentence] as const))('%s ne
   const orderOf = (id: string) => allPatterns.findIndex((one) => one.id === id)
   const tricky = trickyWords.map(({ word }) => word.text.toLowerCase())
   const plain = words.map(({ text }) => text.toLowerCase()).filter((text) => !tricky.includes(text))
-  const used = new Set([pattern, ...plain.flatMap(patternsIn)])
+  const used = new Set([pattern, ...plain.flatMap((text) => patternsIn(text, pattern))])
   expect(needs.filter((id) => !used.has(id)), 'listed, but not used').toEqual([])
   expect([...used].filter((id) => !needs.includes(id) && orderOf(id) <= orderOf(pattern)), 'used, but not listed').toEqual([])
 })
@@ -81,8 +124,7 @@ it('never offers a picture that could be the job in the sentence', () => {
   const animals: Readonly<Record<string, string>> = {
     teacher: 'owl', doctor: 'goose', pilot: 'crow', mechanic: 'badger', farmer: 'goat', painter: 'fox', baker: 'pig', cook: 'pig', sailor: 'walrus',
   }
-  // Lesson 75 is getting another wrong picture. Take it off this list then.
-  const waiting = ['re-10']
+  const waiting: string[] = []
   const alike = (a: string, b: string) => animals[a] === b || animals[b] === a || (a === 'baker' && b === 'cook') || (a === 'cook' && b === 'baker')
   const found = allSentences.filter(({ wrong }) => wrong.some(({ from, to }) => alike(from, to))).map(({ id }) => id)
   expect(found).toEqual(waiting)

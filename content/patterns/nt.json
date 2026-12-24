@@ -267,7 +267,7 @@
         "t",
         "'",
         "n",
-        "g",
+        "l",
         "e",
         "v"
       ]
@@ -447,26 +447,25 @@
     {
       "id": "nt-4",
       "approval": "approved",
-      "text": "The cook in the train wasn't awake.",
+      "text": "The cub in the train wasn't awake.",
       "pattern": "nt",
       "patternWords": [
         "wasn't"
       ],
       "needs": [
+        "short-vowels",
         "a_e",
         "start-blends",
         "ai",
-        "oobook",
         "a_start",
         "nt"
       ],
       "trickyWords": [
-        "the",
-        "in"
+        "the"
       ],
       "picture": {
         "kind": "scene",
-        "who": "asleep-cook",
+        "who": "asleep-cub",
         "relation": "in",
         "place": "train"
       },
@@ -476,17 +475,17 @@
           "to": "was",
           "picture": {
             "kind": "scene",
-            "who": "awake-cook",
+            "who": "awake-cub",
             "relation": "in",
             "place": "train"
           }
         },
         {
-          "from": "cook",
-          "to": "cub",
+          "from": "cub",
+          "to": "owl",
           "picture": {
             "kind": "scene",
-            "who": "asleep-cub",
+            "who": "asleep-owl",
             "relation": "in",
             "place": "train"
           }
@@ -496,7 +495,7 @@
           "to": "car",
           "picture": {
             "kind": "scene",
-            "who": "asleep-cook",
+            "who": "asleep-cub",
             "relation": "in",
             "place": "car"
           }
@@ -519,7 +518,6 @@
         "er",
         "tiger",
         "a_start",
-        "er_end",
         "nt"
       ],
       "trickyWords": [
@@ -771,11 +769,11 @@
           }
         },
         {
-          "from": "rose",
-          "to": "cake",
+          "from": "dog",
+          "to": "duck",
           "picture": {
             "kind": "drawn",
-            "id": "dog-can-smell-cake"
+            "id": "duck-can-smell-rose"
           }
         }
       ]
@@ -815,18 +813,18 @@
         },
         {
           "from": "she",
-          "to": "he",
+          "to": "they",
           "picture": {
             "kind": "drawn",
-            "id": "he-is-throwing-ball"
+            "id": "they-are-throwing-ball"
           }
         },
         {
-          "from": "ball",
-          "to": "bell",
+          "from": "she",
+          "to": "it",
           "picture": {
             "kind": "drawn",
-            "id": "she-is-throwing-bell"
+            "id": "robot-is-throwing-ball"
           }
         }
       ]

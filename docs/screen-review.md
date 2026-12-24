@@ -1,0 +1,18 @@
+# Reviewing a screen, a sound or a test
+
+For an agent that did not write the change. `npm run ready` holds much of this already, so these are the parts that no test can see. Report what you
+checked, what you found and what you could not check. What a child reads, sees or hears has its own list: `docs/content-review.md`.
+
+1. **What was asked for.** If the request could mean two things that would look different to a child, the owner was asked first.
+2. **One thing at a time.** A line ends before the next one starts, and a picture that gives the answer comes after the voice has finished.
+   Speech starts from a finished tap (`click`), because an iPad blocks it on touch-down.
+3. **Help belongs to what was missed.** It goes away once the child is past that part, and it does not look like the outline around a
+   button chosen with a keyboard.
+4. **Choosing what is already chosen changes nothing**, such as the same grade or the same child.
+5. **Labels cannot be misread.** "Level 1 · 10 books" was read as one number. Show the label to someone who has not seen it.
+   Letters a child reads are all in the reading font, so *a* and *g* keep one shape.
+6. **On a real iPad**, ask the owner to try only what Safari's engine here cannot show: sound from the home screen, dragging, and
+   coming back after a lock. Say what to do and what should happen.
+7. **A new test can fail.** Break the code once and see it fail. A test must not take its answer from the code it checks.
+8. **No test got weaker in silence.** Name in the pull request every test that was removed or loosened, and why.
+9. **Documents do not count.** Write the command that counts, not a number that goes out of date.

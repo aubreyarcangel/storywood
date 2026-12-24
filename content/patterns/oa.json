@@ -6,7 +6,8 @@
   "label": "oa",
   "spokenName": "o and a together.",
   "clearing": "long-vowels",
-  "example": "goat",
+  "example": "boat",
+  "signPicture": "red-boat",
   "graphemes": [
     "oa"
   ],

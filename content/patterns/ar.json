@@ -1,13 +1,13 @@
 {
   "id": "ar",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 35,
   "grade": "1",
   "label": "ar",
   "spokenName": "a and r together.",
   "clearing": "vowels-with-r",
   "example": "car",
+  "signPicture": "red-car",
   "graphemes": [
     "ar"
   ],
@@ -22,10 +22,31 @@
       "shark"
     ]
   },
-  "ruleBreakers": [
-    "warm"
-  ],
+  "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "cat",
+        "word": "cart",
+        "put": "Drag the r in, after the a.",
+        "away": "Take the r away."
+      }
+    ],
+    "hint": "a and r together say ar.",
+    "why": {
+      "cart": "It has a and r together, and they say ar.",
+      "cat": "It has a with no r, so the a says aaa.",
+      "hard": "It has a and r together, and they say ar.",
+      "had": "It has a with no r, so the a says aaa.",
+      "chart": "It has a and r together, and they say ar.",
+      "chat": "It has a with no r, so the a says aaa.",
+      "bark": "It has a and r together, and they say ar.",
+      "back": "It has a with no r, so the a says aaa."
+    },
+    "breakers": null
+  },
   "sounds": [
     "ar"
   ],
@@ -926,10 +947,10 @@
       "wrong": [
         {
           "from": "pig",
-          "to": "king",
+          "to": "dog",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-goat-park-car-at-farm"
+            "id": "dog-and-goat-park-car-at-farm"
           }
         },
         {

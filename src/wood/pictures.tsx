@@ -5,28 +5,21 @@
 import type { ReactNode } from 'react'
 import type { ClearingId, PatternId } from '../content/types'
 import type { PatternView } from '../record'
+import { type Piece as Cutout, pieceNamed } from '../activities/pieces/pieces'
+import { LANDS, LANTERN, MIX, signFor, TREE_SCALE } from './layout'
 import sizes from './pictures/sizes.json'
 
 type Picture = keyof typeof sizes
-type Land = 'green' | 'birch' | 'plum' | 'autumn' | 'blossom' | 'fir' | 'sand' | 'puff'
 type Creature =
   | 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl' | 'duck' | 'chick' | 'moth' | 'hedgehog' | 'kingfisher' | 'mule'
   | 'frog' | 'elephant' | 'puffin' | 'camel' | 'skunk' | 'squirrel' | 'whale' | 'wallaby' | 'ducklings' | 'foxes' | 'hippo' | 'bee' | 'seal' | 'snail' | 'goat' | 'crow' | 'starling' | 'red-panda'
+  | 'springbok' | 'nightingale' | 'butterfly' | 'goldfish' | 'shark' | 'stork' | 'boar' | 'turtle' | 'donkey' | 'starfish' | 'moose' | 'woodpecker'
+  | 'koi' | 'fawn' | 'walrus' | 'newt' | 'magpie' | 'nuthatch' | 'badger' | 'mice' | 'giraffe' | 'rabbit' | 'tiger' | 'agouti'
+  | 'chimp' | 'dog' | 'cub' | 'hen'
   | 'beetle' | 'otter' | 'glider' | 'ostrich' | 'ponies' | 'beaver' | 'grasshopper' | 'hare' | 'reindeer' | 'swan' | 'gnu' | 'wren'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 const fileOf = (picture: Picture): string => files[`./pictures/${picture}.webp`]!
-
-const LANDS: Record<ClearingId, Land> = {
-  'short-vowels': 'green',
-  'two-letters-one-sound': 'birch',
-  'magic-e': 'plum',
-  'gliding-vowels': 'autumn',
-  'long-vowels': 'blossom',
-  'vowels-with-r': 'sand',
-  'word-endings': 'fir',
-  'long-words': 'puff',
-}
 
 /** A clearing seen from inside, for a screen that sets its own size. */
 export const clearingPicture = (clearing: ClearingId): string => fileOf(`inside-${LANDS[clearing]}`)
@@ -60,8 +53,6 @@ export function InsideArt({ clearing, width, height }: { clearing: ClearingId; w
   return <image href={clearingPicture(clearing)} width={width} height={height} preserveAspectRatio="xMidYMin slice" />
 }
 
-const TREE_SCALE = 0.46
-
 export function TreeArt({ near }: { near: ClearingId }) {
   const tree: Picture = `tree-${LANDS[near]}`
   return <Piece picture={tree} width={sizes[tree].width * TREE_SCALE} />
@@ -77,9 +68,14 @@ export function MatArt({ clearing }: { clearing: ClearingId }) {
   )
 }
 
-/** The owner has not approved which creature belongs to which pattern. Each one's name uses its pattern: the hedgehog is Spike. */
-const CREATURES: Record<PatternId, Creature> = {
+/** Which creature the owner approved for which pattern is in `docs/wood.md`. Each one's name uses its pattern: the hedgehog is Spike.
+ *  A new one also needs its egg, in `tools/pictures/eggs.ts`. */
+export const CREATURES: Record<PatternId, Creature> = {
   'short-a': 'cat',
+  'short-i': 'chimp',
+  'short-o': 'dog',
+  'short-u': 'cub',
+  'short-e': 'hen',
   'short-vowels': 'pig',
   sh: 'sheep',
   a_e: 'snake',
@@ -109,6 +105,30 @@ const CREATURES: Record<PatternId, Creature> = {
   ow: 'crow',
   ing_end: 'starling',
   ed_end: 'red-panda',
+  start3: 'springbok',
+  igh: 'nightingale',
+  y_eye: 'butterfly',
+  old: 'goldfish',
+  ar: 'shark',
+  or: 'stork',
+  ore: 'boar',
+  er: 'turtle',
+  y_ee: 'donkey',
+  joined: 'starfish',
+  oo: 'moose',
+  oobook: 'woodpecker',
+  oi: 'koi',
+  aw: 'fawn',
+  al: 'walrus',
+  ew: 'newt',
+  ie: 'magpie',
+  tch: 'nuthatch',
+  dge: 'badger',
+  soft_c: 'mice',
+  soft_g: 'giraffe',
+  rabbit: 'rabbit',
+  tiger: 'tiger',
+  a_start: 'agouti',
   le: 'beetle',
   dbl: 'otter',
   drop_e: 'glider',
@@ -127,8 +147,9 @@ const CREATURES: Record<PatternId, Creature> = {
 const CREATURE_SCALE = 0.29
 
 function CreatureArt({ pattern, stage }: { pattern: PatternId; stage: PatternView['creature'] }) {
-  if (stage === 'egg') return <Piece picture="egg" width={74} foot={24} />
-  const picture: Picture = `${CREATURES[pattern] ?? 'owl'}-${({ baby: 'hatching', growing: 'baby', grown: 'grown' } as const)[stage]}`
+  const creature = CREATURES[pattern] ?? 'owl'
+  if (stage === 'egg') return <Piece picture={`${creature}-egg`} width={74} foot={24} />
+  const picture: Picture = `${creature}-${({ baby: 'hatching', growing: 'baby', grown: 'grown' } as const)[stage]}`
   return <Piece picture={picture} width={sizes[picture].width * CREATURE_SCALE} foot={30} />
 }
 
@@ -160,9 +181,11 @@ export function NestArt({ pattern, stage, changed = false }: NestProps) {
 const TILE = 80
 const TILE_END = 22
 
-/** A chunky wooden tile with a pattern's label on it. A wide one stretches the middle and keeps its corners round. */
-export function TileArt({ label }: { label: string }) {
-  const width = Math.max(92, label.length * 26 + 40)
+/** A chunky wooden tile with a pattern's label on it, and a cut-out beside the letters where one is named. A wide tile stretches the middle and
+ *  keeps its corners round. */
+export function TileArt({ label, picture }: { label: string; picture?: string | undefined }) {
+  const piece = picture === undefined ? undefined : pieceNamed(picture)
+  const { width, scale, pictureAt, lettersAt, room } = signFor(label, piece !== undefined)
   const share = (sizes.tile.width * TILE_END) / TILE
   const end = (from: number, x: number) => (
     <svg x={x} width={TILE_END} height={TILE} viewBox={`${from} 0 ${share} ${sizes.tile.height}`} preserveAspectRatio="none">
@@ -175,10 +198,57 @@ export function TileArt({ label }: { label: string }) {
       {end(0, -width / 2)}
       {end(sizes.tile.width - share, width / 2 - TILE_END)}
       <rect className="ring" x={-width / 2} width={width} height={TILE} rx="12" fill="transparent" />
-      <text className="tile-label" y="56">
-        {label}
-      </text>
+      <g transform={`translate(0 ${TILE / 2}) scale(${scale}) translate(0 ${-TILE / 2})`}>
+        {piece && <SignPicture piece={piece} x={pictureAt} room={room} />}
+        <text className="tile-label" x={lettersAt} y="56">
+          {label}
+        </text>
+      </g>
     </>
+  )
+}
+
+/** A tall, thin thing, such as a pencil, leans this far, so that it is bigger on its sign. */
+const LEAN = 35
+/** How wide for its height a thing is when it counts as thin. */
+const THIN = 0.3
+
+function SignPicture({ piece: { file, width, height }, x, room }: { piece: Cutout; x: number; room: number }) {
+  const lean = width < height * THIN ? LEAN : 0
+  const [across, up] = [Math.cos((lean * Math.PI) / 180), Math.sin((lean * Math.PI) / 180)]
+  const scale = Math.min(room / (width * across + height * up), (room - 2) / (width * up + height * across))
+  return <image href={file} transform={`translate(${x} ${TILE / 2 - 1}) rotate(${lean})`} x={(-width * scale) / 2} y={(-height * scale) / 2} width={width * scale} height={height * scale} />
+}
+
+/** The middle tile is drawn first, so that it covers neither of the others' letters. */
+const MIX_LIES = [
+  { i: 1, at: 'translate(2 -56) rotate(7)' },
+  { i: 0, at: 'translate(-74 -32) rotate(-9)' },
+  { i: 2, at: 'translate(76 -30) rotate(-6)' },
+]
+
+/** Three tiles lying every which way, for mixed questions. `letters` has one for each. */
+export function MixArt({ letters }: { letters: string }) {
+  return (
+    <>
+      <rect x={-MIX.width / 2} y={-MIX.height / 2} width={MIX.width} height={MIX.height} fill="transparent" />
+      <ellipse cy="42" rx="118" ry="20" fill="var(--wood-deep)" opacity=".3" />
+      {MIX_LIES.map(({ i, at }) => (
+        <g key={i} transform={at}>
+          <TileArt label={letters[i] ?? ''} />
+        </g>
+      ))}
+    </>
+  )
+}
+
+/** Shows that a chosen nest opens with another tap. It is the arrow of the Next button. */
+export function GoArt() {
+  return (
+    <g className="go">
+      <circle r="35" />
+      <path d="M-16 0h31M3-13 16 0 3 13" />
+    </g>
   )
 }
 
@@ -211,7 +281,7 @@ export function LanternArt() {
         </radialGradient>
       </defs>
       <circle className="lantern-light" cy="-74" r="150" fill="url(#lantern-light)" />
-      <Piece picture="lantern" width={84} foot={-20} />
+      <Piece picture="lantern" width={LANTERN.width} foot={-LANTERN.foot} />
     </>
   )
 }

@@ -1,13 +1,13 @@
 {
   "id": "oobook",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 42,
   "grade": "2",
   "label": "book",
   "spokenName": "o and o, as in book.",
   "clearing": "gliding-vowels",
   "example": "book",
+  "signPicture": "green-book",
   "graphemes": [
     "oo"
   ],
@@ -29,6 +29,28 @@
       "moon",
       "spoon"
     ]
+  },
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "book",
+        "letters": "oo",
+        "put": "Drag o and o into the gap."
+      }
+    ],
+    "hint": "o and o can make the sound in book.",
+    "why": {
+      "look": "It has o and o together, as in book.",
+      "lock": "It has just one o, so the o says ah.",
+      "foot": "It has o and o together, as in book.",
+      "feet": "It has e and e together, and they say ee.",
+      "book": "It has o and o together, as in book.",
+      "back": "It has an a, and the a says aaa.",
+      "cook": "It has o and o together, as in book.",
+      "cake": "It has the magic e, so the a says its name."
+    },
+    "breakers": null
   },
   "sounds": [
     "uu"
@@ -541,10 +563,10 @@
         },
         {
           "from": "cook",
-          "to": "clown",
+          "to": "crow",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "crow",
             "relation": "has",
             "place": "spoon"
           }
@@ -762,10 +784,10 @@
       "wrong": [
         {
           "from": "cook",
-          "to": "king",
+          "to": "cow",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-cub-look-at-book"
+            "id": "cow-and-cub-look-at-book"
           }
         },
         {

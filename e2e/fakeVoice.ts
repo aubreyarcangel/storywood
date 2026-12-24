@@ -2,19 +2,29 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import type { Page } from '@playwright/test'
 
-/** What each recording says, by the end of its address. A letter sound is written "/k/". */
+/** What each recording says, by the end of its address. A letter sound is written "/k/", and a word sounded out "/k-a-t/". */
 const recorded = new Map<string, string>()
 const clips = JSON.parse(readFileSync('src/voice/clips.json', 'utf8')) as Record<string, string>
 for (const row of execFileSync('node', ['scripts/voice-list.mjs'], { encoding: 'utf8' }).trim().split('\n')) {
   const [key = '', text = ''] = row.split('\t')
-  if (clips[key]) recorded.set(clips[key], key.startsWith('sound/') ? `/${key.slice('sound/'.length)}/` : text)
+  if (clips[key]) recorded.set(clips[key], /^(sound|smooth)\//.test(key) ? `/${key.slice(key.indexOf('/') + 1)}/` : text)
+}
+
+interface FakeVoice {
+  spoken: () => Promise<string[]>
+  silence: (on: boolean) => Promise<void>
+  hang: (on: boolean) => Promise<void>
+  /** Holds each word that is being sounded out this many milliseconds in. `null` lets it finish. */
+  stopAt: (milliseconds: number | null) => Promise<void>
+  /** Never finishes saying this word by itself. */
+  holdOn: (word: string) => Promise<void>
 }
 
 /** Test browsers have no voice, so this one speaks at once. `spoken` lists what the child was told. */
-export async function giveVoice(page: Page): Promise<{ spoken: () => Promise<string[]>; silence: (on: boolean) => Promise<void>; hang: (on: boolean) => Promise<void> }> {
+export async function giveVoice(page: Page): Promise<FakeVoice> {
   await page.addInitScript(() => {
     let waiting: ReturnType<typeof setTimeout> | undefined
-    const state = { spoken: [] as string[], silent: false, hanging: false }
+    const state = { spoken: [] as string[], silent: false, hanging: false, stopAt: null as number | null, holdOn: '' }
     Object.assign(window, { fakeVoice: state })
     Object.defineProperty(window, 'speechSynthesis', {
       value: {
@@ -52,12 +62,18 @@ export async function giveVoice(page: Page): Promise<{ spoken: () => Promise<str
         if (state.silent) return this.onerror?.(new Event('error'))
         state.spoken.push(this.src.replace(/^.*\/voice\//, ''))
         this.onplaying?.(new Event('playing'))
-        this.onended?.(new Event('ended'))
+        const end = () => {
+          if (state.stopAt !== null && this.src.includes('/smooth/')) return void setTimeout(end, 5)
+          if (state.holdOn && this.src.includes(`/word/${state.holdOn}.`)) return void setTimeout(end, 5)
+          this.onended?.(new Event('ended'))
+        }
+        end()
       }, 5)
       return Promise.resolve()
     }
+    Object.defineProperty(HTMLMediaElement.prototype, 'currentTime', { get: () => (state.stopAt ?? 0) / 1000 })
   })
-  type Fake = { fakeVoice: { spoken: string[]; silent: boolean; hanging: boolean } }
+  type Fake = { fakeVoice: { spoken: string[]; silent: boolean; hanging: boolean; stopAt: number | null; holdOn: string } }
   return {
     spoken: async () => {
       const spoken = await page.evaluate(() => (window as unknown as Fake).fakeVoice.spoken)
@@ -65,5 +81,7 @@ export async function giveVoice(page: Page): Promise<{ spoken: () => Promise<str
     },
     silence: (on) => page.evaluate((silent) => void ((window as unknown as Fake).fakeVoice.silent = silent), on),
     hang: (on) => page.evaluate((hanging) => void ((window as unknown as Fake).fakeVoice.hanging = hanging), on),
+    stopAt: (at) => page.evaluate((stopAt) => void ((window as unknown as Fake).fakeVoice.stopAt = stopAt), at),
+    holdOn: (word) => page.evaluate((holdOn) => void ((window as unknown as Fake).fakeVoice.holdOn = holdOn), word),
   }
 }

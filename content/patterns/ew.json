@@ -1,13 +1,13 @@
 {
   "id": "ew",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 46,
   "grade": "2",
-  "label": "ew ue",
+  "label": "ew ue ui",
   "spokenName": "e, w, and u, e, and u, i.",
   "clearing": "gliding-vowels",
-  "example": "blue",
+  "example": "glue",
+  "signPicture": "glue",
   "graphemes": [
     "ew",
     "ue",
@@ -424,10 +424,10 @@
         },
         {
           "from": "newt",
-          "to": "nurse",
+          "to": "goose",
           "picture": {
             "kind": "scene",
-            "who": "nurse",
+            "who": "goose",
             "relation": "on",
             "place": "rock"
           }
@@ -447,14 +447,14 @@
     {
       "id": "ew-2",
       "approval": "approved",
-      "text": "The clown has a blue suit.",
+      "text": "The newt has a blue suit.",
       "pattern": "ew",
       "patternWords": [
+        "newt",
         "blue",
         "suit"
       ],
       "needs": [
-        "ou",
         "start-blends",
         "ew"
       ],
@@ -465,13 +465,13 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "clown",
+        "who": "newt",
         "relation": "has",
         "place": "blue-suit"
       },
       "wrong": [
         {
-          "from": "clown",
+          "from": "newt",
           "to": "crow",
           "picture": {
             "kind": "scene",
@@ -485,7 +485,7 @@
           "to": "red",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "newt",
             "relation": "has",
             "place": "red-suit"
           }
@@ -495,7 +495,7 @@
           "to": "skirt",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "newt",
             "relation": "has",
             "place": "blue-skirt"
           }
@@ -678,14 +678,14 @@
     {
       "id": "ew-6",
       "approval": "approved",
-      "text": "The newt has a blue crown.",
+      "text": "The newt has a blue hat.",
       "pattern": "ew",
       "patternWords": [
         "newt",
         "blue"
       ],
       "needs": [
-        "ou",
+        "short-a",
         "start-blends",
         "ew"
       ],
@@ -698,7 +698,7 @@
         "kind": "scene",
         "who": "newt",
         "relation": "has",
-        "place": "blue-crown"
+        "place": "blue-hat"
       },
       "wrong": [
         {
@@ -708,7 +708,7 @@
             "kind": "scene",
             "who": "goat",
             "relation": "has",
-            "place": "blue-crown"
+            "place": "blue-hat"
           }
         },
         {
@@ -718,11 +718,11 @@
             "kind": "scene",
             "who": "newt",
             "relation": "has",
-            "place": "red-crown"
+            "place": "red-hat"
           }
         },
         {
-          "from": "crown",
+          "from": "hat",
           "to": "horn",
           "picture": {
             "kind": "scene",
@@ -890,10 +890,10 @@
         },
         {
           "from": "newt",
-          "to": "nurse",
+          "to": "moose",
           "picture": {
             "kind": "drawn",
-            "id": "goose-threw-ball-to-nurse"
+            "id": "goose-threw-ball-to-moose"
           }
         }
       ]
@@ -925,18 +925,18 @@
       "wrong": [
         {
           "from": "pig",
-          "to": "boy",
+          "to": "frog",
           "picture": {
             "kind": "drawn",
-            "id": "boy-and-cow-chew-fruit"
+            "id": "frog-and-cow-chew-fruit"
           }
         },
         {
           "from": "cow",
-          "to": "cook",
+          "to": "goat",
           "picture": {
             "kind": "drawn",
-            "id": "pig-and-cook-chew-fruit"
+            "id": "pig-and-goat-chew-fruit"
           }
         },
         {

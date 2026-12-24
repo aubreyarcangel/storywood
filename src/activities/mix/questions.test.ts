@@ -1,0 +1,29 @@
+import { expect, test } from 'vitest'
+import { patterns } from '../../content'
+import { alikeTo, LIKE_NO_OTHER, LOOK_ALIKES } from '../../content/alike'
+import { PATTERNS_IN_A_MIX } from '../../record'
+import { mixQuestions } from './questions'
+
+const same = <T,>(items: readonly T[]) => [...items]
+
+test('six questions, one to find and one to spell from each pattern, never the same pattern twice in a row', () => {
+  for (const [i] of patterns.entries()) {
+    const three = Array.from({ length: PATTERNS_IN_A_MIX }, (_, n) => patterns[(i + n) % patterns.length]!)
+    const asked = mixQuestions(three, same)
+    expect(asked.map(({ question }) => question.kind)).toEqual(['pair', 'spelling', 'pair', 'spelling', 'pair', 'spelling'])
+    for (const pattern of three) expect(asked.filter((one) => one.pattern === pattern).map(({ question }) => question.kind).sort()).toEqual(['pair', 'spelling'])
+    asked.slice(1).forEach((one, n) => expect(one.pattern).not.toBe(asked[n]!.pattern))
+
+    const words = asked.flatMap(({ question }) => (question.kind === 'pair' ? question.shown : question.kind === 'spelling' ? [question.spelling.word] : [])).map(({ text }) => text)
+    expect(new Set(words).size, words.join(' ')).toBe(words.length)
+  }
+})
+
+test('look-alikes are patterns there are, and go both ways', () => {
+  const ids = patterns.map(({ id }) => id)
+  for (const id of LOOK_ALIKES.flat()) expect(ids).toContain(id)
+  expect([...new Set(LOOK_ALIKES.flat()), ...LIKE_NO_OTHER].sort()).toEqual([...ids].sort())
+  expect(alikeTo('ow')).toEqual(['o_e', 'oa', 'ou'])
+  expect(alikeTo('ou')).toEqual(['ow'])
+  expect(alikeTo('qu')).toEqual([])
+})

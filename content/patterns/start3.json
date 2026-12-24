@@ -1,13 +1,13 @@
 {
   "id": "start3",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 31,
   "grade": "1",
   "label": "str spl",
   "spokenName": "Three sounds at the start.",
   "clearing": "short-vowels",
-  "example": "string",
+  "example": "straw",
+  "signPicture": "straw",
   "graphemes": [
     "s t r",
     "s p r",
@@ -28,6 +28,29 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "steam",
+        "word": "stream",
+        "put": "Drag the r in, after the t.",
+        "away": "Take the r away."
+      }
+    ],
+    "hint": "Listen for three sounds at the start.",
+    "why": {
+      "stream": "It has three sounds at the start, said fast.",
+      "steam": "It has just two sounds at the start.",
+      "strong": "It has three sounds at the start, said fast.",
+      "song": "It has just one sound at the start.",
+      "scrub": "It has three sounds at the start, said fast.",
+      "rub": "It has just one sound at the start.",
+      "sprint": "It has three sounds at the start, said fast.",
+      "print": "It has just two sounds at the start."
+    },
+    "breakers": null
+  },
   "sounds": [
     "s",
     "t",
@@ -867,7 +890,7 @@
     {
       "id": "start3-10",
       "approval": "approved",
-      "text": "The king can scrub the pig in the tub.",
+      "text": "The cub can scrub the pig in the tub.",
       "pattern": "start3",
       "patternWords": [
         "scrub"
@@ -875,7 +898,6 @@
       "needs": [
         "short-a",
         "short-vowels",
-        "ng",
         "start-blends",
         "start3"
       ],
@@ -884,15 +906,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-can-scrub-pig-in-tub"
+        "id": "cub-can-scrub-pig-in-tub"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "queen",
+          "from": "cub",
+          "to": "cow",
           "picture": {
             "kind": "drawn",
-            "id": "queen-can-scrub-pig-in-tub"
+            "id": "cow-can-scrub-pig-in-tub"
           }
         },
         {
@@ -900,7 +922,7 @@
           "to": "hug",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-hug-pig-in-tub"
+            "id": "cub-can-hug-pig-in-tub"
           }
         },
         {
@@ -908,7 +930,7 @@
           "to": "dog",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-scrub-dog-in-tub"
+            "id": "cub-can-scrub-dog-in-tub"
           }
         }
       ]

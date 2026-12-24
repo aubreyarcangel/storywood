@@ -391,6 +391,7 @@
         "farmer"
       ],
       "needs": [
+        "short-vowels",
         "ar",
         "tiger",
         "er_est",
@@ -398,8 +399,7 @@
       ],
       "trickyWords": [
         "the",
-        "is",
-        "in"
+        "is"
       ],
       "picture": {
         "kind": "scene",
@@ -450,19 +450,18 @@
       ],
       "needs": [
         "short-a",
+        "short-vowels",
         "end-blends",
         "ai",
         "er",
         "rabbit",
         "tiger",
         "er_est",
-        "er_end",
         "er_who"
       ],
       "trickyWords": [
         "the",
-        "is",
-        "on"
+        "is"
       ],
       "picture": {
         "kind": "scene",
@@ -933,14 +932,14 @@
         "a_e",
         "end-blends",
         "ai",
+        "or",
         "tiger",
         "er_est",
         "er_who"
       ],
       "trickyWords": [
         "the",
-        "a",
-        "for"
+        "a"
       ],
       "picture": {
         "kind": "drawn",

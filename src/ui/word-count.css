@@ -1,0 +1,32 @@
+.word-count {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: stretch;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Two rows of the same stitches: faint ones for every word there is, and bright ones as far as the child has got. */
+.word-count-thread {
+  --stitches: repeating-linear-gradient(90deg, #000 0 0.6rem, transparent 0.6rem 0.9rem);
+  position: relative;
+  height: 0.4rem;
+  min-width: 8rem;
+  background: rgb(59 83 76 / 28%);
+  -webkit-mask: var(--stitches);
+  mask: var(--stitches);
+}
+
+.word-count-thread::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: calc(var(--share) * 100%);
+  background: #b97a12;
+}
+
+.word-count[data-full] .word-count-thread::before {
+  background: var(--right);
+}

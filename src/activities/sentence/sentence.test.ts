@@ -42,6 +42,14 @@ describe('sentence content', () => {
     expect(new Set(pictures.map(standInKey)).size, 'the stand-in pictures all differ').toBe(4)
   })
 
+  it('never offers "we", or he against she, for one animal in lessons 67 to 78', () => {
+    const last = new Set(['nt', 'mark', 'mb', 'ph', 'ch_k', 'eigh', 'augh', 'un', 're', 'ful', 'ly', 'ness'])
+    const unfair = allSentences
+      .filter(({ pattern }) => last.has(pattern))
+      .flatMap(({ id, wrong }) => wrong.filter(({ from, to }) => /^(he|she)\b/i.test(from) && /^(he|she|we)\b/i.test(to)).map(({ to }) => `${id}: ${to}`))
+    expect(unfair).toEqual([])
+  })
+
   it('has a stand-in picture for every piece', () => {
     const missing = [...pieces.who, ...pieces.places].filter(({ id }) => standInFor(id).length !== 1)
     expect(missing.map(({ id }) => id)).toEqual([])
@@ -82,7 +90,18 @@ describe('sentence content', () => {
       { picture: { kind: 'scene', who: 'wet-cat', relation: 'in', place: 'bag' } },
       '"wet-cat in bag" may not be shown',
     ],
+    [
+      'a wrong picture that is also true after a not',
+      { words: catOnMat.words.map((word) => (word.text === 'is' ? { ...word, text: "isn't" } : word)) },
+      '"mat" becomes "hat" after a not, so its picture could be right too',
+    ],
   ]
+  it('catches one animal as the wrong picture for "it\'s", since children call it *it* too', () => {
+    const its = { ...catOnMat, words: [{ text: "It's" }, ...catOnMat.words.slice(1)] } as Sentence
+    const wrong = [{ ...first, from: "it's", to: "he's", picture: { kind: 'scene', who: 'frog', relation: 'on', place: 'mat' } as const }, second, third]
+    expect(checkSentence({ ...its, wrong }, pieces)).toContain('the picture for "he\'s" also fits "it\'s": frog on mat')
+  })
+
   it.each(broken)('catches %s', (_what, change, problem) => {
     expect(checkSentence({ ...catOnMat, ...change }, pieces)).toContain(problem)
   })
@@ -97,6 +116,13 @@ describe('a round', () => {
     expect(play(round, { type: 'taught', heard: true }).phase).toBe('reading')
   })
 
+  it('explains that a kid is a baby goat before the first sentence that has one, and never again', () => {
+    const kid = find('short-i-2')
+    const first = start(kid, ['the', 'has', 'a'])
+    expect(first.toTeach.map(({ word, line, picture }) => [word.text, line, picture])).toEqual([['kid', 'A baby goat is called a kid, too.', 'kid']])
+    expect(start(kid, ['the', 'has', 'a', 'kid']).phase).toBe('reading')
+  })
+
   it('ignores a pick before the child has said they read it', () => {
     const round = start()
     expect(play(round, pick(round))).toBe(round)
@@ -104,9 +130,9 @@ describe('a round', () => {
 
   it('says what each picture shows, one word away from the sentence', () => {
     expect(start().choices.map(({ meaning }) => meaning).sort()).toEqual([
+      'The bat is on the mat.',
       'The cat is on the hat.',
       'The cat is on the mat.',
-      'The man is on the mat.',
       'The rat is on the mat.',
     ])
   })

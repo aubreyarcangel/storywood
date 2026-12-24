@@ -1,16 +1,16 @@
 {
   "id": "got-you",
-  "title": "Got You!",
+  "title": "The Cat Hid",
   "approval": "approved",
-  "source": "Story Time, \"Hide and Seek\", the book with cat, dog, bed and van. Words unchanged; new title, because the old one cannot be read with these patterns.",
+  "source": "Story Time, \"Hide and Seek\", the book with cat, dog, bed and van. The talking was taken out for Storywood, and the title is one these patterns can read.",
   "patterns": ["short-a", "short-vowels"],
-  "trickyWords": ["the", "is", "to", "said", "you", "no"],
+  "trickyWords": ["the", "is", "to", "no"],
   "pages": [
     { "text": "The cat hid in the bed.", "picture": "A giggling cat peeks out from under the covers of a bed" },
     { "text": "The dog ran to the van.", "picture": "A playful dog trots up to a parked van in the yard" },
     { "text": "Is the cat in the van? No!", "picture": "The dog looks in the empty van, smiling" },
     { "text": "The dog ran to the bed.", "picture": "The dog bounds up to a bed with a cat-shaped lump in it" },
-    { "text": "\"Got you!\" said the dog.", "picture": "The cat pops out and the friends laugh together" }
+    { "text": "Is the cat in the bed? Yes! The dog got in!", "picture": "The cat pops out and the friends laugh together" }
   ],
   "questions": [
     { "ask": "Who hid?", "answer": "cat", "wrong": ["dog", "pig", "hen"] },

@@ -1,9 +1,11 @@
 # The pictures for lessons 31 to 42
 
 Instructions for an agent that can make pictures and open a pull request: 12 new creatures, the pieces for the sentences, and the
-sentence cards. It is **47 images**. Most hold several pictures, and the app's own tool cuts them apart, so
+sentence cards. It is **49 images**. Most hold several pictures, and the app's own tool cuts them apart, so
 the layout of each image matters as much as what is in it. It is written to be run more than once: each run makes what is still missing.
 The owner has approved the words and sentences.
+
+**There are only animals now, and no people** (`docs/what-storywood-is.md`). Anything below that asks for a person is history, so do not make it. No royalty either.
 
 The owner pastes this:
 
@@ -52,9 +54,9 @@ Attach reference images to every picture, and match their style, materials, colo
 few references, join several into one contact sheet, and keep that sheet out of the repository.
 
 - Always: `looks/felt/a-wood.png`.
-- Mouse, dog, cow or frog: `stories/animals-1.png`. Pig, hen or cat: `stories/animals-2.png`. Bat: `pieces/animals-3.png`. Man, kid or king: `pieces/people.png`.
+- Mouse, dog, cow or frog: `stories/animals-1.png`. Pig, hen or cat: `stories/animals-2.png`. Bat: `pieces/animals-3.png`. Man, kid or clown: `pieces/people.png`.
 - Owl: the grown one in `wood/creature-owl.png`. Duck or chick: the grown one, on the right, in its sheet in `creatures/`. Bug: `stories/things-3.png`.
-- Goat, crow, seal or bee: the grown one in its sheet in `creatures/`, from lessons 13 to 30. Crab or cub: `pieces/animals-4.png`. Queen: `pieces/people-2.png`.
+- Goat, crow, seal or bee: the grown one in its sheet in `creatures/`, from lessons 13 to 30. Crab or cub: `pieces/animals-4.png`. The woman: `pieces/people-2.png`. Toad: `pieces/animals-4.png`.
 - Shark, stork, donkey, starfish or moose: the grown one in its sheet here, once you have made it.
 - Horse, bird, goose, turkey, snowman, girl or cook: `pieces/animals-5.png` and `pieces/people-3.png`, once you have made them.
 - Cake: `stories/things-1.png`. Tub: `places/open-1.png`. Bike and kite: `pieces/toys-2.png`. Coat: `pieces/things-6.png`. Boat: `pieces/colors-10.png`. Tree and train: `places/more-3.png`. Tent: `places/more-1.png`. Shop counter, for a store: `places/homes-2.png`. Shed: `stories/things-3.png`. Socks: `pieces/clothes.png`. Rocks: `places/flat-1.png`.
@@ -105,11 +107,11 @@ Every outline is complete and crisp, with no loose fibers. Anything white or pal
 Animals and people sit or stand facing us, full body, happy, with their hands or paws free, unless the line says otherwise. Where a line says "exactly that" thing in another color, only the color differs.
 
 - pieces/animals-5.png: upper row: a chestnut-brown horse with a cream blaze and a dark brown mane, taller than the gray donkey; a round sky-blue bird with a mustard chest and a tiny beak, plainly different from the crow, the duck and the chick; a white goose with a long neck, an orange beak and orange feet, plainly bigger and longer-necked than the duck; a round, friendly dark gray fly with a smile, big plum eyes and two pale blue wings, plainly different from the striped bee. Lower row: a plump brown turkey with a big fan of rust, mustard and cream tail feathers and a small red wattle; the grown donkey from `creatures/creature-donkey.png` seen from the side, standing on all four legs, its back broad and level; a snowman of two white balls with a carrot nose, black button eyes, a stitched smile and two stick arms; no hat and no scarf; a chunky golden five-pointed star with a flat front and no face.
-- pieces/people-3.png: upper row: a girl with long straight black hair, a yellow dress and plum boots, plainly different from the two other kids; a nurse in light blue scrubs and a small white cap, with short gray hair and tan skin; a cook in a tall white hat and a white apron over a red shirt, with a ginger mustache; a wide jar in solid pale blue, with a big OPEN top seen from slightly above and nothing in it. Lower row: a bright yellow hooded raincoat; a blue short-sleeved shirt with mustard buttons; a small shut plum purse with a gold clasp and a short handle; a low, wide green fern in no pot, its fronds sewn into one solid shape with a broad top.
+- pieces/people-3.png: upper row: a girl with long straight black hair, a yellow dress and plum boots, plainly different from the two other kids; a cook in a tall white hat and a white apron over a red shirt, with a ginger mustache; a wide jar in solid pale blue, with a big OPEN top seen from slightly above and nothing in it. Lower row: a bright yellow hooded raincoat; a blue short-sleeved shirt with mustard buttons; a small shut plum purse with a gold clasp and a short handle; a low, wide green fern in no pot, its fronds sewn into one solid shape with a broad top.
 - pieces/things-7.png: upper row: a big maple fork with four thick prongs; a big maple spoon; a broom with a maple handle and a wide mustard brush, plainly different from the rake in `pieces/tools-2.png`; a chunky gold key with a round head whose hole is filled in with plum felt. Lower row: one boat oar in maple with a wide blue blade, standing upright; a gold horn to blow into, one curl and a wide bell, plainly an instrument; a brown football, pointed at both ends, with cream laces; a neat stack of three short cut logs, their pale cut ends facing us.
-- pieces/food-3.png: upper row: one ear of yellow corn with its green leaves pulled down; one round red and cream striped candy in a twisted wrapper; a tall, wobbly, plain purple molded jelly on a tiny plate; no fruit; one cupcake with a tall pink swirl and a red cherry. Lower row: a stack of two golden pancakes with a square of butter; a red and cream striped tub piled high with popcorn; a ball of plum yarn with one loose end; a fluffy, cloud-shaped heap of cream wool with a loose tuft, plainly not a ball.
+- pieces/food-3.png: upper row: one ear of yellow corn with its green leaves pulled down; one round red and cream striped candy in a twisted wrapper; a small, squat glass jar with no lid, no label and no writing, full to the brim with dark purple grape jelly, plainly purple and not the red jam in `pieces/food.png`; one cupcake with a tall pink swirl and a red cherry. Lower row: a stack of two golden pancakes with a square of butter; a red and cream striped tub piled high with popcorn; a ball of plum yarn with one loose end; a fluffy, cloud-shaped heap of cream wool with a loose tuft, plainly not a ball.
 - pieces/colors-11.png: upper row: a piece of thick string tied in a loose, floppy bow, green; exactly that string in gray; a round light bulb, softly glowing, in a square maple base with a flat top edge, red; exactly that light in green. Lower row: exactly that light in gray; the kite from `pieces/toys-2.png` in the same shape, all red; that kite all green; the ring from `pieces/toys-2.png` in the same shape, its band and its stone all green.
-- pieces/colors-12.png: upper row: the bike from `pieces/toys-2.png` in the same shape, all black; the red ball from `pieces/colors-9.png` in gold; the red dress from `pieces/things-6.png` in gold; the drum from `pieces/things-5.png` in the same shape, all gold. Lower row: the crown from `pieces/clothes.png` in the same shape, all black; the cup from `places/open-2.png` in gold; the green leaf from `pieces/colors-10.png` in gold; the ham from `pieces/food.png` in the same shape, its meat all green, a silly one.
+- pieces/colors-12.png: three in each row. Upper row: the bike from `pieces/toys-2.png` in the same shape, all black; the red ball from `pieces/colors-9.png` in gold; the drum from `pieces/things-5.png` in the same shape, all gold. Lower row: the cup from `places/open-2.png` in gold; the green leaf from `pieces/colors-10.png` in gold; the ham from `pieces/food.png` in the same shape, its meat all green, a silly one.
 - pieces/colors-13.png: upper row: a small round car seen from the side, red, with one very big OPEN window and no glass, and a long FLAT roof; exactly that car in gray; a low, flat pull cart seen from the side, red, with four maple wheels, a wide FLAT top with no sides, and a handle at one end; a long knitted scarf with fringes, looped once, red. Lower row: a wide, thick plank, red, lying flat, seen from slightly above, with a FLAT top; exactly that board in green; a knee-length pleated skirt with a waistband, red, plainly not a dress; exactly that skirt in green.
 - pieces/colors-14.png: upper row: one tall rubber boot, red; exactly that boot in green; a thick shut book standing upright, seen from the front and a little from the side, with cream pages and nothing on its cover, green; exactly that book in gray. Lower row: a shut backpack with two straps and one front pocket, red; exactly that backpack in green; the stack of pancakes from `pieces/food-3.png` in red; a fat cream crescent moon lying on its back like a cradle, points up, with a wide, smooth dip in the middle; no face.
 
@@ -123,7 +125,7 @@ The app puts an animal in, or on, each of these. So where the list says OPEN, ma
 - places/more-6.png: upper row: the front porch of a maple house: a wide FLAT deck in front, one step, two posts and a small roof high above it, with plenty of room between; a square maple sandbox, seen from slightly above, full of golden sand, with a low, straight front board; just the top of a house: a wide plum roof with a FLAT ridge and a short chimney at one end. Lower row: a round swimming pool of bright blue water with a pale stone rim and a small ladder at the back, seen from slightly above; a round maple stool with three legs and a wide FLAT seat, no back; the green book from `pieces/colors-14.png` lying shut and FLAT, seen from slightly above.
 - places/more-7.png: this one is a single row of two: the purse from `pieces/people-3.png`, larger and OPEN wide at the top; the red backpack from `pieces/colors-14.png`, OPEN wide at the top, its flap behind.
 
-## Part 3: sentence cards (24 images)
+## Part 3: sentence cards (26 images)
 
 Each image is a set of cards for one sentence, in a grid. The app cuts it into single cards. **The grid must be exact:**
 
@@ -146,11 +148,11 @@ In every set:
   3. the dog naps on its back on a round swim ring in the calm stream, eyes shut and smiling; no splashes.
   4. the dog jumps and splashes, laughing, in a big puddle of brown mud; no stream.
 
-"The king can scrub the pig in the tub."
+"The cub can scrub the pig in the tub."
 - cards/start3-10.png, a set of four:
-  1. the king scrubs the giggling pig's back with a big brush. The pig sits in a tin wash tub full of white bubbles.
-  2. the same with the queen instead of the king.
-  3. the king hugs the pig in the same tub with both arms; no brush.
+  1. the cub scrubs the giggling pig's back with a big brush. The pig sits in a tin wash tub full of white bubbles.
+  2. the same with the cow instead of the cub.
+  3. the cub hugs the pig in the same tub with both arms; no brush.
   4. the first again with the dog instead of the pig.
 
 "The owl can play in the night."
@@ -160,11 +162,11 @@ In every set:
   3. the owl naps on a cushion under the same night sky, eyes shut and smiling; no ball.
   4. the owl tosses the red ball in daylight, in big blue raindrops of felt; no moon and no stars.
 
-"The king can ride the bike at night with a light."
+"She can ride the bike at night with a light."
 - cards/igh-10.png, a set of four:
-  1. the king rides a red bike under a deep blue night sky with stars and holds up a round glowing yellow light.
-  2. the same with the queen instead of the king.
-  3. the king sits in a red boat on calm water under the same sky and holds up the same light; no bike.
+  1. the woman rides a red bike under a deep blue night sky with stars and holds up a round glowing yellow light.
+  2. the same with the man instead of the woman.
+  3. the woman sits in a red boat on calm water under the same sky and holds up the same light; no bike.
   4. the first again with a bright kite on a string instead of the light.
 
 "The duck can fly by the tree."
@@ -184,7 +186,7 @@ In every set:
 "The child can hold the chick."
 - cards/old-9.png, a set of four:
   1. the child stands and gently holds the yellow chick in both arms, against their chest.
-  2. the same with the king instead of the child.
+  2. the same with the clown instead of the child.
   3. the child kneels and holds out a handful of seeds to the chick, which stands on the grass and eats.
   4. the first again with the grown duck instead of the chick.
 
@@ -205,7 +207,7 @@ In every set:
 "The pig and the goat park the car at the farm."
 - cards/ar-10.png, a set of four:
   1. the pig and the goat sit side by side in a small red open-topped car, parked beside a red barn and a fence.
-  2. the same with the king instead of the pig.
+  2. the same with the dog instead of the pig.
   3. the first again with the crow, large, instead of the goat.
   4. the pig and the goat stand beside a flat red pull cart and hold its handle, at the same barn; no car.
 
@@ -237,30 +239,44 @@ In every set:
   3. the cub naps curled up on the same sand, eyes shut and smiling.
   4. the cub gives the same playful roar standing on the flat, low roof of a small shed on green grass; no water.
 
-"The girl can twirl with the bird."
+"The girl can turn the ship."
+- cards/er-2.png, a set of four:
+  1. the girl stands on the deck of a big blue ship on calm water and turns its large maple steering wheel with both hands, smiling and looking ahead. We see her and the wheel from the side, very large.
+  2. the same with the goat, on its hind legs, instead of the girl.
+  3. the girl stands on the grass beside the same ship, on dry land, and paints its side yellow with a big brush; no steering wheel.
+  4. the girl sits in a small red open-topped car on a wide, empty road and turns its steering wheel with both hands; no ship and no water.
+
+"The cat can curl up on the porch."
+- cards/er-4.png, a set of four:
+  1. the cat lies curled up in a round ball, tail around its paws, eyes shut and smiling, on the front porch of a maple house.
+  2. the same with the dog instead of the cat.
+  3. the cat, awake and happy, is in the air, jumping up from the grass onto the same porch.
+  4. the cat lies curled up in the same way on a maple bench in the meadow; no house and no porch.
+
+"The shark can twirl with the bird."
 - cards/er-9.png, a set of four:
-  1. the girl spins on her toes, her skirt flaring out, and the bird, large, spins beside her with its wings out.
-  2. the same with the goat instead of the girl.
-  3. the girl and the bird swim side by side in blue water, only their upper halves showing, with little splashes.
+  1. the shark spins round on the tip of its tail, and the bird, large, spins beside it with its wings out.
+  2. the same with the goat instead of the shark.
+  3. the shark and the bird stand side by side on a small round maple stage and sing, mouths open; nobody spins.
   4. the first again with the bee, large, instead of the bird.
 
-"The shark can surf with the bird."
+"The girl can surf with the bird."
 - cards/er-10.png, a set of four:
-  1. the shark and the bird stand together on one yellow surfboard on a small, gentle blue wave, laughing.
-  2. the same with the stork instead of the shark.
-  3. the shark and the bird stand side by side on a small round maple stage and sing; no water and no surfboard.
+  1. the girl and the bird stand together on one yellow surfboard on a small, gentle blue wave, laughing.
+  2. the same with the shark instead of the girl.
+  3. the girl and the bird swim side by side in blue water, only their upper halves showing, with little splashes; no surfboard.
   4. the first again with the bat instead of the bird.
 
 "The donkey and the turkey play hockey."
 - cards/y_ee-9.png, a set of four:
   1. the donkey and the turkey, each with a hockey stick, slide a black puck between them on pale blue ice, laughing.
   2. the same with the dog instead of the donkey.
-  3. the first again with the king instead of the turkey.
+  3. the first again with the toad instead of the turkey.
   4. the donkey and the turkey sit at a small maple table and hold fans of cards with plain colored shapes on them; no ice.
 
-"The silly donkey can twirl at the party."
+"The lucky donkey can twirl at the party."
 - cards/y_ee-10.png, a set of four:
-  1. the donkey, in a crooked striped party hat, spins on one leg with a goofy grin among balloons and paper chains.
+  1. the donkey, in a crooked striped party hat, spins on one leg with a happy smile among balloons and paper chains.
   2. the same with the turkey instead of the donkey.
   3. the donkey, in the same hat, sleeps on a cushion among the same balloons and paper chains, eyes shut and smiling.
   4. the donkey, in the same hat, spins in a green park with a slide and trees; no balloons and no paper chains.
@@ -296,7 +312,7 @@ In every set:
 "The cook and the cub look at the book."
 - cards/oobook-9.png, a set of four:
   1. the cook and the cub sit side by side and look down, delighted, at one big open green book with only plain pictures of fruit.
-  2. the same with the king instead of the cook.
+  2. the same with the cow instead of the cook.
   3. the first again with the cat instead of the cub.
   4. the cook and the cub sit side by side and look down, delighted, at one big red boot; no book.
 
@@ -319,5 +335,5 @@ request what is still wrong with it.
 
 - Save every image as PNG with the names above, moving them from wherever your image tool puts them.
 - Add `docs/art/lessons-31-to-42-made.md` with the image model you used and anything you changed from these instructions.
-- Pull request title: "Add the pictures for lessons 31 to 42". Its description starts with how many of the 47 images are made and which are missing. Then it shows them by part, so they can be seen on a phone without opening files. Embed each as a Markdown image whose address is `https://raw.githubusercontent.com/aubreyarcangel/storywood/art/lessons-31-to-42/docs/art/` followed by its path above. List anything that is still wrong.
+- Pull request title: "Add the pictures for lessons 31 to 42". Its description starts with how many of the 49 images are made and which are missing. Then it shows them by part, so they can be seen on a phone without opening files. Embed each as a Markdown image whose address is `https://raw.githubusercontent.com/aubreyarcangel/storywood/art/lessons-31-to-42/docs/art/` followed by its path above. List anything that is still wrong.
 - Last, reply with the pull request link, how many images are made, and whether to run this again.

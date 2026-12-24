@@ -7,25 +7,33 @@ import { standInFor } from './standInPictures'
 
 const drawn = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 
-/** Names that share a picture. A ship someone has is a toy, not the one they sail in. */
+/** Names that share a picture. A ship someone has is a toy, not the one they sail in. *She* is the dog and *he* is the cat, and not the other way around, which is a stereotype. */
 const SAME_AS: Readonly<Record<string, string>> = {
-  ship: 'toy-ship', he: 'man', 'red-robe': 'robe', 'red-rose': 'rose',
+  ship: 'toy-ship', he: 'cat', she: 'dog', 'red-robe': 'robe', 'red-rose': 'rose',
   ball: 'red-ball', belt: 'red-belt', boat: 'red-boat', bowl: 'red-bowl', coat: 'red-coat', dress: 'red-dress', flag: 'red-flag', lamp: 'tall-lamp', leaf: 'green-leaf', quilt: 'pink-quilt',
-  board: 'red-board', book: 'green-book', boot: 'red-boot', car: 'red-car', child: 'kid', light: 'red-light', scarf: 'red-scarf', string: 'green-string',
-  'gold-bell': 'bell', 'gold-crown': 'crown', 'gold-loaf': 'loaf', 'gold-ring': 'ring', 'green-lime': 'lime', 'red-bike': 'bike',
+  board: 'red-board', book: 'green-book', boot: 'red-boot', car: 'red-car', light: 'red-light', scarf: 'red-scarf', string: 'green-string',
+  'gold-bell': 'bell', 'gold-loaf': 'loaf', 'gold-ring': 'ring', 'green-lime': 'lime', 'red-bike': 'bike',
   'small-ball': 'red-ball', 'small-bell': 'bell', 'small-drum': 'drum', 'small-hat': 'hat',
   'large-hat': 'hat', 'large-horn': 'horn', 'tiny-hat': 'hat', 'tiny-horn': 'horn',
-  badge: 'gold-badge', bunny: 'rabbit', gem: 'red-gem', 'gold-coin': 'coin', mitten: 'red-mitten', skirt: 'red-skirt', suit: 'blue-suit', tie: 'red-tie',
+  backpack: 'green-backpack', ice: 'ice-cubes', badge: 'gold-badge', bunny: 'rabbit', gem: 'red-gem', 'gold-coin': 'coin', mitten: 'red-mitten', skirt: 'red-skirt', suit: 'blue-suit', tie: 'red-tie',
   'awake-cub': 'cub', 'awake-duck': 'duck', 'awake-fox': 'fox', 'awake-frog': 'frog', 'awake-kitten': 'kitten', 'awake-owl': 'owl', 'awake-pig': 'pig',
-  'awake-queen': 'queen', 'awake-tiger': 'tiger', 'awake-turkey': 'turkey',
+  'awake-cook': 'cook', 'awake-tiger': 'tiger', 'awake-turkey': 'turkey',
 }
 const cutOut = (name: string) => pieceNamed(SAME_AS[name] ?? name)
+
+/** What a cloth thing has is sewn on it, at this point of it. In these its own color is one that every patch shows up on. */
+const CLOTH: Readonly<Record<string, { piece: string; x: number; y: number }>> = {
+  coat: { piece: 'raincoat', x: 0.35, y: 0.75 },
+  quilt: { piece: 'black-quilt', x: 0.5, y: 0.5 },
+  scarf: { piece: 'blue-scarf', x: 0.5, y: 0.5 },
+  skirt: { piece: 'blue-skirt', x: 0.5, y: 0.6 },
+}
 
 /** Whether every part of this picture has been made. Until then it is shown in emoji. */
 export function isMade(picture: Picture): boolean {
   if (picture.kind === 'drawn') return `./pictures/${picture.id}.webp` in drawn
+  if (picture.relation === 'has') return cutOut(CLOTH[picture.who]?.piece ?? picture.who) !== undefined && cutOut(picture.place) !== undefined
   if (!cutOut(picture.who)) return false
-  if (picture.relation === 'has') return cutOut(picture.place) !== undefined
   const way = (picture.relation === 'in' ? waysIn : waysOn)[picture.place]
   return way !== undefined && pieceNamed(way.piece ?? picture.place) !== undefined
 }
@@ -34,6 +42,7 @@ export function isMade(picture: Picture): boolean {
 export function ScenePicture({ picture, standIn = false }: { picture: Picture; standIn?: boolean }) {
   if (standIn || !isMade(picture)) return <StandIn picture={picture} />
   if (picture.kind === 'drawn') return <img className="scene is-whole" src={drawn[`./pictures/${picture.id}.webp`]} alt="" />
+  if (picture.relation === 'has' && picture.who in CLOTH) return <SewnOn cloth={picture.who} thing={picture.place} />
   if (picture.relation === 'has') return <Beside who={picture.who} thing={picture.place} />
   return <Placed who={picture.who} place={picture.place} way={(picture.relation === 'in' ? waysIn : waysOn)[picture.place]!} />
 }
@@ -79,15 +88,16 @@ function Scene({ boxes, runsOff = false, children }: { boxes: readonly Box[]; ru
 
 /** How big each is next to the others. Anyone not listed is 1, and so is a thing next to other things. */
 const BUILD: Readonly<Record<string, number>> = {
-  bug: 0.62, mouse: 0.8, chick: 0.8, rat: 0.88, moth: 0.88, fish: 0.75, cow: 1.12, mule: 1.15, man: 1.15, king: 1.18, clown: 1.12,
-  ant: 0.8, bee: 0.7, snail: 0.75, crab: 0.8, toad: 0.8, crow: 0.88, squid: 0.9, doe: 1.1, whale: 1.25, she: 1.13, queen: 1.17,
+  bug: 0.62, mouse: 0.8, chick: 0.8, rat: 0.88, moth: 0.88, fish: 0.75, cow: 1.12, mule: 1.15,
+  ant: 0.8, bee: 0.7, snail: 0.75, crab: 0.8, toad: 0.8, crow: 0.88, squid: 0.9, doe: 1.1, whale: 1.25,
+  horse: 1.2, moose: 1.2, cook: 1.15, donkey: 1.1, stork: 1.1, bird: 0.8, fly: 0.6,
 }
-/** How big a thing is next to a plain one, by the first part of its name. */
-const SIZES: Readonly<Record<string, number>> = { tiny: 0.4, small: 0.6, large: 1.5 }
+/** How big a thing is next to a plain one, by the first part of its name. A lock is only told from an open one when it is large. */
+const SIZES: Readonly<Record<string, number>> = { tiny: 0.4, small: 0.6, large: 1.5, locked: 1.35, unlocked: 1.35 }
 const sizeOf = (name: string) => SIZES[name.split('-')[0]!] ?? 1
 /** A thing somewhere is smaller than an animal there would be. */
 const THING = 0.72
-/** Animals and people. */
+/** Animals. */
 const LIVING = new Set(allPieces.who.filter(({ kind }) => kind !== 'thing').map(({ id }) => id))
 
 function build(name: string): number {
@@ -109,7 +119,7 @@ function Placed({ who, place, way }: { who: string; place: string; way: Way }) {
   const where = pieceNamed(way.piece ?? place)!
   const width = 100
   const height = (100 * where.height) / where.width
-  const { at, shape } = positioned(someone, build(who), way, height)
+  const { at, shape } = positioned(someone, build(who), way, height, who.startsWith('eight-'))
   // What is hidden is the far end of its handle.
   const turned = who === 'rake' && (way.how === 'rim' || way.how === 'window') ? `rotate(180 ${at.x + at.width / 2} ${at.y + at.height / 2})` : undefined
   return (
@@ -128,7 +138,7 @@ function Placed({ who, place, way }: { who: string; place: string; way: Way }) {
 }
 
 /** Where someone is drawn, and the shape that they show through, in the units of a place 100 wide and `height` high. */
-function positioned(someone: Piece, big: number, way: Way, height: number): { at: Box; shape?: string } {
+function positioned(someone: Piece, big: number, way: Way, height: number, inTwoRows: boolean): { at: Box; shape?: string } {
   if ('left' in way) {
     const [left, top, right, bottom] = [way.left * 100, way.top * height, way.right * 100, way.bottom * height]
     const inWindow = way.how === 'window'
@@ -138,16 +148,16 @@ function positioned(someone: Piece, big: number, way: Way, height: number): { at
     const at = { ...size, x: (left + right - size.width) / 2, y: foot - size.height }
     return inWindow ? { at, shape: `M${left} ${top}H${right}V${bottom}H${left}z` } : { at }
   }
-  // Nobody is much wider than what they go into.
-  const size = fit(someone, way.who * big, way.how === 'rim' ? Math.min(way.who * big * 1.15, way.rx * 280) : undefined)
+  // Nobody is much wider than what they go into. Two rows are as wide as it is, and a child must be able to count both.
+  const size = fit(someone, way.who * big, way.how === 'rim' ? (inTwoRows ? way.rx * 200 : Math.min(way.who * big * 1.15, way.rx * 280)) : undefined)
   const x = way.x * 100
   if (way.how === 'stand') return { at: { ...size, x: x - size.width / 2, y: way.y * height - size.height } }
-  const y = way.y * height
+  const y = ((inTwoRows && way.twoRows) || way.y) * height
   const ry = way.ry * height
   const rx = way.rx * 100
   const nearRim = y + ry
   // About a third of them is hidden, and less of a thing, which has no face to know it by.
-  const at = { ...size, x: x - size.width / 2, y: nearRim - size.height * (big <= THING ? 0.85 : 0.7) }
+  const at = { ...size, x: x - size.width / 2, y: nearRim - size.height * (inTwoRows ? 0.86 : big <= THING ? 0.85 : 0.7) }
   return { at, shape: `M-200 ${y}H${x - rx}A${rx} ${ry} 0 0 0 ${x + rx} ${y}H300V-400H-200z` }
 }
 
@@ -169,6 +179,20 @@ function Beside({ who, thing }: { who: string; thing: string }) {
     <Scene boxes={[left, right]}>
       <image href={someone.file} {...left} />
       <image href={something.file} {...right} />
+    </Scene>
+  )
+}
+
+/** Something made of cloth, with a thing on it. */
+function SewnOn({ cloth, thing }: { cloth: string; thing: string }) {
+  const { piece, x, y } = CLOTH[cloth]!
+  const [under, over] = [cutOut(piece)!, cutOut(thing)!]
+  const size = fit(under, 100)
+  const small = fit(over, 27)
+  return (
+    <Scene boxes={[{ ...size, x: 0, y: 0 }]}>
+      <image href={under.file} {...size} />
+      <image href={over.file} {...small} x={x * size.width - small.width / 2} y={y * size.height - small.height / 2} />
     </Scene>
   )
 }

@@ -566,6 +566,7 @@
         "school"
       ],
       "needs": [
+        "short-vowels",
         "ch",
         "ea",
         "oo",
@@ -576,8 +577,7 @@
       ],
       "trickyWords": [
         "the",
-        "is",
-        "in"
+        "is"
       ],
       "picture": {
         "kind": "scene",
@@ -736,14 +736,14 @@
     {
       "id": "ch_k-9",
       "approval": "approved",
-      "text": "The kid can ride the bike to school.",
+      "text": "The mouse can ride the bike to school.",
       "pattern": "ch_k",
       "patternWords": [
         "school"
       ],
       "needs": [
         "short-a",
-        "short-vowels",
+        "ou",
         "i_e",
         "oo",
         "ch_k"
@@ -754,15 +754,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "kid-can-ride-bike-to-school"
+        "id": "mouse-can-ride-bike-to-school"
       },
       "wrong": [
         {
-          "from": "kid",
-          "to": "cook",
+          "from": "mouse",
+          "to": "moose",
           "picture": {
             "kind": "drawn",
-            "id": "cook-can-ride-bike-to-school"
+            "id": "moose-can-ride-bike-to-school"
           }
         },
         {
@@ -770,7 +770,7 @@
           "to": "horse",
           "picture": {
             "kind": "drawn",
-            "id": "kid-can-ride-horse-to-school"
+            "id": "mouse-can-ride-horse-to-school"
           }
         },
         {
@@ -778,7 +778,7 @@
           "to": "store",
           "picture": {
             "kind": "drawn",
-            "id": "kid-can-ride-bike-to-store"
+            "id": "mouse-can-ride-bike-to-store"
           }
         }
       ]

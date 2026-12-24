@@ -6,7 +6,8 @@
   "label": "nk",
   "spokenName": "n and k together.",
   "clearing": "two-letters-one-sound",
-  "example": "pink",
+  "example": "bunk",
+  "signPicture": "bunk",
   "graphemes": [
     "n k"
   ],
@@ -432,15 +433,15 @@
     {
       "id": "nk-2",
       "approval": "approved",
-      "text": "The doll is in the trunk.",
+      "text": "The ring is in the trunk.",
       "pattern": "nk",
       "patternWords": [
         "trunk"
       ],
       "needs": [
         "short-vowels",
+        "ng",
         "start-blends",
-        "ff",
         "nk"
       ],
       "trickyWords": [
@@ -449,19 +450,29 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "doll",
+        "who": "ring",
         "relation": "in",
         "place": "trunk"
       },
       "wrong": [
         {
-          "from": "doll",
-          "to": "drum",
+          "from": "ring",
+          "to": "bell",
           "picture": {
             "kind": "scene",
-            "who": "drum",
+            "who": "bell",
             "relation": "in",
             "place": "trunk"
+          }
+        },
+        {
+          "from": "trunk",
+          "to": "tank",
+          "picture": {
+            "kind": "scene",
+            "who": "ring",
+            "relation": "in",
+            "place": "tank"
           }
         },
         {
@@ -469,19 +480,9 @@
           "to": "truck",
           "picture": {
             "kind": "scene",
-            "who": "doll",
+            "who": "ring",
             "relation": "in",
             "place": "truck"
-          }
-        },
-        {
-          "from": "trunk",
-          "to": "box",
-          "picture": {
-            "kind": "scene",
-            "who": "doll",
-            "relation": "in",
-            "place": "box"
           }
         }
       ]
@@ -715,14 +716,13 @@
     {
       "id": "nk-7",
       "approval": "approved",
-      "text": "The king is on the bunk.",
+      "text": "The cub is on the bunk.",
       "pattern": "nk",
       "patternWords": [
         "bunk"
       ],
       "needs": [
         "short-vowels",
-        "ng",
         "nk"
       ],
       "trickyWords": [
@@ -731,17 +731,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "cub",
         "relation": "on",
         "place": "bunk"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "kid",
+          "from": "cub",
+          "to": "mouse",
           "picture": {
             "kind": "scene",
-            "who": "kid",
+            "who": "mouse",
             "relation": "on",
             "place": "bunk"
           }
@@ -751,7 +751,7 @@
           "to": "bench",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "cub",
             "relation": "on",
             "place": "bench"
           }
@@ -761,7 +761,7 @@
           "to": "bike",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "cub",
             "relation": "on",
             "place": "bike"
           }
@@ -877,7 +877,7 @@
     {
       "id": "nk-10",
       "approval": "approved",
-      "text": "The king and the skunk wink at the clown.",
+      "text": "The cow and the skunk wink at the frog.",
       "pattern": "nk",
       "patternWords": [
         "skunk",
@@ -887,7 +887,6 @@
         "short-a",
         "short-vowels",
         "ou",
-        "ng",
         "start-blends",
         "nk"
       ],
@@ -897,15 +896,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-and-skunk-wink-at-clown"
+        "id": "cow-and-skunk-wink-at-frog"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "cow",
+          "from": "cow",
+          "to": "pig",
           "picture": {
             "kind": "drawn",
-            "id": "cow-and-skunk-wink-at-clown"
+            "id": "pig-and-skunk-wink-at-frog"
           }
         },
         {
@@ -913,15 +912,15 @@
           "to": "duck",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-duck-wink-at-clown"
+            "id": "cow-and-duck-wink-at-frog"
           }
         },
         {
-          "from": "clown",
-          "to": "frog",
+          "from": "frog",
+          "to": "chick",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-skunk-wink-at-frog"
+            "id": "cow-and-skunk-wink-at-chick"
           }
         }
       ]

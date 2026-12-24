@@ -1,13 +1,13 @@
 {
   "id": "ore",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 37,
   "grade": "1",
   "label": "ore oar",
   "spokenName": "o, r, e, and o, a, r.",
   "clearing": "vowels-with-r",
   "example": "store",
+  "signPicture": "shop",
   "graphemes": [
     "ore",
     "oar"
@@ -25,6 +25,33 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "store",
+        "letters": "ore",
+        "put": "Drag o, r, e into the gap."
+      },
+      {
+        "word": "roar",
+        "letters": "oar",
+        "put": "Drag o, a, r into the gap."
+      }
+    ],
+    "hint": "o, r, e can say or. So can o, a, r.",
+    "why": {
+      "store": "It has o, r, e together, and they say or.",
+      "star": "It has a and r together, and they say ar.",
+      "core": "It has o, r, e together, and they say or.",
+      "car": "It has a and r together, and they say ar.",
+      "snore": "It has o, r, e together, and they say or.",
+      "snow": "It has o and w together, and they say oh.",
+      "roar": "It has o, a, r together, and they say or.",
+      "road": "It has o and a together, and they say oh."
+    },
+    "breakers": null
+  },
   "sounds": [
     "or"
   ],

@@ -50,6 +50,10 @@ import rabbitWords from '../../content/patterns/rabbit.json'
 import addS from '../../content/patterns/s_end.json'
 import sh from '../../content/patterns/sh.json'
 import shortA from '../../content/patterns/short-a.json'
+import shortE from '../../content/patterns/short-e.json'
+import shortI from '../../content/patterns/short-i.json'
+import shortO from '../../content/patterns/short-o.json'
+import shortU from '../../content/patterns/short-u.json'
 import shortVowels from '../../content/patterns/short-vowels.json'
 import softC from '../../content/patterns/soft_c.json'
 import softG from '../../content/patterns/soft_g.json'
@@ -79,7 +83,7 @@ import littleMark from '../../content/patterns/mark.json'
 import yToI from '../../content/patterns/y_to_i.json'
 
 export const patternFiles = [
-  shortA, shortVowels, sh, magicA, magicO, ouOw, ck, ch, th, magicI, ng, magicU,
+  shortA, shortI, shortO, shortU, shortE, shortVowels, sh, magicA, magicO, ouOw, ck, ch, th, magicI, ng, magicU,
   startBlends, endBlends, doubles, cOrK, nk, qu,
   wh, all, addS, addEs, openVowels, ee, ea, ai, oa, owOe, addIng, addEd,
   threeAtStart, igh, yInMy, oldInd, ar, or, oreOar, erIrUr, yInCandy, joined, ooInMoon, ooInBook,
