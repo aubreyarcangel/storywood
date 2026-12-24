@@ -81,7 +81,7 @@
     "fern",
     "perch",
     "bird",
-    "girl",
+    "whirl",
     "shirt",
     "skirt",
     "first",
@@ -95,7 +95,7 @@
     "curl",
     "surf",
     "purse",
-    "church"
+    "curb"
   ],
   "pairs": [
     {
@@ -247,16 +247,6 @@
       ]
     },
     {
-      "word": "girl",
-      "tiles": [
-        "l",
-        "m",
-        "r",
-        "g",
-        "i"
-      ]
-    },
-    {
       "word": "shirt",
       "tiles": [
         "i",
@@ -383,15 +373,13 @@
       ]
     },
     {
-      "word": "church",
+      "word": "curb",
       "tiles": [
-        "r",
-        "k",
         "u",
+        "v",
+        "b",
         "c",
-        "h",
-        "c",
-        "h"
+        "r"
       ]
     }
   ],
@@ -455,10 +443,10 @@
     {
       "id": "er-2",
       "approval": "approved",
-      "text": "The girl can turn the ship.",
+      "text": "The bird can turn the ship.",
       "pattern": "er",
       "patternWords": [
-        "girl",
+        "bird",
         "turn"
       ],
       "needs": [
@@ -472,11 +460,11 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "girl-can-turn-ship"
+        "id": "bird-can-turn-ship"
       },
       "wrong": [
         {
-          "from": "girl",
+          "from": "bird",
           "to": "goat",
           "picture": {
             "kind": "drawn",
@@ -488,7 +476,7 @@
           "to": "paint",
           "picture": {
             "kind": "drawn",
-            "id": "girl-can-paint-ship"
+            "id": "bird-can-paint-ship"
           }
         },
         {
@@ -496,7 +484,7 @@
           "to": "car",
           "picture": {
             "kind": "drawn",
-            "id": "girl-can-turn-car"
+            "id": "bird-can-turn-car"
           }
         }
       ]
@@ -610,10 +598,10 @@
     {
       "id": "er-5",
       "approval": "approved",
-      "text": "The girl is on the bike.",
+      "text": "The bird is on the bike.",
       "pattern": "er",
       "patternWords": [
-        "girl"
+        "bird"
       ],
       "needs": [
         "short-vowels",
@@ -626,13 +614,13 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "girl",
+        "who": "bird",
         "relation": "on",
         "place": "bike"
       },
       "wrong": [
         {
-          "from": "girl",
+          "from": "bird",
           "to": "goat",
           "picture": {
             "kind": "scene",
@@ -642,11 +630,11 @@
           }
         },
         {
-          "from": "girl",
-          "to": "bird",
+          "from": "bird",
+          "to": "shirt",
           "picture": {
             "kind": "scene",
-            "who": "bird",
+            "who": "shirt",
             "relation": "on",
             "place": "bike"
           }
@@ -656,7 +644,7 @@
           "to": "bed",
           "picture": {
             "kind": "scene",
-            "who": "girl",
+            "who": "bird",
             "relation": "on",
             "place": "bed"
           }
@@ -887,10 +875,9 @@
     {
       "id": "er-10",
       "approval": "approved",
-      "text": "The girl can surf with the bird.",
+      "text": "The horse can surf with the bird.",
       "pattern": "er",
       "patternWords": [
-        "girl",
         "surf",
         "bird"
       ],
@@ -898,6 +885,7 @@
         "short-a",
         "short-vowels",
         "th",
+        "or",
         "er"
       ],
       "trickyWords": [
@@ -905,15 +893,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "girl-can-surf-with-bird"
+        "id": "horse-can-surf-with-bird"
       },
       "wrong": [
         {
-          "from": "girl",
-          "to": "shark",
+          "from": "horse",
+          "to": "crab",
           "picture": {
             "kind": "drawn",
-            "id": "shark-can-surf-with-bird"
+            "id": "crab-can-surf-with-bird"
           }
         },
         {
@@ -921,7 +909,7 @@
           "to": "swim",
           "picture": {
             "kind": "drawn",
-            "id": "girl-can-swim-with-bird"
+            "id": "horse-can-swim-with-bird"
           }
         },
         {
@@ -929,7 +917,7 @@
           "to": "bat",
           "picture": {
             "kind": "drawn",
-            "id": "girl-can-surf-with-bat"
+            "id": "horse-can-surf-with-bat"
           }
         }
       ]

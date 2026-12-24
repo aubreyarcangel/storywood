@@ -20,7 +20,7 @@
   ],
   "questions": [
     { "ask": "What was too big for Newt?", "answer": "suit", "wrong": ["hat", "sock", "bed"] },
-    { "ask": "What did Goat give the tall suit?", "answer": "plum", "wrong": ["cake", "fish", "leaf"] },
+    { "ask": "What did Goat give the tall suit?", "answer": "plum", "wrong": ["cake", "cup", "leaf"] },
     { "ask": "Who went quack?", "answer": "duck", "wrong": ["frog", "goat", "newt"] }
   ]
 }

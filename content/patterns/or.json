@@ -570,14 +570,14 @@
     {
       "id": "or-5",
       "approval": "approved",
-      "text": "The clown has a horn.",
+      "text": "The crow has a horn.",
       "pattern": "or",
       "patternWords": [
         "horn"
       ],
       "needs": [
-        "ou",
         "start-blends",
+        "ow",
         "or"
       ],
       "trickyWords": [
@@ -587,17 +587,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "clown",
+        "who": "crow",
         "relation": "has",
         "place": "horn"
       },
       "wrong": [
         {
-          "from": "clown",
-          "to": "crow",
+          "from": "crow",
+          "to": "cow",
           "picture": {
             "kind": "scene",
-            "who": "crow",
+            "who": "cow",
             "relation": "has",
             "place": "horn"
           }
@@ -607,19 +607,19 @@
           "to": "corn",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "crow",
             "relation": "has",
             "place": "corn"
           }
         },
         {
           "from": "horn",
-          "to": "ham",
+          "to": "hat",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "crow",
             "relation": "has",
-            "place": "ham"
+            "place": "hat"
           }
         }
       ]
@@ -871,10 +871,10 @@
       "wrong": [
         {
           "from": "pig",
-          "to": "kid",
+          "to": "cub",
           "picture": {
             "kind": "drawn",
-            "id": "kid-can-sort-socks-for-horse"
+            "id": "cub-can-sort-socks-for-horse"
           }
         },
         {

@@ -29,16 +29,31 @@ const negative = {
     mess messy hiss trouble problem starve starving homeless poor`,
   'not for a child': `
     beer wine gin rum vodka whisky whiskey drunk booze drug cigar cigarette smoke vape sexy`,
-  // The owner's rule (2026-12-24): "No royalty at all". A knight may stay.
+  // The owner's rule (2026-12-24): "No royalty at all".
   royalty: `
     king queen prince princess crown throne castle sandcastle palace royal royalty`,
+};
+
+/**
+ * What Storywood leaves out, though the words are not unkind. A line, a word or a picture note may not have them. A wrong tile
+ * may still make one: *man* from *can* is only a word that does not fit. *Kid* is a baby goat, and jobs, *he*, *she* and family
+ * words such as *daughter* are for animals.
+ */
+const leftOut = {
+  // The owner's rule (2026-12-24): "I want to have just animals".
+  'a person, and only animals live here': `
+    boy girl man men woman women mom dad lady gentleman child children clown cowboy cowgirl fairy gnome knight nurse
+    snowman policeman fireman mailman mermaid pirate elf santa church chief`,
+  // Agreed the same day: no meat, and nobody eats or catches a fish.
+  meat: `
+    ham bacon beef pork steak meat meatball sausage hamburger burger hotdog salami pepperoni fishing fisherman`,
 };
 
 /** Two or more words that are only unkind or sad together. */
 const phrases = [
   'is stuck', 'are stuck', 'got stuck', 'stuck in', 'laughed at', 'laugh at', 'can not play', "can't play",
   'beat up', 'go away', 'shut up', 'not fair', 'all alone', 'left out', 'fall down', 'falls down', 'get out', 'no one likes',
-  'not nice', 'not like you', 'give up', 'run away', 'ran away', 'too late', 'in the trash', 'your fault', 'can not find', 'did not come',
+  'not nice', 'not like you', 'hot dog', 'give up', 'run away', 'ran away', 'too late', 'in the trash', 'your fault', 'can not find', 'did not come',
 ];
 
 /** Words that only look made from a negative one: *means* is not the unkind *mean*. */
@@ -53,6 +68,18 @@ const rude = unscramble(`
   cbbs cbea cevpx chor chff chffl dhrre encr ergneq fphz frzra frk funt fung fuvg fuvgr fxnax fynt fyhg fcnm
   fcrez fcvp fdhnj fhpx grng gneq gvg gvggl genzc gheq gjng gjvg intvan jnax juber jbt jbc`);
 
+/**
+ * Words that are racist, sexist or unkind to any group of people, moved along in the same way. The owner's rule
+ * (2026-12-24): "infer negative as also being racist, sexist, yada yada". A list cannot see a stereotype, so
+ * docs/content-review.md asks a reader to look for those.
+ */
+const group = unscramble(`
+  puvax puvaxl puvaxf fcbbx fcbbxl tlc tlccrq tlcfl tlcfvrf tvc ubaxl ubaxvr ubaxvrf lvq tvzc tvzcl genaal vawha
+  erqfxva rfxvzb fnintr fynir fynirel zvqtrg fnzob znzzl qnexl qnexvr pbbyvr cvxrl jrgonpx uvyyovyyl erqarpx
+  ubob orttne crnfnag urngura cntna bevragny wvtnobb wvttnobb cvpxnavaal unysoerrq fvffl fvffvrf cnafl unt pebar
+  fcvafgre jrapu uhffl gbzobl tveyl obffl ubhfrjvsr areq areql ghool puhool fxvaal trrmre pevccyr pevccyrq
+  cflpub ybbal fcnfgvp zbatbybvq ternfre tevatb`);
+
 /** Bits that only read as rude in a row of loose tiles, moved along in the same way. A kind word may hold them: *lucky* does. */
 const rudeInTray = new Set([...rude, ...unscramble(`
   nany nmm ones pbp pbx qvp qvx qbat szy shp shx tvg urpx ubr ubrf ube uber ubf wnc xhz xhag xlxr avc avcf abt
@@ -62,7 +89,13 @@ const rudeInTray = new Set([...rude, ...unscramble(`
  * Lines the owner's rule allows although a word in them is on the list. `text` is the whole line, so another line with
  * the same word is still caught. `why` says what makes it kind.
  */
-const allowed = [];
+const allowed = [
+  { text: 'Add a child', why: 'It is for a grown-up, about their own child.' },
+  { text: 'Change child', why: 'It is for a grown-up, about their own child.' },
+  { text: 'For the grown-up: ask your child to read each word, then each sentence. There is no hurry.', why: 'It is for a grown-up, about their own child.' },
+  { text: 'If a word is hard, say its sounds together, then read the word. If a tricky word is hard, tell your child the word.', why: 'It is for a grown-up, about their own child.' },
+  { text: 'A page to print for each lesson, with some of its words and sentences. Print a sheet after your child has played its lesson.', why: 'It is for a grown-up, about their own child.' },
+];
 
 /**
  * Spelling words that show a word from the lists while they are half built: *made* shows *mad* until the e goes in.
@@ -87,7 +120,10 @@ function unscramble(text) {
 
 const why = new Map();
 for (const [reason, list] of Object.entries(negative)) for (const word of list.split(/\s+/).filter(Boolean)) why.set(word, reason);
+for (const word of group) why.set(word, 'unkind to a group of people');
 for (const word of rude) why.set(word, 'rude');
+
+const whyLeftOut = new Map(Object.entries(leftOut).flatMap(([reason, list]) => list.split(/\s+/).filter(Boolean).map((word) => [word, reason])));
 
 /** The words this one may be made from: *hitting* is *hit*, *scared* is *scare*, *cries* is *cry*. */
 function roots(word) {
@@ -128,6 +164,7 @@ export function wrongWithLine(text) {
   const line = ` ${words.join(' ')} `;
   return [
     ...words.flatMap((word) => (wrongWith(word) ? [`${word} (${wrongWith(word)})`] : [])),
+    ...words.flatMap((word) => [...roots(word)].flatMap((root) => (whyLeftOut.has(root) ? [`${word} (${whyLeftOut.get(root)})`] : []))),
     ...phrases.filter((phrase) => line.includes(` ${phrase} `)).map((phrase) => `${phrase} (negative together)`),
   ];
 }
@@ -154,7 +191,7 @@ export function wrongStart(word) {
 /** Three or more letters a child may read as a bad word: side by side in the tray, from either end, or put in so far with the spare next. */
 export function badInTiles(word, spare, tiles) {
   // Not the right letters alone: `wrongStart` looks at those.
-  const seen = [...word].map((_, i) => word.slice(0, i) + spare).filter((made) => rude.includes(made));
+  const seen = [...word].map((_, i) => word.slice(0, i) + spare).filter((made) => rude.includes(made) || group.includes(made));
   for (const tray of [tiles.join(''), tiles.toReversed().join('')]) {
     for (let i = 0; i < tray.length; i++) for (let size = 3; i + size <= tray.length; size++) seen.push(tray.slice(i, i + size));
   }

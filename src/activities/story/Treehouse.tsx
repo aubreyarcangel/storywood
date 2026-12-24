@@ -45,10 +45,10 @@ export function Treehouse({ stories, finished, isReady, onOpen, wordsMade, onWor
                 <span className="shelf-title">{story.title}</span>
                 {!isReady(story) && (
                   <span className="shelf-note">
-                    {/* STAND-IN for a big and a small person. */}
+                    {/* STAND-IN for a grown-up and a child, as animals. */}
                     <span className="shelf-people" aria-hidden="true">
-                      <span>🧑</span>
-                      <span>🧒</span>
+                      <span>🦉</span>
+                      <span>🐥</span>
                     </span>
                     {lines.withGrownUp}
                   </span>

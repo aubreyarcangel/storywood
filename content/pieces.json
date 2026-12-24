@@ -80,28 +80,10 @@
       "pattern": "ou"
     },
     {
-      "id": "man",
-      "word": "man",
-      "kind": "person",
-      "pattern": "short-a"
-    },
-    {
       "id": "kid",
       "word": "kid",
-      "kind": "person",
+      "kind": "animal",
       "pattern": "short-vowels"
-    },
-    {
-      "id": "clown",
-      "word": "clown",
-      "kind": "person",
-      "pattern": "ou"
-    },
-    {
-      "id": "ham",
-      "word": "ham",
-      "kind": "thing",
-      "pattern": "short-a"
     },
     {
       "id": "jam",
@@ -459,13 +441,6 @@
       "silly": false
     },
     {
-      "id": "doll",
-      "word": "doll",
-      "kind": "thing",
-      "pattern": "ff",
-      "silly": false
-    },
-    {
       "id": "bell",
       "word": "bell",
       "kind": "thing",
@@ -692,14 +667,14 @@
     {
       "id": "he",
       "word": "he",
-      "kind": "person",
+      "kind": "animal",
       "pattern": "open",
       "silly": false
     },
     {
       "id": "she",
       "word": "she",
-      "kind": "person",
+      "kind": "animal",
       "pattern": "open",
       "silly": false
     },
@@ -844,6 +819,13 @@
       "silly": false
     },
     {
+      "id": "glass",
+      "word": "glass",
+      "kind": "thing",
+      "pattern": "ff",
+      "silly": false
+    },
+    {
       "id": "string",
       "word": "string",
       "kind": "thing",
@@ -862,13 +844,6 @@
       "word": "fly",
       "kind": "animal",
       "pattern": "y_eye",
-      "silly": false
-    },
-    {
-      "id": "child",
-      "word": "child",
-      "kind": "person",
-      "pattern": "old",
       "silly": false
     },
     {
@@ -984,13 +959,6 @@
       "silly": false
     },
     {
-      "id": "girl",
-      "word": "girl",
-      "kind": "person",
-      "pattern": "er",
-      "silly": false
-    },
-    {
       "id": "shirt",
       "word": "shirt",
       "kind": "thing",
@@ -1089,13 +1057,6 @@
       "silly": false
     },
     {
-      "id": "snowman",
-      "word": "snowman",
-      "kind": "person",
-      "pattern": "joined",
-      "silly": false
-    },
-    {
       "id": "backpack",
       "word": "backpack",
       "kind": "thing",
@@ -1175,22 +1136,8 @@
     {
       "id": "cook",
       "word": "cook",
-      "kind": "person",
+      "kind": "animal",
       "pattern": "oobook",
-      "silly": false
-    },
-    {
-      "id": "boy",
-      "word": "boy",
-      "kind": "person",
-      "pattern": "oi",
-      "silly": false
-    },
-    {
-      "id": "cowboy",
-      "word": "cowboy",
-      "kind": "person",
-      "pattern": "oi",
       "silly": false
     },
     {
@@ -1490,14 +1437,7 @@
     {
       "id": "robot",
       "word": "robot",
-      "kind": "person",
-      "pattern": "tiger",
-      "silly": false
-    },
-    {
-      "id": "lady",
-      "word": "lady",
-      "kind": "person",
+      "kind": "animal",
       "pattern": "tiger",
       "silly": false
     },
@@ -1521,6 +1461,20 @@
       "kind": "thing",
       "pattern": "soft_c",
       "silly": false
+    },
+    {
+      "id": "toybox",
+      "word": "toybox",
+      "kind": "thing",
+      "pattern": "oi",
+      "silly": false
+    },
+    {
+      "id": "sandbox",
+      "word": "sandbox",
+      "kind": "thing",
+      "pattern": "joined",
+      "silly": false
     }
   ],
   "places": [
@@ -1530,7 +1484,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "short-a"
@@ -1553,7 +1506,6 @@
       "word": "van",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
@@ -1588,7 +1540,6 @@
       "word": "mud",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [],
@@ -1599,7 +1550,6 @@
       "word": "tub",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [],
@@ -1610,12 +1560,10 @@
       "word": "bed",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "short-vowels"
@@ -1626,7 +1574,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "short-vowels"
@@ -1636,7 +1583,6 @@
       "word": "bus",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
@@ -1651,7 +1597,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "short-vowels"
@@ -1661,7 +1606,6 @@
       "word": "hut",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
@@ -1715,7 +1659,6 @@
       "word": "shed",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
@@ -1729,7 +1672,6 @@
       "word": "shop",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [],
@@ -1740,7 +1682,6 @@
       "word": "ship",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
@@ -1763,7 +1704,6 @@
       "word": "cave",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [],
@@ -1774,7 +1714,6 @@
       "word": "lake",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [],
@@ -1795,7 +1734,6 @@
       "word": "plane",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
@@ -1839,7 +1777,6 @@
       "word": "robe",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
@@ -1854,7 +1791,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "o_e"
@@ -1892,7 +1828,6 @@
       "word": "house",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
@@ -1907,7 +1842,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "ch"
@@ -1918,7 +1852,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "ou"
@@ -1929,7 +1862,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "ck",
@@ -1940,7 +1872,6 @@
       "word": "truck",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
@@ -1967,7 +1898,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "ch",
@@ -1991,7 +1921,6 @@
       "word": "bath",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [],
@@ -2004,7 +1933,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "th",
@@ -2016,7 +1944,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "i_e",
@@ -2028,7 +1955,7 @@
       "in": [],
       "on": [
         "animal",
-        "person"
+        "thing"
       ],
       "pattern": "i_e",
       "silly": false
@@ -2049,7 +1976,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "ng",
@@ -2061,7 +1987,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "start-blends",
@@ -2072,7 +1997,6 @@
       "word": "tent",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
@@ -2119,7 +2043,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "end-blends",
@@ -2131,7 +2054,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "end-blends",
@@ -2143,7 +2065,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "ff",
@@ -2158,7 +2079,6 @@
       ],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "ff",
@@ -2179,12 +2099,10 @@
       "word": "bunk",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "nk",
@@ -2207,7 +2125,8 @@
       "id": "tank",
       "word": "tank",
       "in": [
-        "animal"
+        "animal",
+        "thing"
       ],
       "on": [],
       "pattern": "nk",
@@ -2230,7 +2149,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "qu",
@@ -2241,8 +2159,7 @@
       "word": "whale",
       "in": [],
       "on": [
-        "animal",
-        "person"
+        "animal"
       ],
       "pattern": "wh",
       "silly": false
@@ -2253,7 +2170,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "all",
@@ -2276,7 +2192,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "ea",
@@ -2308,7 +2223,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "ea",
@@ -2319,7 +2233,6 @@
       "word": "train",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
@@ -2356,7 +2269,6 @@
       "word": "boat",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [],
@@ -2369,7 +2281,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "oa",
@@ -2393,7 +2304,6 @@
       ],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "ow",
@@ -2416,7 +2326,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "start3",
@@ -2447,7 +2356,6 @@
       "word": "sky",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [],
@@ -2459,7 +2367,6 @@
       "word": "car",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
@@ -2474,7 +2381,6 @@
       "word": "barn",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
@@ -2499,12 +2405,10 @@
       "word": "cart",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "ar",
@@ -2515,7 +2419,6 @@
       "word": "fort",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
@@ -2531,7 +2434,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "or",
@@ -2542,7 +2444,6 @@
       "word": "store",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
@@ -2558,7 +2459,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "ore",
@@ -2569,8 +2469,7 @@
       "word": "board",
       "in": [],
       "on": [
-        "animal",
-        "person"
+        "animal"
       ],
       "pattern": "ore",
       "silly": false
@@ -2600,8 +2499,7 @@
       "word": "donkey",
       "in": [],
       "on": [
-        "animal",
-        "person"
+        "animal"
       ],
       "pattern": "y_ee",
       "silly": false
@@ -2621,7 +2519,6 @@
       "word": "sandbox",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [],
@@ -2633,7 +2530,6 @@
       "word": "bathtub",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [],
@@ -2646,7 +2542,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "oo",
@@ -2658,7 +2553,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "oo",
@@ -2669,7 +2563,6 @@
       "word": "pool",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [],
@@ -2682,7 +2575,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "oo",
@@ -2715,7 +2607,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "aw",
@@ -2727,7 +2618,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "al",
@@ -2749,7 +2639,6 @@
       "word": "field",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [],
@@ -2761,7 +2650,6 @@
       "word": "kitchen",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [],
@@ -2787,7 +2675,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "dge",
@@ -2808,7 +2695,6 @@
       "word": "lodge",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [
@@ -2835,7 +2721,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "soft_c",
@@ -2847,7 +2732,6 @@
       "in": [],
       "on": [
         "animal",
-        "person",
         "thing"
       ],
       "pattern": "soft_g",
@@ -2880,7 +2764,7 @@
       "in": [],
       "on": [
         "animal",
-        "person"
+        "thing"
       ],
       "pattern": "tiger",
       "silly": false
@@ -2890,7 +2774,6 @@
       "word": "wagon",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [],
@@ -2902,7 +2785,6 @@
       "word": "cabin",
       "in": [
         "animal",
-        "person",
         "thing"
       ],
       "on": [],

@@ -1,8 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
+import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
-import { fillWordBook, makeWords, madeEveryShortA, opened } from './play'
+import { fillWordBook, makeWords, madeEveryShortA } from './play'
 import { expectReadable } from './readable'
 
 /** What Safari leaves for a page on each device, from an iPad mini on its side to the smallest phone. */
@@ -31,6 +32,7 @@ const padLikeAnIPad = (page: Page) =>
  * or is a button whose picture is squeezed small. It pads the page's buttons as an iPad does first.
  */
 const layoutProblems = async (page: Page) => {
+  await arrived(page)
   await padLikeAnIPad(page)
   return page.evaluate(() => {
     const problems: string[] = []
@@ -74,7 +76,6 @@ for (const { name, ...size } of SCREENS) {
     await page.setViewportSize(size)
     await addChild(page, 'Ada')
     const look = async (place: string) => {
-      await opened(page)
       if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name} ${size.width} ${place.replace(/\W+/g, '-')}.png` })
       expect.soft(await layoutProblems(page), place).toEqual([])
       await expectReadable(page, place)
@@ -382,6 +383,7 @@ test('the first tap plays the recorded sounds, one after another', async ({ page
     }
   })
   await page.goto('/#/pattern/short-a')
+  await arrived(page)
   // Safari gives no sound before the first tap, so the button to hear it glows.
   await page.getByRole('button', { name: 'Hear it again' }).tap({ force: true })
   await makeWords(page)

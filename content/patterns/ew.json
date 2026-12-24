@@ -448,14 +448,14 @@
     {
       "id": "ew-2",
       "approval": "approved",
-      "text": "The clown has a blue suit.",
+      "text": "The newt has a blue suit.",
       "pattern": "ew",
       "patternWords": [
+        "newt",
         "blue",
         "suit"
       ],
       "needs": [
-        "ou",
         "start-blends",
         "ew"
       ],
@@ -466,13 +466,13 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "clown",
+        "who": "newt",
         "relation": "has",
         "place": "blue-suit"
       },
       "wrong": [
         {
-          "from": "clown",
+          "from": "newt",
           "to": "crow",
           "picture": {
             "kind": "scene",
@@ -486,7 +486,7 @@
           "to": "red",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "newt",
             "relation": "has",
             "place": "red-suit"
           }
@@ -496,7 +496,7 @@
           "to": "skirt",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "newt",
             "relation": "has",
             "place": "blue-skirt"
           }
@@ -926,18 +926,18 @@
       "wrong": [
         {
           "from": "pig",
-          "to": "boy",
+          "to": "frog",
           "picture": {
             "kind": "drawn",
-            "id": "boy-and-cow-chew-fruit"
+            "id": "frog-and-cow-chew-fruit"
           }
         },
         {
           "from": "cow",
-          "to": "cook",
+          "to": "goat",
           "picture": {
             "kind": "drawn",
-            "id": "pig-and-cook-chew-fruit"
+            "id": "pig-and-goat-chew-fruit"
           }
         },
         {

@@ -339,10 +339,10 @@
         },
         {
           "from": "pig",
-          "to": "man",
+          "to": "rat",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "rat",
             "relation": "on",
             "place": "mat"
           }
@@ -385,10 +385,10 @@
       "wrong": [
         {
           "from": "kid",
-          "to": "man",
+          "to": "rat",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "rat",
             "relation": "has",
             "place": "cap"
           }
@@ -474,10 +474,10 @@
     {
       "id": "short-i-4",
       "approval": "approved",
-      "text": "The kid has a map.",
+      "text": "The pig has a map.",
       "pattern": "short-i",
       "patternWords": [
-        "kid"
+        "pig"
       ],
       "needs": [
         "short-a",
@@ -490,39 +490,39 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "kid",
+        "who": "pig",
         "relation": "has",
         "place": "map"
       },
       "wrong": [
         {
-          "from": "kid",
-          "to": "cat",
+          "from": "pig",
+          "to": "rat",
           "picture": {
             "kind": "scene",
-            "who": "cat",
-            "relation": "has",
-            "place": "map"
-          }
-        },
-        {
-          "from": "kid",
-          "to": "pig",
-          "picture": {
-            "kind": "scene",
-            "who": "pig",
+            "who": "rat",
             "relation": "has",
             "place": "map"
           }
         },
         {
           "from": "map",
-          "to": "fan",
+          "to": "cap",
           "picture": {
             "kind": "scene",
-            "who": "kid",
+            "who": "pig",
             "relation": "has",
-            "place": "fan"
+            "place": "cap"
+          }
+        },
+        {
+          "from": "map",
+          "to": "can",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "can"
           }
         }
       ]
@@ -586,10 +586,10 @@
     {
       "id": "short-i-6",
       "approval": "approved",
-      "text": "The kid has jam.",
+      "text": "The cat has a pin.",
       "pattern": "short-i",
       "patternWords": [
-        "kid"
+        "pin"
       ],
       "needs": [
         "short-a",
@@ -597,43 +597,44 @@
       ],
       "trickyWords": [
         "the",
-        "has"
+        "has",
+        "a"
       ],
       "picture": {
         "kind": "scene",
-        "who": "kid",
+        "who": "cat",
         "relation": "has",
-        "place": "jam"
+        "place": "pin"
       },
       "wrong": [
         {
-          "from": "kid",
-          "to": "cat",
+          "from": "cat",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "pin"
+          }
+        },
+        {
+          "from": "pin",
+          "to": "pan",
           "picture": {
             "kind": "scene",
             "who": "cat",
             "relation": "has",
-            "place": "jam"
+            "place": "pan"
           }
         },
         {
-          "from": "kid",
-          "to": "man",
+          "from": "pin",
+          "to": "cap",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "cat",
             "relation": "has",
-            "place": "jam"
-          }
-        },
-        {
-          "from": "jam",
-          "to": "ham",
-          "picture": {
-            "kind": "scene",
-            "who": "kid",
-            "relation": "has",
-            "place": "ham"
+            "place": "cap"
           }
         }
       ]
@@ -730,10 +731,10 @@
         },
         {
           "from": "kid",
-          "to": "man",
+          "to": "cat",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "cat",
             "relation": "on",
             "place": "mat"
           }

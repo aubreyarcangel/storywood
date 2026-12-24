@@ -968,10 +968,10 @@
         },
         {
           "from": "cake",
-          "to": "ham",
+          "to": "tape",
           "picture": {
             "kind": "scene",
-            "who": "ham",
+            "who": "tape",
             "relation": "on",
             "place": "plate"
           }

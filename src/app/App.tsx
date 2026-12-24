@@ -30,10 +30,12 @@ const nothingYet = emptyRecord()
 
 export function App() {
   const route = useRoute()
+  const { current } = useSaving()
   return (
     <>
       <Screen route={route} />
-      <Arriving key={addressOf(route)} />
+      {/* Choosing a child can open the wood without a new address. Elsewhere a child can be added in the middle of a lesson. */}
+      <Arriving key={`${addressOf(route)} ${route.place === 'wood' ? current?.id : ''}`} />
     </>
   )
 }

@@ -705,12 +705,12 @@
         },
         {
           "from": "hat",
-          "to": "ham",
+          "to": "bell",
           "picture": {
             "kind": "scene",
             "who": "donkey",
             "relation": "has",
-            "place": "green-ham"
+            "place": "green-bell"
           }
         }
       ]

@@ -11,7 +11,7 @@
   "graphemes": [
     "ch"
   ],
-  "source": "Spell Book, where the owner approved it, without chess and church, which need later patterns. New here: chimp, chest, munch, couch, and the sentences",
+  "source": "Spell Book, where the owner approved it, without chess, which needs later patterns. New here: chimp, chest, munch, couch, and the sentences",
   "lesson": {
     "lines": [
       "c and h together say ch, like a sneeze: chick."
@@ -493,10 +493,10 @@
       "wrong": [
         {
           "from": "chimp",
-          "to": "clown",
+          "to": "cow",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "cow",
             "relation": "on",
             "place": "couch"
           }
@@ -809,15 +809,16 @@
     {
       "id": "ch-9",
       "approval": "approved",
-      "text": "The brown chimp has a cake.",
+      "text": "The brown chick has a cake.",
       "pattern": "ch",
       "patternWords": [
-        "chimp"
+        "chick"
       ],
       "needs": [
         "short-vowels",
         "a_e",
         "ou",
+        "ck",
         "ch"
       ],
       "trickyWords": [
@@ -827,27 +828,27 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "brown-chimp",
+        "who": "brown-chick",
         "relation": "has",
         "place": "cake"
       },
       "wrong": [
         {
           "from": "brown",
-          "to": "black",
+          "to": "wet",
           "picture": {
             "kind": "scene",
-            "who": "black-chimp",
+            "who": "wet-chick",
             "relation": "has",
             "place": "cake"
           }
         },
         {
-          "from": "chimp",
-          "to": "chick",
+          "from": "chick",
+          "to": "chimp",
           "picture": {
             "kind": "scene",
-            "who": "brown-chick",
+            "who": "brown-chimp",
             "relation": "has",
             "place": "cake"
           }
@@ -857,7 +858,7 @@
           "to": "cape",
           "picture": {
             "kind": "scene",
-            "who": "brown-chimp",
+            "who": "brown-chick",
             "relation": "has",
             "place": "cape"
           }

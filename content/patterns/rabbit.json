@@ -419,10 +419,10 @@
       "wrong": [
         {
           "from": "rabbit",
-          "to": "girl",
+          "to": "goat",
           "picture": {
             "kind": "scene",
-            "who": "girl",
+            "who": "goat",
             "relation": "has",
             "place": "muffin"
           }
@@ -948,10 +948,10 @@
         },
         {
           "from": "rabbit",
-          "to": "cook",
+          "to": "goat",
           "picture": {
             "kind": "drawn",
-            "id": "puppy-can-play-tennis-with-cook"
+            "id": "puppy-can-play-tennis-with-goat"
           }
         }
       ]

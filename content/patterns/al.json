@@ -352,10 +352,10 @@
       "wrong": [
         {
           "from": "pig",
-          "to": "clown",
+          "to": "crow",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "crow",
             "relation": "has",
             "place": "chalk"
           }
@@ -497,16 +497,17 @@
     {
       "id": "al-4",
       "approval": "approved",
-      "text": "The boy is on the sidewalk.",
+      "text": "The chalk is on the sidewalk.",
       "pattern": "al",
       "patternWords": [
+        "chalk",
         "sidewalk"
       ],
       "needs": [
         "short-vowels",
+        "ch",
         "i_e",
         "joined",
-        "oi",
         "al"
       ],
       "trickyWords": [
@@ -515,17 +516,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "boy",
+        "who": "chalk",
         "relation": "on",
         "place": "sidewalk"
       },
       "wrong": [
         {
-          "from": "boy",
-          "to": "bird",
+          "from": "chalk",
+          "to": "coin",
           "picture": {
             "kind": "scene",
-            "who": "bird",
+            "who": "coin",
             "relation": "on",
             "place": "sidewalk"
           }
@@ -535,7 +536,7 @@
           "to": "slide",
           "picture": {
             "kind": "scene",
-            "who": "boy",
+            "who": "chalk",
             "relation": "on",
             "place": "slide"
           }
@@ -545,7 +546,7 @@
           "to": "bench",
           "picture": {
             "kind": "scene",
-            "who": "boy",
+            "who": "chalk",
             "relation": "on",
             "place": "bench"
           }

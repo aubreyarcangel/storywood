@@ -4,7 +4,7 @@ import { HEIGHT, insideClearing, isCrowded, lanternSize, MIX, mixSize, MOST_NEST
 
 const SPOTS = spotsOf(false)
 
-const screens = { 'iPad landscape': [1180, 820], 'iPad portrait': [820, 1180], 'older iPad portrait': [768, 1024], phone: [390, 844], 'phone on its side': [844, 390], computer: [1920, 1080] } as const
+const screens = { 'iPad landscape': [1180, 820], 'iPad portrait': [820, 1180], 'older iPad portrait': [768, 1024], phone: [390, 844], 'phone on its side': [844, 390], computer: [1920, 1080], 'iPad beside another app': [694, 768], 'square window': [810, 800], 'nearly square window': [900, 800] } as const
 
 describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
   const width = (HEIGHT * across) / down
@@ -58,7 +58,7 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
 
     test('the lantern is on screen, stands off the tiles of the mix, and covers the middle of no nest', () => {
       const tall = width < 800
-      const size = lanternSize(tall)
+      const size = lanternSize(wood.radius, tall)
       const mix = wood.spots.get('mix')!
       const tiles = { width: MIX.width * mixSize(wood.radius, tall), height: MIX.height * mixSize(wood.radius, tall) }
       const nests = clearings.flatMap(([, at]) =>
@@ -105,7 +105,7 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
       ...nests.map(({ x, y }) => ({ x, y: y - 33 * size, w: 200 * size, h: 316 * size })),
       { x: pond.x, y: pond.y, w: 300 * size, h: 116 * size },
     ]
-    if (isCrowded(count)) for (const box of boxes) expect(box.y - box.h / 2).toBeGreaterThanOrEqual(top)
+    if (isCrowded(count)) for (const box of boxes) expect(box.y - box.h / 2).toBeGreaterThanOrEqual(top - 1e-6)
     for (const box of boxes) {
       expect(Math.min(box.w, box.h) * pixels).toBeGreaterThanOrEqual(44)
       expect(box.x - box.w / 2).toBeGreaterThanOrEqual(0)

@@ -658,17 +658,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "she",
+        "who": "dog",
         "relation": "on",
         "place": "seat"
       },
       "wrong": [
         {
           "from": "she",
-          "to": "he",
+          "to": "we",
           "picture": {
             "kind": "scene",
-            "who": "he",
+            "who": "dogs",
             "relation": "on",
             "place": "seat"
           }
@@ -678,7 +678,7 @@
           "to": "sled",
           "picture": {
             "kind": "scene",
-            "who": "she",
+            "who": "dog",
             "relation": "on",
             "place": "sled"
           }
@@ -688,7 +688,7 @@
           "to": "bed",
           "picture": {
             "kind": "scene",
-            "who": "she",
+            "who": "dog",
             "relation": "on",
             "place": "bed"
           }
@@ -921,7 +921,7 @@
     },
     {
       "id": "ea-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The seal and the bee dream on the beach.",
       "pattern": "ea",
       "patternWords": [

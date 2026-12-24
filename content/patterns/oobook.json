@@ -564,10 +564,10 @@
         },
         {
           "from": "cook",
-          "to": "clown",
+          "to": "crow",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "crow",
             "relation": "has",
             "place": "spoon"
           }
