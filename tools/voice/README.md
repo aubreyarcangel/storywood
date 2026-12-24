@@ -17,5 +17,7 @@ The first run downloads the model (about 340 MB).
   of a word, and one that can be held is made longer. The table in `record.py` says where. The owner checks sounds by ear.
 - **Letters and sounds inside a line** ("The s says zzz.") are spelled out in `pronounce.json`, or it reads them wrongly.
   `{z}` puts the recorded letter sound there. A changed line needs its entry changed too.
+- **Words on their own** can start with a hum or come out as a neighbour ("cane" as "tan"). `takes` in `pronounce.json` gives
+  such a word another speed, or `"after yes"`: it is said after "Yes.", and only the word is kept.
 - **Silly sentences** are recorded in two halves, "The cat is in" and "the van.", because whole there are 1,600.
 - **Checking.** Speech recognition finds words that came out as another word, but it cannot judge a letter sound.

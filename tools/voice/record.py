@@ -17,6 +17,10 @@ ROOT = HERE.parent.parent
 MODEL_URL = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
 MODEL_FILES = ('kokoro-v1.0.onnx', 'voices-v1.0.bin')
 VOICE, SPEED, RATE = 'af_heart', 0.92, 24000
+# A word on its own is said at Kokoro's own speed. Slower, it hums before "ship" and it sounds like "zhip". Some words need
+# another speed near it to start cleanly, so these are tried in turn.
+WORD_SPEEDS = (1.0, 0.97, 1.03, 0.94, 1.06, 0.91, 1.09, 0.88, 1.12)
+STARTS_WITHOUT_VOICE = re.compile('[ˈˌ]?[fsʃθʧtkph]')
 
 # The vowels, in Kokoro's phonemes. It says these well on their own.
 VOWELS = {
@@ -60,6 +64,26 @@ def vowel_start(audio):
         if run == 3:
             return at - 2 * step
     return len(audio)
+
+
+def clean_start(audio):
+    """For a word that starts without the voice, such as "ship": whether its first 40 ms or more have no hum in them."""
+    step, window = RATE // 100, RATE * 3 // 100
+    first = max(0, np.flatnonzero(np.abs(audio) > 0.01)[0] - step)
+    return not any(pitched(audio[at:at + window]) for at in range(first, first + 4 * step, step))
+
+
+def after_pause(audio):
+    """What follows the longest silence."""
+    step = RATE // 100
+    quiet = [np.sqrt((audio[at:at + step] ** 2).mean()) < 0.006 for at in range(0, len(audio) - step, step)]
+    first, last = quiet.index(False), len(quiet) - quiet[::-1].index(False)
+    run, longest, end = 0, 0, 0
+    for i in range(first, last):
+        run = run + 1 if quiet[i] else 0
+        if run > longest:
+            longest, end = run, i
+    return audio[end * step:]
 
 
 def mouth_opens(audio):
@@ -140,6 +164,18 @@ class Speaker:
         parts = SOUND_IN_LINE.split(text)
         return ''.join('{' + part + '}' if i % 2 else self.to_phonemes(part)[0] for i, part in enumerate(parts))
 
+    def word(self, text, phonemes):
+        take = self.pronounce['takes'].get(text)
+        if take == 'after yes':
+            audio = self.kokoro.create('jˈɛs. ' + phonemes, voice=VOICE, speed=0.88, is_phonemes=True)[0]
+            return np.asarray(after_pause(audio), dtype=np.float32)
+        for speed in [take] if take else WORD_SPEEDS:
+            audio = np.asarray(self.kokoro.create(phonemes, voice=VOICE, speed=speed, is_phonemes=True)[0], dtype=np.float32)
+            if take or not STARTS_WITHOUT_VOICE.match(phonemes) or clean_start(audio):
+                return audio
+        print('No clean start:', phonemes)
+        return audio
+
     def line(self, phonemes):
         """A line with a consonant in it, such as "The s says {z}.", is said in parts, with the recorded sound between."""
         parts = SOUND_IN_LINE.split(phonemes)
@@ -155,6 +191,8 @@ class Speaker:
     def record(self, kind, text, phonemes):
         if kind == 'line' and SOUND_IN_LINE.search(phonemes):
             return self.line(phonemes)
+        if kind == 'word':
+            return tidy(self.word(text, phonemes))
         taken = TAKEN.get(text) if kind == 'sound' else None
         audio = np.asarray(self.kokoro.create(phonemes, voice=VOICE, speed=TAKEN_SPEED if taken else SPEED,
                                               is_phonemes=True, trim=not taken)[0], dtype=np.float32)
@@ -184,7 +222,9 @@ def main():
         text = name if kind == 'sound' else text
         phonemes = speaker.phonemes(kind, text)
         # The name changes with the recording, so a browser never plays an old one.
-        settings = [VOICE, SPEED, phonemes]
+        settings = [VOICE, WORD_SPEEDS if kind == 'word' else SPEED, phonemes]
+        if kind == 'word':
+            settings.append(speaker.pronounce['takes'].get(text))
         for sound in [text] if kind == 'sound' else SOUND_IN_LINE.findall(phonemes):
             settings += [TAKEN.get(sound), TAKEN_SPEED, OPENED.get(sound), sound in CLIPPED]
         tag = hashlib.sha1(json.dumps(settings).encode()).hexdigest()[:6]
