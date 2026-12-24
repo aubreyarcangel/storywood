@@ -83,3 +83,4 @@ The list does not know what a line means. Read each new line, and look at or ima
 - **Does a problem in a story feel like a game, and end well for everyone?**
 - **Does a word have a second meaning, or sound like a rude one**, said out loud or with one letter changed?
 - **What do the wrong answers say?** A child reads and sees those too.
+- **Does it lean on a gender stereotype?** Nobody is rescued by a prince, and girls have their own adventures. See item 8 in `docs/content-review.md`.

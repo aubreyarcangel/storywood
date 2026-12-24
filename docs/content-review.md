@@ -17,6 +17,13 @@ not check. `npm run check` catches part of this and proves none of it.
    drawn as a light bulb. What a page shows late, such as boots, is in the earlier pictures too. The choices are easy to tell apart.
 6. **The story holds together.** Counts add up, a person is never *it*, and the child has just read the words that answer each question.
 7. **Easy to read.** The pages tell what happens. Quoted speech stays within the limit in `content/README.md`.
+8. **No gender stereotypes**, in words, wrong answers and pictures. Nobody is rescued by a prince: girls and women solve their own
+   problems and have their own adventures. Look at the whole set, not one line. Who leads, makes, fixes, explores and is brave, and who
+   only helps, dresses up, waits or is looked at? Are jobs, and *he* and *she*, shared out, animals
+   included? Nobody's things or clothes are there because of their gender, such as a purse for a girl. A
+   picture note says who a doctor, farmer or pilot is, so that it is not left to habit.
+9. **No royalty at all**: no king, queen, prince, princess, crown, throne or castle, in words, tiles, wrong answers, stories, spoken lines
+   or pictures. A sandcastle in the corner of a picture counts.
 
 ## As an American reading specialist
 
