@@ -131,6 +131,78 @@
     "width": 507,
     "height": 581
   },
+  "duck-hatching": {
+    "width": 291,
+    "height": 467
+  },
+  "duck-baby": {
+    "width": 350,
+    "height": 521
+  },
+  "duck-grown": {
+    "width": 471,
+    "height": 651
+  },
+  "chick-hatching": {
+    "width": 301,
+    "height": 461
+  },
+  "chick-baby": {
+    "width": 351,
+    "height": 501
+  },
+  "chick-grown": {
+    "width": 481,
+    "height": 639
+  },
+  "moth-hatching": {
+    "width": 267,
+    "height": 424
+  },
+  "moth-baby": {
+    "width": 430,
+    "height": 445
+  },
+  "moth-grown": {
+    "width": 620,
+    "height": 585
+  },
+  "hedgehog-hatching": {
+    "width": 308,
+    "height": 430
+  },
+  "hedgehog-baby": {
+    "width": 388,
+    "height": 467
+  },
+  "hedgehog-grown": {
+    "width": 509,
+    "height": 588
+  },
+  "kingfisher-hatching": {
+    "width": 289,
+    "height": 407
+  },
+  "kingfisher-baby": {
+    "width": 338,
+    "height": 476
+  },
+  "kingfisher-grown": {
+    "width": 456,
+    "height": 605
+  },
+  "mule-hatching": {
+    "width": 287,
+    "height": 546
+  },
+  "mule-baby": {
+    "width": 355,
+    "height": 626
+  },
+  "mule-grown": {
+    "width": 456,
+    "height": 764
+  },
   "inside-green": {
     "width": 1536,
     "height": 1024

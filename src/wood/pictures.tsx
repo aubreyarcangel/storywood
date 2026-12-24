@@ -10,7 +10,7 @@ import sizes from './pictures/sizes.json'
 
 type Picture = keyof typeof sizes
 type Land = 'green' | 'birch' | 'plum' | 'autumn'
-type Creature = 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl'
+type Creature = 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl' | 'duck' | 'chick' | 'moth' | 'hedgehog' | 'kingfisher' | 'mule'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 const fileOf = (picture: Picture): string => files[`./pictures/${picture}.webp`]!
@@ -68,7 +68,7 @@ export function MatArt({ clearing }: { clearing: ClearingId }) {
   )
 }
 
-/** The owner has not approved which creature belongs to which pattern. Each one's name uses its pattern. */
+/** The owner has not approved which creature belongs to which pattern. Each one's name uses its pattern: the hedgehog is Spike. */
 const CREATURES: Record<PatternId, Creature> = {
   'short-a': 'cat',
   'short-vowels': 'pig',
@@ -76,6 +76,12 @@ const CREATURES: Record<PatternId, Creature> = {
   a_e: 'snake',
   o_e: 'mole',
   ou: 'owl',
+  ck: 'duck',
+  ch: 'chick',
+  th: 'moth',
+  i_e: 'hedgehog',
+  ng: 'kingfisher',
+  u_e: 'mule',
 }
 
 /** A creature's three pictures are drawn to one scale, so its growing shows. */

@@ -138,11 +138,13 @@ export function insideClearing(width: number, nestCount: number): InsideClearing
         ? [[0.29, 0.42], [0.7, 0.55]]
         : [[0.5, 0.5]]
     : many
-      ? [[0.15, 0.5], [0.37, 0.6], [0.6, 0.5], [0.15, 0.82]]
+      ? nestCount === 3
+        ? [[0.2, 0.5], [0.5, 0.5], [0.8, 0.5]]
+        : [[0.14, 0.5], [0.38, 0.5], [0.62, 0.5], [0.86, 0.5]]
       : nestCount === 2
         ? [[0.2, 0.62], [0.48, 0.68]]
         : [[0.34, 0.64]]
-  const pond = tall ? { x: 0.5, y: 0.87 } : { x: 0.81, y: 0.8 }
+  const pond = tall ? { x: 0.5, y: 0.87 } : many ? { x: 0.5, y: 0.83 } : { x: 0.81, y: 0.8 }
   return {
     size: Math.min(1.35, width / (tall ? 560 : 920)) * (many ? 0.8 : 1),
     nests: places.slice(0, nestCount).map(([x, y]) => ({ x: x * width, y: y * HEIGHT })),

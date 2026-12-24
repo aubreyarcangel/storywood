@@ -26,6 +26,12 @@ const woodSheets = {
   'wood/creature-snake': ages('snake'),
   'wood/creature-mole': ages('mole'),
   'wood/creature-owl': ages('owl'),
+  'creatures/creature-duck': ages('duck'),
+  'creatures/creature-chick': ages('chick'),
+  'creatures/creature-moth': ages('moth'),
+  'creatures/creature-hedgehog': ages('hedgehog'),
+  'creatures/creature-kingfisher': ages('kingfisher'),
+  'creatures/creature-mule': ages('mule'),
 }
 
 const pages = (story: string, count: number) => Array.from({ length: count }, (_, i) => `stories/${story}-${i + 1}`)
@@ -44,8 +50,17 @@ export const sets: readonly PictureSet[] = [
       'stories/animals-2': ['pig', 'hen', 'fox', 'cat'],
       'stories/things-1': ['cake', 'dish', 'rope', 'hat'],
       'stories/things-2': ['box', 'log', 'net', 'bone', 'bed'],
+      'stories/things-3': ['bug', 'bus', 'van', 'shed'],
+      'stories/things-4': ['snake', 'robe', 'rug', 'rose'],
     },
-    scenes: [...pages('the-cake', 5), ...pages('the-loud-cave', 10)],
+    scenes: [
+      ...pages('the-cake', 5),
+      ...pages('the-loud-cave', 10),
+      ...pages('got-you', 5),
+      ...pages('hop-in', 5),
+      ...pages('snake-at-the-shop', 10),
+      ...pages('the-note', 10),
+    ],
     sceneWidth: 1280,
   },
 ]
