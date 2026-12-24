@@ -25,7 +25,8 @@ const unreachable = (page: Page) =>
       const box = el.getBoundingClientRect()
       const reached = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
       if (!reached || !(el.contains(reached) || reached.contains(el))) problems.push(`${name} cannot be tapped`)
-      if (box.left < 0 || box.right > innerWidth + 1) problems.push(`${name} runs off the side`)
+      // The wood's drawings may lose a leaf at the edge. Their middles are checked above.
+      if (!el.matches('.tap') && (box.left < 0 || box.right > innerWidth + 1)) problems.push(`${name} runs off the side`)
       // Words in a line of reading are as big as the text.
       if (!el.matches('.sounded-word') && Math.min(box.width, box.height) < 40) problems.push(`${name} is too small for a finger`)
     }
@@ -124,14 +125,16 @@ test('the first tap plays the recorded sounds, one after another', async ({ page
     const played: string[] = []
     Object.assign(window, { played })
     const play = HTMLMediaElement.prototype.play
+    const heard = new WeakSet<HTMLMediaElement>()
     HTMLMediaElement.prototype.play = function () {
-      if (!this.src.startsWith('data:')) this.addEventListener('ended', () => played.push(this.currentSrc.replace(/^.*\//, '')), { once: true })
+      if (!heard.has(this)) this.addEventListener('ended', () => played.push(this.currentSrc.replace(/^.*\/voice\/|\..*$/g, '')))
+      heard.add(this)
       return play.call(this)
     }
   })
   await page.goto('/#/pattern/short-a')
   await page.getByRole('button', { name: 'cat', exact: true }).tap()
-  await expect.poll(() => page.evaluate(() => (window as unknown as { played: string[] }).played)).toEqual(['k.mp3', 'a.mp3', 't.mp3', 'cat.mp3'])
+  await expect.poll(() async () => (await page.evaluate(() => (window as unknown as { played: string[] }).played)).filter((name) => !name.startsWith('data:'))).toEqual(['sound/k', 'sound/a', 'sound/t', 'word/cat'])
 })
 
 test('it can be added to the home screen as an app of its own', async ({ page, request }) => {
