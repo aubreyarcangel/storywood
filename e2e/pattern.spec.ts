@@ -105,6 +105,58 @@ test('a child hears the words that break the rule', async ({ page }) => {
   await expect(button(page, 'Next')).toBeVisible()
 })
 
+test('the words that break the rule wait for a lesson that went well', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openAfter(page, 'o_e', 6, { pair: 2, chain: 0 })
+  await expect(page.locator('.lesson-words')).toBeVisible()
+  const words = page.locator('.sounded-word')
+  for (let i = 0; i < (await words.count()); i++) {
+    await words.nth(i).click()
+    await expect(page.locator('[data-tapped]')).toHaveCount(i + 1)
+  }
+  await button(page, 'Next').click()
+  await expect(page.locator('.tricky-word, .sentence').first()).toBeVisible()
+  expect((await voice.spoken()).join()).not.toContain('Surprise!')
+})
+
+test('misses in the pairs and chains are kept with the place, each question once', async ({ page }) => {
+  const voice = await giveVoice(page)
+  // Always the last choice, so the same words and tiles come up.
+  await page.addInitScript(() => (Math.random = () => 0.999))
+  await openAfter(page, 'o_e', 0)
+  const asked = async (kind: string) => new RegExp(`^${kind} (\\w+)\\.$`).exec((await voice.spoken()).at(-1) ?? '')?.[1]
+  const misses = () => page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.patterns.o_e.place.misses)
+  // Every pair is missed, and missed again when it comes back.
+  const pairs = new Set<string>()
+  while (!(await page.locator('.board').isVisible())) {
+    const word = await asked('Tap')
+    const card = page.locator('.word-card[aria-disabled=false]:not([data-wrong])')
+    if (word && (await card.count()) === 2) {
+      pairs.add((await page.locator('.word-card').allTextContents()).sort().join())
+      await page.locator('.word-card').filter({ hasNotText: new RegExp(`^${word}$`) }).click()
+      await expect(page.locator('.word-card[data-hinted]')).toBeVisible()
+      await page.locator('.word-card[data-hinted]').click()
+    }
+    await page.waitForTimeout(40)
+  }
+  expect(await misses()).toEqual({ pair: pairs.size, chain: 0 })
+
+  // Tries whatever comes first, so some changes in the chain are missed, some more than once.
+  const missed = new Set<string>()
+  while (!(await page.locator('.read-words').isVisible())) {
+    const word = await asked('Make')
+    const choices = '.board:not([data-made]) button, .question:has(.board:not([data-made])) .tile'
+    const hinted = page.locator(choices).and(page.locator('[data-hinted]'))
+    const next = (await hinted.count()) > 0 ? hinted : page.locator(choices).and(page.locator(':not([data-wrong])')).first()
+    if (word || (await hinted.count()) > 0) await next.click({ timeout: 1000 }).catch(() => {})
+    const missedAt = await page.evaluate(() => document.querySelector('.question:has([data-wrong]) .board:not([data-made])')?.getAttribute('aria-label'))
+    if (missedAt) missed.add(missedAt)
+    await page.waitForTimeout(40)
+  }
+  expect(missed.size).toBeGreaterThan(0)
+  expect(await misses()).toEqual({ pair: pairs.size, chain: missed.size })
+})
+
 test('a child who stops partway goes on from there the same day', async ({ page }) => {
   await giveVoice(page)
   await page.goto('/#/pattern/short-a')
@@ -170,18 +222,18 @@ test('a wrong tile never lands, and the right one can be dragged', async ({ page
 })
 
 /** Opens a pattern after so many steps past its lesson, as if the child had stopped there earlier today. */
-async function openAfter(page: Page, id: string, stepsDone: number) {
-  await page.addInitScript(({ id, stepsDone }) => {
+async function openAfter(page: Page, id: string, stepsDone: number, misses?: { pair: number; chain: number }) {
+  await page.addInitScript(({ id, stepsDone, misses }) => {
     const now = new Date()
     const on = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
     const pattern = {
       metOn: on, metBy: 'lesson', practicedOn: on, steps: 0, gapFrom: on, passedCheck: false, wantsPractice: false,
-      readings: [], misreadings: 0, place: { on, stepsDone },
+      readings: [], misreadings: 0, place: { on, stepsDone, misses },
     }
     const record = { patterns: { [id]: pattern }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
     const children = [{ id: 'x', name: 'Ada', addedOn: on, record }]
     localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
-  }, { id, stepsDone })
+  }, { id, stepsDone, misses })
   await page.goto(`/#/pattern/${id}`)
 }
 
