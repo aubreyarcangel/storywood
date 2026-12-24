@@ -534,17 +534,15 @@
     {
       "id": "y_to_i-4",
       "approval": "approved",
-      "text": "The ladies are on the stage.",
+      "text": "The ladies are in the boat.",
       "pattern": "y_to_i",
       "patternWords": [
         "ladies"
       ],
       "needs": [
         "short-vowels",
-        "a_e",
-        "start-blends",
         "open",
-        "soft_g",
+        "oa",
         "tiger",
         "y_to_i"
       ],
@@ -555,8 +553,8 @@
       "picture": {
         "kind": "scene",
         "who": "ladies",
-        "relation": "on",
-        "place": "stage"
+        "relation": "in",
+        "place": "boat"
       },
       "wrong": [
         {
@@ -565,8 +563,8 @@
           "picture": {
             "kind": "scene",
             "who": "lady",
-            "relation": "on",
-            "place": "stage"
+            "relation": "in",
+            "place": "boat"
           }
         },
         {
@@ -575,18 +573,18 @@
           "picture": {
             "kind": "scene",
             "who": "puppies",
-            "relation": "on",
-            "place": "stage"
+            "relation": "in",
+            "place": "boat"
           }
         },
         {
-          "from": "stage",
-          "to": "slide",
+          "from": "boat",
+          "to": "barn",
           "picture": {
             "kind": "scene",
             "who": "ladies",
-            "relation": "on",
-            "place": "slide"
+            "relation": "in",
+            "place": "barn"
           }
         }
       ]
@@ -879,20 +877,19 @@
     {
       "id": "y_to_i-10",
       "approval": "approved",
-      "text": "The ladies and the ponies dance on the stage.",
+      "text": "The ladies and the ponies race on the beach.",
       "pattern": "y_to_i",
       "patternWords": [
         "ladies",
         "ponies"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "a_e",
-        "start-blends",
+        "ch",
         "open",
+        "ea",
         "soft_c",
-        "soft_g",
         "tiger",
         "y_to_i"
       ],
@@ -902,7 +899,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "ladies-and-ponies-dance-on-stage"
+        "id": "ladies-and-ponies-race-on-beach"
       },
       "wrong": [
         {
@@ -910,7 +907,7 @@
           "to": "bunnies",
           "picture": {
             "kind": "drawn",
-            "id": "bunnies-and-ponies-dance-on-stage"
+            "id": "bunnies-and-ponies-race-on-beach"
           }
         },
         {
@@ -918,15 +915,15 @@
           "to": "puppies",
           "picture": {
             "kind": "drawn",
-            "id": "ladies-and-puppies-dance-on-stage"
+            "id": "ladies-and-puppies-race-on-beach"
           }
         },
         {
-          "from": "stage",
-          "to": "beach",
+          "from": "beach",
+          "to": "bridge",
           "picture": {
             "kind": "drawn",
-            "id": "ladies-and-ponies-dance-on-beach"
+            "id": "ladies-and-ponies-race-on-bridge"
           }
         }
       ]

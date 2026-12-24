@@ -433,7 +433,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The puppies are in the basket. | bathtub |
 | The bunnies are on the bench. | bed |
 | The ponies are in the barn. | boat |
-| The ladies are on the stage. | slide |
+| The ladies are in the boat. | barn |
 | The candies are in the jar. | candy, cookies, bag |
 | The puppies are on the couch. | cloud |
 | The ponies are in the field. | fort |

@@ -256,11 +256,11 @@ All four cards have the same size, place and light. The first card fits the sent
 3. pigs for the puppies.
 4. above box-shut.
 
-"The ladies and the ponies dance on the stage." cards/y_to_i-10.png
-1. ladies and ponies on stage, each leaning another way, one foot up.
+"The ladies and the ponies race on the beach." cards/y_to_i-10.png
+1. ladies and ponies side by side on the beach, all leaning forward the same way, one foot up, everyone level.
 2. bunnies for the ladies.
 3. puppies for the ponies.
-4. on beach.
+4. on the bridge.
 
 "The doctor and the sailor eat dinner." cards/er_end-9.png
 1. doctor and sailor behind the table, a dinner and a fork in front of each.
