@@ -3,10 +3,14 @@ import { expect, type Page } from '@playwright/test'
 
 export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 
+/** Waits until taps count: a screen that has just opened takes none, in case they are the end of a double tap. */
+export const opened = (page: Page) => expect(page.locator('.arriving')).toHaveCount(0)
+
 /** Makes the lesson's words: puts the letters in, and takes them off when asked. */
 export async function makeWords(page: Page, look: (name: string) => Promise<void> = async () => {}) {
   const board = page.locator('.board[data-does]')
   await expect(board).toBeVisible()
+  await opened(page)
   while (await board.isVisible()) {
     const tile = page.locator('.question:has([data-does]) .tile[data-hinted]')
     if (await tile.isVisible()) {
