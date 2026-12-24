@@ -188,6 +188,60 @@ test('with no sound on coming back, the first tap asks again and answers nothing
   await expect.poll(async () => (await voice.spoken())[before + 1]).toMatch(/^Yes/)
 })
 
+test('while the iPad holds the sound back, a quick tap or a drag asks again and answers nothing', async ({ page }) => {
+  const voice = await giveVoice(page)
+  const question = await firstQuestion(page, voice)
+  const right = page.getByRole('button', { name: question.replace(/^Tap |\.$/g, ''), exact: true })
+  const box = (await right.boundingBox())!
+  const drag = async () => {
+    await page.mouse.move(box.x + 30, box.y + 30)
+    await page.mouse.down()
+    await page.mouse.move(box.x + 80, box.y + 60, { steps: 3 })
+    await page.mouse.up()
+  }
+  for (const touch of [() => right.click(), drag]) {
+    await setHidden(page, true)
+    await voice.hang(true)
+    await setHidden(page, false)
+    const before = (await voice.spoken()).length
+    await voice.hang(false)
+    await touch()
+    await expect.poll(async () => (await voice.spoken()).slice(before)).toEqual([question])
+    expect(await voice.spoken()).not.toContainEqual(expect.stringMatching(/^Yes/))
+  }
+  await right.click()
+  await expect.poll(voice.spoken).toContainEqual(expect.stringMatching(/^Yes/))
+})
+
+test('after coming back in silence, a letter tile can be dragged again after one try', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.addInitScript(() => (Math.random = () => 0.999))
+  await firstQuestion(page, voice)
+  while (!(await page.locator('.tile').first().isVisible())) {
+    await page.locator('.word-card[aria-disabled=false]:not([data-wrong])').first().click({ timeout: 500 }).catch(() => {})
+  }
+  const tile = page.getByRole('button', { name: 'h', exact: true })
+  const middle = async (what: typeof tile) => {
+    const box = (await what.boundingBox())!
+    return [box.x + box.width / 2, box.y + box.height / 2] as const
+  }
+  const dragToBoard = async () => {
+    await page.mouse.move(...(await middle(tile)))
+    await page.mouse.down()
+    await page.mouse.move(...(await middle(page.locator('.board'))), { steps: 5 })
+    await page.mouse.up()
+  }
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toMatch(/hat/)
+  await setHidden(page, true)
+  await voice.hang(true)
+  await setHidden(page, false)
+  await dragToBoard()
+  await expect(page.getByRole('img', { name: 'hat' })).toHaveCount(0)
+  await voice.hang(false)
+  await dragToBoard()
+  await expect(page.getByRole('img', { name: 'hat' })).toBeVisible()
+})
+
 test('a story question is asked again too', async ({ page }) => {
   const voice = await giveVoice(page)
   await addChild(page, 'Ada')
@@ -201,6 +255,42 @@ test('a story question is asked again too', async ({ page }) => {
   expect(await voice.spoken()).not.toContain(question)
   await setHidden(page, false)
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe(question)
+
+  // Answered while it is being asked again, it is not asked once more, and Next works at once.
+  await setHidden(page, true)
+  await setHidden(page, false)
+  await expect.poll(async () => (await voice.spoken()).filter((said) => said === question)).toHaveLength(2)
+  await page.getByRole('button', { name: 'pig', exact: true }).click()
+  await voice.hang(true)
+  await setHidden(page, true)
+  await setHidden(page, false)
+  await page.getByRole('button', { name: 'Next', exact: true }).click()
+  await expect(page.locator('.story-ask h1')).not.toHaveText(question)
+})
+
+test('a question about a sentence is asked again, and going back to reading is never held up', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/sentences/short-a')
+  const readIt = page.getByRole('button', { name: 'I read it!' })
+  await expect(async () => {
+    if (!(await readIt.isVisible())) await page.getByRole('button', { name: 'Next' }).click({ timeout: 300 })
+    expect(await readIt.isVisible()).toBe(true)
+  }).toPass({ intervals: [50] })
+
+  await page.getByRole('button', { name: 'Make a silly sentence' }).click()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toMatch(/^Who/)
+  await voice.hang(true)
+  await setHidden(page, true)
+  await setHidden(page, false)
+  await page.getByRole('button', { name: 'Back to reading' }).click()
+  await voice.hang(false)
+
+  await readIt.click()
+  const asked = async () => (await voice.spoken()).filter((said) => said === 'Which picture is it?').length
+  await expect.poll(asked).toBe(1)
+  await setHidden(page, true)
+  await setHidden(page, false)
+  await expect.poll(asked).toBe(2)
 })
 
 test('the first tap plays the recorded sounds, one after another', async ({ page, browserName }) => {

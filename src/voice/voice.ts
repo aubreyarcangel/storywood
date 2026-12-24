@@ -19,6 +19,10 @@ let player: HTMLAudioElement | undefined
 let utterance: SpeechSynthesisUtterance | undefined
 let turn = 0
 let stopCurrent: (() => void) | undefined
+let started = 0
+
+/** How many times anything has begun to sound. It tells whether the iPad is giving sound since some moment. */
+export const soundsStarted = (): number => started
 
 /** A tenth of a second of nothing. */
 const SILENT_CLIP = `data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACA${'gICA'.repeat(266)}gA==`
@@ -111,6 +115,7 @@ function playClip(url: string): Promise<boolean> {
       finish(false)
     }
     audio.onplaying = () => {
+      started += 1
       clearTimeout(silence)
       clearTimeout(ending)
       // Locking an iPad or taking a call can pause a recording for good. The child then has to be able to ask again.
@@ -145,6 +150,7 @@ function playDeviceVoice(text: string): Promise<boolean> {
       speechSynthesis.cancel()
     }
     utterance.onstart = () => {
+      started += 1
       clearTimeout(silence)
       // Some browsers never say that it ended. This is far longer than the words take.
       ending = setTimeout(() => finish(true), 4000 + text.length * 200)

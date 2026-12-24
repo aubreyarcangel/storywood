@@ -5,10 +5,10 @@ import { useAskAgain } from './useAskAgain'
 
 /**
  * Asks something out loud when the screen opens, and again when the child wants. `heard` turns true once the child has
- * heard all of it. Until then nothing may be answered or scored. Until it is `answered`, a child who leaves the app and comes
- * back hears it again.
+ * heard all of it. Until then nothing may be answered or scored. A child who leaves the app and comes back hears it
+ * again until it is `answered`. Without that, there is nothing to answer, and it is said again only if they had not heard it all.
  */
-export function usePrompt(speech: readonly Speech[], answered = false) {
+export function usePrompt(speech: readonly Speech[], answered?: boolean) {
   const [heard, setHeard] = useState(false)
   const [unheard, setUnheard] = useState(false)
   const latest = useRef(speech)
@@ -29,7 +29,7 @@ export function usePrompt(speech: readonly Speech[], answered = false) {
     return hush
   }, [ask])
 
-  useAskAgain(ask, answered)
+  useAskAgain(ask, answered ?? heard)
 
   return { heard, unheard, ask: () => void ask() }
 }

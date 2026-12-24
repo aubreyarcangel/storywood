@@ -121,7 +121,7 @@ export function SillySentence({ pieces, record, first = '', onDone }: Props) {
           {lines.another}
         </StepButton>
       )}
-      <button type="button" className="quiet-button" onClick={onDone}>
+      <button type="button" className="quiet-button" data-way-out onClick={onDone}>
         {lines.backToReading}
       </button>
     </div>
