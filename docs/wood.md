@@ -64,7 +64,7 @@ approved these. For *short i, o, u* and *e* the owner approved a *chimp*, a *dog
 
 ## Pictures
 
-`docs/art/wood/` holds the pictures as they were made, except the treehouse room, which is in `docs/art/stories/`. `npm run pictures` cuts them into `src/wood/pictures/`, as
+`docs/art/wood/` holds the pictures as they were made, except the treehouse room, which is in `docs/art/stories/`. `npm run pictures` cuts them into `src/wood/pictures/`, with a small copy (`-small`) of each creature for the whole wood, as
 `tools/pictures/sheets.ts` lists them, and `src/wood/pictures.tsx` says how big each piece is and what it stands on.
 
 Patterns, later checks and the starting check show a clearing's picture behind them, and their boards and tiles are the wood's own maple. The sentence screens

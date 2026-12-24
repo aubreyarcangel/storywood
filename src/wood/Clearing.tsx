@@ -107,8 +107,8 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
         <Tap name={placeNames.sentences} x={pond.x} y={pond.y} size={size} onTap={() => onGo({ place: 'sentences', ...(home && { id: home.id }) })}>
           <PondArt lily={hasLily(record, catalog, patterns)} />
         </Tap>
-        {lantern && <Lantern screen={clearing} at={lit} size={lanternSize} width={width} />}
       </svg>
+      {lantern && <Lantern screen={clearing} at={lit} size={lanternSize} width={width} />}
     </main>
   )
 }

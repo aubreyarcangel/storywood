@@ -2,11 +2,11 @@
  * The wood's pictures: felt and carved wood, cut out of the sheets in `docs/art/` by `npm run pictures`. Each piece is drawn around
  * the point where it stands, so `layout.ts` decides where and this file decides how big.
  */
-import type { ReactNode } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import type { ClearingId, PatternId } from '../content/types'
 import type { PatternView } from '../record'
 import { type Piece as Cutout, pieceNamed } from '../activities/pieces/pieces'
-import { LANTERN, MIX, signWithPicture } from './layout'
+import { MIX, signWithPicture } from './layout'
 import sizes from './pictures/sizes.json'
 
 type Picture = keyof typeof sizes
@@ -32,17 +32,51 @@ const LANDS: Record<ClearingId, Land> = {
 /** A clearing seen from inside, for a screen that sets its own size. */
 export const clearingPicture = (clearing: ClearingId): string => fileOf(`inside-${LANDS[clearing]}`)
 
-/** Fetches what the other screens show, so that a clearing is not empty for a moment when a child walks in. */
-export function fetchAhead(clearings: Iterable<ClearingId>) {
-  new Image().src = fileOf('treehouse-room')
-  for (const clearing of clearings) new Image().src = clearingPicture(clearing)
+/** Full pictures that have been fetched. */
+const arrived = new Set<string>()
+
+/** Fetches a picture. One that cannot be fetched counts as done, so that nothing waits for it. */
+function fetchPicture(file: string): Promise<void> {
+  if (arrived.has(file)) return Promise.resolve()
+  return new Promise((done) => {
+    const picture = new Image()
+    picture.onload = () => {
+      arrived.add(file)
+      done()
+    }
+    picture.onerror = () => done()
+    picture.src = file
+  })
+}
+
+/**
+ * Fetches what the other screens show, so that a clearing is not empty for a moment when a child walks in. It waits for every picture in
+ * the wood, which would otherwise share a slow connection with it. Calling what it returns stops it from fetching more.
+ */
+export function fetchAhead(wood: Element, clearings: Iterable<ClearingId>, creatures: readonly Pick<NestProps, 'pattern' | 'stage'>[]): () => void {
+  let stopped = false
+  const shown = new Set([...wood.querySelectorAll('image')].map((image) => image.href.baseVal))
+  const rest = [
+    [fileOf('treehouse-room'), ...[...clearings].map(clearingPicture)],
+    creatures.map(({ pattern, stage }) => fileOf(creatureAt(pattern, stage))),
+  ]
+  const fetchInTurn = async () => {
+    for (const files of [[...shown], ...rest]) {
+      if (stopped) return
+      await Promise.all(files.map(fetchPicture))
+    }
+  }
+  void fetchInTurn()
+  return () => {
+    stopped = true
+  }
 }
 
 /** A picture `width` wide, with the middle of its bottom edge at `foot`. */
-function Piece({ picture, width, foot = 0 }: { picture: Picture; width: number; foot?: number }) {
+function Piece({ picture, file = fileOf(picture), width, foot = 0 }: { picture: Picture; file?: string; width: number; foot?: number }) {
   const { width: across, height: up } = sizes[picture]
   const height = (width * up) / across
-  return <image href={fileOf(picture)} x={-width / 2} y={foot - height} width={width} height={height} />
+  return <image href={file} x={-width / 2} y={foot - height} width={width} height={height} />
 }
 
 /** The dark felt that the whole wood stands on. */
@@ -120,11 +154,24 @@ export const CREATURES: Record<PatternId, Creature> = {
 /** A creature's three pictures are drawn to one scale, so its growing shows. */
 const CREATURE_SCALE = 0.29
 
-function CreatureArt({ pattern, stage }: { pattern: PatternId; stage: PatternView['creature'] }) {
-  const creature = CREATURES[pattern] ?? 'owl'
-  if (stage === 'egg') return <Piece picture={`${creature}-egg`} width={74} foot={24} />
-  const picture: Picture = `${creature}-${({ baby: 'hatching', growing: 'baby', grown: 'grown' } as const)[stage]}`
-  return <Piece picture={picture} width={sizes[picture].width * CREATURE_SCALE} foot={30} />
+function creatureAt(pattern: PatternId, stage: PatternView['creature']): Picture {
+  return `${CREATURES[pattern] ?? 'owl'}-${({ egg: 'egg', baby: 'hatching', growing: 'baby', grown: 'grown' } as const)[stage]}`
+}
+
+function CreatureArt({ pattern, stage, fromAbove }: Pick<NestProps, 'pattern' | 'stage' | 'fromAbove'>) {
+  const picture = creatureAt(pattern, stage)
+  const full = fileOf(picture)
+  // An egg has no small copy. It is small already.
+  const small = files[`./pictures/${picture}-small.webp`] ?? full
+  const [, setFetched] = useState('')
+  const waits = !fromAbove && small !== full && !arrived.has(full)
+  // The small copy, which the wood has shown, stands in until the full picture is here.
+  useEffect(() => {
+    if (waits) void fetchPicture(full).then(() => setFetched(full))
+  }, [waits, full])
+  const file = fromAbove || waits ? small : full
+  if (stage === 'egg') return <Piece picture={picture} width={74} foot={24} />
+  return <Piece picture={picture} file={file} width={sizes[picture].width * CREATURE_SCALE} foot={30} />
 }
 
 interface NestProps {
@@ -132,10 +179,12 @@ interface NestProps {
   stage: PatternView['creature']
   /** The creature is not as the child last saw it. */
   changed?: boolean
+  /** Seen in the whole wood, where creatures are small. */
+  fromAbove?: boolean
 }
 
 /** A creature sitting in its nest: the nest's near rim is drawn again in front of it. */
-export function NestArt({ pattern, stage, changed = false }: NestProps) {
+export function NestArt({ pattern, stage, changed = false, fromAbove = false }: NestProps) {
   const nest: ReactNode = <Piece picture="nest" width={176} foot={74} />
   return (
     <>
@@ -145,7 +194,7 @@ export function NestArt({ pattern, stage, changed = false }: NestProps) {
       <ellipse cy="62" rx="94" ry="24" fill="var(--wood-deep)" opacity=".22" />
       {nest}
       <g className={changed ? 'creature-changed' : undefined}>
-        <CreatureArt pattern={pattern} stage={stage} />
+        <CreatureArt pattern={pattern} stage={stage} fromAbove={fromAbove} />
       </g>
       <g clipPath="url(#nest-rim)">{nest}</g>
     </>
@@ -238,9 +287,13 @@ export function TreehouseArt() {
   )
 }
 
-export function LanternArt() {
+export const lanternPicture = fileOf('lantern')
+
+/** The light around the lantern. It has a drawing of its own because it never stops glowing: inside the wood's drawing, the whole wood would be
+ *  painted again for every step. */
+export function LanternLight() {
   return (
-    <>
+    <svg className="lantern-light" viewBox="-150 -150 300 300" aria-hidden="true">
       <defs>
         <radialGradient id="lantern-light">
           <stop offset="0" stopColor="#ffe98f" stopOpacity=".95" />
@@ -248,8 +301,7 @@ export function LanternArt() {
           <stop offset="1" stopColor="#ffd65c" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <circle className="lantern-light" cy="-74" r="150" fill="url(#lantern-light)" />
-      <Piece picture="lantern" width={LANTERN.width} foot={-LANTERN.foot} />
-    </>
+      <circle r="150" fill="url(#lantern-light)" />
+    </svg>
   )
 }

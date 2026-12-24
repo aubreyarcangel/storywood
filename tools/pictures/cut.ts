@@ -118,9 +118,13 @@ async function shrinkScene(name: string, widest: number): Promise<Piece> {
   return { file: `${name.replace(/^.*\//, '')}.webp`, webp, width: info.width, height: info.height }
 }
 
+async function smallCopy({ file, webp }: Piece, width: number): Promise<Omit<Piece, 'width' | 'height'>> {
+  return { file: file.replace('.webp', '-small.webp'), webp: await sharp(webp).resize({ width }).webp({ quality: 86, alphaQuality: 95 }).toBuffer() }
+}
+
 // Everything is cut before anything is written.
 const cut = await Promise.all(
-  sets.map(async ({ to, sheets, scenes, sceneWidth, cards = {}, several = {}, eggs }) => {
+  sets.map(async ({ to, sheets, scenes, sceneWidth, cards = {}, several = {}, eggs, small }) => {
     const pieces = (
       await Promise.all([
         ...Object.entries(sheets).filter(([file]) => made(file)).map(([file, names]) => cutSheet(file, names, eggs)),
@@ -129,15 +133,17 @@ const cut = await Promise.all(
       ])
     ).flat()
     const gathered = await Promise.all(Object.entries(several).map(([name, group]) => gather(name, group, pieces)))
-    return { to, pieces: [...pieces, ...gathered.flat()] }
+    const all = [...pieces, ...gathered.flat()]
+    const copies = small ? all.filter(({ file }) => small.of.test(file.replace('.webp', ''))).map((piece) => smallCopy(piece, small.width(piece.width))) : []
+    return { to, pieces: all, copies: await Promise.all(copies) }
   }),
 )
 
-for (const { to, pieces } of cut) {
+for (const { to, pieces, copies } of cut) {
   await mkdir(to, { recursive: true })
-  await Promise.all(pieces.map(({ file, webp }) => writeFile(`${to}/${file}`, webp)))
+  await Promise.all([...pieces, ...copies].map(({ file, webp }) => writeFile(`${to}/${file}`, webp)))
   const sizes = Object.fromEntries(pieces.map(({ file, width, height }) => [file.replace('.webp', ''), { width, height }]))
   await writeFile(`${to}/sizes.json`, `${JSON.stringify(sizes, null, 2)}\n`)
-  const kilobytes = Math.round(pieces.reduce((sum, { webp }) => sum + webp.length, 0) / 1024)
+  const kilobytes = Math.round([...pieces, ...copies].reduce((sum, { webp }) => sum + webp.length, 0) / 1024)
   console.log(`${to}: ${pieces.length} pictures, ${kilobytes} KB`)
 }

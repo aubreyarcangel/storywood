@@ -140,6 +140,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
 | Hearing a question again in the middle of a word left its letters lit | `pattern.spec.ts` |
 | The thread around *jumping* crossed the tails of its letters at the end of a lesson | `pattern.spec.ts` |
+| The first screen fetched large pictures it showed small, and pictures for other screens at the same time, so it would have become slow with every lesson | `speed.spec.ts`, `small.test.ts` |
+| The lantern's glow was part of the wood's drawing, so all of it was painted again many times a second | `speed.spec.ts` |
 
 ### Building and saving
 
