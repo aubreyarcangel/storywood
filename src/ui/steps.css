@@ -1,6 +1,8 @@
 /* A screen that goes in steps, with the trail on top. */
 .in-steps {
   display: grid;
+  /* Never wider than the screen. In Safari a long trail would otherwise widen the page before it shrinks its dots. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   min-height: 100dvh;
   padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom))
