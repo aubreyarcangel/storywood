@@ -94,6 +94,9 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Negative or rude words, and wrong tiles that make them | `content/check.mjs`, `kind-words.test.ts` |
 | A picture or a line was unkind with no bad word in it: a hen in a net | read-through |
 | "Negative" was read too narrowly, so stereotypes, royalty and people came out one at a time, after the owner objected to each | `docs/what-storywood-is.md`, content 1 and 8 |
+| Building a sentence let a truck go on a pig, by the extra word *on* | `build.test.ts` |
+| Two chimps were told apart by brown and black | content 1 and 9 |
+| A wrong picture showed two animals singing where they also seemed to wait, as the sentence says | content 2 |
 | Pictures with boots but no feet were recommended to the owner | content 5 |
 | Hundreds of sentences and pictures had people in them before the owner was asked who lives in Storywood | "Before you make a batch" in `AGENTS.md` |
 | The start of a word, half spelled, was a bad word | `kind-words.test.ts` |
@@ -139,7 +142,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 
 | What went wrong | Guard |
 |---|---|
-| Joining two copies of a child's progress dropped a miss | `tricky-words.test.ts` for words, `parts.test.ts` for patterns, checked or misread |
+| Joining two copies of a child's progress dropped a miss, or a practice that misreading asked for | `tricky-words.test.ts` for words, `parts.test.ts` for patterns, checked or misread |
 | Reading first allowed four checks in a row | `offer.test.ts` |
 | GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
 | Safari's engine crashed in tests when a recording was loaded and dropped at once | `fakeVoice.ts` loads none |

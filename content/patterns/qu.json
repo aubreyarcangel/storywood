@@ -745,7 +745,7 @@
     },
     {
       "id": "qu-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck can quack at the squid.",
       "pattern": "qu",
       "patternWords": [

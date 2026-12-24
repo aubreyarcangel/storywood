@@ -675,6 +675,14 @@
     "width": 560,
     "height": 560
   },
+  "cub-can-kiss-cat": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-and-mule-sang-tune": {
+    "width": 560,
+    "height": 560
+  },
   "dog-can-dash-to-shed": {
     "width": 560,
     "height": 560
@@ -699,11 +707,19 @@
     "width": 560,
     "height": 560
   },
+  "dog-can-sing-on-swing": {
+    "width": 560,
+    "height": 560
+  },
   "dog-found-house": {
     "width": 560,
     "height": 560
   },
   "dog-found-mouse": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-found-owl": {
     "width": 560,
     "height": 560
   },
@@ -723,11 +739,27 @@
     "width": 560,
     "height": 560
   },
+  "duck-can-nap-on-swing": {
+    "width": 560,
+    "height": 560
+  },
   "duck-can-pick-rock": {
     "width": 560,
     "height": 560
   },
   "duck-can-pick-rose": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-can-quack-at-skunk": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-can-sing-on-slide": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-can-sing-on-swing": {
     "width": 560,
     "height": 560
   },
@@ -803,6 +835,14 @@
     "width": 560,
     "height": 560
   },
+  "pig-and-cow-sang-tune": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-and-duck-sang-tune": {
+    "width": 560,
+    "height": 560
+  },
   "pig-and-mule-sang-tune": {
     "width": 560,
     "height": 560
@@ -828,6 +868,22 @@
     "height": 560
   },
   "rat-and-cat-nap": {
+    "width": 560,
+    "height": 560
+  },
+  "seal-and-bee-dream-on-beach": {
+    "width": 560,
+    "height": 560
+  },
+  "seal-and-bee-dream-on-bench": {
+    "width": 560,
+    "height": 560
+  },
+  "seal-and-bee-sing-on-beach": {
+    "width": 560,
+    "height": 560
+  },
+  "sheep-and-bee-dream-on-beach": {
     "width": 560,
     "height": 560
   },

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
+import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
 import { fillWordBook, makeWords, madeEveryShortA } from './play'
 import { expectReadable } from './readable'
@@ -30,6 +31,7 @@ const padLikeAnIPad = (page: Page) =>
  * or is a button whose picture is squeezed small. It pads the page's buttons as an iPad does first.
  */
 const layoutProblems = async (page: Page) => {
+  await arrived(page)
   await padLikeAnIPad(page)
   return page.evaluate(() => {
     const problems: string[] = []
