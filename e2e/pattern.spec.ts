@@ -145,6 +145,28 @@ test('a child who stops partway goes on from there the same day', async ({ page 
   await expect(page.locator('.pair')).toBeVisible()
 })
 
+test('a word that does not work with the usual sound is tried with its other one', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.addInitScript(() => {
+    const on = `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}-${String(new Date().getDate()).padStart(2, '0')}`
+    const ou = {
+      metOn: on, metBy: 'lesson', practicedOn: on, steps: 0, gapFrom: on, passedCheck: false, wantsPractice: false,
+      readings: [], misreadings: 0, place: { on, stepsDone: 6 },
+    }
+    const record = { patterns: { ou }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
+    const children = [{ id: 'x', name: 'Ada', addedOn: on, record }]
+    localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
+  })
+  await page.goto('/#/pattern/ou')
+  await expect.poll(voice.spoken).toContain('Tap each word to hear it.')
+  await button(page, 'snow').click()
+  await expect(page.locator('[data-tapped]')).toHaveCount(1)
+  expect((await voice.spoken()).slice(-8)).toEqual([
+    '/s/', '/n/', '/ow/', 'ow did not make a word. Try its other sound: oh.', '/s/', '/n/', '/oh/', 'snow',
+  ])
+  if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${test.info().project.name}-other.png` })
+})
+
 test('a wrong tile never lands, and the right one can be dragged', async ({ page }) => {
   await giveVoice(page)
   // Always the first choice, so the same chain and tiles come up.
