@@ -72,6 +72,12 @@ export function sillyText({ who, relation, place }: Silly): string {
   return `The ${who.word.text} is ${relation} the ${place.word.text}.`
 }
 
+/** A finished sentence as the voice says it. It is recorded in two halves, because whole there would be 1,600 of them. */
+export const sillyHalves = ({ who, relation, place }: Required<Silly>): [string, string] => [
+  `The ${who.word.text} is ${relation}`,
+  `the ${place.word.text}.`,
+]
+
 /** The picture of a finished sentence. */
 export const sillyPicture = ({ who, relation, place }: Required<Silly>): Picture => ({
   kind: 'scene',

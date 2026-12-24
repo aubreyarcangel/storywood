@@ -1,13 +1,9 @@
-import { SOUNDS } from '../content/sounds'
+import recorded from './clips.json'
 
 /**
- * Where each recording lives, by its `clipKey`. The chosen voice adds its words and lines here. Until then the device's
- * own voice says them, and only the letter sounds are recorded (see `public/voice/stand-in/README.md`).
+ * Where each recording lives, by its `clipKey`. `tools/voice/record.py` writes the list. The device's own voice says
+ * whatever is not in it.
  */
-const NOT_RECORDED = ['uu', 'dh', 'zh']
-
 export const clips: Readonly<Record<string, string>> = Object.fromEntries(
-  Object.keys(SOUNDS)
-    .filter((sound) => !NOT_RECORDED.includes(sound))
-    .map((sound) => [`sound/${sound}`, `${import.meta.env.BASE_URL}voice/stand-in/sounds/${sound}.mp3`]),
+  Object.entries(recorded).map(([key, path]) => [key, `${import.meta.env.BASE_URL}voice/${path}`]),
 )
