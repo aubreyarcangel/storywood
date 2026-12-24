@@ -890,7 +890,7 @@
     {
       "id": "start3-10",
       "approval": "approved",
-      "text": "The cow can scrub the pig in the tub.",
+      "text": "The cub can scrub the pig in the tub.",
       "pattern": "start3",
       "patternWords": [
         "scrub"
@@ -898,7 +898,6 @@
       "needs": [
         "short-a",
         "short-vowels",
-        "ou",
         "start-blends",
         "start3"
       ],
@@ -907,15 +906,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "cow-can-scrub-pig-in-tub"
+        "id": "cub-can-scrub-pig-in-tub"
       },
       "wrong": [
         {
-          "from": "cow",
-          "to": "cub",
+          "from": "cub",
+          "to": "cow",
           "picture": {
             "kind": "drawn",
-            "id": "cub-can-scrub-pig-in-tub"
+            "id": "cow-can-scrub-pig-in-tub"
           }
         },
         {
@@ -923,7 +922,7 @@
           "to": "hug",
           "picture": {
             "kind": "drawn",
-            "id": "cow-can-hug-pig-in-tub"
+            "id": "cub-can-hug-pig-in-tub"
           }
         },
         {
@@ -931,7 +930,7 @@
           "to": "dog",
           "picture": {
             "kind": "drawn",
-            "id": "cow-can-scrub-dog-in-tub"
+            "id": "cub-can-scrub-dog-in-tub"
           }
         }
       ]
