@@ -35,7 +35,7 @@ const placeCouldMove = (words: readonly string[]) => words.some((word, i) => /^(
 
 /**
  * The extra words that may be offered with this sentence, or none when it cannot be built. Only one order may fit the
- * picture, and no order may be unkind, so there is never more than one person or animal among the tiles, nor anything
+ * picture, and no order may be unkind, so there is never more than one animal among the tiles, nor anything
  * heavy to put on top of them.
  */
 export function extraWords(sentence: Sentence): ExtraWord[] {

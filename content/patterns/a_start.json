@@ -568,7 +568,7 @@
     {
       "id": "a_start-6",
       "approval": "approved",
-      "text": "The cook is asleep in the train.",
+      "text": "The cub is asleep in the train.",
       "pattern": "a_start",
       "patternWords": [
         "asleep"
@@ -578,7 +578,6 @@
         "start-blends",
         "ee",
         "ai",
-        "oobook",
         "a_start"
       ],
       "trickyWords": [
@@ -587,17 +586,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "asleep-cook",
+        "who": "asleep-cub",
         "relation": "in",
         "place": "train"
       },
       "wrong": [
         {
-          "from": "cook",
-          "to": "cub",
+          "from": "cub",
+          "to": "owl",
           "picture": {
             "kind": "scene",
-            "who": "asleep-cub",
+            "who": "asleep-owl",
             "relation": "in",
             "place": "train"
           }
@@ -607,7 +606,7 @@
           "to": "awake",
           "picture": {
             "kind": "scene",
-            "who": "awake-cook",
+            "who": "awake-cub",
             "relation": "in",
             "place": "train"
           }
@@ -617,7 +616,7 @@
           "to": "car",
           "picture": {
             "kind": "scene",
-            "who": "asleep-cook",
+            "who": "asleep-cub",
             "relation": "in",
             "place": "car"
           }

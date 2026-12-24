@@ -195,7 +195,9 @@
     "The duck can sing on the swing.": "after yes 0.75",
     "Tap ding.": "after yes 0.75",
     "Make ding.": "after yes 0.75",
-    "Yes! jeep.": "after yes 0.75"
+    "Yes! jeep.": "after yes 0.75",
+    "The fawn can draw a hawk.": 0.92,
+    "main": "after yes"
   },
   "lines": {
     "Moose looked at his boots. Moose looked at the book. The moose in the book was Moose!": "Moose looked at his boots. Moose looked at the [book](/bʊk/). The moose in the [book](/bʊk/) was Moose!",
@@ -772,7 +774,10 @@
     "Make hen.": "Make... hen.",
     "Spell ding.": "Spell... [ding](/dˈɪŋ/).",
     "Tap ding.": "Tap... [ding](/dˈɪŋ/).",
-    "o, l, d, and i, l, d, and i, n, d.": "[o](/ˈO/), [l](/ˈɛl/), [d](/dˈi/), and [i](/ˈI/), [l](/ˈɛl/), [d](/dˈi/), and [i](/ˈI/), [n](/ˈɛn/), [d](/dˈi/);"
+    "o, l, d, and i, l, d, and i, n, d.": "[o](/ˈO/), [l](/ˈɛl/), [d](/dˈi/), and [i](/ˈI/), [l](/ˈɛl/), [d](/dˈi/), and [i](/ˈI/), [n](/ˈɛn/), [d](/dˈi/);",
+    "It has a u, and the u says uh.": "It has a [u](/jˈu/), and the [u](/jˈu/) says {u}.",
+    "Make had.": "Make... had.",
+    "The fawn can draw a hawk.": "The [fawn](/fˈɔːn/) can draw a hawk."
   },
   "smooth": {
     "r-i-d": {

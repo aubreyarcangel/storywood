@@ -280,7 +280,7 @@
     {
       "id": "ng-1",
       "approval": "approved",
-      "text": "The clown has a ring.",
+      "text": "The owl has a ring.",
       "pattern": "ng",
       "patternWords": [
         "ring"
@@ -297,13 +297,13 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "clown",
+        "who": "owl",
         "relation": "has",
         "place": "ring"
       },
       "wrong": [
         {
-          "from": "clown",
+          "from": "owl",
           "to": "cow",
           "picture": {
             "kind": "scene",
@@ -317,7 +317,7 @@
           "to": "rose",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "owl",
             "relation": "has",
             "place": "rose"
           }
@@ -327,7 +327,7 @@
           "to": "kite",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "owl",
             "relation": "has",
             "place": "kite"
           }
@@ -559,13 +559,12 @@
     {
       "id": "ng-6",
       "approval": "approved",
-      "text": "The man has a long robe.",
+      "text": "The pig has a long robe.",
       "pattern": "ng",
       "patternWords": [
         "long"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "o_e",
         "ng"
@@ -577,13 +576,13 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "man",
+        "who": "pig",
         "relation": "has",
         "place": "long-robe"
       },
       "wrong": [
         {
-          "from": "man",
+          "from": "pig",
           "to": "mouse",
           "picture": {
             "kind": "scene",
@@ -597,7 +596,7 @@
           "to": "red",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "pig",
             "relation": "has",
             "place": "red-robe"
           }
@@ -607,7 +606,7 @@
           "to": "rope",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "pig",
             "relation": "has",
             "place": "long-rope"
           }
@@ -776,7 +775,7 @@
     },
     {
       "id": "ng-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck can sing on the swing.",
       "pattern": "ng",
       "patternWords": [

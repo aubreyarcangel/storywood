@@ -1,5 +1,6 @@
 import { lessonLines, line, splittingLines } from '../content/lines'
 import { halvesOf, partsSaid } from '../content/split'
+import { wordsToShow } from '../content/meanings'
 import type { Pattern, Sentence, Word } from '../content/types'
 import { clipKey, sayBeat, sayLine, saySmooth, saySound, sayWord, type Speech } from './speech'
 
@@ -35,7 +36,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
     ...made.map(about('chainAsk')),
     ...spelled.map(about('spellAsk')),
     ...[...pairs, ...made, ...spelled, ...split].map(about('yes')),
-    ...(sentence ? [sayLine(sentence.text), ...sentence.trickyWords.map((tricky) => sayLine(tricky.line))] : []),
+    ...(sentence ? [sayLine(sentence.text), ...wordsToShow(sentence).map((tricky) => sayLine(tricky.line))] : []),
     ...words.map(sayWord),
     ...(teaching
       ? [

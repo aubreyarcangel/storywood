@@ -312,10 +312,10 @@
       "wrong": [
         {
           "from": "duck",
-          "to": "doll",
+          "to": "cub",
           "picture": {
             "kind": "scene",
-            "who": "doll",
+            "who": "cub",
             "relation": "on",
             "place": "quilt"
           }
@@ -517,15 +517,16 @@
     {
       "id": "qu-5",
       "approval": "approved",
-      "text": "The doll is on the quilt.",
+      "text": "The skunk is on the quilt.",
       "pattern": "qu",
       "patternWords": [
         "quilt"
       ],
       "needs": [
         "short-vowels",
+        "start-blends",
         "end-blends",
-        "ff",
+        "nk",
         "qu"
       ],
       "trickyWords": [
@@ -534,29 +535,29 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "doll",
+        "who": "skunk",
         "relation": "on",
         "place": "quilt"
       },
       "wrong": [
         {
-          "from": "doll",
-          "to": "dog",
+          "from": "skunk",
+          "to": "squid",
           "picture": {
             "kind": "scene",
-            "who": "dog",
+            "who": "squid",
             "relation": "on",
             "place": "quilt"
           }
         },
         {
           "from": "quilt",
-          "to": "grass",
+          "to": "bunk",
           "picture": {
             "kind": "scene",
-            "who": "doll",
+            "who": "skunk",
             "relation": "on",
-            "place": "grass"
+            "place": "bunk"
           }
         },
         {
@@ -564,7 +565,7 @@
           "to": "couch",
           "picture": {
             "kind": "scene",
-            "who": "doll",
+            "who": "skunk",
             "relation": "on",
             "place": "couch"
           }
@@ -713,10 +714,10 @@
       "wrong": [
         {
           "from": "quilt",
-          "to": "doll",
+          "to": "quill",
           "picture": {
             "kind": "scene",
-            "who": "doll",
+            "who": "quill",
             "relation": "on",
             "place": "rock"
           }
@@ -745,7 +746,7 @@
     },
     {
       "id": "qu-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck can quack at the squid.",
       "pattern": "qu",
       "patternWords": [

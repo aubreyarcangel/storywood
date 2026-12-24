@@ -17,3 +17,6 @@ export function pieceNamed(name: string): Piece | undefined {
   const size = measured[name]
   return file && size ? { file, ...size } : undefined
 }
+
+/** The address of the picture for a word whose meaning is explained. */
+export const pictureOf = ({ picture }: { picture?: string }): string | undefined => (picture ? pieceNamed(picture)?.file : undefined)

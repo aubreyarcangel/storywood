@@ -768,10 +768,10 @@
       "wrong": [
         {
           "from": "kid",
-          "to": "man",
+          "to": "cat",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "cat",
             "relation": "has",
             "place": "kites"
           }

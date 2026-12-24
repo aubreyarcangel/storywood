@@ -908,7 +908,7 @@
     },
     {
       "id": "i_e-10",
-      "approval": "approved",
+      "approval": "draft",
       "text": "I like my bike.",
       "pattern": "i_e",
       "patternWords": [

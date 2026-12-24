@@ -116,7 +116,7 @@ function Invitation({ story, ready, send }: { story: Story; ready: boolean; send
       <p className="story-line">{line}</p>
       <div className="story-actions">
         <button type="button" className="story-button is-main" onClick={() => send({ type: 'begin', readingTo: 'someone' })}>
-          <span aria-hidden="true">🧑‍🤝‍🧑</span> {lines.foundSomeone}
+          <span aria-hidden="true">🦉🐥</span> {lines.foundSomeone}
         </button>
         <button type="button" className="story-button" onClick={() => send({ type: 'begin', readingTo: 'nobody' })}>
           <span aria-hidden="true">🙂</span> {lines.readAlone}
