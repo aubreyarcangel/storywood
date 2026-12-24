@@ -45,6 +45,22 @@ describe('saving on the device', () => {
     expect(saving.getState().current).toBeUndefined()
   })
 
+  it('keeps which grades each child sees, and passes over a grade it does not know', () => {
+    const { open, kept } = device()
+    const saving = open()
+    saving.addChild('One')
+    saving.showGrades(['K', '1'])
+    saving.addChild('Two')
+    expect(open().getState().children.map((c) => c.grades)).toEqual([['K', '1'], undefined])
+
+    kept.set('storywood', kept.get('storywood')!.replace('["K","1"]', '["1","9"]'))
+    const again = open()
+    expect(again.getState().children[0]!.grades).toEqual(['1'])
+    again.chooseChild(again.getState().children[0]!.id)
+    again.showGrades(undefined)
+    expect(open().getState().children[0]).not.toHaveProperty('grades')
+  })
+
   it('starts a child with no name when play begins before any set-up', () => {
     const { open } = device()
     const saving = open()

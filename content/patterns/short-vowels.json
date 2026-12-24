@@ -2,6 +2,7 @@
   "id": "short-vowels",
   "approval": "approved",
   "order": 2,
+  "grade": "K",
   "label": "e i o u",
   "spokenName": "Short e, i, o and u.",
   "clearing": "short-vowels",

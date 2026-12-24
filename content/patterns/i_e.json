@@ -2,6 +2,7 @@
   "id": "i_e",
   "approval": "approved",
   "order": 10,
+  "grade": "1",
   "label": "i_e",
   "spokenName": "Magic e, with i.",
   "clearing": "magic-e",

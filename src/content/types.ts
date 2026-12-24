@@ -29,10 +29,15 @@ export type StoryId = string
 export const CLEARINGS = ['short-vowels', 'two-letters-one-sound', 'magic-e', 'gliding-vowels'] as const
 export type ClearingId = (typeof CLEARINGS)[number]
 
+/** About when schools teach a pattern: kindergarten, first grade or second grade. */
+export const GRADES = ['K', '1', '2'] as const
+export type Grade = (typeof GRADES)[number]
+
 export interface Pattern {
   id: PatternId
   approval: Approval
   clearing: ClearingId
+  grade: Grade
   /** What a child sees on the way in, such as "a" or "sh". */
   label: string
   /** What the voice calls it. */

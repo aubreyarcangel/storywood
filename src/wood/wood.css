@@ -105,3 +105,50 @@
     animation: none;
   }
 }
+
+/* Opposite whose wood it is, which takes at most half the screen. */
+.grade-buttons {
+  position: fixed;
+  top: max(1rem, env(safe-area-inset-top));
+  left: max(1rem, env(safe-area-inset-left));
+  z-index: 1;
+  display: flex;
+  gap: 0.375rem;
+}
+
+.grade-buttons button {
+  width: clamp(3rem, 7vw, var(--tap));
+  height: clamp(3rem, 7vw, var(--tap));
+  padding: 0;
+  border: 3px solid var(--tile);
+  border-radius: 0.9rem;
+  background: var(--wood-deep);
+  color: var(--tile);
+  font-size: 1.25rem;
+}
+
+.grade-buttons button[aria-pressed='true'] {
+  border-color: var(--tile-edge);
+  background: var(--tile);
+  box-shadow: 0 4px 0 var(--tile-edge);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.grade-buttons button:focus-visible {
+  outline-color: #fff;
+}
+
+.grade-buttons .wobble {
+  animation: wobble 320ms ease-in-out;
+}
+
+@keyframes wobble {
+  25%,
+  75% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "approval": "draft",
+  "note": "The buttons that choose which grades the wood shows. A child sees \"button\". A screen reader says \"name\", and \"choose\" for all of them together.",
+  "choose": "Grades to show",
+  "K": { "button": "K", "name": "Kindergarten" },
+  "1": { "button": "1st", "name": "First grade" },
+  "2": { "button": "2nd", "name": "Second grade" }
+}
