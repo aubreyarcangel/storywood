@@ -34,6 +34,7 @@ After changing `content/`, record what is new: `tools/voice/README.md`.
 | `src/wood/` | The wood |
 | `src/ui/` | Shared pieces, such as `SoundedWord`, and the colors and sizes in `base.css` |
 | `src/app/` | Joins them together: addresses, the catalog the rules read, and what activities report going into the record |
+| `tools/pictures/` | `npm run pictures` cuts sheets of made pictures into pieces with see-through backgrounds |
 
 - Content marked `draft` is left out of the live site and shown everywhere else. Only the owner's yes makes it `approved`.
 - Report only a child's first answer to a question, as `unheard` when `say` did not answer `heard`. The record's rules decide
