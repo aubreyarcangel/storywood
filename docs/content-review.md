@@ -16,8 +16,10 @@ not check. `npm run check` catches part of this and proves none of it.
 4. **True lines.** "That did not make a word" follows only a try that is not a word. *Head* read with a long *e* is *heed*.
 5. **Pictures match the words**: color, number, and who is where. Someone who has not seen the word can name the picture: a lamp was once
    drawn as a light bulb. What a page shows late, such as boots, is in the earlier pictures too. The choices are easy to tell apart.
-   Look at each one enlarged: hands, feet, clothes, faces, stray marks, and what it suggests about anyone.
-   Look again once the character is on its place: a gold leaf on the bed sat above the bird's head like a crown. Read picture notes too: write *round*, not *fat*.
+   Look at each one at four times its size: hands, feet, clothes, faces, stray marks, and what it suggests about anyone. Count the arms and legs. Feet touch
+   the ground, nothing covers a face, no mouth turns down, and a belly patch does not look like a diaper.
+   Look again once the character is on its place: a gold leaf on the bed sat above the bird's head like a crown. Read picture notes too: write *round*,
+   not *fat*.
 6. **The story holds together.** Counts add up, a character is never *it*, and the child has just read the words that answer each question.
 7. **Easy to read.** The pages tell what happens. Quoted speech stays within the limit in `content/README.md`.
 8. **Fair across the whole set**, not only line by line. Count who leads, makes, fixes, explores and is brave, and who only helps, dresses up, waits or is

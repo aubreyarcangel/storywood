@@ -635,6 +635,22 @@
     "width": 560,
     "height": 560
   },
+  "bird-can-turn-ship": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-can-turn-ship": {
+    "width": 560,
+    "height": 560
+  },
+  "bird-can-paint-ship": {
+    "width": 560,
+    "height": 560
+  },
+  "bird-can-turn-car": {
+    "width": 560,
+    "height": 560
+  },
   "cat-can-curl-up-on-porch": {
     "width": 560,
     "height": 560
@@ -664,6 +680,22 @@
     "height": 560
   },
   "shark-can-twirl-with-bee": {
+    "width": 560,
+    "height": 560
+  },
+  "horse-can-surf-with-bird": {
+    "width": 560,
+    "height": 560
+  },
+  "crab-can-surf-with-bird": {
+    "width": 560,
+    "height": 560
+  },
+  "horse-can-swim-with-bird": {
+    "width": 560,
+    "height": 560
+  },
+  "horse-can-surf-with-bat": {
     "width": 560,
     "height": 560
   },
