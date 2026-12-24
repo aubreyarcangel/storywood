@@ -2,7 +2,8 @@
 .story {
   position: relative;
   min-height: 100dvh;
-  padding: 6rem clamp(1rem, 4vw, 3rem) 1.5rem;
+  padding: var(--below-back) max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom))
+    max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-left));
   display: grid;
   background: var(--wood-deep);
   color: var(--page-raised);
@@ -192,7 +193,7 @@
 
 .story-look-back {
   max-width: 52rem;
-  max-height: calc(100dvh - 7.5rem);
+  max-height: calc(100dvh - var(--below-back) - max(1.5rem, env(safe-area-inset-bottom)));
   margin: auto;
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
