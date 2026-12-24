@@ -9,7 +9,7 @@ import { sayLine, sayWord } from '../../voice/speech'
 import { say } from '../../voice/voice'
 
 /** Long enough to try the word before checking it, and how long the outline takes to go around. A tap before this only wobbles the letters. */
-const TRY_FIRST_MS = 1500
+const TRY_FIRST_MS = 200
 
 interface Props {
   words: readonly Word[]

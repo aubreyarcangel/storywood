@@ -20,8 +20,8 @@ export type Step =
 
 /** How much one sitting asks for. */
 const WARM_UPS_EACH = 2
-const CHAINS = 2
-const SPELLINGS = 4
+const CHAINS = 99
+const SPELLINGS = 99
 
 export type Shuffle = <T>(items: readonly T[]) => T[]
 
