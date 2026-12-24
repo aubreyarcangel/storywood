@@ -229,32 +229,32 @@
     {
       "word": "repair",
       "tiles": [
-        "i",
-        "v",
+        "m",
         "a",
-        "p",
         "r",
-        "e",
-        "r"
+        "p",
+        "i",
+        "r",
+        "e"
       ]
     },
     {
       "word": "care",
       "tiles": [
-        "c",
         "e",
-        "a",
+        "r",
         "d",
-        "r"
+        "a",
+        "c"
       ]
     },
     {
       "word": "share",
       "tiles": [
         "f",
+        "e",
         "h",
         "r",
-        "e",
         "a",
         "s"
       ]
@@ -262,26 +262,26 @@
     {
       "word": "square",
       "tiles": [
-        "p",
-        "a",
-        "s",
-        "u",
         "r",
+        "s",
+        "a",
         "e",
-        "q"
+        "u",
+        "q",
+        "p"
       ]
     },
     {
       "word": "compare",
       "tiles": [
-        "p",
-        "m",
+        "c",
         "b",
         "o",
+        "m",
+        "p",
         "r",
-        "e",
         "a",
-        "c"
+        "e"
       ]
     }
   ],

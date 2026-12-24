@@ -204,117 +204,117 @@
     {
       "word": "little",
       "tiles": [
-        "l",
+        "i",
         "t",
         "m",
         "t",
+        "l",
         "e",
-        "i",
         "l"
       ]
     },
     {
       "word": "apple",
       "tiles": [
-        "e",
         "p",
-        "l",
+        "p",
         "g",
+        "l",
         "a",
-        "p"
+        "e"
       ]
     },
     {
       "word": "bottle",
       "tiles": [
-        "b",
-        "t",
-        "o",
-        "d",
         "e",
         "t",
-        "l"
+        "l",
+        "v",
+        "b",
+        "o",
+        "t"
       ]
     },
     {
       "word": "bubble",
       "tiles": [
-        "u",
-        "b",
-        "k",
         "b",
         "b",
+        "l",
         "e",
-        "l"
+        "b",
+        "u",
+        "k"
       ]
     },
     {
       "word": "puzzle",
       "tiles": [
+        "l",
+        "z",
         "u",
         "z",
-        "b",
-        "z",
-        "p",
         "e",
-        "l"
+        "p",
+        "b"
       ]
     },
     {
       "word": "middle",
       "tiles": [
-        "e",
-        "d",
         "l",
-        "f",
         "m",
+        "d",
+        "d",
+        "e",
         "i",
-        "d"
+        "f"
       ]
     },
     {
       "word": "riddle",
       "tiles": [
-        "f",
-        "r",
         "d",
         "e",
         "i",
+        "r",
         "l",
-        "d"
+        "d",
+        "f"
       ]
     },
     {
       "word": "puddle",
       "tiles": [
-        "l",
-        "p",
-        "d",
-        "d",
         "e",
+        "d",
         "u",
-        "w"
+        "l",
+        "w",
+        "p",
+        "d"
       ]
     },
     {
       "word": "paddle",
       "tiles": [
-        "d",
         "e",
-        "a",
-        "p",
-        "l",
         "d",
-        "k"
+        "k",
+        "d",
+        "l",
+        "p",
+        "a"
       ]
     },
     {
       "word": "cuddle",
       "tiles": [
         "e",
-        "d",
         "u",
         "l",
+        "d",
         "f",
         "c",
         "d"
@@ -324,35 +324,35 @@
       "word": "candle",
       "tiles": [
         "e",
-        "n",
         "b",
-        "d",
-        "l",
         "c",
-        "a"
+        "n",
+        "a",
+        "l",
+        "d"
       ]
     },
     {
       "word": "handle",
       "tiles": [
-        "e",
-        "a",
-        "l",
-        "n",
-        "f",
         "h",
-        "d"
+        "l",
+        "a",
+        "d",
+        "n",
+        "e",
+        "f"
       ]
     },
     {
       "word": "table",
       "tiles": [
-        "v",
-        "e",
+        "b",
         "l",
         "a",
-        "b",
-        "t"
+        "v",
+        "t",
+        "e"
       ]
     },
     {
@@ -368,51 +368,27 @@
       ]
     },
     {
-      "word": "purple",
-      "tiles": [
-        "l",
-        "p",
-        "e",
-        "p",
-        "t",
-        "r",
-        "u"
-      ]
-    },
-    {
-      "word": "turtle",
-      "tiles": [
-        "r",
-        "t",
-        "e",
-        "u",
-        "n",
-        "l",
-        "t"
-      ]
-    },
-    {
       "word": "pickle",
       "tiles": [
+        "k",
         "i",
-        "e",
-        "p",
         "c",
-        "w",
         "l",
-        "k"
+        "w",
+        "e",
+        "p"
       ]
     },
     {
       "word": "tickle",
       "tiles": [
-        "l",
         "c",
+        "l",
         "t",
         "e",
+        "m",
         "k",
-        "i",
-        "m"
+        "i"
       ]
     }
   ],

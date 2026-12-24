@@ -16,7 +16,7 @@
   "lesson": {
     "lines": [
       "Add e, r for more, and e, s, t for the most: tall, taller, tallest.",
-      "Big has a short sound and one letter at the end, so double the g: bigger, biggest."
+      "Big has a short vowel and one letter at the end, so double the g: bigger, biggest."
     ],
     "words": [
       "taller",
@@ -224,102 +224,77 @@
     {
       "word": "tallest",
       "tiles": [
-        "t",
-        "t",
+        "l",
+        "l",
         "a",
-        "e",
         "s",
-        "l",
-        "l",
-        "g"
+        "t",
+        "g",
+        "t",
+        "e"
       ]
     },
     {
       "word": "smaller",
       "tiles": [
-        "a",
         "l",
+        "l",
+        "r",
+        "a",
         "m",
         "e",
-        "s",
         "k",
-        "r",
-        "l"
+        "s"
       ]
     },
     {
       "word": "faster",
       "tiles": [
-        "r",
-        "a",
         "s",
-        "e",
-        "p",
+        "t",
         "f",
-        "t"
+        "e",
+        "r",
+        "p",
+        "a"
       ]
     },
     {
       "word": "fastest",
       "tiles": [
-        "e",
-        "t",
-        "t",
-        "s",
+        "w",
         "a",
         "s",
-        "w",
-        "f"
-      ]
-    },
-    {
-      "word": "higher",
-      "tiles": [
-        "h",
-        "h",
-        "e",
-        "i",
-        "r",
-        "g",
-        "m"
-      ]
-    },
-    {
-      "word": "highest",
-      "tiles": [
-        "e",
-        "g",
-        "h",
-        "s",
-        "h",
         "t",
-        "k",
-        "i"
+        "f",
+        "t",
+        "s",
+        "e"
       ]
     },
     {
       "word": "softer",
       "tiles": [
-        "r",
-        "s",
         "n",
-        "f",
         "o",
+        "s",
         "t",
+        "f",
+        "r",
         "e"
       ]
     },
     {
       "word": "softest",
       "tiles": [
-        "s",
-        "s",
-        "f",
         "t",
-        "t",
-        "e",
         "o",
-        "g"
+        "s",
+        "e",
+        "g",
+        "t",
+        "s",
+        "f"
       ]
     },
     {
@@ -834,10 +809,10 @@
         },
         {
           "from": "faster",
-          "to": "smaller",
+          "to": "slower",
           "picture": {
             "kind": "drawn",
-            "id": "rabbit-is-smaller-than-snail"
+            "id": "rabbit-is-slower-than-snail"
           }
         },
         {

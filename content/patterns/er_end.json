@@ -336,61 +336,61 @@
     {
       "word": "summer",
       "tiles": [
-        "m",
-        "u",
-        "r",
         "t",
-        "e",
+        "r",
+        "m",
         "s",
+        "u",
+        "e",
         "m"
       ]
     },
     {
       "word": "corner",
       "tiles": [
-        "v",
+        "r",
+        "o",
         "r",
         "n",
+        "v",
         "c",
-        "o",
-        "e",
-        "r"
+        "e"
       ]
     },
     {
       "word": "silver",
       "tiles": [
-        "l",
         "i",
         "r",
-        "v",
+        "l",
+        "e",
         "p",
-        "s",
-        "e"
+        "v",
+        "s"
       ]
     },
     {
       "word": "dollar",
       "tiles": [
-        "o",
-        "r",
-        "l",
         "a",
         "b",
+        "r",
         "l",
+        "l",
+        "o",
         "d"
       ]
     },
     {
       "word": "collar",
       "tiles": [
+        "l",
+        "l",
         "a",
-        "b",
-        "r",
-        "l",
-        "l",
+        "c",
         "o",
-        "c"
+        "r",
+        "b"
       ]
     },
     {
@@ -953,11 +953,11 @@
           }
         },
         {
-          "from": "dinner",
-          "to": "popcorn",
+          "from": "eat",
+          "to": "make",
           "picture": {
             "kind": "drawn",
-            "id": "doctor-and-sailor-eat-popcorn"
+            "id": "doctor-and-sailor-make-dinner"
           }
         }
       ]

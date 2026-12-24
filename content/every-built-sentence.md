@@ -424,7 +424,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The girl is sliding down the hill. | running, path |
 | The cub is biking to the lake. | hiking, cave |
 | The cook is making a cake. | kite |
-| The mouse is hiding behind the rock. | singing, sock |
+| The bird is making a nest. | painting |
 | The ball is smaller than the box. | bell, bigger, bag |
 | The pig has the tallest hat. | smallest, cake |
 | The duck has the smallest boat. | biggest, bed |
@@ -464,10 +464,10 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The deer is on the bridge. | bed |
 | The deer has a scarf. | star |
 | The earmuffs are in the box. | bells, shells, bag |
-| The deer is in the boat. | bath |
+| The dog has big ears. | bones |
 | The earmuffs are on the bed. | drums, hats, bench |
-| The gear is on the book. | key, bell, bench |
-| The deer can hear the bell. | hold |
+| The king has a beard. | board |
+| The deer can hear the bell. | paint |
 | The swan is in the lake. | boat |
 | The worm is on the leaf. | log |
 | The watch is in the box. | whisk, wheel, bag |
