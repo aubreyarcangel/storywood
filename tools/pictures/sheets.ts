@@ -9,8 +9,8 @@ export type Names = readonly string[] | readonly (readonly string[])[]
 export interface Several {
   of: string
   count: number
-  /** Friends sit close, overlapping. Things in a row are apart. */
-  as: 'friends' | 'row' | 'stack'
+  /** Friends sit close, overlapping. Things in a row are apart. Rows are two even ones, smaller, so that a child can count them. */
+  as: 'friends' | 'row' | 'stack' | 'rows'
 }
 
 /** Pictures for one part of the app. They are named by where they are in `docs/art/`, whose `.md` files hold the prompts. */
@@ -262,6 +262,17 @@ export const sets: readonly PictureSet[] = [
       'three-oars': { of: 'oar', count: 3, as: 'row' },
       cars: { of: 'red-car', count: 2, as: 'row' },
       mice: { of: 'mouse', count: 2, as: 'friends' },
+      'two-balls': { of: 'red-ball', count: 2, as: 'row' },
+      'two-cups': { of: 'cup', count: 2, as: 'row' },
+      'two-ducks': { of: 'duck', count: 2, as: 'row' },
+      'eight-balls': { of: 'red-ball', count: 8, as: 'rows' },
+      'eight-bells': { of: 'bell', count: 8, as: 'rows' },
+      'eight-cakes': { of: 'cake', count: 8, as: 'rows' },
+      'eight-cups': { of: 'cup', count: 8, as: 'rows' },
+      'eight-ducks': { of: 'duck', count: 8, as: 'rows' },
+      'eight-dogs': { of: 'dog', count: 8, as: 'rows' },
+      'eight-seeds': { of: 'seed', count: 8, as: 'rows' },
+      'eight-shells': { of: 'shell', count: 8, as: 'rows' },
     },
     scenes: [],
     sceneWidth: 0,
