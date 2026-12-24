@@ -121,6 +121,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A question was not asked again after the iPad was locked | `ipad.spec.ts` |
 | A picture that did not load gave the answer away or left a gap | `sentence.spec.ts`, `story.spec.ts` |
 | Long words in the word book ran into each other | `ipad.spec.ts` |
+| New sentences listed *in* and *on* as tricky words long after a child can sound them out | `content.test.ts` |
 | Words that read badly together stood one under the other | `made-words.test.ts`, `sheet.test.ts`, `word-book.spec.ts` |
 | Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
 | Hearing a question again in the middle of a word left its letters lit | `pattern.spec.ts` |
