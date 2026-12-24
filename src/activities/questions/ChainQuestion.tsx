@@ -19,10 +19,10 @@ interface Props extends QuestionProps {
 export function ChainQuestion({ from, step, onAnswer, onDone }: Props) {
   const { word, decoy } = step
   const { at, out, letters } = chainMove(from, word)
-  const { heard, unheard, ask } = usePrompt(sayLine(line('chainAsk', word)))
   const [rightFirst] = useState(() => Math.random() < 0.5)
   const [wrong, setWrong] = useState<readonly string[]>([])
   const [made, setMade] = useState(false)
+  const { heard, unheard, ask } = usePrompt([sayLine(line('chainAsk', word))], made)
 
   /** `choice` names the tile or place, so a wrong one can be shown. */
   async function choose(choice: string, right: boolean) {

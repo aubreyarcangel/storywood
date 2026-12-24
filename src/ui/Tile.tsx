@@ -13,7 +13,8 @@ interface Props {
   gone?: boolean
 }
 
-const DRAG_STARTS_AT = 8
+/** A finger that has moved this far, in pixels, is dragging and not tapping. */
+export const DRAG_STARTS_AT = 8
 
 /** A wooden letter. A child can tap it, or drag it onto the element marked `data-drop`. */
 export function Tile({ letters, onChoose, wrong = false, bounced = false, hinted = false, gone = false }: Props) {

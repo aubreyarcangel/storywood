@@ -19,8 +19,11 @@ interface Props {
 
 /** The child reads one sentence out loud, then hears it to check. Nothing is scored. */
 export function SentenceStep({ sentence, together, lit, onDone }: Props) {
-  const { unheard, ask } = usePrompt(...(together ? [sayLine(sentenceLines.readTogether)] : []), sayLine(line('sentenceAsk')))
   const [state, setState] = useState<'reading' | 'checking' | 'checked' | 'failed'>('reading')
+  const { unheard, ask } = usePrompt(
+    [...(together ? [sayLine(sentenceLines.readTogether)] : []), sayLine(line('sentenceAsk'))],
+    state === 'checked',
+  )
   const written = sentence.text.split(' ')
 
   async function check() {

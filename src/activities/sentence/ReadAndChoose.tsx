@@ -3,7 +3,10 @@ import type { Sentence } from '../../content/types'
 import { NextButton } from '../../ui/NextButton'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
+import { useAskAgain } from '../../ui/useAskAgain'
 import { useSettled } from '../../ui/useSettled'
+import { sayLine } from '../../voice/speech'
+import { say } from '../../voice/voice'
 import { sentenceLines as lines } from '../../content/lines'
 import { StepButton } from './StepButton'
 import { helpFor, type Round, type RoundAction } from './round'
@@ -53,6 +56,7 @@ function Pictures({ round, onPlay }: Pick<Props, 'round' | 'onPlay'>) {
   // They appear where "I read it!" was, so its second tap must not pick one.
   const settled = useSettled()
   const { phase, choices, faded } = round
+  useAskAgain(() => say(sayLine(lines.whichPicture)), phase === 'done')
   const help = helpFor(round)
   const [failed, setFailed] = useState(false)
   // One picture in another style would stand out, so all four are pictures or none is.
