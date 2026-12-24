@@ -1,7 +1,6 @@
 {
   "id": "short-e",
   "approval": "approved",
-  "waitsFor": "pictures",
   "partOf": "short-vowels",
   "order": 1.8,
   "grade": "K",
