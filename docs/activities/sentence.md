@@ -69,8 +69,8 @@ action (*The man ran.*) can use a whole picture.
 allowed, for wrong pictures and silly sentences too. A picture can also show someone who *has* something. No person or animal goes in a bag, box, bin, pot, pan, cup or pail, or
 on a road, a dish or the sun, and no person goes on top of a vehicle. This is about what is kind to show a child.
 
-**Left out of silly sentences.** `"silly": false` in `content/pieces.json` keeps a piece for written sentences only. The pin, net,
-web and hole are left out, because by chance they could show someone caught, stuck or on something sharp.
+**Left out of silly sentences.** `"silly": false` in `content/pieces.json` keeps a piece for written sentences only. The pin, net
+and hole are left out, because by chance they could show someone caught, stuck or on something sharp.
 
 **Reading everything first.** The owner reads all content before a child does. A silly sentence is the child's own, but it
 can only be one from a finite list. The tests write that list to `content/every-silly-sentence.md` for the owner to read.

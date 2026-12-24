@@ -11,7 +11,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 export interface ContentFile {
-  /** Its path inside `content/`. */
+  /** Its path inside `content/`, and which part of it, if not all. */
   file: string
   approval: string
   /** A pattern's sentences. */
@@ -40,13 +40,16 @@ export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; st
 interface Written {
   approval?: string
   sentences?: WrittenSentence[]
+  closeWords?: { approval: string }
 }
 
-/** The sentences an approved pattern goes live without. A draft pattern takes all of its sentences with it. */
-export const draftSentences = (file: string, { approval, sentences = [] }: Written): ContentFile[] =>
-  approval === 'approved'
-    ? sentences.filter((sentence) => sentence.approval !== 'approved').map(({ id }) => ({ file: `${file} (${id})`, approval: 'draft' }))
-    : []
+/** What an approved pattern goes live without. A draft pattern takes all of its own with it. */
+export function draftParts(file: string, { approval, sentences = [], closeWords }: Written): ContentFile[] {
+  if (approval !== 'approved') return []
+  const drafts = sentences.filter((sentence) => sentence.approval !== 'approved').map(({ id }) => id)
+  if (closeWords && closeWords.approval !== 'approved') drafts.push('close words')
+  return drafts.map((part) => ({ file: `${file} (${part})`, approval: 'draft' }))
+}
 
 function contentFiles(): ContentFile[] {
   const folder = join(import.meta.dirname, '../content')
@@ -55,7 +58,7 @@ function contentFiles(): ContentFile[] {
     .sort()
     .flatMap((file) => {
       const written = JSON.parse(readFileSync(join(folder, file), 'utf8')) as Written
-      return written.approval === undefined ? [] : [{ file: file.replaceAll('\\', '/'), approval: written.approval, sentences: written.sentences }, ...draftSentences(file, written)]
+      return written.approval === undefined ? [] : [{ file: file.replaceAll('\\', '/'), approval: written.approval, sentences: written.sentences }, ...draftParts(file, written)]
     })
 }
 
