@@ -439,7 +439,7 @@
     "b-u-z-i-ng": {"speed": 0.75, "lower": 1.12, "held_vowel": 0.5},
     "d-e-k": {"speed": 0.75, "lower": 1.2, "held_vowel": 0.36},
     "d-e-s-k": {"speed": 0.75, "vowel": "ᵻ", "held_vowel": 0.45},
-    "d-i-m": {"speed": 0.9, "vowel": "ᵻ", "lower": 1.3, "held_vowel": 0.3},
+    "d-i-m": {"speed": 0.75, "vowel": "ᵻ", "lower": 1.3, "held_vowel": 0.3},
     "d-oh-n": {"speed": 0.9, "held_vowel": 0.34},
     "dh-uh": {"speed": 0.9, "held_vowel": 0.34},
     "f-o-g": {"speed": 0.9, "held_vowel": 0.34},
