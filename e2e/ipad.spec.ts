@@ -379,6 +379,7 @@ test('the first tap plays the recorded sounds, one after another', async ({ page
     }
   })
   await page.goto('/#/pattern/short-a')
+  await arrived(page)
   // Safari gives no sound before the first tap, so the button to hear it glows.
   await page.getByRole('button', { name: 'Hear it again' }).tap({ force: true })
   await makeWords(page)

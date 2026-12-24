@@ -72,6 +72,25 @@ test('the second tap of a double tap does nothing on the screen that opens', asy
   await expect(page.locator('[aria-pressed="true"]')).toHaveCount(0)
 })
 
+test('a double tap on a name does nothing in the wood, which can open without a new address', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await addChild(page, 'Ben')
+  // Ben goes, so nobody is chosen and the wood asks who is reading.
+  await page.goto('/#/grown-ups')
+  await page.getByRole('listitem').filter({ hasText: 'Ben' }).getByRole('button', { name: 'Remove' }).click()
+  await page.getByLabel('Type “remove”').fill('remove')
+  await page.getByRole('button', { name: 'Remove Ben' }).click()
+  await page.goto('/#/')
+  const cover = page.locator('.arriving')
+  await expect(page.getByRole('button', { name: 'Ada' })).toBeVisible()
+  await expect(cover).toHaveCount(0)
+  await page.getByRole('button', { name: 'Ada' }).click()
+  await expect(page.getByRole('button', { name: 'Treehouse' })).toBeVisible()
+  await expect(cover).toHaveCount(1)
+  await expect(cover).toHaveCount(0)
+})
+
 test('a child goes from the wood to a pattern, taps its word and comes back', async ({ page }) => {
   const voice = await giveVoice(page)
   await addChild(page, 'Ada')

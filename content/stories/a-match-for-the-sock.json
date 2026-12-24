@@ -19,7 +19,7 @@
     { "text": "Then Pig came with pie for all of them. Snake was as snug as a bug. And so was Bug!", "picture": "The pig hands out pie on a blanket in the field to the dog, the snake in its sock, the goat and the bug in its tiny socks" }
   ],
   "questions": [
-    { "ask": "What did Pig have in the kitchen?", "answer": "pie", "wrong": ["fish", "plum", "leaf"] },
+    { "ask": "What did Pig have in the kitchen?", "answer": "pie", "wrong": ["cake", "plum", "leaf"] },
     { "ask": "Who had six socks?", "answer": "bug", "wrong": ["pig", "goat", "snake"] },
     { "ask": "Who fit in the long green sock?", "answer": "snake", "wrong": ["dog", "pig", "goat"] }
   ]

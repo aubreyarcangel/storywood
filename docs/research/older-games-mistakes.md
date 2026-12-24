@@ -57,6 +57,9 @@ are used here. The notes were read in shortened form, and comments in the code w
 | What went wrong | Guard |
 |---|---|
 | Two answers were right, or a wrong picture also fitted | content 2 |
+| A frog was the wrong picture for *it's*, and children call a frog *it* | `sentence.test.ts` |
+| A goat is always drawn with a beard, so every goat fitted "The goat has a beard." | content 2 |
+| A fox was *she* in one lesson and the painter, a *he*, in another | content 10 |
 | Silly sentences put an animal somewhere unkind | `sentence.test.ts`, `build.test.ts`, and the lists of every sentence |
 | *In* and *on* pictures looked the same, here only for a small thing and a bed | `content.test.ts` |
 | A picture showed another word (a lamp drawn as a light bulb) | content 5 |
@@ -118,6 +121,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 |---|---|
 | Lines and words started with a hum | `record.py` listens for it in lines, voice |
 | A word came out as its neighbor, or a new take pleased one listener and was worse for the others | voice, "Checking" |
+| "a and i together say eh" was heard as "say ah", the wrong sound | `pronounce.test.ts` |
 | "s and h together" sounded rude | `pronounce.test.ts`, `tools/voice/listen.py` run by hand |
 | A recording in the list had no file | `clips.test.ts` |
 
@@ -136,7 +140,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The lantern covered a nest, and then the tiles of Mix it up | `layout.test.ts` |
 | A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
 | A long lesson name ran off the screen of a phone, touched the next sign on an iPad, and broke in two in its lesson | `ipad.spec.ts` |
-| A double tap on Back or "To the treehouse" went through to the next screen, and one turned off kindergarten | `app.spec.ts` |
+| A double tap on Back or "To the treehouse" went through to the next screen, and one turned off kindergarten. The same could happen after choosing a name | `app.spec.ts` |
 | The guard against double taps covered the screen again in the middle of a first lesson, because a child was added then | `pattern.spec.ts`, "a child drags the e" |
 | Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
 | Hearing a question again in the middle of a word left its letters lit | `pattern.spec.ts` |
