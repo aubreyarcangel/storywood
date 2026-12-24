@@ -3,7 +3,7 @@
 **Made and in the app:** the 12 creatures (the owner approved them), the 30 pieces, the counted and colored ones, and the long words clearing. The owner has not
 approved the pieces or the clearing's final pictures yet. **Still to draw:** the sentence cards. They wait for lessons 31 to 66, because they use their pictures.
 
-They are made with the free picture tool on our own machine: 12 creatures, 30 pieces, 170 sentence cards and three pictures for the long words clearing. Another 56 cards
+They are made with the free picture tool on our own machine: 12 creatures, 30 pieces, 172 sentence cards and three pictures for the long words clearing. Another 54 cards
 are shared under the same name with sentences that already have them, or with earlier lessons, so make those once. The rest of the sentences are put together by the app
 from pieces. `content/patterns/` holds every picture's name, in each sentence's `picture` and `wrong`. If a picture here already exists, skip it.
 
@@ -60,7 +60,7 @@ Make the rest with code, from pieces that exist, so that the shape stays the sam
 Each sentence has one right card and three with one thing changed. The place, size and light are the same on all four: put them together with code from single cut-outs.
 What is after "Changes" replaces the thing it differs from. The name of every card is in `content/patterns/`, and its layout is in the layout script (see "How they are made" below).
 
-Of the 226 cards that these sentences use, 170 are drawn for this list. The other 56 exist already or belong to earlier lessons. They are marked "shared": use those.
+Of the 226 cards that these sentences use, 172 are drawn for this list. The other 54 exist already or belong to earlier lessons. They are marked "shared": use those.
 
 Who is who: she is the dog and he is the cat. The baker is the pig in his apron and flat hat, the cook is the moose in his apron and tall hat, and the doctor is the goose in her
 coat. The pig, moose and goose without those clothes are plain animals, so never leave the clothes off a baker, cook or doctor, or put them on anyone else.
@@ -109,7 +109,7 @@ coat. The pig, moose and goose without those clothes are plain animals, so never
 - 1, 3: shared.
 - 2: shared, but for the dog painting the train, and the pig riding in it.
 - 4: shared, but for the dog planting the tree, and the pig planting a rose.
-- 5: shared, but for the crow folding the coat, and the cow folding a quilt. **Wait:** the owner is choosing between the cow and the frog for this sentence.
+- 5. The frog folds a red coat. *Changes:* the fox; the frog hangs the coat on a line to dry; a quilt for the coat.
 - 6: shared, but for the cow looking at the book with the cub, and the cook and the cub wrapping the book in paper.
 - 7: shared, but for the robot and the tiger painting the drum and horn.
 - 8. The goat ties a ribbon on a gift, with torn old paper beside it. *Changes:* the wren (shared); the goat paints the gift; a bike with a bow for the gift.
