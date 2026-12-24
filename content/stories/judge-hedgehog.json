@@ -7,8 +7,8 @@
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ch", "th", "i_e", "start-blends", "end-blends", "ff", "nk", "wh", "all", "open", "ee", "ea", "ai", "oa", "ed_end", "old", "or", "er", "joined", "oobook", "dge", "soft_c"],
   "trickyWords": ["was", "the", "of", "a", "and", "to", "his", "has"],
   "pages": [
-    { "text": "It was the day of the ice dance. Hedgehog was the judge. He had a gold badge for the best dance.", "picture": "A hedgehog sits on a chair at the edge of a frozen pond and holds up a shiny gold badge" },
-    { "text": "The mice came out on the ice. Round and round went the mice, face to face.", "picture": "Two mice hold paws and spin round on the ice" },
+    { "text": "It was the day of the ice dance. Hedgehog was the judge. He had a gold badge for the best dance.", "picture": "A hedgehog sits on a chair at the edge of a sheet of ice and holds up a shiny gold badge" },
+    { "text": "The mice came out on the ice. Round and round went the mice, face to face.", "picture": "Two mice hold paws and spin around on the ice" },
     { "text": "Then came the prince. He did a twirl, and his cape went swish.", "picture": "A young prince twirls on the ice, and his cape swings out" },
     { "text": "Then came Goat with a slice of fudge on her nose. Bounce, bounce, bounce! The fudge sat still.", "picture": "A goat bounces across the ice with a square of brown fudge on its nose" },
     { "text": "Which dance was the best? Hedgehog sat to think. Each dance was so nice!", "picture": "The hedgehog holds the gold badge and thinks, and the two mice, the prince and the goat smile" },
