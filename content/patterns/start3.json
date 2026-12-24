@@ -178,7 +178,7 @@
         "i",
         "g",
         "r",
-        "m",
+        "d",
         "n",
         "s",
         "p"
@@ -187,7 +187,7 @@
     {
       "word": "strong",
       "tiles": [
-        "d",
+        "f",
         "r",
         "o",
         "n",
@@ -202,7 +202,7 @@
         "p",
         "l",
         "s",
-        "g",
+        "w",
         "a",
         "h",
         "s"
@@ -215,7 +215,7 @@
         "b",
         "c",
         "u",
-        "f",
+        "w",
         "s"
       ]
     },
@@ -224,9 +224,9 @@
       "tiles": [
         "p",
         "s",
-        "r",
+        "m",
         "a",
-        "f",
+        "r",
         "t"
       ]
     },
@@ -234,128 +234,128 @@
       "word": "split",
       "tiles": [
         "t",
+        "s",
+        "l",
         "i",
-        "w",
+        "d",
+        "p"
+      ]
+    },
+    {
+      "word": "splat",
+      "tiles": [
+        "t",
+        "a",
+        "g",
         "l",
         "p",
         "s"
       ]
     },
     {
-      "word": "splat",
-      "tiles": [
-        "l",
-        "b",
-        "t",
-        "s",
-        "a",
-        "p"
-      ]
-    },
-    {
       "word": "strum",
       "tiles": [
-        "s",
         "r",
-        "u",
+        "g",
         "m",
-        "t",
-        "g"
+        "s",
+        "u",
+        "t"
       ]
     },
     {
       "word": "spray",
       "tiles": [
         "s",
+        "r",
         "a",
-        "p",
         "y",
-        "d",
-        "r"
+        "p",
+        "h"
       ]
     },
     {
       "word": "stream",
       "tiles": [
-        "f",
-        "s",
-        "a",
-        "t",
-        "r",
         "m",
-        "e"
+        "a",
+        "s",
+        "e",
+        "b",
+        "r",
+        "t"
       ]
     },
     {
       "word": "street",
       "tiles": [
-        "e",
-        "e",
         "s",
+        "e",
         "t",
+        "e",
         "t",
-        "r",
-        "h"
+        "m",
+        "r"
       ]
     },
     {
       "word": "stripe",
       "tiles": [
-        "b",
-        "e",
         "i",
-        "r",
+        "h",
         "p",
+        "r",
         "s",
+        "e",
         "t"
       ]
     },
     {
       "word": "screen",
       "tiles": [
-        "c",
-        "s",
-        "w",
+        "e",
         "e",
         "r",
-        "e",
-        "n"
+        "h",
+        "n",
+        "c",
+        "s"
       ]
     },
     {
       "word": "sprint",
       "tiles": [
+        "n",
+        "g",
+        "p",
         "r",
         "i",
-        "p",
-        "t",
-        "n",
         "s",
-        "b"
+        "t"
       ]
     },
     {
       "word": "sprout",
       "tiles": [
-        "r",
-        "o",
-        "u",
-        "p",
-        "s",
+        "f",
         "t",
-        "g"
+        "u",
+        "r",
+        "p",
+        "o",
+        "s"
       ]
     },
     {
       "word": "strand",
       "tiles": [
         "r",
+        "a",
+        "t",
+        "d",
         "n",
         "s",
-        "a",
-        "f",
-        "d",
-        "t"
+        "g"
       ]
     }
   ],
@@ -887,6 +887,7 @@
         "short-a",
         "short-vowels",
         "ng",
+        "start-blends",
         "start3"
       ],
       "trickyWords": [
