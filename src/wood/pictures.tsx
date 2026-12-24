@@ -78,6 +78,10 @@ export function MatArt({ clearing }: { clearing: ClearingId }) {
 /** The owner has not approved which creature belongs to which pattern. Each one's name uses its pattern: the hedgehog is Spike. */
 const CREATURES: Record<PatternId, Creature> = {
   'short-a': 'cat',
+  'short-i': 'chimp',
+  'short-o': 'dog',
+  'short-u': 'cub',
+  'short-e': 'hen',
   'short-vowels': 'pig',
   sh: 'sheep',
   a_e: 'snake',
