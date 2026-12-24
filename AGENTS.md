@@ -3,6 +3,7 @@
 A phonics and reading app for early elementary children (kindergarten to about second grade). It is a new codebase,
 inspired by three earlier web games: Spell Book, Story Time and Word Magic. What each one does, and what is worth
 carrying over, is in `docs/research/source-games.md`. Take ideas from them, not code.
+Before building something they had, read `docs/research/older-games-mistakes.md`: what went wrong there and here, and what guards against it now.
 
 **Status:** live. Every merge to the default branch publishes (`docs/hosting.md`). `docs/plan.md` holds the decisions from the design
 interview, so read it first. `docs/pattern-order.md` is the approved list of patterns.
@@ -21,6 +22,10 @@ interview, so read it first. `docs/pattern-order.md` is the approved list of pat
   2. Read every new line, wrong answer and picture through yourself, against "Read it through" in `content/README.md`. The check cannot see meaning.
   3. Fix what you find, then say in the hand-back that you did both, and what you changed.
 
+- **No mistake counts as fixed until something guards against it** (the owner, 2026-12-24): a test that fails without the fix. If no
+  test can catch it, add a line to `docs/content-review.md` or `docs/screen-review.md`, or for a recording to "Checking" in
+  `tools/voice/README.md`. Then add the mistake and its guard to `docs/research/older-games-mistakes.md`.
+
 ## Before the owner reads new content
 
 1. The three steps above are done.
@@ -31,6 +36,7 @@ interview, so read it first. `docs/pattern-order.md` is the approved list of pat
 
 - The owner said yes to this pull request.
 - The `code-review` skill has covered the whole branch. Each finding is fixed, or listed in the pull request with the reason.
+- An agent that did not write it went through `docs/screen-review.md`, if a screen, a sound or a test changed.
 - The `pr` skill wrote the description, with screenshots of anything a person will see change.
 - `npm run ready` passed on your own machine, and then the run named `check` says `success` on the last commit. See Code for when it runs.
 

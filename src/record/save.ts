@@ -6,7 +6,7 @@ import { addToRecord, emptyRecord, type ReadingRecord, type RecordEvent } from '
 import { readFile, settleDays, writeFile, type Child, type FileProblem, type SavedFile } from './saved-file'
 
 const KEY = 'storywood'
-/** Where a saved file that could not be read is put aside, so that nothing writes over it. */
+/** Where a saved file that could not be read is put aside, so that nothing writes over it. A second one gets a number. */
 const DAMAGED_KEY = 'storywood-damaged'
 
 /** The part of `localStorage` that saving needs. */
@@ -98,7 +98,9 @@ export function openSaving({
 
   function putAside(text: string): boolean {
     try {
-      shelf().setItem(DAMAGED_KEY, text)
+      let key = DAMAGED_KEY
+      for (let n = 2; ![null, text].includes(shelf().getItem(key)); n++) key = `${DAMAGED_KEY}-${n}`
+      shelf().setItem(key, text)
       lastText = text
       return true
     } catch {
