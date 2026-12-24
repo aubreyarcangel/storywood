@@ -56,7 +56,7 @@ const EMOJI: Readonly<Record<string, string>> = {
   asleep: '💤', awake: '👀', around: '🔄', across: '↔️', under: '⬇️',
   apple: '🍎', bottle: '🍼', candle: '🕯️', pickle: '🥒', turtle: '🐢', beetle: '🪲', table: '🔲', puddle: '💧', paddle: '🛶', paint: '🎨', juggle: '🤹', purple: '🟪',
   hopping: '🐇', napping: '💤', mopping: '🧽', painting: '🎨', skating: '⛸️', waving: '👋', winking: '😉', diving: '🤿', sliding: '🛝', running: '🏃', biking: '🚲', hiking: '🥾', racing: '🏁', making: '🧑‍🍳', hiding: '🙈',
-  taller: '🔺', tallest: '🔺', smaller: '🔹', smallest: '🔹', bigger: '🔶', biggest: '🔶', higher: '⬆️', lower: '⬇️', faster: '⚡', egg: '🥚',
+  taller: '🔺', tallest: '🔺', smaller: '🔹', smallest: '🔹', bigger: '🔶', biggest: '🔶', higher: '⬆️', lower: '⬇️', slower: '🦥', faster: '⚡', egg: '🥚',
   pony: '🎠', ponies: '🎠🎠', puppies: '🐶🐶', bunnies: '🐇🐇', ladies: '👩👩', candies: '🍬🍬',
   letter: '✉️', dollar: '💵', collar: '⭕', hammer: '🔨', ladder: '🪜', doctor: '🧑‍⚕️', sailor: '⚓', tractor: '🚜', silver: '⬜', dinner: '🍝',
   teacher: '🧑‍🏫', farmer: '🧑‍🌾', painter: '🧑‍🎨', baker: '👩‍🍳', swimmer: '🏊',

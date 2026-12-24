@@ -11,10 +11,9 @@
   "graphemes": [
     "i +es",
     "i +er",
-    "i +e +s +t",
-    "i +ed"
+    "i +e +s +t"
   ],
-  "source": "Spell Book, where the owner approved it, without cried. Tried, dried, fried and skies stay in lesson 47. New here: bunnies, parties, candies, cities, spies, happier, happiest, funnier, funniest, sillier, silliest, sunnier, luckiest, fluffier, copied, the word pairs, the chains, the starting check and the sentences. The last page of the lesson is words where the y stays, which Spell Book showed apart from its rule breakers",
+  "source": "Spell Book, where the owner approved it, without cried. Tried, dried, fried and skies stay in lesson 47. New here: bunnies, parties, candies, cities, spies, happier, happiest, funnier, funniest, sillier, silliest, sunnier, luckiest, fluffier, the word pairs, the chains, the starting check and the sentences. The last page of the lesson is words where the y stays, which Spell Book showed apart from its rule breakers",
   "lesson": {
     "lines": [
       "Change the y to i before you add e, s: puppy, puppies.",
@@ -29,8 +28,7 @@
   "ruleBreakers": [
     "boys",
     "days",
-    "keys",
-    "flying"
+    "keys"
   ],
   "otherSound": null,
   "teaching": {
@@ -59,7 +57,7 @@
       "happy": "It still has its y."
     },
     "breakers": {
-      "line": "Surprise! In these words, the y stays the same. Tap each word to hear it.",
+      "line": "Surprise! After a, e or o, the y stays the same. Tap each word to hear it.",
       "words": {
         "boys": [
           "y"
@@ -68,9 +66,6 @@
           "y"
         ],
         "keys": [
-          "y"
-        ],
-        "flying": [
           "y"
         ]
       }
@@ -83,8 +78,7 @@
     "er",
     "uh",
     "s",
-    "t",
-    "d"
+    "t"
   ],
   "words": [
     "puppies",
@@ -105,8 +99,7 @@
     "silliest",
     "sunnier",
     "luckiest",
-    "fluffier",
-    "copied"
+    "fluffier"
   ],
   "pairs": [
     {
@@ -217,7 +210,7 @@
       "steps": [
         {
           "word": "bunnies",
-          "decoy": "ied"
+          "decoy": "ier"
         }
       ]
     }
@@ -360,18 +353,6 @@
         "s",
         "r",
         "e"
-      ]
-    },
-    {
-      "word": "copied",
-      "tiles": [
-        "o",
-        "p",
-        "e",
-        "i",
-        "n",
-        "c",
-        "d"
       ]
     }
   ],

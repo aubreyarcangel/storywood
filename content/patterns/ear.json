@@ -252,26 +252,13 @@
       ]
     },
     {
-      "word": "nearest",
-      "tiles": [
-        "e",
-        "r",
-        "m",
-        "t",
-        "n",
-        "a",
-        "e",
-        "s"
-      ]
-    },
-    {
       "word": "year",
       "tiles": [
-        "r",
-        "a",
         "e",
+        "r",
         "y",
-        "m"
+        "m",
+        "a"
       ]
     },
     {
@@ -299,33 +286,33 @@
     {
       "word": "gear",
       "tiles": [
-        "b",
         "g",
         "a",
+        "r",
         "e",
-        "r"
+        "b"
       ]
     },
     {
       "word": "beard",
       "tiles": [
+        "a",
         "n",
-        "b",
         "d",
-        "r",
         "e",
-        "a"
+        "r",
+        "b"
       ]
     },
     {
       "word": "cheer",
       "tiles": [
-        "n",
         "r",
-        "h",
+        "e",
+        "n",
         "c",
         "e",
-        "e"
+        "h"
       ]
     }
   ],
@@ -805,10 +792,10 @@
         },
         {
           "from": "hear",
-          "to": "hold",
+          "to": "paint",
           "picture": {
             "kind": "drawn",
-            "id": "deer-can-hold-bell"
+            "id": "deer-can-paint-bell"
           }
         },
         {

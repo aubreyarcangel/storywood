@@ -1,6 +1,6 @@
 // Checks everything in this folder. Run: node content/check.mjs
 import { readFileSync, readdirSync } from 'node:fs';
-import { chainTry, keptStarts, rudeInTiles, spellingTries, wrongStart, wrongWithLine, wrongWithTry } from './kind-words.mjs';
+import { badInTiles, chainTry, keptStarts, spellingTries, wrongStart, wrongWithLine, wrongWithTry } from './kind-words.mjs';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
@@ -89,6 +89,11 @@ function changes(a, b) {
 
 // Letters a child may fairly pick for the same sound. "noze" is right by ear, so *nose* must not offer a z.
 const soundsLike = { le: ['e', 'a', 'o', 'u', 'i'], air: ['e', 'y'], are: ['i', 'y'], ear: ['i', 'y'], eer: ['a', 'i', 'y'], kn: ['g'], gn: ['k'], wr: ['h'], igh: ['y', 'e'], y: ['i', 'e'], oo: ['u', 'e'], or: ['e', 'a', 'u'], ore: ['a', 'u'], oar: ['e', 'u'], er: ['i', 'u', 'o'], ir: ['e', 'u', 'o'], ur: ['e', 'i', 'o'], c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'], ee: ['a'], ea: ['e'], ai: ['y', 'e'], ay: ['i', 'e'], oa: ['w', 'e'], oe: ['w', 'a'], a: ['o'] };
+// One more letter that makes another word with the same sound. *Red* must not offer an a, because *read* is right by ear.
+const addedLetter = {
+  be: 'e', born: 'e', boy: 'u', by: 'eu', cord: 'h', for: 'eu', him: 'n', hole: 'w', in: 'n', jam: 'b', led: 'a', new: 'k', night: 'k', not: 'k',
+  or: 'e', our: 'h', plum: 'b', rap: 'w', red: 'a', rest: 'w', right: 'w', ring: 'w', to: 'o', we: 'e', wet: 'h', which: 't', win: 'n', wine: 'h', wit: 'h',
+};
 // After an s, p, t and k are said like b, d and g: *spell* sounds like "sbell".
 const afterS = { p: 'b', t: 'd', k: 'g', c: 'g', ck: 'g' };
 const endings = ['es', 'ed', 'ing', 'er', 'est', 'le'];
@@ -161,6 +166,7 @@ for (const p of patterns) {
     // Choosing between two letters for one sound is what such a pattern teaches, so there the other letter is a fair wrong tile.
     const either = p.choosesSpelling ? undefined : left.find((tile) => alsoRight(word).includes(tile));
     expect(!either, `${p.id}: ${either} could be right by ear in ${word}`);
+    expect(!left.some((tile) => addedLetter[word]?.includes(tile)), `${p.id}: with its spare letter, ${word} makes another word with the same sound`);
     expect(!tiles.join('').startsWith(word), `${p.id}: the tiles for ${word} already spell it`);
   }
 
@@ -243,7 +249,8 @@ for (const p of patterns) {
     // *c or k* offers the other letter on purpose, so there it only stands in for its partner.
     const partner = p.choosesSpelling ? { c: 'k', k: 'c' }[spare] : undefined;
     if (spare) spellingTries(word, spare, partner).forEach((made) => tryOut(made, `the spare ${spare} for ${word}`));
-    if (spare) expect(!rudeInTiles(word, spare, tiles), `${p.id}: the tiles for ${word} can be read as a rude word`);
+    const read = spare && badInTiles(word, spare, tiles);
+    expect(!read, `${p.id}: the tiles for ${word} can be read as a bad word`);
   }
 }
 

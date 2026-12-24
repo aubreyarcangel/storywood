@@ -241,47 +241,47 @@
     {
       "word": "care",
       "tiles": [
-        "a",
         "e",
         "r",
-        "c",
-        "d"
+        "d",
+        "a",
+        "c"
       ]
     },
     {
       "word": "share",
       "tiles": [
-        "r",
-        "a",
         "f",
         "e",
         "h",
+        "r",
+        "a",
         "s"
       ]
     },
     {
       "word": "square",
       "tiles": [
-        "p",
-        "s",
-        "q",
         "r",
+        "s",
         "a",
+        "e",
         "u",
-        "e"
+        "q",
+        "p"
       ]
     },
     {
       "word": "compare",
       "tiles": [
-        "o",
-        "a",
-        "b",
-        "m",
         "c",
-        "e",
+        "b",
+        "o",
+        "m",
         "p",
-        "r"
+        "r",
+        "a",
+        "e"
       ]
     }
   ],

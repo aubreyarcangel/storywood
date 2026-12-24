@@ -271,140 +271,127 @@
       ]
     },
     {
-      "word": "skating",
-      "tiles": [
-        "w",
-        "t",
-        "s",
-        "k",
-        "n",
-        "i",
-        "a",
-        "g"
-      ]
-    },
-    {
       "word": "waving",
       "tiles": [
-        "i",
-        "a",
+        "w",
         "g",
         "v",
-        "w",
         "f",
-        "n"
+        "n",
+        "i",
+        "a"
       ]
     },
     {
       "word": "riding",
       "tiles": [
         "i",
-        "i",
-        "r",
-        "n",
-        "g",
         "b",
-        "d"
+        "g",
+        "i",
+        "d",
+        "n",
+        "r"
       ]
     },
     {
       "word": "hiding",
       "tiles": [
-        "i",
+        "d",
+        "g",
         "f",
         "n",
-        "h",
         "i",
-        "g",
-        "d"
+        "i",
+        "h"
       ]
     },
     {
       "word": "sliding",
       "tiles": [
+        "b",
+        "g",
+        "d",
+        "i",
+        "s",
+        "l",
+        "n",
+        "i"
+      ]
+    },
+    {
+      "word": "gliding",
+      "tiles": [
         "i",
         "g",
-        "b",
+        "v",
         "n",
-        "s",
+        "g",
         "i",
         "l",
         "d"
       ]
     },
     {
-      "word": "gliding",
-      "tiles": [
-        "d",
-        "g",
-        "i",
-        "i",
-        "g",
-        "v",
-        "l",
-        "n"
-      ]
-    },
-    {
       "word": "diving",
       "tiles": [
-        "v",
-        "n",
+        "i",
         "d",
-        "i",
-        "i",
+        "m",
+        "n",
         "g",
-        "m"
+        "i",
+        "v"
       ]
     },
     {
       "word": "biking",
       "tiles": [
-        "v",
-        "k",
-        "b",
         "g",
+        "k",
         "i",
+        "b",
         "i",
+        "v",
         "n"
       ]
     },
     {
       "word": "hiking",
       "tiles": [
-        "i",
         "k",
-        "g",
         "n",
-        "i",
         "h",
+        "i",
+        "i",
+        "g",
         "p"
       ]
     },
     {
       "word": "smiling",
       "tiles": [
-        "m",
-        "i",
-        "l",
-        "i",
-        "n",
         "s",
+        "n",
+        "b",
+        "m",
+        "l",
         "g",
-        "b"
+        "i",
+        "i"
       ]
     },
     {
       "word": "shining",
       "tiles": [
-        "s",
-        "g",
-        "h",
+        "i",
         "i",
         "n",
-        "i",
+        "s",
         "d",
-        "n"
+        "n",
+        "h",
+        "g"
       ]
     },
     {
@@ -412,11 +399,11 @@
       "tiles": [
         "j",
         "d",
-        "g",
-        "n",
-        "k",
         "i",
-        "o"
+        "o",
+        "k",
+        "g",
+        "n"
       ]
     }
   ],
@@ -888,51 +875,50 @@
     {
       "id": "drop_e-10",
       "approval": "draft",
-      "text": "The mouse is hiding behind the rock.",
+      "text": "The bird is making a nest.",
       "pattern": "drop_e",
       "patternWords": [
-        "hiding"
+        "making"
       ],
       "needs": [
         "short-vowels",
-        "ou",
-        "ck",
         "end-blends",
         "ing_end",
-        "old",
+        "er",
         "drop_e"
       ],
       "trickyWords": [
         "the",
-        "is"
+        "is",
+        "a"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "mouse-is-hiding-behind-rock"
+        "id": "bird-is-making-nest"
       },
       "wrong": [
         {
-          "from": "mouse",
-          "to": "moose",
+          "from": "bird",
+          "to": "girl",
           "picture": {
             "kind": "drawn",
-            "id": "moose-is-hiding-behind-rock"
+            "id": "girl-is-making-nest"
           }
         },
         {
-          "from": "hiding",
-          "to": "singing",
+          "from": "making",
+          "to": "painting",
           "picture": {
             "kind": "drawn",
-            "id": "mouse-is-singing-behind-rock"
+            "id": "bird-is-painting-nest"
           }
         },
         {
-          "from": "rock",
-          "to": "sock",
+          "from": "nest",
+          "to": "net",
           "picture": {
             "kind": "drawn",
-            "id": "mouse-is-hiding-behind-sock"
+            "id": "bird-is-making-net"
           }
         }
       ]

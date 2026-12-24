@@ -225,27 +225,14 @@
   ],
   "spelling": [
     {
-      "word": "teacher",
-      "tiles": [
-        "r",
-        "h",
-        "e",
-        "m",
-        "e",
-        "a",
-        "c",
-        "t"
-      ]
-    },
-    {
       "word": "farmer",
       "tiles": [
-        "r",
-        "m",
         "e",
-        "f",
         "p",
         "a",
+        "m",
+        "f",
+        "r",
         "r"
       ]
     },
@@ -253,98 +240,48 @@
       "word": "singer",
       "tiles": [
         "e",
-        "g",
-        "k",
-        "s",
-        "n",
         "i",
-        "r"
+        "k",
+        "n",
+        "r",
+        "g",
+        "s"
       ]
     },
     {
       "word": "helper",
       "tiles": [
         "e",
-        "h",
-        "k",
-        "r",
-        "e",
+        "p",
         "l",
-        "p"
+        "k",
+        "e",
+        "h",
+        "r"
       ]
     },
     {
       "word": "player",
       "tiles": [
-        "p",
-        "y",
-        "l",
-        "a",
+        "b",
         "e",
         "r",
-        "b"
+        "l",
+        "y",
+        "p",
+        "a"
       ]
     },
     {
       "word": "camper",
       "tiles": [
+        "c",
+        "e",
+        "a",
         "p",
-        "e",
-        "m",
-        "c",
         "r",
         "w",
-        "a"
-      ]
-    },
-    {
-      "word": "dreamer",
-      "tiles": [
-        "e",
-        "e",
-        "r",
-        "r",
-        "a",
-        "m",
-        "d",
-        "w"
-      ]
-    },
-    {
-      "word": "surfer",
-      "tiles": [
-        "r",
-        "e",
-        "r",
-        "m",
-        "s",
-        "u",
-        "f"
-      ]
-    },
-    {
-      "word": "reader",
-      "tiles": [
-        "e",
-        "w",
-        "e",
-        "r",
-        "a",
-        "d",
-        "r"
-      ]
-    },
-    {
-      "word": "catcher",
-      "tiles": [
-        "a",
-        "h",
-        "r",
-        "t",
-        "c",
-        "c",
-        "e",
-        "d"
+        "m"
       ]
     },
     {
@@ -353,19 +290,19 @@
         "b",
         "e",
         "r",
-        "a",
         "k",
+        "a",
         "p"
       ]
     },
     {
       "word": "driver",
       "tiles": [
-        "m",
         "i",
+        "r",
+        "r",
+        "m",
         "e",
-        "r",
-        "r",
         "d",
         "v"
       ]
@@ -373,11 +310,11 @@
     {
       "word": "rider",
       "tiles": [
-        "i",
         "d",
-        "n",
-        "e",
         "r",
+        "n",
+        "i",
+        "e",
         "r"
       ]
     },
@@ -385,62 +322,62 @@
       "word": "skater",
       "tiles": [
         "t",
+        "k",
+        "s",
         "r",
         "m",
-        "e",
-        "k",
         "a",
-        "s"
+        "e"
       ]
     },
     {
       "word": "swimmer",
       "tiles": [
+        "i",
+        "e",
         "s",
         "n",
-        "m",
-        "e",
-        "i",
         "w",
+        "r",
         "m",
-        "r"
+        "m"
       ]
     },
     {
       "word": "runner",
       "tiles": [
-        "n",
         "m",
         "n",
-        "r",
-        "u",
         "e",
-        "r"
+        "u",
+        "r",
+        "r",
+        "n"
       ]
     },
     {
       "word": "drummer",
       "tiles": [
-        "r",
-        "d",
+        "n",
         "u",
-        "e",
+        "r",
         "m",
         "r",
-        "n",
-        "m"
+        "m",
+        "e",
+        "d"
       ]
     },
     {
       "word": "winner",
       "tiles": [
-        "n",
         "r",
         "e",
-        "n",
         "i",
         "w",
-        "p"
+        "p",
+        "n",
+        "n"
       ]
     }
   ],

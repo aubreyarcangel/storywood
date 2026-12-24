@@ -215,92 +215,79 @@
       ]
     },
     {
-      "word": "knitted",
-      "tiles": [
-        "t",
-        "t",
-        "d",
-        "i",
-        "w",
-        "n",
-        "e",
-        "k"
-      ]
-    },
-    {
       "word": "knock",
       "tiles": [
         "k",
         "c",
-        "p",
+        "o",
         "n",
         "k",
-        "o"
+        "p"
       ]
     },
     {
       "word": "knocked",
       "tiles": [
-        "d",
         "c",
-        "e",
+        "k",
+        "d",
+        "n",
+        "o",
         "m",
         "k",
-        "k",
-        "o",
-        "n"
+        "e"
       ]
     },
     {
       "word": "kneel",
       "tiles": [
+        "n",
+        "e",
         "k",
         "l",
-        "e",
-        "e",
         "t",
-        "n"
+        "e"
       ]
     },
     {
       "word": "gnome",
       "tiles": [
-        "e",
-        "m",
         "t",
-        "g",
+        "m",
+        "n",
+        "e",
         "o",
-        "n"
+        "g"
       ]
     },
     {
       "word": "gnat",
       "tiles": [
-        "t",
         "g",
-        "n",
+        "t",
+        "a",
         "w",
-        "a"
+        "n"
       ]
     },
     {
       "word": "gnaw",
       "tiles": [
-        "a",
-        "w",
         "g",
         "b",
-        "n"
+        "a",
+        "n",
+        "w"
       ]
     },
     {
       "word": "sign",
       "tiles": [
-        "s",
-        "g",
-        "n",
         "t",
-        "i"
+        "n",
+        "s",
+        "i",
+        "g"
       ]
     }
   ],

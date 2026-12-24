@@ -253,179 +253,143 @@
       ]
     },
     {
-      "word": "watch",
-      "tiles": [
-        "a",
-        "c",
-        "k",
-        "t",
-        "w",
-        "h"
-      ]
-    },
-    {
       "word": "wand",
       "tiles": [
         "d",
-        "n",
         "a",
-        "m",
-        "w"
+        "n",
+        "w",
+        "m"
       ]
     },
     {
       "word": "wander",
       "tiles": [
-        "e",
-        "f",
-        "w",
-        "a",
-        "d",
         "n",
-        "r"
+        "r",
+        "d",
+        "w",
+        "f",
+        "e",
+        "a"
       ]
     },
     {
       "word": "swan",
       "tiles": [
-        "f",
         "a",
         "s",
-        "n",
-        "w"
+        "f",
+        "w",
+        "n"
       ]
     },
     {
       "word": "swap",
       "tiles": [
-        "p",
-        "v",
-        "a",
+        "w",
         "s",
-        "w"
+        "v",
+        "p",
+        "a"
       ]
     },
     {
       "word": "swamp",
       "tiles": [
-        "m",
-        "p",
         "a",
-        "s",
+        "p",
+        "m",
+        "w",
         "t",
-        "w"
+        "s"
       ]
     },
     {
       "word": "water",
       "tiles": [
-        "r",
         "e",
-        "k",
+        "r",
         "t",
-        "a",
-        "w"
+        "w",
+        "k",
+        "a"
       ]
     },
     {
       "word": "wallet",
       "tiles": [
-        "t",
+        "l",
         "e",
         "l",
         "w",
-        "l",
         "k",
+        "t",
         "a"
       ]
     },
     {
       "word": "waffle",
       "tiles": [
-        "f",
-        "a",
+        "l",
         "f",
         "e",
-        "l",
-        "t",
-        "w"
+        "f",
+        "a",
+        "w",
+        "t"
       ]
     },
     {
       "word": "word",
       "tiles": [
+        "w",
+        "d",
         "r",
         "k",
-        "o",
-        "d",
-        "w"
+        "o"
       ]
     },
     {
       "word": "words",
       "tiles": [
-        "o",
-        "b",
-        "d",
-        "r",
         "s",
-        "w"
+        "d",
+        "w",
+        "b",
+        "r",
+        "o"
       ]
     },
     {
       "word": "work",
       "tiles": [
-        "r",
-        "w",
-        "o",
-        "f",
-        "k"
-      ]
-    },
-    {
-      "word": "worked",
-      "tiles": [
-        "w",
-        "r",
-        "f",
-        "d",
-        "e",
-        "o",
-        "k"
-      ]
-    },
-    {
-      "word": "working",
-      "tiles": [
         "k",
-        "o",
-        "g",
-        "i",
-        "n",
         "r",
-        "w",
-        "m"
+        "f",
+        "o",
+        "w"
       ]
     },
     {
       "word": "worm",
       "tiles": [
-        "f",
+        "r",
         "o",
         "m",
-        "w",
-        "r"
+        "f",
+        "w"
       ]
     },
     {
       "word": "worms",
       "tiles": [
-        "o",
-        "s",
+        "n",
         "w",
+        "o",
         "m",
         "r",
-        "n"
+        "s"
       ]
     }
   ],

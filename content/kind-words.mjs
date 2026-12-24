@@ -7,7 +7,7 @@
 /** Negative words, by what is wrong with them. Endings are added by the check: *hurt* covers *hurting*. */
 const negative = {
   'sad, angry, afraid or worried': `
-    sad sadly mad angry anger upset cry cries cried weep sob tear afraid fear scare scared scary fright frighten
+    sad sadly mad angry anger rage upset cry cries cried weep sob tear afraid fear scare scared scary fright frighten
     terror horror panic worry worried nervous alone lonely sorry shame ashamed guilt grumpy grump cross sulk
     moan groan whine frown gloom gloomy miserable unhappy annoy bored boring bore jealous greed greedy hate
     despise dread yell yelled ugh scream nightmare despair regret misery`,
@@ -49,6 +49,11 @@ const rude = unscramble(`
   wrex wvmm xvxr xabo xenhg xhag yrfob yhfg anxrq arteb avt avttn avttre ahqr betl cnxv crr cravf cvff cbb cbbc
   cbbs cbea cevpx chor chff chffl dhrre encr ergneq fphz frzra frk funt fung fuvg fuvgr fxnax fynt fyhg fcnm
   fcrez fcvp fdhnj fhpx grng gneq gvg gvggl genzc gheq gjng gjvg intvan jnax juber jbt jbc`);
+
+/** Bits that only read as rude in a row of loose tiles, moved along in the same way. A kind word may hold them: *lucky* does. */
+const rudeInTray = new Set([...rude, ...unscramble(`
+  nany nmm ones pbp pbx qvp qvx qbat szy shp shx tvg urpx ubr ubrf ube uber ubf wnc xhz xhag xlxr avc avcf abt
+  bzt cnxv cvf cbbu chor chf fbq fhx gvgr ghfu hpx int jrr jbt jbc`)]);
 
 /**
  * Lines the owner's rule allows although a word in them is on the list. `text` is the whole line, so another line with
@@ -143,11 +148,12 @@ export function wrongStart(word) {
   return [...word].map((_, i) => word.slice(0, i)).find((start) => start.length > 1 && wrongWith(start));
 }
 
-/** Three or more letters a child may read as a rude word: side by side in the tray, or put in so far with the spare next. */
-export function rudeInTiles(word, spare, tiles) {
-  const tray = tiles.join('');
+/** Three or more letters a child may read as a bad word: side by side in the tray, from either end, or put in so far with the spare next. */
+export function badInTiles(word, spare, tiles) {
   // Not the right letters alone: `wrongStart` looks at those.
-  const seen = [...word].map((_, i) => word.slice(0, i) + spare);
-  for (let i = 0; i < tray.length; i++) for (let size = 3; i + size <= tray.length; size++) seen.push(tray.slice(i, i + size));
-  return seen.find((made) => made.length > 2 && rude.includes(made));
+  const seen = [...word].map((_, i) => word.slice(0, i) + spare).filter((made) => rude.includes(made));
+  for (const tray of [tiles.join(''), tiles.toReversed().join('')]) {
+    for (let i = 0; i < tray.length; i++) for (let size = 3; i + size <= tray.length; size++) seen.push(tray.slice(i, i + size));
+  }
+  return seen.find((made) => made.length > 2 && (rudeInTray.has(made) || wrongWith(made)));
 }
