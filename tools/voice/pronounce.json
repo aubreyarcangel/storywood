@@ -6,12 +6,14 @@
     "of": "ˈʌv",
     "from": "fɹˈʌm",
     "was": "wˈʌz",
-    "are": "ˈɑɹ"
+    "are": "ˈɑɹ",
+    "than": "ðˈæn"
   },
   "takes": {
     "fish": 1.06, "dish": 1.06, "hush": 0.76, "cake": 1.12, "lane": 1.12, "nose": 1.12, "sat": 1.12, "robe": 0.88,
     "grape": 0.88, "mop": 0.88, "pot": 0.94, "sit": 1.06, "up": 0.94, "hop": 0.94, "hole": 1.06,
-    "cane": "after yes", "hut": "after yes", "mouth": "after yes", "no": "after yes", "sip": "after yes", "cot": "after yes"
+    "cane": "after yes", "hut": "after yes", "mouth": "after yes", "no": "after yes", "sip": "after yes", "cot": "after yes",
+    "chick": "after yes", "chip": "after yes", "kick": "after yes", "kit": "after yes", "lime": "after yes", "line": "after yes", "moth": "after yes", "pick": "after yes", "rid": "after yes", "thick": "after yes", "thin": "after yes", "thump": "after yes", "bench": "after yes"
   },
   "lines": {
     "The e says uh.": "The [e](/ˈi/) says [uh](/ˈʌ/).",
@@ -28,13 +30,22 @@
     "There is an e, but the a says aaa.": "There is an [e](/ˈi/), but the [a](/ˈA/) says [aaa](/ˈæ/).",
     "There is an e, but the o says uh.": "There is an [e](/ˈi/), but the [o](/ˈO/) says [uh](/ˈʌ/).",
     "This is a. It says aaa, as in cat.": "This is [a](/ˈA/). It says [aaa](/ˈæ/), as in cat.",
-    "e, i, o and u have short sounds too: bed, pig, dog, sun.": "[e](/ˈi/), [i](/ˈI/), [o](/ˈO/) and [u](/jˈu/) have short sounds too: bed, pig, dog, sun.",
+    "e, i, o and u have short sounds too: bed, pig, pot, sun.": "[e](/ˈi/), [i](/ˈI/), [o](/ˈO/) and [u](/jˈu/) have short sounds too: bed, pig, pot, sun.",
     "s and h together say shhh, like a whisper: ship.": "[s](/ˈɛs/) and [h](/ˈAʧ/) together say {sh}, like a whisper: ship.",
     "Magic e! The e makes the a say its name: cap, cape.": "Magic [e](/ˈi/)! The [e](/ˈi/) makes the [a](/ˈA/) say its name: cap, cape.",
     "Magic e! The e makes the o say its name: hop, hope.": "Magic [e](/ˈi/)! The [e](/ˈi/) makes the [o](/ˈO/) say its name: hop, hope.",
     "o and u say ow, as in cloud. o and w can say ow too, as in cow.": "[o](/ˈO/) and [u](/jˈu/) say [ow](/ˈW/), as in cloud. [o](/ˈO/) and [w](/dˈʌbəlju/) can say [ow](/ˈW/) too, as in cow.",
     "The a did not make a word. Try its other sound.": "The [a](/ˈA/) did not make a word. Try its other sound.",
     "The o did not make a word. Try its other sound.": "The [o](/ˈO/) did not make a word. Try its other sound.",
-    "ow did not make a word. Try its other sound: oh.": "[ow](/ˈW/) did not make a word. Try its other sound: [oh](/ˈO/)."
+    "ow did not make a word. Try its other sound: oh.": "[ow](/ˈW/) did not make a word. Try its other sound: [oh](/ˈO/).",
+    "c and k together say kuh, as in duck. They come at the end, right after a short a, e, i, o or u.": "[c](/sˈi/) and [k](/kˈA/) together say {k}, as in duck. They come at the end, right after a short [a](/ˈA/), [e](/ˈi/), [i](/ˈI/), [o](/ˈO/) or [u](/jˈu/).",
+    "c and h together say ch, like a sneeze: chick.": "[c](/sˈi/) and [h](/ˈAʧ/) together say {ch}, like a sneeze: chick.",
+    "Put your tongue between your teeth. t and h together have two sounds: thin, this.": "Put your tongue between your teeth. [t](/tˈi/) and [h](/ˈAʧ/) together have two sounds: thin, this.",
+    "n and g together say ng, at the back of your mouth: ring.": "[n](/ˈɛn/) and [g](/ʤˈi/) together say {ng}, at the back of your mouth: ring.",
+    "Magic e! The e makes the i say its name: kit, kite.": "Magic [e](/ˈi/)! The [e](/ˈi/) makes the [i](/ˈI/) say its name: kit, kite.",
+    "Magic e! The e makes the u say its name, like you: cub, cube. Or the u says oo: tub, tube.": "Magic [e](/ˈi/)! The [e](/ˈi/) makes the [u](/jˈu/) say its name, like you: cub, cube. Or the [u](/jˈu/) says [oo](/ˈu/): tub, tube.",
+    "The i did not make a word. Try its other sound.": "The [i](/ˈI/) did not make a word. Try its other sound.",
+    "The y says I.": "The [y](/wˈI/) says [I](/ˈI/).",
+    "The o and r together say or.": "The [o](/ˈO/) and [r](/ˈɑɹ/) together say [or](/ˈɔɹ/)."
   }
 }

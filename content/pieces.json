@@ -529,16 +529,6 @@
       "pattern": "short-vowels"
     },
     {
-      "id": "web",
-      "word": "web",
-      "in": [],
-      "on": [
-        "animal"
-      ],
-      "pattern": "short-vowels",
-      "silly": false
-    },
-    {
       "id": "hut",
       "word": "hut",
       "in": [
@@ -793,7 +783,7 @@
         "person",
         "thing"
       ],
-      "pattern": "ou"
+      "pattern": "ch"
     },
     {
       "id": "cloud",

@@ -1,6 +1,6 @@
 {
   "id": "short-a",
-  "approval": "draft",
+  "approval": "approved",
   "order": 1,
   "label": "a",
   "spokenName": "Short a.",
@@ -273,6 +273,7 @@
   "sentences": [
     {
       "id": "short-a-1",
+      "approval": "approved",
       "text": "The cat is on the mat.",
       "pattern": "short-a",
       "patternWords": [
@@ -328,6 +329,7 @@
     },
     {
       "id": "short-a-2",
+      "approval": "approved",
       "text": "The cat has a hat.",
       "pattern": "short-a",
       "patternWords": [
@@ -383,6 +385,7 @@
     },
     {
       "id": "short-a-3",
+      "approval": "approved",
       "text": "The rat is in the van.",
       "pattern": "short-a",
       "patternWords": [
@@ -438,6 +441,7 @@
     },
     {
       "id": "short-a-4",
+      "approval": "approved",
       "text": "The man has a map.",
       "pattern": "short-a",
       "patternWords": [
@@ -493,6 +497,7 @@
     },
     {
       "id": "short-a-5",
+      "approval": "approved",
       "text": "The bat has a cap.",
       "pattern": "short-a",
       "patternWords": [
@@ -548,6 +553,7 @@
     },
     {
       "id": "short-a-6",
+      "approval": "approved",
       "text": "The ham is in the pan.",
       "pattern": "short-a",
       "patternWords": [
@@ -603,6 +609,7 @@
     },
     {
       "id": "short-a-7",
+      "approval": "approved",
       "text": "The rat is on the bag.",
       "pattern": "short-a",
       "patternWords": [
@@ -658,6 +665,7 @@
     },
     {
       "id": "short-a-8",
+      "approval": "approved",
       "text": "The rat has a fan.",
       "pattern": "short-a",
       "patternWords": [
@@ -713,6 +721,7 @@
     },
     {
       "id": "short-a-9",
+      "approval": "approved",
       "text": "The cat has ham.",
       "pattern": "short-a",
       "patternWords": [
@@ -767,6 +776,7 @@
     },
     {
       "id": "short-a-10",
+      "approval": "approved",
       "text": "A rat and a cat nap.",
       "pattern": "short-a",
       "patternWords": [

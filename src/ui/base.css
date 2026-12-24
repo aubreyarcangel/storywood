@@ -17,6 +17,8 @@
 
   --font-reading: 'Andika', sans-serif;
   --tap: 4rem;
+  /* Where a screen's content can start: below the way back, which itself sits below a phone's camera. */
+  --below-back: calc(var(--tap) + 1rem + max(1rem, env(safe-area-inset-top)));
 }
 
 *,
@@ -38,6 +40,16 @@ body {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
+  /* A finger held on a word would select it and bring up Safari's copy menu. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Safari passes the rule above down to boxes, and then nothing can be typed in them. */
+input {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 button {
@@ -45,8 +57,6 @@ button {
   color: inherit;
   cursor: pointer;
   touch-action: manipulation;
-  user-select: none;
-  -webkit-user-select: none;
 }
 
 :focus-visible {
@@ -120,7 +130,8 @@ button {
   justify-content: center;
   gap: 2rem;
   min-height: 100dvh;
-  padding: 6rem 1.5rem 2rem;
+  padding: var(--below-back) max(1.5rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom))
+    max(1.5rem, env(safe-area-inset-left));
 }
 
 .screen h1,

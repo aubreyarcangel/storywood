@@ -1,0 +1,148 @@
+import { expect, test, type Page } from '@playwright/test'
+import { addChild } from './children'
+import { giveVoice } from './fakeVoice'
+
+/** What Safari leaves for a page on each device, from an iPad mini on its side to the smallest phone. */
+const SCREENS = [
+  { name: 'iPad mini, on its side', width: 1024, height: 672 },
+  { name: 'iPad mini, upright', width: 768, height: 928 },
+  { name: 'iPad beside another app', width: 507, height: 672 },
+  { name: 'phone', width: 390, height: 664 },
+  { name: 'phone, on its side', width: 750, height: 342 },
+  { name: 'smallest phone', width: 320, height: 454 },
+]
+
+/** What sticks out sideways, or is covered or cut off so that a finger could never reach it. */
+const unreachable = (page: Page) =>
+  page.evaluate(() => {
+    const problems: string[] = []
+    if (document.documentElement.scrollWidth > innerWidth) problems.push('the page is wider than the screen')
+    const start = scrollY
+    for (const el of document.querySelectorAll<HTMLElement>('button:not(:disabled), [role=button], input:not([type=file])')) {
+      if (getComputedStyle(el).visibility === 'hidden') continue
+      const name = el.getAttribute('aria-label') ?? el.textContent ?? ''
+      el.scrollIntoView({ block: 'center', behavior: 'instant' })
+      const box = el.getBoundingClientRect()
+      const reached = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+      if (!reached || !(el.contains(reached) || reached.contains(el))) problems.push(`${name} cannot be tapped`)
+      // The wood's drawings may lose a leaf at the edge. Their middles are checked above.
+      if (!el.matches('.tap') && (box.left < 0 || box.right > innerWidth + 1)) problems.push(`${name} runs off the side`)
+      // Words in a line of reading are as big as the text.
+      if (!el.matches('.sounded-word') && Math.min(box.width, box.height) < 40) problems.push(`${name} is too small for a finger`)
+    }
+    scrollTo(0, start)
+    return problems
+  })
+
+const PLACES = [
+  '#/', '#/children', '#/grown-ups', '#/starting-check', '#/clearing/short-vowels', '#/clearing/gliding-vowels',
+  '#/pattern/short-a', '#/pattern/a_e', '#/sentences/short-a', '#/treehouse', '#/story/the-cake', '#/story/the-loud-cave',
+]
+
+for (const { name, ...size } of SCREENS) {
+  test(`everything can be reached on: ${name}`, async ({ page }, info) => {
+    test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own sizes, so once in each engine is enough')
+    await giveVoice(page)
+    await page.setViewportSize(size)
+    await addChild(page, 'Ada')
+    const look = async (place: string) => {
+      if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name} ${size.width} ${place.replace(/\W+/g, '-')}.png` })
+      expect.soft(await unreachable(page), place).toEqual([])
+    }
+    for (const place of PLACES) {
+      await page.goto(`/${place}`)
+      await page.waitForTimeout(700)
+      await look(place)
+    }
+    await page.goto('/#/story/the-cake')
+    await page.getByRole('button', { name: 'Read by myself' }).click()
+    for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Next', exact: true }).click()
+    await look('a page of a story')
+    for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next', exact: true }).click()
+    await page.getByRole('button', { name: 'I read it!' }).click()
+    await page.getByRole('button', { name: 'hen', exact: true }).click()
+    await look('a story question')
+    await page.getByRole('button', { name: 'Look back' }).click()
+    await look('looking back')
+    // Two of this sentence's tricky words were taught by the story.
+    await page.goto('/#/sentences/short-a')
+    const silly = page.getByRole('button', { name: 'Make a silly sentence' })
+    const next = page.getByRole('button', { name: 'Next' })
+    await expect(async () => {
+      if (await next.isVisible()) await next.click()
+      expect(await silly.isVisible()).toBe(true)
+    }).toPass({ intervals: [50] })
+    await silly.click()
+    await page.waitForTimeout(600)
+    await look('a silly sentence')
+    await page.getByRole('button', { name: 'Back to reading' }).click()
+    await page.getByRole('button', { name: 'I read it!' }).click()
+    await page.waitForTimeout(600)
+    await look('choosing a picture')
+  })
+}
+
+test('turning the iPad keeps the child where they are', async ({ page }) => {
+  await giveVoice(page)
+  await page.goto('/#/pattern/short-a')
+  await page.getByRole('button', { name: 'cat', exact: true }).click()
+  await expect(page.locator('[data-tapped]')).toHaveCount(1)
+  const { width, height } = page.viewportSize()!
+  await page.setViewportSize({ width: height, height: width })
+  await expect(page.locator('[data-tapped]')).toHaveCount(1)
+  expect(await unreachable(page)).toEqual([])
+  await addChild(page, 'Ada')
+  await page.setViewportSize({ width, height })
+  await expect.poll(() => unreachable(page)).toEqual([])
+})
+
+test('a question cut off by locking the iPad is asked again when the child comes back', async ({ page }) => {
+  const voice = await giveVoice(page)
+  const setHidden = (hidden: boolean) =>
+    page.evaluate((value) => {
+      Object.defineProperty(document, 'hidden', { value, configurable: true })
+      document.dispatchEvent(new Event('visibilitychange'))
+    }, hidden)
+  await page.goto('/#/pattern/short-a')
+  for (const word of ['cat', 'map', 'bag']) {
+    await page.getByRole('button', { name: word, exact: true }).click()
+    await expect(page.locator('[data-tapped]').filter({ has: page.getByRole('button', { name: word, exact: true }) })).toBeVisible()
+  }
+  await setHidden(true)
+  const before = (await voice.spoken()).length
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
+  await expect(page.locator('.word-card').first()).toHaveAttribute('aria-disabled', 'true')
+  expect(await voice.spoken()).toHaveLength(before)
+  await setHidden(false)
+  await expect(page.locator('.word-card').first()).toHaveAttribute('aria-disabled', 'false')
+  expect((await voice.spoken()).at(-1)).toMatch(/^Tap \w+\.$/)
+})
+
+test('the first tap plays the recorded sounds, one after another', async ({ page, browserName }) => {
+  test.skip(browserName !== 'webkit', 'It listens to how Safari plays, with no stand-in for the voice')
+  await page.addInitScript(() => {
+    const played: string[] = []
+    Object.assign(window, { played })
+    const play = HTMLMediaElement.prototype.play
+    const heard = new WeakSet<HTMLMediaElement>()
+    HTMLMediaElement.prototype.play = function () {
+      if (!heard.has(this)) this.addEventListener('ended', () => played.push(this.currentSrc.replace(/^.*\/voice\/|\..*$/g, '')))
+      heard.add(this)
+      return play.call(this)
+    }
+  })
+  await page.goto('/#/pattern/short-a')
+  await page.getByRole('button', { name: 'cat', exact: true }).tap()
+  await expect.poll(async () => (await page.evaluate(() => (window as unknown as { played: string[] }).played)).filter((name) => !name.startsWith('data:'))).toEqual(['sound/k', 'sound/a', 'sound/t', 'word/cat'])
+})
+
+test('it can be added to the home screen as an app of its own', async ({ page, request }) => {
+  await page.goto('/')
+  const link = (rel: string) => page.locator(`link[rel="${rel}"]`).evaluate((el: HTMLLinkElement) => el.href)
+  const manifest = await (await request.get(await link('manifest'))).json()
+  expect(manifest).toMatchObject({ name: 'Storywood', display: 'standalone' })
+  for (const icon of [await link('apple-touch-icon'), ...manifest.icons.map(({ src }: { src: string }) => new URL(src, page.url()).href)]) {
+    expect((await request.get(icon)).headers()['content-type']).toBe('image/png')
+  }
+})

@@ -1,6 +1,6 @@
 {
   "id": "short-vowels",
-  "approval": "draft",
+  "approval": "approved",
   "order": 2,
   "label": "e i o u",
   "spokenName": "Short e, i, o and u.",
@@ -15,12 +15,12 @@
   "source": "new",
   "lesson": {
     "lines": [
-      "e, i, o and u have short sounds too: bed, pig, dog, sun."
+      "e, i, o and u have short sounds too: bed, pig, pot, sun."
     ],
     "words": [
       "bed",
       "pig",
-      "dog",
+      "pot",
       "sun"
     ]
   },
@@ -342,6 +342,7 @@
   "sentences": [
     {
       "id": "short-vowels-1",
+      "approval": "approved",
       "text": "The pig is in the mud.",
       "pattern": "short-vowels",
       "patternWords": [
@@ -397,6 +398,7 @@
     },
     {
       "id": "short-vowels-2",
+      "approval": "approved",
       "text": "The fox is on the bed.",
       "pattern": "short-vowels",
       "patternWords": [
@@ -452,6 +454,7 @@
     },
     {
       "id": "short-vowels-3",
+      "approval": "approved",
       "text": "The hen has a red cup.",
       "pattern": "short-vowels",
       "patternWords": [
@@ -508,6 +511,7 @@
     },
     {
       "id": "short-vowels-4",
+      "approval": "approved",
       "text": "The bug is on the log.",
       "pattern": "short-vowels",
       "patternWords": [
@@ -551,18 +555,19 @@
         },
         {
           "from": "log",
-          "to": "web",
+          "to": "rug",
           "picture": {
             "kind": "scene",
             "who": "bug",
             "relation": "on",
-            "place": "web"
+            "place": "rug"
           }
         }
       ]
     },
     {
       "id": "short-vowels-5",
+      "approval": "approved",
       "text": "The kid is in the hut.",
       "pattern": "short-vowels",
       "patternWords": [
@@ -618,6 +623,7 @@
     },
     {
       "id": "short-vowels-6",
+      "approval": "approved",
       "text": "The dog has a pot.",
       "pattern": "short-vowels",
       "patternWords": [
@@ -673,6 +679,7 @@
     },
     {
       "id": "short-vowels-7",
+      "approval": "approved",
       "text": "The wet cat is on the rug.",
       "pattern": "short-vowels",
       "patternWords": [
@@ -729,6 +736,7 @@
     },
     {
       "id": "short-vowels-8",
+      "approval": "approved",
       "text": "The pen is in the cup.",
       "pattern": "short-vowels",
       "patternWords": [
@@ -784,6 +792,7 @@
     },
     {
       "id": "short-vowels-9",
+      "approval": "approved",
       "text": "The pig is in the bus.",
       "pattern": "short-vowels",
       "patternWords": [
@@ -839,6 +848,7 @@
     },
     {
       "id": "short-vowels-10",
+      "approval": "approved",
       "text": "The dog can dig in the sun.",
       "pattern": "short-vowels",
       "patternWords": [
