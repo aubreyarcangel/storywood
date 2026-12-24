@@ -29,12 +29,12 @@ async function cutSheet(file: string, names: readonly string[]): Promise<Piece[]
   const alpha = softEdge(thing)
   for (let i = 0; i < alpha.length; i++) data[i * 4 + 3] = alpha[i]!
   return Promise.all(
-    columns.map(async (box, i) => {
+    columns.flatMap((box, i) => (names[i] === '~' ? [] : { box, name: names[i] })).map(async ({ box, name }) => {
       const { data: webp, info: size } = await sharp(data, { raw: { width, height, channels: 4 } })
         .extract(box)
         .webp({ quality: 86, alphaQuality: 95 })
         .toBuffer({ resolveWithObject: true })
-      return { file: `${names[i]}.webp`, webp, width: size.width, height: size.height }
+      return { file: `${name}.webp`, webp, width: size.width, height: size.height }
     }),
   )
 }

@@ -6,7 +6,7 @@ import { useSettled } from '../../ui/useSettled'
 import { sentenceLines as lines } from '../../content/lines'
 import { StepButton } from './StepButton'
 import { helpFor, type Round, type RoundAction } from './round'
-import { ScenePicture } from './ScenePicture'
+import { isMade, ScenePicture } from './ScenePicture'
 
 interface Props {
   round: Round
@@ -53,6 +53,8 @@ function Pictures({ round, onPlay }: Pick<Props, 'round' | 'onPlay'>) {
   const settled = useSettled()
   const { phase, choices, faded } = round
   const help = helpFor(round)
+  // One picture in another style would stand out, so all four are pictures or none is.
+  const allMade = choices.every(({ picture }) => isMade(picture))
   return (
     <div className="pictures">
       {choices.map((choice, i) => {
@@ -72,7 +74,7 @@ function Pictures({ round, onPlay }: Pick<Props, 'round' | 'onPlay'>) {
             disabled={!settled || faded.includes(i) || phase === 'done'}
             onClick={() => onPlay({ type: 'pick', choice: i })}
           >
-            <ScenePicture picture={choice.picture} />
+            <ScenePicture picture={choice.picture} standIn={!allMade} />
           </button>
         )
       })}

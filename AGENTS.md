@@ -31,6 +31,7 @@ After changing `content/`, record what is new: `tools/voice/README.md`.
 | `src/record/` | The reading record's rules, with no screen code (`docs/reading-record.md`). `save.ts` is the only module that saves |
 | `src/voice/` | `say(sayWord(word))`, `saySound`, `sayLine`. It answers whether the child heard it |
 | `src/activities/` | `pattern/`, `sentence/` and `story/`, the `starting-check/`, and `check/` for the later checks. `questions/` is shared. Each takes `ActivityProps` and knows nothing of the others |
+| `src/activities/pieces/` | The cut-out pictures that stories and sentences share, by name |
 | `src/children/` | Choosing and adding a child, and the page for grown-ups: names, removing, backup |
 | `src/wood/` | The wood |
 | `src/ui/` | Shared pieces, such as `SoundedWord`, and the colors and sizes in `base.css` |

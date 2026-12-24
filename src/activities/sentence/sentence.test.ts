@@ -15,6 +15,7 @@ import {
   whoChoices,
   type Silly,
 } from './silly'
+import { isMade } from './ScenePicture'
 import { standInFor, standInKey } from './standInPictures'
 
 it('shows a can only where the word is a thing', () => {
@@ -44,6 +45,19 @@ describe('sentence content', () => {
   it('has a stand-in picture for every piece', () => {
     const missing = [...pieces.who, ...pieces.places].filter(({ id }) => standInFor(id).length !== 1)
     expect(missing.map(({ id }) => id)).toEqual([])
+  })
+
+  it('has a picture for every silly sentence', () => {
+    const silly = readablePieces(pieces, new Set([...pieces.who, ...pieces.places].map(({ pattern }) => pattern)), '')
+    const missing = silly.who.flatMap((who) =>
+      (['in', 'on'] as const).flatMap((relation) =>
+        placeChoices(silly, { who, relation })
+          .map((place) => ({ kind: 'scene', who: who.id, relation, place: place.id }) as const)
+          .filter((picture) => !isMade(picture))
+          .map((picture) => `${picture.who} ${relation} ${picture.place}`),
+      ),
+    )
+    expect(missing).toEqual([])
   })
 
   const [first, second, third] = catOnMat.wrong as [Sentence['wrong'][0], Sentence['wrong'][0], Sentence['wrong'][0]]
