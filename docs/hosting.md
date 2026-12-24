@@ -1,6 +1,6 @@
 # Putting Storywood online
 
-Storywood is hosted on Vercel. `vercel.json` holds every setting, so there is nothing to fill in there.
+Storywood is hosted on Vercel. `vercel.json` holds every setting but one: which branches get a preview, below.
 **Nothing goes online until the owner says yes.**
 
 ## What goes live
@@ -8,7 +8,11 @@ Storywood is hosted on Vercel. `vercel.json` holds every setting, so there is no
 - Vercel publishes the production branch: `main` if there is one, and otherwise the repository's default branch
   ([Vercel](https://vercel.com/docs/git#production-branch)). Once the repository is connected, **every merge to that branch goes
   live by itself**, so the owner's yes has to come before the merge.
-- Every other branch gets a preview, which shows drafts. A new project's previews ask for a Vercel sign-in
+- Every build costs money, so only branches with an open pull request should get a preview. The owner sets this in Vercel, in the project's
+  **Settings**, **Build and Deployment**, **Ignored Build Step**: **Only build previews for pull requests**. The live site still
+  builds ([Vercel](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step)). Do not add `ignoreCommand` to `vercel.json`: it overrides that setting.
+  A branch pushed before its pull request was opened gets its preview at the next push.
+- A preview shows drafts. A new project's previews ask for a Vercel sign-in
   ([Vercel](https://vercel.com/docs/deployment-protection)). Leave that on.
 - `npm run drafts` prints what the live site leaves out and what stops it. Draft patterns, sentences, stories, close
   words, picture pieces, building sentences, tricky words coming back, the mix, the word book, reading sheets, the cheers and the `teaching` in a pattern (with `lesson-lines.json`) are left out, and so is an approved pattern marked `waitsFor`. Other buttons and spoken lines cannot be, so while one of those files is a draft, no
