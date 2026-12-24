@@ -23,10 +23,13 @@ design interview, so read it first.
 at iPad and phone size. Run both before pushing. `npm run ready` does all of it and plays in Safari's engine too, on your own
 machine, in about six minutes. Run it before asking for a merge.
 
-GitHub's minutes are limited, so its check runs once, just before a merge. Open a pull request as a draft, which starts nothing, and
-mark it ready only when the work is finished, reviewed and through `npm run ready`. After that every push starts the check again, so
-turn it back into a draft for more work. A pull request that changes only docs or art has no check. Never add a temporary workflow or
-use GitHub's Mac machines, which cost ten times as much.
+GitHub's minutes will be limited once this repository is private, so its check runs once, just before a merge:
+
+- Open a pull request as a draft, which starts nothing. Mark it ready when the work is finished, reviewed, up to date with the default
+  branch and through `npm run ready`. After that every push starts the check again, so turn it back into a draft for more work.
+- Merge only when `check` says `success` on the last commit, and the default branch has not moved since. `skipped`, or no run at all, is
+  not a pass. Only a pull request whose every file is under `docs/`, or another path `check.yml` ignores, needs none.
+- Never add a temporary workflow or use GitHub's Mac machines, which cost ten times as much. Safari's engine runs on your own machine.
 
 `npm run one-page` builds a page, its large pictures and one file of recordings that can be hosted anywhere, in `dist-page/`, to share before there is a live site.
 `npm run drafts` prints what the live site would leave out, and what stops it from going live (`docs/hosting.md`).

@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 // `npm run e2e` plays in Chrome's engine. SAFARI=1 plays in Safari's as well, which needs
-// `npx playwright install --with-deps webkit`. `npm run ready` does both.
+// `npx playwright install --with-deps webkit`. `npm run ready` does both, and needs Chrome's engine installed already.
 const safari = [
   { name: 'ipad-safari', use: devices['iPad (gen 7) landscape'] },
   { name: 'old-ipad-safari', use: devices['iPad Mini'] },

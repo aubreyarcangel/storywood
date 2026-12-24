@@ -1,10 +1,9 @@
 name: Check
-# Minutes on GitHub's machines are limited once this repository is private, so this runs once, just before a merge. A draft pull
-# request, or one that changes only these paths, does not start it. The same tests run on your own machine: `npm run ready`.
-# Mac machines use up the allowance ten times as fast. Never start one.
+# Minutes on GitHub's machines are limited once this repository is private, so this is meant to run once, just before a
+# merge: AGENTS.md says how. A draft, or a change to these paths alone, does not start it. Going back to a draft stops a run.
 on:
   pull_request:
-    types: [opened, reopened, synchronize, ready_for_review]
+    types: [opened, reopened, synchronize, ready_for_review, converted_to_draft]
     paths-ignore: ['docs/**', 'prototypes/**', 'third_party/**', '.agents/**', '.claude/**', '*.md']
 permissions:
   contents: read
