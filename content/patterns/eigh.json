@@ -599,7 +599,7 @@
     {
       "id": "eigh-6",
       "approval": "approved",
-      "text": "The red sleigh is on the snow.",
+      "text": "The blue sleigh is on the snow.",
       "pattern": "eigh",
       "patternWords": [
         "sleigh"
@@ -608,6 +608,7 @@
         "short-vowels",
         "start-blends",
         "ow",
+        "ew",
         "eigh"
       ],
       "trickyWords": [
@@ -616,17 +617,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "red-sleigh",
+        "who": "blue-sleigh",
         "relation": "on",
         "place": "snow"
       },
       "wrong": [
         {
-          "from": "red",
-          "to": "blue",
+          "from": "blue",
+          "to": "yellow",
           "picture": {
             "kind": "scene",
-            "who": "blue-sleigh",
+            "who": "yellow-sleigh",
             "relation": "on",
             "place": "snow"
           }
@@ -636,7 +637,7 @@
           "to": "slide",
           "picture": {
             "kind": "scene",
-            "who": "red-slide",
+            "who": "slide",
             "relation": "on",
             "place": "snow"
           }
@@ -646,7 +647,7 @@
           "to": "grass",
           "picture": {
             "kind": "scene",
-            "who": "red-sleigh",
+            "who": "blue-sleigh",
             "relation": "on",
             "place": "grass"
           }
