@@ -7,7 +7,7 @@ The pieces that only the sentences need are left out until the owner has approve
 `content/pieces.json`, and the pieces made here are reused there.
 
 ```text
-Make 19 pictures for the Storywood app, save them in the repository aubreyarcangel/storywood, and open one pull request. Do all of it in one go without asking me questions. If something is unclear, choose sensibly and note it in the pull request.
+Make 20 pictures for the Storywood app, save them in the repository aubreyarcangel/storywood, and open one pull request. Do all of it in one go without asking me questions. If something is unclear, choose sensibly and note it in the pull request.
 
 FIRST, CHECK
 Confirm you can generate images here (use $imagegen if you have it) and can push to the repository. If either is not possible, stop and tell me which. Do not draw the pictures with code, SVG or placeholders.
@@ -38,7 +38,7 @@ Plain pure white background, no scenery, no shadow on the background. Things in 
 3. things-1.png: a round frosted cake with a cherry on top, an empty shallow maple dish, a coiled jump rope with two maple handles, a mustard felt sun hat.
 4. things-2.png: an open box, a short log, a small fishing net on a handle, a bone, a bed with a plum blanket.
 
-STORY PAGES (5 to 19)
+SCENES (5 to 20)
 These fill the whole picture, with no white background. Keep the action in the middle, because the edges may be cropped. Attach the sheets above as reference images, so that each animal looks exactly the same on every page: same colors, markings, ears and size next to the others. Show only the animals named. The mouse is small and the cow is the biggest.
 
 The Cake. A sunny maple kitchen, the same room on every page.
@@ -60,6 +60,9 @@ The Loud Cave. A green hillside with one shady tree and a small, round, friendly
 18. the-loud-cave-9.png: the mouse, the dog, the cow and the frog all jump rope together, mid-hop.
 19. the-loud-cave-10.png: golden sunset outside the cave. The cow naps contentedly on the grass, mouth open in a happy snore, while the mouse, the dog and the frog giggle.
 
+The treehouse.
+20. treehouse-room.png: the same room as docs/art/wood/treehouse-inside.png (use it as the reference, from the branch art/wood-set if it is not on yours), but with no shelves at all: one plain, light maple wall from the window down to the floor, evenly lit, with nothing on it. Keep the window small and near the top. No animals.
+
 CHECK EACH PICTURE
 Open every picture and look at it before you keep it. Make it again, up to three tries, if it has any lettering, a missing or extra animal or thing, things touching or cropped on a cut-out sheet, a background that is not plain white there, an animal that does not match its sheet, or anyone who looks sad, scared or cross. Keep the best try, and say in the pull request what is still wrong with it.
 
@@ -68,7 +71,7 @@ Save the finished pictures as PNG in docs/art/stories/ with the names above, mov
 
 PULL REQUEST
 Title: Add the story pictures
-In the description, show all 19 pictures so they can be seen on a phone without opening files, with each story's pages in order. Embed each one as a Markdown image whose address is this, followed by the file's path in the repository:
+In the description, show all 20 pictures so they can be seen on a phone without opening files, with each story's pages in order. Embed each one as a Markdown image whose address is this, followed by the file's path in the repository:
 https://raw.githubusercontent.com/aubreyarcangel/storywood/art/story-set/
 List anything that is still wrong.
 

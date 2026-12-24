@@ -30,8 +30,13 @@ long wood dragged sideways, where far places are off screen.
 
 ## Creatures
 
-Each stand-in creature's name uses its pattern: *cat*, *pig*, *sheep*, *snake*, *mole*, *owl*. The owner has not
+Each creature's name uses its pattern: *cat*, *pig*, *sheep*, *snake*, *mole*, *owl*. The owner has not
 approved these.
+
+## Pictures
+
+`docs/art/wood/` holds the pictures as they were made. `npm run pictures` cuts them into `src/wood/pictures/`, and
+`src/wood/pictures.tsx` says how big each piece is and what it stands on.
 
 ## Judgement, not evidence
 
@@ -39,7 +44,6 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 
 ## Still to do
 
-- The felt and wood pictures (`docs/art/wood-set.md`). Everything drawn comes from `src/wood/standInArt.tsx`, so they replace that file.
-- The look of the inside of the treehouse. Its screen is `src/activities/story/Treehouse.tsx`.
+- A treehouse room without shelves (`docs/art/story-set.md`). Until then the screen blurs the one we have, in `story.css`.
 - The voice saying a clearing's name when a child walks in. The names need the owner's approval first.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
