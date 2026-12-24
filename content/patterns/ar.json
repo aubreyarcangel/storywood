@@ -22,9 +22,7 @@
       "shark"
     ]
   },
-  "ruleBreakers": [
-    "warm"
-  ],
+  "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
     "approval": "approved",
@@ -47,14 +45,7 @@
       "bark": "It has a and r together, and they say ar.",
       "back": "It has a with no r, so the a says aaa."
     },
-    "breakers": {
-      "line": "Surprise! A rule breaker! It has a and r, but they say or. Tap it to hear it.",
-      "words": {
-        "warm": [
-          "ar"
-        ]
-      }
-    }
+    "breakers": null
   },
   "sounds": [
     "ar"
