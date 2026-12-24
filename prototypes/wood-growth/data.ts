@@ -55,7 +55,6 @@ const GREEN: Land = { base: 'short-vowels' }
 const BIRCH: Land = { base: 'two-letters-one-sound' }
 const PLUM: Land = { base: 'magic-e' }
 const AUTUMN: Land = { base: 'gliding-vowels' }
-const LIME: Land = { base: 'short-vowels', trees: 'hue-rotate(-12deg) brightness(1.8)', grass: 'hue-rotate(-20deg) brightness(1.3)' }
 
 export interface Group {
   spot: Exclude<Spot, 'treehouse'>
@@ -65,7 +64,7 @@ export interface Group {
 
 const group = (spot: Group['spot'], land: Land, patterns: string): Group => ({ spot, land, patterns: patterns.split(' ') })
 
-/** Eight clearings by kind of spelling. The four that exist keep their patterns. The last one's pictures are not made. */
+/** Eight clearings by kind of spelling. The four that exist keep their patterns. */
 export const EIGHT: readonly Group[] = [
   group('short-vowels', GREEN, '1 2a 2b 2c 2d 2 7 13 14 15 31 48'),
   group('two-letters-one-sound', BIRCH, '3 8 9 11 17 18 19 65 66 69 70 71'),
@@ -74,5 +73,5 @@ export const EIGHT: readonly Group[] = [
   group('gliding-vowels', AUTUMN, '6 20 41 42 43 44 45 46 73'),
   group('vowels-with-r', { base: 'short-vowels', made: 'sand' }, '35 36 37 38 60 62 63 64'),
   group('word-endings', { base: 'short-vowels', made: 'fir' }, '21 22 29 30 56 57 58 59 61 76 77 78'),
-  group('long-words', LIME, '40 52 53 54 55 67 68 74 75'),
+  group('long-words', { base: 'long-words' }, '40 52 53 54 55 67 68 74 75'),
 ]

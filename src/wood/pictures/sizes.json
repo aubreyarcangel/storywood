@@ -474,5 +474,17 @@
   "treehouse-room": {
     "width": 1536,
     "height": 1024
+  },
+  "tree-puff": {
+    "width": 266,
+    "height": 583
+  },
+  "clearing-puff": {
+    "width": 699,
+    "height": 406
+  },
+  "inside-puff": {
+    "width": 1536,
+    "height": 1024
   }
 }

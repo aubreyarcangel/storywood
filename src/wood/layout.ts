@@ -13,8 +13,7 @@ export interface Point {
   y: number
 }
 
-/** `long-words` is the eighth clearing. Its place is kept, and it joins `CLEARINGS` when its pictures are made. */
-export type Spot = ClearingId | 'long-words' | 'treehouse'
+export type Spot = ClearingId | 'treehouse'
 
 type Places = Partial<Record<Spot, Point>>
 

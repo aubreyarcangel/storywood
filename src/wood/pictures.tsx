@@ -8,7 +8,7 @@ import type { PatternView } from '../record'
 import sizes from './pictures/sizes.json'
 
 type Picture = keyof typeof sizes
-type Land = 'green' | 'birch' | 'plum' | 'autumn' | 'blossom' | 'fir' | 'sand'
+type Land = 'green' | 'birch' | 'plum' | 'autumn' | 'blossom' | 'fir' | 'sand' | 'puff'
 type Creature =
   | 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl' | 'duck' | 'chick' | 'moth' | 'hedgehog' | 'kingfisher' | 'mule'
   | 'frog' | 'elephant' | 'puffin' | 'camel' | 'skunk' | 'squirrel' | 'whale' | 'wallaby' | 'ducklings' | 'foxes' | 'hippo' | 'bee' | 'seal' | 'snail' | 'goat' | 'crow' | 'starling' | 'red-panda'
@@ -24,6 +24,7 @@ const LANDS: Record<ClearingId, Land> = {
   'long-vowels': 'blossom',
   'vowels-with-r': 'sand',
   'word-endings': 'fir',
+  'long-words': 'puff',
 }
 
 /** A clearing seen from inside, for a screen that sets its own size. */
