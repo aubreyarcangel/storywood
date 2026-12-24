@@ -17,6 +17,7 @@ Everything a child reads or hears about words and sentences. `node content/check
   `choosesSpelling` marks a pattern about which letter to write, *c or k*. Only there may a spare tile make the right sound. A word is read but not spelled when a letter of its own would also sound right too soon, such as the d of *rested* after the s.
 - `grade` in a pattern is `K`, `1` or `2`, as `docs/pattern-order.md` lists it. `grade-lines.json` holds the buttons that choose grades.
 - `new-clearing-names.json` names the clearings that open after the first twelve patterns.
+- `mix-lines.json` holds what a mix says, and the letters on its tiles in the wood. While it is a draft, the live site has no mix.
 - `cheers.json` holds the word shown for a moment when a child finds or spells a word. While it is a draft, the live site shows the sparkles without one.
 - `reading-sheets.json`: the words a printed reading sheet adds to a pattern's own, the screens that open it, and `notBeside`, the words
   that read badly side by side, and `notTogether`, the same for sentences. After changing a pattern's `words` or sentences, read its sheet through: `docs/reading-sheets.md`.

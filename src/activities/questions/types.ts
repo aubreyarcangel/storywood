@@ -1,4 +1,11 @@
+import type { ChainStep, SpellingWord, Word } from '../../content/types'
 import type { Answer } from '../../record'
+
+/** What a question asks about. */
+export type Question =
+  | { kind: 'pair'; shown: readonly [Word, Word]; asked: Word; why?: string | undefined }
+  | { kind: 'chain'; from: Word; step: ChainStep }
+  | { kind: 'spelling'; spelling: SpellingWord }
 
 /**
  * What every question takes besides what it asks about. Give each question a new `key`. A question waits until the

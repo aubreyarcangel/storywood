@@ -9,7 +9,7 @@ export const STEPS_TO_KNOWN = 3
 export const CHECK_QUESTIONS = 6
 /** Fewer heard questions than this decide nothing, and the check stays due. */
 const FEWEST_CHECK_QUESTIONS = 3
-/** How many different sentences or stories, read right once a check is due, stand in for that check. */
+/** How many different sentences, stories or mixes, right once a check is due, stand in for that check. */
 export const READINGS_FOR_A_CHECK = 3
 /** How many misreadings in a row bring a pattern back for practice. */
 const MISREADINGS_FOR_PRACTICE = 2
@@ -28,6 +28,8 @@ export interface PatternRecord {
   practicedOn?: Day
   /** The day of the last check, passed or not. */
   checkedOn?: Day
+  /** The last day a mix asked about it. */
+  mixedOn?: Day
   /** How many times the child has remembered it after a gap. Never goes down. */
   steps: number
   /** The day the wait for the next check is counted from. */
@@ -40,7 +42,7 @@ export interface PatternRecord {
   /** Where a sitting stopped partway: how many steps after the lesson were done, and on which day. */
   place?: { on: Day } & Place
   wantsPractice: boolean
-  /** Sentences and stories read right since the next check fell due. */
+  /** Sentences and stories read right, and mixes, since the next check fell due. */
   readings: string[]
   misreadings: number
 }
@@ -82,7 +84,7 @@ export interface ReadingRecord {
   trickyWords: Record<string, Day>
   /** How each tricky word has gone since it was taught. One that has not come back yet has no entry. */
   trickyWordChecks?: Record<string, TrickyWordRecord>
-  /** Checks done one after another, with no reading, lesson or practice since. It counts only on that day. */
+  /** Checks and mixes done one after another, with no reading, lesson or practice since. It counts only on that day. */
   checksInARow?: ChecksInARow
 }
 
@@ -102,6 +104,12 @@ export interface ChecksInARow {
   count: number
 }
 
+/** A child's first answer to one question of a mix, and the pattern it asked about. */
+export interface MixAnswer {
+  pattern: PatternId
+  answer: Answer
+}
+
 /** Something that happened in an activity. */
 export type RecordEvent =
   /** The lesson step is over. Send it then, so that stopping halfway loses nothing. */
@@ -112,6 +120,8 @@ export type RecordEvent =
   | { type: 'pattern finished'; pattern: PatternId }
   /** Send only when the child reached the end of the check. */
   | { type: 'check finished'; pattern: PatternId; answers: readonly Answer[] }
+  /** Send only when the child reached the end of the mix. */
+  | { type: 'mix finished'; answers: readonly MixAnswer[] }
   /** Send each time it finds more, so that closing the app loses nothing. The check is not over. */
   | { type: 'starting check found'; found: readonly PatternId[] }
   | { type: 'starting check finished'; found: readonly PatternId[] }
@@ -172,6 +182,9 @@ export function endOfGap({ steps, gapFrom }: Pick<PatternRecord, 'steps' | 'gapF
 export const isTrickyWordDue = (word: TrickyWordRecord, today: Day): boolean =>
   endOfGap(word) <= today && isLeftAlone(word, today)
 
+/** Whether it has hatched: its first lesson is finished, or a check on it has been passed. */
+export const hasHatched = ({ finishedOn, steps }: PatternRecord): boolean => finishedOn !== undefined || steps > 0
+
 const isLeftAlone = ({ practicedOn = '', checkedOn = '' }: { practicedOn?: Day; checkedOn?: Day }, today: Day) =>
   practicedOn < today && checkedOn < today
 
@@ -187,6 +200,13 @@ export function placeIn(record: ReadingRecord, id: PatternId, today: Day): Place
   return place?.on === today ? place : undefined
 }
 
+/** The last day the child did a mix, whichever patterns it asked about. */
+export const lastMixOn = (record: ReadingRecord): Day | undefined =>
+  Object.values(record.patterns)
+    .flatMap(({ mixedOn }) => mixedOn ?? [])
+    .sort()
+    .at(-1)
+
 /** How many checks the child has just done with nothing else between them. */
 export const checksInARow = (record: ReadingRecord, today: Day): number =>
   record.checksInARow?.on === today ? record.checksInARow.count : 0
@@ -197,7 +217,9 @@ export function addToRecord(record: ReadingRecord, event: RecordEvent, catalog: 
   if (changed === record) return record
   const after = withParts(changed, catalog, today)
   switch (event.type) {
+    // A mix is as many questions as a check, so it feels like one.
     case 'check finished':
+    case 'mix finished':
       return { ...after, checksInARow: { on: today, count: checksInARow(record, today) + 1 } }
     case 'pattern taught':
     case 'pattern finished':
@@ -255,6 +277,10 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
         checkedOn: today,
       })
     }
+
+    case 'mix finished':
+      // Only the first mix of a day counts, so playing it again is never worth more, or costs anything.
+      return lastMixOn(record) === today ? record : withMix(record, event.answers, today)
 
     case 'starting check found':
       return withFound(record, event.found, today)
@@ -335,13 +361,13 @@ export function withParts(record: ReadingRecord, catalog: Catalog, today: Day): 
 
 /**
  * Whether the starting check that found the whole also asked about its parts. It then found each one the child has, so one still
- * without a record was missed, and stays new. A check from before the parts were made found none of them.
+ * without a record was missed, and stays new. A part met by the day of that check, in any way, shows that the parts were made by then.
  */
 const isLeftOut = (record: ReadingRecord, catalog: Catalog, whole: PatternId, { metBy, metOn }: PatternRecord): boolean =>
   metBy === 'starting check' &&
   catalog.patterns.some(({ id, partOf }) => {
     const part = partOf === whole ? own(record.patterns, id) : undefined
-    return part?.metBy === 'starting check' && part.metOn === metOn
+    return part !== undefined && part.metOn <= metOn
   })
 
 function withFound(record: ReadingRecord, found: readonly PatternId[], today: Day): ReadingRecord {
@@ -412,6 +438,21 @@ function afterReading(before: PatternRecord, source: string, worth: number, toda
   const readings = pattern.readings.includes(source) ? pattern.readings : [...pattern.readings, source]
   if (Math.max(worth, readings.length) >= READINGS_FOR_A_CHECK) return remembered(pattern, today)
   return { ...pattern, readings }
+}
+
+/**
+ * For each pattern a mix asked about: every question right counts as one right reading, and anything missed as one misreading.
+ * So a mix can never finish a check by itself, or bring a pattern back for practice by itself.
+ */
+function withMix(record: ReadingRecord, answers: readonly MixAnswer[], today: Day): ReadingRecord {
+  let after = record
+  for (const id of new Set(answers.map(({ pattern }) => pattern))) {
+    const heard = answers.filter(({ pattern, answer }) => pattern === id && answer !== 'unheard')
+    if (heard.length === 0 || !own(after.patterns, id)) continue
+    after = heard.some(({ answer }) => answer === 'missed') ? withMisreading(after, [id]) : withReading(after, [id], `mix:${today}`, 1, today)
+    after = withPattern(after, id, { ...after.patterns[id]!, mixedOn: today })
+  }
+  return after
 }
 
 /** Takes back a reading that turned out to need help. A step it already completed stays. */

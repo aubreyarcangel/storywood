@@ -10,6 +10,7 @@ export {
   placeIn,
   type Answer,
   type Misses,
+  type MixAnswer,
   type ReadingMark,
   type ReadingRecord,
   type RecordEvent,
@@ -22,6 +23,8 @@ export { openSaving, type Saving, type SavingState } from './save'
 export type { Child } from './saved-file'
 export {
   checkRound,
+  mixFor,
+  PATTERNS_IN_A_MIX,
   opensCheck,
   readinessOf,
   shelfOf,

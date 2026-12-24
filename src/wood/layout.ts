@@ -13,8 +13,8 @@ export interface Point {
   y: number
 }
 
-/** `long-words` is the eighth clearing. Its place is kept, and it joins `CLEARINGS` when its pictures are made. */
-export type Spot = ClearingId | 'long-words' | 'treehouse'
+/** `mix` is the tiles that open mixed questions, which stand beside the path. `long-words` is the eighth clearing. Its place is kept, and it joins `CLEARINGS` when its pictures are made. */
+export type Spot = ClearingId | 'long-words' | 'treehouse' | 'mix'
 
 type Places = Partial<Record<Spot, Point>>
 
@@ -25,6 +25,7 @@ const WIDE: Places = {
   'magic-e': { x: 0.52, y: 0.74 },
   'gliding-vowels': { x: 0.61, y: 0.31 },
   treehouse: { x: 0.86, y: 0.76 },
+  mix: { x: 0.345, y: 0.93 },
 }
 
 const TALL: Places = {
@@ -33,6 +34,7 @@ const TALL: Places = {
   'magic-e': { x: 0.28, y: 0.51 },
   'gliding-vowels': { x: 0.73, y: 0.37 },
   treehouse: { x: 0.4, y: 0.27 },
+  mix: { x: 0.74, y: 0.9 },
 }
 
 /** Room for all eight clearings. The first four stay as near as they can to where a child knows them. */
@@ -46,6 +48,7 @@ const WIDE_FULL: Record<Spot, Point> = {
   treehouse: { x: 0.85, y: 0.87 },
   'long-words': { x: 0.84, y: 0.555 },
   'word-endings': { x: 0.84, y: 0.3 },
+  mix: { x: 0.325, y: 0.945 },
 }
 
 const TALL_FULL: Record<Spot, Point> = {
@@ -58,6 +61,7 @@ const TALL_FULL: Record<Spot, Point> = {
   'long-words': { x: 0.26, y: 0.39 },
   'word-endings': { x: 0.74, y: 0.305 },
   treehouse: { x: 0.27, y: 0.235 },
+  mix: { x: 0.74, y: 0.945 },
 }
 
 /** Every spot there is room for, on the first wood or the full one. */
@@ -93,7 +97,7 @@ export function wholeWood(width: number, shown: readonly Spot[], full = false): 
   const places = tall ? (full ? TALL_FULL : TALL) : full ? WIDE_FULL : WIDE
   const all = new Map(Object.entries(places).map(([spot, { x, y }]) => [spot as Spot, { x: x * width, y: y * HEIGHT }]))
   const spots = new Map([...all].filter(([spot]) => shown.includes(spot)))
-  const { path, along } = pathThrough([{ x: -40, y: 960 }, ...spots.values()])
+  const { path, along } = pathThrough([{ x: -40, y: 960 }, ...[...spots].flatMap(([spot, at]) => (spot === 'mix' ? [] : [at]))])
   return { radius, spots, path, trees: plant(width, tall, radius, spots, along, all) }
 }
 
@@ -116,6 +120,10 @@ function pathThrough(stops: readonly Point[]): { path: string; along: Point[] } 
   })
   return { path, along }
 }
+
+/** The tiles of the mix with the room a finger needs around them, at size 1. Their place is the middle of it. */
+export const MIX = { width: 250, height: 165 }
+export const mixSize = (radius: number, tall: boolean): number => radius / (tall ? 165 : 235)
 
 /** A tree's height at size 1. Its place is the foot of its trunk. */
 const TREE_HEIGHT = 250
@@ -142,6 +150,7 @@ function plant(
     const covers = [...spots].some(([spot, at]) => {
       const across = Math.abs(at.x - x)
       const below = y - at.y
+      if (spot === 'mix') return across < MIX.width * mixSize(radius, tall) * 0.6 + 60 * size && below > -20 && below < 40 + crown
       if (spot === 'treehouse') return across < radius * 1.05 && below > -radius * 2.2 && below < radius * 0.35 + crown
       return across < radius + 30 * size && below > -radius * 0.55 && below < radius * 0.5 + crown
     })
