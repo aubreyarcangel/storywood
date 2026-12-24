@@ -465,7 +465,7 @@ test('a long word fits its card, without making it wider than the other', async 
 
 test('changing a long word keeps the board on the screen', async ({ page }) => {
   await giveVoice(page)
-  // Always the same two chains. The first one is snow, snowman, snowball: a chain with more new words comes before one with fewer.
+  // Always the same two chains. The first one is snow, snowflake, snowball: a chain with more new words comes before one with fewer.
   await page.addInitScript(() => (Math.random = () => 0))
   await openAfter(page, 'joined', 1)
   const fits = async (word: string) => {
@@ -478,10 +478,10 @@ test('changing a long word keeps the board on the screen', async ({ page }) => {
     }
   }
   await fits('snow')
-  await button(page, 'man').click()
-  // The next question starts from it, with its last three letters in one place.
+  await button(page, 'flake').click()
+  // The next question starts from it, with its last letters in one place.
   await expect(button(page, 'ball')).toBeVisible()
-  await fits('snowman')
+  await fits('snowflake')
 })
 
 test('three long words and Next show at once on an iPad mini', async ({ page }) => {
