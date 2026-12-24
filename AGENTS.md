@@ -15,7 +15,11 @@ design interview, so read it first.
 - **A child sees only what the owner has read.** Words, sentences and stories live in `content/` as data. Each file says
   whether the owner has approved it. Do not write child-facing text anywhere else.
 
-- **Nothing in a story is negative**, in its words, questions or pictures. `content/README.md` says what that covers.
+- **Nothing a child sees or hears is negative or rude**: words, stories, questions, spoken lines, wrong tiles and pictures. The
+  owner should never have to ask for this check. Every time you write or change content, before you show it to anyone:
+  1. Run `node content/check.mjs`. It fails on negative and rude words, and on those a wrong tile makes.
+  2. Read every new line, wrong answer and picture through yourself, against "Read it through" in `content/README.md`. The check cannot see meaning.
+  3. Fix what you find, then say in the hand-back that you did both, and what you changed.
 
 ## Code
 
