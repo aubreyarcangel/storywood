@@ -463,11 +463,19 @@
     "width": 560,
     "height": 560
   },
+  "cub-can-scrub-pig-in-tub": {
+    "width": 560,
+    "height": 560
+  },
   "cow-can-scrub-pig-in-tub": {
     "width": 560,
     "height": 560
   },
-  "cub-can-scrub-pig-in-tub": {
+  "cub-can-hug-pig-in-tub": {
+    "width": 560,
+    "height": 560
+  },
+  "cub-can-scrub-dog-in-tub": {
     "width": 560,
     "height": 560
   },
@@ -532,6 +540,18 @@
     "height": 560
   },
   "cow-can-dry-my-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-behind-box": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-behind-box": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-behind-bed": {
     "width": 560,
     "height": 560
   },
