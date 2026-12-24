@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 import type { ClearingId, PatternId } from '../content/types'
 import type { PatternView } from '../record'
 import { type Piece as Cutout, pieceNamed } from '../activities/pieces/pieces'
-import { MIX, signWithPicture } from './layout'
+import { MIX, signFor } from './layout'
 import sizes from './pictures/sizes.json'
 
 type Picture = keyof typeof sizes
@@ -185,8 +185,7 @@ const TILE_END = 22
  *  keeps its corners round. */
 export function TileArt({ label, picture }: { label: string; picture?: string | undefined }) {
   const piece = picture === undefined ? undefined : pieceNamed(picture)
-  const sign = piece && signWithPicture(label)
-  const width = sign?.width ?? Math.max(92, label.length * 26 + 40)
+  const { width, scale, pictureAt, lettersAt, room } = signFor(label, piece !== undefined)
   const share = (sizes.tile.width * TILE_END) / TILE
   const end = (from: number, x: number) => (
     <svg x={x} width={TILE_END} height={TILE} viewBox={`${from} 0 ${share} ${sizes.tile.height}`} preserveAspectRatio="none">
@@ -199,9 +198,9 @@ export function TileArt({ label, picture }: { label: string; picture?: string | 
       {end(0, -width / 2)}
       {end(sizes.tile.width - share, width / 2 - TILE_END)}
       <rect className="ring" x={-width / 2} width={width} height={TILE} rx="12" fill="transparent" />
-      <g transform={sign && `translate(0 ${TILE / 2}) scale(${sign.scale}) translate(0 ${-TILE / 2})`}>
-        {piece && sign && <SignPicture piece={piece} x={sign.pictureAt} room={sign.room} />}
-        <text className="tile-label" x={sign?.lettersAt ?? 0} y="56">
+      <g transform={`translate(0 ${TILE / 2}) scale(${scale}) translate(0 ${-TILE / 2})`}>
+        {piece && <SignPicture piece={piece} x={pictureAt} room={room} />}
+        <text className="tile-label" x={lettersAt} y="56">
           {label}
         </text>
       </g>

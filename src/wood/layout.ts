@@ -269,16 +269,17 @@ export interface Sign {
   room: number
 }
 
-/** A sign with a picture beside its letters. */
-export function signWithPicture(label: string): Sign {
+/** A sign with its letters, and a picture beside them if it has one. */
+export function signFor(label: string, hasPicture: boolean): Sign {
   const letters = [...label].reduce((sum, letter) => sum + (LETTERS[letter] ?? LETTER), 0)
-  const natural = 12 + SIGN_PICTURE + 10 + letters + 14
+  const beside = hasPicture ? 12 + SIGN_PICTURE + 10 : 14
+  const natural = Math.max(hasPicture ? 0 : 92, beside + letters + 14)
   const scale = Math.min(1, WIDEST_SIGN / natural)
   return {
     width: natural * scale,
     scale,
     pictureAt: -natural / 2 + 12 + SIGN_PICTURE / 2,
-    lettersAt: natural / 2 - 14 - letters / 2,
+    lettersAt: hasPicture ? natural / 2 - 14 - letters / 2 : 0,
     room: SIGN_PICTURE,
   }
 }

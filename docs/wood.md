@@ -51,7 +51,7 @@ The owner asked how a child tells one nest from another without tapping, and cho
   page's egg had its own color but the same spots. `tools/pictures/eggs.ts` holds them, and says how to add one.
   `eggs.test.ts` fails when a lesson has none, or when two look alike, in color or in gray.
 - **Pictures on the tiles inside a clearing.** The cut-out shows the word the voice says on the first tap, which is `example` in the pattern's file, so some
-  examples changed to a word with a clear picture. *go he*, *-ing*, *-ed*, *old ind*, *sunset*, *aw au*, *tch* and *away* have letters alone, because no picture we have shows one of their words clearly. Spell Book's tiles had only letters.
+  examples changed to a word with a clear picture. *go he*, *-ing*, *-ed*, *old ild ind*, *sunset*, *aw au*, *tch* and *away* have letters alone, because no picture we have shows one of their words clearly. Spell Book's tiles had only letters.
 - The whole wood shows no tiles once a clearing is crowded, so there the eggs do the work.
 
 This is design judgement, not evidence. Watch whether a child uses the picture and stops looking at the letters.

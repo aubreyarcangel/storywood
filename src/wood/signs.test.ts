@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { pieceNamed } from '../activities/pieces/pieces'
 import { allPatterns } from '../content/patterns'
-import { signWithPicture, WIDEST_SIGN } from './layout'
+import { signFor, WIDEST_SIGN } from './layout'
 
 const signs = allPatterns.flatMap(({ id, clearing, label, example, signPicture }) => (signPicture === undefined ? [] : [{ id, clearing, label, example: example.text, picture: signPicture }]))
 
@@ -35,9 +35,9 @@ it('never shows one picture twice in a clearing', () => {
   expect(shown.filter((sign, i) => shown.indexOf(sign) !== i)).toEqual([])
 })
 
-it.each(signs.map(({ label }) => label))('"%s" fits beside its picture and stays easy to read', (label) => {
-  const { width, scale } = signWithPicture(label)
+it.each(allPatterns.map(({ label, signPicture }) => [label, signPicture] as const))('the sign "%s" fits and stays easy to read', (label, picture) => {
+  const { width, scale } = signFor(label, picture !== undefined)
   expect(width).toBeLessThanOrEqual(WIDEST_SIGN)
-  // *ore oar* is the smallest, at 0.68, looked at on a phone. Its clearing has few nests, so they are drawn larger.
-  expect(scale).toBeGreaterThanOrEqual(0.67)
+  // *ew ue ui* is the smallest, at 0.63, looked at on a phone.
+  expect(scale).toBeGreaterThanOrEqual(0.63)
 })

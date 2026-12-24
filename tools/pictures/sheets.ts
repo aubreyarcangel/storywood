@@ -244,6 +244,8 @@ export const sets: readonly PictureSet[] = [
       'pieces/colors-18': [['blue-tie', 'red-patch', 'green-patch', 'blue-patch'], ['green-rose', 'blue-bell', 'green-scarf', 'gold-badge']],
       'pieces/colors-19': [['blue-badge', 'fudge', 'milk', 'pencil'], ['blue-pencil', 'red-pencil', 'blue-spoon', 'green-bike']],
       'pieces/colors-20': [['rice', 'juice', 'red-gem', 'green-gem'], ['orange', 'red-mitten', 'blue-mitten', 'magnet']],
+      // The red bulb and the red candy in other colors, for signs.
+      'pieces/colors-21': ['yellow-light', 'purple-candy'],
       'places/more-8': [['planter', 'lawn', 'sidewalk'], ['beanstalk', 'field', 'hutch']],
       'places/more-9': [['kitchen', 'bridge', 'fridge'], ['lodge', 'fence', 'ice']],
       'places/more-10': [['stage', 'basket', 'napkin'], ['wagon', 'cabin', 'river']],
