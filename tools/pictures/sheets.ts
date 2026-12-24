@@ -200,6 +200,9 @@ export const sets: readonly PictureSet[] = [
       'pieces/changed-2': [['unplugged-lamp', 'plugged-lamp', 'unplugged-fan', 'unwrapped-gift'], ['rolled-map', 'unrolled-map', 'green-ball']],
       'pieces/changed-3': [['white-kite', 'colorful-kite', 'colorful-bike'], ['spotted-plate', 'spotted-car', 'red-slide']],
       'pieces/changed-4': [['blue-comb', 'red-comb', 'gold-trophy'], ['green-sleigh', 'red-sleigh']],
+      // Made again: a magician's stick with no star, and no red and green together.
+      'pieces/again-55': [['wand', 'blue-earmuffs', 'yellow-earmuffs'], ['blue-sock', 'knitting-sock']],
+      'pieces/again-67': ['peeled-orange'],
     },
     several: {
       cats: { of: 'cat', count: 2, as: 'friends' },
