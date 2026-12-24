@@ -1,58 +1,71 @@
 # Three looks for the wood
 
-Prompts for the owner to run in an AI image tool. All three ask for the same scene, so the only thing to compare is the
-look. Each prompt works alone. Use a new chat for each look, so one style does not leak into the next.
-
-- **Dusk watercolor** grows out of Story Time's woods.
-- **Cut paper** is new, and the brightest of the three. Its flat layers would also be the easiest to move and animate.
-- **Felt and wood** grows out of Spell Book's felt mat and wooden letters.
-
-## Look 1: dusk watercolor
+One prompt for an agent that can make pictures and open a pull request, such as GPT-6.3 Astra in Codex. It holds
+everything the agent needs. The pictures arrive in `docs/art/looks/`.
 
 ```text
-Make a wide landscape picture, 3:2, for the main screen of a children's reading app on an iPad.
+Make 9 pictures for the Storywood app, save them in the repository aubreyarcangel/storywood, and open one pull request. Do all of it in one go without asking me questions. If something is unclear, choose sensibly and note it in the pull request.
 
-Style: a storybook watercolor with fine colored-pencil detail on softly textured paper. Early dusk: deep teal sky, blue-green trees, moss and fern greens, with small pools of warm amber light. Cozy and safe, never spooky.
+FIRST, CHECK
+Confirm you can generate images here (use $imagegen if you have it) and can push to the repository. If either is not possible, stop and tell me which. Do not draw the pictures with code, SVG or placeholders.
 
-Scene: a friendly wood seen from slightly above, like looking into a dollhouse. One pale path winds from the lower left to the upper right. Along it are three round, open, grassy clearings, well apart. In the first, a speckled egg sits in a nest on a tree stump. In the second is a small, still pond. The third is ringed with big mushrooms. At the end of the path, a round treehouse with a ladder and a lit doorway sits in a huge old oak. A lantern hangs from a wooden post beside the middle clearing and is the brightest thing in the picture. On the path near the front sits one small, round, owl-like creature with leaf-shaped ears, looking happy.
+ABOUT THE PROJECT
+Storywood is a phonics and reading app for children in kindergarten to second grade, used mostly on an iPad. A child wanders a storybook wood. Each clearing in the wood holds a family of spelling patterns. Every pattern has an egg in a nest, and the egg hatches into a creature that grows as the child remembers the pattern. A pond in each clearing leads to sentences. A treehouse holds stories. A glowing lantern stands beside the one thing suggested next. Everything is warm, kind and inviting: nothing scary, sad, angry or mean.
 
-Keep the clearings simple and uncluttered, so buttons can sit there. Keep everything important away from the edges. No people, no words, no letters, no numbers, no border.
-```
+No look has been chosen yet. You are making three looks so the owner can pick one. The app will later need over 100 matching pictures, many of them cut out and placed on top of each other, so each look must stay consistent and have clean edges.
 
-## Look 2: cut paper
+RULES
+- The repository is public. Put no person's name, no school and nothing about any real child in files, commits or the pull request.
+- No words, letters, numbers, logos, watermarks or borders in any picture. No people.
+- Do not imitate a named artist, studio, book or film.
+- Change nothing in the repository except adding the files listed below.
 
-```text
-Make a wide landscape picture, 3:2, for the main screen of a children's reading app on an iPad.
+GIT
+- Start from the branch claude/project-thread-1e6nn7. Create a new branch called art/three-looks.
+- Open the pull request from art/three-looks into claude/project-thread-1e6nn7. Do not merge it.
 
-Style: a collage of hand-painted, hand-cut paper. Big simple shapes with slightly wobbly scissor edges, visible brush streaks inside each piece, and thin real shadows where one layer sits on another. Bright morning: a clear yellow sky, trees in tomato red, leaf green, cobalt blue and hot pink. Bold and joyful, with few small details.
+THE THREE LOOKS
+Look 1, "watercolor": a storybook watercolor with fine colored-pencil detail on softly textured paper. Early dusk: deep teal sky, blue-green trees, moss and fern greens, small pools of warm amber light. Cozy and safe, never spooky.
+Look 2, "cut-paper": a collage of hand-painted, hand-cut paper. Big simple shapes with slightly wobbly scissor edges, visible brush streaks inside each piece, thin real shadows where one layer sits on another. Bright morning: clear yellow sky, trees in tomato red, leaf green, cobalt blue and hot pink. Bold and joyful, few small details.
+Look 3, "felt": a photograph of a handmade miniature set. Trees, grass and hills are thick wool felt with visible stitches. Trunks, the path and the treehouse are smooth, chunky, carved maple wood. Soft daylight from the left, gentle shadows. Spruce green, plum, sky blue, mustard and natural maple. It should look like toys a child could pick up.
 
-Scene: a friendly wood seen from slightly above, like looking into a dollhouse. One pale path winds from the lower left to the upper right. Along it are three round, open, grassy clearings, well apart. In the first, a speckled egg sits in a nest on a tree stump. In the second is a small, still pond. The third is ringed with big mushrooms. At the end of the path, a round treehouse with a ladder and a lit doorway sits in a huge old oak. A lantern hangs from a wooden post beside the middle clearing and is the brightest thing in the picture. On the path near the front sits one small, round, owl-like creature with leaf-shaped ears, looking happy.
+THREE PICTURES FOR EACH LOOK
+Make picture A first. Then use A as the reference image for B and C, so the style, materials, colors and creature match exactly. Do not let one look influence another.
 
-Keep the clearings simple and uncluttered, so buttons can sit there. Keep everything important away from the edges. No people, no words, no letters, no numbers, no border.
-```
+Picture A, the wood. Wide landscape, 3:2, at least 1536 x 1024. A friendly wood seen from slightly above, like looking into a dollhouse. One pale path winds from the lower left to the upper right. Along it are three round, open, grassy clearings, well apart. In the first, a speckled egg sits in a nest on a tree stump. In the second is a small, still pond. The third is ringed with big mushrooms. At the end of the path, a round treehouse with a ladder and a lit doorway sits in a huge old oak. A lantern hangs from a wooden post beside the middle clearing and is the brightest thing in the picture. On the path near the front sits one small, round, owl-like creature with leaf-shaped ears, looking happy. Keep the clearings simple and uncluttered, because buttons will sit there. Keep everything important away from the edges.
 
-## Look 3: felt and wood
+Picture B, the creature growing up. Wide landscape, 3:2, on a plain pure white background with no scenery. The same owl-like creature three times in a row, well apart: hatching out of its speckled egg, as a fluffy baby, and fully grown. Happy in all three. Full bodies, nothing cropped, no shadow on the background.
 
-```text
-Make a wide landscape picture, 3:2, for the main screen of a children's reading app on an iPad.
+Picture C, pieces to cut out. Wide landscape, 3:2, on a plain pure white background with no scenery. Four separate things in a row, well apart, none touching: an orange cat sitting and facing us, a small flat striped mat, an empty shallow dish, and a blue fish. All seen from the same slightly raised angle, with the same light, and at sizes that would look right if the cat sat on the mat. Clear, complete outlines, nothing cropped, no shadow on the background.
 
-Style: a photograph of a handmade miniature set. Trees, grass and hills are thick wool felt with visible stitches. Trunks, the path and the treehouse are smooth, chunky, carved maple wood. Soft daylight from the left, gentle shadows, shallow depth. Colors: spruce green, plum, sky blue, mustard and natural maple. It should look like toys a child could pick up.
+CHECK EACH PICTURE
+Open every picture and look at it before you keep it. Make it again, up to three tries, if it has any lettering, a missing or extra item, something cropped, a background that is not plain white in B or C, or a creature that does not match picture A. Keep the best try, and say in the pull request what is still wrong with it.
 
-Scene: a friendly wood seen from slightly above, like looking into a dollhouse. One pale path winds from the lower left to the upper right. Along it are three round, open, grassy clearings, well apart. In the first, a speckled egg sits in a nest on a tree stump. In the second is a small, still pond. The third is ringed with big mushrooms. At the end of the path, a round treehouse with a ladder and a lit doorway sits in a huge old oak. A lantern hangs from a wooden post beside the middle clearing and is the brightest thing in the picture. On the path near the front sits one small, round, owl-like creature with leaf-shaped ears, looking happy.
+FILES
+Save the finished pictures as PNG, moving them from wherever your image tool puts them:
+docs/art/looks/watercolor/a-wood.png
+docs/art/looks/watercolor/b-creature.png
+docs/art/looks/watercolor/c-pieces.png
+docs/art/looks/cut-paper/a-wood.png
+docs/art/looks/cut-paper/b-creature.png
+docs/art/looks/cut-paper/c-pieces.png
+docs/art/looks/felt/a-wood.png
+docs/art/looks/felt/b-creature.png
+docs/art/looks/felt/c-pieces.png
+Also add docs/art/looks/README.md with the image model you used, the final prompt for each picture, and anything you changed from this brief, so that matching pictures can be made later.
 
-Keep the clearings simple and uncluttered, so buttons can sit there. Keep everything important away from the edges. No people, no words, no letters, no numbers, no border.
-```
+PULL REQUEST
+Title: Add three looks for the wood
+In the description, show all 9 pictures so they can be seen on a phone without opening files, grouped by look, with picture A first. Embed each one as a Markdown image whose address is this, followed by the file's path in the repository:
+https://raw.githubusercontent.com/aubreyarcangel/storywood/art/three-looks/
+Under each look, write one or two plain sentences on how well the style held across its three pictures. Do not pick a winner.
 
-## The follow-up: does the look hold?
-
-The app needs dozens of pictures that match. Send this in the same chat, right after each picture.
-
-```text
-Now make a second picture in exactly the same style, materials and colors as the one you just made. Wide landscape, 3:2, on a plain white background. Show the same owl-like creature with leaf-shaped ears three times in a row, well apart: hatching out of its speckled egg, as a fluffy baby, and fully grown. It is happy in all three. Full bodies, nothing cropped. No words, no letters, no numbers, no scenery.
+When you are done, give me the pull request link and list anything you could not do.
 ```
 
 ## How to judge them
 
 1. Would a child want to go in?
 2. Can you find the lantern, the egg and the treehouse in a second, from arm's length?
-3. In the second picture, is it plainly the same creature in the same style?
+3. In picture B, is it plainly the same creature in the same style as in picture A?
+4. Do the pieces in picture C still look right when they are cut out and the cat is put on the mat?
