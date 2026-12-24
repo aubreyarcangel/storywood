@@ -11,6 +11,12 @@ it.each(signs.map((sign) => [sign.id, sign] as const))('the sign for %s shows th
   expect(picture.split('-')).toContain(example)
 })
 
+// A flag once stood beside "fr cl", which points a child who can't read the letters yet to the wrong sound.
+it.each(signs.map(({ label, example }) => [label, example]))('the word for "%s" is spelled with its letters: %s', (label, example) => {
+  const spellings = label.split(' ').filter((part) => part !== 'or').map((part) => new RegExp(part.startsWith('-') ? `${part.slice(1)}$` : part.replace('_', '.')))
+  expect(spellings.some((spelling) => spelling.test(example))).toBe(true)
+})
+
 it('shows letters alone only where the owner knows that no picture fits', () => {
   expect(allPatterns.filter(({ signPicture }) => signPicture === undefined).map(({ id }) => id).sort()).toEqual(['ed_end', 'ing_end', 'open'])
 })
