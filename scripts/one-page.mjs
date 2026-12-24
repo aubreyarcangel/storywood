@@ -8,12 +8,12 @@ const page = join(folder, 'index.html')
 const read = (path) => readFileSync(join(folder, path), 'utf8')
 
 const html = readFileSync(page, 'utf8')
-  .replace(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g, (_, path) => `<style>${read(path)}</style>`)
+  .replace(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g, (_, path) => `<style>${read(path).replace(/url\((?:\.\/)?(?=[\w-]+\.\w+\))/g, 'url(./assets/')}</style>`)
   .replace(
     /<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/g,
     (_, path) => `<script type="module">${read(path).replaceAll('</script', '<\\/script')}</script>`,
   )
-  // The script looked for pictures next to itself, in assets/.
+  // The script, like the styles above, looked for pictures next to itself, in assets/.
   .replace(/new URL\((["'`])(?=[\w-]+\.\w+\1, ?import\.meta\.url)/g, '$&assets/')
 if (/(src|href)="\.\/assets/.test(html)) throw new Error('Something in assets/ is still outside the page')
 writeFileSync(page, html)
