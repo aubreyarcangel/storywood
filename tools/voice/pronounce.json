@@ -18,7 +18,15 @@
     "while": "wˈIl",
     "wall": "wˈol",
     "kept": "kˈept",
-    "seat": "sˈiːt"
+    "seat": "sˈiːt",
+    "party": "pˈɑɹti",
+    "thirty": "θˈɜɹti",
+    "might": "mˈIt",
+    "why": "wˈI",
+    "her": "hˈɜɹ",
+    "sir": "sˈɜɹ",
+    "strung": "stɹˈəŋ",
+    "shore": "ʃˈoɹ"
   },
   "takes": {
     "fish": 1.06, "dish": 1.06, "hush": 0.76, "cake": 1.12, "lane": 1.12, "nose": 1.12, "sat": 1.12, "robe": 0.88,
@@ -35,7 +43,13 @@
     "Yes! seat.": 0.96, "Make tail.": 0.96, "Make crow.": 0.96, "Yes! kept.": 1.0, "Yes! wall.": 0.8, "Tap kicked.": "after yes", "Make quit.": 1.04, "Yes! bowl.": 0.96,
     "Make hill.": 0.96, "Spell kept.": 1.0, "Make clay.": 0.88, "Yes! nest.": 0.96, "Yes! meet.": 0.96, "Yes! sink.": 0.96, "Make toe.": 0.96, "That one is ten. Listen.": 0.96,
     "Tap hen.": "after yes", "Make she.": 0.96, "Spell seat.": "after yes", "Make cot.": 1.0, "Tap coat.": 1.0, "Make no.": "after yes", "Spell coat.": 1.0, "Yes! whiff.": 1.04,
-    "Make bed.": 1.0, "Make met.": 1.08, "Make nest.": 1.08, "Make send.": 1.0, "Spell quilt.": 1.08, "Spell think.": "after yes"
+    "Make bed.": 1.0, "Make met.": 1.08, "Make nest.": 1.08, "Make send.": 1.0, "Spell quilt.": 1.08, "Spell think.": "after yes",
+    "bark": "after yes", "boot": "after yes", "goose": "after yes", "key": "after yes", "moose": "after yes", "pool": "after yes", "purse": "after yes",
+    "bathtub": "after yes", "cook": "after yes", "hoop": "after yes", "look": "after yes", "scoop": "after yes", "wool": "after yes", "woof": "after yes",
+    "windy": "after yes", "wore": "after yes", "hook": "after yes 0.8", "took": "after yes 0.8", "her": "after yes 0.8", "strung": "after yes 0.8",
+    "shore": "after yes 1.0", "porch": 0.92, "pancake": "after yes", "strum": 1.08, "Make yard.": "after yes", "Spell stir.": "after yes",
+    "That one is sit. Listen.": "after yes", "Yes! sprout.": 1.0, "Yes! strung.": "after yes", "Yes! wool.": "after yes", "Tap sit.": "after yes",
+    "That one is find. Listen.": 0.84, "Yes! mild.": "after yes", "Yes! stir.": "after yes", "Make cook.": 1.08, "Make strung.": 0.85
   },
   "lines": {
     "The e says uh.": "The [e](/ˈi/) says [uh](/ˈʌ/).",
@@ -112,6 +126,30 @@
     "Make nest.": "Make [nest](/nˈest/).",
     "Make send.": "Make [send](/sˈᵻnd/).",
     "Make kit.": "Make, kit.",
-    "Make cup.": "Make, cup."
+    "Make cup.": "Make, cup.",
+    "Three letters, three sounds, said fast: s, t, r, str, as in string.": "Three letters, three sounds, said fast: {s}, {t}, {r}, {str}, as in string.",
+    "i, g and h together say I. The g and h are quiet: light.": "[i](/ˈI/), [g](/ʤˈi/) and [h](/ˈAʧ/) together say [eye](/ˈI/). The [g](/ʤˈi/) and [h](/ˈAʧ/) are quiet: light.",
+    "At the end of a short word, y says I: my.": "At the end of a short word, [y](/wˈI/) says [I](/ˈI/): my.",
+    "Before l, d, the o says its name: gold. Before n, d or l, d, the i can too: kind, child.": "Before [l](/ˈɛl/), [d](/dˈi/), the [o](/ˈO/) says its name: gold. Before [n](/ˈɛn/), [d](/dˈi/) or [l](/ˈɛl/), [d](/dˈi/), the [i](/ˈI/) can too: kind, child.",
+    "a and r together say ar: cat, cart.": "[a](/ˈA/) and [r](/ˈɑɹ/) together say [ar](/ˈɑɹ/): cat, cart.",
+    "o and r together say or: corn.": "[o](/ˈO/) and [r](/ˈɑɹ/) together say [or](/ˈɔɹ/): corn.",
+    "o, r, e can say or too: store. So can o, a, r: roar.": "[o](/ˈO/), [r](/ˈɑɹ/), [e](/ˈi/) can say [or](/ˈɔɹ/) too: store. So can [o](/ˈO/), [a](/ˈA/), [r](/ˈɑɹ/): roar.",
+    "e, r and i, r and u, r all say er: her, bird, fur.": "[e](/ˈi/), [r](/ˈɑɹ/) and [i](/ˈI/), [r](/ˈɑɹ/) and [u](/jˈu/), [r](/ˈɑɹ/), all say [er](/ˈɜɹ/): her, bird, fur.",
+    "At the end of a longer word, y can say ee: candy. So can e, y: key.": "At the end of a longer word, [y](/wˈI/) can say [ee](/ˈi/): candy. So can [e](/ˈi/), [y](/wˈI/): key.",
+    "o and o together say oo, as in moon.": "[o](/ˈO/) and [o](/ˈO/) together say [oo](/ˈu/), as in moon.",
+    "o and o can make another sound, as in book.": "[o](/ˈO/) and [o](/ˈO/) can make another sound, as in book.",
+    "That did not make a word. o and o can say oo too, as in moon.": "That did not make a word. [o](/ˈO/) and [o](/ˈO/) can say [oo](/ˈu/) too, as in moon.",
+    "Make cart.": "Make, cart.",
+    "Make told.": "Make, told.",
+    "Make yard.": "Make, yard.",
+    "Tap lit.": "Tap, lit.",
+    "Spell stir.": "Spell, stir.",
+    "That one is sit. Listen.": "That one is, sit. Listen.",
+    "The goat has two oars.": "The goat has two, oars.",
+    "Tap sit.": "Tap, sit.",
+    "Make shore.": "Make, [shore](/ʃˈoɹ/).",
+    "Yes! shore.": "Yes! [shore](/ʃˈoɹ/).",
+    "Make strung.": "Make [strung](/stɹˈəŋ/).",
+    "Yes! strung.": "Yes! [strung](/stɹˈəŋ/)."
   }
 }
