@@ -62,6 +62,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A fox was *she* in one lesson and the painter, a *he*, in another | content 10 |
 | Silly sentences put an animal somewhere unkind | `sentence.test.ts`, `build.test.ts`, and the lists of every sentence |
 | *In* and *on* pictures looked the same, here only for a small thing and a bed | `content.test.ts` |
+| A doll had stitched button eyes, which looked creepy | content 5, and `kind-words.test.ts` for the doll |
 | A picture showed another word (a lamp drawn as a light bulb) | content 5 |
 | Numbers in a story did not add up, and a person was called "it" | content 6 |
 

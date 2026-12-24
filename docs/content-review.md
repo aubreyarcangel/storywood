@@ -18,6 +18,7 @@ not check. `npm run check` catches part of this and proves none of it.
    drawn as a light bulb. The picture on a nest's sign is small, so look at it at phone size. Colors can change what a thing seems to be: a straw
    with red and white stripes looked like a candy cane. What a page shows late, such as boots, is in the earlier pictures too. The choices are easy to tell apart.
    Look at each one enlarged: hands, feet, clothes, faces, stray marks, and what it suggests about anyone. Read picture notes too: write *round*, not *fat*.
+   Look at every face enlarged, too: no eyes a child could find creepy, such as stitched buttons, empty black circles, staring rings, or eyes with no face.
 6. **The story holds together.** Counts add up, a character is never *it*, and the child has just read the words that answer each question.
 7. **Easy to read.** The pages tell what happens. Quoted speech stays within the limit in `content/README.md`.
 8. **Fair across the whole set**, not only line by line. Count who leads, makes, fixes, explores and is brave, and who only helps, dresses up, waits or is
