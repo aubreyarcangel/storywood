@@ -1,0 +1,26 @@
+{
+  "id": "the-big-blue-worm",
+  "title": "The Big Blue Worm",
+  "approval": "draft",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "ch", "th", "ng", "start-blends", "end-blends", "ff", "all", "s_end", "open", "ee", "ing_end", "ed_end", "start3", "igh", "ar", "or", "er", "oobook", "aw", "ew", "rabbit", "tiger", "a_start", "dbl", "er_est", "er_end", "er_who", "air", "ear", "wa"],
+  "trickyWords": ["to", "the", "was", "and", "a", "his"],
+  "pages": [
+    { "text": "Worm wanted to see the world. But Worm was small, and the world was big.", "picture": "A chubby pink worm sits up on a small mound of soil beside a daisy much taller than it and looks out at green hills" },
+    { "text": "Deer came near. She let Worm sit next to her ear. Now Worm was as high as a deer!", "picture": "A spotted deer smiles with the worm snug on top of her head beside one ear" },
+    { "text": "Worm saw the yard and the swamp. Was that the world? No, the world was bigger.", "picture": "From behind the deer's head, with the worm by her ear: a small yard, and past it a green swamp with lily pads" },
+    { "text": "Swan was in the swamp, washing his wings in the water. He wanted to help!", "picture": "A white swan splashes water on his wings and smiles up at the worm and the deer at the edge of the water" },
+    { "text": "Worm got on Swan. Flap, flap, flap! Up went Swan, and Deer gave a big cheer.", "picture": "The swan flies up with the worm tucked snugly in the feathers of his back, and the deer cheers from the grass" },
+    { "text": "Up near the clouds, the air was clear. Worm saw farms, hills and a town. The world was so big!", "picture": "The swan flies past small white clouds, and the smiling worm looks down over farms, hills and a tiny town" },
+    { "text": "Then Worm saw a big blue worm! It went wiggling past the farms and around the hills. It was the biggest worm in the world!", "picture": "From high above, over the worm's shoulder: a long, winding, shiny blue shape wiggles between the farms and the hills, with no banks or boats to be seen" },
+    { "text": "Swan went down for a better look. It was not a worm. It was a river!", "picture": "The swan glides low, and the blue shape is now plainly a river, with reeds, stones and a small bridge. The worm leans out to look, amazed and happy" },
+    { "text": "Worm gave the river a wave. Splash! The river gave Worm a wave back!", "picture": "The worm waves the tip of its tail from the swan's back at the edge of the river, and one small, round blue wave curls up like a hand" },
+    { "text": "Then Swan took Worm home. All the worms came to hear about the world, and the big blue worm that can wave!", "picture": "At sunset the worm sits on its mound with the deer and the swan beside it, and tells its tale to a ring of smiling worms in many colors" }
+  ],
+  "questions": [
+    { "ask": "Who let Worm sit next to her ear?", "answer": "deer", "wrong": ["swan", "cow", "hare"] },
+    { "ask": "Who took Worm up near the clouds?", "answer": "swan", "wrong": ["deer", "duck", "hawk"] },
+    { "ask": "What was the big blue worm?", "answer": "river", "wrong": ["snake", "rope", "scarf"] }
+  ]
+}

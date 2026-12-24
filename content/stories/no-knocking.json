@@ -1,0 +1,26 @@
+{
+  "id": "no-knocking",
+  "title": "No Knocking!",
+  "approval": "draft",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "ch", "th", "ng", "start-blends", "end-blends", "ff", "nk", "wh", "s_end", "open", "ee", "ea", "ing_end", "ed_end", "igh", "y_eye", "ar", "y_ee", "aw", "ew", "rabbit", "tiger", "a_start", "le", "dbl", "er_est", "er_who", "kn", "wr"],
+  "trickyWords": ["the", "a", "his", "to", "was", "and", "from"],
+  "pages": [
+    { "text": "The gnome wrote a big sign. He hung it on his gate, next to the wreath.", "picture": "A gnome with a white beard and a tall red hat hangs a wooden sign on a green garden gate, seen from behind the gate so that no writing shows. A thick round wreath hangs beside it, and a tiny brown tail sticks out of the leaves" },
+    { "text": "The knight came to knit with the gnome. She was just about to knock. Then she saw the sign. No knocking!", "picture": "A knight in soft felt armor with a plum plume, a ball of red yarn under her arm, stops with her fist near the gate and looks at the sign, which we see from the side" },
+    { "text": "But why? The gnome did not tell. He gave the knight a wink.", "picture": "The gnome leans over the gate with a finger at his lips and winks at the knight, who grins" },
+    { "text": "The farmer came with a wrench to fix the gate. She was just about to knock. Then she saw the sign.", "picture": "The farmer in green overalls holds a chunky gray wrench and stops at the gate, looking at the sign from the side. The knight, on the grass, points to it and smiles" },
+    { "text": "So the farmer sat on the grass, and the knight knitted a long scarf. It was so still.", "picture": "The farmer sits on the grass and hugs her knees, and the knight kneels beside her and knits a long red scarf. The gnome sits on a stool by the gate" },
+    { "text": "Knock, knock, knock! Was that the farmer? No. Was that the knight? No, she was knitting.", "picture": "The farmer and the knight look at each other with wide eyes and smiles, and both have their hands in plain sight" },
+    { "text": "Knock, knock, knock! The gnome had a big grin. He knew! It came from the wreath.", "picture": "The gnome beams and points at the wreath on the gate, and the knight and the farmer lean in" },
+    { "text": "In the wreath was a nest. In the nest sat Wren with three little eggs. The knocking came from the eggs!", "picture": "Close up: a small nest in the wreath. A tiny brown wren sits on its edge beside three speckled eggs, and little lines show that the eggs wobble" },
+    { "text": "Tap, tap, crack! Out came three baby wrens!", "picture": "Three fluffy baby wrens sit in open eggshells in the nest with their beaks open in a happy cheep, and the wren spreads her wings with joy" },
+    { "text": "The knight wrapped the scarf around the wreath to keep the nest snug. Then the gnome wrote a new sign. Come and see the wrens!", "picture": "The red scarf is wrapped around the wreath with the nest open at the top. The gnome holds the new sign turned away from us, and the knight and the farmer smile at the three baby wrens" }
+  ],
+  "questions": [
+    { "ask": "What was knocking?", "answer": "egg", "wrong": ["drum", "bell", "wrench"] },
+    { "ask": "What did the knight knit?", "answer": "scarf", "wrong": ["hat", "sock", "mitten"] },
+    { "ask": "Where was the nest?", "answer": "wreath", "wrong": ["tree", "basket", "hat"] }
+  ]
+}

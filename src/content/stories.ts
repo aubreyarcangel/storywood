@@ -4,18 +4,24 @@ import aMatchForTheSock from '../../content/stories/a-match-for-the-sock.json'
 import gotYou from '../../content/stories/got-you.json'
 import hopIn from '../../content/stories/hop-in.json'
 import judgeHedgehog from '../../content/stories/judge-hedgehog.json'
+import noKnocking from '../../content/stories/no-knocking.json'
 import pigAndTheWind from '../../content/stories/pig-and-the-wind.json'
 import snailMail from '../../content/stories/snail-mail.json'
 import snakeAtTheShop from '../../content/stories/snake-at-the-shop.json'
 import theBandOnTheHill from '../../content/stories/the-band-on-the-hill.json'
+import theBigBlueWorm from '../../content/stories/the-big-blue-worm.json'
 import theBigDrawing from '../../content/stories/the-big-drawing.json'
+import theBigTrade from '../../content/stories/the-big-trade.json'
 import theCake from '../../content/stories/the-cake.json'
 import theLoudCave from '../../content/stories/the-loud-cave.json'
 import theMagicHat from '../../content/stories/the-magic-hat.json'
 import theNote from '../../content/stories/the-note.json'
 import thePinkThing from '../../content/stories/the-pink-thing.json'
+import theSlowTractor from '../../content/stories/the-slow-tractor.json'
 import theTallBlueSuit from '../../content/stories/the-tall-blue-suit.json'
+import theTallestStack from '../../content/stories/the-tallest-stack.json'
 import theTinyMusic from '../../content/stories/the-tiny-music.json'
+import theTurtlePuzzle from '../../content/stories/the-turtle-puzzle.json'
 import threeSheep from '../../content/stories/three-sheep.json'
 import type { Story } from './story'
 
@@ -39,6 +45,12 @@ export const allStories = [
   judgeHedgehog,
   theMagicHat,
   theTinyMusic,
+  theTurtlePuzzle,
+  theTallestStack,
+  theSlowTractor,
+  theBigTrade,
+  theBigBlueWorm,
+  noKnocking,
 ] as readonly Story[]
 
 /** What a child can see here. */

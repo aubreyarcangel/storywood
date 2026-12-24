@@ -1,0 +1,26 @@
+{
+  "id": "the-slow-tractor",
+  "title": "The Slow Tractor",
+  "approval": "draft",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ch", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "s_end", "open", "ee", "ea", "ai", "ow", "ing_end", "ed_end", "ar", "or", "ore", "er", "oobook", "rabbit", "tiger", "le", "dbl", "drop_e", "er_est", "y_to_i", "er_end"],
+  "trickyWords": ["a", "and", "was", "to", "the", "two"],
+  "pages": [
+    { "text": "Beaver had a silver tractor and a long red cart. She was taking dinner to her sister, over the hill.", "picture": "A beaver in a straw hat drives a small silver tractor along a farm lane. Behind it is a long red cart with low sides and a big covered dinner basket in it" },
+    { "text": "Chug, chug, chug! After the first corner, the tractor went a little slower.", "picture": "The beaver looks ahead as she drives around a corner. Behind her back, three bunnies hop into the red cart, grinning" },
+    { "text": "After the next corner, it went even slower. Was it the motor? No, the motor was humming.", "picture": "The beaver bends her ear to the motor as she drives. Behind her, three puppies climb in beside the three bunnies" },
+    { "text": "After the last corner, it was as slow as a snail! Was it the hill? No, it was just a little hill.", "picture": "The tractor goes up a low green hill beside a smiling snail. In the cart, two small ponies have joined the bunnies and the puppies" },
+    { "text": "Then came five flies. Buzz, buzz! Can five flies make a tractor slower? Never!", "picture": "Five tiny, smiling flies land in a row on the front of the tractor, and the beaver looks at them and grins. The full cart is behind her" },
+    { "text": "At last, the tractor stopped. Beaver got down to look under it. It was as good as ever.", "picture": "The beaver kneels on the grass and looks under the stopped tractor. In the cart, the bunnies, puppies and ponies hold in their giggles" },
+    { "text": "Then Beaver looked in the cart. Three bunnies! Three puppies! Two ponies! It was the silliest cart ever!", "picture": "The beaver throws up her arms with joy at the cart, where three bunnies, three puppies and two ponies wave at her" },
+    { "text": "Beaver had a big giggle. Then the ponies got down to help with a rope.", "picture": "The beaver giggles, and the two ponies stand in front of the tractor and hold a thick rope that is tied to it" },
+    { "text": "Off went the ponies! Off went the tractor! Now it was faster than ever.", "picture": "The two ponies trot in front and pull the tractor with the rope. The beaver drives, and the bunnies and puppies cheer in the cart" },
+    { "text": "Beaver and her sister had dinner for ten, and for five flies. The more, the happier!", "picture": "A long table outdoors in the evening light: two beavers, three bunnies, three puppies and two ponies eat together, with five tiny flies around one small plate" }
+  ],
+  "questions": [
+    { "ask": "Who was too small to make the tractor slower?", "answer": "flies", "wrong": ["ponies", "puppies", "bunnies"] },
+    { "ask": "Who got down to help with a rope?", "answer": "ponies", "wrong": ["bunnies", "puppies", "flies"] },
+    { "ask": "What did Beaver look under?", "answer": "tractor", "wrong": ["bed", "table", "boat"] }
+  ]
+}
