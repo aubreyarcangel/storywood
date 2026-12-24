@@ -38,6 +38,8 @@ it('leaves out an approved pattern that waits for its pictures, whatever its cle
   const names = { file: 'new-clearing-names.json', approval: 'draft', names: ['long-vowels'] }
   expect(liveSite([approved('patterns/sh.json'), ee, names])).toEqual({ leftOut: ['new-clearing-names.json', 'patterns/ee.json (waits for pictures)'], stops: [] })
   expect(liveSite([ee]).stops).toEqual(['no pattern is approved'])
+  const unread = { ...ee, sentences: [{ id: 'ee-1', approval: 'draft' }] }
+  expect(liveSite([approved('patterns/sh.json'), unread, names]).stops).toEqual([])
 })
 
 it('names the draft parts of an approved pattern', () => {

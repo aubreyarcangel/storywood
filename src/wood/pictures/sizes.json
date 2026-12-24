@@ -227,6 +227,222 @@
     "width": 456,
     "height": 764
   },
+  "frog-hatching": {
+    "width": 325,
+    "height": 418
+  },
+  "frog-baby": {
+    "width": 377,
+    "height": 467
+  },
+  "frog-grown": {
+    "width": 495,
+    "height": 604
+  },
+  "elephant-hatching": {
+    "width": 369,
+    "height": 409
+  },
+  "elephant-baby": {
+    "width": 447,
+    "height": 453
+  },
+  "elephant-grown": {
+    "width": 573,
+    "height": 560
+  },
+  "puffin-hatching": {
+    "width": 323,
+    "height": 449
+  },
+  "puffin-baby": {
+    "width": 362,
+    "height": 499
+  },
+  "puffin-grown": {
+    "width": 485,
+    "height": 634
+  },
+  "camel-hatching": {
+    "width": 294,
+    "height": 453
+  },
+  "camel-baby": {
+    "width": 424,
+    "height": 488
+  },
+  "camel-grown": {
+    "width": 571,
+    "height": 619
+  },
+  "skunk-hatching": {
+    "width": 320,
+    "height": 421
+  },
+  "skunk-baby": {
+    "width": 394,
+    "height": 439
+  },
+  "skunk-grown": {
+    "width": 561,
+    "height": 573
+  },
+  "squirrel-hatching": {
+    "width": 268,
+    "height": 455
+  },
+  "squirrel-baby": {
+    "width": 383,
+    "height": 487
+  },
+  "squirrel-grown": {
+    "width": 503,
+    "height": 620
+  },
+  "whale-hatching": {
+    "width": 319,
+    "height": 400
+  },
+  "whale-baby": {
+    "width": 450,
+    "height": 357
+  },
+  "whale-grown": {
+    "width": 654,
+    "height": 490
+  },
+  "wallaby-hatching": {
+    "width": 288,
+    "height": 486
+  },
+  "wallaby-baby": {
+    "width": 383,
+    "height": 538
+  },
+  "wallaby-grown": {
+    "width": 487,
+    "height": 670
+  },
+  "ducklings-hatching": {
+    "width": 349,
+    "height": 429
+  },
+  "ducklings-baby": {
+    "width": 430,
+    "height": 429
+  },
+  "ducklings-grown": {
+    "width": 531,
+    "height": 508
+  },
+  "foxes-hatching": {
+    "width": 345,
+    "height": 370
+  },
+  "foxes-baby": {
+    "width": 430,
+    "height": 355
+  },
+  "foxes-grown": {
+    "width": 567,
+    "height": 459
+  },
+  "hippo-hatching": {
+    "width": 322,
+    "height": 450
+  },
+  "hippo-baby": {
+    "width": 368,
+    "height": 473
+  },
+  "hippo-grown": {
+    "width": 512,
+    "height": 618
+  },
+  "bee-hatching": {
+    "width": 309,
+    "height": 461
+  },
+  "bee-baby": {
+    "width": 403,
+    "height": 507
+  },
+  "bee-grown": {
+    "width": 528,
+    "height": 630
+  },
+  "seal-hatching": {
+    "width": 305,
+    "height": 415
+  },
+  "seal-baby": {
+    "width": 467,
+    "height": 434
+  },
+  "seal-grown": {
+    "width": 589,
+    "height": 531
+  },
+  "snail-hatching": {
+    "width": 296,
+    "height": 391
+  },
+  "snail-baby": {
+    "width": 364,
+    "height": 391
+  },
+  "snail-grown": {
+    "width": 514,
+    "height": 507
+  },
+  "goat-hatching": {
+    "width": 325,
+    "height": 477
+  },
+  "goat-baby": {
+    "width": 391,
+    "height": 528
+  },
+  "goat-grown": {
+    "width": 518,
+    "height": 688
+  },
+  "crow-hatching": {
+    "width": 322,
+    "height": 444
+  },
+  "crow-baby": {
+    "width": 372,
+    "height": 497
+  },
+  "crow-grown": {
+    "width": 511,
+    "height": 613
+  },
+  "starling-hatching": {
+    "width": 305,
+    "height": 439
+  },
+  "starling-baby": {
+    "width": 388,
+    "height": 501
+  },
+  "starling-grown": {
+    "width": 507,
+    "height": 619
+  },
+  "red-panda-hatching": {
+    "width": 292,
+    "height": 407
+  },
+  "red-panda-baby": {
+    "width": 409,
+    "height": 456
+  },
+  "red-panda-grown": {
+    "width": 534,
+    "height": 588
+  },
   "inside-green": {
     "width": 1536,
     "height": 1024

@@ -43,7 +43,8 @@ grade on or off, all are on to begin with, and the last one on wobbles and stays
 
 ## Creatures
 
-Each creature's name uses its pattern: *cat*, *pig*, *sheep*, *snake*, *mole*, *owl*, *duck*, *chick*, *moth*, *Spike* the hedgehog, *kingfisher*, *mule*. The owner has not
+Each creature's name uses its pattern: *cat*, *pig*, *sheep*, *snake*, *mole*, *owl*, *duck*, *chick*, *moth*, *Spike* the hedgehog, *kingfisher*, *mule*, *frog*, *elephant*, *puffin*, *camel*, *skunk*, *squirrel*, *whale*, *wallaby*, a pair of
+*ducks*, a pair of *foxes*, *hippo*, *bee*, *seal*, *snail*, *goat*, *crow*, *starling*, *red panda*. The owner has not
 approved these.
 
 ## Pictures
@@ -63,7 +64,7 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 - The voice saying a clearing's name when a child walks in.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
 - The eighth clearing, *long words*: its three pictures, then its name in `content/new-clearing-names.json`, its place in `CLEARINGS` and its land in `src/wood/pictures.tsx`. Needed by pattern 40.
-- A creature for each pattern after the twelfth. One without its own picture shows the owl.
+- A creature for each pattern after the thirtieth. One without its own picture shows the owl.
 
 ## How it grows to 82 patterns
 

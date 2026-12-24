@@ -1,7 +1,6 @@
 {
   "id": "ed_end",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 30,
   "grade": "1",
   "label": "-ed",
@@ -426,6 +425,7 @@
       "needs": [
         "short-a",
         "short-vowels",
+        "end-blends",
         "ed_end"
       ],
       "trickyWords": [
@@ -569,7 +569,6 @@
         "kicked"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ck",
         "ff",
@@ -768,6 +767,7 @@
       "needs": [
         "short-vowels",
         "start-blends",
+        "end-blends",
         "ee",
         "ai",
         "ed_end"

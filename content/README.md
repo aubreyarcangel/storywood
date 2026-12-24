@@ -30,7 +30,9 @@ no sadness, anger, fear, meanness, danger, loss, or anyone hurt, stuck or left o
 with a happy puzzle, a surprise or a joke.
 
 **Keep talking to a minimum** (the owner, 2026-12-24). Quoted speech is harder for a new reader, so the pages tell what happens.
-New stories have no quoted speech up to lesson 22, and at most two short spoken lines after that. The first six stories came before this.
+New stories have no quoted speech up to pattern 22, and at most two short spoken lines after that. The first six stories came before this.
+*The Note*, *Snake at the Shop* and *The Loud Cave* also came before the patterns for blends. They use a few blends that they do
+not list, so they can still be read early.
 
 `check.mjs` holds words to this with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that
 is kind after all, add the whole line to `allowed` there and say why. Add a word to the list whenever a read-through finds one it missed.
