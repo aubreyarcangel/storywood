@@ -27,7 +27,7 @@ export type SentenceId = string
 export type StoryId = string
 
 /** A family of patterns shares a clearing in the wood. */
-export const CLEARINGS = ['short-vowels', 'two-letters-one-sound', 'magic-e', 'gliding-vowels'] as const
+export const CLEARINGS = ['short-vowels', 'two-letters-one-sound', 'magic-e', 'gliding-vowels', 'long-vowels', 'vowels-with-r', 'word-endings'] as const
 export type ClearingId = (typeof CLEARINGS)[number]
 
 /** About when schools teach a pattern: kindergarten, first grade or second grade. */

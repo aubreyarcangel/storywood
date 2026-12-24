@@ -31,6 +31,30 @@
     "width": 697,
     "height": 369
   },
+  "tree-blossom": {
+    "width": 502,
+    "height": 537
+  },
+  "tree-fir": {
+    "width": 344,
+    "height": 583
+  },
+  "tree-sand": {
+    "width": 581,
+    "height": 484
+  },
+  "clearing-blossom": {
+    "width": 686,
+    "height": 411
+  },
+  "clearing-fir": {
+    "width": 697,
+    "height": 459
+  },
+  "clearing-sand": {
+    "width": 692,
+    "height": 400
+  },
   "nest": {
     "width": 475,
     "height": 394
@@ -216,6 +240,18 @@
     "height": 1024
   },
   "inside-autumn": {
+    "width": 1536,
+    "height": 1024
+  },
+  "inside-blossom": {
+    "width": 1536,
+    "height": 1024
+  },
+  "inside-fir": {
+    "width": 1536,
+    "height": 1024
+  },
+  "inside-sand": {
     "width": 1536,
     "height": 1024
   },

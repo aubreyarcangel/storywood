@@ -1,40 +1,61 @@
 import { describe, expect, test } from 'vitest'
-import { HEIGHT, insideClearing, SPOTS, wholeWood } from './layout'
+import { patterns } from '../content'
+import { HEIGHT, insideClearing, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, wholeWood } from './layout'
+
+const SPOTS = spotsOf(false)
 
 const screens = { 'iPad landscape': [1180, 820], 'iPad portrait': [820, 1180], 'older iPad portrait': [768, 1024], phone: [390, 844], 'phone on its side': [844, 390], computer: [1920, 1080] } as const
 
 describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
   const width = (HEIGHT * across) / down
   const pixels = down / HEIGHT
-  const wood = wholeWood(width, SPOTS)
+  const top = 88 / pixels
 
-  test('every clearing is fully on screen and big enough for a finger', () => {
-    for (const { x, y } of wood.spots.values()) {
-      expect(x - wood.radius).toBeGreaterThanOrEqual(0)
-      expect(x + wood.radius).toBeLessThanOrEqual(width)
-      expect(y + wood.radius * 0.62).toBeLessThanOrEqual(HEIGHT)
-    }
-    expect(wood.radius * 2 * 0.62 * pixels).toBeGreaterThanOrEqual(64)
+  describe.each([['the first wood', false], ['the full wood', true]] as const)('%s', (_wood, full) => {
+    const wood = wholeWood(width, spotsOf(full), full)
+
+    test('every clearing is fully on screen and big enough for a finger', () => {
+      for (const { x, y } of wood.spots.values()) {
+        expect(x - wood.radius).toBeGreaterThanOrEqual(0)
+        expect(x + wood.radius).toBeLessThanOrEqual(width)
+        expect(y + wood.radius * 0.62).toBeLessThanOrEqual(HEIGHT)
+      }
+      expect(wood.radius * 2 * 0.62 * pixels).toBeGreaterThanOrEqual(64)
+    })
+
+    test('clearings do not overlap', () => {
+      const at = [...wood.spots.entries()].filter(([spot]) => spot !== 'treehouse').map(([, point]) => point)
+      at.forEach((a, i) =>
+        at.slice(i + 1).forEach((b) => {
+          const apart = Math.hypot((a.x - b.x) / (2 * wood.radius), (a.y - b.y) / (2 * 0.62 * wood.radius))
+          expect(apart).toBeGreaterThan(1)
+        }),
+      )
+    })
+
+    // The first wood was looked at by hand: on an iPad held upright, one clearing's empty corner reaches the box around the oak.
+    if (full) test('nothing stands on the treehouse', () => {
+      const house = wood.spots.get('treehouse')!
+      const size = (wood.radius / 185) * (width < 800 ? 0.62 : 0.8)
+      for (const [spot, { x, y }] of wood.spots) {
+        if (spot === 'treehouse') continue
+        const beside = Math.abs(x - house.x) >= wood.radius + 150 * size
+        const above = y + wood.radius * 0.55 <= house.y - 300 * size
+        const below = y - wood.radius * 0.55 >= house.y + 70 * size
+        expect(beside || above || below, spot).toBe(true)
+      }
+    })
   })
 
-  test('clearings do not overlap', () => {
-    const at = [...wood.spots.entries()].filter(([spot]) => spot !== 'treehouse').map(([, point]) => point)
-    at.forEach((a, i) =>
-      at.slice(i + 1).forEach((b) => {
-        const apart = Math.hypot((a.x - b.x) / (2 * wood.radius), (a.y - b.y) / (2 * 0.62 * wood.radius))
-        expect(apart).toBeGreaterThan(1)
-      }),
-    )
-  })
-
-  test.each([1, 2, 3, 4])('%i nests and the pond are apart and big enough for a finger', (count) => {
-    const { nests, pond, size } = insideClearing(width, count)
+  test.each(Array.from({ length: MOST_NESTS }, (_, i) => i + 1))('%i nests and the pond are apart and big enough for a finger', (count) => {
+    const { nests, pond, size } = insideClearing(width, count, top)
     expect(nests).toHaveLength(count)
     const boxes = [
       // From the ears of the tallest creature, the grown mule, to the foot of the tile.
       ...nests.map(({ x, y }) => ({ x, y: y - 33 * size, w: 200 * size, h: 316 * size })),
       { x: pond.x, y: pond.y, w: 300 * size, h: 116 * size },
     ]
+    if (count > 4) for (const box of boxes) expect(box.y - box.h / 2).toBeGreaterThanOrEqual(top)
     for (const box of boxes) {
       expect(Math.min(box.w, box.h) * pixels).toBeGreaterThanOrEqual(44)
       expect(box.x - box.w / 2).toBeGreaterThanOrEqual(0)
@@ -48,6 +69,29 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
       }),
     )
   })
+})
+
+test('the wood is full only once a clearing opens that the first wood has no place for', () => {
+  expect(needsFullWood(['short-vowels', 'gliding-vowels'])).toBe(false)
+  expect(needsFullWood(['short-vowels', 'long-vowels'])).toBe(true)
+})
+
+test('nests seen from above stay on their clearing', () => {
+  for (let count = 1; count <= MOST_NESTS; count++) {
+    const seats = seatsFromAbove(count)
+    expect(seats).toHaveLength(count)
+    // A nest is 176 wide, and its foot is 74 below its place. The clearing is an oval, 203 by 101.
+    for (const { x, y, size } of seats) expect(Math.hypot(x / 203, Math.max(0, y + 40 * size) / 101), `${count} nests`).toBeLessThan(1)
+  }
+})
+
+test('no clearing holds more patterns than there is room for, and every tile is short enough', () => {
+  const inside = new Map<string, number>()
+  for (const { clearing, label } of patterns) {
+    inside.set(clearing, (inside.get(clearing) ?? 0) + 1)
+    expect(label.length, label).toBeLessThanOrEqual(7)
+  }
+  expect(Math.max(...inside.values())).toBeLessThanOrEqual(MOST_NESTS)
 })
 
 test('the trees stand in the same places every time', () => {
