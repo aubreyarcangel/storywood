@@ -103,7 +103,14 @@
     "Make gem.": "after yes 1.0", "Make newt.": "after yes 0.75", "Yes! fringe.": "after yes", "fudge": "after yes 0.75", "puppet": "after yes 1.0",
     "drawing": "after yes", "beat/p-u-p": "after yes", "beat/p-i-k": "after yes 0.75", "walk": "after yes 1.0", "Yes! kitten.": "after yes", "beat/er": "after yes",
     "bib": "after yes 0.75", "chalk": "after yes 0.75", "Yes! hinge.": "after yes 0.75", "brief": "after yes", "beat/t-i-k": "after yes 0.75",
-    "Tap chalk.": "after yes 0.75", "beat/n-ee": "after yes", "grew": "after yes"
+    "Tap chalk.": "after yes 0.75", "beat/n-ee": "after yes", "grew": "after yes",
+    "The Big Drawing": "after yes",
+    "Judge Hedgehog": "after yes",
+    "trick": "after yes 1.0",
+    "swish": "after yes",
+    "flop": "after yes",
+    "The tall blue suit went for a walk. Flip, flop, flip, flop!": "after yes",
+    "Tap, tap! Out came an orange. Tap, tap! Out came a mitten.": "after yes"
   },
   "lines": {
     "The e says uh.": "The [e](/ˈi/) says [uh](/ˈʌ/).",
@@ -474,6 +481,10 @@
     "Make catch.": "Make [catch](/kˈæʧ/).",
     "The dog can catch the ball in the kitchen.": "The dog can [catch](/kˈæʧ/) the ball in the kitchen.",
     "Yes! fawn.": "Yes. [fawn](/fˈɔɔn/).",
-    "Yes! fringe.": "Yes, [fringe](/fɹˈɪːnʤ/)."
+    "Yes! fringe.": "Yes, [fringe](/fɹˈɪːnʤ/).",
+    "The Big Drawing": "The Big [drawing](/dɹˈɔɪŋ/)",
+    "It was a drawing! But it was so big that Frog and Cow did not see it.": "It was a [drawing](/dɹˈɔɪŋ/)! But it was so big that Frog and Cow did not see it.",
+    "It was Hawk! The drawing was a big straw hawk.": "It was Hawk! The [drawing](/dɹˈɔɪŋ/) was a big straw hawk.",
+    "What did the drawing look like from the sky?": "What did the [drawing](/dɹˈɔɪŋ/) look like from the sky?"
   }
 }

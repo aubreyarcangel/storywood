@@ -1,7 +1,7 @@
 {
   "id": "the-big-drawing",
   "title": "The Big Drawing",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ch", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "s_end", "open", "ee", "ea", "ai", "oa", "ing_end", "ed_end", "start3", "igh", "y_eye", "ar", "or", "oo", "oobook", "oi", "aw"],

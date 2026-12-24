@@ -1,7 +1,7 @@
 {
   "id": "the-magic-hat",
   "title": "The Magic Hat",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "ch", "th", "i_e", "ng", "u_e", "start-blends", "end-blends", "open", "ee", "ow", "or", "er", "y_ee", "oobook", "soft_c", "soft_g", "rabbit"],
