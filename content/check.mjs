@@ -51,7 +51,7 @@ function changes(a, b) {
 // Letters a child may fairly pick for the same sound. "noze" is right by ear, so *nose* must not offer a z.
 const soundsLike = { c: 'k', k: 'c', s: 'z' };
 function alsoRight(word) {
-  return words[word].split(' ').flatMap((part) => {
+  return (words[word]?.split(' ') ?? []).flatMap((part) => {
     const [spelling, sound] = part.split(':');
     if (spelling === 'ou') return ['w'];
     if (spelling === 'ow') return ['u'];

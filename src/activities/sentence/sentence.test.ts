@@ -17,6 +17,11 @@ import {
 } from './silly'
 import { standInFor, standInKey } from './standInPictures'
 
+it('shows a can only where the word is a thing', () => {
+  expect(standInFor('can')).toEqual(['🥫'])
+  expect(standInFor('dog-can-dig-in-sun')).not.toContain('🥫')
+})
+
 const find = (id: string) => allSentences.find((sentence) => sentence.id === id)!
 const catOnMat = find('short-a-1')
 
