@@ -1,0 +1,71 @@
+.sheets {
+  justify-content: start;
+}
+
+.sheets > p {
+  max-width: 42rem;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.sheets ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 52rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheets li b {
+  margin-right: 0.375rem;
+  font-size: 1.5rem;
+}
+
+.sheet {
+  width: min(45rem, 100%);
+  height: auto;
+  background: white;
+  margin: clamp(0.75rem, 4vw, 3rem) 0;
+  outline: clamp(0.75rem, 4vw, 3rem) solid white;
+  fill: black;
+  font-family: var(--font-reading);
+}
+
+.sheet path {
+  fill: none;
+  stroke: black;
+  stroke-width: 1.5;
+}
+
+/* Only the sheet, as wide as the paper lets it be. Its shape keeps it on one page (`layout.ts`). Safari ignores the margin before version 18.2, and uses the printer's own. */
+@media print {
+  @page {
+    margin: 0.5in;
+  }
+
+  body {
+    min-height: 0;
+    background: none;
+  }
+
+  .sheets {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .sheets > :not(.sheet) {
+    display: none;
+  }
+
+  .sheets .sheet {
+    display: block;
+    width: 100%;
+    margin: 0;
+    outline: 0;
+    break-inside: avoid;
+  }
+}

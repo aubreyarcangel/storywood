@@ -17,6 +17,8 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `grade` in a pattern is `K`, `1` or `2`, as `docs/pattern-order.md` lists it. `grade-lines.json` holds the buttons that choose grades.
 - `new-clearing-names.json` names the clearings that open after the first twelve patterns.
 - `cheers.json` holds the word shown for a moment when a child finds or spells a word. While it is a draft, the live site shows the sparkles without one.
+- `reading-sheets.json`: the words a printed reading sheet adds to a pattern's own, the screens that open it, and `notBeside`, the words
+  that read badly side by side. After changing a pattern's `words` or sentences, read its sheet through: `docs/reading-sheets.md`.
 - `closeWords` in a pattern holds sets for the starting check. A child hears `word`, and `others` are two or three real words
   that only the pattern tells apart from it (*cat*, not *cut* or *cot*). It has its own `approval`. Until that is
   `approved`, or where there are fewer than three sets, the check uses the pairs.

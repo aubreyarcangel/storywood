@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest'
+import { patterns, sentences } from '../content'
+import { notBeside } from '../content/lines'
+import { onePage } from './pdf'
+import { sheetFor } from './sheet'
+
+describe.each(patterns.map((pattern) => [pattern.id, pattern] as const))('the reading sheet for %s', (id, pattern) => {
+  const { rows, sentences: shown, tricky } = sheetFor(pattern)
+  const words = rows.flat()
+
+  it("has only the pattern's own words, each once, and enough of them", () => {
+    expect(pattern.words.map(({ text }) => text)).toEqual(expect.arrayContaining(words))
+    expect(new Set(words).size).toBe(words.length)
+    expect(words.length).toBeGreaterThanOrEqual(7)
+    expect(rows.length + shown.length).toBe(8)
+    for (const row of rows) expect(row.length).toBeGreaterThan(1)
+  })
+
+  it("has only the pattern's own sentences, and every tricky word in them", () => {
+    const own = shown.map((text) => sentences.find((sentence) => sentence.pattern === id && sentence.text === text))
+    expect(own).not.toContain(undefined)
+    expect(new Set(own).size).toBe(shown.length)
+    expect([...tricky].sort()).toEqual([...new Set(own.flatMap((sentence) => sentence!.trickyWords.map(({ word }) => word.text)))].sort())
+  })
+
+  it('sets no two words together that read badly', () => {
+    const met = words.flatMap((word, i) => [[word, words[i + 1]], [word, words[i + 4]]])
+    const bad = met.filter((two) => notBeside.some((pair) => pair.every((word) => two.includes(word))))
+    expect(bad).toEqual([])
+  })
+})
+
+it('keeps apart only words that one pattern has', () => {
+  for (const pair of notBeside) {
+    expect(pair).toHaveLength(2)
+    expect(patterns.some(({ words }) => pair.every((word) => words.some(({ text }) => text === word))), pair.join(' and ')).toBe(true)
+  }
+})
+
+it('writes a PDF whose table points at each of its parts', () => {
+  const file = String.fromCharCode(...onePage('\xff\xd8 a picture \xff\xd9', 1800, 2233))
+  const table = Number(/startxref\n(\d+)/.exec(file)![1])
+  expect(file.slice(table, table + 4)).toBe('xref')
+  const starts = [...file.slice(table).matchAll(/^(\d{10}) 00000 n/gm)].map(([, start]) => Number(start))
+  expect(starts.map((start) => file.slice(start, start + 7))).toEqual([1, 2, 3, 4, 5].map((n) => `${n} 0 obj`))
+})

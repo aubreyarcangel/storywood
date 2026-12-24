@@ -1,0 +1,27 @@
+{
+  "approval": "draft",
+  "note": "The words on a printed reading sheet that do not come from its pattern, and the screens that open it. While this is a draft, the live site has no reading sheets. `notBeside` holds words of one pattern that read badly together. They are never set side by side, or one under the other.",
+  "notBeside": [
+    ["mug", "men"], ["wet", "bed"], ["hush", "shut"], ["bone", "hole"], ["bone", "pole"], ["bone", "poke"], ["pole", "poke"], ["hole", "poke"], ["nose", "poke"], ["back", "luck"], ["lick", "duck"], ["kick", "duck"],
+    ["lick", "pick"], ["mine", "wife"], ["bite", "wife"], ["ride", "wife"], ["long", "thing"], ["kiss", "off"], ["smell", "doll"], ["smell", "dress"],
+    ["cut", "cat"], ["cut", "cub"], ["cut", "kid"], ["cut", "cow"], ["kick", "cat"], ["kick", "cub"], ["kick", "kid"], ["kick", "cow"],
+    ["quit", "quest"], ["eat", "seal"], ["toad", "toast"], ["goat", "toast"], ["throw", "crow"], ["low", "blow"]
+  ],
+  "sheet": {
+    "name": "Name",
+    "tricky": "Tricky words",
+    "leaves": "Color a leaf each time you read this page.",
+    "howTo": [
+      "For the grown-up: ask your child to read each word, then each sentence. There is no hurry.",
+      "If a word is hard, say its sounds together, then read the word. If a tricky word is hard, just say it."
+    ]
+  },
+  "screens": {
+    "title": "Reading sheets",
+    "about": "A page to print for each lesson, with some of its words and sentences. Print one once your child has played the lesson.",
+    "open": "See the sheets",
+    "print": "Print",
+    "all": "All sheets",
+    "shareThenPrint": "A list will open. Choose Print."
+  }
+}
