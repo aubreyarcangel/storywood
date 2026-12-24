@@ -6,7 +6,8 @@
   "label": "ce ci",
   "spokenName": "c before e, i or y.",
   "clearing": "magic-e",
-  "example": "face",
+  "example": "pencil",
+  "signPicture": "pencil",
   "graphemes": [
     "c",
     "ce"

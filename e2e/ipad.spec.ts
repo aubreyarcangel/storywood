@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
 import { arrived } from './arrived'
@@ -86,7 +87,7 @@ for (const { name, ...size } of SCREENS) {
     }
     await page.goto('/#/story/the-cake')
     await page.getByRole('button', { name: 'Read by myself' }).click()
-    for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Next', exact: true }).click()
+    for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Next', exact: true }).click()
     await look('a page of a story')
     for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next', exact: true }).click()
     await page.getByRole('button', { name: 'I read it!' }).click()
@@ -121,24 +122,27 @@ for (const { name, ...size } of SCREENS) {
   })
 }
 
-test('the longest lesson names fit their signs and the lesson', async ({ page }, info) => {
+test('every lesson name fits its sign, and the longest fits the lesson', async ({ page }, info) => {
   test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own sizes, so once in each engine is enough')
   await giveVoice(page)
   await addChild(page, 'Ada')
+  const clearings = new Set(readdirSync('content/patterns').map((file) => (JSON.parse(readFileSync(`content/patterns/${file}`, 'utf8')) as { clearing: string }).clearing))
   for (const { name, width, height } of SCREENS) {
     await page.setViewportSize({ width, height })
-    for (const clearing of ['long-vowels', 'gliding-vowels', 'vowels-with-r']) {
+    for (const clearing of clearings) {
       await page.goto(`/#/clearing/${clearing}`)
       await expect(page.locator('.tile-label').first()).toBeVisible()
       const problems = () => page.evaluate(() => {
         const signs = [...document.querySelectorAll('.tile-label')].map((label) => ({
           name: label.textContent!,
           words: label.getBoundingClientRect(),
-          sign: label.parentElement!.querySelector('.ring')!.getBoundingClientRect(),
+          picture: label.parentElement!.querySelector('image')?.getBoundingClientRect(),
+          sign: label.parentElement!.parentElement!.querySelector(':scope > .ring:has(+ g > .tile-label)')!.getBoundingClientRect(),
         }))
-        return signs.flatMap(({ name, words, sign }, i) => [
+        return signs.flatMap(({ name, words, picture, sign }, i) => [
           ...(sign.left < 0 || sign.right > innerWidth ? [`${name} runs off the screen`] : []),
           ...(words.left < sign.left || words.right > sign.right ? [`${name} runs off its sign`] : []),
+          ...(picture && (picture.left < sign.left || picture.right > words.left) ? [`${name} touches its picture`] : []),
           ...signs.slice(i + 1).filter((other) => sign.left < other.sign.right && other.sign.left < sign.right && sign.top < other.sign.bottom && other.sign.top < sign.bottom).map((other) => `${name} touches ${other.name}`),
         ])
       })

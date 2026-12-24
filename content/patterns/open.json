@@ -498,7 +498,7 @@
     },
     {
       "id": "open-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "We nap in the tent.",
       "pattern": "open",
       "patternWords": [
@@ -546,7 +546,7 @@
     },
     {
       "id": "open-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "He said hi to the duck.",
       "pattern": "open",
       "patternWords": [
@@ -653,7 +653,7 @@
     },
     {
       "id": "open-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "She can hop and he can clap.",
       "pattern": "open",
       "patternWords": [
@@ -703,7 +703,7 @@
     },
     {
       "id": "open-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "We had so much jam.",
       "pattern": "open",
       "patternWords": [
@@ -750,7 +750,7 @@
     },
     {
       "id": "open-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "He has a kite and she has a ball.",
       "pattern": "open",
       "patternWords": [

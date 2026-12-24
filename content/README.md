@@ -30,6 +30,9 @@ Everything a child reads or hears about words and sentences. `node content/check
   `reading-sheets.json`, or in `apart` here if the sheets need not change.
 - `reading-sheets.json`: the words a printed reading sheet adds to a pattern's own, the screens that open it, and `notBeside`, the words
   that read badly side by side, and `notTogether`, the same for sentences. After changing a pattern's `words` or sentences, read its sheet through: `docs/reading-sheets.md`.
+- `example` in a pattern is the word the voice says after its name, and `signPicture` is the cut-out of that word on its nest's sign. The cut-out
+  is from `src/activities/pieces/pictures/`, and stands out from a wooden sign: nothing all wood or all white. Leave it out where no picture shows a word of the lesson clearly, and say so in
+  `src/wood/signs.test.ts`.
 - `partOf` in a pattern names the later one that mixes it with others: *short-i* is part of *short-vowels*. See "A pattern that mixes others" in
   `docs/reading-record.md`. Only the part's own sentences list it in `needs`.
 - `closeWords` in a pattern holds sets for the starting check. A child hears `word`, and `others` are two or three real words
@@ -68,7 +71,8 @@ use one for both.
 with a happy puzzle, a surprise or a joke.
 
 **Keep talking to a minimum** (the owner, 2026-12-24). Quoted speech is harder for a new reader, so the pages tell what happens.
-Stories have no quoted speech up to pattern 22, and at most two short spoken lines after that.
+A quote is fine where an animal is plainly talking and telling it any other way sounds awkward: "Can I get in?" and not "Can the bug get in?"
+(the owner, 2026-12-24). Up to pattern 22 a story has at most one short spoken line, which may be said twice, and after that at most two.
 *The Note*, *Snake at the Shop* and *The Loud Cave* came before the patterns for blends. They use a few blends that they do
 not list, so they can still be read early.
 

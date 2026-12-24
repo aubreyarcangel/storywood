@@ -15,6 +15,7 @@ interface WrittenPattern {
   label: string
   spokenName: string
   example: string
+  signPicture?: string
   graphemes: string[]
   /** For a pattern that is only ever at one end of a word, such as the fr of *frog*. */
   where?: string
@@ -102,6 +103,7 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   label: pattern.label,
   spokenName: pattern.spokenName,
   example: spelled(pattern.example),
+  ...(pattern.signPicture && { signPicture: pattern.signPicture }),
   spellings: { graphemes: pattern.graphemes, ...(pattern.where && { where: oneOf(['start', 'end'], pattern.where) }), ...(pattern.joinsWords && { joinsWords: true }), ...(pattern.splitsWords && { splitsWords: oneOf(['rabbit', 'tiger'], pattern.splitsWords) }) },
   sounds: pattern.sounds.map((sound) => oneOf(Object.keys(SOUNDS) as SoundId[], sound)),
   lesson: { lines: pattern.lesson.lines, words: pattern.lesson.words.map(spelled) },

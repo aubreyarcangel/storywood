@@ -5,7 +5,8 @@
 import type { ReactNode } from 'react'
 import type { ClearingId, PatternId } from '../content/types'
 import type { PatternView } from '../record'
-import { LANDS, LANTERN, MIX, NEST, TREE_SCALE } from './layout'
+import { type Piece as Cutout, pieceNamed } from '../activities/pieces/pieces'
+import { LANDS, LANTERN, MIX, signFor, TREE_SCALE } from './layout'
 import sizes from './pictures/sizes.json'
 
 type Picture = keyof typeof sizes
@@ -66,8 +67,9 @@ export function MatArt({ clearing }: { clearing: ClearingId }) {
   )
 }
 
-/** Which creature the owner approved for which pattern is in `docs/wood.md`. Each one's name uses its pattern: the hedgehog is Spike. */
-const CREATURES: Record<PatternId, Creature> = {
+/** Which creature the owner approved for which pattern is in `docs/wood.md`. Each one's name uses its pattern: the hedgehog is Spike.
+ *  A new one also needs its egg, in `tools/pictures/eggs.ts`. */
+export const CREATURES: Record<PatternId, Creature> = {
   'short-a': 'cat',
   'short-i': 'chimp',
   'short-o': 'dog',
@@ -132,8 +134,9 @@ const CREATURES: Record<PatternId, Creature> = {
 const CREATURE_SCALE = 0.29
 
 function CreatureArt({ pattern, stage }: { pattern: PatternId; stage: PatternView['creature'] }) {
-  if (stage === 'egg') return <Piece picture="egg" width={74} foot={24} />
-  const picture: Picture = `${CREATURES[pattern] ?? 'owl'}-${({ baby: 'hatching', growing: 'baby', grown: 'grown' } as const)[stage]}`
+  const creature = CREATURES[pattern] ?? 'owl'
+  if (stage === 'egg') return <Piece picture={`${creature}-egg`} width={74} foot={24} />
+  const picture: Picture = `${creature}-${({ baby: 'hatching', growing: 'baby', grown: 'grown' } as const)[stage]}`
   return <Piece picture={picture} width={sizes[picture].width * CREATURE_SCALE} foot={30} />
 }
 
@@ -164,15 +167,12 @@ export function NestArt({ pattern, stage, changed = false }: NestProps) {
 
 const TILE = 80
 const TILE_END = 22
-/** The room a nest has for its tile, less a little air between neighbors. */
-const WIDEST_TILE = NEST.width - 4
 
-/** A chunky wooden tile with a pattern's label on it. A wide one stretches the middle and keeps its corners round, and a label too long
- *  for the widest one is written smaller. */
-export function TileArt({ label }: { label: string }) {
-  const letters = label.length * 26
-  const width = Math.min(WIDEST_TILE, Math.max(92, letters + 40))
-  const fit = Math.min(1, (WIDEST_TILE - 28) / letters)
+/** A chunky wooden tile with a pattern's label on it, and a cut-out beside the letters where one is named. A wide tile stretches the middle and
+ *  keeps its corners round. */
+export function TileArt({ label, picture }: { label: string; picture?: string | undefined }) {
+  const piece = picture === undefined ? undefined : pieceNamed(picture)
+  const { width, scale, pictureAt, lettersAt, room } = signFor(label, piece !== undefined)
   const share = (sizes.tile.width * TILE_END) / TILE
   const end = (from: number, x: number) => (
     <svg x={x} width={TILE_END} height={TILE} viewBox={`${from} 0 ${share} ${sizes.tile.height}`} preserveAspectRatio="none">
@@ -185,11 +185,26 @@ export function TileArt({ label }: { label: string }) {
       {end(0, -width / 2)}
       {end(sizes.tile.width - share, width / 2 - TILE_END)}
       <rect className="ring" x={-width / 2} width={width} height={TILE} rx="12" fill="transparent" />
-      <text className="tile-label" transform={`translate(0 ${40 + 16 * fit}) scale(${fit})`}>
-        {label}
-      </text>
+      <g transform={`translate(0 ${TILE / 2}) scale(${scale}) translate(0 ${-TILE / 2})`}>
+        {piece && <SignPicture piece={piece} x={pictureAt} room={room} />}
+        <text className="tile-label" x={lettersAt} y="56">
+          {label}
+        </text>
+      </g>
     </>
   )
+}
+
+/** A tall, thin thing, such as a pencil, leans this far, so that it is bigger on its sign. */
+const LEAN = 35
+/** How wide for its height a thing is when it counts as thin. */
+const THIN = 0.3
+
+function SignPicture({ piece: { file, width, height }, x, room }: { piece: Cutout; x: number; room: number }) {
+  const lean = width < height * THIN ? LEAN : 0
+  const [across, up] = [Math.cos((lean * Math.PI) / 180), Math.sin((lean * Math.PI) / 180)]
+  const scale = Math.min(room / (width * across + height * up), (room - 2) / (width * up + height * across))
+  return <image href={file} transform={`translate(${x} ${TILE / 2 - 1}) rotate(${lean})`} x={(-width * scale) / 2} y={(-height * scale) / 2} width={width * scale} height={height * scale} />
 }
 
 /** The middle tile is drawn first, so that it covers neither of the others' letters. */

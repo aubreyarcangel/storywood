@@ -1,4 +1,5 @@
 import { readdirSync } from 'node:fs'
+import { type Egg, eggs } from './eggs.ts'
 
 const ages = (creature: string) => [`${creature}-hatching`, `${creature}-baby`, `${creature}-grown`]
 
@@ -21,6 +22,8 @@ export interface PictureSet {
   /** Whole pictures in a grid of two rows, with the names along each row in turn. What is named `~` is not cut. */
   cards?: Readonly<Record<string, readonly string[]>>
   several?: Readonly<Record<string, Several>>
+  /** What the picture named `egg` is dyed into, one for each creature, and the shells of the `-hatching` pictures with it. */
+  eggs?: Readonly<Record<string, Egg>>
   /** Pictures that are kept whole. */
   scenes: readonly string[]
   /** Scenes and cards wider than this are made smaller. */
@@ -110,6 +113,7 @@ export const sets: readonly PictureSet[] = [
   {
     to: 'src/wood/pictures',
     sheets: woodSheets,
+    eggs,
     scenes: [
       ...['green', 'birch', 'plum', 'autumn', 'blossom', 'fir', 'sand'].map((land) => `wood/inside-${land}`),
       'stories/treehouse-room',
@@ -240,12 +244,14 @@ export const sets: readonly PictureSet[] = [
       'pieces/asleep-1': [['asleep-fox', 'asleep-frog', 'asleep-owl', 'asleep-cub'], ['asleep-crab', 'asleep-kitten', 'asleep-puppy', 'asleep-pig']],
       'pieces/asleep-2': [['asleep-tiger'], ['lemon', 'muffin', 'red-muffin']],
       'pieces/blue-scarf': ['blue-scarf'],
-      'pieces/colors-15': [['coin', 'red-coin', 'straw', 'shawl'], ['chalk', 'green-chalk', 'red-chalk', 'green-clock']],
+      'pieces/colors-15': [['coin', 'red-coin', '~', 'shawl'], ['chalk', 'green-chalk', 'red-chalk', 'green-clock']],
       'pieces/colors-16': [['salt', 'walnut', 'fruit', 'glue'], ['blue-suit', 'red-suit', 'blue-skirt', 'blue-hat']],
       'pieces/colors-17': [['ice-cubes', 'blue-horn', 'blue-kite', 'blue-key'], ['pie', 'cookie', 'red-tie', 'green-tie']],
       'pieces/colors-18': [['blue-tie', 'red-patch', 'green-patch', 'blue-patch'], ['green-rose', 'blue-bell', 'green-scarf', 'gold-badge']],
       'pieces/colors-19': [['blue-badge', 'fudge', 'milk', 'pencil'], ['blue-pencil', 'red-pencil', 'blue-spoon', 'green-bike']],
       'pieces/colors-20': [['rice', 'juice', 'red-gem', 'green-gem'], ['orange', 'red-mitten', 'blue-mitten', 'magnet']],
+      // The red bulb and the red candy in other colors, for signs.
+      'pieces/colors-21': ['yellow-light', 'purple-candy', 'straw'],
       'places/more-8': [['planter', 'lawn', 'sidewalk'], ['beanstalk', 'field', 'hutch']],
       'places/more-9': [['kitchen', 'bridge', 'fridge'], ['lodge', 'fence', 'ice']],
       'places/more-10': [['stage', 'basket', 'napkin'], ['wagon', 'cabin', 'river']],

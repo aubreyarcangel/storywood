@@ -59,9 +59,237 @@
     "width": 475,
     "height": 394
   },
-  "egg": {
-    "width": 322,
-    "height": 424
+  "cat-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "pig-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "sheep-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "snake-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "mole-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "owl-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "duck-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "chick-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "moth-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "hedgehog-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "kingfisher-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "mule-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "frog-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "elephant-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "puffin-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "camel-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "skunk-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "squirrel-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "whale-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "wallaby-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "ducklings-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "foxes-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "hippo-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "bee-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "seal-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "snail-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "goat-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "crow-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "starling-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "red-panda-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "chimp-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "dog-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "cub-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "hen-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "springbok-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "nightingale-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "butterfly-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "goldfish-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "shark-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "stork-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "boar-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "turtle-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "donkey-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "starfish-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "moose-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "woodpecker-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "koi-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "fawn-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "walrus-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "newt-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "magpie-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "nuthatch-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "badger-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "mice-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "giraffe-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "rabbit-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "tiger-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "agouti-egg": {
+    "width": 180,
+    "height": 237
   },
   "tile": {
     "width": 416,

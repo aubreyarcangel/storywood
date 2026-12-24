@@ -6,7 +6,8 @@
   "label": "al",
   "spokenName": "a and l.",
   "clearing": "gliding-vowels",
-  "example": "walk",
+  "example": "salt",
+  "signPicture": "salt",
   "graphemes": [
     "a l",
     "al"

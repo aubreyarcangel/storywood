@@ -123,9 +123,9 @@ test('a grown-up sees what each child knows and what to practice', async ({ page
   const child = (name: string) => page.locator('.children > li').filter({ has: page.getByRole('heading', { name }) })
   const lessons = (title: string) => child('Ada').locator('section').filter({ has: page.getByRole('heading', { name: title }) }).getByRole('listitem')
   await expect(lessons('Good to practice')).toHaveText(['a_e cake'])
-  await expect(lessons('Knows well')).toHaveText(['a cat', 'e i o u pig', 'sh ship'])
+  await expect(lessons('Knows well')).toHaveText(['a hat', 'e i o u bug', 'sh ship'])
   // The short vowels one at a time are counted once the lesson that mixes them is finished, and each still needs its check.
-  await expect(lessons('Still learning')).toHaveText(['i pig', 'o pot', 'u sun', 'e bed', 'o_e hope', 'ou ow cloud'])
+  await expect(lessons('Still learning')).toHaveText(['i pig', 'o pot', 'u cup', 'e bed', 'o_e rose', 'ou ow mouse'])
   await expect(child('Ada')).toContainText('Read so far: 1 story and 3 sentences.')
   await expect(child('Ben')).toContainText('Lessons will show here once they begin.')
   await expectReadable(page)

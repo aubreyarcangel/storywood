@@ -62,6 +62,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A fox was *she* in one lesson and the painter, a *he*, in another | content 10 |
 | Silly sentences put an animal somewhere unkind | `sentence.test.ts`, `build.test.ts`, and the lists of every sentence |
 | *In* and *on* pictures looked the same, here only for a small thing and a bed | `content.test.ts` |
+| A doll had stitched button eyes, which looked creepy | content 5, and `kind-words.test.ts` for the doll |
 | A picture showed another word (a lamp drawn as a light bulb) | content 5 |
 | Numbers in a story did not add up, and a person was called "it" | content 6 |
 
@@ -113,6 +114,10 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Kings, queens and crowns, which the owner does not want | `kind-words.test.ts` for words, content 1 for pictures |
 | Jobs and roles followed a gender stereotype | content 8 |
 | A pronunciation or a picture was not American | `content/american.mjs`, American 6 and 7 |
+| Every nest had the same egg, so a child who could not read the signs could not tell them apart | `eggs.test.ts`, `signs.test.ts` |
+| The word on a nest's sign did not have the sign's letters, so "flag" stood beside "fr cl" | `signs.test.ts` |
+| A red bulb on a sign looked like a warning light, and red and white candy and a striped straw looked like Christmas | "Pictures match the words" in `docs/content-review.md` |
+| Letters could run off a sign, because the test worked from guessed letter widths | "every lesson name fits its sign" in `e2e/ipad.spec.ts` measures them |
 | A new lesson was left out of the recordings and checks, because it was not on the list of patterns | `content.test.ts` |
 | An animal was drawn with the wrong hands or tail: a donkey with fists, and one with two tails | **content** 5 |
 | A thing an animal held was broken, with bits floating by it, and a picture's edge cut off an ear | **content** 5 |
@@ -162,6 +167,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Reading first allowed four checks in a row | `offer.test.ts` |
 | Lessons 43 to 54 would have gone live while 31 to 42 still waited for pictures | `content.test.ts`, `drafts.test.ts` |
 | Two finished stories would have gone live before the lessons that teach their words | `stories.test.ts`, `drafts.test.ts` |
+| Two story pictures had an arm with no body and a pig with three front legs | content 5, hands and feet, enlarged |
 | GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
 | The moose cook's antlers vanished into his white hat, and his dark, short face could read as a person. The pig is the cook now | "Pictures match the words" in `docs/content-review.md` |
 | A hatching magpie looked like a crow, and a hatching fawn was grayer than when grown | "Pictures match the words" in `docs/content-review.md` |

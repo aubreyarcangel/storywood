@@ -6,7 +6,8 @@
   "label": "ge gi",
   "spokenName": "g before e, i or y.",
   "clearing": "magic-e",
-  "example": "page",
+  "example": "orange",
+  "signPicture": "orange",
   "graphemes": [
     "g",
     "ge"

@@ -6,7 +6,8 @@
   "label": "a",
   "spokenName": "Short a.",
   "clearing": "short-vowels",
-  "example": "cat",
+  "example": "hat",
+  "signPicture": "hat",
   "graphemes": [
     "a"
   ],
@@ -801,7 +802,7 @@
     },
     {
       "id": "short-a-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "A rat and a cat nap.",
       "pattern": "short-a",
       "patternWords": [

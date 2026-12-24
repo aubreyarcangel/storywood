@@ -7,6 +7,7 @@
   "spokenName": "w and h together.",
   "clearing": "two-letters-one-sound",
   "example": "whale",
+  "signPicture": "whale",
   "graphemes": [
     "wh"
   ],
@@ -756,7 +757,7 @@
     },
     {
       "id": "wh-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow can mix the cake with a whisk.",
       "pattern": "wh",
       "patternWords": [

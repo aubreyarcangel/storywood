@@ -55,6 +55,8 @@ export interface Pattern {
   spokenName: string
   /** The word that stands for the pattern, such as *cat*. */
   example: Word
+  /** The cut-out of the example on its nest's sign, for a child who cannot read the letters yet. Missing where no picture shows a word of it clearly. */
+  signPicture?: string
   /** The spellings and the sounds that belong to this pattern. Letters that are both light up. */
   spellings: Spellings
   sounds: readonly SoundId[]

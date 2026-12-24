@@ -33,7 +33,7 @@ const EMOJI: Readonly<Record<string, string>> = {
   brown: '🟫', red: '🟥', wet: '💧',
   black: '⬛', cute: '🥰', long: '📏', thick: '🟰', thin: '〰️',
   ate: '😋', dash: '💨', dig: '⛏️', found: '🔍', hid: '🫥', made: '🥣', nap: '💤', run: '💨', sat: '🪑',
-  down: '⬇️', go: '🏁', hide: '🙈', lick: '👅', like: '❤️', lunch: '🥪', make: '🥣', munch: '😋', pick: '🫳', ran: '💨', ride: '🚲',
+  down: '⬇️', go: '🏁', hide: '🙈', lick: '👅', like: '❤️', lunch: '🥪', make: '🥣', munch: '😋', pack: '🧳', pick: '🫳', ran: '💨', ride: '🚲',
   sang: '🎶', eating: '🍴', drinking: '🧋', jumping: '🐇', kicking: '🦵', playing: '🎲', raining: '🌧️', singing: '🎤', sleeping: '💤', smelling: '👃', snowing: '❄️', throwing: '🎯',
   dream: '💭', eat: '🍴', feed: '🥣', filled: '🫗', float: '🛟', gray: '🩶', green: '🟩', hi: '👋', hop: '🐇', kick: '🦵', licked: '👅', mix: '🥣', painted: '🎨', planted: '🌱', play: '🎲', sit: '🪑',
   sleep: '💤', small: '🔹', tall: '🔺', throw: '🎯', toast: '🍞', two: '2️⃣', three: '3️⃣', wait: '⌚', white: '⬜', clap: '👏', drink: '🧋', hug: '🤗', jump: '🐇', kiss: '😘', pink: '🩷', quack: '🗯️', quick: '⚡', smell: '👃', swim: '🫧', wink: '😉', sing: '🎤', tune: '🎵', up: '⬆️',

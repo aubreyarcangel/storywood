@@ -275,8 +275,8 @@ export function insideClearing(width: number, nestCount: number, top: number): I
   }
 }
 
-/** A nest from the tallest creature's ears to the foot of its tile, with a little air. Its tile is never wider. */
-export const NEST = { width: 236, height: 326, above: 191 }
+/** A nest from the tallest creature's ears to the foot of its tile, with a little air. Its tile is never wider than `WIDEST_SIGN`. */
+const NEST = { width: 236, height: 326, above: 191 }
 const POND = { width: 310, height: 200 }
 
 /** Rows of nests as big as the screen allows. The pond has a row of its own, or the middle of the last one when that leaves more room. */
@@ -317,6 +317,38 @@ function insideCrowdedClearing(width: number, nestCount: number, top: number): I
   })
   const pondY = shared ? nests.at(-1)!.y + 20 * size : HEIGHT - 14 - (POND.height / 2) * size
   return { size, nests, pond: { x: width / 2, y: pondY } }
+}
+
+/** How wide each letter is on a sign, when nothing is made smaller to fit. */
+const LETTER = 33
+const LETTERS: Readonly<Record<string, number>> = { ' ': 15, i: 18, j: 18, l: 18, '-': 25, f: 23, r: 26, s: 27, t: 24, m: 46, w: 41 }
+const SIGN_PICTURE = 60
+/** In a crowded clearing on a phone, a wider sign would touch the next one. */
+export const WIDEST_SIGN = 200
+
+export interface Sign {
+  width: number
+  /** What the letters and the picture are drawn at, so that a long sign fits. */
+  scale: number
+  /** The middle of the picture and of the letters, from the middle of the sign, and the picture's room, all at `scale` 1. */
+  pictureAt: number
+  lettersAt: number
+  room: number
+}
+
+/** A sign with its letters, and a picture beside them if it has one. */
+export function signFor(label: string, hasPicture: boolean): Sign {
+  const letters = [...label].reduce((sum, letter) => sum + (LETTERS[letter] ?? LETTER), 0)
+  const beside = hasPicture ? 12 + SIGN_PICTURE + 10 : 14
+  const natural = Math.max(hasPicture ? 0 : 92, beside + letters + 14)
+  const scale = Math.min(1, WIDEST_SIGN / natural)
+  return {
+    width: natural * scale,
+    scale,
+    pictureAt: -natural / 2 + 12 + SIGN_PICTURE / 2,
+    lettersAt: hasPicture ? natural / 2 - 14 - letters / 2 : 0,
+    room: SIGN_PICTURE,
+  }
 }
 
 export interface Seat extends Point {

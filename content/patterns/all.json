@@ -7,6 +7,7 @@
   "spokenName": "a, l, l.",
   "clearing": "gliding-vowels",
   "example": "ball",
+  "signPicture": "red-ball",
   "graphemes": [
     "a ll"
   ],
@@ -767,7 +768,7 @@
     },
     {
       "id": "all-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid can jump up on the small wall.",
       "pattern": "all",
       "patternWords": [

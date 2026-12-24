@@ -5,6 +5,8 @@ sentence cards. It is **49 images**. Most hold several pictures, and the app's o
 the layout of each image matters as much as what is in it. It is written to be run more than once: each run makes what is still missing.
 The owner has approved the words and sentences.
 
+**There are only animals now, and no people** (`docs/what-storywood-is.md`). Anything below that asks for a person is history, so do not make it. No royalty either.
+
 The owner pastes this:
 
 ```text

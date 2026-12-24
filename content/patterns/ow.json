@@ -6,7 +6,8 @@
   "label": "ow oe",
   "spokenName": "o and w, o and e.",
   "clearing": "long-vowels",
-  "example": "snow",
+  "example": "bowl",
+  "signPicture": "red-bowl",
   "graphemes": [
     "ow",
     "oe"

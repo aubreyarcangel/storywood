@@ -6,7 +6,8 @@
   "label": "str spl",
   "spokenName": "Three sounds at the start.",
   "clearing": "short-vowels",
-  "example": "string",
+  "example": "straw",
+  "signPicture": "straw",
   "graphemes": [
     "s t r",
     "s p r",

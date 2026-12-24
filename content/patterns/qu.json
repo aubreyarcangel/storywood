@@ -6,7 +6,8 @@
   "label": "qu",
   "spokenName": "q and u together.",
   "clearing": "two-letters-one-sound",
-  "example": "quack",
+  "example": "quilt",
+  "signPicture": "pink-quilt",
   "graphemes": [
     "qu"
   ],

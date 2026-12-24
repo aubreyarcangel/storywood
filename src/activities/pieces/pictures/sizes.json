@@ -1363,10 +1363,6 @@
     "width": 320,
     "height": 322
   },
-  "straw": {
-    "width": 183,
-    "height": 432
-  },
   "shawl": {
     "width": 320,
     "height": 194
@@ -1546,6 +1542,18 @@
   "magnet": {
     "width": 320,
     "height": 395
+  },
+  "yellow-light": {
+    "width": 236,
+    "height": 415
+  },
+  "purple-candy": {
+    "width": 316,
+    "height": 181
+  },
+  "straw": {
+    "width": 183,
+    "height": 432
   },
   "planter": {
     "width": 444,
