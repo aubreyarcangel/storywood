@@ -101,6 +101,19 @@ describe('keeping how tricky words are going', () => {
     expect(mergeRecords(near, play([[1, teach('was')]])).trickyWordChecks).toEqual(near.trickyWordChecks)
   })
 
+  it('keeps the last thing that happened to a word when two copies are joined, a miss or its practice', () => {
+    const before = play([[1, teach('said')]])
+    const missed = play([[2, asked('said', 'missed')]], before)
+    const after = play([[3, practiced('said')]], missed)
+    for (const [a, b, wantsPractice] of [[before, missed, true], [missed, after, false]] as const) {
+      expect(mergeRecords(a, b).trickyWordChecks?.said?.wantsPractice).toBe(wantsPractice)
+      expect(mergeRecords(b, a).trickyWordChecks?.said?.wantsPractice).toBe(wantsPractice)
+    }
+    const alsoBlank = { ...before, trickyWordChecks: { said: { steps: 0, gapFrom: jan(1), wantsPractice: false } } }
+    expect(mergeRecords(alsoBlank, missed).trickyWordChecks?.said?.wantsPractice).toBe(true)
+    expect(mergeRecords(missed, alsoBlank).trickyWordChecks?.said?.wantsPractice).toBe(true)
+  })
+
   it('moves days after today back to today', () => {
     expect(settleDays(far, jan(3)).trickyWordChecks?.said).toMatchObject({ gapFrom: jan(3), checkedOn: jan(3) })
   })

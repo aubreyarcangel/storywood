@@ -106,7 +106,7 @@ export type RecordEvent =
   | { type: 'tricky word taught'; word: string }
   /** A tricky word came back on a later day. Do not send it for a word a grown-up may have helped with. */
   | { type: 'tricky word asked'; word: string; answer: Answer }
-  /** A tricky word that was missed has been shown and built again. */
+  /** A tricky word that was missed has been shown and built again, or found if it is only ever found. */
   | { type: 'tricky word practiced'; word: string }
   | {
       type: 'sentence answered'

@@ -30,10 +30,11 @@ used.
   just before a sentence, or before a story's invitation, and never as a check of its own.
 - It waits the same days as a pattern: 1 after it was taught, then 2, 4, 7, 14 and 30 after the last time it was remembered. It is known at the third step.
 - The child **builds** it from its letters and one more, and the next time **finds** it beside three other words. The two take turns. *Two* is only ever found, because by ear *to* is right as well.
-- A miss takes nothing away. On a later day the child looks at the word's card and builds it, and it is asked again the day after that at the soonest.
+- A miss takes nothing away. On a later day the child looks at the word's card and builds it (*two* is found instead), and it is asked again the day after that at the soonest.
 - **It fits inside the four checks a day.** At most six words come back in a day, as many as a check has questions, and together they count as one of the
-  four. No word comes back after four checks, or straight after two in a row. A word by itself does not count as something else between two checks.
-- No word comes back before a sentence or story that has new tricky words to teach.
+  four. No word comes back after four checks, or straight after two in a row. A word by itself does not count as something else between two checks,
+  and it is not counted as one of the two in a row, because it is a single question.
+- No word comes back before a sentence or story that has new tricky words to teach, or before a sentence to read with a grown-up, who may help.
 - With no sound, nothing is asked or counted, and the child can go on to read.
 - A word of one letter (*a*, *I*) does not come back. A word taught before this was added counts from the day it was taught.
 

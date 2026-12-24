@@ -4,8 +4,8 @@ import { button } from './play'
 import { expectReadable } from './readable'
 
 /** A child taught these tricky words, and every one a first sentence or story uses, long ago. `how` is how one word has gone. */
-async function seed(page: Page, word: string, how?: object) {
-  await page.addInitScript(({ word, how }) => {
+async function seed(page: Page, word: string, how?: object, metPattern = true) {
+  await page.addInitScript(({ word, how, metPattern }) => {
     if (localStorage.getItem('storywood')) return
     const day = '2026-01-01'
     const now = new Date()
@@ -17,12 +17,12 @@ async function seed(page: Page, word: string, how?: object) {
     // Taught today, so that only the one word is due.
     const trickyWords = Object.fromEntries(['the', 'a', 'and', 'is', 'his', 'has', 'to', 'I', 'was', 'said', 'of', 'you', 'no', 'in', 'on'].map((one) => [one, today]))
     const record = {
-      patterns: { 'short-a': shortA }, sentences: {}, stories: {}, bookmarks: {},
+      patterns: metPattern ? { 'short-a': shortA } : {}, sentences: {}, stories: {}, bookmarks: {},
       trickyWords: { ...trickyWords, [word]: day }, ...(how && { trickyWordChecks: { [word]: how } }),
     }
     const children = [{ id: 'x', name: 'Ada', addedOn: day, record }]
     localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
-  }, { word, how })
+  }, { word, how, metPattern })
 }
 
 /** Built once already, so finding it comes next. */
@@ -34,12 +34,13 @@ const saved = (page: Page, word: string) =>
 const look = (page: Page, project: string, name: string) =>
   process.env.LOOK ? page.screenshot({ path: `${process.env.LOOK}/${project}-${name}.png` }) : undefined
 
-/** Four words, each whole on the screen and none over another. */
+/** Each one is whole on the screen. */
 async function expectAllInView(page: Page, selector: string) {
   const { width, height } = page.viewportSize()!
   for (const one of await page.locator(selector).all()) {
     const box = (await one.boundingBox())!
     expect(box.x).toBeGreaterThanOrEqual(0)
+    expect(box.y).toBeGreaterThanOrEqual(0)
     expect(box.x + box.width).toBeLessThanOrEqual(width)
     expect(box.y + box.height).toBeLessThanOrEqual(height)
   }
@@ -101,6 +102,23 @@ test('a missed word is looked at and built again first', async ({ page }) => {
   await build(page, 'said')
   await expect(page.getByRole('button', { name: 'I read it!' })).toBeVisible()
   expect(await saved(page, 'said')).toMatchObject({ steps: 1, wantsPractice: false })
+})
+
+test('practice counts as soon as the word is built, even if the child leaves during the praise', async ({ page }) => {
+  await giveVoice(page)
+  await seed(page, 'said', { steps: 1, gapFrom: '2026-01-02', checkedOn: '2026-01-04', wantsPractice: true })
+  await page.goto('/#/sentences/short-a')
+  await button(page, 'Next').click()
+  await build(page, 'said')
+  expect(await saved(page, 'said')).toMatchObject({ steps: 1, wantsPractice: false })
+})
+
+test('no word comes back before a sentence to read with a grown-up', async ({ page }) => {
+  await giveVoice(page)
+  await seed(page, 'said', undefined, false)
+  await page.goto('/#/sentences/short-a')
+  await expect(page.getByRole('button', { name: 'I read it!' })).toBeVisible()
+  expect(await saved(page, 'said')).toBeUndefined()
 })
 
 test('having no sound asks nothing, and does not keep a child from reading', async ({ page }) => {

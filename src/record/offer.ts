@@ -98,7 +98,7 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   if (wanted) return { activity: 'pattern', pattern: wanted.id, why: 'practice' }
 
   const everMet = Object.values(record.patterns)
-  const checkedToday = patternsChecked(record, today) + (trickyWordsBack(record, today) > 0 ? 1 : 0)
+  const checkedToday = patternsChecked(record, today) + (trickyWordsToday(record, today) > 0 ? 1 : 0)
   if (checkedToday < CHECKS_SUGGESTED_A_DAY && checksInARow(record, today) < CHECKS_IN_A_ROW) {
     const due = met.filter((p) => isCheckDue(p, today)).sort((a, b) => compare(checkDueOn(a)!, checkDueOn(b)!))[0]
     if (due) return { activity: 'pattern', pattern: due.id, why: 'check' }
@@ -151,7 +151,7 @@ export function viewTrickyWord(record: ReadingRecord, word: string): TrickyWordV
 
 export interface TrickyWordBack {
   word: string
-  /** `find` it beside other words, `build` it from letters, or `practice`: look at it and build it, after a miss. */
+  /** `find` it beside other words, `build` it from letters, or `practice`: look at its card, then build it (or find it, if it is only ever found), after a miss. */
   how: 'find' | 'build' | 'practice'
 }
 
@@ -161,7 +161,7 @@ export interface TrickyWordBack {
  */
 export function trickyWordBack(record: ReadingRecord, canComeBack: (word: string) => boolean, today: Day): TrickyWordBack | undefined {
   if (checksInARow(record, today) >= CHECKS_IN_A_ROW || patternsChecked(record, today) >= CHECKS_SUGGESTED_A_DAY) return undefined
-  if (trickyWordsBack(record, today) >= TRICKY_WORDS_A_DAY) return undefined
+  if (trickyWordsToday(record, today) >= TRICKY_WORDS_A_DAY) return undefined
   const due = Object.keys(record.trickyWords)
     .filter(canComeBack)
     .map((word) => ({ word, ...trickyWordRecord(record, word)! }))
@@ -174,7 +174,7 @@ export function trickyWordBack(record: ReadingRecord, canComeBack: (word: string
 const patternsChecked = (record: ReadingRecord, today: Day): number =>
   Object.values(record.patterns).filter((pattern) => pattern.checkedOn === today).length
 
-const trickyWordsBack = (record: ReadingRecord, today: Day): number =>
+const trickyWordsToday = (record: ReadingRecord, today: Day): number =>
   Object.values(record.trickyWordChecks ?? {}).filter((word) => word.checkedOn === today || word.practicedOn === today).length
 
 /**

@@ -126,8 +126,9 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
   )
 }
 
-/** No word comes back when the sentence brings new ones to learn. */
-const backBefore = (round: Round | undefined, record: ReadingRecord) => (round?.toTeach.length === 0 ? wordComingBack(record) : undefined)
+/** No word comes back when the sentence brings new ones to learn, or is one to read with a grown-up, who may help. */
+const backBefore = (round: Round | undefined, record: ReadingRecord) =>
+  round?.ready && round.toTeach.length === 0 ? wordComingBack(record) : undefined
 
 function begin(record: ReadingRecord, pattern: PatternId | undefined, readNow: readonly string[]): Round | undefined {
   const lastRead = new Map(Object.entries(record.sentences).map(([id, { lastReadOn }]) => [id, Date.parse(lastReadOn)]))

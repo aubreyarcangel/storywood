@@ -5,7 +5,7 @@ import type { SpellingWord, Word } from './types'
 /** How a tricky word is asked for again on a later day. */
 export interface TrickyWordPractice {
   tricky: TrickyWord
-  /** Words that look like it, to find it beside. */
+  /** Words the child can read by then, to find it beside. */
   others: readonly Word[]
   /** Undefined for a word that another spelling is right for by ear, such as *two*. It is only ever found. */
   spelling: SpellingWord | undefined

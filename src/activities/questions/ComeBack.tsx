@@ -24,14 +24,12 @@ export function ComeBack({ back: { word, how }, report, onDone }: Props) {
   const [looking, setLooking] = useState(how === 'practice')
 
   if (looking) return <TrickyWordCard tricky={practice.tricky} onNext={(heard) => (heard ? setLooking(false) : onDone())} />
-  // Practice is not asked for as a check, so a slip in it counts for nothing.
-  const finish = () => {
-    if (how === 'practice') report({ type: 'tricky word practiced', word })
-    onDone()
-  }
   const question = {
-    onAnswer: (answer: Answer) => how !== 'practice' && report({ type: 'tricky word asked', word, answer }),
-    onDone: finish,
+    // Practice is not asked for as a check, so a slip in it counts for nothing.
+    ...(how === 'practice'
+      ? { onSolved: () => report({ type: 'tricky word practiced', word }) }
+      : { onAnswer: (answer: Answer) => report({ type: 'tricky word asked', word, answer }) }),
+    onDone,
     onSkip: onDone,
   }
   return how !== 'find' && practice.spelling ? (

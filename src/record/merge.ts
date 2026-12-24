@@ -40,7 +40,19 @@ const furthestOf = <T extends { steps: number; gapFrom: Day }>(a: T, b: T): T =>
 function mergeTrickyWords(a: TrickyWordRecord, b: TrickyWordRecord): TrickyWordRecord {
   const checkedOn = pick(later, a.checkedOn, b.checkedOn)
   const practicedOn = pick(later, a.practicedOn, b.practicedOn)
-  return { ...furthestOf(a, b), ...(checkedOn && { checkedOn }), ...(practicedOn && { practicedOn }) }
+  return {
+    ...furthestOf(a, b),
+    wantsPractice: latestTried(a, b).wantsPractice,
+    ...(checkedOn && { checkedOn }),
+    ...(practicedOn && { practicedOn }),
+  }
+}
+
+/** The one asked or practiced last. A miss on the same day wins, so that the child sees the word's card again. */
+function latestTried(a: TrickyWordRecord, b: TrickyWordRecord): TrickyWordRecord {
+  const lastTry = ({ checkedOn = '', practicedOn = '' }: TrickyWordRecord) => (checkedOn > practicedOn ? checkedOn : practicedOn)
+  if (lastTry(a) === lastTry(b)) return a.wantsPractice ? a : b
+  return lastTry(a) > lastTry(b) ? a : b
 }
 
 function mergePatterns(a: PatternRecord, b: PatternRecord): PatternRecord {

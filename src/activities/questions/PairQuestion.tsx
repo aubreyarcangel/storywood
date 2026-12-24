@@ -21,7 +21,7 @@ interface Props extends QuestionProps {
 }
 
 /** Hear a word, and tap it. */
-export function PairQuestion({ shown, asked, lit, why, onAnswer, onDone, onSkip }: Props) {
+export function PairQuestion({ shown, asked, lit, why, onAnswer, onSolved, onDone, onSkip }: Props) {
   const { sounding, soundOut, settle } = useSoundOut()
   const [wrong, setWrong] = useState<readonly string[]>([])
   const missed = wrong.length > 0
@@ -34,6 +34,7 @@ export function PairQuestion({ shown, asked, lit, why, onAnswer, onDone, onSkip 
     if (!missed) onAnswer?.(right ? 'right' : 'missed')
     if (right) {
       setFound(true)
+      onSolved?.()
       settle()
       if ((await say(sayLine(line('yes', asked)))) !== 'cut') onDone()
       return

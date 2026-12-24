@@ -19,7 +19,7 @@ interface Props extends QuestionProps {
 }
 
 /** Hear a word, and build it from wooden letters. */
-export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer, onDone, onSkip }: Props) {
+export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer, onSolved, onDone, onSkip }: Props) {
   const [spelling, setSpelling] = useState(() => startSpelling(word.text, tiles))
   const [justMissed, setJustMissed] = useState<number | null>(null)
   const spelled = isSpelled(spelling)
@@ -41,6 +41,7 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
     setJustMissed(null)
     if (!isSpelled(after)) return
     if (after.misses === 0) onAnswer?.('right')
+    onSolved?.()
     if ((await say(sayLine(line('yes', word)))) !== 'cut') onDone()
   }
 
