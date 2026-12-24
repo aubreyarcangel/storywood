@@ -515,12 +515,12 @@
       ],
       "needs": [
         "short-a",
+        "short-vowels",
         "ou"
       ],
       "trickyWords": [
         "the",
-        "is",
-        "in"
+        "is"
       ],
       "picture": {
         "kind": "scene",
