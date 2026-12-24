@@ -1,7 +1,7 @@
 import type { ChainStep, Pattern, SpellingWord, Word } from '../../content/types'
 
 export type CheckQuestion =
-  | { kind: 'pair'; shown: readonly [Word, Word]; asked: Word }
+  | { kind: 'pair'; shown: readonly [Word, Word]; asked: Word; why?: string | undefined }
   | { kind: 'chain'; from: Word; step: ChainStep }
   | { kind: 'spelling'; spelling: SpellingWord }
 
@@ -23,7 +23,7 @@ export function checkQuestions(pattern: Pattern, round: number): CheckQuestion[]
       const asked = (i + (round >> 1)) % 2 === 0 ? word : other
       const unasked = asked === word ? other : word
       const shown: [Word, Word] = (i + round) % 2 === 0 ? [asked, unasked] : [unasked, asked]
-      return { kind: 'pair' as const, shown, asked }
+      return { kind: 'pair' as const, shown, asked, why: pattern.teaching?.why[unasked.text] }
     }),
     ...take(steps, round).map((one) => ({ kind: 'chain' as const, ...one })),
     ...take(pattern.spelling, round).map((spelling) => ({ kind: 'spelling' as const, spelling })),

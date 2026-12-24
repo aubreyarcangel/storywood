@@ -26,6 +26,35 @@
     "shall"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "ball",
+        "letters": "all",
+        "put": "Drag a, l, l into the gap."
+      }
+    ],
+    "hint": "a, l, l says all.",
+    "why": {
+      "ball": "It has a, l, l, and they say all.",
+      "tall": "It has a, l, l, and they say all.",
+      "wall": "It has a, l, l, and they say all.",
+      "hall": "It has a, l, l, and they say all.",
+      "bell": "It has an e, and the e says eh.",
+      "tell": "It has an e, and the e says eh.",
+      "well": "It has an e, and the e says eh.",
+      "hill": "It has an i, and the i says ih."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It has a, l, l, but it does not say all. Tap it to hear it.",
+      "words": {
+        "shall": [
+          "all"
+        ]
+      }
+    }
+  },
   "sounds": [
     "aw",
     "l"
@@ -236,7 +265,6 @@
         "ball"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ff",
         "all"
@@ -350,7 +378,6 @@
         "ball"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ff",
         "all"
@@ -525,7 +552,6 @@
         "ball"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ff",
         "all"
@@ -641,7 +667,6 @@
         "ball"
       ],
       "needs": [
-        "short-a",
         "ou",
         "start-blends",
         "ff",
@@ -700,7 +725,6 @@
         "ball"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ck",
         "ff",

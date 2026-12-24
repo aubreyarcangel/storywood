@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { MakeStep } from './MakeStep'
 import { line } from '../../content/lines'
 import type { OtherSound, Pattern, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
@@ -13,11 +14,14 @@ interface Props {
   onDone: () => void
 }
 
-/** Teaches the pattern outright, then the child hears it in every word before going on. */
+/** The child makes the pattern in a word and is told its rule, then hears it in every word before going on. */
 export function LessonStep({ pattern, onDone }: Props) {
+  const makes = pattern.teaching?.makes ?? []
+  const [made, setMade] = useState(makes.length === 0)
+  if (!made) return <MakeStep pattern={pattern} makes={makes} onDone={() => setMade(true)} />
   const words = pattern.lesson.words.map((word) => ({ word }))
   return (
-    <HearEveryWord says={[...pattern.lesson.lines, line('lessonTap')]} words={words} lit={pattern} onDone={onDone}>
+    <HearEveryWord says={[...(makes.length === 0 ? pattern.lesson.lines : []), line('lessonTap')]} words={words} lit={pattern} onDone={onDone}>
       <p className="pattern-letters reading">{pattern.label.replace('_', '\u2009_\u2009')}</p>
     </HearEveryWord>
   )

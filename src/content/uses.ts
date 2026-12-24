@@ -4,7 +4,7 @@ import { graphemesOf } from './word'
 /** Which spellings are a pattern's own. One written `f r` is a run of two, such as the start of *frog*. */
 export interface Spellings {
   graphemes: readonly string[]
-  /** For a pattern that is only ever at one end of a word. */
+  /** For a pattern that is only ever at one end of a word. The end comes before an added ending: the mp of *jumped*. */
   where?: 'start' | 'end'
 }
 
@@ -12,10 +12,12 @@ export interface Spellings {
 export function partsSpelled(word: Word, { graphemes, where }: Spellings): number[] {
   const parts = graphemesOf(word)
   const found = new Set<number>()
+  const added = word.parts.findIndex((part) => part.ending)
   for (const run of graphemes.map((grapheme) => grapheme.split(' '))) {
+    const end = added < 0 || run[0]!.startsWith('+') ? parts.length : added
     for (let from = 0; from + run.length <= parts.length; from++) {
       if (where === 'start' && from > 0) break
-      if (where === 'end' && from + run.length < parts.length) continue
+      if (where === 'end' && from + run.length !== end) continue
       if (run.every((grapheme, i) => parts[from + i] === grapheme)) run.forEach((_, i) => found.add(from + i))
     }
   }

@@ -93,10 +93,10 @@ interface AskProps {
 function Ask({ question, pattern, ...calls }: AskProps) {
   switch (question.kind) {
     case 'pair':
-      return <PairQuestion shown={question.shown} asked={question.asked} lit={pattern} {...calls} />
+      return <PairQuestion shown={question.shown} asked={question.asked} why={question.why} lit={pattern} {...calls} />
     case 'chain':
-      return <ChainQuestion from={question.from} step={question.step} {...calls} />
+      return <ChainQuestion from={question.from} step={question.step} pattern={pattern} {...calls} />
     case 'spelling':
-      return <SpellingQuestion spelling={question.spelling} {...calls} />
+      return <SpellingQuestion spelling={question.spelling} pattern={pattern} {...calls} />
   }
 }
