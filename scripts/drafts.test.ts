@@ -18,6 +18,12 @@ it('does not build with no pattern to learn', () => {
   expect(liveSite([draft('patterns/sh.json'), approved('stories/a-story.json')]).stops).toEqual(['no pattern is approved'])
 })
 
+it('does not build when an approved pattern has no approved sentence', () => {
+  const pattern = (...approvals: string[]) => ({ ...approved('patterns/sh.json'), sentences: approvals.map((approval, i) => ({ id: `sh-${i}`, approval })) })
+  expect(liveSite([pattern('draft', 'draft')]).stops).toEqual(['patterns/sh.json has no approved sentence'])
+  expect(liveSite([pattern('draft', 'approved')]).stops).toEqual([])
+})
+
 it('names the draft sentences of an approved pattern', () => {
   const sentences = [{ id: 'sh-1', approval: 'approved' }, { id: 'sh-2', approval: 'draft' }, { id: 'sh-3' }]
   const names = (approval: string) => draftSentences('patterns/sh.json', { approval, sentences }).map(({ file }) => file)

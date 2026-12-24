@@ -4,8 +4,8 @@
  *   npm run drafts
  *
  * A draft pattern, sentence, story or picture piece is left out of the live site. Buttons and spoken lines cannot be left out,
- * because the screens need them. So while any of those is a draft, or no pattern is approved, the live site will not
- * build, and Vercel keeps showing the version before it.
+ * because the screens need them. So while any of those is a draft, no pattern is approved, or an approved pattern has no
+ * approved sentence, the live site will not build, and Vercel keeps showing the version before it.
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -14,6 +14,13 @@ export interface ContentFile {
   /** Its path inside `content/`. */
   file: string
   approval: string
+  /** A pattern's sentences. */
+  sentences?: readonly WrittenSentence[]
+}
+
+interface WrittenSentence {
+  id: string
+  approval?: string
 }
 
 const isPattern = (file: string) => file.startsWith('patterns/')
@@ -24,12 +31,15 @@ export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; st
   const drafts = files.filter(({ approval }) => approval !== 'approved').map(({ file }) => file)
   const stops = drafts.filter((file) => !canBeLeftOut(file)).map((file) => `${file} is a draft`)
   if (!files.some(({ file, approval }) => isPattern(file) && approval === 'approved')) stops.push('no pattern is approved')
+  for (const { file, approval, sentences } of files) {
+    if (approval === 'approved' && sentences && !sentences.some((sentence) => sentence.approval === 'approved')) stops.push(`${file} has no approved sentence`)
+  }
   return { leftOut: drafts.filter(canBeLeftOut), stops }
 }
 
 interface Written {
   approval?: string
-  sentences?: { id: string; approval?: string }[]
+  sentences?: WrittenSentence[]
 }
 
 /** The sentences an approved pattern goes live without. A draft pattern takes all of its sentences with it. */
@@ -45,7 +55,7 @@ function contentFiles(): ContentFile[] {
     .sort()
     .flatMap((file) => {
       const written = JSON.parse(readFileSync(join(folder, file), 'utf8')) as Written
-      return written.approval === undefined ? [] : [{ file: file.replaceAll('\\', '/'), approval: written.approval }, ...draftSentences(file, written)]
+      return written.approval === undefined ? [] : [{ file: file.replaceAll('\\', '/'), approval: written.approval, sentences: written.sentences }, ...draftSentences(file, written)]
     })
 }
 
