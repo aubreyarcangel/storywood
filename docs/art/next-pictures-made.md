@@ -26,3 +26,4 @@ The cutouts were generated on transparent backgrounds, then flattened onto pure 
 - `stories/the-note-7.png`
 - `stories/the-note-8.png`
 - `stories/the-note-9.png`
+- `stories/the-note-10.png`
