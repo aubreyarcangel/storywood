@@ -8,6 +8,7 @@
   "spokenName": "y at the end of a longer word, and e y.",
   "clearing": "long-vowels",
   "example": "candy",
+  "signPicture": "candy",
   "graphemes": [
     "y",
     "ey"

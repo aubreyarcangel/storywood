@@ -15,6 +15,7 @@ type Creature =
   | 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl' | 'duck' | 'chick' | 'moth' | 'hedgehog' | 'kingfisher' | 'mule'
   | 'frog' | 'elephant' | 'puffin' | 'camel' | 'skunk' | 'squirrel' | 'whale' | 'wallaby' | 'ducklings' | 'foxes' | 'hippo' | 'bee' | 'seal' | 'snail' | 'goat' | 'crow' | 'starling' | 'red-panda'
   | 'springbok' | 'nightingale' | 'butterfly' | 'goldfish' | 'shark' | 'stork' | 'boar' | 'turtle' | 'donkey' | 'starfish' | 'moose' | 'woodpecker'
+  | 'koi' | 'fawn' | 'walrus' | 'newt' | 'magpie' | 'nuthatch' | 'badger' | 'mice' | 'giraffe' | 'rabbit' | 'tiger' | 'agouti'
   | 'chimp' | 'dog' | 'cub' | 'hen'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
@@ -128,6 +129,18 @@ export const CREATURES: Record<PatternId, Creature> = {
   joined: 'starfish',
   oo: 'moose',
   oobook: 'woodpecker',
+  oi: 'koi',
+  aw: 'fawn',
+  al: 'walrus',
+  ew: 'newt',
+  ie: 'magpie',
+  tch: 'nuthatch',
+  dge: 'badger',
+  soft_c: 'mice',
+  soft_g: 'giraffe',
+  rabbit: 'rabbit',
+  tiger: 'tiger',
+  a_start: 'agouti',
 }
 
 /** A creature's three pictures are drawn to one scale, so its growing shows. */
@@ -196,9 +209,14 @@ export function TileArt({ label, picture }: { label: string; picture?: string | 
   )
 }
 
+/** Leans a long, thin thing, such as a pencil, so that it is bigger on its sign. */
+const LEAN = 35
+
 function SignPicture({ piece: { file, width, height }, x, room }: { piece: Cutout; x: number; room: number }) {
-  const scale = Math.min(room / width, (room - 2) / height)
-  return <image href={file} x={x - (width * scale) / 2} y={TILE / 2 - 1 - (height * scale) / 2} width={width * scale} height={height * scale} />
+  const lean = width < height * 0.3 ? LEAN : 0
+  const [across, up] = [Math.cos((lean * Math.PI) / 180), Math.sin((lean * Math.PI) / 180)]
+  const scale = Math.min(room / (width * across + height * up), (room - 2) / (width * up + height * across))
+  return <image href={file} transform={`translate(${x} ${TILE / 2 - 1}) rotate(${lean})`} x={(-width * scale) / 2} y={(-height * scale) / 2} width={width * scale} height={height * scale} />
 }
 
 /** The middle tile is drawn first, so that it covers neither of the others' letters. */

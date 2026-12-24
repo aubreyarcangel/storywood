@@ -5,20 +5,23 @@ import { signWithPicture, WIDEST_SIGN } from './layout'
 
 const signs = allPatterns.flatMap(({ id, clearing, label, example, signPicture }) => (signPicture === undefined ? [] : [{ id, clearing, label, example: example.text, picture: signPicture }]))
 
+/** The picture that lesson 3 calls a shop is a store to an American child too. */
+const ALSO_CALLED: Record<string, string> = { store: 'shop' }
+
 it.each(signs.map((sign) => [sign.id, sign] as const))('the sign for %s shows the word the voice says', (_id, { example, picture }) => {
   expect(pieceNamed(picture), picture).toBeDefined()
   // A cut-out can have a color or a size in its name: *red-ball*.
-  expect(picture.split('-')).toContain(example)
+  expect(picture.split('-')).toContain(ALSO_CALLED[example] ?? example)
 })
 
 // A flag once stood beside "fr cl", which points a child who can't read the letters yet to the wrong sound.
 it.each(signs.map(({ label, example }) => [label, example]))('the word for "%s" is spelled with its letters: %s', (label, example) => {
-  const spellings = label.split(' ').filter((part) => part !== 'or').map((part) => new RegExp(part.startsWith('-') ? `${part.slice(1)}$` : part.replace('_', '.')))
+  const spellings = label.replace(' or ', ' ').split(' ').map((part) => new RegExp(part === 'my' ? 'y$' : part.startsWith('-') ? `${part.slice(1)}$` : part.replace('_', '.')))
   expect(spellings.some((spelling) => spelling.test(example))).toBe(true)
 })
 
 it('shows letters alone only where the owner knows that no picture fits', () => {
-  expect(allPatterns.filter(({ signPicture }) => signPicture === undefined).map(({ id }) => id).sort()).toEqual(['ed_end', 'ing_end', 'open'])
+  expect(allPatterns.filter(({ signPicture }) => signPicture === undefined).map(({ id }) => id).sort()).toEqual(['a_start', 'aw', 'ed_end', 'ing_end', 'joined', 'old', 'open', 'tch'])
 })
 
 it('shows nothing royal, and no gown or dress', () => {

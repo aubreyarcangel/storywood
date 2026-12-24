@@ -1255,6 +1255,34 @@
     "width": 509,
     "height": 588
   },
+  "fawn": {
+    "width": 467,
+    "height": 637
+  },
+  "newt": {
+    "width": 473,
+    "height": 638
+  },
+  "magpie": {
+    "width": 602,
+    "height": 637
+  },
+  "badger": {
+    "width": 546,
+    "height": 637
+  },
+  "giraffe": {
+    "width": 542,
+    "height": 638
+  },
+  "rabbit": {
+    "width": 385,
+    "height": 637
+  },
+  "tiger": {
+    "width": 510,
+    "height": 637
+  },
   "coin": {
     "width": 320,
     "height": 322
