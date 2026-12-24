@@ -771,11 +771,11 @@
           }
         },
         {
-          "from": "rose",
-          "to": "cake",
+          "from": "dog",
+          "to": "duck",
           "picture": {
             "kind": "drawn",
-            "id": "dog-can-smell-cake"
+            "id": "duck-can-smell-rose"
           }
         }
       ]
@@ -815,18 +815,18 @@
         },
         {
           "from": "she",
-          "to": "we",
+          "to": "he",
           "picture": {
             "kind": "drawn",
-            "id": "we-throwing-ball"
+            "id": "he-is-throwing-ball"
           }
         },
         {
-          "from": "ball",
-          "to": "bell",
+          "from": "she",
+          "to": "it",
           "picture": {
             "kind": "drawn",
-            "id": "she-is-throwing-bell"
+            "id": "robot-is-throwing-ball"
           }
         }
       ]

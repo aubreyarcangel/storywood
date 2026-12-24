@@ -490,7 +490,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The cub in the boat isn't awake. | is, bed |
 | The cub in the train wasn't awake. | was, car |
 | The tiger on the couch isn't asleep. | is, log |
-| The dog didn't pick the rose. | did, cake |
+| The dog didn't pick the rose. | did |
 | He's on the bike. | we're, slide, sled |
 | She's in the truck. | we're, van, shop |
 | They're on the sled. | he's, bench, slide |
