@@ -24,6 +24,41 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "cat",
+        "word": "cats",
+        "put": "Drag the s to the end.",
+        "away": "Take the s away."
+      },
+      {
+        "from": "dog",
+        "word": "dogs",
+        "put": "Drag the s to the end."
+      }
+    ],
+    "hint": "Add s for more than one.",
+    "why": {
+      "cats": "It has s at the end, for more than one.",
+      "cat": "It has no s at the end, so it is just one.",
+      "dogs": "It has s at the end, for more than one.",
+      "dog": "It has no s at the end, so it is just one.",
+      "bugs": "It has s at the end, for more than one.",
+      "bug": "It has no s at the end, so it is just one.",
+      "hens": "It has s at the end, for more than one.",
+      "hen": "It has no s at the end, so it is just one."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! For more than one, these do not add s. Tap each word to hear it.",
+      "words": {
+        "sheep": [],
+        "fish": [],
+        "mice": []
+      }
+    }
+  },
   "sounds": [
     "s",
     "z"

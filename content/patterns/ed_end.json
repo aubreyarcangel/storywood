@@ -25,6 +25,45 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "jump",
+        "word": "jumped",
+        "put": "Drag e and d to the end.",
+        "away": "Take e and d away."
+      },
+      {
+        "from": "fill",
+        "word": "filled",
+        "put": "Drag e and d to the end."
+      },
+      {
+        "from": "land",
+        "word": "landed",
+        "put": "Drag e and d to the end."
+      }
+    ],
+    "hint": "Add e and d: it already happened.",
+    "why": {
+      "jumped": "It has e and d at the end: it already happened.",
+      "jump": "It has no e and d at the end.",
+      "kicked": "It has e and d at the end: it already happened.",
+      "kick": "It has no e and d at the end.",
+      "filled": "It has e and d at the end: it already happened.",
+      "fill": "It has no e and d at the end.",
+      "landed": "It has e and d at the end: it already happened.",
+      "land": "It has no e and d at the end."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They already happened, but they have no e and d. Tap each word to hear it.",
+      "words": {
+        "ran": [],
+        "sat": []
+      }
+    }
+  },
   "sounds": [
     "t",
     "d",

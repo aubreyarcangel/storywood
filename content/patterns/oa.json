@@ -24,6 +24,29 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "got",
+        "word": "goat",
+        "put": "Drag the a in, after the o.",
+        "away": "Take the a away."
+      }
+    ],
+    "hint": "o and a together say oh.",
+    "why": {
+      "goat": "It has o and a together, and they say oh.",
+      "coat": "It has o and a together, and they say oh.",
+      "road": "It has o and a together, and they say oh.",
+      "float": "It has o and a together, and they say oh.",
+      "got": "It has o with no a, so the o says ah.",
+      "cot": "It has o with no a, so the o says ah.",
+      "rod": "It has o with no a, so the o says ah.",
+      "flat": "It has a with no o, so the a says aaa."
+    },
+    "breakers": null
+  },
   "sounds": [
     "oh"
   ],

@@ -23,6 +23,32 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "cub",
+        "word": "cube",
+        "put": "Drag the e to the end.",
+        "away": "Take the e away."
+      },
+      {
+        "from": "tub",
+        "word": "tube",
+        "put": "Drag the e to the end."
+      }
+    ],
+    "hint": "Magic e makes the u say you, or oo.",
+    "why": {
+      "cub": "It has no magic e, so the u says uh.",
+      "cube": "It has the magic e, so the u says you.",
+      "cut": "It has no magic e, so the u says uh.",
+      "cute": "It has the magic e, so the u says you.",
+      "tub": "It has no magic e, so the u says uh.",
+      "tube": "It has the magic e, so the u says oo."
+    },
+    "breakers": null
+  },
   "sounds": [
     "you",
     "oo"

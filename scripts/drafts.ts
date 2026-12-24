@@ -32,7 +32,7 @@ interface WrittenSentence {
 
 const isPattern = (file: string) => file.startsWith('patterns/')
 /** What the live site can go without. `src/content/` hides it, or for the names of clearings, nothing uses them yet. */
-const canBeLeftOut = (file: string) => isPattern(file) || file === 'pieces.json' || file === 'new-clearing-names.json' || (file.startsWith('stories/') && file !== 'stories/lines.json')
+const canBeLeftOut = (file: string) => isPattern(file) || file === 'pieces.json' || file === 'new-clearing-names.json' || file === 'lesson-lines.json' || (file.startsWith('stories/') && file !== 'stories/lines.json')
 
 export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; stops: string[] } {
   const waiting = files.filter(({ approval, waitsFor }) => approval === 'approved' && waitsFor).map(({ file, waitsFor }) => `${file} (waits for ${waitsFor})`)
@@ -54,15 +54,17 @@ interface Written {
   waitsFor?: string
   sentences?: WrittenSentence[]
   closeWords?: { approval: string }
+  teaching?: { approval: string }
   clearing?: string
   names?: Record<string, string>
 }
 
 /** What an approved pattern goes live without. A draft pattern takes all of its own with it. */
-export function draftParts(file: string, { approval, sentences = [], closeWords }: Written): ContentFile[] {
+export function draftParts(file: string, { approval, sentences = [], closeWords, teaching }: Written): ContentFile[] {
   if (approval !== 'approved') return []
   const drafts = sentences.filter((sentence) => sentence.approval !== 'approved').map(({ id }) => id)
   if (closeWords && closeWords.approval !== 'approved') drafts.push('close words')
+  if (teaching && teaching.approval !== 'approved') drafts.push('teaching')
   return drafts.map((part) => ({ file: `${file} (${part})`, approval: 'draft' }))
 }
 

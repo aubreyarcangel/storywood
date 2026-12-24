@@ -31,6 +31,46 @@
     "this"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "hill",
+        "letters": "ll",
+        "put": "Drag l and l into the gap."
+      },
+      {
+        "word": "dress",
+        "letters": "ss",
+        "put": "Drag s and s into the gap."
+      }
+    ],
+    "hint": "At the end, f, l, s and z often come in twos.",
+    "why": {
+      "buzz": "It ends with z and z, and they say zzz.",
+      "bus": "It ends with s, and s says sss.",
+      "bell": "It ends with l and l, and they say lll.",
+      "bed": "It ends with d, and d says duh.",
+      "hill": "It ends with l and l, and they say lll.",
+      "hip": "It ends with p, and p says puh.",
+      "doll": "It ends with l and l, and they say lll.",
+      "dog": "It ends with g, and g says guh."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They end with just one s. Tap each word to hear it.",
+      "words": {
+        "bus": [
+          "s"
+        ],
+        "yes": [
+          "s"
+        ],
+        "this": [
+          "s"
+        ]
+      }
+    }
+  },
   "sounds": [
     "f",
     "l",

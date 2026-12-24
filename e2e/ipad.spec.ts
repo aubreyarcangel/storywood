@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
+import { makeWords } from './play'
 import { expectReadable } from './readable'
 
 /** What Safari leaves for a page on each device, from an iPad mini on its side to the smallest phone. */
@@ -101,12 +102,16 @@ for (const { name, ...size } of SCREENS) {
     await page.getByRole('button', { name: 'I read it!' }).click()
     await page.waitForTimeout(600)
     await look('choosing a picture')
+    // The longest letters that a child drags in a lesson, first beside the board and then on it.
+    await page.goto('/#/pattern/ing_end')
+    await makeWords(page, (name) => look(`${name}: jumping`))
   })
 }
 
 test('turning the iPad keeps the child where they are', async ({ page }) => {
   await giveVoice(page)
   await page.goto('/#/pattern/short-a')
+  await makeWords(page)
   await page.getByRole('button', { name: 'cat', exact: true }).click()
   await expect(page.locator('[data-tapped]')).toHaveCount(1)
   const { width, height } = page.viewportSize()!
@@ -127,6 +132,7 @@ const setHidden = (page: Page, hidden: boolean) =>
 test('a question cut off by locking the iPad is asked again when the child comes back', async ({ page }) => {
   const voice = await giveVoice(page)
   await page.goto('/#/pattern/short-a')
+  await makeWords(page)
   for (const word of ['cat', 'map', 'bag']) {
     await page.getByRole('button', { name: word, exact: true }).click()
     await expect(page.locator('[data-tapped]').filter({ has: page.getByRole('button', { name: word, exact: true }) })).toBeVisible()
@@ -145,6 +151,7 @@ test('a question cut off by locking the iPad is asked again when the child comes
 /** Goes past the lesson to the first question, "Tap" and a word, and waits until it has been asked. */
 async function firstQuestion(page: Page, voice: { spoken: () => Promise<string[]> }): Promise<string> {
   await page.goto('/#/pattern/short-a')
+  await makeWords(page)
   for (const word of ['cat', 'map', 'bag']) {
     await page.getByRole('button', { name: word, exact: true }).click()
     await expect(page.locator('[data-tapped]').filter({ has: page.getByRole('button', { name: word, exact: true }) })).toBeVisible()
@@ -308,8 +315,9 @@ test('the first tap plays the recorded sounds, one after another', async ({ page
     }
   })
   await page.goto('/#/pattern/short-a')
+  await makeWords(page)
   await page.getByRole('button', { name: 'cat', exact: true }).tap()
-  await expect.poll(async () => (await page.evaluate(() => (window as unknown as { played: string[] }).played)).filter((name) => !name.startsWith('data:'))).toEqual(['sound/k', 'sound/a', 'sound/t', 'word/cat'])
+  await expect.poll(async () => (await page.evaluate(() => (window as unknown as { played: string[] }).played)).slice(-4)).toEqual(['sound/k', 'sound/a', 'sound/t', 'word/cat'])
 })
 
 test('it can be added to the home screen as an app of its own', async ({ page, request }) => {

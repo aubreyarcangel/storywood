@@ -24,6 +24,29 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "box",
+        "word": "boxes",
+        "put": "Drag e and s to the end.",
+        "away": "Take e and s away."
+      }
+    ],
+    "hint": "After s, x, sh and ch, add e and s for more than one.",
+    "why": {
+      "boxes": "It has e and s at the end, for more than one.",
+      "box": "It has no e and s at the end, so it is just one.",
+      "foxes": "It has e and s at the end, for more than one.",
+      "fox": "It has no e and s at the end, so it is just one.",
+      "dishes": "It has e and s at the end, for more than one.",
+      "dish": "It has no e and s at the end, so it is just one.",
+      "dresses": "It has e and s at the end, for more than one.",
+      "dress": "It has no e and s at the end, so it is just one."
+    },
+    "breakers": null
+  },
   "sounds": [
     "i",
     "z"

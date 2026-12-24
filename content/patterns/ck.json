@@ -23,6 +23,28 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "duck",
+        "letters": "ck",
+        "put": "Drag the c and k into the gap."
+      }
+    ],
+    "hint": "c and k together say kuh.",
+    "why": {
+      "duck": "It has c and k together, and they say kuh.",
+      "dug": "It ends with g, and g says guh.",
+      "back": "It has c and k together, and they say kuh.",
+      "bag": "It ends with g, and g says guh.",
+      "lock": "It has c and k together, and they say kuh.",
+      "log": "It ends with g, and g says guh.",
+      "pick": "It has c and k together, and they say kuh.",
+      "pig": "It ends with g, and g says guh."
+    },
+    "breakers": null
+  },
   "sounds": [
     "k"
   ],

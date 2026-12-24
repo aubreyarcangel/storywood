@@ -23,6 +23,27 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "sip",
+        "word": "ship",
+        "put": "Drag the h in, after the s.",
+        "away": "Take the h away."
+      }
+    ],
+    "hint": "s and h together say shhh.",
+    "why": {
+      "ship": "It has s and h together, and they say shhh.",
+      "sip": "It has s with no h, so the s says sss.",
+      "shell": "It has s and h together, and they say shhh.",
+      "sell": "It has s with no h, so the s says sss.",
+      "cash": "It has s and h together, and they say shhh.",
+      "cat": "It ends with t, and t says tuh."
+    },
+    "breakers": null
+  },
   "sounds": [
     "sh"
   ],

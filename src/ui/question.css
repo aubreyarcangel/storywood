@@ -265,6 +265,19 @@
   background: var(--lantern);
 }
 
+.board-letter[data-lit] {
+  color: var(--pattern);
+}
+
+/* A tile on the board, to be taken off, is as big as the letters beside it. */
+.board .tile {
+  min-width: 1.15em;
+  height: 1.4em;
+  padding: 0 0.15em 0.2em;
+  border-radius: 0.16em;
+  font-size: inherit;
+}
+
 /* A letter to take away can be tapped up to halfway to the next one, because the letters of a long word are small on a phone. */
 button.board-letter {
   position: relative;
@@ -485,7 +498,8 @@ button.board-letter::after {
   font-size: clamp(5rem, min(20vw, 26vh), 11rem);
 }
 
-.tricky-word [data-odd] {
+.tricky-word [data-odd],
+.rule-breakers [data-odd] {
   color: var(--pattern);
 }
 

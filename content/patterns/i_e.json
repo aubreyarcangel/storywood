@@ -30,6 +30,29 @@
       "give"
     ]
   },
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "kit",
+        "word": "kite",
+        "put": "Drag the e to the end.",
+        "away": "Take the e away."
+      }
+    ],
+    "hint": "Magic e makes the i say its name.",
+    "why": {
+      "kit": "It has no magic e, so the i says ih.",
+      "kite": "It has the magic e, so the i says its name.",
+      "pin": "It has no magic e, so the i says ih.",
+      "pine": "It has the magic e, so the i says its name.",
+      "rid": "It has no magic e, so the i says ih.",
+      "ride": "It has the magic e, so the i says its name.",
+      "fin": "It has no magic e, so the i says ih.",
+      "fine": "It has the magic e, so the i says its name."
+    },
+    "breakers": null
+  },
   "sounds": [
     "igh"
   ],

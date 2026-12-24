@@ -127,6 +127,15 @@ for (const p of patterns) {
     expect(!tiles.join('').startsWith(word), `${p.id}: the tiles for ${word} already spell it`);
   }
 
+  if (p.teaching) {
+    const { makes, why, breakers } = p.teaching;
+    for (const { word, from } of makes) expect(words[word] && uses(p, word) && (!from || words[from]), `${p.id}: ${from ?? 'the gap'} to ${word} does not make the pattern`);
+    const inPairs = p.pairs.flatMap(({ word, other }) => [word, other]);
+    expect(inPairs.every((word) => why[word]) && Object.keys(why).every((word) => inPairs.includes(word)), `${p.id}: "why" does not have exactly the words of the pairs`);
+    const shown = [...Object.keys(breakers?.words ?? {}), ...(p.otherSound?.words ?? [])];
+    expect((p.ruleBreakers ?? []).every((word) => shown.includes(word)), `${p.id}: a rule breaker is never shown`);
+  }
+
   for (const s of p.sentences) {
     const right = tokens(s.text);
     expect(s.patternWords.every((word) => uses(p, word)), `${s.id}: a pattern word does not use the pattern`);

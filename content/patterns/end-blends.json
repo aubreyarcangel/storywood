@@ -34,6 +34,29 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "net",
+        "word": "nest",
+        "put": "Drag the s in, after the e.",
+        "away": "Take the s away."
+      }
+    ],
+    "hint": "Listen for two sounds at the end.",
+    "why": {
+      "tent": "It has two sounds at the end, said fast.",
+      "ten": "It has just one sound at the end.",
+      "lamp": "It has two sounds at the end, said fast.",
+      "lap": "It has just one sound at the end.",
+      "nest": "It has two sounds at the end, said fast.",
+      "net": "It has just one sound at the end.",
+      "raft": "It has two sounds at the end, said fast.",
+      "rat": "It has just one sound at the end."
+    },
+    "breakers": null
+  },
   "sounds": [
     "s",
     "t",

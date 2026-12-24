@@ -1,0 +1,57 @@
+import { useEffect, useState } from 'react'
+import type { Make, Pattern } from '../../content/types'
+import { partsTaught } from '../../content/uses'
+import { HearButton } from '../../ui/HearButton'
+import { Tile } from '../../ui/Tile'
+import { usePrompt } from '../../ui/usePrompt'
+import { makeTurns, type Turn } from './makeTurns'
+
+interface Props {
+  pattern: Pattern
+  makes: readonly Make[]
+  onDone: () => void
+}
+
+/** The child makes the change that the lesson is about, and hears what it does. There is no wrong answer here. */
+export function MakeStep({ pattern, makes, onDone }: Props) {
+  const [turns] = useState(() => makeTurns(makes, pattern))
+  const [at, setAt] = useState(0)
+  const turn = turns[at]
+  if (!turn) return null
+  return <TurnScreen key={at} turn={turn} lit={pattern} onDone={() => (at + 1 < turns.length ? setAt(at + 1) : onDone())} />
+}
+
+function TurnScreen({ turn: { make, does, says }, lit, onDone }: { turn: Turn; lit: Pattern; onDone: () => void }) {
+  const { heard, unheard, ask } = usePrompt(says)
+  const onlyListens = does === 'listen'
+  useEffect(() => {
+    if (heard && onlyListens) onDone()
+    // Once, when it has been heard. `onDone` is new each time this renders.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [heard, onlyListens])
+
+  const { word, letters, at } = make
+  const end = at + letters.length
+  const litAt = new Set(partsTaught(word, lit).flatMap((part) => word.parts[part]!.at))
+  const tile = <Tile letters={letters} hinted={heard} comesOff={does === 'take'} onChoose={() => heard && onDone()} />
+  const letterAt = (place: number) => (
+    <span className="board-letter" key={place} data-lit={(onlyListens && litAt.has(place)) || undefined}>
+      {word.text[place]}
+    </span>
+  )
+  const places = [...word.text].map((_, place) => place)
+
+  return (
+    <div className="question">
+      <HearButton onHear={ask} unheard={unheard} />
+      <div className="board reading" data-drop data-does={does} role="group" aria-label={does === 'put' ? (make.from?.text ?? word.text.slice(0, at) + word.text.slice(end)) : word.text}>
+        {places.slice(0, at).map(letterAt)}
+        {does === 'put' && <span className="board-letter slot" data-next />}
+        {does === 'take' && tile}
+        {onlyListens && places.slice(at, end).map(letterAt)}
+        {places.slice(end).map(letterAt)}
+      </div>
+      <div className="tray">{does === 'put' && tile}</div>
+    </div>
+  )
+}

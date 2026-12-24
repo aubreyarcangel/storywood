@@ -31,6 +31,37 @@
       "have"
     ]
   },
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "cap",
+        "word": "cape",
+        "put": "Drag the e to the end.",
+        "away": "Take the e away."
+      }
+    ],
+    "hint": "Magic e makes the a say its name.",
+    "why": {
+      "cap": "It has no magic e, so the a says aaa.",
+      "cape": "It has the magic e, so the a says its name.",
+      "tap": "It has no magic e, so the a says aaa.",
+      "tape": "It has the magic e, so the a says its name.",
+      "can": "It has no magic e, so the a says aaa.",
+      "cane": "It has the magic e, so the a says its name.",
+      "plan": "It has no magic e, so the a says aaa.",
+      "plane": "It has the magic e, so the a says its name."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It has an e at the end, but the a does not say its name. Tap it to hear it.",
+      "words": {
+        "are": [
+          "a",
+          "e"
+        ]
+      }
+    }
+  },
   "sounds": [
     "ay"
   ],

@@ -23,6 +23,34 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "tin",
+        "word": "thin",
+        "put": "Drag the h in, after the t.",
+        "away": "Take the h away."
+      },
+      {
+        "word": "this",
+        "letters": "th",
+        "put": "Drag the t and h into the gap."
+      }
+    ],
+    "hint": "t and h together say th. Put your tongue between your teeth.",
+    "why": {
+      "thin": "It has t and h together, and they say th.",
+      "tin": "It has t with no h, so the t says tuh.",
+      "bath": "It has t and h together, and they say th.",
+      "bat": "It has t with no h, so the t says tuh.",
+      "path": "It has t and h together, and they say th.",
+      "pat": "It has t with no h, so the t says tuh.",
+      "math": "It has t and h together, and they say th.",
+      "mat": "It has t with no h, so the t says tuh."
+    },
+    "breakers": null
+  },
   "sounds": [
     "th",
     "dh"

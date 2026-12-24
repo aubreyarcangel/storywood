@@ -14,10 +14,12 @@ interface Props extends QuestionProps {
   asked: Word
   /** The pattern's sounds. Their letters light up once the child has answered. */
   lit?: Pattern | undefined
+  /** What the letters of the other word do. A child who taps it hears this. */
+  why?: string | undefined
 }
 
 /** Hear a word, and tap it. */
-export function PairQuestion({ shown, asked, lit, onAnswer, onDone }: Props) {
+export function PairQuestion({ shown, asked, lit, why, onAnswer, onDone }: Props) {
   const { sounding, soundOut, settle } = useSoundOut()
   const [missed, setMissed] = useState(false)
   const [found, setFound] = useState(false)
@@ -34,7 +36,7 @@ export function PairQuestion({ shown, asked, lit, onAnswer, onDone }: Props) {
       return
     }
     setMissed(true)
-    if ((await soundOut(asked, [sayLine(line('pairMiss', word))])) !== 'cut') settle()
+    if ((await soundOut(asked, [sayLine(line('pairMiss', word)), ...(why ? [sayLine(why)] : [])])) !== 'cut') settle()
   }
 
   return (
