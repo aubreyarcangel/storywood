@@ -3,7 +3,9 @@ import type { Day } from './day'
 import { checkDueOn, isCheckDue, own, STEPS_TO_KNOWN, type ReadingRecord } from './record'
 
 /** The lantern offers no more checks than this in a day. The rest wait, and a child can still choose them. */
-export const CHECKS_SUGGESTED_A_DAY = 2
+export const CHECKS_SUGGESTED_A_DAY = 4
+/** After this many checks in a day, the child reads or learns something before the lantern offers another. */
+export const CHECKS_BEFORE_SOMETHING_ELSE = 2
 /** After this many new patterns in a day, the lantern prefers reading. */
 export const NEW_PATTERNS_SUGGESTED_A_DAY = 2
 /** How many of a pattern's sentences the lantern offers before moving on. */
@@ -84,7 +86,8 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
 
   const everMet = Object.values(record.patterns)
   const checkedToday = everMet.filter((p) => p.checkedOn === today).length
-  if (checkedToday < CHECKS_SUGGESTED_A_DAY) {
+  const mostNow = didSomethingElse(record, today) ? CHECKS_SUGGESTED_A_DAY : CHECKS_BEFORE_SOMETHING_ELSE
+  if (checkedToday < mostNow) {
     const due = met.filter((p) => isCheckDue(p, today)).sort((a, b) => compare(checkDueOn(a)!, checkDueOn(b)!))[0]
     if (due) return { activity: 'pattern', pattern: due.id, why: 'check' }
   }
@@ -133,6 +136,14 @@ export function warmUpFor(record: ReadingRecord, catalog: Catalog, before: Patte
 }
 
 const learn = (pattern: PatternEntry): Suggestion => ({ activity: 'pattern', pattern: pattern.id, why: 'learn' })
+
+/** Whether the child has read, learned or practiced anything today. */
+function didSomethingElse(record: ReadingRecord, today: Day): boolean {
+  return (
+    Object.values(record.patterns).some((p) => p.practicedOn === today) ||
+    [...Object.values(record.sentences), ...Object.values(record.stories)].some((r) => r.lastReadOn === today)
+  )
+}
 
 /** Ready and not yet read right. One missed today waits for another day, so it is not offered twice in a row. */
 function isNextToRead(record: ReadingRecord, sentence: SentenceEntry, today: Day): boolean {

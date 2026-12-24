@@ -30,13 +30,27 @@ The first of these that applies:
 
 1. A lesson left unfinished.
 2. A pattern that wants practice.
-3. A check that is due, up to two a day.
+3. A check that is due, up to four a day. After two, the child reads, learns or practices something before the next.
 4. A sentence for the newest pattern, until three have been read right.
 5. A ready story not read yet.
 6. The next new pattern, up to two a day.
 7. Any other ready sentence.
 8. The next new pattern, even after two.
 9. The story read longest ago, then the pattern left alone the longest.
+
+Four checks a day is what 82 lessons need. This is a simulation with these rules, for a child who plays 15 minutes every day, passes
+about nine checks in ten and also reads. How long each thing takes is our guess:
+
+| Checks a day | Every lesson met | Every lesson known | Most checks waiting | Time spent in checks |
+|---|---|---|---|---|
+| 2 | day 52 | day 117 | 74 | 20% |
+| 3 | day 56 | day 96 | 62 | 29% |
+| **4** | day 71 | day 99 | 46 | 32% |
+| 5 | day 84 | day 95 | 16 | 34% |
+
+Two teaches quickly and then leaves most lessons unchecked. More than four slows new lessons and hardly makes them known sooner.
+Four would put about three checks in a row at the start of a day, which can feel like a test, so no more than two come together. A child who
+plays only 10 minutes, five days a week, would spend about half of it in checks at four, against 44% at three. Watch for that.
 
 A pattern stopped partway goes on from the same step for the rest of that day. On a later day it starts from the warm-up and the
 lesson again, because by then they are worth hearing again. What was learned is kept either way.
@@ -73,7 +87,7 @@ fifty-five. This is how many beginners in 100 are placed three or more patterns 
 About 12 strong readers in 100 start three or more patterns too early, with either kind of word. We tried counting a lucky right
 answer as anything from 25% to 45% likely. Below 35% more beginners were placed too far ahead, and strong readers gained almost
 nothing until 28%. Above it more strong readers started too early. So it stayed at 35%.
-The next days' checks bring a pattern back for practice when it was not really known, at most two a day.
+The next days' checks bring a pattern back for practice when it was not really known, at most four a day.
 
 Each find is saved at once, so leaving early keeps it. A child who left before the first answer can still have it, from the page for grown-ups.
 
