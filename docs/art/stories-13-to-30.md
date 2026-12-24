@@ -70,7 +70,7 @@ An animal or thing must look exactly the same in every picture: same colors, mar
 
 - The repository is public. Put no person's name, no school and nothing about any real child in files, commits or the pull request.
 - No words, letters, numbers, speech bubbles, music notes, logos, watermarks or borders in any picture. Letters and notes are blank or have only stitched hearts.
-- No people, except where a list names one. They are simple felt dolls and look like no real person. Do not imitate a named artist, studio, book, toy or film.
+- No people, and no royalty: no king, queen, prince, princess, crown, throne or castle. Do not imitate a named artist, studio, book, toy or film.
 - Show only the animals and things a line names. Count them.
 
 ## The cut-out sheet

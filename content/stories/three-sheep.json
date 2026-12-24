@@ -21,6 +21,6 @@
   "questions": [
     { "ask": "Who was in bed?", "answer": "bee", "wrong": ["sheep", "seal", "duck"] },
     { "ask": "What did the sheep leap over?", "answer": "gate", "wrong": ["bus", "boat", "bed"] },
-    { "ask": "Who went to sleep first?", "answer": "sheep", "wrong": ["bee", "queen", "cat"] }
+    { "ask": "Who went to sleep first?", "answer": "sheep", "wrong": ["bee", "snail", "cat"] }
   ]
 }
