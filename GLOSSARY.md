@@ -61,7 +61,7 @@ comes back on later days to be found or built.
 _Avoid_: Sight word, heart word
 
 **Rule breaker**:
-A word that has a pattern's letters but not its sound, such as *come* with magic e. A lesson that went well shows a few, and asks nothing about them.
+A word that breaks a pattern's rule: it has the letters but not the sound, such as *come* with magic e, or it does without the letters, such as *ran* with -ed. A lesson that went well shows a few, and asks nothing about them.
 _Avoid_: Exception, irregular word
 
 **Read-to-me**:
