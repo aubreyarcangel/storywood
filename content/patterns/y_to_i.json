@@ -152,7 +152,7 @@
       "steps": [
         {
           "word": "puppies",
-          "decoy": "ier"
+          "decoy": "ys"
         }
       ]
     },
@@ -161,7 +161,7 @@
       "steps": [
         {
           "word": "babies",
-          "decoy": "ier"
+          "decoy": "ys"
         }
       ]
     },
@@ -170,7 +170,7 @@
       "steps": [
         {
           "word": "happier",
-          "decoy": "iest"
+          "decoy": "yer"
         }
       ]
     },
@@ -179,7 +179,7 @@
       "steps": [
         {
           "word": "funnier",
-          "decoy": "iest"
+          "decoy": "yer"
         },
         {
           "word": "sunnier",
@@ -192,7 +192,7 @@
       "steps": [
         {
           "word": "silliest",
-          "decoy": "ier"
+          "decoy": "yest"
         }
       ]
     },
@@ -201,7 +201,7 @@
       "steps": [
         {
           "word": "flies",
-          "decoy": "ier"
+          "decoy": "ys"
         }
       ]
     },
@@ -210,7 +210,7 @@
       "steps": [
         {
           "word": "bunnies",
-          "decoy": "ier"
+          "decoy": "ys"
         }
       ]
     }
