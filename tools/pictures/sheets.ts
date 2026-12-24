@@ -244,7 +244,7 @@ export const sets: readonly PictureSet[] = [
       'pieces/changed-1': [['zipped-bag', 'unzipped-bag', 'folded-quilt', 'unfolded-quilt'], ['locked-chest', 'unlocked-chest', 'locked-box', 'unlocked-box']],
       'pieces/changed-2': [['unplugged-lamp', 'plugged-lamp', 'unplugged-fan', 'unwrapped-gift'], ['rolled-map', 'unrolled-map', 'green-ball']],
       'pieces/changed-3': [['white-kite', 'colorful-kite', 'colorful-bike'], ['spotted-plate', 'spotted-car', 'red-slide']],
-      'pieces/changed-4': [['blue-comb', 'red-comb', 'gold-trophy'], ['green-sleigh', 'red-sleigh']],
+      'pieces/changed-4': [['blue-comb', 'red-comb', 'gold-trophy'], ['blue-sleigh', 'red-sleigh']],
       'pieces/things-67-1': [['lamb', 'playful-puppy', 'playful-pig', 'playful-fox'], ['dolphin', 'chameleon', 'thistle', 'orchid']],
       'pieces/things-67-2': [['trophy', 'comb', 'whistle', 'crumbs'], ['phone', 'photo', 'anchor', 'fitness-ball']],
       'pieces/things-67-3': [['sleeveless-shirt', 'striped-shirt', 'peeled-orange'], ['school', 'sleigh']],

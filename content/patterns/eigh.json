@@ -623,10 +623,10 @@
       "wrong": [
         {
           "from": "red",
-          "to": "green",
+          "to": "blue",
           "picture": {
             "kind": "scene",
-            "who": "green-sleigh",
+            "who": "blue-sleigh",
             "relation": "on",
             "place": "snow"
           }
