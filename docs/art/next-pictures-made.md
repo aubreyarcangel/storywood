@@ -22,3 +22,4 @@ The cutouts were generated on transparent backgrounds, then flattened onto pure 
 - `stories/hop-in-3.png`
 - `stories/hop-in-4.png`
 - `stories/hop-in-5.png`
+- `places/homes-1.png`
