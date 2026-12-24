@@ -38,14 +38,6 @@
   box-shadow: 0 0 0 5px var(--maple-rim), 0 0 0 7px var(--tile-edge), var(--lift);
 }
 
-/* A phone on its side has little room under the trees. */
-@media (max-height: 30rem) {
-  .hear-button {
-    width: 4.5rem;
-    height: 4.5rem;
-  }
-}
-
 .hear-button:disabled {
   opacity: 0.35;
 }
@@ -423,4 +415,29 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
+}
+
+/* A phone on its side is short. The board and all its letters must show at once. */
+@media (max-height: 30rem) {
+  .question {
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+  }
+
+  .hear-button {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .board {
+    padding: 0.5rem 0.85rem;
+  }
+
+  .tray {
+    min-height: 4.5rem;
+  }
+
+  .tile {
+    height: 4.5rem;
+  }
 }
