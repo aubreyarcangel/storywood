@@ -66,12 +66,12 @@ Who is who: she is the dog and he is the cat. The baker is the pig in his apron 
 coat. The pig and goose without those clothes are plain animals, so never leave the clothes off a baker, cook or doctor, or put them on anyone else, and never ask a child to tell a cook from a baker.
 
 **67.**
-- 9: shared.
-- 10: shared, but for the dog throwing a gold bell in place of the ball.
+- 9: shared, but for the duck smelling the rose, eyes shut, at the same bush.
+- 10: shared, but for the pig and the fox throwing the red ball ("they"), and the robot throwing it. The bell can't be the wrong picture: whoever throws a bell didn't kick the ball either.
 
 **68.**
-- 6, 9 and 10: shared.
-- 8: shared, but for the cat and the frog together waving to the duck ("we").
+- 6: shared.
+- 8, 9 and 10: shared, but for "they", the pig and the fox: they wave to the duck; they hop while the cat claps; they kick the red ball.
 
 **69.**
 - 9. The cub climbs a steep green hill on all fours. *Changes:* the cub paints the hill with a brush; the crab climbs; the cub climbs the steps of a slide.
