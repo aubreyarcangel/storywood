@@ -1,14 +1,18 @@
 # The next pictures
 
-All 130 pictures were generated with OpenAI ImageGen (`image_gen.imagegen`). The tool did not report an exact model version.
+The 130 existing pictures were generated with OpenAI ImageGen (`image_gen.imagegen`). The tool did not report an exact model version.
 
 I attached the felt wood to every generation, plus the relevant character and object references. For each set of four sentence cards I used the first card as a reference for the other three. I reviewed each image and selected the best of up to three attempts.
 
 The cutouts were generated on transparent backgrounds, then flattened onto pure white. I set the alpha black point to 2% to suppress faint background noise and fitted wide sheets to 1536 × 1024 with white margins. The pages are 1536 × 1024. I scaled the square cards from 1254 × 1254 to 1024 × 1024.
 
+## Revision progress
+
+The revised brief has 131 targets. I replaced 17 pictures using each original as a reference. The 18th replacement and the new hive are pending because generation reached its limit. The old chimp and moth card is still present.
+
 ## Differences from the brief
 
-- In *Got You!* the curtains and bed angle vary. In *Hop In!* the bug’s wave is subtle and the bus door and step shift slightly.
+- In *Got You!* the curtains and bed angle vary. In *Hop In!* the bug’s wave is subtle and the door position, step and window spacing vary slightly.
 - In *Snake at the Shop* the shop displays change between views. The snake’s face and some neck show above the robe, and a little tail shows at the end of the rug.
 - In *The Note* the house, shed roof and door vary across views. The party hats have different trim.
 - The red toy ship has red sails and trim with a natural maple hull. The cat and dog color variants retain contrasting stitches and facial details.
