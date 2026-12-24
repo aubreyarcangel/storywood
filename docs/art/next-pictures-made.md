@@ -1,6 +1,6 @@
 # The next pictures
 
-The 130 existing pictures were generated with OpenAI ImageGen (`image_gen.imagegen`). The tool did not report an exact model version.
+All 131 pictures were generated with OpenAI ImageGen (`image_gen.imagegen`). The tool did not report an exact model version.
 
 I attached the felt wood to every generation, plus the relevant character and object references. For each set of four sentence cards I used the first card as a reference for the other three. I reviewed each image and selected the best of up to three attempts.
 
@@ -8,7 +8,7 @@ The cutouts were generated on transparent backgrounds, then flattened onto pure 
 
 ## Revision progress
 
-The revised brief has 131 targets. I replaced 17 pictures using each original as a reference. Two replacements and the new hive are pending, because generation reached its limit: the chimp with the moth, and the duck licking a rose, which was added to the list later. The old chimp and moth card is still present.
+All 131 files are present. This run replaced two sentence cards and added the hive. The hive was generated on white and its background was normalized to pure white.
 
 ## Differences from the brief
 
@@ -37,3 +37,12 @@ The revised brief has 131 targets. I replaced 17 pictures using each original as
 - `creatures/creature-moth.png`
 - `sentences/duck-sat-with-moth.png`
 - `pieces/food-2.png`
+
+## Made again, second round
+
+- `sentences/chimp-sat-with-moth.png` uses the round-faced moth with a stitched smile and no beak.
+- `sentences/duck-can-lick-rose.png` shows the duck licking a rose still on the bush, both wings down.
+
+## New place
+
+- `places/hive.png` shows a coiled golden hive with a wide, empty round entrance.

@@ -50,6 +50,7 @@ export const waysIn: Readonly<Record<string, Way>> = {
   cup: rim(0.38, 0.2, 0.33, 0.15, 62),
   dish: stand(0.5, 0.41, 50),
   hat: { ...rim(0.5, 0.32, 0.28, 0.21, 55), piece: 'hat-open' },
+  hive: door(0.25, 0.43, 0.74, 0.89),
   hole: rim(0.5, 0.27, 0.22, 0.2, 50),
   house: door(0.31, 0.32, 0.69, 0.88),
   hut: door(0.25, 0.47, 0.76, 0.9),
