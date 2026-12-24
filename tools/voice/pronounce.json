@@ -197,7 +197,8 @@
     "Make ding.": "after yes 0.75",
     "Yes! jeep.": "after yes 0.75",
     "The fawn can draw a hawk.": 0.92,
-    "main": "after yes"
+    "main": "after yes",
+    "Make had.": "after yes 0.75"
   },
   "lines": {
     "Moose looked at his boots. Moose looked at the book. The moose in the book was Moose!": "Moose looked at his boots. Moose looked at the [book](/bʊk/). The moose in the [book](/bʊk/) was Moose!",
@@ -207,7 +208,7 @@
     "The s says zzz.": "The [s](/ˈɛs/) says {z}.",
     "The o says oo.": "The [o](/ˈO/) says [oo](/ˈu/).",
     "The a says uh and the s says zzz.": "The [a](/ˈA/) says [uh](/ˈʌ/), and the [s](/ˈɛss/) says {z}.",
-    "The a and i together say eh.": "The [a](/ˈA/) and [i](/ˈI/) together say [eh](/ˈɛ/).",
+    "The a and i together say eh.": "The [a](/ˈA/) and [i](/ˈI/) together say {eh}.",
     "The o says uh and the f says vvv.": "The [o](/ˈO/) says [uh](/ˈʌ/), and the [f](/ˈɛf/) says {v}.",
     "It sounds like the letter u.": "It sounds like the letter [u](/jˈu/).",
     "The o says its name.": "The [o](/ˈO/) says its name.",
@@ -245,7 +246,7 @@
     "At the end of a short word, o, e and i say their names: go, he, hi.": "At the end of a short word, [o](/ˈO/), [e](/ˈi/) and [i](/ˈI/) say their names: [go](/ɡˈO/), [he](/hˈi/), hi.",
     "e and e together say ee: fed, feed.": "[e](/ˈi/) and [e](/ˈi/) together say [ee](/ˈi/): fed, feed.",
     "e and a together say ee: set, seat.": "[e](/ˈi/) and [a](/ˈA/) together say [ee](/ˈi/): set, seat.",
-    "That did not make a word. e and a can say eh too, as in head.": "That did not make a word. [e](/ˈi/) and [a](/ˈA/) can say [eh](/ˈɛ/) too, as in head.",
+    "That did not make a word. e and a can say eh too, as in head.": "That did not make a word. [e](/ˈi/) and [a](/ˈA/) can say {eh} too, as in head.",
     "a and i say ay: ran, rain. At the end, a and y say ay: day.": "[a](/ˈA/) and [i](/ˈI/) say [ay](/ˈA/): ran, rain. At the end, [a](/ˈA/) and [y](/wˈI/) say [ay](/ˈA/): day.",
     "o and a together say oh: got, goat.": "[o](/ˈO/) and [a](/ˈA/) together say [oh](/ˈO/): got, goat.",
     "o and w can say oh, as in snow. At the end, o and e can say oh too: toe.": "[o](/ˈO/) and [w](/dˈʌbəlju/) can say [oh](/ˈO/), as in snow. At the end, [o](/ˈO/) and [e](/ˈi/) can say [oh](/ˈO/) too: toe.",
@@ -776,7 +777,6 @@
     "Tap ding.": "Tap... [ding](/dˈɪŋ/).",
     "o, l, d, and i, l, d, and i, n, d.": "[o](/ˈO/), [l](/ˈɛl/), [d](/dˈi/), and [i](/ˈI/), [l](/ˈɛl/), [d](/dˈi/), and [i](/ˈI/), [n](/ˈɛn/), [d](/dˈi/);",
     "It has a u, and the u says uh.": "It has a [u](/jˈu/), and the [u](/jˈu/) says {u}.",
-    "Make had.": "Make... had.",
     "The fawn can draw a hawk.": "The [fawn](/fˈɔːn/) can draw a hawk."
   },
   "smooth": {

@@ -48,3 +48,9 @@ test('the small words that came out as something else are written out', () => {
   // "am" was said as the letters A.M.
   expect(pronounce.words).toMatchObject({ am: 'ˈæm', a: 'ˈʌ' })
 })
+
+// Said by the voice itself, a short e alone comes out as the a of "cat" or as "ah". The recorded {e} and {eh} do not.
+test('a short e on its own is the recorded one', () => {
+  const said = Object.entries(pronounce.lines).filter(([, says]) => says.includes('](/ˈɛ/)'))
+  expect(said).toEqual([])
+})
