@@ -1071,6 +1071,38 @@
     "width": 316,
     "height": 300
   },
+  "green-string": {
+    "width": 397,
+    "height": 314
+  },
+  "gray-string": {
+    "width": 397,
+    "height": 314
+  },
+  "red-light": {
+    "width": 236,
+    "height": 415
+  },
+  "green-light": {
+    "width": 236,
+    "height": 415
+  },
+  "gray-light": {
+    "width": 236,
+    "height": 415
+  },
+  "red-kite": {
+    "width": 222,
+    "height": 416
+  },
+  "green-kite": {
+    "width": 222,
+    "height": 416
+  },
+  "green-ring": {
+    "width": 298,
+    "height": 413
+  },
   "black-bike": {
     "width": 317,
     "height": 236
@@ -1161,7 +1193,7 @@
   },
   "red-pancake": {
     "width": 318,
-    "height": 288
+    "height": 287
   },
   "moon": {
     "width": 318,
@@ -1214,6 +1246,14 @@
   "book-flat": {
     "width": 441,
     "height": 157
+  },
+  "purse-open": {
+    "width": 616,
+    "height": 640
+  },
+  "backpack-open": {
+    "width": 593,
+    "height": 638
   },
   "camel": {
     "width": 571,
