@@ -1,6 +1,6 @@
 {
   "id": "drop_e",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 57,
   "grade": "2",
@@ -36,7 +36,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "riding",
@@ -116,7 +116,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "hoping",
@@ -410,7 +410,7 @@
   "sentences": [
     {
       "id": "drop_e-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The chimp is riding a bike.",
       "pattern": "drop_e",
       "patternWords": [
@@ -462,7 +462,7 @@
     },
     {
       "id": "drop_e-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The magpie is baking a pie.",
       "pattern": "drop_e",
       "patternWords": [
@@ -513,7 +513,7 @@
     },
     {
       "id": "drop_e-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The queen and the pig are skating.",
       "pattern": "drop_e",
       "patternWords": [
@@ -565,7 +565,7 @@
     },
     {
       "id": "drop_e-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The boy is waving at the bee.",
       "pattern": "drop_e",
       "patternWords": [
@@ -615,7 +615,7 @@
     },
     {
       "id": "drop_e-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The seal is diving in the pool.",
       "pattern": "drop_e",
       "patternWords": [
@@ -665,7 +665,7 @@
     },
     {
       "id": "drop_e-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The girl is sliding down the hill.",
       "pattern": "drop_e",
       "patternWords": [
@@ -717,7 +717,7 @@
     },
     {
       "id": "drop_e-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub is biking to the lake.",
       "pattern": "drop_e",
       "patternWords": [
@@ -767,7 +767,7 @@
     },
     {
       "id": "drop_e-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The tiger and the rabbit are racing to the tree.",
       "pattern": "drop_e",
       "patternWords": [
@@ -824,7 +824,7 @@
     },
     {
       "id": "drop_e-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cook is making a cake.",
       "pattern": "drop_e",
       "patternWords": [
@@ -874,7 +874,7 @@
     },
     {
       "id": "drop_e-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bird is making a nest.",
       "pattern": "drop_e",
       "patternWords": [

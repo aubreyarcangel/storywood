@@ -26,7 +26,7 @@ The first run downloads the model (about 340 MB).
   such a word another speed, or `"after yes"`: it is said after "Yes.",
   and only the word is kept. `"after yes 0.8"` says it at that speed, for a word that loses its start the first way ("hook" as "k").
 - **Beats** are the parts of a long word that are not words themselves, such as the "rab" of *rabbit*. Each is made from its sounds, so it
-  needs no entry in `pronounce.json`. `takes` can still name one, as `beat/r-a-b`.
+  needs no entry in `pronounce.json`. `takes` and `words` can still name one, as `beat/r-a-b`.
 - **Lines** can start with a hum too ("a-Spell nest."). `record.py` finds that and says the line after "Yes." instead, but only when
   it records: a line recorded before 2026-12-24 keeps its hum until its file is deleted. Lines take entries in `takes` as well.
   Where two words run together ("Make kit." as "Make it."), a comma after the first one in `lines` parts them.

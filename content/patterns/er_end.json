@@ -1,6 +1,6 @@
 {
   "id": "er_end",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 60,
   "grade": "2",
@@ -30,7 +30,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "letter",
@@ -70,7 +70,7 @@
     }
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split between the two letters in the middle.",
@@ -152,7 +152,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "never",
@@ -444,7 +444,7 @@
   "sentences": [
     {
       "id": "er_end-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The doctor is in the tractor.",
       "pattern": "er_end",
       "patternWords": [
@@ -503,7 +503,7 @@
     },
     {
       "id": "er_end-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The letter is in the box.",
       "pattern": "er_end",
       "patternWords": [
@@ -560,7 +560,7 @@
     },
     {
       "id": "er_end-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The sailor is in the boat.",
       "pattern": "er_end",
       "patternWords": [
@@ -617,7 +617,7 @@
     },
     {
       "id": "er_end-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog has a red collar.",
       "pattern": "er_end",
       "patternWords": [
@@ -674,7 +674,7 @@
     },
     {
       "id": "er_end-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dollar is in the purse.",
       "pattern": "er_end",
       "patternWords": [
@@ -731,7 +731,7 @@
     },
     {
       "id": "er_end-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The ladder is on the truck.",
       "pattern": "er_end",
       "patternWords": [
@@ -791,7 +791,7 @@
     },
     {
       "id": "er_end-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hammer is on the desk.",
       "pattern": "er_end",
       "patternWords": [
@@ -850,7 +850,7 @@
     },
     {
       "id": "er_end-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The sailor has a silver ring.",
       "pattern": "er_end",
       "patternWords": [
@@ -911,7 +911,7 @@
     },
     {
       "id": "er_end-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The doctor and the sailor eat dinner.",
       "pattern": "er_end",
       "patternWords": [
@@ -964,7 +964,7 @@
     },
     {
       "id": "er_end-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mouse can run under the ladder.",
       "pattern": "er_end",
       "patternWords": [

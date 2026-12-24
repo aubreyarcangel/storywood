@@ -1,6 +1,6 @@
 {
   "id": "wr",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 66,
   "grade": "2",
@@ -25,7 +25,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "write",
@@ -92,7 +92,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "write",
@@ -316,7 +316,7 @@
   "sentences": [
     {
       "id": "wr-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The wren is in the nest.",
       "pattern": "wr",
       "patternWords": [
@@ -372,7 +372,7 @@
     },
     {
       "id": "wr-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The wrench is on the desk.",
       "pattern": "wr",
       "patternWords": [
@@ -429,7 +429,7 @@
     },
     {
       "id": "wr-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The wreath is on the gate.",
       "pattern": "wr",
       "patternWords": [
@@ -487,7 +487,7 @@
     },
     {
       "id": "wr-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The wren has a red ring.",
       "pattern": "wr",
       "patternWords": [
@@ -544,7 +544,7 @@
     },
     {
       "id": "wr-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The wren is on the fence.",
       "pattern": "wr",
       "patternWords": [
@@ -600,7 +600,7 @@
     },
     {
       "id": "wr-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The wrench is in the truck.",
       "pattern": "wr",
       "patternWords": [
@@ -658,7 +658,7 @@
     },
     {
       "id": "wr-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The robot has a wrench.",
       "pattern": "wr",
       "patternWords": [
@@ -716,7 +716,7 @@
     },
     {
       "id": "wr-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The wreath is in the box.",
       "pattern": "wr",
       "patternWords": [
@@ -773,7 +773,7 @@
     },
     {
       "id": "wr-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king can wrap the gift.",
       "pattern": "wr",
       "patternWords": [
@@ -822,7 +822,7 @@
     },
     {
       "id": "wr-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The gnome can write a letter to the queen.",
       "pattern": "wr",
       "patternWords": [

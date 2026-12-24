@@ -1,6 +1,6 @@
 {
   "id": "ear",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "order": 63,
   "grade": "2",
@@ -30,7 +30,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "near",
@@ -113,7 +113,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "near",
@@ -319,7 +319,7 @@
   "sentences": [
     {
       "id": "ear-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The deer is in the field.",
       "pattern": "ear",
       "patternWords": [
@@ -375,7 +375,7 @@
     },
     {
       "id": "ear-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The deer is on the bridge.",
       "pattern": "ear",
       "patternWords": [
@@ -432,7 +432,7 @@
     },
     {
       "id": "ear-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The deer has a scarf.",
       "pattern": "ear",
       "patternWords": [
@@ -489,7 +489,7 @@
     },
     {
       "id": "ear-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The owl has red earmuffs.",
       "pattern": "ear",
       "patternWords": [
@@ -548,7 +548,7 @@
     },
     {
       "id": "ear-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The earmuffs are in the box.",
       "pattern": "ear",
       "patternWords": [
@@ -606,7 +606,7 @@
     },
     {
       "id": "ear-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog has big ears.",
       "pattern": "ear",
       "patternWords": [
@@ -654,7 +654,7 @@
     },
     {
       "id": "ear-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The earmuffs are on the bed.",
       "pattern": "ear",
       "patternWords": [
@@ -712,7 +712,7 @@
     },
     {
       "id": "ear-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king has a beard.",
       "pattern": "ear",
       "patternWords": [
@@ -761,7 +761,7 @@
     },
     {
       "id": "ear-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The deer can hear the bell.",
       "pattern": "ear",
       "patternWords": [
@@ -810,7 +810,7 @@
     },
     {
       "id": "ear-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king and the queen cheer for the deer.",
       "pattern": "ear",
       "patternWords": [
