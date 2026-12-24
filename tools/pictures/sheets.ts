@@ -18,6 +18,9 @@ const woodSheets = {
   'wood/trees': ['tree-green', 'tree-birch', 'tree-plum', 'tree-autumn'],
   'wood/clearings-1': ['clearing-green', 'clearing-birch'],
   'wood/clearings-2': ['clearing-plum', 'clearing-autumn'],
+  'wood/trees-2': ['tree-blossom', 'tree-fir', 'tree-sand'],
+  'wood/clearings-3': ['clearing-blossom', 'clearing-fir'],
+  'wood/clearings-4': ['clearing-sand'],
   'wood/nest': ['nest', 'egg', 'tile'],
   'wood/ponds': ['pond', 'pond-lily'],
   'wood/lantern': ['lantern'],
@@ -48,7 +51,10 @@ export const sets: readonly PictureSet[] = [
   {
     to: 'src/wood/pictures',
     sheets: woodSheets,
-    scenes: ['wood/inside-green', 'wood/inside-birch', 'wood/inside-plum', 'wood/inside-autumn', 'stories/treehouse-room'],
+    scenes: [
+      ...['green', 'birch', 'plum', 'autumn', 'blossom', 'fir', 'sand'].map((land) => `wood/inside-${land}`),
+      'stories/treehouse-room',
+    ],
     sceneWidth: 1536,
   },
   {

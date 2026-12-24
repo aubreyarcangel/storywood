@@ -19,12 +19,13 @@ export interface Nest {
 
 export const nest = (n: number): Nest => ({ n, label: TILES[n - 1]!, grade: gradeOf(n), creature: DRAWN[(n - 1 + Math.floor((n - 1) / 12) * 5) % 12]! })
 
-/** A made picture, tinted where the wood would need a new one. */
+/** A made picture. The two versions with fourteen clearings tint some to stand in for pictures that were never made. */
 export interface Land {
   base: ClearingId
   trees?: string
   grass?: string
-  inside?: string
+  /** One of the three lands made after the owner chose this version. */
+  made?: 'blossom' | 'fir' | 'sand'
 }
 
 const GREEN: Land = { base: 'short-vowels' }
@@ -32,7 +33,7 @@ const BIRCH: Land = { base: 'two-letters-one-sound' }
 const PLUM: Land = { base: 'magic-e' }
 const AUTUMN: Land = { base: 'gliding-vowels' }
 const BLOSSOM: Land = { base: 'magic-e', trees: 'hue-rotate(12deg) brightness(2.1) saturate(.75)', grass: 'hue-rotate(-95deg) brightness(1.35) saturate(.7)' }
-const LAKE: Land = { base: 'two-letters-one-sound', trees: 'hue-rotate(45deg) brightness(1.7) saturate(1.3)', grass: 'hue-rotate(40deg) brightness(1.7) saturate(1.2)', inside: 'hue-rotate(28deg) saturate(.55) brightness(1.25)' }
+const LAKE: Land = { base: 'two-letters-one-sound', trees: 'hue-rotate(45deg) brightness(1.7) saturate(1.3)', grass: 'hue-rotate(40deg) brightness(1.7) saturate(1.2)' }
 const SAND: Land = { base: 'gliding-vowels', trees: 'hue-rotate(-28deg) saturate(1.1) brightness(.85)', grass: 'hue-rotate(-42deg) brightness(1.25) saturate(.8)' }
 const LILAC: Land = { base: 'magic-e', trees: 'hue-rotate(-55deg) brightness(1.7) saturate(.8)', grass: 'hue-rotate(170deg) brightness(1.3) saturate(.5)' }
 const LIME: Land = { base: 'short-vowels', trees: 'hue-rotate(-12deg) brightness(1.8)', grass: 'hue-rotate(-20deg) brightness(1.3)' }
@@ -52,10 +53,10 @@ export const SEVEN: readonly Group[] = [
   { land: GREEN, patterns: [1, 2, 7, 13, 14, 15, 18, 26] },
   { land: BIRCH, patterns: [3, 8, 9, 11, 16, 17, 40, 41, 50, 51] },
   { land: PLUM, patterns: [4, 5, 10, 12, 20, 27, 28, 32] },
-  { land: BLOSSOM, patterns: [21, 22, 23, 24, 39, 52] },
-  { land: SAND, patterns: [29, 30, 31, 48, 49] },
+  { land: { base: 'short-vowels', made: 'blossom' }, patterns: [21, 22, 23, 24, 39, 52] },
+  { land: { base: 'short-vowels', made: 'sand' }, patterns: [29, 30, 31, 48, 49] },
   { land: AUTUMN, patterns: [6, 34, 35, 36, 37, 38] },
-  { land: LAKE, patterns: [19, 25, 33, 42, 43, 44, 45, 46, 47, 53, 54, 55] },
+  { land: { base: 'short-vowels', made: 'fir' }, patterns: [19, 25, 33, 42, 43, 44, 45, 46, 47, 53, 54, 55] },
 ]
 
 /** Fourteen clearings of up to four, as today. */

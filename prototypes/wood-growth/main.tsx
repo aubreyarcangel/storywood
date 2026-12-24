@@ -2,11 +2,13 @@
 import '@fontsource/andika/latin-400.css'
 import '@fontsource/andika/latin-700.css'
 import '../../src/ui/base.css'
+import '../../src/ui/question.css'
 import '../../src/children/children.css'
 import '../../src/wood/wood.css'
 import { type ReactNode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { Grade } from '../../src/content/types'
+import sizes from '../../src/wood/pictures/sizes.json'
 import { BackToWood } from '../../src/ui/BackToWood'
 import { GradeButtons } from '../../src/wood/GradeButtons'
 import { steadyRandom } from '../../src/wood/layout'
@@ -78,6 +80,15 @@ function layOut(on: readonly Grade[]) {
   return { spots, house: { x: hx * width, y: hy * HEIGHT }, radius: radius[tall ? 1 : 0], top: 0, bottom: HEIGHT }
 }
 
+const files = import.meta.glob<string>('../../src/wood/pictures/*.webp', { eager: true, query: '?url', import: 'default' })
+const fileOf = (picture: string) => files[`../../src/wood/pictures/${picture}.webp`]!
+
+/** As in the app: a piece `across` wide, with the middle of its bottom edge at `foot`. */
+function Made({ picture, across, foot = 0 }: { picture: keyof typeof sizes; across: number; foot?: number }) {
+  const high = (across * sizes[picture].height) / sizes[picture].width
+  return <image href={fileOf(picture)} x={-across / 2} y={foot - high} width={across} height={high} />
+}
+
 const tint = (filter?: string) => (filter ? { filter } : undefined)
 
 /** Where each creature sits on a clearing seen from above: one row, or two when there are many. */
@@ -97,7 +108,14 @@ function ClearingFromAbove({ spot, radius }: { spot: Spot; radius: number }) {
   return (
     <g data-clearing={groups.indexOf(group)} transform={`translate(${spot.x} ${spot.y}) scale(${radius / 190})`}>
       <g style={tint(group.land.grass)}>
-        <MatArt clearing={group.land.base} />
+        {group.land.made ? (
+          <>
+            <Made picture={`clearing-${group.land.made}`} across={410} foot={104} />
+            <ellipse className="ring" rx="203" ry="101" cy="3" fill="transparent" />
+          </>
+        ) : (
+          <MatArt clearing={group.land.base} />
+        )}
       </g>
       {version === 'trail' && (
         <g transform={nests.length > 1 ? 'translate(14 68) scale(.34)' : 'translate(104 36) scale(.4)'}>
@@ -174,7 +192,7 @@ function Wood({ on }: { on: readonly Grade[] }) {
       art: (
         <g key={`${tree.x},${tree.y}`} transform={`translate(${tree.x} ${tree.y}) scale(${tree.size})`}>
           <g style={tint(tree.land.trees)}>
-            <TreeArt near={tree.land.base} />
+            {tree.land.made ? <Made picture={`tree-${tree.land.made}`} across={sizes[`tree-${tree.land.made}`].width * 0.46} /> : <TreeArt near={tree.land.base} />}
           </g>
           {tree.land.trees && (
             <g clipPath="url(#trunk)">
@@ -243,7 +261,7 @@ function Inside({ group }: { group: Group }) {
     <main className="wood" style={{ animation: 'none' }}>
       <BackToWood onLeave={() => {}} />
       <svg viewBox={`0 0 ${width} ${HEIGHT}`} className="wood-inside">
-        <image href={clearingPicture(group.land.base)} width={width} height={HEIGHT * 1.25} y={-HEIGHT * 0.1} preserveAspectRatio="xMidYMin slice" style={tint(group.land.inside)} />
+        <image href={group.land.made ? fileOf(`inside-${group.land.made}`) : clearingPicture(group.land.base)} width={width} height={HEIGHT * 1.25} y={-HEIGHT * 0.1} preserveAspectRatio="xMidYMin slice" />
         {nests.map((here, i) => (
           <g key={here.n} data-nest={here.n} transform={`translate(${at[i]!.x} ${at[i]!.y}) scale(${size})`}>
             <NestArt pattern={here.creature} stage={stageOf(here.n)} />
