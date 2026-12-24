@@ -56,6 +56,35 @@
       "other": "ran"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "rang",
+        "others": [
+          "ring",
+          "rung",
+          "ran"
+        ]
+      },
+      {
+        "word": "swing",
+        "others": [
+          "swung",
+          "swim",
+          "wing"
+        ]
+      },
+      {
+        "word": "long",
+        "others": [
+          "lung",
+          "log",
+          "lot"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "sing",
