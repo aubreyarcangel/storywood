@@ -1,9 +1,5 @@
-import type { ChainStep, Pattern, SpellingWord, Word } from '../../content/types'
-
-export type CheckQuestion =
-  | { kind: 'pair'; shown: readonly [Word, Word]; asked: Word; why?: string | undefined }
-  | { kind: 'chain'; from: Word; step: ChainStep }
-  | { kind: 'spelling'; spelling: SpellingWord }
+import type { Pattern, Word } from '../../content/types'
+import type { Question } from '../questions/types'
 
 /** Two of each kind, which is `CHECK_QUESTIONS` in all. */
 const OF_EACH = 2
@@ -12,7 +8,7 @@ const OF_EACH = 2
  * The questions of one check, easiest first, all from the pattern's own content. `round` counts the checks: each round
  * starts further along the lists, so a child does not get the same words every time.
  */
-export function checkQuestions(pattern: Pattern, round: number): CheckQuestion[] {
+export function checkQuestions(pattern: Pattern, round: number): Question[] {
   const steps = pattern.chains
     .flatMap(({ start, steps }) => steps.map((step, i) => ({ from: i === 0 ? start : steps[i - 1]!.word, step })))
     // Taking a letter away has no wrong choice, so it shows nothing about what a child remembers.

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { allPatterns, allSentences } from '../../content/patterns'
-import { firstAsking, lastSentence, moveOn, planSteps, stepAfter, type Shuffle } from './plan'
+import { firstAsking, lastSentence, moveOn, planSteps, stepAfter } from './plan'
+import type { Shuffle } from '../shuffle'
 import { isSpelled, litTile, nextTile, startSpelling, tryTile } from '../questions/spelling'
 
 const [shortA, shortVowels] = allPatterns as [(typeof allPatterns)[0], (typeof allPatterns)[0]]

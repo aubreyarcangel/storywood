@@ -1,7 +1,6 @@
 {
   "id": "short-u",
   "approval": "approved",
-  "waitsFor": "pictures",
   "partOf": "short-vowels",
   "order": 1.6,
   "grade": "K",

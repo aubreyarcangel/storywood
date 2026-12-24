@@ -33,6 +33,11 @@ export const check = (pattern: string, right = 6, missed = 0, unheard = 0): Reco
   pattern,
   answers: answers(right, missed, unheard),
 })
+/** A mix with a word to find and a word to spell from each pattern. */
+export const mixed = (...patterns: string[]): RecordEvent => ({
+  type: 'mix finished',
+  answers: [...patterns, ...patterns].map((pattern) => ({ pattern, answer: 'right' })),
+})
 export const sentence = (id: string, answer: Answer = 'right'): RecordEvent => ({
   type: 'sentence answered',
   sentence: id,

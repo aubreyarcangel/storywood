@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { CheckActivity } from '../activities/check/CheckActivity'
+import { MixActivity } from '../activities/mix/MixActivity'
 import { PatternActivity } from '../activities/pattern/PatternActivity'
 import { SentenceActivity } from '../activities/sentence/SentenceActivity'
 import { StartingCheck } from '../activities/starting-check/StartingCheck'
@@ -9,7 +10,9 @@ import { Children } from '../children/Children'
 import { GrownUps } from '../children/GrownUps'
 import { WhoIsReading } from '../children/WhoIsReading'
 import { findPattern, patterns } from '../content'
-import { checkRound, dayOf, emptyRecord, hasMet, opensCheck, suggest } from '../record'
+import { mixLines, showSheets } from '../content/lines'
+import { checkRound, dayOf, emptyRecord, hasMet, mixFor, opensCheck, suggest } from '../record'
+import { ReadingSheets } from '../sheets/ReadingSheets'
 import { Clearing } from '../wood/Clearing'
 import { clearingsIn, isClearing } from '../wood/clearings'
 import { GradeButtons } from '../wood/GradeButtons'
@@ -33,8 +36,10 @@ export function App() {
   }, [child?.grades])
 
   const inside = route.place === 'clearing' && isClearing(route.id) ? clearingsIn(shown).get(route.id) : undefined
+  // The patterns of the next mix. There is none until enough of what shows is finished.
+  const toMix = route.place === 'mix' ? mixFor(record, catalogShowing(catalog, shown), today) : undefined
   // A clearing whose grades are off is not there. Without this, turning one on would drop the child into it.
-  const nowhere = route.place === 'clearing' && !inside
+  const nowhere = (route.place === 'clearing' && !inside) || (route.place === 'mix' && !toMix)
   useEffect(() => {
     if (nowhere) goInstead({ place: 'wood' })
   }, [nowhere])
@@ -72,8 +77,12 @@ export function App() {
       return <PatternActivity key={pattern.id} {...activity} onLeave={backToClearing} pattern={pattern} />
     }
   }
+  if (route.place === 'mix' && toMix && mixLines) {
+    return <MixActivity key={child?.id} patterns={toMix.flatMap((id) => findPattern(id) ?? [])} opening={mixLines.begin} report={saving.record} onLeave={activity.onLeave} />
+  }
   if (route.place === 'starting-check') return <StartingCheck key={child?.id} {...activity} />
   if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />
+  if (route.place === 'sheets' && showSheets) return <ReadingSheets pattern={route.id === undefined ? undefined : findPattern(route.id)} onGo={go} />
   // A new device asks who is reading before it shows a wood.
   if (route.place === 'children' || children.length === 0 || !child) return <Children onGo={go} />
 
