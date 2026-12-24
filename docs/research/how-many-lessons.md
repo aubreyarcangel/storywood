@@ -1,6 +1,6 @@
 # How many lessons should Storywood have?
 
-Looked into on 2026-12-24. **A recommendation, not a decision.** The approved list is still the 55 in `docs/pattern-order.md`.
+Looked into on 2026-12-24. **The owner approved the 82 the same day.** `docs/pattern-order.md` now holds the list. "The 55" here is the list it replaced.
 
 ## Recommendation
 
@@ -88,7 +88,8 @@ They split some things more finely than we do and others less, so none of them g
 
 ## The list
 
-**Bold** is live now. New lessons marked † were part of a fuller lesson in the 55. The order is the approved one, with each split left in its place.
+**Bold** is live now. New lessons marked † were part of a fuller lesson in the 55. The order is the approved one, with each split left in its place. The numbers here only count to 82:
+`docs/pattern-order.md` keeps the live 12 as 1 to 12, so use its numbers.
 
 | | Lessons |
 |---|---|
