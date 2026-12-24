@@ -129,8 +129,8 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
  * practice, which may be because there have been enough checks for now.
  */
 export function opensCheck(record: ReadingRecord, id: PatternId, offered: Suggestion | undefined, today: Day): boolean {
-  const pattern = own(record.patterns, id)
-  if (!pattern || pattern.wantsPractice || !isCheckDue(pattern, today)) return false
+  const { checkDue, wantsPractice } = viewPattern(record, id, today)
+  if (!checkDue || wantsPractice) return false
   return !(offered?.activity === 'pattern' && offered.pattern === id && offered.why === 'practice')
 }
 

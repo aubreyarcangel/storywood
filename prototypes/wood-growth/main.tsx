@@ -12,7 +12,7 @@ import { type Day, emptyRecord, type ReadingRecord } from '../../src/record'
 import { BackToWood } from '../../src/ui/BackToWood'
 import { Clearing } from '../../src/wood/Clearing'
 import { GradeButtons } from '../../src/wood/GradeButtons'
-import { HEIGHT, insideClearing, isTall, seatsFromAbove, type Spot, wholeWood } from '../../src/wood/layout'
+import { HEIGHT, insideClearing, isTall, seatsFromAbove, type Spot, wholeWood, WAY_OUT_REACHES } from '../../src/wood/layout'
 import { clearingPicture, GroundArt, LanternArt, MatArt, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from '../../src/wood/pictures'
 import { useWidth } from '../../src/wood/useWidth'
 import { Wood } from '../../src/wood/Wood'
@@ -95,7 +95,7 @@ function WoodWithEight({ on }: { on: readonly Grade[] }) {
 
 function InsideOne({ group, nests }: { group: Group; nests: readonly Nest[] }) {
   const width = useWidth()
-  const layout = insideClearing(width, nests.length, (88 * HEIGHT) / innerHeight)
+  const layout = insideClearing(width, nests.length, (WAY_OUT_REACHES * HEIGHT) / innerHeight)
   return (
     <main className="wood" style={still}>
       <BackToWood onLeave={() => {}} />

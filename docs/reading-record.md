@@ -36,7 +36,8 @@ The first of these that applies:
 6. The next new pattern, up to two a day.
 7. Any other ready sentence.
 8. The next new pattern, even after two.
-9. The story read longest ago, then the pattern left alone the longest, for practice. It opens the lesson even if its check is due.
+9. The story read longest ago, then the pattern left alone the longest, for practice. One whose check is due comes only when they all
+   are, and then its nest opens the lesson, not the check.
 
 Four checks a day suit the 82 patterns best. This is a simulation with these rules, for a child who plays 15 minutes every day, passes
 about nine checks in ten and also reads. How long each thing takes is our guess:
@@ -56,7 +57,7 @@ plays only 10 minutes, five days a week, would spend about half of it in checks 
 A pattern stopped partway goes on from the same step for the rest of that day. On a later day it starts from the warm-up and the
 lesson again, because by then they are worth hearing again. What was learned is kept either way.
 
-These limits shape only what the lantern lights. A child can always choose anything that shows. Turning a grade off in the wood
+These limits shape only what the lantern lights. A child can always choose anything that shows, except the check of a pattern the lantern offers as practice (rule 9). Turning a grade off in the wood
 (`docs/wood.md`) hides its patterns, and the lantern then passes over them and their sentences. What was done today still counts
 toward the limits. Nothing in the record changes, and any child can turn the grade on again.
 

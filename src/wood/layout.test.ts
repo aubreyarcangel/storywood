@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { patterns } from '../content'
-import { HEIGHT, insideClearing, isCrowded, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, wholeWood } from './layout'
+import { HEIGHT, insideClearing, isCrowded, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, WAY_OUT_REACHES, wholeWood } from './layout'
 
 const SPOTS = spotsOf(false)
 
@@ -9,7 +9,7 @@ const screens = { 'iPad landscape': [1180, 820], 'iPad portrait': [820, 1180], '
 describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
   const width = (HEIGHT * across) / down
   const pixels = down / HEIGHT
-  const top = 88 / pixels
+  const top = WAY_OUT_REACHES / pixels
 
   describe.each([['the first wood', false], ['the full wood', true]] as const)('%s', (_wood, full) => {
     const wood = wholeWood(width, spotsOf(full), full)

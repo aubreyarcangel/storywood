@@ -36,7 +36,7 @@ const TALL: Places = {
 }
 
 /** Room for all eight clearings. The first four stay as near as they can to where a child knows them. */
-const WIDE_FULL: Places = {
+const WIDE_FULL: Record<Spot, Point> = {
   'short-vowels': { x: 0.15, y: 0.875 },
   'long-vowels': { x: 0.16, y: 0.595 },
   'two-letters-one-sound': { x: 0.17, y: 0.315 },
@@ -48,7 +48,7 @@ const WIDE_FULL: Places = {
   'word-endings': { x: 0.84, y: 0.3 },
 }
 
-const TALL_FULL: Places = {
+const TALL_FULL: Record<Spot, Point> = {
   'short-vowels': { x: 0.26, y: 0.9 },
   'two-letters-one-sound': { x: 0.74, y: 0.815 },
   'long-vowels': { x: 0.26, y: 0.73 },
@@ -165,6 +165,8 @@ export interface InsideClearing {
   pond: Point
 }
 
+/** How far down the way out reaches, in the screen's own pixels. */
+export const WAY_OUT_REACHES = 88
 /** The most nests a clearing holds. */
 export const MOST_NESTS = 12
 /** More nests than fit in one row seen from above, or in the open arrangement inside. */
