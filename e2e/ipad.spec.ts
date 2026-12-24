@@ -14,7 +14,7 @@ const SCREENS = [
 ]
 
 /**
- * What an iPad does to a button that keeps Safari's own look, even one with its own background: takes away its padding and puts one letter's
+ * What an iPad does to a button that keeps Safari's own look and has a background color: takes away its padding and puts one letter's
  * width on each side. Safari's engine on other machines leaves this out. Only `appearance: none` stops it (WebKit's RenderThemeIOS.mm).
  */
 const padLikeAnIPad = (page: Page) =>
@@ -24,8 +24,11 @@ const padLikeAnIPad = (page: Page) =>
     }
   })
 
-/** What sticks out sideways, or is covered or cut off so that a finger could never reach it. */
-const unreachable = async (page: Page) => {
+/**
+ * What would trouble a child on an iPad: anything that sticks out sideways, is covered or cut off so that a finger could never reach it,
+ * or is a button whose picture is squeezed small. It pads the page's buttons as an iPad does first.
+ */
+const layoutProblems = async (page: Page) => {
   await padLikeAnIPad(page)
   return page.evaluate(() => {
     const problems: string[] = []
@@ -64,7 +67,7 @@ for (const { name, ...size } of SCREENS) {
     await addChild(page, 'Ada')
     const look = async (place: string) => {
       if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name} ${size.width} ${place.replace(/\W+/g, '-')}.png` })
-      expect.soft(await unreachable(page), place).toEqual([])
+      expect.soft(await layoutProblems(page), place).toEqual([])
       await expectReadable(page, place)
     }
     for (const place of PLACES) {
@@ -108,10 +111,10 @@ test('turning the iPad keeps the child where they are', async ({ page }) => {
   const { width, height } = page.viewportSize()!
   await page.setViewportSize({ width: height, height: width })
   await expect(page.locator('[data-tapped]')).toHaveCount(1)
-  expect(await unreachable(page)).toEqual([])
+  expect(await layoutProblems(page)).toEqual([])
   await addChild(page, 'Ada')
   await page.setViewportSize({ width, height })
-  await expect.poll(() => unreachable(page)).toEqual([])
+  await expect.poll(() => layoutProblems(page)).toEqual([])
 })
 
 const setHidden = (page: Page, hidden: boolean) =>
