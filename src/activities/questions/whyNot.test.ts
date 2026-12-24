@@ -28,6 +28,11 @@ it('says the sound and the rule in a chain, where the letter does not come back'
   expect(said('es_end', 'boxes', 3, 's')).toEqual(['That one says', '/s/', 'After s, x, sh and ch, add e and s for more than one.'])
 })
 
+it('gives the rule for a whole ending, even when a doubled letter comes first', () => {
+  const said = whyNot({ pattern: pattern('er_est'), word: spelled('bigger'), at: 3, count: 3, tried: 'est', first: true })
+  expect(said.map((one) => 'text' in one && one.text)).toEqual(['Add e, r for more, and e, s, t for the most.'])
+})
+
 it('gives only the rule when both letters make the same sound', () => {
   expect(said('c_or_k', 'cat', 0, 'k')).toEqual(['Write c before a, o and u. Write k before e and i.'])
 })
@@ -41,7 +46,8 @@ it.each(allPatterns.filter(({ teaching }) => teaching).map((one) => [one.id, one
   for (const { start, steps } of one.chains) {
     let from = start
     for (const { word, decoy } of steps) {
-      if (decoy) reasons.push([`${decoy} for ${word.text}`, whyNot({ pattern: one, word, at: chainMove(from, word).at, tried: decoy, first: true })])
+      const { at, letters } = chainMove(from, word)
+      if (decoy) reasons.push([`${decoy} for ${word.text}`, whyNot({ pattern: one, word, at, count: letters.length, tried: decoy, first: true })])
       from = word
     }
   }

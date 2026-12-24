@@ -36,7 +36,7 @@ export function ChainQuestion({ from, step, pattern, onAnswer, onDone }: Props) 
       return
     }
     setWrong([...wrong, choice])
-    const why = decoy === null ? whyStays(pattern) : whyNot({ pattern, word, at, tried: choice, first: wrong.length === 0 })
+    const why = decoy === null ? whyStays(pattern) : whyNot({ pattern, word, at, count: letters.length, tried: choice, first: wrong.length === 0 })
     await say(...why, sayLine(line('listen')), ...soundsOf(word))
   }
 
