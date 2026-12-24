@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { emptyRecord, placeIn, type ReadingRecord, type RecordEvent } from './record'
-import { checkRound, readinessOf, shelfOf, suggest, viewPattern, warmUpFor } from './offer'
+import { checkRound, opensCheck, readinessOf, shelfOf, suggest, viewPattern, warmUpFor } from './offer'
 import { answers, catalog, check, finished, found, jan, play, sentence, taught } from './test-catalog'
 
 const next = (record: ReadingRecord, day: number) => suggest(record, catalog, jan(day))
@@ -54,19 +54,48 @@ describe('the suggestion', () => {
 
   it('counts what was done today on patterns that no longer show', () => {
     const showing = (...ids: string[]) => ({ ...catalog, patterns: catalog.patterns.filter(({ id }) => ids.includes(id)), sentences: [], stories: [] })
-    const [first, second, third, fourth] = catalog.patterns.map(({ id }) => id)
-    const learned = play([...learn(1, first!), ...learn(1, second!), ...learn(1, third!)])
-    const checked = [first!, second!].reduce((record, id) => ({ ...record, patterns: { ...record.patterns, [id]: { ...record.patterns[id]!, checkedOn: jan(9) } } }), learned)
-    expect(suggest(learned, showing(third!), jan(9))).toMatchObject({ pattern: third, why: 'check' })
-    expect(suggest(checked, showing(third!), jan(9))).not.toMatchObject({ why: 'check' })
-    expect(suggest(checked, showing(third!, fourth!), jan(9))).toMatchObject({ pattern: fourth, why: 'learn' })
+    const hidden = ['h1', 'h2', 'h3', 'h4']
+    const learned = play([...learn(1, 'sh'), ...hidden.flatMap((id) => learn(1, id))])
+    const checked = hidden.reduce((record, id) => ({ ...record, patterns: { ...record.patterns, [id]: { ...record.patterns[id]!, checkedOn: jan(9) } } }), learned)
+    expect(suggest(learned, showing('sh'), jan(9))).toMatchObject({ pattern: 'sh', why: 'check' })
+    expect(suggest(checked, showing('sh'), jan(9))).not.toMatchObject({ why: 'check' })
+    expect(suggest(checked, showing('sh', 'a_e'), jan(9))).toMatchObject({ pattern: 'a_e', why: 'learn' })
   })
 
-  it('offers two checks a day at most, so a strong start does not become a day of checks', () => {
-    const all = ['short-a', 'short-vowels', 'sh', 'a_e']
-    const record = play([[1, found(...all)], [2, check('short-a')]])
-    expect(next(record, 2)).toMatchObject({ pattern: 'short-vowels', why: 'check' })
-    expect(next(play([[2, check('short-vowels')]], record), 2)).toMatchObject({ activity: 'sentence' })
+  it('offers two checks, then something else, then two more at most', () => {
+    const six = { ...catalog, patterns: [...catalog.patterns, { id: 'ck' }, { id: 'ch' }] }
+    const lit = (record: ReadingRecord, day: number) => suggest(record, six, jan(day))
+    const two = play([[1, found(...six.patterns.map(({ id }) => id))], [2, check('short-a')], [2, check('short-vowels')]])
+    expect(lit(two, 2)?.activity).toMatch(/sentence|story/)
+    const afterReading = play([[2, sentence('short-a-1')]], two)
+    expect(lit(afterReading, 2)).toMatchObject({ pattern: 'sh', why: 'check' })
+    const four = play([[2, check('sh')], [2, check('a_e')]], afterReading)
+    expect(lit(four, 2)?.activity).toMatch(/sentence|story/)
+    expect(lit(four, 3)).toMatchObject({ pattern: 'ck', why: 'check' })
+
+    // Reading first does not count. It has to come after the two checks.
+    const readFirst = play([[1, found(...six.patterns.map(({ id }) => id))], [2, sentence('short-a-1')], [2, check('short-a')]])
+    expect(lit(readFirst, 2)).toMatchObject({ pattern: 'short-vowels', why: 'check' })
+    const thenTwo = play([[2, check('short-vowels')]], readFirst)
+    expect(lit(thenTwo, 2)?.activity).toMatch(/sentence|story/)
+    expect(lit(play([[2, sentence('short-a-2')]], thenTwo), 2)).toMatchObject({ pattern: 'sh', why: 'check' })
+  })
+
+  it('practices a pattern when nothing else is left, and does not slip in a third check that way', () => {
+    const sentences = catalog.sentences.map(({ id }): [number, RecordEvent] => [1, sentence(id)])
+    const ids = catalog.patterns.map(({ id }) => id)
+    const noStories = { ...catalog, stories: [] }
+    const checked = play([[1, found(...ids)], ...sentences, [2, check(ids[0]!)], [2, check(ids[1]!)]])
+    // Two patterns are left alone the longest, but their checks are due.
+    const offered = suggest(checked, noStories, jan(2))!
+    expect(offered).toMatchObject({ pattern: ids[0], why: 'practice' })
+    expect(opensCheck(checked, ids[2]!, offered, jan(2))).toBe(true)
+
+    // With only those showing, one of them is offered, and its nest opens the lesson.
+    const showing = { ...noStories, patterns: catalog.patterns.slice(2) }
+    const onlyDue = suggest(checked, showing, jan(2))!
+    expect(onlyDue).toMatchObject({ pattern: ids[2], why: 'practice' })
+    expect(opensCheck(checked, ids[2]!, onlyDue, jan(2))).toBe(false)
   })
 
   it('always has something to offer, whatever has been done', () => {

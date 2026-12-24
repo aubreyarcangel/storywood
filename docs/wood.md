@@ -73,7 +73,7 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 - A clearing holds up to 12 nests. Inside, up to four stand as they always have, and more stand in rows as big as the screen allows, below the way out.
 - The first four clearings keep their places until a pattern opens a fifth. Then the wood is laid out once for all eight, each of the first four as near as it can be to where it was.
 - Once any clearing has more than four nests, the whole wood shows creatures without their tiles or ponds, which would be too small. A child sees them after walking in.
-- All of that goes by the patterns there are, not by the grades that are on, so nothing jumps when a grade is turned off.
+- All of that goes by the patterns there are, not by the grades that are on, so no clearing jumps when a grade is turned off. The nests inside one do close up.
 - A tile has room for seven letters, counting spaces. `layout.test.ts` holds this, and the 12.
 
 ### Which pattern goes where

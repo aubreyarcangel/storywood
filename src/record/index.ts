@@ -20,6 +20,7 @@ export { openSaving, type Saving, type SavingState } from './save'
 export type { Child } from './saved-file'
 export {
   checkRound,
+  opensCheck,
   readinessOf,
   shelfOf,
   suggest,

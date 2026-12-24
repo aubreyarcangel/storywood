@@ -40,12 +40,12 @@ const WIDE_FULL: Places = {
   'short-vowels': { x: 0.15, y: 0.875 },
   'long-vowels': { x: 0.16, y: 0.595 },
   'two-letters-one-sound': { x: 0.17, y: 0.315 },
-  'gliding-vowels': { x: 0.5, y: 0.285 },
-  'vowels-with-r': { x: 0.5, y: 0.565 },
+  'gliding-vowels': { x: 0.5, y: 0.3 },
+  'vowels-with-r': { x: 0.5, y: 0.578 },
   'magic-e': { x: 0.5, y: 0.855 },
-  treehouse: { x: 0.85, y: 0.85 },
-  'long-words': { x: 0.84, y: 0.53 },
-  'word-endings': { x: 0.84, y: 0.27 },
+  treehouse: { x: 0.85, y: 0.87 },
+  'long-words': { x: 0.84, y: 0.555 },
+  'word-endings': { x: 0.84, y: 0.3 },
 }
 
 const TALL_FULL: Places = {
@@ -167,10 +167,12 @@ export interface InsideClearing {
 
 /** The most nests a clearing holds. */
 export const MOST_NESTS = 12
+/** More nests than fit in one row seen from above, or in the open arrangement inside. */
+export const isCrowded = (nestCount: number): boolean => nestCount > 4
 
-/** Inside one clearing. `top` is how far down the way out reaches, which a clearing of more than four nests stays below. */
+/** Inside one clearing. `top` is how far down the way out reaches, in the wood's units. A crowded clearing stays below it. */
 export function insideClearing(width: number, nestCount: number, top: number): InsideClearing {
-  if (nestCount > 4) return insideFullClearing(width, nestCount, top)
+  if (isCrowded(nestCount)) return insideCrowdedClearing(width, nestCount, top)
   const tall = isTall(width)
   const many = nestCount > 2
   const places: readonly (readonly [number, number])[] = tall
@@ -200,13 +202,16 @@ const NEST = { width: 236, height: 326, above: 191 }
 const POND = { width: 310, height: 200 }
 
 /** Rows of nests as big as the screen allows. The pond has a row of its own, or the middle of the last one when that leaves more room. */
-function insideFullClearing(width: number, nestCount: number, top: number): InsideClearing {
+function insideCrowdedClearing(width: number, nestCount: number, top: number): InsideClearing {
+  // Only a phone on its side is this wide, and its camera takes up to 59 pixels of 390 at one end.
+  const side = width > 1900 ? 125 : 0
+  const open = width - side * 2
   const room = HEIGHT - top - 14
   let best = { size: 0, columns: 0, shared: false }
   for (let columns = 2; columns <= nestCount; columns++) {
     const rows = Math.ceil(nestCount / columns)
     const last = nestCount - (rows - 1) * columns
-    const across = width / columns
+    const across = open / columns
     const own = Math.min(room / (rows * NEST.height + POND.height), across / NEST.width)
     // With an odd number of columns, the pond can stand in the middle one.
     const sharing = columns % 2 === 1 && last < columns ? Math.min(room / (rows * NEST.height), (2 * across) / (POND.width + NEST.width)) : 0
@@ -215,7 +220,7 @@ function insideFullClearing(width: number, nestCount: number, top: number): Insi
   }
   const { size, columns, shared } = best
   const rows = Math.ceil(nestCount / columns)
-  const across = width / columns
+  const across = open / columns
   // What is left over goes between the rows.
   const pondRoom = shared ? 0 : POND.height * size
   const down = Math.min((room - pondRoom) / rows, NEST.height * size * 1.25)
@@ -230,7 +235,7 @@ function insideFullClearing(width: number, nestCount: number, top: number): Insi
       const left = Math.ceil(inRow / 2)
       column = at < left ? middle - left + at : middle + 1 + at - left
     }
-    return { x: (column + 0.5) * across, y: start + down * row + (down - NEST.height * size) / 2 + NEST.above * size }
+    return { x: side + (column + 0.5) * across, y: start + down * row + (down - NEST.height * size) / 2 + NEST.above * size }
   })
   const pondY = shared ? nests.at(-1)!.y + 20 * size : HEIGHT - 14 - (POND.height / 2) * size
   return { size, nests, pond: { x: width / 2, y: pondY } }
@@ -244,7 +249,7 @@ export interface Seat extends Point {
 export function seatsFromAbove(nestCount: number): Seat[] {
   const row = (count: number, across: number, y: number, size: number): Seat[] =>
     Array.from({ length: count }, (_, i) => ({ x: (i - (count - 1) / 2) * (across / count), y, size }))
-  if (nestCount <= 4) return row(nestCount, nestCount === 2 ? 340 : 360, nestCount > 2 ? -8 : -16, Math.min(0.72, 1.85 / nestCount))
+  if (!isCrowded(nestCount)) return row(nestCount, nestCount === 2 ? 340 : 360, nestCount > 2 ? -8 : -16, Math.min(0.72, 1.85 / nestCount))
   const size = Math.min(0.5, 1.72 / nestCount + 0.22)
   const back = Math.floor(nestCount / 2)
   return [...row(back, 320, -42, size), ...row(nestCount - back, 385, 24, size)]

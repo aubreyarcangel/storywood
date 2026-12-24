@@ -4,8 +4,9 @@
  *   npm run drafts
  *
  * A draft pattern, sentence, story or picture piece is left out of the live site. Buttons and spoken lines cannot be left out,
- * because the screens need them. So while any of those is a draft, no pattern is approved, or an approved pattern has no
- * approved sentence, the live site will not build, and Vercel keeps showing the version before it.
+ * because the screens need them. So while any of those is a draft, no pattern is approved, an approved pattern has no
+ * approved sentence, or it is in a clearing whose name is a draft, the live site will not build, and Vercel keeps showing the version
+ * before it.
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -28,7 +29,7 @@ interface WrittenSentence {
 }
 
 const isPattern = (file: string) => file.startsWith('patterns/')
-/** What `src/content/` hides when it is a draft. */
+/** What the live site can go without. `src/content/` hides it, or for the names of clearings, nothing uses them yet. */
 const canBeLeftOut = (file: string) => isPattern(file) || file === 'pieces.json' || file === 'new-clearing-names.json' || (file.startsWith('stories/') && file !== 'stories/lines.json')
 
 export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; stops: string[] } {

@@ -26,7 +26,9 @@ async function answerAll(page: Page, spoken: () => Promise<string[]>, slip = fal
     await expect(page.getByRole('img', { name: `${done} of 6 questions done` })).toBeVisible()
     const kind = ['Tap', 'Make', 'Spell'][Math.floor(done / 2)]!
     const asks = async () => (await spoken()).filter((said) => said.startsWith(`${kind} `))
-    await expect.poll(async () => (await asks()).length).toBe((done % 2) + 1)
+    await expect
+      .poll(async () => ((await asks()).length === (done % 2) + 1 ? 'asked' : await spoken()), `question ${done + 1} is asked`)
+      .toBe('asked')
     await expectReadable(page, `a ${kind} question`)
     const word = (await asks()).at(-1)!.replace(/^\w+ (.*)\.$/, '$1')
     if (kind === 'Tap') {

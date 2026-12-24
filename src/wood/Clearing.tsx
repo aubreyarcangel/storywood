@@ -6,7 +6,7 @@ import { BackToWood } from '../ui/BackToWood'
 import { placeNames } from '../content/lines'
 import { Lantern } from './Lantern'
 import { hasLily, type LanternSpot } from './lanternSpot'
-import { HEIGHT, insideClearing, isTall } from './layout'
+import { HEIGHT, insideClearing, isCrowded, isTall } from './layout'
 import { InsideArt, NestArt, PondArt, TileArt } from './pictures'
 import { Tap } from './Tap'
 import { useWidth } from './useWidth'
@@ -45,15 +45,15 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
   const home = suggested ?? patterns.filter(({ id }) => hasMet(record, id)).at(-1) ?? patterns[0]
   const tall = isTall(width)
   // When the suggestion is somewhere else, the lantern waits by the way out.
-  const full = patterns.length > 4
-  let lit = { x: 128 * pixel, y: full ? 84 * pixel : Math.max(170, 80 * pixel) }
+  const crowded = isCrowded(patterns.length)
+  let lit = { x: 128 * pixel, y: crowded ? 84 * pixel : Math.max(170, 80 * pixel) }
   let lanternSize = tall ? 0.8 : 1.05
-  // A full clearing's first nests start just below the way out, so there the lantern is no taller than its button.
-  if (full) lanternSize = Math.min(lanternSize, 0.44 * pixel)
+  // A crowded clearing's first nests start just below the way out, so there the lantern is no taller than its button.
+  if (crowded) lanternSize = Math.min(lanternSize, 0.44 * pixel)
   if (lantern?.in === clearing) {
     const nest = nests[patterns.findIndex(({ id }) => id === lantern.by)]
     lit = nest ? { x: nest.x - 120 * size, y: nest.y + 66 * size } : { x: pond.x - 165 * size, y: pond.y + 26 * size }
-    if (full) {
+    if (crowded) {
       lanternSize = size * 0.8
       lit.x = Math.max(lit.x, 40 * size)
     }
