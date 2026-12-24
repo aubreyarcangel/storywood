@@ -160,5 +160,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Joining two copies of a child's progress dropped a miss, or a practice that misreading asked for | `tricky-words.test.ts` for words, `parts.test.ts` for patterns, checked or misread |
 | Reading first allowed four checks in a row | `offer.test.ts` |
 | Two finished stories would have gone live before the lessons that teach their words | `stories.test.ts`, `drafts.test.ts` |
+| Two story pictures had an arm with no body and a pig with three front legs | content 5, hands and feet, enlarged |
 | GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
 | Safari's engine crashed in tests when a recording was loaded and dropped at once | `fakeVoice.ts` loads none |
