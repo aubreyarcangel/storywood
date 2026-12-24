@@ -1,7 +1,7 @@
 {
   "id": "got-you",
   "title": "Got You!",
-  "approval": "draft",
+  "approval": "approved",
   "source": "Story Time, \"Hide and Seek\", the book with cat, dog, bed and van. Words unchanged; new title, because the old one cannot be read with these patterns.",
   "patterns": ["short-a", "short-vowels"],
   "trickyWords": ["the", "is", "to", "said", "you", "no"],
