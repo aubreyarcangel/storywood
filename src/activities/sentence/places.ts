@@ -29,9 +29,10 @@ interface Stand {
 }
 /**
  * `piece` is the picture to use, when it is not the one with the place's own name. `until` is how much of the place's width
- * is shown, when the rest runs off the card so that whoever is in it can be larger.
+ * is shown, when the rest runs off the card so that whoever is in it can be larger. `twoRows` is the rim's `y` for eight of
+ * something, when they need to be nearer the front.
  */
-export type Way = (Rim | Opening | Stand) & { piece?: string; until?: number }
+export type Way = (Rim | Opening | Stand) & { piece?: string; until?: number; twoRows?: number }
 
 const rim = (x: number, y: number, rx: number, ry: number, who: number): Rim => ({ how: 'rim', x, y, rx, ry, who })
 const door = (left: number, top: number, right: number, bottom: number): Opening => ({ how: 'door', left, top, right, bottom })
@@ -67,7 +68,7 @@ export const waysIn: Readonly<Record<string, Way>> = {
   pail: rim(0.5, 0.36, 0.34, 0.07, 66),
   pan: stand(0.42, 0.8, 58),
   plane: rim(0.52, 0.28, 0.13, 0.13, 48),
-  pond: rim(0.5, 0.56, 0.34, 0.08, 52),
+  pond: { ...rim(0.5, 0.56, 0.34, 0.08, 52), twoRows: 0.69 },
   pot: rim(0.5, 0.2, 0.33, 0.17, 60),
   robe: rim(0.5, 0.13, 0.16, 0.16, 72),
   school: door(0.35, 0.53, 0.65, 0.96),

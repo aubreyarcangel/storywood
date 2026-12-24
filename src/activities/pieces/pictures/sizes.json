@@ -964,8 +964,8 @@
     "height": 416
   },
   "plugged-lamp": {
-    "width": 318,
-    "height": 375
+    "width": 350,
+    "height": 337
   },
   "unplugged-fan": {
     "width": 294,
@@ -1012,12 +1012,12 @@
     "height": 367
   },
   "blue-comb": {
-    "width": 441,
-    "height": 297
+    "width": 437,
+    "height": 292
   },
   "red-comb": {
-    "width": 440,
-    "height": 297
+    "width": 437,
+    "height": 292
   },
   "gold-trophy": {
     "width": 388,
@@ -1048,11 +1048,11 @@
     "height": 280
   },
   "dolphin": {
-    "width": 317,
-    "height": 355
+    "width": 371,
+    "height": 416
   },
   "chameleon": {
-    "width": 317,
+    "width": 318,
     "height": 290
   },
   "thistle": {
@@ -1068,16 +1068,16 @@
     "height": 340
   },
   "comb": {
-    "width": 317,
-    "height": 213
+    "width": 316,
+    "height": 211
   },
   "whistle": {
     "width": 317,
     "height": 286
   },
   "crumbs": {
-    "width": 317,
-    "height": 264
+    "width": 301,
+    "height": 100
   },
   "phone": {
     "width": 211,
@@ -1103,10 +1103,6 @@
     "width": 463,
     "height": 416
   },
-  "peeled-orange": {
-    "width": 448,
-    "height": 415
-  },
   "school": {
     "width": 565,
     "height": 417
@@ -1114,6 +1110,10 @@
   "sleigh": {
     "width": 686,
     "height": 416
+  },
+  "peeled-orange": {
+    "width": 900,
+    "height": 913
   },
   "apple": {
     "width": 318,
