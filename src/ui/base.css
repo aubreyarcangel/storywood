@@ -19,6 +19,7 @@
   /* Felt and maple. Each color shows until its picture arrives. `npm run felt` makes the felt and the thread. */
   --felt: #faf4e6 url('./pictures/felt-cream.webp') 0 0 / 200px;
   --felt-dark: #1f4a3d url('./pictures/felt-spruce.webp') 0 0 / 200px;
+  --water: #8fc3e4 url('./pictures/felt-water.webp') 0 0 / 200px;
   --maple: url('../wood/pictures/tile.webp');
   --maple-rim: #e9c98f;
   --lift: 0 2px 2px rgb(20 30 20 / 22%), 0 8px 14px rgb(20 30 20 / 24%);

@@ -38,14 +38,6 @@
   box-shadow: 0 0 0 5px var(--maple-rim), 0 0 0 7px var(--tile-edge), var(--lift);
 }
 
-/* A phone on its side has little room under the trees. */
-@media (max-height: 30rem) {
-  .hear-button {
-    width: 4.5rem;
-    height: 4.5rem;
-  }
-}
-
 .hear-button:disabled {
   opacity: 0.35;
 }
@@ -111,6 +103,7 @@
 .tricky-word,
 .pattern-letters,
 .sentence,
+.sentence-line,
 .end-word {
   --thread: url('./pictures/thread-gold.svg');
   position: relative;
@@ -128,6 +121,7 @@
 .tricky-word::after,
 .pattern-letters::after,
 .sentence::after,
+.sentence-line::after,
 .end-word::after {
   content: '';
   position: absolute;
@@ -146,6 +140,7 @@
   .tricky-word,
   .pattern-letters,
   .sentence,
+  .sentence-line,
   .end-word {
     border-radius: 15px;
   }
@@ -157,6 +152,7 @@
   .tricky-word::after,
   .pattern-letters::after,
   .sentence::after,
+  .sentence-line::after,
   .end-word::after {
     inset: -3.75px;
     border-width: 25px;
@@ -214,7 +210,8 @@
 
 /* The picture of a maple block, stretched in the middle so that its corners stay round. */
 .board::before,
-.tile::before {
+.tile::before,
+.word-tile::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -418,4 +415,29 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
+}
+
+/* A phone on its side is short. The board and all its letters must show at once. */
+@media (max-height: 30rem) {
+  .question {
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+  }
+
+  .hear-button {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .board {
+    padding: 0.5rem 0.85rem;
+  }
+
+  .tray {
+    min-height: 4.5rem;
+  }
+
+  .tile {
+    height: 4.5rem;
+  }
 }
