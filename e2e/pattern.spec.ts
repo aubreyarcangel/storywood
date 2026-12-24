@@ -441,9 +441,9 @@ test('a long word fits its card, without making it wider than the other', async 
 
 test('changing a long word keeps the board on the screen', async ({ page }) => {
   await giveVoice(page)
-  // Always the same two chains. The second one is snow, snowman, snowball.
+  // Always the same two chains. The first one is snow, snowman, snowball: a chain with more new words comes before one with fewer.
   await page.addInitScript(() => (Math.random = () => 0))
-  await openAfter(page, 'joined', 3)
+  await openAfter(page, 'joined', 1)
   const fits = async (word: string) => {
     const board = page.getByRole('img', { name: word, exact: true })
     for (const size of SMALL_SCREENS) {
