@@ -145,14 +145,17 @@ def stretch(audio, starts, sounds, lower=1.0, held_vowel=HELD_VOWEL):
     return said, [int(np.interp(start / STEP, np.arange(count), place[:-1]) * STEP) for start in starts]
 
 
-def phonemes_of(sounds, vowel=None):
-    """One string for each sound. The first vowel is stressed. `vowel` says it another way."""
-    out, stressed = [], False
+def phonemes_of(sounds, vowel=None, stress=1):
+    """One string for each sound. `vowel` says the first vowel another way. `stress` counts the vowels up to the stressed one: with
+    the first one stressed, Kokoro said only the "en" of *enjoy*."""
+    out, vowels = [], 0
     for sound in sounds:
         phonemes = VOWELS.get(sound) or CONSONANTS[sound]
-        if sound in VOWELS and not stressed:
-            phonemes, stressed = (vowel or phonemes), True
-            phonemes = phonemes.replace('j', 'jˈ') if phonemes.startswith('j') else 'ˈ' + phonemes
+        if sound in VOWELS:
+            vowels += 1
+            phonemes = vowel if vowel and vowels == 1 else phonemes
+            if vowels == stress:
+                phonemes = phonemes.replace('j', 'jˈ') if phonemes.startswith('j') else 'ˈ' + phonemes
         out.append(phonemes)
     return out
 
@@ -160,8 +163,8 @@ def phonemes_of(sounds, vowel=None):
 def sound_out(kokoro, sounds, **take):
     """The word sounded out, and where each of its sounds starts."""
     first_vowel = next(sound for sound in sounds if sound in VOWELS)
-    take = {'speed': 0.75, 'vowel': None, 'lower': 1.0, 'held_vowel': HELD_VOWEL} | (take or SAID.get(first_vowel, {}))
-    parts = phonemes_of(sounds, take['vowel'])
+    take = {'speed': 0.75, 'vowel': None, 'lower': 1.0, 'held_vowel': HELD_VOWEL, 'stress': 1} | (take or SAID.get(first_vowel, {}))
+    parts = phonemes_of(sounds, take['vowel'], take['stress'])
     audio, places = kokoro.say(LEAD + ''.join(parts) + '.', take['speed'])
     first = len(LEAD)
     starts = [int(places[first + sum(map(len, parts[:i]))]) - AHEAD for i in range(len(parts) + 1)]

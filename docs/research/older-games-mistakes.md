@@ -133,6 +133,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | "a and i together say eh" was heard as "say ah", the wrong sound | `pronounce.test.ts` |
 | "s and h together" sounded rude | `pronounce.test.ts`, `tools/voice/listen.py` run by hand |
 | A recording in the list had no file | `clips.test.ts` |
+| *Enjoy*, sounded out, stopped after "en", and its last letters lit in silence | `clips.test.ts` |
+| *Cook*, sounded out, sounded rude to one listener and right to another | voice, "Checking" |
 
 ### iPad
 
