@@ -20,7 +20,7 @@ design interview, so read it first.
 ## Code
 
 `npm run dev` runs the app. `npm run check` runs the types, lint, unit tests and build. `npm run e2e` plays through the app
-at iPad and phone size. Run both before pushing.
+at iPad and phone size. Run both before pushing. GitHub's check also plays it in Safari's engine: `SAFARI=1 npm run e2e`.
 `npm run one-page` builds a page that can be hosted anywhere, in `dist-page/`, to share before there is a live site.
 `npm run drafts` prints what the live site would leave out, and what stops it from going live (`docs/hosting.md`).
 `npm run voice:list` prints everything to record for the pattern lessons.
