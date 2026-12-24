@@ -1,0 +1,121 @@
+import type { PatternId, Sentence, WrongPicture } from '../../content/types'
+import { isLiving, notBuiltWith } from '../../content/building'
+import { shuffle } from '../shuffle'
+import type { SentenceAnswered } from './round'
+
+/** With the extra one this makes eight tiles, as many as a phone shows at once. */
+const MOST_WORDS = 7
+
+/** The word that does not belong, and the word it could be taken for. */
+export type ExtraWord = Pick<WrongPicture, 'from' | 'to'>
+
+/** A sentence being built from its own words and one extra. */
+export interface Build {
+  sentence: Sentence
+  extra: ExtraWord
+  /** Every word on offer, in the order shown. */
+  tiles: readonly string[]
+  /** For each place in the sentence, which tile is there. */
+  board: readonly (number | undefined)[]
+  /** `wrong` is a full board that is not the sentence, for the moment before its tiles go back. */
+  phase: 'building' | 'wrong' | 'done'
+  misses: number
+  /** The first full board. */
+  firstAnswer?: { right: boolean; misread: boolean }
+}
+
+export type BuildAction = { type: 'place'; tile: number } | { type: 'take'; place: number } | { type: 'put back' }
+
+const wordsOf = ({ text }: Sentence) => text.replace(/[^A-Za-z' ]/g, '').split(' ')
+/** "the" for "The" is still the right word. */
+const same = (a: string | undefined, b: string | undefined) => a?.toLowerCase() === b?.toLowerCase()
+
+/**
+ * The extra words that may be offered with this sentence, or none when it cannot be built. Only one order may fit the
+ * picture, and no order may be unkind, so there is never more than one person or animal among the tiles.
+ */
+export function extraWords(sentence: Sentence): ExtraWord[] {
+  const words = wordsOf(sentence).map((word) => word.toLowerCase())
+  if (words.length > MOST_WORDS || words.some((word) => notBuiltWith.has(word)) || words.filter(isLiving).length > 1) return []
+  return sentence.wrong.filter(({ to }) => !isLiving(to) && !notBuiltWith.has(to) && !words.includes(to)).map(({ from, to }) => ({ from, to }))
+}
+
+export function startBuild(sentence: Sentence, extra: ExtraWord, random: () => number): Build {
+  const words = wordsOf(sentence)
+  // Beside the capital of "He", a small "she" would give itself away.
+  const shown = same(words[0], extra.from) ? extra.to[0]!.toUpperCase() + extra.to.slice(1) : extra.to
+  let tiles = shuffle([...words, shown], random)
+  // Never handed over already in order.
+  if (words.every((word, i) => same(word, tiles.filter((tile) => tile !== shown)[i]))) tiles = tiles.reverse()
+  return { sentence, extra, tiles, board: words.map(() => undefined), phase: 'building', misses: 0 }
+}
+
+/** How many words from the start are right. */
+export function rightSoFar({ sentence, tiles, board }: Build): number {
+  const wrongAt = wordsOf(sentence).findIndex((word, i) => !same(word, tiles[board[i] ?? -1]))
+  return wrongAt < 0 ? board.length : wrongAt
+}
+
+/** Taps that make no sense right now change nothing. */
+export function playBuild(build: Build, action: BuildAction): Build {
+  const { tiles, board, phase, extra } = build
+  switch (action.type) {
+    case 'place': {
+      const place = board.indexOf(undefined)
+      if (phase !== 'building' || place < 0 || !(action.tile in tiles) || board.includes(action.tile)) return build
+      const after = { ...build, board: board.map((tile, i) => (i === place ? action.tile : tile)) }
+      if (after.board.includes(undefined)) return after
+      const right = rightSoFar(after) === board.length
+      const leftOut = tiles.find((_, tile) => !after.board.includes(tile))
+      const firstAnswer = build.firstAnswer ?? { right, misread: !right && same(leftOut, extra.from) }
+      return right ? { ...after, firstAnswer, phase: 'done' } : { ...after, firstAnswer, phase: 'wrong', misses: build.misses + 1 }
+    }
+    case 'take':
+      if (phase !== 'building' || board[action.place] === undefined) return build
+      return { ...build, board: board.map((tile, place) => (place === action.place ? undefined : tile)) }
+    case 'put back': {
+      if (phase !== 'wrong') return build
+      const kept = rightSoFar(build)
+      return { ...build, phase: 'building', board: board.map((tile, place) => (place < kept ? tile : undefined)) }
+    }
+  }
+}
+
+/** After two misses, the tile to use next. None while something on the board is wrong. */
+export function shownTile(build: Build): number | undefined {
+  const place = build.board.indexOf(undefined)
+  if (build.phase !== 'building' || build.misses < 2 || rightSoFar(build) !== place) return undefined
+  const word = wordsOf(build.sentence)[place]
+  const free = build.tiles.flatMap((tile, i) => (same(tile, word) && !build.board.includes(i) ? [i] : []))
+  return free.find((i) => build.tiles[i] === word) ?? free[0]
+}
+
+/** What the reading record is told, from the first full board on. */
+export function answerOfBuild({ sentence, extra, firstAnswer }: Build, patternsIn: (word: string) => PatternId[]): SentenceAnswered | undefined {
+  if (!firstAnswer) return undefined
+  return {
+    type: 'sentence answered',
+    sentence: sentence.id,
+    // As with choosing a picture, everything needed to answer is on the screen.
+    answer: firstAnswer.right ? 'right' : 'missed',
+    // Words in the wrong order say nothing against a pattern.
+    misread: firstAnswer.misread ? patternsIn(extra.from) : [],
+  }
+}
+
+/** Every sentence that can be built, for the owner to read before a child does. */
+export function everyBuiltSentence(sentences: readonly Sentence[]): string {
+  const rows = sentences.flatMap((sentence) => {
+    const extras = extraWords(sentence)
+    return extras.length > 0 ? [`| ${sentence.text} | ${extras.map(({ to }) => to).join(', ')} |`] : []
+  })
+  return `# Every sentence a child can build
+
+The tests write this file. A child sees the picture and the sentence's own words mixed up, with one extra word that does not belong.
+Each extra word is one that the sentence's wrong pictures already use. Sentences that are not here are only for reading.
+
+| Sentence | Extra word, one of |
+|---|---|
+${rows.join('\n')}
+`
+}
