@@ -77,7 +77,7 @@ The first version has six patterns: short *a*, the other short vowels, *sh*, mag
 - The teaching rules and the reading record are plain TypeScript with no screen code in them, so they can be tested alone.
 - Vitest for those rules, and Playwright for playing through the app at iPad size.
 - Progress is saved on the device, with a backup file. Saving goes through one module, so syncing can be added there.
-- The repository is public, so its automated checks on GitHub's standard machines are free.
+- The repository is public, so its automated checks on GitHub's standard machines are free. It may become private later, so they are kept few (`AGENTS.md`).
 
 ## Later, not now
 
