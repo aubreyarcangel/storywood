@@ -62,8 +62,8 @@ What is after "Changes" replaces the thing it differs from. The name of every ca
 
 Of the 226 cards that these sentences use, 172 are drawn for this list. The other 54 exist already or belong to earlier lessons. They are marked "shared": use those.
 
-Who is who: she is the dog and he is the cat. The baker is the pig in his apron and flat hat, the cook is the moose in his apron and tall hat, and the doctor is the goose in her
-coat. The pig, moose and goose without those clothes are plain animals, so never leave the clothes off a baker, cook or doctor, or put them on anyone else.
+Who is who: she is the dog and he is the cat. The baker is the pig in his apron and flat hat, the cook is the same pig, never the moose, and the doctor is the goose in her
+coat. The pig and goose without those clothes are plain animals, so never leave the clothes off a baker, cook or doctor, or put them on anyone else, and never ask a child to tell a cook from a baker.
 
 **67.**
 - 9: shared.
