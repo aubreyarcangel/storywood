@@ -463,6 +463,22 @@
     "width": 560,
     "height": 560
   },
+  "goat-can-join-goose-in-pool": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-can-feed-goose-in-pool": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-can-join-moose-in-pool": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-can-join-goose-in-car": {
+    "width": 560,
+    "height": 560
+  },
   "fawn-can-yawn-on-lawn": {
     "width": 560,
     "height": 560
@@ -572,6 +588,22 @@
     "height": 560
   },
   "magpie-can-bake-cake": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-and-cow-run-in-field": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-and-crow-run-in-field": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-and-cow-sleep-in-field": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-and-cow-run-in-barn": {
     "width": 560,
     "height": 560
   },
