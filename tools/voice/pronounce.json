@@ -221,7 +221,7 @@
     "whistles": "after yes 1.0",
     "e, i, g, h together can say ay: eight.": "after yes 0.75",
     "e, i, g, h can say ay. The g and h are quiet.": "after yes 0.75",
-    "Drag n, e, s, s to the end.": 0.8,
+    "Drag n, e, s, s to the end.": 0.9,
     "At the end, it has ness.": 0.85
   },
   "lines": {
@@ -682,7 +682,7 @@
     "Look for n, e, s, s at the end.": "Look for [n](/ˈɛn/), [e](/ˈi/), [s](/ˈɛs/), [s](/ˈɛs/) at the end.",
     "At the end, it has ness.": "At the end, it has [ness](/nˈɛs/).",
     "It has ly at the end, not ness.": "It has [ly](/lˈi/) at the end, not [ness](/nˈɛs/).",
-    "Drag n, e, s, s to the end.": "Drag [n](/ˈɛn/), [e](/ˈi/), [s](/ˈɛs/), [s](/ˈɛs/) to the end.",
+    "Drag n, e, s, s to the end.": "Drag [n](/ˈɛn/), [e](/ˈi/), [s](/ˈɛs/), [s](/ˈɛs/), [to](/tə/) [the](/ði/) end.",
     "Take n, e, s, s away.": "Take [n](/ˈɛn/), [e](/ˈi/), [s](/ˈɛs/), [s](/ˈɛs/) away.",
     "Surprise! A rule breaker! In lioness, the n belongs to lion, so ness is not a part you can take off. Tap it to hear it.": "Surprise! A rule breaker! In lioness, the [n](/ˈɛn/) belongs to lion, so [ness](/nˈɛs/) is not a part you can take off. Tap it to hear it.",
     "Tap is.": "Tap [is](/ˈɪz/).",

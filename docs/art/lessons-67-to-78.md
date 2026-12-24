@@ -1,9 +1,9 @@
 # The pictures for lessons 67 to 78
 
-Not started. Lessons 31 to 54 come first, then 55 to 66, because these use their pictures. The words and sentences are approved. The pictures are not:
+The pieces are being drawn. The cards wait for lessons 31 to 66, because they use their pictures. The words and sentences are approved. The pictures are not:
 the owner sees them before they go live.
 
-They are made with the free picture tool on our own machine: 12 creatures, 33 pieces, 146 sentence cards and three pictures for the long words clearing. Code adds sound lines to 11 more. Another 66 cards
+They are made with the free picture tool on our own machine: 12 creatures, 30 pieces, 146 sentence cards and three pictures for the long words clearing. Code adds sound lines to 11 more. Another 66 cards
 are shared with earlier lessons under the same name, so make those once, with the earlier lesson. The rest of the sentences are put together by the app
 from pieces. `content/patterns/` holds every picture's name, in each sentence's `picture` and `wrong`. If a picture here already exists, skip it.
 
@@ -12,8 +12,9 @@ words, letters, numbers or music notes, except the notes this file asks for.
 
 **There is no royalty in Storywood: no king, queen, prince or princess, no crown and no castle.**
 
-**Nobody is drawn by habit.** Doctors, farmers, painters, pilots and sailors are women. Teachers and bakers are men. The swimmer is a girl. The cook is a woman. The mechanic in
-lesson 71 is a woman. Women and girls, such as the daughter in lesson 73, often wear pants.
+**There are no people in Storywood, only animals, and animals do the jobs** (the owner, 2026-12-24). Draw no person from this list. The sentences that have
+people in them are being rewritten, so leave every card with a person until the new sentence is in. The animals with jobs, the mechanic included, are drawn
+with lessons 55 to 66.
 
 ## 1. Creatures
 
@@ -38,10 +39,10 @@ The dolphin and the chameleon are in sentences too: cut the grown one out as a p
 
 ## 2. Pieces
 
-Draw these 33. One thing each, on white, with a flat drawing as the guide for anything the app puts something into or onto.
+These 30. One thing each, on white, with a flat drawing as the guide for anything the app puts something into or onto.
 
-- **Animals and people (8):** elephant (gray-blue, big ears, no tusks); lamb (small, white and curly, plainly younger than the sheep); mechanic (a woman in blue overalls, dark skin, a
-  plum headscarf, no name badge); the puppy playing, the pig playing and the fox playing (front down, tail up, laughing); "we" (the app's "he" and "she" side by side, waving, one piece). The cook awake is the approved cook, a woman, already made.
+- **Animals (5):** elephant (already drawn, in `src/wood/pictures`); lamb (small, white and curly, plainly younger than the sheep); the puppy playing, the pig playing and the fox playing
+  (front down, tail up, laughing).
 - **Places (2):** school (maple, a bell on the roof, a very big open doorway, no sign); sleigh (plum, gold runners, open top, empty).
 - **Things (13):** thistle (a round, purple, prickly flower on a green stem, plainly not the fern); phone (a flat one with a plain, dark screen); trophy (silver, two handles); comb (mustard, wide teeth); whistle (red, on a cord); crumbs (six, big, sewn onto one flat patch); anchor (navy);
   orchid (pink, in a small pot); photo (a print with a white edge: the cat, smiling); fitness ball (big, sky blue, with ridges round it, never red); sleeveless shirt (green); striped shirt (the same with long sleeves and stripes); peeled orange (segments showing, peel beside it).
