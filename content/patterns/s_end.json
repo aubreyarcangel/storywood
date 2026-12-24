@@ -1,7 +1,6 @@
 {
   "id": "s_end",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 21,
   "grade": "1",
   "label": "-s",

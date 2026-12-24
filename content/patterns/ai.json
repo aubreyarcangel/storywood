@@ -1,7 +1,6 @@
 {
   "id": "ai",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 26,
   "grade": "1",
   "label": "ai ay",

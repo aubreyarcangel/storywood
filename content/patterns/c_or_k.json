@@ -1,7 +1,6 @@
 {
   "id": "c_or_k",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 16,
   "grade": "1",
   "label": "c or k",

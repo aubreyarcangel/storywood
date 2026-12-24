@@ -1,7 +1,6 @@
 {
   "id": "ow",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 28,
   "grade": "1",
   "label": "ow oe",
