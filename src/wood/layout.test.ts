@@ -31,7 +31,8 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
     const { nests, pond, size } = insideClearing(width, count)
     expect(nests).toHaveLength(count)
     const boxes = [
-      ...nests.map(({ x, y }) => ({ x, y: y - 10 * size, w: 200 * size, h: 270 * size })),
+      // From the ears of the tallest creature, the grown mule, to the foot of the tile.
+      ...nests.map(({ x, y }) => ({ x, y: y - 33 * size, w: 200 * size, h: 316 * size })),
       { x: pond.x, y: pond.y, w: 300 * size, h: 116 * size },
     ]
     for (const box of boxes) {
