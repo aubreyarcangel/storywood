@@ -32,13 +32,22 @@ interview, so read it first. `docs/pattern-order.md` is the approved list of les
 - The owner said yes to this pull request.
 - The `code-review` skill has covered the whole branch. Each finding is fixed, or listed in the pull request with the reason.
 - The `pr` skill wrote the description, with screenshots of anything a person will see change.
-- The run named `check` passed on the last commit. Every push to an open pull request starts one, so do the rest of the testing on
-  your own machine and open the pull request when the work is finished. Safari's engine runs once, there, just before the merge.
+- `npm run ready` passed on your own machine, and then the run named `check` says `success` on the last commit. See Code for when it runs.
 
 ## Code
 
 `npm run dev` runs the app. `npm run check` runs the types, lint, unit tests and build. `npm run e2e` plays through the app
-at iPad and phone size. Run both before pushing. GitHub's check also plays it in Safari's engine: `SAFARI=1 npm run e2e`.
+at iPad and phone size. Run both before pushing. `npm run ready` does all of it and plays in Safari's engine too, on your own
+machine, in about six minutes. Run it before asking for a merge.
+
+GitHub's minutes will be limited once this repository is private, so its check runs once, just before a merge:
+
+- Open a pull request as a draft, which starts nothing. Mark it ready when the work is finished, reviewed, up to date with the default
+  branch and through `npm run ready`. After that every push starts the check again, so turn it back into a draft for more work.
+- Merge only when `check` says `success` on the last commit, and the default branch has not moved since. `skipped`, or no run at all, is
+  not a pass. Only a pull request whose every file is under `docs/`, or another path `check.yml` ignores, needs none.
+- Never add a temporary workflow or use GitHub's Mac machines, which cost ten times as much. Safari's engine runs on your own machine.
+
 `npm run one-page` builds a page, its large pictures and one file of recordings that can be hosted anywhere, in `dist-page/`, to share before there is a live site.
 `npm run drafts` prints what the live site would leave out, and what stops it from going live (`docs/hosting.md`).
 After changing `content/`, record what is new: `tools/voice/README.md`.

@@ -35,7 +35,7 @@ New stories have no quoted speech up to lesson 22, and at most two short spoken 
 `check.mjs` holds words to this with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that
 is kind after all, add the whole line to `allowed` there and say why. Add a word to the list whenever a read-through finds one it missed.
 
-### Read it through
+## Read it through
 
 The list does not know what a line means. Read each new line, and look at or imagine each picture, right and wrong, and ask:
 
@@ -52,3 +52,6 @@ A pattern marked `"waitsFor": "pictures"` is approved but its pictures are not a
 line once its sentences and creature have their pictures. A story can have the same line, until every page has its picture.
 
 `approval` is `draft` until the owner has read the file. Only the owner's yes makes it `approved`.
+
+A sentence has its own `approval`, apart from its pattern's, and counts as a draft without one. The live site shows it only when both
+are approved. A sentence that changes, or whose pictures change, goes back to `draft`.
