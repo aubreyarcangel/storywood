@@ -1,7 +1,6 @@
 {
   "id": "y_eye",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 33,
   "grade": "1",
   "label": "my",

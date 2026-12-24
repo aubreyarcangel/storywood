@@ -1,7 +1,6 @@
 {
   "id": "start3",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 31,
   "grade": "1",
   "label": "str spl",

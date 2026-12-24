@@ -1,7 +1,6 @@
 {
   "id": "igh",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 32,
   "grade": "1",
   "label": "igh",

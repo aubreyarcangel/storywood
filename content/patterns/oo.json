@@ -1,7 +1,6 @@
 {
   "id": "oo",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 41,
   "grade": "2",
   "label": "moon",
