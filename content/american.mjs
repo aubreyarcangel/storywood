@@ -30,6 +30,8 @@ const LOOKED_UP = {
   wind: 'W IH1 N D',
   thirty: 'TH ER1 T IY0',
   sunnier: 'S AH1 N IY0 ER0', // Merriam-Webster, under sunny
+  reuse: 'R IY0 Y UW1 Z', // Merriam-Webster, to do it. The noun ends in S
+  "wasn't": 'W AH1 Z AH0 N T', // Merriam-Webster gives this one first
 };
 /** Said near the vowel of its word and not in it, because this voice then sounds right. Three listeners heard each one as its word. */
 const TUNED = new Set(['met', 'step', 'send']);
@@ -48,7 +50,25 @@ function matches(ours, american) {
   return theirs.every((sound, i) => beforeR(i) || same(ours[i], bare(sound)[0]) || (/^(AH|IH)0$/.test(sound) && SOFT.has(ours[i])));
 }
 
-const known = (word) => LOOKED_UP[word] ?? dictionary[word];
+// Parts added to a word the dictionary has: it lacks *rewrap* and *seedless*, and has *wrap* and *seed*.
+const STARTS = { re: 'R IY0', un: 'AH0 N' };
+const ENDS = { less: 'L AH0 S', ness: 'N AH0 S', ing: 'IH0 NG' };
+function known(word) {
+  const found = LOOKED_UP[word] ?? dictionary[word];
+  // The n of *isn't* has no vowel letter, so the lessons write none.
+  if (found) return word.endsWith("n't") ? found.replace(/ AH0 N T$/, ' N T') : found;
+  for (const [start, sounds] of Object.entries(STARTS)) {
+    const rest = word.startsWith(start) && dictionary[word.slice(start.length)];
+    if (rest) return `${sounds} ${rest}`;
+  }
+  for (const [end, sounds] of Object.entries(ENDS)) {
+    const start = word.endsWith(end) && word.slice(0, -end.length);
+    const rest = start && (dictionary[start] ?? dictionary[start.replace(/i$/, 'y')]);
+    if (rest) return `${rest} ${sounds}`;
+  }
+  const one = word.endsWith('s') && dictionary[word.slice(0, -1)];
+  if (one && !/(S|Z|SH|ZH|CH|JH)$/.test(one)) return `${one} ${/(P|T|K|F|TH)$/.test(one) ? 'S' : 'Z'}`;
+}
 const soundsOf = (parts) => parts.split(' ').filter((part) => part !== '/').flatMap((part) => {
   const [spelling, sound] = part.replace('+', '').split(':');
   return (ARPABET[sound ?? USUAL_SOUND[spelling]] ?? '?').split(' ');
