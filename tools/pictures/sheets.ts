@@ -132,6 +132,9 @@ export const sets: readonly PictureSet[] = [
       ...pages('three-sheep', 10),
       ...pages('snail-mail', 10),
       ...pages('pig-and-the-wind', 10),
+      ...pages('the-long-string', 10),
+      ...pages('the-map-to-the-gold', 10),
+      ...pages('the-long-long-scarf', 10),
     ],
     sceneWidth: 1280,
   },
@@ -146,6 +149,7 @@ export const sets: readonly PictureSet[] = [
       'stories/things-3': ['bug', 'bus', 'van', 'shed'],
       'stories/things-4': ['snake', 'robe', 'rug', 'rose'],
       'stories/friends-1': ['elk', 'flag'],
+      'stories/friends-31': [['~', '~', 'lights'], ['~', '~', '~']],
       // The grown ones of the wood's creatures.
       'wood/creature-owl': ['~', '~', 'owl'],
       'creatures/creature-duck': ['~', '~', 'duck'],
