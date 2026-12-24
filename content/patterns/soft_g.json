@@ -1,0 +1,827 @@
+{
+  "id": "soft_g",
+  "approval": "draft",
+  "waitsFor": "pictures",
+  "order": 51,
+  "grade": "2",
+  "label": "ge gi",
+  "spokenName": "g before e, i or y.",
+  "clearing": "magic-e",
+  "example": "page",
+  "graphemes": [
+    "g",
+    "ge"
+  ],
+  "source": "Spell Book, where the owner approved it, without cage, engine, strange and village. New here: gems, stage, large, barge, hinge, fringe, magic, gerbil, stagecoach, three word pairs, three chains and the sentences",
+  "lesson": {
+    "lines": [
+      "g before e, i or y often says juh: gem, page, giraffe."
+    ],
+    "words": [
+      "gem",
+      "page",
+      "giraffe"
+    ]
+  },
+  "ruleBreakers": [
+    "get",
+    "girl",
+    "gift",
+    "give"
+  ],
+  "otherSound": null,
+  "sounds": [
+    "j"
+  ],
+  "words": [
+    "gem",
+    "gems",
+    "age",
+    "page",
+    "stage",
+    "huge",
+    "large",
+    "barge",
+    "hinge",
+    "fringe",
+    "magic",
+    "giraffe",
+    "gerbil",
+    "orange",
+    "stagecoach"
+  ],
+  "pairs": [
+    {
+      "word": "huge",
+      "other": "hug"
+    },
+    {
+      "word": "page",
+      "other": "pay"
+    },
+    {
+      "word": "stage",
+      "other": "stay"
+    },
+    {
+      "word": "barge",
+      "other": "bark"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "page",
+        "others": [
+          "pay",
+          "pail",
+          "paint"
+        ]
+      },
+      {
+        "word": "gem",
+        "others": [
+          "gum",
+          "game",
+          "jam"
+        ]
+      },
+      {
+        "word": "huge",
+        "others": [
+          "hug",
+          "hut",
+          "house"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "gum",
+      "steps": [
+        {
+          "word": "gem",
+          "decoy": "o"
+        },
+        {
+          "word": "gems",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "age",
+      "steps": [
+        {
+          "word": "page",
+          "decoy": "d"
+        }
+      ]
+    },
+    {
+      "start": "barge",
+      "steps": [
+        {
+          "word": "large",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "hug",
+      "steps": [
+        {
+          "word": "huge",
+          "decoy": "b"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "gem",
+      "tiles": [
+        "k",
+        "g",
+        "m",
+        "e"
+      ]
+    },
+    {
+      "word": "gems",
+      "tiles": [
+        "g",
+        "s",
+        "m",
+        "v",
+        "e"
+      ]
+    },
+    {
+      "word": "age",
+      "tiles": [
+        "a",
+        "e",
+        "g",
+        "v"
+      ]
+    },
+    {
+      "word": "page",
+      "tiles": [
+        "g",
+        "a",
+        "e",
+        "t",
+        "p"
+      ]
+    },
+    {
+      "word": "stage",
+      "tiles": [
+        "z",
+        "a",
+        "e",
+        "t",
+        "g",
+        "s"
+      ]
+    },
+    {
+      "word": "huge",
+      "tiles": [
+        "u",
+        "h",
+        "z",
+        "e",
+        "g"
+      ]
+    },
+    {
+      "word": "large",
+      "tiles": [
+        "r",
+        "m",
+        "e",
+        "a",
+        "g",
+        "l"
+      ]
+    },
+    {
+      "word": "barge",
+      "tiles": [
+        "r",
+        "a",
+        "g",
+        "e",
+        "k",
+        "b"
+      ]
+    },
+    {
+      "word": "hinge",
+      "tiles": [
+        "e",
+        "i",
+        "n",
+        "h",
+        "p",
+        "g"
+      ]
+    },
+    {
+      "word": "fringe",
+      "tiles": [
+        "i",
+        "g",
+        "r",
+        "z",
+        "n",
+        "f",
+        "e"
+      ]
+    },
+    {
+      "word": "magic",
+      "tiles": [
+        "a",
+        "m",
+        "t",
+        "i",
+        "g",
+        "c"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "soft_g-1",
+      "approval": "draft",
+      "text": "The giraffe is on the stage.",
+      "pattern": "soft_g",
+      "patternWords": [
+        "giraffe",
+        "stage"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "soft_g"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "giraffe",
+        "relation": "on",
+        "place": "stage"
+      },
+      "wrong": [
+        {
+          "from": "giraffe",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "on",
+            "place": "stage"
+          }
+        },
+        {
+          "from": "giraffe",
+          "to": "girl",
+          "picture": {
+            "kind": "scene",
+            "who": "girl",
+            "relation": "on",
+            "place": "stage"
+          }
+        },
+        {
+          "from": "stage",
+          "to": "beach",
+          "picture": {
+            "kind": "scene",
+            "who": "giraffe",
+            "relation": "on",
+            "place": "beach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_g-2",
+      "approval": "draft",
+      "text": "The gem is in the box.",
+      "pattern": "soft_g",
+      "patternWords": [
+        "gem"
+      ],
+      "needs": [
+        "short-vowels",
+        "soft_g"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "gem",
+        "relation": "in",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "gem",
+          "to": "jam",
+          "picture": {
+            "kind": "scene",
+            "who": "jam",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "gem",
+          "to": "ham",
+          "picture": {
+            "kind": "scene",
+            "who": "ham",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bowl",
+          "picture": {
+            "kind": "scene",
+            "who": "gem",
+            "relation": "in",
+            "place": "bowl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_g-3",
+      "approval": "draft",
+      "text": "The gerbil has a gem.",
+      "pattern": "soft_g",
+      "patternWords": [
+        "gerbil",
+        "gem"
+      ],
+      "needs": [
+        "short-vowels",
+        "er",
+        "soft_g"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "gerbil",
+        "relation": "has",
+        "place": "gem"
+      },
+      "wrong": [
+        {
+          "from": "gerbil",
+          "to": "goose",
+          "picture": {
+            "kind": "scene",
+            "who": "goose",
+            "relation": "has",
+            "place": "gem"
+          }
+        },
+        {
+          "from": "gem",
+          "to": "drum",
+          "picture": {
+            "kind": "scene",
+            "who": "gerbil",
+            "relation": "has",
+            "place": "drum"
+          }
+        },
+        {
+          "from": "gem",
+          "to": "jar",
+          "picture": {
+            "kind": "scene",
+            "who": "gerbil",
+            "relation": "has",
+            "place": "jar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_g-4",
+      "approval": "draft",
+      "text": "The orange is on the plate.",
+      "pattern": "soft_g",
+      "patternWords": [
+        "orange"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "or",
+        "soft_g"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "orange",
+        "relation": "on",
+        "place": "plate"
+      },
+      "wrong": [
+        {
+          "from": "orange",
+          "to": "corn",
+          "picture": {
+            "kind": "scene",
+            "who": "corn",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "orange",
+          "to": "purse",
+          "picture": {
+            "kind": "scene",
+            "who": "purse",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "desk",
+          "picture": {
+            "kind": "scene",
+            "who": "orange",
+            "relation": "on",
+            "place": "desk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_g-5",
+      "approval": "draft",
+      "text": "The gerbil is in the boat.",
+      "pattern": "soft_g",
+      "patternWords": [
+        "gerbil"
+      ],
+      "needs": [
+        "short-vowels",
+        "oa",
+        "er",
+        "soft_g"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "gerbil",
+        "relation": "in",
+        "place": "boat"
+      },
+      "wrong": [
+        {
+          "from": "gerbil",
+          "to": "goose",
+          "picture": {
+            "kind": "scene",
+            "who": "goose",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "gerbil",
+          "to": "bird",
+          "picture": {
+            "kind": "scene",
+            "who": "bird",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "gerbil",
+            "relation": "in",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_g-6",
+      "approval": "draft",
+      "text": "The gerbil has a large hat.",
+      "pattern": "soft_g",
+      "patternWords": [
+        "gerbil",
+        "large"
+      ],
+      "needs": [
+        "short-a",
+        "ar",
+        "er",
+        "soft_g"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "gerbil",
+        "relation": "has",
+        "place": "large-hat"
+      },
+      "wrong": [
+        {
+          "from": "gerbil",
+          "to": "girl",
+          "picture": {
+            "kind": "scene",
+            "who": "girl",
+            "relation": "has",
+            "place": "large-hat"
+          }
+        },
+        {
+          "from": "large",
+          "to": "small",
+          "picture": {
+            "kind": "scene",
+            "who": "gerbil",
+            "relation": "has",
+            "place": "small-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "horn",
+          "picture": {
+            "kind": "scene",
+            "who": "gerbil",
+            "relation": "has",
+            "place": "large-horn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_g-7",
+      "approval": "draft",
+      "text": "The giraffe is in the barn.",
+      "pattern": "soft_g",
+      "patternWords": [
+        "giraffe"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ar",
+        "soft_g"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "giraffe",
+        "relation": "in",
+        "place": "barn"
+      },
+      "wrong": [
+        {
+          "from": "giraffe",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "in",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "boat",
+          "picture": {
+            "kind": "scene",
+            "who": "giraffe",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "bath",
+          "picture": {
+            "kind": "scene",
+            "who": "giraffe",
+            "relation": "in",
+            "place": "bath"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_g-8",
+      "approval": "draft",
+      "text": "The red gem is on the book.",
+      "pattern": "soft_g",
+      "patternWords": [
+        "gem"
+      ],
+      "needs": [
+        "short-vowels",
+        "oobook",
+        "soft_g"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "red-gem",
+        "relation": "on",
+        "place": "book"
+      },
+      "wrong": [
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "green-gem",
+            "relation": "on",
+            "place": "book"
+          }
+        },
+        {
+          "from": "gem",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "red-bell",
+            "relation": "on",
+            "place": "book"
+          }
+        },
+        {
+          "from": "book",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "red-gem",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_g-9",
+      "approval": "draft",
+      "text": "The giraffe and the gerbil sing on the stage.",
+      "pattern": "soft_g",
+      "patternWords": [
+        "giraffe",
+        "gerbil",
+        "stage"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "ng",
+        "start-blends",
+        "er",
+        "soft_g"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "giraffe-and-gerbil-sing-on-stage"
+      },
+      "wrong": [
+        {
+          "from": "giraffe",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-and-gerbil-sing-on-stage"
+          }
+        },
+        {
+          "from": "gerbil",
+          "to": "goose",
+          "picture": {
+            "kind": "drawn",
+            "id": "giraffe-and-goose-sing-on-stage"
+          }
+        },
+        {
+          "from": "sing",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "giraffe-and-gerbil-nap-on-stage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_g-10",
+      "approval": "draft",
+      "text": "The gerbil can hold a large gem.",
+      "pattern": "soft_g",
+      "patternWords": [
+        "gerbil",
+        "large",
+        "gem"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "old",
+        "ar",
+        "er",
+        "soft_g"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "gerbil-can-hold-large-gem"
+      },
+      "wrong": [
+        {
+          "from": "gerbil",
+          "to": "girl",
+          "picture": {
+            "kind": "drawn",
+            "id": "girl-can-hold-large-gem"
+          }
+        },
+        {
+          "from": "large",
+          "to": "small",
+          "picture": {
+            "kind": "drawn",
+            "id": "gerbil-can-hold-small-gem"
+          }
+        },
+        {
+          "from": "gem",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "gerbil-can-hold-large-bell"
+          }
+        }
+      ]
+    }
+  ]
+}

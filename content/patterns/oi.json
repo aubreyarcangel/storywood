@@ -1,0 +1,873 @@
+{
+  "id": "oi",
+  "approval": "draft",
+  "waitsFor": "pictures",
+  "order": 43,
+  "grade": "2",
+  "label": "oi oy",
+  "spokenName": "o, i, and o, y.",
+  "clearing": "gliding-vowels",
+  "example": "coin",
+  "graphemes": [
+    "oi",
+    "oy"
+  ],
+  "source": "Spell Book, where the owner approved it, without spoil. New here: joining, pointing, coins, foil, cowboy, two word pairs, three chains and the sentences",
+  "lesson": {
+    "lines": [
+      "o and i say oy, as in coin. At the end, o and y say oy: boy."
+    ],
+    "words": [
+      "coin",
+      "toy",
+      "boy"
+    ]
+  },
+  "ruleBreakers": [
+    "going",
+    "doing"
+  ],
+  "otherSound": null,
+  "sounds": [
+    "oy"
+  ],
+  "words": [
+    "coin",
+    "coins",
+    "oil",
+    "boil",
+    "soil",
+    "foil",
+    "join",
+    "joining",
+    "point",
+    "pointing",
+    "boy",
+    "boys",
+    "toy",
+    "toys",
+    "joy",
+    "enjoy",
+    "cowboy"
+  ],
+  "pairs": [
+    {
+      "word": "toy",
+      "other": "toe"
+    },
+    {
+      "word": "soil",
+      "other": "sail"
+    },
+    {
+      "word": "boil",
+      "other": "bowl"
+    },
+    {
+      "word": "coin",
+      "other": "cone"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "coin",
+        "others": [
+          "cone",
+          "corn",
+          "can"
+        ]
+      },
+      {
+        "word": "boil",
+        "others": [
+          "bowl",
+          "ball",
+          "bell"
+        ]
+      },
+      {
+        "word": "toy",
+        "others": [
+          "toe",
+          "tea",
+          "tray"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "toy",
+      "steps": [
+        {
+          "word": "boy",
+          "decoy": "d"
+        },
+        {
+          "word": "joy",
+          "decoy": "v"
+        }
+      ]
+    },
+    {
+      "start": "oil",
+      "steps": [
+        {
+          "word": "boil",
+          "decoy": "n"
+        },
+        {
+          "word": "soil",
+          "decoy": "v"
+        },
+        {
+          "word": "foil",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "coin",
+      "steps": [
+        {
+          "word": "join",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "coin",
+      "steps": [
+        {
+          "word": "coins",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "coin",
+      "tiles": [
+        "o",
+        "m",
+        "n",
+        "i",
+        "c"
+      ]
+    },
+    {
+      "word": "coins",
+      "tiles": [
+        "g",
+        "s",
+        "o",
+        "c",
+        "i",
+        "n"
+      ]
+    },
+    {
+      "word": "oil",
+      "tiles": [
+        "d",
+        "i",
+        "l",
+        "o"
+      ]
+    },
+    {
+      "word": "boil",
+      "tiles": [
+        "v",
+        "i",
+        "b",
+        "o",
+        "l"
+      ]
+    },
+    {
+      "word": "soil",
+      "tiles": [
+        "o",
+        "i",
+        "n",
+        "l",
+        "s"
+      ]
+    },
+    {
+      "word": "foil",
+      "tiles": [
+        "i",
+        "g",
+        "f",
+        "l",
+        "o"
+      ]
+    },
+    {
+      "word": "join",
+      "tiles": [
+        "o",
+        "i",
+        "g",
+        "j",
+        "n"
+      ]
+    },
+    {
+      "word": "joining",
+      "tiles": [
+        "n",
+        "n",
+        "g",
+        "i",
+        "d",
+        "o",
+        "j",
+        "i"
+      ]
+    },
+    {
+      "word": "point",
+      "tiles": [
+        "n",
+        "o",
+        "i",
+        "v",
+        "p",
+        "t"
+      ]
+    },
+    {
+      "word": "boy",
+      "tiles": [
+        "b",
+        "k",
+        "o",
+        "y"
+      ]
+    },
+    {
+      "word": "boys",
+      "tiles": [
+        "y",
+        "s",
+        "b",
+        "m",
+        "o"
+      ]
+    },
+    {
+      "word": "toy",
+      "tiles": [
+        "m",
+        "o",
+        "y",
+        "t"
+      ]
+    },
+    {
+      "word": "toys",
+      "tiles": [
+        "s",
+        "t",
+        "d",
+        "o",
+        "y"
+      ]
+    },
+    {
+      "word": "joy",
+      "tiles": [
+        "d",
+        "y",
+        "o",
+        "j"
+      ]
+    },
+    {
+      "word": "enjoy",
+      "tiles": [
+        "y",
+        "n",
+        "e",
+        "o",
+        "j",
+        "m"
+      ]
+    },
+    {
+      "word": "cowboy",
+      "tiles": [
+        "o",
+        "g",
+        "y",
+        "w",
+        "c",
+        "o",
+        "b"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "oi-1",
+      "approval": "draft",
+      "text": "The boy has a coin.",
+      "pattern": "oi",
+      "patternWords": [
+        "boy",
+        "coin"
+      ],
+      "needs": [
+        "oi"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "boy",
+        "relation": "has",
+        "place": "coin"
+      },
+      "wrong": [
+        {
+          "from": "boy",
+          "to": "bee",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "has",
+            "place": "coin"
+          }
+        },
+        {
+          "from": "coin",
+          "to": "corn",
+          "picture": {
+            "kind": "scene",
+            "who": "boy",
+            "relation": "has",
+            "place": "corn"
+          }
+        },
+        {
+          "from": "coin",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "boy",
+            "relation": "has",
+            "place": "cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oi-2",
+      "approval": "draft",
+      "text": "The coin is in the jar.",
+      "pattern": "oi",
+      "patternWords": [
+        "coin"
+      ],
+      "needs": [
+        "short-vowels",
+        "ar",
+        "oi"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "coin",
+        "relation": "in",
+        "place": "jar"
+      },
+      "wrong": [
+        {
+          "from": "coin",
+          "to": "corn",
+          "picture": {
+            "kind": "scene",
+            "who": "corn",
+            "relation": "in",
+            "place": "jar"
+          }
+        },
+        {
+          "from": "coin",
+          "to": "key",
+          "picture": {
+            "kind": "scene",
+            "who": "key",
+            "relation": "in",
+            "place": "jar"
+          }
+        },
+        {
+          "from": "jar",
+          "to": "pail",
+          "picture": {
+            "kind": "scene",
+            "who": "coin",
+            "relation": "in",
+            "place": "pail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oi-3",
+      "approval": "draft",
+      "text": "The boy is on the bike.",
+      "pattern": "oi",
+      "patternWords": [
+        "boy"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "oi"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "boy",
+        "relation": "on",
+        "place": "bike"
+      },
+      "wrong": [
+        {
+          "from": "boy",
+          "to": "bee",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "on",
+            "place": "bike"
+          }
+        },
+        {
+          "from": "boy",
+          "to": "bird",
+          "picture": {
+            "kind": "scene",
+            "who": "bird",
+            "relation": "on",
+            "place": "bike"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "boy",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oi-4",
+      "approval": "draft",
+      "text": "The toys are on the rug.",
+      "pattern": "oi",
+      "patternWords": [
+        "toys"
+      ],
+      "needs": [
+        "short-vowels",
+        "s_end",
+        "oi"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "toys",
+        "relation": "on",
+        "place": "rug"
+      },
+      "wrong": [
+        {
+          "from": "toys",
+          "to": "rocks",
+          "picture": {
+            "kind": "scene",
+            "who": "rocks",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "toys",
+          "to": "shells",
+          "picture": {
+            "kind": "scene",
+            "who": "shells",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "rug",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "toys",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oi-5",
+      "approval": "draft",
+      "text": "The seeds are in the soil.",
+      "pattern": "oi",
+      "patternWords": [
+        "soil"
+      ],
+      "needs": [
+        "short-vowels",
+        "s_end",
+        "ee",
+        "oi"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "seeds",
+        "relation": "in",
+        "place": "soil"
+      },
+      "wrong": [
+        {
+          "from": "seeds",
+          "to": "shells",
+          "picture": {
+            "kind": "scene",
+            "who": "shells",
+            "relation": "in",
+            "place": "soil"
+          }
+        },
+        {
+          "from": "soil",
+          "to": "sink",
+          "picture": {
+            "kind": "scene",
+            "who": "seeds",
+            "relation": "in",
+            "place": "sink"
+          }
+        },
+        {
+          "from": "soil",
+          "to": "pail",
+          "picture": {
+            "kind": "scene",
+            "who": "seeds",
+            "relation": "in",
+            "place": "pail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oi-6",
+      "approval": "draft",
+      "text": "The toys are in the box.",
+      "pattern": "oi",
+      "patternWords": [
+        "toys"
+      ],
+      "needs": [
+        "short-vowels",
+        "s_end",
+        "oi"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "toys",
+        "relation": "in",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "toys",
+          "to": "rocks",
+          "picture": {
+            "kind": "scene",
+            "who": "rocks",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "toys",
+          "to": "cakes",
+          "picture": {
+            "kind": "scene",
+            "who": "cakes",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "toys",
+            "relation": "in",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oi-7",
+      "approval": "draft",
+      "text": "The cowboy has a red hat.",
+      "pattern": "oi",
+      "patternWords": [
+        "cowboy"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "joined",
+        "oi"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cowboy",
+        "relation": "has",
+        "place": "red-hat"
+      },
+      "wrong": [
+        {
+          "from": "cowboy",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "red-hat"
+          }
+        },
+        {
+          "from": "cowboy",
+          "to": "clown",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "has",
+            "place": "red-hat"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "cowboy",
+            "relation": "has",
+            "place": "green-hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oi-8",
+      "approval": "draft",
+      "text": "The gold coin is on the book.",
+      "pattern": "oi",
+      "patternWords": [
+        "coin"
+      ],
+      "needs": [
+        "short-vowels",
+        "old",
+        "oobook",
+        "oi"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "gold-coin",
+        "relation": "on",
+        "place": "book"
+      },
+      "wrong": [
+        {
+          "from": "gold",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "red-coin",
+            "relation": "on",
+            "place": "book"
+          }
+        },
+        {
+          "from": "coin",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "gold-bell",
+            "relation": "on",
+            "place": "book"
+          }
+        },
+        {
+          "from": "book",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "gold-coin",
+            "relation": "on",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oi-9",
+      "approval": "draft",
+      "text": "The boy and the goose point at the moon.",
+      "pattern": "oi",
+      "patternWords": [
+        "boy",
+        "point"
+      ],
+      "needs": [
+        "short-a",
+        "end-blends",
+        "oo",
+        "oi"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "boy-and-goose-point-at-moon"
+      },
+      "wrong": [
+        {
+          "from": "boy",
+          "to": "girl",
+          "picture": {
+            "kind": "drawn",
+            "id": "girl-and-goose-point-at-moon"
+          }
+        },
+        {
+          "from": "goose",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "boy-and-goat-point-at-moon"
+          }
+        },
+        {
+          "from": "moon",
+          "to": "star",
+          "picture": {
+            "kind": "drawn",
+            "id": "boy-and-goose-point-at-star"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oi-10",
+      "approval": "draft",
+      "text": "The cowboy can join the king in the pool.",
+      "pattern": "oi",
+      "patternWords": [
+        "cowboy",
+        "join"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "ng",
+        "joined",
+        "oo",
+        "oi"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cowboy-can-join-king-in-pool"
+      },
+      "wrong": [
+        {
+          "from": "cowboy",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-join-king-in-pool"
+          }
+        },
+        {
+          "from": "king",
+          "to": "queen",
+          "picture": {
+            "kind": "drawn",
+            "id": "cowboy-can-join-queen-in-pool"
+          }
+        },
+        {
+          "from": "pool",
+          "to": "car",
+          "picture": {
+            "kind": "drawn",
+            "id": "cowboy-can-join-king-in-car"
+          }
+        }
+      ]
+    }
+  ]
+}
