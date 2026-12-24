@@ -20,14 +20,14 @@ test('the wood shows only the grades that are on, and remembers them for each ch
   await grade('First grade').click()
   await expect(grade('Kindergarten')).toHaveAttribute('aria-pressed', 'false')
   await expect(page.getByRole('button', { name: 'Short vowels' })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Magic e' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Magic e, c and g' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Treehouse' })).toBeVisible()
   // The last one stays on.
   await grade('Second grade').click()
   await expect(grade('Second grade')).toHaveAttribute('aria-pressed', 'true')
 
   await page.reload()
-  await page.getByRole('button', { name: 'Gliding vowels' }).click()
+  await page.getByRole('button', { name: 'Other vowel sounds' }).click()
   await expect(page.getByTestId('lantern')).toBeVisible()
   await page.getByRole('button', { name: 'Back to the wood' }).click()
 

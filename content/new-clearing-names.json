@@ -1,6 +1,6 @@
 {
-  "approval": "draft",
-  "note": "Names a screen reader says for the clearings that open after the first twelve patterns. A child does not see them. While this is a draft, no approved pattern may sit in one of these clearings on the live site.",
+  "approval": "approved",
+  "note": "Names a screen reader says for the clearings that open after the first twelve patterns. A child does not see them.",
   "names": {
     "long-vowels": "Long vowels",
     "vowels-with-r": "Vowels with r",
