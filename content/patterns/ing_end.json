@@ -462,7 +462,7 @@
     },
     {
       "id": "ing_end-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig is drinking.",
       "pattern": "ing_end",
       "patternWords": [
@@ -511,7 +511,7 @@
     },
     {
       "id": "ing_end-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The seal is eating.",
       "pattern": "ing_end",
       "patternWords": [
@@ -558,7 +558,7 @@
     },
     {
       "id": "ing_end-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "She is kicking the ball.",
       "pattern": "ing_end",
       "patternWords": [
@@ -610,7 +610,7 @@
     },
     {
       "id": "ing_end-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "He is throwing the ball.",
       "pattern": "ing_end",
       "patternWords": [

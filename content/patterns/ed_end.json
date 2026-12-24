@@ -540,7 +540,7 @@
     },
     {
       "id": "ed_end-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow kissed the cat.",
       "pattern": "ed_end",
       "patternWords": [
@@ -589,7 +589,7 @@
     },
     {
       "id": "ed_end-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "She kicked the ball.",
       "pattern": "ed_end",
       "patternWords": [
@@ -785,7 +785,7 @@
     },
     {
       "id": "ed_end-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig painted a tree.",
       "pattern": "ed_end",
       "patternWords": [
@@ -887,7 +887,7 @@
     },
     {
       "id": "ed_end-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snail and the sheep waited for the train.",
       "pattern": "ed_end",
       "patternWords": [

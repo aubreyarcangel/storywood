@@ -6,9 +6,10 @@ one cut-out sheet and ten pages for each story, **61 images**. More lists, in th
 1. The list in this file.
 2. `docs/art/stories-31-to-42.md`: 61 images.
 3. `docs/art/stories-43-to-54.md`: 61 images.
-4. `docs/art/stories-55-to-66.md`: 41 images.
+4. `docs/art/stories-55-to-66.md`: 61 images.
+5. `docs/art/stories-67-to-78.md`: 62 images.
 
-Leave The Tiny Music, the last story of list 3, until list 4 is done: its pictures may be made another way.
+Leave The Tiny Music, the last story of list 3, until every other list is done, and make it last.
 
 When one list is finished, or only pages that must wait are left in it, go straight on with the next. Everything here holds for every list. It is written to be run more than once: each run makes what is still missing. The owner has approved the words of every story.
 
@@ -49,11 +50,11 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 Make these again even though their files exist. Attach the picture that exists as a reference, keep everything that is not mentioned, and save the
 new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", and leave out what is already listed there.
 
-- stories/the-band-on-the-hill-10.png: take out the big, round, smooth green hill behind the frog. It looks like the hill in the story, which has just turned out to be the elk. Put low, distant hills there instead, as in `stories/the-band-on-the-hill-9.png`.
-- stories/a-box-for-hen-3.png: the hen has two paws on the box as well as its wing. Take the paws away. It has only its two wings, and rests the tip of one wing on the edge of the box.
+- stories/the-long-long-scarf-4.png: the scarf has a fringe in the middle, at the bend in front of the stork, so it looks like two scarves. Take that fringe away, so that it is one unbroken scarf from the needles, past the car and through the barn.
+- stories/the-map-to-the-gold-9.png: the words say that the pond, the tree, the hen and the fox are gold, but the pond is blue and the hen is cream. Make the whole pond shine gold and the sky bright gold as on `stories/the-map-to-the-gold-8.png`, with strong golden light all over the tree, the hen, the fox and the crow. They stay easy to recognize.
 - stories/chirp-roar-8.png: the leg the cub stands on ends in a plain stump. Give it a whole foot like the cub's other one, flat on the sand.
 - stories/friends-31.png: two changes. The lit bulbs on the string at the upper right are red, green and pink. Make them yellow, blue and pink in turn, with no red or green one. The chimney of the cake house has red and white stripes. Make it one plain, smooth pink candy chimney, with no stripes and nothing white on top. Keep the other four things exactly as they are. Make this before the three pages below and before any page of The Sticky Key.
-- stories/the-long-string-8.png, stories/the-long-string-9.png and stories/the-long-string-10.png: every lit bulb is yellow, blue or pink, in turn, as on the new `stories/friends-31.png`, and none is red or green. Change the glow around the bulbs to match. Keep everything else exactly as it is, the unlit gray bulbs on page 8 too.
+- stories/the-long-string-8.png, stories/the-long-string-9.png and stories/the-long-string-10.png: every lit bulb is yellow, blue or pink, in turn, as on the new `stories/friends-31.png`, and none is red or green. Change the glow around the bulbs to match. On page 9, also take away the frog's small orange nose, which looks like a beak. Keep everything else exactly as it is, the unlit gray bulbs on page 8 too.
 
 ## Look
 
@@ -164,7 +165,7 @@ Pig and the Wind. A round green hill with a sunny farmyard at its foot, the same
 
 ## Check each picture
 
-Open every image and look at it before you keep it. Make it again, up to three tries, if it has any lettering, a missing or
+Open every image and look at it before you keep it. Follow every hand, paw and foot back to its body, and count each animal's. Make it again, up to three tries, if it has any lettering, a missing or
 extra animal or thing, a wrong count of anything a line counts, an extra or missing arm, leg, wing or tail, things touching or cropped on the cut-out sheet, a background that is not plain white there,
 an animal that does not match its sheet, or anyone who looks sad, scared or cross. Keep the best try, and say in the pull
 request what is still wrong with it.

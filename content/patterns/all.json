@@ -768,7 +768,7 @@
     },
     {
       "id": "all-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid can jump up on the small wall.",
       "pattern": "all",
       "patternWords": [

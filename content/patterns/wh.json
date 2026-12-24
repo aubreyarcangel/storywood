@@ -757,7 +757,7 @@
     },
     {
       "id": "wh-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow can mix the cake with a whisk.",
       "pattern": "wh",
       "patternWords": [

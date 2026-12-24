@@ -802,7 +802,7 @@
     },
     {
       "id": "short-a-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "A rat and a cat nap.",
       "pattern": "short-a",
       "patternWords": [

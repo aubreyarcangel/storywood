@@ -13,7 +13,7 @@
     "oi",
     "oy"
   ],
-  "source": "Spell Book, where the owner approved it, without spoil. New here: joining, pointing, coins, foil, oink, toybox, two word pairs, three chains and the sentences",
+  "source": "Spell Book, where the owner approved it, without spoil. New here: joining, pointing, coins, foil, oink, two word pairs, three chains and the sentences",
   "lesson": {
     "lines": [
       "o and i say oy, as in coin. At the end, o and y say oy: toy."
@@ -71,8 +71,7 @@
     "toy",
     "toys",
     "joy",
-    "enjoy",
-    "toybox"
+    "enjoy"
   ],
   "pairs": [
     {
@@ -310,18 +309,6 @@
         "j",
         "m"
       ]
-    },
-    {
-      "word": "toybox",
-      "tiles": [
-        "o",
-        "m",
-        "t",
-        "b",
-        "x",
-        "y",
-        "o"
-      ]
     }
   ],
   "sentences": [
@@ -440,14 +427,13 @@
     {
       "id": "oi-3",
       "approval": "approved",
-      "text": "The toybox is on the rug.",
+      "text": "The toy box is on the rug.",
       "pattern": "oi",
       "patternWords": [
-        "toybox"
+        "toy"
       ],
       "needs": [
         "short-vowels",
-        "joined",
         "oi"
       ],
       "trickyWords": [
@@ -462,21 +448,21 @@
       },
       "wrong": [
         {
-          "from": "toybox",
-          "to": "sandbox",
+          "from": "toy",
+          "to": "gift",
           "picture": {
             "kind": "scene",
-            "who": "sandbox",
+            "who": "gift",
             "relation": "on",
             "place": "rug"
           }
         },
         {
-          "from": "toybox",
-          "to": "backpack",
+          "from": "box",
+          "to": "ship",
           "picture": {
             "kind": "scene",
-            "who": "backpack",
+            "who": "ship",
             "relation": "on",
             "place": "rug"
           }
@@ -665,14 +651,13 @@
     {
       "id": "oi-7",
       "approval": "approved",
-      "text": "The dog has a toybox.",
+      "text": "The dog has a toy box.",
       "pattern": "oi",
       "patternWords": [
-        "toybox"
+        "toy"
       ],
       "needs": [
         "short-vowels",
-        "joined",
         "oi"
       ],
       "trickyWords": [
@@ -698,23 +683,23 @@
           }
         },
         {
-          "from": "dog",
-          "to": "duck",
-          "picture": {
-            "kind": "scene",
-            "who": "duck",
-            "relation": "has",
-            "place": "toybox"
-          }
-        },
-        {
-          "from": "toybox",
-          "to": "backpack",
+          "from": "toy",
+          "to": "gift",
           "picture": {
             "kind": "scene",
             "who": "dog",
             "relation": "has",
-            "place": "backpack"
+            "place": "gift"
+          }
+        },
+        {
+          "from": "box",
+          "to": "ship",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "ship"
           }
         }
       ]
