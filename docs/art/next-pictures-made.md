@@ -17,3 +17,8 @@ The cutouts were generated on transparent backgrounds, then flattened onto pure 
 ## Made again
 
 - `stories/things-3.png`
+- `stories/hop-in-1.png`
+- `stories/hop-in-2.png`
+- `stories/hop-in-3.png`
+- `stories/hop-in-4.png`
+- `stories/hop-in-5.png`
