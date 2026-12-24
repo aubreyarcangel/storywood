@@ -55,8 +55,8 @@
   },
   "takes": {
     "Make dig.": "after yes", "Make hen.": 1.0, "Make get.": 1.0, "Make jet.": 1.0, "Make hut.": 1.04, "Make set.": 1.04, "Make six.": 1.0, "Make top.": 0.96,
-    "Make mop.": "after yes", "Make tub.": "after yes", "Make zip.": 1.04, "Spell hut.": "after yes", "Spell jet.": "after yes", "Spell zip.": 0.96, "Tap hut.": 0.96, "Tap nut.": "after yes",
-    "Tap sit.": 0.96, "That one is nut. Listen.": 1.0, "Yes! hut.": "after yes", "The kid is in bed.": "after yes", "fish": "after yes", "dish": "after yes", "hush": 0.76, "cake": 1.12,
+    "Make mop.": "after yes", "Make tub.": "after yes", "Make zip.": 1.04, "Spell hut.": "after yes", "Spell jet.": "after yes", "Spell zip.": 0.96, "Tap hut.": 0.96, "Tap nut.": "after yes 0.75",
+    "Tap sit.": "after yes 0.75", "That one is nut. Listen.": 1.0, "Yes! hut.": "after yes", "The kid is in bed.": "after yes", "fish": "after yes", "dish": "after yes", "hush": 0.76, "cake": 1.12,
     "lane": 1.12, "nose": 1.12, "sat": 1.12, "robe": 0.88, "grape": "after yes", "mop": 0.88, "pot": 0.94, "sit": "after yes",
     "up": 0.94, "hop": 0.94, "hole": 1.06, "cane": "after yes", "hut": "after yes 0.88", "mouth": "after yes", "no": "after yes", "sip": "after yes",
     "cot": "after yes", "chick": "after yes", "chip": "after yes", "kick": "after yes", "kit": "after yes", "lime": "after yes", "line": "after yes", "moth": "after yes",
@@ -83,7 +83,8 @@
     "hip": "after yes", "who": "after yes", "hog": "after yes", "tank": "after yes", "hive": "after yes", "tip": "after yes", "you": "after yes", "of": "after yes",
     "have": "after yes", "trunk": "after yes", "chimp": "after yes", "koala": "after yes", "lick": "after yes", "cave": "after yes", "break": "after yes", "tent": "after yes",
     "six": "after yes", "love": "after yes 0.88", "I": "after yes 0.88", "blink": "after yes 0.88", "a": "after yes", "pit": 0.88, "bin": 1.12, "bunk": 1.12,
-    "at": 0.92, "keep": "after yes 0.88", "quick": "after yes 0.88", "chin": "after yes 0.88", "shall": "after yes 0.96"
+    "at": 0.92, "keep": "after yes 0.88", "quick": "after yes 0.88", "chin": "after yes 0.88", "shall": "after yes 0.96", "Make sit.": 0.88, "Yes! zip.": "after yes 0.75", "Yes! dig.": "after yes 0.75",
+    "fix": "after yes 0.75"
   },
   "lines": {
     "Now you read. Say the word out loud, then tap it to check.": "Now you [read](/ɹˈid/). Say the word out loud, then tap it to check.",
@@ -159,7 +160,7 @@
     "Make jet.": "Make... jet.",
     "Make six.": "Make... six.",
     "Make tub.": "Make, tub.",
-    "Make zip.": "Make, zip.",
+    "Make zip.": "Make... [zip](/zˈɪp/).",
     "That one is nut. Listen.": "That one is, nut. Listen.",
     "Make cot.": "Make, cot.",
     "Make cow.": "Make, cow.",
@@ -465,7 +466,12 @@
     "Pig and the Wind": "Pig and the [Wind](/wˈɪnd/)",
     "Pig packed a kite and went up the hill. But no wind was blowing.": "Pig packed a kite and went up the hill. But no [wind](/wˈɪnd/) was blowing.",
     "\"The wind is blowing!\" said Pig. Up, up, up went the kite.": "\"The [wind](/wˈɪnd/) is blowing!\" said Pig. Up, up, up went the kite.",
-    "Find someone to read this one with you.": "Find someone to [read](/ɹˈid/) this one with you."
+    "Find someone to read this one with you.": "Find someone to [read](/ɹˈid/) this one with you.",
+    "Make sit.": "Make... [sit](/sˈɪt/).",
+    "Tap sit.": "Tap... [sit](/sˈɪt/).",
+    "Tap nut.": "Tap... [nut](/nˈʌt/).",
+    "Yes! zip.": "Yes! [zip](/zˈɪp/).",
+    "Yes! dig.": "Yes! [dig](/dˈɪɡ/)."
   },
   "smooth": {
     "r-i-d": {"speed": 0.75, "vowel": "ɪ", "lower": 1.45, "held_vowel": 0.4},
