@@ -447,27 +447,26 @@
     {
       "id": "nt-4",
       "approval": "approved",
-      "text": "The queen in the train wasn't awake.",
+      "text": "The cook in the train wasn't awake.",
       "pattern": "nt",
       "patternWords": [
         "wasn't"
       ],
       "needs": [
-        "short-vowels",
         "a_e",
         "start-blends",
-        "qu",
-        "ee",
         "ai",
+        "oobook",
         "a_start",
         "nt"
       ],
       "trickyWords": [
-        "the"
+        "the",
+        "in"
       ],
       "picture": {
         "kind": "scene",
-        "who": "asleep-queen",
+        "who": "asleep-cook",
         "relation": "in",
         "place": "train"
       },
@@ -477,17 +476,17 @@
           "to": "was",
           "picture": {
             "kind": "scene",
-            "who": "awake-queen",
+            "who": "awake-cook",
             "relation": "in",
             "place": "train"
           }
         },
         {
-          "from": "queen",
-          "to": "cook",
+          "from": "cook",
+          "to": "cub",
           "picture": {
             "kind": "scene",
-            "who": "asleep-cook",
+            "who": "asleep-cub",
             "relation": "in",
             "place": "train"
           }
@@ -497,7 +496,7 @@
           "to": "car",
           "picture": {
             "kind": "scene",
-            "who": "asleep-queen",
+            "who": "asleep-cook",
             "relation": "in",
             "place": "car"
           }
@@ -784,18 +783,18 @@
     {
       "id": "nt-10",
       "approval": "approved",
-      "text": "The queen didn't kick the ball.",
+      "text": "She didn't kick the ball.",
       "pattern": "nt",
       "patternWords": [
         "didn't"
       ],
       "needs": [
         "short-vowels",
+        "sh",
         "ck",
         "ff",
-        "qu",
         "all",
-        "ee",
+        "open",
         "nt"
       ],
       "trickyWords": [
@@ -803,7 +802,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "queen-is-throwing-ball"
+        "id": "she-is-throwing-ball"
       },
       "wrong": [
         {
@@ -811,15 +810,15 @@
           "to": "did",
           "picture": {
             "kind": "drawn",
-            "id": "queen-is-kicking-ball"
+            "id": "she-is-kicking-ball"
           }
         },
         {
-          "from": "queen",
-          "to": "king",
+          "from": "she",
+          "to": "he",
           "picture": {
             "kind": "drawn",
-            "id": "king-is-throwing-ball"
+            "id": "he-is-throwing-ball"
           }
         },
         {
@@ -827,7 +826,7 @@
           "to": "bell",
           "picture": {
             "kind": "drawn",
-            "id": "queen-is-throwing-bell"
+            "id": "she-is-throwing-bell"
           }
         }
       ]

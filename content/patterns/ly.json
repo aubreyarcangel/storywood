@@ -303,13 +303,14 @@
     {
       "id": "ly-1",
       "approval": "approved",
-      "text": "The king and the chick sing softly.",
+      "text": "The cow and the chick sing softly.",
       "pattern": "ly",
       "patternWords": [
         "softly"
       ],
       "needs": [
         "short-vowels",
+        "ou",
         "ck",
         "ch",
         "ng",
@@ -323,15 +324,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-and-chick-sing-softly"
+        "id": "cow-and-chick-sing-softly"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "cow",
+          "from": "cow",
+          "to": "clown",
           "picture": {
             "kind": "drawn",
-            "id": "cow-and-chick-sing-softly"
+            "id": "clown-and-chick-sing-softly"
           }
         },
         {
@@ -339,7 +340,7 @@
           "to": "chimp",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-chimp-sing-softly"
+            "id": "cow-and-chimp-sing-softly"
           }
         },
         {
@@ -347,7 +348,7 @@
           "to": "loudly",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-chick-sing-loudly"
+            "id": "cow-and-chick-sing-loudly"
           }
         }
       ]

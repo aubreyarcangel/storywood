@@ -2010,6 +2010,13 @@
       "kind": "person",
       "pattern": "mark",
       "silly": false
+    },
+    {
+      "id": "thistle",
+      "word": "thistle",
+      "kind": "thing",
+      "pattern": "mb",
+      "silly": false
     }
   ],
   "places": [
@@ -3489,18 +3496,6 @@
       ],
       "on": [],
       "pattern": "air",
-      "silly": false
-    },
-    {
-      "id": "castle",
-      "word": "castle",
-      "in": [
-        "animal",
-        "person",
-        "thing"
-      ],
-      "on": [],
-      "pattern": "mb",
       "silly": false
     },
     {

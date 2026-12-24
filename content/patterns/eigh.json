@@ -312,34 +312,34 @@
     {
       "id": "eigh-1",
       "approval": "approved",
-      "text": "The king is in the sleigh.",
+      "text": "The moose is in the sleigh.",
       "pattern": "eigh",
       "patternWords": [
         "sleigh"
       ],
       "needs": [
-        "short-vowels",
-        "ng",
         "start-blends",
+        "oo",
         "eigh"
       ],
       "trickyWords": [
         "the",
-        "is"
+        "is",
+        "in"
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "moose",
         "relation": "in",
         "place": "sleigh"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "kid",
+          "from": "moose",
+          "to": "mouse",
           "picture": {
             "kind": "scene",
-            "who": "kid",
+            "who": "mouse",
             "relation": "in",
             "place": "sleigh"
           }
@@ -349,7 +349,7 @@
           "to": "ship",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "moose",
             "relation": "in",
             "place": "ship"
           }
@@ -359,7 +359,7 @@
           "to": "train",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "moose",
             "relation": "in",
             "place": "train"
           }
@@ -737,10 +737,10 @@
       "wrong": [
         {
           "from": "pig",
-          "to": "king",
+          "to": "dog",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "dog",
             "relation": "has",
             "place": "eight-cups"
           }

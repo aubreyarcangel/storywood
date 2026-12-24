@@ -580,10 +580,10 @@
       "wrong": [
         {
           "from": "pig",
-          "to": "king",
+          "to": "cub",
           "picture": {
             "kind": "drawn",
-            "id": "king-bought-lamp"
+            "id": "cub-bought-lamp"
           }
         },
         {
@@ -656,46 +656,46 @@
     {
       "id": "augh-9",
       "approval": "approved",
-      "text": "The king brought his daughter a gift.",
+      "text": "My daughter brought the doctor a gift.",
       "pattern": "augh",
       "patternWords": [
-        "brought",
-        "daughter"
+        "daughter",
+        "brought"
       ],
       "needs": [
         "short-vowels",
-        "ng",
         "start-blends",
         "end-blends",
         "er",
+        "rabbit",
         "tiger",
         "er_end",
         "augh"
       ],
       "trickyWords": [
+        "my",
         "the",
-        "his",
         "a"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-brought-daughter-gift"
+        "id": "daughter-brought-doctor-gift"
       },
       "wrong": [
-        {
-          "from": "king",
-          "to": "queen",
-          "picture": {
-            "kind": "drawn",
-            "id": "queen-brought-daughter-gift"
-          }
-        },
         {
           "from": "daughter",
           "to": "dog",
           "picture": {
             "kind": "drawn",
-            "id": "king-brought-dog-gift"
+            "id": "dog-brought-doctor-gift"
+          }
+        },
+        {
+          "from": "doctor",
+          "to": "cook",
+          "picture": {
+            "kind": "drawn",
+            "id": "daughter-brought-cook-gift"
           }
         },
         {
@@ -703,7 +703,7 @@
           "to": "goat",
           "picture": {
             "kind": "drawn",
-            "id": "king-brought-daughter-goat"
+            "id": "daughter-brought-doctor-goat"
           }
         }
       ]

@@ -758,12 +758,12 @@
         },
         {
           "from": "trophy",
-          "to": "crown",
+          "to": "bell",
           "picture": {
             "kind": "scene",
             "who": "elephant",
             "relation": "has",
-            "place": "gold-crown"
+            "place": "gold-bell"
           }
         }
       ]

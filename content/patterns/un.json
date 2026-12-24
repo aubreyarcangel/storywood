@@ -736,10 +736,10 @@
       "wrong": [
         {
           "from": "pig",
-          "to": "king",
+          "to": "clown",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "clown",
             "relation": "has",
             "place": "orange"
           }

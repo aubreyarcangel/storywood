@@ -16,11 +16,11 @@
   "lesson": {
     "lines": [
       "After m, at the end of a word, b is quiet: lamb.",
-      "In castle and listen, the t is quiet."
+      "In whistle and listen, the t is quiet."
     ],
     "words": [
       "lamb",
-      "castle",
+      "whistle",
       "thumb"
     ]
   },
@@ -37,7 +37,7 @@
         "put": "Drag the b into the gap."
       },
       {
-        "word": "castle",
+        "word": "whistle",
         "letters": "t",
         "put": "Drag the t into the gap."
       }
@@ -50,8 +50,8 @@
       "thump": "It ends with m and p, and you can hear the p.",
       "comb": "It ends with m and b, and the b is quiet.",
       "cone": "It has the magic e, so the o says its name.",
-      "castle": "It has a t in the middle, and the t is quiet.",
-      "cast": "It ends with t, and you can hear the t."
+      "listen": "It has a t in the middle, and the t is quiet.",
+      "list": "It ends with t, and you can hear the t."
     },
     "breakers": {
       "line": "Surprise! A rule breaker! In number, the b starts the second beat, so you hear it. Tap it to hear it.",
@@ -78,9 +78,10 @@
     "climb",
     "climbs",
     "climbing",
-    "castle",
-    "castles",
+    "thistle",
+    "rustle",
     "whistle",
+    "whistles",
     "whistling",
     "listen",
     "listening",
@@ -100,8 +101,8 @@
       "other": "cone"
     },
     {
-      "word": "castle",
-      "other": "cast"
+      "word": "listen",
+      "other": "list"
     }
   ],
   "closeWords": {
@@ -184,10 +185,10 @@
       ]
     },
     {
-      "start": "castle",
+      "start": "whistle",
       "steps": [
         {
-          "word": "castles",
+          "word": "whistles",
           "decoy": "m"
         }
       ]
@@ -306,28 +307,28 @@
       ]
     },
     {
-      "word": "castle",
+      "word": "thistle",
       "tiles": [
-        "b",
+        "h",
         "t",
+        "n",
         "l",
-        "a",
-        "e",
         "s",
-        "c"
+        "t",
+        "i",
+        "e"
       ]
     },
     {
-      "word": "castles",
+      "word": "rustle",
       "tiles": [
-        "e",
         "l",
-        "s",
+        "r",
+        "m",
+        "u",
+        "e",
         "t",
-        "s",
-        "a",
-        "n",
-        "c"
+        "s"
       ]
     },
     {
@@ -416,58 +417,58 @@
     {
       "id": "mb-2",
       "approval": "approved",
-      "text": "The king is in the castle.",
+      "text": "The thistle is in the pot.",
       "pattern": "mb",
       "patternWords": [
-        "castle"
+        "thistle"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
-        "ng",
+        "th",
         "tiger",
         "le",
         "mb"
       ],
       "trickyWords": [
         "the",
-        "is"
+        "is",
+        "in"
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "thistle",
         "relation": "in",
-        "place": "castle"
+        "place": "pot"
       },
       "wrong": [
         {
-          "from": "castle",
-          "to": "car",
+          "from": "thistle",
+          "to": "whistle",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "whistle",
             "relation": "in",
-            "place": "car"
+            "place": "pot"
           }
         },
         {
-          "from": "castle",
-          "to": "cave",
+          "from": "thistle",
+          "to": "fern",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "fern",
             "relation": "in",
-            "place": "cave"
+            "place": "pot"
           }
         },
         {
-          "from": "king",
-          "to": "kid",
+          "from": "pot",
+          "to": "pail",
           "picture": {
             "kind": "scene",
-            "who": "kid",
+            "who": "thistle",
             "relation": "in",
-            "place": "castle"
+            "place": "pail"
           }
         }
       ]
@@ -765,15 +766,14 @@
     {
       "id": "mb-8",
       "approval": "approved",
-      "text": "The queen has a blue comb.",
+      "text": "The moose has a blue comb.",
       "pattern": "mb",
       "patternWords": [
         "comb"
       ],
       "needs": [
         "start-blends",
-        "qu",
-        "ee",
+        "oo",
         "ew",
         "mb"
       ],
@@ -784,17 +784,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "queen",
+        "who": "moose",
         "relation": "has",
         "place": "blue-comb"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "king",
+          "from": "moose",
+          "to": "goose",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "goose",
             "relation": "has",
             "place": "blue-comb"
           }
@@ -804,7 +804,7 @@
           "to": "red",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "moose",
             "relation": "has",
             "place": "red-comb"
           }
@@ -814,7 +814,7 @@
           "to": "kite",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "moose",
             "relation": "has",
             "place": "blue-kite"
           }
@@ -873,7 +873,7 @@
     {
       "id": "mb-10",
       "approval": "approved",
-      "text": "The king can whistle and the lamb can dance.",
+      "text": "The baker can whistle and the lamb can dance.",
       "pattern": "mb",
       "patternWords": [
         "whistle",
@@ -882,11 +882,12 @@
       "needs": [
         "short-a",
         "short-vowels",
-        "ng",
         "wh",
         "soft_c",
         "tiger",
         "le",
+        "er_est",
+        "er_who",
         "mb"
       ],
       "trickyWords": [
@@ -895,7 +896,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-can-whistle-and-lamb-can-dance"
+        "id": "baker-can-whistle-and-lamb-can-dance"
       },
       "wrong": [
         {
@@ -903,7 +904,7 @@
           "to": "yawn",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-yawn-and-lamb-can-dance"
+            "id": "baker-can-yawn-and-lamb-can-dance"
           }
         },
         {
@@ -911,7 +912,7 @@
           "to": "frog",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-whistle-and-frog-can-dance"
+            "id": "baker-can-whistle-and-frog-can-dance"
           }
         },
         {
@@ -919,7 +920,7 @@
           "to": "nap",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-whistle-and-lamb-can-nap"
+            "id": "baker-can-whistle-and-lamb-can-nap"
           }
         }
       ]

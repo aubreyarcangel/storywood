@@ -797,16 +797,16 @@
     {
       "id": "ful-9",
       "approval": "approved",
-      "text": "The cheerful king can dance in the rain.",
+      "text": "The cheerful clown can dance in the rain.",
       "pattern": "ful",
       "patternWords": [
         "cheerful"
       ],
       "needs": [
         "short-a",
-        "short-vowels",
+        "ou",
         "ch",
-        "ng",
+        "start-blends",
         "ai",
         "soft_c",
         "tiger",
@@ -814,11 +814,12 @@
         "ful"
       ],
       "trickyWords": [
-        "the"
+        "the",
+        "in"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "cheerful-king-can-dance-in-rain"
+        "id": "cheerful-clown-can-dance-in-rain"
       },
       "wrong": [
         {
@@ -826,15 +827,15 @@
           "to": "sleepy",
           "picture": {
             "kind": "drawn",
-            "id": "sleepy-king-in-rain"
+            "id": "sleepy-clown-in-rain"
           }
         },
         {
-          "from": "king",
-          "to": "queen",
+          "from": "clown",
+          "to": "cow",
           "picture": {
             "kind": "drawn",
-            "id": "cheerful-queen-can-dance-in-rain"
+            "id": "cheerful-cow-can-dance-in-rain"
           }
         },
         {
@@ -842,7 +843,7 @@
           "to": "snow",
           "picture": {
             "kind": "drawn",
-            "id": "cheerful-king-can-dance-in-snow"
+            "id": "cheerful-clown-can-dance-in-snow"
           }
         }
       ]

@@ -84,7 +84,7 @@ The order only decides what the lantern suggests and which words a sentence may 
 | 66 | wr | write, wrap | Second grade | 69 |  |
 | 67 | n't | don't | Second grade | 88 |  |
 | 68 | 'll, 're, 's, 'm | we'll, I'm | Second grade | 89 |  |
-| 69 | quiet b and t | lamb, castle | Second grade | 70, 72 |  |
+| 69 | quiet b and t | lamb, whistle | Second grade | 70, 72 |  |
 | 70 | ph, gh | phone, laugh | Second grade | 10, 73 |  |
 | 71 | ch as in school | school | Second grade | 62 |  |
 | 72 | eigh | eight | Second grade | 51 | Rare, so near the end |

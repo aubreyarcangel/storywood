@@ -314,35 +314,36 @@
     {
       "id": "ness-2",
       "approval": "approved",
-      "text": "The king can ride a bike in the darkness.",
+      "text": "She can ride a bike in the darkness.",
       "pattern": "ness",
       "patternWords": [
         "darkness"
       ],
       "needs": [
         "short-a",
-        "short-vowels",
+        "sh",
         "i_e",
-        "ng",
+        "open",
         "ar",
         "rabbit",
         "ness"
       ],
       "trickyWords": [
-        "the",
-        "a"
+        "a",
+        "in",
+        "the"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-can-ride-bike-at-night-with-light"
+        "id": "she-can-ride-bike-at-night-with-light"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "queen",
+          "from": "she",
+          "to": "he",
           "picture": {
             "kind": "drawn",
-            "id": "queen-can-ride-bike-at-night-with-light"
+            "id": "he-can-ride-bike-at-night-with-light"
           }
         },
         {
@@ -350,7 +351,7 @@
           "to": "boat",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-ride-boat-at-night-with-light"
+            "id": "she-can-ride-boat-at-night-with-light"
           }
         },
         {
@@ -358,7 +359,7 @@
           "to": "snow",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-ride-bike-in-snow"
+            "id": "she-can-ride-bike-in-snow"
           }
         }
       ]
@@ -415,18 +416,18 @@
     {
       "id": "ness-4",
       "approval": "approved",
-      "text": "The queen has a fitness ball.",
+      "text": "The elephant has a fitness ball.",
       "pattern": "ness",
       "patternWords": [
         "fitness"
       ],
       "needs": [
         "short-vowels",
+        "end-blends",
         "ff",
-        "qu",
         "all",
-        "ee",
         "rabbit",
+        "ph",
         "ness"
       ],
       "trickyWords": [
@@ -436,17 +437,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "queen",
+        "who": "elephant",
         "relation": "has",
         "place": "fitness-ball"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "king",
+          "from": "elephant",
+          "to": "mouse",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "mouse",
             "relation": "has",
             "place": "fitness-ball"
           }
@@ -456,7 +457,7 @@
           "to": "red",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "elephant",
             "relation": "has",
             "place": "red-ball"
           }
@@ -466,7 +467,7 @@
           "to": "bell",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "elephant",
             "relation": "has",
             "place": "bell"
           }
@@ -742,7 +743,7 @@
     {
       "id": "ness-10",
       "approval": "approved",
-      "text": "The queen can see the redness of the rose.",
+      "text": "The mouse can see the redness of the rose.",
       "pattern": "ness",
       "patternWords": [
         "redness"
@@ -751,7 +752,7 @@
         "short-a",
         "short-vowels",
         "o_e",
-        "qu",
+        "ou",
         "ee",
         "rabbit",
         "ness"
@@ -762,15 +763,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "queen-can-see-red-rose"
+        "id": "mouse-can-see-red-rose"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "king",
+          "from": "mouse",
+          "to": "moose",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-see-red-rose"
+            "id": "moose-can-see-red-rose"
           }
         },
         {
@@ -778,7 +779,7 @@
           "to": "wetness",
           "picture": {
             "kind": "drawn",
-            "id": "queen-can-see-wet-rose"
+            "id": "mouse-can-see-wet-rose"
           }
         },
         {
@@ -786,7 +787,7 @@
           "to": "kite",
           "picture": {
             "kind": "drawn",
-            "id": "queen-can-see-red-kite"
+            "id": "mouse-can-see-red-kite"
           }
         }
       ]

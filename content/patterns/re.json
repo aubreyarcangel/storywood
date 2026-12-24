@@ -373,7 +373,7 @@
     {
       "id": "re-1",
       "approval": "approved",
-      "text": "The queen can refill the bowl with milk.",
+      "text": "The crow can refill the bowl with milk.",
       "pattern": "re",
       "patternWords": [
         "refill"
@@ -382,10 +382,9 @@
         "short-a",
         "short-vowels",
         "th",
+        "start-blends",
         "end-blends",
         "ff",
-        "qu",
-        "ee",
         "ow",
         "tiger",
         "re"
@@ -395,15 +394,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "queen-filled-bowl-with-milk"
+        "id": "crow-filled-bowl-with-milk"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "crow",
+          "from": "crow",
+          "to": "goat",
           "picture": {
             "kind": "drawn",
-            "id": "crow-filled-bowl-with-milk"
+            "id": "goat-filled-bowl-with-milk"
           }
         },
         {
@@ -411,7 +410,7 @@
           "to": "lick",
           "picture": {
             "kind": "drawn",
-            "id": "queen-licked-bowl-with-milk"
+            "id": "crow-licked-bowl-with-milk"
           }
         },
         {
@@ -419,7 +418,7 @@
           "to": "jam",
           "picture": {
             "kind": "drawn",
-            "id": "queen-filled-bowl-with-jam"
+            "id": "crow-filled-bowl-with-jam"
           }
         }
       ]
@@ -459,10 +458,10 @@
         },
         {
           "from": "kid",
-          "to": "king",
+          "to": "pig",
           "picture": {
             "kind": "drawn",
-            "id": "king-painted-train"
+            "id": "pig-painted-train"
           }
         },
         {
@@ -500,10 +499,10 @@
       "wrong": [
         {
           "from": "kid",
-          "to": "king",
+          "to": "cook",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-draw-hawk"
+            "id": "cook-can-draw-hawk"
           }
         },
         {
@@ -551,10 +550,10 @@
       "wrong": [
         {
           "from": "kid",
-          "to": "king",
+          "to": "pig",
           "picture": {
             "kind": "drawn",
-            "id": "king-planted-tree"
+            "id": "pig-planted-tree"
           }
         },
         {
@@ -653,10 +652,10 @@
       "wrong": [
         {
           "from": "cook",
-          "to": "king",
+          "to": "cow",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-cub-look-at-book"
+            "id": "cow-and-cub-look-at-book"
           }
         },
         {
@@ -831,18 +830,18 @@
     {
       "id": "re-10",
       "approval": "approved",
-      "text": "The king can reheat the pie.",
+      "text": "The baker can reheat the pie.",
       "pattern": "re",
       "patternWords": [
         "reheat"
       ],
       "needs": [
         "short-a",
-        "short-vowels",
-        "ng",
         "ea",
         "ie",
         "tiger",
+        "er_est",
+        "er_who",
         "re"
       ],
       "trickyWords": [
@@ -850,15 +849,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-can-heat-pie"
+        "id": "baker-can-heat-pie"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "queen",
+          "from": "baker",
+          "to": "cook",
           "picture": {
             "kind": "drawn",
-            "id": "queen-can-heat-pie"
+            "id": "cook-can-heat-pie"
           }
         },
         {
@@ -866,7 +865,7 @@
           "to": "eat",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-eat-pie"
+            "id": "baker-can-eat-pie"
           }
         },
         {
@@ -874,7 +873,7 @@
           "to": "peach",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-heat-peach"
+            "id": "baker-can-heat-peach"
           }
         }
       ]

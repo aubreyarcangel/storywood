@@ -560,35 +560,38 @@
     {
       "id": "ch_k-6",
       "approval": "approved",
-      "text": "The queen is in the school.",
+      "text": "The teacher is in the school.",
       "pattern": "ch_k",
       "patternWords": [
         "school"
       ],
       "needs": [
-        "short-vowels",
-        "qu",
-        "ee",
+        "ch",
+        "ea",
         "oo",
+        "tiger",
+        "er_est",
+        "er_who",
         "ch_k"
       ],
       "trickyWords": [
         "the",
-        "is"
+        "is",
+        "in"
       ],
       "picture": {
         "kind": "scene",
-        "who": "queen",
+        "who": "teacher",
         "relation": "in",
         "place": "school"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "king",
+          "from": "teacher",
+          "to": "mechanic",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "mechanic",
             "relation": "in",
             "place": "school"
           }
@@ -598,7 +601,7 @@
           "to": "store",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "teacher",
             "relation": "in",
             "place": "store"
           }
@@ -608,7 +611,7 @@
           "to": "pool",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "teacher",
             "relation": "in",
             "place": "pool"
           }
@@ -756,10 +759,10 @@
       "wrong": [
         {
           "from": "kid",
-          "to": "king",
+          "to": "cook",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-ride-bike-to-school"
+            "id": "cook-can-ride-bike-to-school"
           }
         },
         {

@@ -494,7 +494,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The owl isn't asleep. | is |
 | The pig isn't awake. | is |
 | The cub in the boat isn't awake. | is, bed |
-| The queen in the train wasn't awake. | was, car |
+| The cook in the train wasn't awake. | was, car |
 | The tiger on the couch isn't asleep. | is, log |
 | The dog didn't pick the rose. | did, cake |
 | He's on the bike. | she's, slide, sled |
@@ -506,13 +506,13 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | We'll go down the slide. | I'll, hill, path |
 | He's saying hi to the duck. | she's |
 | The lamb is on the rug. | lamp, bed |
-| The king is in the castle. | car, cave |
+| The thistle is in the pot. | whistle, fern, pail |
 | The comb is on the desk. | coin, cake, bed |
 | The lamb has a whistle. | whisk, wheel |
 | The crumbs are on the plate. | cups, cakes, desk |
 | The whistle is in the box. | whisk, wheel, bowl |
 | The lamb is in the barn. | lamp, boat |
-| The queen has a blue comb. | kite |
+| The moose has a blue comb. | kite |
 | The cub can climb the hill. | paint, slide |
 | The phone is on the desk. | bone, bowl, bed |
 | The elephant has a phone. | bone, flute |
@@ -520,17 +520,17 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The elephant is in the pool. | barn |
 | The trophy is on the box. | drum, bed |
 | The photo is in the box. | phone, football, bag |
-| The elephant has a gold trophy. | drum, crown |
+| The elephant has a gold trophy. | drum, bell |
 | The cat is in the school. | pool, shed |
 | The anchor is on the sand. | sled |
 | The orchid is on the desk. | orange, horn, bench |
 | The mechanic has a wrench. | wreath, whistle |
 | The anchor is on the ship. | cake, shed |
-| The queen is in the school. | store, pool |
+| The teacher is in the school. | store, pool |
 | The mechanic is in the truck. | van, boat |
 | The chameleon is on the log. | rock |
 | The chorus can sing on the stage. | nap, slide |
-| The king is in the sleigh. | ship, train |
+| The moose is in the sleigh. | ship, train |
 | The hen has eight seeds. | two, shells |
 | Eight ducks are in the pond. | two, tub |
 | The horse is in the sleigh. | ship, car |
@@ -561,7 +561,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The cow can refold my coat. | dry, quilt |
 | The girl can rewrap the gift. | paint |
 | The dog can reuse the box. | hug, boot |
-| The king can reheat the pie. | peach |
+| The baker can reheat the pie. | peach |
 | The colorful kite is in the sky. | bike, box |
 | The spotless plate is on the desk. | spotted, cup, bed |
 | The playful puppy has a ball. | sleepy, bell |
@@ -573,7 +573,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The duck can play the drum loudly. | flute, softly |
 | The owl can play in the darkness. | nap, rain |
 | The pig is on the fitness mat. | bike |
-| The queen has a fitness ball. | bell |
+| The elephant has a fitness ball. | bell |
 | The cat is full of happiness. | sleepiness |
 | The clown is full of silliness. | sleepiness, fluffiness |
 | The puppy is full of sleepiness. | silliness |
