@@ -14,6 +14,8 @@ const patterns = readdirSync(new URL('patterns/', import.meta.url))
   .sort((a, b) => a.order - b.order);
 
 const problems = [];
+// A word's spellings, without the slashes between its beats. The bar between two whole words stays.
+const partsOf = (word) => words[word]?.split(' ').filter((part) => part !== '/');
 const expect = (ok, message) => ok || problems.push(message);
 const letters = (part) => part.split(':')[0].replace('+', '');
 const tokens = (text) => text.toLowerCase().replace(/[.,!?]/g, '').split(/\s+/);
@@ -21,7 +23,7 @@ const tokens = (text) => text.toLowerCase().replace(/[.,!?]/g, '').split(/\s+/);
 function spell(parts) {
   let quiet = '';
   let out = '';
-  for (const part of parts.filter((one) => one !== '|').map(letters)) {
+  for (const part of parts.filter((one) => one !== '|' && one !== '/').map(letters)) {
     out += part.endsWith('_e') ? part[0] : part + quiet;
     quiet = part.endsWith('_e') ? 'e' : '';
   }
@@ -32,6 +34,19 @@ for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) =>
   expect(spell(parts.split(' ')) === word, `${word}: its parts spell ${spell(parts.split(' '))}`);
 }
 
+// Where a word comes apart: at its bar, or else at its slashes.
+const halvesOf = (word) => (words[word] ?? '').split(words[word]?.includes('|') ? ' | ' : ' / ').map((half) => spell(half.split(' ')));
+
+// Which pattern a slash belongs to: *rabbit* has a consonant on both sides, *tiger* and *camel* on one. A soft first beat, as in *away*, has its own.
+// The app does the same in src/content/uses.ts, so change both.
+function splitLike(word) {
+  const parts = words[word]?.split(' ') ?? [];
+  const at = parts.lastIndexOf('/');
+  if (at < 0 || parts[at - 1].endsWith(':uh')) return undefined;
+  const isVowel = (part) => /^[aeiou]/.test(part) || part.startsWith('y:');
+  return isVowel(parts[at - 1]) || isVowel(parts[at + 1]) ? 'tiger' : 'rabbit';
+}
+
 // Whether two words share their first word, as *snow, snowman, snowball* do, so that one move puts the second word on.
 const joinedTo = (before, word) => {
   const [first, second] = words[word]?.split(' | ') ?? [];
@@ -39,17 +54,21 @@ const joinedTo = (before, word) => {
 };
 
 // Whether a word has one of a pattern's spellings, where the pattern wants it. A spelling such as `f r` is a run of two.
+// The app does the same in src/content/uses.ts, so change both.
 function uses(p, word) {
   if (p.joinsWords) return Boolean(words[word]?.includes('|'));
+  if (p.splitsWords) return splitLike(word) === p.splitsWords;
   return Boolean(words[word]?.split(' | ').some((half) => halfUses(p, half)));
 }
 
 function halfUses(p, half) {
-  const parts = half.split(' ').map((part) => part.split(':')[0]);
+  const parts = half.split(' ').filter((part) => part !== '/').map((part) => part.split(':')[0]);
+  const added = parts.findIndex((part) => part.startsWith('+'));
   return p.graphemes.some((grapheme) => {
     const run = grapheme.split(' ');
+    const end = added < 0 || run[0].startsWith('+') ? parts.length : added;
     return parts.some((_, i) => run.every((part, j) => parts[i + j] === part)
-      && (p.where !== 'start' || i === 0) && (p.where !== 'end' || i + run.length === parts.length));
+      && (p.where !== 'start' || i === 0) && (p.where !== 'end' || i + run.length === end));
   });
 }
 
@@ -74,7 +93,7 @@ const soundsLike = { igh: ['y', 'e'], y: ['i', 'e'], oo: ['u', 'e'], or: ['e', '
 const afterS = { p: 'b', t: 'd', k: 'g', c: 'g', ck: 'g' };
 const endings = ['es', 'ed', 'ing'];
 function alsoRight(word) {
-  return (words[word]?.split(' ') ?? []).flatMap((part, i, parts) => {
+  return (partsOf(word) ?? []).flatMap((part, i, parts) => {
     const [, sound] = part.split(':');
     const spelling = letters(part);
     if (i && letters(parts[i - 1]) === 's' && afterS[spelling]) return [afterS[spelling], ...(soundsLike[spelling] ?? [])];
@@ -100,8 +119,10 @@ const taught = new Set('b c d f g h j k l m n p r s t v w x y z ll'.split(' '));
 for (const p of patterns) {
   // A pattern may teach a spelling's other sound too, such as the th of *this* (`th:dh`).
   if (p.joinsWords) taught.add('|');
+  // In a long word a vowel can say its name before the split, and go soft in the other beat.
+  if (p.splitsWords) ['a:ay', 'e:ee', 'i:igh', 'o:oh', 'u:you', 'a:uh', 'e:uh', 'i:uh', 'o:uh'].forEach((part) => taught.add(part));
   for (const g of p.graphemes.flatMap((grapheme) => grapheme.split(' '))) [g, ...p.sounds.map((sound) => `${g}:${sound}`)].forEach((part) => taught.add(part));
-  const known = (word) => words[word]?.split(' ').every((part) => part === 'se:s' || part === 's:z' || taught.has(part));
+  const known = (word) => partsOf(word)?.every((part) => part === 'se:s' || part === 's:z' || taught.has(part));
 
   expect(new Set(p.words).size === p.words.length, `${p.id}: a word is listed twice`);
   for (const word of p.words) {
@@ -138,6 +159,28 @@ for (const p of patterns) {
     const either = p.choosesSpelling ? undefined : left.find((tile) => alsoRight(word).includes(tile));
     expect(!either, `${p.id}: ${either} could be right by ear in ${word}`);
     expect(!tiles.join('').startsWith(word), `${p.id}: the tiles for ${word} already spell it`);
+  }
+
+  for (const { words: apart } of p.splitting?.groups ?? []) {
+    for (const word of apart) {
+      expect(p.words.includes(word), `${p.id}: ${word} comes apart, but is not one of its words`);
+      const halves = halvesOf(word);
+      expect(halves.length === 2, `${p.id}: ${word} does not come apart in one place`);
+      // A child sees each half by itself for a moment.
+      for (const half of halves) {
+        const wrong = wrongWithTry(half, (made) => made in words);
+        expect(!wrong, `${p.id}: ${word} comes apart into ${half} (${wrong})`);
+      }
+    }
+  }
+
+  if (p.teaching) {
+    const { makes, why, breakers } = p.teaching;
+    for (const { word, from } of makes) expect(words[word] && uses(p, word) && (!from || words[from]), `${p.id}: ${from ?? 'the gap'} to ${word} does not make the pattern`);
+    const inPairs = p.pairs.flatMap(({ word, other }) => [word, other]);
+    expect(inPairs.every((word) => why[word]) && Object.keys(why).every((word) => inPairs.includes(word)), `${p.id}: "why" does not have exactly the words of the pairs`);
+    const shown = [...Object.keys(breakers?.words ?? {}), ...(p.otherSound?.words ?? [])];
+    expect((p.ruleBreakers ?? []).every((word) => shown.includes(word)), `${p.id}: a rule breaker is never shown`);
   }
 
   for (const s of p.sentences) {

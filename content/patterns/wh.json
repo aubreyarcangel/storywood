@@ -1,7 +1,6 @@
 {
   "id": "wh",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 19,
   "grade": "1",
   "label": "wh",
@@ -28,6 +27,41 @@
     "whole"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "whale",
+        "letters": "wh",
+        "put": "Drag the w and h into the gap."
+      }
+    ],
+    "hint": "w and h together say wuh.",
+    "why": {
+      "when": "It has w and h together, and they say wuh.",
+      "which": "It has w and h together, and they say wuh.",
+      "white": "It has w and h together, and they say wuh.",
+      "whisk": "It has w and h together, and they say wuh.",
+      "hen": "It starts with h, and h says huh.",
+      "rich": "It starts with r, and r says rrr.",
+      "bite": "It starts with b, and b says buh.",
+      "disk": "It starts with d, and d says duh."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have w and h, but they say huh. Tap each word to hear it.",
+      "words": {
+        "who": [
+          "wh"
+        ],
+        "whose": [
+          "wh"
+        ],
+        "whole": [
+          "wh"
+        ]
+      }
+    }
+  },
   "sounds": [
     "w"
   ],

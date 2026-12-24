@@ -57,6 +57,14 @@ OPENED = {
     'y': ('jˈʌm.', 45), 'kw': ('kwˈɪt.', 45),
 }
 
+# How Kokoro writes each sound, for a beat of a long word such as the "rab" of *rabbit*. A beat is said clearly by itself, so a soft
+# vowel is said as "uh": the "ul" of *camel*.
+WRITTEN = {
+    'a': 'æ', 'e': 'ɛ', 'i': 'ɪ', 'o': 'ɑ', 'u': 'ʌ', 'uh': 'ʌ', 'ay': 'A', 'ee': 'i', 'igh': 'I', 'oh': 'O', 'you': 'ju', 'oo': 'u', 'uu': 'ʊ',
+    'ow': 'W', 'oy': 'Y', 'aw': 'ɔ', 'ar': 'ɑɹ', 'or': 'ɔɹ', 'er': 'ɜɹ',
+    'g': 'ɡ', 'j': 'ʤ', 'ng': 'ŋ', 'r': 'ɹ', 'y': 'j', 'sh': 'ʃ', 'ch': 'ʧ', 'th': 'θ', 'dh': 'ð', 'zh': 'ʒ',
+}
+
 # A consonant inside a line, written {z} in pronounce.json.
 SOUND_IN_LINE = re.compile(r'\{(\w+)\}')
 
@@ -224,6 +232,8 @@ class Speaker:
             if text in VOWELS:
                 return 'jˈɛs. ' + VOWELS[text][0] + '.'
             return CLIPPED[text] if text in CLIPPED else (TAKEN.get(text) or BREATH.get(text) or HUM.get(text) or OPENED[text])[0]
+        if kind == 'beat':
+            return ''.join(('ˈ' if sound in VOWELS else '') + WRITTEN.get(sound, sound) for sound in text.removeprefix('beat/').split('-')) + '.'
         if kind == 'word' and text in self.pronounce['words']:
             return self.pronounce['words'][text] + '.'
         text = self.pronounce['lines'].get(text, text)
@@ -287,7 +297,7 @@ class Speaker:
             return self.line(phonemes)
         if kind == 'line' and text in self.pronounce['takes']:
             return tidy(self.word(text, phonemes))
-        if kind == 'word':
+        if kind in ('word', 'beat'):
             return tidy(self.word(text, phonemes))
         if kind == 'sound' and text in VOWELS:
             return tidy(self.vowel(text), shortest=0.25)
@@ -324,11 +334,11 @@ def main():
     clips, made = {}, 0
     for key, text in sorted(line.split('\t') for line in options.list.read_text('utf8').splitlines()):
         kind, name = key.split('/')
-        text = name if kind == 'sound' else text
+        text = name if kind == 'sound' else key if kind == 'beat' else text
         phonemes = speaker.phonemes(kind, text)
         # The name changes with the recording, so a browser never plays an old one.
-        settings = [VOICE, WORD_SPEEDS if kind == 'word' else SPEED, phonemes]
-        if kind == 'word' or text in speaker.pronounce['takes']:
+        settings = [VOICE, WORD_SPEEDS if kind in ('word', 'beat') else SPEED, phonemes]
+        if kind in ('word', 'beat') or text in speaker.pronounce['takes']:
             settings.append(speaker.pronounce['takes'].get(text))
         for sound in [text] if kind == 'sound' else SOUND_IN_LINE.findall(phonemes):
             settings += [TAKEN.get(sound), TAKEN_SPEED, OPENED.get(sound), sound in CLIPPED]
@@ -342,7 +352,7 @@ def main():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(mp3(speaker.record(kind, text, phonemes)))
             made += 1
-    for kind in ('sound', 'word', 'line'):
+    for kind in ('sound', 'word', 'line', 'beat'):
         for path in (out / kind).glob('*.mp3'):
             if f'{kind}/{path.name}' not in clips.values():
                 path.unlink()

@@ -1,7 +1,6 @@
 {
   "id": "nk",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 17,
   "grade": "1",
   "label": "nk",
@@ -24,6 +23,29 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "pin",
+        "word": "pink",
+        "put": "Drag the k to the end.",
+        "away": "Take the k away."
+      }
+    ],
+    "hint": "When n and k come together, the n says ng.",
+    "why": {
+      "sink": "It has n and k together. The n says ng and the k says kuh.",
+      "think": "It has n and k together. The n says ng and the k says kuh.",
+      "wink": "It has n and k together. The n says ng and the k says kuh.",
+      "tank": "It has n and k together. The n says ng and the k says kuh.",
+      "sing": "It has n and g together, and they say ng.",
+      "thing": "It has n and g together, and they say ng.",
+      "wing": "It has n and g together, and they say ng.",
+      "tan": "It has n with no k, so the n says nnn."
+    },
+    "breakers": null
+  },
   "sounds": [
     "ng",
     "k"

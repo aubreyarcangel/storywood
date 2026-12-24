@@ -66,8 +66,8 @@ export async function say(...speech: readonly Speech[]): Promise<Heard> {
   return 'heard'
 }
 
-/** Whether anything can say this. A letter sound with no recording cannot be said. */
-export const canSay = (speech: Speech): boolean => speech.kind !== 'sound' || clipKey(speech) in clips
+/** Whether anything can say this. A letter sound or a beat with no recording cannot be said. */
+export const canSay = (speech: Speech): boolean => 'text' in speech || clipKey(speech) in clips
 
 /** Stops talking. */
 export function hush(): void {
@@ -79,7 +79,7 @@ function sayOne(speech: Speech): Promise<boolean> {
   const clip = clips[clipKey(speech)]
   if (clip) return playClip(clip)
   // The device's voice reads a letter sound as a letter name, which would teach the wrong thing. Better to say nothing.
-  return speech.kind === 'sound' ? Promise.resolve(false) : playPieces(speech.text)
+  return 'text' in speech ? playPieces(speech.text) : Promise.resolve(false)
 }
 
 /** Sounds as lines write them. The device's voice would read "aaa" as three letter names. */

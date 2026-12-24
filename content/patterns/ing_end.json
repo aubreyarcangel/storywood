@@ -1,7 +1,6 @@
 {
   "id": "ing_end",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 29,
   "grade": "1",
   "label": "-ing",
@@ -24,6 +23,29 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "jump",
+        "word": "jumping",
+        "put": "Drag i, n, g to the end.",
+        "away": "Take i, n, g away."
+      }
+    ],
+    "hint": "Add i, n, g: it is happening now.",
+    "why": {
+      "jumping": "It has i, n, g at the end: it is happening now.",
+      "jump": "Nothing is added at the end.",
+      "singing": "It has i, n, g at the end: it is happening now.",
+      "sing": "Nothing is added at the end.",
+      "helping": "It has i, n, g at the end: it is happening now.",
+      "help": "Nothing is added at the end.",
+      "kicking": "It has i, n, g at the end: it is happening now.",
+      "kick": "Nothing is added at the end."
+    },
+    "breakers": null
+  },
   "sounds": [
     "i",
     "ng"
@@ -366,6 +388,7 @@
       "needs": [
         "short-a",
         "short-vowels",
+        "end-blends",
         "ing_end"
       ],
       "trickyWords": [
@@ -555,7 +578,6 @@
         "kicking"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "ck",
         "ff",
@@ -608,7 +630,6 @@
         "throwing"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "th",
         "ng",

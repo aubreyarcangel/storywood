@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test'
 import { giveVoice } from './fakeVoice'
-import { button, playToTheEnd } from './play'
+import { button, makeWords, playToTheEnd } from './play'
 import { expectReadable } from './readable'
 
-// Between them these have every kind of step: a second sound to try, endings that go on and come off, and long words.
-for (const id of ['short-a', 'ea', 'ing_end']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
+// Between them these have every kind of step: a second sound to try, endings that go on and come off, long words, and words to take apart.
+for (const id of ['short-a', 'ea', 'ing_end', 'joined']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
   test.setTimeout(90_000)
   const problems: string[] = []
@@ -33,6 +33,9 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await page.goto('/#/pattern/short-a')
   await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
   await voice.silence(false)
+  // It pulses until it is tapped, and Playwright waits for things to hold still.
+  await button(page, 'Hear it again').click({ force: true })
+  await makeWords(page)
   for (const word of ['cat', 'map', 'bag']) {
     await button(page, word).click()
     await expect(page.locator('[data-tapped]').filter({ has: button(page, word) })).toBeVisible()
@@ -45,18 +48,67 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await expect(page.locator('[data-found], [data-wrong]')).toHaveCount(0)
 
   await voice.silence(false)
-  // It pulses until it is tapped, and Playwright waits for things to hold still.
   await button(page, 'Hear it again').click({ force: true })
   await expect(page.locator('.word-card').first()).toHaveAttribute('aria-disabled', 'false')
   // The wrong card, because a right one moves straight on.
   const asked = /^Tap (\w+)\.$/.exec((await voice.spoken()).at(-1)!)![1]!
   await page.locator('.word-card').filter({ hasNotText: new RegExp(`^${asked}$`) }).click()
   await expect(page.locator('[data-wrong]')).toBeVisible()
+  // The child is told what the other word's letters do.
+  await expect.poll(voice.spoken).toContainEqual(expect.stringMatching(/^It has \w in the middle, and \w says \w+\.$/))
+})
+
+test('a child drags the e onto hop, takes it off, and puts it back', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/pattern/o_e')
+  const board = page.locator('.board[data-does]')
+  const e = page.locator('.tile[data-hinted]')
+  const middle = async (what: typeof e) => {
+    const box = (await what.boundingBox())!
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+  }
+  const drag = async (to: { x: number; y: number }) => {
+    const from = await middle(e)
+    await page.mouse.move(from.x, from.y)
+    await page.mouse.down()
+    await page.mouse.move(to.x, to.y, { steps: 5 })
+    await page.mouse.up()
+  }
+  await expect(e).toBeVisible()
+  // Let go too soon, it goes back to its place.
+  await drag({ x: (await middle(e)).x, y: (await middle(e)).y - 20 })
+  await expect(board).toHaveAttribute('data-does', 'put')
+  await drag(await middle(board))
+  await expect(page.locator('.board[data-does=take]')).toBeVisible()
+  await expect(e).toBeVisible()
+  const box = (await board.boundingBox())!
+  await drag({ x: box.x + box.width / 2, y: box.y + box.height + 60 })
+  await expect(page.locator('.board[data-does=put]')).toBeVisible()
+  await expect(e).toBeVisible()
+  await drag(await middle(board))
+  await expect(page.locator('.pattern-letters')).toHaveText(/o.*e/)
+  await expect.poll(voice.spoken).toEqual([
+    'hop', 'Drag the e to the end.', 'hope', 'Magic e! The e makes the o say its name: hop, hope.', 'Take the e away.', 'hop', 'Put it back.', 'hope',
+    'Tap each word to hear it.',
+  ])
+})
+
+test('a child hears the words that break the rule', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openAfter(page, 'o_e', 7)
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toMatch(/^Surprise! Rule breakers!/)
+  for (const word of ['come', 'love', 'one']) {
+    await expect(button(page, 'Next')).toHaveCount(0)
+    await button(page, word).click()
+    await expect.poll(async () => (await voice.spoken()).at(-1)).toBe(word)
+  }
+  await expect(button(page, 'Next')).toBeVisible()
 })
 
 test('a child who stops partway goes on from there the same day', async ({ page }) => {
   await giveVoice(page)
   await page.goto('/#/pattern/short-a')
+  await makeWords(page)
   const words = page.locator('.lesson-words .sounded-word')
   await expect(words.first()).toBeVisible()
   for (let i = 0; i < (await words.count()); i++) {
@@ -86,6 +138,7 @@ test('a wrong tile never lands, and the right one can be dragged', async ({ page
   // Always the first choice, so the same chain and tiles come up.
   await page.addInitScript(() => (Math.random = () => 0.999))
   await page.goto('/#/pattern/short-a')
+  await makeWords(page)
   for (const word of ['cat', 'map', 'bag']) {
     await button(page, word).click()
     await expect(page.locator('[data-tapped]').filter({ has: button(page, word) })).toBeVisible()
@@ -180,6 +233,49 @@ test('every letter for a long word shows at once', async ({ page }) => {
     await page.setViewportSize(size)
     const lowest = await page.locator('.tile').evaluateAll((tiles) => Math.max(...tiles.map((tile) => tile.getBoundingClientRect().bottom + scrollY)))
     expect(Math.floor(lowest), `the lowest letter at ${size.width} by ${size.height}`).toBeLessThanOrEqual(size.height)
+  }
+})
+
+test('a child finds where a long word comes apart', async ({ page }) => {
+  const voice = await giveVoice(page)
+  // The steps before it: pairs, and two chains with their reading.
+  await openAfter(page, 'joined', 5)
+  const board = page.locator('.comes-apart')
+  await expect(board).toHaveAttribute('aria-label', 'sunset')
+  await expect(page.locator('.split-place[data-hinted]')).toHaveAttribute('aria-label', 'sun set')
+  expect((await voice.spoken()).slice(-3)).toEqual(['Long words come apart into beats.', 'sunset', 'Tap where it comes apart.'])
+
+  await button(page, 's unset').click()
+  await expect.poll(async () => (await voice.spoken()).slice(-5)).toEqual(['It comes apart between the two short words.', 'Listen.', 'sun', 'set', 'sunset'])
+  await button(page, 'sun set').click()
+  await expect.poll(async () => (await voice.spoken()).slice(-5, -2)).toEqual(['sun', 'set', 'Yes! sunset.'])
+
+  // The next one is not shown where, until it is missed.
+  await expect(board).not.toHaveAttribute('aria-label', 'sunset')
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Tap where it comes apart.')
+  await expect(page.locator('.split-place[data-hinted]')).toHaveCount(0)
+})
+
+test('a long word fits the screen before and after it comes apart, with room to tap', async ({ page }) => {
+  await giveVoice(page)
+  await openAfter(page, 'joined', 5)
+  const board = page.locator('.comes-apart')
+  await expect(page.locator('.split-place[data-hinted]')).toBeVisible()
+  // As long as they come in this lesson. Only its size matters here.
+  await board.evaluate((el) => {
+    for (const letter of ['w', 'm']) el.append(Object.assign(el.lastElementChild!.cloneNode(true), { textContent: letter }))
+    ;(el as HTMLElement).style.setProperty('--count', '9')
+  })
+  for (const size of [...SMALL_SCREENS, { width: 390, height: 664 }]) {
+    await page.setViewportSize(size)
+    for (const made of [false, true]) {
+      await board.evaluate((el, made) => el.toggleAttribute('data-made', made), made)
+      await expect.poll(() => board.evaluate((el) => el.getBoundingClientRect().right - innerWidth), `the board at ${size.width}, apart: ${made}`).toBeLessThanOrEqual(0)
+      expect(await board.evaluate((el) => el.getBoundingClientRect().left)).toBeGreaterThanOrEqual(0)
+    }
+    const place = (await page.locator('.split-place').first().boundingBox())!
+    expect(place.width, `room to tap at ${size.width}`).toBeGreaterThanOrEqual(28)
+    expect(place.height).toBeGreaterThanOrEqual(44)
   }
 })
 

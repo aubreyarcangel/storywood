@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "one-page": "vite build --base ./ --outDir dist-page --assetsInlineLimit 90000 && node scripts/one-page.mjs dist-page",
+    "one-page": "vite build --base ./ --outDir dist-page --assetsInlineLimit 70000 && node scripts/one-page.mjs dist-page",
     "voice:list": "node scripts/voice-list.mjs",
     "types": "tsc --noEmit",
     "lint": "oxlint --deny-warnings src e2e tools scripts",

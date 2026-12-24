@@ -18,6 +18,7 @@ const said = allPatterns
 if (!only) {
   const { SOUNDS } = await load('/src/content/sounds.ts')
   const { checkLines, sentenceLines } = await load('/src/content/lines.ts')
+  const { buildLines } = await load('/src/content/building.ts')
   const { allPieces } = await load('/src/content/pieces.ts')
   const { allStories, lines: storyLines } = await load('/src/content/stories.ts')
   const { default: words } = await load('/content/words.json')
@@ -44,10 +45,11 @@ if (!only) {
         ...questions.map(({ ask }) => ask),
       ]),
       ...Object.values(sentenceLines),
+      ...Object.values(buildLines),
       ...silly,
     ].map(sayLine),
   )
 }
 
-const list = new Map(said.map((one) => [clipKey(one), one.text ?? `the sound ${one.sound}`]))
+const list = new Map(said.map((one) => [clipKey(one), one.text ?? (one.sounds ? `the beat ${one.sounds.join(' ')}` : `the sound ${one.sound}`)]))
 for (const [key, text] of list) console.log(`${key}\t${text}`)

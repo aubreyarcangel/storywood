@@ -1,4 +1,6 @@
 import written from '../../content/lines.json'
+import lessonFile from '../../content/lesson-lines.json'
+import splittingFile from '../../content/splitting-lines.json'
 import gradeFile from '../../content/grade-lines.json'
 import sentenceFile from '../../content/sentence-lines.json'
 import newClearings from '../../content/new-clearing-names.json'
@@ -12,6 +14,14 @@ export function line(name: LineName, word?: Word): string {
   if (text.includes('{word}') !== (word !== undefined)) throw new Error(`The line "${name}" and its word do not match`)
   return text.replace('{word}', word?.text ?? '')
 }
+
+/** What a lesson says as a child makes a word, and after a wrong letter. Only a pattern's `teaching` uses them. */
+export const lessonLines = { putBack: lessonFile.putBack, putThemBack: lessonFile.putThemBack, thatSays: lessonFile.thatSays, comesLater: lessonFile.comesLater, stays: lessonFile.stays }
+export const lessonLinesApproved = lessonFile.approval === 'approved'
+
+/** What the voice says when a long word comes apart. Only a pattern's `splitting` uses them. */
+export const splittingLines = { first: splittingFile.first, ask: splittingFile.ask }
+export const splittingLinesApproved = splittingFile.approval === 'approved'
 
 /** The words on buttons. */
 export const buttons = written.buttons

@@ -5,6 +5,8 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `words.json`: how each word is split into spellings, with a sound named only when it is not the usual one (`s n ow:oh`).
   An ending added to a word has a plus (`c a t +s`), so the s of *cats* is not the s of *bus*.
   Two words in one have a bar between them (`s u n | s e t`). Each half is read as a word of its own.
+  The beats of a long word have a slash between them (`r a b / b i t`, `c a m / e:uh l`). Every beat has one vowel sound, and a slash is never
+  inside one spelling. A word can have both marks (`s u n | f l ow / er`).
 - `tricky-words.json`: words taught by themselves, spelled the same way in `parts`. `odd` holds the letters that do not say what they should.
   A word added after the owner read the file is marked `draft` itself.
 - `patterns/<id>.json`: a pattern's lesson, words, pairs, chains, spelling tiles and sentences. A chain step that takes a
@@ -12,13 +14,27 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `graphemes` in a pattern are the spellings it teaches. `f r` is two in a row. `where` keeps them to the `start` or `end` of a word.
   `choosesSpelling` marks a pattern about which letter to write, *c or k*. Only there may a spare tile make the right sound.
   `joinsWords` marks the pattern that puts two words together. It has no `graphemes`: the second word is its part.
+  `splitsWords` marks the two about beats: `rabbit` for a slash between two consonants, `tiger` for a slash beside one. They have no `graphemes` either: the last beat is their part.
 - `grade` in a pattern is `K`, `1` or `2`, as `docs/pattern-order.md` lists it. `grade-lines.json` holds the buttons that choose grades.
 - `new-clearing-names.json` names the clearings that open after the first twelve patterns.
 - `closeWords` in a pattern holds sets for the starting check. A child hears `word`, and `others` are two or three real words
   that only the pattern tells apart from it (*cat*, not *cut* or *cot*). It has its own `approval`. Until that is
   `approved`, or where there are fewer than three sets, the check uses the pairs.
+- `teaching` in a pattern has its own `approval`. Until it and `lesson-lines.json` are `approved`, the live site has the lesson without it.
+  - `makes`: what the child drags in the lesson. `from` is the word before (*hop*, then *hope*), or `letters` fill a gap (the *ck* of *duck*).
+    `away` asks for them to be taken off again, once in a lesson.
+  - `why`: what the letters of each word in the pairs do. A child who taps the wrong one hears it. Say what its letters do, or what is not there (*no magic e*), and never *wrong*.
+  - `hint`: the rule in a few words, after a miss on the pattern's own letters.
+  - `breakers`: words that break the rule, with their odd letters. Every one in `ruleBreakers` is here or in `otherSound`.
+- `splitting` in a pattern has its own `approval`, and `splitting-lines.json` holds what the voice says around it. Until both are `approved`, the
+  live site has the lesson without it. It lists the words a child takes apart, in `groups` that share a `hint`, which a child who tapped another place hears.
+  Where a word comes apart is written in `words.json`: at its bar, or else at its one slash. A word with neither, or with two slashes and no bar, cannot be
+  listed. Read each half by itself too, because a child sees and hears it: is it kind? The example is shown first, then three others are asked.
 - `pieces.json`: who and where the pictures and silly sentences can use. A place lists who may be in it or on it. What is not
   listed is not allowed. `"silly": false` keeps a piece out of silly sentences. `every-silly-sentence.md` lists all of those.
+- `build-sentences.json`: what the voice says when a child builds a sentence from tiles, and the words that keep a sentence from being built.
+  `every-built-sentence.md` lists all that can be. After changing sentences run `npm test -- -u` and read it through: a child can put the
+  words in any order. While this file is a draft, the live site has no building.
 
 A picture is a `scene` made from pieces, or `drawn` whole when the sentence is an action. A scene is *in*, *on* or *has*.
 A name such as `wet-cat` or `red-robe` is a variant of a piece.
@@ -32,7 +48,9 @@ no sadness, anger, fear, meanness, danger, loss, or anyone hurt, stuck or left o
 with a happy puzzle, a surprise or a joke.
 
 **Keep talking to a minimum** (the owner, 2026-12-24). Quoted speech is harder for a new reader, so the pages tell what happens.
-New stories have no quoted speech up to lesson 22, and at most two short spoken lines after that. The first six stories came before this.
+New stories have no quoted speech up to pattern 22, and at most two short spoken lines after that. The first six stories came before this.
+*The Note*, *Snake at the Shop* and *The Loud Cave* also came before the patterns for blends. They use a few blends that they do
+not list, so they can still be read early.
 
 `check.mjs` holds words to this with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that
 is kind after all, add the whole line to `allowed` there and say why. Add a word to the list whenever a read-through finds one it missed.

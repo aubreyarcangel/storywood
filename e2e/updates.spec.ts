@@ -20,7 +20,7 @@ test('a new version waits for the wood, and the child and their progress stay', 
   await page.goto('/#/pattern/short-a')
   await publishNewVersion(page)
   await comeBack(page)
-  await expect(page.getByRole('button', { name: 'cat', exact: true })).toBeVisible()
+  await expect(page.locator('.board')).toBeVisible()
   expect(await isOldPage(page)).toBe(true)
   const saved = await page.evaluate(() => localStorage.getItem('storywood'))
 

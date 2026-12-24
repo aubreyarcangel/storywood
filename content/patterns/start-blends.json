@@ -1,7 +1,6 @@
 {
   "id": "start-blends",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 13,
   "grade": "1",
   "label": "fr cl",
@@ -46,6 +45,29 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "fog",
+        "word": "frog",
+        "put": "Drag the r in, after the f.",
+        "away": "Take the r away."
+      }
+    ],
+    "hint": "Listen for two sounds at the start.",
+    "why": {
+      "frog": "It has two sounds at the start, said fast.",
+      "fog": "It has just one sound at the start.",
+      "stop": "It has two sounds at the start, said fast.",
+      "top": "It has just one sound at the start.",
+      "crab": "It has two sounds at the start, said fast.",
+      "cab": "It has just one sound at the start.",
+      "clap": "It has two sounds at the start, said fast.",
+      "cap": "It has just one sound at the start."
+    },
+    "breakers": null
+  },
   "sounds": [
     "b",
     "r",
@@ -59,7 +81,8 @@
     "m",
     "n",
     "t",
-    "w"
+    "w",
+    "th"
   ],
   "words": [
     "frog",

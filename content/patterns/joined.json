@@ -138,6 +138,36 @@
       ]
     }
   ],
+  "splitting": {
+    "approval": "draft",
+    "groups": [
+      {
+        "hint": "It comes apart between the two short words.",
+        "words": [
+          "sunset",
+          "cupcake",
+          "pancake",
+          "popcorn",
+          "starfish",
+          "sandbox",
+          "bathtub",
+          "rainbow",
+          "raincoat",
+          "snowman",
+          "snowball",
+          "seashell",
+          "backpack",
+          "treetop",
+          "sailboat",
+          "beehive",
+          "lunchbox",
+          "bedtime",
+          "inside",
+          "outside"
+        ]
+      }
+    ]
+  },
   "spelling": [
     {
       "word": "sunset",

@@ -24,6 +24,8 @@ export interface Word {
   parts: readonly WordPart[]
   /** For two words in one, such as *sunset*: the place in `parts` where the second begins. */
   secondWordAt?: number
+  /** The places in `parts` where a new beat begins, such as the second b of *rabbit*. A bar is not one of them. */
+  beatsAt?: readonly number[]
 }
 
 export type PatternId = string
@@ -62,6 +64,10 @@ export interface Pattern {
   chains: readonly Chain[]
   /** For a pattern whose letters have a second sound: words where the first one does not make a word. */
   otherSound: OtherSound | undefined
+  /** What the child makes in the lesson, the reasons after a miss, and the words that break the rule. Missing where the owner has not approved it yet. */
+  teaching?: Teaching | undefined
+  /** Long words to take apart. Missing in a pattern that has none, or where the owner has not approved it yet. */
+  splitting?: Splitting | undefined
   /** Words to spell, with their tiles in the order they are laid out. */
   spelling: readonly SpellingWord[]
   /** The sentence that ends the activity. */
@@ -85,6 +91,57 @@ export interface CloseWords {
 export interface CloseSet {
   word: Word
   others: readonly Word[]
+}
+
+/** Approved apart from the pattern, because it was written after it. */
+export interface Teaching {
+  approval: Approval
+  /** Words the child makes in the lesson, before the rule is said. */
+  makes: readonly Make[]
+  /** The rule in a few words, for a child who missed the pattern's own letters. */
+  hint: string
+  /** For each word of the pairs: what its letters do. A child who tapped it by mistake hears this. */
+  why: Readonly<Record<string, string>>
+  breakers: RuleBreakers | undefined
+}
+
+/** One word made by putting in one tile: the e that turns *hop* into *hope*, or the ck of *duck*. */
+export interface Make {
+  word: Word
+  /** The word before it, or nothing when the letters leave a gap that is not a word. */
+  from?: Word | undefined
+  /** The letters on the tile, and the place in `word` where they go. */
+  letters: string
+  at: number
+  /** What the voice asks for. */
+  put: string
+  /** Asks for the letters to be taken off again, to hear the difference. Then they go back. */
+  away?: string | undefined
+}
+
+/** Approved apart from the pattern, because it was written after it. */
+export interface Splitting {
+  approval: Approval
+  words: readonly SplitWord[]
+}
+
+/** A long word that comes apart in one place. The child finds the place. */
+export interface SplitWord {
+  word: Word
+  /** Where it comes apart, for a child who tapped another place. */
+  hint: string
+}
+
+/** Words that have the pattern's letters and break its rule, such as *come*. The child taps each to hear it. */
+export interface RuleBreakers {
+  line: string
+  words: readonly RuleBreaker[]
+}
+
+/** It is said whole, because its letters do not say what they should. `oddAt` holds the places of those letters. */
+export interface RuleBreaker {
+  text: string
+  oddAt: readonly number[]
 }
 
 export interface OtherSound {
