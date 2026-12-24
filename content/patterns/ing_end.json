@@ -827,7 +827,7 @@
     },
     {
       "id": "ing_end-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog and the duck are playing in the snow.",
       "pattern": "ing_end",
       "patternWords": [

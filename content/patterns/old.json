@@ -4,8 +4,8 @@
   "waitsFor": "pictures",
   "order": 34,
   "grade": "1",
-  "label": "old ind",
-  "spokenName": "o, l, d, and i, n, d, and i, l, d.",
+  "label": "old ild ind",
+  "spokenName": "o, l, d, and i, l, d, and i, n, d.",
   "clearing": "long-vowels",
   "example": "gold",
   "graphemes": [

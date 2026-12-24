@@ -107,6 +107,10 @@
     "width": 414,
     "height": 594
   },
+  "lights": {
+    "width": 517,
+    "height": 137
+  },
   "owl": {
     "width": 507,
     "height": 581
@@ -915,6 +919,334 @@
     "width": 401,
     "height": 145
   },
+  "shark": {
+    "width": 544,
+    "height": 625
+  },
+  "stork": {
+    "width": 272,
+    "height": 627
+  },
+  "donkey": {
+    "width": 370,
+    "height": 627
+  },
+  "starfish": {
+    "width": 547,
+    "height": 538
+  },
+  "moose": {
+    "width": 523,
+    "height": 626
+  },
+  "horse": {
+    "width": 318,
+    "height": 420
+  },
+  "bird": {
+    "width": 324,
+    "height": 378
+  },
+  "goose": {
+    "width": 294,
+    "height": 420
+  },
+  "fly": {
+    "width": 326,
+    "height": 316
+  },
+  "turkey": {
+    "width": 326,
+    "height": 323
+  },
+  "donkey-side": {
+    "width": 326,
+    "height": 396
+  },
+  "snowman": {
+    "width": 327,
+    "height": 334
+  },
+  "star": {
+    "width": 334,
+    "height": 318
+  },
+  "girl": {
+    "width": 215,
+    "height": 422
+  },
+  "cook": {
+    "width": 218,
+    "height": 421
+  },
+  "jar": {
+    "width": 353,
+    "height": 430
+  },
+  "raincoat": {
+    "width": 334,
+    "height": 351
+  },
+  "shirt": {
+    "width": 334,
+    "height": 274
+  },
+  "purse": {
+    "width": 332,
+    "height": 320
+  },
+  "fern": {
+    "width": 334,
+    "height": 291
+  },
+  "fork": {
+    "width": 112,
+    "height": 416
+  },
+  "spoon": {
+    "width": 120,
+    "height": 415
+  },
+  "broom": {
+    "width": 216,
+    "height": 416
+  },
+  "key": {
+    "width": 206,
+    "height": 416
+  },
+  "oar": {
+    "width": 106,
+    "height": 416
+  },
+  "horn": {
+    "width": 317,
+    "height": 181
+  },
+  "football": {
+    "width": 317,
+    "height": 196
+  },
+  "wood": {
+    "width": 316,
+    "height": 297
+  },
+  "corn": {
+    "width": 256,
+    "height": 416
+  },
+  "candy": {
+    "width": 316,
+    "height": 181
+  },
+  "jelly": {
+    "width": 317,
+    "height": 343
+  },
+  "cupcake": {
+    "width": 292,
+    "height": 416
+  },
+  "pancake": {
+    "width": 317,
+    "height": 287
+  },
+  "popcorn": {
+    "width": 317,
+    "height": 392
+  },
+  "yarn": {
+    "width": 317,
+    "height": 290
+  },
+  "wool": {
+    "width": 316,
+    "height": 300
+  },
+  "green-string": {
+    "width": 397,
+    "height": 314
+  },
+  "gray-string": {
+    "width": 397,
+    "height": 314
+  },
+  "red-light": {
+    "width": 236,
+    "height": 415
+  },
+  "green-light": {
+    "width": 236,
+    "height": 415
+  },
+  "gray-light": {
+    "width": 236,
+    "height": 415
+  },
+  "red-kite": {
+    "width": 222,
+    "height": 416
+  },
+  "green-kite": {
+    "width": 222,
+    "height": 416
+  },
+  "green-ring": {
+    "width": 298,
+    "height": 413
+  },
+  "black-bike": {
+    "width": 317,
+    "height": 236
+  },
+  "gold-ball": {
+    "width": 315,
+    "height": 324
+  },
+  "gold-dress": {
+    "width": 317,
+    "height": 337
+  },
+  "gold-drum": {
+    "width": 317,
+    "height": 325
+  },
+  "gold-cup": {
+    "width": 441,
+    "height": 387
+  },
+  "gold-leaf": {
+    "width": 413,
+    "height": 415
+  },
+  "green-ham": {
+    "width": 440,
+    "height": 341
+  },
+  "red-car": {
+    "width": 317,
+    "height": 229
+  },
+  "gray-car": {
+    "width": 317,
+    "height": 229
+  },
+  "red-cart": {
+    "width": 318,
+    "height": 164
+  },
+  "red-scarf": {
+    "width": 318,
+    "height": 265
+  },
+  "red-board": {
+    "width": 318,
+    "height": 80
+  },
+  "green-board": {
+    "width": 318,
+    "height": 80
+  },
+  "red-skirt": {
+    "width": 317,
+    "height": 323
+  },
+  "green-skirt": {
+    "width": 318,
+    "height": 323
+  },
+  "cart": {
+    "width": 634,
+    "height": 326
+  },
+  "red-boot": {
+    "width": 317,
+    "height": 353
+  },
+  "green-boot": {
+    "width": 317,
+    "height": 354
+  },
+  "green-book": {
+    "width": 317,
+    "height": 398
+  },
+  "gray-book": {
+    "width": 317,
+    "height": 398
+  },
+  "red-backpack": {
+    "width": 318,
+    "height": 338
+  },
+  "green-backpack": {
+    "width": 319,
+    "height": 338
+  },
+  "red-pancake": {
+    "width": 318,
+    "height": 287
+  },
+  "moon": {
+    "width": 318,
+    "height": 268
+  },
+  "stream": {
+    "width": 441,
+    "height": 184
+  },
+  "street": {
+    "width": 441,
+    "height": 227
+  },
+  "string-line": {
+    "width": 441,
+    "height": 203
+  },
+  "sky": {
+    "width": 441,
+    "height": 250
+  },
+  "barn": {
+    "width": 441,
+    "height": 278
+  },
+  "fort": {
+    "width": 441,
+    "height": 232
+  },
+  "porch": {
+    "width": 441,
+    "height": 322
+  },
+  "sandbox": {
+    "width": 441,
+    "height": 183
+  },
+  "roof": {
+    "width": 441,
+    "height": 256
+  },
+  "pool": {
+    "width": 441,
+    "height": 275
+  },
+  "stool": {
+    "width": 440,
+    "height": 389
+  },
+  "book-flat": {
+    "width": 441,
+    "height": 157
+  },
+  "purse-open": {
+    "width": 616,
+    "height": 640
+  },
+  "backpack-open": {
+    "width": 593,
+    "height": 638
+  },
   "camel": {
     "width": 571,
     "height": 619
@@ -1414,6 +1746,18 @@
   "three-shells": {
     "width": 780,
     "height": 238
+  },
+  "oars": {
+    "width": 218,
+    "height": 416
+  },
+  "three-oars": {
+    "width": 330,
+    "height": 416
+  },
+  "cars": {
+    "width": 653,
+    "height": 229
   },
   "mice": {
     "width": 597,

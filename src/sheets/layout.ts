@@ -18,6 +18,8 @@ export type Mark =
 const LEAF = 'M20 44 C2 32 2 14 20 2 C38 14 38 32 20 44 Z M20 52 V16 M20 34 L11 26 M20 28 L28 20'
 /** As many as Spell Book's sheets have tries. */
 const LEAVES = 4
+/** A label with more letters, such as *old ild ind*, is set smaller, so that it stays clear of the example. */
+const LONG_LABEL = 7
 const WORD_ROW = 68
 const SENTENCE_ROW = 69
 /** On a sheet with a sentence in two lines, which needs the room. */
@@ -40,7 +42,7 @@ export function inLines(sentence: string): string[] {
 export function layOut({ label, example, columns, rows, tricky, sentences }: ReadingSheet): Mark[] {
   const marks: Mark[] = [
     // A little in from the edge, because the tail of a *y* reaches back past where the letter starts.
-    { text: apart(label), x: 4, y: 48, size: 46, bold: true },
+    { text: apart(label), x: 4, y: 48, size: label.length > LONG_LABEL ? 36 : 46, bold: true },
     // *moon* is both the name of its pattern and the example.
     ...(example === label ? [] : [{ text: example, x: 190, y: 48, size: 30 }]),
     { text: sheetLines.name, x: 370, y: 48, size: 18 },

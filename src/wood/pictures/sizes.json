@@ -443,6 +443,150 @@
     "width": 534,
     "height": 588
   },
+  "springbok-hatching": {
+    "width": 291,
+    "height": 438
+  },
+  "springbok-baby": {
+    "width": 360,
+    "height": 473
+  },
+  "springbok-grown": {
+    "width": 435,
+    "height": 608
+  },
+  "nightingale-hatching": {
+    "width": 310,
+    "height": 423
+  },
+  "nightingale-baby": {
+    "width": 350,
+    "height": 463
+  },
+  "nightingale-grown": {
+    "width": 527,
+    "height": 597
+  },
+  "butterfly-hatching": {
+    "width": 350,
+    "height": 438
+  },
+  "butterfly-baby": {
+    "width": 457,
+    "height": 398
+  },
+  "butterfly-grown": {
+    "width": 570,
+    "height": 497
+  },
+  "goldfish-hatching": {
+    "width": 344,
+    "height": 423
+  },
+  "goldfish-baby": {
+    "width": 405,
+    "height": 383
+  },
+  "goldfish-grown": {
+    "width": 539,
+    "height": 478
+  },
+  "shark-hatching": {
+    "width": 312,
+    "height": 420
+  },
+  "shark-baby": {
+    "width": 417,
+    "height": 444
+  },
+  "shark-grown": {
+    "width": 544,
+    "height": 625
+  },
+  "stork-hatching": {
+    "width": 306,
+    "height": 419
+  },
+  "stork-baby": {
+    "width": 268,
+    "height": 471
+  },
+  "stork-grown": {
+    "width": 272,
+    "height": 627
+  },
+  "boar-hatching": {
+    "width": 328,
+    "height": 423
+  },
+  "boar-baby": {
+    "width": 421,
+    "height": 463
+  },
+  "boar-grown": {
+    "width": 470,
+    "height": 598
+  },
+  "turtle-hatching": {
+    "width": 297,
+    "height": 423
+  },
+  "turtle-baby": {
+    "width": 394,
+    "height": 463
+  },
+  "turtle-grown": {
+    "width": 533,
+    "height": 598
+  },
+  "donkey-hatching": {
+    "width": 286,
+    "height": 420
+  },
+  "donkey-baby": {
+    "width": 268,
+    "height": 472
+  },
+  "donkey-grown": {
+    "width": 370,
+    "height": 627
+  },
+  "starfish-hatching": {
+    "width": 300,
+    "height": 448
+  },
+  "starfish-baby": {
+    "width": 427,
+    "height": 418
+  },
+  "starfish-grown": {
+    "width": 547,
+    "height": 538
+  },
+  "moose-hatching": {
+    "width": 305,
+    "height": 420
+  },
+  "moose-baby": {
+    "width": 417,
+    "height": 473
+  },
+  "moose-grown": {
+    "width": 523,
+    "height": 626
+  },
+  "woodpecker-hatching": {
+    "width": 299,
+    "height": 423
+  },
+  "woodpecker-baby": {
+    "width": 296,
+    "height": 463
+  },
+  "woodpecker-grown": {
+    "width": 453,
+    "height": 598
+  },
   "koi-hatching": {
     "width": 345,
     "height": 428

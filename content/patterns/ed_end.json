@@ -836,7 +836,7 @@
     },
     {
       "id": "ed_end-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The crow filled the bowl with milk.",
       "pattern": "ed_end",
       "patternWords": [
@@ -887,7 +887,7 @@
     },
     {
       "id": "ed_end-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snail and the sheep waited for the train.",
       "pattern": "ed_end",
       "patternWords": [

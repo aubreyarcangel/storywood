@@ -14,7 +14,7 @@ it('collects every word a pattern asks for once, also one that another pattern a
   }
 })
 
-it('keeps words in the order they were made, and moves only one that would read badly', () => {
+it('keeps words in the order they were made, and moves one only when it would read badly', () => {
   expect(inKindOrder(['cat', 'hat', 'map'])).toEqual(['cat', 'hat', 'map'])
   expect(inKindOrder(['ten', 'wet', 'bed', 'pen'])).toEqual(['wet', 'ten', 'pen', 'bed'])
   expect(inKindOrder(['wet', 'bed', 'pen'])).toEqual(['wet', 'pen', 'bed'])

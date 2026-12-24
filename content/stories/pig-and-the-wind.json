@@ -18,7 +18,7 @@
     { "text": "It was the best kite on the hill. \"And this is the best team,\" said Pig.", "picture": "The pig hugs the hen, the goat and the duck under the flying kite" }
   ],
   "questions": [
-    { "ask": "Who was picking plums?", "answer": "hen", "wrong": ["goat", "duck", "pig"] },
+    { "ask": "Who was picking plums?", "answer": "hen", "wrong": ["goat", "duck", "frog"] },
     { "ask": "What did Pig help Goat paint?", "answer": "gate", "wrong": ["boat", "shed", "sled"] },
     { "ask": "What did Duck hand to Pig?", "answer": "flag", "wrong": ["leaf", "hat", "sock"] }
   ]

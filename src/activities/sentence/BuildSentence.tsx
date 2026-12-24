@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { buildLines } from '../../content/building'
-import { sentenceLines } from '../../content/lines'
 import { patternsIn } from '../../content/spellings'
 import type { Sentence } from '../../content/types'
 import { NextButton } from '../../ui/NextButton'
@@ -14,6 +13,7 @@ import { answerOfBuild, playBuild, rightSoFar, shownTile, startBuild, type Build
 import { SentenceLine } from './ReadAndChoose'
 import type { SentenceAnswered } from './round'
 import { ScenePicture } from './ScenePicture'
+import { SillyButton } from './SillyButton'
 
 /** Long enough to see which words wobble before they go back. */
 const WRONG_SHOWS_MS = 1100
@@ -101,9 +101,7 @@ export function BuildSentence({ sentence, extra, onAnswer, onNext, onSilly }: Pr
               />
             ))}
           </div>
-          <button type="button" className="quiet-button" onClick={onSilly}>
-            {sentenceLines.makeSilly}
-          </button>
+          <SillyButton onSilly={onSilly} />
         </>
       )}
     </div>

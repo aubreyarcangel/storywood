@@ -2,6 +2,7 @@ import { readdirSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
+import { opened } from './play'
 import { expectReadable } from './readable'
 import { MOST_STARTING_QUESTIONS } from '../src/record/starting-check'
 
@@ -40,6 +41,7 @@ test('the starting check waits when there is no sound', async ({ page }) => {
   await expect(page.getByRole('alert')).toContainText('No sound')
   await expect(page.locator('.word-choice').first()).toBeDisabled()
   await voice.silence(false)
+  await opened(page)
   // The button is glowing, so it never stands still.
   await page.getByRole('button', { name: 'Hear it again' }).click({ force: true })
   await expect(page.locator('.word-choice').first()).toBeEnabled()

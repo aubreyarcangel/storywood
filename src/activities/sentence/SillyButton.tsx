@@ -1,0 +1,12 @@
+import { sentenceLines } from '../../content/lines'
+import { useSettled } from '../../ui/useSettled'
+
+/** Appears where "Back to reading" was, so it waits out the second tap of a double tap. */
+export function SillyButton({ onSilly }: { onSilly: () => void }) {
+  const settled = useSettled()
+  return (
+    <button type="button" className="quiet-button" disabled={!settled} onClick={onSilly}>
+      {sentenceLines.makeSilly}
+    </button>
+  )
+}

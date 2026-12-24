@@ -188,7 +188,14 @@
     "tick": "after yes",
     "hip": "after yes",
     "six": "after yes",
-    "have": "after yes"
+    "have": "after yes",
+    "jeep": "after yes",
+    "The doe has a red bowl.": "after yes 0.75",
+    "Spell ding.": 0.96,
+    "The duck can sing on the swing.": "after yes 0.75",
+    "Tap ding.": "after yes 0.75",
+    "Make ding.": "after yes 0.75",
+    "Yes! jeep.": "after yes 0.75"
   },
   "lines": {
     "Moose looked at his boots. Moose looked at the book. The moose in the book was Moose!": "Moose looked at his boots. Moose looked at the [book](/bʊk/). The moose in the [book](/bʊk/) was Moose!",
@@ -762,7 +769,10 @@
     "Make tub.": "Make, tub.",
     "Read it to me": "[Read](/ɹˈid/) it to me",
     "Find someone to read this one with you.": "Find someone to [read](/ɹˈid/) this one with you.",
-    "Make hen.": "Make... hen."
+    "Make hen.": "Make... hen.",
+    "Spell ding.": "Spell... [ding](/dˈɪŋ/).",
+    "Tap ding.": "Tap... [ding](/dˈɪŋ/).",
+    "o, l, d, and i, l, d, and i, n, d.": "[o](/ˈO/), [l](/ˈɛl/), [d](/dˈi/), and [i](/ˈI/), [l](/ˈɛl/), [d](/dˈi/), and [i](/ˈI/), [n](/ˈɛn/), [d](/dˈi/);"
   },
   "smooth": {
     "r-i-d": {
