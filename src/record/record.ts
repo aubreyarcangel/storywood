@@ -82,6 +82,8 @@ export interface ReadingRecord {
   trickyWords: Record<string, Day>
   /** How each tricky word has gone since it was taught. One that has not come back yet has no entry. */
   trickyWordChecks?: Record<string, TrickyWordRecord>
+  /** The day each word was first made from letters. It is what a child has collected, and decides nothing else. */
+  wordsMade?: Record<string, Day>
   /** Checks done one after another, with no reading, lesson or practice since. It counts only on that day. */
   checksInARow?: ChecksInARow
 }
@@ -115,6 +117,8 @@ export type RecordEvent =
   /** Send each time it finds more, so that closing the app loses nothing. The check is not over. */
   | { type: 'starting check found'; found: readonly PatternId[] }
   | { type: 'starting check finished'; found: readonly PatternId[] }
+  /** The child made this word from letters, however many tries it took. Tricky words are not sent. */
+  | { type: 'word made'; word: string }
   | { type: 'tricky word taught'; word: string }
   /** A tricky word came back on a later day. Do not send it for a word a grown-up may have helped with. */
   | { type: 'tricky word asked'; word: string; answer: Answer }
@@ -156,6 +160,12 @@ export function trickyWordRecord(record: ReadingRecord, word: string): TrickyWor
 }
 
 export const hasMet = (record: ReadingRecord, pattern: PatternId): boolean => Object.hasOwn(record.patterns, pattern)
+
+export const hasMade = (record: ReadingRecord, word: string): boolean => Object.hasOwn(record.wordsMade ?? {}, word)
+
+/** Every word the child has made, the first one first. */
+export const wordsMade = ({ wordsMade: made = {} }: ReadingRecord): string[] =>
+  Object.keys(made).sort((a, b) => (made[a]! < made[b]! ? -1 : made[a]! > made[b]! ? 1 : 0))
 
 /** The first day a check on this pattern can come, or undefined while its first lesson is unfinished. */
 export function checkDueOn(pattern: PatternRecord): Day | undefined {
@@ -260,6 +270,10 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
 
     case 'starting check finished':
       return { ...withFound(record, event.found, today), startingCheckOn: record.startingCheckOn ?? today }
+
+    case 'word made':
+      if (hasMade(record, event.word)) return record
+      return { ...record, wordsMade: { ...record.wordsMade, [event.word]: today } }
 
     case 'tricky word taught':
       if (own(record.trickyWords, event.word)) return record

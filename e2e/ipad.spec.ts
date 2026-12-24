@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
-import { makeWords } from './play'
+import { makeWords, madeEveryShortA } from './play'
 import { expectReadable } from './readable'
 
 /** What Safari leaves for a page on each device, from an iPad mini on its side to the smallest phone. */
@@ -235,6 +235,7 @@ test('while the iPad holds the sound back, a quick tap or a drag asks again and 
 
 test('after coming back in silence, a letter tile can be dragged again after one try', async ({ page }) => {
   const voice = await giveVoice(page)
+  await madeEveryShortA(page)
   await page.addInitScript(() => (Math.random = () => 0.999))
   await firstQuestion(page, voice)
   while (!(await page.locator('.tile').first().isVisible())) {

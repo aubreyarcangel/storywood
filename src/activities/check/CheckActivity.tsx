@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { buttons, checkLines } from '../../content/lines'
-import type { Pattern } from '../../content/types'
+import type { Pattern, Word } from '../../content/types'
 import { hasPassed, type Answer } from '../../record'
 import { StepsScreen } from '../../ui/StepsScreen'
 import { sayLine } from '../../voice/speech'
@@ -50,6 +50,7 @@ export function CheckActivity({ pattern, round, report, onLeave, onPractice }: P
           key={at}
           question={question}
           pattern={pattern}
+          onMade={({ text }) => report({ type: 'word made', word: text })}
           onAnswer={(answer) => answers.current.push(answer)}
           onDone={() => next(done)}
         />
@@ -87,16 +88,17 @@ interface AskProps {
   question: CheckQuestion
   pattern: Pattern
   onAnswer(answer: Answer): void
+  onMade(word: Word): void
   onDone(): void
 }
 
-function Ask({ question, pattern, ...calls }: AskProps) {
+function Ask({ question, pattern, onMade, ...calls }: AskProps) {
   switch (question.kind) {
     case 'pair':
       return <PairQuestion shown={question.shown} asked={question.asked} why={question.why} lit={pattern} {...calls} />
     case 'chain':
-      return <ChainQuestion from={question.from} step={question.step} pattern={pattern} {...calls} />
+      return <ChainQuestion from={question.from} step={question.step} pattern={pattern} onSolved={() => onMade(question.step.word)} {...calls} />
     case 'spelling':
-      return <SpellingQuestion spelling={question.spelling} pattern={pattern} {...calls} />
+      return <SpellingQuestion spelling={question.spelling} pattern={pattern} onSolved={() => onMade(question.spelling.word)} {...calls} />
   }
 }

@@ -43,6 +43,20 @@ comes first here too (the owner, 2026-12-24). But a first sentence can bring thr
 only looking at it in one study of kindergartners (Colenbrander and others, 2022, as Story Time's teaching notes report it). The days, the six and the turns are
 design judgement.
 
+## Words made
+
+- A word is kept the first time a child makes it from letters: in the lesson, in a chain, in the spelling, or in a later check. A miss
+  on the way does not matter. Words only tapped are not kept, and neither are tricky words, which come back in their own way.
+- It decides nothing about what is known, and nothing takes a word away. A word that leaves the lessons stays saved and does not show.
+- Each word is counted in one pattern: the first that asks for it and teaches a spelling in it (`made-words.ts`). *Cat* is a short a word, and *c or k* does not count it again.
+- **A sitting asks for new words first,** as in Spell Book: the two chains with the most words not made yet, then four words to spell, new ones first.
+  With 30 lessons a pattern is full after two or three sittings on average, and five at most in a simulation.
+- Words made before this was added were never saved, so a child who has played already starts with an empty book.
+
+Spell Book also keeps words the child only found by ear, shows the newest first and says when a page is full. Here a word keeps its place on the
+page, and a full page has green thread and no message. These are design judgement, to keep it calm. Nobody has studied whether such a collection helps
+children read; it is here because it worked well in Spell Book.
+
 ## What a grown-up sees
 
 The page for grown-ups puts every pattern a child has met in one of three places (`progress.ts`), in the order they are taught:

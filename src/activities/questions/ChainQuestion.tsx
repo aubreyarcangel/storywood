@@ -19,7 +19,7 @@ interface Props extends QuestionProps {
 }
 
 /** Change one word into the next, by putting a tile on the board or taking a letter off it. */
-export function ChainQuestion({ from, step, pattern, onAnswer, onDone }: Props) {
+export function ChainQuestion({ from, step, pattern, onAnswer, onSolved, onDone }: Props) {
   const { word, decoy } = step
   const { at, out, letters } = chainMove(from, word)
   const [rightFirst] = useState(() => Math.random() < 0.5)
@@ -34,6 +34,7 @@ export function ChainQuestion({ from, step, pattern, onAnswer, onDone }: Props) 
     if (wrong.length === 0) onAnswer?.(right ? 'right' : 'missed')
     if (right) {
       setMade(true)
+      onSolved?.()
       if ((await sayYes(word, board.current, 'sparkles')) !== 'cut') onDone()
       return
     }

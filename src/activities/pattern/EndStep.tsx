@@ -1,18 +1,22 @@
 import type { Pattern } from '../../content/types'
-import { buttons, line } from '../../content/lines'
+import { buttons, line, showsWordBook } from '../../content/lines'
 import { Letters } from '../../ui/Letters'
-import { AgainIcon } from '../../ui/icons'
+import type { ReadingRecord } from '../../record'
+import { Collected } from '../../ui/Collected'
+import { AgainIcon, BookIcon } from '../../ui/icons'
 import { usePrompt } from '../../ui/usePrompt'
 import { sayLine } from '../../voice/speech'
 
 interface Props {
   pattern: Pattern
+  record: ReadingRecord
+  onWords: () => void
   onAgain: () => void
   onLeave: () => void
 }
 
 /** The end of a sitting. The creature hatches where the child goes next, in the clearing. */
-export function EndStep({ pattern, onAgain, onLeave }: Props) {
+export function EndStep({ pattern, record, onWords, onAgain, onLeave }: Props) {
   usePrompt([sayLine(line('done'))])
   return (
     <div className="question">
@@ -20,6 +24,12 @@ export function EndStep({ pattern, onAgain, onLeave }: Props) {
       <p className="end-word">
         <Letters word={pattern.example} lit={pattern} />
       </p>
+      {showsWordBook && (
+        <button type="button" className="end-words" onClick={onWords}>
+          <BookIcon />
+          <Collected pattern={pattern.id} record={record} />
+        </button>
+      )}
       <div className="end-choices">
         <button type="button" className="big-button" onClick={onLeave}>
           {buttons.wood}

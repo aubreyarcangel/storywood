@@ -77,6 +77,7 @@ export function settleDays(record: ReadingRecord, today: Day): ReadingRecord {
         ...settleOptional('practicedOn', word.practicedOn),
       })),
     }),
+    ...(record.wordsMade && { wordsMade: mapValues(record.wordsMade, settle) }),
     ...(record.checksInARow && { checksInARow: { ...record.checksInARow, on: settle(record.checksInARow.on) } }),
   }
 }
@@ -108,6 +109,7 @@ function readingRecord(value: unknown): ReadingRecord {
     bookmarks: object(raw.bookmarks),
     trickyWords: mapValues(object(raw.trickyWords), day),
     ...(raw.trickyWordChecks !== undefined && { trickyWordChecks: mapValues(object(raw.trickyWordChecks), trickyWordRecord) }),
+    ...(raw.wordsMade !== undefined && { wordsMade: mapValues(object(raw.wordsMade), day) }),
     ...(raw.checksInARow !== undefined && { checksInARow: checksInARow(raw.checksInARow) }),
   }
 }

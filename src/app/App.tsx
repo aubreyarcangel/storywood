@@ -5,10 +5,12 @@ import { SentenceActivity } from '../activities/sentence/SentenceActivity'
 import { StartingCheck } from '../activities/starting-check/StartingCheck'
 import { Stories } from '../activities/story/Stories'
 import type { ActivityProps } from '../activities/types'
+import { WordBook } from '../activities/word-book/WordBook'
 import { Children } from '../children/Children'
 import { GrownUps } from '../children/GrownUps'
 import { WhoIsReading } from '../children/WhoIsReading'
 import { findPattern, patterns } from '../content'
+import { showsWordBook } from '../content/lines'
 import { checkRound, dayOf, emptyRecord, hasMet, opensCheck, suggest } from '../record'
 import { Clearing } from '../wood/Clearing'
 import { clearingsIn, isClearing } from '../wood/clearings'
@@ -53,6 +55,7 @@ export function App() {
   if (route.place === 'treehouse' || route.place === 'story') {
     return <Stories {...activity} storyId={route.place === 'story' ? route.id : null} go={go} />
   }
+  if (route.place === 'words' && showsWordBook) return <WordBook record={record} today={today} id={route.id} go={go} />
   if (route.place === 'pattern' || route.place === 'check') {
     const pattern = findPattern(route.id)
     if (pattern) {
@@ -69,7 +72,7 @@ export function App() {
           />
         )
       }
-      return <PatternActivity key={pattern.id} {...activity} onLeave={backToClearing} pattern={pattern} />
+      return <PatternActivity key={pattern.id} {...activity} onLeave={backToClearing} onWords={() => go({ place: 'words', id: pattern.id })} pattern={pattern} />
     }
   }
   if (route.place === 'starting-check') return <StartingCheck key={child?.id} {...activity} />

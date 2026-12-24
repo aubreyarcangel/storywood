@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, type Page } from '@playwright/test'
 
 export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
@@ -118,4 +119,17 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
     await page.waitForTimeout(40)
   }
   throw new Error('The lesson never ended')
+}
+
+/** A child who has made every short a word, so none is new and Math.random alone decides which chains a lesson has. */
+export async function madeEveryShortA(page: Page) {
+  const { chains, spelling, teaching } = JSON.parse(readFileSync('content/patterns/short-a.json', 'utf8')) as {
+    chains: { steps: { word: string }[] }[]
+    spelling: { word: string }[]
+    teaching: { makes: { word: string }[] }
+  }
+  const words = [...teaching.makes, ...chains.flatMap(({ steps }) => steps), ...spelling].map(({ word }) => [word, '2026-01-01'])
+  const record = { patterns: {}, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {}, wordsMade: Object.fromEntries(words) }
+  const file = { app: 'storywood', version: 1, current: 'a', children: [{ id: 'a', name: 'Ada', addedOn: '2026-01-01', record }] }
+  await page.addInitScript((text) => localStorage.getItem('storywood') ?? localStorage.setItem('storywood', text), JSON.stringify(file))
 }

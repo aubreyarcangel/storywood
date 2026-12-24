@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
-import { findPattern, patterns, sentences } from '../../content'
-import type { Pattern } from '../../content/types'
-import { dayOf, hasMet, placeIn, warmUpFor, type Misses, type ReadingRecord } from '../../record'
+import { findPattern, patterns, sentences, wordsIn } from '../../content'
+import type { Pattern, Word } from '../../content/types'
+import { dayOf, hasMade, hasMet, placeIn, warmUpFor, type Misses, type ReadingRecord } from '../../record'
 import { StepsScreen } from '../../ui/StepsScreen'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { PairQuestion } from '../questions/PairQuestion'
@@ -18,6 +18,8 @@ import { shuffle } from '../shuffle'
 
 interface Props extends ActivityProps {
   pattern: Pattern
+  /** Opens the word book at this pattern. */
+  onWords: () => void
 }
 
 /** One pattern, from its lesson to a sentence that uses it. Each sitting picks its chains and words afresh. */
@@ -26,7 +28,7 @@ export function PatternActivity(props: Props) {
   return <Sitting key={sitting} {...props} onAgain={() => setSitting(sitting + 1)} />
 }
 
-function Sitting({ pattern, record, report, onLeave, onAgain }: Props & { onAgain: () => void }) {
+function Sitting({ pattern, record, report, onLeave, onWords, onAgain }: Props & { onAgain: () => void }) {
   // Planned once, so that what the child does along the way does not change the steps under them.
   const [steps] = useState(() => plan(pattern, record))
   const lessonAt = steps.findIndex(({ kind }) => kind === 'lesson')
@@ -59,10 +61,11 @@ function Sitting({ pattern, record, report, onLeave, onAgain }: Props & { onAgai
           pattern={pattern}
           onTrickyTaught={(word) => report({ type: 'tricky word taught', word })}
           onMiss={miss}
+          onMade={({ text }) => report({ type: 'word made', word: text })}
           onDone={finishStep}
         />
       ) : (
-        <EndStep pattern={pattern} onAgain={onAgain} onLeave={onLeave} />
+        <EndStep pattern={pattern} record={record} onWords={onWords} onAgain={onAgain} onLeave={onLeave} />
       )}
     </StepsScreen>
   )
@@ -77,6 +80,7 @@ function plan(pattern: Pattern, record: ReadingRecord): Step[] {
     warmUpFrom,
     ...lastSentence(pattern, sentences, (id) => hasMet(record, id)),
     isTaught: (word) => Object.hasOwn(record.trickyWords, word),
+    toMake: wordsIn(pattern.id).map(({ text }) => text).filter((text) => !hasMade(record, text)),
     shuffle,
   })
 }
@@ -86,10 +90,11 @@ interface StepProps {
   pattern: Pattern
   onTrickyTaught: (word: string) => void
   onMiss: (part: keyof Misses) => void
+  onMade: (word: Word) => void
   onDone: () => void
 }
 
-function StepScreen({ step, pattern, onTrickyTaught, onMiss, onDone }: StepProps) {
+function StepScreen({ step, pattern, onTrickyTaught, onMiss, onMade, onDone }: StepProps) {
   switch (step.kind) {
     case 'warm-up':
     case 'pair':
@@ -102,15 +107,15 @@ function StepScreen({ step, pattern, onTrickyTaught, onMiss, onDone }: StepProps
         </EachQuestion>
       )
     case 'lesson':
-      return <LessonStep pattern={pattern} onDone={onDone} />
+      return <LessonStep pattern={pattern} onMade={onMade} onDone={onDone} />
     case 'chain':
-      return <ChainScreen chain={step.chain} pattern={pattern} onMiss={() => onMiss('chain')} onDone={onDone} />
+      return <ChainScreen chain={step.chain} pattern={pattern} onMiss={() => onMiss('chain')} onMade={onMade} onDone={onDone} />
     case 'read':
       return <ReadStep words={step.words} lit={pattern} onDone={onDone} />
     case 'spelling':
       return (
         <EachQuestion items={step.words} onDone={onDone}>
-          {(spelling, question) => <SpellingQuestion spelling={spelling} pattern={pattern} {...question} />}
+          {(spelling, question) => <SpellingQuestion spelling={spelling} pattern={pattern} {...question} onSolved={() => onMade(spelling.word)} />}
         </EachQuestion>
       )
     case 'other-sound':

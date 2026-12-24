@@ -67,6 +67,14 @@ describe('one sitting', () => {
     expect(step?.kind === 'pair' && step.items[0]).toMatchObject({ asked: { text: 'cat' }, why: 'It has u in the middle, and u says uh.' })
   })
 
+  it('asks first for the words that have not been made', () => {
+    const last = shortA.chains.at(-1)!
+    const fresh = [...last.steps.map(({ word }) => word.text), shortA.spelling.at(-1)!.word.text]
+    const steps = planSteps({ pattern: shortA, warmUpFrom: [], sentence, isTaught: () => true, toMake: fresh, shuffle: inOrder })
+    expect(steps.flatMap((step) => (step.kind === 'chain' ? [step.chain] : []))[0]).toBe(last)
+    expect(steps.flatMap((step) => (step.kind === 'spelling' ? step.words : [])).map(({ word }) => word.text)).toContain(fresh.at(-1))
+  })
+
   it('starts with a warm-up once another pattern is met', () => {
     expect(kinds({ warmUpFrom: [shortVowels] })[0]).toBe('warm-up')
   })

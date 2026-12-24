@@ -1,5 +1,5 @@
 import { Fragment, useRef, useState, type ReactNode } from 'react'
-import type { Chain, Pattern } from '../../content/types'
+import type { Chain, Pattern, Word } from '../../content/types'
 import type { Answer } from '../../record'
 import { ChainQuestion } from '../questions/ChainQuestion'
 import type { QuestionProps } from '../questions/types'
@@ -54,11 +54,18 @@ export function EachQuestion<Q>({ items, onMiss, onDone, children }: EachProps<Q
 }
 
 /** A chain, one change after another. */
-export function ChainScreen({ chain, pattern, onMiss, onDone }: { chain: Chain; pattern: Pattern; onDone: () => void } & OnMiss) {
+export function ChainScreen({ chain, pattern, onMiss, onMade, onDone }: { chain: Chain; pattern: Pattern; onMade: (word: Word) => void; onDone: () => void } & OnMiss) {
   return (
     <EachInTurn items={chain.steps.map((step, i) => ({ step, from: chain.steps[i - 1]?.word ?? chain.start }))} onDone={onDone}>
       {({ step, from }, next) => (
-        <ChainQuestion from={from} step={step} pattern={pattern} onAnswer={(answer) => answer === 'missed' && onMiss?.()} onDone={next} />
+        <ChainQuestion
+          from={from}
+          step={step}
+          pattern={pattern}
+          onAnswer={(answer) => answer === 'missed' && onMiss?.()}
+          onSolved={() => onMade(step.word)}
+          onDone={next}
+        />
       )}
     </EachInTurn>
   )

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { watchCelebrations } from './celebrations'
 import { giveVoice } from './fakeVoice'
-import { button, makeWords, playToTheEnd } from './play'
+import { button, madeEveryShortA, makeWords, playToTheEnd } from './play'
 import { expectReadable } from './readable'
 
 // Between them these have every kind of step: a second sound to try, endings that go on and come off, and long words.
@@ -240,6 +240,7 @@ test('a word that does not work with the usual sound is tried with its other one
 test('a wrong tile never lands, and the right one can be dragged', async ({ page }) => {
   await giveVoice(page)
   // Always the first choice, so the same chain and tiles come up.
+  await madeEveryShortA(page)
   await page.addInitScript(() => (Math.random = () => 0.999))
   await page.goto('/#/pattern/short-a')
   await makeWords(page)

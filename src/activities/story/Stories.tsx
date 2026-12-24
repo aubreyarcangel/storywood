@@ -1,7 +1,8 @@
 import type { Route } from '../../app/route'
+import { patterns, wordsIn } from '../../content'
 import { patternsIn } from '../../content/spellings'
 import { stories } from '../../content/stories'
-import { readinessOf, shelfOf } from '../../record'
+import { hasMade, readinessOf, shelfOf } from '../../record'
 import { wordComingBack } from '../questions/ComeBack'
 import type { ActivityProps } from '../types'
 import { answersOf, type StorySession } from './session'
@@ -14,6 +15,8 @@ interface Props extends ActivityProps {
   go: (route: Route) => void
 }
 
+const allToCollect = patterns.flatMap(({ id }) => wordsIn(id))
+
 /** The treehouse, and whichever story the child has open. */
 export function Stories({ record, report, onLeave, storyId, go }: Props) {
   const story = stories.find(({ id }) => id === storyId)
@@ -25,6 +28,8 @@ export function Stories({ record, report, onLeave, storyId, go }: Props) {
         finished={shelfOf(record)}
         isReady={(one) => readinessOf(record, one).ready}
         onOpen={({ id }) => go({ place: 'story', id })}
+        wordsMade={allToCollect.filter(({ text }) => hasMade(record, text)).length}
+        onWords={() => go({ place: 'words' })}
         onLeave={onLeave}
       />
     )
