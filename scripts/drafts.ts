@@ -17,6 +17,8 @@ export interface ContentFile {
   approval: string
   /** A pattern's sentences. */
   sentences?: readonly WrittenSentence[]
+  /** What an approved pattern is still missing. It is left out of the live site until then. */
+  waitsFor?: string
   /** The clearing a pattern is in. */
   clearing?: string
   /** The clearings that this file names. */
@@ -33,21 +35,23 @@ const isPattern = (file: string) => file.startsWith('patterns/')
 const canBeLeftOut = (file: string) => isPattern(file) || file === 'pieces.json' || file === 'new-clearing-names.json' || (file.startsWith('stories/') && file !== 'stories/lines.json')
 
 export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; stops: string[] } {
+  const waiting = files.filter(({ approval, waitsFor }) => approval === 'approved' && waitsFor).map(({ file, waitsFor }) => `${file} (waits for ${waitsFor})`)
   const drafts = files.filter(({ approval }) => approval !== 'approved').map(({ file }) => file)
   const stops = drafts.filter((file) => !canBeLeftOut(file)).map((file) => `${file} is a draft`)
-  if (!files.some(({ file, approval }) => isPattern(file) && approval === 'approved')) stops.push('no pattern is approved')
-  for (const { file, approval, sentences } of files) {
-    if (approval === 'approved' && sentences && !sentences.some((sentence) => sentence.approval === 'approved')) stops.push(`${file} has no approved sentence`)
+  if (!files.some(({ file, approval, waitsFor }) => isPattern(file) && approval === 'approved' && !waitsFor)) stops.push('no pattern is approved')
+  for (const { file, approval, waitsFor, sentences } of files) {
+    if (approval === 'approved' && !waitsFor && sentences && !sentences.some((sentence) => sentence.approval === 'approved')) stops.push(`${file} has no approved sentence`)
   }
   const unnamed = files.filter(({ approval }) => approval !== 'approved').flatMap(({ names = [] }) => names)
-  for (const { file, approval, clearing } of files) {
-    if (approval === 'approved' && clearing && unnamed.includes(clearing)) stops.push(`${file} is in a clearing whose name is a draft`)
+  for (const { file, approval, waitsFor, clearing } of files) {
+    if (approval === 'approved' && !waitsFor && clearing && unnamed.includes(clearing)) stops.push(`${file} is in a clearing whose name is a draft`)
   }
-  return { leftOut: drafts.filter(canBeLeftOut), stops }
+  return { leftOut: [...drafts.filter(canBeLeftOut), ...waiting], stops }
 }
 
 interface Written {
   approval?: string
+  waitsFor?: string
   sentences?: WrittenSentence[]
   closeWords?: { approval: string }
   clearing?: string
@@ -69,7 +73,7 @@ function contentFiles(): ContentFile[] {
     .sort()
     .flatMap((file) => {
       const written = JSON.parse(readFileSync(join(folder, file), 'utf8')) as Written
-      return written.approval === undefined ? [] : [{ file: file.replaceAll('\\', '/'), approval: written.approval, sentences: written.sentences, clearing: written.clearing, names: written.names && Object.keys(written.names) }, ...draftParts(file, written)]
+      return written.approval === undefined ? [] : [{ file: file.replaceAll('\\', '/'), approval: written.approval, waitsFor: written.waitsFor, sentences: written.sentences, clearing: written.clearing, names: written.names && Object.keys(written.names) }, ...draftParts(file, written)]
     })
 }
 

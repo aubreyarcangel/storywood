@@ -1,0 +1,985 @@
+{
+  "id": "ff",
+  "approval": "approved",
+  "order": 15,
+  "grade": "1",
+  "label": "ff ll",
+  "spokenName": "f f, l l, s s and z z.",
+  "clearing": "short-vowels",
+  "example": "hill",
+  "graphemes": [
+    "ff",
+    "ll",
+    "ss",
+    "zz"
+  ],
+  "source": "Spell Book, where the owner approved it, without fell, miss, mess, hiss and cross (nothing negative), and bill. New here: puff, fluff, sniff, shell, well, tell, will, grass, moss, fuzz, and the sentences",
+  "lesson": {
+    "lines": [
+      "At the end, right after a short a, e, i, o or u, the letters f, l, s and z often come in twos. They make one sound: hill, dress."
+    ],
+    "words": [
+      "hill",
+      "dress",
+      "buzz"
+    ]
+  },
+  "ruleBreakers": [
+    "bus",
+    "yes",
+    "this"
+  ],
+  "otherSound": null,
+  "sounds": [
+    "f",
+    "l",
+    "s",
+    "z"
+  ],
+  "words": [
+    "off",
+    "puff",
+    "fluff",
+    "sniff",
+    "doll",
+    "hill",
+    "fill",
+    "bell",
+    "sell",
+    "shell",
+    "smell",
+    "spell",
+    "well",
+    "tell",
+    "will",
+    "kiss",
+    "less",
+    "bless",
+    "dress",
+    "glass",
+    "grass",
+    "moss",
+    "buzz",
+    "fuzz"
+  ],
+  "pairs": [
+    {
+      "word": "buzz",
+      "other": "bus"
+    },
+    {
+      "word": "bell",
+      "other": "bed"
+    },
+    {
+      "word": "hill",
+      "other": "hip"
+    },
+    {
+      "word": "doll",
+      "other": "dog"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "bell",
+        "others": [
+          "bill",
+          "belt",
+          "bed"
+        ]
+      },
+      {
+        "word": "hill",
+        "others": [
+          "hip",
+          "help",
+          "hole"
+        ]
+      },
+      {
+        "word": "buzz",
+        "others": [
+          "bus",
+          "bug",
+          "fuzz"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "hill",
+      "steps": [
+        {
+          "word": "will",
+          "decoy": "n"
+        },
+        {
+          "word": "well",
+          "decoy": "o"
+        },
+        {
+          "word": "sell",
+          "decoy": "g"
+        },
+        {
+          "word": "smell",
+          "decoy": "n"
+        },
+        {
+          "word": "spell",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "bell",
+      "steps": [
+        {
+          "word": "tell",
+          "decoy": "p"
+        },
+        {
+          "word": "sell",
+          "decoy": "g"
+        },
+        {
+          "word": "shell",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "fill",
+      "steps": [
+        {
+          "word": "will",
+          "decoy": "n"
+        },
+        {
+          "word": "hill",
+          "decoy": "g"
+        },
+        {
+          "word": "chill",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "glass",
+      "steps": [
+        {
+          "word": "grass",
+          "decoy": "w"
+        },
+        {
+          "word": "brass",
+          "decoy": "f"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "off",
+      "tiles": [
+        "k",
+        "f",
+        "o",
+        "f"
+      ]
+    },
+    {
+      "word": "puff",
+      "tiles": [
+        "f",
+        "f",
+        "p",
+        "w",
+        "u"
+      ]
+    },
+    {
+      "word": "fluff",
+      "tiles": [
+        "f",
+        "f",
+        "f",
+        "u",
+        "l",
+        "t"
+      ]
+    },
+    {
+      "word": "sniff",
+      "tiles": [
+        "s",
+        "f",
+        "n",
+        "g",
+        "f",
+        "i"
+      ]
+    },
+    {
+      "word": "doll",
+      "tiles": [
+        "o",
+        "l",
+        "d",
+        "r",
+        "l"
+      ]
+    },
+    {
+      "word": "hill",
+      "tiles": [
+        "l",
+        "i",
+        "h",
+        "r",
+        "l"
+      ]
+    },
+    {
+      "word": "fill",
+      "tiles": [
+        "l",
+        "i",
+        "f",
+        "l",
+        "h"
+      ]
+    },
+    {
+      "word": "bell",
+      "tiles": [
+        "l",
+        "e",
+        "b",
+        "d",
+        "l"
+      ]
+    },
+    {
+      "word": "sell",
+      "tiles": [
+        "s",
+        "l",
+        "e",
+        "l",
+        "d"
+      ]
+    },
+    {
+      "word": "shell",
+      "tiles": [
+        "e",
+        "h",
+        "s",
+        "l",
+        "l",
+        "w"
+      ]
+    },
+    {
+      "word": "smell",
+      "tiles": [
+        "l",
+        "w",
+        "e",
+        "l",
+        "m",
+        "s"
+      ]
+    },
+    {
+      "word": "spell",
+      "tiles": [
+        "t",
+        "p",
+        "l",
+        "e",
+        "s",
+        "l"
+      ]
+    },
+    {
+      "word": "well",
+      "tiles": [
+        "l",
+        "r",
+        "l",
+        "w",
+        "e"
+      ]
+    },
+    {
+      "word": "tell",
+      "tiles": [
+        "l",
+        "l",
+        "e",
+        "r",
+        "t"
+      ]
+    },
+    {
+      "word": "will",
+      "tiles": [
+        "l",
+        "b",
+        "w",
+        "i",
+        "l"
+      ]
+    },
+    {
+      "word": "kiss",
+      "tiles": [
+        "d",
+        "s",
+        "s",
+        "i",
+        "k"
+      ]
+    },
+    {
+      "word": "less",
+      "tiles": [
+        "l",
+        "s",
+        "b",
+        "s",
+        "e"
+      ]
+    },
+    {
+      "word": "bless",
+      "tiles": [
+        "s",
+        "w",
+        "l",
+        "b",
+        "s",
+        "e"
+      ]
+    },
+    {
+      "word": "dress",
+      "tiles": [
+        "s",
+        "e",
+        "k",
+        "s",
+        "d",
+        "r"
+      ]
+    },
+    {
+      "word": "glass",
+      "tiles": [
+        "s",
+        "s",
+        "l",
+        "n",
+        "a",
+        "g"
+      ]
+    },
+    {
+      "word": "grass",
+      "tiles": [
+        "a",
+        "s",
+        "r",
+        "d",
+        "s",
+        "g"
+      ]
+    },
+    {
+      "word": "moss",
+      "tiles": [
+        "s",
+        "m",
+        "o",
+        "g",
+        "s"
+      ]
+    },
+    {
+      "word": "buzz",
+      "tiles": [
+        "z",
+        "z",
+        "u",
+        "b",
+        "h"
+      ]
+    },
+    {
+      "word": "fuzz",
+      "tiles": [
+        "z",
+        "u",
+        "f",
+        "z",
+        "r"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ff-1",
+      "approval": "approved",
+      "text": "The bell is on the hill.",
+      "pattern": "ff",
+      "patternWords": [
+        "bell",
+        "hill"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bell",
+        "relation": "on",
+        "place": "hill"
+      },
+      "wrong": [
+        {
+          "from": "bell",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "shell",
+            "relation": "on",
+            "place": "hill"
+          }
+        },
+        {
+          "from": "hill",
+          "to": "hut",
+          "picture": {
+            "kind": "scene",
+            "who": "bell",
+            "relation": "on",
+            "place": "hut"
+          }
+        },
+        {
+          "from": "hill",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "bell",
+            "relation": "on",
+            "place": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff-2",
+      "approval": "approved",
+      "text": "The doll has a dress.",
+      "pattern": "ff",
+      "patternWords": [
+        "doll",
+        "dress"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ff"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "doll",
+        "relation": "has",
+        "place": "dress"
+      },
+      "wrong": [
+        {
+          "from": "doll",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "dress"
+          }
+        },
+        {
+          "from": "dress",
+          "to": "drum",
+          "picture": {
+            "kind": "scene",
+            "who": "doll",
+            "relation": "has",
+            "place": "drum"
+          }
+        },
+        {
+          "from": "dress",
+          "to": "cap",
+          "picture": {
+            "kind": "scene",
+            "who": "doll",
+            "relation": "has",
+            "place": "cap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff-3",
+      "approval": "approved",
+      "text": "The frog is in the grass.",
+      "pattern": "ff",
+      "patternWords": [
+        "grass"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ff"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "frog",
+        "relation": "in",
+        "place": "grass"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "in",
+            "place": "grass"
+          }
+        },
+        {
+          "from": "grass",
+          "to": "pond",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "in",
+            "place": "pond"
+          }
+        },
+        {
+          "from": "grass",
+          "to": "nest",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "in",
+            "place": "nest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff-4",
+      "approval": "approved",
+      "text": "The doll is on the bed.",
+      "pattern": "ff",
+      "patternWords": [
+        "doll"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "doll",
+        "relation": "on",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "doll",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "doll",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "bell",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "grass",
+          "picture": {
+            "kind": "scene",
+            "who": "doll",
+            "relation": "on",
+            "place": "grass"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff-5",
+      "approval": "approved",
+      "text": "The fox is on the hill.",
+      "pattern": "ff",
+      "patternWords": [
+        "hill"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fox",
+        "relation": "on",
+        "place": "hill"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "on",
+            "place": "hill"
+          }
+        },
+        {
+          "from": "hill",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "on",
+            "place": "slide"
+          }
+        },
+        {
+          "from": "hill",
+          "to": "raft",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "on",
+            "place": "raft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff-6",
+      "approval": "approved",
+      "text": "The plum is in the glass.",
+      "pattern": "ff",
+      "patternWords": [
+        "glass"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ff"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "plum",
+        "relation": "in",
+        "place": "glass"
+      },
+      "wrong": [
+        {
+          "from": "plum",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "shell",
+            "relation": "in",
+            "place": "glass"
+          }
+        },
+        {
+          "from": "glass",
+          "to": "grass",
+          "picture": {
+            "kind": "scene",
+            "who": "plum",
+            "relation": "in",
+            "place": "grass"
+          }
+        },
+        {
+          "from": "glass",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "plum",
+            "relation": "in",
+            "place": "cup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff-7",
+      "approval": "approved",
+      "text": "The kid has a bell.",
+      "pattern": "ff",
+      "patternWords": [
+        "bell"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kid",
+        "relation": "has",
+        "place": "bell"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "king",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "bell"
+          }
+        },
+        {
+          "from": "bell",
+          "to": "belt",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "belt"
+          }
+        },
+        {
+          "from": "bell",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "shell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff-8",
+      "approval": "approved",
+      "text": "The red bell is on the box.",
+      "pattern": "ff",
+      "patternWords": [
+        "bell"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "red-bell",
+        "relation": "on",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "red",
+          "to": "black",
+          "picture": {
+            "kind": "scene",
+            "who": "black-bell",
+            "relation": "on",
+            "place": "box"
+          }
+        },
+        {
+          "from": "bell",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "red-shell",
+            "relation": "on",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "desk",
+          "picture": {
+            "kind": "scene",
+            "who": "red-bell",
+            "relation": "on",
+            "place": "desk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff-9",
+      "approval": "approved",
+      "text": "The dog can smell the rose.",
+      "pattern": "ff",
+      "patternWords": [
+        "smell"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "o_e",
+        "start-blends",
+        "ff"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-can-smell-rose"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-can-smell-rose"
+          }
+        },
+        {
+          "from": "smell",
+          "to": "pick",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-pick-rose"
+          }
+        },
+        {
+          "from": "rose",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-smell-cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ff-10",
+      "approval": "approved",
+      "text": "The dog and the duck ran up the hill.",
+      "pattern": "ff",
+      "patternWords": [
+        "hill"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "ff"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-and-duck-ran-up-hill"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-and-duck-ran-up-hill"
+          }
+        },
+        {
+          "from": "duck",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-and-frog-ran-up-hill"
+          }
+        },
+        {
+          "from": "hill",
+          "to": "slide",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-and-duck-ran-up-slide"
+          }
+        }
+      ]
+    }
+  ]
+}

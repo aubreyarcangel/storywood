@@ -1,0 +1,862 @@
+{
+  "id": "oa",
+  "approval": "approved",
+  "order": 27,
+  "grade": "1",
+  "label": "oa",
+  "spokenName": "o and a together.",
+  "clearing": "long-vowels",
+  "example": "goat",
+  "graphemes": [
+    "oa"
+  ],
+  "source": "Spell Book, where the owner approved it. New here: toast, goal, soak, foam, one word pair, one chain and the sentences",
+  "lesson": {
+    "lines": [
+      "o and a together say oh: got, goat."
+    ],
+    "words": [
+      "goat",
+      "boat",
+      "toad"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "oh"
+  ],
+  "words": [
+    "goat",
+    "boat",
+    "coat",
+    "road",
+    "toad",
+    "soap",
+    "loaf",
+    "load",
+    "float",
+    "toast",
+    "oak",
+    "coach",
+    "coast",
+    "goal",
+    "soak",
+    "foam"
+  ],
+  "pairs": [
+    {
+      "word": "goat",
+      "other": "got"
+    },
+    {
+      "word": "coat",
+      "other": "cot"
+    },
+    {
+      "word": "road",
+      "other": "rod"
+    },
+    {
+      "word": "float",
+      "other": "flat"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "boat",
+        "others": [
+          "bat",
+          "bit",
+          "bite"
+        ]
+      },
+      {
+        "word": "goat",
+        "others": [
+          "got",
+          "gate",
+          "get"
+        ]
+      },
+      {
+        "word": "coat",
+        "others": [
+          "cot",
+          "cat",
+          "cut"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "got",
+      "steps": [
+        {
+          "word": "goat",
+          "decoy": "i"
+        },
+        {
+          "word": "boat",
+          "decoy": "v"
+        },
+        {
+          "word": "coat",
+          "decoy": "v"
+        },
+        {
+          "word": "cot",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "rod",
+      "steps": [
+        {
+          "word": "road",
+          "decoy": "i"
+        },
+        {
+          "word": "toad",
+          "decoy": "v"
+        },
+        {
+          "word": "load",
+          "decoy": "v"
+        },
+        {
+          "word": "loaf",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "soak",
+      "steps": [
+        {
+          "word": "soap",
+          "decoy": "b"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "goat",
+      "tiles": [
+        "t",
+        "a",
+        "o",
+        "i",
+        "g"
+      ]
+    },
+    {
+      "word": "boat",
+      "tiles": [
+        "t",
+        "b",
+        "o",
+        "u",
+        "a"
+      ]
+    },
+    {
+      "word": "coat",
+      "tiles": [
+        "a",
+        "c",
+        "t",
+        "g",
+        "o"
+      ]
+    },
+    {
+      "word": "road",
+      "tiles": [
+        "d",
+        "o",
+        "a",
+        "r",
+        "m"
+      ]
+    },
+    {
+      "word": "toad",
+      "tiles": [
+        "v",
+        "o",
+        "a",
+        "t",
+        "d"
+      ]
+    },
+    {
+      "word": "soap",
+      "tiles": [
+        "p",
+        "o",
+        "v",
+        "s",
+        "a"
+      ]
+    },
+    {
+      "word": "loaf",
+      "tiles": [
+        "l",
+        "f",
+        "n",
+        "o",
+        "a"
+      ]
+    },
+    {
+      "word": "load",
+      "tiles": [
+        "d",
+        "l",
+        "a",
+        "o",
+        "i"
+      ]
+    },
+    {
+      "word": "float",
+      "tiles": [
+        "l",
+        "u",
+        "t",
+        "o",
+        "a",
+        "f"
+      ]
+    },
+    {
+      "word": "toast",
+      "tiles": [
+        "a",
+        "o",
+        "s",
+        "t",
+        "t",
+        "u"
+      ]
+    },
+    {
+      "word": "oak",
+      "tiles": [
+        "k",
+        "o",
+        "g",
+        "a"
+      ]
+    },
+    {
+      "word": "coach",
+      "tiles": [
+        "a",
+        "d",
+        "h",
+        "c",
+        "c",
+        "o"
+      ]
+    },
+    {
+      "word": "coast",
+      "tiles": [
+        "a",
+        "o",
+        "c",
+        "s",
+        "m",
+        "t"
+      ]
+    },
+    {
+      "word": "goal",
+      "tiles": [
+        "a",
+        "g",
+        "o",
+        "n",
+        "l"
+      ]
+    },
+    {
+      "word": "soak",
+      "tiles": [
+        "h",
+        "s",
+        "k",
+        "o",
+        "a"
+      ]
+    },
+    {
+      "word": "foam",
+      "tiles": [
+        "m",
+        "a",
+        "f",
+        "o",
+        "d"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "oa-1",
+      "approval": "approved",
+      "text": "The goat is in the boat.",
+      "pattern": "oa",
+      "patternWords": [
+        "goat",
+        "boat"
+      ],
+      "needs": [
+        "short-vowels",
+        "oa"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "goat",
+        "relation": "in",
+        "place": "boat"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "toad",
+          "picture": {
+            "kind": "scene",
+            "who": "toad",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "bus",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "in",
+            "place": "bus"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "in",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oa-2",
+      "approval": "approved",
+      "text": "The toad is on the road.",
+      "pattern": "oa",
+      "patternWords": [
+        "toad",
+        "road"
+      ],
+      "needs": [
+        "short-vowels",
+        "oa"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "toad",
+        "relation": "on",
+        "place": "road"
+      },
+      "wrong": [
+        {
+          "from": "toad",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "on",
+            "place": "road"
+          }
+        },
+        {
+          "from": "road",
+          "to": "raft",
+          "picture": {
+            "kind": "scene",
+            "who": "toad",
+            "relation": "on",
+            "place": "raft"
+          }
+        },
+        {
+          "from": "road",
+          "to": "rock",
+          "picture": {
+            "kind": "scene",
+            "who": "toad",
+            "relation": "on",
+            "place": "rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oa-3",
+      "approval": "approved",
+      "text": "The goat has a coat.",
+      "pattern": "oa",
+      "patternWords": [
+        "goat",
+        "coat"
+      ],
+      "needs": [
+        "oa"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "goat",
+        "relation": "has",
+        "place": "coat"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "coat"
+          }
+        },
+        {
+          "from": "coat",
+          "to": "cap",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "has",
+            "place": "cap"
+          }
+        },
+        {
+          "from": "coat",
+          "to": "boat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "has",
+            "place": "boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oa-4",
+      "approval": "approved",
+      "text": "The soap is in the tub.",
+      "pattern": "oa",
+      "patternWords": [
+        "soap"
+      ],
+      "needs": [
+        "short-vowels",
+        "oa"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "soap",
+        "relation": "in",
+        "place": "tub"
+      },
+      "wrong": [
+        {
+          "from": "soap",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "shell",
+            "relation": "in",
+            "place": "tub"
+          }
+        },
+        {
+          "from": "soap",
+          "to": "toad",
+          "picture": {
+            "kind": "scene",
+            "who": "toad",
+            "relation": "in",
+            "place": "tub"
+          }
+        },
+        {
+          "from": "tub",
+          "to": "pail",
+          "picture": {
+            "kind": "scene",
+            "who": "soap",
+            "relation": "in",
+            "place": "pail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oa-5",
+      "approval": "approved",
+      "text": "The loaf is on the plate.",
+      "pattern": "oa",
+      "patternWords": [
+        "loaf"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "oa"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "loaf",
+        "relation": "on",
+        "place": "plate"
+      },
+      "wrong": [
+        {
+          "from": "loaf",
+          "to": "leaf",
+          "picture": {
+            "kind": "scene",
+            "who": "leaf",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "loaf",
+          "to": "peach",
+          "picture": {
+            "kind": "scene",
+            "who": "peach",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "desk",
+          "picture": {
+            "kind": "scene",
+            "who": "loaf",
+            "relation": "on",
+            "place": "desk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oa-6",
+      "approval": "approved",
+      "text": "The goat is on the hill.",
+      "pattern": "oa",
+      "patternWords": [
+        "goat"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff",
+        "oa"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "goat",
+        "relation": "on",
+        "place": "hill"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "sheep",
+          "picture": {
+            "kind": "scene",
+            "who": "sheep",
+            "relation": "on",
+            "place": "hill"
+          }
+        },
+        {
+          "from": "goat",
+          "to": "coat",
+          "picture": {
+            "kind": "scene",
+            "who": "coat",
+            "relation": "on",
+            "place": "hill"
+          }
+        },
+        {
+          "from": "hill",
+          "to": "road",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "on",
+            "place": "road"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oa-7",
+      "approval": "approved",
+      "text": "The toad has a red boat.",
+      "pattern": "oa",
+      "patternWords": [
+        "toad",
+        "boat"
+      ],
+      "needs": [
+        "short-vowels",
+        "oa"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "toad",
+        "relation": "has",
+        "place": "red-boat"
+      },
+      "wrong": [
+        {
+          "from": "toad",
+          "to": "seal",
+          "picture": {
+            "kind": "scene",
+            "who": "seal",
+            "relation": "has",
+            "place": "red-boat"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "toad",
+            "relation": "has",
+            "place": "green-boat"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "coat",
+          "picture": {
+            "kind": "scene",
+            "who": "toad",
+            "relation": "has",
+            "place": "red-coat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oa-8",
+      "approval": "approved",
+      "text": "The coat is on the bed.",
+      "pattern": "oa",
+      "patternWords": [
+        "coat"
+      ],
+      "needs": [
+        "short-vowels",
+        "oa"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "coat",
+        "relation": "on",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "coat",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "coat",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "coat",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oa-9",
+      "approval": "approved",
+      "text": "The toad can float in the lake.",
+      "pattern": "oa",
+      "patternWords": [
+        "toad",
+        "float"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "oa"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "toad-can-float-in-lake"
+      },
+      "wrong": [
+        {
+          "from": "toad",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-float-in-lake"
+          }
+        },
+        {
+          "from": "float",
+          "to": "jump",
+          "picture": {
+            "kind": "drawn",
+            "id": "toad-can-jump-in-lake"
+          }
+        },
+        {
+          "from": "lake",
+          "to": "tub",
+          "picture": {
+            "kind": "drawn",
+            "id": "toad-can-float-in-tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oa-10",
+      "approval": "approved",
+      "text": "The goat and the toad eat toast.",
+      "pattern": "oa",
+      "patternWords": [
+        "goat",
+        "toad",
+        "toast"
+      ],
+      "needs": [
+        "end-blends",
+        "ea",
+        "oa"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-and-toad-eat-toast"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "snail",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-and-toad-eat-toast"
+          }
+        },
+        {
+          "from": "toad",
+          "to": "seal",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-and-seal-eat-toast"
+          }
+        },
+        {
+          "from": "toast",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-and-toad-eat-cake"
+          }
+        }
+      ]
+    }
+  ]
+}

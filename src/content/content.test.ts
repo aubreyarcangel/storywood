@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { patternFiles } from './pattern-files'
 import { allPatterns, allSentences } from './patterns'
 import type { Word } from './types'
 import { chainMove } from '../activities/questions/chainMove'
-import { graphemesOf } from './word'
+import { patternsIn } from './spellings'
+import { partsTaught } from './uses'
 
 describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s', (_id, pattern) => {
-  const hasPattern = (word: Word) => word.parts.some((part) => pattern.sounds.includes(part.sound))
+  const hasPattern = (word: Word) => partsTaught(word, pattern).length > 0
 
   it('makes every step of a chain with one move', () => {
     for (const { start, steps } of pattern.chains) {
@@ -33,21 +33,10 @@ describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s'
     }
   })
 
-  // Letters are lit by sound, so the c of *clock* would light up in a lesson on ck.
-  it('lights up only its own spellings', () => {
-    const { graphemes } = patternFiles.find(({ id }) => id === pattern.id)!
-    const shown = [
-      pattern.example,
-      ...pattern.lesson.words,
-      ...pattern.pairs.flatMap(({ word, other }) => [word, other]),
-      ...pattern.chains.flatMap(({ start, steps }) => [start, ...steps.map((step) => step.word)]),
-      ...allSentences.find(({ id }) => id === pattern.sentence)!.words,
-    ]
-    const wrong = shown.filter((word) => {
-      const spellings = graphemesOf(word)
-      return word.parts.some((part, i) => pattern.sounds.includes(part.sound) && !graphemes.includes(spellings[i]!))
-    })
-    expect(wrong.map((word) => word.text)).toEqual([])
+  it('has its own spelling lit in every example', () => {
+    const shown = [pattern.example, ...pattern.lesson.words, ...pattern.closeWords.sets.map(({ word }) => word)]
+    expect(shown.filter((word) => !hasPattern(word)).map((word) => word.text)).toEqual([])
+    for (const { word, other } of pattern.pairs) expect(hasPattern(word) || hasPattern(other), `${word.text} or ${other.text}`).toBe(true)
   })
 
   it('ends on a sentence that uses it', () => {
@@ -60,4 +49,14 @@ it('writes each sentence and its words the same way', () => {
   for (const { text, words } of allSentences) {
     expect(text.toLowerCase().replace(/[^a-z' ]/g, '').split(' ')).toEqual(words.map((word) => word.text.toLowerCase()))
   }
+})
+
+// Early sentences use a few words with patterns taught later, such as the blend in *black*. They may leave those out.
+it.each(allSentences.map((sentence) => [sentence.id, sentence] as const))('%s needs the patterns its words use', (_id, { pattern, words, needs, trickyWords }) => {
+  const orderOf = (id: string) => allPatterns.findIndex((one) => one.id === id)
+  const tricky = trickyWords.map(({ word }) => word.text.toLowerCase())
+  const plain = words.map(({ text }) => text.toLowerCase()).filter((text) => !tricky.includes(text))
+  const used = new Set([pattern, ...plain.flatMap(patternsIn)])
+  expect(needs.filter((id) => !used.has(id)), 'listed, but not used').toEqual([])
+  expect([...used].filter((id) => !needs.includes(id) && orderOf(id) <= orderOf(pattern)), 'used, but not listed').toEqual([])
 })

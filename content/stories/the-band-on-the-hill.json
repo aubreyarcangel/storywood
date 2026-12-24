@@ -1,0 +1,26 @@
+{
+  "id": "the-band-on-the-hill",
+  "title": "The Band on the Hill",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "a_e", "ou", "ck", "th", "ng", "start-blends", "end-blends", "ff"],
+  "trickyWords": ["a", "the", "was"],
+  "pages": [
+    { "text": "Frog sat on a soft hill with a drum. Thump, thump, thump!", "picture": "A frog sits on a round, soft green hill and plays a red drum" },
+    { "text": "Crab came up the hill. Snap, snap, snap went Crab.", "picture": "A crab comes up the hill and snaps its claws in time with the frog's drum" },
+    { "text": "Duck came with a bell. Ring, ring, ring!", "picture": "A duck joins the frog and the crab and rings a gold bell" },
+    { "text": "Thump! Snap! Ring! It was a grand band.", "picture": "The frog, the crab and the duck play together on top of the hill" },
+    { "text": "Then the hill did a hop. Can a hill hop?", "picture": "The soft hill bounces, and the frog, the crab and the duck pop up a little, surprised and pleased" },
+    { "text": "Frog sat still. Crab sat still. Hop! Hop! The hill did it!", "picture": "The frog and the crab sit still and wide-eyed as the hill bounces again" },
+    { "text": "Duck gave the hill a pat. It was not grass. It was fluff!", "picture": "The duck pats the fluffy green hill with one wing" },
+    { "text": "Up, up, up went the hill. It was not a hill. It was Elk!", "picture": "The hill stands up. It is a big, shaggy green elk, smiling, with the band on its back" },
+    { "text": "Elk had a big grin. Stamp, stamp, stamp went Elk.", "picture": "The elk grins and stamps its feet in time" },
+    { "text": "Thump! Snap! Ring! Stamp! Now the hill was in the band!", "picture": "The elk stamps, the crab snaps, the frog drums and the duck rings, all in one happy band" }
+  ],
+  "questions": [
+    { "ask": "What did Duck have?", "answer": "bell", "wrong": ["drum", "hat", "cup"] },
+    { "ask": "Who was the hill?", "answer": "elk", "wrong": ["frog", "crab", "duck"] },
+    { "ask": "Who had a drum?", "answer": "frog", "wrong": ["duck", "elk", "crab"] }
+  ]
+}

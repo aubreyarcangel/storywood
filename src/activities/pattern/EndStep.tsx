@@ -18,7 +18,7 @@ export function EndStep({ pattern, onAgain, onLeave }: Props) {
     <div className="question">
       <h1 className="sign done">{line('done')}</h1>
       <p className="end-word">
-        <Letters word={pattern.example} lit={pattern.sounds} />
+        <Letters word={pattern.example} lit={pattern} />
       </p>
       <div className="end-choices">
         <button type="button" className="big-button" onClick={onLeave}>

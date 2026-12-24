@@ -1,0 +1,859 @@
+{
+  "id": "ing_end",
+  "approval": "approved",
+  "order": 29,
+  "grade": "1",
+  "label": "-ing",
+  "spokenName": "Add i n g.",
+  "clearing": "word-endings",
+  "example": "jumping",
+  "graphemes": [
+    "+i +ng"
+  ],
+  "source": "Spell Book, where the owner approved it, without going and spelling. New here: ringing, picking, winking, drinking, eating, sleeping, playing, raining, snowing, throwing, smelling, buzzing, the chains and the sentences",
+  "lesson": {
+    "lines": [
+      "Add ing: it is happening now. jump, jumping."
+    ],
+    "words": [
+      "jumping",
+      "singing",
+      "eating"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "i",
+    "ng"
+  ],
+  "words": [
+    "jumping",
+    "singing",
+    "ringing",
+    "fishing",
+    "helping",
+    "kicking",
+    "picking",
+    "resting",
+    "camping",
+    "winking",
+    "drinking",
+    "eating",
+    "sleeping",
+    "playing",
+    "raining",
+    "snowing",
+    "throwing",
+    "smelling",
+    "buzzing"
+  ],
+  "pairs": [
+    {
+      "word": "jumping",
+      "other": "jump"
+    },
+    {
+      "word": "singing",
+      "other": "sing"
+    },
+    {
+      "word": "helping",
+      "other": "help"
+    },
+    {
+      "word": "kicking",
+      "other": "kick"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "jumping",
+        "others": [
+          "jump",
+          "jumps",
+          "camping"
+        ]
+      },
+      {
+        "word": "singing",
+        "others": [
+          "sing",
+          "song",
+          "ringing"
+        ]
+      },
+      {
+        "word": "kicking",
+        "others": [
+          "kick",
+          "kicks",
+          "picking"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "kick",
+      "steps": [
+        {
+          "word": "kicking",
+          "decoy": "s"
+        },
+        {
+          "word": "picking",
+          "decoy": "g"
+        },
+        {
+          "word": "pick",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "sing",
+      "steps": [
+        {
+          "word": "singing",
+          "decoy": "s"
+        },
+        {
+          "word": "ringing",
+          "decoy": "f"
+        },
+        {
+          "word": "ring",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "rain",
+      "steps": [
+        {
+          "word": "raining",
+          "decoy": "s"
+        },
+        {
+          "word": "training",
+          "decoy": "p"
+        },
+        {
+          "word": "train",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "jump",
+      "steps": [
+        {
+          "word": "jumping",
+          "decoy": "s"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "jumping",
+      "tiles": [
+        "p",
+        "o",
+        "j",
+        "g",
+        "n",
+        "i",
+        "m",
+        "u"
+      ]
+    },
+    {
+      "word": "singing",
+      "tiles": [
+        "n",
+        "m",
+        "i",
+        "i",
+        "n",
+        "s",
+        "g",
+        "g"
+      ]
+    },
+    {
+      "word": "ringing",
+      "tiles": [
+        "i",
+        "g",
+        "i",
+        "d",
+        "n",
+        "g",
+        "r",
+        "n"
+      ]
+    },
+    {
+      "word": "fishing",
+      "tiles": [
+        "n",
+        "f",
+        "s",
+        "i",
+        "h",
+        "g",
+        "i",
+        "o"
+      ]
+    },
+    {
+      "word": "helping",
+      "tiles": [
+        "h",
+        "n",
+        "p",
+        "e",
+        "i",
+        "o",
+        "l",
+        "g"
+      ]
+    },
+    {
+      "word": "kicking",
+      "tiles": [
+        "i",
+        "k",
+        "i",
+        "k",
+        "n",
+        "o",
+        "g",
+        "c"
+      ]
+    },
+    {
+      "word": "picking",
+      "tiles": [
+        "p",
+        "k",
+        "i",
+        "m",
+        "c",
+        "i",
+        "g",
+        "n"
+      ]
+    },
+    {
+      "word": "resting",
+      "tiles": [
+        "r",
+        "g",
+        "s",
+        "n",
+        "m",
+        "t",
+        "i",
+        "e"
+      ]
+    },
+    {
+      "word": "camping",
+      "tiles": [
+        "n",
+        "c",
+        "p",
+        "g",
+        "a",
+        "i",
+        "m",
+        "o"
+      ]
+    },
+    {
+      "word": "winking",
+      "tiles": [
+        "i",
+        "n",
+        "n",
+        "h",
+        "k",
+        "g",
+        "w",
+        "i"
+      ]
+    },
+    {
+      "word": "eating",
+      "tiles": [
+        "g",
+        "n",
+        "m",
+        "e",
+        "t",
+        "a",
+        "i"
+      ]
+    },
+    {
+      "word": "playing",
+      "tiles": [
+        "l",
+        "a",
+        "y",
+        "n",
+        "v",
+        "g",
+        "p",
+        "i"
+      ]
+    },
+    {
+      "word": "raining",
+      "tiles": [
+        "g",
+        "i",
+        "r",
+        "h",
+        "n",
+        "n",
+        "a",
+        "i"
+      ]
+    },
+    {
+      "word": "snowing",
+      "tiles": [
+        "g",
+        "i",
+        "h",
+        "w",
+        "o",
+        "n",
+        "n",
+        "s"
+      ]
+    },
+    {
+      "word": "buzzing",
+      "tiles": [
+        "z",
+        "n",
+        "u",
+        "z",
+        "g",
+        "v",
+        "i",
+        "b"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ing_end-1",
+      "approval": "approved",
+      "text": "The cat is jumping.",
+      "pattern": "ing_end",
+      "patternWords": [
+        "jumping"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "ing_end"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cat-is-jumping"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-is-jumping"
+          }
+        },
+        {
+          "from": "jumping",
+          "to": "singing",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-is-singing"
+          }
+        },
+        {
+          "from": "jumping",
+          "to": "sleeping",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-is-sleeping"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ing_end-2",
+      "approval": "approved",
+      "text": "The dog is singing.",
+      "pattern": "ing_end",
+      "patternWords": [
+        "singing"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "ing_end"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-is-singing"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-is-singing"
+          }
+        },
+        {
+          "from": "singing",
+          "to": "jumping",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-is-jumping"
+          }
+        },
+        {
+          "from": "singing",
+          "to": "sleeping",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-is-sleeping"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ing_end-3",
+      "approval": "approved",
+      "text": "The pig is fishing.",
+      "pattern": "ing_end",
+      "patternWords": [
+        "fishing"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ing_end"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-is-fishing"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "seal",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-is-fishing"
+          }
+        },
+        {
+          "from": "fishing",
+          "to": "eating",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-is-eating"
+          }
+        },
+        {
+          "from": "fishing",
+          "to": "drinking",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-is-drinking"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ing_end-4",
+      "approval": "approved",
+      "text": "The seal is eating.",
+      "pattern": "ing_end",
+      "patternWords": [
+        "eating"
+      ],
+      "needs": [
+        "ea",
+        "ing_end"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "seal-is-eating"
+      },
+      "wrong": [
+        {
+          "from": "seal",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-is-eating"
+          }
+        },
+        {
+          "from": "eating",
+          "to": "fishing",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-is-fishing"
+          }
+        },
+        {
+          "from": "eating",
+          "to": "drinking",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-is-drinking"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ing_end-5",
+      "approval": "approved",
+      "text": "The queen is kicking the ball.",
+      "pattern": "ing_end",
+      "patternWords": [
+        "kicking"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "ff",
+        "qu",
+        "all",
+        "ee",
+        "ing_end"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "queen-is-kicking-ball"
+      },
+      "wrong": [
+        {
+          "from": "queen",
+          "to": "king",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-is-kicking-ball"
+          }
+        },
+        {
+          "from": "kicking",
+          "to": "throwing",
+          "picture": {
+            "kind": "drawn",
+            "id": "queen-is-throwing-ball"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "queen-is-kicking-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ing_end-6",
+      "approval": "approved",
+      "text": "The king is throwing the ball.",
+      "pattern": "ing_end",
+      "patternWords": [
+        "throwing"
+      ],
+      "needs": [
+        "short-vowels",
+        "th",
+        "ng",
+        "start-blends",
+        "ff",
+        "all",
+        "ow",
+        "ing_end"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "king-is-throwing-ball"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "queen",
+          "picture": {
+            "kind": "drawn",
+            "id": "queen-is-throwing-ball"
+          }
+        },
+        {
+          "from": "throwing",
+          "to": "kicking",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-is-kicking-ball"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-is-throwing-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ing_end-7",
+      "approval": "approved",
+      "text": "The duck is sleeping in the nest.",
+      "pattern": "ing_end",
+      "patternWords": [
+        "sleeping"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "end-blends",
+        "ee",
+        "ing_end"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-is-sleeping-in-nest"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-is-sleeping-in-nest"
+          }
+        },
+        {
+          "from": "sleeping",
+          "to": "singing",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-is-singing-in-nest"
+          }
+        },
+        {
+          "from": "nest",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-is-sleeping-in-boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ing_end-8",
+      "approval": "approved",
+      "text": "The sheep is eating the grass.",
+      "pattern": "ing_end",
+      "patternWords": [
+        "eating"
+      ],
+      "needs": [
+        "short-a",
+        "sh",
+        "start-blends",
+        "ff",
+        "ee",
+        "ea",
+        "ing_end"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sheep-is-eating-grass"
+      },
+      "wrong": [
+        {
+          "from": "sheep",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-is-eating-grass"
+          }
+        },
+        {
+          "from": "eating",
+          "to": "smelling",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-is-smelling-grass"
+          }
+        },
+        {
+          "from": "grass",
+          "to": "leaf",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-is-eating-leaf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ing_end-9",
+      "approval": "approved",
+      "text": "It is raining on the tent.",
+      "pattern": "ing_end",
+      "patternWords": [
+        "raining"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "ai",
+        "ing_end"
+      ],
+      "trickyWords": [
+        "is",
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "it-is-raining-on-tent"
+      },
+      "wrong": [
+        {
+          "from": "raining",
+          "to": "snowing",
+          "picture": {
+            "kind": "drawn",
+            "id": "it-is-snowing-on-tent"
+          }
+        },
+        {
+          "from": "tent",
+          "to": "train",
+          "picture": {
+            "kind": "drawn",
+            "id": "it-is-raining-on-train"
+          }
+        },
+        {
+          "from": "tent",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "it-is-raining-on-boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ing_end-10",
+      "approval": "approved",
+      "text": "The frog and the duck are playing in the snow.",
+      "pattern": "ing_end",
+      "patternWords": [
+        "playing"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "ai",
+        "ow",
+        "ing_end"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "frog-and-duck-are-playing-in-snow"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-and-duck-are-playing-in-snow"
+          }
+        },
+        {
+          "from": "playing",
+          "to": "sleeping",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-and-duck-are-sleeping-in-snow"
+          }
+        },
+        {
+          "from": "snow",
+          "to": "sand",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-and-duck-are-playing-in-sand"
+          }
+        }
+      ]
+    }
+  ]
+}
