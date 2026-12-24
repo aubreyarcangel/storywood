@@ -230,6 +230,7 @@ export const sets: readonly PictureSet[] = [
       'creatures/creature-tiger': ['~', '~', 'tiger'],
       'pieces/animals-6': [['hawk', 'bluebird', 'gerbil', 'kitten'], ['puppy', 'camel-side', 'helmet', 'melon']],
       'pieces/things-8': ['robot', 'puppet', 'toys'],
+      'pieces/toybox': ['toybox'],
       'pieces/asleep-1': [['asleep-fox', 'asleep-frog', 'asleep-owl', 'asleep-cub'], ['asleep-crab', 'asleep-kitten', 'asleep-puppy', 'asleep-pig']],
       'pieces/asleep-2': [['asleep-tiger'], ['lemon', 'muffin', 'red-muffin']],
       'pieces/colors-15': [['coin', 'red-coin', 'straw', 'shawl'], ['chalk', 'green-chalk', 'red-chalk', 'green-clock']],
