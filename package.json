@@ -19,7 +19,8 @@
     "check": "node content/check.mjs && npm run types && npm run lint && npm test && npm run build",
     "drafts": "node scripts/drafts.ts",
     "icon": "node tools/pictures/icon.ts",
-    "pictures": "node tools/pictures/cut.ts"
+    "pictures": "node tools/pictures/cut.ts",
+    "felt": "node tools/pictures/felt.ts"
   },
   "dependencies": {
     "@fontsource/andika": "5.3.1",

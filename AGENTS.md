@@ -34,9 +34,9 @@ After changing `content/`, record what is new: `tools/voice/README.md`.
 | `src/activities/pieces/` | The cut-out pictures that stories and sentences share, by name |
 | `src/children/` | Choosing and adding a child, and the page for grown-ups: names, removing, backup |
 | `src/wood/` | The wood |
-| `src/ui/` | Shared pieces, such as `SoundedWord`, and the colors and sizes in `base.css` |
+| `src/ui/` | Shared pieces, such as `SoundedWord`, and the colors, felt and sizes in `base.css`. Lessons and checks sit in their pattern's clearing (`StepsScreen`). Words to read go on felt, letters to move on maple |
 | `src/app/` | Joins them together: addresses, the catalog the rules read, and what activities report going into the record |
-| `tools/pictures/` | `npm run pictures` cuts sheets of made pictures into pieces with see-through backgrounds, and `npm run icon` makes the home screen icon |
+| `tools/pictures/` | `npm run pictures` cuts sheets of made pictures into pieces with see-through backgrounds, `npm run felt` makes the felt and thread behind the words, and `npm run icon` makes the home screen icon |
 
 - Content marked `draft` is left out of the live site and shown everywhere else. A draft that cannot be left out, such as the
   words on buttons, stops the live site from building. Only the owner's yes makes it `approved`.

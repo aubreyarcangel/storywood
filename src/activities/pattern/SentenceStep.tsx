@@ -33,7 +33,7 @@ export function SentenceStep({ sentence, together, lit, onDone }: Props) {
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard || state === 'failed'} />
-      {together && <p className="ask">{sentenceLines.readTogether}</p>}
+      {together && <p className="sign ask">{sentenceLines.readTogether}</p>}
       <p className="sentence">
         {sentence.words.map((word, place) => (
           <SoundedWord key={place} word={word} shown={written[place]} lit={state === 'checked' ? lit : []} />
