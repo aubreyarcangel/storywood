@@ -987,17 +987,9 @@
     "width": 318,
     "height": 378
   },
-  "red-earmuffs": {
-    "width": 318,
-    "height": 222
-  },
   "watch": {
     "width": 211,
     "height": 432
-  },
-  "wand": {
-    "width": 318,
-    "height": 365
   },
   "waffle": {
     "width": 317,
@@ -1058,10 +1050,6 @@
   "knitting-scarf": {
     "width": 442,
     "height": 425
-  },
-  "knitting-sock": {
-    "width": 442,
-    "height": 419
   },
   "half-gift": {
     "width": 415,
@@ -1127,13 +1115,29 @@
     "width": 444,
     "height": 556
   },
-  "red-sock": {
-    "width": 376,
-    "height": 559
-  },
   "pony": {
     "width": 427,
     "height": 558
+  },
+  "wand": {
+    "width": 403,
+    "height": 413
+  },
+  "blue-earmuffs": {
+    "width": 439,
+    "height": 350
+  },
+  "yellow-earmuffs": {
+    "width": 439,
+    "height": 350
+  },
+  "blue-sock": {
+    "width": 344,
+    "height": 413
+  },
+  "knitting-sock": {
+    "width": 422,
+    "height": 416
   },
   "plain-cake": {
     "width": 584,
@@ -1150,10 +1154,6 @@
   "blue-square": {
     "width": 567,
     "height": 557
-  },
-  "green-earmuffs": {
-    "width": 797,
-    "height": 554
   },
   "red-chair": {
     "width": 470,
@@ -1312,16 +1312,16 @@
     "height": 312
   },
   "earmuffs": {
-    "width": 318,
-    "height": 222
+    "width": 439,
+    "height": 350
   },
   "collar": {
     "width": 318,
     "height": 251
   },
-  "red-socks": {
-    "width": 775,
-    "height": 559
+  "blue-socks": {
+    "width": 709,
+    "height": 413
   },
   "red-rose": {
     "width": 230,

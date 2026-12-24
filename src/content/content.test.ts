@@ -76,10 +76,10 @@ it.each(allSentences.map((sentence) => [sentence.id, sentence] as const))('%s ne
   expect([...used].filter((id) => !needs.includes(id) && orderOf(id) <= orderOf(pattern)), 'used, but not listed').toEqual([])
 })
 
-// A child can't be asked to tell these pictures apart: the baker is a pig, and the baker and the cook both wear an apron and a white hat.
+// A child can't be asked to tell these pictures apart: the baker and the cook are the same pig, in an apron and a white hat.
 it('never offers a picture that could be the job in the sentence', () => {
   const animals: Readonly<Record<string, string>> = {
-    teacher: 'owl', doctor: 'goose', pilot: 'crow', mechanic: 'badger', farmer: 'goat', painter: 'fox', baker: 'pig', cook: 'moose', sailor: 'walrus',
+    teacher: 'owl', doctor: 'goose', pilot: 'crow', mechanic: 'badger', farmer: 'goat', painter: 'fox', baker: 'pig', cook: 'pig', sailor: 'walrus',
   }
   // Lesson 75 is getting another wrong picture. Take it off this list then.
   const waiting = ['re-10']

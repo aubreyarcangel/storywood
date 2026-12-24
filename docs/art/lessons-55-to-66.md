@@ -23,7 +23,7 @@ by the owner.
 | farmer | goat (she) | yellow straw hat, green overalls |
 | painter | fox (he) | purple beret, paintbrush, apron with spots of paint |
 | baker | pig (he) | flat cream cap, blue and white striped apron |
-| cook | moose (he) | tall white hat, red apron, wooden spoon |
+| cook | pig (he), the same as the baker | a cook's hat and an apron |
 | sailor | walrus (he) | sailor cap and striped collar |
 
 The swimmer in lesson 61 is an otter. The kid in lesson 56 is a baby goat.
@@ -36,6 +36,7 @@ The swimmer in lesson 61 is an otter. The kid in lesson 56 is a baby goat.
 | `pieces/jobs-55-1` | the seven jobs these lessons need, and the otter |
 | `pieces/things-55-1` to `things-55-4`, `places/places-55-1` | the things and places |
 | `pieces/colors-55-1`, `pieces/colors-55-2` | things in another color, recolored by code from approved ones, and the pony |
+| `pieces/again-55` | the magician's stick, the blue and yellow earmuffs, the blue sock and the purple sock being knitted, in place of the first ones |
 | `pieces/plain-55-1` | the cake with nothing on it, for the candle, and the teacher without her book, for "The teacher has a red book." |
 
 `tools/pictures/sheets.ts` says what is on each sheet, and which pictures are two of one or the same as another.

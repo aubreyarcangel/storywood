@@ -457,6 +457,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The deer is in the field. | fort |
 | The deer is on the bridge. | bed |
 | The deer has a scarf. | star |
+| The owl has blue earmuffs. | yellow, socks |
 | The earmuffs are in the box. | bells, shells, bag |
 | The earmuffs are on the bed. | drums, hats, bench |
 | The pig has a beard. | board |
