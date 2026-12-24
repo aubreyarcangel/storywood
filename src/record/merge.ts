@@ -23,6 +23,7 @@ export function mergeRecords(a: ReadingRecord, b: ReadingRecord): ReadingRecord 
     ...((a.trickyWordChecks || b.trickyWordChecks) && {
       trickyWordChecks: mergeEach(a.trickyWordChecks ?? {}, b.trickyWordChecks ?? {}, mergeTrickyWords),
     }),
+    ...((a.wordsMade || b.wordsMade) && { wordsMade: mergeEach(a.wordsMade ?? {}, b.wordsMade ?? {}, earlier) }),
     ...((a.checksInARow || b.checksInARow) && { checksInARow: latestChecks(a.checksInARow, b.checksInARow) }),
   }
 }
@@ -48,27 +49,44 @@ function mergeTrickyWords(a: TrickyWordRecord, b: TrickyWordRecord): TrickyWordR
   }
 }
 
-/** The one asked or practiced last. A miss on the same day wins, so that the child sees the word's card again. */
-function latestTried(a: TrickyWordRecord, b: TrickyWordRecord): TrickyWordRecord {
-  const lastTry = ({ checkedOn = '', practicedOn = '' }: TrickyWordRecord) => (checkedOn > practicedOn ? checkedOn : practicedOn)
-  if (lastTry(a) === lastTry(b)) return a.wantsPractice ? a : b
+type Tried = Pick<TrickyWordRecord, 'checkedOn' | 'practicedOn' | 'wantsPractice'> & Pick<PatternRecord, 'broughtBackOn'>
+
+/** The one asked, brought back by misreading, or practiced last. A miss on the same day wins, so that the child sees it again. */
+function latestTried<T extends Tried>(a: T, b: T): T {
+  const lastTry = ({ checkedOn = '', practicedOn = '', broughtBackOn = '' }: Tried) => [checkedOn, practicedOn, broughtBackOn].sort().at(-1)!
+  if (lastTry(a) === lastTry(b)) {
+    // The same misses in both, and practice after them in one.
+    if (a.checkedOn === b.checkedOn && a.broughtBackOn === b.broughtBackOn && a.practicedOn !== b.practicedOn) return (a.practicedOn ?? '') > (b.practicedOn ?? '') ? a : b
+    return a.wantsPractice ? a : b
+  }
   return lastTry(a) > lastTry(b) ? a : b
 }
 
+/** Found or counted as met, and nothing done with it since. */
+const isUntouched = (p: PatternRecord) =>
+  p.metBy === 'starting check' && p.steps === 0 && !p.finishedOn && !p.practicedOn && !p.checkedOn && p.readings.length === 0
+
 function mergePatterns(a: PatternRecord, b: PatternRecord): PatternRecord {
-  const furthest = furthestOf(a, b)
+  // What the child really did says more than a record that was only made for them, however new that one is.
+  const furthest = isUntouched(a) === isUntouched(b) ? furthestOf(a, b) : isUntouched(a) ? b : a
   const finishedOn = pick(earlier, a.finishedOn, b.finishedOn)
   const knownOn = pick(earlier, a.knownOn, b.knownOn)
   const practicedOn = pick(later, a.practicedOn, b.practicedOn)
   const checkedOn = pick(later, a.checkedOn, b.checkedOn)
+  const mixedOn = pick(later, a.mixedOn, b.mixedOn)
+  const broughtBackOn = pick(later, a.broughtBackOn, b.broughtBackOn)
   return {
     ...furthest,
+    // As far along in both, so the last try says whether it wants practice.
+    wantsPractice: a.steps === b.steps ? latestTried(a, b).wantsPractice : furthest.wantsPractice,
     metOn: earlier(a.metOn, b.metOn),
     passedCheck: a.passedCheck || b.passedCheck,
     ...(finishedOn && { finishedOn }),
     ...(knownOn && { knownOn }),
     ...(practicedOn && { practicedOn }),
     ...(checkedOn && { checkedOn }),
+    ...(mixedOn && { mixedOn }),
+    ...(broughtBackOn && { broughtBackOn }),
     ...((a.checks || b.checks) && { checks: Math.max(a.checks ?? 0, b.checks ?? 0) }),
   }
 }

@@ -11,11 +11,13 @@ import { Treehouse } from './Treehouse'
 interface Props extends ActivityProps {
   /** The open story, or null in the treehouse. */
   storyId: string | null
+  /** How many words are in the word book. */
+  wordsMade: number
   go: (route: Route) => void
 }
 
 /** The treehouse, and whichever story the child has open. */
-export function Stories({ record, report, onLeave, storyId, go }: Props) {
+export function Stories({ record, report, onLeave, storyId, wordsMade, go }: Props) {
   const story = stories.find(({ id }) => id === storyId)
 
   if (!story) {
@@ -25,13 +27,15 @@ export function Stories({ record, report, onLeave, storyId, go }: Props) {
         finished={shelfOf(record)}
         isReady={(one) => readinessOf(record, one).ready}
         onOpen={({ id }) => go({ place: 'story', id })}
+        wordsMade={wordsMade}
+        onWords={() => go({ place: 'words' })}
         onLeave={onLeave}
       />
     )
   }
 
   const { ready, trickyWordsToTeach } = readinessOf(record, story)
-  const helped = (session: StorySession) => [...new Set(session.helped.flatMap(patternsIn))]
+  const helped = (session: StorySession) => [...new Set(session.helped.flatMap((word) => patternsIn(word)))]
 
   return (
     <StoryActivity

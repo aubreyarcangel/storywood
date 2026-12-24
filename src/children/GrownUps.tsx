@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import type { Route } from '../app/route'
 import { saving, useSaving } from '../app/saving'
+import { sheetLines, showSheets } from '../content/lines'
 import type { Child } from '../record'
 import { BackToWood } from '../ui/BackToWood'
-import { keepFile } from './backupFile'
+import { giveFile } from '../ui/giveFile'
 import { HowItIsGoing } from './HowItIsGoing'
 import { nameOf } from './nameOf'
 import { SavingNotice } from './SavingNotice'
@@ -26,6 +27,15 @@ export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route:
           ))}
         </ul>
       </section>
+      {showSheets && (
+        <section>
+          <h2>{sheetLines.title}</h2>
+          <p>{sheetLines.about}</p>
+          <button type="button" className="quiet-button" onClick={() => onGo({ place: 'sheets' })}>
+            {sheetLines.open}
+          </button>
+        </section>
+      )}
       <Backup hasChildren={children.length > 0} />
     </main>
   )
@@ -147,8 +157,9 @@ function Backup({ hasChildren }: { hasChildren: boolean }) {
           className="quiet-button"
           disabled={!hasChildren}
           onClick={async () => {
-            const result = await keepFile(saving.makeBackup())
-            setMessage(result === 'kept' ? 'Your backup file is ready.' : '')
+            const { filename, text } = saving.makeBackup()
+            const result = await giveFile(new File([text], filename, { type: 'application/json' }))
+            setMessage(result === 'given' ? 'Your backup file is ready.' : '')
           }}
         >
           Save a backup

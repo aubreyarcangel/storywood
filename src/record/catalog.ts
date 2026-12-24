@@ -8,6 +8,10 @@ export type { PatternId, SentenceId, StoryId }
 
 export interface PatternEntry {
   id: PatternId
+  /** Patterns that are easy to mix up with this one, so a mix asks about them side by side. */
+  alike?: readonly PatternId[]
+  /** The later pattern that mixes this one with others. A child who has that one has met this one. */
+  partOf?: PatternId
 }
 
 export interface SentenceEntry {
@@ -36,4 +40,6 @@ export interface Catalog {
   patterns: readonly PatternEntry[]
   sentences: readonly SentenceEntry[]
   stories: readonly StoryEntry[]
+  /** Whether there is a mix to offer. The live site has none until the owner has approved its words. */
+  mixes?: boolean
 }

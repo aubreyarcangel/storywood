@@ -16,7 +16,7 @@
   "source": "new",
   "lesson": {
     "lines": [
-      "e, i, o and u have short sounds too: bed, pig, pot, sun."
+      "Here are all the short sounds: cat, bed, pig, pot, sun."
     ],
     "words": [
       "bed",
@@ -57,8 +57,8 @@
       "big": "It has i in the middle, and i says ih.",
       "cup": "It has u in the middle, and u says uh.",
       "cap": "It has a in the middle, and a says aaa.",
-      "pen": "It has e in the middle, and e says eh.",
-      "pin": "It has i in the middle, and i says ih.",
+      "set": "It has e in the middle, and e says eh.",
+      "sit": "It has i in the middle, and i says ih.",
       "hot": "It has o in the middle, and o says ah.",
       "hat": "It has a in the middle, and a says aaa.",
       "log": "It has o in the middle, and o says ah.",
@@ -135,8 +135,8 @@
       "other": "cap"
     },
     {
-      "word": "pen",
-      "other": "pin"
+      "word": "set",
+      "other": "sit"
     },
     {
       "word": "hot",
@@ -273,10 +273,10 @@
     {
       "word": "pig",
       "tiles": [
-        "g",
         "i",
-        "p",
-        "e"
+        "g",
+        "e",
+        "p"
       ]
     },
     {
@@ -347,8 +347,8 @@
       "tiles": [
         "d",
         "e",
-        "r",
-        "a"
+        "o",
+        "r"
       ]
     },
     {

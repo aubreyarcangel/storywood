@@ -114,7 +114,7 @@ export function answerOf(round: Round, patternsIn: (word: string) => PatternId[]
     // The question is on the screen, not in the voice, so there is always a right or wrong to report.
     answer: firstAnswer.misread === undefined ? 'right' : 'missed',
     misread: firstAnswer.misread === undefined ? [] : patternsIn(firstAnswer.misread),
-    helped: [...new Set(heard.flatMap(patternsIn))],
+    helped: [...new Set(heard.flatMap((word) => patternsIn(word)))],
     withGrownUp: !ready,
   }
 }

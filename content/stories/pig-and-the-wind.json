@@ -2,7 +2,6 @@
   "id": "pig-and-the-wind",
   "title": "Pig and the Wind",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "a_e", "ou", "ck", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "nk", "all", "s_end", "open", "ee", "ea", "ai", "oa", "ow", "ing_end", "ed_end"],
   "trickyWords": ["a", "and", "the", "was", "to", "for", "of", "is", "said"],
@@ -19,7 +18,7 @@
     { "text": "It was the best kite on the hill. \"And this is the best team,\" said Pig.", "picture": "The pig hugs the hen, the goat and the duck under the flying kite" }
   ],
   "questions": [
-    { "ask": "Who was picking plums?", "answer": "hen", "wrong": ["goat", "duck", "pig"] },
+    { "ask": "Who was picking plums?", "answer": "hen", "wrong": ["goat", "duck", "frog"] },
     { "ask": "What did Pig help Goat paint?", "answer": "gate", "wrong": ["boat", "shed", "sled"] },
     { "ask": "What did Duck hand to Pig?", "answer": "flag", "wrong": ["leaf", "hat", "sock"] }
   ]

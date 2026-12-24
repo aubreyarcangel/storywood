@@ -99,6 +99,14 @@
     "width": 230,
     "height": 362
   },
+  "elk": {
+    "width": 699,
+    "height": 911
+  },
+  "flag": {
+    "width": 414,
+    "height": 594
+  },
   "owl": {
     "width": 507,
     "height": 581
@@ -179,10 +187,6 @@
     "width": 272,
     "height": 489
   },
-  "king": {
-    "width": 304,
-    "height": 491
-  },
   "ham": {
     "width": 334,
     "height": 260
@@ -230,10 +234,6 @@
   "gown": {
     "width": 327,
     "height": 319
-  },
-  "crown": {
-    "width": 277,
-    "height": 218
   },
   "sock": {
     "width": 203,
@@ -618,10 +618,6 @@
   "she": {
     "width": 235,
     "height": 432
-  },
-  "queen": {
-    "width": 298,
-    "height": 447
   },
   "doll": {
     "width": 331,

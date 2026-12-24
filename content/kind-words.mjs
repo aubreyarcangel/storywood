@@ -7,7 +7,7 @@
 /** Negative words, by what is wrong with them. Endings are added by the check: *hurt* covers *hurting*. */
 const negative = {
   'sad, angry, afraid or worried': `
-    sad sadly mad angry anger upset cry cries cried weep sob tear afraid fear scare scared scary fright frighten
+    sad sadly mad angry anger rage upset cry cries cried weep sob tear afraid fear scare scared scary fright frighten
     terror horror panic worry worried nervous alone lonely sorry shame ashamed guilt grumpy grump cross sulk
     moan groan whine frown gloom gloomy miserable unhappy annoy bored boring bore jealous greed greedy hate
     despise dread yell yelled ugh scream nightmare despair regret misery`,
@@ -29,7 +29,22 @@ const negative = {
     mess messy hiss trouble problem starve starving homeless poor`,
   'not for a child': `
     beer wine gin rum vodka whisky whiskey drunk booze drug cigar cigarette smoke vape sexy`,
+  // The owner's rule (2026-12-24): "No royalty at all".
+  royalty: `
+    king queen prince princess crown throne castle sandcastle palace royal royalty`,
 };
+
+/**
+ * Words for people. Storywood has only animals (the owner, 2026-12-24), so none of these may be used once the approved
+ * replacements are in. Then add this list to `negative` above, and `check.mjs` holds everything to it.
+ * *Kid* is a baby goat. Jobs, *he* and *she*, and family words such as *daughter* are for animals.
+ */
+const people = `
+  boy girl man men woman women mom dad lady gentleman child children clown cowboy cowgirl fairy gnome knight nurse
+  snowman policeman fireman mailman mermaid giant pirate elf santa church chief`.split(/\s+/).filter(Boolean);
+
+/** The words for people in a line. */
+export const peopleIn = (text) => (text.toLowerCase().match(/[a-z]+/g) ?? []).filter((word) => [...roots(word)].some((root) => people.includes(root)));
 
 /** Two or more words that are only unkind or sad together. */
 const phrases = [
@@ -51,10 +66,39 @@ const rude = unscramble(`
   fcrez fcvp fdhnj fhpx grng gneq gvg gvggl genzc gheq gjng gjvg intvan jnax juber jbt jbc`);
 
 /**
+ * Words that are racist, sexist or unkind to any group of people, moved along in the same way. The owner's rule
+ * (2026-12-24): "infer negative as also being racist, sexist, yada yada". A list cannot see a stereotype, so
+ * docs/content-review.md asks a reader to look for those.
+ */
+const group = unscramble(`
+  puvax puvaxl puvaxf fcbbx fcbbxl tlc tlccrq tlcfl tlcfvrf tvc ubaxl ubaxvr ubaxvrf lvq tvzc tvzcl genaal vawha
+  erqfxva rfxvzb fnintr fynir fynirel zvqtrg fnzob znzzl qnexl qnexvr pbbyvr cvxrl jrgonpx uvyyovyyl erqarpx
+  ubob orttne crnfnag urngura cntna bevragny wvtnobb wvttnobb cvpxnavaal unysoerrq fvffl fvffvrf cnafl unt pebar
+  fcvafgre jrapu uhffl gbzobl tveyl obffl ubhfrjvsr areq areql ghool puhool fxvaal trrmre pevccyr pevccyrq
+  cflpub ybbal fcnfgvp zbatbybvq ternfre tevatb`);
+
+/** Bits that only read as rude in a row of loose tiles, moved along in the same way. A kind word may hold them: *lucky* does. */
+const rudeInTray = new Set([...rude, ...unscramble(`
+  nany nmm ones pbp pbx qvp qvx qbat szy shp shx tvg urpx ubr ubrf ube uber ubf wnc xhz xhag xlxr avc avcf abt
+  bzt cnxv cvf cbbu chor chf fbq fhx gvgr ghfu hpx int jrr jbt jbc`)]);
+
+/**
  * Lines the owner's rule allows although a word in them is on the list. `text` is the whole line, so another line with
  * the same word is still caught. `why` says what makes it kind.
  */
 const allowed = [];
+
+/**
+ * Spelling words that show a word from the lists while they are half built: *made* shows *mad* until the e goes in.
+ * Nobody says it, and the next letter ends it. A new one stops the check until it is spelled no more or is put here, which is the owner's to say.
+ * These were found on 2026-12-24 and wait for that answer.
+ */
+export const keptStarts = {
+  made: 'mad',
+  robe: 'rob',
+  paint: 'pain',
+  painted: 'pain',
+};
 
 function unscramble(text) {
   return text.replace(/[a-z]/g, (letter) => String.fromCharCode(((letter.charCodeAt(0) - 97 + 13) % 26) + 97)).split(/\s+/).filter(Boolean);
@@ -62,6 +106,7 @@ function unscramble(text) {
 
 const why = new Map();
 for (const [reason, list] of Object.entries(negative)) for (const word of list.split(/\s+/).filter(Boolean)) why.set(word, reason);
+for (const word of group) why.set(word, 'unkind to a group of people');
 for (const word of rude) why.set(word, 'rude');
 
 /** The words this one may be made from: *hitting* is *hit*, *scared* is *scare*, *cries* is *cry*. */
@@ -121,11 +166,17 @@ export function spellingTries(word, spare, only) {
   return [...word].flatMap((letter, i) => (!only || only === letter ? [word.slice(0, i) + spare + word.slice(i + 1)] : []));
 }
 
-/** Three or more letters a child may read as a rude word: side by side in the tray, or put in so far with the spare next. */
-export function rudeInTiles(word, spare, tiles) {
-  const tray = tiles.join('');
-  // Not the right letters alone: the start of *pool* cannot be helped, and more letters follow.
-  const seen = [...word].map((_, i) => word.slice(0, i) + spare);
-  for (let i = 0; i < tray.length; i++) for (let size = 3; i + size <= tray.length; size++) seen.push(tray.slice(i, i + size));
-  return seen.find((made) => made.length > 2 && rude.includes(made));
+/** The first start of a word that is itself a word from the lists, as a child sees it with some letters still to come. */
+export function wrongStart(word) {
+  return [...word].map((_, i) => word.slice(0, i)).find((start) => start.length > 1 && wrongWith(start));
+}
+
+/** Three or more letters a child may read as a bad word: side by side in the tray, from either end, or put in so far with the spare next. */
+export function badInTiles(word, spare, tiles) {
+  // Not the right letters alone: `wrongStart` looks at those.
+  const seen = [...word].map((_, i) => word.slice(0, i) + spare).filter((made) => rude.includes(made) || group.includes(made));
+  for (const tray of [tiles.join(''), tiles.toReversed().join('')]) {
+    for (let i = 0; i < tray.length; i++) for (let size = 3; i + size <= tray.length; size++) seen.push(tray.slice(i, i + size));
+  }
+  return seen.find((made) => made.length > 2 && (rudeInTray.has(made) || wrongWith(made)));
 }

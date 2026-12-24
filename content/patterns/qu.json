@@ -169,8 +169,8 @@
         "b",
         "q",
         "k",
-        "c",
-        "u"
+        "u",
+        "c"
       ]
     },
     {
@@ -402,14 +402,14 @@
     {
       "id": "qu-3",
       "approval": "approved",
-      "text": "The king has a quill.",
+      "text": "The owl has a quill.",
       "pattern": "qu",
       "patternWords": [
         "quill"
       ],
       "needs": [
         "short-vowels",
-        "ng",
+        "ou",
         "ff",
         "qu"
       ],
@@ -420,17 +420,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "owl",
         "relation": "has",
         "place": "quill"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "kid",
+          "from": "owl",
+          "to": "cow",
           "picture": {
             "kind": "scene",
-            "who": "kid",
+            "who": "cow",
             "relation": "has",
             "place": "quill"
           }
@@ -440,7 +440,7 @@
           "to": "quilt",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "owl",
             "relation": "has",
             "place": "quilt"
           }
@@ -450,7 +450,7 @@
           "to": "bell",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "owl",
             "relation": "has",
             "place": "bell"
           }
@@ -656,10 +656,10 @@
       "wrong": [
         {
           "from": "squid",
-          "to": "king",
+          "to": "skunk",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "skunk",
             "relation": "in",
             "place": "ship"
           }
@@ -776,10 +776,10 @@
         },
         {
           "from": "squid",
-          "to": "king",
+          "to": "skunk",
           "picture": {
             "kind": "drawn",
-            "id": "duck-can-quack-at-king"
+            "id": "duck-can-quack-at-skunk"
           }
         },
         {

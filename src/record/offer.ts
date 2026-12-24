@@ -1,15 +1,18 @@
 import type { Catalog, PatternEntry, PatternId, SentenceEntry, SentenceId, StoryEntry, StoryId } from './catalog'
-import type { Day } from './day'
+import { addDays, type Day } from './day'
 import {
   CHECK_QUESTIONS,
   checkDueOn,
   checksInARow,
   endOfGap,
+  hasHatched,
   isCheckDue,
   isTrickyWordDue,
+  lastMixOn,
   own,
   STEPS_TO_KNOWN,
   trickyWordRecord,
+  type PatternRecord,
   type ReadingRecord,
 } from './record'
 
@@ -17,6 +20,12 @@ import {
 export const CHECKS_SUGGESTED_A_DAY = 4
 /** After this many checks in a row, the child reads, learns or practices something before the lantern offers another. */
 export const CHECKS_IN_A_ROW = 2
+/** A mix asks about this many patterns, and there is none before a child has finished as many. An odd number, as `mixQuestions` needs. */
+export const PATTERNS_IN_A_MIX = 3
+/** The lantern waits this many days after a mix before it offers another. */
+export const DAYS_BETWEEN_MIXES = 7
+/** This many of the day's checks come before a mix, because a check tells more about one pattern. Tricky words count as one. */
+export const CHECKS_BEFORE_A_MIX = 2
 /** All the tricky words that come back in a day are together one of its checks, so there are no more than a check has questions. */
 export const TRICKY_WORDS_A_DAY = CHECK_QUESTIONS
 /** After this many new patterns in a day, the lantern prefers reading. */
@@ -37,7 +46,7 @@ export function viewPattern(record: ReadingRecord, id: PatternId, today: Day): P
   const pattern = own(record.patterns, id)
   if (!pattern) return { state: 'new', creature: 'egg', checkDue: false, wantsPractice: false }
   const creature =
-    pattern.steps >= STEPS_TO_KNOWN ? 'grown' : pattern.steps > 0 ? 'growing' : pattern.finishedOn ? 'baby' : 'egg'
+    pattern.steps >= STEPS_TO_KNOWN ? 'grown' : pattern.steps > 0 ? 'growing' : hasHatched(pattern) ? 'baby' : 'egg'
   return {
     state: pattern.knownOn ? 'known' : 'met',
     creature,
@@ -78,6 +87,7 @@ export function shelfOf(record: ReadingRecord): StoryId[] {
 
 export type Suggestion =
   | { activity: 'pattern'; pattern: PatternId; why: 'learn' | 'finish' | 'practice' | 'check' }
+  | { activity: 'mix'; why: 'practice' }
   | { activity: 'sentence'; sentence: SentenceId; why: 'read' }
   | { activity: 'story'; story: StoryId; why: 'read' | 'read again' }
 
@@ -98,10 +108,15 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   if (wanted) return { activity: 'pattern', pattern: wanted.id, why: 'practice' }
 
   const everMet = Object.values(record.patterns)
-  const checkedToday = patternsChecked(record, today) + (trickyWordsToday(record, today) > 0 ? 1 : 0)
+  const mixDue = isMixDue(record, catalog, today)
+  const checkedToday = checksToday(record, today) + (trickyWordsToday(record, today) > 0 ? 1 : 0)
   if (checkedToday < CHECKS_SUGGESTED_A_DAY && checksInARow(record, today) < CHECKS_IN_A_ROW) {
-    const due = met.filter((p) => isCheckDue(p, today)).sort((a, b) => compare(checkDueOn(a)!, checkDueOn(b)!))[0]
-    if (due) return { activity: 'pattern', pattern: due.id, why: 'check' }
+    // One that a mix asked about today would still be fresh, so its check waits for another day.
+    const due = met.filter((p) => isCheckDue(p, today) && p.mixedOn !== today).sort((a, b) => compare(checkDueOn(a)!, checkDueOn(b)!))
+    // Only on a day that would be full of checks anyway, so that a mix takes the place of one and is never extra.
+    const isFull = checkedToday + due.length >= CHECKS_SUGGESTED_A_DAY
+    if (mixDue && isFull && checkedToday >= CHECKS_BEFORE_A_MIX) return { activity: 'mix', why: 'practice' }
+    if (due[0]) return { activity: 'pattern', pattern: due[0].id, why: 'check' }
   }
 
   // Reading follows the newest pattern. What is left of older ones comes after a story and new patterns.
@@ -118,7 +133,11 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   const learnedToday = everMet.filter((p) => p.metBy === 'lesson' && p.metOn === today).length
   if (nextNew && learnedToday < NEW_PATTERNS_SUGGESTED_A_DAY) return learn(nextNew)
 
-  const sentence = catalog.sentences.find((s) => isNextToRead(record, s, today))
+  // Those of a pattern that was only taken as met with a later one are easy for this child, so they come last.
+  const isEasy = ({ home }: SentenceEntry) =>
+    catalog.patterns.some(({ id, partOf }) => id === home && partOf && own(record.patterns, partOf)) && !own(record.patterns, home)?.finishedOn
+  const next = catalog.sentences.filter((s) => isNextToRead(record, s, today))
+  const sentence = next.find((s) => !isEasy(s)) ?? next[0]
   if (sentence) return { activity: 'sentence', sentence: sentence.id, why: 'read' }
 
   if (nextNew) return learn(nextNew)
@@ -130,6 +149,9 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
     })
     .sort((a, b) => compare(a.lastReadOn, b.lastReadOn))[0]
   if (reread) return { activity: 'story', story: reread.id, why: 'read again' }
+
+  // Shorter than a whole lesson again.
+  if (mixDue && checkedToday < CHECKS_SUGGESTED_A_DAY && checksInARow(record, today) < CHECKS_IN_A_ROW) return { activity: 'mix', why: 'practice' }
 
   // One whose check is due only when they all are, because practicing it puts the check off.
   const left = longestLeft(met)
@@ -160,7 +182,7 @@ export interface TrickyWordBack {
  * then the one that has waited longest. Building and finding take turns.
  */
 export function trickyWordBack(record: ReadingRecord, canComeBack: (word: string) => boolean, today: Day): TrickyWordBack | undefined {
-  if (checksInARow(record, today) >= CHECKS_IN_A_ROW || patternsChecked(record, today) >= CHECKS_SUGGESTED_A_DAY) return undefined
+  if (checksInARow(record, today) >= CHECKS_IN_A_ROW || checksToday(record, today) >= CHECKS_SUGGESTED_A_DAY) return undefined
   if (trickyWordsToday(record, today) >= TRICKY_WORDS_A_DAY) return undefined
   const due = Object.keys(record.trickyWords)
     .filter(canComeBack)
@@ -171,8 +193,9 @@ export function trickyWordBack(record: ReadingRecord, canComeBack: (word: string
   return { word: due.word, how: due.wantsPractice ? 'practice' : due.steps % 2 === 0 ? 'build' : 'find' }
 }
 
-const patternsChecked = (record: ReadingRecord, today: Day): number =>
-  Object.values(record.patterns).filter((pattern) => pattern.checkedOn === today).length
+/** Patterns checked, and one more for a mix. */
+const checksToday = (record: ReadingRecord, today: Day): number =>
+  Object.values(record.patterns).filter((pattern) => pattern.checkedOn === today).length + (lastMixOn(record) === today ? 1 : 0)
 
 const trickyWordsToday = (record: ReadingRecord, today: Day): number =>
   Object.values(record.trickyWordChecks ?? {}).filter((word) => word.checkedOn === today || word.practicedOn === today).length
@@ -199,6 +222,29 @@ export function warmUpFor(record: ReadingRecord, catalog: Catalog, before: Patte
     .map((p) => p.id)
 }
 
+/**
+ * The patterns for the next mix: the one left alone the longest, one that is easy to mix up with it if the child has finished any,
+ * and the next longest. Undefined until enough of those that show have hatched, so a mix never asks about something half taught.
+ */
+export function mixFor(record: ReadingRecord, catalog: Pick<Catalog, 'patterns' | 'mixes'>, today: Day): PatternId[] | undefined {
+  if (!catalog.mixes) return undefined
+  const hatched = catalog.patterns.flatMap(({ id, alike = [] }) => {
+    const pattern = own(record.patterns, id)
+    return pattern && hasHatched(pattern) ? [{ id, alike, ...pattern }] : []
+  })
+  if (hatched.length < PATTERNS_IN_A_MIX) return undefined
+  const [first, ...others] = longestLeft(hatched)
+  const alike = others.find((one) => first!.alike.includes(one.id) && lastTouched(one) < today)
+  return [first!, ...(alike ? [alike] : []), ...others.filter((one) => one !== alike)].slice(0, PATTERNS_IN_A_MIX).map(({ id }) => id)
+}
+
+/** Like a check, it waits for a day when the child has not worked on any of its patterns. */
+function isMixDue(record: ReadingRecord, catalog: Catalog, today: Day): boolean {
+  const last = lastMixOn(record)
+  if (last && addDays(last, DAYS_BETWEEN_MIXES) > today) return false
+  return mixFor(record, catalog, today)?.every((id) => lastTouched(record.patterns[id]!) < today) ?? false
+}
+
 const learn = (pattern: PatternEntry): Suggestion => ({ activity: 'pattern', pattern: pattern.id, why: 'learn' })
 
 /** Ready and not yet read right. One missed today waits for another day, so it is not offered twice in a row. */
@@ -207,8 +253,12 @@ function isNextToRead(record: ReadingRecord, sentence: SentenceEntry, today: Day
   return !read?.rightOn && read?.lastReadOn !== today && readinessOf(record, sentence).ready
 }
 
-function longestLeft<T extends { metOn: Day; practicedOn?: Day; checkedOn?: Day }>(patterns: readonly T[]): T[] {
-  const lastTouched = (p: T) => [p.metOn, p.practicedOn ?? '', p.checkedOn ?? ''].sort().at(-1)!
+type Touched = Pick<PatternRecord, 'metOn' | 'practicedOn' | 'checkedOn' | 'mixedOn'>
+
+/** The last day the child worked on a pattern. Reading does not count. */
+const lastTouched = ({ metOn, practicedOn = '', checkedOn = '', mixedOn = '' }: Touched): Day => [metOn, practicedOn, checkedOn, mixedOn].sort().at(-1)!
+
+function longestLeft<T extends Touched>(patterns: readonly T[]): T[] {
   return [...patterns].sort((a, b) => compare(lastTouched(a), lastTouched(b)))
 }
 

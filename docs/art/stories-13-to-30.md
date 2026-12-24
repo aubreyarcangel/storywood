@@ -1,7 +1,13 @@
-# The pictures for the six stories in lessons 13 to 30
+# The story pictures, from lesson 13 on
 
-Instructions for an agent that can make pictures and open a pull request: one cut-out sheet and ten pages for each of six stories. It is **61 images**.
-It is written to be run more than once: each run makes what is still missing. The owner has approved the words of every story.
+Instructions for an agent that can make pictures and open a pull request. This file has how to work, and the list for the six stories in lessons 13 to 30:
+one cut-out sheet and ten pages for each story, **61 images**. More lists, in the order to make them:
+
+1. The list in this file.
+2. `docs/art/stories-31-to-42.md`: 61 images.
+3. `docs/art/stories-43-to-54.md`: 61 images.
+
+When one list is finished, or only pages that must wait are left in it, go straight on with the next. Everything here holds for every list. It is written to be run more than once: each run makes what is still missing. The owner has approved the words of every story.
 
 The owner pastes this:
 
@@ -27,15 +33,19 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 
 - Work on the branch `art/stories-13-to-30`. If it exists on GitHub, carry on from it. If not, start it from `claude/project-thread-hkrwsv`.
 - Every path below is inside `docs/art/`. First make everything under "Make these again", even though those files exist. After that, an image is finished when its file is there and pushed, so make only what is missing.
-- These instructions can change between runs. Always follow the newest copy: `git fetch origin claude/project-thread-hkrwsv`, then `git show FETCH_HEAD:docs/art/stories-13-to-30.md`.
-- Some reference pictures are made by another set of instructions and are on the branch `art/lessons-13-to-30`. Fetch it. Read a reference from there when it is not on your branch, and do not add it to yours. **If a reference is not on either branch yet, leave out the pages that need it, make the others, and say so at the end.** A later run makes them.
+- These instructions and lists can change between runs, and lists are added. Always follow the newest copies: `git fetch origin claude/project-thread-hkrwsv`, then `git show FETCH_HEAD:docs/art/stories-13-to-30.md`, and the same for each list.
+- **Take reference pictures from the newest `claude/project-thread-hkrwsv`** (`git show FETCH_HEAD:docs/art/<path>`), whatever branch a list names, or from your own branch if you made them. Do not add someone else's to yours. **If the sheet for an animal or a person is in neither place yet, leave out the pages that show it, make the others, and say so at the end.** A later run makes them.
 - Commit and push after every image, so that nothing is lost if you are stopped or reach your image limit.
 - At the end of the first run, finished or not, open one pull request from `art/stories-13-to-30` into `claude/project-thread-hkrwsv`. On later runs, update it. Do not merge it.
 - Change nothing else in the repository.
 
 ## Make these again
 
-Nothing yet. When something is listed here, make it again even though its file exists, then list it in `stories-13-to-30-made.md` under "Made again", and leave out what is already listed there.
+Make these again even though their files exist. Attach the picture that exists as a reference, keep everything that is not mentioned, and save the
+new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", and leave out what is already listed there.
+
+- stories/the-band-on-the-hill-10.png: take out the big, round, smooth green hill behind the frog. It looks like the hill in the story, which has just turned out to be the elk. Put low, distant hills there instead, as in `stories/the-band-on-the-hill-9.png`.
+- stories/a-box-for-hen-3.png: the hen has two paws on the box as well as its wing. Take the paws away. It has only its two wings, and rests the tip of one wing on the edge of the box.
 
 ## Look
 
@@ -61,7 +71,7 @@ An animal or thing must look exactly the same in every picture: same colors, mar
 
 - The repository is public. Put no person's name, no school and nothing about any real child in files, commits or the pull request.
 - No words, letters, numbers, speech bubbles, music notes, logos, watermarks or borders in any picture. Letters and notes are blank or have only stitched hearts.
-- No people. Do not imitate a named artist, studio, book, toy or film.
+- Read `docs/what-storywood-is.md` on the same branch before the first picture. Every picture fits every line of it, the corners and backgrounds too. Do not imitate a named artist, studio, book, toy or film.
 - Show only the animals and things a line names. Count them.
 
 ## The cut-out sheet
@@ -147,7 +157,7 @@ Pig and the Wind. A round green hill with a sunny farmyard at its foot, the same
 ## Check each picture
 
 Open every image and look at it before you keep it. Make it again, up to three tries, if it has any lettering, a missing or
-extra animal or thing, the wrong number of sheep or boxes, things touching or cropped on the cut-out sheet, a background that is not plain white there,
+extra animal or thing, a wrong count of anything a line counts, an extra or missing arm, leg, wing or tail, things touching or cropped on the cut-out sheet, a background that is not plain white there,
 an animal that does not match its sheet, or anyone who looks sad, scared or cross. Keep the best try, and say in the pull
 request what is still wrong with it.
 
@@ -155,5 +165,5 @@ request what is still wrong with it.
 
 - Save every image as PNG with the names above, moving them from wherever your image tool puts them.
 - Add `docs/art/stories-13-to-30-made.md` with the image model you used and anything you changed from these instructions.
-- Pull request title: "Add the pictures for six stories". Its description starts with how many of the 61 images are made and which are missing. Then it shows them in story order, so they can be seen on a phone without opening files. Embed each as a Markdown image whose address is `https://raw.githubusercontent.com/aubreyarcangel/storywood/art/stories-13-to-30/docs/art/` followed by its path above. List anything that is still wrong.
+- Pull request title: "Add the story pictures from lesson 13 on". Its description starts with how many images of each list are made and which are missing. Then it shows them in story order, so they can be seen on a phone without opening files. Embed each as a Markdown image whose address is `https://raw.githubusercontent.com/aubreyarcangel/storywood/art/stories-13-to-30/docs/art/` followed by its path above. List anything that is still wrong.
 - Last, reply with the pull request link, how many images are made, and whether to run this again.

@@ -5,7 +5,7 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
 
 ## Knowing a pattern
 
-- A pattern is **met** when its lesson step ends, or when the starting check finds it.
+- A pattern is **met** when its lesson step ends, or when the starting check finds it. A pattern that is part of another is met with it (below).
 - The first check comes 1 day after the first lesson is finished, then 2, 4, 7, 14 and 30 days after the last one passed. After
   that it comes every 30 days.
 - It is **known** at the third step, so 7 days after the lesson at the soonest. Checks go on after that, because a
@@ -13,7 +13,7 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
 - A check has six questions, two each of pairs, chain steps and spelling, and allows one miss. The words change from one
   check to the next. Leaving partway counts for nothing. A missed check takes nothing away. The pattern asks for practice, and the check
   is offered again the next day.
-- **Reading counts too.** Once a check is due, three different sentences or stories read right stand in for it. Reading
+- **Reading counts too.** Once a check is due, three different sentences, stories or mixes (below) stand in for it. Reading
   alone cannot make a pattern known. At least one real check must be passed, because a picture can be guessed.
 - A story is one reading when two of its three questions are right. The questions test understanding, so that shows only
   that it was really read. If someone listened and marked it, the mark decides: smooth is worth a whole check, and help
@@ -23,6 +23,19 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
 
 Spacing practice out is well supported, but no study tested this schedule. It is close to Spell Book's, which children have
 used.
+
+## A pattern that mixes others
+
+*short-vowels* mixes four patterns that were made after it: *short-i*, *short-o*, *short-u* and *short-e*. Each names it as `partOf` in its file.
+
+- A child who has finished *short-vowels*, or was found to know it, counts as having met its parts (`withParts`). They are not sent back to learn them. Each part
+  shows a new egg and is checked from the next day, and a miss brings back that one lesson. Nothing the child had changes.
+- That is the same for a new child who opens *short-vowels* first and finishes it. This is a choice: the checks then show which part needs its lesson.
+- The parts count as met on the day *short-vowels* was, so the lantern does not take them for the newest lesson. Their wait starts on the day they are added, and is saved at once.
+- A part that the starting check asked about and the child missed stays new, so they get its lesson.
+- Outside the parts' own sentences, a word such as *pig* counts for *short-vowels* only. So later sentences and stories need that and not its parts.
+- When the lantern offers any ready sentence (rule 7 below), those of a part the child was never taught come last.
+- When two copies of a record are equally far with a pattern, the one that was last checked, practiced or brought back by misreading says whether it wants practice. A copy in which the child did something beats one where the pattern was only found or counted as met.
 
 ## Tricky words
 
@@ -43,6 +56,66 @@ comes first here too (the owner, 2026-12-24). But a first sentence can bring thr
 only looking at it in one study of kindergartners (Colenbrander and others, 2022, as Story Time's teaching notes report it). The days, the six and the turns are
 design judgement.
 
+## Words made
+
+- A word is kept the first time a child makes it from letters: in the lesson, in a chain, in the spelling, in a later check or in a mix. A miss
+  on the way does not matter. Words only tapped are not kept, and neither are tricky words learned as such, which come back in their own way. *Go* and *no* are kept when the lesson on open vowels asks for them.
+- It decides nothing about what is known, and nothing takes a word away. A word that leaves the lessons stays saved and does not show.
+- A pattern's words are all those it asks a child to make (`made-words.ts`). Two patterns can share a word, such as *cat* in short a and in *c or k*, and then making it
+  once counts in both. So no count changes when another pattern is added. The treehouse's total counts each word once.
+- A page shows once the child has met its pattern and made a word of it.
+- **A sitting asks for new words first,** as in Spell Book: the two chains with the most words not made yet, then four words to spell, new ones first.
+  `plan.test.ts` holds that every pattern can be filled this way. A sitting that stopped partway keeps its chains.
+- Some words would read badly side by side, or one under the other. The book has four words in a row, or two on a narrow screen, so that it can
+  keep them apart in both (`inKindOrder`). It takes the pairs from the list the reading sheets use and `apart` in `content/word-book-lines.json`.
+- Words made before this was added were never saved, so a child who has played already starts with an empty book.
+
+Spell Book also keeps words the child only found by ear, shows the newest first and says when a page is full. Here words stand in the order they were made, and a full page has green thread and no message. These are design judgement, to keep it calm. Nobody has studied whether such a collection helps
+children read; it is here because it worked well in Spell Book.
+
+## The mix
+
+A **mix** is six questions that go back and forth between three patterns: find a word, spell a word, by turns. It opens from three wooden
+tiles beside the path, once three patterns that show have hatched. That is a finished lesson, or a first check passed on one the starting check found.
+
+- **It starts from the pattern left alone the longest,** then one that is easy to mix up with it (`src/content/alike.ts`), if one has hatched and was not
+  worked on today, then the next longest. Each is asked once to find and once to spell, and never twice in a row.
+- **It is never extra.** The lantern offers one a week, in place of something else: of a check, on a day that would have all four, or of a whole lesson again
+  when nothing else is left. It comes after two of the day's checks (tricky words count as one), and itself counts as one of the four and of two in a row.
+- **The lantern never offers a mix and a check on the same pattern on one day,** or a mix on the day of one of its lessons. A child can still choose either.
+- **Both questions right** on a pattern is one right reading, which helps only when that pattern's check is due. Two words are too few to be a check.
+- **A miss** on a pattern is one misreading, just as in a sentence. It takes nothing earned away, but it starts the count of right readings again,
+  and a second misreading in a row, in a mix or a sentence, brings the pattern back for practice.
+- A missed question is not asked again in the mix, as in a check, so it is always six. Leaving early counts for nothing, and only the first mix of a day counts.
+- It gives no score, creature or star. Each right word has the small celebration it always has, and the end says "You did it!".
+- Its patterns count as worked on that day, so the next warm-up starts with others.
+
+One a week is a trade. This is a simulation with these rules, for a child who plays 15 minutes every day and has a tricky word come back every day:
+
+| Mixes the lantern offers | Every pattern met | Every pattern known | Most checks waiting |
+|---|---|---|---|
+| None | day 84 | day 136 | 53 |
+| **One a week** | day 84 | day 140 | 56 |
+| One every three days | day 84 | day 145 | 60 |
+| One a day | day 83 | day 160 | 66 |
+
+**The evidence for mixing in phonics is thin.** In the study nearest to this one, with 417 first graders and six vowel spellings, mixing them all was not reliably
+better than two at a time. A small early edge was gone at the later test. Putting look-alikes such as *ea* and *oa* together helped during practice when the other letters varied
+([McMurray and others](https://pmc.ncbi.nlm.nih.gov/articles/PMC8153404)). That is why a mix looks for one look-alike, and why it is only once a week.
+The rest is design judgement, after Spell Book.
+
+**Its limit:** each question keeps its own pattern's words and tiles, so *cake* and *rain* come one after the other, but a child is seldom asked to choose
+between *a_e* and *ai* in one word. Spell Book's mix has the same limit. Changing it needs new questions for the owner to read.
+
+| | Spell Book | Storywood |
+|---|---|---|
+| Questions | 6, and each missed one again | 6, always |
+| Patterns in one | up to 6 | 3, each asked twice |
+| Opens after | 3 finished | 3 finished |
+| Who starts it | the child | the child, or the lantern once a week at most |
+| Which patterns | look-alikes first, then any | the one left the longest first, then a look-alike |
+| What a miss changes | nothing | one misreading |
+
 ## What a grown-up sees
 
 The page for grown-ups puts every pattern a child has met in one of three places (`progress.ts`), in the order they are taught:
@@ -60,13 +133,13 @@ The first of these that applies:
 
 1. A lesson left unfinished.
 2. A pattern that wants practice.
-3. A check that is due, up to four a day, or three when tricky words have come back. After two in a row, the child reads, learns or practices something before the next.
+3. A check that is due, up to four a day, or three when tricky words have come back. Once a week, on a day that would have all four, a mix takes the place of one. After two in a row, the child reads, learns or practices something before the next.
 4. A sentence for the newest pattern, until three have been read right.
 5. A ready story not read yet.
 6. The next new pattern, up to two a day.
 7. Any other ready sentence.
 8. The next new pattern, even after two.
-9. The story read longest ago, then the pattern left alone the longest, for practice. One whose check is due comes only when they all
+9. The story read longest ago, then a mix if there has been none for a week, then the pattern left alone the longest, for practice. One whose check is due comes only when they all
    are, and then its nest opens the lesson, not the check.
 
 Four checks a day suit the 82 patterns best. This is a simulation with these rules, for a child who plays 15 minutes every day, passes
@@ -132,7 +205,7 @@ A pattern found this way is met, not known. Its first check comes the next day, 
 - Everything is in the browser's local storage, under one key. A backup file holds every child on the device, names
   included, so it belongs with the grown-up and never in this repository.
 - Restoring a backup joins it with what is there and keeps the furthest of each. Whether a tricky word wants
-  practice comes from the copy where it was tried last. A child is matched by a hidden id, so a
+  practice comes from the copy where it was tried last, and so does a pattern's when both are equally far. A child is matched by a hidden id, so a
   child set up separately on two devices comes back as two children.
 - If the device will not save, or the saved file is damaged or from a newer app, play goes on and `problem` says what a
   grown-up should be told.

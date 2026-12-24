@@ -1,12 +1,13 @@
 import type { ClearingId, Pattern, PatternId } from '../content/types'
 import type { Catalog, ReadingRecord, Suggestion } from '../record'
 
-/** Where the lantern stands: by a nest, by a clearing's pond, or by the treehouse. */
+/** Where the lantern stands: by a nest, by a clearing's pond, by the treehouse, or by the tiles of the mix. */
 export type LanternSpot =
   | { in: ClearingId; by: PatternId }
   /** `pattern` is the one the suggested sentence belongs to. */
   | { in: ClearingId; by: 'pond'; pattern: PatternId }
   | { in: 'treehouse' }
+  | { in: 'mix' }
 
 export function lanternSpot(
   suggestion: Suggestion | undefined,
@@ -15,6 +16,7 @@ export function lanternSpot(
 ): LanternSpot | undefined {
   if (!suggestion) return undefined
   if (suggestion.activity === 'story') return { in: 'treehouse' }
+  if (suggestion.activity === 'mix') return { in: 'mix' }
   const id =
     suggestion.activity === 'pattern'
       ? suggestion.pattern

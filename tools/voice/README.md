@@ -7,10 +7,13 @@ one soft note after a right answer, in `src/voice/chime.ts`.
 ```sh
 python3.12 -m venv venv && venv/bin/pip install -r tools/voice/requirements.txt && venv/bin/pip install --no-deps misaki==0.9.4
 npm run -s voice:list > list.tsv
+venv/bin/python tools/voice/american.py list.tsv
 venv/bin/python tools/voice/record.py list.tsv
 ```
 
-It needs Python 3.12 or older, because of misaki. Run the last two after any change to `content/`. They record only what is new, delete what is no longer said, and write
+It needs Python 3.12 or older, because of misaki. Run the last three after any change to `content/`. `american.py`
+finds what the voice would say wrongly before anything is recorded: *am* as "A.M.", *catch* as "ketch", and "sss" as three
+letters. `record.py` records only what is new, deletes what is no longer said, and writes
 `src/voice/clips.json` and `src/voice/smooth.json`, which the app reads. Until then the device's own voice says a word or a line that has no
 recording, a letter sound is silent, and a word is sounded out one recorded sound at a time.
 The first run downloads the model (about 340 MB).
@@ -18,8 +21,8 @@ The first run downloads the model (about 340 MB).
 - **Letter sounds.** Kokoro cannot say one sound alone: asked for "sss" it adds a vowel in front, and a vowel swoops and
   drifts. So each is cut out of a word, and some are made longer. The tables in `record.py` say where. The owner heard an
   earlier set and called the vowels, f, v and both th sounds weird. They were remade on 2026-12-24 and nobody has confirmed
-  the new ones by ear. The voice's f has the hiss of its s, and sounds like f only next to a vowel, so a lone f has a tone of its own
-  (`TONE`), and v borrows it. Least sure: both th sounds, which speech recognition never hears as th, then f, v and `or`.
+  the new ones by ear. f, v and both th sounds are too weak to hold, so they are as short as in the word they are cut from
+  (`WEAK`). Two sound models hear each as itself in front of "up" and "eat". They are hard to hear on a quiet iPad.
 - **Sounding a word out** ("hhooop") is one stretch for each word, named by its sounds: `smooth/h-oh-p`. The owner chose it over
   separate sounds on 2026-12-24. `smooth.py` makes it. Kokoro cannot hold a sound: it fades, or drifts to another vowel. So it says
   the word at its own length and only the steady middle of each sound is made longer. p, t, k and other quick sounds stay as they
@@ -31,14 +34,24 @@ The first run downloads the model (about 340 MB).
   `{z}` puts the recorded letter sound there. A changed line needs its entry changed too. `{fr}` and `{st}` are two sounds said
   fast, cut from *frog* and *nest*.
 - **Words on their own** can start with a hum or come out as a neighbour ("cane" as "tan"). `takes` in `pronounce.json` gives
-  such a word another speed, or `"after yes"`: it is said after "Yes.", and only the word is kept.
+  such a word another speed, or `"after yes"`: it is said after "Yes.", and only the word is kept. `"after yes 0.8"` is at that speed,
+  and keeps all of a word with a silence inside it, such as *quick*.
 - **Lines** can start with a hum too ("a-Spell nest."). `record.py` finds that and says the line after "Yes." instead, but only when
   it records: a line recorded before 2026-12-24 keeps its hum until its file is deleted. Lines take entries in `takes` as well.
-  Where two words run together ("Make kit." as "Make it."), a comma after the first one in `lines` parts them.
+  Where two words run together ("Make kit." as "Make it."), a comma after the first one in `lines` parts them, or `"after yes 0.75"`.
 - **Silly sentences** are recorded in two halves, "The cat is in" and "the van.", because whole there are 1,600.
+- **What fails by itself.** `npm run check`: a word with two ways to say it, such as *read*, that has none chosen in
+  `pronounce.json`, and an s that runs into "has". `record.py`: a sound written out in `pronounce.json` that would not be said, and a
+  lone p, t or k with a vowel after it. `record.py list.tsv --check`: a recording that is not made the way the tables say now.
 - **Checking.** Use three listeners, and keep a new take only when more of them hear it right than heard the old one. Whisper
   (`small.en`) finds words that came out as another word, but writes the likelier spelling, "met" for "Matt". Two models that write
   down sounds, trained apart, check the sounds: `wav2vec2-lv-60-espeak-cv-ft` and `wav2vec2-xls-r-300m-timit-phoneme`. A take
   picked to please one of them often overshoots ("desk" as "disk"). The second hears this voice's short e as short a, which is
   its accent and not a fault. To check a lone consonant, join it to "up" or "eat" and see what is heard. To check a lone
   vowel, put it after "One." and ask Whisper: one cut from a word that starts with a consonant still sounds like that word.
+- **Before new recordings are handed over**, each time:
+  1. `listen.py list.tsv` plays every new word and line to Whisper, once and twice in a row, and prints what it hears as something
+     else. Read all of it. Look for words that run together, an added ending ("copy" for *cup*), a hum in front, and anything rude.
+  2. Listen to a whole line, not only its new word: letters named in a row ("s and h") have turned rude.
+  3. A lone sound that changed: check it as above, and look at where it was cut. An f and a th once came from the s of "Yes."
+  4. Record again by hand what no table holds: after a change to the code that cuts or evens a sound, delete its files first.

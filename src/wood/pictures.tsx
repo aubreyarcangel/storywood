@@ -5,6 +5,7 @@
 import type { ReactNode } from 'react'
 import type { ClearingId, PatternId } from '../content/types'
 import type { PatternView } from '../record'
+import { LANTERN, MIX } from './layout'
 import sizes from './pictures/sizes.json'
 
 type Picture = keyof typeof sizes
@@ -12,6 +13,7 @@ type Land = 'green' | 'birch' | 'plum' | 'autumn' | 'blossom' | 'fir' | 'sand'
 type Creature =
   | 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl' | 'duck' | 'chick' | 'moth' | 'hedgehog' | 'kingfisher' | 'mule'
   | 'frog' | 'elephant' | 'puffin' | 'camel' | 'skunk' | 'squirrel' | 'whale' | 'wallaby' | 'ducklings' | 'foxes' | 'hippo' | 'bee' | 'seal' | 'snail' | 'goat' | 'crow' | 'starling' | 'red-panda'
+  | 'chimp' | 'dog' | 'cub' | 'hen'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 const fileOf = (picture: Picture): string => files[`./pictures/${picture}.webp`]!
@@ -75,9 +77,13 @@ export function MatArt({ clearing }: { clearing: ClearingId }) {
   )
 }
 
-/** The owner has not approved which creature belongs to which pattern. Each one's name uses its pattern: the hedgehog is Spike. */
+/** Which creature the owner approved for which pattern is in `docs/wood.md`. Each one's name uses its pattern: the hedgehog is Spike. */
 const CREATURES: Record<PatternId, Creature> = {
   'short-a': 'cat',
+  'short-i': 'chimp',
+  'short-o': 'dog',
+  'short-u': 'cub',
+  'short-e': 'hen',
   'short-vowels': 'pig',
   sh: 'sheep',
   a_e: 'snake',
@@ -168,6 +174,28 @@ export function TileArt({ label }: { label: string }) {
   )
 }
 
+/** The middle tile is drawn first, so that it covers neither of the others' letters. */
+const MIX_LIES = [
+  { i: 1, at: 'translate(2 -56) rotate(7)' },
+  { i: 0, at: 'translate(-74 -32) rotate(-9)' },
+  { i: 2, at: 'translate(76 -30) rotate(-6)' },
+]
+
+/** Three tiles lying every which way, for mixed questions. `letters` has one for each. */
+export function MixArt({ letters }: { letters: string }) {
+  return (
+    <>
+      <rect x={-MIX.width / 2} y={-MIX.height / 2} width={MIX.width} height={MIX.height} fill="transparent" />
+      <ellipse cy="42" rx="118" ry="20" fill="var(--wood-deep)" opacity=".3" />
+      {MIX_LIES.map(({ i, at }) => (
+        <g key={i} transform={at}>
+          <TileArt label={letters[i] ?? ''} />
+        </g>
+      ))}
+    </>
+  )
+}
+
 /** Shows that a chosen nest opens with another tap. It is the arrow of the Next button. */
 export function GoArt() {
   return (
@@ -207,7 +235,7 @@ export function LanternArt() {
         </radialGradient>
       </defs>
       <circle className="lantern-light" cy="-74" r="150" fill="url(#lantern-light)" />
-      <Piece picture="lantern" width={84} foot={-20} />
+      <Piece picture="lantern" width={LANTERN.width} foot={-LANTERN.foot} />
     </>
   )
 }

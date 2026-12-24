@@ -640,33 +640,34 @@
     {
       "id": "ea-5",
       "approval": "approved",
-      "text": "The king is on the seat.",
+      "text": "She is on the seat.",
       "pattern": "ea",
       "patternWords": [
         "seat"
       ],
       "needs": [
         "short-vowels",
-        "ng",
+        "sh",
+        "open",
         "ea"
       ],
       "trickyWords": [
-        "the",
-        "is"
+        "is",
+        "the"
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "she",
         "relation": "on",
         "place": "seat"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "queen",
+          "from": "she",
+          "to": "he",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "he",
             "relation": "on",
             "place": "seat"
           }
@@ -676,7 +677,7 @@
           "to": "sled",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "she",
             "relation": "on",
             "place": "sled"
           }
@@ -686,7 +687,7 @@
           "to": "bed",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "she",
             "relation": "on",
             "place": "bed"
           }
@@ -920,18 +921,17 @@
     {
       "id": "ea-10",
       "approval": "approved",
-      "text": "The king and the queen dream on the beach.",
+      "text": "The seal and the bee dream on the beach.",
       "pattern": "ea",
       "patternWords": [
+        "seal",
         "dream",
         "beach"
       ],
       "needs": [
         "short-vowels",
         "ch",
-        "ng",
         "start-blends",
-        "qu",
         "ee",
         "ea"
       ],
@@ -941,15 +941,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-and-queen-dream-on-beach"
+        "id": "seal-and-bee-dream-on-beach"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "bee",
+          "from": "seal",
+          "to": "sheep",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-bee-dream-on-beach"
+            "id": "sheep-and-bee-dream-on-beach"
           }
         },
         {
@@ -957,7 +957,7 @@
           "to": "sing",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-queen-sing-on-beach"
+            "id": "seal-and-bee-sing-on-beach"
           }
         },
         {
@@ -965,7 +965,7 @@
           "to": "bench",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-queen-dream-on-bench"
+            "id": "seal-and-bee-dream-on-bench"
           }
         }
       ]

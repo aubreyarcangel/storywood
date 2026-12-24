@@ -17,7 +17,7 @@
     ],
     "words": [
       "ring",
-      "king",
+      "wing",
       "song"
     ]
   },
@@ -51,7 +51,7 @@
   "words": [
     "ring",
     "sing",
-    "king",
+    "ding",
     "wing",
     "swing",
     "bring",
@@ -130,8 +130,8 @@
       "start": "sing",
       "steps": [
         {
-          "word": "king",
-          "decoy": "g"
+          "word": "ding",
+          "decoy": "h"
         },
         {
           "word": "wing",
@@ -179,16 +179,16 @@
         "g",
         "s",
         "n",
-        "k"
+        "m"
       ]
     },
     {
-      "word": "king",
+      "word": "ding",
       "tiles": [
         "g",
-        "k",
         "m",
         "n",
+        "d",
         "i"
       ]
     },
@@ -196,7 +196,7 @@
       "word": "wing",
       "tiles": [
         "g",
-        "k",
+        "m",
         "n",
         "w",
         "i"
@@ -207,7 +207,7 @@
       "tiles": [
         "i",
         "g",
-        "k",
+        "m",
         "n",
         "w",
         "s"
@@ -280,14 +280,14 @@
     {
       "id": "ng-1",
       "approval": "approved",
-      "text": "The king has a ring.",
+      "text": "The clown has a ring.",
       "pattern": "ng",
       "patternWords": [
-        "king",
         "ring"
       ],
       "needs": [
         "short-vowels",
+        "ou",
         "ng"
       ],
       "trickyWords": [
@@ -297,17 +297,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "clown",
         "relation": "has",
         "place": "ring"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "kid",
+          "from": "clown",
+          "to": "cow",
           "picture": {
             "kind": "scene",
-            "who": "kid",
+            "who": "cow",
             "relation": "has",
             "place": "ring"
           }
@@ -317,7 +317,7 @@
           "to": "rose",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "clown",
             "relation": "has",
             "place": "rose"
           }
@@ -327,7 +327,7 @@
           "to": "kite",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "clown",
             "relation": "has",
             "place": "kite"
           }
@@ -337,10 +337,9 @@
     {
       "id": "ng-2",
       "approval": "approved",
-      "text": "The king is on the swing.",
+      "text": "The hen is on the swing.",
       "pattern": "ng",
       "patternWords": [
-        "king",
         "swing"
       ],
       "needs": [
@@ -353,13 +352,13 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "hen",
         "relation": "on",
         "place": "swing"
       },
       "wrong": [
         {
-          "from": "king",
+          "from": "hen",
           "to": "chimp",
           "picture": {
             "kind": "scene",
@@ -373,7 +372,7 @@
           "to": "slide",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "hen",
             "relation": "on",
             "place": "slide"
           }
@@ -383,7 +382,7 @@
           "to": "rock",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "hen",
             "relation": "on",
             "place": "rock"
           }
@@ -416,10 +415,10 @@
       "wrong": [
         {
           "from": "duck",
-          "to": "king",
+          "to": "dog",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "dog",
             "relation": "on",
             "place": "swing"
           }
@@ -504,15 +503,14 @@
     {
       "id": "ng-5",
       "approval": "approved",
-      "text": "The king is in the bath.",
+      "text": "The robe is on the swing.",
       "pattern": "ng",
       "patternWords": [
-        "king"
+        "swing"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
-        "th",
+        "o_e",
         "ng"
       ],
       "trickyWords": [
@@ -521,39 +519,39 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
-        "relation": "in",
-        "place": "bath"
+        "who": "robe",
+        "relation": "on",
+        "place": "swing"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "clown",
+          "from": "robe",
+          "to": "rope",
           "picture": {
             "kind": "scene",
-            "who": "clown",
-            "relation": "in",
-            "place": "bath"
+            "who": "rope",
+            "relation": "on",
+            "place": "swing"
           }
         },
         {
-          "from": "bath",
-          "to": "truck",
+          "from": "swing",
+          "to": "slide",
           "picture": {
             "kind": "scene",
-            "who": "king",
-            "relation": "in",
-            "place": "truck"
+            "who": "robe",
+            "relation": "on",
+            "place": "slide"
           }
         },
         {
-          "from": "bath",
-          "to": "bed",
+          "from": "swing",
+          "to": "rock",
           "picture": {
             "kind": "scene",
-            "who": "king",
-            "relation": "in",
-            "place": "bed"
+            "who": "robe",
+            "relation": "on",
+            "place": "rock"
           }
         }
       ]
@@ -561,13 +559,13 @@
     {
       "id": "ng-6",
       "approval": "approved",
-      "text": "The king has a long robe.",
+      "text": "The man has a long robe.",
       "pattern": "ng",
       "patternWords": [
-        "king",
         "long"
       ],
       "needs": [
+        "short-a",
         "short-vowels",
         "o_e",
         "ng"
@@ -579,17 +577,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "man",
         "relation": "has",
         "place": "long-robe"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "pig",
+          "from": "man",
+          "to": "mouse",
           "picture": {
             "kind": "scene",
-            "who": "pig",
+            "who": "mouse",
             "relation": "has",
             "place": "long-robe"
           }
@@ -599,7 +597,7 @@
           "to": "red",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "man",
             "relation": "has",
             "place": "red-robe"
           }
@@ -609,7 +607,7 @@
           "to": "rope",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "man",
             "relation": "has",
             "place": "long-rope"
           }
@@ -653,12 +651,12 @@
         },
         {
           "from": "ring",
-          "to": "crown",
+          "to": "rock",
           "picture": {
             "kind": "scene",
             "who": "mouse",
             "relation": "has",
-            "place": "crown"
+            "place": "rock"
           }
         },
         {
@@ -676,41 +674,30 @@
     {
       "id": "ng-8",
       "approval": "approved",
-      "text": "The king and the chick sing.",
+      "text": "The cat can sing.",
       "pattern": "ng",
       "patternWords": [
-        "king",
         "sing"
       ],
       "needs": [
+        "short-a",
         "short-vowels",
-        "ck",
-        "ch",
         "ng"
       ],
       "trickyWords": [
-        "the",
-        "and"
+        "the"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-and-chick-sing"
+        "id": "cat-is-singing"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "cow",
+          "from": "cat",
+          "to": "dog",
           "picture": {
             "kind": "drawn",
-            "id": "cow-and-chick-sing"
-          }
-        },
-        {
-          "from": "chick",
-          "to": "chimp",
-          "picture": {
-            "kind": "drawn",
-            "id": "king-and-chimp-sing"
+            "id": "dog-is-singing"
           }
         },
         {
@@ -718,7 +705,15 @@
           "to": "nap",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-chick-nap"
+            "id": "cat-is-sleeping"
+          }
+        },
+        {
+          "from": "sing",
+          "to": "hop",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-is-jumping"
           }
         }
       ]
@@ -759,10 +754,10 @@
         },
         {
           "from": "ring",
-          "to": "king",
+          "to": "rope",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "rope",
             "relation": "on",
             "place": "rock"
           }
@@ -782,48 +777,48 @@
     {
       "id": "ng-10",
       "approval": "approved",
-      "text": "The cake is for the king.",
+      "text": "The duck can sing on the swing.",
       "pattern": "ng",
       "patternWords": [
-        "king"
+        "sing",
+        "swing"
       ],
       "needs": [
+        "short-a",
         "short-vowels",
-        "a_e",
+        "ck",
         "ng"
       ],
       "trickyWords": [
-        "the",
-        "is",
-        "for"
+        "the"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "cake-for-king"
+        "id": "duck-can-sing-on-swing"
       },
       "wrong": [
         {
-          "from": "cake",
-          "to": "kite",
+          "from": "duck",
+          "to": "dog",
           "picture": {
             "kind": "drawn",
-            "id": "kite-for-king"
+            "id": "dog-can-sing-on-swing"
           }
         },
         {
-          "from": "king",
-          "to": "kid",
+          "from": "sing",
+          "to": "nap",
           "picture": {
             "kind": "drawn",
-            "id": "cake-for-kid"
+            "id": "duck-can-nap-on-swing"
           }
         },
         {
-          "from": "king",
-          "to": "duck",
+          "from": "swing",
+          "to": "slide",
           "picture": {
             "kind": "drawn",
-            "id": "cake-for-duck"
+            "id": "duck-can-sing-on-slide"
           }
         }
       ]

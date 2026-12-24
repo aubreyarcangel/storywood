@@ -12,6 +12,7 @@
   ],
   "heavy": [
     "house", "shed", "wall", "gate", "chest", "couch", "bench", "bed", "desk", "bunk", "trunk",
-    "rock", "stone", "log", "block", "hill", "train", "truck", "bike", "sled", "slide"
+    "rock", "stone", "log", "block", "hill", "train", "truck", "bike", "sled", "slide",
+    "van", "bus", "car", "cart", "wagon", "tractor", "ship", "plane", "airplane", "barn", "stage", "stairs", "ladder", "hutch"
   ]
 }

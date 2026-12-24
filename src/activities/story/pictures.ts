@@ -51,7 +51,6 @@ const STAND_INS: Record<string, string> = {
   note: '💌',
   pig: '🐷',
   pond: '💧',
-  queen: '👸',
   robe: '👘',
   rope: '🪢',
   rose: '🌹',

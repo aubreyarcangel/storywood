@@ -25,6 +25,10 @@ test('a suggested story lights the treehouse', () => {
   expect(lanternSpot({ activity: 'story', story: 'the-cake', why: 'read' }, catalog, patterns)).toEqual({ in: 'treehouse' })
 })
 
+test('a suggested mix lights its tiles', () => {
+  expect(lanternSpot({ activity: 'mix', why: 'practice' }, catalog, patterns)).toEqual({ in: 'mix' })
+})
+
 test('with nothing to suggest there is no lantern', () => {
   expect(lanternSpot(undefined, catalog, patterns)).toBeUndefined()
 })

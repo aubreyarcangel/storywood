@@ -12,11 +12,20 @@ Everything a child reads or hears about words and sentences. `node content/check
   Until the file is `approved`, no word comes back on the live site.
 - `patterns/<id>.json`: a pattern's lesson, words, pairs, chains, spelling tiles and sentences. A chain step that takes a
   letter away has no decoy. A wrong tile never lands, so a tray never shows a word that is not in the list.
+  Spelling tiles lie in the order they are written, so the check reads each tray from both ends for bad words. Read it yourself too.
 - `graphemes` in a pattern are the spellings it teaches. `f r` is two in a row. `where` keeps them to the `start` or `end` of a word.
-  `choosesSpelling` marks a pattern about which letter to write, *c or k*. Only there may a spare tile make the right sound.
+  `choosesSpelling` marks a pattern about which letter to write, *c or k*. Only there may a spare tile make the right sound. A word is read but not spelled when a letter of its own would also sound right too soon, such as the d of *rested* after the s.
 - `grade` in a pattern is `K`, `1` or `2`, as `docs/pattern-order.md` lists it. `grade-lines.json` holds the buttons that choose grades.
 - `new-clearing-names.json` names the clearings that open after the first twelve patterns.
+- `mix-lines.json` holds what a mix says, and the letters on its tiles in the wood. While it is a draft, the live site has no mix.
 - `cheers.json` holds the word shown for a moment when a child finds or spells a word. While it is a draft, the live site shows the sparkles without one.
+- `word-book-lines.json` holds what the book of words a child has made says. While it is a draft, the live site has no book and no count, but words are kept.
+  A new pattern's words can come in any order in the book, so read them in pairs. Any two that read badly together, such as *wet bed*, go in `notBeside` in
+  `reading-sheets.json`, or in `apart` here if the sheets need not change.
+- `reading-sheets.json`: the words a printed reading sheet adds to a pattern's own, the screens that open it, and `notBeside`, the words
+  that read badly side by side, and `notTogether`, the same for sentences. After changing a pattern's `words` or sentences, read its sheet through: `docs/reading-sheets.md`.
+- `partOf` in a pattern names the later one that mixes it with others: *short-i* is part of *short-vowels*. See "A pattern that mixes others" in
+  `docs/reading-record.md`. Only the part's own sentences list it in `needs`.
 - `closeWords` in a pattern holds sets for the starting check. A child hears `word`, and `others` are two or three real words
   that only the pattern tells apart from it (*cat*, not *cut* or *cot*). It has its own `approval`. Until that is
   `approved`, or where there are fewer than three sets, the check uses the pairs.
@@ -35,12 +44,17 @@ Everything a child reads or hears about words and sentences. `node content/check
 A picture is a `scene` made from pieces, or `drawn` whole when the sentence is an action. A scene is *in*, *on* or *has*.
 A name such as `wet-cat` or `red-robe` is a variant of a piece.
 
+## American English
+
+`check.mjs` holds the sounds in `words.json`, `tricky-words.json` and the voice's `pronounce.json` to CMUdict, an American dictionary. For a
+word it does not have, look in Merriam-Webster and add it to `LOOKED_UP` in `american.mjs`. The vowels of *hot* and *dog* count as one, because many Americans
+use one for both.
+
 ## Stories
 
 `stories/<id>.json` holds a story, and `stories/lines.json` holds everything else the story activity says.
 
-**Nothing here is negative, in a story or a sentence** (the owner, 2026-12-23). That covers its words, questions, wrong answers and pictures:
-no sadness, anger, fear, meanness, danger, loss, or anyone hurt, stuck or left out. A plot can still pull a child along,
+**Every story and sentence fits `docs/what-storywood-is.md`**: its words, questions, wrong answers and pictures. A plot can still pull a child along,
 with a happy puzzle, a surprise or a joke.
 
 **Keep talking to a minimum** (the owner, 2026-12-24). Quoted speech is harder for a new reader, so the pages tell what happens.
@@ -48,7 +62,7 @@ Stories have no quoted speech up to pattern 22, and at most two short spoken lin
 *The Note*, *Snake at the Shop* and *The Loud Cave* came before the patterns for blends. They use a few blends that they do
 not list, so they can still be read early.
 
-`check.mjs` holds words to this with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that
+`check.mjs` holds words to part of that page, with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that
 is kind after all, add the whole line to `allowed` there and say why. Add a word to the list whenever a read-through finds one it missed.
 
 A sentence has its own `approval`, apart from its pattern's, and counts as a draft without one. The live site shows it only when both
@@ -68,3 +82,4 @@ The list does not know what a line means. Read each new line, and look at or ima
 - **Does a problem in a story feel like a game, and end well for everyone?**
 - **Does a word have a second meaning, or sound like a rude one**, said out loud or with one letter changed?
 - **What do the wrong answers say?** A child reads and sees those too.
+- **Does it fit every line of `docs/what-storywood-is.md`?** Who is in it, what do they do, and what does it suggest about any group of people?

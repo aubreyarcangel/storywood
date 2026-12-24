@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 import { watchCelebrations } from './celebrations'
+import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
-import { button, makeWords, playToTheEnd } from './play'
+import { button, madeEveryShortA, makeWords, playToTheEnd } from './play'
 import { expectReadable } from './readable'
 
 // Between them these have every kind of step: a second sound to try, endings that go on and come off, and long words.
@@ -34,6 +35,7 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await page.goto('/#/pattern/short-a')
   await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
   await voice.silence(false)
+  await arrived(page)
   // It pulses until it is tapped, and Playwright waits for things to hold still.
   await button(page, 'Hear it again').click({ force: true })
   await makeWords(page)
@@ -76,6 +78,7 @@ test('a child drags the e onto hop, takes it off, and puts it back', async ({ pa
     await page.mouse.up()
   }
   await expect(e).toBeVisible()
+  await arrived(page)
   // Let go too soon, it goes back to its place.
   await drag({ x: (await middle(e)).x, y: (await middle(e)).y - 20 })
   await expect(board).toHaveAttribute('data-does', 'put')
@@ -117,6 +120,27 @@ test('hearing the question again puts out the letters of a word that was being s
   await expect(page.locator('[data-sounding]')).not.toHaveCount(0)
   await button(page, 'Hear it again').click()
   await expect(page.locator('[data-sounding]')).toHaveCount(0)
+})
+
+test('the thread around the last word does not cross the tails of its letters', async ({ page }) => {
+  await giveVoice(page)
+  // From the last step, which is the sentence, to the end.
+  await openAfter(page, 'ing_end', 99)
+  await button(page, 'I read it').click()
+  await button(page, 'Next').click()
+  const word = page.locator('.end-word')
+  await expect(word).toHaveText('jumping')
+  const room = await word.evaluate((card) => {
+    const pen = document.createElement('canvas').getContext('2d')!
+    pen.font = getComputedStyle(card).font
+    const { fontBoundingBoxDescent, actualBoundingBoxDescent } = pen.measureText('jumping')
+    const letters = document.createRange()
+    letters.selectNodeContents(card.querySelector('.letters')!.firstElementChild!)
+    const tails = letters.getBoundingClientRect().bottom - fontBoundingBoxDescent + actualBoundingBoxDescent
+    return card.getBoundingClientRect().bottom - tails
+  })
+  // A stitch reaches this far in from the edge.
+  expect(room).toBeGreaterThanOrEqual(10)
 })
 
 test('misses in the pairs still count after the child leaves partway', async ({ page }) => {
@@ -253,6 +277,7 @@ test('a word that does not work with the usual sound is tried with its other one
 test('a wrong tile never lands, and the right one can be dragged', async ({ page }) => {
   await giveVoice(page)
   // Always the first choice, so the same chain and tiles come up.
+  await madeEveryShortA(page)
   await page.addInitScript(() => (Math.random = () => 0.999))
   await page.goto('/#/pattern/short-a')
   await makeWords(page)
