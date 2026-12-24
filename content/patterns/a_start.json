@@ -826,10 +826,10 @@
         },
         {
           "from": "bridge",
-          "to": "log",
+          "to": "beach",
           "picture": {
             "kind": "drawn",
-            "id": "mouse-ran-across-log"
+            "id": "mouse-ran-across-beach"
           }
         }
       ]
