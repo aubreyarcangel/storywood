@@ -828,7 +828,7 @@
     "height": 636
   },
   "fawn-hatching": {
-    "width": 262,
+    "width": 263,
     "height": 428
   },
   "fawn-baby": {
@@ -852,7 +852,7 @@
     "height": 556
   },
   "newt-hatching": {
-    "width": 356,
+    "width": 357,
     "height": 410
   },
   "newt-baby": {
@@ -888,7 +888,7 @@
     "height": 637
   },
   "badger-hatching": {
-    "width": 327,
+    "width": 326,
     "height": 428
   },
   "badger-baby": {
@@ -896,7 +896,7 @@
     "height": 428
   },
   "badger-grown": {
-    "width": 546,
+    "width": 544,
     "height": 637
   },
   "mice-hatching": {
@@ -904,23 +904,23 @@
     "height": 348
   },
   "mice-baby": {
-    "width": 410,
-    "height": 270
+    "width": 409,
+    "height": 271
   },
   "mice-grown": {
-    "width": 620,
-    "height": 410
+    "width": 618,
+    "height": 409
   },
   "giraffe-hatching": {
-    "width": 263,
+    "width": 261,
     "height": 428
   },
   "giraffe-baby": {
-    "width": 362,
+    "width": 352,
     "height": 428
   },
   "giraffe-grown": {
-    "width": 542,
+    "width": 533,
     "height": 638
   },
   "rabbit-hatching": {
@@ -936,12 +936,12 @@
     "height": 637
   },
   "tiger-hatching": {
-    "width": 286,
+    "width": 288,
     "height": 428
   },
   "tiger-baby": {
-    "width": 321,
-    "height": 428
+    "width": 322,
+    "height": 429
   },
   "tiger-grown": {
     "width": 510,
@@ -952,12 +952,12 @@
     "height": 428
   },
   "agouti-baby": {
-    "width": 321,
-    "height": 428
+    "width": 322,
+    "height": 429
   },
   "agouti-grown": {
-    "width": 496,
-    "height": 637
+    "width": 499,
+    "height": 639
   },
   "chimp-hatching": {
     "width": 323,
