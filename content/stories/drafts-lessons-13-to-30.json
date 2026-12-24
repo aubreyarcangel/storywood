@@ -1,0 +1,282 @@
+{
+  "approval": "draft",
+  "note": "Text only, for the owner to read. Each becomes its own story file, with pictures and new words spelled out, once approved.",
+  "stories": [
+    {
+      "id": "the-band-on-the-hill",
+      "title": "The Band on the Hill",
+      "afterLesson": 15,
+      "pages": [
+        "Frog had a drum. \"I will sit on the hill,\" said Frog. Thump, thump, thump!",
+        "Crab came up the hill. \"I can snap!\" said Crab. Snap, snap, snap!",
+        "Duck had a bell. \"I can ring it on the hill,\" said Duck. Ring, ring, ring!",
+        "Thump! Snap! Ring! It was a grand band.",
+        "Then the hill did a hop! \"Did the hill hop?\" said Duck.",
+        "\"A hill can not hop,\" said Crab. Hop! Hop! The hill did it!",
+        "\"This hill is soft,\" said Frog. \"And it is not grass. It is fluff!\"",
+        "Up, up, up went the hill. It was not a hill. It was Elk!",
+        "\"I like this band!\" said Elk. \"I can stamp!\" Stamp, stamp, stamp!",
+        "Thump! Snap! Ring! Stamp! Now the hill was in the band!"
+      ],
+      "questions": [
+        {
+          "ask": "What did Duck have?",
+          "answer": "bell",
+          "wrong": [
+            "drum",
+            "hat",
+            "cup"
+          ]
+        },
+        {
+          "ask": "Who was the hill?",
+          "answer": "elk",
+          "wrong": [
+            "frog",
+            "crab",
+            "duck"
+          ]
+        },
+        {
+          "ask": "Who had a drum?",
+          "answer": "frog",
+          "wrong": [
+            "duck",
+            "elk",
+            "crab"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-pink-quiz",
+      "title": "The Pink Quiz",
+      "afterLesson": 18,
+      "pages": [
+        "\"Quack!\" said Duck. \"This is a quiz. Sit on the bench and think!\"",
+        "Pig and Skunk sat on the bench. \"I am quick at a quiz,\" said Pig.",
+        "\"This thing is pink,\" said Duck. \"Is it a pink drink?\" said Skunk. \"No,\" said Duck.",
+        "\"It is pink, and it can run,\" said Duck. \"Is it a pink bus?\" said Pig. \"No,\" said Duck.",
+        "\"It is pink, it can run, and it can dig in the mud,\" said Duck. \"Is it a pink truck?\" said Pig.",
+        "Skunk did a wink. \"I think I have it!\" said Skunk. \"It is on this bench.\"",
+        "\"On this bench?\" said Pig. Pig got up. \"Now it is not on the bench,\" said Duck.",
+        "Pig sat back down. \"Now it is back on the bench!\" said Duck.",
+        "Blink! Blink! Pig sat and had a big, long think.",
+        "\"I am pink! I can run! I can dig in the mud! It is PIG!\" said Pig. \"Yes!\" said Duck. \"Pig is the king of the quiz!\""
+      ],
+      "questions": [
+        {
+          "ask": "Who had a quiz?",
+          "answer": "duck",
+          "wrong": [
+            "pig",
+            "skunk",
+            "frog"
+          ]
+        },
+        {
+          "ask": "What did Pig and Skunk sit on?",
+          "answer": "bench",
+          "wrong": [
+            "bed",
+            "log",
+            "truck"
+          ]
+        },
+        {
+          "ask": "What was pink and on the bench?",
+          "answer": "pig",
+          "wrong": [
+            "rose",
+            "cup",
+            "bus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-box-for-hen",
+      "title": "A Box for Hen",
+      "afterLesson": 22,
+      "pages": [
+        "A truck came with a big box for Hen. \"Is it dishes? Is it dresses?\" said Hen.",
+        "Cat and Dog ran up. \"Is it hats?\" said Cat. \"Is it balls?\" said Dog.",
+        "Hen cut the tape. In the big box was a box!",
+        "In that box was a box. And in that box? A box! And a box! And a box!",
+        "Now six boxes sat on the grass. The last box was small, small, small.",
+        "In the small box was a note. \"I wish you lots of fun,\" it said. \"From Duck.\"",
+        "\"I think I will stack them,\" said Hen. Stack, stack, stack! The boxes made a tall wall.",
+        "Then the wall was a ship! It had flags and bells and a big bag of snacks.",
+        "\"Which gift is best?\" said Dog. \"The hats? The balls?\" \"The boxes!\" said Hen.",
+        "\"Can I have the small box?\" said Bug. \"It is a grand house!\""
+      ],
+      "questions": [
+        {
+          "ask": "Who was the big box from?",
+          "answer": "duck",
+          "wrong": [
+            "cat",
+            "dog",
+            "bug"
+          ]
+        },
+        {
+          "ask": "What was in the last box?",
+          "answer": "note",
+          "wrong": [
+            "hat",
+            "ball",
+            "dish"
+          ]
+        },
+        {
+          "ask": "What did the wall of boxes turn into?",
+          "answer": "ship",
+          "wrong": [
+            "truck",
+            "bus",
+            "bed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-sheep",
+      "title": "Three Sheep",
+      "afterLesson": 25,
+      "pages": [
+        "The sun went down. Bee was in bed, but she did not need to sleep.",
+        "\"I will count sheep,\" said Bee. \"Then I will go to sleep.\"",
+        "Three sheep came to the gate. \"Hi, Bee!\" said the sheep. \"We can leap for you!\"",
+        "Leap! Leap! Leap! \"Three!\" said Bee.",
+        "\"We can go back and leap,\" said the sheep. Leap! Leap! Leap! \"Six!\" said Bee.",
+        "Leap! Leap! Leap! \"Nine!\" said Bee. \"This is fun! I need to leap, and you can count me!\"",
+        "The three sheep had a seat in the deep green grass. Bee went to the gate.",
+        "Leap! \"A bee,\" said the sheep. Leap! \"A bee.\" Leap! \"A...\"",
+        "The sheep did not count. Bee went to see. Sleep! Sleep! Sleep! \"Three!\" said Bee.",
+        "\"Sweet dreams, sheep,\" said Bee. Then she sat with the sheep and went to sleep."
+      ],
+      "questions": [
+        {
+          "ask": "Who was in bed?",
+          "answer": "bee",
+          "wrong": [
+            "sheep",
+            "seal",
+            "duck"
+          ]
+        },
+        {
+          "ask": "Where did the sheep leap?",
+          "answer": "gate",
+          "wrong": [
+            "bus",
+            "boat",
+            "bed"
+          ]
+        },
+        {
+          "ask": "Who went to sleep first?",
+          "answer": "sheep",
+          "wrong": [
+            "bee",
+            "queen",
+            "cat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snail-mail",
+      "title": "Snail Mail",
+      "afterLesson": 28,
+      "pages": [
+        "Snail had mail for Goat. \"It is a long way,\" said Snail. \"But I like to go slow.\"",
+        "Toad had a boat on the lake. \"Hop in, Snail!\" said Toad. \"We can float the mail to Goat.\"",
+        "\"But I need a sail,\" said Toad. \"My coat can be the sail!\"",
+        "Up went the coat. Blow, wind, blow! The boat went fast.",
+        "Crow sat in an oak tree. \"Hi, Snail! Hi, Toad! I can show you the way to Goat.\"",
+        "Up the road went Crow, Toad and Snail. Snail went slow, so Crow and Toad went slow.",
+        "\"Goat! Goat!\" said Snail. \"You have mail!\"",
+        "Goat had a peek. \"It is from Snail!\" said Goat.",
+        "\"Hi, Goat,\" it said. \"I am on my way to play. I may be slow!\"",
+        "Goat had a big grin. \"You came with the mail!\" said Goat. And then it was time to play."
+      ],
+      "questions": [
+        {
+          "ask": "Who was the mail for?",
+          "answer": "goat",
+          "wrong": [
+            "toad",
+            "crow",
+            "snail"
+          ]
+        },
+        {
+          "ask": "What did Toad use for a sail?",
+          "answer": "coat",
+          "wrong": [
+            "hat",
+            "leaf",
+            "bed"
+          ]
+        },
+        {
+          "ask": "Who was the mail from?",
+          "answer": "snail",
+          "wrong": [
+            "crow",
+            "goat",
+            "toad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pig-and-the-wind",
+      "title": "Pig and the Wind",
+      "afterLesson": 30,
+      "pages": [
+        "Pig packed a kite and went up the hill. But no wind was blowing.",
+        "\"I can wait,\" said Pig. \"And I can help while I am waiting.\"",
+        "Hen was picking plums. Pig helped. Hen handed Pig a red rag. \"For the kite!\" she said.",
+        "Goat was painting a gate. Pig helped. Now the gate was green, and so was Pig!",
+        "Goat handed Pig a green rag. \"For the kite!\" said Goat.",
+        "Duck was lifting a raft. Pig helped. Duck handed Pig a pink flag. \"For the kite!\" said Duck.",
+        "All of them rested on the hill. A leaf landed on Pig. Then the leaf jumped up!",
+        "\"The wind is blowing!\" said Pig. Up, up, up went the kite.",
+        "It had a long, long tail. It had a red rag, a green rag and a pink flag.",
+        "\"I like my kite,\" said Pig. \"But I like my team best.\""
+      ],
+      "questions": [
+        {
+          "ask": "Who was picking plums?",
+          "answer": "hen",
+          "wrong": [
+            "goat",
+            "duck",
+            "pig"
+          ]
+        },
+        {
+          "ask": "What did Pig help Goat paint?",
+          "answer": "gate",
+          "wrong": [
+            "boat",
+            "shed",
+            "sled"
+          ]
+        },
+        {
+          "ask": "What did Duck hand to Pig?",
+          "answer": "flag",
+          "wrong": [
+            "leaf",
+            "hat",
+            "sock"
+          ]
+        }
+      ]
+    }
+  ]
+}
