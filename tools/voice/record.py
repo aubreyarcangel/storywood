@@ -23,13 +23,13 @@ VOICE, SPEED, RATE = 'af_heart', 0.92, 24000
 WORD_SPEEDS = (1.0, 0.97, 1.03, 0.94, 1.06, 0.91, 1.09, 0.88, 1.12)
 STARTS_WITHOUT_VOICE = re.compile('[ˈˌ]?[fsʃθʧtkph]')
 
-# Kokoro cannot say a vowel alone either: its pitch swoops and "ih" slides to "eh". So each vowel is cut out of a word said
-# after "Yes.": this word, at this speed. Of several words, these came closest to how the voice says the vowel in others.
-# `oo`, `oh` and `er` are the vowel itself after "Yes.": cut from a word, `oh` came out as "bow" or "no", and `er` as "sir".
+# Kokoro cannot say a vowel alone either: its pitch swoops and "ih" slides to "eh". So each vowel is cut out of what it says
+# after "Yes.": this, at this speed. Nothing may come before the vowel: cut from "bow", `ow` was still heard as "bow". Of the
+# endings and speeds tried, these were heard as another word least often, and kept the vowel steady.
 VOWELS = {
-    'a': ('bˈæd', 0.88), 'e': ('hˈɛt', 0.75), 'i': ('hˈɪd', 0.75), 'o': ('hˈɑt', 0.75), 'u': ('bˈʌd', 0.75), 'uh': ('bˈʌd', 0.75),
-    'uu': ('bˈʊd', 0.88), 'ay': ('hˈA', 0.88), 'ee': ('hˈi', 0.88), 'igh': ('bˈI', 0.88), 'oh': ('ˈO', 0.75), 'you': ('jˈu', 0.88),
-    'oo': ('ˈu', 0.88), 'ow': ('bˈW', 0.88), 'oy': ('bˈY', 0.88), 'aw': ('sˈɔ', 0.88), 'ar': ('bˈɑɹ', 0.88), 'or': ('bˈɔɹ', 0.88),
+    'a': ('ˈæt', 0.75), 'e': ('ˈɛ', 0.75), 'i': ('ˈɪt', 0.75), 'o': ('ˈɑd', 0.88), 'u': ('ˈʌ', 0.75), 'uh': ('ˈʌ', 0.75),
+    'uu': ('ˈʊt', 0.75), 'ay': ('ˈA', 0.75), 'ee': ('ˈi', 0.75), 'igh': ('ˈI', 0.75), 'oh': ('ˈO', 0.75), 'you': ('jˈu', 0.88),
+    'oo': ('ˈu', 0.88), 'ow': ('ˈW', 0.75), 'oy': ('ˈYt', 0.75), 'aw': ('ˈɔ', 0.75), 'ar': ('ˈɑɹ', 0.75), 'or': ('ˈɔɹ', 0.88),
     'er': ('ˈɜɹ', 0.88),
 }
 # Kokoro cannot say a consonant alone: asked for "sss" it says "uhs". So each one is cut out of speech, where it is said
@@ -63,6 +63,7 @@ OPENED = {
 }
 
 # A consonant inside a line, written {z} in pronounce.json.
+AFTER_LETTER = re.compile(r'(?<=/\)[.!?]) +(?=\S)')
 SOUND_IN_LINE = re.compile(r'\{(\w+)\}')
 
 
@@ -242,7 +243,13 @@ class Speaker:
         if kind == 'word':
             return self.to_phonemes(text + '.')[0]
         parts = SOUND_IN_LINE.split(text)
-        return ''.join('{' + part + '}' if i % 2 else self.to_phonemes(part)[0] for i, part in enumerate(parts))
+        return ''.join('{' + part + '}' if i % 2 else self.sentences(part) for i, part in enumerate(parts))
+
+    def sentences(self, text):
+        """A sentence that ends in a letter with its sound written out, such as "This is [a](/ˈA/).", loses its full stop and
+        garbles the next one. So what comes after it is turned into phonemes on its own."""
+        *before, last = AFTER_LETTER.split(text)
+        return ''.join(self.to_phonemes(part)[0].rstrip(' .!?') + part[-1] + ' ' for part in before) + self.to_phonemes(last)[0]
 
     def cut(self, phrase, speed, start, end):
         audio = self.kokoro.create(phrase, voice=VOICE, speed=speed, is_phonemes=True, trim=False)[0]
