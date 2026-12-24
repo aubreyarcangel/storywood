@@ -32,6 +32,17 @@ export async function giveVoice(page: Page): Promise<{ spoken: () => Promise<str
         },
       },
     })
+    // Nothing is really loaded. Loading a recording and dropping it at once now and then crashes the part of Safari's engine
+    // that also carries React's own messages, and then the page stops changing.
+    const sources = new WeakMap<HTMLMediaElement, string>()
+    Object.defineProperty(HTMLMediaElement.prototype, 'src', {
+      get() {
+        return sources.get(this) ?? ''
+      },
+      set(url: string) {
+        sources.set(this, new URL(url, location.href).href)
+      },
+    })
     HTMLMediaElement.prototype.play = function () {
       // The silent clip that wakes the voice up.
       if (this.src.startsWith('data:')) return Promise.resolve()
