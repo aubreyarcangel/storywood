@@ -1,5 +1,6 @@
 {
   "words": {
+    "should": "ʃˈʊd",
     "a": "ˈʌ",
     "the": "ðˈʌ",
     "to": "tˈu",
@@ -26,7 +27,7 @@
     "hut": "after yes", "mouth": "after yes", "no": "after yes", "sip": "after yes", "cot": "after yes", "chick": "after yes", "chip": "after yes", "kick": "after yes",
     "kit": "after yes", "lime": "after yes", "line": "after yes", "moth": "after yes", "pick": "after yes", "rid": "after yes", "thick": "after yes", "thin": "after yes",
     "thump": "after yes", "bench": "after yes", "wall": "after yes", "hens": "after yes", "send": "after yes", "kept": "after yes", "weed": "after yes", "seat": "after yes",
-    "should": "after yes", "whole": "after yes", "grip": "after yes", "hill": "after yes", "bank": "after yes", "feed": "after yes", "coat": "after yes", "nest": "after yes", "fluff": "after yes", "all": "after yes",
+    "should": "after yes", "whole": "after yes", "been": "after yes", "shoe": "after yes", "grip": "after yes", "hill": "after yes", "bank": "after yes", "feed": "after yes", "coat": "after yes", "nest": "after yes", "fluff": "after yes", "all": "after yes",
     "fit": "after yes", "tea": "after yes", "doll": "after yes", "ball": "after yes", "feet": "after yes", "foam": "after yes", "seed": "after yes", "packed": "after yes",
     "puff": "after yes", "hall": "after yes", "kicks": "after yes", "fill": "after yes", "quite": "after yes", "see": "after yes", "sea": "after yes", "cuts": "after yes",
     "be": "after yes", "bee": "after yes", "jump": "after yes", "he": "after yes", "teach": "after yes", "tack": "after yes", "off": "after yes", "moss": "after yes",
@@ -34,7 +35,7 @@
     "Tap seat.": "after yes", "Spell cot.": "after yes", "That one is foxes. Listen.": 0.8, "Yes! cheek.": 0.8, "Spell doe.": "after yes", "Make wall.": 0.96, "Make cubs.": 0.96,
     "Yes! seat.": 0.96, "Make tail.": 0.96, "Make crow.": 0.96, "Yes! kept.": 1.0, "Yes! wall.": 0.8, "Tap kicked.": "after yes", "Make quit.": 1.04, "Yes! bowl.": 0.96,
     "Make hill.": 0.96, "Spell kept.": 1.0, "Make clay.": 0.88, "Yes! nest.": 0.96, "Yes! meet.": 0.96, "Yes! sink.": 0.96, "Make toe.": 0.96, "That one is ten. Listen.": 0.96,
-    "Tap hen.": "after yes", "Make she.": 0.96, "Spell seat.": "after yes", "Make cot.": 1.0, "Tap coat.": 1.0, "Make no.": "after yes", "Spell coat.": 1.0, "Yes! whiff.": 1.04,
+    "Tap hen.": "after yes", "Make she.": 0.96, "Spell seat.": "after yes", "Make cot.": 1.0, "Make pot.": 1.0, "Tap coat.": 1.0, "Make no.": "after yes", "Spell coat.": 1.0, "Yes! whiff.": 1.04,
     "Make bed.": 1.0, "Make met.": 1.08, "Make nest.": 1.08, "Make send.": 1.0, "Spell quilt.": 1.08, "Spell think.": "after yes"
   },
   "lines": {
@@ -98,6 +99,8 @@
     "Spell seat.": "Spell [seat](/sˈiːt/).",
     "Make cups.": "Make, cups.",
     "Make cot.": "Make, cot.",
+    "Make cow.": "Make, cow.",
+    "Make pot.": "Make, pot.",
     "Make clap.": "Make, clap.",
     "Make nail.": "Make, nail.",
     "Make sent.": "Make, sent.",
