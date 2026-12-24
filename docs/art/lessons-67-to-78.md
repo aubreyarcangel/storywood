@@ -50,7 +50,7 @@ These 30. One thing each, on white, with a flat drawing as the guide for anythin
 
 Make the rest with code, from pieces that exist, so that the shape stays the same:
 
-- Eight balls, bells, cakes, cups, ducks, dogs, seeds and shells, and two balls, cups and ducks: copies in two clear rows of four, or one of two. A child must be able to count them.
+- Eight bells, cakes, cups, ducks, dogs, seeds and shells, and two bells, cups and ducks: copies in two clear rows of four, or one of two. A child must be able to count them.
 - Locked chest and box: the shut one with the padlock closed. Plugged lamp: `tall-lamp`, lit, with its cord going out of sight. Unrolled map: `map`.
 - Colors: blue and red comb, gold trophy, blue and yellow sleigh (never red, which looks like Christmas), green ball, red slide, white kite. The colorful kite and bike have a patch each of red, mustard, blue and green.
 - Spotted plate and car: big plum dots, neat like a pattern. It must not look like dirt.
