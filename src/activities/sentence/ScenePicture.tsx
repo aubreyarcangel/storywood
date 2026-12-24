@@ -12,12 +12,12 @@ const SAME_AS: Readonly<Record<string, string>> = {
   ship: 'toy-ship', he: 'man', 'red-robe': 'robe', 'red-rose': 'rose',
   ball: 'red-ball', belt: 'red-belt', boat: 'red-boat', bowl: 'red-bowl', coat: 'red-coat', dress: 'red-dress', flag: 'red-flag', lamp: 'tall-lamp', leaf: 'green-leaf', quilt: 'pink-quilt',
   board: 'red-board', book: 'green-book', boot: 'red-boot', car: 'red-car', child: 'kid', light: 'red-light', scarf: 'red-scarf', string: 'green-string',
-  'gold-bell': 'bell', 'gold-crown': 'crown', 'gold-loaf': 'loaf', 'gold-ring': 'ring', 'green-lime': 'lime', 'red-bike': 'bike',
+  'gold-bell': 'bell', 'gold-loaf': 'loaf', 'gold-ring': 'ring', 'green-lime': 'lime', 'red-bike': 'bike',
   'small-ball': 'red-ball', 'small-bell': 'bell', 'small-drum': 'drum', 'small-hat': 'hat',
   'large-hat': 'hat', 'large-horn': 'horn', 'tiny-hat': 'hat', 'tiny-horn': 'horn',
   badge: 'gold-badge', bunny: 'rabbit', gem: 'red-gem', 'gold-coin': 'coin', mitten: 'red-mitten', skirt: 'red-skirt', suit: 'blue-suit', tie: 'red-tie',
   'awake-cub': 'cub', 'awake-duck': 'duck', 'awake-fox': 'fox', 'awake-frog': 'frog', 'awake-kitten': 'kitten', 'awake-owl': 'owl', 'awake-pig': 'pig',
-  'awake-queen': 'queen', 'awake-tiger': 'tiger', 'awake-turkey': 'turkey',
+  'awake-cook': 'cook', 'awake-tiger': 'tiger', 'awake-turkey': 'turkey',
 }
 const cutOut = (name: string) => pieceNamed(SAME_AS[name] ?? name)
 
@@ -79,8 +79,8 @@ function Scene({ boxes, runsOff = false, children }: { boxes: readonly Box[]; ru
 
 /** How big each is next to the others. Anyone not listed is 1, and so is a thing next to other things. */
 const BUILD: Readonly<Record<string, number>> = {
-  bug: 0.62, mouse: 0.8, chick: 0.8, rat: 0.88, moth: 0.88, fish: 0.75, cow: 1.12, mule: 1.15, man: 1.15, king: 1.18, clown: 1.12,
-  ant: 0.8, bee: 0.7, snail: 0.75, crab: 0.8, toad: 0.8, crow: 0.88, squid: 0.9, doe: 1.1, whale: 1.25, she: 1.13, queen: 1.17,
+  bug: 0.62, mouse: 0.8, chick: 0.8, rat: 0.88, moth: 0.88, fish: 0.75, cow: 1.12, mule: 1.15, man: 1.15, clown: 1.12,
+  ant: 0.8, bee: 0.7, snail: 0.75, crab: 0.8, toad: 0.8, crow: 0.88, squid: 0.9, doe: 1.1, whale: 1.25, she: 1.13,
 }
 /** How big a thing is next to a plain one, by the first part of its name. */
 const SIZES: Readonly<Record<string, number>> = { tiny: 0.4, small: 0.6, large: 1.5 }

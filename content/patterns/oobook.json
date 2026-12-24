@@ -784,10 +784,10 @@
       "wrong": [
         {
           "from": "cook",
-          "to": "king",
+          "to": "cow",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-cub-look-at-book"
+            "id": "cow-and-cub-look-at-book"
           }
         },
         {

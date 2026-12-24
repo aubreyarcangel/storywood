@@ -865,10 +865,10 @@
         },
         {
           "from": "turkey",
-          "to": "king",
+          "to": "toad",
           "picture": {
             "kind": "drawn",
-            "id": "donkey-and-king-play-hockey"
+            "id": "donkey-and-toad-play-hockey"
           }
         },
         {

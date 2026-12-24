@@ -65,5 +65,7 @@ export const sheetLines = { ...sheetFile.sheet, ...sheetFile.screens }
 /** Words that are fine alone but read badly side by side. */
 export const notBeside: readonly (readonly string[])[] = sheetFile.notBeside
 /** Sentences, by id, that are fine alone but read badly one after the other. */
+/** The words of some printed sheets by pattern, in an order that keeps rhymes apart. */
+export const sheetOrder: Readonly<Record<string, string>> = sheetFile.order
 export const notTogether: readonly (readonly string[])[] = sheetFile.notTogether
 export const showSheets = __SHOW_DRAFTS__ || sheetFile.approval === 'approved'

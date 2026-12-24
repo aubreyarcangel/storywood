@@ -838,10 +838,10 @@
       "wrong": [
         {
           "from": "kid",
-          "to": "king",
+          "to": "cub",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "cub",
             "relation": "has",
             "place": "bell"
           }
