@@ -68,6 +68,8 @@ export interface ReadingRecord {
   bookmarks: Record<StoryId, unknown>
   /** The day each tricky word was taught. */
   trickyWords: Record<string, Day>
+  /** Checks done one after another, with no reading, lesson or practice since. It counts only on that day. */
+  checksInARow?: { on: Day; count: number }
 }
 
 /** Something that happened in an activity. */
@@ -138,8 +140,30 @@ export function placeIn(record: ReadingRecord, id: PatternId, today: Day): numbe
   return place?.on === today ? place.stepsDone : undefined
 }
 
+/** How many checks the child has just done with nothing else between them. */
+export const checksInARow = (record: ReadingRecord, today: Day): number =>
+  record.checksInARow?.on === today ? record.checksInARow.count : 0
+
 /** The record after something happened. Returns the same object when nothing changed. */
 export function addToRecord(record: ReadingRecord, event: RecordEvent, catalog: Catalog, today: Day): ReadingRecord {
+  const after = withEvent(record, event, catalog, today)
+  if (after === record) return record
+  switch (event.type) {
+    case 'check finished':
+      return { ...after, checksInARow: { on: today, count: checksInARow(record, today) + 1 } }
+    case 'pattern taught':
+    case 'pattern finished':
+    case 'sentence answered':
+    case 'story finished': {
+      const { checksInARow: _over, ...rest } = after
+      return rest
+    }
+    default:
+      return after
+  }
+}
+
+function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, today: Day): ReadingRecord {
   switch (event.type) {
     case 'pattern taught':
       return withPattern(record, event.pattern, {

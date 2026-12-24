@@ -20,7 +20,16 @@ export function mergeRecords(a: ReadingRecord, b: ReadingRecord): ReadingRecord 
     })),
     bookmarks: { ...b.bookmarks, ...a.bookmarks },
     trickyWords: mergeEach(a.trickyWords, b.trickyWords, earlier),
+    ...((a.checksInARow || b.checksInARow) && { checksInARow: laterRow(a.checksInARow, b.checksInARow) }),
   }
+}
+
+type Row = ReadingRecord['checksInARow']
+
+/** The later day's, and the longer of two on the same day. */
+function laterRow(a: Row, b: Row): Row {
+  if (!a || !b) return a ?? b
+  return b.on > a.on || (b.on === a.on && b.count > a.count) ? b : a
 }
 
 function mergePatterns(a: PatternRecord, b: PatternRecord): PatternRecord {

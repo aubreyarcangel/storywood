@@ -54,12 +54,12 @@ describe('the suggestion', () => {
 
   it('counts what was done today on patterns that no longer show', () => {
     const showing = (...ids: string[]) => ({ ...catalog, patterns: catalog.patterns.filter(({ id }) => ids.includes(id)), sentences: [], stories: [] })
-    const [first, second, third, fourth] = catalog.patterns.map(({ id }) => id)
-    const learned = play([...learn(1, first!), ...learn(1, second!), ...learn(1, third!)])
-    const checked = [first!, second!].reduce((record, id) => ({ ...record, patterns: { ...record.patterns, [id]: { ...record.patterns[id]!, checkedOn: jan(9) } } }), learned)
-    expect(suggest(learned, showing(third!), jan(9))).toMatchObject({ pattern: third, why: 'check' })
-    expect(suggest(checked, showing(third!), jan(9))).not.toMatchObject({ why: 'check' })
-    expect(suggest(checked, showing(third!, fourth!), jan(9))).toMatchObject({ pattern: fourth, why: 'learn' })
+    const hidden = ['h1', 'h2', 'h3', 'h4']
+    const learned = play([...learn(1, 'sh'), ...hidden.flatMap((id) => learn(1, id))])
+    const checked = hidden.reduce((record, id) => ({ ...record, patterns: { ...record.patterns, [id]: { ...record.patterns[id]!, checkedOn: jan(9) } } }), learned)
+    expect(suggest(learned, showing('sh'), jan(9))).toMatchObject({ pattern: 'sh', why: 'check' })
+    expect(suggest(checked, showing('sh'), jan(9))).not.toMatchObject({ why: 'check' })
+    expect(suggest(checked, showing('sh', 'a_e'), jan(9))).toMatchObject({ pattern: 'a_e', why: 'learn' })
   })
 
   it('offers two checks, then something else, then two more at most', () => {
@@ -72,6 +72,13 @@ describe('the suggestion', () => {
     const four = play([[2, check('sh')], [2, check('a_e')]], afterReading)
     expect(lit(four, 2)?.activity).toMatch(/sentence|story/)
     expect(lit(four, 3)).toMatchObject({ pattern: 'ck', why: 'check' })
+
+    // Reading first does not count. It has to come after the two checks.
+    const readFirst = play([[1, found(...six.patterns.map(({ id }) => id))], [2, sentence('short-a-1')], [2, check('short-a')]])
+    expect(lit(readFirst, 2)).toMatchObject({ pattern: 'short-vowels', why: 'check' })
+    const thenTwo = play([[2, check('short-vowels')]], readFirst)
+    expect(lit(thenTwo, 2)?.activity).toMatch(/sentence|story/)
+    expect(lit(play([[2, sentence('short-a-2')]], thenTwo), 2)).toMatchObject({ pattern: 'sh', why: 'check' })
   })
 
   it('always has something to offer, whatever has been done', () => {

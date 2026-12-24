@@ -34,6 +34,16 @@ describe('saving on the device', () => {
     expect(again.children.map((c) => Object.keys(c.record.patterns))).toEqual([['short-a'], ['sh']])
   })
 
+  it('still knows how many checks came in a row after the app is closed', () => {
+    const { open, clock } = device()
+    const saving = open()
+    saving.addChild('One')
+    for (const id of ['short-a', 'sh']) saving.record(finished(id))
+    clock.now = new Date(2027, 0, 2, 12)
+    for (const id of ['short-a', 'sh']) saving.record(check(id))
+    expect(open().getState().current!.record.checksInARow).toEqual({ on: jan(2), count: 2 })
+  })
+
   it('renames and removes a child', () => {
     const { open } = device()
     const saving = open()

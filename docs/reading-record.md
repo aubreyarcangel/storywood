@@ -30,7 +30,7 @@ The first of these that applies:
 
 1. A lesson left unfinished.
 2. A pattern that wants practice.
-3. A check that is due, up to four a day. After two, the child reads, learns or practices something before the next.
+3. A check that is due, up to four a day. After two in a row, the child reads, learns or practices something before the next.
 4. A sentence for the newest pattern, until three have been read right.
 5. A ready story not read yet.
 6. The next new pattern, up to two a day.
