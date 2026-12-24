@@ -1,0 +1,26 @@
+{
+  "id": "a-box-for-hen",
+  "title": "A Box for Hen",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "th", "ng", "start-blends", "end-blends", "ff", "all", "s_end", "es_end"],
+  "trickyWords": ["a", "for", "and", "was", "the", "from", "of"],
+  "pages": [
+    { "text": "A truck came with a big box for Hen.", "picture": "A truck brings a very big box to a delighted hen" },
+    { "text": "Cat and Dog ran up. Was it hats? Was it balls? Was it dishes?", "picture": "A cat and a dog run up to look at the big box with the hen" },
+    { "text": "Hen cut the tape. In the big box was a box!", "picture": "The hen looks into the big open box and finds another box inside" },
+    { "text": "In that box was a box. And in that box? A box! And a box! And a box!", "picture": "The hen, the cat and the dog lift smaller and smaller boxes out of each other" },
+    { "text": "Now six boxes sat on the grass. The last box was small, small, small.", "picture": "Six boxes stand in a row on the grass, from very big to very small" },
+    { "text": "In the small box was a note from Duck. It had lots of kisses on it.", "picture": "The hen holds up a note with stitched hearts from the smallest box" },
+    { "text": "Then Hen had a plan. Stack, stack, stack! The boxes made a tall wall.", "picture": "The hen, the cat and the dog stack boxes into a tall wall" },
+    { "text": "Then the wall was a ship! It had flags and bells and a big bag of snacks.", "picture": "The boxes are now a ship with flags and bells, and a bag of snacks on board" },
+    { "text": "Hen, Cat and Dog went on a long, long trip on the ship.", "picture": "The hen, the cat and the dog sail along in their box ship on the grass, pretending it is the sea" },
+    { "text": "And the small, small, small box? It was a hat for Bug!", "picture": "A tiny bug wears the smallest box as a hat and beams" }
+  ],
+  "questions": [
+    { "ask": "Who was the big box from?", "answer": "duck", "wrong": ["cat", "dog", "bug"] },
+    { "ask": "What was in the last box?", "answer": "note", "wrong": ["hat", "ball", "dish"] },
+    { "ask": "What did the wall of boxes turn into?", "answer": "ship", "wrong": ["truck", "bus", "bed"] }
+  ]
+}

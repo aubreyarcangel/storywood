@@ -1,0 +1,26 @@
+{
+  "id": "pig-and-the-wind",
+  "title": "Pig and the Wind",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "a_e", "ou", "ck", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "nk", "all", "s_end", "open", "ee", "ea", "ai", "oa", "ow", "ing_end", "ed_end"],
+  "trickyWords": ["a", "and", "the", "was", "to", "for", "of", "is", "said"],
+  "pages": [
+    { "text": "Pig packed a kite and went up the hill. But no wind was blowing.", "picture": "A pig stands on a hill with a kite. The kite rests on the grass, because there is no wind" },
+    { "text": "Pig had to wait. So Pig went down the hill to help.", "picture": "The pig trots down the hill, ready to help" },
+    { "text": "Hen was picking plums, and Pig helped. Hen handed Pig a red rag for the kite.", "picture": "The pig helps a hen pick plums, and the hen gives the pig a red rag" },
+    { "text": "Goat was painting a gate, and Pig helped. Now the gate was green, and so was Pig!", "picture": "The pig, dabbed with green paint, helps a goat paint a gate green" },
+    { "text": "Goat handed Pig a green rag for the kite.", "picture": "The goat gives the laughing pig a green rag" },
+    { "text": "Duck was lifting a raft, and Pig helped. Duck handed Pig a pink flag for the kite.", "picture": "The pig helps a duck lift a raft, and the duck gives the pig a pink flag" },
+    { "text": "All of them rested on the hill. A leaf landed on Pig. Then the leaf jumped up!", "picture": "The pig, the hen, the goat and the duck rest on the hill as a leaf blows up off the pig" },
+    { "text": "\"The wind is blowing!\" said Pig. Up, up, up went the kite.", "picture": "The pig's kite shoots up into the sky, and everyone cheers" },
+    { "text": "It had a long, long tail. It had a red rag, a green rag and a pink flag.", "picture": "The kite flies high with a long tail of a red rag, a green rag and a pink flag" },
+    { "text": "It was the best kite on the hill. \"And this is the best team,\" said Pig.", "picture": "The pig hugs the hen, the goat and the duck under the flying kite" }
+  ],
+  "questions": [
+    { "ask": "Who was picking plums?", "answer": "hen", "wrong": ["goat", "duck", "pig"] },
+    { "ask": "What did Pig help Goat paint?", "answer": "gate", "wrong": ["boat", "shed", "sled"] },
+    { "ask": "What did Duck hand to Pig?", "answer": "flag", "wrong": ["leaf", "hat", "sock"] }
+  ]
+}

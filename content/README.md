@@ -36,6 +36,6 @@ A sentence has its own `approval`, apart from its pattern's, and counts as a dra
 are approved. A sentence that changes, or whose pictures change, goes back to `draft`.
 
 A pattern marked `"waitsFor": "pictures"` is approved but its pictures are not all made. The live site leaves it out. Remove the
-line once its sentences and creature have their pictures.
+line once its sentences and creature have their pictures. A story can have the same line, until every page has its picture.
 
 `approval` is `draft` until the owner has read the file. Only the owner's yes makes it `approved`.

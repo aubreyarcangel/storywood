@@ -1,0 +1,26 @@
+{
+  "id": "snail-mail",
+  "title": "Snail Mail",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "th", "i_e", "ng", "start-blends", "end-blends", "open", "ee", "ai", "oa", "ow"],
+  "trickyWords": ["for", "was", "a", "to", "and", "the", "you", "have", "said", "from", "I", "my"],
+  "pages": [
+    { "text": "Snail had mail for Goat. It was a long way to go, and Snail was slow.", "picture": "A snail sets off along a path with a letter on its shell" },
+    { "text": "Toad had a boat on the lake. Snail got in with the mail.", "picture": "The snail, with its letter, climbs into a toad's little boat on a lake" },
+    { "text": "But the boat had no sail. So Toad made a sail. It was a big red coat!", "picture": "The toad puts up a big red coat on the boat's mast as a sail" },
+    { "text": "Blow, wind, blow! The boat went fast.", "picture": "The red coat fills with wind, and the toad and the snail speed across the lake" },
+    { "text": "Crow sat in an oak tree. She came down to show them the way.", "picture": "A crow flies down from an oak tree and points the way to the toad and the snail" },
+    { "text": "Up the road went Crow, Toad and Snail. Snail went slow, so Crow and Toad went slow.", "picture": "The crow, the toad and the snail walk slowly up the road together" },
+    { "text": "\"Goat, you have mail!\" said Snail.", "picture": "The snail holds out the letter to a goat at the goat's front door" },
+    { "text": "Goat had a peek. The mail was from Snail!", "picture": "The goat opens the letter and looks surprised" },
+    { "text": "It said, \"I am on my way to play. I may be slow.\"", "picture": "The goat reads the letter, and thinks of the snail on its way with a smile" },
+    { "text": "Goat had a big grin. Snail came with the mail! And then it was time to play.", "picture": "The goat, the snail, the toad and the crow play together in the garden" }
+  ],
+  "questions": [
+    { "ask": "Who was the mail for?", "answer": "goat", "wrong": ["toad", "crow", "snail"] },
+    { "ask": "What did Toad use for a sail?", "answer": "coat", "wrong": ["hat", "leaf", "bed"] },
+    { "ask": "Who was the mail from?", "answer": "snail", "wrong": ["crow", "goat", "toad"] }
+  ]
+}
