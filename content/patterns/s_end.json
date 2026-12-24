@@ -517,7 +517,7 @@
     {
       "id": "s_end-4",
       "approval": "approved",
-      "text": "The king has two hats.",
+      "text": "The fox has two hats.",
       "pattern": "s_end",
       "patternWords": [
         "hats"
@@ -525,7 +525,6 @@
       "needs": [
         "short-a",
         "short-vowels",
-        "ng",
         "s_end"
       ],
       "trickyWords": [
@@ -535,17 +534,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "fox",
         "relation": "has",
         "place": "hats"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "clown",
+          "from": "fox",
+          "to": "frog",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "frog",
             "relation": "has",
             "place": "hats"
           }
@@ -555,7 +554,7 @@
           "to": "hat",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "fox",
             "relation": "has",
             "place": "hat"
           }
@@ -565,7 +564,7 @@
           "to": "cats",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "fox",
             "relation": "has",
             "place": "cats"
           }

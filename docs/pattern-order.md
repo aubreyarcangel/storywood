@@ -26,14 +26,14 @@ The order only decides what the lantern suggests and which words a sentence may 
 | 8 | ch | chick, bench | Kindergarten | 7 |  |
 | 9 | th | moth, this | Kindergarten | 8 |  |
 | 10 | magic e with i | kite, slide | First grade | 17 |  |
-| 11 | ng | king, ring | First grade | 11 |  |
+| 11 | ng | ring, wing | First grade | 11 |  |
 | 12 | magic e with u | cube, flute | First grade | 19 |  |
 | 13 | blends at the start | frog, clap | First grade | 13 | The first six already use a few, such as *frog* |
 | 14 | blends at the end | nest, lamp | First grade | 14 |  |
 | 15 | ff, ll, ss, zz | hill, dress | First grade | 2 |  |
 | 16 | c or k | cat, kid | First grade | 5 | When to write which |
 | 17 | nk | pink, bank | First grade | 12 |  |
-| 18 | qu | queen, quick | First grade | 1 | *x*, on the same Spell Book page, is met in short vowel words such as *box* |
+| 18 | qu | quilt, quick | First grade | 1 | *x*, on the same Spell Book page, is met in short vowel words such as *box* |
 | 19 | wh | whale, wheel | First grade | 9 |  |
 | 20 | all | ball, small | First grade | 3 |  |
 | 21 | -s | cats, dogs | First grade | 24 | Lets sentences say more than one |
@@ -82,7 +82,7 @@ The order only decides what the lantern suggests and which words a sentence may 
 | 64 | wa and wor | water, word | Second grade | 50, 58 |  |
 | 65 | kn, gn | knee, gnat | Second grade | 68, 71 |  |
 | 66 | wr | write, wrap | Second grade | 69 |  |
-| 67 | quiet b and t | lamb, castle | Second grade | 70, 72 |  |
+| 67 | quiet b and t | lamb, whistle | Second grade | 70, 72 |  |
 | 68 | ph, gh | phone, laugh | Second grade | 10, 73 |  |
 | 69 | ch as in school | school | Second grade | 62 |  |
 | 70 | eigh | eight | Second grade | 51 | Rare, so near the end |

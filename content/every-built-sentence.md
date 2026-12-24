@@ -71,9 +71,8 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The rat is in the robe. | tub |
 | The dog hid the bone. | note, rope |
 | The cow is in the house. | on, mud |
-| The mouse has a crown. | gown, cloud |
 | The mouse is in the house. | on, bus |
-| The owl has a gown. | crown |
+| The owl has a gown. | cloud |
 | The clown is in the tub. | bed |
 | The duck has a sock. | rock, lock |
 | The pig is in the truck. | on, tub |
@@ -99,18 +98,18 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The fox has a kite. | bike, cape |
 | The chimp can ride a bike. | hide, kite |
 | I like my bike. | hide, kite |
-| The king has a ring. | rose, kite |
+| The clown has a ring. | rose, kite |
 | The ring is in the box. | rock, lime, cup |
-| The king is in the bath. | truck, bed |
-| The mouse has a ring. | crown, rose |
-| The ring is on the rock. | sock, cake |
-| The cake is for the king. | kite |
+| The robe is on the swing. | rope, slide, rock |
+| The mouse has a ring. | rock, rose |
+| The cat can sing. | nap, hop |
+| The ring is on the rock. | sock, rope, cake |
 | The mule has a flute. | tube, cube |
 | The mule is on the path. | swing |
 | The duck has a cube. | tube, ring |
 | The flute is on the bed. | tube, cube, bench |
 | The mule is in the bath. | shed, lake |
-| The king has a tube. | flute, cube |
+| The chimp has a tube. | flute, cube |
 | The crab has a drum. | plum, flag |
 | The flag is on the hut. | fan, ship |
 | The pig has a plum. | drum, rose |
@@ -130,7 +129,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The dog can smell the rose. | pick, cake |
 | The cat has a kite. | cape, cake |
 | The cup is on the cake. | cap, box |
-| The king has a cane. | can, cape |
+| The cow has a cane. | can, cape |
 | The cow is in the cave. | tent |
 | The cub has a cap. | cup, kite |
 | The cap is on the bed. | cup, couch |
@@ -142,7 +141,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The skunk can drink the milk. | hug |
 | The duck is on the quilt. | doll, raft |
 | The squid is in the tank. | tub |
-| The king has a quill. | quilt, bell |
+| The owl has a quill. | quilt, bell |
 | The squid has a gift. | bell |
 | The doll is on the quilt. | grass, couch |
 | The squid is in the ship. | shop |
@@ -156,7 +155,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The ball is in the grass. | doll, drum, box |
 | The dog has two bones. | bone, rocks |
 | The ducks are in the pond. | tub |
-| The king has two hats. | hat |
+| The fox has two hats. | hat |
 | The shells are on the sand. | shell, bells, rock |
 | The pigs are in the mud. | tent |
 | The kid has two kites. | kite, cakes |
