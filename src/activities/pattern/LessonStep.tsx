@@ -1,10 +1,12 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { line } from '../../content/lines'
-import type { Pattern } from '../../content/types'
+import type { SoundId } from '../../content/sounds'
+import type { OtherSound, Pattern, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { NextButton } from '../../ui/NextButton'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { usePrompt } from '../../ui/usePrompt'
+import type { FirstTry } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 
 interface Props {
@@ -14,20 +16,43 @@ interface Props {
 
 /** Teaches the pattern outright, then the child hears it in every word before going on. */
 export function LessonStep({ pattern, onDone }: Props) {
-  const { unheard, ask } = usePrompt(...pattern.lesson.lines.map(sayLine), sayLine(line('lessonTap')))
+  const words = pattern.lesson.words.map((word) => ({ word }))
+  return (
+    <HearEveryWord says={[...pattern.lesson.lines, line('lessonTap')]} words={words} lit={pattern.sounds} onDone={onDone}>
+      <p className="pattern-letters reading">{pattern.label.replace('_', '\u2009_\u2009')}</p>
+    </HearEveryWord>
+  )
+}
+
+/** Shows what to do when sounding out does not make a word: each word is tried with the usual sound, then with its other one. */
+export function OtherSoundStep({ other, onDone }: { other: OtherSound; onDone: () => void }) {
+  const words = other.words.map(({ word, firstTry }) => ({ word, firstTry: { sounds: firstTry, line: other.line } }))
+  return <HearEveryWord says={[line('lessonTap')]} words={words} onDone={onDone} />
+}
+
+interface HearEveryWordProps {
+  says: readonly string[]
+  words: readonly { word: Word; firstTry?: FirstTry }[]
+  lit?: readonly SoundId[]
+  onDone: () => void
+  children?: ReactNode
+}
+
+function HearEveryWord({ says, words, lit, onDone, children }: HearEveryWordProps) {
+  const { unheard, ask } = usePrompt(...says.map(sayLine))
   const [tapped, setTapped] = useState<ReadonlySet<string>>(new Set())
-  const { words } = pattern.lesson
 
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} />
-      <p className="pattern-letters reading">{pattern.label.replace('_', '\u2009_\u2009')}</p>
+      {children}
       <div className="lesson-words">
-        {words.map((word) => (
+        {words.map(({ word, firstTry }) => (
           <div className="lesson-word" key={word.text} data-tapped={tapped.has(word.text) || undefined}>
             <SoundedWord
               word={word}
-              lit={pattern.sounds}
+              lit={lit}
+              firstTry={firstTry}
               onSounded={() => setTapped((before) => new Set(before).add(word.text))}
             />
           </div>

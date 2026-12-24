@@ -1,0 +1,741 @@
+{
+  "id": "u_e",
+  "approval": "draft",
+  "order": 12,
+  "label": "u_e",
+  "spokenName": "Magic e, with u.",
+  "clearing": "magic-e",
+  "example": "cube",
+  "graphemes": [
+    "u_e"
+  ],
+  "source": "Spell Book, where the owner approved it. New here: the sentences",
+  "lesson": {
+    "lines": [
+      "Magic e! The e makes the u say its name, like you: cub, cube. Or the u says oo: tub, tube."
+    ],
+    "words": [
+      "cube",
+      "mule",
+      "flute"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "you",
+    "oo"
+  ],
+  "words": [
+    "cube",
+    "cute",
+    "mule",
+    "tube",
+    "rule",
+    "flute",
+    "tune"
+  ],
+  "pairs": [
+    {
+      "word": "cub",
+      "other": "cube"
+    },
+    {
+      "word": "cut",
+      "other": "cute"
+    },
+    {
+      "word": "tub",
+      "other": "tube"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "cube",
+        "others": [
+          "cub",
+          "cob",
+          "cab"
+        ]
+      },
+      {
+        "word": "tune",
+        "others": [
+          "tone",
+          "ten",
+          "tan"
+        ]
+      },
+      {
+        "word": "cute",
+        "others": [
+          "cut",
+          "cot",
+          "cat"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "cub",
+      "steps": [
+        {
+          "word": "cube",
+          "decoy": "i"
+        },
+        {
+          "word": "cute",
+          "decoy": "p"
+        },
+        {
+          "word": "cut",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "tub",
+      "steps": [
+        {
+          "word": "tube",
+          "decoy": "a"
+        },
+        {
+          "word": "tune",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "cube",
+      "tiles": [
+        "u",
+        "c",
+        "e",
+        "i",
+        "b"
+      ]
+    },
+    {
+      "word": "cute",
+      "tiles": [
+        "i",
+        "e",
+        "c",
+        "t",
+        "u"
+      ]
+    },
+    {
+      "word": "mule",
+      "tiles": [
+        "i",
+        "u",
+        "e",
+        "m",
+        "l"
+      ]
+    },
+    {
+      "word": "tube",
+      "tiles": [
+        "a",
+        "t",
+        "b",
+        "u",
+        "e"
+      ]
+    },
+    {
+      "word": "rule",
+      "tiles": [
+        "a",
+        "u",
+        "e",
+        "r",
+        "l"
+      ]
+    },
+    {
+      "word": "flute",
+      "tiles": [
+        "e",
+        "f",
+        "t",
+        "l",
+        "i",
+        "u"
+      ]
+    },
+    {
+      "word": "tune",
+      "tiles": [
+        "n",
+        "i",
+        "u",
+        "e",
+        "t"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "u_e-1",
+      "approval": "approved",
+      "text": "The mule has a flute.",
+      "pattern": "u_e",
+      "patternWords": [
+        "mule",
+        "flute"
+      ],
+      "needs": [
+        "u_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "mule",
+        "relation": "has",
+        "place": "flute"
+      },
+      "wrong": [
+        {
+          "from": "mule",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "has",
+            "place": "flute"
+          }
+        },
+        {
+          "from": "flute",
+          "to": "tube",
+          "picture": {
+            "kind": "scene",
+            "who": "mule",
+            "relation": "has",
+            "place": "tube"
+          }
+        },
+        {
+          "from": "flute",
+          "to": "cube",
+          "picture": {
+            "kind": "scene",
+            "who": "mule",
+            "relation": "has",
+            "place": "cube"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_e-2",
+      "approval": "approved",
+      "text": "The mule is on the path.",
+      "pattern": "u_e",
+      "patternWords": [
+        "mule"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "u_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "mule",
+        "relation": "on",
+        "place": "path"
+      },
+      "wrong": [
+        {
+          "from": "mule",
+          "to": "moth",
+          "picture": {
+            "kind": "scene",
+            "who": "moth",
+            "relation": "on",
+            "place": "path"
+          }
+        },
+        {
+          "from": "path",
+          "to": "swing",
+          "picture": {
+            "kind": "scene",
+            "who": "mule",
+            "relation": "on",
+            "place": "swing"
+          }
+        },
+        {
+          "from": "path",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "mule",
+            "relation": "on",
+            "place": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_e-3",
+      "approval": "approved",
+      "text": "The duck has a cube.",
+      "pattern": "u_e",
+      "patternWords": [
+        "cube"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "u_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "duck",
+        "relation": "has",
+        "place": "cube"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "king",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "cube"
+          }
+        },
+        {
+          "from": "cube",
+          "to": "tube",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "has",
+            "place": "tube"
+          }
+        },
+        {
+          "from": "cube",
+          "to": "ring",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "has",
+            "place": "ring"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_e-4",
+      "approval": "approved",
+      "text": "The flute is on the bed.",
+      "pattern": "u_e",
+      "patternWords": [
+        "flute"
+      ],
+      "needs": [
+        "short-vowels",
+        "u_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "flute",
+        "relation": "on",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "flute",
+          "to": "tube",
+          "picture": {
+            "kind": "scene",
+            "who": "tube",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "flute",
+          "to": "cube",
+          "picture": {
+            "kind": "scene",
+            "who": "cube",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "flute",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_e-5",
+      "approval": "approved",
+      "text": "The red cube is in the box.",
+      "pattern": "u_e",
+      "patternWords": [
+        "cube"
+      ],
+      "needs": [
+        "short-vowels",
+        "u_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "red-cube",
+        "relation": "in",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "red",
+          "to": "black",
+          "picture": {
+            "kind": "scene",
+            "who": "black-cube",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "cube",
+          "to": "tube",
+          "picture": {
+            "kind": "scene",
+            "who": "red-tube",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "truck",
+          "picture": {
+            "kind": "scene",
+            "who": "red-cube",
+            "relation": "in",
+            "place": "truck"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_e-6",
+      "approval": "approved",
+      "text": "The cute chick has a cap.",
+      "pattern": "u_e",
+      "patternWords": [
+        "cute"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "ch",
+        "u_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cute-chick",
+        "relation": "has",
+        "place": "cap"
+      },
+      "wrong": [
+        {
+          "from": "cute",
+          "to": "wet",
+          "picture": {
+            "kind": "scene",
+            "who": "wet-chick",
+            "relation": "has",
+            "place": "cap"
+          }
+        },
+        {
+          "from": "chick",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "cute-pig",
+            "relation": "has",
+            "place": "cap"
+          }
+        },
+        {
+          "from": "cap",
+          "to": "cape",
+          "picture": {
+            "kind": "scene",
+            "who": "cute-chick",
+            "relation": "has",
+            "place": "cape"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_e-7",
+      "approval": "approved",
+      "text": "The mule is in the bath.",
+      "pattern": "u_e",
+      "patternWords": [
+        "mule"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "u_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "mule",
+        "relation": "in",
+        "place": "bath"
+      },
+      "wrong": [
+        {
+          "from": "mule",
+          "to": "king",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "in",
+            "place": "bath"
+          }
+        },
+        {
+          "from": "bath",
+          "to": "shed",
+          "picture": {
+            "kind": "scene",
+            "who": "mule",
+            "relation": "in",
+            "place": "shed"
+          }
+        },
+        {
+          "from": "bath",
+          "to": "lake",
+          "picture": {
+            "kind": "scene",
+            "who": "mule",
+            "relation": "in",
+            "place": "lake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_e-8",
+      "approval": "approved",
+      "text": "The king has a tube.",
+      "pattern": "u_e",
+      "patternWords": [
+        "tube"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "u_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "king",
+        "relation": "has",
+        "place": "tube"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "chimp",
+          "picture": {
+            "kind": "scene",
+            "who": "chimp",
+            "relation": "has",
+            "place": "tube"
+          }
+        },
+        {
+          "from": "tube",
+          "to": "flute",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "flute"
+          }
+        },
+        {
+          "from": "tube",
+          "to": "cube",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "cube"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_e-9",
+      "approval": "approved",
+      "text": "The mule can go up the slide.",
+      "pattern": "u_e",
+      "patternWords": [
+        "mule"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "i_e",
+        "u_e"
+      ],
+      "trickyWords": [
+        "the",
+        "go"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mule-can-go-up-slide"
+      },
+      "wrong": [
+        {
+          "from": "mule",
+          "to": "snake",
+          "picture": {
+            "kind": "drawn",
+            "id": "snake-can-go-up-slide"
+          }
+        },
+        {
+          "from": "up",
+          "to": "down",
+          "picture": {
+            "kind": "drawn",
+            "id": "mule-can-go-down-slide"
+          }
+        },
+        {
+          "from": "slide",
+          "to": "path",
+          "picture": {
+            "kind": "drawn",
+            "id": "mule-can-go-up-path"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_e-10",
+      "approval": "approved",
+      "text": "The king and the mule sang a tune.",
+      "pattern": "u_e",
+      "patternWords": [
+        "mule",
+        "tune"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ng",
+        "u_e"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "king-and-mule-sang-tune"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-and-mule-sang-tune"
+          }
+        },
+        {
+          "from": "mule",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-duck-sang-tune"
+          }
+        },
+        {
+          "from": "mule",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-cow-sang-tune"
+          }
+        }
+      ]
+    }
+  ]
+}

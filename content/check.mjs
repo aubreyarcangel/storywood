@@ -5,6 +5,7 @@ const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
 const trickyWords = load('tricky-words.json').words;
 const tricky = new Set(trickyWords.map((t) => t.word.toLowerCase()));
+const unread = new Set(trickyWords.filter((t) => t.approval === 'draft').map((t) => t.word));
 const pieces = load('pieces.json');
 const patterns = readdirSync(new URL('patterns/', import.meta.url))
   .filter((name) => name.endsWith('.json'))
@@ -47,11 +48,23 @@ function changes(a, b) {
   return row[b.length];
 }
 
+// Letters a child may fairly pick for the same sound. "noze" is right by ear, so *nose* must not offer a z.
+const soundsLike = { c: 'k', k: 'c', s: 'z' };
+function alsoRight(word) {
+  return words[word].split(' ').flatMap((part) => {
+    const [spelling, sound] = part.split(':');
+    if (spelling === 'ou') return ['w'];
+    if (spelling === 'ow') return ['u'];
+    if (spelling === 's' && sound !== 'z') return [];
+    return soundsLike[spelling] ?? [];
+  });
+}
+
 const taught = new Set('b c d f g h j k l m n p r s t v w x y z ll'.split(' '));
 for (const p of patterns) {
-  p.graphemes.forEach((g) => taught.add(g));
-  const known = (word) => words[word]?.split(' ').every((part) => part === 'se:s' || part === 's:z' || taught.has(part) ||
-    (['ch', 'th'].includes(part) && p.words.includes(word)));
+  // A pattern may teach a spelling's other sound too, such as the th of *this* (`th:dh`).
+  for (const g of p.graphemes) [g, ...p.sounds.map((sound) => `${g}:${sound}`)].forEach((part) => taught.add(part));
+  const known = (word) => words[word]?.split(' ').every((part) => part === 'se:s' || part === 's:z' || taught.has(part));
 
   expect(new Set(p.words).size === p.words.length, `${p.id}: a word is listed twice`);
   for (const word of p.words) {
@@ -63,6 +76,17 @@ for (const p of patterns) {
       expect(words[word], `${p.id}: chain word ${word} has no parts`);
       if (i) expect(changes(chain[i - 1], word) === 1, `${p.id}: ${chain[i - 1]} to ${word} is not one letter`);
     });
+    steps.forEach(({ word, decoy }, i) => {
+      const before = i ? steps[i - 1].word : start;
+      const put = [...word].find((letter, at) => letter !== before[at]);
+      expect(!(soundsLike[put] === decoy && alsoRight(word).includes(decoy)), `${p.id}: ${decoy} could be right by ear in ${word}`);
+    });
+  }
+  for (const { word, others } of p.closeWords?.sets ?? []) {
+    const all = [word, ...others];
+    expect(others.length === 2 || others.length === 3, `${p.id}: ${word} needs two or three close words`);
+    expect(new Set(all).size === all.length, `${p.id}: a close word for ${word} is there twice`);
+    for (const one of all) expect(words[one], `${p.id}: close word ${one} has no parts`);
   }
   for (const { word, other } of p.pairs) {
     expect(words[word] && words[other], `${p.id}: ${word} or ${other} has no parts`);
@@ -72,6 +96,8 @@ for (const p of patterns) {
     [...word].forEach((letter) => left.splice(left.indexOf(letter), left.includes(letter) ? 1 : 0));
     expect(p.words.includes(word) && left.length === 1 && tiles.length === word.length + 1,
       `${p.id}: the tiles for ${word} are not its letters and one more`);
+    const either = tiles.find((tile) => alsoRight(word).includes(tile));
+    expect(!either, `${p.id}: ${either} could be right by ear in ${word}`);
     expect(!tiles.join('').startsWith(word), `${p.id}: the tiles for ${word} already spell it`);
   }
 
@@ -79,6 +105,7 @@ for (const p of patterns) {
     const right = tokens(s.text);
     expect(s.patternWords.length > 0, `${s.id}: does not use the pattern`);
     expect(right.every((word) => tricky.has(word) || known(word)), `${s.id}: has a word that cannot be read yet`);
+    if (p.approval === 'approved' && s.approval === 'approved') expect(!right.some((word) => unread.has(word)), `${s.id}: is approved, but has a tricky word that is a draft`);
     expect(s.wrong.length === 3, `${s.id}: needs three wrong pictures`);
     expect(s.wrong.some((w) => s.patternWords.includes(w.from)), `${s.id}: no wrong picture changes a pattern word`);
     expect(new Set(s.wrong.map((w) => w.from)).size > 1, `${s.id}: every wrong picture changes the same word`);

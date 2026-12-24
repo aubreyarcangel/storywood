@@ -1,5 +1,5 @@
 import type { TrickyWord } from '../../content/spellings'
-import type { Chain, Pair, Pattern, PatternId, Sentence, SpellingWord, Word } from '../../content/types'
+import type { Chain, OtherSound, Pair, Pattern, PatternId, Sentence, SpellingWord, Word } from '../../content/types'
 
 /** Two words on screen. The voice asks for one of them. */
 export interface PairItem {
@@ -14,6 +14,7 @@ export type Step =
   | { kind: 'read'; words: readonly Word[] }
   | { kind: 'spelling'; words: readonly SpellingWord[] }
   | { kind: 'tricky'; words: readonly TrickyWord[] }
+  | { kind: 'other-sound'; other: OtherSound }
   /** `together` when it has a pattern the child has not met, so it is one to read with someone. */
   | { kind: 'sentence'; sentence: Sentence; together: boolean }
 
@@ -72,6 +73,7 @@ export function planSteps({ pattern, warmUpFrom, sentence, together = false, isT
         { kind: 'read', words: [chain.start, ...chain.steps.map((step) => step.word)] },
       ]),
     { kind: 'spelling', words: shuffle(pattern.spelling).slice(0, SPELLINGS) },
+    ...(pattern.otherSound ? [{ kind: 'other-sound', other: pattern.otherSound } as const] : []),
     ...(newTricky.length > 0 ? [{ kind: 'tricky', words: newTricky } as const] : []),
     ...(sentence ? [{ kind: 'sentence', sentence, together } as const] : []),
   ]

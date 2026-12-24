@@ -1,13 +1,35 @@
 import { expect, it } from 'vitest'
 import { allPatterns } from '../../content/patterns'
+import { MOST_ABOUT_ONE_PATTERN } from '../../record'
+import { word } from '../../content/word'
 import { startingQuestion } from './questions'
 
+const questionsOn = (pattern: (typeof allPatterns)[number]) =>
+  Array.from({ length: MOST_ABOUT_ONE_PATTERN }, (_, number) => startingQuestion(pattern, number))
+
 it.each(allPatterns.map((p) => [p.id, p] as const))('asks fair questions on %s', (_, pattern) => {
-  const questions = [0, 1, 2].map((n) => startingQuestion(pattern, n))
+  const questions = questionsOn(pattern)
   for (const { word, choices } of questions) {
-    expect(new Set(choices.map((c) => c.text)).size).toBe(3)
+    expect(choices.length).toBeGreaterThanOrEqual(3)
+    expect(new Set(choices.map((c) => c.text)).size).toBe(choices.length)
+    // Two that sound the same, such as *tale* and *tail*, would make a right answer count as a miss.
+    expect(new Set(choices.map((c) => c.parts.map((part) => part.sound).join(' '))).size).toBe(choices.length)
     expect(choices).toContain(word)
+    expect(word.parts.some((part) => pattern.sounds.includes(part.sound))).toBe(true)
   }
-  expect(new Set(questions.map((q) => q.word.text)).size).toBe(3)
-  expect(new Set(questions.map((q) => q.choices.indexOf(q.word))).size).toBe(3)
+  expect(new Set(questions.map((q) => q.choices.indexOf(q.word))).size).toBeGreaterThan(1)
+})
+
+it('never asks for the same word twice', () => {
+  const asked = allPatterns.flatMap((pattern) => questionsOn(pattern).map(({ word }) => word.text))
+  expect(asked.filter((word, i) => asked.indexOf(word) !== i)).toEqual([])
+})
+
+it('asks from the close-sounding sets first, then from the pairs, without repeating a word', () => {
+  const shortA = allPatterns.find(({ id }) => id === 'short-a')!
+  const sets = [{ word: word('c a t'), others: [word('c u t'), word('c o t')] }]
+  const [first, ...rest] = questionsOn({ ...shortA, closeWords: { approval: 'approved', sets } })
+  expect(first!.choices.map(({ text }) => text).sort()).toEqual(['cat', 'cot', 'cut'])
+  expect(rest.map((question) => question.word.text)).not.toContain('cat')
+  expect(rest.every(({ choices }) => choices.length === 4)).toBe(true)
 })

@@ -15,7 +15,7 @@ export {
   type SentenceRecord,
   type StoryRecord,
 } from './record'
-export { nextInStartingCheck, type StartingCheckAnswer, type StartingCheckStep } from './starting-check'
+export { MOST_ABOUT_ONE_PATTERN, nextInStartingCheck, type StartingCheckAnswer, type StartingCheckStep } from './starting-check'
 export { openSaving, type Saving, type SavingState } from './save'
 export type { Child } from './saved-file'
 export {

@@ -1,15 +1,53 @@
-// Prints everything the voice says in the pattern lessons, as "name of the recording <tab> what it says".
-// Give a pattern's id to see only that one: npm run voice:list short-a
+// Prints everything the voice says, as "name of the recording <tab> what it says". Two uses:
+//   npm run voice:list short-a                    to read what one pattern lesson says
+//   npm run -s voice:list > list.tsv              everything there is, for tools/voice/record.py
 import { runnerImport } from 'vite'
 
-const { module: content } = await runnerImport('/src/content/patterns.ts')
-const { module: script } = await runnerImport('/src/voice/script.ts')
-const { module: speech } = await runnerImport('/src/voice/speech.ts')
+// The build sets this. Drafts are recorded too, so that they can be heard before they are approved.
+globalThis.__SHOW_DRAFTS__ = true
+const load = async (path) => (await runnerImport(path)).module
+const { allPatterns, allSentences } = await load('/src/content/patterns.ts')
+const { scriptFor } = await load('/src/voice/script.ts')
+const { clipKey, sayLine, saySound } = await load('/src/voice/speech.ts')
 
 const only = process.argv[2]
-const lines = new Map()
-for (const pattern of content.allPatterns.filter(({ id }) => !only || id === only)) {
-  const sentence = content.allSentences.find(({ id }) => id === pattern.sentence)
-  for (const one of script.scriptFor(pattern, sentence)) lines.set(speech.clipKey(one), one.text ?? `the sound ${one.sound}`)
+const said = allPatterns
+  .filter(({ id }) => !only || id === only)
+  .flatMap((pattern) => scriptFor(pattern, allSentences.find(({ id }) => id === pattern.sentence)))
+
+if (!only) {
+  const { SOUNDS } = await load('/src/content/sounds.ts')
+  const { checkLines, sentenceLines } = await load('/src/content/lines.ts')
+  const { allPieces } = await load('/src/content/pieces.ts')
+  const { allStories, lines: storyLines } = await load('/src/content/stories.ts')
+  const { default: words } = await load('/content/words.json')
+  const { default: tricky } = await load('/content/tricky-words.json')
+  const { whoChoices, relationChoices, placeChoices, sillyHalves } = await load('/src/activities/sentence/silly.ts')
+
+  const usable = { who: allPieces.who.filter(({ silly }) => silly), places: allPieces.places.filter(({ silly }) => silly) }
+  const silly = whoChoices(usable).flatMap((who) =>
+    relationChoices(usable, who).flatMap((relation) =>
+      placeChoices(usable, { who, relation }).flatMap((place) => sillyHalves({ who, relation, place })),
+    ),
+  )
+  said.push(
+    ...Object.keys(SOUNDS).map(saySound),
+    ...[...Object.keys(words), ...tricky.words.map(({ word }) => word)].map((text) => ({ kind: 'word', text })),
+    ...[
+      ...tricky.words.map(({ line }) => line),
+      ...allSentences.map(({ text }) => text),
+      ...Object.values(checkLines),
+      ...Object.entries(storyLines).filter(([name, line]) => name !== 'approval' && !line.includes('{')).map(([, line]) => line),
+      ...allStories.flatMap(({ title, pages, questions }) => [
+        title,
+        ...pages.map(({ text }) => text),
+        ...questions.map(({ ask }) => ask),
+      ]),
+      ...Object.values(sentenceLines),
+      ...silly,
+    ].map(sayLine),
+  )
 }
-for (const [key, text] of lines) console.log(`${key}\t${text}`)
+
+const list = new Map(said.map((one) => [clipKey(one), one.text ?? `the sound ${one.sound}`]))
+for (const [key, text] of list) console.log(`${key}\t${text}`)

@@ -2,7 +2,8 @@
   display: grid;
   align-items: center;
   min-height: 100dvh;
-  padding: max(5.5rem, env(safe-area-inset-top)) 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+  padding: var(--below-back) max(1.25rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom))
+    max(1.25rem, env(safe-area-inset-left));
 }
 
 .read-and-choose,

@@ -35,7 +35,7 @@ export function PairQuestion({ shown, asked, lit, onAnswer, onDone }: Props) {
       return
     }
     setMissed(true)
-    if ((await soundOut(asked, sayLine(line('pairMiss', word)))) !== 'cut') settle()
+    if ((await soundOut(asked, [sayLine(line('pairMiss', word))])) !== 'cut') settle()
   }
 
   return (

@@ -11,7 +11,7 @@ import { SpellingQuestion } from '../questions/SpellingQuestion'
 import type { ActivityProps } from '../types'
 import { EndStep } from './EndStep'
 import { ChainScreen, EachInTurn, EachQuestion } from './inTurn'
-import { LessonStep } from './LessonStep'
+import { LessonStep, OtherSoundStep } from './LessonStep'
 import { lastSentence, planSteps, type Step } from './plan'
 import { ReadStep } from './ReadStep'
 import { SentenceStep } from './SentenceStep'
@@ -109,6 +109,8 @@ function StepScreen({ step, pattern, onTrickyTaught, onDone }: StepProps) {
           {(spelling, question) => <SpellingQuestion spelling={spelling} {...question} />}
         </EachQuestion>
       )
+    case 'other-sound':
+      return <OtherSoundStep other={step.other} onDone={onDone} />
     case 'tricky':
       return (
         <EachInTurn items={step.words} onDone={onDone}>

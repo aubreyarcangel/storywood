@@ -52,6 +52,10 @@ export const SOUNDS = {
 
 export type SoundId = keyof typeof SOUNDS
 
+export const VOWEL_SOUNDS: ReadonlySet<SoundId> = new Set([
+  'a', 'e', 'i', 'o', 'u', 'ay', 'ee', 'igh', 'oh', 'you', 'oo', 'uu', 'ow', 'oy', 'aw', 'ar', 'or', 'er', 'uh',
+])
+
 /** The sound a spelling makes unless the word says otherwise. */
 export const USUAL_SOUND: Readonly<Record<string, SoundId>> = {
   a: 'a', b: 'b', c: 'k', d: 'd', e: 'e', f: 'f', g: 'g', h: 'h', i: 'i', j: 'j', k: 'k', l: 'l', m: 'm', n: 'n',

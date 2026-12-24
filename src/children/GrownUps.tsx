@@ -172,6 +172,10 @@ function Backup({ hasChildren }: { hasChildren: boolean }) {
         Add Storywood to the home screen and always open it from there. Safari can delete a website’s saved progress when it
         has not been visited for a while.
       </p>
+      <p>
+        The home screen app keeps its own progress and cannot see what was learned in Safari. To bring it along, save a backup
+        in Safari first, then restore it in the home screen app.
+      </p>
     </section>
   )
 }

@@ -1,6 +1,6 @@
 {
   "id": "sh",
-  "approval": "draft",
+  "approval": "approved",
   "order": 3,
   "label": "sh",
   "spokenName": "s and h together.",
@@ -56,6 +56,35 @@
       "other": "cat"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "ship",
+        "others": [
+          "shop",
+          "sip",
+          "chip"
+        ]
+      },
+      {
+        "word": "shut",
+        "others": [
+          "shout",
+          "hut",
+          "cut"
+        ]
+      },
+      {
+        "word": "mash",
+        "others": [
+          "mush",
+          "math",
+          "mat"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "cash",
@@ -253,7 +282,8 @@
   "sentences": [
     {
       "id": "sh-1",
-      "text": "The fish is in the net.",
+      "approval": "approved",
+      "text": "The fish is in the tub.",
       "pattern": "sh",
       "patternWords": [
         "fish"
@@ -270,7 +300,7 @@
         "kind": "scene",
         "who": "fish",
         "relation": "in",
-        "place": "net"
+        "place": "tub"
       },
       "wrong": [
         {
@@ -280,7 +310,7 @@
             "kind": "scene",
             "who": "shell",
             "relation": "in",
-            "place": "net"
+            "place": "tub"
           }
         },
         {
@@ -290,23 +320,24 @@
             "kind": "scene",
             "who": "dish",
             "relation": "in",
-            "place": "net"
+            "place": "tub"
           }
         },
         {
-          "from": "net",
-          "to": "tub",
+          "from": "tub",
+          "to": "bus",
           "picture": {
             "kind": "scene",
             "who": "fish",
             "relation": "in",
-            "place": "tub"
+            "place": "bus"
           }
         }
       ]
     },
     {
       "id": "sh-2",
+      "approval": "approved",
       "text": "The hen is in the shed.",
       "pattern": "sh",
       "patternWords": [
@@ -361,6 +392,7 @@
     },
     {
       "id": "sh-3",
+      "approval": "approved",
       "text": "The ham is in the dish.",
       "pattern": "sh",
       "patternWords": [
@@ -416,6 +448,7 @@
     },
     {
       "id": "sh-4",
+      "approval": "approved",
       "text": "The dog has a ship.",
       "pattern": "sh",
       "patternWords": [
@@ -471,6 +504,7 @@
     },
     {
       "id": "sh-5",
+      "approval": "approved",
       "text": "The shell is on the bed.",
       "pattern": "sh",
       "patternWords": [
@@ -525,6 +559,7 @@
     },
     {
       "id": "sh-6",
+      "approval": "approved",
       "text": "The fish has a hat.",
       "pattern": "sh",
       "patternWords": [
@@ -581,6 +616,7 @@
     },
     {
       "id": "sh-7",
+      "approval": "approved",
       "text": "The cat is on the shed.",
       "pattern": "sh",
       "patternWords": [
@@ -636,6 +672,7 @@
     },
     {
       "id": "sh-8",
+      "approval": "approved",
       "text": "The man has a red dish.",
       "pattern": "sh",
       "patternWords": [
@@ -692,6 +729,7 @@
     },
     {
       "id": "sh-9",
+      "approval": "approved",
       "text": "The fish is in the ship.",
       "pattern": "sh",
       "patternWords": [
@@ -747,6 +785,7 @@
     },
     {
       "id": "sh-10",
+      "approval": "approved",
       "text": "The dog can dash to the shed.",
       "pattern": "sh",
       "patternWords": [

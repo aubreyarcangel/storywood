@@ -1,0 +1,888 @@
+{
+  "id": "ch",
+  "approval": "draft",
+  "order": 8,
+  "label": "ch",
+  "spokenName": "c and h together.",
+  "clearing": "two-letters-one-sound",
+  "example": "chick",
+  "graphemes": [
+    "ch"
+  ],
+  "source": "Spell Book, where the owner approved it, without chess and church, which need later patterns. New here: chimp, chest, munch, couch, and the sentences",
+  "lesson": {
+    "lines": [
+      "c and h together say ch, like a sneeze: chick."
+    ],
+    "words": [
+      "chick",
+      "chop",
+      "lunch"
+    ]
+  },
+  "ruleBreakers": [
+    "school"
+  ],
+  "otherSound": null,
+  "sounds": [
+    "ch"
+  ],
+  "words": [
+    "chick",
+    "chip",
+    "chin",
+    "chop",
+    "chat",
+    "check",
+    "chest",
+    "chimp",
+    "much",
+    "such",
+    "rich",
+    "lunch",
+    "bunch",
+    "munch",
+    "bench",
+    "couch"
+  ],
+  "pairs": [
+    {
+      "word": "chip",
+      "other": "ship"
+    },
+    {
+      "word": "chop",
+      "other": "shop"
+    },
+    {
+      "word": "chin",
+      "other": "shin"
+    },
+    {
+      "word": "chat",
+      "other": "cat"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "chip",
+        "others": [
+          "chop",
+          "ship",
+          "sip"
+        ]
+      },
+      {
+        "word": "chin",
+        "others": [
+          "chain",
+          "shin",
+          "thin"
+        ]
+      },
+      {
+        "word": "much",
+        "others": [
+          "match",
+          "mush",
+          "mud"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "shop",
+      "steps": [
+        {
+          "word": "chop",
+          "decoy": "th"
+        },
+        {
+          "word": "chip",
+          "decoy": "e"
+        },
+        {
+          "word": "chin",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "such",
+      "steps": [
+        {
+          "word": "much",
+          "decoy": "g"
+        },
+        {
+          "word": "munch",
+          "decoy": "m"
+        },
+        {
+          "word": "lunch",
+          "decoy": "g"
+        },
+        {
+          "word": "bunch",
+          "decoy": "d"
+        },
+        {
+          "word": "bench",
+          "decoy": "o"
+        }
+      ]
+    },
+    {
+      "start": "hat",
+      "steps": [
+        {
+          "word": "chat",
+          "decoy": "g"
+        },
+        {
+          "word": "cat",
+          "decoy": null
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "chick",
+      "tiles": [
+        "c",
+        "i",
+        "k",
+        "h",
+        "s",
+        "c"
+      ]
+    },
+    {
+      "word": "chip",
+      "tiles": [
+        "p",
+        "k",
+        "h",
+        "i",
+        "c"
+      ]
+    },
+    {
+      "word": "chin",
+      "tiles": [
+        "h",
+        "c",
+        "i",
+        "s",
+        "n"
+      ]
+    },
+    {
+      "word": "chop",
+      "tiles": [
+        "o",
+        "e",
+        "c",
+        "p",
+        "h"
+      ]
+    },
+    {
+      "word": "chat",
+      "tiles": [
+        "h",
+        "s",
+        "c",
+        "t",
+        "a"
+      ]
+    },
+    {
+      "word": "check",
+      "tiles": [
+        "k",
+        "s",
+        "h",
+        "c",
+        "e",
+        "c"
+      ]
+    },
+    {
+      "word": "chest",
+      "tiles": [
+        "h",
+        "c",
+        "t",
+        "k",
+        "e",
+        "s"
+      ]
+    },
+    {
+      "word": "chimp",
+      "tiles": [
+        "i",
+        "m",
+        "c",
+        "e",
+        "p",
+        "h"
+      ]
+    },
+    {
+      "word": "much",
+      "tiles": [
+        "u",
+        "k",
+        "h",
+        "m",
+        "c"
+      ]
+    },
+    {
+      "word": "such",
+      "tiles": [
+        "c",
+        "e",
+        "u",
+        "s",
+        "h"
+      ]
+    },
+    {
+      "word": "rich",
+      "tiles": [
+        "k",
+        "r",
+        "h",
+        "c",
+        "i"
+      ]
+    },
+    {
+      "word": "lunch",
+      "tiles": [
+        "s",
+        "l",
+        "h",
+        "u",
+        "n",
+        "c"
+      ]
+    },
+    {
+      "word": "bunch",
+      "tiles": [
+        "n",
+        "h",
+        "b",
+        "e",
+        "c",
+        "u"
+      ]
+    },
+    {
+      "word": "munch",
+      "tiles": [
+        "m",
+        "s",
+        "n",
+        "u",
+        "h",
+        "c"
+      ]
+    },
+    {
+      "word": "bench",
+      "tiles": [
+        "n",
+        "c",
+        "b",
+        "e",
+        "k",
+        "h"
+      ]
+    },
+    {
+      "word": "couch",
+      "tiles": [
+        "o",
+        "c",
+        "u",
+        "a",
+        "c",
+        "h"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ch-1",
+      "approval": "approved",
+      "text": "The chick is on the bench.",
+      "pattern": "ch",
+      "patternWords": [
+        "chick",
+        "bench"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "ch"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "chick",
+        "relation": "on",
+        "place": "bench"
+      },
+      "wrong": [
+        {
+          "from": "chick",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "bench",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "chick",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bench",
+          "to": "rock",
+          "picture": {
+            "kind": "scene",
+            "who": "chick",
+            "relation": "on",
+            "place": "rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch-2",
+      "approval": "approved",
+      "text": "The chimp has a chip.",
+      "pattern": "ch",
+      "patternWords": [
+        "chimp",
+        "chip"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "chimp",
+        "relation": "has",
+        "place": "chip"
+      },
+      "wrong": [
+        {
+          "from": "chimp",
+          "to": "chick",
+          "picture": {
+            "kind": "scene",
+            "who": "chick",
+            "relation": "has",
+            "place": "chip"
+          }
+        },
+        {
+          "from": "chip",
+          "to": "ship",
+          "picture": {
+            "kind": "scene",
+            "who": "chimp",
+            "relation": "has",
+            "place": "ship"
+          }
+        },
+        {
+          "from": "chip",
+          "to": "cap",
+          "picture": {
+            "kind": "scene",
+            "who": "chimp",
+            "relation": "has",
+            "place": "cap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch-3",
+      "approval": "approved",
+      "text": "The chimp is on the couch.",
+      "pattern": "ch",
+      "patternWords": [
+        "chimp",
+        "couch"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "ch"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "chimp",
+        "relation": "on",
+        "place": "couch"
+      },
+      "wrong": [
+        {
+          "from": "chimp",
+          "to": "clown",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "on",
+            "place": "couch"
+          }
+        },
+        {
+          "from": "couch",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "chimp",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "couch",
+          "to": "cloud",
+          "picture": {
+            "kind": "scene",
+            "who": "chimp",
+            "relation": "on",
+            "place": "cloud"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch-4",
+      "approval": "approved",
+      "text": "The map is in the chest.",
+      "pattern": "ch",
+      "patternWords": [
+        "chest"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "map",
+        "relation": "in",
+        "place": "chest"
+      },
+      "wrong": [
+        {
+          "from": "map",
+          "to": "cap",
+          "picture": {
+            "kind": "scene",
+            "who": "cap",
+            "relation": "in",
+            "place": "chest"
+          }
+        },
+        {
+          "from": "map",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "shell",
+            "relation": "in",
+            "place": "chest"
+          }
+        },
+        {
+          "from": "chest",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "map",
+            "relation": "in",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch-5",
+      "approval": "approved",
+      "text": "The chick is in the shed.",
+      "pattern": "ch",
+      "patternWords": [
+        "chick"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ck",
+        "ch"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "chick",
+        "relation": "in",
+        "place": "shed"
+      },
+      "wrong": [
+        {
+          "from": "chick",
+          "to": "chimp",
+          "picture": {
+            "kind": "scene",
+            "who": "chimp",
+            "relation": "in",
+            "place": "shed"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "scene",
+            "who": "chick",
+            "relation": "on",
+            "place": "shed"
+          }
+        },
+        {
+          "from": "shed",
+          "to": "shop",
+          "picture": {
+            "kind": "scene",
+            "who": "chick",
+            "relation": "in",
+            "place": "shop"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch-6",
+      "approval": "approved",
+      "text": "The kid has a chick.",
+      "pattern": "ch",
+      "patternWords": [
+        "chick"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "ch"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kid",
+        "relation": "has",
+        "place": "chick"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "chick"
+          }
+        },
+        {
+          "from": "chick",
+          "to": "chimp",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "chimp"
+          }
+        },
+        {
+          "from": "chick",
+          "to": "chip",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "chip"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch-7",
+      "approval": "approved",
+      "text": "The chimp is in the truck.",
+      "pattern": "ch",
+      "patternWords": [
+        "chimp"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "ch"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "chimp",
+        "relation": "in",
+        "place": "truck"
+      },
+      "wrong": [
+        {
+          "from": "chimp",
+          "to": "chick",
+          "picture": {
+            "kind": "scene",
+            "who": "chick",
+            "relation": "in",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "scene",
+            "who": "chimp",
+            "relation": "on",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "truck",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "chimp",
+            "relation": "in",
+            "place": "tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch-8",
+      "approval": "approved",
+      "text": "The chick is on the chest.",
+      "pattern": "ch",
+      "patternWords": [
+        "chick",
+        "chest"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "ch"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "chick",
+        "relation": "on",
+        "place": "chest"
+      },
+      "wrong": [
+        {
+          "from": "chick",
+          "to": "chimp",
+          "picture": {
+            "kind": "scene",
+            "who": "chimp",
+            "relation": "on",
+            "place": "chest"
+          }
+        },
+        {
+          "from": "chest",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "chick",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "chest",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "chick",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch-9",
+      "approval": "approved",
+      "text": "The brown chimp has a cake.",
+      "pattern": "ch",
+      "patternWords": [
+        "chimp"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ou",
+        "ch"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "brown-chimp",
+        "relation": "has",
+        "place": "cake"
+      },
+      "wrong": [
+        {
+          "from": "brown",
+          "to": "black",
+          "picture": {
+            "kind": "scene",
+            "who": "black-chimp",
+            "relation": "has",
+            "place": "cake"
+          }
+        },
+        {
+          "from": "chimp",
+          "to": "chick",
+          "picture": {
+            "kind": "scene",
+            "who": "brown-chick",
+            "relation": "has",
+            "place": "cake"
+          }
+        },
+        {
+          "from": "cake",
+          "to": "cape",
+          "picture": {
+            "kind": "scene",
+            "who": "brown-chimp",
+            "relation": "has",
+            "place": "cape"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch-10",
+      "approval": "approved",
+      "text": "The chimp and the chick munch lunch.",
+      "pattern": "ch",
+      "patternWords": [
+        "chimp",
+        "chick",
+        "munch",
+        "lunch"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "ch"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "chimp-and-chick-munch-lunch"
+      },
+      "wrong": [
+        {
+          "from": "chimp",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-and-chick-munch-lunch"
+          }
+        },
+        {
+          "from": "chick",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "chimp-and-duck-munch-lunch"
+          }
+        },
+        {
+          "from": "munch",
+          "to": "make",
+          "picture": {
+            "kind": "drawn",
+            "id": "chimp-and-chick-make-lunch"
+          }
+        }
+      ]
+    }
+  ]
+}

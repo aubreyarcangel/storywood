@@ -1,5 +1,5 @@
 {
-  "approval": "draft",
+  "approval": "approved",
   "note": "What the sentence activity says and shows between sentences. The voice says \"says\" and \"both\". A child sees \"both\" and \"buttons\".",
   "says": {
     "whichPicture": "Which picture is it?",

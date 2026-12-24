@@ -1,0 +1,71 @@
+/**
+ * What the owner has not approved yet, and what that means for the live site.
+ *
+ *   npm run drafts
+ *
+ * A draft pattern, sentence, story or picture piece is left out of the live site. Buttons and spoken lines cannot be left out,
+ * because the screens need them. So while any of those is a draft, no pattern is approved, or an approved pattern has no
+ * approved sentence, the live site will not build, and Vercel keeps showing the version before it.
+ */
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+export interface ContentFile {
+  /** Its path inside `content/`. */
+  file: string
+  approval: string
+  /** A pattern's sentences. */
+  sentences?: readonly WrittenSentence[]
+}
+
+interface WrittenSentence {
+  id: string
+  approval?: string
+}
+
+const isPattern = (file: string) => file.startsWith('patterns/')
+/** What `src/content/` hides when it is a draft. */
+const canBeLeftOut = (file: string) => isPattern(file) || file === 'pieces.json' || (file.startsWith('stories/') && file !== 'stories/lines.json')
+
+export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; stops: string[] } {
+  const drafts = files.filter(({ approval }) => approval !== 'approved').map(({ file }) => file)
+  const stops = drafts.filter((file) => !canBeLeftOut(file)).map((file) => `${file} is a draft`)
+  if (!files.some(({ file, approval }) => isPattern(file) && approval === 'approved')) stops.push('no pattern is approved')
+  for (const { file, approval, sentences } of files) {
+    if (approval === 'approved' && sentences && !sentences.some((sentence) => sentence.approval === 'approved')) stops.push(`${file} has no approved sentence`)
+  }
+  return { leftOut: drafts.filter(canBeLeftOut), stops }
+}
+
+interface Written {
+  approval?: string
+  sentences?: WrittenSentence[]
+}
+
+/** The sentences an approved pattern goes live without. A draft pattern takes all of its sentences with it. */
+export const draftSentences = (file: string, { approval, sentences = [] }: Written): ContentFile[] =>
+  approval === 'approved'
+    ? sentences.filter((sentence) => sentence.approval !== 'approved').map(({ id }) => ({ file: `${file} (${id})`, approval: 'draft' }))
+    : []
+
+function contentFiles(): ContentFile[] {
+  const folder = join(import.meta.dirname, '../content')
+  return readdirSync(folder, { recursive: true, encoding: 'utf8' })
+    .filter((file) => file.endsWith('.json'))
+    .sort()
+    .flatMap((file) => {
+      const written = JSON.parse(readFileSync(join(folder, file), 'utf8')) as Written
+      return written.approval === undefined ? [] : [{ file: file.replaceAll('\\', '/'), approval: written.approval, sentences: written.sentences }, ...draftSentences(file, written)]
+    })
+}
+
+export function stopIfNotReady(): void {
+  const { stops } = liveSite(contentFiles())
+  if (stops.length > 0) throw new Error(`The live site waits for the owner's yes: ${stops.join(', ')}. See docs/hosting.md.`)
+}
+
+if (import.meta.main) {
+  const { leftOut, stops } = liveSite(contentFiles())
+  console.log(`Left out of the live site: ${leftOut.join(', ') || 'nothing'}`)
+  console.log(stops.length > 0 ? `The live site cannot be built yet: ${stops.join(', ')}` : 'The live site can be built.')
+}

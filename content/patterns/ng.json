@@ -1,0 +1,809 @@
+{
+  "id": "ng",
+  "approval": "draft",
+  "order": 11,
+  "label": "ng",
+  "spokenName": "n and g together.",
+  "clearing": "two-letters-one-sound",
+  "example": "ring",
+  "graphemes": [
+    "ng"
+  ],
+  "source": "Spell Book, where the owner approved it. New here: swing, bring, rang, and the sentences",
+  "lesson": {
+    "lines": [
+      "n and g together say ng, at the back of your mouth: ring."
+    ],
+    "words": [
+      "ring",
+      "king",
+      "song"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "ng"
+  ],
+  "words": [
+    "ring",
+    "sing",
+    "king",
+    "wing",
+    "swing",
+    "bring",
+    "thing",
+    "sang",
+    "rang",
+    "song",
+    "long"
+  ],
+  "pairs": [
+    {
+      "word": "wing",
+      "other": "win"
+    },
+    {
+      "word": "thing",
+      "other": "thin"
+    },
+    {
+      "word": "long",
+      "other": "log"
+    },
+    {
+      "word": "rang",
+      "other": "ran"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "rang",
+        "others": [
+          "ring",
+          "rung",
+          "ran"
+        ]
+      },
+      {
+        "word": "swing",
+        "others": [
+          "swung",
+          "swim",
+          "wing"
+        ]
+      },
+      {
+        "word": "long",
+        "others": [
+          "lung",
+          "log",
+          "lot"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "sing",
+      "steps": [
+        {
+          "word": "sang",
+          "decoy": "e"
+        },
+        {
+          "word": "song",
+          "decoy": "u"
+        },
+        {
+          "word": "long",
+          "decoy": "v"
+        }
+      ]
+    },
+    {
+      "start": "sing",
+      "steps": [
+        {
+          "word": "king",
+          "decoy": "g"
+        },
+        {
+          "word": "wing",
+          "decoy": "v"
+        },
+        {
+          "word": "swing",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "win",
+      "steps": [
+        {
+          "word": "wing",
+          "decoy": "b"
+        },
+        {
+          "word": "ring",
+          "decoy": "f"
+        },
+        {
+          "word": "bring",
+          "decoy": "t"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "ring",
+      "tiles": [
+        "g",
+        "m",
+        "n",
+        "r",
+        "i"
+      ]
+    },
+    {
+      "word": "sing",
+      "tiles": [
+        "i",
+        "g",
+        "s",
+        "n",
+        "k"
+      ]
+    },
+    {
+      "word": "king",
+      "tiles": [
+        "g",
+        "k",
+        "m",
+        "n",
+        "i"
+      ]
+    },
+    {
+      "word": "wing",
+      "tiles": [
+        "g",
+        "k",
+        "n",
+        "w",
+        "i"
+      ]
+    },
+    {
+      "word": "swing",
+      "tiles": [
+        "i",
+        "g",
+        "k",
+        "n",
+        "w",
+        "s"
+      ]
+    },
+    {
+      "word": "bring",
+      "tiles": [
+        "g",
+        "i",
+        "m",
+        "b",
+        "n",
+        "r"
+      ]
+    },
+    {
+      "word": "thing",
+      "tiles": [
+        "n",
+        "t",
+        "m",
+        "g",
+        "i",
+        "h"
+      ]
+    },
+    {
+      "word": "sang",
+      "tiles": [
+        "g",
+        "m",
+        "a",
+        "n",
+        "s"
+      ]
+    },
+    {
+      "word": "rang",
+      "tiles": [
+        "a",
+        "r",
+        "n",
+        "g",
+        "e"
+      ]
+    },
+    {
+      "word": "song",
+      "tiles": [
+        "g",
+        "k",
+        "n",
+        "s",
+        "o"
+      ]
+    },
+    {
+      "word": "long",
+      "tiles": [
+        "g",
+        "k",
+        "l",
+        "n",
+        "o"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ng-1",
+      "approval": "approved",
+      "text": "The king has a ring.",
+      "pattern": "ng",
+      "patternWords": [
+        "king",
+        "ring"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "king",
+        "relation": "has",
+        "place": "ring"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "kid",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "ring"
+          }
+        },
+        {
+          "from": "ring",
+          "to": "rose",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "rose"
+          }
+        },
+        {
+          "from": "ring",
+          "to": "kite",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "kite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ng-2",
+      "approval": "approved",
+      "text": "The king is on the swing.",
+      "pattern": "ng",
+      "patternWords": [
+        "king",
+        "swing"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "king",
+        "relation": "on",
+        "place": "swing"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "chimp",
+          "picture": {
+            "kind": "scene",
+            "who": "chimp",
+            "relation": "on",
+            "place": "swing"
+          }
+        },
+        {
+          "from": "swing",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "on",
+            "place": "slide"
+          }
+        },
+        {
+          "from": "swing",
+          "to": "rock",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "on",
+            "place": "rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ng-3",
+      "approval": "approved",
+      "text": "The duck is on the swing.",
+      "pattern": "ng",
+      "patternWords": [
+        "swing"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "ng"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "duck",
+        "relation": "on",
+        "place": "swing"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "king",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "on",
+            "place": "swing"
+          }
+        },
+        {
+          "from": "swing",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "swing",
+          "to": "bike",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "on",
+            "place": "bike"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ng-4",
+      "approval": "approved",
+      "text": "The ring is in the box.",
+      "pattern": "ng",
+      "patternWords": [
+        "ring"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "ring",
+        "relation": "in",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "ring",
+          "to": "rock",
+          "picture": {
+            "kind": "scene",
+            "who": "rock",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "ring",
+          "to": "lime",
+          "picture": {
+            "kind": "scene",
+            "who": "lime",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "ring",
+            "relation": "in",
+            "place": "cup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ng-5",
+      "approval": "approved",
+      "text": "The king is in the bath.",
+      "pattern": "ng",
+      "patternWords": [
+        "king"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "ng"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "king",
+        "relation": "in",
+        "place": "bath"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "clown",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "in",
+            "place": "bath"
+          }
+        },
+        {
+          "from": "bath",
+          "to": "truck",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "in",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "bath",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "in",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ng-6",
+      "approval": "approved",
+      "text": "The king has a long robe.",
+      "pattern": "ng",
+      "patternWords": [
+        "king",
+        "long"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e",
+        "ng"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "king",
+        "relation": "has",
+        "place": "long-robe"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "long-robe"
+          }
+        },
+        {
+          "from": "long",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "red-robe"
+          }
+        },
+        {
+          "from": "robe",
+          "to": "rope",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "long-rope"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ng-7",
+      "approval": "approved",
+      "text": "The mouse has a ring.",
+      "pattern": "ng",
+      "patternWords": [
+        "ring"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "ng"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "mouse",
+        "relation": "has",
+        "place": "ring"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "owl",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "has",
+            "place": "ring"
+          }
+        },
+        {
+          "from": "ring",
+          "to": "crown",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "has",
+            "place": "crown"
+          }
+        },
+        {
+          "from": "ring",
+          "to": "rose",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "has",
+            "place": "rose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ng-8",
+      "approval": "approved",
+      "text": "The king and the chick sing.",
+      "pattern": "ng",
+      "patternWords": [
+        "king",
+        "sing"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "ch",
+        "ng"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "king-and-chick-sing"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-and-chick-sing"
+          }
+        },
+        {
+          "from": "chick",
+          "to": "chimp",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-chimp-sing"
+          }
+        },
+        {
+          "from": "sing",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-chick-nap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ng-9",
+      "approval": "approved",
+      "text": "The ring is on the rock.",
+      "pattern": "ng",
+      "patternWords": [
+        "ring"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "ng"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "ring",
+        "relation": "on",
+        "place": "rock"
+      },
+      "wrong": [
+        {
+          "from": "ring",
+          "to": "sock",
+          "picture": {
+            "kind": "scene",
+            "who": "sock",
+            "relation": "on",
+            "place": "rock"
+          }
+        },
+        {
+          "from": "ring",
+          "to": "king",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "on",
+            "place": "rock"
+          }
+        },
+        {
+          "from": "rock",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "ring",
+            "relation": "on",
+            "place": "cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ng-10",
+      "approval": "approved",
+      "text": "The cake is for the king.",
+      "pattern": "ng",
+      "patternWords": [
+        "king"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ng"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "for"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cake-for-king"
+      },
+      "wrong": [
+        {
+          "from": "cake",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "kite-for-king"
+          }
+        },
+        {
+          "from": "king",
+          "to": "kid",
+          "picture": {
+            "kind": "drawn",
+            "id": "cake-for-kid"
+          }
+        },
+        {
+          "from": "king",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "cake-for-duck"
+          }
+        }
+      ]
+    }
+  ]
+}
