@@ -14,6 +14,8 @@ interface FakeVoice {
   spoken: () => Promise<string[]>
   silence: (on: boolean) => Promise<void>
   hang: (on: boolean) => Promise<void>
+  /** While on, a recording starts and does not end, as when a child acts partway through it. */
+  hold: (on: boolean) => Promise<void>
   /** Holds each word that is being sounded out this many milliseconds in. `null` lets it finish. */
   stopAt: (milliseconds: number | null) => Promise<void>
 }
@@ -22,7 +24,7 @@ interface FakeVoice {
 export async function giveVoice(page: Page): Promise<FakeVoice> {
   await page.addInitScript(() => {
     let waiting: ReturnType<typeof setTimeout> | undefined
-    const state = { spoken: [] as string[], silent: false, hanging: false, stopAt: null as number | null }
+    const state = { spoken: [] as string[], silent: false, hanging: false, holding: false, plays: 0, stopAt: null as number | null }
     Object.assign(window, { fakeVoice: state })
     Object.defineProperty(window, 'speechSynthesis', {
       value: {
@@ -56,11 +58,15 @@ export async function giveVoice(page: Page): Promise<FakeVoice> {
       if (this.src.startsWith('data:')) return Promise.resolve()
       // As on an iPad that holds the sound back: no error, and nothing to hear.
       if (state.hanging) return new Promise(() => {})
+      const mine = (state.plays += 1)
       setTimeout(() => {
         if (state.silent) return this.onerror?.(new Event('error'))
         state.spoken.push(this.src.replace(/^.*\/voice\//, ''))
         this.onplaying?.(new Event('playing'))
         const end = () => {
+          // Something else plays now.
+          if (mine !== state.plays) return
+          if (state.holding) return void setTimeout(end, 5)
           if (state.stopAt !== null && this.src.includes('/smooth/')) return void setTimeout(end, 5)
           this.onended?.(new Event('ended'))
         }
@@ -70,7 +76,7 @@ export async function giveVoice(page: Page): Promise<FakeVoice> {
     }
     Object.defineProperty(HTMLMediaElement.prototype, 'currentTime', { get: () => (state.stopAt ?? 0) / 1000 })
   })
-  type Fake = { fakeVoice: { spoken: string[]; silent: boolean; hanging: boolean; stopAt: number | null } }
+  type Fake = { fakeVoice: { spoken: string[]; silent: boolean; hanging: boolean; holding: boolean; stopAt: number | null } }
   return {
     spoken: async () => {
       const spoken = await page.evaluate(() => (window as unknown as Fake).fakeVoice.spoken)
@@ -78,6 +84,7 @@ export async function giveVoice(page: Page): Promise<FakeVoice> {
     },
     silence: (on) => page.evaluate((silent) => void ((window as unknown as Fake).fakeVoice.silent = silent), on),
     hang: (on) => page.evaluate((hanging) => void ((window as unknown as Fake).fakeVoice.hanging = hanging), on),
+    hold: (on) => page.evaluate((holding) => void ((window as unknown as Fake).fakeVoice.holding = holding), on),
     stopAt: (at) => page.evaluate((stopAt) => void ((window as unknown as Fake).fakeVoice.stopAt = stopAt), at),
   }
 }

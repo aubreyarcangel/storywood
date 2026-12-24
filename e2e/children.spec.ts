@@ -4,7 +4,10 @@ import { addChild } from './children'
 import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
+import written from '../content/lines.json' with { type: 'json' }
 import { MOST_STARTING_QUESTIONS } from '../src/record/starting-check'
+
+const WELCOME = written.checks.startingBegin
 
 const savedChildren = (page: Page) =>
   page.evaluate(() => JSON.parse(localStorage.getItem('storywood') ?? '{"children":[]}').children)
@@ -17,7 +20,9 @@ test('a new child answers the starting check by ear, and it finds what they have
   const patterns = readdirSync('content/patterns').length
   const thanks = page.getByRole('heading', { name: 'Now I know where we can start.' })
   for (let asked = 1; asked <= MOST_STARTING_QUESTIONS && !(await thanks.isVisible()); asked++) {
-    await expect.poll(async () => (await voice.spoken()).length, { intervals: [50] }).toBe(asked)
+    await expect.poll(async () => (await voice.spoken()).length, { intervals: [50] }).toBe(asked + 1)
+    // The welcome comes once, before the first word.
+    expect((await voice.spoken()).lastIndexOf(WELCOME)).toBe(0)
     // The last answer is thanked in place of another question.
     if (await thanks.isVisible()) break
     const word = (await voice.spoken()).at(-1)!.replace(/^Tap (.*)\.$/, '$1')
@@ -33,6 +38,40 @@ test('a new child answers the starting check by ear, and it finds what they have
   expect(found['short-a'].metBy).toBe('starting check')
 })
 
+test('the welcome is said once: hearing it again repeats only the question', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/')
+  await voice.hold(true)
+  await page.getByRole('button', { name: 'Start' }).dblclick()
+  await expect.poll(voice.spoken).toEqual([WELCOME])
+  // The words wait for the question, and not only for the welcome.
+  await expect(page.locator('.word-choice').first()).toBeDisabled()
+  await arrived(page)
+  const again = page.getByRole('button', { name: 'Hear it again' })
+  await again.click()
+  await expect.poll(voice.spoken).toEqual([WELCOME, expect.stringMatching(/^Tap \w+\.$/)])
+  await voice.hold(false)
+  await expect(page.locator('.word-choice').first()).toBeEnabled()
+  await again.click()
+  await expect.poll(async () => (await voice.spoken()).length).toBe(3)
+  const [, asked, repeated] = await voice.spoken()
+  expect(repeated).toBe(asked)
+})
+
+test('leaving during the welcome says nothing more, and the check can be had later', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/')
+  await voice.hold(true)
+  await page.getByRole('button', { name: 'Start' }).click()
+  await expect.poll(voice.spoken).toEqual([WELCOME])
+  await page.getByRole('button', { name: 'Back to the wood' }).click()
+  await expect(page.getByRole('button', { name: /^Change child/ })).toBeVisible()
+  await voice.hold(false)
+  await page.waitForTimeout(300)
+  expect(await voice.spoken()).toEqual([WELCOME])
+  expect((await savedChildren(page))[0].record.startingCheckOn).toBeUndefined()
+})
+
 test('the starting check waits when there is no sound', async ({ page }) => {
   const voice = await giveVoice(page)
   await page.goto('/')
@@ -45,6 +84,8 @@ test('the starting check waits when there is no sound', async ({ page }) => {
   // The button is glowing, so it never stands still.
   await page.getByRole('button', { name: 'Hear it again' }).click({ force: true })
   await expect(page.locator('.word-choice').first()).toBeEnabled()
+  // Nothing had sounded, so the welcome was still to come.
+  expect(await voice.spoken()).toEqual([WELCOME, expect.stringMatching(/^Tap \w+\.$/)])
 })
 
 test('two children share a device, and a grown-up renames and removes one', async ({ page }) => {

@@ -8,6 +8,8 @@ import { sayLine } from '../../voice/speech'
 interface Props {
   word: Word
   choices: readonly Word[]
+  /** Said once, before the word is asked for. */
+  opening?: string | undefined
   onAnswer(answer: 'right' | 'missed'): void
 }
 
@@ -18,9 +20,9 @@ const PAUSE_MS = 500
  * Hear a word and tap it. The words wait until it has been heard. It does not say whether the tap was right, because this
  * only finds out what a child knows. In a lesson or a later check, `PairQuestion` does say.
  */
-export function HearAndPick({ word, choices, onAnswer }: Props) {
+export function HearAndPick({ word, choices, opening, onAnswer }: Props) {
   const [picked, setPicked] = useState<Word>()
-  const { heard, unheard, ask } = usePrompt([sayLine(line('pairAsk', word))], picked !== undefined)
+  const { heard, unheard, ask } = usePrompt([sayLine(line('pairAsk', word))], picked !== undefined, opening === undefined ? undefined : sayLine(opening))
   const next = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(next.current), [])
 
