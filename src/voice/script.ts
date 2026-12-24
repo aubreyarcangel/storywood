@@ -1,4 +1,4 @@
-import { line } from '../content/lines'
+import { lessonLines, line } from '../content/lines'
 import type { Pattern, Sentence, Word } from '../content/types'
 import { clipKey, sayLine, saySound, sayWord, type Speech } from './speech'
 
@@ -8,9 +8,11 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
   const pairs = pattern.pairs.flatMap((pair) => [pair.word, pair.other])
   const made = pattern.chains.flatMap((chain) => chain.steps.map((step) => step.word))
   const spelled = pattern.spelling.map((spelling) => spelling.word)
+  const { teaching } = pattern
   const words = [
     pattern.example,
     ...pattern.lesson.words,
+    ...(teaching?.makes.flatMap(({ word, from }) => (from ? [from, word] : [word])) ?? []),
     ...pairs,
     ...pattern.chains.map((chain) => chain.start),
     ...made,
@@ -31,6 +33,13 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
     ...[...pairs, ...made, ...spelled].map(about('yes')),
     ...(sentence ? [sayLine(sentence.text), ...sentence.trickyWords.map((tricky) => sayLine(tricky.line))] : []),
     ...words.map(sayWord),
+    ...(teaching
+      ? [
+          ...[...Object.values(lessonLines), teaching.hint, ...Object.values(teaching.why)].map(sayLine),
+          ...teaching.makes.flatMap(({ word, from, put, away }) => [put, ...(from ? [] : [line('chainAsk', word)]), ...(away ? [away] : [])]).map(sayLine),
+          ...(teaching.breakers ? [sayLine(teaching.breakers.line), ...teaching.breakers.words.map(sayWord)] : []),
+        ]
+      : []),
     ...words.flatMap((word) => word.parts.map((part) => saySound(part.sound))),
     ...pattern.sounds.map(saySound),
   ]

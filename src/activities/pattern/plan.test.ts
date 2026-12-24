@@ -39,10 +39,21 @@ describe('one sitting', () => {
 
   it('tries the other sound only in a pattern that has one', () => {
     const cloud = allPatterns.find(({ id }) => id === 'ou')!
-    const step = planSteps({ pattern: cloud, warmUpFrom: [], sentence: undefined, isTaught: () => true, shuffle: inOrder }).at(-1)
+    const step = planSteps({ pattern: cloud, warmUpFrom: [], sentence: undefined, isTaught: () => true, shuffle: inOrder }).find(({ kind }) => kind === 'other-sound')
     const snow = step?.kind === 'other-sound' ? step.other.words.find(({ word }) => word.text === 'snow') : undefined
     expect(snow?.firstTry).toEqual(['s', 'n', 'ow'])
     expect(snow?.word.parts.map(({ sound }) => sound)).toEqual(['s', 'n', 'oh'])
+  })
+
+  it('shows the words that break the rule, after the spelling', () => {
+    const magicO = allPatterns.find(({ id }) => id === 'o_e')!
+    expect(kinds({ pattern: magicO }).slice(-5)).toEqual(['spelling', 'other-sound', 'rule-breakers', 'tricky', 'sentence'])
+    expect(kinds({ pattern: { ...magicO, teaching: undefined } })).not.toContain('rule-breakers')
+  })
+
+  it('knows why the other word of a pair was not the one asked for', () => {
+    const step = planSteps({ pattern: shortA, warmUpFrom: [], sentence, isTaught: () => true, shuffle: inOrder }).find(({ kind }) => kind === 'pair')
+    expect(step?.kind === 'pair' && step.items[0]).toMatchObject({ asked: { text: 'cat' }, why: 'It has u in the middle, and u says uh.' })
   })
 
   it('starts with a warm-up once another pattern is met', () => {

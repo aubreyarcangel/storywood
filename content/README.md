@@ -16,6 +16,12 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `closeWords` in a pattern holds sets for the starting check. A child hears `word`, and `others` are two or three real words
   that only the pattern tells apart from it (*cat*, not *cut* or *cot*). It has its own `approval`. Until that is
   `approved`, or where there are fewer than three sets, the check uses the pairs.
+- `teaching` in a pattern has its own `approval`. Until it and `lesson-lines.json` are `approved`, the live site has the lesson without it.
+  - `makes`: what the child drags in the lesson. `from` is the word before (*hop*, then *hope*), or `letters` fill a gap (the *ck* of *duck*).
+    `away` asks for them to be taken off again, once in a lesson.
+  - `why`: what the letters of each word in the pairs do. A child who taps the wrong one hears it. Say what its letters do, or what is not there (*no magic e*), and never *wrong*.
+  - `hint`: the rule in a few words, after a miss on the pattern's own letters.
+  - `breakers`: words that break the rule, with their odd letters. Every one in `ruleBreakers` is here or in `otherSound`.
 - `pieces.json`: who and where the pictures and silly sentences can use. A place lists who may be in it or on it. What is not
   listed is not allowed. `"silly": false` keeps a piece out of silly sentences. `every-silly-sentence.md` lists all of those.
 - `build-sentences.json`: what the voice says when a child builds a sentence from tiles, and the words that keep a sentence from being built.

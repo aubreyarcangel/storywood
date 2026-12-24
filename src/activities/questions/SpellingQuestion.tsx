@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { emptySpace, line } from '../../content/lines'
-import type { SpellingWord } from '../../content/types'
+import type { Pattern, SpellingWord } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { Tile } from '../../ui/Tile'
 import { usePrompt } from '../../ui/usePrompt'
@@ -10,13 +10,15 @@ import { say } from '../../voice/voice'
 import { sayYes } from './sayYes'
 import { isSpelled, nextTile, startSpelling, tryTile } from './spelling'
 import type { QuestionProps } from './types'
+import { whyNot } from './whyNot'
 
 interface Props extends QuestionProps {
   spelling: SpellingWord
+  pattern: Pattern
 }
 
 /** Hear a word, and build it from wooden letters. */
-export function SpellingQuestion({ spelling: { word, tiles }, onAnswer, onDone }: Props) {
+export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer, onDone }: Props) {
   const [spelling, setSpelling] = useState(() => startSpelling(word.text, tiles))
   const [justMissed, setJustMissed] = useState<number | null>(null)
   const board = useRef<HTMLDivElement>(null)
@@ -30,7 +32,10 @@ export function SpellingQuestion({ spelling: { word, tiles }, onAnswer, onDone }
     if (after.misses > spelling.misses) {
       setJustMissed(tile)
       if (after.misses === 1) onAnswer?.('missed')
-      await say(sayLine(line('listen')), ...soundsOf(word))
+      const at = spelling.landed.length
+      const tried = tiles[tile]!
+      const why = whyNot({ pattern, word, at, tried, comesLater: word.text.includes(tried, at + 1), first: after.misses === 1 })
+      await say(...why, sayLine(line('listen')), ...soundsOf(word))
       return
     }
     setJustMissed(null)

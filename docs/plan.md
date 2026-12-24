@@ -21,12 +21,17 @@ One wood that a child wanders through, three activities, and one reading record 
 **Pattern.** Spell Book's order, with three additions from `docs/research/pattern-lesson.md`, marked *new*:
 
 1. *New:* a very short warm-up on earlier patterns.
-2. Lesson.
+2. Lesson. The child drags in the letters that make the pattern (the e that turns *hop* into *hope*), hears the rule, and in most lessons takes them
+   off and puts them back to hear the difference. Then they tap a few more words.
 3. Warm-up pair.
 4. Word chain (*hop, hope, rope*).
 5. Read the words aloud, tapping each to check it. A golden outline goes around the word while the child tries it, and it can be tapped once the outline is whole.
 6. Spell with chunky wooden letter tiles.
-7. *New:* read one sentence that uses the pattern.
+7. Words that break the rule (*come*, *love*), where there are some. The child taps to hear them, and nothing is asked.
+8. *New:* read one sentence that uses the pattern.
+
+A wrong answer is told why, in kind words, and never called wrong: what the word tapped says ("It has no magic e, so the o says ah"), or the sound
+of the letter chosen. Spell Book does the same.
 
 *New:* children also learn to try the vowel's other sound when sounding out does not give a real word. It is taught where
 a pattern needs it, such as *cloud* and *snow*, not as a step in every lesson.
@@ -51,7 +56,7 @@ stories. A miss can bring a pattern back for practice. It never takes away anyth
 - The first answer is the one that counts, and a question the child could not hear is not scored.
 - A question not yet answered is asked again when the child comes back to the app, such as after the iPad was locked.
 - No timers.
-- A right answer about a word gets a few small sparkles and one soft note, and in the warm-up, pairs and spelling a short word too. It is no bigger, longer or more frequent than in Spell Book, because the owner likes how subtle it is there. The lesson never waits for it, and with less motion set on the device nothing moves.
+- A right answer about a word gets a few small sparkles and one soft note, and in pairs and spelling a short word too. The warm-up from earlier patterns has none of it. It is no bigger, longer or more frequent than in Spell Book, because the owner likes how subtle it is there. The lesson never waits for it, and with less motion set on the device nothing moves.
 - Tricky words are taught before they are needed.
 - The owner reads everything a child will read, see or hear before a child does. Nothing is made up while the app runs.
 - A child can do everything alone.

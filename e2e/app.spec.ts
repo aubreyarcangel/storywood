@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
+import { makeWords } from './play'
 
 test('the app opens on an iPad that stops at Safari 15', async ({ page }) => {
   await giveVoice(page)
@@ -60,6 +61,7 @@ test('a child goes from the wood to a pattern, taps its word and comes back', as
   await expect(page).toHaveURL(/#\/clearing\/short-vowels/)
   await page.waitForTimeout(500)
   await nest.click()
+  await makeWords(page)
   await page.getByRole('button', { name: 'cat', exact: true }).click()
   await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual(['/k/', '/a/', '/t/', 'cat'])
   await page.getByRole('button', { name: 'Back to the wood' }).click()

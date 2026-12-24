@@ -44,7 +44,7 @@ it('leaves out an approved pattern that waits for its pictures, whatever its cle
 
 it('names the draft parts of an approved pattern', () => {
   const sentences = [{ id: 'sh-1', approval: 'approved' }, { id: 'sh-2', approval: 'draft' }, { id: 'sh-3' }]
-  const names = (approval: string) => draftParts('patterns/sh.json', { approval, sentences, closeWords: { approval: 'draft' } }).map(({ file }) => file)
-  expect(names('approved')).toEqual(['patterns/sh.json (sh-2)', 'patterns/sh.json (sh-3)', 'patterns/sh.json (close words)'])
+  const names = (approval: string) => draftParts('patterns/sh.json', { approval, sentences, closeWords: { approval: 'draft' }, teaching: { approval: 'draft' } }).map(({ file }) => file)
+  expect(names('approved')).toEqual(['patterns/sh.json (sh-2)', 'patterns/sh.json (sh-3)', 'patterns/sh.json (close words)', 'patterns/sh.json (teaching)'])
   expect(names('draft')).toEqual([])
 })
