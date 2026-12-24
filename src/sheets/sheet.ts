@@ -8,6 +8,8 @@ import type { Pattern, Sentence } from '../content/types'
 export interface ReadingSheet {
   label: string
   example: string
+  /** How many words are in a full row. */
+  columns: number
   /** Rows of words, read across. */
   rows: readonly (readonly string[])[]
   /** The tricky words of the sentences, for a grown-up to help with first. */
@@ -15,8 +17,12 @@ export interface ReadingSheet {
   sentences: readonly string[]
 }
 
-export const COLUMNS = 4
-const MOST_WORDS = 16
+const COLUMNS = 4
+/** For words made of two, nearly all long. In four columns *snowball* and *lunchbox* look like one word. */
+const COLUMNS_FOR_JOINED = 3
+/** A word with more letters, such as *stagecoach*, crowds the words beside it. A sentence can still have it. */
+const MOST_LETTERS = 8
+const MOST_ROWS = 4
 /** With fewer words than this that a child can read by now, the harder ones come too. */
 const FEWEST_WORDS = 7
 /** Rows of words and sentences together, so that a pattern with few words has more sentences. */
@@ -25,16 +31,18 @@ const LINES = 8
 export function sheetFor(pattern: Pattern): ReadingSheet {
   const taught = new Set(allPatterns.slice(0, allPatterns.findIndex(({ id }) => id === pattern.id) + 1).map(({ id }) => id))
   const readable = (text: string) => patternsIn(text, pattern.id).every((id) => taught.has(id))
-  const all = pattern.words.map(({ text }) => text)
+  const all = pattern.words.map(({ text }) => text).filter((text) => text.length <= MOST_LETTERS)
   const easy = all.filter(readable)
-  const words = scattered(evenlyFrom(easy.length < FEWEST_WORDS ? all : easy))
-  const rows = Array.from({ length: Math.ceil(words.length / COLUMNS) }, (_, row) => words.slice(row * COLUMNS, (row + 1) * COLUMNS))
+  const columns = pattern.spellings.joinsWords ? COLUMNS_FOR_JOINED : COLUMNS
+  const words = scattered(evenlyFrom(easy.length < FEWEST_WORDS ? all : easy, columns), columns)
+  const rows = Array.from({ length: Math.ceil(words.length / columns) }, (_, row) => words.slice(row * columns, (row + 1) * columns))
 
   const own = sentences.filter((sentence) => sentence.pattern === pattern.id)
   const chosen = chooseSentences(own, LINES - rows.length, readable)
   return {
     label: pattern.label,
     example: pattern.example.text,
+    columns,
     rows,
     tricky: [...new Set(chosen.flatMap(({ trickyWords }) => trickyWords.map(({ word }) => word.text)))],
     sentences: chosen.map(({ text }) => text),
@@ -42,8 +50,8 @@ export function sheetFor(pattern: Pattern): ReadingSheet {
 }
 
 /** Some of a list, evenly from all of it, because words that are alike are written side by side. No row has only one word. */
-function evenlyFrom(all: readonly string[]): string[] {
-  const most = Math.min(MOST_WORDS, all.length % COLUMNS === 1 ? all.length - 1 : all.length)
+function evenlyFrom(all: readonly string[], columns: number): string[] {
+  const most = Math.min(MOST_ROWS * columns, all.length % columns === 1 ? all.length - 1 : all.length)
   return Array.from({ length: most }, (_, i) => all[Math.floor((i * all.length) / most)]!)
 }
 
@@ -51,9 +59,9 @@ function evenlyFrom(all: readonly string[]): string[] {
  * The same words every time, in an order that keeps rhymes apart, so a child has to read each one. It counts through the list in
  * steps, and a word that would meet one it reads badly with waits for a later place.
  */
-function scattered(words: readonly string[]): string[] {
+function scattered(words: readonly string[], columns: number): string[] {
   const step = words.length % 5 === 0 ? 7 : 5
-  const order = keptApart(words.map((_, i) => words[(i * step) % words.length]!), notBeside, [1, COLUMNS])
+  const order = keptApart(words.map((_, i) => words[(i * step) % words.length]!), notBeside, [1, columns])
   if (!order) throw new Error(`No order keeps these apart: ${words.join(', ')}`)
   return order
 }
