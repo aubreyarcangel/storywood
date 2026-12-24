@@ -13,7 +13,7 @@ Everything a child reads or hears about words and sentences. `node content/check
   letter away has no decoy. A wrong tile never lands, so a tray never shows a word that is not in the list.
   Spelling tiles lie in the order they are written, so the check reads each tray from both ends for bad words. Read it yourself too.
 - `graphemes` in a pattern are the spellings it teaches. `f r` is two in a row. `where` keeps them to the `start` or `end` of a word.
-  `choosesSpelling` marks a pattern about which letter to write, *c or k*. Only there may a spare tile make the right sound.
+  `choosesSpelling` marks a pattern about which letter to write, *c or k*. Only there may a spare tile make the right sound. A word is read but not spelled when a letter of its own would also sound right too soon, such as the d of *stood* after the s.
   `joinsWords` marks the pattern that puts two words together. It has no `graphemes`: the second word is its part.
   `splitsWords` marks the two about beats: `rabbit` for a slash between two consonants, `tiger` for a slash beside one. They have no `graphemes` either: the last beat is their part.
 - `grade` in a pattern is `K`, `1` or `2`, as `docs/pattern-order.md` lists it. `grade-lines.json` holds the buttons that choose grades.
