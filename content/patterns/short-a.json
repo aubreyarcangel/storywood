@@ -23,6 +23,28 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "cat",
+        "letters": "a",
+        "put": "Drag the a into the gap."
+      }
+    ],
+    "hint": "a says aaa, as in cat.",
+    "why": {
+      "cat": "It has a in the middle, and a says aaa.",
+      "cut": "It has u in the middle, and u says uh.",
+      "hat": "It has a in the middle, and a says aaa.",
+      "hot": "It has o in the middle, and o says ah.",
+      "pan": "It has a in the middle, and a says aaa.",
+      "pin": "It has i in the middle, and i says ih.",
+      "bag": "It has a in the middle, and a says aaa.",
+      "bug": "It has u in the middle, and u says uh."
+    },
+    "breakers": null
+  },
   "sounds": [
     "a"
   ],

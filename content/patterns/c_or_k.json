@@ -26,6 +26,41 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "cat",
+        "letters": "c",
+        "put": "Drag the c into the gap."
+      },
+      {
+        "word": "kid",
+        "letters": "k",
+        "put": "Drag the k into the gap."
+      }
+    ],
+    "hint": "Write c before a, o and u. Write k before e and i.",
+    "why": {
+      "kit": "It has i in the middle, and i says ih.",
+      "cat": "It has a in the middle, and a says aaa.",
+      "kid": "It has i in the middle, and i says ih.",
+      "cod": "It has o in the middle, and o says ah.",
+      "kite": "It has the magic e, so the i says its name.",
+      "cake": "It has the magic e, so the a says its name."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They start with k, but the next letter is a or o. Tap each word to hear it.",
+      "words": {
+        "koala": [
+          "k"
+        ],
+        "kangaroo": [
+          "k"
+        ]
+      }
+    }
+  },
   "sounds": [
     "k"
   ],

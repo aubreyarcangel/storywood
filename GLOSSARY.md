@@ -59,6 +59,10 @@ _Avoid_: Unlocked, available
 A common word the child cannot yet sound out, such as *said*. It is taught by itself before a sentence or story uses it.
 _Avoid_: Sight word, heart word
 
+**Rule breaker**:
+A word that has a pattern's letters but not its sound, such as *come* with magic e. A lesson shows a few, and asks nothing about them.
+_Avoid_: Exception, irregular word
+
 **Read-to-me**:
 An optional moment before a story when the child fetches someone to read aloud to, who can mark how it went.
 _Avoid_: Test, assessment

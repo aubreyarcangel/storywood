@@ -25,6 +25,36 @@
     "been"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "fed",
+        "word": "feed",
+        "put": "Drag one more e in, next to the e.",
+        "away": "Take one e away."
+      }
+    ],
+    "hint": "e and e together say ee.",
+    "why": {
+      "feed": "It has e and e together, and they say ee.",
+      "meet": "It has e and e together, and they say ee.",
+      "sheep": "It has e and e together, and they say ee.",
+      "feet": "It has e and e together, and they say ee.",
+      "fed": "It has just one e, so the e says eh.",
+      "met": "It has just one e, so the e says eh.",
+      "ship": "It has i in the middle, and i says ih.",
+      "fit": "It has i in the middle, and i says ih."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It has e and e, but they say ih. Tap it to hear it.",
+      "words": {
+        "been": [
+          "ee"
+        ]
+      }
+    }
+  },
   "sounds": [
     "ee"
   ],
