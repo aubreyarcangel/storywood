@@ -68,6 +68,10 @@ const woodSheets = {
   'creatures/creature-crow': ages('crow'),
   'creatures/creature-starling': ages('starling'),
   'creatures/creature-red-panda': ages('red-panda'),
+  'creatures/creature-chimp': ages('chimp'),
+  'creatures/creature-dog': ages('dog'),
+  'creatures/creature-cub': ages('cub'),
+  'creatures/creature-hen': ages('hen'),
 }
 
 /** Every picture in one folder, for when each is kept whole. */
