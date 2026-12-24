@@ -25,7 +25,7 @@ it("adds the rule once when the pattern's own letter was wanted", () => {
 })
 
 it('says the sound and the rule in a chain, where the letter does not come back', () => {
-  expect(said('es_end', 'boxes', 3, 's')).toEqual(['That one says', '/s/', 'After s, x, sh and ch, add e and s for more than one.'])
+  expect(said('es_end', 'boxes', 3, 's')).toEqual(['That one says', '/s/', 'After s, x, z, sh and ch, add e and s for more than one.'])
 })
 
 it('gives only the rule when both letters make the same sound', () => {
