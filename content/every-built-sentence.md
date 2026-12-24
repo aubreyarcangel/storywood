@@ -324,7 +324,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The hedgehog has a pie. | tie |
 | The gold badge is in the box. | blue, bell, purse |
 | The badger is in the lodge. | tent, car |
-| The prince has a pencil. | peach, pan |
+| The mice have a pencil. | peach, pan |
 | The rice is in the bowl. | rock, rose, pail |
 | The princess is on the ice. | stool |
 | The juice is in the glass. | pencil, plant, bowl |

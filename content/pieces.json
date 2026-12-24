@@ -1389,13 +1389,6 @@
       "silly": false
     },
     {
-      "id": "prince",
-      "word": "prince",
-      "kind": "person",
-      "pattern": "soft_c",
-      "silly": false
-    },
-    {
       "id": "princess",
       "word": "princess",
       "kind": "person",

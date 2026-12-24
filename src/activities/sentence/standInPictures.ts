@@ -49,7 +49,7 @@ const EMOJI: Readonly<Record<string, string>> = {
   pie: '🥧', cookie: '🍪', tie: '👔', magpie: '🐦‍⬛', field: '🌾', bake: '🧑‍🍳',
   patch: '🔲', kitchen: '🍽️', hutch: '🏠', catch: '🧤', stretch: '🙆',
   badge: '🎖️', badger: '🦡', hedgehog: '🦔', fudge: '🍫', bridge: '🌉', fridge: '🧊', lodge: '🏕️', nudge: '🫸',
-  mice: '🐭🐭', prince: '🤴', princess: '👸', rice: '🍚', juice: '🧃', pencil: '✏️', fence: '🚧', ice: '🧊', dance: '💃', race: '🏁',
+  mice: '🐭🐭', princess: '👸', rice: '🍚', juice: '🧃', pencil: '✏️', fence: '🚧', ice: '🧊', dance: '💃', race: '🏁',
   giraffe: '🦒', gerbil: '🐹', gem: '💎', orange: '🍊', stage: '🎭', large: '🔶',
   rabbit: '🐰', bunny: '🐇', kitten: '🐱', puppy: '🐶', puppet: '🧦', mitten: '🧤', muffin: '🧁', magnet: '🧲', helmet: '⛑️', basket: '🧺', napkin: '⬜', picnic: '🧺', tennis: '🎾',
   tiger: '🐯', robot: '🤖', camel: '🐫', lady: '👩', lemon: '🍋', melon: '🍈', wagon: '🛒', cabin: '🛖', river: '🏞️', tiny: '🔸', music: '🎵', pilot: '🧑‍✈️', baby: '👶', wave: '👋',
