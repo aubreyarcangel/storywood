@@ -29,6 +29,9 @@ A name such as `wet-cat` or `red-robe` is a variant of a piece.
 no sadness, anger, fear, meanness, danger, loss, or anyone hurt, stuck or left out. A plot can still pull a child along,
 with a happy puzzle, a surprise or a joke.
 
+**Keep talking to a minimum** (the owner, 2026-12-24). Quoted speech is harder for a new reader, so the pages tell what happens.
+New stories have no quoted speech up to lesson 22, and at most two short spoken lines after that. The first six stories came before this.
+
 A sentence has its own `approval`, apart from its pattern's, and counts as a draft without one. The live site shows it only when both
 are approved. A sentence that changes, or whose pictures change, goes back to `draft`.
 
