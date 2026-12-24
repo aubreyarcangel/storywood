@@ -24,6 +24,8 @@ export interface PictureSet {
   several?: Readonly<Record<string, Several>>
   /** What the picture named `egg` is dyed into, one for each creature, and the shells of the `-hatching` pictures with it. */
   eggs?: Readonly<Record<string, Egg>>
+  /** Things lifted off the pond they were made on, by the name of the picture with both. That picture itself is not kept. */
+  offWater?: Readonly<Record<string, string>>
   /** Pictures that are kept whole. */
   scenes: readonly string[]
   /** Scenes and cards wider than this are made smaller. */
@@ -114,6 +116,7 @@ export const sets: readonly PictureSet[] = [
     to: 'src/wood/pictures',
     sheets: woodSheets,
     eggs,
+    offWater: { lily: 'pond-lily' },
     scenes: [
       ...['green', 'birch', 'plum', 'autumn', 'blossom', 'fir', 'sand'].map((land) => `wood/inside-${land}`),
       'stories/treehouse-room',

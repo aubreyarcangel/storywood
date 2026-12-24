@@ -11,7 +11,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
 import { dyeEgg, dyeShell } from './dye.ts'
-import { type Mask, backgroundOf, betweenRows, cardsOf, columnsOf, softEdge } from './mask.ts'
+import { type Mask, backgroundOf, betweenRows, cardsOf, columnsOf, softEdge, thingOnWater } from './mask.ts'
 import { type Names, type PictureSet, type Several, sets } from './sheets.ts'
 
 const FROM = 'docs/art'
@@ -103,6 +103,24 @@ async function gather(name: string, { of, count, as }: Several, pieces: readonly
   return [{ file: `${name}.webp`, webp, width, height }]
 }
 
+/** One thing by itself, out of a picture of it on the pond's blue felt. */
+async function liftOff(name: string, of: string, pieces: readonly Piece[]): Promise<Piece[]> {
+  const pond = pieces.find(({ file }) => file === `${of}.webp`)
+  if (!pond) return []
+  const { width, height } = pond
+  const data = await sharp(pond.webp).ensureAlpha().raw().toBuffer()
+  const thing: Mask = { width, height, on: thingOnWater(data, width, height) }
+  const box = columnsOf(thing)[0]
+  if (!box) throw new Error(`${of}: found nothing on the water`)
+  const alpha = softEdge(thing)
+  for (let i = 0; i < alpha.length; i++) data[i * 4 + 3] = alpha[i]!
+  const { data: webp, info: size } = await sharp(data, { raw: { width, height, channels: 4 } })
+    .extract(box)
+    .webp({ quality: 86, alphaQuality: 95 })
+    .toBuffer({ resolveWithObject: true })
+  return [{ file: `${name}.webp`, webp, width: size.width, height: size.height }]
+}
+
 /** Leaves out what is not made yet, and says so. */
 function made(file: string): boolean {
   const there = existsSync(`${FROM}/${file}.png`)
@@ -120,7 +138,7 @@ async function shrinkScene(name: string, widest: number): Promise<Piece> {
 
 // Everything is cut before anything is written.
 const cut = await Promise.all(
-  sets.map(async ({ to, sheets, scenes, sceneWidth, cards = {}, several = {}, eggs }) => {
+  sets.map(async ({ to, sheets, scenes, sceneWidth, cards = {}, several = {}, offWater = {}, eggs }) => {
     const pieces = (
       await Promise.all([
         ...Object.entries(sheets).filter(([file]) => made(file)).map(([file, names]) => cutSheet(file, names, eggs)),
@@ -129,7 +147,9 @@ const cut = await Promise.all(
       ])
     ).flat()
     const gathered = await Promise.all(Object.entries(several).map(([name, group]) => gather(name, group, pieces)))
-    return { to, pieces: [...pieces, ...gathered.flat()] }
+    const lifted = await Promise.all(Object.entries(offWater).map(([name, of]) => liftOff(name, of, pieces)))
+    const spent = new Set(Object.values(offWater).map((of) => `${of}.webp`))
+    return { to, pieces: [...pieces.filter(({ file }) => !spent.has(file)), ...gathered.flat(), ...lifted.flat()] }
   }),
 )
 

@@ -9,6 +9,39 @@
     max(1.25rem, env(safe-area-inset-left));
 }
 
+/* Beside the way back. It scrolls away with a screen too tall for a phone on its side. */
+.sentence-activity > header {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  left: calc(max(1rem, env(safe-area-inset-left)) + var(--tap) + 1rem);
+  display: flex;
+  align-items: center;
+  height: var(--tap);
+  /* As wide as the way back on the other side, so that the trail is in the middle. */
+  padding-right: calc(var(--tap) + 1rem);
+}
+
+.end-pond {
+  width: min(80vw, 30rem, 44vh);
+}
+
+/* On a phone on its side the choices show too. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .sentence-activity > .question {
+    margin-top: -1.5rem;
+    padding: 0;
+  }
+
+  .sentence-activity .sign.done {
+    font-size: 1.5rem;
+  }
+
+  .end-pond {
+    width: 46vh;
+  }
+}
+
 .sentence-activity .ask {
   color: var(--ink);
 }
@@ -163,6 +196,36 @@
 
 .silly-picture {
   width: min(28dvh, 60vw);
+}
+
+/* On a phone, the way on shows without scrolling. The picture is small until there is something to see. */
+@media (max-width: 37.5rem) and (orientation: portrait) {
+  .silly-sentence {
+    gap: 0.75rem;
+  }
+
+  .silly-sentence .sentence-line {
+    font-size: 2rem;
+  }
+
+  .silly-picture {
+    width: 20dvh;
+  }
+
+  .is-asking .silly-picture {
+    width: 13dvh;
+  }
+
+  .is-asking .word-tiles {
+    gap: 0.6rem;
+  }
+
+  .is-asking .word-tile {
+    min-width: 6rem;
+    min-height: 4rem;
+    padding: 0 0.6rem;
+    font-size: 1.9rem;
+  }
 }
 
 .silly-part {
