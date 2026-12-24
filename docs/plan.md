@@ -72,6 +72,8 @@ stories. A miss can bring a pattern back for practice. It never takes away anyth
 
 ## Content
 
+Who lives in Storywood, and what it leaves out, is in `docs/what-storywood-is.md`.
+
 Approved words and stories may come over from the earlier games. Code does not. The school word lists stay out.
 
 The first version has six patterns: short *a*, the other short vowels, *sh*, magic e with *a*, magic e with *o*, and

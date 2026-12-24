@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { watchCelebrations } from './celebrations'
+import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
 import { button, madeEveryShortA, makeWords, playToTheEnd } from './play'
 import { expectReadable } from './readable'
@@ -34,6 +35,7 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await page.goto('/#/pattern/short-a')
   await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
   await voice.silence(false)
+  await arrived(page)
   // It pulses until it is tapped, and Playwright waits for things to hold still.
   await button(page, 'Hear it again').click({ force: true })
   await makeWords(page)
@@ -76,6 +78,7 @@ test('a child drags the e onto hop, takes it off, and puts it back', async ({ pa
     await page.mouse.up()
   }
   await expect(e).toBeVisible()
+  await arrived(page)
   // Let go too soon, it goes back to its place.
   await drag({ x: (await middle(e)).x, y: (await middle(e)).y - 20 })
   await expect(board).toHaveAttribute('data-does', 'put')
@@ -462,7 +465,7 @@ test('a long word fits its card, without making it wider than the other', async 
 
 test('changing a long word keeps the board on the screen', async ({ page }) => {
   await giveVoice(page)
-  // Always the same two chains. The first one is snow, snowman, snowball: a chain with more new words comes before one with fewer.
+  // Always the same two chains. The first one is snow, snowflake, snowball: a chain with more new words comes before one with fewer.
   await page.addInitScript(() => (Math.random = () => 0))
   await openAfter(page, 'joined', 1)
   const fits = async (word: string) => {
@@ -475,10 +478,10 @@ test('changing a long word keeps the board on the screen', async ({ page }) => {
     }
   }
   await fits('snow')
-  await button(page, 'man').click()
-  // The next question starts from it, with its last three letters in one place.
+  await button(page, 'flake').click()
+  // The next question starts from it, with its last letters in one place.
   await expect(button(page, 'ball')).toBeVisible()
-  await fits('snowman')
+  await fits('snowflake')
 })
 
 test('three long words and Next show at once on an iPad mini', async ({ page }) => {

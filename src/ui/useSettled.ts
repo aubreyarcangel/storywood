@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 export const SETTLE_MS = 500
 
 /**
- * False for a moment after something appears. Keep its buttons disabled until it is true.
+ * False for a moment after something appears. Its buttons do nothing until it is true.
  * For a button that stays while what it is about changes, such as the page of a story, pass what is `showing`.
  */
 export function useSettled(showing: string | number = ''): boolean {

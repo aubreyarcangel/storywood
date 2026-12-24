@@ -49,14 +49,14 @@ function mergeTrickyWords(a: TrickyWordRecord, b: TrickyWordRecord): TrickyWordR
   }
 }
 
-type Tried = Pick<TrickyWordRecord, 'checkedOn' | 'practicedOn' | 'wantsPractice'> & Pick<PatternRecord, 'misreadOn'>
+type Tried = Pick<TrickyWordRecord, 'checkedOn' | 'practicedOn' | 'wantsPractice'> & Pick<PatternRecord, 'broughtBackOn'>
 
 /** The one asked, brought back by misreading, or practiced last. A miss on the same day wins, so that the child sees it again. */
 function latestTried<T extends Tried>(a: T, b: T): T {
-  const lastTry = ({ checkedOn = '', practicedOn = '', misreadOn = '' }: Tried) => [checkedOn, practicedOn, misreadOn].sort().at(-1)!
+  const lastTry = ({ checkedOn = '', practicedOn = '', broughtBackOn = '' }: Tried) => [checkedOn, practicedOn, broughtBackOn].sort().at(-1)!
   if (lastTry(a) === lastTry(b)) {
     // The same misses in both, and practice after them in one.
-    if (a.checkedOn === b.checkedOn && a.misreadOn === b.misreadOn && a.practicedOn !== b.practicedOn) return (a.practicedOn ?? '') > (b.practicedOn ?? '') ? a : b
+    if (a.checkedOn === b.checkedOn && a.broughtBackOn === b.broughtBackOn && a.practicedOn !== b.practicedOn) return (a.practicedOn ?? '') > (b.practicedOn ?? '') ? a : b
     return a.wantsPractice ? a : b
   }
   return lastTry(a) > lastTry(b) ? a : b
@@ -74,7 +74,7 @@ function mergePatterns(a: PatternRecord, b: PatternRecord): PatternRecord {
   const practicedOn = pick(later, a.practicedOn, b.practicedOn)
   const checkedOn = pick(later, a.checkedOn, b.checkedOn)
   const mixedOn = pick(later, a.mixedOn, b.mixedOn)
-  const misreadOn = pick(later, a.misreadOn, b.misreadOn)
+  const broughtBackOn = pick(later, a.broughtBackOn, b.broughtBackOn)
   return {
     ...furthest,
     // As far along in both, so the last try says whether it wants practice.
@@ -86,7 +86,7 @@ function mergePatterns(a: PatternRecord, b: PatternRecord): PatternRecord {
     ...(practicedOn && { practicedOn }),
     ...(checkedOn && { checkedOn }),
     ...(mixedOn && { mixedOn }),
-    ...(misreadOn && { misreadOn }),
+    ...(broughtBackOn && { broughtBackOn }),
     ...((a.checks || b.checks) && { checks: Math.max(a.checks ?? 0, b.checks ?? 0) }),
   }
 }
