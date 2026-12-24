@@ -979,6 +979,34 @@
     "width": 334,
     "height": 318
   },
+  "girl": {
+    "width": 215,
+    "height": 422
+  },
+  "cook": {
+    "width": 218,
+    "height": 421
+  },
+  "jar": {
+    "width": 353,
+    "height": 430
+  },
+  "raincoat": {
+    "width": 334,
+    "height": 351
+  },
+  "shirt": {
+    "width": 334,
+    "height": 274
+  },
+  "purse": {
+    "width": 332,
+    "height": 320
+  },
+  "fern": {
+    "width": 334,
+    "height": 291
+  },
   "fork": {
     "width": 112,
     "height": 416
@@ -1103,6 +1131,10 @@
     "width": 318,
     "height": 323
   },
+  "cart": {
+    "width": 634,
+    "height": 326
+  },
   "red-boot": {
     "width": 317,
     "height": 353
@@ -1158,6 +1190,30 @@
   "fort": {
     "width": 441,
     "height": 232
+  },
+  "porch": {
+    "width": 441,
+    "height": 322
+  },
+  "sandbox": {
+    "width": 441,
+    "height": 183
+  },
+  "roof": {
+    "width": 441,
+    "height": 256
+  },
+  "pool": {
+    "width": 441,
+    "height": 275
+  },
+  "stool": {
+    "width": 440,
+    "height": 389
+  },
+  "book-flat": {
+    "width": 441,
+    "height": 157
   },
   "camel": {
     "width": 571,
