@@ -78,7 +78,7 @@
     "city",
     "pencil",
     "fancy",
-    "princess",
+    "twice",
     "dance",
     "fence",
     "bounce",
@@ -573,17 +573,15 @@
     {
       "id": "soft_c-4",
       "approval": "approved",
-      "text": "The princess is on the ice.",
+      "text": "The moose is on the ice.",
       "pattern": "soft_c",
       "patternWords": [
-        "princess",
         "ice"
       ],
       "needs": [
         "short-vowels",
         "i_e",
-        "start-blends",
-        "ff",
+        "oo",
         "soft_c"
       ],
       "trickyWords": [
@@ -592,17 +590,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "princess",
+        "who": "moose",
         "relation": "on",
         "place": "ice"
       },
       "wrong": [
         {
-          "from": "princess",
-          "to": "pig",
+          "from": "moose",
+          "to": "goose",
           "picture": {
             "kind": "scene",
-            "who": "pig",
+            "who": "goose",
             "relation": "on",
             "place": "ice"
           }
@@ -612,7 +610,7 @@
           "to": "slide",
           "picture": {
             "kind": "scene",
-            "who": "princess",
+            "who": "moose",
             "relation": "on",
             "place": "slide"
           }
@@ -622,7 +620,7 @@
           "to": "stool",
           "picture": {
             "kind": "scene",
-            "who": "princess",
+            "who": "moose",
             "relation": "on",
             "place": "stool"
           }
@@ -805,59 +803,56 @@
     {
       "id": "soft_c-8",
       "approval": "approved",
-      "text": "The princess has a green kite.",
+      "text": "The ice is in the pail.",
       "pattern": "soft_c",
       "patternWords": [
-        "princess"
+        "ice"
       ],
       "needs": [
         "short-vowels",
         "i_e",
-        "start-blends",
-        "ff",
-        "ee",
+        "ai",
         "soft_c"
       ],
       "trickyWords": [
         "the",
-        "has",
-        "a"
+        "is"
       ],
       "picture": {
         "kind": "scene",
-        "who": "princess",
-        "relation": "has",
-        "place": "green-kite"
+        "who": "ice",
+        "relation": "in",
+        "place": "pail"
       },
       "wrong": [
         {
-          "from": "princess",
-          "to": "pig",
+          "from": "ice",
+          "to": "rice",
           "picture": {
             "kind": "scene",
-            "who": "pig",
-            "relation": "has",
-            "place": "green-kite"
+            "who": "rice",
+            "relation": "in",
+            "place": "pail"
           }
         },
         {
-          "from": "green",
-          "to": "red",
+          "from": "ice",
+          "to": "juice",
           "picture": {
             "kind": "scene",
-            "who": "princess",
-            "relation": "has",
-            "place": "red-kite"
+            "who": "juice",
+            "relation": "in",
+            "place": "pail"
           }
         },
         {
-          "from": "kite",
-          "to": "bike",
+          "from": "pail",
+          "to": "bowl",
           "picture": {
             "kind": "scene",
-            "who": "princess",
-            "relation": "has",
-            "place": "green-bike"
+            "who": "ice",
+            "relation": "in",
+            "place": "bowl"
           }
         }
       ]

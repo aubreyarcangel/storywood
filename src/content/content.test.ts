@@ -1,11 +1,14 @@
 import { readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import trickyFile from '../../content/tricky-words.json'
 import { patternFiles } from './pattern-files'
 import { allPatterns, allSentences } from './patterns'
 import type { Word } from './types'
 import { chainMove } from '../activities/questions/chainMove'
 import { patternsIn } from './spellings'
 import { partsTaught } from './uses'
+
+const trickyWordNames = new Set(trickyFile.words.map(({ word }) => word.toLowerCase()))
 
 describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s', (_id, pattern) => {
   const hasPattern = (word: Word) => partsTaught(word, pattern).length > 0
@@ -70,6 +73,18 @@ it('writes each sentence and its words the same way', () => {
   for (const { text, words } of allSentences) {
     expect(text.toLowerCase().replace(/[^a-z' ]/g, '').split(' ')).toEqual(words.map((word) => word.text.toLowerCase()))
   }
+})
+
+// *In* and *on* are tricky only until their letters are taught, as *for* and *my* are. After that a child sounds them out.
+it.each(allSentences.map((sentence) => [sentence.id, sentence] as const))('%s lists a tricky word only until a child can sound out its letters', (_id, { pattern, words, trickyWords }) => {
+  const orderOf = (id: string) => allPatterns.findIndex((one) => one.id === id)
+  const listed = trickyWords.map(({ word }) => word.text.toLowerCase())
+  const readable = (text: string) => {
+    const patterns = patternsIn(text, pattern)
+    return patterns.length > 0 && patterns.every((id) => orderOf(id) <= orderOf(pattern))
+  }
+  const tricky = words.map(({ text }) => text.toLowerCase()).filter((text) => trickyWordNames.has(text) && !readable(text))
+  expect([...listed].sort()).toEqual([...new Set(tricky)].sort())
 })
 
 // Early sentences use a few words with patterns taught later, such as the blend in *black*. They may leave those out.

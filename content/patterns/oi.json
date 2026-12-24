@@ -844,7 +844,7 @@
     {
       "id": "oi-10",
       "approval": "approved",
-      "text": "The cowboy can join the king in the pool.",
+      "text": "The cowboy can join the goose in the pool.",
       "pattern": "oi",
       "patternWords": [
         "cowboy",
@@ -854,7 +854,6 @@
         "short-a",
         "short-vowels",
         "ou",
-        "ng",
         "joined",
         "oo",
         "oi"
@@ -864,7 +863,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "cowboy-can-join-king-in-pool"
+        "id": "cowboy-can-join-goose-in-pool"
       },
       "wrong": [
         {
@@ -872,15 +871,15 @@
           "to": "cow",
           "picture": {
             "kind": "drawn",
-            "id": "cow-can-join-king-in-pool"
+            "id": "cow-can-join-goose-in-pool"
           }
         },
         {
-          "from": "king",
-          "to": "queen",
+          "from": "goose",
+          "to": "moose",
           "picture": {
             "kind": "drawn",
-            "id": "cowboy-can-join-queen-in-pool"
+            "id": "cowboy-can-join-moose-in-pool"
           }
         },
         {
@@ -888,7 +887,7 @@
           "to": "car",
           "picture": {
             "kind": "drawn",
-            "id": "cowboy-can-join-king-in-car"
+            "id": "cowboy-can-join-goose-in-car"
           }
         }
       ]

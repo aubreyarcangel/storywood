@@ -701,10 +701,10 @@
         },
         {
           "from": "kid",
-          "to": "king",
+          "to": "cub",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "cub",
             "relation": "in",
             "place": "sandbox"
           }

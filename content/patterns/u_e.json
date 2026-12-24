@@ -351,10 +351,10 @@
       "wrong": [
         {
           "from": "duck",
-          "to": "king",
+          "to": "mule",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "mule",
             "relation": "has",
             "place": "cube"
           }
@@ -577,10 +577,10 @@
       "wrong": [
         {
           "from": "mule",
-          "to": "king",
+          "to": "mouse",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "mouse",
             "relation": "in",
             "place": "bath"
           }
@@ -610,14 +610,14 @@
     {
       "id": "u_e-8",
       "approval": "approved",
-      "text": "The king has a tube.",
+      "text": "The chimp has a tube.",
       "pattern": "u_e",
       "patternWords": [
         "tube"
       ],
       "needs": [
         "short-vowels",
-        "ng",
+        "ch",
         "u_e"
       ],
       "trickyWords": [
@@ -627,17 +627,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "chimp",
         "relation": "has",
         "place": "tube"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "chimp",
+          "from": "chimp",
+          "to": "chick",
           "picture": {
             "kind": "scene",
-            "who": "chimp",
+            "who": "chick",
             "relation": "has",
             "place": "tube"
           }
@@ -647,7 +647,7 @@
           "to": "flute",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "chimp",
             "relation": "has",
             "place": "flute"
           }
@@ -657,7 +657,7 @@
           "to": "cube",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "chimp",
             "relation": "has",
             "place": "cube"
           }
@@ -715,8 +715,8 @@
     },
     {
       "id": "u_e-10",
-      "approval": "approved",
-      "text": "The king and the mule sang a tune.",
+      "approval": "draft",
+      "text": "The pig and the mule sang a tune.",
       "pattern": "u_e",
       "patternWords": [
         "mule",
@@ -735,15 +735,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-and-mule-sang-tune"
+        "id": "pig-and-mule-sang-tune"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "pig",
+          "from": "pig",
+          "to": "dog",
           "picture": {
             "kind": "drawn",
-            "id": "pig-and-mule-sang-tune"
+            "id": "dog-and-mule-sang-tune"
           }
         },
         {
@@ -751,7 +751,7 @@
           "to": "duck",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-duck-sang-tune"
+            "id": "pig-and-duck-sang-tune"
           }
         },
         {
@@ -759,7 +759,7 @@
           "to": "cow",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-cow-sang-tune"
+            "id": "pig-and-cow-sang-tune"
           }
         }
       ]

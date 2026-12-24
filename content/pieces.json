@@ -243,12 +243,6 @@
       "pattern": "o_e"
     },
     {
-      "id": "crown",
-      "word": "crown",
-      "kind": "thing",
-      "pattern": "ou"
-    },
-    {
       "id": "gown",
       "word": "gown",
       "kind": "thing",
@@ -350,13 +344,6 @@
       "word": "lime",
       "kind": "thing",
       "pattern": "i_e",
-      "silly": false
-    },
-    {
-      "id": "king",
-      "word": "king",
-      "kind": "person",
-      "pattern": "ng",
       "silly": false
     },
     {
@@ -727,13 +714,6 @@
       "id": "sheep",
       "word": "sheep",
       "kind": "animal",
-      "pattern": "ee",
-      "silly": false
-    },
-    {
-      "id": "queen",
-      "word": "queen",
-      "kind": "person",
       "pattern": "ee",
       "silly": false
     },
@@ -1382,13 +1362,6 @@
       "silly": false
     },
     {
-      "id": "princess",
-      "word": "princess",
-      "kind": "person",
-      "pattern": "soft_c",
-      "silly": false
-    },
-    {
       "id": "pencil",
       "word": "pencil",
       "kind": "thing",
@@ -1540,6 +1513,13 @@
       "word": "melon",
       "kind": "thing",
       "pattern": "tiger",
+      "silly": false
+    },
+    {
+      "id": "ice",
+      "word": "ice",
+      "kind": "thing",
+      "pattern": "soft_c",
       "silly": false
     }
   ],

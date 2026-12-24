@@ -528,14 +528,16 @@
     {
       "id": "tch-4",
       "approval": "approved",
-      "text": "The king is in the kitchen.",
+      "text": "The cowboy is in the kitchen.",
       "pattern": "tch",
       "patternWords": [
         "kitchen"
       ],
       "needs": [
         "short-vowels",
-        "ng",
+        "ou",
+        "joined",
+        "oi",
         "tch"
       ],
       "trickyWords": [
@@ -544,17 +546,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "cowboy",
         "relation": "in",
         "place": "kitchen"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "queen",
+          "from": "cowboy",
+          "to": "clown",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "clown",
             "relation": "in",
             "place": "kitchen"
           }
@@ -564,7 +566,7 @@
           "to": "car",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "cowboy",
             "relation": "in",
             "place": "car"
           }
@@ -574,7 +576,7 @@
           "to": "pool",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "cowboy",
             "relation": "in",
             "place": "pool"
           }
