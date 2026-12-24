@@ -2,6 +2,7 @@ import { readdirSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
+import { MOST_STARTING_QUESTIONS } from '../src/record/starting-check'
 
 const savedChildren = (page: Page) =>
   page.evaluate(() => JSON.parse(localStorage.getItem('storywood') ?? '{"children":[]}').children)
@@ -13,7 +14,7 @@ test('a new child answers the starting check by ear, and it finds what they have
   await page.getByRole('button', { name: 'Start' }).click()
   const patterns = readdirSync('content/patterns').length
   const thanks = page.getByRole('heading', { name: 'Now I know where we can start.' })
-  for (let asked = 1; asked <= 12 && !(await thanks.isVisible()); asked++) {
+  for (let asked = 1; asked <= MOST_STARTING_QUESTIONS && !(await thanks.isVisible()); asked++) {
     await expect.poll(async () => (await voice.spoken()).length, { intervals: [50] }).toBe(asked)
     // The last answer is thanked in place of another question.
     if (await thanks.isVisible()) break

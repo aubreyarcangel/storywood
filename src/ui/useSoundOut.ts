@@ -13,13 +13,13 @@ export const soundsOf = (word: Word): Speech[] => [
   sayWord(word),
 ]
 
-/** Sounds a word out, one spelling at a time and then whole, and says where it has got to so the letters can light. */
 export interface FirstTry {
   sounds: readonly SoundId[]
   /** Said after it, when it has not made a word. */
   line: string
 }
 
+/** Sounds a word out, one spelling at a time and then whole, and says where it has got to so the letters can light. */
 export function useSoundOut() {
   const [sounding, setSounding] = useState<Sounding>(null)
 

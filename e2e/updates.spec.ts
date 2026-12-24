@@ -44,3 +44,17 @@ test('a new version does not start while progress cannot be saved', async ({ pag
   expect(await isOldPage(page)).toBe(true)
   await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
 })
+
+test('a new version found earlier does not start once the connection is gone', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.goto('/#/pattern/short-a')
+  await publishNewVersion(page)
+  await comeBack(page)
+  await page.route('/', (route) => route.abort())
+  const looked = page.waitForEvent('requestfailed')
+  await page.evaluate(() => void (location.hash = '#/'))
+  await looked
+  await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
+  expect(await isOldPage(page)).toBe(true)
+})
