@@ -4,6 +4,7 @@ import { lines } from '../../content/stories'
 import type { Story, StoryPage } from '../../content/story'
 import type { ReadingMark } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
+import { celebrate } from '../../ui/celebrate'
 import { HearIcon } from '../../ui/icons'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { usePrompt } from '../../ui/usePrompt'
@@ -245,7 +246,10 @@ function Question({
               className={`story-choice${isAnswer ? ' is-answer' : ''}${isMiss ? ' is-miss' : ''}`}
               disabled={isMiss || (session.settled && !isAnswer)}
               aria-label={name}
-              onClick={() => send({ type: 'pick', picture: name })}
+              onClick={({ currentTarget }) => {
+                if (!session.settled && name === question.answer) celebrate(currentTarget, 'picture')
+                send({ type: 'pick', picture: name })
+              }}
             >
               {allMade ? <img src={pictureOf(name)} alt="" onError={() => setFailed(true)} /> : <span aria-hidden="true">{standIn(name)}</span>}
             </button>

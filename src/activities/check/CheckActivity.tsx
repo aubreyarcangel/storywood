@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { buttons, checkLines } from '../../content/lines'
 import type { Pattern } from '../../content/types'
 import { hasPassed, type Answer } from '../../record'
+import { celebrate } from '../../ui/celebrate'
 import { StepsScreen } from '../../ui/StepsScreen'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
@@ -68,6 +69,10 @@ export function CheckActivity({ pattern, round, report, onLeave, onPractice }: P
 
 function Result({ passed, onLeave, onPractice }: { passed: boolean; onLeave(): void; onPractice(): void }) {
   const result = passed ? checkLines.passed : checkLines.missed
+  const sign = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    if (passed) celebrate(sign.current, 'finish')
+  }, [passed])
   // Said from here, because the last question hushes the voice as it goes.
   useEffect(() => {
     void say(sayLine(result))
@@ -75,7 +80,7 @@ function Result({ passed, onLeave, onPractice }: { passed: boolean; onLeave(): v
   }, [result])
   return (
     <>
-      <h1 className="sign">{result}</h1>
+      <h1 className="sign" ref={sign}>{result}</h1>
       <button type="button" className="big-button" onClick={passed ? onLeave : onPractice}>
         {passed ? buttons.wood : buttons.practice}
       </button>

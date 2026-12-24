@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { line } from '../../content/lines'
 import type { ChainStep, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
@@ -8,6 +8,7 @@ import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { chainMove, takesAway } from './chainMove'
+import { sayYes } from './sayYes'
 import type { QuestionProps } from './types'
 
 interface Props extends QuestionProps {
@@ -21,6 +22,7 @@ export function ChainQuestion({ from, step, onAnswer, onDone }: Props) {
   const { at, out, letters } = chainMove(from, word)
   const [rightFirst] = useState(() => Math.random() < 0.5)
   const [wrong, setWrong] = useState<readonly string[]>([])
+  const board = useRef<HTMLDivElement>(null)
   const [made, setMade] = useState(false)
   const { heard, unheard, ask } = usePrompt([sayLine(line('chainAsk', word))], made)
 
@@ -30,7 +32,7 @@ export function ChainQuestion({ from, step, onAnswer, onDone }: Props) {
     if (wrong.length === 0) onAnswer?.(right ? 'right' : 'missed')
     if (right) {
       setMade(true)
-      if ((await say(sayLine(line('yes', word)))) !== 'cut') onDone()
+      if ((await sayYes(word, board.current)) !== 'cut') onDone()
       return
     }
     setWrong([...wrong, choice])
@@ -45,7 +47,7 @@ export function ChainQuestion({ from, step, onAnswer, onDone }: Props) {
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} disabled={made} />
       {decoy === null && !made ? (
-        <div className="board reading" role="group" aria-label={from.text}>
+        <div ref={board} className="board reading" role="group" aria-label={from.text}>
           {[...from.text].map((letter, place) => (
             <button
               type="button"
@@ -60,7 +62,7 @@ export function ChainQuestion({ from, step, onAnswer, onDone }: Props) {
           ))}
         </div>
       ) : (
-        <div className="board reading" data-drop data-made={made || undefined} role="img" aria-label={made ? word.text : from.text}>
+        <div ref={board} className="board reading" data-drop data-made={made || undefined} role="img" aria-label={made ? word.text : from.text}>
           {[...before].map((letter, i) => (
             <span className="board-letter" key={`before-${i}`}>
               {letter}

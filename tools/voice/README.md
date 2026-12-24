@@ -1,7 +1,8 @@
 # The voice
 
 Kokoro-82M v1.0 (Apache 2.0), voice `af_heart`, which the owner chose on 2026-12-23. Everything is recorded ahead of time.
-Nothing is made while a child plays.
+No word or sound of speech is made while a child plays. The only thing that is made then is the chime
+after a right answer, a few plain notes in `src/voice/chime.ts`.
 
 ```sh
 python3.12 -m venv venv && venv/bin/pip install -r tools/voice/requirements.txt && venv/bin/pip install --no-deps misaki==0.9.4

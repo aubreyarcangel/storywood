@@ -51,6 +51,7 @@ stories. A miss can bring a pattern back for practice. It never takes away anyth
 - The first answer is the one that counts, and a question the child could not hear is not scored.
 - A question not yet answered is asked again when the child comes back to the app, such as after the iPad was locked.
 - No timers.
+- A right answer is celebrated for under a second, and the lesson never waits for it. With less motion set on the device, nothing flies. The starting check does not say right or wrong, so it celebrates nothing.
 - Tricky words are taught before they are needed.
 - The owner reads everything a child will read, see or hear before a child does. Nothing is made up while the app runs.
 - A child can do everything alone.

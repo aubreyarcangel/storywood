@@ -6,7 +6,7 @@ import { Letters } from '../../ui/Letters'
 import { usePrompt } from '../../ui/usePrompt'
 import { useSoundOut } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
-import { say } from '../../voice/voice'
+import { sayYes } from './sayYes'
 import type { QuestionProps } from './types'
 
 interface Props extends QuestionProps {
@@ -23,14 +23,14 @@ export function PairQuestion({ shown, asked, lit, onAnswer, onDone }: Props) {
   const [found, setFound] = useState(false)
   const { heard, unheard, ask } = usePrompt([sayLine(line('pairAsk', asked))], found)
 
-  async function choose(word: Word) {
+  async function choose(word: Word, card: Element) {
     if (!heard || found) return
     const right = word.text === asked.text
     if (!missed) onAnswer?.(right ? 'right' : 'missed')
     if (right) {
       setFound(true)
       settle()
-      if ((await say(sayLine(line('yes', asked)))) !== 'cut') onDone()
+      if ((await sayYes(asked, card)) !== 'cut') onDone()
       return
     }
     setMissed(true)
@@ -53,7 +53,7 @@ export function PairQuestion({ shown, asked, lit, onAnswer, onDone }: Props) {
               data-wrong={(!isAsked && missed) || undefined}
               data-hinted={(isAsked && missed && !found) || undefined}
               aria-disabled={!heard}
-              onClick={() => void choose(word)}
+              onClick={({ currentTarget }) => void choose(word, currentTarget)}
             >
               <Letters word={word} lit={missed || found ? lit : undefined} sounding={isAsked ? sounding : null} />
             </button>

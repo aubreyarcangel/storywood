@@ -54,6 +54,33 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await expect(page.locator('[data-wrong]')).toBeVisible()
 })
 
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`a right answer is celebrated, and a wrong one is not (motion: ${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion })
+    const voice = await giveVoice(page)
+    await openAfter(page, 'short-a', 0)
+    const card = page.locator('.word-card')
+    await expect(card.first()).toHaveAttribute('aria-disabled', 'false')
+    const asked = /^Tap (\w+)\.$/.exec((await voice.spoken()).at(-1)!)![1]!
+    await card.filter({ hasNotText: new RegExp(`^${asked}$`) }).click()
+    await expect(page.locator('[data-wrong]')).toBeVisible()
+    await expect(page.locator('.celebration')).toHaveCount(0)
+
+    // Watched for, because it is gone again in under a second.
+    await page.evaluate(() => {
+      new MutationObserver((changes) => {
+        const layer = changes.flatMap(({ addedNodes }) => [...addedNodes]).find((node) => node instanceof Element && node.matches('.celebration'))
+        if (!(layer instanceof Element)) return
+        const flying = [...layer.querySelectorAll('.bit')].filter((bit) => getComputedStyle(bit).animationName !== 'none').length
+        document.body.dataset.celebrated = `${layer.querySelector('.cheer')?.textContent} ${flying} ${getComputedStyle(layer).pointerEvents}`
+      }).observe(document.body, { childList: true })
+    })
+    await button(page, asked).click()
+    await expect(page.locator('body')).toHaveAttribute('data-celebrated', `Yes! ${reducedMotion === 'reduce' ? 0 : 12} none`)
+    await expect(page.locator('.celebration')).toHaveCount(0)
+  })
+}
+
 test('a child who stops partway goes on from there the same day', async ({ page }) => {
   await giveVoice(page)
   await page.goto('/#/pattern/short-a')

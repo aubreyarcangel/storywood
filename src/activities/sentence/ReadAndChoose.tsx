@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Sentence } from '../../content/types'
+import { celebrate } from '../../ui/celebrate'
 import { NextButton } from '../../ui/NextButton'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
@@ -78,7 +79,10 @@ function Pictures({ round, onPlay }: Pick<Props, 'round' | 'onPlay'>) {
             className={classes.filter(Boolean).join(' ')}
             aria-label={choice.meaning}
             disabled={!settled || faded.includes(i) || phase === 'done'}
-            onClick={() => onPlay({ type: 'pick', choice: i })}
+            onClick={({ currentTarget }) => {
+              if (isRight) celebrate(currentTarget, 'picture')
+              onPlay({ type: 'pick', choice: i })
+            }}
           >
             <ScenePicture picture={choice.picture} standIn={!allMade} />
           </button>

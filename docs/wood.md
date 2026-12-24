@@ -7,7 +7,7 @@ The first version is in `src/wood/`. `prototypes/wood/index.html` is the throwaw
 ## Getting around
 
 **The whole wood is on one screen** (the owner's choice, 2026-12-23). Tapping a clearing walks into it, and there each nest
-and the pond are big. Any pattern is two taps away, a child sees everything they have, and more clearings fit later without
+and the pond are big. Any pattern is three taps away, a child sees everything they have, and more clearings fit later without
 hiding any. It also suits made-ahead art: one picture of the wood and one for each clearing. The other version tried was one
 long wood dragged sideways, where far places are off screen.
 
@@ -18,7 +18,7 @@ long wood dragged sideways, where far places are off screen.
 
 | In the wood | Opens | What shows there |
 |---|---|---|
-| A **nest** in a clearing, with a wooden tile saying its pattern | the pattern | An egg, then a creature that grows from baby to grown, as `viewPattern` says |
+| A **nest** in a clearing, with a wooden tile saying its pattern | the pattern, on the second tap. The first says its name and an example, and shows an arrow | An egg, then a creature that grows from baby to grown, as `viewPattern` says |
 | The **pond** in a clearing | sentences, starting from that clearing's patterns | A water lily once one of its sentences has been read right |
 | The **treehouse** | stories | Books to read, and finished ones on the shelf. One that is not ready shows a big and a small person |
 | The **lantern** | nothing; it marks the suggestion | It stands beside the clearing, and once inside, beside the exact nest or pond. If the suggestion is elsewhere, it waits by the way out |
@@ -56,7 +56,7 @@ are on felt the blue of the pond. The felt and thread around the words are made 
 
 ## Judgement, not evidence
 
-All of this is design judgement, to be watched in use: the pond as the home of sentences, the lily, and two taps.
+All of this is design judgement, to be watched in use: the pond as the home of sentences, the lily, and hearing a nest's name before it opens (as Spell Book's page cards do).
 
 ## Still to do
 
@@ -68,6 +68,7 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 ## How it grows to 82 patterns
 
 **The owner chose fuller clearings on 2026-12-24,** over many small clearings or a trail to scroll. The whole wood stays on one screen, and any pattern is two taps away.
+Since then a nest's first tap says its name, which makes it three.
 `prototypes/wood-growth/` shows it with any number of patterns.
 
 - A clearing holds up to 12 nests. Inside, up to four stand as they always have, and more stand in rows as big as the screen allows, below the way out.

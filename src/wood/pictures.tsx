@@ -148,6 +148,16 @@ export function TileArt({ label }: { label: string }) {
   )
 }
 
+/** Shows that a chosen nest opens with another tap. It is the arrow of the Next button. */
+export function GoArt() {
+  return (
+    <g className="go">
+      <circle r="35" />
+      <path d="M-16 0h31M3-13 16 0 3 13" />
+    </g>
+  )
+}
+
 export function PondArt({ lily }: { lily: boolean }) {
   return (
     <>
