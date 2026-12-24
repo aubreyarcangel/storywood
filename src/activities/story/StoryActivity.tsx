@@ -7,7 +7,7 @@ import { BackToWood } from '../../ui/BackToWood'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
-import { standIn, thingsOn } from './pictures'
+import { pagePicture, pictureOf, standIn, thingsOn } from './pictures'
 import { advance, newSession, resumed, type StoryEvent, type StorySession } from './session'
 import { StoryText } from './StoryText'
 import './story.css'
@@ -120,14 +120,19 @@ function Book({
   const page = story.pages[session.page]
   // Turning the page stops the voice, so it never reads one page over another.
   useEffect(() => hush, [session.page, session.stage])
+  // The next picture is fetched early, so that turning the page shows it at once.
+  const upNext = pictureOf(pagePicture(story, session.stage === 'pictures' ? session.page + 1 : 0))
+  useEffect(() => {
+    if (upNext) new Image().src = upNext
+  }, [upNext])
   if (!page) return null
   const withPictures = session.stage === 'pictures'
   const last = session.page === story.pages.length - 1
   return (
-    <section className="story-book" aria-label={story.title}>
+    <section className={`story-book${withPictures ? ' has-pictures' : ''}`} aria-label={story.title}>
       <div className="story-leaf is-picture">
         {withPictures ? (
-          <StandInScene key={session.page} page={page} />
+          <Scene key={session.page} page={page} picture={pictureOf(pagePicture(story, session.page))} />
         ) : (
           <div className="story-frame is-empty">
             <p>{lines.picturesLater}</p>
@@ -157,7 +162,8 @@ function Book({
   )
 }
 
-function StandInScene({ page }: { page: StoryPage }) {
+function Scene({ page, picture }: { page: StoryPage; picture: string | undefined }) {
+  if (picture) return <img className="story-scene" src={picture} alt={page.picture} />
   return (
     <div className="story-frame" role="img" aria-label={page.picture}>
       {thingsOn(page).map((name) => (
@@ -216,6 +222,10 @@ function Question({
     )
   }
 
+  const choices = session.choices[session.question] ?? []
+  // A made picture among stand-ins would stand out, so a question shows one kind or the other.
+  const allMade = choices.every(pictureOf)
+
   return (
     <section className="story-question">
       <div className="story-ask">
@@ -225,7 +235,7 @@ function Question({
         <h1>{question.ask}</h1>
       </div>
       <div className="story-choices">
-        {session.choices[session.question]?.map((name) => {
+        {choices.map((name) => {
           const isAnswer = session.settled && name === question.answer
           const isMiss = session.misses.includes(name)
           return (
@@ -237,7 +247,7 @@ function Question({
               aria-label={name}
               onClick={() => send({ type: 'pick', picture: name })}
             >
-              <span aria-hidden="true">{standIn(name)}</span>
+              {allMade ? <img src={pictureOf(name)} alt="" /> : <span aria-hidden="true">{standIn(name)}</span>}
             </button>
           )
         })}

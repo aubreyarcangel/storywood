@@ -24,7 +24,7 @@ const LANDS: Record<ClearingId, Land> = {
 
 /** Fetches what the other screens show, so that a clearing is not empty for a moment when a child walks in. */
 export function fetchAhead(clearings: Iterable<ClearingId>) {
-  new Image().src = fileOf('treehouse-inside')
+  new Image().src = fileOf('treehouse-room')
   for (const clearing of clearings) new Image().src = fileOf(`inside-${LANDS[clearing]}`)
 }
 
