@@ -4,13 +4,41 @@ A phonics and reading app for early elementary children (kindergarten to about s
 inspired by three earlier web games: Spell Book, Story Time and Word Magic. What each one does, and what is worth
 carrying over, is in `docs/research/source-games.md`. Take ideas from them, not code.
 
-**Status:** planning. No stack, architecture or visual direction has been chosen. Do not start building the app until
-the design interview is finished and its decisions are recorded here.
+**Status:** building the first version. The owner approved `docs/plan.md` on 2026-12-23. It holds every decision from the
+design interview, so read it first.
 
 ## Rules
 
 - **This repository is public.** Never commit a real name, a school, a teacher, or anything about a particular child:
   not in code, docs, commits, issues or pull requests. Write "the child".
+
+- **A child sees only what the owner has read.** Words, sentences and stories live in `content/` as data. Each file says
+  whether the owner has approved it. Do not write child-facing text anywhere else.
+
+- **Nothing in a story is negative**, in its words, questions or pictures. `content/README.md` says what that covers.
+
+## Code
+
+`npm run dev` runs the app. `npm run check` runs the types, lint, unit tests and build. `npm run e2e` plays through the app
+at iPad and phone size. Run both before pushing.
+`npm run one-page` builds a page that can be hosted anywhere, in `dist-page/`, to share before there is a live site.
+`npm run voice:list` prints everything to record for the pattern lessons.
+
+| Folder | What it holds |
+|---|---|
+| `src/content/` | The shape of the content (`types.ts`), how a word is written (`word.ts`) and the loaders. Nothing outside this folder opens a file in `content/` |
+| `src/record/` | The reading record's rules, with no screen code (`docs/reading-record.md`). `save.ts` is the only module that saves |
+| `src/voice/` | `say(sayWord(word))`, `saySound`, `sayLine`. It answers whether the child heard it |
+| `src/activities/` | `pattern/`, `sentence/` and `story/`, the `starting-check/`, and `check/` for the later checks. `questions/` is shared. Each takes `ActivityProps` and knows nothing of the others |
+| `src/children/` | Choosing and adding a child, and the page for grown-ups: names, removing, backup |
+| `src/wood/` | The wood |
+| `src/ui/` | Shared pieces, such as `SoundedWord`, and the colors and sizes in `base.css` |
+| `src/app/` | Joins them together: addresses, the catalog the rules read, and what activities report going into the record |
+| `tools/pictures/` | `npm run pictures` cuts sheets of made pictures into pieces with see-through backgrounds |
+
+- Content marked `draft` is left out of the live site and shown everywhere else. The live site cannot be built while a file every activity shares, such as `lines.json`, is a draft. Only the owner's yes makes it `approved`.
+- Report only a child's first answer to a question, as `unheard` when `say` did not answer `heard`. The record's rules decide
+  what it is worth.
 
 ## Skills
 
@@ -23,5 +51,4 @@ Sources, versions and how to update them are in `third_party/README.md`.
 
 ## Domain docs
 
-One context: terms go in `GLOSSARY.md` and hard-to-reverse decisions in `docs/adr/`. Both are created when the first
-term or decision is settled. Use the glossary's words in code, tests and issues.
+One context: terms go in `GLOSSARY.md` and hard-to-reverse decisions in `docs/adr/`. Use the glossary's words in code, tests and issues.

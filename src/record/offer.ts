@@ -1,0 +1,144 @@
+import type { Catalog, PatternEntry, PatternId, SentenceEntry, SentenceId, StoryEntry, StoryId } from './catalog'
+import type { Day } from './day'
+import { checkDueOn, isCheckDue, own, STEPS_TO_KNOWN, type ReadingRecord } from './record'
+
+/** The lantern offers no more checks than this in a day. The rest wait, and a child can still choose them. */
+export const CHECKS_SUGGESTED_A_DAY = 2
+/** After this many new patterns in a day, the lantern prefers reading. */
+export const NEW_PATTERNS_SUGGESTED_A_DAY = 2
+/** How many of a pattern's sentences the lantern offers before moving on. */
+export const SENTENCES_BEFORE_MOVING_ON = 3
+
+export interface PatternView {
+  state: 'new' | 'met' | 'known'
+  /** `baby` from hatching, `growing` once remembered on a later day, `grown` when known. */
+  creature: 'egg' | 'baby' | 'growing' | 'grown'
+  checkDue: boolean
+  wantsPractice: boolean
+}
+
+/** What to show for one pattern. Nothing in it ever goes backwards except the two offers at the end. */
+export function viewPattern(record: ReadingRecord, id: PatternId, today: Day): PatternView {
+  const pattern = own(record.patterns, id)
+  if (!pattern) return { state: 'new', creature: 'egg', checkDue: false, wantsPractice: false }
+  const creature =
+    pattern.steps >= STEPS_TO_KNOWN ? 'grown' : pattern.steps > 0 ? 'growing' : pattern.finishedOn ? 'baby' : 'egg'
+  return {
+    state: pattern.knownOn ? 'known' : 'met',
+    creature,
+    checkDue: isCheckDue(pattern, today),
+    wantsPractice: pattern.wantsPractice,
+  }
+}
+
+/** Which check comes next, counted so that a new one, or another try after a miss, can ask about other words. */
+export const checkRound = (record: ReadingRecord, id: PatternId): number => own(record.patterns, id)?.checks ?? 0
+
+export interface Readiness {
+  /** When false, offer it for reading with a grown-up. Never lock it. */
+  ready: boolean
+  patternsNotMet: PatternId[]
+  /** Teach these before the child starts reading, ready or not. */
+  trickyWordsToTeach: string[]
+}
+
+export function readinessOf(
+  record: ReadingRecord,
+  item: Pick<SentenceEntry | StoryEntry, 'patterns' | 'trickyWords'>,
+): Readiness {
+  const patternsNotMet = item.patterns.filter((id) => !own(record.patterns, id))
+  return {
+    ready: patternsNotMet.length === 0,
+    patternsNotMet,
+    trickyWordsToTeach: item.trickyWords.filter((word) => !own(record.trickyWords, word)),
+  }
+}
+
+/** Finished stories, newest first. */
+export function shelfOf(record: ReadingRecord): StoryId[] {
+  return Object.entries(record.stories)
+    .sort(([, a], [, b]) => compare(b.finishedOn, a.finishedOn))
+    .map(([id]) => id)
+}
+
+export type Suggestion =
+  | { activity: 'pattern'; pattern: PatternId; why: 'learn' | 'finish' | 'practice' | 'check' }
+  | { activity: 'sentence'; sentence: SentenceId; why: 'read' }
+  | { activity: 'story'; story: StoryId; why: 'read' | 'read again' }
+
+/** The one next thing the lantern lights. Undefined only when the catalog has no patterns. */
+export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Suggestion | undefined {
+  const met = catalog.patterns.flatMap((entry) => {
+    const pattern = own(record.patterns, entry.id)
+    return pattern ? [{ id: entry.id, ...pattern }] : []
+  })
+
+  const unfinished = met.find((p) => p.metBy === 'lesson' && !p.finishedOn)
+  if (unfinished) return { activity: 'pattern', pattern: unfinished.id, why: 'finish' }
+
+  const wanted = met.find((p) => p.wantsPractice)
+  if (wanted) return { activity: 'pattern', pattern: wanted.id, why: 'practice' }
+
+  const checkedToday = met.filter((p) => p.checkedOn === today).length
+  if (checkedToday < CHECKS_SUGGESTED_A_DAY) {
+    const due = met.filter((p) => isCheckDue(p, today)).sort((a, b) => compare(checkDueOn(a)!, checkDueOn(b)!))[0]
+    if (due) return { activity: 'pattern', pattern: due.id, why: 'check' }
+  }
+
+  // Reading follows the newest pattern. What is left of older ones comes after a story and new patterns.
+  const newest = [...met].reverse().sort((a, b) => compare(b.metOn, a.metOn))[0]
+  const itsSentences = catalog.sentences.filter((s) => s.home === newest?.id)
+  const read = itsSentences.filter((s) => own(record.sentences, s.id)?.rightOn).length
+  const toRead = itsSentences.find((s) => isNextToRead(record, s, today))
+  if (toRead && read < SENTENCES_BEFORE_MOVING_ON) return { activity: 'sentence', sentence: toRead.id, why: 'read' }
+
+  const story = catalog.stories.find((s) => !own(record.stories, s.id) && readinessOf(record, s).ready)
+  if (story) return { activity: 'story', story: story.id, why: 'read' }
+
+  const nextNew = catalog.patterns.find((p) => !own(record.patterns, p.id))
+  const learnedToday = met.filter((p) => p.metBy === 'lesson' && p.metOn === today).length
+  if (nextNew && learnedToday < NEW_PATTERNS_SUGGESTED_A_DAY) return learn(nextNew)
+
+  const sentence = catalog.sentences.find((s) => isNextToRead(record, s, today))
+  if (sentence) return { activity: 'sentence', sentence: sentence.id, why: 'read' }
+
+  if (nextNew) return learn(nextNew)
+
+  const reread = catalog.stories
+    .flatMap((s) => {
+      const read = own(record.stories, s.id)
+      return read && read.lastReadOn < today ? [{ id: s.id, lastReadOn: read.lastReadOn }] : []
+    })
+    .sort((a, b) => compare(a.lastReadOn, b.lastReadOn))[0]
+  if (reread) return { activity: 'story', story: reread.id, why: 'read again' }
+
+  const stalest = longestLeft(met)[0]
+  return stalest && { activity: 'pattern', pattern: stalest.id, why: 'practice' }
+}
+
+/** Met patterns for the warm-up before a lesson: those that want practice, then those left alone the longest. */
+export function warmUpFor(record: ReadingRecord, catalog: Catalog, before: PatternId, count = 2): PatternId[] {
+  const others = catalog.patterns.flatMap(({ id }) => {
+    const pattern = own(record.patterns, id)
+    return pattern && id !== before ? [{ id, ...pattern }] : []
+  })
+  return longestLeft(others)
+    .sort((a, b) => Number(b.wantsPractice) - Number(a.wantsPractice))
+    .slice(0, count)
+    .map((p) => p.id)
+}
+
+const learn = (pattern: PatternEntry): Suggestion => ({ activity: 'pattern', pattern: pattern.id, why: 'learn' })
+
+/** Ready and not yet read right. One missed today waits for another day, so it is not offered twice in a row. */
+function isNextToRead(record: ReadingRecord, sentence: SentenceEntry, today: Day): boolean {
+  const read = own(record.sentences, sentence.id)
+  return !read?.rightOn && read?.lastReadOn !== today && readinessOf(record, sentence).ready
+}
+
+function longestLeft<T extends { metOn: Day; practicedOn?: Day; checkedOn?: Day }>(patterns: readonly T[]): T[] {
+  const lastTouched = (p: T) => [p.metOn, p.practicedOn ?? '', p.checkedOn ?? ''].sort().at(-1)!
+  return [...patterns].sort((a, b) => compare(lastTouched(a), lastTouched(b)))
+}
+
+const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)

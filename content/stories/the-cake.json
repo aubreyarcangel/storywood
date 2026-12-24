@@ -1,0 +1,20 @@
+{
+  "id": "the-cake",
+  "title": "The Cake",
+  "approval": "approved",
+  "source": "Story Time, the book with pig, hen, fox and dish. Words unchanged.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e"],
+  "trickyWords": ["a", "the", "I", "said", "have", "some"],
+  "pages": [
+    { "text": "The pig made a big cake.", "picture": "A pig in a kitchen, proud of a big cake" },
+    { "text": "The pig set the cake on the dish.", "picture": "The pig sets the cake on a dish" },
+    { "text": "The hen came. \"Can I have some?\"", "picture": "A hen looks up at the cake on its dish" },
+    { "text": "The fox came. \"Can I have some?\"", "picture": "A fox joins the hen beside the cake" },
+    { "text": "\"Yes! Take some!\" said the pig.", "picture": "The pig, the hen and the fox share the cake" }
+  ],
+  "questions": [
+    { "ask": "Who made the cake?", "answer": "pig", "wrong": ["hen", "fox", "dog"] },
+    { "ask": "Where did the cake go?", "answer": "dish", "wrong": ["bed", "log", "box"] },
+    { "ask": "Who came first?", "answer": "hen", "wrong": ["fox", "pig", "cat"] }
+  ]
+}

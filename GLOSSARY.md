@@ -1,0 +1,88 @@
+# Storywood
+
+The words this project uses for teaching a child to read. Use them in code, tests and issues.
+
+## People
+
+**Child**:
+The person learning to read. One device can hold several children, each with their own reading record.
+_Avoid_: User, player, student, kid
+
+**Grown-up**:
+An adult who sets the app up, looks at progress or listens to a child read.
+_Avoid_: Parent, teacher, admin
+
+## Learning
+
+**Pattern**:
+One spelling-to-sound rule taught as a unit, such as magic e with o (*hope*) or *sh* (*ship*).
+_Avoid_: Page, lesson, skill, level
+
+**Activity**:
+One of the three kinds of practice: working with a pattern, reading and building a sentence, or reading a story.
+_Avoid_: Game, mode
+
+**Reading record**:
+Everything the app knows about what one child has learned. There is one per child, and every activity reads and adds to it.
+_Avoid_: Save, profile, score
+
+**Met**:
+Said of a pattern the child has been taught at least once.
+_Avoid_: Seen, started, unlocked
+
+**Known**:
+Said of a pattern the child has shown they remember on later days. Once known, a pattern stays known.
+_Avoid_: Mastered, passed, complete
+
+**Starting check**:
+A few questions, answered once by tapping, that find where a new child begins. The patterns it finds count as met, not
+known.
+_Avoid_: Placement test, assessment
+
+**Check**:
+A few questions on a met pattern, on a later day than it was last practiced.
+_Avoid_: Quiz, test, review
+
+**Suggestion**:
+The one next thing the app offers a child, from any activity. The child may always choose something else.
+_Avoid_: Next level, assignment, quest
+
+**Ready**:
+Said of a sentence or story whose every pattern the child has already met. One that is not ready is offered for reading with a grown-up, never locked.
+_Avoid_: Unlocked, available
+
+**Tricky word**:
+A common word the child cannot yet sound out, such as *said*. It is taught by itself before a sentence or story uses it.
+_Avoid_: Sight word, heart word
+
+**Read-to-me**:
+An optional moment before a story when the child fetches someone to read aloud to, who can mark how it went.
+_Avoid_: Test, assessment
+
+## Rewards
+
+**Wood**:
+The place a child wanders through to reach every activity, and where everything they earn lives. Each child has their own.
+_Avoid_: Map, home, hub, world
+
+**Clearing**:
+The part of the wood that holds one family of patterns and the creatures hatched there.
+_Avoid_: Level, zone, group
+
+**Lantern**:
+The light in the wood that marks the current suggestion.
+_Avoid_: Arrow, hint, next button
+
+**Treehouse**:
+The part of the wood where stories are read and the shelf stands.
+_Avoid_: Library
+
+**Creature**:
+An animal that hatches when a child first finishes a pattern, or first passes a check on one the starting check found, and
+grows as the pattern becomes known. It is never sad and
+never leaves.
+_Avoid_: Pet, character, prize
+
+**Shelf**:
+Where the stories a child has finished are kept to read again.
+_Avoid_: Library, collection

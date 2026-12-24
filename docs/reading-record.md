@@ -1,0 +1,66 @@
+# How the reading record works
+
+The rules are in `src/record/`, and this page says why they are what they are. The plan sets the aim. The numbers are design
+judgement, chosen on 2026-12-23, and each is one constant that can be changed.
+
+## Knowing a pattern
+
+- A pattern is **met** when its lesson step ends, or when the starting check finds it.
+- The first check comes 1 day after the first lesson is finished, then 2, 4, 7, 14 and 30 days after the last one passed. After
+  that it comes every 30 days.
+- It is **known** at the third step, so 7 days after the lesson at the soonest. Checks go on after that, because a
+  pattern can still be forgotten.
+- A check has six questions, two each of pairs, chain steps and spelling, and allows one miss. The words change from one
+  check to the next. Leaving partway counts for nothing. A missed check takes nothing away. The pattern asks for practice, and the check
+  is offered again the next day.
+- **Reading counts too.** Once a check is due, three different sentences or stories read right stand in for it. Reading
+  alone cannot make a pattern known. At least one real check must be passed, because a picture can be guessed.
+- A story is one reading when two of its three questions are right. The questions test understanding, so that shows only
+  that it was really read. If someone listened and marked it, the mark decides: smooth is worth a whole check, and help
+  is worth nothing. A step the story had already completed stays, because nothing earned is taken away.
+- Words the child tapped to hear, and anything read with a grown-up, earn nothing and cost nothing.
+- Two misreadings in a row bring a pattern back for practice.
+
+Spacing practice out is well supported, but no study tested this schedule. It is close to Spell Book's, which children have
+used.
+
+## The suggestion
+
+The first of these that applies:
+
+1. A lesson left unfinished.
+2. A pattern that wants practice.
+3. A check that is due, up to two a day.
+4. A sentence for the newest pattern, until three have been read right.
+5. A ready story not read yet.
+6. The next new pattern, up to two a day.
+7. Any other ready sentence.
+8. The next new pattern, even after two.
+9. The story read longest ago, then the pattern left alone the longest.
+
+A pattern stopped partway goes on from the same step for the rest of that day. On a later day it starts from the warm-up and the
+lesson again, because by then they are worth hearing again. What was learned is kept either way.
+
+These limits shape only what the lantern lights. A child can always choose anything.
+
+## The starting check
+
+It goes through the patterns in order. Two right answers find a pattern, two misses do not, and it ends at the second pattern not
+found. A beginner answers four questions. With six patterns, nobody answers more than eighteen, and a strong reader answers about
+twelve. Each question has three choices, so guessing rarely finds a pattern. It does not say whether an answer was right.
+Each find is saved at once, so leaving early keeps it. A child who left before the first answer can still have it, from the page for grown-ups.
+
+A pattern found this way is met, not known. Its first check comes the next day, and passing it hatches the creature.
+
+## Saving
+
+- Everything is in the browser's local storage, under one key. A backup file holds every child on the device, names
+  included, so it belongs with the grown-up and never in this repository.
+- Restoring a backup joins it with what is there and keeps the furthest of each. A child is matched by a hidden id, so a
+  child set up separately on two devices comes back as two children.
+- If the device will not save, or the saved file is damaged or from a newer app, play goes on and `problem` says what a
+  grown-up should be told.
+- **Safari deletes a site's saved data after seven days of Safari use without a visit.** An app added to the home screen
+  counts its own days, so it is not expected to happen there
+  ([WebKit, 2020](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)). Ask grown-ups to add
+  Storywood to the home screen, and to do it before play starts, because the browser and the home screen keep separate progress.

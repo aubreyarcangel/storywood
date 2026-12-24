@@ -1,0 +1,129 @@
+import '../../ui/steps.css'
+import { useState } from 'react'
+import { findPattern, patterns, sentences } from '../../content'
+import type { Pattern } from '../../content/types'
+import { dayOf, hasMet, placeIn, warmUpFor, type ReadingRecord } from '../../record'
+import { BackToWood } from '../../ui/BackToWood'
+import { Trail } from '../../ui/Trail'
+import { TrickyWordCard } from '../../ui/TrickyWordCard'
+import { PairQuestion } from '../questions/PairQuestion'
+import { SpellingQuestion } from '../questions/SpellingQuestion'
+import type { ActivityProps } from '../types'
+import { EndStep } from './EndStep'
+import { ChainScreen, EachInTurn, EachQuestion } from './inTurn'
+import { LessonStep } from './LessonStep'
+import { lastSentence, planSteps, type Step } from './plan'
+import { ReadStep } from './ReadStep'
+import { SentenceStep } from './SentenceStep'
+import { shuffle } from '../shuffle'
+
+interface Props extends ActivityProps {
+  pattern: Pattern
+}
+
+/** One pattern, from its lesson to a sentence that uses it. Each sitting picks its chains and words afresh. */
+export function PatternActivity(props: Props) {
+  const [sitting, setSitting] = useState(1)
+  return <Sitting key={sitting} {...props} onAgain={() => setSitting(sitting + 1)} />
+}
+
+function Sitting({ pattern, record, report, onLeave, onAgain }: Props & { onAgain: () => void }) {
+  // Planned once, so that what the child does along the way does not change the steps under them.
+  const [steps] = useState(() => plan(pattern, record))
+  const lessonAt = steps.findIndex(({ kind }) => kind === 'lesson')
+  // A child who stopped partway today goes on from there.
+  const [at, setAt] = useState(() => {
+    const stepsDone = placeIn(record, pattern.id, dayOf(new Date()))
+    return stepsDone === undefined ? 0 : Math.min(lessonAt + 1 + stepsDone, steps.length - 1)
+  })
+  const step = steps[at]
+
+  function finishStep() {
+    if (step?.kind === 'lesson') report({ type: 'pattern taught', pattern: pattern.id })
+    else if (at === steps.length - 1) report({ type: 'pattern finished', pattern: pattern.id })
+    else if (at > lessonAt) report({ type: 'pattern paused', pattern: pattern.id, stepsDone: at - lessonAt })
+    setAt(at + 1)
+  }
+
+  return (
+    <main className="in-steps">
+      <header>
+        <BackToWood onLeave={onLeave} />
+        <Trail done={at} of={steps.length} name="steps" />
+      </header>
+      {step ? (
+        <StepScreen
+          key={at}
+          step={step}
+          pattern={pattern}
+          onTrickyTaught={(word) => report({ type: 'tricky word taught', word })}
+          onDone={finishStep}
+        />
+      ) : (
+        <EndStep pattern={pattern} onAgain={onAgain} onLeave={onLeave} />
+      )}
+    </main>
+  )
+}
+
+function plan(pattern: Pattern, record: ReadingRecord): Step[] {
+  const warmUpFrom = warmUpFor(record, { patterns, sentences: [], stories: [] }, pattern.id).flatMap(
+    (id) => findPattern(id) ?? [],
+  )
+  return planSteps({
+    pattern,
+    warmUpFrom,
+    ...lastSentence(pattern, sentences, (id) => hasMet(record, id)),
+    isTaught: (word) => Object.hasOwn(record.trickyWords, word),
+    shuffle,
+  })
+}
+
+interface StepProps {
+  step: Step
+  pattern: Pattern
+  onTrickyTaught: (word: string) => void
+  onDone: () => void
+}
+
+function StepScreen({ step, pattern, onTrickyTaught, onDone }: StepProps) {
+  switch (step.kind) {
+    case 'warm-up':
+    case 'pair':
+      return (
+        <EachQuestion items={step.items} onDone={onDone}>
+          {(item, question) => (
+            <PairQuestion {...item} {...question} lit={step.kind === 'pair' ? pattern.sounds : undefined} />
+          )}
+        </EachQuestion>
+      )
+    case 'lesson':
+      return <LessonStep pattern={pattern} onDone={onDone} />
+    case 'chain':
+      return <ChainScreen chain={step.chain} onDone={onDone} />
+    case 'read':
+      return <ReadStep words={step.words} lit={pattern.sounds} onDone={onDone} />
+    case 'spelling':
+      return (
+        <EachQuestion items={step.words} onDone={onDone}>
+          {(spelling, question) => <SpellingQuestion spelling={spelling} {...question} />}
+        </EachQuestion>
+      )
+    case 'tricky':
+      return (
+        <EachInTurn items={step.words} onDone={onDone}>
+          {(tricky, next) => (
+            <TrickyWordCard
+              tricky={tricky}
+              onNext={(heard) => {
+                if (heard) onTrickyTaught(tricky.word.text)
+                next()
+              }}
+            />
+          )}
+        </EachInTurn>
+      )
+    case 'sentence':
+      return <SentenceStep sentence={step.sentence} together={step.together} lit={pattern.sounds} onDone={onDone} />
+  }
+}

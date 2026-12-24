@@ -1,0 +1,31 @@
+/** The reading record: what each child knows, what to offer next, and saving it. See `docs/reading-record.md`. */
+export type { Catalog, PatternEntry, PatternId, SentenceEntry, SentenceId, StoryEntry, StoryId } from './catalog'
+export { dayOf, type Day } from './day'
+export {
+  addToRecord,
+  CHECK_QUESTIONS,
+  emptyRecord,
+  hasMet,
+  hasPassed,
+  placeIn,
+  type Answer,
+  type ReadingMark,
+  type ReadingRecord,
+  type RecordEvent,
+  type SentenceRecord,
+  type StoryRecord,
+} from './record'
+export { nextInStartingCheck, type StartingCheckAnswer, type StartingCheckStep } from './starting-check'
+export { openSaving, type Saving, type SavingState } from './save'
+export type { Child } from './saved-file'
+export {
+  checkRound,
+  readinessOf,
+  shelfOf,
+  suggest,
+  viewPattern,
+  warmUpFor,
+  type PatternView,
+  type Readiness,
+  type Suggestion,
+} from './offer'

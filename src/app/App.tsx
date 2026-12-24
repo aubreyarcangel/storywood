@@ -1,0 +1,86 @@
+import { CheckActivity } from '../activities/check/CheckActivity'
+import { PatternActivity } from '../activities/pattern/PatternActivity'
+import { SentenceActivity } from '../activities/sentence/SentenceActivity'
+import { StartingCheck } from '../activities/starting-check/StartingCheck'
+import { Stories } from '../activities/story/Stories'
+import type { ActivityProps } from '../activities/types'
+import { Children } from '../children/Children'
+import { GrownUps } from '../children/GrownUps'
+import { WhoIsReading } from '../children/WhoIsReading'
+import { findPattern, patterns } from '../content'
+import { checkRound, dayOf, emptyRecord, hasMet, suggest, viewPattern } from '../record'
+import { Clearing } from '../wood/Clearing'
+import { clearingsIn, isClearing } from '../wood/clearings'
+import { lanternSpot } from '../wood/lanternSpot'
+import { Wood } from '../wood/Wood'
+import { go, type Route, useRoute } from './route'
+import { catalog, saving, useSaving } from './saving'
+import { useToday } from './useToday'
+
+const nothingYet = emptyRecord()
+
+const clearings = clearingsIn(patterns)
+
+export function App() {
+  const route = useRoute()
+  const today = useToday()
+  const { children, current: child } = useSaving()
+  const record = child?.record ?? nothingYet
+
+  const activity: ActivityProps = {
+    record,
+    report: saving.record,
+    onLeave: () => go({ place: 'wood' }),
+  }
+
+  if (route.place === 'sentences') {
+    const home = route.id && findPattern(route.id)
+    const leave = () => go(home ? { place: 'clearing', id: home.clearing } : { place: 'wood' })
+    return <SentenceActivity key={route.id} {...activity} onLeave={leave} pattern={route.id} />
+  }
+  if (route.place === 'treehouse' || route.place === 'story') {
+    return <Stories {...activity} storyId={route.place === 'story' ? route.id : null} go={go} />
+  }
+  if (route.place === 'pattern' || route.place === 'check') {
+    const pattern = findPattern(route.id)
+    if (pattern) {
+      const backToClearing = () => go({ place: 'clearing', id: pattern.clearing })
+      if (route.place === 'check' && hasMet(record, pattern.id)) {
+        return (
+          <CheckActivity
+            key={pattern.id}
+            pattern={pattern}
+            round={checkRound(record, pattern.id)}
+            report={saving.record}
+            onLeave={backToClearing}
+            onPractice={() => go({ place: 'pattern', id: pattern.id })}
+          />
+        )
+      }
+      return <PatternActivity key={pattern.id} {...activity} onLeave={backToClearing} pattern={pattern} />
+    }
+  }
+  if (route.place === 'starting-check') return <StartingCheck key={child?.id} {...activity} />
+  if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />
+  // A new device asks who is reading before it shows a wood.
+  if (route.place === 'children' || children.length === 0 || !child) return <Children onGo={go} />
+
+  const lantern = lanternSpot(suggest(record, catalog, today), catalog, patterns)
+  /** A nest whose check is due opens the check, unless the child was asked to practice first. */
+  const goFromClearing = (to: Route) => {
+    const view = to.place === 'pattern' ? viewPattern(record, to.id, dayOf(new Date())) : undefined
+    go(to.place === 'pattern' && view?.checkDue && !view.wantsPractice ? { place: 'check', id: to.id } : to)
+  }
+  if (route.place === 'clearing' && isClearing(route.id)) {
+    const inside = clearings.get(route.id)
+    if (inside) {
+      return <Clearing key={route.id} clearing={route.id} patterns={inside} catalog={catalog} childId={child.id} record={record} today={today} lantern={lantern} onGo={goFromClearing} />
+    }
+  }
+  return (
+    <>
+      <Wood patterns={patterns} catalog={catalog} record={record} today={today} lantern={lantern} onGo={go} />
+      <WhoIsReading onGo={go} />
+    </>
+  )
+}

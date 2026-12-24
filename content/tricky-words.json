@@ -1,0 +1,155 @@
+{
+  "approval": "draft",
+  "words": [
+    {
+      "word": "the",
+      "parts": "th:dh e:uh",
+      "odd": [
+        "e"
+      ],
+      "line": "The e says uh."
+    },
+    {
+      "word": "a",
+      "parts": "a:uh",
+      "odd": [
+        "a"
+      ],
+      "line": "It says uh."
+    },
+    {
+      "word": "and",
+      "parts": "a n d",
+      "odd": [],
+      "line": "Say it all as one word."
+    },
+    {
+      "word": "is",
+      "parts": "i s:z",
+      "odd": [
+        "s"
+      ],
+      "line": "The s says zzz."
+    },
+    {
+      "word": "his",
+      "parts": "h i s:z",
+      "odd": [
+        "s"
+      ],
+      "line": "The s says zzz."
+    },
+    {
+      "word": "has",
+      "parts": "h a s:z",
+      "odd": [
+        "s"
+      ],
+      "line": "The s says zzz."
+    },
+    {
+      "word": "to",
+      "parts": "t o:oo",
+      "odd": [
+        "o"
+      ],
+      "line": "The o says oo."
+    },
+    {
+      "word": "I",
+      "parts": "I:igh",
+      "odd": [
+        "I"
+      ],
+      "line": "It says its own name, and it is always a big letter."
+    },
+    {
+      "word": "was",
+      "parts": "w a:uh s:z",
+      "odd": [
+        "a",
+        "s"
+      ],
+      "line": "The a says uh and the s says zzz."
+    },
+    {
+      "word": "said",
+      "parts": "s ai:e d",
+      "odd": [
+        "ai"
+      ],
+      "line": "The a and i together say eh."
+    },
+    {
+      "word": "of",
+      "parts": "o:uh f:v",
+      "odd": [
+        "o",
+        "f"
+      ],
+      "line": "The o says uh and the f says vvv."
+    },
+    {
+      "word": "you",
+      "parts": "you:you",
+      "odd": [
+        "ou"
+      ],
+      "line": "It sounds like the letter u."
+    },
+    {
+      "word": "no",
+      "parts": "n o:oh",
+      "odd": [
+        "o"
+      ],
+      "line": "The o says its name."
+    },
+    {
+      "word": "from",
+      "parts": "f r o:uh m",
+      "odd": [
+        "o"
+      ],
+      "line": "The o says uh."
+    },
+    {
+      "word": "are",
+      "parts": "are:ar",
+      "odd": [
+        "a",
+        "e"
+      ],
+      "line": "It sounds like the letter r."
+    },
+    {
+      "word": "have",
+      "parts": "h a ve:v",
+      "odd": [
+        "e"
+      ],
+      "line": "There is an e, but the a says aaa."
+    },
+    {
+      "word": "some",
+      "parts": "s o_e:u m",
+      "odd": [
+        "o",
+        "e"
+      ],
+      "line": "There is an e, but the o says uh."
+    },
+    {
+      "word": "in",
+      "parts": "i n",
+      "odd": [],
+      "line": "You can sound it out: in."
+    },
+    {
+      "word": "on",
+      "parts": "o n",
+      "odd": [],
+      "line": "You can sound it out: on."
+    }
+  ]
+}

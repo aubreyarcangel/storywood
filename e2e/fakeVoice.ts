@@ -1,0 +1,42 @@
+import type { Page } from '@playwright/test'
+
+/** Test browsers have no voice, so this one speaks at once. `spoken` lists what the child was told. */
+export async function giveVoice(page: Page): Promise<{ spoken: () => Promise<string[]>; silence: (on: boolean) => Promise<void> }> {
+  await page.addInitScript(() => {
+    let waiting: ReturnType<typeof setTimeout> | undefined
+    const state = { spoken: [] as string[], silent: false }
+    Object.assign(window, { fakeVoice: state })
+    Object.defineProperty(window, 'speechSynthesis', {
+      value: {
+        cancel() {
+          clearTimeout(waiting)
+        },
+        speak(utterance: SpeechSynthesisUtterance) {
+          if (utterance.text === '') return
+          waiting = setTimeout(() => {
+            if (state.silent) return utterance.onerror?.(new Event('error') as SpeechSynthesisErrorEvent)
+            state.spoken.push(utterance.text)
+            utterance.onstart?.(new Event('start') as SpeechSynthesisEvent)
+            utterance.onend?.(new Event('end') as SpeechSynthesisEvent)
+          }, 5)
+        },
+      },
+    })
+    HTMLMediaElement.prototype.play = function () {
+      // The silent clip that wakes the voice up.
+      if (this.src.startsWith('data:')) return Promise.resolve()
+      setTimeout(() => {
+        if (state.silent) return this.onerror?.(new Event('error'))
+        state.spoken.push(this.src.replace(/^.*\/sounds\/(.*)\.mp3$/, '/$1/'))
+        this.onplaying?.(new Event('playing'))
+        this.onended?.(new Event('ended'))
+      }, 5)
+      return Promise.resolve()
+    }
+  })
+  type Fake = { fakeVoice: { spoken: string[]; silent: boolean } }
+  return {
+    spoken: () => page.evaluate(() => (window as unknown as Fake).fakeVoice.spoken),
+    silence: (on) => page.evaluate((silent) => void ((window as unknown as Fake).fakeVoice.silent = silent), on),
+  }
+}

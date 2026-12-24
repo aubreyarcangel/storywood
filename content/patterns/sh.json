@@ -1,0 +1,797 @@
+{
+  "id": "sh",
+  "approval": "draft",
+  "order": 3,
+  "label": "sh",
+  "spokenName": "s and h together.",
+  "clearing": "two-letters-one-sound",
+  "example": "ship",
+  "graphemes": [
+    "sh"
+  ],
+  "source": "Spell Book, where the owner approved it. New here: hush, rush, shut and the sentences",
+  "lesson": {
+    "lines": [
+      "s and h together say shhh, like a whisper: ship."
+    ],
+    "words": [
+      "ship",
+      "fish",
+      "shop"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "sh"
+  ],
+  "words": [
+    "ship",
+    "fish",
+    "shop",
+    "dish",
+    "shell",
+    "shed",
+    "wish",
+    "cash",
+    "dash",
+    "mash",
+    "shin",
+    "fresh",
+    "hush",
+    "rush",
+    "shut"
+  ],
+  "pairs": [
+    {
+      "word": "ship",
+      "other": "sip"
+    },
+    {
+      "word": "shell",
+      "other": "sell"
+    },
+    {
+      "word": "cash",
+      "other": "cat"
+    }
+  ],
+  "chains": [
+    {
+      "start": "cash",
+      "steps": [
+        {
+          "word": "dash",
+          "decoy": "b"
+        },
+        {
+          "word": "dish",
+          "decoy": "o"
+        },
+        {
+          "word": "fish",
+          "decoy": "v"
+        },
+        {
+          "word": "wish",
+          "decoy": "v"
+        }
+      ]
+    },
+    {
+      "start": "hop",
+      "steps": [
+        {
+          "word": "shop",
+          "decoy": "z"
+        },
+        {
+          "word": "ship",
+          "decoy": "a"
+        },
+        {
+          "word": "sip",
+          "decoy": null
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "ship",
+      "tiles": [
+        "p",
+        "h",
+        "c",
+        "s",
+        "i"
+      ]
+    },
+    {
+      "word": "fish",
+      "tiles": [
+        "c",
+        "i",
+        "f",
+        "h",
+        "s"
+      ]
+    },
+    {
+      "word": "shop",
+      "tiles": [
+        "h",
+        "t",
+        "p",
+        "s",
+        "o"
+      ]
+    },
+    {
+      "word": "dish",
+      "tiles": [
+        "c",
+        "i",
+        "h",
+        "s",
+        "d"
+      ]
+    },
+    {
+      "word": "shell",
+      "tiles": [
+        "l",
+        "h",
+        "s",
+        "l",
+        "c",
+        "e"
+      ]
+    },
+    {
+      "word": "shed",
+      "tiles": [
+        "e",
+        "d",
+        "h",
+        "c",
+        "s"
+      ]
+    },
+    {
+      "word": "wish",
+      "tiles": [
+        "s",
+        "i",
+        "c",
+        "h",
+        "w"
+      ]
+    },
+    {
+      "word": "cash",
+      "tiles": [
+        "a",
+        "h",
+        "s",
+        "t",
+        "c"
+      ]
+    },
+    {
+      "word": "dash",
+      "tiles": [
+        "s",
+        "d",
+        "c",
+        "a",
+        "h"
+      ]
+    },
+    {
+      "word": "mash",
+      "tiles": [
+        "h",
+        "a",
+        "c",
+        "s",
+        "m"
+      ]
+    },
+    {
+      "word": "shin",
+      "tiles": [
+        "c",
+        "s",
+        "n",
+        "h",
+        "i"
+      ]
+    },
+    {
+      "word": "fresh",
+      "tiles": [
+        "c",
+        "h",
+        "e",
+        "f",
+        "r",
+        "s"
+      ]
+    },
+    {
+      "word": "hush",
+      "tiles": [
+        "s",
+        "a",
+        "h",
+        "h",
+        "u"
+      ]
+    },
+    {
+      "word": "rush",
+      "tiles": [
+        "h",
+        "o",
+        "s",
+        "u",
+        "r"
+      ]
+    },
+    {
+      "word": "shut",
+      "tiles": [
+        "t",
+        "a",
+        "h",
+        "s",
+        "u"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "sh-1",
+      "text": "The fish is in the net.",
+      "pattern": "sh",
+      "patternWords": [
+        "fish"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fish",
+        "relation": "in",
+        "place": "net"
+      },
+      "wrong": [
+        {
+          "from": "fish",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "shell",
+            "relation": "in",
+            "place": "net"
+          }
+        },
+        {
+          "from": "fish",
+          "to": "dish",
+          "picture": {
+            "kind": "scene",
+            "who": "dish",
+            "relation": "in",
+            "place": "net"
+          }
+        },
+        {
+          "from": "net",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "fish",
+            "relation": "in",
+            "place": "tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sh-2",
+      "text": "The hen is in the shed.",
+      "pattern": "sh",
+      "patternWords": [
+        "shed"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hen",
+        "relation": "in",
+        "place": "shed"
+      },
+      "wrong": [
+        {
+          "from": "hen",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "in",
+            "place": "shed"
+          }
+        },
+        {
+          "from": "shed",
+          "to": "shop",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "in",
+            "place": "shop"
+          }
+        },
+        {
+          "from": "shed",
+          "to": "ship",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "in",
+            "place": "ship"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sh-3",
+      "text": "The ham is in the dish.",
+      "pattern": "sh",
+      "patternWords": [
+        "dish"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "ham",
+        "relation": "in",
+        "place": "dish"
+      },
+      "wrong": [
+        {
+          "from": "ham",
+          "to": "yam",
+          "picture": {
+            "kind": "scene",
+            "who": "yam",
+            "relation": "in",
+            "place": "dish"
+          }
+        },
+        {
+          "from": "ham",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "shell",
+            "relation": "in",
+            "place": "dish"
+          }
+        },
+        {
+          "from": "dish",
+          "to": "pan",
+          "picture": {
+            "kind": "scene",
+            "who": "ham",
+            "relation": "in",
+            "place": "pan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sh-4",
+      "text": "The dog has a ship.",
+      "pattern": "sh",
+      "patternWords": [
+        "ship"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dog",
+        "relation": "has",
+        "place": "ship"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "has",
+            "place": "ship"
+          }
+        },
+        {
+          "from": "ship",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "shell"
+          }
+        },
+        {
+          "from": "ship",
+          "to": "fish",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "fish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sh-5",
+      "text": "The shell is on the bed.",
+      "pattern": "sh",
+      "patternWords": [
+        "shell"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "shell",
+        "relation": "on",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "shell",
+          "to": "ship",
+          "picture": {
+            "kind": "scene",
+            "who": "ship",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "shell",
+          "to": "dish",
+          "picture": {
+            "kind": "scene",
+            "who": "dish",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "rug",
+          "picture": {
+            "kind": "scene",
+            "who": "shell",
+            "relation": "on",
+            "place": "rug"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sh-6",
+      "text": "The fish has a hat.",
+      "pattern": "sh",
+      "patternWords": [
+        "fish"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fish",
+        "relation": "has",
+        "place": "hat"
+      },
+      "wrong": [
+        {
+          "from": "fish",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "hat"
+          }
+        },
+        {
+          "from": "fish",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "bag",
+          "picture": {
+            "kind": "scene",
+            "who": "fish",
+            "relation": "has",
+            "place": "bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sh-7",
+      "text": "The cat is on the shed.",
+      "pattern": "sh",
+      "patternWords": [
+        "shed"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "on",
+        "place": "shed"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "rat",
+          "picture": {
+            "kind": "scene",
+            "who": "rat",
+            "relation": "on",
+            "place": "shed"
+          }
+        },
+        {
+          "from": "on",
+          "to": "in",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "in",
+            "place": "shed"
+          }
+        },
+        {
+          "from": "shed",
+          "to": "ship",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "ship"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sh-8",
+      "text": "The man has a red dish.",
+      "pattern": "sh",
+      "patternWords": [
+        "dish"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "man",
+        "relation": "has",
+        "place": "red-dish"
+      },
+      "wrong": [
+        {
+          "from": "man",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "red-dish"
+          }
+        },
+        {
+          "from": "dish",
+          "to": "fish",
+          "picture": {
+            "kind": "scene",
+            "who": "man",
+            "relation": "has",
+            "place": "red-fish"
+          }
+        },
+        {
+          "from": "dish",
+          "to": "ship",
+          "picture": {
+            "kind": "scene",
+            "who": "man",
+            "relation": "has",
+            "place": "red-ship"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sh-9",
+      "text": "The fish is in the ship.",
+      "pattern": "sh",
+      "patternWords": [
+        "fish",
+        "ship"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fish",
+        "relation": "in",
+        "place": "ship"
+      },
+      "wrong": [
+        {
+          "from": "fish",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "ship"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "scene",
+            "who": "fish",
+            "relation": "on",
+            "place": "ship"
+          }
+        },
+        {
+          "from": "ship",
+          "to": "shop",
+          "picture": {
+            "kind": "scene",
+            "who": "fish",
+            "relation": "in",
+            "place": "shop"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sh-10",
+      "text": "The dog can dash to the shed.",
+      "pattern": "sh",
+      "patternWords": [
+        "dash",
+        "shed"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh"
+      ],
+      "trickyWords": [
+        "the",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-can-dash-to-shed"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-dash-to-shed"
+          }
+        },
+        {
+          "from": "shed",
+          "to": "shop",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-dash-to-shop"
+          }
+        },
+        {
+          "from": "shed",
+          "to": "ship",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-dash-to-ship"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+// Checks the words and sentences. Run: node content/check.mjs
+import { readFileSync, readdirSync } from 'node:fs';
+
+const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
+const words = load('words.json');
+const trickyWords = load('tricky-words.json').words;
+const tricky = new Set(trickyWords.map((t) => t.word.toLowerCase()));
+const pieces = load('pieces.json');
+const patterns = readdirSync(new URL('patterns/', import.meta.url))
+  .filter((name) => name.endsWith('.json'))
+  .map((name) => load(`patterns/${name}`))
+  .sort((a, b) => a.order - b.order);
+
+const problems = [];
+const expect = (ok, message) => ok || problems.push(message);
+const letters = (part) => part.split(':')[0];
+const tokens = (text) => text.toLowerCase().replace(/[.,!?]/g, '').split(/\s+/);
+
+function spell(parts) {
+  let end = '';
+  let out = '';
+  for (const part of parts.map(letters)) {
+    if (part.endsWith('_e')) {
+      out += part[0];
+      end = 'e';
+    } else out += part;
+  }
+  return out + end;
+}
+
+for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) => [t.word, t.parts])]) {
+  expect(spell(parts.split(' ')) === word, `${word}: its parts spell ${spell(parts.split(' '))}`);
+}
+
+// Letters added, removed or swapped between two words. A chain step or a pair must be one.
+function changes(a, b) {
+  const row = [...Array(b.length + 1).keys()];
+  for (let i = 1; i <= a.length; i++) {
+    let corner = row[0];
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const above = row[j];
+      row[j] = Math.min(above + 1, row[j - 1] + 1, corner + (a[i - 1] === b[j - 1] ? 0 : 1));
+      corner = above;
+    }
+  }
+  return row[b.length];
+}
+
+const taught = new Set('b c d f g h j k l m n p r s t v w x y z ll'.split(' '));
+for (const p of patterns) {
+  p.graphemes.forEach((g) => taught.add(g));
+  const known = (word) => words[word]?.split(' ').every((part) => part === 'se:s' || part === 's:z' || taught.has(part) ||
+    (['ch', 'th'].includes(part) && p.words.includes(word)));
+
+  expect(new Set(p.words).size === p.words.length, `${p.id}: a word is listed twice`);
+  for (const word of p.words) {
+    expect(known(word), `${p.id}: ${word} needs a spelling that is not taught yet`);
+    expect(words[word]?.split(' ').some((part) => p.graphemes.includes(letters(part))), `${p.id}: ${word} does not use the pattern`);
+  }
+  for (const { start, steps } of p.chains) {
+    [start, ...steps.map((step) => step.word)].forEach((word, i, chain) => {
+      expect(words[word], `${p.id}: chain word ${word} has no parts`);
+      if (i) expect(changes(chain[i - 1], word) === 1, `${p.id}: ${chain[i - 1]} to ${word} is not one letter`);
+    });
+  }
+  for (const { word, other } of p.pairs) {
+    expect(words[word] && words[other], `${p.id}: ${word} or ${other} has no parts`);
+  }
+  for (const { word, tiles } of p.spelling) {
+    const left = [...tiles];
+    [...word].forEach((letter) => left.splice(left.indexOf(letter), left.includes(letter) ? 1 : 0));
+    expect(p.words.includes(word) && left.length === 1 && tiles.length === word.length + 1,
+      `${p.id}: the tiles for ${word} are not its letters and one more`);
+    expect(!tiles.join('').startsWith(word), `${p.id}: the tiles for ${word} already spell it`);
+  }
+
+  for (const s of p.sentences) {
+    const right = tokens(s.text);
+    expect(s.patternWords.length > 0, `${s.id}: does not use the pattern`);
+    expect(right.every((word) => tricky.has(word) || known(word)), `${s.id}: has a word that cannot be read yet`);
+    expect(s.wrong.length === 3, `${s.id}: needs three wrong pictures`);
+    expect(s.wrong.some((w) => s.patternWords.includes(w.from)), `${s.id}: no wrong picture changes a pattern word`);
+    expect(new Set(s.wrong.map((w) => w.from)).size > 1, `${s.id}: every wrong picture changes the same word`);
+    s.wrong.forEach((w) => expect(right.filter((word) => word === w.from).length === 1, `${s.id}: ${w.from} must be there once`));
+    const pictures = [s.picture, ...s.wrong.map((w) => w.picture)];
+    expect(new Set(pictures.map((picture) => JSON.stringify(picture))).size === 4, `${s.id}: two pictures are the same`);
+    for (const picture of pictures) {
+      if (picture.kind !== 'scene') continue;
+      if (picture.relation === 'has') {
+        for (const name of [picture.who, picture.place]) {
+          expect([...pieces.who, ...pieces.places].some((x) => name === x.id || name.endsWith(`-${x.id}`)), `${s.id}: no piece for ${name}`);
+        }
+        continue;
+      }
+      const who = pieces.who.find((w) => w.id === picture.who || picture.who.endsWith(`-${w.id}`));
+      const place = pieces.places.find((x) => x.id === picture.place);
+      expect(who && place?.[picture.relation].includes(who.kind),
+        `${s.id}: ${picture.who} may not be ${picture.relation} the ${picture.place}`);
+    }
+  }
+  console.log(`${p.id}: ${p.words.length} words, ${p.chains.length} chains, ${p.sentences.length} sentences (${p.approval})`);
+}
+
+problems.forEach((problem) => console.error(problem));
+process.exit(problems.length ? 1 : 0);

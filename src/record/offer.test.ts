@@ -1,0 +1,157 @@
+import { describe, expect, it } from 'vitest'
+import { emptyRecord, placeIn, type ReadingRecord, type RecordEvent } from './record'
+import { checkRound, readinessOf, shelfOf, suggest, viewPattern, warmUpFor } from './offer'
+import { answers, catalog, check, finished, found, jan, play, sentence, taught } from './test-catalog'
+
+const next = (record: ReadingRecord, day: number) => suggest(record, catalog, jan(day))
+const story = (id: string): RecordEvent => ({ type: 'story finished', story: id, answers: answers(3) })
+const learn = (day: number, id: string): [number, RecordEvent][] => [
+  [day, taught(id)],
+  [day, finished(id)],
+]
+const read = (day: number, id: string): [number, RecordEvent][] =>
+  [1, 2, 3].map((n) => [day, sentence(`${id}-${n}`)])
+
+describe('the suggestion', () => {
+  it('starts with the first pattern', () => {
+    expect(next(emptyRecord(), 1)).toEqual({ activity: 'pattern', pattern: 'short-a', why: 'learn' })
+  })
+
+  it('starts after what the starting check found, once those are read and checked', () => {
+    const record = play([[1, found('short-a')], ...read(1, 'short-a')])
+    expect(next(record, 1)).toEqual({ activity: 'pattern', pattern: 'short-vowels', why: 'learn' })
+  })
+
+  it('goes back to an unfinished lesson', () => {
+    expect(next(play([[1, taught('short-a')]]), 2)).toMatchObject({ pattern: 'short-a', why: 'finish' })
+  })
+
+  it('goes from a pattern to its sentences, then a ready story, then the next pattern', () => {
+    const one = play(learn(1, 'short-a'))
+    expect(next(one, 1)).toEqual({ activity: 'sentence', sentence: 'short-a-1', why: 'read' })
+    const two = play([...read(1, 'short-a'), ...learn(1, 'short-vowels')], one)
+    expect(next(two, 1)).toMatchObject({ sentence: 'short-vowels-1' })
+    const three = play(read(1, 'short-vowels'), two)
+    expect(next(three, 1)).toEqual({ activity: 'story', story: 'early', why: 'read' })
+    // Two new patterns today already, so it prefers what is left to read. Tomorrow it starts with a check.
+    const four = play([[1, story('early')]], three)
+    expect(next(four, 1)).toMatchObject({ sentence: 'short-a-4' })
+    expect(next(four, 2)).toMatchObject({ pattern: 'short-a', why: 'check' })
+  })
+
+  it('does not offer a sentence again on the day it was missed', () => {
+    const record = play([...learn(1, 'short-a'), [1, sentence('short-a-1', 'missed')]])
+    expect(next(record, 1)).toMatchObject({ sentence: 'short-a-2' })
+  })
+
+  it('puts practice first after a missed check, then the check the day after', () => {
+    const missed = play([...learn(1, 'short-a'), [2, check('short-a', 0, 6)]])
+    expect(next(missed, 2)).toMatchObject({ pattern: 'short-a', why: 'practice' })
+    const practiced = play([[2, finished('short-a')]], missed)
+    expect(next(practiced, 2)).toMatchObject({ activity: 'sentence' })
+    expect(next(practiced, 3)).toMatchObject({ pattern: 'short-a', why: 'check' })
+  })
+
+  it('offers two checks a day at most, so a strong start does not become a day of checks', () => {
+    const all = ['short-a', 'short-vowels', 'sh', 'a_e']
+    const record = play([[1, found(...all)], [2, check('short-a')]])
+    expect(next(record, 2)).toMatchObject({ pattern: 'short-vowels', why: 'check' })
+    expect(next(play([[2, check('short-vowels')]], record), 2)).toMatchObject({ activity: 'sentence' })
+  })
+
+  it('always has something to offer, whatever has been done', () => {
+    let record = emptyRecord()
+    const reasons = new Set<string>()
+    for (let turn = 0; turn < 300; turn += 1) {
+      const day = 1 + Math.floor(turn / 12)
+      const s = next(record, day)
+      expect(s).toBeDefined()
+      reasons.add(`${s!.activity} ${s!.why}`)
+      const event =
+        s!.activity === 'sentence'
+          ? sentence(s!.sentence)
+          : s!.activity === 'story'
+            ? story(s!.story)
+            : s!.why === 'check'
+              ? check(s!.pattern)
+              : finished(s!.pattern)
+      record = play([[day, event]], record)
+    }
+    expect(catalog.patterns.every((p) => record.patterns[p.id]?.knownOn)).toBe(true)
+    expect(shelfOf(record)).toEqual(expect.arrayContaining(['early', 'late']))
+    expect(reasons).toContain('story read again')
+  })
+})
+
+describe('what the wood shows', () => {
+  it('grows a creature from egg to grown, and a miss never shrinks it', () => {
+    const look = (day: number, ...events: [number, RecordEvent][]) => viewPattern(play(events), 'sh', jan(day)).creature
+    const lesson = learn(1, 'sh')
+    expect(look(1)).toBe('egg')
+    expect(look(1, [1, taught('sh')])).toBe('egg')
+    expect(look(1, ...lesson)).toBe('baby')
+    expect(look(2, ...lesson, [2, check('sh')])).toBe('growing')
+    expect(look(8, ...lesson, [2, check('sh')], [4, check('sh')], [8, check('sh')])).toBe('grown')
+    expect(look(15, ...lesson, [2, check('sh')], [4, check('sh')], [8, check('sh')], [15, check('sh', 0, 6)])).toBe('grown')
+  })
+
+  it('hatches a pattern from the starting check at its first passed check', () => {
+    const record = play([[1, found('sh')]])
+    expect(viewPattern(record, 'sh', jan(2))).toMatchObject({ state: 'met', creature: 'egg', checkDue: true })
+    expect(viewPattern(play([[2, check('sh')]], record), 'sh', jan(2)).creature).toBe('growing')
+  })
+})
+
+it('changes the words of a check after a pass and after a miss', () => {
+  const lesson = learn(1, 'sh')
+  expect(checkRound(play(lesson), 'sh')).toBe(0)
+  expect(checkRound(play([...lesson, [2, check('sh', 0, 6)]]), 'sh')).toBe(1)
+  expect(checkRound(play([...lesson, [2, check('sh')]]), 'sh')).toBe(1)
+})
+
+it('asks a missed check again with new words, and goes on to others after that', () => {
+  const lesson = learn(1, 'sh')
+  const twice = play([...lesson, [2, check('sh', 0, 6)], [2, finished('sh')], [3, check('sh')]])
+  expect(checkRound(twice, 'sh')).toBe(2)
+})
+
+it('asks for sentences of the newest pattern only, before a story', () => {
+  const record = play([[1, found('short-a', 'short-vowels')], ...read(1, 'short-vowels')])
+  expect(next(record, 1)).toMatchObject({ activity: 'story', story: 'early' })
+})
+
+it('keeps a place in a pattern for the day, until it is finished', () => {
+  const paused = play([[1, taught('sh')], [1, { type: 'pattern paused', pattern: 'sh', stepsDone: 3 }]])
+  expect(placeIn(paused, 'sh', jan(1))).toBe(3)
+  expect(placeIn(paused, 'sh', jan(2))).toBeUndefined()
+  expect(placeIn(play([[1, finished('sh')]], paused), 'sh', jan(1))).toBeUndefined()
+})
+
+it('keeps what the starting check has found before it is over', () => {
+  const record = play([[1, { type: 'starting check found', found: ['short-a'] }]])
+  expect(record.patterns['short-a']).toMatchObject({ metBy: 'starting check' })
+  expect(record.startingCheckOn).toBeUndefined()
+})
+
+describe('being ready', () => {
+  it('needs every pattern met, and lists tricky words still to teach', () => {
+    const record = play([...learn(1, 'short-a'), [1, { type: 'tricky word taught', word: 'the' }]])
+    expect(readinessOf(record, catalog.stories[0]!)).toEqual({
+      ready: false,
+      patternsNotMet: ['short-vowels'],
+      trickyWordsToTeach: ['said'],
+    })
+    expect(readinessOf(play(learn(1, 'short-vowels'), record), catalog.stories[0]!).ready).toBe(true)
+  })
+})
+
+it('warms up with patterns that want practice, then those left alone the longest', () => {
+  const record = play([
+    ...learn(1, 'short-a'),
+    ...learn(2, 'short-vowels'),
+    ...learn(3, 'sh'),
+    [4, check('sh', 0, 6)],
+  ])
+  expect(warmUpFor(record, catalog, 'a_e')).toEqual(['sh', 'short-a'])
+  expect(warmUpFor(emptyRecord(), catalog, 'short-a')).toEqual([])
+})

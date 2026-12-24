@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest'
+import { allPatterns, allSentences } from './patterns'
+import type { Word } from './types'
+import { chainMove } from '../activities/questions/chainMove'
+
+describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s', (_id, pattern) => {
+  const hasPattern = (word: Word) => word.parts.some((part) => pattern.sounds.includes(part.sound))
+
+  it('makes every step of a chain with one move', () => {
+    for (const { start, steps } of pattern.chains) {
+      let before = start
+      for (const { word, decoy } of steps) {
+        const { at, out, letters } = chainMove(before, word)
+        expect(before.text.slice(0, at) + letters + before.text.slice(at + out)).toBe(word.text)
+        expect(letters === '', `${word.text} has a decoy only when a letter is added`).toBe(decoy === null)
+        expect(decoy).not.toBe(letters)
+        before = word
+      }
+    }
+  })
+
+  it('has tiles that hold the word and more, without giving it away', () => {
+    for (const { word, tiles } of pattern.spelling) {
+      const left = [...tiles]
+      for (const letter of word.text) {
+        expect(left, `${word.text} needs ${letter}`).toContain(letter)
+        left.splice(left.indexOf(letter), 1)
+      }
+      expect(left.length, word.text).toBeGreaterThan(0)
+      expect(tiles.join('')).not.toContain(word.text)
+    }
+  })
+
+  it('ends on a sentence that uses it', () => {
+    const sentence = allSentences.find(({ id }) => id === pattern.sentence)
+    expect(sentence?.words.some(hasPattern)).toBe(true)
+  })
+})
+
+it('writes each sentence and its words the same way', () => {
+  for (const { text, words } of allSentences) {
+    expect(text.toLowerCase().replace(/[^a-z' ]/g, '').split(' ')).toEqual(words.map((word) => word.text.toLowerCase()))
+  }
+})

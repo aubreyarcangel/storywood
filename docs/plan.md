@@ -1,0 +1,99 @@
+# The plan for Storywood
+
+From the design interview of 2026-12-23. The words in it are defined in `GLOSSARY.md`.
+
+## Who it is for
+
+The owner's own family first, with other families able to use it later. A device can hold several children. There is no
+sign-up and no payment for now. It covers short words like *cat* to the end of second grade. Letter sounds may come later.
+
+## The shape
+
+One wood that a child wanders through, three activities, and one reading record (`docs/adr/0001`).
+
+- Each family of patterns is a **clearing**. Creatures live where they hatched. Stories are in the **treehouse**.
+- A **lantern** lights the one suggested next thing. Nothing is locked, and a child can go anywhere.
+- There is no stopping point. The app never winds a child down, and stopping at any moment loses nothing.
+- A **starting check** finds where a new child begins.
+
+## The activities
+
+**Pattern.** Spell Book's order, with three additions from `docs/research/pattern-lesson.md`, marked *new*:
+
+1. *New:* a very short warm-up on earlier patterns.
+2. Lesson.
+3. Warm-up pair.
+4. Word chain (*hop, hope, rope*).
+5. Read the words aloud, tapping each to check it.
+6. Spell with chunky wooden letter tiles.
+7. *New:* read one sentence that uses the pattern.
+
+*New:* children also learn to try the vowel's other sound when sounding out does not give a real word. It is taught where
+a pattern needs it, such as *cloud* and *snow*, not as a step in every lesson.
+
+**Sentence.** Read a sentence, then choose the picture it matches. Each wrong picture differs by one word. There are about
+ten fixed sentences for each pattern. A child can also build a silly sentence of their own, which is never scored.
+
+**Story.** Before it starts, the child is invited to go and find someone to read to, and can skip that. Three
+questions with picture answers come after reading. Then come the pictures, which would give the answers away, and the story
+goes on the shelf. Stories are the best of Story
+Time's tales plus new ones with more plot, matched to patterns. A story that is not ready is offered for reading with a
+grown-up.
+
+## Knowing a pattern
+
+A pattern becomes known through short checks on later days, with growing gaps, and through correct reading in sentences and
+stories. A miss can bring a pattern back for practice. It never takes away anything earned.
+
+## Rules every activity keeps
+
+- Tapping a word sounds it out.
+- The first answer is the one that counts, and a question the child could not hear is not scored.
+- No timers.
+- Tricky words are taught before they are needed.
+- The owner reads everything a child will read, see or hear before a child does. Nothing is made up while the app runs.
+- A child can do everything alone.
+
+## Look, art and voice
+
+- A storybook wood. The owner sees three looks and picks one. The watercolors from the earlier games can be one of them.
+- New art is made ahead with an AI image tool, in one consistent look. The owner makes the pictures, probably with GPT-6.3
+  Astra, from prompts kept in this repository.
+- The voice is recorded ahead of time with a free, openly licensed AI voice, better than today's if one can be found. The
+  owner picks from samples and hears every letter sound. If no voice says single sounds well, a person records those.
+
+## Content
+
+Approved words and stories may come over from the earlier games. Code does not. The school word lists stay out.
+
+The first version has six patterns: short *a*, the other short vowels, *sh*, magic e with *a*, magic e with *o*, and
+*ou/ow* (*cloud*). Each has its sentences. There are two stories, one from Story Time and one new.
+
+## Technical setup
+
+- A web app designed for iPad that also works on phones and computers. It needs an internet connection.
+- TypeScript, React and Vite, hosted on Vercel. React because it is the one most tools and agents know best.
+- The teaching rules and the reading record are plain TypeScript with no screen code in them, so they can be tested alone.
+- Vitest for those rules, and Playwright for playing through the app at iPad size.
+- Progress is saved on the device, with a backup file. Saving goes through one module, so syncing can be added there.
+- The repository is public, so its automated checks on GitHub's standard machines are free.
+
+## Later, not now
+
+- **Seeing how other families use it.** The first version tracks nothing. Before other families are invited, decide what to
+  measure and get a parent's permission properly: United States law (COPPA) covers online data about children under 13.
+- **AI that listens to a child read.** Do not assume that whoever marks a reading is always a person.
+- Syncing between devices, letter sounds, and an App Store version.
+
+## How we will know it worked
+
+After about two weeks of normal use: the children choose it over the earlier games on their own, and they remember its
+patterns in checks a week later.
+
+## Order of work
+
+1. For the owner to choose or approve: three looks, voice samples, and the words, sentences and stories.
+2. One pattern, short *a*, working from start to finish with a sentence.
+3. The wood, creatures, the lantern and saving.
+4. The other five patterns, then the two stories.
+5. Two weeks of use, then decide what comes next.

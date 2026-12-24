@@ -1,0 +1,150 @@
+import { earlier, isDay, type Day } from './day'
+import type { PatternRecord, ReadingRecord, SentenceRecord, StoryRecord } from './record'
+
+/** Raise this when an older app could not read what a newer one writes, and teach `readFile` the older shape. */
+const VERSION = 1
+
+export interface Child {
+  id: string
+  /** What the child is called on this device. It never leaves the device except in a backup a grown-up makes. */
+  name: string
+  addedOn: Day
+  record: ReadingRecord
+}
+
+export interface SavedFile {
+  children: Child[]
+  /** The child who played last. */
+  current?: string
+}
+
+export type FileProblem = 'damaged' | 'from a newer app'
+
+export function writeFile(file: SavedFile): string {
+  return JSON.stringify({ app: 'storywood', version: VERSION, ...file })
+}
+
+/** Reads a saved or backup file. Anything of the wrong shape makes the whole file damaged: it is never half read. */
+export function readFile(text: string): { file: SavedFile } | { problem: FileProblem } {
+  try {
+    const raw = object(JSON.parse(text))
+    if (raw.app !== 'storywood' || !isCount(raw.version)) return { problem: 'damaged' }
+    if (raw.version > VERSION) return { problem: 'from a newer app' }
+    const children = list(raw.children).map(child)
+    if (new Set(children.map((c) => c.id)).size !== children.length) return { problem: 'damaged' }
+    const current = children.find((c) => c.id === raw.current)?.id
+    return { file: { children, ...(current && { current }) } }
+  } catch (error) {
+    if (error instanceof SyntaxError || error instanceof WrongShape) return { problem: 'damaged' }
+    throw error
+  }
+}
+
+/**
+ * Moves any day after today back to today. A device clock set ahead and then put right would otherwise leave checks
+ * waiting for a day that is months away.
+ */
+export function settleDays(record: ReadingRecord, today: Day): ReadingRecord {
+  const settle = (day: Day) => earlier(day, today)
+  const settleOptional = <K extends string>(key: K, day: Day | undefined) =>
+    (day === undefined ? {} : { [key]: settle(day) }) as { [P in K]?: Day }
+  return {
+    ...record,
+    ...settleOptional('startingCheckOn', record.startingCheckOn),
+    patterns: mapValues(record.patterns, (p) => ({
+      ...p,
+      metOn: settle(p.metOn),
+      gapFrom: settle(p.gapFrom),
+      ...settleOptional('finishedOn', p.finishedOn),
+      ...settleOptional('practicedOn', p.practicedOn),
+      ...settleOptional('checkedOn', p.checkedOn),
+      ...settleOptional('knownOn', p.knownOn),
+    })),
+    sentences: mapValues(record.sentences, (s) => ({
+      lastReadOn: settle(s.lastReadOn),
+      ...settleOptional('rightOn', s.rightOn),
+    })),
+    stories: mapValues(record.stories, (s) => ({ finishedOn: settle(s.finishedOn), lastReadOn: settle(s.lastReadOn) })),
+    trickyWords: mapValues(record.trickyWords, settle),
+  }
+}
+
+class WrongShape extends Error {}
+
+type Raw = Record<string, unknown>
+
+function child(value: unknown): Child {
+  const raw = object(value)
+  return { id: text(raw.id), name: text(raw.name), addedOn: day(raw.addedOn), record: readingRecord(raw.record) }
+}
+
+function readingRecord(value: unknown): ReadingRecord {
+  const raw = object(value)
+  return {
+    ...optionalDay(raw, 'startingCheckOn'),
+    patterns: mapValues(object(raw.patterns), patternRecord),
+    sentences: mapValues(object(raw.sentences), sentenceRecord),
+    stories: mapValues(object(raw.stories), storyRecord),
+    bookmarks: object(raw.bookmarks),
+    trickyWords: mapValues(object(raw.trickyWords), day),
+  }
+}
+
+function patternRecord(value: unknown): PatternRecord {
+  const raw = object(value)
+  if (raw.metBy !== 'lesson' && raw.metBy !== 'starting check') throw new WrongShape()
+  return {
+    metOn: day(raw.metOn),
+    metBy: raw.metBy,
+    ...optionalDay(raw, 'finishedOn'),
+    ...optionalDay(raw, 'practicedOn'),
+    ...optionalDay(raw, 'checkedOn'),
+    steps: count(raw.steps),
+    gapFrom: day(raw.gapFrom),
+    passedCheck: yesOrNo(raw.passedCheck),
+    ...optionalDay(raw, 'knownOn'),
+    ...(raw.checks !== undefined && { checks: count(raw.checks) }),
+    ...(raw.place !== undefined && { place: place(raw.place) }),
+    wantsPractice: yesOrNo(raw.wantsPractice),
+    readings: list(raw.readings).map(text),
+    misreadings: count(raw.misreadings),
+  }
+}
+
+function place(value: unknown): PatternRecord['place'] {
+  const raw = object(value)
+  return { on: day(raw.on), stepsDone: count(raw.stepsDone) }
+}
+
+function sentenceRecord(value: unknown): SentenceRecord {
+  const raw = object(value)
+  return { lastReadOn: day(raw.lastReadOn), ...optionalDay(raw, 'rightOn') }
+}
+
+function storyRecord(value: unknown): StoryRecord {
+  const raw = object(value)
+  return { finishedOn: day(raw.finishedOn), lastReadOn: day(raw.lastReadOn) }
+}
+
+const isCount = (value: unknown): value is number => Number.isInteger(value) && (value as number) >= 0
+
+function expect<T>(value: unknown, test: (value: unknown) => value is T): T {
+  if (!test(value)) throw new WrongShape()
+  return value
+}
+
+const object = (value: unknown) =>
+  expect(value, (v): v is Raw => typeof v === 'object' && v !== null && !Array.isArray(v))
+const list = (value: unknown) => expect(value, (v): v is unknown[] => Array.isArray(v))
+const text = (value: unknown) => expect(value, (v): v is string => typeof v === 'string')
+const yesOrNo = (value: unknown) => expect(value, (v): v is boolean => typeof v === 'boolean')
+const count = (value: unknown) => expect(value, isCount)
+const day = (value: unknown) => expect(value, isDay)
+
+function optionalDay<K extends string>(raw: Raw, key: K): { [P in K]?: Day } {
+  return (raw[key] === undefined ? {} : { [key]: day(raw[key]) }) as { [P in K]?: Day }
+}
+
+function mapValues<T, U>(from: Record<string, T>, change: (value: T) => U): Record<string, U> {
+  return Object.fromEntries(Object.entries(from).map(([key, value]) => [key, change(value)]))
+}
