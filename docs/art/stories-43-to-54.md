@@ -1,7 +1,7 @@
 # The pictures for the six stories in lessons 43 to 54
 
 The list for these stories: one cut-out sheet and ten pages for each of six stories. It is **61 images**. The owner has approved the words, which are in
-`content/stories/`. How to work, the look, the rules, the checks and how to finish are in `docs/art/stories-13-to-30.md`, and hold here too, except that one story here has a person, the prince.
+`content/stories/`. How to work, the look, the rules, the checks and how to finish are in `docs/art/stories-13-to-30.md`, and hold here too.
 
 ## References
 
@@ -9,13 +9,13 @@ Paths are inside `docs/art/`. From the second page of a story on, attach the fir
 
 On `claude/project-thread-a5vs6w`:
 
-- Dog, cow or frog: `stories/animals-1.png`. Pig: `stories/animals-2.png`. Bug: `stories/things-3.png`. Snake: `stories/things-4.png`.
+- Dog, cow or frog: `stories/animals-1.png`. Pig or fox: `stories/animals-2.png`. Bug: `stories/things-3.png`. Snake: `stories/things-4.png`.
 - Owl: the grown one in `wood/creature-owl.png`. Duck, goat, hedgehog or camel: the grown one, on the right, in `creatures/creature-duck.png`, `creatures/creature-goat.png`, `creatures/creature-hedgehog.png` or `creatures/creature-camel.png`.
 
 On `claude/project-thread-a0t8do`, made for the lessons:
 
 - Fawn, newt, two mice, giraffe, rabbit or tiger: the grown one in `creatures/creature-fawn.png`, `creatures/creature-newt.png`, `creatures/creature-mice.png`, `creatures/creature-giraffe.png`, `creatures/creature-rabbit.png` or `creatures/creature-tiger.png`.
-- Hawk, gerbil or kitten: `pieces/animals-6.png`. Prince or robot: `pieces/people-4.png`.
+- Hawk, gerbil or kitten: `pieces/animals-6.png`. Robot: `pieces/people-4.png`.
 - Blue suit: `pieces/colors-16.png`. Pie or cookie: `pieces/colors-17.png`. Gold badge: `pieces/colors-18.png`. Fudge: `pieces/colors-19.png`. Orange or red mitten: `pieces/colors-20.png`. Muffin: `pieces/asleep-2.png`.
 - Ice or bridge: `places/more-9.png`. Red wagon or log cabin: `places/more-10.png`.
 
@@ -67,19 +67,19 @@ A Match for the Sock. A golden, grassy field with a path to the pig's small mapl
 - stories/a-match-for-the-sock-9.png: the snake in its one long green sock and the goat in its four socks stand side by side and laugh.
 - stories/a-match-for-the-sock-10.png: a picnic on a plum blanket in the field: the pig hands slices of pie to the dog, the goat, the snake in its long green sock and the bug in its six tiny red socks.
 
-**On hold: make no Judge Hedgehog pages yet.** The prince may change or leave the story. This line goes away when that is settled.
+**On hold: make no Judge Hedgehog pages yet.** Its new words wait for the owner's yes. This line goes away when that is given.
 
 Judge Hedgehog. A wide, smooth sheet of pale blue ice, like a skating rink, in soft snow with fir trees behind it, in bright, warm winter light. The hedgehog's place is a small maple chair on the snow at the edge. The badge is gold with a plain star and two short ribbons. Nobody slips or falls.
 - stories/judge-hedgehog-1.png: the hedgehog sits proudly on the maple chair beside the empty ice and holds up the shiny gold badge.
 - stories/judge-hedgehog-2.png: the two mice hold both paws, face to face, and spin around on the ice. The hedgehog watches from the chair.
-- stories/judge-hedgehog-3.png: the prince twirls on the ice on one foot, and his plum cape swings out around him.
+- stories/judge-hedgehog-3.png: the fox twirls on the ice on one back foot, and its plum cape swings out around it.
 - stories/judge-hedgehog-4.png: the goat bounces across the ice with all four feet off it and one square slice of dark brown fudge balanced on its nose. The hedgehog watches, amazed.
-- stories/judge-hedgehog-5.png: the hedgehog sits on the chair with the badge in one paw and the other paw at its chin, thinking. In front of it stand the two mice, the prince and the goat, all smiling.
+- stories/judge-hedgehog-5.png: the hedgehog sits on the chair with the badge in one paw and the other paw at its chin, thinking. In front of it stand the two mice, the fox in its plum cape and the goat, all smiling.
 - stories/judge-hedgehog-6.png: large and close: the hedgehog sits on the chair with the badge and looks down, surprised and pleased, at its own feet, which are tapping.
 - stories/judge-hedgehog-7.png: the hedgehog spins across the ice with its arms out and a huge smile. The chair behind it is empty except for the gold badge.
 - stories/judge-hedgehog-8.png: the hedgehog does a joyful flip high above the ice, with its arms and legs out.
-- stories/judge-hedgehog-9.png: at the edge of the ice, the two mice, the prince and the goat look at each other, delighted, and point at the hedgehog, who dances behind them.
-- stories/judge-hedgehog-10.png: the hedgehog, in the middle, wears the gold badge and beams. The two mice hold its paws, the prince claps, and the goat holds out a tray with slices of fudge.
+- stories/judge-hedgehog-9.png: at the edge of the ice, the two mice, the fox in its plum cape and the goat look at each other, delighted, and point at the hedgehog, who dances behind them.
+- stories/judge-hedgehog-10.png: the hedgehog, in the middle, wears the gold badge and beams. The two mice hold its paws, the fox in its plum cape claps, and the goat holds out a tray with slices of fudge.
 
 The Magic Hat. A sunny green meadow with a high, round maple stage with plum curtains at the sides and a plum cloth hanging down in front. The hat is a tall, black felt top hat with a mustard band. It stands on its brim in the middle of the stage, and things come out at its top. The giraffe shows on no page before page 5.
 - stories/the-magic-hat-1.png: the rabbit, on the stage, sets down the tall black hat. The kitten and the gerbil sit on the grass in front and look up, eager.
