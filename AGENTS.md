@@ -3,6 +3,7 @@
 A phonics and reading app for early elementary children (kindergarten to about second grade). It is a new codebase,
 inspired by three earlier web games: Spell Book, Story Time and Word Magic. What each one does, and what is worth
 carrying over, is in `docs/research/source-games.md`. Take ideas from them, not code.
+Before building something they had, read `docs/research/older-games-mistakes.md`: what went wrong there, and whether we repeat it.
 
 **Status:** live. Every merge to the default branch publishes (`docs/hosting.md`). `docs/plan.md` holds the decisions from the design
 interview, so read it first. `docs/pattern-order.md` is the approved list of patterns.
