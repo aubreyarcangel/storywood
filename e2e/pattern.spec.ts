@@ -106,6 +106,23 @@ test('a child hears the words that break the rule', async ({ page }) => {
   await expect(button(page, 'Next')).toBeVisible()
 })
 
+test('misses in the pairs still count after the child leaves partway', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openAfter(page, 'o_e', 0)
+  const card = page.locator('.word-card')
+  const misses = () => page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.patterns.o_e.place.misses)
+  for (const pair of [1, 2]) {
+    await expect(card.first()).toHaveAttribute('aria-disabled', 'false')
+    const asked = /^Tap (\w+)\.$/.exec((await voice.spoken()).at(-1)!)![1]!
+    await card.filter({ hasNotText: new RegExp(`^${asked}$`) }).click()
+    await expect.poll(misses).toEqual({ pair, chain: 0 })
+    // Not a reload, which would put back the record the test began with.
+    await page.evaluate(() => (location.hash = '#/'))
+    await expect(card).toHaveCount(0)
+    await page.evaluate(() => (location.hash = '#/pattern/o_e'))
+  }
+})
+
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {
   test(`a right answer is celebrated, and a wrong one is not (motion: ${reducedMotion})`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion })

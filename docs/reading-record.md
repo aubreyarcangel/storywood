@@ -131,7 +131,8 @@ A pattern found this way is met, not known. Its first check comes the next day, 
 
 - Everything is in the browser's local storage, under one key. A backup file holds every child on the device, names
   included, so it belongs with the grown-up and never in this repository.
-- Restoring a backup joins it with what is there and keeps the furthest of each. A child is matched by a hidden id, so a
+- Restoring a backup joins it with what is there and keeps the furthest of each. Whether a tricky word wants
+  practice comes from the copy where it was tried last. A child is matched by a hidden id, so a
   child set up separately on two devices comes back as two children.
 - If the device will not save, or the saved file is damaged or from a newer app, play goes on and `problem` says what a
   grown-up should be told.

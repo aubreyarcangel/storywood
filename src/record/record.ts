@@ -170,17 +170,15 @@ export function endOfGap({ steps, gapFrom }: Pick<PatternRecord, 'steps' | 'gapF
 
 /** Like a pattern's check, it must also be on a later day than the last practice and the last try. */
 export const isTrickyWordDue = (word: TrickyWordRecord, today: Day): boolean =>
-  endOfGap(word) <= today && (word.practicedOn ?? '') < today && (word.checkedOn ?? '') < today
+  endOfGap(word) <= today && isLeftAlone(word, today)
+
+const isLeftAlone = ({ practicedOn = '', checkedOn = '' }: { practicedOn?: Day; checkedOn?: Day }, today: Day) =>
+  practicedOn < today && checkedOn < today
 
 /** A check must also be on a later day than the last practice and the last try. */
 export function isCheckDue(pattern: PatternRecord, today: Day): boolean {
   const due = checkDueOn(pattern)
-  return (
-    due !== undefined &&
-    due <= today &&
-    (pattern.practicedOn ?? '') < today &&
-    (pattern.checkedOn ?? '') < today
-  )
+  return due !== undefined && due <= today && isLeftAlone(pattern, today)
 }
 
 /** How many steps after the lesson are done, and what was missed, if the child stopped partway today. Another day starts from the beginning. */

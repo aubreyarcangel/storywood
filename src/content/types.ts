@@ -113,7 +113,7 @@ export interface Make {
   away?: string | undefined
 }
 
-/** Words that have the pattern's letters and break its rule, such as *come*. The child taps each to hear it. */
+/** Words that break the pattern's rule, such as *come* for magic e, or *ran* for -ed. The child taps each to hear it. */
 export interface RuleBreakers {
   line: string
   words: readonly RuleBreaker[]

@@ -37,5 +37,7 @@ before play starts.
   and starts it once the child is in the wood. It never interrupts an activity, and it waits while progress cannot be saved.
 - An update does not touch saved progress. If its shape changes, raise `VERSION` in `src/record/saved-file.ts` and teach
   `readFile` the older shape in the same change. Never rename the `storywood` key.
+- A part that is only added, such as how tricky words are going, does not raise `VERSION`. An older app opens the file and drops that part when it
+  saves, which costs less than refusing the file and saving nothing.
 - Going back to an older version is safe only if `VERSION` did not change. An older app will not open a newer file, though it
   does not harm it.
