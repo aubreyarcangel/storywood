@@ -1,8 +1,8 @@
 {
   "id": "mb",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
-  "order": 67,
+  "order": 69,
   "grade": "2",
   "label": "mb st",
   "spokenName": "Quiet b and quiet t.",
@@ -29,7 +29,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "lamb",
@@ -105,7 +105,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "lamb",
@@ -359,7 +359,7 @@
   "sentences": [
     {
       "id": "mb-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The lamb is on the rug.",
       "pattern": "mb",
       "patternWords": [
@@ -415,7 +415,7 @@
     },
     {
       "id": "mb-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king is in the castle.",
       "pattern": "mb",
       "patternWords": [
@@ -474,7 +474,7 @@
     },
     {
       "id": "mb-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The comb is on the desk.",
       "pattern": "mb",
       "patternWords": [
@@ -530,7 +530,7 @@
     },
     {
       "id": "mb-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The lamb has a whistle.",
       "pattern": "mb",
       "patternWords": [
@@ -591,7 +591,7 @@
     },
     {
       "id": "mb-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The crumbs are on the plate.",
       "pattern": "mb",
       "patternWords": [
@@ -649,7 +649,7 @@
     },
     {
       "id": "mb-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The whistle is in the box.",
       "pattern": "mb",
       "patternWords": [
@@ -707,7 +707,7 @@
     },
     {
       "id": "mb-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The lamb is in the barn.",
       "pattern": "mb",
       "patternWords": [
@@ -764,7 +764,7 @@
     },
     {
       "id": "mb-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The queen has a blue comb.",
       "pattern": "mb",
       "patternWords": [
@@ -823,7 +823,7 @@
     },
     {
       "id": "mb-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub can climb the hill.",
       "pattern": "mb",
       "patternWords": [
@@ -872,7 +872,7 @@
     },
     {
       "id": "mb-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king can whistle and the lamb can dance.",
       "pattern": "mb",
       "patternWords": [

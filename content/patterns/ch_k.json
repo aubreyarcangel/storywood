@@ -1,8 +1,8 @@
 {
   "id": "ch_k",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
-  "order": 69,
+  "order": 71,
   "grade": "2",
   "label": "ch",
   "spokenName": "c, h that says kuh.",
@@ -28,7 +28,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "school",
@@ -100,7 +100,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "school",
@@ -266,7 +266,7 @@
   "sentences": [
     {
       "id": "ch_k-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat is in the school.",
       "pattern": "ch_k",
       "patternWords": [
@@ -323,7 +323,7 @@
     },
     {
       "id": "ch_k-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The anchor is on the sand.",
       "pattern": "ch_k",
       "patternWords": [
@@ -382,7 +382,7 @@
     },
     {
       "id": "ch_k-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The orchid is on the desk.",
       "pattern": "ch_k",
       "patternWords": [
@@ -440,7 +440,7 @@
     },
     {
       "id": "ch_k-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mechanic has a wrench.",
       "pattern": "ch_k",
       "patternWords": [
@@ -500,7 +500,7 @@
     },
     {
       "id": "ch_k-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The anchor is on the ship.",
       "pattern": "ch_k",
       "patternWords": [
@@ -559,7 +559,7 @@
     },
     {
       "id": "ch_k-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The queen is in the school.",
       "pattern": "ch_k",
       "patternWords": [
@@ -617,7 +617,7 @@
     },
     {
       "id": "ch_k-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mechanic is in the truck.",
       "pattern": "ch_k",
       "patternWords": [
@@ -676,7 +676,7 @@
     },
     {
       "id": "ch_k-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The chameleon is on the log.",
       "pattern": "ch_k",
       "patternWords": [
@@ -732,7 +732,7 @@
     },
     {
       "id": "ch_k-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid can ride the bike to school.",
       "pattern": "ch_k",
       "patternWords": [
@@ -782,7 +782,7 @@
     },
     {
       "id": "ch_k-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The chorus can sing on the stage.",
       "pattern": "ch_k",
       "patternWords": [

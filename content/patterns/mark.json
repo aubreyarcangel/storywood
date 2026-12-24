@@ -1,8 +1,8 @@
 {
   "id": "mark",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
-  "order": 78,
+  "order": 68,
   "grade": "2",
   "label": "'ll 's",
   "spokenName": "The little mark.",
@@ -30,7 +30,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "we",
@@ -99,7 +99,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "he's",
@@ -254,7 +254,7 @@
   "sentences": [
     {
       "id": "mark-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "He's on the bike.",
       "pattern": "mark",
       "patternWords": [
@@ -309,7 +309,7 @@
     },
     {
       "id": "mark-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "She's in the truck.",
       "pattern": "mark",
       "patternWords": [
@@ -366,7 +366,7 @@
     },
     {
       "id": "mark-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "They're on the sled.",
       "pattern": "mark",
       "patternWords": [
@@ -422,7 +422,7 @@
     },
     {
       "id": "mark-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "It's on the slide.",
       "pattern": "mark",
       "patternWords": [
@@ -478,7 +478,7 @@
     },
     {
       "id": "mark-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "We're in the boat.",
       "pattern": "mark",
       "patternWords": [
@@ -533,7 +533,7 @@
     },
     {
       "id": "mark-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "We'll nap in the tent.",
       "pattern": "mark",
       "patternWords": [
@@ -581,7 +581,7 @@
     },
     {
       "id": "mark-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "We'll go down the slide.",
       "pattern": "mark",
       "patternWords": [
@@ -630,7 +630,7 @@
     },
     {
       "id": "mark-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "He's saying hi to the duck.",
       "pattern": "mark",
       "patternWords": [
@@ -681,7 +681,7 @@
     },
     {
       "id": "mark-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "She's hopping and he's clapping.",
       "pattern": "mark",
       "patternWords": [
@@ -733,7 +733,7 @@
     },
     {
       "id": "mark-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "He's hugging the dog and she's hugging the cat.",
       "pattern": "mark",
       "patternWords": [

@@ -1,8 +1,8 @@
 {
   "id": "re",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
-  "order": 73,
+  "order": 75,
   "grade": "2",
   "label": "re",
   "spokenName": "re at the start.",
@@ -29,7 +29,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "fill",
@@ -62,7 +62,7 @@
     }
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split after the part at the start.",
@@ -125,7 +125,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "refill",
@@ -372,7 +372,7 @@
   "sentences": [
     {
       "id": "re-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The queen can refill the bowl with milk.",
       "pattern": "re",
       "patternWords": [
@@ -426,7 +426,7 @@
     },
     {
       "id": "re-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid can repaint the train.",
       "pattern": "re",
       "patternWords": [
@@ -477,7 +477,7 @@
     },
     {
       "id": "re-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid can redraw the hawk.",
       "pattern": "re",
       "patternWords": [
@@ -526,7 +526,7 @@
     },
     {
       "id": "re-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kid can replant the tree.",
       "pattern": "re",
       "patternWords": [
@@ -577,7 +577,7 @@
     },
     {
       "id": "re-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow can refold my coat.",
       "pattern": "re",
       "patternWords": [
@@ -628,7 +628,7 @@
     },
     {
       "id": "re-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cook and the cub can reread the book.",
       "pattern": "re",
       "patternWords": [
@@ -679,7 +679,7 @@
     },
     {
       "id": "re-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The robot and the tiger replay the music.",
       "pattern": "re",
       "patternWords": [
@@ -730,7 +730,7 @@
     },
     {
       "id": "re-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The girl can rewrap the gift.",
       "pattern": "re",
       "patternWords": [
@@ -781,7 +781,7 @@
     },
     {
       "id": "re-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog can reuse the box.",
       "pattern": "re",
       "patternWords": [
@@ -830,7 +830,7 @@
     },
     {
       "id": "re-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king can reheat the pie.",
       "pattern": "re",
       "patternWords": [

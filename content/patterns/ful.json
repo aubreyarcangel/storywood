@@ -1,8 +1,8 @@
 {
   "id": "ful",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
-  "order": 74,
+  "order": 76,
   "grade": "2",
   "label": "-ful",
   "spokenName": "ful and less at the end.",
@@ -29,7 +29,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "help",
@@ -64,7 +64,7 @@
     }
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split before the part at the end.",
@@ -135,7 +135,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "helpful",
@@ -326,7 +326,7 @@
   "sentences": [
     {
       "id": "ful-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The colorful kite is in the sky.",
       "pattern": "ful",
       "patternWords": [
@@ -386,7 +386,7 @@
     },
     {
       "id": "ful-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The spotless plate is on the desk.",
       "pattern": "ful",
       "patternWords": [
@@ -445,7 +445,7 @@
     },
     {
       "id": "ful-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The playful puppy has a ball.",
       "pattern": "ful",
       "patternWords": [
@@ -508,7 +508,7 @@
     },
     {
       "id": "ful-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The sleeveless shirt is on the bed.",
       "pattern": "ful",
       "patternWords": [
@@ -568,7 +568,7 @@
     },
     {
       "id": "ful-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The spotless car is on the road.",
       "pattern": "ful",
       "patternWords": [
@@ -627,7 +627,7 @@
     },
     {
       "id": "ful-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kite is in the cloudless sky.",
       "pattern": "ful",
       "patternWords": [
@@ -679,7 +679,7 @@
     },
     {
       "id": "ful-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The restful fox is on the log.",
       "pattern": "ful",
       "patternWords": [
@@ -736,7 +736,7 @@
     },
     {
       "id": "ful-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The helpful cub has a broom.",
       "pattern": "ful",
       "patternWords": [
@@ -796,7 +796,7 @@
     },
     {
       "id": "ful-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cheerful king can dance in the rain.",
       "pattern": "ful",
       "patternWords": [
@@ -849,7 +849,7 @@
     },
     {
       "id": "ful-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The joyful lamb can jump in the field.",
       "pattern": "ful",
       "patternWords": [

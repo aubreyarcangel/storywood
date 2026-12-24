@@ -1,8 +1,8 @@
 {
   "id": "ph",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
-  "order": 68,
+  "order": 70,
   "grade": "2",
   "label": "ph gh",
   "spokenName": "p, h and g, h.",
@@ -30,7 +30,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "phone",
@@ -109,7 +109,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "phone",
@@ -304,7 +304,7 @@
   "sentences": [
     {
       "id": "ph-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The phone is on the desk.",
       "pattern": "ph",
       "patternWords": [
@@ -361,7 +361,7 @@
     },
     {
       "id": "ph-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The elephant has a phone.",
       "pattern": "ph",
       "patternWords": [
@@ -420,7 +420,7 @@
     },
     {
       "id": "ph-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dolphin is in the lake.",
       "pattern": "ph",
       "patternWords": [
@@ -477,7 +477,7 @@
     },
     {
       "id": "ph-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The elephant is in the pool.",
       "pattern": "ph",
       "patternWords": [
@@ -534,7 +534,7 @@
     },
     {
       "id": "ph-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dolphin has a red ball.",
       "pattern": "ph",
       "patternWords": [
@@ -593,7 +593,7 @@
     },
     {
       "id": "ph-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The trophy is on the box.",
       "pattern": "ph",
       "patternWords": [
@@ -651,7 +651,7 @@
     },
     {
       "id": "ph-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The photo is in the box.",
       "pattern": "ph",
       "patternWords": [
@@ -708,7 +708,7 @@
     },
     {
       "id": "ph-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The elephant has a gold trophy.",
       "pattern": "ph",
       "patternWords": [
@@ -770,7 +770,7 @@
     },
     {
       "id": "ph-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The elephant can laugh with the frog.",
       "pattern": "ph",
       "patternWords": [
@@ -821,7 +821,7 @@
     },
     {
       "id": "ph-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dolphin and the elephant play ball.",
       "pattern": "ph",
       "patternWords": [

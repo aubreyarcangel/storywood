@@ -491,6 +491,20 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The robot has a wrench. | whisk, wheel |
 | The wreath is in the box. | wheel, leaf, bag |
 | The king can wrap the gift. | find, bike |
+| The owl isn't asleep. | is |
+| The pig isn't awake. | is |
+| The cub in the boat isn't awake. | is, bed |
+| The queen in the train wasn't awake. | was, car |
+| The tiger on the couch isn't asleep. | is, log |
+| The dog didn't pick the rose. | did, cake |
+| He's on the bike. | she's, slide, sled |
+| She's in the truck. | he's, van, shop |
+| They're on the sled. | he's, she's, slide |
+| It's on the slide. | he's, she's, sled |
+| We're in the boat. | he's, she's, bus |
+| We'll nap in the tent. | I'll, sing, bus |
+| We'll go down the slide. | I'll, hill, path |
+| He's saying hi to the duck. | she's |
 | The lamb is on the rug. | lamp, bed |
 | The king is in the castle. | car, cave |
 | The comb is on the desk. | coin, cake, bed |
@@ -563,17 +577,3 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The cat is full of happiness. | sleepiness |
 | The clown is full of silliness. | sleepiness, fluffiness |
 | The puppy is full of sleepiness. | silliness |
-| The owl isn't asleep. | is |
-| The pig isn't awake. | is |
-| The cub in the boat isn't awake. | is, bed |
-| The queen in the train wasn't awake. | was, car |
-| The tiger on the couch isn't asleep. | is, log |
-| The dog didn't pick the rose. | did, cake |
-| He's on the bike. | she's, slide, sled |
-| She's in the truck. | he's, van, shop |
-| They're on the sled. | he's, she's, slide |
-| It's on the slide. | he's, she's, sled |
-| We're in the boat. | he's, she's, bus |
-| We'll nap in the tent. | I'll, sing, bus |
-| We'll go down the slide. | I'll, hill, path |
-| He's saying hi to the duck. | she's |

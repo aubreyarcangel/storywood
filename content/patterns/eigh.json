@@ -1,8 +1,8 @@
 {
   "id": "eigh",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
-  "order": 70,
+  "order": 72,
   "grade": "2",
   "label": "eigh",
   "spokenName": "e, i, g, h.",
@@ -27,7 +27,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "eight",
@@ -95,7 +95,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "eight",
@@ -311,7 +311,7 @@
   "sentences": [
     {
       "id": "eigh-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king is in the sleigh.",
       "pattern": "eigh",
       "patternWords": [
@@ -368,7 +368,7 @@
     },
     {
       "id": "eigh-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hen has eight seeds.",
       "pattern": "eigh",
       "patternWords": [
@@ -425,7 +425,7 @@
     },
     {
       "id": "eigh-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "Eight ducks are in the pond.",
       "pattern": "eigh",
       "patternWords": [
@@ -483,7 +483,7 @@
     },
     {
       "id": "eigh-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The horse is in the sleigh.",
       "pattern": "eigh",
       "patternWords": [
@@ -540,7 +540,7 @@
     },
     {
       "id": "eigh-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The clown has eight balls.",
       "pattern": "eigh",
       "patternWords": [
@@ -599,7 +599,7 @@
     },
     {
       "id": "eigh-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The red sleigh is on the snow.",
       "pattern": "eigh",
       "patternWords": [
@@ -656,7 +656,7 @@
     },
     {
       "id": "eigh-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The sleigh is on the road.",
       "pattern": "eigh",
       "patternWords": [
@@ -713,7 +713,7 @@
     },
     {
       "id": "eigh-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has eight cups.",
       "pattern": "eigh",
       "patternWords": [
@@ -769,7 +769,7 @@
     },
     {
       "id": "eigh-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The horse can neigh at the moon.",
       "pattern": "eigh",
       "patternWords": [
@@ -817,7 +817,7 @@
     },
     {
       "id": "eigh-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cook can weigh the melon.",
       "pattern": "eigh",
       "patternWords": [

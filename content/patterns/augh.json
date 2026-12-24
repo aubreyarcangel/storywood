@@ -1,8 +1,8 @@
 {
   "id": "augh",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
-  "order": 71,
+  "order": 73,
   "grade": "2",
   "label": "augh",
   "spokenName": "a, u, g, h and o, u, g, h.",
@@ -31,7 +31,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "taught",
@@ -103,7 +103,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "taught",
@@ -230,7 +230,7 @@
   "sentences": [
     {
       "id": "augh-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "My daughter has a kite.",
       "pattern": "augh",
       "patternWords": [
@@ -289,7 +289,7 @@
     },
     {
       "id": "augh-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog brought a ball.",
       "pattern": "augh",
       "patternWords": [
@@ -339,7 +339,7 @@
     },
     {
       "id": "augh-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow bought a hat.",
       "pattern": "augh",
       "patternWords": [
@@ -387,7 +387,7 @@
     },
     {
       "id": "augh-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "My daughter is in the boat.",
       "pattern": "augh",
       "patternWords": [
@@ -447,7 +447,7 @@
     },
     {
       "id": "augh-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The girl thought about the moon.",
       "pattern": "augh",
       "patternWords": [
@@ -497,7 +497,7 @@
     },
     {
       "id": "augh-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "My daughter has the drum.",
       "pattern": "augh",
       "patternWords": [
@@ -557,7 +557,7 @@
     },
     {
       "id": "augh-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig bought a lamp.",
       "pattern": "augh",
       "patternWords": [
@@ -606,7 +606,7 @@
     },
     {
       "id": "augh-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The owl taught the frogs.",
       "pattern": "augh",
       "patternWords": [
@@ -655,7 +655,7 @@
     },
     {
       "id": "augh-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king brought his daughter a gift.",
       "pattern": "augh",
       "patternWords": [
@@ -710,7 +710,7 @@
     },
     {
       "id": "augh-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog thought about a bone.",
       "pattern": "augh",
       "patternWords": [

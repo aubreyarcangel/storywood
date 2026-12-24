@@ -1,8 +1,8 @@
 {
   "id": "un",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
-  "order": 72,
+  "order": 74,
   "grade": "2",
   "label": "un dis",
   "spokenName": "un and dis at the start.",
@@ -32,7 +32,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "lock",
@@ -73,7 +73,7 @@
     }
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split after the part at the start.",
@@ -136,7 +136,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "unlock",
@@ -344,7 +344,7 @@
   "sentences": [
     {
       "id": "un-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The unzipped bag is on the bench.",
       "pattern": "un",
       "patternWords": [
@@ -404,7 +404,7 @@
     },
     {
       "id": "un-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The unlocked chest is in the cave.",
       "pattern": "un",
       "patternWords": [
@@ -465,7 +465,7 @@
     },
     {
       "id": "un-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The unwrapped gift is on the bed.",
       "pattern": "un",
       "patternWords": [
@@ -526,7 +526,7 @@
     },
     {
       "id": "un-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The unfolded quilt is on the couch.",
       "pattern": "un",
       "patternWords": [
@@ -588,7 +588,7 @@
     },
     {
       "id": "un-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The unplugged lamp is on the desk.",
       "pattern": "un",
       "patternWords": [
@@ -648,7 +648,7 @@
     },
     {
       "id": "un-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The unrolled map is on the rug.",
       "pattern": "un",
       "patternWords": [
@@ -707,7 +707,7 @@
     },
     {
       "id": "un-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has an unpeeled orange.",
       "pattern": "un",
       "patternWords": [
@@ -768,7 +768,7 @@
     },
     {
       "id": "un-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The unlocked box is in the van.",
       "pattern": "un",
       "patternWords": [
@@ -827,7 +827,7 @@
     },
     {
       "id": "un-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The clown can make the coin disappear.",
       "pattern": "un",
       "patternWords": [
@@ -880,7 +880,7 @@
     },
     {
       "id": "un-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog and the cub unpack the bag.",
       "pattern": "un",
       "patternWords": [

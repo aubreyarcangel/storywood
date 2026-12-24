@@ -1,8 +1,8 @@
 {
   "id": "nt",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
-  "order": 77,
+  "order": 67,
   "grade": "2",
   "label": "n't",
   "spokenName": "n't, for not.",
@@ -28,7 +28,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "did",
@@ -93,7 +93,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "isn't",
@@ -276,7 +276,7 @@
   "sentences": [
     {
       "id": "nt-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The owl isn't asleep.",
       "pattern": "nt",
       "patternWords": [
@@ -333,7 +333,7 @@
     },
     {
       "id": "nt-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig isn't awake.",
       "pattern": "nt",
       "patternWords": [
@@ -389,7 +389,7 @@
     },
     {
       "id": "nt-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub in the boat isn't awake.",
       "pattern": "nt",
       "patternWords": [
@@ -446,7 +446,7 @@
     },
     {
       "id": "nt-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The queen in the train wasn't awake.",
       "pattern": "nt",
       "patternWords": [
@@ -506,7 +506,7 @@
     },
     {
       "id": "nt-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The tiger on the couch isn't asleep.",
       "pattern": "nt",
       "patternWords": [
@@ -567,7 +567,7 @@
     },
     {
       "id": "nt-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bike isn't red.",
       "pattern": "nt",
       "patternWords": [
@@ -622,7 +622,7 @@
     },
     {
       "id": "nt-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat didn't get wet.",
       "pattern": "nt",
       "patternWords": [
@@ -677,7 +677,7 @@
     },
     {
       "id": "nt-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hat isn't small.",
       "pattern": "nt",
       "patternWords": [
@@ -735,7 +735,7 @@
     },
     {
       "id": "nt-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog didn't pick the rose.",
       "pattern": "nt",
       "patternWords": [
@@ -783,7 +783,7 @@
     },
     {
       "id": "nt-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The queen didn't kick the ball.",
       "pattern": "nt",
       "patternWords": [

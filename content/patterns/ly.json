@@ -1,8 +1,8 @@
 {
   "id": "ly",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
-  "order": 75,
+  "order": 77,
   "grade": "2",
   "label": "-ly",
   "spokenName": "l, y at the end.",
@@ -29,7 +29,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "slow",
@@ -65,7 +65,7 @@
     }
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split before the part at the end.",
@@ -127,7 +127,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "slowly",
@@ -302,7 +302,7 @@
   "sentences": [
     {
       "id": "ly-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The king and the chick sing softly.",
       "pattern": "ly",
       "patternWords": [
@@ -354,7 +354,7 @@
     },
     {
       "id": "ly-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig can snore loudly in the store.",
       "pattern": "ly",
       "patternWords": [
@@ -405,7 +405,7 @@
     },
     {
       "id": "ly-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog can bark loudly at the star.",
       "pattern": "ly",
       "patternWords": [
@@ -456,7 +456,7 @@
     },
     {
       "id": "ly-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog and the crab swim slowly.",
       "pattern": "ly",
       "patternWords": [
@@ -507,7 +507,7 @@
     },
     {
       "id": "ly-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck is sleeping quietly in the nest.",
       "pattern": "ly",
       "patternWords": [
@@ -561,7 +561,7 @@
     },
     {
       "id": "ly-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck and the fawn walk slowly on the beach.",
       "pattern": "ly",
       "patternWords": [
@@ -616,7 +616,7 @@
     },
     {
       "id": "ly-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub can roar loudly on the shore.",
       "pattern": "ly",
       "patternWords": [
@@ -667,7 +667,7 @@
     },
     {
       "id": "ly-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The boy can sing softly in the kitchen.",
       "pattern": "ly",
       "patternWords": [
@@ -719,7 +719,7 @@
     },
     {
       "id": "ly-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goose can float slowly up to the moon.",
       "pattern": "ly",
       "patternWords": [
@@ -772,7 +772,7 @@
     },
     {
       "id": "ly-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck can play the drum loudly.",
       "pattern": "ly",
       "patternWords": [
