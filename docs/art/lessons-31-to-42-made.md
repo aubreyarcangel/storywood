@@ -13,7 +13,7 @@ Made with FLUX.2 klein 4B (Apache 2.0), run on our own machine, in place of the 
 ## Changed from the instructions
 
 - There are only animals, and no people, royalty or snowman in any picture. The sentences changed with them.
-- The cook is a moose in a white hat and a red apron. The cut-out has empty paws, because "The cook has a spoon." has a wrong picture where the cook has a star.
+- The cook is the baker pig, with a flat white hat and a blue and white apron. A moose in a cook's hat could look like a caricature of a person.
 - `pieces/people-3.png` holds two things in its upper row, and `pieces/colors-12.png` three in its lower row.
 - `cart` is a small blue cart with a flat top, so that a red board or a red boat on it can be seen. The stool has a yellow felt seat.
 - The candy is purple and yellow, not red and white, which looks like Christmas. The pancakes are a stack of three.
