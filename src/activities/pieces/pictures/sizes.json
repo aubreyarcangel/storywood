@@ -940,7 +940,7 @@
     "height": 637
   },
   "badger": {
-    "width": 546,
+    "width": 544,
     "height": 637
   },
   "giraffe": {
@@ -954,6 +954,114 @@
   "tiger": {
     "width": 510,
     "height": 637
+  },
+  "hawk": {
+    "width": 332,
+    "height": 409
+  },
+  "bluebird": {
+    "width": 332,
+    "height": 406
+  },
+  "gerbil": {
+    "width": 331,
+    "height": 374
+  },
+  "kitten": {
+    "width": 332,
+    "height": 412
+  },
+  "puppy": {
+    "width": 332,
+    "height": 383
+  },
+  "camel-side": {
+    "width": 332,
+    "height": 347
+  },
+  "helmet": {
+    "width": 333,
+    "height": 328
+  },
+  "melon": {
+    "width": 332,
+    "height": 347
+  },
+  "boy": {
+    "width": 236,
+    "height": 430
+  },
+  "cowboy": {
+    "width": 236,
+    "height": 429
+  },
+  "lady": {
+    "width": 229,
+    "height": 428
+  },
+  "robot": {
+    "width": 357,
+    "height": 428
+  },
+  "puppet": {
+    "width": 386,
+    "height": 428
+  },
+  "toys": {
+    "width": 462,
+    "height": 394
+  },
+  "asleep-fox": {
+    "width": 332,
+    "height": 216
+  },
+  "asleep-frog": {
+    "width": 332,
+    "height": 233
+  },
+  "asleep-owl": {
+    "width": 332,
+    "height": 316
+  },
+  "asleep-cub": {
+    "width": 332,
+    "height": 295
+  },
+  "asleep-crab": {
+    "width": 332,
+    "height": 288
+  },
+  "asleep-kitten": {
+    "width": 332,
+    "height": 307
+  },
+  "asleep-puppy": {
+    "width": 332,
+    "height": 231
+  },
+  "asleep-pig": {
+    "width": 332,
+    "height": 315
+  },
+  "asleep-tiger": {
+    "width": 424,
+    "height": 427
+  },
+  "asleep-cook": {
+    "width": 288,
+    "height": 427
+  },
+  "lemon": {
+    "width": 417,
+    "height": 430
+  },
+  "muffin": {
+    "width": 462,
+    "height": 419
+  },
+  "red-muffin": {
+    "width": 462,
+    "height": 419
   },
   "coin": {
     "width": 320,
