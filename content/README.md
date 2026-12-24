@@ -64,7 +64,8 @@ use one for both.
 `stories/<id>.json` holds a story, and `stories/lines.json` holds everything else the story activity says.
 
 **Nothing here is negative, in a story or a sentence** (the owner, 2026-12-23). That covers its words, questions, wrong answers and pictures:
-no sadness, anger, fear, meanness, danger, loss, or anyone hurt, stuck or left out. A plot can still pull a child along,
+no sadness, anger, fear, meanness, danger, loss, or anyone hurt, stuck or left out. It covers anything racist, sexist or unkind to any group of
+people too (2026-12-24), judged by what a line suggests and not only by its words. A plot can still pull a child along,
 with a happy puzzle, a surprise or a joke.
 
 **Keep talking to a minimum** (the owner, 2026-12-24). Quoted speech is harder for a new reader, so the pages tell what happens.
@@ -95,4 +96,6 @@ The list does not know what a line means. Read each new line, and look at or ima
 - **Does a problem in a story feel like a game, and end well for everyone?**
 - **Does a word have a second meaning, or sound like a rude one**, said out loud or with one letter changed?
 - **What do the wrong answers say?** A child reads and sees those too.
-- **Does it lean on a gender stereotype?** Nobody is rescued by a prince, and girls have their own adventures. See item 8 in `docs/content-review.md`.
+- **Could it be racist, sexist or unkind to any group of people?** That includes gender, race, culture, religion, body, disability, age and money.
+  See items 8 and 10 in `docs/content-review.md`.
+- **Is there a person in it?** Storywood has only animals. See item 11 there.

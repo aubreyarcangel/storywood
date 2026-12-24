@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { badInTiles, chainTry, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from '../../content/kind-words.mjs'
+import { badInTiles, chainTry, peopleIn, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from '../../content/kind-words.mjs'
 
 const real = (word: string) => word === 'as'
 
@@ -17,6 +17,22 @@ it('finds royalty, in a line, by a wrong tile and in a tray', () => {
   expect(wrongWithLine('The king has a crown.')).toHaveLength(2)
   expect(wrongWithTry('king', real)).toBe('royalty')
   expect(badInTiles('wing', 'k', ['w', 'k', 'i', 'n', 'g'])).toBe('king')
+})
+
+// The two that got through, so that nobody has to read a slur here to test for one.
+it('finds words unkind to a group of people, in a word, a tray and a wrong tile', () => {
+  const reason = 'unkind to a group of people'
+  for (const word of ['tomboy', 'housewife', 'bossy']) expect(wrongWith(word), word).toBe(reason)
+  for (const word of ['hike', 'chin', 'spoon', 'honk', 'snip', 'skin', 'hall', 'pig']) expect(wrongWith(word), word).toBeUndefined()
+  expect(badInTiles('pig', 'e', ['g', 'i', 'p', 'e'])).toBeTruthy()
+  expect(badInTiles('pig', 'e', ['i', 'g', 'e', 'p'])).toBeUndefined()
+  expect(badInTiles('hall', 'g', ['l', 'g', 'h', 'a', 'l'])).toBeTruthy()
+  expect(badInTiles('hall', 'r', ['l', 'r', 'h', 'a', 'l'])).toBeUndefined()
+})
+
+it('finds words for people, and leaves animals and their jobs', () => {
+  expect(peopleIn('The boys and the lady wave at the clown.')).toEqual(['boys', 'lady', 'clown'])
+  expect(peopleIn('The kid, the baker and the robot thank Goat and her daughter.')).toEqual([])
 })
 
 it('finds words that are negative only together', () => {

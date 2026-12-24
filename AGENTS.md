@@ -16,12 +16,14 @@ interview, so read it first. `docs/pattern-order.md` is the approved list of pat
 - **A child sees only what the owner has read.** Words, sentences and stories live in `content/` as data. Each file says
   whether the owner has approved it. Do not write child-facing text anywhere else.
 
-- **Nothing a child sees or hears is negative or rude**: words, stories, questions, spoken lines, wrong tiles and pictures. The
-  owner should never have to ask for this check. Every time you write or change content, before you show it to anyone:
-  1. Run `node content/check.mjs`. It fails on negative, rude and royal words, on those a wrong tile makes, and on
+- **Nothing a child sees or hears is negative or rude**, and nothing is racist, sexist or unkind to any group of people: words, stories,
+  questions, spoken lines, wrong tiles and pictures. Work out what a line suggests, not only what its words say. The owner should never have to ask for this check. Every time you write or change content, before you show it to anyone:
+  1. Run `node content/check.mjs`. It fails on negative, rude and royal words and slurs, on those a wrong tile makes, and on
      sounds that are not American English.
   2. Read every new line, wrong answer and picture through yourself, against "Read it through" in `content/README.md`. The check cannot see meaning.
   3. Fix what you find, then say in the hand-back that you did both, and what you changed.
+
+- **Only animals, no people** (the owner, 2026-12-24), in words and pictures. Animals do the jobs. Item 11 of `docs/content-review.md` says how.
 
 - **No mistake counts as fixed until something guards against it** (the owner, 2026-12-24): a test that fails without the fix. If no
   test can catch it, add a line to `docs/content-review.md` or `docs/screen-review.md`, or for a recording to "Checking" in
