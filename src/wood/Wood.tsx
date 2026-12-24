@@ -1,11 +1,11 @@
 import { useEffect, useMemo } from 'react'
 import type { Route } from '../app/route'
-import type { Pattern } from '../content/types'
+import type { ClearingId, Pattern } from '../content/types'
 import { type Catalog, type Day, type ReadingRecord, mixFor, viewPattern } from '../record'
 import { mixLines, placeNames } from '../content/lines'
 import { clearingsIn } from './clearings'
 import { Lantern } from './Lantern'
-import { hasLily, type LanternSpot } from './lanternSpot'
+import type { LanternSpot } from './lanternSpot'
 import { HEIGHT, isCrowded, isTall, lanternSize, mixSize, needsFullWood, seatsFromAbove, standsBy, wholeWood } from './layout'
 import { fetchAhead, GroundArt, MatArt, MixArt, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from './pictures'
 import { Tap } from './Tap'
@@ -19,13 +19,15 @@ interface WoodProps {
   all: readonly Pattern[]
   catalog: Catalog
   record: ReadingRecord
+  /** How many water lilies are on a clearing's pond. */
+  liliesAt: (clearing: ClearingId) => number
   today: Day
   lantern: LanternSpot | undefined
   onGo: (route: Route) => void
 }
 
 /** The whole wood on one screen. The treehouse is there when it has stories. */
-export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: WoodProps) {
+export function Wood({ patterns, all, catalog, record, liliesAt, today, lantern, onGo }: WoodProps) {
   const width = useWidth()
   const tall = isTall(width)
   const clearings = useMemo(() => clearingsIn(patterns), [patterns])
@@ -75,7 +77,7 @@ export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: W
             ))}
             {!bare && (
               <g transform={inside.length > 1 ? 'translate(14 68) scale(.34)' : 'translate(104 36) scale(.4)'}>
-                <PondArt lily={hasLily(record, catalog, inside)} />
+                <PondArt lilies={liliesAt(clearing)} />
               </g>
             )}
           </Tap>

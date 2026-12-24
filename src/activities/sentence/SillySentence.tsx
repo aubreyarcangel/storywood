@@ -3,6 +3,7 @@ import { patterns } from '../../content'
 import type { PatternId, Pieces, Word } from '../../content/types'
 import { spelledInSentence } from '../../content/spellings'
 import { hasMet, type ReadingRecord } from '../../record'
+import { NextButton } from '../../ui/NextButton'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { useAskAgain } from '../../ui/useAskAgain'
 import { useSettled } from '../../ui/useSettled'
@@ -34,6 +35,8 @@ interface Props {
   record: ReadingRecord
   /** The first pattern taught, for a child who has met none. */
   first: PatternId | undefined
+  /** It is the last thing in a set, so the way on is not back to reading. */
+  endsSet?: boolean
   onDone(): void
 }
 
@@ -42,10 +45,11 @@ interface Option {
   change: Silly
 }
 
-export function SillySentence({ pieces, record, first = '', onDone }: Props) {
+export function SillySentence({ pieces, record, first = '', endsSet = false, onDone }: Props) {
   const [readable] = useState(() =>
     readablePieces(pieces, new Set(patterns.map(({ id }) => id).filter((id) => hasMet(record, id))), first),
   )
+  const settled = useSettled()
   const [silly, setSilly] = useState<Silly>({})
   const [asking, setAsking] = useState<Blank | undefined>('who')
   const [options, setOptions] = useState(() => optionsFor(readable, {}, 'who'))
@@ -121,9 +125,14 @@ export function SillySentence({ pieces, record, first = '', onDone }: Props) {
           {lines.another}
         </StepButton>
       )}
-      <button type="button" className="quiet-button" data-way-out onClick={onDone}>
-        {lines.backToReading}
-      </button>
+      {endsSet ? (
+        // It comes where Next was, so it waits out the second tap of a double tap.
+        <NextButton onNext={() => settled && onDone()} />
+      ) : (
+        <button type="button" className="quiet-button" data-way-out onClick={onDone}>
+          {lines.backToReading}
+        </button>
+      )}
     </div>
   )
 }

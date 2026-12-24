@@ -11,6 +11,10 @@ export const CHECK_QUESTIONS = 6
 const FEWEST_CHECK_QUESTIONS = 3
 /** How many different sentences, stories or mixes, right once a check is due, stand in for that check. */
 export const READINGS_FOR_A_CHECK = 3
+/** How many sentences make a set. The child then comes to an end, and may choose another set. */
+export const SENTENCES_IN_A_SET = 5
+/** The most water lilies a pond has room for. It is then full, and stays so. */
+export const MOST_LILIES = 7
 /** How many misreadings in a row bring a pattern back for practice. */
 const MISREADINGS_FOR_PRACTICE = 2
 
@@ -90,6 +94,8 @@ export interface ReadingRecord {
   trickyWordChecks?: Record<string, TrickyWordRecord>
   /** The day each word was first made from letters. It is the child's word book, and decides nothing else. */
   wordsMade?: Record<string, Day>
+  /** How many sentences have been read at each pattern's pond, again or not. Never goes down, so a set left partway goes on from there. */
+  readAtPond?: Record<PatternId, number>
   /** Checks and mixes done one after another, with no reading, lesson or practice since. It counts only on that day. */
   checksInARow?: ChecksInARow
 }
@@ -142,6 +148,8 @@ export type RecordEvent =
       type: 'sentence answered'
       sentence: SentenceId
       answer: Answer
+      /** The pattern whose pond the child is at. Its own sentences come first there, and then others. */
+      pond?: PatternId
       /** After a miss: the patterns in the word that the chosen picture got wrong. */
       misread?: readonly PatternId[]
       /** Patterns in the words the child tapped to hear before answering. They earn nothing and cost nothing. */
@@ -174,6 +182,19 @@ export function trickyWordRecord(record: ReadingRecord, word: string): TrickyWor
 }
 
 export const hasMet = (record: ReadingRecord, pattern: PatternId): boolean => Object.hasOwn(record.patterns, pattern)
+
+/** How many sentences of the set the child is in are already read. */
+export const readInSet = (record: ReadingRecord, pond: PatternId): number => (own(record.readAtPond ?? {}, pond) ?? 0) % SENTENCES_IN_A_SET
+
+/**
+ * How many water lilies are on the pond that these patterns share: the first for a sentence of theirs read right, and one for each set
+ * finished there, whatever the answers were.
+ */
+export function liliesOn(record: ReadingRecord, catalog: Pick<Catalog, 'sentences'>, patterns: readonly PatternId[]): number {
+  const first = catalog.sentences.some(({ id, home }) => patterns.includes(home) && own(record.sentences, id)?.rightOn) ? 1 : 0
+  const sets = patterns.reduce((sum, id) => sum + Math.floor((own(record.readAtPond ?? {}, id) ?? 0) / SENTENCES_IN_A_SET), 0)
+  return Math.min(MOST_LILIES, first + sets)
+}
 
 export const hasMade = (record: ReadingRecord, word: string): boolean => Object.hasOwn(record.wordsMade ?? {}, word)
 
@@ -331,7 +352,11 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       const right = event.answer === 'right'
       const rightOn = own(record.sentences, sentence.id)?.rightOn ?? (right ? today : undefined)
       const sentenceRecord = { lastReadOn: today, ...(rightOn && { rightOn }) }
-      const read = { ...record, sentences: { ...record.sentences, [sentence.id]: sentenceRecord } }
+      const read = {
+        ...record,
+        sentences: { ...record.sentences, [sentence.id]: sentenceRecord },
+        ...(event.pond && { readAtPond: { ...record.readAtPond, [event.pond]: (own(record.readAtPond ?? {}, event.pond) ?? 0) + 1 } }),
+      }
       if (event.withGrownUp) return read
       if (!right) return withMisreading(read, without(event.misread ?? [], event.helped), today)
       return withReading(read, without(sentence.asks, event.helped), `sentence:${sentence.id}`, 1, today)

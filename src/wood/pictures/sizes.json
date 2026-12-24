@@ -299,10 +299,6 @@
     "width": 633,
     "height": 389
   },
-  "pond-lily": {
-    "width": 638,
-    "height": 392
-  },
   "lantern": {
     "width": 506,
     "height": 802
@@ -1038,5 +1034,9 @@
   "treehouse-room": {
     "width": 1536,
     "height": 1024
+  },
+  "lily": {
+    "width": 224,
+    "height": 193
   }
 }

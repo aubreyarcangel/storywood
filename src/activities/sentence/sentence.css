@@ -9,6 +9,39 @@
     max(1.25rem, env(safe-area-inset-left));
 }
 
+/* Beside the way back. It scrolls away with a screen too tall for a phone on its side. */
+.sentence-activity > header {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  left: calc(max(1rem, env(safe-area-inset-left)) + var(--tap) + 1rem);
+  display: flex;
+  align-items: center;
+  height: var(--tap);
+  /* As wide as the way back on the other side, so that the trail is in the middle. */
+  padding-right: calc(var(--tap) + 1rem);
+}
+
+.end-pond {
+  width: min(80vw, 30rem, 44vh);
+}
+
+/* On a phone on its side the choices show too. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .sentence-activity > .question {
+    margin-top: -1.5rem;
+    padding: 0;
+  }
+
+  .sentence-activity .sign.done {
+    font-size: 1.5rem;
+  }
+
+  .end-pond {
+    width: 46vh;
+  }
+}
+
 .sentence-activity .ask {
   color: var(--ink);
 }

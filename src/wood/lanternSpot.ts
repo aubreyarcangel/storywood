@@ -1,5 +1,5 @@
 import type { ClearingId, Pattern, PatternId } from '../content/types'
-import type { Catalog, ReadingRecord, Suggestion } from '../record'
+import type { Catalog, Suggestion } from '../record'
 
 /** Where the lantern stands: by a nest, by a clearing's pond, by the treehouse, or by the tiles of the mix. */
 export type LanternSpot =
@@ -25,7 +25,3 @@ export function lanternSpot(
   if (!id || !clearing) return undefined
   return suggestion.activity === 'pattern' ? { in: clearing, by: id } : { in: clearing, by: 'pond', pattern: id }
 }
-
-/** The pond has a water lily once the child has read one of its clearing's sentences right. */
-export const hasLily = (record: ReadingRecord, catalog: Catalog, inside: readonly Pick<Pattern, 'id'>[]): boolean =>
-  catalog.sentences.some(({ id, home }) => inside.some((pattern) => pattern.id === home) && Object.hasOwn(record.sentences, id) && !!record.sentences[id]?.rightOn)

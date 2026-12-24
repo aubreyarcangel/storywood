@@ -24,6 +24,7 @@ export function mergeRecords(a: ReadingRecord, b: ReadingRecord): ReadingRecord 
       trickyWordChecks: mergeEach(a.trickyWordChecks ?? {}, b.trickyWordChecks ?? {}, mergeTrickyWords),
     }),
     ...((a.wordsMade || b.wordsMade) && { wordsMade: mergeEach(a.wordsMade ?? {}, b.wordsMade ?? {}, earlier) }),
+    ...((a.readAtPond || b.readAtPond) && { readAtPond: mergeEach(a.readAtPond ?? {}, b.readAtPond ?? {}, Math.max) }),
     ...((a.checksInARow || b.checksInARow) && { checksInARow: latestChecks(a.checksInARow, b.checksInARow) }),
   }
 }

@@ -1,0 +1,139 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { expect, test, type Page } from '@playwright/test'
+import { arrived } from './arrived'
+import { giveVoice } from './fakeVoice'
+import { expectReadable } from './readable'
+
+interface PatternFile {
+  id: string
+  order: number
+  sentences: { id: string; text: string; trickyWords: string[] }[]
+}
+const files = readdirSync('content/patterns').map((file) => JSON.parse(readFileSync(`content/patterns/${file}`, 'utf8')) as PatternFile)
+const all = files.find(({ id }) => id === 'all')!
+const sentences = [all, ...files].flatMap((file) => file.sentences)
+
+const DAY = '2026-01-01'
+
+/** A child who has met everything up to *all*, and every tricky word, so that only sentences come. `read` is how many of them were read at this pond. */
+async function openPond(page: Page, readAtPond = 0) {
+  const met = { metOn: DAY, metBy: 'lesson', finishedOn: DAY, practicedOn: DAY, steps: 0, gapFrom: DAY, passedCheck: false, wantsPractice: false, readings: [], misreadings: 0 }
+  // Every word was asked for today, so none comes back between the sentences.
+  const today = new Date().toLocaleDateString('en-CA')
+  const words = [...new Set(sentences.flatMap(({ trickyWords }) => trickyWords))]
+  const record = {
+    patterns: Object.fromEntries(files.filter(({ order }) => order <= all.order).map(({ id }) => [id, met])),
+    sentences: {}, stories: {}, bookmarks: {},
+    trickyWords: Object.fromEntries(words.map((word) => [word, today])),
+    readAtPond: { all: readAtPond },
+  }
+  const file = { app: 'storywood', version: 1, current: 'x', children: [{ id: 'x', name: 'Ada', addedOn: DAY, record }] }
+  await page.addInitScript((text) => localStorage.getItem('storywood') ?? localStorage.setItem('storywood', text), JSON.stringify(file))
+  await page.goto('/#/sentences/all')
+  await arrived(page)
+}
+
+const next = (page: Page) => page.getByRole('button', { name: 'Next', exact: true })
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+const dots = (page: Page) => page.locator('.trail li[data-done]')
+
+/** Reads or builds the sentence on the screen, wrong at first or not, and says which one it was. */
+async function answer(page: Page, missFirst = false): Promise<string> {
+  await expect(button(page, 'I read it!').or(page.locator('.word-tray'))).toBeVisible()
+  if (await page.locator('.word-tray').isVisible()) {
+    const tray = (await page.locator('.word-tray .tile').allTextContents()).sort()
+    // One word is extra.
+    const { id, text } = sentences.find((one) => {
+      const left = [...tray]
+      const words = one.text.replace('.', '').split(' ')
+      return words.length === tray.length - 1 && words.every((word) => left.includes(word) && left.splice(left.indexOf(word), 1))
+    })!
+    await expect(page.locator('.word-tray .tile').first()).toBeEnabled()
+    await page.waitForTimeout(600)
+    for (const [i, word] of text.replace('.', '').split(' ').entries()) {
+      await page.locator('.word-tray .tile:not([data-gone])').filter({ hasText: new RegExp(`^${word}$`) }).first().click()
+      await expect(page.locator('.placed-word').or(page.locator('.sentence-line .sounded-word')).nth(i)).toBeVisible()
+    }
+    await expect(next(page)).toBeVisible()
+    return id
+  }
+  const text = (await page.locator('.sentence-line .sounded-word').allTextContents()).join(' ')
+  await button(page, 'I read it!').click()
+  if (missFirst) await page.locator(`.picture:not([aria-label="${text}"])`).first().click()
+  await button(page, text).click()
+  await expect(next(page)).toBeVisible()
+  return sentences.find((one) => one.text === text)!.id
+}
+
+test('sentences come five at a time, and playing again brings the other five', async ({ page }) => {
+  test.setTimeout(90_000)
+  const voice = await giveVoice(page)
+  await openPond(page)
+  const read: string[] = []
+  for (let set = 1; set <= 2; set++) {
+    for (let i = 0; i < 5; i++) {
+      await expect(dots(page)).toHaveCount(i)
+      read.push(await answer(page, set === 2))
+      await expect(dots(page)).toHaveCount(i + 1)
+      // A child who taps everything twice.
+      await next(page).dblclick()
+    }
+    // A silly sentence is the last thing. The double tap did not go through it.
+    await expect(page.locator('.silly-sentence')).toBeVisible()
+    await expect(button(page, 'Back to reading')).toHaveCount(0)
+    await page.waitForTimeout(600)
+    await next(page).dblclick()
+    await expect(page.getByRole('heading', { name: 'You did it!' })).toBeVisible()
+    await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('You did it!')
+    // One for reading a sentence right, and one for each set.
+    await expect(page.locator('.end-pond .lily')).toHaveCount(1 + set)
+    await expectReadable(page)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && scrollY === 0)).toBe(true)
+    await expect(button(page, 'Play again')).toBeInViewport({ ratio: 1 })
+    await arrived(page)
+    if (set === 1) await button(page, 'Play again').dblclick()
+  }
+  expect([...read].sort()).toEqual(all.sentences.map(({ id }) => id).sort())
+
+  await page.locator('.end-choices').getByRole('button', { name: 'Back to the wood' }).click()
+  await expect(page.locator('.wood-inside .lily')).toHaveCount(3)
+  await page.reload()
+  await expect(page.locator('.wood-inside .lily')).toHaveCount(3)
+})
+
+test('a child who leaves partway through a set goes on from there', async ({ page }) => {
+  await giveVoice(page)
+  await openPond(page)
+  const first = await answer(page)
+  await button(page, 'Back to the wood').click()
+  await expect(page.locator('.wood-inside')).toBeVisible()
+  await page.goto('/#/sentences/all')
+  await arrived(page)
+  await expect(dots(page)).toHaveCount(1)
+  expect(await answer(page)).not.toBe(first)
+  await expect(dots(page)).toHaveCount(2)
+})
+
+test('a child who leaves at the silly sentence has finished the set', async ({ page }) => {
+  await giveVoice(page)
+  await openPond(page, 4)
+  await expect(dots(page)).toHaveCount(4)
+  await answer(page)
+  await next(page).click()
+  await expect(page.locator('.silly-sentence')).toBeVisible()
+  await button(page, 'Back to the wood').click()
+  await expect(page.locator('.wood-inside .lily')).toHaveCount(2)
+  await page.goto('/#/sentences/all')
+  await expect(dots(page)).toHaveCount(0)
+})
+
+test('a full pond stays full', async ({ page }) => {
+  await giveVoice(page)
+  await openPond(page, 5 * 9 + 4)
+  await answer(page)
+  await next(page).click()
+  await page.waitForTimeout(600)
+  await next(page).click()
+  await expect(page.locator('.end-pond .lily')).toHaveCount(7)
+  await expect(page.locator('.end-pond .creature-changed')).toHaveCount(0)
+})

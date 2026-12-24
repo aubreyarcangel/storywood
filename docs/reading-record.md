@@ -127,6 +127,15 @@ The page for grown-ups puts every pattern a child has met in one of three places
 It shows patterns of every grade, also those turned off in the wood. A child may look at the page too, so its words are kind
 and it gives no scores.
 
+## Sets of sentences
+
+Sentences come in sets of five. Then there is a silly sentence and "You did it!", and the child goes back to the wood or plays again. A set left partway
+goes on from there, on another day too. The record keeps one number for each pattern, how many sentences were read at its pond, and that number
+decides nothing but the marks and the water lilies (`docs/wood.md`). Joining two copies keeps the larger number.
+
+Word Magic rested after ten. Five is design judgement: these sentences have pictures to choose from or words to put in order, and a pattern's
+ten make two sets. "Play again" brings the pattern's other sentences before any comes back.
+
 ## The suggestion
 
 The first of these that applies:

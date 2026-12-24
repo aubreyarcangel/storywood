@@ -239,10 +239,30 @@ export function GoArt() {
   )
 }
 
-export function PondArt({ lily }: { lily: boolean }) {
+/** Where each lily floats, in the order they open: the first in the middle, and the others around it with water between. */
+const LILIES: readonly { x: number; y: number }[] = [
+  { x: 0, y: 20 }, { x: 78, y: 18 }, { x: -78, y: 18 }, { x: 40, y: 56 }, { x: -40, y: -16 }, { x: -40, y: 56 }, { x: 40, y: -16 },
+]
+
+interface PondProps {
+  lilies: number
+  /** The last lily opens now, in front of the child. */
+  opening?: boolean
+}
+
+export function PondArt({ lilies, opening = false }: PondProps) {
+  // The nearest is drawn last. The key keeps a lily the same one as others open.
+  const open = LILIES.slice(0, lilies).map((at, i) => ({ ...at, i })).sort((a, b) => a.y - b.y)
   return (
     <>
-      <Piece picture={lily ? 'pond-lily' : 'pond'} width={310} foot={95} />
+      <Piece picture="pond" width={310} foot={95} />
+      {open.map(({ x, y, i }) => (
+        <g key={i} className="lily" transform={`translate(${x} ${y})`}>
+          <g className={opening && i === lilies - 1 ? 'creature-changed' : undefined}>
+            <Piece picture="lily" width={62} />
+          </g>
+        </g>
+      ))}
       <ellipse className="ring" rx="155" ry="93" fill="transparent" />
     </>
   )
