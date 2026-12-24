@@ -37,7 +37,7 @@ Draw the grown one first and use it as the reference for the other two. Make bee
 - creature-beaver (lesson 60): a stout, warm brown beaver with a wide, flat, dark tail with a stitched grid, and two small front teeth in a closed smile. Plainly not the badger.
 - creature-grasshopper (lesson 61): a bright green grasshopper with long folded back legs and two feelers.
 - creature-hare (lesson 62): a long, slim, sandy hare with very long ears with dark tips and long legs. Plainly not the soft brown rabbit.
-- creature-reindeer (lesson 63): a gray-brown reindeer with a cream neck, a red nose band and two short, round, felt antlers. Plainly not the spotted doe.
+- creature-reindeer (lesson 63): a gray-brown reindeer with a cream neck and two short, round, felt antlers. Plainly not the spotted doe.
 - creature-swan (lesson 64): a white swan with a long curved neck, an orange beak and a gray stitched edge all round.
 - creature-gnu (lesson 65): a gnu, a big dark gray animal with a shaggy mane and beard, short curved horns with round tips and a kind face.
 - creature-wren (lesson 66): a tiny, round, brown wren with a pale stripe over its eye and a short tail that sticks up.
@@ -60,15 +60,15 @@ Grown-ups are as tall as the cook. They must be easy to tell apart, by shape and
 
 ## 3. Animals (2)
 
-- worm: a chubby pink worm with a smile, half sitting up.
+- worm: a short, round pink worm with a smile, half sitting up.
 - gnat: a tiny gnat with a round gray body, two big clear wings, six thin legs and a smile. Plainly not the bee or the fly.
 
 ## 4. Things (18)
 
 - apple: one red apple with a green leaf.
-- candle: a short, fat cream candle with one small, round, felt flame.
+- candle: a short, wide cream candle with one small, round, felt flame.
 - bottle: an empty blue glass bottle with a cork.
-- pickle: one fat, bumpy green pickle.
+- pickle: one plump, bumpy green pickle.
 - letter: a closed cream envelope with a red round seal, no writing.
 - dollar: one flat, green paper bill with a plain leaf in the middle, no numbers and no face.
 - red-collar: a red dog collar with a gold buckle, standing in a ring.
@@ -82,7 +82,7 @@ Grown-ups are as tall as the cook. They must be easy to tell apart, by shape and
 - wallet: a folded brown wallet, closed.
 - sign: a blank maple arrow on a short post, no writing.
 - wrench: one chunky gray wrench.
-- wreath: a round green wreath with red berries and a plum bow.
+- wreath: a round wreath of green leaves with small yellow flowers, plainly not a holiday one.
 
 ## 5. Places (5)
 
