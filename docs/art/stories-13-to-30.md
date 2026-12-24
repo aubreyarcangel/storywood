@@ -35,7 +35,10 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 
 ## Make these again
 
-Nothing yet. When something is listed here, make it again even though its file exists, then list it in `stories-13-to-30-made.md` under "Made again", and leave out what is already listed there.
+Make these again even though their files exist. Attach the picture that exists as a reference, keep everything that is not mentioned, and save the
+new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", and leave out what is already listed there.
+
+- stories/the-band-on-the-hill-10.png: take out the big, round, smooth green hill behind the frog. It looks like the hill in the story, which has just turned out to be the elk. Put low, distant hills there instead, as in `stories/the-band-on-the-hill-9.png`.
 
 ## Look
 
