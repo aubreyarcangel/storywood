@@ -1,7 +1,7 @@
 {
   "id": "hop-in",
   "title": "Hop In!",
-  "approval": "draft",
+  "approval": "approved",
   "source": "Story Time, \"All Aboard!\", the book with hen, fox, bug and bus. Words unchanged; new title, because the old one cannot be read with these patterns.",
   "patterns": ["short-a", "short-vowels"],
   "trickyWords": ["the", "and", "is", "I", "said", "are"],
