@@ -25,9 +25,10 @@ STARTS_WITHOUT_VOICE = re.compile('[ˈˌ]?[fsʃθʧtkph]')
 
 # Kokoro cannot say a vowel alone either: its pitch swoops and "ih" slides to "eh". So each vowel is cut out of a word said
 # after "Yes.": this word, at this speed. Of several words, these came closest to how the voice says the vowel in others.
+# `eh` is `e` without the small breath in front, for a line where `e` was heard as "heh" after "say".
 VOWELS = {
-    'a': ('bˈæd', 0.88), 'e': ('hˈɛt', 0.75), 'i': ('hˈɪd', 0.75), 'o': ('hˈɑt', 0.75), 'u': ('bˈʌd', 0.75), 'uh': ('bˈʌd', 0.75),
-    'uu': ('bˈʊd', 0.88), 'ay': ('hˈA', 0.88), 'ee': ('hˈi', 0.88), 'igh': ('bˈI', 0.88), 'oh': ('nˈO', 0.75), 'you': ('jˈu', 0.88),
+    'a': ('bˈæd', 0.88), 'e': ('hˈɛt', 0.75), 'eh': ('ˈɛd', 0.88), 'i': ('hˈɪd', 0.75), 'o': ('hˈɑt', 0.75), 'u': ('bˈʌd', 0.75),
+    'uh': ('bˈʌd', 0.75), 'uu': ('bˈʊd', 0.88), 'ay': ('hˈA', 0.88), 'ee': ('hˈi', 0.88), 'igh': ('bˈI', 0.88), 'oh': ('nˈO', 0.75), 'you': ('jˈu', 0.88),
     'oo': ('ˈu', 0.88), 'ow': ('bˈW', 0.88), 'oy': ('bˈY', 0.88), 'aw': ('sˈɔ', 0.88), 'ar': ('bˈɑɹ', 0.88), 'or': ('bˈɔɹ', 0.88),
     'er': ('sˈɜɹ', 0.88), 'air': ('ˈɛɹ', 0.88), 'eer': ('ˈɪɹ', 0.88),
 }
