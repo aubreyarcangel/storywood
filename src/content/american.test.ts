@@ -5,6 +5,7 @@ it('takes the American sounds of a word', () => {
   for (const [word, parts] of [
     ['been', 'b ee:i n'], ['tube', 't u_e:oo b'], ['bath', 'b a th'], ['dog', 'd o g'], ['ball', 'b a:aw ll'],
     ['basket', 'b a s / k e t'], ['rabbit', 'r a b / b i t'], ['beanstalk', 'b ea n | s t al:aw k'],
+    ['year', 'y ear:eer'], ['hear', 'h ear:eer'], ['chair', 'ch air:air'], ['table', 't a:ay / b le:ul'],
   ] as const) expect(notAmerican(word, parts), word).toEqual([])
 })
 

@@ -5,7 +5,8 @@ import { SOUNDS, USUAL_SOUND } from '../src/content/sounds.ts';
 
 const ARPABET = {
   a: 'AE', e: 'EH', i: 'IH', o: 'AA', u: 'AH', uh: 'AH', ay: 'EY', ee: 'IY', igh: 'AY', oh: 'OW', you: 'Y UW', oo: 'UW', uu: 'UH', ow: 'AW',
-  oy: 'OY', aw: 'AO', ar: 'AA R', or: 'AO R', er: 'ER', b: 'B', k: 'K', d: 'D', f: 'F', g: 'G', h: 'HH', j: 'JH', l: 'L', m: 'M', n: 'N',
+  oy: 'OY', aw: 'AO', ar: 'AA R', or: 'AO R', er: 'ER', air: 'EH R', eer: 'IH R', ul: 'AH L',
+  b: 'B', k: 'K', d: 'D', f: 'F', g: 'G', h: 'HH', j: 'JH', l: 'L', m: 'M', n: 'N',
   ng: 'NG', p: 'P', r: 'R', s: 'S', t: 'T', v: 'V', w: 'W', y: 'Y', z: 'Z', sh: 'SH', ch: 'CH', th: 'TH', dh: 'DH', zh: 'ZH', ks: 'K S', kw: 'K W',
 };
 for (const sound of Object.keys(SOUNDS)) if (!ARPABET[sound]) throw new Error(`american.mjs does not know the sound "${sound}"`);
@@ -28,6 +29,7 @@ const LOOKED_UP = {
   and: 'AE1 N D',
   wind: 'W IH1 N D',
   thirty: 'TH ER1 T IY0',
+  sunnier: 'S AH1 N IY0 ER0', // Merriam-Webster, under sunny
 };
 /** Said near the vowel of its word and not in it, because this voice then sounds right. Three listeners heard each one as its word. */
 const TUNED = new Set(['met', 'step', 'send']);
@@ -41,7 +43,9 @@ const SOFT = new Set(['AH', 'IH', 'EH', 'IY']);
 function matches(ours, american) {
   const theirs = american.split(' ');
   if (ours.length !== theirs.length) return false;
-  return theirs.every((sound, i) => same(ours[i], bare(sound)[0]) || (/^(AH|IH)0$/.test(sound) && SOFT.has(ours[i])));
+  // The dictionary writes *year* with one vowel and *hear* with another. Before an r, Americans say them the same.
+  const beforeR = (i) => theirs[i + 1] === 'R' && ours[i] === 'IH' && bare(theirs[i])[0] === 'IY';
+  return theirs.every((sound, i) => beforeR(i) || same(ours[i], bare(sound)[0]) || (/^(AH|IH)0$/.test(sound) && SOFT.has(ours[i])));
 }
 
 const known = (word) => LOOKED_UP[word] ?? dictionary[word];
