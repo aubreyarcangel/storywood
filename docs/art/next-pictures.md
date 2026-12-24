@@ -50,6 +50,7 @@ later run leave out only what is already listed there. If "Made again" is not in
 9. `creatures/creature-moth.png`: a moth's face with no beak, as its line in Part 2 now says. It looks like the owl.
 10. `sentences/duck-sat-with-moth.png` and `sentences/chimp-sat-with-moth.png`: the moth becomes the new one from item 9.
 11. `pieces/food-2.png`: only the tin can changes, to shiny metal. It looks like a spool of thread.
+12. `sentences/duck-can-lick-rose.png`: the duck licks a rose that is still growing on the bush, leaning in with both wings down. It holds nothing, because holding a picked rose is what `duck-can-pick-rose.png` shows.
 
 Then make the one picture that is new since the first run: `places/hive.png`, in Part 2.
 
@@ -210,7 +211,7 @@ its group, shown together as small cards. So:
 "The duck can pick a rose."
 - sentences/duck-can-pick-rose.png: the duck picks a red rose from a rose bush.
 - sentences/pig-can-pick-rose.png: the same with the pig instead of the duck.
-- sentences/duck-can-lick-rose.png: the duck licks a big red rose on the bush, its pink tongue out, being silly.
+- sentences/duck-can-lick-rose.png: the duck leans in and licks a big red rose that is still growing on the bush, its pink tongue out, being silly. Both wings are down and it holds nothing.
 - sentences/duck-can-pick-rock.png: the duck picks up a gray rock from a small row of rocks.
 
 "The chimp can ride a bike."
