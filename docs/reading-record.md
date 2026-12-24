@@ -24,6 +24,19 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
 Spacing practice out is well supported, but no study tested this schedule. It is close to Spell Book's, which children have
 used.
 
+## A pattern that mixes others
+
+*short-vowels* mixes four patterns that were made after it: *short-i*, *short-o*, *short-u* and *short-e*. Each names it as `partOf` in its file.
+
+- A child who has finished the mix, or was found to know it, counts as having met its parts (`withParts`). They are not sent back to learn them. Each part
+  shows a new egg and is checked from the next day, and a miss brings back that one lesson. Nothing the child had changes.
+- That is the same for a new child who opens the mix first and finishes it. This is a choice: the checks then show which part needs its lesson.
+- The parts count as met on the day the mix was, so the lantern does not take them for the newest lesson. Their wait starts on the day they are added, and is saved at once.
+- A part that the starting check asked about and the child missed stays new, so they get its lesson.
+- Outside the parts' own sentences, a word such as *pig* counts for the mix only. So later sentences and stories need the mix and not its parts.
+- When the lantern offers any ready sentence (rule 7 below), those of a part the child was never taught come last.
+- When two copies of a record are equally far with a pattern, the one tried last says whether it wants practice.
+
 ## Tricky words
 
 - A tricky word is taught on a card, just before the first sentence or story that uses it. It then comes back on later days, one word

@@ -46,7 +46,7 @@ grade on or off, all are on to begin with, and the last one on wobbles and stays
 
 Each creature's name uses its pattern: *cat*, *pig*, *sheep*, *snake*, *mole*, *owl*, *duck*, *chick*, *moth*, *Spike* the hedgehog, *kingfisher*, *mule*, *frog*, *elephant*, *puffin*, *camel*, *skunk*, *squirrel*, *whale*, *wallaby*, a pair of
 *ducks*, a pair of *foxes*, *hippo*, *bee*, *seal*, *snail*, *goat*, *crow*, *starling*, *red panda*. The owner has not
-approved these.
+approved these. For *short i, o, u* and *e* the owner approved a *chimp*, a *dog*, a bear *cub* and a *hen* on 2026-12-24. Until their pictures are made, they show the owl.
 
 ## Pictures
 

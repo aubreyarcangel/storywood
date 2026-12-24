@@ -48,9 +48,11 @@ function mergeTrickyWords(a: TrickyWordRecord, b: TrickyWordRecord): TrickyWordR
   }
 }
 
-/** The one asked or practiced last. A miss on the same day wins, so that the child sees the word's card again. */
-function latestTried(a: TrickyWordRecord, b: TrickyWordRecord): TrickyWordRecord {
-  const lastTry = ({ checkedOn = '', practicedOn = '' }: TrickyWordRecord) => (checkedOn > practicedOn ? checkedOn : practicedOn)
+type Tried = Pick<TrickyWordRecord, 'checkedOn' | 'practicedOn' | 'wantsPractice'>
+
+/** The one asked or practiced last. A miss on the same day wins, so that the child sees it again. */
+function latestTried<T extends Tried>(a: T, b: T): T {
+  const lastTry = ({ checkedOn = '', practicedOn = '' }: Tried) => (checkedOn > practicedOn ? checkedOn : practicedOn)
   if (lastTry(a) === lastTry(b)) return a.wantsPractice ? a : b
   return lastTry(a) > lastTry(b) ? a : b
 }
@@ -64,6 +66,8 @@ function mergePatterns(a: PatternRecord, b: PatternRecord): PatternRecord {
   const mixedOn = pick(later, a.mixedOn, b.mixedOn)
   return {
     ...furthest,
+    // As far along in both, so the last try says whether it wants practice.
+    wantsPractice: a.steps === b.steps ? latestTried(a, b).wantsPractice : furthest.wantsPractice,
     metOn: earlier(a.metOn, b.metOn),
     passedCheck: a.passedCheck || b.passedCheck,
     ...(finishedOn && { finishedOn }),

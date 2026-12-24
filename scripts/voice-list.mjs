@@ -8,7 +8,7 @@ globalThis.__SHOW_DRAFTS__ = true
 const load = async (path) => (await runnerImport(path)).module
 const { allPatterns, allSentences } = await load('/src/content/patterns.ts')
 const { scriptFor } = await load('/src/voice/script.ts')
-const { clipKey, sayLine, saySound } = await load('/src/voice/speech.ts')
+const { clipKey, sayLine, saySmooth, saySound } = await load('/src/voice/speech.ts')
 
 const only = process.argv[2]
 const said = allPatterns
@@ -21,6 +21,7 @@ if (!only) {
   const { buildLines } = await load('/src/content/building.ts')
   const { allPieces } = await load('/src/content/pieces.ts')
   const { allStories, lines: storyLines } = await load('/src/content/stories.ts')
+  const { spelled } = await load('/src/content/spellings.ts')
   const { allTrickyWordPractice } = await load('/src/content/tricky-word-practice.ts')
   const { default: words } = await load('/content/words.json')
   const { default: tricky } = await load('/content/tricky-words.json')
@@ -32,9 +33,13 @@ if (!only) {
       placeChoices(usable, { who, relation }).flatMap((place) => sillyHalves({ who, relation, place })),
     ),
   )
+  const everyWord = [...Object.keys(words), ...tricky.words.map(({ word }) => word)]
   said.push(
     ...Object.keys(SOUNDS).map(saySound),
-    ...[...Object.keys(words), ...tricky.words.map(({ word }) => word)].map((text) => ({ kind: 'word', text })),
+    ...everyWord.map((text) => ({ kind: 'word', text })),
+    // Every word is sounded out in one stretch, and so is each try that does not make a word.
+    ...everyWord.map((text) => saySmooth(spelled(text).parts.map(({ sound }) => sound))),
+    ...allPatterns.flatMap(({ otherSound }) => (otherSound?.words ?? []).map(({ firstTry }) => saySmooth(firstTry))),
     ...[
       ...tricky.words.map(({ line }) => line),
       ...allSentences.map(({ text }) => text),
@@ -57,5 +62,5 @@ if (!only) {
   )
 }
 
-const list = new Map(said.map((one) => [clipKey(one), one.text ?? `the sound ${one.sound}`]))
+const list = new Map(said.map((one) => [clipKey(one), one.text ?? (one.sounds ? `sounded out: ${one.sounds.join(' ')}` : `the sound ${one.sound}`)]))
 for (const [key, text] of list) console.log(`${key}\t${text}`)

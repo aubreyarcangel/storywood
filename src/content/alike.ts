@@ -6,7 +6,7 @@ import type { PatternId } from './types'
  * A mix asks about them side by side. Add a new pattern here when it is like one that is already taught.
  */
 export const LOOK_ALIKES: readonly (readonly PatternId[])[] = [
-  ['short-a', 'short-vowels'],
+  ['short-a', 'short-i', 'short-o', 'short-u', 'short-e', 'short-vowels'],
   ['a_e', 'ai'],
   ['o_e', 'oa', 'ow'],
   ['ee', 'ea'],
