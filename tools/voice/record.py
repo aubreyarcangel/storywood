@@ -13,7 +13,7 @@ import pyworld
 from kokoro_onnx import Kokoro
 from misaki import en, espeak
 
-from smooth import SETTINGS, TimedKokoro, sound_out
+from smooth import PAUSE, SETTINGS, TimedKokoro, sound_out
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
@@ -237,7 +237,8 @@ class Speaker:
     def smooth(self, text):
         """A word sounded out in one stretch, and when each of its sounds starts, in milliseconds."""
         said, starts = sound_out(self.timed, text.split('-'), **self.pronounce['smooth'].get(text, {}))
-        return tidy(said), [round(start * 1000 / RATE) for start in starts]
+        said = np.concatenate([tidy(said), np.zeros(int(PAUSE * RATE), dtype=np.float32)])
+        return said, [round(start * 1000 / RATE) for start in starts]
 
     def phonemes(self, kind, text):
         if kind == 'smooth':

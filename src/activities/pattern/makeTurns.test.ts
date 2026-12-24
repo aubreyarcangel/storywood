@@ -1,6 +1,6 @@
-import { clipKey } from '../../voice/speech'
 import { expect, it } from 'vitest'
 import { allPatterns } from '../../content/patterns'
+import { clipKey } from '../../voice/speech'
 import { makeTurns } from './makeTurns'
 
 const turns = (id: string) => {

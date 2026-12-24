@@ -30,11 +30,13 @@ HELD_VOWEL = 0.5
 SAID = {'e': {'lower': 1.12}, 'i': {'lower': 1.3, 'held_vowel': 0.45}, 'u': {'vowel': 'ʊ', 'held_vowel': 0.4}}
 # In a long word every sound is held for less, or the start is forgotten by the end.
 LONG_WORD, SHORTER = 5, 0.75
+# A breath before the word is said whole, in seconds.
+PAUSE = 0.15
 # The pitch falls gently from the first to the second, as when a teacher holds a word.
 PITCH = (212, 182)
 # A recording is made again when any of these changes. Count VERSION up when the way it is made changes.
 VERSION = 1
-SETTINGS = [VERSION, VOWELS, CONSONANTS, HELD, HELD_VOWEL, SAID, LONG_WORD, SHORTER, PITCH]
+SETTINGS = [VERSION, VOWELS, CONSONANTS, HELD, HELD_VOWEL, SAID, LONG_WORD, SHORTER, PAUSE, PITCH]
 
 
 class TimedKokoro:

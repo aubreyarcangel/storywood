@@ -183,7 +183,7 @@ test('a child builds a sentence, puts in the wrong word twice, and is shown the 
   await expect(page.locator('.tile[data-hinted]')).toHaveCount(0)
   await extraTile(page).click()
   await expect(page.locator('.tile[data-hinted]')).toHaveText('hat')
-  await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual(['/h/', '/a/', '/t/', 'hat'])
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['/h-a-t/', 'hat'])
   await tile(page, 'hat').click()
 
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('The cat has a hat.')

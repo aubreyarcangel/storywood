@@ -64,7 +64,7 @@ test('letters light as their sounds start, and stay lit', async ({ page }) => {
   const word = page.locator('.lesson-words').getByRole('button', { name: 'cake', exact: true })
   const lit = async () => (await word.locator('[data-sounding]').allTextContents()).join('')
   const [, vowel = 0, last = 0] = starts['smooth/k-ay-k']!
-  await expect(word).toBeVisible()
+  await makeWords(page)
 
   await voice.stopAt(0)
   await word.click()
