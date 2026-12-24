@@ -56,7 +56,8 @@ const layoutProblems = async (page: Page) => {
 
 const PLACES = [
   '#/', '#/children', '#/grown-ups', '#/starting-check', '#/clearing/short-vowels', '#/clearing/gliding-vowels', '#/clearing/two-letters-one-sound', '#/clearing/magic-e',
-  '#/pattern/short-a', '#/pattern/a_e', '#/sentences/short-a', '#/treehouse', '#/story/the-cake', '#/story/the-loud-cave',
+  '#/clearing/long-vowels', '#/clearing/word-endings',
+  '#/pattern/short-a', '#/pattern/a_e', '#/pattern/ing_end', '#/sentences/short-a', '#/treehouse', '#/story/the-cake', '#/story/the-loud-cave',
 ]
 
 for (const { name, ...size } of SCREENS) {
