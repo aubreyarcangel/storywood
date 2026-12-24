@@ -20,9 +20,11 @@
     ["fawn", "hawk"], ["chew", "bluebird"], ["chewing", "bluebird"], ["stew", "bluebird"], ["stew", "newt"], ["chew", "newt"], ["chewing", "newt"], ["chew", "glue"], ["chewing", "glue"], ["stew", "glue"], ["fetch", "switch"], ["batch", "itch"], ["helmet", "muffin"], ["smelling", "throwing"], ["helping", "throwing"]
   ],
   "order": {
+    "oa": "goat soap oak foam toad soak toast road float load coat goal coast boat loaf coach",
+    "ing_end": "jumping picking sleeping smelling kicking eating helping drinking snowing ringing camping raining singing throwing resting playing",
     "igh": "light nights sight right bright tight high night might lights flight",
     "y_eye": "my flying fry try spy by drying sky dry trying fly why",
-    "old": "old kind mild bold sold wild cold find behind fold mind gold told hold",
+    "old": "old wild gold cold find bold mild kind sold mind hold fold behind told",
     "ar": "car yard bark scarf smart farm cart barn arm march star shark chart far part yarn",
     "or": "corn short horn sport for north port cord porch stork born sort form fort fork torch",
     "er": "her surf stir swirl twirl shirt whirl perch purse curl fern first turn herd skirt chirp",
