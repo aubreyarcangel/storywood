@@ -380,9 +380,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The gerbil has a gem. | drum, jar |
 | The orange is on the plate. | corn, purse, desk |
 | The gerbil is in the boat. | bed |
-| The gerbil has a large hat. | horn |
 | The giraffe is in the barn. | boat, bath |
-| The gerbil can hold a large gem. | bell |
 | The rabbit has a muffin. | mitten, moon |
 | The kitten is in the basket. | mitten, bathtub |
 | The muffin is on the napkin. | mitten, magnet, plate |
@@ -395,7 +393,6 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The camel is in the cabin. | cave, bus |
 | The lemon is in the bowl. | leaf, lamp, box |
 | The duck is in the river. | boat, tub, bed |
-| The tiger has a tiny hat. | large, horn |
 | The melon is on the stool. | moon, muffin, slide |
 | The fox is asleep on the rug. | awake, rock |
 | The owl is awake in the tree. | asleep, tent |
@@ -426,9 +423,6 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The cook is making a cake. | kite |
 | The bird is making a nest. | painting |
 | The ball is smaller than the box. | bell, bigger, bag |
-| The pig has the tallest hat. | smallest, cake |
-| The duck has the smallest boat. | biggest, bed |
-| The hen has the biggest egg. | smallest, bed |
 | The kite is higher than the tree. | lower, house |
 | The puppies are in the basket. | bathtub |
 | The bunnies are on the bench. | bed |
@@ -464,7 +458,6 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The deer is on the bridge. | bed |
 | The deer has a scarf. | star |
 | The earmuffs are in the box. | bells, shells, bag |
-| The dog has big ears. | bones |
 | The earmuffs are on the bed. | drums, hats, bench |
 | The clown has a beard. | board |
 | The deer can hear the bell. | paint |
@@ -553,7 +546,6 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The unfolded quilt is on the couch. | folded, coat, bed |
 | The unplugged lamp is on the desk. | plugged, fan, bed |
 | The unrolled map is on the rug. | rolled, desk, raft |
-| The pig has an unpeeled orange. | peeled, lemon |
 | The unlocked box is in the van. | locked, barn, tent |
 | The clown can make the coin disappear. | corn, float |
 | The kid can repaint the train. | tree, ride |
@@ -563,14 +555,8 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The dog can reuse the box. | hug, boot |
 | The baker can reheat the pie. | peach |
 | The colorful kite is in the sky. | bike, box |
-| The spotless plate is on the desk. | spotted, cup, bed |
-| The playful puppy has a ball. | sleepy, bell |
 | The sleeveless shirt is on the bed. | striped, skirt, bench |
-| The spotless car is on the road. | spotted, cart, beach |
 | The kite is in the cloudless sky. | bike, moon, cloudy |
-| The restful fox is on the log. | playful, rug |
-| The helpful cub has a broom. | sleepy, book |
-| The duck can play the drum loudly. | flute, softly |
 | The owl can play in the darkness. | nap, rain |
 | The pig is on the fitness mat. | bike |
 | The elephant has a fitness ball. | bell |
