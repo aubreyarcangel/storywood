@@ -8,7 +8,7 @@ The cutouts were generated on transparent backgrounds, then flattened onto pure 
 
 ## Revision progress
 
-All 131 files are present. This run replaced two sentence cards and added the hive. The hive was generated on white and its background was normalized to pure white.
+All 131 files are present. Four story pages still need a second round: see "Make these again" in `next-pictures.md`. This run replaced two sentence cards and added the hive. The hive was generated on white and its background was normalized to pure white.
 
 ## Differences from the brief
 

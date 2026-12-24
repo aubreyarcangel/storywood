@@ -48,8 +48,8 @@ describe('sentence content', () => {
   })
 
   it('has a picture for every choice of every sentence', () => {
-    const waiting = allSentences.filter(({ picture, wrong }) => ![picture, ...wrong.map((each) => each.picture)].every(isMade))
-    expect(waiting.map(({ id }) => id)).toEqual([])
+    const missing = allSentences.filter(({ picture, wrong }) => ![picture, ...wrong.map((each) => each.picture)].every(isMade))
+    expect(missing.map(({ id }) => id)).toEqual([])
   })
 
   it('has a picture for every silly sentence', () => {
