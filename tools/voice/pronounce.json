@@ -39,6 +39,8 @@
     "Make bed.": 1.0, "Make met.": 1.08, "Make nest.": 1.08, "Make send.": 1.0, "Spell quilt.": 1.08, "Spell think.": "after yes"
   },
   "lines": {
+    "Hop, hop, hop! A note was on the rose. It sent Fox to dig at the log.": "Hop, hop, hop. A note was on the rose. It sent Fox to dig at the log.",
+    "The frog had a rope. Hop! Hop! The frog gave a LOUD shout. The loud sound was the frog!": "The frog had a rope. Hop, hop! The frog gave a LOUD shout. The loud sound was the frog!",
     "The e says uh.": "The [e](/ˈi/) says [uh](/ˈʌ/).",
     "It says uh.": "It says [uh](/ˈʌ/).",
     "The s says zzz.": "The [s](/ˈɛs/) says {z}.",
