@@ -146,11 +146,11 @@ In every set:
   3. the dog naps on its back on a round swim ring in the calm stream, eyes shut and smiling; no splashes.
   4. the dog jumps and splashes, laughing, in a big puddle of brown mud; no stream.
 
-"The clown can scrub the pig in the tub."
+"The cub can scrub the pig in the tub."
 - cards/start3-10.png, a set of four:
-  1. the clown scrubs the giggling pig's back with a big brush. The pig sits in a tin wash tub full of white bubbles.
-  2. the same with the cow instead of the clown.
-  3. the clown hugs the pig in the same tub with both arms; no brush.
+  1. the cub scrubs the giggling pig's back with a big brush. The pig sits in a tin wash tub full of white bubbles.
+  2. the same with the cow instead of the cub.
+  3. the cub hugs the pig in the same tub with both arms; no brush.
   4. the first again with the dog instead of the pig.
 
 "The owl can play in the night."
