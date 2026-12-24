@@ -315,3 +315,94 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The cook has a spoon. | star |
 | The wood is on the truck. | wheel, train |
 | The football is in the tree. | book, fork, tent |
+| The boy has a coin. | corn, cake |
+| The coin is in the jar. | corn, key, pail |
+| The boy is on the bike. | bed |
+| The toys are on the rug. | rocks, shells, bed |
+| The seeds are in the soil. | shells, sink, pail |
+| The toys are in the box. | rocks, cakes, bed |
+| The gold coin is on the book. | bell, box |
+| The fawn is on the lawn. | fan, log |
+| The cow has a straw. | star, spoon |
+| The hawk is on the barn. | hat, bus |
+| The queen has a shawl. | shell, shirt |
+| The bike is on the lawn. | kite, rug, roof |
+| The straw is in the glass. | star, spoon, bowl |
+| The fawn is in the tent. | fern, train |
+| The fawn can yawn on the lawn. | jump, bed |
+| The pig has the chalk. | clock, cake |
+| The salt is on the desk. | soap, sock, bed |
+| The walnut is in the bowl. | wool, peach, box |
+| The boy is on the sidewalk. | slide, bench |
+| The cat is on the beanstalk. | bed, bench |
+| The chalk is in the box. | clock, corn, bag |
+| The bike is on the sidewalk. | ball, sled, sand |
+| The newt is on the rock. | rug |
+| The clown has a blue suit. | skirt |
+| The fruit is in the bowl. | flute, glue, bag |
+| The glue is on the desk. | gift, grape, bench |
+| The bluebird is on the roof. | bench |
+| The newt has a blue crown. | horn |
+| The blue kite is on the bench. | key, slide |
+| The suit is on the bed. | soap, sock, bench |
+| The pig has a pie. | plum, pail |
+| The cow is in the field. | fort, pool |
+| The magpie is on the gate. | bed |
+| The cookie is on the plate. | key, corn, book |
+| The pie is on the stool. | pan, purse, sled |
+| The horse has a blue tie. | skirt |
+| The cookie is in the jar. | coin, key, pail |
+| The magpie can bake a pie. | cake |
+| The hen is on the hutch. | bed, stool |
+| The cook is in the kitchen. | barn, boat |
+| The king is in the kitchen. | car, pool |
+| The pie is in the kitchen. | pan, cart, cave |
+| The quilt has a blue patch. | coat, bell |
+| The chick is on the hutch. | swing |
+| The boy can stretch in the kitchen. | sing, pool |
+| The hedgehog is on the bridge. | bed |
+| The badger has a badge. | book, ball |
+| The milk is in the fridge. | boot, clock, bag |
+| The fudge is on the plate. | fork, flag, bench |
+| The car is on the bridge. | beach, bed |
+| The hedgehog has a pie. | tie |
+| The gold badge is in the box. | blue, bell, purse |
+| The badger is in the lodge. | tent, car |
+| The mice are on the fence. | bed |
+| The prince has a pencil. | peach, pan |
+| The rice is in the bowl. | rock, rose, pail |
+| The princess is on the ice. | slide, stool |
+| The juice is in the glass. | pencil, plant, bowl |
+| The cat is on the fence. | bench, slide |
+| The blue pencil is on the desk. | spoon, bed |
+| The giraffe is on the stage. | beach |
+| The gem is in the box. | jam, ham, bowl |
+| The gerbil has a gem. | drum, jar |
+| The orange is on the plate. | corn, purse, desk |
+| The gerbil is in the boat. | bed |
+| The gerbil has a large hat. | horn |
+| The giraffe is in the barn. | boat, bath |
+| The gerbil can hold a large gem. | bell |
+| The rabbit has a muffin. | mitten, moon |
+| The kitten is in the basket. | mitten, bathtub |
+| The muffin is on the napkin. | mitten, magnet, plate |
+| The helmet is in the basket. | horn, bell, bus |
+| The puppet is on the stage. | pie, stool |
+| The bunny has a helmet. | magnet, bell |
+| The magnet is on the desk. | mitten, muffin, bed |
+| The tiger is in the wagon. | tub |
+| The robot has a lemon. | leaf, lamp |
+| The camel is in the cabin. | cave, bus |
+| The lemon is in the bowl. | leaf, lamp, box |
+| The duck is in the river. | boat, tub, bed |
+| The tiger has a tiny hat. | large, horn |
+| The melon is on the stool. | moon, muffin, slide |
+| The fox is asleep on the rug. | awake, rock |
+| The owl is awake in the tree. | asleep, tent |
+| The cub is asleep in the boat. | awake, bed |
+| The kitten is asleep in the wagon. | awake, basket |
+| The tiger is awake on the couch. | asleep, log |
+| The queen is asleep in the train. | awake, car |
+| The pig is awake on the log. | asleep, rock |
+| The dog ran around the tree. | up, tent |
+| The mouse ran across the bridge. | under, beach |

@@ -44,6 +44,20 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
     if (await screen.locator('.done').isVisible()) return
     if (await screen.locator('.board[data-does]').isVisible()) {
       await makeWords(page, lookOnce)
+    } else if (await screen.locator('.comes-apart').isVisible()) {
+      await expect.poll(async () => (await spoken()).at(-1)).toBe('Tap where it comes apart.')
+      const long = (await screen.locator('.comes-apart').getAttribute('aria-label'))!
+      const right = screen.locator('.split-place[data-hinted]')
+      await lookOnce('a long word')
+      // The first one shows where. After that a tap on the wrong place does.
+      if (!(await right.isVisible())) {
+        await screen.locator('.split-place').first().click()
+        if (!(await screen.locator('.comes-apart[data-made]').isVisible())) await expect(right).toBeVisible()
+        await lookOnce('a long word missed')
+      }
+      if (await right.isVisible()) await right.click()
+      await expect.poll(spoken).toContain(`Yes! ${long}.`)
+      await expect(screen.locator('.comes-apart[data-made]')).toHaveCount(0)
     } else if (await screen.locator('.lesson-words').isVisible()) {
       const isBreakers = await screen.locator('.rule-breakers').isVisible()
       await lookOnce(isBreakers ? 'rule breakers' : (await screen.locator('.pattern-letters').isVisible()) ? 'lesson' : 'other sound')

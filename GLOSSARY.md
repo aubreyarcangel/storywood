@@ -59,6 +59,14 @@ _Avoid_: Unlocked, available
 A common word the child cannot yet sound out, such as *said*. It is taught by itself before a sentence or story uses it.
 _Avoid_: Sight word, heart word
 
+**Beat**:
+A part of a long word with one vowel sound, such as the *rab* and the *bit* of *rabbit*. A child claps it.
+_Avoid_: Syllable, chunk
+
+**Split**:
+To find the one place where a long word comes apart: between its two short words (*sun, set*), or between its two beats (*rab, bit*).
+_Avoid_: Divide, break
+
 **Rule breaker**:
 A word that has a pattern's letters but not its sound, such as *come* with magic e. A lesson shows a few, and asks nothing about them.
 _Avoid_: Exception, irregular word

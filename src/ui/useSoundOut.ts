@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import type { SoundId } from '../content/sounds'
+import { isSaidAlready } from '../content/split'
 import type { Word } from '../content/types'
 import { sayLine, saySound, sayWord, type Speech } from '../voice/speech'
 import { canSay, say, type Heard } from '../voice/voice'
@@ -9,7 +10,7 @@ export type Sounding = number | 'whole' | null
 
 /** A word sounded out and then said whole, for when its letters are not on screen. */
 export const soundsOf = (word: Word): Speech[] => [
-  ...word.parts.map((part) => saySound(part.sound)).filter(canSay),
+  ...word.parts.filter((_, index) => !isSaidAlready(word, index)).map((part) => saySound(part.sound)).filter(canSay),
   sayWord(word),
 ]
 
@@ -32,7 +33,7 @@ export function useSoundOut() {
     const light = async (sounds: readonly SoundId[]): Promise<Heard> => {
       for (const [index, id] of sounds.entries()) {
         const sound = saySound(id)
-        if (!canSay(sound)) continue
+        if (!canSay(sound) || isSaidAlready(word, index)) continue
         setSounding(index)
         const heard = await say(sound)
         if (heard === 'cut') return heard

@@ -1,5 +1,5 @@
 import type { TrickyWord } from '../../content/spellings'
-import type { Chain, OtherSound, Pattern, PatternId, RuleBreakers, Sentence, SpellingWord, Word } from '../../content/types'
+import type { Chain, OtherSound, Pattern, PatternId, RuleBreakers, Sentence, SpellingWord, SplitWord, Word } from '../../content/types'
 
 /** Two words on screen. The voice asks for one of them. */
 export interface PairItem {
@@ -14,6 +14,8 @@ export type Step =
   | { kind: 'lesson' }
   | { kind: 'chain'; chain: Chain }
   | { kind: 'read'; words: readonly Word[] }
+  /** `first` is shown how, and the rest are asked. */
+  | { kind: 'split'; first: SplitWord; words: readonly SplitWord[] }
   | { kind: 'spelling'; words: readonly SpellingWord[] }
   | { kind: 'tricky'; words: readonly TrickyWord[] }
   | { kind: 'other-sound'; other: OtherSound }
@@ -25,6 +27,7 @@ export type Step =
 const WARM_UPS_EACH = 2
 const CHAINS = 2
 const SPELLINGS = 4
+const SPLITS = 3
 
 export type Shuffle = <T>(items: readonly T[]) => T[]
 
@@ -63,6 +66,13 @@ export function lastSentence(
   return other ? { sentence: other, together: false } : { sentence: own, together: true }
 }
 
+/** The pattern's own example is taken apart first, and then a few others. */
+function splitStep({ splitting, example }: Pattern, shuffle: Shuffle): Step[] {
+  const words = splitting?.words ?? []
+  const first = words.find(({ word }) => word.text === example.text) ?? words[0]
+  return first ? [{ kind: 'split', first, words: shuffle(words.filter((one) => one !== first)).slice(0, SPLITS) }] : []
+}
+
 /** Works out one sitting of the pattern activity. */
 export function planSteps({ pattern, warmUpFrom, sentence, together = false, isTaught, shuffle }: Input): Step[] {
   const warmUps = warmUpFrom.flatMap((one) => askPairs(one, shuffle, WARM_UPS_EACH))
@@ -71,13 +81,14 @@ export function planSteps({ pattern, warmUpFrom, sentence, together = false, isT
   return [
     ...(warmUps.length > 0 ? [{ kind: 'warm-up', items: warmUps } as const] : []),
     { kind: 'lesson' },
-    { kind: 'pair', items: askPairs(pattern, shuffle) },
+    ...(pattern.pairs.length > 0 ? [{ kind: 'pair', items: askPairs(pattern, shuffle) } as const] : []),
     ...shuffle(pattern.chains)
       .slice(0, CHAINS)
       .flatMap((chain): Step[] => [
         { kind: 'chain', chain },
         { kind: 'read', words: [chain.start, ...chain.steps.map((step) => step.word)] },
       ]),
+    ...splitStep(pattern, shuffle),
     { kind: 'spelling', words: shuffle(pattern.spelling).slice(0, SPELLINGS) },
     ...(pattern.otherSound ? [{ kind: 'other-sound', other: pattern.otherSound } as const] : []),
     ...(pattern.teaching?.breakers ? [{ kind: 'rule-breakers', breakers: pattern.teaching.breakers } as const] : []),

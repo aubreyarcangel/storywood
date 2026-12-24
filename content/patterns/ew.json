@@ -1,0 +1,953 @@
+{
+  "id": "ew",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 46,
+  "grade": "2",
+  "label": "ew ue",
+  "spokenName": "e, w, and u, e, and u, i.",
+  "clearing": "gliding-vowels",
+  "example": "blue",
+  "graphemes": [
+    "ew",
+    "ue",
+    "ui"
+  ],
+  "source": "Spell Book, where the owner approved it. New here: newt, news, chewing, threw, bluebird, suit, swimsuit, two word pairs, three chains and the sentences",
+  "lesson": {
+    "lines": [
+      "e and w say oo, as in new. At the end, u and e can say oo: blue. In the middle, u and i can too: fruit."
+    ],
+    "words": [
+      "new",
+      "blue",
+      "fruit"
+    ]
+  },
+  "ruleBreakers": [
+    "sew",
+    "build"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "new",
+        "letters": "ew",
+        "put": "Drag the e and w into the gap."
+      },
+      {
+        "word": "blue",
+        "letters": "ue",
+        "put": "Drag the u and e into the gap."
+      },
+      {
+        "word": "fruit",
+        "letters": "ui",
+        "put": "Drag the u and i into the gap."
+      }
+    ],
+    "hint": "e and w say oo. u and e can say oo too, and so can u and i.",
+    "why": {
+      "grew": "It has e and w together, and they say oo.",
+      "grow": "It has o and w together, and they say oh.",
+      "blew": "It has e and w together, and they say oo.",
+      "blow": "It has o and w together, and they say oh.",
+      "glue": "It has u and e together, and they say oo.",
+      "glow": "It has o and w together, and they say oh.",
+      "suit": "It has u and i together, and they say oo.",
+      "seat": "It has e and a together, and they say ee."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have e and w, or u and i, but they do not say oo. Tap each word to hear it.",
+      "words": {
+        "sew": [
+          "ew"
+        ],
+        "build": [
+          "ui"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "oo"
+  ],
+  "words": [
+    "new",
+    "newt",
+    "news",
+    "flew",
+    "blew",
+    "chew",
+    "chewing",
+    "grew",
+    "drew",
+    "crew",
+    "threw",
+    "stew",
+    "blue",
+    "glue",
+    "clue",
+    "true",
+    "bluebird",
+    "fruit",
+    "suit",
+    "swimsuit"
+  ],
+  "pairs": [
+    {
+      "word": "grew",
+      "other": "grow"
+    },
+    {
+      "word": "blew",
+      "other": "blow"
+    },
+    {
+      "word": "glue",
+      "other": "glow"
+    },
+    {
+      "word": "suit",
+      "other": "seat"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "flew",
+        "others": [
+          "flow",
+          "flea",
+          "fly"
+        ]
+      },
+      {
+        "word": "grew",
+        "others": [
+          "grow",
+          "gray",
+          "green"
+        ]
+      },
+      {
+        "word": "suit",
+        "others": [
+          "seat",
+          "sit",
+          "sat"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "grow",
+      "steps": [
+        {
+          "word": "grew",
+          "decoy": "a"
+        },
+        {
+          "word": "drew",
+          "decoy": "v"
+        },
+        {
+          "word": "crew",
+          "decoy": "f"
+        }
+      ]
+    },
+    {
+      "start": "flow",
+      "steps": [
+        {
+          "word": "flew",
+          "decoy": "i"
+        },
+        {
+          "word": "blew",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "new",
+      "steps": [
+        {
+          "word": "news",
+          "decoy": "m"
+        },
+        {
+          "word": "newt",
+          "decoy": "p"
+        }
+      ]
+    },
+    {
+      "start": "glue",
+      "steps": [
+        {
+          "word": "blue",
+          "decoy": "d"
+        },
+        {
+          "word": "clue",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "new",
+      "tiles": [
+        "w",
+        "m",
+        "e",
+        "n"
+      ]
+    },
+    {
+      "word": "newt",
+      "tiles": [
+        "t",
+        "n",
+        "w",
+        "e",
+        "g"
+      ]
+    },
+    {
+      "word": "news",
+      "tiles": [
+        "e",
+        "w",
+        "s",
+        "n",
+        "m"
+      ]
+    },
+    {
+      "word": "flew",
+      "tiles": [
+        "l",
+        "k",
+        "w",
+        "f",
+        "e"
+      ]
+    },
+    {
+      "word": "blew",
+      "tiles": [
+        "k",
+        "l",
+        "e",
+        "w",
+        "b"
+      ]
+    },
+    {
+      "word": "chew",
+      "tiles": [
+        "c",
+        "z",
+        "w",
+        "h",
+        "e"
+      ]
+    },
+    {
+      "word": "chewing",
+      "tiles": [
+        "e",
+        "g",
+        "d",
+        "c",
+        "i",
+        "n",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "word": "grew",
+      "tiles": [
+        "w",
+        "v",
+        "e",
+        "g",
+        "r"
+      ]
+    },
+    {
+      "word": "drew",
+      "tiles": [
+        "m",
+        "w",
+        "r",
+        "e",
+        "d"
+      ]
+    },
+    {
+      "word": "crew",
+      "tiles": [
+        "c",
+        "e",
+        "z",
+        "w",
+        "r"
+      ]
+    },
+    {
+      "word": "threw",
+      "tiles": [
+        "w",
+        "e",
+        "r",
+        "k",
+        "t",
+        "h"
+      ]
+    },
+    {
+      "word": "stew",
+      "tiles": [
+        "w",
+        "t",
+        "g",
+        "e",
+        "s"
+      ]
+    },
+    {
+      "word": "blue",
+      "tiles": [
+        "u",
+        "b",
+        "e",
+        "l",
+        "m"
+      ]
+    },
+    {
+      "word": "glue",
+      "tiles": [
+        "u",
+        "e",
+        "g",
+        "l",
+        "k"
+      ]
+    },
+    {
+      "word": "clue",
+      "tiles": [
+        "l",
+        "e",
+        "z",
+        "u",
+        "c"
+      ]
+    },
+    {
+      "word": "true",
+      "tiles": [
+        "e",
+        "t",
+        "v",
+        "u",
+        "r"
+      ]
+    },
+    {
+      "word": "fruit",
+      "tiles": [
+        "u",
+        "i",
+        "d",
+        "r",
+        "f",
+        "t"
+      ]
+    },
+    {
+      "word": "suit",
+      "tiles": [
+        "t",
+        "i",
+        "u",
+        "v",
+        "s"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ew-1",
+      "approval": "approved",
+      "text": "The newt is on the rock.",
+      "pattern": "ew",
+      "patternWords": [
+        "newt"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "ew"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "newt",
+        "relation": "on",
+        "place": "rock"
+      },
+      "wrong": [
+        {
+          "from": "newt",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "on",
+            "place": "rock"
+          }
+        },
+        {
+          "from": "newt",
+          "to": "nurse",
+          "picture": {
+            "kind": "scene",
+            "who": "nurse",
+            "relation": "on",
+            "place": "rock"
+          }
+        },
+        {
+          "from": "rock",
+          "to": "rug",
+          "picture": {
+            "kind": "scene",
+            "who": "newt",
+            "relation": "on",
+            "place": "rug"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ew-2",
+      "approval": "approved",
+      "text": "The clown has a blue suit.",
+      "pattern": "ew",
+      "patternWords": [
+        "blue",
+        "suit"
+      ],
+      "needs": [
+        "ou",
+        "start-blends",
+        "ew"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "clown",
+        "relation": "has",
+        "place": "blue-suit"
+      },
+      "wrong": [
+        {
+          "from": "clown",
+          "to": "crow",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "has",
+            "place": "blue-suit"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "has",
+            "place": "red-suit"
+          }
+        },
+        {
+          "from": "suit",
+          "to": "skirt",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "has",
+            "place": "blue-skirt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ew-3",
+      "approval": "approved",
+      "text": "The fruit is in the bowl.",
+      "pattern": "ew",
+      "patternWords": [
+        "fruit"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ow",
+        "ew"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fruit",
+        "relation": "in",
+        "place": "bowl"
+      },
+      "wrong": [
+        {
+          "from": "fruit",
+          "to": "flute",
+          "picture": {
+            "kind": "scene",
+            "who": "flute",
+            "relation": "in",
+            "place": "bowl"
+          }
+        },
+        {
+          "from": "fruit",
+          "to": "glue",
+          "picture": {
+            "kind": "scene",
+            "who": "glue",
+            "relation": "in",
+            "place": "bowl"
+          }
+        },
+        {
+          "from": "bowl",
+          "to": "bag",
+          "picture": {
+            "kind": "scene",
+            "who": "fruit",
+            "relation": "in",
+            "place": "bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ew-4",
+      "approval": "approved",
+      "text": "The glue is on the desk.",
+      "pattern": "ew",
+      "patternWords": [
+        "glue"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "ew"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "glue",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "glue",
+          "to": "gift",
+          "picture": {
+            "kind": "scene",
+            "who": "gift",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "glue",
+          "to": "grape",
+          "picture": {
+            "kind": "scene",
+            "who": "grape",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "glue",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ew-5",
+      "approval": "approved",
+      "text": "The bluebird is on the roof.",
+      "pattern": "ew",
+      "patternWords": [
+        "bluebird"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "er",
+        "joined",
+        "oo",
+        "ew"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bluebird",
+        "relation": "on",
+        "place": "roof"
+      },
+      "wrong": [
+        {
+          "from": "bluebird",
+          "to": "bug",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "on",
+            "place": "roof"
+          }
+        },
+        {
+          "from": "bluebird",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "on",
+            "place": "roof"
+          }
+        },
+        {
+          "from": "roof",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "bluebird",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ew-6",
+      "approval": "approved",
+      "text": "The newt has a blue crown.",
+      "pattern": "ew",
+      "patternWords": [
+        "newt",
+        "blue"
+      ],
+      "needs": [
+        "ou",
+        "start-blends",
+        "ew"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "newt",
+        "relation": "has",
+        "place": "blue-crown"
+      },
+      "wrong": [
+        {
+          "from": "newt",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "has",
+            "place": "blue-crown"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "newt",
+            "relation": "has",
+            "place": "red-crown"
+          }
+        },
+        {
+          "from": "crown",
+          "to": "horn",
+          "picture": {
+            "kind": "scene",
+            "who": "newt",
+            "relation": "has",
+            "place": "blue-horn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ew-7",
+      "approval": "approved",
+      "text": "The blue kite is on the bench.",
+      "pattern": "ew",
+      "patternWords": [
+        "blue"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "i_e",
+        "start-blends",
+        "ew"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "blue-kite",
+        "relation": "on",
+        "place": "bench"
+      },
+      "wrong": [
+        {
+          "from": "blue",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "green-kite",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "key",
+          "picture": {
+            "kind": "scene",
+            "who": "blue-key",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "bench",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "blue-kite",
+            "relation": "on",
+            "place": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ew-8",
+      "approval": "approved",
+      "text": "The suit is on the bed.",
+      "pattern": "ew",
+      "patternWords": [
+        "suit"
+      ],
+      "needs": [
+        "short-vowels",
+        "ew"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "suit",
+        "relation": "on",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "suit",
+          "to": "soap",
+          "picture": {
+            "kind": "scene",
+            "who": "soap",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "suit",
+          "to": "sock",
+          "picture": {
+            "kind": "scene",
+            "who": "sock",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "suit",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ew-9",
+      "approval": "approved",
+      "text": "The goose threw the ball to the newt.",
+      "pattern": "ew",
+      "patternWords": [
+        "threw",
+        "newt"
+      ],
+      "needs": [
+        "th",
+        "start-blends",
+        "ff",
+        "all",
+        "oo",
+        "ew"
+      ],
+      "trickyWords": [
+        "the",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goose-threw-ball-to-newt"
+      },
+      "wrong": [
+        {
+          "from": "goose",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-threw-ball-to-newt"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "goose-threw-bell-to-newt"
+          }
+        },
+        {
+          "from": "newt",
+          "to": "nurse",
+          "picture": {
+            "kind": "drawn",
+            "id": "goose-threw-ball-to-nurse"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ew-10",
+      "approval": "approved",
+      "text": "The pig and the cow chew fruit.",
+      "pattern": "ew",
+      "patternWords": [
+        "chew",
+        "fruit"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "ch",
+        "start-blends",
+        "ew"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-and-cow-chew-fruit"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "boy",
+          "picture": {
+            "kind": "drawn",
+            "id": "boy-and-cow-chew-fruit"
+          }
+        },
+        {
+          "from": "cow",
+          "to": "cook",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-and-cook-chew-fruit"
+          }
+        },
+        {
+          "from": "chew",
+          "to": "draw",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-and-cow-draw-fruit"
+          }
+        }
+      ]
+    }
+  ]
+}

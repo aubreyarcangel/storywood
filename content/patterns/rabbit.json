@@ -1,0 +1,959 @@
+{
+  "id": "rabbit",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 52,
+  "grade": "2",
+  "label": "rabbit",
+  "spokenName": "Rabbit words.",
+  "clearing": "word-endings",
+  "example": "rabbit",
+  "graphemes": [],
+  "splitsWords": "rabbit",
+  "source": "Spell Book, where the owner approved it, without dentist, happen and until. New here: mitten, puppet, puppy, guppy, happy, funny, sunny, bunny, helmet, insect, the word pairs, the starting check, the chains and the sentences. It sits with the word endings until the long words clearing is made",
+  "lesson": {
+    "lines": [
+      "Look for two letters in the middle that are not a, e, i, o or u. Split between them: rab, bit, rabbit."
+    ],
+    "words": [
+      "rabbit",
+      "napkin",
+      "sunny"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "sun",
+        "word": "sunny",
+        "put": "Drag n and y to the end.",
+        "away": "Take n and y away."
+      },
+      {
+        "from": "nap",
+        "word": "napkin",
+        "put": "Drag k, i, n to the end."
+      }
+    ],
+    "hint": "Listen for two beats.",
+    "why": {
+      "sunny": "It has two beats.",
+      "sun": "It has one beat.",
+      "funny": "It has two beats.",
+      "fun": "It has one beat.",
+      "napkin": "It has two beats.",
+      "nap": "It has one beat.",
+      "puppet": "It ends with t, and t says tuh.",
+      "puppy": "It has y at the end, and y says ee."
+    },
+    "breakers": null
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split between the two letters in the middle.",
+        "words": [
+          "rabbit",
+          "kitten",
+          "mitten",
+          "puppet",
+          "funny",
+          "sunny",
+          "bunny",
+          "tennis",
+          "napkin",
+          "basket",
+          "magnet",
+          "picnic",
+          "plastic"
+        ]
+      }
+    ]
+  },
+  "sounds": [],
+  "words": [
+    "rabbit",
+    "kitten",
+    "mitten",
+    "muffin",
+    "puppet",
+    "puppy",
+    "guppy",
+    "happy",
+    "funny",
+    "sunny",
+    "bunny",
+    "tennis",
+    "napkin",
+    "basket",
+    "magnet",
+    "picnic",
+    "plastic",
+    "helmet",
+    "insect"
+  ],
+  "pairs": [
+    {
+      "word": "sunny",
+      "other": "sun"
+    },
+    {
+      "word": "funny",
+      "other": "fun"
+    },
+    {
+      "word": "napkin",
+      "other": "nap"
+    },
+    {
+      "word": "puppet",
+      "other": "puppy"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "funny",
+        "others": [
+          "fun",
+          "sunny",
+          "fan"
+        ]
+      },
+      {
+        "word": "napkin",
+        "others": [
+          "nap",
+          "skin",
+          "snap"
+        ]
+      },
+      {
+        "word": "puppet",
+        "others": [
+          "puppy",
+          "pet",
+          "up"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "kitten",
+      "steps": [
+        {
+          "word": "mitten",
+          "decoy": "v"
+        }
+      ]
+    },
+    {
+      "start": "funny",
+      "steps": [
+        {
+          "word": "sunny",
+          "decoy": "v"
+        },
+        {
+          "word": "bunny",
+          "decoy": "j"
+        }
+      ]
+    },
+    {
+      "start": "puppy",
+      "steps": [
+        {
+          "word": "guppy",
+          "decoy": "l"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "rabbit",
+      "tiles": [
+        "t",
+        "m",
+        "a",
+        "b",
+        "i",
+        "r",
+        "b"
+      ]
+    },
+    {
+      "word": "kitten",
+      "tiles": [
+        "d",
+        "i",
+        "t",
+        "e",
+        "k",
+        "n",
+        "t"
+      ]
+    },
+    {
+      "word": "mitten",
+      "tiles": [
+        "e",
+        "t",
+        "l",
+        "n",
+        "i",
+        "m",
+        "t"
+      ]
+    },
+    {
+      "word": "muffin",
+      "tiles": [
+        "m",
+        "i",
+        "n",
+        "d",
+        "f",
+        "u",
+        "f"
+      ]
+    },
+    {
+      "word": "puppet",
+      "tiles": [
+        "v",
+        "p",
+        "p",
+        "u",
+        "e",
+        "p",
+        "t"
+      ]
+    },
+    {
+      "word": "puppy",
+      "tiles": [
+        "p",
+        "p",
+        "p",
+        "u",
+        "w",
+        "y"
+      ]
+    },
+    {
+      "word": "guppy",
+      "tiles": [
+        "g",
+        "y",
+        "m",
+        "p",
+        "u",
+        "p"
+      ]
+    },
+    {
+      "word": "happy",
+      "tiles": [
+        "p",
+        "p",
+        "d",
+        "a",
+        "h",
+        "y"
+      ]
+    },
+    {
+      "word": "funny",
+      "tiles": [
+        "n",
+        "f",
+        "u",
+        "n",
+        "y",
+        "w"
+      ]
+    },
+    {
+      "word": "sunny",
+      "tiles": [
+        "n",
+        "n",
+        "y",
+        "l",
+        "s",
+        "u"
+      ]
+    },
+    {
+      "word": "bunny",
+      "tiles": [
+        "n",
+        "b",
+        "n",
+        "u",
+        "y",
+        "w"
+      ]
+    },
+    {
+      "word": "tennis",
+      "tiles": [
+        "e",
+        "s",
+        "n",
+        "t",
+        "n",
+        "d",
+        "i"
+      ]
+    },
+    {
+      "word": "napkin",
+      "tiles": [
+        "k",
+        "n",
+        "p",
+        "i",
+        "a",
+        "v",
+        "n"
+      ]
+    },
+    {
+      "word": "basket",
+      "tiles": [
+        "s",
+        "t",
+        "b",
+        "a",
+        "k",
+        "e",
+        "l"
+      ]
+    },
+    {
+      "word": "magnet",
+      "tiles": [
+        "k",
+        "n",
+        "g",
+        "m",
+        "a",
+        "t",
+        "e"
+      ]
+    },
+    {
+      "word": "picnic",
+      "tiles": [
+        "n",
+        "c",
+        "i",
+        "m",
+        "i",
+        "c",
+        "p"
+      ]
+    },
+    {
+      "word": "plastic",
+      "tiles": [
+        "a",
+        "c",
+        "i",
+        "t",
+        "v",
+        "p",
+        "s",
+        "l"
+      ]
+    },
+    {
+      "word": "helmet",
+      "tiles": [
+        "v",
+        "l",
+        "m",
+        "e",
+        "h",
+        "t",
+        "e"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "rabbit-1",
+      "approval": "approved",
+      "text": "The rabbit has a muffin.",
+      "pattern": "rabbit",
+      "patternWords": [
+        "rabbit",
+        "muffin"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "rabbit"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "rabbit",
+        "relation": "has",
+        "place": "muffin"
+      },
+      "wrong": [
+        {
+          "from": "rabbit",
+          "to": "girl",
+          "picture": {
+            "kind": "scene",
+            "who": "girl",
+            "relation": "has",
+            "place": "muffin"
+          }
+        },
+        {
+          "from": "muffin",
+          "to": "mitten",
+          "picture": {
+            "kind": "scene",
+            "who": "rabbit",
+            "relation": "has",
+            "place": "mitten"
+          }
+        },
+        {
+          "from": "muffin",
+          "to": "moon",
+          "picture": {
+            "kind": "scene",
+            "who": "rabbit",
+            "relation": "has",
+            "place": "moon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rabbit-2",
+      "approval": "approved",
+      "text": "The kitten is in the basket.",
+      "pattern": "rabbit",
+      "patternWords": [
+        "kitten",
+        "basket"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "rabbit"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kitten",
+        "relation": "in",
+        "place": "basket"
+      },
+      "wrong": [
+        {
+          "from": "kitten",
+          "to": "mitten",
+          "picture": {
+            "kind": "scene",
+            "who": "mitten",
+            "relation": "in",
+            "place": "basket"
+          }
+        },
+        {
+          "from": "kitten",
+          "to": "puppy",
+          "picture": {
+            "kind": "scene",
+            "who": "puppy",
+            "relation": "in",
+            "place": "basket"
+          }
+        },
+        {
+          "from": "basket",
+          "to": "bathtub",
+          "picture": {
+            "kind": "scene",
+            "who": "kitten",
+            "relation": "in",
+            "place": "bathtub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rabbit-3",
+      "approval": "approved",
+      "text": "The muffin is on the napkin.",
+      "pattern": "rabbit",
+      "patternWords": [
+        "muffin",
+        "napkin"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "rabbit"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "muffin",
+        "relation": "on",
+        "place": "napkin"
+      },
+      "wrong": [
+        {
+          "from": "muffin",
+          "to": "mitten",
+          "picture": {
+            "kind": "scene",
+            "who": "mitten",
+            "relation": "on",
+            "place": "napkin"
+          }
+        },
+        {
+          "from": "muffin",
+          "to": "magnet",
+          "picture": {
+            "kind": "scene",
+            "who": "magnet",
+            "relation": "on",
+            "place": "napkin"
+          }
+        },
+        {
+          "from": "napkin",
+          "to": "plate",
+          "picture": {
+            "kind": "scene",
+            "who": "muffin",
+            "relation": "on",
+            "place": "plate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rabbit-4",
+      "approval": "approved",
+      "text": "The puppy has a red mitten.",
+      "pattern": "rabbit",
+      "patternWords": [
+        "puppy",
+        "mitten"
+      ],
+      "needs": [
+        "short-vowels",
+        "y_ee",
+        "rabbit"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "puppy",
+        "relation": "has",
+        "place": "red-mitten"
+      },
+      "wrong": [
+        {
+          "from": "puppy",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "red-mitten"
+          }
+        },
+        {
+          "from": "red",
+          "to": "blue",
+          "picture": {
+            "kind": "scene",
+            "who": "puppy",
+            "relation": "has",
+            "place": "blue-mitten"
+          }
+        },
+        {
+          "from": "mitten",
+          "to": "muffin",
+          "picture": {
+            "kind": "scene",
+            "who": "puppy",
+            "relation": "has",
+            "place": "red-muffin"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rabbit-5",
+      "approval": "approved",
+      "text": "The helmet is in the basket.",
+      "pattern": "rabbit",
+      "patternWords": [
+        "helmet",
+        "basket"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "rabbit"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "helmet",
+        "relation": "in",
+        "place": "basket"
+      },
+      "wrong": [
+        {
+          "from": "helmet",
+          "to": "horn",
+          "picture": {
+            "kind": "scene",
+            "who": "horn",
+            "relation": "in",
+            "place": "basket"
+          }
+        },
+        {
+          "from": "helmet",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "bell",
+            "relation": "in",
+            "place": "basket"
+          }
+        },
+        {
+          "from": "basket",
+          "to": "bus",
+          "picture": {
+            "kind": "scene",
+            "who": "helmet",
+            "relation": "in",
+            "place": "bus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rabbit-6",
+      "approval": "approved",
+      "text": "The puppet is on the stage.",
+      "pattern": "rabbit",
+      "patternWords": [
+        "puppet"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "soft_g",
+        "rabbit"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "puppet",
+        "relation": "on",
+        "place": "stage"
+      },
+      "wrong": [
+        {
+          "from": "puppet",
+          "to": "puppy",
+          "picture": {
+            "kind": "scene",
+            "who": "puppy",
+            "relation": "on",
+            "place": "stage"
+          }
+        },
+        {
+          "from": "puppet",
+          "to": "pie",
+          "picture": {
+            "kind": "scene",
+            "who": "pie",
+            "relation": "on",
+            "place": "stage"
+          }
+        },
+        {
+          "from": "stage",
+          "to": "stool",
+          "picture": {
+            "kind": "scene",
+            "who": "puppet",
+            "relation": "on",
+            "place": "stool"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rabbit-7",
+      "approval": "approved",
+      "text": "The bunny has a helmet.",
+      "pattern": "rabbit",
+      "patternWords": [
+        "bunny",
+        "helmet"
+      ],
+      "needs": [
+        "short-vowels",
+        "y_ee",
+        "rabbit"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bunny",
+        "relation": "has",
+        "place": "helmet"
+      },
+      "wrong": [
+        {
+          "from": "bunny",
+          "to": "bird",
+          "picture": {
+            "kind": "scene",
+            "who": "bird",
+            "relation": "has",
+            "place": "helmet"
+          }
+        },
+        {
+          "from": "helmet",
+          "to": "magnet",
+          "picture": {
+            "kind": "scene",
+            "who": "bunny",
+            "relation": "has",
+            "place": "magnet"
+          }
+        },
+        {
+          "from": "helmet",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "bunny",
+            "relation": "has",
+            "place": "bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rabbit-8",
+      "approval": "approved",
+      "text": "The magnet is on the desk.",
+      "pattern": "rabbit",
+      "patternWords": [
+        "magnet"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "rabbit"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "magnet",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "magnet",
+          "to": "mitten",
+          "picture": {
+            "kind": "scene",
+            "who": "mitten",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "magnet",
+          "to": "muffin",
+          "picture": {
+            "kind": "scene",
+            "who": "muffin",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "magnet",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rabbit-9",
+      "approval": "approved",
+      "text": "The rabbit and the kitten have a picnic.",
+      "pattern": "rabbit",
+      "patternWords": [
+        "rabbit",
+        "kitten",
+        "picnic"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "rabbit"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "have",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "rabbit-and-kitten-have-picnic"
+      },
+      "wrong": [
+        {
+          "from": "rabbit",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-and-kitten-have-picnic"
+          }
+        },
+        {
+          "from": "kitten",
+          "to": "puppy",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-and-puppy-have-picnic"
+          }
+        },
+        {
+          "from": "picnic",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-and-kitten-have-nap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rabbit-10",
+      "approval": "approved",
+      "text": "The puppy can play tennis with the rabbit.",
+      "pattern": "rabbit",
+      "patternWords": [
+        "puppy",
+        "tennis",
+        "rabbit"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "start-blends",
+        "ai",
+        "y_ee",
+        "rabbit"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "puppy-can-play-tennis-with-rabbit"
+      },
+      "wrong": [
+        {
+          "from": "puppy",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-play-tennis-with-rabbit"
+          }
+        },
+        {
+          "from": "tennis",
+          "to": "cards",
+          "picture": {
+            "kind": "drawn",
+            "id": "puppy-can-play-cards-with-rabbit"
+          }
+        },
+        {
+          "from": "rabbit",
+          "to": "cook",
+          "picture": {
+            "kind": "drawn",
+            "id": "puppy-can-play-tennis-with-cook"
+          }
+        }
+      ]
+    }
+  ]
+}
