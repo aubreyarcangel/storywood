@@ -6,22 +6,24 @@ permissions:
   contents: read
 jobs:
   ipad:
-    runs-on: macos-latest
-    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v5
-        with: { node-version: 22, cache: npm }
-      - run: npm ci && npm run build
+        with: { node-version: 22 }
       - run: |
-          brew tap facebook/fb && brew trust --formula facebook/fb/idb-companion && brew install idb-companion
-          python3 -m venv /tmp/v && /tmp/v/bin/pip -q install fb-idb
-      - run: |
-          mkdir shots
-          ID=$(xcrun simctl list devices available | grep 'iPad (A16)' | head -1 | grep -oE '[0-9A-F-]{36}')
-          xcrun simctl boot $ID; xcrun simctl bootstatus $ID | tail -1; open -a Simulator; sleep 60
-          export PATH=$PATH:/tmp/v/bin
-          python3 sim/play.py $ID
+          for v in "seven 2d56579" "eight 1b48dcc"; do set -- $v
+            git worktree add -q /tmp/src-$1 $2; (cd /tmp/src-$1 && npm ci >/dev/null && npx vite build --outDir /tmp/$1 >/dev/null); done; ls /tmp/seven /tmp/eight
+          mkdir shots; xcrun simctl list runtimes | grep iOS
+          ID=$(xcrun simctl list devices available | grep -iE 'iPad.*(9th|10th|A16)' | head -1 | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot $ID; xcrun simctl bootstatus $ID | tail -1; open -a Simulator; sleep 30
+          python3 sim/look.py $ID
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: shots, path: shots }
+        with: { name: "shots-${{ matrix.os }}", path: shots }
