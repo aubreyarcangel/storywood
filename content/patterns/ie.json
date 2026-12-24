@@ -1,7 +1,6 @@
 {
   "id": "ie",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 47,
   "grade": "2",
   "label": "ie",

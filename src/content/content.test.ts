@@ -1,6 +1,7 @@
 import { readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import trickyFile from '../../content/tricky-words.json'
+import { withoutGaps } from '.'
 import { patternFiles } from './pattern-files'
 import { allPatterns, allSentences } from './patterns'
 import type { Word } from './types'
@@ -9,6 +10,12 @@ import { patternsIn } from './spellings'
 import { partsTaught } from './uses'
 
 const trickyWordNames = new Set(trickyFile.words.map(({ word }) => word.toLowerCase()))
+
+it('goes live lesson by lesson, and stops at the first that is not ready', () => {
+  const ready = (...missing: string[]) => withoutGaps(allPatterns, ({ id }) => !missing.includes(id))
+  expect(ready()).toEqual(allPatterns)
+  expect(ready('start3', 'oo').map(({ id }) => id)).toEqual(allPatterns.slice(0, allPatterns.findIndex(({ id }) => id === 'start3')).map(({ id }) => id))
+})
 
 describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s', (_id, pattern) => {
   const hasPattern = (word: Word) => partsTaught(word, pattern).length > 0

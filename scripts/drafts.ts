@@ -23,6 +23,8 @@ export interface ContentFile {
   waitsFor?: string
   /** The patterns a story uses. It is left out of the live site until they are all in it. */
   patterns?: readonly string[]
+  /** A pattern's place in the lessons. The live site stops before the first that is not ready. */
+  order?: number
   /** The clearing a pattern is in. */
   clearing?: string
   /** The clearings that this file names. */
@@ -45,7 +47,10 @@ const canBeLeftOut = (file: string) => isPattern(file) || OPTIONAL.includes(file
 export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; stops: string[] } {
   const waiting = files.filter(({ approval, waitsFor }) => approval === 'approved' && waitsFor).map(({ file, waitsFor }) => `${file} (waits for ${waitsFor})`)
   const drafts = files.filter(({ approval }) => approval !== 'approved').map(({ file }) => file)
-  const live = new Set(files.filter(({ approval, waitsFor }) => approval === 'approved' && !waitsFor).map(({ file }) => file))
+  const isReady = ({ approval, waitsFor }: ContentFile) => approval === 'approved' && !waitsFor
+  const gap = Math.min(...files.filter((file) => !isReady(file)).map(({ order }) => order ?? Infinity))
+  const late = files.filter((file) => isReady(file) && (file.order ?? 0) > gap).map(({ file }) => file)
+  const live = new Set(files.filter(isReady).map(({ file }) => file).filter((file) => !late.includes(file)))
   const early = files.flatMap(({ file, patterns = [] }) => {
     const missing = patterns.filter((id) => !live.has(`patterns/${id}.json`))
     return live.has(file) && missing.length > 0 ? [`${file} (waits for ${missing.join(', ')})`] : []
@@ -59,7 +64,7 @@ export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; st
   for (const { file, approval, waitsFor, clearing } of files) {
     if (approval === 'approved' && !waitsFor && clearing && unnamed.includes(clearing)) stops.push(`${file} is in a clearing whose name is a draft`)
   }
-  return { leftOut: [...drafts.filter(canBeLeftOut), ...waiting, ...early], stops }
+  return { leftOut: [...drafts.filter(canBeLeftOut), ...waiting, ...late.map((file) => `${file} (waits for the lessons before it)`), ...early], stops }
 }
 
 interface Written {
@@ -67,6 +72,7 @@ interface Written {
   waitsFor?: string
   sentences?: WrittenSentence[]
   patterns?: string[]
+  order?: number
   closeWords?: { approval: string }
   teaching?: { approval: string }
   splitting?: { approval: string }
@@ -91,7 +97,7 @@ function contentFiles(): ContentFile[] {
     .sort()
     .flatMap((file) => {
       const written = JSON.parse(readFileSync(join(folder, file), 'utf8')) as Written
-      return written.approval === undefined ? [] : [{ file: file.replaceAll('\\', '/'), approval: written.approval, waitsFor: written.waitsFor, sentences: written.sentences, patterns: written.patterns, clearing: written.clearing, names: written.names && Object.keys(written.names) }, ...draftParts(file, written)]
+      return written.approval === undefined ? [] : [{ file: file.replaceAll('\\', '/'), approval: written.approval, waitsFor: written.waitsFor, sentences: written.sentences, patterns: written.patterns, order: written.order, clearing: written.clearing, names: written.names && Object.keys(written.names) }, ...draftParts(file, written)]
     })
 }
 

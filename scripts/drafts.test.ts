@@ -53,6 +53,16 @@ it('leaves out a story until every pattern it uses is live', () => {
   expect(liveSite([approved('patterns/sh.json'), ee, story]).leftOut).toEqual([])
 })
 
+it('stops at the first lesson that is not ready, and leaves out the stories after it', () => {
+  const files = [
+    { ...approved('patterns/sh.json'), order: 1 },
+    { ...approved('patterns/ee.json'), order: 2, waitsFor: 'pictures' },
+    { ...approved('patterns/ou.json'), order: 3 },
+    { ...approved('stories/a-story.json'), patterns: ['sh', 'ou'] },
+  ]
+  expect(liveSite(files)).toEqual({ leftOut: ['patterns/ee.json (waits for pictures)', 'patterns/ou.json (waits for the lessons before it)', 'stories/a-story.json (waits for ou)'], stops: [] })
+})
+
 it('names the draft parts of an approved pattern', () => {
   const sentences = [{ id: 'sh-1', approval: 'approved' }, { id: 'sh-2', approval: 'draft' }, { id: 'sh-3' }]
   const names = (approval: string) => draftParts('patterns/sh.json', { approval, sentences, closeWords: { approval: 'draft' }, teaching: { approval: 'draft' } }).map(({ file }) => file)

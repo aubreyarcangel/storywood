@@ -1,7 +1,6 @@
 {
   "id": "al",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 45,
   "grade": "2",
   "label": "al",

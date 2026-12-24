@@ -1,7 +1,6 @@
 {
   "id": "tch",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 48,
   "grade": "2",
   "label": "tch",

@@ -83,7 +83,8 @@ are approved. A sentence that changes, or whose pictures change, goes back to `d
 
 A pattern marked `"waitsFor": "pictures"` is approved but its pictures are not all made. The live site leaves it out. Remove the
 line once its sentences and creature have their pictures. A story can have the same line, until every page has its picture. Even without it, the live
-site shows a story only when every pattern it uses is live.
+site shows a story only when every pattern it uses is live. It also shows no pattern after the first one that is not ready, so that a
+child never skips a lesson.
 
 `approval` is `draft` until the owner has read the file. Only the owner's yes makes it `approved`.
 

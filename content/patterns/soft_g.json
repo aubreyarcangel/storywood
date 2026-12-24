@@ -1,7 +1,6 @@
 {
   "id": "soft_g",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 51,
   "grade": "2",
   "label": "ge gi",
