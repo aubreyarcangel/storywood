@@ -75,7 +75,7 @@ Unpack, Robot! Pages 1 to 6: a sunny yard in front of a small maple house, with 
 - stories/unpack-robot-6.png: the robot puts the rolled-up rug into the back of the truck, beside the boxes and the full blue bag. The daughter claps.
 - stories/unpack-robot-7.png: beside the lake, the kangaroo hands the robot a flat, neatly folded orange tent and winks at her daughter.
 - stories/unpack-robot-8.png: the orange tent stands open behind them. The robot holds up a shut picnic basket. The kangaroo points at the basket and grins.
-- stories/unpack-robot-9.png: the robot sets sandwiches and plums from the open basket on the striped rug by the lake. The kangaroo and her daughter clap.
+- stories/unpack-robot-9.png: the robot sets cheese and lettuce sandwiches and plums from the open basket on the striped rug by the lake. The kangaroo and her daughter clap.
 - stories/unpack-robot-10.png: at sunset, the kangaroo and her daughter are tucked under a quilt in the open tent, sleepy and smiling. The robot stands beside the tent, wide awake, and waves.
 
 The Colorful Boat. A small, round wooden rowboat on green grass beside a calm blue lake. One big round gray rock is near it. The boat stays the same shape in every picture, with its left end toward the left. Only its color changes. The paint is in small cans.
