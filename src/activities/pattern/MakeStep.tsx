@@ -41,11 +41,21 @@ function TurnScreen({ turn: { make, does, says }, lit, onDone }: { turn: Turn; l
     </span>
   )
   const places = [...word.text].map((_, place) => place)
+  const before = make.from?.text ?? word.text.slice(0, at) + word.text.slice(end)
+  // For the size of the letters. The ones that share a tile sit closer together than letters on their own.
+  const size = { '--count': word.text.length - Math.floor(letters.length / 2) } as CSSProperties
 
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} />
-      <div className="board reading" data-drop data-does={does} style={does === 'take' ? ({ '--count': word.text.length } as CSSProperties) : undefined} role="group" aria-label={does === 'put' ? (make.from?.text ?? word.text.slice(0, at) + word.text.slice(end)) : word.text}>
+      <div
+        className="board reading"
+        data-drop
+        data-does={does}
+        style={does === 'take' ? size : undefined}
+        role="group"
+        aria-label={does === 'put' ? before : word.text}
+      >
         {places.slice(0, at).map(letterAt)}
         {does === 'put' && <span className="board-letter slot" data-next />}
         {does === 'take' && tile}
