@@ -112,7 +112,7 @@ describe('the suggestion', () => {
           : s!.activity === 'story'
             ? story(s!.story)
             : s!.activity === 'mix'
-              ? mixed(...mixFor(record, { ...catalog, mixes: true })!)
+              ? mixed(...mixFor(record, { ...catalog, mixes: true }, jan(day))!)
               : s!.why === 'check'
                 ? check(s!.pattern)
                 : finished(s!.pattern)

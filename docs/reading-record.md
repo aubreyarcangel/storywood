@@ -13,7 +13,7 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
 - A check has six questions, two each of pairs, chain steps and spelling, and allows one miss. The words change from one
   check to the next. Leaving partway counts for nothing. A missed check takes nothing away. The pattern asks for practice, and the check
   is offered again the next day.
-- **Reading counts too.** Once a check is due, three different sentences or stories read right stand in for it. Reading
+- **Reading counts too.** Once a check is due, three different sentences, stories or mixes (below) stand in for it. Reading
   alone cannot make a pattern known. At least one real check must be passed, because a picture can be guessed.
 - A story is one reading when two of its three questions are right. The questions test understanding, so that shows only
   that it was really read. If someone listened and marked it, the mark decides: smooth is worth a whole check, and help
@@ -45,38 +45,44 @@ design judgement.
 
 ## The mix
 
-A **mix** is six questions that go back and forth between three patterns the child has finished: find a word, spell a word, by turns.
-It opens from three wooden tiles beside the path, once three finished patterns show.
+A **mix** is six questions that go back and forth between three patterns: find a word, spell a word, by turns. It opens from three wooden
+tiles beside the path, once three patterns that show have hatched. That is a finished lesson, or a first check passed on one the starting check found.
 
-- **It starts from the pattern left alone the longest,** then one that is easy to mix up with it (`src/content/alike.ts`), if the child has finished one,
-  then the next longest. Each is asked once to find and once to spell, and never twice in a row.
-- **It takes the place of a check,** so a day is not longer. It counts as one of the day's four, and as one of two in a row. The lantern offers one a week,
-  after two checks, or sooner when no check is due. It never asks about a pattern finished that same day unless the child chooses it.
+- **It starts from the pattern left alone the longest,** then one that is easy to mix up with it (`src/content/alike.ts`), if one has hatched and was not
+  worked on today, then the next longest. Each is asked once to find and once to spell, and never twice in a row.
+- **It is never extra.** The lantern offers one a week, in place of something else: of a check, on a day that would have all four, or of a whole lesson again
+  when nothing else is left. It comes after two of the day's checks (tricky words count as one), and itself counts as one of the four and of two in a row.
+- **The lantern never offers a mix and a check on the same pattern on one day,** or a mix on the day of one of its lessons. A child can still choose either.
 - **Both questions right** on a pattern is one right reading, which helps only when that pattern's check is due. Two words are too few to be a check.
-- **A miss** on a pattern is one misreading, and two misreadings in a row bring a pattern back for practice. So one slip changes nothing a child can see.
+- **A miss** on a pattern is one misreading, just as in a sentence. It takes nothing earned away, but it starts the count of right readings again,
+  and a second misreading in a row, in a mix or a sentence, brings the pattern back for practice.
 - A missed question is not asked again in the mix, as in a check, so it is always six. Leaving early counts for nothing, and only the first mix of a day counts.
 - It gives no score, creature or star. Each right word has the small celebration it always has, and the end says "You did it!".
+- Its patterns count as worked on that day, so the next warm-up starts with others.
 
 One a week is a trade. This is a simulation with these rules, for a child who plays 15 minutes every day and has a tricky word come back every day:
 
 | Mixes the lantern offers | Every pattern met | Every pattern known | Most checks waiting |
 |---|---|---|---|
-| None | day 84 | day 133 | 54 |
-| **One a week** | day 84 | day 139 | 56 |
-| One every three days | day 83 | day 146 | 60 |
+| None | day 84 | day 136 | 53 |
+| **One a week** | day 84 | day 140 | 56 |
+| One every three days | day 84 | day 145 | 60 |
 | One a day | day 83 | day 160 | 66 |
 
-The evidence for mixing in phonics is thin. In the study nearest to this one, with 417 first graders and six vowel spellings, mixing them all helped right after
-practice, and that was gone at the later test. Putting look-alikes such as *ea* and *oa* together helped during practice, when the other letters varied
-([McMurray and others](https://pmc.ncbi.nlm.nih.gov/articles/PMC8153404)). That is why a mix looks for one look-alike, and why it is kept to one a week.
-The rest is design judgement, after Spell Book, which has the same six questions.
+**The evidence for mixing in phonics is thin.** In the study nearest to this one, with 417 first graders and six vowel spellings, mixing them all was not reliably
+better than two at a time. A small early edge was gone at the later test. Putting look-alikes such as *ea* and *oa* together helped during practice when the other letters varied
+([McMurray and others](https://pmc.ncbi.nlm.nih.gov/articles/PMC8153404)). That is why a mix looks for one look-alike, and why it is only once a week.
+The rest is design judgement, after Spell Book.
+
+**Its limit:** each question keeps its own pattern's words and tiles, so *cake* and *rain* come one after the other, but a child is seldom asked to choose
+between *a_e* and *ai* in one word. Spell Book's mix has the same limit. Changing it needs new questions for the owner to read.
 
 | | Spell Book | Storywood |
 |---|---|---|
 | Questions | 6, and each missed one again | 6, always |
 | Patterns in one | up to 6 | 3, each asked twice |
 | Opens after | 3 finished | 3 finished |
-| Who starts it | the child | the child, or the lantern once a week |
+| Who starts it | the child | the child, or the lantern once a week at most |
 | Which patterns | look-alikes first, then any | the one left the longest first, then a look-alike |
 | What a miss changes | nothing | one misreading |
 
@@ -97,13 +103,13 @@ The first of these that applies:
 
 1. A lesson left unfinished.
 2. A pattern that wants practice.
-3. A check that is due, up to four a day, or three when tricky words have come back. Once a week, a mix takes the place of one. After two in a row, the child reads, learns or practices something before the next.
+3. A check that is due, up to four a day, or three when tricky words have come back. Once a week, on a day that would have all four, a mix takes the place of one. After two in a row, the child reads, learns or practices something before the next.
 4. A sentence for the newest pattern, until three have been read right.
 5. A ready story not read yet.
 6. The next new pattern, up to two a day.
 7. Any other ready sentence.
 8. The next new pattern, even after two.
-9. The story read longest ago, then the pattern left alone the longest, for practice. One whose check is due comes only when they all
+9. The story read longest ago, then a mix if there has been none for a week, then the pattern left alone the longest, for practice. One whose check is due comes only when they all
    are, and then its nest opens the lesson, not the check.
 
 Four checks a day suit the 82 patterns best. This is a simulation with these rules, for a child who plays 15 minutes every day, passes

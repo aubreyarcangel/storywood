@@ -9,7 +9,7 @@ export const STEPS_TO_KNOWN = 3
 export const CHECK_QUESTIONS = 6
 /** Fewer heard questions than this decide nothing, and the check stays due. */
 const FEWEST_CHECK_QUESTIONS = 3
-/** How many different sentences or stories, read right once a check is due, stand in for that check. */
+/** How many different sentences, stories or mixes, right once a check is due, stand in for that check. */
 export const READINGS_FOR_A_CHECK = 3
 /** How many misreadings in a row bring a pattern back for practice. */
 const MISREADINGS_FOR_PRACTICE = 2
@@ -42,7 +42,7 @@ export interface PatternRecord {
   /** Where a sitting stopped partway: how many steps after the lesson were done, and on which day. */
   place?: { on: Day } & Place
   wantsPractice: boolean
-  /** Sentences and stories read right since the next check fell due. */
+  /** Sentences and stories read right, and mixes, since the next check fell due. */
   readings: string[]
   misreadings: number
 }
@@ -84,7 +84,7 @@ export interface ReadingRecord {
   trickyWords: Record<string, Day>
   /** How each tricky word has gone since it was taught. One that has not come back yet has no entry. */
   trickyWordChecks?: Record<string, TrickyWordRecord>
-  /** Checks done one after another, with no reading, lesson or practice since. It counts only on that day. */
+  /** Checks and mixes done one after another, with no reading, lesson or practice since. It counts only on that day. */
   checksInARow?: ChecksInARow
 }
 
@@ -181,6 +181,9 @@ export function endOfGap({ steps, gapFrom }: Pick<PatternRecord, 'steps' | 'gapF
 /** Like a pattern's check, it must also be on a later day than the last practice and the last try. */
 export const isTrickyWordDue = (word: TrickyWordRecord, today: Day): boolean =>
   endOfGap(word) <= today && isLeftAlone(word, today)
+
+/** Whether it has hatched: its first lesson is finished, or a check on it has been passed. */
+export const hasHatched = ({ finishedOn, steps }: PatternRecord): boolean => finishedOn !== undefined || steps > 0
 
 const isLeftAlone = ({ practicedOn = '', checkedOn = '' }: { practicedOn?: Day; checkedOn?: Day }, today: Day) =>
   practicedOn < today && checkedOn < today

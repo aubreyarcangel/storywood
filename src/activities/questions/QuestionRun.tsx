@@ -10,7 +10,7 @@ import { SpellingQuestion } from './SpellingQuestion'
 import type { Question, QuestionProps } from './types'
 
 /** A question, and the pattern it asks about. */
-export interface AskedOf {
+export interface PatternQuestion {
   question: Question
   pattern: Pattern
 }
@@ -20,8 +20,8 @@ interface Props {
   clearing: ClearingId
   /** Said and shown before the first question. */
   opening: string
-  /** They must not change while the round lasts. */
-  questions: readonly AskedOf[]
+  /** They must not change while they are being asked. */
+  questions: readonly PatternQuestion[]
   /** The first answer to each question, in order. A child who leaves early never gets here. */
   onFinish(answers: readonly Answer[]): void
   onLeave(): void
@@ -30,7 +30,7 @@ interface Props {
 }
 
 /** A few questions one after another, each asked once, with no lesson first. */
-export function QuestionRound({ clearing, opening, questions, onFinish, onLeave, end }: Props) {
+export function QuestionRun({ clearing, opening, questions, onFinish, onLeave, end }: Props) {
   const [at, setAt] = useState<number | 'opening'>('opening')
   const answers = useRef<Answer[]>([])
 
@@ -61,7 +61,7 @@ export function QuestionRound({ clearing, opening, questions, onFinish, onLeave,
   )
 }
 
-function Ask({ question, pattern, ...calls }: AskedOf & QuestionProps) {
+function Ask({ question, pattern, ...calls }: PatternQuestion & QuestionProps) {
   switch (question.kind) {
     case 'pair':
       return <PairQuestion shown={question.shown} asked={question.asked} why={question.why} lit={pattern} {...calls} />

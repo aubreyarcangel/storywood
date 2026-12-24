@@ -36,9 +36,9 @@ export function App() {
 
   const inside = route.place === 'clearing' && isClearing(route.id) ? clearingsIn(shown).get(route.id) : undefined
   // The patterns of the next mix. There is none until enough of what shows is finished.
-  const mix = route.place === 'mix' ? mixFor(record, catalogShowing(catalog, shown)) : undefined
+  const toMix = route.place === 'mix' ? mixFor(record, catalogShowing(catalog, shown), today) : undefined
   // A clearing whose grades are off is not there. Without this, turning one on would drop the child into it.
-  const nowhere = (route.place === 'clearing' && !inside) || (route.place === 'mix' && !mix)
+  const nowhere = (route.place === 'clearing' && !inside) || (route.place === 'mix' && !toMix)
   useEffect(() => {
     if (nowhere) goInstead({ place: 'wood' })
   }, [nowhere])
@@ -76,8 +76,8 @@ export function App() {
       return <PatternActivity key={pattern.id} {...activity} onLeave={backToClearing} pattern={pattern} />
     }
   }
-  if (route.place === 'mix' && mix && mixLines) {
-    return <MixActivity key={child?.id} patterns={mix.flatMap((id) => findPattern(id) ?? [])} opening={mixLines.begin} report={saving.record} onLeave={activity.onLeave} />
+  if (route.place === 'mix' && toMix && mixLines) {
+    return <MixActivity key={child?.id} patterns={toMix.flatMap((id) => findPattern(id) ?? [])} opening={mixLines.begin} report={saving.record} onLeave={activity.onLeave} />
   }
   if (route.place === 'starting-check') return <StartingCheck key={child?.id} {...activity} />
   if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />

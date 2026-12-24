@@ -46,6 +46,7 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
       expect(Math.min(w, h) * pixels).toBeGreaterThanOrEqual(44)
       expect(mix.x - w / 2).toBeGreaterThanOrEqual(0)
       expect(mix.x + w / 2).toBeLessThanOrEqual(width)
+      // Only the room for a finger may reach past the edge, and not by more than a hair. The tiles end above it.
       expect(mix.y + h / 2).toBeLessThanOrEqual(HEIGHT + 10)
       for (const [spot, { x, y }] of clearings) {
         // The nearest point of the tiles, from the middle of the clearing's oval.

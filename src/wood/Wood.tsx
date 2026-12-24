@@ -36,7 +36,7 @@ export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: W
   const bare = [...everyClearing.values()].some((inside) => isCrowded(inside.length))
   const hasStories = catalog.stories.length > 0
   // The same patterns as in the wood, so that a mix has only those whose grades are on.
-  const mix = mixFor(record, { patterns, mixes: catalog.mixes }) && mixLines
+  const mix = mixFor(record, { patterns, mixes: catalog.mixes }, today) && mixLines
   const hasMix = mix !== undefined
   const { radius, spots, path, trees } = useMemo(
     () => wholeWood(width, [...clearings.keys(), ...(hasStories ? (['treehouse'] as const) : []), ...(hasMix ? (['mix'] as const) : [])], full),

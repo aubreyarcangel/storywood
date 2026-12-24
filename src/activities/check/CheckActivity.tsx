@@ -4,7 +4,7 @@ import type { Pattern } from '../../content/types'
 import { hasPassed } from '../../record'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
-import { QuestionRound } from '../questions/QuestionRound'
+import { QuestionRun } from '../questions/QuestionRun'
 import type { ActivityProps } from '../types'
 import { checkQuestions } from './questions'
 
@@ -20,7 +20,7 @@ export function CheckActivity({ pattern, round, report, onLeave, onPractice }: P
   // Fixed at the start: finishing the check changes the record, and must not change the questions.
   const [questions] = useState(() => checkQuestions(pattern, round).map((question) => ({ question, pattern })))
   return (
-    <QuestionRound
+    <QuestionRun
       clearing={pattern.clearing}
       opening={checkLines.begin}
       questions={questions}

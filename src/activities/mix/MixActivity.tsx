@@ -3,7 +3,7 @@ import { buttons, line } from '../../content/lines'
 import type { Pattern } from '../../content/types'
 import { usePrompt } from '../../ui/usePrompt'
 import { sayLine } from '../../voice/speech'
-import { QuestionRound } from '../questions/QuestionRound'
+import { QuestionRun } from '../questions/QuestionRun'
 import { shuffle } from '../shuffle'
 import type { ActivityProps } from '../types'
 import { mixQuestions } from './questions'
@@ -14,12 +14,12 @@ interface Props extends Omit<ActivityProps, 'record'> {
   opening: string
 }
 
-/** Six questions that go back and forth between patterns the child has finished. It gives no result, only thanks. */
+/** Six questions that go back and forth between patterns the child has finished. It ends without a result. */
 export function MixActivity({ patterns, opening, report, onLeave }: Props) {
   // Fixed at the start: finishing the mix changes which patterns the next one asks about.
   const [questions] = useState(() => mixQuestions(patterns, shuffle))
   return (
-    <QuestionRound
+    <QuestionRun
       // One place for all of it. Moving to each pattern's own clearing would change the whole screen at every question.
       clearing={questions[0]!.pattern.clearing}
       opening={opening}

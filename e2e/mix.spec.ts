@@ -4,22 +4,25 @@ import { giveVoice } from './fakeVoice'
 import { button } from './play'
 import { expectReadable } from './readable'
 
-/** A child who finished these patterns long ago, and passed a check on each yesterday, so that none is due. */
-async function seedFinished(page: Page, ...ids: string[]) {
-  await page.addInitScript((ids) => {
-    if (localStorage.getItem('storywood')) return
-    const day = '2026-01-01'
-    const now = new Date()
-    now.setDate(now.getDate() - 1)
-    const yesterday = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
-    const finished = {
-      metOn: day, metBy: 'lesson', finishedOn: day, practicedOn: day, steps: 1, gapFrom: yesterday,
-      passedCheck: true, wantsPractice: false, readings: [], misreadings: 0,
-    }
-    const record = { patterns: Object.fromEntries(ids.map((id) => [id, finished])), sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
-    const children = [{ id: 'x', name: 'Ada', addedOn: day, record }]
-    localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
-  }, ids)
+/** A child who finished these patterns long ago, whose checks are due. Those in `checked` were remembered today, so a mix is what comes third. */
+async function seedFinished(page: Page, due: string[], checked: string[] = []) {
+  await page.addInitScript(
+    ([due, checked]) => {
+      if (localStorage.getItem('storywood')) return
+      const day = '2026-01-01'
+      const now = new Date()
+      const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+      const finished = {
+        metOn: day, metBy: 'lesson', finishedOn: day, practicedOn: day, steps: 1, gapFrom: day,
+        passedCheck: true, wantsPractice: false, readings: [], misreadings: 0,
+      }
+      const patterns = Object.fromEntries([...due.map((id) => [id, finished]), ...checked.map((id) => [id, { ...finished, gapFrom: today, checkedOn: today }])])
+      const record = { patterns, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
+      const children = [{ id: 'x', name: 'Ada', addedOn: day, record }]
+      localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
+    },
+    [due, checked] as const,
+  )
 }
 
 const patternsOf = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.patterns)
@@ -46,7 +49,7 @@ async function answer(page: Page, spoken: () => Promise<string[]>, done: number,
 
 test('the lantern offers a mix, six questions go back and forth, and it ends without a prize', async ({ page }, info) => {
   const voice = await giveVoice(page)
-  await seedFinished(page, 'short-a', 'short-vowels', 'sh')
+  await seedFinished(page, ['short-a', 'short-vowels', 'sh'], ['ck', 'ch'])
   await page.goto('/')
   const tiles = page.getByRole('button', { name: 'Mix it up' })
   await expect(tiles).toBeVisible()
@@ -77,8 +80,7 @@ test('the lantern offers a mix, six questions go back and forth, and it ends wit
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-mix-end.png` })
   const after = await patternsOf(page)
   expect(after['short-a']).toMatchObject({ steps: 1, misreadings: 1, wantsPractice: false })
-  expect(after.sh).toMatchObject({ steps: 1, misreadings: 0 })
-  expect(after.sh.mixedOn).toBeDefined()
+  expect(after.sh).toMatchObject({ steps: 1, misreadings: 0, readings: [`mix:${after.sh.mixedOn}`] })
 
   // It is still there to play again, and the lantern has moved on.
   await button(page, 'Back to the wood').last().click()
@@ -88,7 +90,7 @@ test('the lantern offers a mix, six questions go back and forth, and it ends wit
 
 test('leaving a mix early counts for nothing', async ({ page }) => {
   const voice = await giveVoice(page)
-  await seedFinished(page, 'short-a', 'short-vowels', 'sh')
+  await seedFinished(page, ['short-a', 'short-vowels', 'sh'])
   await page.goto('/#/mix')
   await answer(page, voice.spoken, 0, true)
   await button(page, 'Back to the wood').click()
@@ -98,7 +100,7 @@ test('leaving a mix early counts for nothing', async ({ page }) => {
 
 test('there is no mix before three finished patterns show', async ({ page }) => {
   await giveVoice(page)
-  await seedFinished(page, 'short-a', 'short-vowels', 'a_e')
+  await seedFinished(page, ['short-a', 'short-vowels', 'a_e'])
   await page.goto('/#/mix')
   await expect(page.getByRole('img', { name: '0 of 6 questions done' })).toBeVisible()
   await page.goto('/#/')
