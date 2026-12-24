@@ -546,7 +546,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The kid can replant the tree. | repaint, rose |
 | The cow can refold my coat. | dry, quilt |
 | The girl can rewrap the gift. | paint |
-| The dog can reuse the box. | paint, boot |
+| The dog can reuse the box. | hug, boot |
 | The king can reheat the pie. | peach |
 | The colorful kite is in the sky. | bike, box |
 | The spotless plate is on the desk. | spotted, cup, bed |

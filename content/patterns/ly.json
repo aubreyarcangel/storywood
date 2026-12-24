@@ -225,39 +225,26 @@
       ]
     },
     {
-      "word": "quickly",
-      "tiles": [
-        "k",
-        "q",
-        "i",
-        "l",
-        "p",
-        "y",
-        "c",
-        "u"
-      ]
-    },
-    {
       "word": "softly",
       "tiles": [
-        "o",
-        "d",
+        "t",
         "l",
         "s",
+        "p",
         "y",
-        "t",
-        "f"
+        "f",
+        "o"
       ]
     },
     {
       "word": "loudly",
       "tiles": [
-        "d",
-        "v",
+        "o",
+        "g",
         "l",
         "l",
         "y",
-        "o",
+        "d",
         "u"
       ]
     },
@@ -265,100 +252,50 @@
       "word": "neatly",
       "tiles": [
         "t",
-        "a",
-        "v",
+        "g",
+        "l",
         "n",
         "y",
-        "l",
-        "e"
+        "e",
+        "a"
       ]
     },
     {
       "word": "sweetly",
       "tiles": [
-        "b",
         "w",
+        "v",
         "e",
         "s",
-        "l",
-        "e",
         "t",
+        "e",
+        "l",
         "y"
-      ]
-    },
-    {
-      "word": "lightly",
-      "tiles": [
-        "l",
-        "y",
-        "t",
-        "l",
-        "h",
-        "p",
-        "i",
-        "g"
-      ]
-    },
-    {
-      "word": "kindly",
-      "tiles": [
-        "k",
-        "y",
-        "i",
-        "d",
-        "l",
-        "p",
-        "n"
-      ]
-    },
-    {
-      "word": "nicely",
-      "tiles": [
-        "y",
-        "n",
-        "i",
-        "c",
-        "e",
-        "l",
-        "p"
       ]
     },
     {
       "word": "safely",
       "tiles": [
+        "l",
         "e",
-        "y",
-        "s",
-        "f",
         "a",
-        "p",
-        "l"
+        "s",
+        "t",
+        "f",
+        "y"
       ]
     },
     {
       "word": "closely",
       "tiles": [
-        "d",
-        "e",
-        "l",
-        "o",
         "y",
-        "c",
-        "l",
-        "s"
-      ]
-    },
-    {
-      "word": "quietly",
-      "tiles": [
-        "l",
         "t",
-        "i",
-        "e",
-        "y",
-        "u",
-        "v",
-        "q"
+        "o",
+        "s",
+        "l",
+        "l",
+        "c",
+        "e"
       ]
     }
   ],
@@ -731,17 +668,16 @@
     {
       "id": "ly-8",
       "approval": "draft",
-      "text": "The boy can sing sweetly in the kitchen.",
+      "text": "The boy can sing softly in the kitchen.",
       "pattern": "ly",
       "patternWords": [
-        "sweetly"
+        "softly"
       ],
       "needs": [
         "short-a",
         "short-vowels",
         "ng",
-        "start-blends",
-        "ee",
+        "end-blends",
         "oi",
         "tch",
         "rabbit",
@@ -752,7 +688,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "boy-can-sing-in-kitchen"
+        "id": "boy-can-sing-softly-in-kitchen"
       },
       "wrong": [
         {
@@ -760,11 +696,11 @@
           "to": "bee",
           "picture": {
             "kind": "drawn",
-            "id": "bee-can-sing-in-kitchen"
+            "id": "bee-can-sing-softly-in-kitchen"
           }
         },
         {
-          "from": "sweetly",
+          "from": "softly",
           "to": "loudly",
           "picture": {
             "kind": "drawn",
@@ -776,7 +712,7 @@
           "to": "car",
           "picture": {
             "kind": "drawn",
-            "id": "boy-can-sing-in-car"
+            "id": "boy-can-sing-softly-in-car"
           }
         }
       ]

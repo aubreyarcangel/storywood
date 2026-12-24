@@ -238,13 +238,13 @@
     {
       "word": "replay",
       "tiles": [
+        "r",
+        "p",
         "e",
         "g",
-        "a",
-        "r",
-        "y",
         "l",
-        "p"
+        "a",
+        "y"
       ]
     },
     {
@@ -297,87 +297,75 @@
       ]
     },
     {
-      "word": "rewrap",
-      "tiles": [
-        "k",
-        "r",
-        "a",
-        "r",
-        "w",
-        "e",
-        "p"
-      ]
-    },
-    {
       "word": "reheat",
       "tiles": [
+        "e",
+        "e",
         "t",
         "r",
-        "e",
         "h",
-        "e",
         "a",
-        "m"
+        "k"
       ]
     },
     {
       "word": "reload",
       "tiles": [
-        "o",
         "d",
         "r",
-        "l",
         "e",
-        "p",
-        "a"
+        "l",
+        "o",
+        "a",
+        "m"
       ]
     },
     {
       "word": "retell",
       "tiles": [
-        "d",
         "e",
         "l",
-        "e",
-        "l",
+        "r",
         "t",
-        "r"
+        "e",
+        "p",
+        "l"
       ]
     },
     {
       "word": "remix",
       "tiles": [
         "m",
-        "x",
         "e",
-        "b",
         "i",
+        "x",
+        "v",
         "r"
       ]
     },
     {
       "word": "restart",
       "tiles": [
-        "e",
         "r",
-        "r",
-        "t",
-        "s",
         "a",
-        "n",
-        "t"
+        "s",
+        "t",
+        "t",
+        "e",
+        "b",
+        "r"
       ]
     },
     {
       "word": "reopen",
       "tiles": [
-        "o",
-        "p",
-        "n",
-        "k",
         "r",
+        "t",
+        "p",
         "e",
-        "e"
+        "o",
+        "e",
+        "n"
       ]
     }
   ],
@@ -824,10 +812,10 @@
         },
         {
           "from": "reuse",
-          "to": "paint",
+          "to": "hug",
           "picture": {
             "kind": "drawn",
-            "id": "dog-can-paint-box"
+            "id": "dog-can-hug-box"
           }
         },
         {

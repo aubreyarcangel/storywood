@@ -208,14 +208,14 @@
     {
       "word": "fitness",
       "tiles": [
-        "f",
-        "t",
-        "n",
-        "s",
-        "i",
-        "s",
         "e",
-        "m"
+        "t",
+        "f",
+        "s",
+        "m",
+        "n",
+        "i",
+        "s"
       ]
     },
     {
@@ -723,10 +723,10 @@
         },
         {
           "from": "kindness",
-          "to": "fitness",
+          "to": "silliness",
           "picture": {
             "kind": "drawn",
-            "id": "goat-showed-fitness-to-frog"
+            "id": "goat-showed-silliness-to-frog"
           }
         },
         {
@@ -742,17 +742,17 @@
     {
       "id": "ness-10",
       "approval": "draft",
-      "text": "The queen can see the brightness of the light.",
+      "text": "The queen can see the redness of the rose.",
       "pattern": "ness",
       "patternWords": [
-        "brightness"
+        "redness"
       ],
       "needs": [
         "short-a",
-        "start-blends",
+        "short-vowels",
+        "o_e",
         "qu",
         "ee",
-        "igh",
         "rabbit",
         "ness"
       ],
@@ -762,7 +762,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "queen-can-see-bright-light"
+        "id": "queen-can-see-red-rose"
       },
       "wrong": [
         {
@@ -770,23 +770,23 @@
           "to": "king",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-see-bright-light"
+            "id": "king-can-see-red-rose"
           }
         },
         {
-          "from": "brightness",
-          "to": "darkness",
+          "from": "redness",
+          "to": "wetness",
           "picture": {
             "kind": "drawn",
-            "id": "queen-can-see-dark-light"
+            "id": "queen-can-see-wet-rose"
           }
         },
         {
-          "from": "light",
-          "to": "star",
+          "from": "rose",
+          "to": "kite",
           "picture": {
             "kind": "drawn",
-            "id": "queen-can-see-bright-star"
+            "id": "queen-can-see-red-kite"
           }
         }
       ]

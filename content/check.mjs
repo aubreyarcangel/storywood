@@ -96,8 +96,15 @@ const afterS = { p: 'b', t: 'd', k: 'g', c: 'g', ck: 'g' };
 const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'ness', "n't", "'m", "'s", "'re", "'ll"];
 // Parts that go on the front as one move.
 const beginnings = ['un', 'dis', 're'];
-// Letters that say something else in just a few words, so they have no pattern of their own: the au of *laugh*, the ou of *you're*.
-const rareParts = ['au:a', 'ou:u', 'ou:oo', 'ou:uu', 'ar:air', 'ar:er', 'a:u', 'oe:u', 'oul:uu', 'are:ar', 'ey:e', 'ey:ay', 'o:u', 'ire:er', 'I:igh', 've:v', 'u:uu'];
+// Letters that say something else in just a few words, so they have no pattern of their own. Only these words may use them.
+const rareParts = {
+  'au:a': ['laugh', 'laughs', 'laughing'], 'ou:u': ['rough', 'tough', 'enough'], 'ou:oo': ["you'll"], 'ou:uu': ["you're"], 'ar:air': ['character'],
+  'a:u': ["wasn't"], 'oe:u': ["doesn't"], 'oul:uu': ["couldn't", "wouldn't"], 'are:ar': ["aren't"], 'ey:e': ["they're"], 'ey:ay': ["they'll"],
+  'o:u': ['colorful', 'stomach'], 'u:uu': ['full'], 'I:igh': ["I'm", "I'll"], 've:v': ["haven't", 'sleeveless'],
+};
+const isRare = (word, part) => Boolean(rareParts[part]?.includes(word));
+// *Aren't* is built on *are*, which a child already knows how to spell.
+const onTrickyWord = (word) => trickyWords.some((one) => endings.some((end) => word.toLowerCase() === one.word.toLowerCase() + end));
 /** Whether a word is the one before it with an ending, and the change that ending brings: *hop, hopping*, *ride, riding* and *puppy, puppies*. */
 const withEnding = (before, word) => endings.some((end) => word === before + end || word === before + before.at(-1) + end
   || (before.endsWith('e') && word === before.slice(0, -1) + end) || (before.endsWith('y') && word === `${before.slice(0, -1)}i${end}`));
@@ -131,7 +138,7 @@ for (const p of patterns) {
   // In a long word a vowel can say its name before the split, and go soft in the other beat.
   if (p.splitsWords) ['a:ay', 'e:ee', 'i:igh', 'o:oh', 'u:you', 'a:uh', 'e:uh', 'i:uh', 'o:uh'].forEach((part) => taught.add(part));
   for (const g of p.graphemes.flatMap((grapheme) => grapheme.split(' '))) [g, ...p.sounds.map((sound) => `${g}:${sound}`)].forEach((part) => taught.add(part));
-  const known = (word) => partsOf(word)?.every((part) => ['se:s', 'e:uh', 'i:uh', 'a:i', 'ffe:f', ...rareParts].includes(part) || part === 's:z' || taught.has(part));
+  const known = (word) => partsOf(word)?.every((part) => ['se:s', 'e:uh', 'i:uh', 'a:i', 'ffe:f'].includes(part) || isRare(word, part) || part === 's:z' || taught.has(part));
 
   expect(new Set(p.words).size === p.words.length, `${p.id}: a word is listed twice`);
   for (const word of p.words) {
@@ -169,6 +176,8 @@ for (const p of patterns) {
     const either = p.choosesSpelling ? undefined : left.find((tile) => alsoRight(word).includes(tile));
     expect(!either, `${p.id}: ${either} could be right by ear in ${word}`);
     expect(!tiles.join('').startsWith(word), `${p.id}: the tiles for ${word} already spell it`);
+    const odd = onTrickyWord(word) ? undefined : partsOf(word)?.find((part) => isRare(word, part) && !taught.has(part));
+    expect(!odd, `${p.id}: ${word} is spelled, but nobody has taught its ${odd?.split(':')[0]}`);
   }
 
   // The step shows the pattern's own example first.

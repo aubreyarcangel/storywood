@@ -312,14 +312,14 @@
     {
       "word": "endless",
       "tiles": [
-        "n",
-        "e",
-        "s",
-        "s",
-        "e",
-        "m",
         "l",
-        "d"
+        "n",
+        "m",
+        "s",
+        "e",
+        "d",
+        "e",
+        "s"
       ]
     }
   ],
@@ -354,10 +354,10 @@
       "wrong": [
         {
           "from": "colorful",
-          "to": "red",
+          "to": "white",
           "picture": {
             "kind": "scene",
-            "who": "red-kite",
+            "who": "white-kite",
             "relation": "in",
             "place": "sky"
           }
