@@ -45,7 +45,7 @@ export interface Pattern {
   grade: Grade
   /** What a child sees on the way in, such as "a" or "sh". */
   label: string
-  /** What the voice calls it. */
+  /** What the voice calls it, when its nest is tapped. The example word is said after it. */
   spokenName: string
   /** The word that stands for the pattern, such as *cat*. */
   example: Word
