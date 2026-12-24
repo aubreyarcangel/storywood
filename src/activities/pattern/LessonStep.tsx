@@ -39,8 +39,8 @@ interface HearEveryWordProps {
 }
 
 function HearEveryWord({ says, words, lit, onDone, children }: HearEveryWordProps) {
-  const { unheard, ask } = usePrompt(...says.map(sayLine))
   const [tapped, setTapped] = useState<ReadonlySet<string>>(new Set())
+  const { unheard, ask } = usePrompt(says.map(sayLine), tapped.size === words.length)
 
   return (
     <div className="question">

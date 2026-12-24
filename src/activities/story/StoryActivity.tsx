@@ -196,8 +196,8 @@ function Question({
   const latestSend = useRef(send)
   latestSend.current = send
 
-  // Asked when it comes up, and again after the iPad was locked in the middle. The question is remounted for each one.
-  const { heard, ask } = usePrompt(...(question ? [sayLine(question.ask)] : []))
+  // The question is remounted for each one. A child looking back is reading, so it is not asked over that.
+  const { heard, ask } = usePrompt(question ? [sayLine(question.ask)] : [], session.settled || session.lookingBack)
   useEffect(() => {
     if (heard) latestSend.current({ type: 'heard' })
   }, [heard])

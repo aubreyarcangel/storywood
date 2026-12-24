@@ -12,7 +12,7 @@ interface Props {
 
 /** Teaches one tricky word by itself: the word, what its odd letters say, and the word again. Give each word a `key`. */
 export function TrickyWordCard({ tricky: { word, line, oddAt }, onNext }: Props) {
-  const { heard, unheard, ask } = usePrompt(sayWord(word), sayLine(line), sayWord(word))
+  const { heard, unheard, ask } = usePrompt([sayWord(word), sayLine(line), sayWord(word)])
   return (
     <section className="question">
       <HearButton onHear={ask} unheard={unheard} />

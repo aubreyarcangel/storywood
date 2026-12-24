@@ -141,6 +141,53 @@ test('a question cut off by locking the iPad is asked again when the child comes
   expect((await voice.spoken()).at(-1)).toMatch(/^Tap \w+\.$/)
 })
 
+/** Goes past the lesson to the first question, "Tap" and a word, and waits until it has been asked. */
+async function firstQuestion(page: Page, voice: { spoken: () => Promise<string[]> }): Promise<string> {
+  await page.goto('/#/pattern/short-a')
+  for (const word of ['cat', 'map', 'bag']) {
+    await page.getByRole('button', { name: word, exact: true }).click()
+    await expect(page.locator('[data-tapped]').filter({ has: page.getByRole('button', { name: word, exact: true }) })).toBeVisible()
+  }
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.locator('.word-card').first()).toHaveAttribute('aria-disabled', 'false')
+  return (await voice.spoken()).at(-1)!
+}
+
+test('a question heard to the end is asked again after the iPad was locked', async ({ page }) => {
+  const voice = await giveVoice(page)
+  const question = await firstQuestion(page, voice)
+  const before = (await voice.spoken()).length
+  await setHidden(page, true)
+  await setHidden(page, false)
+  await expect.poll(async () => (await voice.spoken()).slice(before)).toEqual([question])
+})
+
+test('it is asked again when the iPad fell asleep without a word', async ({ page }) => {
+  await page.clock.install()
+  const voice = await giveVoice(page)
+  const question = await firstQuestion(page, voice)
+  const before = (await voice.spoken()).length
+  await page.clock.fastForward(60_000)
+  await expect.poll(async () => (await voice.spoken()).slice(before)).toEqual([question])
+})
+
+test('with no sound on coming back, the first tap asks again and answers nothing', async ({ page }) => {
+  const voice = await giveVoice(page)
+  const question = await firstQuestion(page, voice)
+  const before = (await voice.spoken()).length
+  await setHidden(page, true)
+  await voice.silence(true)
+  await setHidden(page, false)
+  await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
+  await voice.silence(false)
+  const right = page.getByRole('button', { name: question.replace(/^Tap |\.$/g, ''), exact: true })
+  await right.click()
+  await expect.poll(async () => (await voice.spoken()).slice(before)).toEqual([question])
+  await expect(page.locator('.word-card[data-found]')).toHaveCount(0)
+  await right.click()
+  await expect.poll(async () => (await voice.spoken())[before + 1]).toMatch(/^Yes/)
+})
+
 test('a story question is asked again too', async ({ page }) => {
   const voice = await giveVoice(page)
   await addChild(page, 'Ada')
