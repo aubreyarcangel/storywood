@@ -22,8 +22,9 @@ These are new, and the owner has approved the animals. Each picture shows one:
 - Stork, donkey, moose, horse, bird, goose or turkey: `references/<name>.png`, such as `references/stork.png`.
 - Red scarf, red car, pull cart, red board, green book, a red boot or corn: `references/red-scarf.png`, `references/red-car.png`, `references/red-cart.png`, `references/red-board.png`, `references/green-book.png`, `references/red-boot.png` or `references/corn.png`.
 - Broom or spoon: `pieces/things-7.png`.
+- Stool: `places/more-6.png`, lower row, middle.
 
-No picture shows the barn or the stools: follow the words. The barn looks as it does in the pages of The Long, Long Scarf that are made, and the stools are maple. No sheet shows a tree in these stories either: make it a
+No picture shows the barn: it looks as it does in the pages of The Long, Long Scarf that are made. No sheet shows a tree in these stories either: make it a
 full, round, green felt tree with a thick brown trunk, solid all over.
 
 ## The cut-out sheet
