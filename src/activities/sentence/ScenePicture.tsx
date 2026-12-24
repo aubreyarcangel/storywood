@@ -1,8 +1,167 @@
+import { useId } from 'react'
+import { allPieces } from '../../content/pieces'
 import type { Picture } from '../../content/types'
+import { type Piece, pieceNamed } from '../pieces/pieces'
+import { type Way, waysIn, waysOn } from './places'
 import { standInFor } from './standInPictures'
 
-/** One picture of a sentence. STAND-IN: emoji, until the pieces are painted. */
-export function ScenePicture({ picture }: { picture: Picture }) {
+const drawn = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
+
+/** Names that share a picture. A ship someone has is a toy, not the one they sail in. */
+const SAME_AS: Readonly<Record<string, string>> = { ship: 'toy-ship', 'red-robe': 'robe', 'red-rose': 'rose' }
+const cutOut = (name: string) => pieceNamed(SAME_AS[name] ?? name)
+
+/** Made, but too like another picture to sit beside it in a question. Take a name out once its picture is made again. */
+const TO_REMAKE: ReadonlySet<string> = new Set(['duck-can-lick-rose'])
+
+/** Whether a question can show this picture. */
+export const isReady = (picture: Picture): boolean => isMade(picture) && !(picture.kind === 'drawn' && TO_REMAKE.has(picture.id))
+
+/** Whether every part of this picture has been made. Until then it is shown in emoji. */
+export function isMade(picture: Picture): boolean {
+  if (picture.kind === 'drawn') return `./pictures/${picture.id}.webp` in drawn
+  if (!cutOut(picture.who)) return false
+  if (picture.relation === 'has') return cutOut(picture.place) !== undefined
+  const way = (picture.relation === 'in' ? waysIn : waysOn)[picture.place]
+  return way !== undefined && pieceNamed(way.piece ?? picture.place) !== undefined
+}
+
+/** One picture of a sentence. `standIn` shows it in emoji, for when a picture beside it is not made yet. */
+export function ScenePicture({ picture, standIn = false }: { picture: Picture; standIn?: boolean }) {
+  if (standIn || !isMade(picture)) return <StandIn picture={picture} />
+  if (picture.kind === 'drawn') return <img className="scene is-whole" src={drawn[`./pictures/${picture.id}.webp`]} alt="" />
+  if (picture.relation === 'has') return <Beside who={picture.who} thing={picture.place} />
+  return <Placed who={picture.who} place={picture.place} way={(picture.relation === 'in' ? waysIn : waysOn)[picture.place]!} />
+}
+
+/** Someone alone, while a silly sentence is still being made. */
+export function LonePicture({ who }: { who: string }) {
+  const piece = cutOut(who)
+  if (!piece) {
+    return (
+      <span className="scene is-alone" aria-hidden="true">
+        <StandInPiece name={who} role="who" />
+      </span>
+    )
+  }
+  const size = fit(piece, 100)
+  return (
+    <Scene boxes={[{ x: -30, y: -30, width: size.width + 60, height: size.height + 60 }]}>
+      <image href={piece.file} {...size} />
+    </Scene>
+  )
+}
+
+interface Box {
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+/** A square drawing, zoomed so that the boxes just fit in it. If the drawing runs off, it ends where the boxes do on the right. */
+function Scene({ boxes, runsOff = false, children }: { boxes: readonly Box[]; runsOff?: boolean; children: React.ReactNode }) {
+  const left = Math.min(...boxes.map((box) => box.x))
+  const top = Math.min(...boxes.map((box) => box.y))
+  const width = Math.max(...boxes.map((box) => box.x + box.width)) - left
+  const height = Math.max(...boxes.map((box) => box.y + box.height)) - top
+  const side = Math.max(width, height) * 1.12
+  return (
+    <svg className="scene" aria-hidden="true" viewBox={`${left - (runsOff ? side - width : (side - width) / 2)} ${top - (side - height) / 2} ${side} ${side}`}>
+      {children}
+    </svg>
+  )
+}
+
+/** How big each is next to the others. Anyone not listed is 1, and so is a thing next to other things. */
+const BUILD: Readonly<Record<string, number>> = {
+  bug: 0.62, mouse: 0.8, chick: 0.8, rat: 0.88, moth: 0.88, fish: 0.75, cow: 1.12, mule: 1.15, man: 1.15, king: 1.18, clown: 1.12,
+}
+/** A thing somewhere is smaller than an animal there would be. */
+const THING = 0.72
+/** Animals and people. */
+const LIVING = new Set(allPieces.who.filter(({ kind }) => kind !== 'thing').map(({ id }) => id))
+
+function build(name: string): number {
+  const plain = name.split('-').at(-1)!
+  return LIVING.has(plain) ? (BUILD[plain] ?? 1) : THING
+}
+
+/** The largest size within `tall`, and within `wide`, that keeps the picture's shape. */
+function fit(piece: Piece, tall: number, wide = tall * 1.15) {
+  const scale = Math.min(tall / piece.height, wide / piece.width)
+  return { width: piece.width * scale, height: piece.height * scale }
+}
+
+/** Someone in a place, or on it. */
+function Placed({ who, place, way }: { who: string; place: string; way: Way }) {
+  const clip = useId()
+  const someone = cutOut(who)!
+  const where = pieceNamed(way.piece ?? place)!
+  const width = 100
+  const height = (100 * where.height) / where.width
+  const { at, shape } = positioned(someone, build(who), way, height)
+  // What is hidden is the far end of its handle.
+  const turned = who === 'rake' && (way.how === 'rim' || way.how === 'window') ? `rotate(180 ${at.x + at.width / 2} ${at.y + at.height / 2})` : undefined
+  return (
+    <Scene runsOff={way.until !== undefined} boxes={[{ x: 0, y: 0, width: width * (way.until ?? 1), height }, ...(way.how === 'window' ? [] : [{ ...at, height: Math.min(at.height, height - at.y) }])]}>
+      <image href={where.file} width={width} height={height} />
+      {shape && (
+        <clipPath id={clip}>
+          <path d={shape} />
+        </clipPath>
+      )}
+      <g clipPath={shape && `url(#${clip})`}>
+        <image href={someone.file} {...at} transform={turned} />
+      </g>
+    </Scene>
+  )
+}
+
+/** Where someone is drawn, and the shape that they show through, in the units of a place 100 wide and `height` high. */
+function positioned(someone: Piece, big: number, way: Way, height: number): { at: Box; shape?: string } {
+  if ('left' in way) {
+    const [left, top, right, bottom] = [way.left * 100, way.top * height, way.right * 100, way.bottom * height]
+    const inWindow = way.how === 'window'
+    const size = fit(someone, (bottom - top) * (inWindow ? 1.65 : 1) * Math.min(1, big), (right - left) * (inWindow ? 0.7 : 0.98))
+    // In a window, someone tall enough is cut off by the sill.
+    const foot = bottom + (inWindow ? Math.max(0, size.height - (bottom - top) * 0.94) : 0)
+    const at = { ...size, x: (left + right - size.width) / 2, y: foot - size.height }
+    return inWindow ? { at, shape: `M${left} ${top}H${right}V${bottom}H${left}z` } : { at }
+  }
+  // Nobody is much wider than what they go into.
+  const size = fit(someone, way.who * big, way.how === 'rim' ? Math.min(way.who * big * 1.15, way.rx * 280) : undefined)
+  const x = way.x * 100
+  if (way.how === 'stand') return { at: { ...size, x: x - size.width / 2, y: way.y * height - size.height } }
+  const y = way.y * height
+  const ry = way.ry * height
+  const rx = way.rx * 100
+  const nearRim = y + ry
+  // About a third of them is hidden, and less of a thing, which has no face to know it by.
+  const at = { ...size, x: x - size.width / 2, y: nearRim - size.height * (big === THING ? 0.85 : 0.7) }
+  return { at, shape: `M-200 ${y}H${x - rx}A${rx} ${ry} 0 0 0 ${x + rx} ${y}H300V-400H-200z` }
+}
+
+/** Big things someone can have, such as a house, are drawn nearer their own size. */
+const BIG = new Set(['house', 'plane', 'cloud', 'bike', 'robe', 'gown', 'cape', 'toy-ship', 'kite', 'rake', 'cane'])
+
+/** Someone with a thing beside them. */
+function Beside({ who, thing }: { who: string; thing: string }) {
+  const [someone, something] = [cutOut(who)!, cutOut(thing)!]
+  const living = LIVING.has(thing)
+  const a = fit(someone, 78 * Math.max(0.8, build(who)))
+  const b = fit(something, living ? 78 * build(thing) : thing === 'long-robe' ? 92 : BIG.has(thing) ? 66 : 46)
+  const left = { ...a, x: 0, y: -a.height }
+  const right = { ...b, x: a.width + 3, y: -b.height }
+  return (
+    <Scene boxes={[left, right]}>
+      <image href={someone.file} {...left} />
+      <image href={something.file} {...right} />
+    </Scene>
+  )
+}
+
+function StandIn({ picture }: { picture: Picture }) {
   if (picture.kind === 'drawn') {
     return (
       <span className="scene is-drawn" aria-hidden="true">
@@ -14,22 +173,13 @@ export function ScenePicture({ picture }: { picture: Picture }) {
   }
   return (
     <span className={`scene is-${picture.relation}`} aria-hidden="true">
-      <Piece name={picture.place} role="place" />
-      <Piece name={picture.who} role="who" />
+      <StandInPiece name={picture.place} role="place" />
+      <StandInPiece name={picture.who} role="who" />
     </span>
   )
 }
 
-/** Someone alone, while a silly sentence is still being made. */
-export function LonePicture({ who }: { who: string }) {
-  return (
-    <span className="scene is-alone" aria-hidden="true">
-      <Piece name={who} role="who" />
-    </span>
-  )
-}
-
-function Piece({ name, role }: { name: string; role: 'who' | 'place' }) {
+function StandInPiece({ name, role }: { name: string; role: 'who' | 'place' }) {
   const emoji = standInFor(name)
   return (
     <span className={`piece ${role}`}>

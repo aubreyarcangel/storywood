@@ -39,6 +39,15 @@ test('a child reads a sentence, misreads it once, and finds the picture', async 
   await expect(page.getByRole('button', { name: 'mat', exact: true })).toHaveCount(0)
 })
 
+test('if one picture does not load, all four are shown as stand-ins', async ({ page }) => {
+  await giveVoice(page)
+  await page.route('**/rat-*.webp', (route) => route.abort())
+  await openSentence(page)
+  await page.getByRole('button', { name: 'I read it!' }).click()
+  await expect(picture(page, 'The rat is on the mat.')).toContainText('🐀')
+  await expect(picture(page, RIGHT)).toContainText('🐈')
+})
+
 test('a double tap on "I read it!" picks nothing', async ({ page }) => {
   await giveVoice(page)
   await openSentence(page)

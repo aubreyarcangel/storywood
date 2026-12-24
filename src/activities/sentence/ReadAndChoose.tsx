@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { Sentence } from '../../content/types'
 import { NextButton } from '../../ui/NextButton'
 import { SoundedWord } from '../../ui/SoundedWord'
@@ -6,7 +7,7 @@ import { useSettled } from '../../ui/useSettled'
 import { sentenceLines as lines } from '../../content/lines'
 import { StepButton } from './StepButton'
 import { helpFor, type Round, type RoundAction } from './round'
-import { ScenePicture } from './ScenePicture'
+import { isReady, ScenePicture } from './ScenePicture'
 
 interface Props {
   round: Round
@@ -53,8 +54,11 @@ function Pictures({ round, onPlay }: Pick<Props, 'round' | 'onPlay'>) {
   const settled = useSettled()
   const { phase, choices, faded } = round
   const help = helpFor(round)
+  const [failed, setFailed] = useState(false)
+  // One picture in another style would stand out, so all four are pictures or none is.
+  const allReady = !failed && choices.every(({ picture }) => isReady(picture))
   return (
-    <div className="pictures">
+    <div className="pictures" onErrorCapture={() => setFailed(true)}>
       {choices.map((choice, i) => {
         const isRight = choice.misread === undefined
         const classes = [
@@ -72,7 +76,7 @@ function Pictures({ round, onPlay }: Pick<Props, 'round' | 'onPlay'>) {
             disabled={!settled || faded.includes(i) || phase === 'done'}
             onClick={() => onPlay({ type: 'pick', choice: i })}
           >
-            <ScenePicture picture={choice.picture} />
+            <ScenePicture picture={choice.picture} standIn={!allReady} />
           </button>
         )
       })}

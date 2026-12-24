@@ -1,4 +1,5 @@
-// Puts the built script and styles inside index.html, for hosts that only serve a page and its plain files.
+// Puts the built script, styles and small pictures inside index.html, for hosts that only serve a page and its plain files.
+// The large pictures stay beside it in assets/, because such hosts limit how big one file can be.
 import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -7,16 +8,17 @@ const page = join(folder, 'index.html')
 const read = (path) => readFileSync(join(folder, path), 'utf8')
 
 const html = readFileSync(page, 'utf8')
-  .replace(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g, (_, path) => `<style>${read(path)}</style>`)
+  .replace(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g, (_, path) => `<style>${read(path).replace(/url\((?:\.\/)?(?=[\w-]+\.\w+\))/g, 'url(./assets/')}</style>`)
   .replace(
     /<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/g,
     (_, path) => `<script type="module">${read(path).replaceAll('</script', '<\\/script')}</script>`,
   )
+  // The script, like the styles above, looked for pictures next to itself, in assets/.
+  .replace(/new URL\((["'`])(?=[\w-]+\.\w+\1, ?import\.meta\.url)/g, '$&assets/')
 if (/(src|href)="\.\/assets/.test(html)) throw new Error('Something in assets/ is still outside the page')
 writeFileSync(page, html)
 
-const left = readdirSync(join(folder, 'assets')).filter((name) => !/\.(js|css)$/.test(name))
-if (left.length === 0) rmSync(join(folder, 'assets'), { recursive: true })
+for (const name of readdirSync(join(folder, 'assets'))) if (/\.(js|css)$/.test(name)) rmSync(join(folder, 'assets', name))
 
 // Some of those hosts take only a few hundred files, so the recordings go in one. The app starts once it has them.
 const voice = join(folder, 'voice')

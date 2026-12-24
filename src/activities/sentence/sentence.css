@@ -205,6 +205,12 @@
   }
 }
 
+.scene.is-whole {
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+/* The rest of these are for the emoji stand-ins. */
 .scene.is-drawn {
   display: flex;
   flex-wrap: wrap;
