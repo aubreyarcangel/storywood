@@ -1,3 +1,4 @@
+import { GRADES, type Grade } from '../content/types'
 import { earlier, isDay, type Day } from './day'
 import type { PatternRecord, ReadingRecord, SentenceRecord, StoryRecord } from './record'
 
@@ -9,6 +10,8 @@ export interface Child {
   /** What the child is called on this device. It never leaves the device except in a backup a grown-up makes. */
   name: string
   addedOn: Day
+  /** The grades their wood shows. Without it, every grade. */
+  grades?: readonly Grade[]
   record: ReadingRecord
 }
 
@@ -75,7 +78,15 @@ type Raw = Record<string, unknown>
 
 function child(value: unknown): Child {
   const raw = object(value)
-  return { id: text(raw.id), name: text(raw.name), addedOn: day(raw.addedOn), record: readingRecord(raw.record) }
+  return { id: text(raw.id), name: text(raw.name), addedOn: day(raw.addedOn), ...grades(raw.grades), record: readingRecord(raw.record) }
+}
+
+/** Only a choice of what to show, so a grade this app does not know is passed over. */
+function grades(value: unknown): Pick<Child, 'grades'> {
+  if (value === undefined) return {}
+  const written = list(value).map(text)
+  const known = GRADES.filter((grade) => written.includes(grade))
+  return known.length > 0 ? { grades: known } : {}
 }
 
 function readingRecord(value: unknown): ReadingRecord {

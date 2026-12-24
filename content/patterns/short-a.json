@@ -2,6 +2,7 @@
   "id": "short-a",
   "approval": "approved",
   "order": 1,
+  "grade": "K",
   "label": "a",
   "spokenName": "Short a.",
   "clearing": "short-vowels",
