@@ -62,7 +62,7 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 
 - The voice saying a clearing's name when a child walks in. The names need the owner's approval first.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
-- Build the fuller clearings described below, before a pattern after the twelfth is added.
+- Build the fuller clearings described below, before a pattern after the twelfth is added. `docs/art/new-clearings.md` asks for its pictures.
 - A creature for each pattern after the twelfth. One without its own picture shows the owl.
 
 ## How it could grow to 55 patterns
