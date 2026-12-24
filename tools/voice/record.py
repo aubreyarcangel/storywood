@@ -29,7 +29,7 @@ VOWELS = {
     'a': ('bˈæd', 0.88), 'e': ('hˈɛt', 0.75), 'i': ('hˈɪd', 0.75), 'o': ('hˈɑt', 0.75), 'u': ('bˈʌd', 0.75), 'uh': ('bˈʌd', 0.75),
     'uu': ('bˈʊd', 0.88), 'ay': ('hˈA', 0.88), 'ee': ('hˈi', 0.88), 'igh': ('bˈI', 0.88), 'oh': ('nˈO', 0.75), 'you': ('jˈu', 0.88),
     'oo': ('ˈu', 0.88), 'ow': ('bˈW', 0.88), 'oy': ('bˈY', 0.88), 'aw': ('sˈɔ', 0.88), 'ar': ('bˈɑɹ', 0.88), 'or': ('bˈɔɹ', 0.88),
-    'er': ('sˈɜɹ', 0.88),
+    'er': ('sˈɜɹ', 0.88), 'air': ('ˈɛɹ', 0.88), 'eer': ('ˈɪɹ', 0.88),
 }
 # Kokoro cannot say a consonant alone: asked for "sss" it says "uhs". So each one is cut out of speech, where it is said
 # cleanly: the phrase, where the consonant starts and ends in it (milliseconds), and how long to hold it (0: as it is).
@@ -42,6 +42,8 @@ TAKEN = {
     'n': ('fˈʌn nˈʌt.', 830, 1010, 450), 'ng': ('sˈɪŋ ˈɑn.', 805, 865, 450), 'l': ('bˈɛl lˈɪp.', 815, 880, 420),
     'r': ('kˈɑɹ ɹˈʌn.', 825, 885, 420), 'ks': ('bˈɑks.', 1035, 1240, 0), 'ch': ('mˈæʧ.', 1010, 1170, 0),
     'h': ('jˈɛs. hˈʌɡ.', 1235, 1312, 0),
+    # The end of *apple*. Alone, "ul" comes out as "oh".
+    'ul': ('ˈæpᵊl.', 930, 1180, 0),
     # Two or three sounds said fast, for the lines of the blend lessons only.
     'fr': ('fɹˈɑɡ.', 562, 795, 0), 'st': ('nˈɛst.', 915, 1180, 0), 'str': ('stɹˈɪŋ.', 575, 862, 0),
 }
@@ -66,6 +68,7 @@ OPENED = {
 WRITTEN = {
     'a': 'æ', 'e': 'ɛ', 'i': 'ɪ', 'o': 'ɑ', 'u': 'ʌ', 'uh': 'ʌ', 'ay': 'A', 'ee': 'i', 'igh': 'I', 'oh': 'O', 'you': 'ju', 'oo': 'u', 'uu': 'ʊ',
     'ow': 'W', 'oy': 'Y', 'aw': 'ɔ', 'ar': 'ɑɹ', 'or': 'ɔɹ', 'er': 'ɜɹ',
+    'air': 'ɛɹ', 'eer': 'ɪɹ', 'ul': 'ˈᵊl',
     'g': 'ɡ', 'j': 'ʤ', 'ng': 'ŋ', 'r': 'ɹ', 'y': 'j', 'sh': 'ʃ', 'ch': 'ʧ', 'th': 'θ', 'dh': 'ð', 'zh': 'ʒ',
 }
 
@@ -243,10 +246,10 @@ class Speaker:
             if text in VOWELS:
                 return 'jˈɛs. ' + VOWELS[text][0] + '.'
             return CLIPPED[text] if text in CLIPPED else (TAKEN.get(text) or BREATH.get(text) or HUM.get(text) or OPENED[text])[0]
+        if kind in ('word', 'beat') and text in self.pronounce['words']:
+            return self.pronounce['words'][text] + '.'
         if kind == 'beat':
             return ''.join(('ˈ' if sound in VOWELS else '') + WRITTEN.get(sound, sound) for sound in text.removeprefix('beat/').split('-')) + '.'
-        if kind == 'word' and text in self.pronounce['words']:
-            return self.pronounce['words'][text] + '.'
         text = self.pronounce['lines'].get(text, text)
         if kind == 'word':
             return self.to_phonemes(text + '.')[0]
