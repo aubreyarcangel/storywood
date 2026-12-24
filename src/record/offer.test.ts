@@ -52,6 +52,16 @@ describe('the suggestion', () => {
     expect(next(practiced, 3)).toMatchObject({ pattern: 'short-a', why: 'check' })
   })
 
+  it('counts what was done today on patterns that no longer show', () => {
+    const showing = (...ids: string[]) => ({ ...catalog, patterns: catalog.patterns.filter(({ id }) => ids.includes(id)), sentences: [], stories: [] })
+    const [first, second, third, fourth] = catalog.patterns.map(({ id }) => id)
+    const learned = play([...learn(1, first!), ...learn(1, second!), ...learn(1, third!)])
+    const checked = [first!, second!].reduce((record, id) => ({ ...record, patterns: { ...record.patterns, [id]: { ...record.patterns[id]!, checkedOn: jan(9) } } }), learned)
+    expect(suggest(learned, showing(third!), jan(9))).toMatchObject({ pattern: third, why: 'check' })
+    expect(suggest(checked, showing(third!), jan(9))).not.toMatchObject({ why: 'check' })
+    expect(suggest(checked, showing(third!, fourth!), jan(9))).toMatchObject({ pattern: fourth, why: 'learn' })
+  })
+
   it('offers two checks a day at most, so a strong start does not become a day of checks', () => {
     const all = ['short-a', 'short-vowels', 'sh', 'a_e']
     const record = play([[1, found(...all)], [2, check('short-a')]])

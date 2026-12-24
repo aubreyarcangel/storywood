@@ -3,7 +3,7 @@ import { type Story, type StoryPage, tokens } from '../../content/story'
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 
 /** Made, but to be made again: the bus differs from the van only in color, and a question shows both. */
-const TO_REMAKE: ReadonlySet<string> = new Set(['bus'])
+export const TO_REMAKE: ReadonlySet<string> = new Set(['bus'])
 
 /** The picture of a thing by name. Undefined until it has been made and cut (`npm run pictures`), as for a page. */
 export const pictureOf = (name: string): string | undefined => (TO_REMAKE.has(name) ? undefined : files[`./pictures/${name}.webp`])

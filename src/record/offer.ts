@@ -66,7 +66,10 @@ export type Suggestion =
   | { activity: 'sentence'; sentence: SentenceId; why: 'read' }
   | { activity: 'story'; story: StoryId; why: 'read' | 'read again' }
 
-/** The one next thing the lantern lights. Undefined only when the catalog has no patterns. */
+/**
+ * The one next thing the lantern lights. Undefined only when the catalog has no patterns. The catalog may hold only what is
+ * showing, so what was done today is counted from the whole record.
+ */
 export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Suggestion | undefined {
   const met = catalog.patterns.flatMap((entry) => {
     const pattern = own(record.patterns, entry.id)
@@ -79,7 +82,8 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   const wanted = met.find((p) => p.wantsPractice)
   if (wanted) return { activity: 'pattern', pattern: wanted.id, why: 'practice' }
 
-  const checkedToday = met.filter((p) => p.checkedOn === today).length
+  const everMet = Object.values(record.patterns)
+  const checkedToday = everMet.filter((p) => p.checkedOn === today).length
   if (checkedToday < CHECKS_SUGGESTED_A_DAY) {
     const due = met.filter((p) => isCheckDue(p, today)).sort((a, b) => compare(checkDueOn(a)!, checkDueOn(b)!))[0]
     if (due) return { activity: 'pattern', pattern: due.id, why: 'check' }
@@ -96,7 +100,7 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   if (story) return { activity: 'story', story: story.id, why: 'read' }
 
   const nextNew = catalog.patterns.find((p) => !own(record.patterns, p.id))
-  const learnedToday = met.filter((p) => p.metBy === 'lesson' && p.metOn === today).length
+  const learnedToday = everMet.filter((p) => p.metBy === 'lesson' && p.metOn === today).length
   if (nextNew && learnedToday < NEW_PATTERNS_SUGGESTED_A_DAY) return learn(nextNew)
 
   const sentence = catalog.sentences.find((s) => isNextToRead(record, s, today))

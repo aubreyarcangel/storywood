@@ -41,7 +41,9 @@ The first of these that applies:
 A pattern stopped partway goes on from the same step for the rest of that day. On a later day it starts from the warm-up and the
 lesson again, because by then they are worth hearing again. What was learned is kept either way.
 
-These limits shape only what the lantern lights. A child can always choose anything.
+These limits shape only what the lantern lights. A child can always choose anything that shows. Turning a grade off in the wood
+(`docs/wood.md`) hides its patterns, and the lantern then passes over them and their sentences. What was done today still counts
+toward the limits. Nothing in the record changes, and any child can turn the grade on again.
 
 ## The starting check
 
