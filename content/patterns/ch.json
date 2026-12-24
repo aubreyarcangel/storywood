@@ -25,6 +25,35 @@
     "school"
   ],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "chick",
+        "letters": "ch",
+        "put": "Drag the c and h into the gap."
+      }
+    ],
+    "hint": "c and h together say ch.",
+    "why": {
+      "chip": "It has c and h together, and they say ch.",
+      "ship": "It has s and h together, and they say shhh.",
+      "chop": "It has c and h together, and they say ch.",
+      "shop": "It has s and h together, and they say shhh.",
+      "chin": "It has c and h together, and they say ch.",
+      "shin": "It has s and h together, and they say shhh.",
+      "chat": "It has c and h together, and they say ch.",
+      "cat": "It has c with no h, so the c says kuh."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It has c and h, but they say kuh. Tap it to hear it.",
+      "words": {
+        "school": [
+          "ch"
+        ]
+      }
+    }
+  },
   "sounds": [
     "ch"
   ],

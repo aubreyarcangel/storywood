@@ -73,17 +73,68 @@
 }
 
 .grown-ups ul {
-  display: grid;
-  gap: 1rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.grown-ups li strong {
-  align-self: center;
-  min-width: 8rem;
+.children {
+  display: grid;
+  gap: 3rem;
+}
+
+.grown-ups .children {
+  margin-top: 1rem;
+}
+
+.grown-ups h3 {
+  margin: 0;
   overflow-wrap: anywhere;
   font-size: 1.5rem;
+}
+
+.going {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0.75rem 0 1.5rem;
+}
+
+.going > p + p {
+  margin-top: -1rem;
+}
+
+.going p,
+.going h4 {
+  margin: 0;
+}
+
+.going h4 {
+  font-size: 1.25rem;
+}
+
+/* Each lesson looks like its tile in the wood, so a grown-up can find it there. */
+.grown-ups .lessons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.lessons li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.125rem;
+}
+
+.lesson-tile {
+  min-width: 2.75rem;
+  padding: 0.125rem 0.625rem 0.25rem;
+  border-bottom: 3px solid var(--tile-edge);
+  border-radius: 0.625rem;
+  background: var(--tile);
+  text-align: center;
+  white-space: nowrap;
 }
 
 .saving-notice {

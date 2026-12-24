@@ -1,6 +1,8 @@
 import written from '../../content/lines.json'
+import lessonFile from '../../content/lesson-lines.json'
 import gradeFile from '../../content/grade-lines.json'
 import sentenceFile from '../../content/sentence-lines.json'
+import cheerFile from '../../content/cheers.json'
 import newClearings from '../../content/new-clearing-names.json'
 import type { ClearingId, Grade, Word } from './types'
 
@@ -13,8 +15,15 @@ export function line(name: LineName, word?: Word): string {
   return text.replace('{word}', word?.text ?? '')
 }
 
+/** What a lesson says as a child makes a word, and after a wrong letter. Only a pattern's `teaching` uses them. */
+export const lessonLines = { putBack: lessonFile.putBack, putThemBack: lessonFile.putThemBack, thatSays: lessonFile.thatSays, comesLater: lessonFile.comesLater, stays: lessonFile.stays }
+export const lessonLinesApproved = lessonFile.approval === 'approved'
+
 /** The words on buttons. */
 export const buttons = written.buttons
+
+/** Shown after a right answer, and never said. The live site has none until the owner has approved them. */
+export const cheers: readonly string[] = __SHOW_DRAFTS__ || cheerFile.approval === 'approved' ? cheerFile.cheers : []
 
 /** What the starting check and the later checks say. A child hears each, and reads it too. */
 export const checkLines = written.checks

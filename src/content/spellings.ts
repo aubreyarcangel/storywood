@@ -31,12 +31,18 @@ export const spelledInSentence = (text: string): Word => spelled(Object.hasOwn(a
 export function trickyWord(text: string): TrickyWord {
   const entry = trickyFile.words.find((tricky) => tricky.word === text)
   if (!entry) throw new Error(`"${text}" is not in content/tricky-words.json`)
-  const oddAt: number[] = []
-  for (const odd of entry.odd) {
-    const from = text.indexOf(odd, (oddAt.at(-1) ?? -1) + 1)
-    for (let i = 0; i < odd.length; i++) oddAt.push(from + i)
+  return { word: spelled(text), line: entry.line, oddAt: oddPlaces(text, entry.odd) }
+}
+
+/** Where the letters that do not say what they usually say are in the word. */
+export function oddPlaces(text: string, odds: readonly string[]): number[] {
+  const places: number[] = []
+  for (const odd of odds) {
+    const from = text.indexOf(odd, (places.at(-1) ?? -1) + 1)
+    if (from < 0) throw new Error(`"${text}" does not have "${odd}" there`)
+    for (let i = 0; i < odd.length; i++) places.push(from + i)
   }
-  return { word: spelled(text), line: entry.line, oddAt }
+  return places
 }
 
 /**

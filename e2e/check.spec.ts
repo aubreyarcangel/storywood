@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { watchCelebrations } from './celebrations'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
 
@@ -52,13 +53,24 @@ async function answerAll(page: Page, spoken: () => Promise<string[]>, slip = fal
   }
 }
 
+/** One tap says its name, and the next opens it, unless it is so soon that it is a double tap. */
+async function openNest(page: Page) {
+  const nest = page.getByRole('button', { name: 'Short a.' })
+  await nest.click()
+  await page.waitForTimeout(500)
+  await nest.click()
+}
+
 test('a nest whose check is due opens it, and passing helps the creature grow', async ({ page }, info) => {
   const voice = await giveVoice(page)
   await seedDueCheck(page)
   await page.goto('/#/clearing/short-vowels')
-  await page.getByRole('button', { name: 'Short a', exact: false }).first().click()
+  await openNest(page)
+  const seen = await watchCelebrations(page)
   await answerAll(page, voice.spoken)
   await expect(page.getByRole('heading', { name: 'You remembered!' })).toBeVisible()
+  // Two pairs, two words made in a chain and two spelled. Only the chain goes without a word.
+  expect((await seen.celebrations()).map(({ word }) => word !== null)).toEqual([true, true, false, false, true, true])
   await expectReadable(page)
   await expect.poll(voice.spoken).toContain('You remembered!')
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-check-end.png` })
@@ -66,7 +78,7 @@ test('a nest whose check is due opens it, and passing helps the creature grow', 
 
   // Done for today, so the nest opens the lesson again.
   await page.locator('.big-button').click()
-  await page.getByRole('button', { name: 'Short a', exact: false }).first().click()
+  await openNest(page)
   await expect(page).toHaveURL(/#\/pattern\/short-a/)
 })
 

@@ -152,6 +152,16 @@
   width: min(100%, 48rem);
 }
 
+/* Four words, two by two, all on the screen at once. */
+.pair[data-count='4'] {
+  gap: clamp(1.1rem, 3vw, 2rem);
+}
+
+.pair[data-count='4'] .word-card {
+  min-height: clamp(6.5rem, 22vh, 12rem);
+  font-size: clamp(2.5rem, min(11vw, 13vh), 5.5rem);
+}
+
 /* A long word gets smaller letters, and so does the word beside it: helping, help. */
 .pair:has(.letters > :nth-child(6)) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -191,7 +201,9 @@
 }
 
 /* A long word gets smaller letters, so that the board stays on the screen: jumping, training. */
-.board:has(> :nth-child(6)) {
+/* `MakeStep` counts for itself, because one tile can hold more than one letter. */
+.board:has(> :nth-child(6)),
+.board[data-does='take'] {
   --count: 6;
   font-size: min(var(--size), (100vw - 3.5rem - var(--count) * var(--gap)) / (var(--count) * 1.2));
 }
@@ -263,6 +275,19 @@
 
 .board-letter[data-hinted] {
   background: var(--lantern);
+}
+
+.board-letter[data-lit] {
+  color: var(--pattern);
+}
+
+/* A tile on the board, to be taken off, is as big as the letters beside it. */
+.board .tile {
+  min-width: 1.15em;
+  height: 1.4em;
+  padding: 0 0.15em 0.2em;
+  border-radius: 0.16em;
+  font-size: inherit;
 }
 
 /* A letter to take away can be tapped up to halfway to the next one, because the letters of a long word are small on a phone. */
@@ -485,7 +510,8 @@ button.board-letter::after {
   font-size: clamp(5rem, min(20vw, 26vh), 11rem);
 }
 
-.tricky-word [data-odd] {
+.tricky-word [data-odd],
+.rule-breakers [data-odd] {
   color: var(--pattern);
 }
 

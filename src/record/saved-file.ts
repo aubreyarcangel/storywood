@@ -1,6 +1,6 @@
 import { GRADES, type Grade } from '../content/types'
 import { earlier, isDay, type Day } from './day'
-import type { ChecksInARow, PatternRecord, ReadingRecord, SentenceRecord, StoryRecord } from './record'
+import type { ChecksInARow, Misses, PatternRecord, ReadingRecord, SentenceRecord, StoryRecord, TrickyWordRecord } from './record'
 
 /** Raise this when an older app could not read what a newer one writes, and teach `readFile` the older shape. */
 const VERSION = 1
@@ -69,6 +69,14 @@ export function settleDays(record: ReadingRecord, today: Day): ReadingRecord {
     })),
     stories: mapValues(record.stories, (s) => ({ finishedOn: settle(s.finishedOn), lastReadOn: settle(s.lastReadOn) })),
     trickyWords: mapValues(record.trickyWords, settle),
+    ...(record.trickyWordChecks && {
+      trickyWordChecks: mapValues(record.trickyWordChecks, (word) => ({
+        ...word,
+        gapFrom: settle(word.gapFrom),
+        ...settleOptional('checkedOn', word.checkedOn),
+        ...settleOptional('practicedOn', word.practicedOn),
+      })),
+    }),
     ...(record.checksInARow && { checksInARow: { ...record.checksInARow, on: settle(record.checksInARow.on) } }),
   }
 }
@@ -99,6 +107,7 @@ function readingRecord(value: unknown): ReadingRecord {
     stories: mapValues(object(raw.stories), storyRecord),
     bookmarks: object(raw.bookmarks),
     trickyWords: mapValues(object(raw.trickyWords), day),
+    ...(raw.trickyWordChecks !== undefined && { trickyWordChecks: mapValues(object(raw.trickyWordChecks), trickyWordRecord) }),
     ...(raw.checksInARow !== undefined && { checksInARow: checksInARow(raw.checksInARow) }),
   }
 }
@@ -106,6 +115,17 @@ function readingRecord(value: unknown): ReadingRecord {
 function checksInARow(value: unknown): ChecksInARow {
   const raw = object(value)
   return { on: day(raw.on), count: count(raw.count) }
+}
+
+function trickyWordRecord(value: unknown): TrickyWordRecord {
+  const raw = object(value)
+  return {
+    steps: count(raw.steps),
+    gapFrom: day(raw.gapFrom),
+    ...optionalDay(raw, 'checkedOn'),
+    ...optionalDay(raw, 'practicedOn'),
+    wantsPractice: yesOrNo(raw.wantsPractice),
+  }
 }
 
 function patternRecord(value: unknown): PatternRecord {
@@ -131,7 +151,12 @@ function patternRecord(value: unknown): PatternRecord {
 
 function place(value: unknown): PatternRecord['place'] {
   const raw = object(value)
-  return { on: day(raw.on), stepsDone: count(raw.stepsDone) }
+  return { on: day(raw.on), stepsDone: count(raw.stepsDone), ...(raw.misses !== undefined && { misses: misses(raw.misses) }) }
+}
+
+function misses(value: unknown): Misses {
+  const raw = object(value)
+  return { pair: count(raw.pair), chain: count(raw.chain) }
 }
 
 function sentenceRecord(value: unknown): SentenceRecord {

@@ -35,6 +35,43 @@
       "done"
     ]
   },
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "hop",
+        "word": "hope",
+        "put": "Drag the e to the end.",
+        "away": "Take the e away."
+      }
+    ],
+    "hint": "Magic e makes the o say its name.",
+    "why": {
+      "hop": "It has no magic e, so the o says ah.",
+      "hope": "It has the magic e, so the o says its name.",
+      "not": "It has no magic e, so the o says ah.",
+      "note": "It has the magic e, so the o says its name.",
+      "rod": "It has no magic e, so the o says ah.",
+      "rode": "It has the magic e, so the o says its name."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have an e at the end, but the o does not say its name. Tap each word to hear it.",
+      "words": {
+        "come": [
+          "o",
+          "e"
+        ],
+        "love": [
+          "o",
+          "e"
+        ],
+        "one": [
+          "o",
+          "e"
+        ]
+      }
+    }
+  },
   "sounds": [
     "oh"
   ],

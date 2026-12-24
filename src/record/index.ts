@@ -9,6 +9,7 @@ export {
   hasPassed,
   placeIn,
   type Answer,
+  type Misses,
   type ReadingMark,
   type ReadingRecord,
   type RecordEvent,
@@ -16,6 +17,7 @@ export {
   type StoryRecord,
 } from './record'
 export { MOST_ABOUT_ONE_PATTERN, nextInStartingCheck, type StartingCheckAnswer, type StartingCheckStep } from './starting-check'
+export { progressOf, type Progress } from './progress'
 export { openSaving, type Saving, type SavingState } from './save'
 export type { Child } from './saved-file'
 export {
@@ -24,9 +26,13 @@ export {
   readinessOf,
   shelfOf,
   suggest,
+  trickyWordBack,
   viewPattern,
+  viewTrickyWord,
   warmUpFor,
   type PatternView,
   type Readiness,
   type Suggestion,
+  type TrickyWordBack,
+  type TrickyWordView,
 } from './offer'

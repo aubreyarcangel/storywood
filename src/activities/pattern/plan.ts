@@ -1,10 +1,13 @@
 import type { TrickyWord } from '../../content/spellings'
-import type { Chain, OtherSound, Pair, Pattern, PatternId, Sentence, SpellingWord, Word } from '../../content/types'
+import type { Misses } from '../../record'
+import type { Chain, OtherSound, Pattern, PatternId, RuleBreakers, Sentence, SpellingWord, Word } from '../../content/types'
 
 /** Two words on screen. The voice asks for one of them. */
 export interface PairItem {
   shown: readonly [Word, Word]
   asked: Word
+  /** What the letters of the other word do, for a child who taps it. */
+  why?: string | undefined
 }
 
 export type Step =
@@ -15,6 +18,7 @@ export type Step =
   | { kind: 'spelling'; words: readonly SpellingWord[] }
   | { kind: 'tricky'; words: readonly TrickyWord[] }
   | { kind: 'other-sound'; other: OtherSound }
+  | { kind: 'rule-breakers'; breakers: RuleBreakers }
   /** `together` when it has a pattern the child has not met, so it is one to read with someone. */
   | { kind: 'sentence'; sentence: Sentence; together: boolean }
 
@@ -38,11 +42,14 @@ interface Input {
 }
 
 /** Asks for either word of each pair, so the pattern's own word is not always the answer. */
-export const askPairs = (pairs: readonly Pair[], shuffle: Shuffle): PairItem[] =>
-  pairs.map(({ word, other }) => {
-    const [first, second] = shuffle([word, other]) as [Word, Word]
-    return { shown: [first, second], asked: shuffle([word, other])[0]! }
-  })
+export const askPairs = ({ pairs, teaching }: Pick<Pattern, 'pairs' | 'teaching'>, shuffle: Shuffle, count = pairs.length): PairItem[] =>
+  shuffle(pairs)
+    .slice(0, count)
+    .map(({ word, other }) => {
+      const [first, second] = shuffle([word, other]) as [Word, Word]
+      const [asked, unasked] = shuffle([word, other]) as [Word, Word]
+      return { shown: [first, second], asked, why: teaching?.why[unasked.text] }
+    })
 
 /** The sentence that ends a pattern: its own if the child has met everything in it, or else another one they can read. */
 export function lastSentence(
@@ -59,13 +66,13 @@ export function lastSentence(
 
 /** Works out one sitting of the pattern activity. */
 export function planSteps({ pattern, warmUpFrom, sentence, together = false, isTaught, shuffle }: Input): Step[] {
-  const warmUps = warmUpFrom.flatMap((one) => askPairs(shuffle(one.pairs).slice(0, WARM_UPS_EACH), shuffle))
+  const warmUps = warmUpFrom.flatMap((one) => askPairs(one, shuffle, WARM_UPS_EACH))
   const newTricky = sentence?.trickyWords.filter(({ word }) => !isTaught(word.text)) ?? []
 
   return [
     ...(warmUps.length > 0 ? [{ kind: 'warm-up', items: warmUps } as const] : []),
     { kind: 'lesson' },
-    { kind: 'pair', items: askPairs(shuffle(pattern.pairs), shuffle) },
+    { kind: 'pair', items: askPairs(pattern, shuffle) },
     ...shuffle(pattern.chains)
       .slice(0, CHAINS)
       .flatMap((chain): Step[] => [
@@ -74,9 +81,19 @@ export function planSteps({ pattern, warmUpFrom, sentence, together = false, isT
       ]),
     { kind: 'spelling', words: shuffle(pattern.spelling).slice(0, SPELLINGS) },
     ...(pattern.otherSound ? [{ kind: 'other-sound', other: pattern.otherSound } as const] : []),
+    ...(pattern.teaching?.breakers ? [{ kind: 'rule-breakers', breakers: pattern.teaching.breakers } as const] : []),
     ...(newTricky.length > 0 ? [{ kind: 'tricky', words: newTricky } as const] : []),
     ...(sentence ? [{ kind: 'sentence', sentence, together } as const] : []),
   ]
+}
+
+/** How many misses a part of the lesson may have and still have gone well. Spell Book's rule. */
+const MISSES_ALLOWED = 1
+
+/** The step after `at`. Rule breakers are only for a child who found the lesson easy enough: one miss at most in the pairs, and one in the chains. */
+export function stepAfter(steps: readonly Step[], at: number, { pair, chain }: Misses): number {
+  const wentWell = pair <= MISSES_ALLOWED && chain <= MISSES_ALLOWED
+  return steps[at + 1]?.kind === 'rule-breakers' && !wentWell ? at + 2 : at + 1
 }
 
 /** A question waiting to be asked. `again` marks one that has come back after a miss. */

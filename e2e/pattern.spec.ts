@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
+import { watchCelebrations } from './celebrations'
 import { giveVoice } from './fakeVoice'
-import { button, playToTheEnd } from './play'
+import { button, makeWords, playToTheEnd } from './play'
 import { expectReadable } from './readable'
 
 // Between them these have every kind of step: a second sound to try, endings that go on and come off, and long words.
@@ -33,6 +34,9 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await page.goto('/#/pattern/short-a')
   await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
   await voice.silence(false)
+  // It pulses until it is tapped, and Playwright waits for things to hold still.
+  await button(page, 'Hear it again').click({ force: true })
+  await makeWords(page)
   for (const word of ['cat', 'map', 'bag']) {
     await button(page, word).click()
     await expect(page.locator('[data-tapped]').filter({ has: button(page, word) })).toBeVisible()
@@ -45,18 +49,183 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await expect(page.locator('[data-found], [data-wrong]')).toHaveCount(0)
 
   await voice.silence(false)
-  // It pulses until it is tapped, and Playwright waits for things to hold still.
   await button(page, 'Hear it again').click({ force: true })
   await expect(page.locator('.word-card').first()).toHaveAttribute('aria-disabled', 'false')
   // The wrong card, because a right one moves straight on.
   const asked = /^Tap (\w+)\.$/.exec((await voice.spoken()).at(-1)!)![1]!
   await page.locator('.word-card').filter({ hasNotText: new RegExp(`^${asked}$`) }).click()
   await expect(page.locator('[data-wrong]')).toBeVisible()
+  // The child is told what the other word's letters do.
+  await expect.poll(voice.spoken).toContainEqual(expect.stringMatching(/^It has \w in the middle, and \w says \w+\.$/))
+})
+
+test('a child drags the e onto hop, takes it off, and puts it back', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/pattern/o_e')
+  const board = page.locator('.board[data-does]')
+  const e = page.locator('.tile[data-hinted]')
+  const middle = async (what: typeof e) => {
+    const box = (await what.boundingBox())!
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+  }
+  const drag = async (to: { x: number; y: number }) => {
+    const from = await middle(e)
+    await page.mouse.move(from.x, from.y)
+    await page.mouse.down()
+    await page.mouse.move(to.x, to.y, { steps: 5 })
+    await page.mouse.up()
+  }
+  await expect(e).toBeVisible()
+  // Let go too soon, it goes back to its place.
+  await drag({ x: (await middle(e)).x, y: (await middle(e)).y - 20 })
+  await expect(board).toHaveAttribute('data-does', 'put')
+  await drag(await middle(board))
+  await expect(page.locator('.board[data-does=take]')).toBeVisible()
+  await expect(e).toBeVisible()
+  const box = (await board.boundingBox())!
+  await drag({ x: box.x + box.width / 2, y: box.y + box.height + 60 })
+  await expect(page.locator('.board[data-does=put]')).toBeVisible()
+  await expect(e).toBeVisible()
+  await drag(await middle(board))
+  await expect(page.locator('.pattern-letters')).toHaveText(/o.*e/)
+  await expect.poll(voice.spoken).toEqual([
+    'hop', 'Drag the e to the end.', 'hope', 'Magic e! The e makes the o say its name: hop, hope.', 'Take the e away.', 'hop', 'Put it back.', 'hope',
+    'Tap each word to hear it.',
+  ])
+})
+
+test('a child hears the words that break the rule', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openAfter(page, 'o_e', 7)
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toMatch(/^Surprise! Rule breakers!/)
+  for (const word of ['come', 'love', 'one']) {
+    await expect(button(page, 'Next')).toHaveCount(0)
+    await button(page, word).click()
+    await expect.poll(async () => (await voice.spoken()).at(-1)).toBe(word)
+  }
+  await expect(button(page, 'Next')).toBeVisible()
+})
+
+test('hearing the question again puts out the letters of a word that was being sounded out', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openAfter(page, 'o_e', 0)
+  const card = page.locator('.word-card')
+  await expect(card.first()).toHaveAttribute('aria-disabled', 'false')
+  const asked = /^Tap (\w+)\.$/.exec((await voice.spoken()).at(-1)!)![1]!
+  await voice.stopAt(5000)
+  await card.filter({ hasNotText: new RegExp(`^${asked}$`) }).click()
+  await expect(page.locator('[data-sounding]')).not.toHaveCount(0)
+  await button(page, 'Hear it again').click()
+  await expect(page.locator('[data-sounding]')).toHaveCount(0)
+})
+
+test('misses in the pairs still count after the child leaves partway', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openAfter(page, 'o_e', 0)
+  const card = page.locator('.word-card')
+  const misses = () => page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.patterns.o_e.place.misses)
+  for (const pair of [1, 2]) {
+    await expect(card.first()).toHaveAttribute('aria-disabled', 'false')
+    const asked = /^Tap (\w+)\.$/.exec((await voice.spoken()).at(-1)!)![1]!
+    await card.filter({ hasNotText: new RegExp(`^${asked}$`) }).click()
+    await expect.poll(misses).toEqual({ pair, chain: 0 })
+    // Not a reload, which would put back the record the test began with.
+    await page.evaluate(() => (location.hash = '#/'))
+    await expect(card).toHaveCount(0)
+    await page.evaluate(() => (location.hash = '#/pattern/o_e'))
+  }
+})
+
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`a right answer is celebrated, and a wrong one is not (motion: ${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion })
+    const voice = await giveVoice(page)
+    await openAfter(page, 'short-a', 0)
+    const card = page.locator('.word-card')
+    await expect(card.first()).toHaveAttribute('aria-disabled', 'false')
+    const asked = /^Tap (\w+)\.$/.exec((await voice.spoken()).at(-1)!)![1]!
+    await card.filter({ hasNotText: new RegExp(`^${asked}$`) }).click()
+    await expect(page.locator('[data-wrong]')).toBeVisible()
+    await expect(page.locator('.celebration')).toHaveCount(0)
+
+    const seen = await watchCelebrations(page)
+    await button(page, asked).click()
+    // Eight sparkles and the word, and gone with the voice. By itself it would stay for 1.4 seconds.
+    await expect.poll(async () => (await seen.celebrations())[0]?.lasted).toBeLessThan(1000)
+    expect(await seen.celebrations()).toMatchObject([{ word: 'Yes!', moving: reducedMotion === 'reduce' ? 0 : 9, letsTapsThrough: true }])
+    expect(await seen.notes()).toBe(1)
+  })
+}
+
+test('the warm-up from earlier patterns goes without the sparkles', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openAfter(page, 'short-a', 0)
+  await page.goto('/#/pattern/ck')
+  await expect(page.locator('.word-card').first()).toHaveAttribute('aria-disabled', 'false')
+  const seen = await watchCelebrations(page)
+  const asked = /^Tap (\w+)\.$/.exec((await voice.spoken()).at(-1)!)![1]!
+  await button(page, asked).click()
+  await expect.poll(voice.spoken).toContain(`Yes! ${asked}.`)
+  expect(await seen.celebrations()).toEqual([])
+  expect(await seen.notes()).toBe(0)
+})
+
+test('the words that break the rule wait for a lesson that went well', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openAfter(page, 'o_e', 6, { pair: 2, chain: 0 })
+  await expect(page.locator('.lesson-words')).toBeVisible()
+  const words = page.locator('.sounded-word')
+  for (let i = 0; i < (await words.count()); i++) {
+    await words.nth(i).click()
+    await expect(page.locator('[data-tapped]')).toHaveCount(i + 1)
+  }
+  await button(page, 'Next').click()
+  await expect(page.locator('.tricky-word, .sentence').first()).toBeVisible()
+  expect((await voice.spoken()).join()).not.toContain('Surprise!')
+})
+
+test('misses in the pairs and chains are kept with the place, each question once', async ({ page }) => {
+  const voice = await giveVoice(page)
+  // Always the last choice, so the same words and tiles come up.
+  await page.addInitScript(() => (Math.random = () => 0.999))
+  await openAfter(page, 'o_e', 0)
+  const asked = async (kind: string) => new RegExp(`^${kind} (\\w+)\\.$`).exec((await voice.spoken()).at(-1) ?? '')?.[1]
+  const misses = () => page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.patterns.o_e.place.misses)
+  // Every pair is missed, and missed again when it comes back.
+  const pairs = new Set<string>()
+  while (!(await page.locator('.board').isVisible())) {
+    const word = await asked('Tap')
+    const card = page.locator('.word-card[aria-disabled=false]:not([data-wrong])')
+    if (word && (await card.count()) === 2) {
+      pairs.add((await page.locator('.word-card').allTextContents()).sort().join())
+      await page.locator('.word-card').filter({ hasNotText: new RegExp(`^${word}$`) }).click()
+      await expect(page.locator('.word-card[data-hinted]')).toBeVisible()
+      await page.locator('.word-card[data-hinted]').click()
+    }
+    await page.waitForTimeout(40)
+  }
+  expect(await misses()).toEqual({ pair: pairs.size, chain: 0 })
+
+  // Tries whatever comes first, so some changes in the chain are missed, some more than once.
+  const missed = new Set<string>()
+  while (!(await page.locator('.read-words').isVisible())) {
+    const word = await asked('Make')
+    const choices = '.board:not([data-made]) button, .question:has(.board:not([data-made])) .tile'
+    const hinted = page.locator(choices).and(page.locator('[data-hinted]'))
+    const next = (await hinted.count()) > 0 ? hinted : page.locator(choices).and(page.locator(':not([data-wrong])')).first()
+    if (word || (await hinted.count()) > 0) await next.click({ timeout: 1000 }).catch(() => {})
+    const missedAt = await page.evaluate(() => document.querySelector('.question:has([data-wrong]) .board:not([data-made])')?.getAttribute('aria-label'))
+    if (missedAt) missed.add(missedAt)
+    await page.waitForTimeout(40)
+  }
+  expect(missed.size).toBeGreaterThan(0)
+  expect(await misses()).toEqual({ pair: pairs.size, chain: missed.size })
 })
 
 test('a child who stops partway goes on from there the same day', async ({ page }) => {
   await giveVoice(page)
   await page.goto('/#/pattern/short-a')
+  await makeWords(page)
   const words = page.locator('.lesson-words .sounded-word')
   await expect(words.first()).toBeVisible()
   for (let i = 0; i < (await words.count()); i++) {
@@ -75,8 +244,8 @@ test('a word that does not work with the usual sound is tried with its other one
   await expect.poll(voice.spoken).toContain('Tap each word to hear it.')
   await button(page, 'snow').click()
   await expect(page.locator('[data-tapped]')).toHaveCount(1)
-  expect((await voice.spoken()).slice(-8)).toEqual([
-    '/s/', '/n/', '/ow/', 'ow did not make a word. Try its other sound: oh.', '/s/', '/n/', '/oh/', 'snow',
+  expect((await voice.spoken()).slice(-4)).toEqual([
+    '/s-n-ow/', 'ow did not make a word. Try its other sound: oh.', '/s-n-oh/', 'snow',
   ])
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${test.info().project.name}-other.png` })
 })
@@ -86,6 +255,7 @@ test('a wrong tile never lands, and the right one can be dragged', async ({ page
   // Always the first choice, so the same chain and tiles come up.
   await page.addInitScript(() => (Math.random = () => 0.999))
   await page.goto('/#/pattern/short-a')
+  await makeWords(page)
   for (const word of ['cat', 'map', 'bag']) {
     await button(page, word).click()
     await expect(page.locator('[data-tapped]').filter({ has: button(page, word) })).toBeVisible()
@@ -109,26 +279,29 @@ test('a wrong tile never lands, and the right one can be dragged', async ({ page
     const box = (await what.boundingBox())!
     return [box.x + box.width / 2, box.y + box.height / 2] as const
   }
+  const seen = await watchCelebrations(page)
   await page.mouse.move(...(await middle(right)))
   await page.mouse.down()
   await page.mouse.move(...(await middle(board)), { steps: 5 })
   await page.mouse.up()
   await expect(page.getByRole('img', { name: 'hat' })).toBeVisible()
+  // Making the next word in a chain has the sparkles and no word, as in Spell Book.
+  await expect.poll(seen.celebrations).toMatchObject([{ word: null, moving: 8 }])
 })
 
 /** Opens a pattern after so many steps past its lesson, as if the child had stopped there earlier today. */
-async function openAfter(page: Page, id: string, stepsDone: number) {
-  await page.addInitScript(({ id, stepsDone }) => {
+async function openAfter(page: Page, id: string, stepsDone: number, misses?: { pair: number; chain: number }) {
+  await page.addInitScript(({ id, stepsDone, misses }) => {
     const now = new Date()
     const on = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
     const pattern = {
       metOn: on, metBy: 'lesson', practicedOn: on, steps: 0, gapFrom: on, passedCheck: false, wantsPractice: false,
-      readings: [], misreadings: 0, place: { on, stepsDone },
+      readings: [], misreadings: 0, place: { on, stepsDone, misses },
     }
     const record = { patterns: { [id]: pattern }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
     const children = [{ id: 'x', name: 'Ada', addedOn: on, record }]
     localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
-  }, { id, stepsDone })
+  }, { id, stepsDone, misses })
   await page.goto(`/#/pattern/${id}`)
 }
 
