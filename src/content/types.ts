@@ -221,7 +221,7 @@ export type Picture =
   | { kind: 'scene'; who: string; relation: Relation; place: string }
 
 /** What a piece is, which decides where it may be shown. */
-export type Kind = 'person' | 'animal' | 'thing'
+export type Kind = 'animal' | 'thing'
 
 /** Someone or something that can be put in a picture. */
 export interface Who {

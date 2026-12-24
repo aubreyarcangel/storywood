@@ -743,7 +743,7 @@
     },
     {
       "id": "s_end-8",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The kid has two kites.",
       "pattern": "s_end",
       "patternWords": [
@@ -768,10 +768,10 @@
       "wrong": [
         {
           "from": "kid",
-          "to": "man",
+          "to": "cat",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "cat",
             "relation": "has",
             "place": "kites"
           }

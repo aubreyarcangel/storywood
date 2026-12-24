@@ -559,6 +559,12 @@ button.board-letter::after {
   }
 }
 
+.word-picture {
+  height: min(34vh, 18rem);
+  max-width: 80vw;
+  object-fit: contain;
+}
+
 .tricky-word {
   min-width: 2.4em;
   margin: 0;

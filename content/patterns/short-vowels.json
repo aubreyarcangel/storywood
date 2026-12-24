@@ -117,7 +117,6 @@
     "hen",
     "pen",
     "ten",
-    "men",
     "net",
     "wet",
     "jet",
@@ -273,10 +272,10 @@
     {
       "word": "pig",
       "tiles": [
-        "g",
         "i",
-        "p",
-        "e"
+        "g",
+        "e",
+        "p"
       ]
     },
     {
@@ -607,7 +606,7 @@
     },
     {
       "id": "short-vowels-5",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The kid is in the hut.",
       "pattern": "short-vowels",
       "patternWords": [

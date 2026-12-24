@@ -20,6 +20,7 @@ const VOICE = {
 /** Words the dictionary lacks, or has another way, with what an American dictionary says. Look a word up before adding it. */
 const LOOKED_UP = {
   squish: 'S K W IH1 SH', // Merriam-Webster
+  oink: 'OY1 NG K', // Merriam-Webster
   woof: 'W UH1 F', // Merriam-Webster gives the sound of book first, for a dog
   giraffe: 'JH AH0 R AE1 F', // CMUdict runs its first two sounds into one
   around: 'AH0 R AW1 N D', // the same

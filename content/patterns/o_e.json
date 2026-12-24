@@ -499,7 +499,7 @@
     },
     {
       "id": "o_e-4",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The pig has a rose.",
       "pattern": "o_e",
       "patternWords": [
@@ -579,10 +579,10 @@
       "wrong": [
         {
           "from": "hen",
-          "to": "man",
+          "to": "dog",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "dog",
             "relation": "has",
             "place": "red-robe"
           }

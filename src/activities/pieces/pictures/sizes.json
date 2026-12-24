@@ -179,22 +179,6 @@
     "width": 344,
     "height": 422
   },
-  "man": {
-    "width": 263,
-    "height": 481
-  },
-  "kid": {
-    "width": 230,
-    "height": 424
-  },
-  "clown": {
-    "width": 272,
-    "height": 489
-  },
-  "ham": {
-    "width": 334,
-    "height": 260
-  },
   "jam": {
     "width": 231,
     "height": 273
@@ -619,14 +603,6 @@
     "width": 323,
     "height": 351
   },
-  "she": {
-    "width": 235,
-    "height": 432
-  },
-  "doll": {
-    "width": 331,
-    "height": 396
-  },
   "white-duck": {
     "width": 249,
     "height": 382
@@ -963,21 +939,9 @@
     "width": 326,
     "height": 396
   },
-  "snowman": {
-    "width": 327,
-    "height": 334
-  },
   "star": {
     "width": 334,
     "height": 318
-  },
-  "girl": {
-    "width": 215,
-    "height": 422
-  },
-  "cook": {
-    "width": 218,
-    "height": 421
   },
   "jar": {
     "width": 353,
@@ -1118,10 +1082,6 @@
   "gold-leaf": {
     "width": 413,
     "height": 415
-  },
-  "green-ham": {
-    "width": 440,
-    "height": 341
   },
   "red-car": {
     "width": 317,

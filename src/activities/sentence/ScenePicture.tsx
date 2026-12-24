@@ -9,9 +9,9 @@ const drawn = import.meta.glob<string>('./pictures/*.webp', { eager: true, query
 
 /** Names that share a picture. A ship someone has is a toy, not the one they sail in. */
 const SAME_AS: Readonly<Record<string, string>> = {
-  ship: 'toy-ship', he: 'man', 'red-robe': 'robe', 'red-rose': 'rose',
+  ship: 'toy-ship', he: 'cat', she: 'dog', 'red-robe': 'robe', 'red-rose': 'rose',
   ball: 'red-ball', belt: 'red-belt', boat: 'red-boat', bowl: 'red-bowl', coat: 'red-coat', dress: 'red-dress', flag: 'red-flag', lamp: 'tall-lamp', leaf: 'green-leaf', quilt: 'pink-quilt',
-  board: 'red-board', book: 'green-book', boot: 'red-boot', car: 'red-car', child: 'kid', light: 'red-light', scarf: 'red-scarf', string: 'green-string',
+  board: 'red-board', book: 'green-book', boot: 'red-boot', car: 'red-car', light: 'red-light', scarf: 'red-scarf', string: 'green-string',
   'gold-bell': 'bell', 'gold-loaf': 'loaf', 'gold-ring': 'ring', 'green-lime': 'lime', 'red-bike': 'bike',
   'small-ball': 'red-ball', 'small-bell': 'bell', 'small-drum': 'drum', 'small-hat': 'hat',
   'large-hat': 'hat', 'large-horn': 'horn', 'tiny-hat': 'hat', 'tiny-horn': 'horn',
@@ -79,8 +79,8 @@ function Scene({ boxes, runsOff = false, children }: { boxes: readonly Box[]; ru
 
 /** How big each is next to the others. Anyone not listed is 1, and so is a thing next to other things. */
 const BUILD: Readonly<Record<string, number>> = {
-  bug: 0.62, mouse: 0.8, chick: 0.8, rat: 0.88, moth: 0.88, fish: 0.75, cow: 1.12, mule: 1.15, man: 1.15, clown: 1.12,
-  ant: 0.8, bee: 0.7, snail: 0.75, crab: 0.8, toad: 0.8, crow: 0.88, squid: 0.9, doe: 1.1, whale: 1.25, she: 1.13,
+  bug: 0.62, mouse: 0.8, chick: 0.8, rat: 0.88, moth: 0.88, fish: 0.75, cow: 1.12, mule: 1.15,
+  ant: 0.8, bee: 0.7, snail: 0.75, crab: 0.8, toad: 0.8, crow: 0.88, squid: 0.9, doe: 1.1, whale: 1.25,
   horse: 1.2, moose: 1.2, cook: 1.15, donkey: 1.1, stork: 1.1, bird: 0.8, fly: 0.6,
 }
 /** How big a thing is next to a plain one, by the first part of its name. */
@@ -88,7 +88,7 @@ const SIZES: Readonly<Record<string, number>> = { tiny: 0.4, small: 0.6, large: 
 const sizeOf = (name: string) => SIZES[name.split('-')[0]!] ?? 1
 /** A thing somewhere is smaller than an animal there would be. */
 const THING = 0.72
-/** Animals and people. */
+/** Animals. */
 const LIVING = new Set(allPieces.who.filter(({ kind }) => kind !== 'thing').map(({ id }) => id))
 
 function build(name: string): number {

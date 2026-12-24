@@ -881,15 +881,15 @@
     {
       "id": "aw-10",
       "approval": "approved",
-      "text": "The kid can draw a hawk.",
+      "text": "The fawn can draw a hawk.",
       "pattern": "aw",
       "patternWords": [
+        "fawn",
         "draw",
         "hawk"
       ],
       "needs": [
         "short-a",
-        "short-vowels",
         "start-blends",
         "aw"
       ],
@@ -899,15 +899,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "kid-can-draw-hawk"
+        "id": "fawn-can-draw-hawk"
       },
       "wrong": [
         {
-          "from": "kid",
-          "to": "cook",
+          "from": "fawn",
+          "to": "fox",
           "picture": {
             "kind": "drawn",
-            "id": "cook-can-draw-hawk"
+            "id": "fox-can-draw-hawk"
           }
         },
         {
@@ -915,7 +915,7 @@
           "to": "feed",
           "picture": {
             "kind": "drawn",
-            "id": "kid-can-feed-hawk"
+            "id": "fawn-can-feed-hawk"
           }
         },
         {
@@ -923,7 +923,7 @@
           "to": "house",
           "picture": {
             "kind": "drawn",
-            "id": "kid-can-draw-house"
+            "id": "fawn-can-draw-house"
           }
         }
       ]

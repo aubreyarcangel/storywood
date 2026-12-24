@@ -436,7 +436,7 @@
     },
     {
       "id": "c_or_k-2",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The kid is on the couch.",
       "pattern": "c_or_k",
       "patternWords": [
@@ -551,7 +551,7 @@
     },
     {
       "id": "c_or_k-4",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The cow has a cane.",
       "pattern": "c_or_k",
       "patternWords": [
@@ -609,7 +609,7 @@
     },
     {
       "id": "c_or_k-5",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The cow is in the cave.",
       "pattern": "c_or_k",
       "patternWords": [
@@ -781,7 +781,7 @@
     },
     {
       "id": "c_or_k-8",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The kid has a black cat.",
       "pattern": "c_or_k",
       "patternWords": [
@@ -893,7 +893,7 @@
     },
     {
       "id": "c_or_k-10",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The cat and the kid nap on the couch.",
       "pattern": "c_or_k",
       "patternWords": [

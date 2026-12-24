@@ -298,7 +298,7 @@
   "sentences": [
     {
       "id": "short-u-1",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The cub is in the tub.",
       "pattern": "short-u",
       "patternWords": [
@@ -522,7 +522,7 @@
     },
     {
       "id": "short-u-5",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The pig is in the hut.",
       "pattern": "short-u",
       "patternWords": [

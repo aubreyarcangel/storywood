@@ -377,10 +377,10 @@
         },
         {
           "from": "crow",
-          "to": "clown",
+          "to": "cub",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "cub",
             "relation": "on",
             "place": "snow"
           }
