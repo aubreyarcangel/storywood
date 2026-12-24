@@ -116,7 +116,7 @@ export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: W
         <path d={path} className="wood-path" strokeWidth={tall ? 34 : 46} />
         <path d={path} className="wood-stitches" />
         {standing.map(({ art }) => art)}
-        {lanternAt && <Lantern screen="wood" at={lanternAt} size={lanternSize(tall)} width={width} />}
+        {lanternAt && <Lantern screen="wood" at={lanternAt} size={lanternSize(radius, tall)} width={width} />}
       </svg>
     </main>
   )
