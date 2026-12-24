@@ -18,7 +18,7 @@ test('a suggested pattern lights its nest', () => {
 })
 
 test('a suggested sentence lights the pond in the clearing of its pattern', () => {
-  expect(lanternSpot({ activity: 'sentence', sentence: 'the-ship', why: 'read' }, catalog, patterns)).toEqual({ in: 'two-letters-one-sound', by: 'pond' })
+  expect(lanternSpot({ activity: 'sentence', sentence: 'the-ship', why: 'read' }, catalog, patterns)).toEqual({ in: 'two-letters-one-sound', by: 'pond', pattern: 'sh' })
 })
 
 test('a suggested story lights the treehouse', () => {

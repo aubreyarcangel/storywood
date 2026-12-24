@@ -3,14 +3,17 @@ import type { Page } from '@playwright/test'
 /** Test browsers have no voice, so this one speaks at once. `spoken` lists what the child was told. */
 export async function giveVoice(page: Page): Promise<{ spoken: () => Promise<string[]>; silence: (on: boolean) => Promise<void> }> {
   await page.addInitScript(() => {
+    let waiting: ReturnType<typeof setTimeout> | undefined
     const state = { spoken: [] as string[], silent: false }
     Object.assign(window, { fakeVoice: state })
     Object.defineProperty(window, 'speechSynthesis', {
       value: {
-        cancel() {},
+        cancel() {
+          clearTimeout(waiting)
+        },
         speak(utterance: SpeechSynthesisUtterance) {
           if (utterance.text === '') return
-          setTimeout(() => {
+          waiting = setTimeout(() => {
             if (state.silent) return utterance.onerror?.(new Event('error') as SpeechSynthesisErrorEvent)
             state.spoken.push(utterance.text)
             utterance.onstart?.(new Event('start') as SpeechSynthesisEvent)

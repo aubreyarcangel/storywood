@@ -32,12 +32,7 @@ export function viewPattern(record: ReadingRecord, id: PatternId, today: Day): P
 }
 
 /** Which check comes next, counted so that a new one, or another try after a miss, can ask about other words. */
-export function checkRound(record: ReadingRecord, id: PatternId): number {
-  const pattern = own(record.patterns, id)
-  if (!pattern) return 0
-  const missedSince = pattern.checkedOn !== undefined && pattern.checkedOn > pattern.gapFrom
-  return pattern.steps + (missedSince ? 1 : 0)
-}
+export const checkRound = (record: ReadingRecord, id: PatternId): number => own(record.patterns, id)?.checks ?? 0
 
 export interface Readiness {
   /** When false, offer it for reading with a grown-up. Never lock it. */
@@ -90,14 +85,12 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
     if (due) return { activity: 'pattern', pattern: due.id, why: 'check' }
   }
 
-  // Newest pattern first: reading follows the lesson it belongs to.
-  const newestFirst = [...met].reverse().sort((a, b) => compare(b.metOn, a.metOn))
-  for (const { id } of newestFirst) {
-    const sentences = catalog.sentences.filter((s) => s.home === id)
-    const read = sentences.filter((s) => own(record.sentences, s.id)?.rightOn).length
-    const next = sentences.find((s) => isNextToRead(record, s, today))
-    if (next && read < SENTENCES_BEFORE_MOVING_ON) return { activity: 'sentence', sentence: next.id, why: 'read' }
-  }
+  // Reading follows the newest pattern. What is left of older ones comes after a story and new patterns.
+  const newest = [...met].reverse().sort((a, b) => compare(b.metOn, a.metOn))[0]
+  const itsSentences = catalog.sentences.filter((s) => s.home === newest?.id)
+  const read = itsSentences.filter((s) => own(record.sentences, s.id)?.rightOn).length
+  const toRead = itsSentences.find((s) => isNextToRead(record, s, today))
+  if (toRead && read < SENTENCES_BEFORE_MOVING_ON) return { activity: 'sentence', sentence: toRead.id, why: 'read' }
 
   const story = catalog.stories.find((s) => !own(record.stories, s.id) && readinessOf(record, s).ready)
   if (story) return { activity: 'story', story: story.id, why: 'read' }
@@ -124,10 +117,10 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
 }
 
 /** Met patterns for the warm-up before a lesson: those that want practice, then those left alone the longest. */
-export function warmUpFor(record: ReadingRecord, catalog: Catalog, lesson: PatternId, count = 2): PatternId[] {
+export function warmUpFor(record: ReadingRecord, catalog: Catalog, before: PatternId, count = 2): PatternId[] {
   const others = catalog.patterns.flatMap(({ id }) => {
     const pattern = own(record.patterns, id)
-    return pattern && id !== lesson ? [{ id, ...pattern }] : []
+    return pattern && id !== before ? [{ id, ...pattern }] : []
   })
   return longestLeft(others)
     .sort((a, b) => Number(b.wantsPractice) - Number(a.wantsPractice))

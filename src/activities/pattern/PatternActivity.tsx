@@ -2,8 +2,9 @@ import './pattern.css'
 import { useState } from 'react'
 import { findPattern, findSentence, patterns } from '../../content'
 import type { Pattern } from '../../content/types'
-import { warmUpFor, type ReadingRecord } from '../../record'
+import { dayOf, placeIn, warmUpFor, type ReadingRecord } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
+import { Trail } from '../../ui/Trail'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { PairQuestion } from '../questions/PairQuestion'
 import { SpellingQuestion } from '../questions/SpellingQuestion'
@@ -29,12 +30,18 @@ export function PatternActivity(props: Props) {
 function Sitting({ pattern, record, report, onLeave, onAgain }: Props & { onAgain: () => void }) {
   // Planned once, so that what the child does along the way does not change the steps under them.
   const [steps] = useState(() => plan(pattern, record))
-  const [at, setAt] = useState(0)
+  const lessonAt = steps.findIndex(({ kind }) => kind === 'lesson')
+  // A child who stopped partway today goes on from there.
+  const [at, setAt] = useState(() => {
+    const stepsDone = placeIn(record, pattern.id, dayOf(new Date()))
+    return stepsDone === undefined ? 0 : Math.min(lessonAt + 1 + stepsDone, steps.length - 1)
+  })
   const step = steps[at]
 
   function finishStep() {
     if (step?.kind === 'lesson') report({ type: 'pattern taught', pattern: pattern.id })
-    if (at === steps.length - 1) report({ type: 'pattern finished', pattern: pattern.id })
+    else if (at === steps.length - 1) report({ type: 'pattern finished', pattern: pattern.id })
+    else if (at > lessonAt) report({ type: 'pattern paused', pattern: pattern.id, stepsDone: at - lessonAt })
     setAt(at + 1)
   }
 
@@ -42,11 +49,7 @@ function Sitting({ pattern, record, report, onLeave, onAgain }: Props & { onAgai
     <main className="pattern-activity">
       <header>
         <BackToWood onLeave={onLeave} />
-        <ol className="trail" role="img" aria-label={`${Math.min(at, steps.length)} of ${steps.length} steps done`}>
-          {steps.map((_, i) => (
-            <li key={i} data-done={i < at || undefined} data-now={i === at || undefined} />
-          ))}
-        </ol>
+        <Trail done={at} of={steps.length} name="steps" />
       </header>
       {step ? (
         <StepScreen

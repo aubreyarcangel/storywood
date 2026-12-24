@@ -14,9 +14,7 @@ export function StoryText({ text, onSoundOut }: { text: string; onSoundOut: (wor
           <span className="story-chunk">
             {tokens(chunk).map(({ text: shown, word }, j) =>
               word ? (
-                <span key={j} onClick={() => onSoundOut(word)}>
-                  <SoundedWord word={spelled(word)} shown={shown} />
-                </span>
+                <SoundedWord key={j} word={spelled(word)} shown={shown} onSounded={() => onSoundOut(word)} />
               ) : (
                 <span key={j}>{shown}</span>
               ),

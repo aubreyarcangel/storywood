@@ -45,7 +45,7 @@ These limits shape only what the lantern lights. A child can always choose anyth
 It goes through the patterns in order. Two right answers find a pattern, two misses do not, and it ends at the second pattern not
 found. A beginner answers four questions. With six patterns, nobody answers more than eighteen, and a strong reader answers about
 twelve. Each question has three choices, so guessing rarely finds a pattern. It does not say whether an answer was right.
-Leaving early keeps what was found. A child who left before the first answer can still have it, from the page for grown-ups.
+Each find is saved at once, so leaving early keeps it. A child who left before the first answer can still have it, from the page for grown-ups.
 
 A pattern found this way is met, not known. Its first check comes the next day, and passing it hatches the creature.
 

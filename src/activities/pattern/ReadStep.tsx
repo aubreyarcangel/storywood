@@ -38,7 +38,9 @@ export function ReadStep({ words, lit, onDone }: Props) {
     if (place === read && !ready) return setEarly(early + 1)
     const result = await say(sayWord(word))
     setFailed(result === 'unheard')
-    if (result === 'heard' && place === read) setRead((before) => Math.max(before, place + 1))
+    if (result !== 'heard' || place !== read) return
+    setRead((before) => Math.max(before, place + 1))
+    setEarly(0)
   }
 
   return (

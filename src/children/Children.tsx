@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Route } from '../app/route'
 import { saving, useSaving } from '../app/saving'
+import { childrenLines } from '../content/lines'
 import { nameOf } from './nameOf'
 import { SavingNotice } from './SavingNotice'
 import './children.css'
@@ -13,12 +14,12 @@ export function Children({ onGo }: { onGo: (route: Route) => void }) {
   if (adding || children.length === 0) {
     return (
       <main className="screen">
-        <h1>Who is reading?</h1>
+        <h1>{childrenLines.whoIsReading}</h1>
         <AddChild onAdded={() => onGo({ place: 'starting-check' })} />
         <div className="row">
           {children.length > 0 && (
             <button type="button" className="quiet-button" onClick={() => setAdding(false)}>
-              Go back
+              {childrenLines.goBack}
             </button>
           )}
           <GrownUps onGo={onGo} />
@@ -30,7 +31,7 @@ export function Children({ onGo }: { onGo: (route: Route) => void }) {
 
   return (
     <main className="screen">
-      <h1>Who is reading?</h1>
+      <h1>{childrenLines.whoIsReading}</h1>
       <div className="row">
         {children.map((child) => (
           <button
@@ -49,7 +50,7 @@ export function Children({ onGo }: { onGo: (route: Route) => void }) {
       </div>
       <div className="row">
         <button type="button" className="quiet-button" onClick={() => setAdding(true)}>
-          Add a child
+          {childrenLines.add}
         </button>
         <GrownUps onGo={onGo} />
       </div>
@@ -61,7 +62,7 @@ export function Children({ onGo }: { onGo: (route: Route) => void }) {
 function GrownUps({ onGo }: { onGo: (route: Route) => void }) {
   return (
     <button type="button" className="quiet-button" onClick={() => onGo({ place: 'grown-ups' })}>
-      For grown-ups
+      {childrenLines.grownUps}
     </button>
   )
 }
@@ -78,11 +79,11 @@ function AddChild({ onAdded }: { onAdded: () => void }) {
       }}
     >
       <label>
-        Name
+        {childrenLines.name}
         <input value={name} maxLength={30} autoComplete="off" onChange={(event) => setName(event.target.value)} />
       </label>
       <button type="submit" className="big-button">
-        Start
+        {childrenLines.start}
       </button>
     </form>
   )

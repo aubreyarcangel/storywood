@@ -3,7 +3,7 @@ import type { Route } from '../app/route'
 import type { ClearingId, Pattern } from '../content/types'
 import { type Catalog, type Day, type PatternView, type ReadingRecord, hasMet, viewPattern } from '../record'
 import { BackToWood } from '../ui/BackToWood'
-import { CLEARING_NAMES } from './clearings'
+import { placeNames } from '../content/lines'
 import { Lantern } from './Lantern'
 import { hasLily, type LanternSpot } from './lanternSpot'
 import { HEIGHT, insideClearing, isTall, steadyRandom } from './layout'
@@ -39,8 +39,9 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
     for (const { id } of patterns) lastSeen.set(`${childId}/${id}`, viewPattern(record, id, today).creature)
   }, [childId, patterns, record, today])
 
-  // The pond opens on the newest pattern here that the child has met.
-  const home = patterns.filter(({ id }) => hasMet(record, id)).at(-1) ?? patterns[0]
+  // The pond opens on the pattern whose sentence the lantern suggests, or the newest one here that the child has met.
+  const suggested = lantern && 'pattern' in lantern ? patterns.find(({ id }) => id === lantern.pattern) : undefined
+  const home = suggested ?? patterns.filter(({ id }) => hasMet(record, id)).at(-1) ?? patterns[0]
   const tall = isTall(width)
   // When the suggestion is somewhere else, the lantern waits by the way out, whose button is sized in pixels.
   const pixel = HEIGHT / innerHeight
@@ -52,7 +53,7 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
 
   return (
     <main className="wood">
-      <h1 className="visually-hidden">{CLEARING_NAMES[clearing]}</h1>
+      <h1 className="visually-hidden">{placeNames[clearing]}</h1>
       <BackToWood onLeave={() => onGo({ place: 'wood' })} />
       <svg viewBox={`0 0 ${width} ${HEIGHT}`} className="wood-inside">
         <rect y="420" width={width} height="600" className="wood-far-grass" />
@@ -83,7 +84,7 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
             </Tap>
           )
         })}
-        <Tap name="Sentences" x={pond.x} y={pond.y} size={size} onTap={() => onGo({ place: 'sentences', ...(home && { id: home.id }) })}>
+        <Tap name={placeNames.sentences} x={pond.x} y={pond.y} size={size} onTap={() => onGo({ place: 'sentences', ...(home && { id: home.id }) })}>
           <PondArt lily={hasLily(record, catalog, patterns)} />
         </Tap>
         {lantern && <Lantern screen={clearing} at={lit} size={tall ? 0.8 : 1.05} width={width} />}

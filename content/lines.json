@@ -1,6 +1,6 @@
 {
   "approval": "draft",
-  "note": "Everything the app says or shows between words. {word} is always a word from content/words.json. The voice records each line of \"pattern\" whole, once for each word it is used with. A child reads the lines of \"buttons\".",
+  "note": "Everything the app says or shows between words. {word} is always a word from content/words.json. The voice records each line of \"pattern\" whole, once for each word it is used with. A child reads the lines of \"buttons\". \"children\" is the screen that asks who is playing. \"places\" are names a screen reader says.",
   "pattern": {
     "lessonTap": "Tap each word to hear it.",
     "pairAsk": "Tap {word}.",
@@ -17,7 +17,8 @@
     "startingDone": "Thank you! Now I know where we can start.",
     "begin": "Show me what you remember!",
     "passed": "You remembered!",
-    "missed": "Nearly! Let's practice, and try again another day."
+    "missed": "Nearly! Let's practice, and try again another day.",
+    "noSound": "No sound is playing. Ask a grown-up to check the sound."
   },
   "buttons": {
     "readIt": "I read it",
@@ -26,5 +27,24 @@
     "practice": "Practice",
     "next": "Next",
     "hear": "Hear it again"
+  },
+  "children": {
+    "whoIsReading": "Who is reading?",
+    "add": "Add a child",
+    "name": "Name",
+    "start": "Start",
+    "goBack": "Go back",
+    "grownUps": "For grown-ups",
+    "change": "Change child",
+    "noName": "No name yet"
+  },
+  "places": {
+    "wood": "Storywood",
+    "sentences": "Sentences",
+    "treehouse": "Treehouse",
+    "short-vowels": "Short vowels",
+    "two-letters-one-sound": "Two letters, one sound",
+    "magic-e": "Magic e",
+    "gliding-vowels": "Gliding vowels"
   }
 }

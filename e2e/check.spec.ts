@@ -55,6 +55,7 @@ test('a nest whose check is due opens it, and passing helps the creature grow', 
   await page.getByRole('button', { name: 'Short a', exact: false }).first().click()
   await answerAll(page, voice.spoken)
   await expect(page.getByRole('heading', { name: 'You remembered!' })).toBeVisible()
+  await expect.poll(voice.spoken).toContain('You remembered!')
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-check-end.png` })
   expect(await shortA(page)).toMatchObject({ steps: 1, passedCheck: true })
 

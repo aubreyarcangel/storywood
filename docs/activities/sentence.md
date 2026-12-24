@@ -75,7 +75,7 @@ web and hole are left out, because by chance they could show someone caught, stu
 **Reading everything first.** The owner reads all content before a child does. A silly sentence is the child's own, but it
 can only be one from a finite list. The tests write that list to `content/every-silly-sentence.md` for the owner to read.
 
-**Stand-ins.** Every picture is an emoji for now. `ScenePicture` is the only thing that draws one, so the art replaces that
+**Stand-ins.** Every picture is an emoji for now. In this activity `ScenePicture` is the only thing that draws one, so the art replaces that
 file and `standInPictures.ts`.
 
 ## What is judgement and what is evidence

@@ -36,6 +36,30 @@ test('a child reads a sentence, misreads it once, and finds the picture', async 
   await expect(page.getByRole('button', { name: 'mat', exact: true })).toHaveCount(0)
 })
 
+test('a double tap on "I read it!" picks nothing', async ({ page }) => {
+  await giveVoice(page)
+  await openSentence(page)
+  const readIt = page.getByRole('button', { name: 'I read it!' })
+  await expect(readIt).toBeEnabled()
+  const box = (await readIt.boundingBox())!
+  const tap = () => page.mouse.click(box.x + 20, box.y + box.height / 2)
+  await tap()
+  await expect(page.locator('.pictures')).toBeVisible()
+  await tap()
+  await expect(page.locator('.picture').first()).toBeEnabled()
+  await expect(page.locator('.picture.is-faded, .picture.is-right')).toHaveCount(0)
+})
+
+test('the voice answers a child who tapped a word for help', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openSentence(page)
+  await page.getByRole('button', { name: 'mat', exact: true }).click()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('mat')
+  await page.getByRole('button', { name: 'I read it!' }).click()
+  await picture(page, 'The rat is on the mat.').click()
+  await expect.poll(voice.spoken).toContain('Look at this word again.')
+})
+
 test('two misses sound the word out and light the answer', async ({ page }) => {
   const voice = await giveVoice(page)
   await openSentence(page)

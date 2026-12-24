@@ -1,10 +1,5 @@
 /** Reads `content/patterns/*.json`, and refuses to start the app on a word or sound that does not exist. */
-import magicA from '../../content/patterns/a_e.json'
-import magicO from '../../content/patterns/o_e.json'
-import ouOw from '../../content/patterns/ou.json'
-import sh from '../../content/patterns/sh.json'
-import shortA from '../../content/patterns/short-a.json'
-import shortVowels from '../../content/patterns/short-vowels.json'
+import { patternFiles } from './pattern-files'
 import { SOUNDS, type SoundId } from './sounds'
 import { CLEARINGS, type Approval, type Pattern, type Picture, type Sentence } from './types'
 import { spelled, spelledInSentence, trickyWord } from './spellings'
@@ -28,8 +23,7 @@ interface WrittenPattern {
 type WrittenPicture = { kind: string; id?: string; who?: string; relation?: string; place?: string }
 type WrittenWrong = { from: string; to: string; picture: WrittenPicture }
 
-const files: WrittenPattern[] = [shortA, shortVowels, sh, magicA, magicO, ouOw]
-const written = files.toSorted((a, b) => a.order - b.order)
+const written: readonly WrittenPattern[] = patternFiles
 
 function oneOf<T extends string>(allowed: readonly T[], value: string): T {
   const found = allowed.find((one) => one === value)

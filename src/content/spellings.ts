@@ -1,11 +1,6 @@
 import trickyFile from '../../content/tricky-words.json'
 import plain from '../../content/words.json'
-import shortA from '../../content/patterns/short-a.json'
-import shortVowels from '../../content/patterns/short-vowels.json'
-import sh from '../../content/patterns/sh.json'
-import magicA from '../../content/patterns/a_e.json'
-import magicO from '../../content/patterns/o_e.json'
-import ou from '../../content/patterns/ou.json'
+import { patternFiles } from './pattern-files'
 import type { PatternId, Word } from './types'
 import { graphemesOf, word } from './word'
 
@@ -43,8 +38,6 @@ export function trickyWord(text: string): TrickyWord {
   return { word: spelled(text), line: entry.line, oddAt }
 }
 
-const patterns = [shortA, shortVowels, sh, magicA, magicO, ou]
-
 /**
  * The patterns a child uses to read this word. A word that is only ever tricky has none. *In* and *on* are tricky just
  * until short vowels are taught, so `words.json` lists them too.
@@ -52,5 +45,5 @@ const patterns = [shortA, shortVowels, sh, magicA, magicO, ou]
 export function patternsIn(text: string): PatternId[] {
   if (!Object.hasOwn(plain, text)) return []
   const graphemes = graphemesOf(spelled(text))
-  return patterns.filter((pattern) => graphemes.some((g) => pattern.graphemes.includes(g))).map(({ id }) => id)
+  return patternFiles.filter((pattern) => graphemes.some((g) => pattern.graphemes.includes(g))).map(({ id }) => id)
 }

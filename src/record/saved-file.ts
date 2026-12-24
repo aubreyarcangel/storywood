@@ -103,10 +103,17 @@ function patternRecord(value: unknown): PatternRecord {
     gapFrom: day(raw.gapFrom),
     passedCheck: yesOrNo(raw.passedCheck),
     ...optionalDay(raw, 'knownOn'),
+    ...(raw.checks !== undefined && { checks: count(raw.checks) }),
+    ...(raw.place !== undefined && { place: place(raw.place) }),
     wantsPractice: yesOrNo(raw.wantsPractice),
     readings: list(raw.readings).map(text),
     misreadings: count(raw.misreadings),
   }
+}
+
+function place(value: unknown): PatternRecord['place'] {
+  const raw = object(value)
+  return { on: day(raw.on), stepsDone: count(raw.stepsDone) }
 }
 
 function sentenceRecord(value: unknown): SentenceRecord {

@@ -15,28 +15,3 @@
   padding-inline: calc(var(--tap) + 1rem);
 }
 
-.trail {
-  display: flex;
-  flex: 1;
-  justify-content: center;
-  gap: clamp(0.4rem, 1.4vw, 0.9rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.trail li {
-  flex: none;
-  width: clamp(0.7rem, 2vw, 1rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 3px solid var(--wood-mid);
-}
-
-.trail li[data-done] {
-  background: var(--wood-mid);
-}
-
-.trail li[data-now] {
-  background: var(--lantern);
-}

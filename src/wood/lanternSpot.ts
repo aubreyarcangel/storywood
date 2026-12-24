@@ -2,7 +2,11 @@ import type { ClearingId, Pattern, PatternId } from '../content/types'
 import type { Catalog, ReadingRecord, Suggestion } from '../record'
 
 /** Where the lantern stands: by a nest, by a clearing's pond, or by the treehouse. */
-export type LanternSpot = { in: ClearingId; by: PatternId | 'pond' } | { in: 'treehouse' }
+export type LanternSpot =
+  | { in: ClearingId; by: PatternId }
+  /** `pattern` is the one the suggested sentence belongs to. */
+  | { in: ClearingId; by: 'pond'; pattern: PatternId }
+  | { in: 'treehouse' }
 
 export function lanternSpot(
   suggestion: Suggestion | undefined,
@@ -17,7 +21,7 @@ export function lanternSpot(
       : catalog.sentences.find((sentence) => sentence.id === suggestion.sentence)?.home
   const clearing = patterns.find((pattern) => pattern.id === id)?.clearing
   if (!id || !clearing) return undefined
-  return { in: clearing, by: suggestion.activity === 'pattern' ? id : 'pond' }
+  return suggestion.activity === 'pattern' ? { in: clearing, by: id } : { in: clearing, by: 'pond', pattern: id }
 }
 
 /** The pond has a water lily once the child has read one of its clearing's sentences right. */

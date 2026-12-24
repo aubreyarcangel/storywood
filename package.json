@@ -16,7 +16,7 @@
     "lint": "oxlint --deny-warnings src e2e",
     "test": "vitest run",
     "e2e": "playwright test",
-    "check": "npm run types && npm run lint && npm test && npm run build"
+    "check": "node content/check.mjs && npm run types && npm run lint && npm test && npm run build"
   },
   "dependencies": {
     "@fontsource/andika": "5.3.1",

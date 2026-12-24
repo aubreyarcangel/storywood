@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { emptyRecord, type ReadingRecord, type RecordEvent } from './record'
+import { emptyRecord, placeIn, type ReadingRecord, type RecordEvent } from './record'
 import { checkRound, readinessOf, shelfOf, suggest, viewPattern, warmUpFor } from './offer'
 import { answers, catalog, check, finished, found, jan, play, sentence, taught } from './test-catalog'
 
@@ -107,6 +107,30 @@ it('changes the words of a check after a pass and after a miss', () => {
   expect(checkRound(play(lesson), 'sh')).toBe(0)
   expect(checkRound(play([...lesson, [2, check('sh', 0, 6)]]), 'sh')).toBe(1)
   expect(checkRound(play([...lesson, [2, check('sh')]]), 'sh')).toBe(1)
+})
+
+it('asks a missed check again with new words, and goes on to others after that', () => {
+  const lesson = learn(1, 'sh')
+  const twice = play([...lesson, [2, check('sh', 0, 6)], [2, finished('sh')], [3, check('sh')]])
+  expect(checkRound(twice, 'sh')).toBe(2)
+})
+
+it('asks for sentences of the newest pattern only, before a story', () => {
+  const record = play([[1, found('short-a', 'short-vowels')], ...read(1, 'short-vowels')])
+  expect(next(record, 1)).toMatchObject({ activity: 'story', story: 'early' })
+})
+
+it('keeps a place in a pattern for the day, until it is finished', () => {
+  const paused = play([[1, taught('sh')], [1, { type: 'pattern paused', pattern: 'sh', stepsDone: 3 }]])
+  expect(placeIn(paused, 'sh', jan(1))).toBe(3)
+  expect(placeIn(paused, 'sh', jan(2))).toBeUndefined()
+  expect(placeIn(play([[1, finished('sh')]], paused), 'sh', jan(1))).toBeUndefined()
+})
+
+it('keeps what the starting check has found before it is over', () => {
+  const record = play([[1, { type: 'starting check found', found: ['short-a'] }]])
+  expect(record.patterns['short-a']).toMatchObject({ metBy: 'starting check' })
+  expect(record.startingCheckOn).toBeUndefined()
 })
 
 describe('being ready', () => {

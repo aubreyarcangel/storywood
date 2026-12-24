@@ -118,6 +118,8 @@ function Book({
   send: Send
 }) {
   const page = story.pages[session.page]
+  // Turning the page stops the voice, so it never reads one page over another.
+  useEffect(() => hush, [session.page, session.stage])
   if (!page) return null
   const withPictures = session.stage === 'pictures'
   const last = session.page === story.pages.length - 1
@@ -133,7 +135,7 @@ function Book({
         )}
       </div>
       <div className="story-leaf is-words">
-        <StoryText text={page.text} onSoundOut={onSoundOut} />
+        <StoryText key={page.text} text={page.text} onSoundOut={onSoundOut} />
         {withPictures && (
           <button type="button" className="story-button is-small" onClick={() => void say(sayLine(page.text))}>
             <span aria-hidden="true">🔊</span> {lines.hearPage}

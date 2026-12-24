@@ -2,7 +2,8 @@ import type { Sentence } from '../../content/types'
 import { NextButton } from '../../ui/NextButton'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
-import { lines } from './lines'
+import { useSettled } from '../../ui/useSettled'
+import { sentenceLines as lines } from '../../content/lines'
 import { StepButton } from './StepButton'
 import { helpFor, type Round, type RoundAction } from './round'
 import { ScenePicture } from './ScenePicture'
@@ -15,7 +16,7 @@ interface Props {
 }
 
 export function ReadAndChoose({ round, onPlay, onNext, onSilly }: Props) {
-  const { phase, sentence, choices, faded } = round
+  const { phase, sentence } = round
   const help = helpFor(round)
 
   if (phase === 'tricky-words') {
@@ -28,31 +29,7 @@ export function ReadAndChoose({ round, onPlay, onNext, onSilly }: Props) {
       {!round.ready && phase === 'reading' && <p className="ask">{lines.readTogether}</p>}
       <SentenceLine sentence={sentence} glowing={help?.word} onHeard={(word) => onPlay({ type: 'heard', word })} />
 
-      {phase !== 'reading' && (
-        <div className="pictures">
-          {choices.map((choice, i) => {
-            const isRight = choice.misread === undefined
-            const classes = [
-              'picture',
-              faded.includes(i) || (phase === 'done' && !isRight) ? 'is-faded' : '',
-              phase === 'done' && isRight ? 'is-right' : '',
-              help?.showAnswer && isRight ? 'is-glowing' : '',
-            ]
-            return (
-              <button
-                type="button"
-                key={choice.meaning}
-                className={classes.filter(Boolean).join(' ')}
-                aria-label={choice.meaning}
-                disabled={faded.includes(i) || phase === 'done'}
-                onClick={() => onPlay({ type: 'pick', choice: i })}
-              >
-                <ScenePicture picture={choice.picture} />
-              </button>
-            )
-          })}
-        </div>
-      )}
+      {phase !== 'reading' && <Pictures round={round} onPlay={onPlay} />}
 
       <div className="steps">
         {phase === 'reading' && (
@@ -67,6 +44,38 @@ export function ReadAndChoose({ round, onPlay, onNext, onSilly }: Props) {
         )}
         {phase === 'done' && <NextButton onNext={onNext} />}
       </div>
+    </div>
+  )
+}
+
+function Pictures({ round, onPlay }: Pick<Props, 'round' | 'onPlay'>) {
+  // They appear where "I read it!" was, so its second tap must not pick one.
+  const settled = useSettled()
+  const { phase, choices, faded } = round
+  const help = helpFor(round)
+  return (
+    <div className="pictures">
+      {choices.map((choice, i) => {
+        const isRight = choice.misread === undefined
+        const classes = [
+          'picture',
+          faded.includes(i) || (phase === 'done' && !isRight) ? 'is-faded' : '',
+          phase === 'done' && isRight ? 'is-right' : '',
+          help?.showAnswer && isRight ? 'is-glowing' : '',
+        ]
+        return (
+          <button
+            type="button"
+            key={choice.meaning}
+            className={classes.filter(Boolean).join(' ')}
+            aria-label={choice.meaning}
+            disabled={!settled || faded.includes(i) || phase === 'done'}
+            onClick={() => onPlay({ type: 'pick', choice: i })}
+          >
+            <ScenePicture picture={choice.picture} />
+          </button>
+        )
+      })}
     </div>
   )
 }

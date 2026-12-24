@@ -1,4 +1,5 @@
 import written from '../../content/lines.json'
+import sentenceFile from '../../content/sentence-lines.json'
 import type { Word } from './types'
 
 export type LineName = keyof typeof written.pattern
@@ -15,3 +16,10 @@ export const buttons = written.buttons
 
 /** What the starting check and the later checks say. A child hears each, and reads it too. */
 export const checkLines = written.checks
+
+/** What the app says and shows about who is playing, and names for the places in the wood. */
+export const childrenLines = written.children
+export const placeNames = written.places
+
+/** Everything the sentence activity says or shows besides the sentences. */
+export const sentenceLines = { ...sentenceFile.says, ...sentenceFile.both, ...sentenceFile.buttons }

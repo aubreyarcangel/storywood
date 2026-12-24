@@ -7,6 +7,7 @@ export {
   emptyRecord,
   hasMet,
   hasPassed,
+  placeIn,
   type Answer,
   type ReadingMark,
   type ReadingRecord,

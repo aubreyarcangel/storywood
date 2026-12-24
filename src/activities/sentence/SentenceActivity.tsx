@@ -4,10 +4,11 @@ import { patternsIn } from '../../content/spellings'
 import type { PatternId, Sentence } from '../../content/types'
 import { hasMet, type ReadingRecord } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
-import { sayLine, saySound, sayWord } from '../../voice/speech'
+import { soundsOf } from '../../ui/useSoundOut'
+import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
 import type { ActivityProps } from '../types'
-import { lines } from './lines'
+import { sentenceLines as lines } from '../../content/lines'
 import { nextSentence } from './nextSentence'
 import { ReadAndChoose } from './ReadAndChoose'
 import { answerOf, helpFor, playRound, startRound, type Round, type RoundAction } from './round'
@@ -26,6 +27,7 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
   // The record keeps days. This keeps the order within a day.
   const [readNow, setReadNow] = useState<readonly string[]>([])
   const [round, setRound] = useState(() => begin(record, pattern, []))
+  const [turn, setTurn] = useState(0)
   const [silly, setSilly] = useState(false)
 
   if (!round) {
@@ -60,6 +62,7 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
   function next() {
     hush()
     setRound(begin(record, pattern, readNow))
+    setTurn(turn + 1)
     setSilly(readNow.length % READ_BEFORE_SILLY === 0)
   }
 
@@ -70,8 +73,8 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
         <SillySentence pieces={pieces} record={record} first={patterns[0]?.id} onDone={() => setSilly(false)} />
       ) : (
         <ReadAndChoose
-          // A new sentence starts from a clean screen.
-          key={readNow.length}
+          // A new sentence starts from a clean screen. An answer does not, or it would hush what the voice says back.
+          key={turn}
           round={round}
           onPlay={(action) => play(round, action)}
           onNext={next}
@@ -109,8 +112,5 @@ function workedOnLast(record: ReadingRecord): PatternId | undefined {
 
 async function soundOut(sentence: Sentence, text: string) {
   const word = sentence.words.find((one) => one.text === text)
-  if (!word) return
-  const heard = await say(...word.parts.map(({ sound }) => saySound(sound)), sayWord(word))
-  // Without its recordings the word can still be said whole.
-  if (heard === 'unheard') await say(sayWord(word))
+  if (word) await say(...soundsOf(word))
 }

@@ -10,6 +10,8 @@ export type Heard = 'heard' | 'unheard' | 'cut'
 
 /** Longer than this without a sound, and the child is not hearing it. */
 const SILENCE_MS = 2500
+/** Longer than any recording. */
+const LONGEST_CLIP_MS = 15_000
 
 // iPads allow one audio element to keep playing once a tap has started it, but not a new one each time.
 let player: HTMLAudioElement | undefined
@@ -85,8 +87,10 @@ async function playPieces(text: string): Promise<boolean> {
 function playClip(url: string): Promise<boolean> {
   return new Promise((resolve) => {
     const audio = (player ??= new Audio())
+    let ending: ReturnType<typeof setTimeout> | undefined
     const finish = once((heard: boolean) => {
       clearTimeout(silence)
+      clearTimeout(ending)
       audio.onplaying = audio.onended = audio.onerror = null
       stopCurrent = undefined
       resolve(heard)
@@ -96,7 +100,12 @@ function playClip(url: string): Promise<boolean> {
       audio.pause()
       finish(false)
     }
-    audio.onplaying = () => clearTimeout(silence)
+    audio.onplaying = () => {
+      clearTimeout(silence)
+      clearTimeout(ending)
+      // Locking an iPad or taking a call can pause a recording for good. The child then has to be able to ask again.
+      ending = setTimeout(() => stopCurrent?.(), LONGEST_CLIP_MS)
+    }
     audio.onended = () => finish(true)
     audio.onerror = () => finish(false)
     audio.src = url

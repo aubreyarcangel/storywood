@@ -2,7 +2,8 @@ import { useMemo } from 'react'
 import type { Route } from '../app/route'
 import type { Pattern } from '../content/types'
 import { type Catalog, type Day, type ReadingRecord, viewPattern } from '../record'
-import { CLEARING_NAMES, clearingsIn } from './clearings'
+import { placeNames } from '../content/lines'
+import { clearingsIn } from './clearings'
 import { Lantern } from './Lantern'
 import { hasLily, type LanternSpot } from './lanternSpot'
 import { HEIGHT, isTall, wholeWood } from './layout'
@@ -45,7 +46,7 @@ export function Wood({ patterns, catalog, record, today, lantern, onGo }: WoodPr
       return {
         y: at.y,
         art: (
-          <Tap key={clearing} name={CLEARING_NAMES[clearing]} x={at.x} y={at.y} size={radius / 190} onTap={() => onGo({ place: 'clearing', id: clearing })}>
+          <Tap key={clearing} name={placeNames[clearing]} x={at.x} y={at.y} size={radius / 190} onTap={() => onGo({ place: 'clearing', id: clearing })}>
             <ellipse className="ring" rx="190" ry="118" fill={grassOf(clearing)} />
             {inside.map((pattern, i) => (
               <g key={pattern.id} transform={nestInMiniature(i, inside.length)}>
@@ -70,7 +71,7 @@ export function Wood({ patterns, catalog, record, today, lantern, onGo }: WoodPr
           {
             y: treehouse.y + 20,
             art: (
-              <Tap key="treehouse" name="Treehouse" x={treehouse.x} y={treehouse.y} size={(radius / 185) * (tall ? 0.62 : 0.8)} onTap={() => onGo({ place: 'treehouse' })}>
+              <Tap key="treehouse" name={placeNames.treehouse} x={treehouse.x} y={treehouse.y} size={(radius / 185) * (tall ? 0.62 : 0.8)} onTap={() => onGo({ place: 'treehouse' })}>
                 <TreehouseArt />
               </Tap>
             ),
@@ -81,7 +82,7 @@ export function Wood({ patterns, catalog, record, today, lantern, onGo }: WoodPr
 
   return (
     <main className="wood">
-      <h1 className="visually-hidden">Storywood</h1>
+      <h1 className="visually-hidden">{placeNames.wood}</h1>
       <svg viewBox={`0 0 ${width} ${HEIGHT}`} className="wood-deep">
         <path d={path} className="wood-path" strokeWidth={tall ? 34 : 46} />
         {standing.map(({ art }) => art)}

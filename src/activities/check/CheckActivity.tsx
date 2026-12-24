@@ -3,8 +3,9 @@ import { buttons, checkLines } from '../../content/lines'
 import type { Pattern } from '../../content/types'
 import { hasPassed, type Answer } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
+import { Trail } from '../../ui/Trail'
 import { sayLine } from '../../voice/speech'
-import { say } from '../../voice/voice'
+import { hush, say } from '../../voice/voice'
 import { ChainQuestion } from '../questions/ChainQuestion'
 import { PairQuestion } from '../questions/PairQuestion'
 import { SpellingQuestion } from '../questions/SpellingQuestion'
@@ -38,7 +39,6 @@ export function CheckActivity({ pattern, round, report, onLeave, onPractice }: P
   function next(from: number) {
     if (from === questions.length - 1) {
       report({ type: 'check finished', pattern: pattern.id, answers: answers.current })
-      void say(sayLine(hasPassed(answers.current) ? checkLines.passed : checkLines.missed))
     }
     setAt(from + 1)
   }
@@ -49,11 +49,7 @@ export function CheckActivity({ pattern, round, report, onLeave, onPractice }: P
     <main className="pattern-activity">
       <header>
         <BackToWood onLeave={onLeave} />
-        <ol className="trail" role="img" aria-label={`${done} of ${questions.length} questions done`}>
-          {questions.map((_, i) => (
-            <li key={i} data-done={i < done || undefined} data-now={i === at || undefined} />
-          ))}
-        </ol>
+        <Trail done={done} of={questions.length} name="questions" />
       </header>
       {question ? (
         <Ask
@@ -67,24 +63,29 @@ export function CheckActivity({ pattern, round, report, onLeave, onPractice }: P
         <div className="question">
           {at === 'opening' ? (
             <h1>{checkLines.begin}</h1>
-          ) : hasPassed(answers.current) ? (
-            <>
-              <h1>{checkLines.passed}</h1>
-              <button type="button" className="big-button" onClick={onLeave}>
-                {buttons.wood}
-              </button>
-            </>
           ) : (
-            <>
-              <h1>{checkLines.missed}</h1>
-              <button type="button" className="big-button" onClick={onPractice}>
-                {buttons.practice}
-              </button>
-            </>
+            <Result passed={hasPassed(answers.current)} onLeave={onLeave} onPractice={onPractice} />
           )}
         </div>
       )}
     </main>
+  )
+}
+
+function Result({ passed, onLeave, onPractice }: { passed: boolean; onLeave(): void; onPractice(): void }) {
+  const result = passed ? checkLines.passed : checkLines.missed
+  // Said from here, because the last question hushes the voice as it goes.
+  useEffect(() => {
+    void say(sayLine(result))
+    return hush
+  }, [result])
+  return (
+    <>
+      <h1>{result}</h1>
+      <button type="button" className="big-button" onClick={passed ? onLeave : onPractice}>
+        {passed ? buttons.wood : buttons.practice}
+      </button>
+    </>
   )
 }
 

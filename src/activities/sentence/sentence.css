@@ -183,20 +183,39 @@
 
 /* STAND-IN pictures. Emoji, sized to the card they sit in. */
 .scene {
+  /* The width of the card. Safari 15 cannot ask, so there it is worked out from the screen. */
+  --side: min(22vw, 15rem);
   position: relative;
   display: block;
-  width: 100cqw;
-  height: 100cqh;
+  width: var(--side);
+  height: var(--side);
   line-height: 1;
+}
+
+@media (max-width: 44rem) and (orientation: portrait) {
+  .scene {
+    --side: min(38vw, 11rem);
+  }
+}
+
+.silly-picture .scene {
+  --side: min(28vh, 60vw);
+}
+
+@supports (width: 1cqw) {
+  .scene,
+  .silly-picture .scene {
+    --side: 100cqw;
+  }
 }
 
 .scene.is-drawn {
   display: flex;
   flex-wrap: wrap;
   place-content: center;
-  gap: 4cqw;
-  padding: 6cqw;
-  font-size: 28cqw;
+  gap: calc(var(--side) * 0.04);
+  padding: calc(var(--side) * 0.06);
+  font-size: calc(var(--side) * 0.28);
 }
 
 .piece {
@@ -213,43 +232,43 @@
 }
 
 .is-alone .who {
-  top: 22cqh;
-  font-size: 52cqw;
+  top: calc(var(--side) * 0.22);
+  font-size: calc(var(--side) * 0.52);
 }
 
 /* Standing on the top edge. */
 .is-on .place {
-  bottom: 6cqh;
-  font-size: 48cqw;
+  bottom: calc(var(--side) * 0.06);
+  font-size: calc(var(--side) * 0.48);
 }
 
 .is-on .who {
-  top: 10cqh;
-  font-size: 34cqw;
+  top: calc(var(--side) * 0.1);
+  font-size: calc(var(--side) * 0.34);
 }
 
 /* Seen through an opening in the front. */
 .is-in .place {
-  top: 6cqh;
-  font-size: 82cqw;
+  top: calc(var(--side) * 0.06);
+  font-size: calc(var(--side) * 0.82);
 }
 
 .is-in .who {
-  top: 40cqh;
-  padding: 3cqw;
+  top: calc(var(--side) * 0.4);
+  padding: calc(var(--side) * 0.03);
   border-radius: 50%;
   background: var(--page-raised);
-  font-size: 30cqw;
+  font-size: calc(var(--side) * 0.3);
 }
 
 .is-has .who {
   left: 36%;
-  top: 14cqh;
-  font-size: 54cqw;
+  top: calc(var(--side) * 0.14);
+  font-size: calc(var(--side) * 0.54);
 }
 
 .is-has .place {
   left: 76%;
-  bottom: 8cqh;
-  font-size: 34cqw;
+  bottom: calc(var(--side) * 0.08);
+  font-size: calc(var(--side) * 0.34);
 }

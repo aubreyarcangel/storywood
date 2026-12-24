@@ -25,6 +25,13 @@ export function StartingCheck({ report, onLeave }: Omit<ActivityProps, 'record'>
     report({ type: 'starting check finished', found: step.found })
   }
 
+  // Each find is kept at once, because an iPad can close the app without a word.
+  const { length: finds } = step.found
+  useEffect(() => {
+    if (finds > 0) report({ type: 'starting check found', found: step.found })
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [finds])
+
   useEffect(() => {
     if (!step.done) return
     finish()

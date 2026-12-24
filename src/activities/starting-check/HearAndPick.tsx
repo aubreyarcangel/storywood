@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { line } from '../../content/lines'
+import { checkLines, line } from '../../content/lines'
 import type { Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { usePrompt } from '../../ui/usePrompt'
@@ -33,7 +33,7 @@ export function HearAndPick({ word, choices, onAnswer }: Props) {
   return (
     <>
       <HearButton onHear={ask} unheard={unheard} />
-      {unheard && <p role="alert">No sound is playing. Ask a grown-up to check the sound.</p>}
+      {unheard && <p role="alert">{checkLines.noSound}</p>}
       <div className="word-choices">
         {choices.map((choice) => (
           <button

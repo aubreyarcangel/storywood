@@ -37,6 +37,7 @@ function mergePatterns(a: PatternRecord, b: PatternRecord): PatternRecord {
     ...(knownOn && { knownOn }),
     ...(practicedOn && { practicedOn }),
     ...(checkedOn && { checkedOn }),
+    ...((a.checks || b.checks) && { checks: Math.max(a.checks ?? 0, b.checks ?? 0) }),
   }
 }
 

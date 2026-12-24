@@ -35,6 +35,10 @@ export interface PatternRecord {
   /** True once a real check has been passed. Reading alone cannot make a pattern known. */
   passedCheck: boolean
   knownOn?: Day
+  /** How many decided checks there have been, so that each can ask about other words. */
+  checks?: number
+  /** Where a sitting stopped partway: how many steps after the lesson were done, and on which day. */
+  place?: { on: Day; stepsDone: number }
   wantsPractice: boolean
   /** Sentences and stories read right since the next check fell due. */
   readings: string[]
@@ -70,10 +74,14 @@ export interface ReadingRecord {
 export type RecordEvent =
   /** The lesson step is over. Send it then, so that stopping halfway loses nothing. */
   | { type: 'pattern taught'; pattern: PatternId }
+  /** A step after the lesson is done. Finishing the pattern clears it. */
+  | { type: 'pattern paused'; pattern: PatternId; stepsDone: number }
   /** Every step is done, the first time or again. Do not also report the sentence at the end of the lesson. */
   | { type: 'pattern finished'; pattern: PatternId }
   /** Send only when the child reached the end of the check. */
   | { type: 'check finished'; pattern: PatternId; answers: readonly Answer[] }
+  /** Send each time it finds more, so that closing the app loses nothing. The check is not over. */
+  | { type: 'starting check found'; found: readonly PatternId[] }
   | { type: 'starting check finished'; found: readonly PatternId[] }
   | { type: 'tricky word taught'; word: string }
   | {
@@ -124,6 +132,12 @@ export function isCheckDue(pattern: PatternRecord, today: Day): boolean {
   )
 }
 
+/** How many steps after the lesson are done, if the child stopped partway today. Another day starts from the beginning. */
+export function placeIn(record: ReadingRecord, id: PatternId, today: Day): number | undefined {
+  const place = own(record.patterns, id)?.place
+  return place?.on === today ? place.stepsDone : undefined
+}
+
 /** The record after something happened. Returns the same object when nothing changed. */
 export function addToRecord(record: ReadingRecord, event: RecordEvent, catalog: Catalog, today: Day): ReadingRecord {
   switch (event.type) {
@@ -131,10 +145,18 @@ export function addToRecord(record: ReadingRecord, event: RecordEvent, catalog: 
       return withPattern(record, event.pattern, {
         ...(own(record.patterns, event.pattern) ?? newlyMet('lesson', today)),
         practicedOn: today,
+        place: { on: today, stepsDone: 0 },
       })
 
+    case 'pattern paused': {
+      const before = own(record.patterns, event.pattern)
+      return before
+        ? withPattern(record, event.pattern, { ...before, place: { on: today, stepsDone: event.stepsDone } })
+        : record
+    }
+
     case 'pattern finished': {
-      const before = own(record.patterns, event.pattern) ?? newlyMet('lesson', today)
+      const { place: _done, ...before } = own(record.patterns, event.pattern) ?? newlyMet('lesson', today)
       return withPattern(record, event.pattern, {
         ...before,
         finishedOn: before.finishedOn ?? today,
@@ -147,9 +169,10 @@ export function addToRecord(record: ReadingRecord, event: RecordEvent, catalog: 
     }
 
     case 'check finished': {
-      const before = own(record.patterns, event.pattern)
+      const pattern = own(record.patterns, event.pattern)
       const result = checkResult(event.answers)
-      if (!before || result === 'undecided') return record
+      if (!pattern || result === 'undecided') return record
+      const before = { ...pattern, checks: (pattern.checks ?? 0) + 1 }
       if (result === 'missed') {
         return withPattern(record, event.pattern, { ...before, checkedOn: today, wantsPractice: true, readings: [] })
       }
@@ -160,13 +183,11 @@ export function addToRecord(record: ReadingRecord, event: RecordEvent, catalog: 
       })
     }
 
-    case 'starting check finished': {
-      const patterns = { ...record.patterns }
-      for (const id of event.found) {
-        if (!own(patterns, id)) patterns[id] = newlyMet('starting check', today)
-      }
-      return { ...record, patterns, startingCheckOn: record.startingCheckOn ?? today }
-    }
+    case 'starting check found':
+      return withFound(record, event.found, today)
+
+    case 'starting check finished':
+      return { ...withFound(record, event.found, today), startingCheckOn: record.startingCheckOn ?? today }
 
     case 'tricky word taught':
       if (own(record.trickyWords, event.word)) return record
@@ -206,6 +227,13 @@ export function addToRecord(record: ReadingRecord, event: RecordEvent, catalog: 
     case 'story paused':
       return { ...record, bookmarks: { ...record.bookmarks, [event.story]: event.bookmark } }
   }
+}
+
+function withFound(record: ReadingRecord, found: readonly PatternId[], today: Day): ReadingRecord {
+  const fresh = found.filter((id) => !own(record.patterns, id))
+  if (fresh.length === 0) return record
+  const met = Object.fromEntries(fresh.map((id) => [id, newlyMet('starting check', today)]))
+  return { ...record, patterns: { ...record.patterns, ...met } }
 }
 
 function newlyMet(metBy: PatternRecord['metBy'], today: Day): PatternRecord {

@@ -15,6 +15,7 @@ import { lanternSpot } from '../wood/lanternSpot'
 import { Wood } from '../wood/Wood'
 import { go, type Route, useRoute } from './route'
 import { catalog, saving, useSaving } from './saving'
+import { useToday } from './useToday'
 
 const nothingYet = emptyRecord()
 
@@ -22,6 +23,7 @@ const clearings = clearingsIn(patterns)
 
 export function App() {
   const route = useRoute()
+  const today = useToday()
   const { children, current: child } = useSaving()
   const record = child?.record ?? nothingYet
 
@@ -63,11 +65,10 @@ export function App() {
   // A new device asks who is reading before it shows a wood.
   if (route.place === 'children' || children.length === 0 || !child) return <Children onGo={go} />
 
-  const today = dayOf(new Date())
   const lantern = lanternSpot(suggest(record, catalog, today), catalog, patterns)
   /** A nest whose check is due opens the check, unless the child was asked to practice first. */
   const goFromClearing = (to: Route) => {
-    const view = to.place === 'pattern' ? viewPattern(record, to.id, today) : undefined
+    const view = to.place === 'pattern' ? viewPattern(record, to.id, dayOf(new Date())) : undefined
     go(to.place === 'pattern' && view?.checkDue && !view.wantsPractice ? { place: 'check', id: to.id } : to)
   }
   if (route.place === 'clearing' && isClearing(route.id)) {

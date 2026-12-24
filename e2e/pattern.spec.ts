@@ -130,6 +130,21 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await expect(page.locator('[data-wrong]')).toBeVisible()
 })
 
+test('a child who stops partway goes on from there the same day', async ({ page }) => {
+  await giveVoice(page)
+  await page.goto('/#/pattern/short-a')
+  const words = page.locator('.lesson-words .sounded-word')
+  await expect(words.first()).toBeVisible()
+  for (let i = 0; i < (await words.count()); i++) {
+    await words.nth(i).click()
+    await expect(page.locator('[data-tapped]')).toHaveCount(i + 1)
+  }
+  await button(page, 'Next').click()
+  await expect(page.locator('.pair')).toBeVisible()
+  await page.reload()
+  await expect(page.locator('.pair')).toBeVisible()
+})
+
 test('a wrong tile never lands, and the right one can be dragged', async ({ page }) => {
   await giveVoice(page)
   // Always the first choice, so the same chain and tiles come up.
