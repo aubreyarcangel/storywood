@@ -87,7 +87,7 @@ test('a child drags the e onto hop, takes it off, and puts it back', async ({ pa
   await expect(e).toBeVisible()
   await drag(await middle(board))
   await expect(page.locator('.pattern-letters')).toHaveText(/o.*e/)
-  expect(await voice.spoken()).toEqual([
+  await expect.poll(voice.spoken).toEqual([
     'hop', 'Drag the e to the end.', 'hope', 'Magic e! The e makes the o say its name: hop, hope.', 'Take the e away.', 'hop', 'Put it back.', 'hope',
     'Tap each word to hear it.',
   ])

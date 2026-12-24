@@ -3,7 +3,8 @@
  *
  *   npm run drafts
  *
- * A draft pattern, sentence, story or picture piece is left out of the live site. Buttons and spoken lines cannot be left out,
+ * A draft pattern, sentence, story, picture piece or `teaching` part of a pattern is left out of the live site, and so is `lesson-lines.json`,
+ * which only those parts use. Other buttons and spoken lines cannot be left out,
  * because the screens need them. So while any of those is a draft, no pattern is approved, an approved pattern has no
  * approved sentence, or it is in a clearing whose name is a draft, the live site will not build, and Vercel keeps showing the version
  * before it.

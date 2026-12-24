@@ -35,7 +35,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
     ...(teaching
       ? [
           ...[...Object.values(lessonLines), teaching.hint, ...Object.values(teaching.why)].map(sayLine),
-          ...teaching.makes.flatMap(({ put, away }) => (away ? [put, away] : [put])).map(sayLine),
+          ...teaching.makes.flatMap(({ word, from, put, away }) => [put, ...(from ? [] : [line('chainAsk', word)]), ...(away ? [away] : [])]).map(sayLine),
           ...(teaching.breakers ? [sayLine(teaching.breakers.line), ...teaching.breakers.words.map(sayWord)] : []),
         ]
       : []),

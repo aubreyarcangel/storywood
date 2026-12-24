@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import type { Make, Pattern } from '../../content/types'
 import { partsTaught } from '../../content/uses'
 import { HearButton } from '../../ui/HearButton'
@@ -22,8 +22,9 @@ export function MakeStep({ pattern, makes, onDone }: Props) {
 }
 
 function TurnScreen({ turn: { make, does, says }, lit, onDone }: { turn: Turn; lit: Pattern; onDone: () => void }) {
-  const { heard, unheard, ask } = usePrompt(says)
   const onlyListens = does === 'listen'
+  // Asked again after the iPad was locked, until the child has done it. The next turn is a new screen.
+  const { heard, unheard, ask } = usePrompt(says, onlyListens ? undefined : false)
   useEffect(() => {
     if (heard && onlyListens) onDone()
     // Once, when it has been heard. `onDone` is new each time this renders.
@@ -44,7 +45,7 @@ function TurnScreen({ turn: { make, does, says }, lit, onDone }: { turn: Turn; l
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} />
-      <div className="board reading" data-drop data-does={does} role="group" aria-label={does === 'put' ? (make.from?.text ?? word.text.slice(0, at) + word.text.slice(end)) : word.text}>
+      <div className="board reading" data-drop data-does={does} style={does === 'take' ? ({ '--count': word.text.length } as CSSProperties) : undefined} role="group" aria-label={does === 'put' ? (make.from?.text ?? word.text.slice(0, at) + word.text.slice(end)) : word.text}>
         {places.slice(0, at).map(letterAt)}
         {does === 'put' && <span className="board-letter slot" data-next />}
         {does === 'take' && tile}

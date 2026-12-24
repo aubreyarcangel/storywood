@@ -18,7 +18,7 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `teaching` in a pattern has its own `approval`. Until it and `lesson-lines.json` are `approved`, the live site has the lesson without it.
   - `makes`: what the child drags in the lesson. `from` is the word before (*hop*, then *hope*), or `letters` fill a gap (the *ck* of *duck*).
     `away` asks for them to be taken off again, once in a lesson.
-  - `why`: what the letters of each word in the pairs do. A child who taps the wrong one hears it. Say what is there, and never *wrong*.
+  - `why`: what the letters of each word in the pairs do. A child who taps the wrong one hears it. Say what its letters do, or what is not there (*no magic e*), and never *wrong*.
   - `hint`: the rule in a few words, after a miss on the pattern's own letters.
   - `breakers`: words that break the rule, with their odd letters. Every one in `ruleBreakers` is here or in `otherSound`.
 - `pieces.json`: who and where the pictures and silly sentences can use. A place lists who may be in it or on it. What is not

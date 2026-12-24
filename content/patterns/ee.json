@@ -32,8 +32,8 @@
       {
         "from": "fed",
         "word": "feed",
-        "put": "Drag the e in, after the e.",
-        "away": "Take the e away."
+        "put": "Drag one more e in, next to the e.",
+        "away": "Take one e away."
       }
     ],
     "hint": "e and e together say ee.",

@@ -161,6 +161,16 @@ async function firstQuestion(page: Page, voice: { spoken: () => Promise<string[]
   return (await voice.spoken()).at(-1)!
 }
 
+test('a letter not yet dragged is asked for again after the iPad was locked', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/pattern/short-a')
+  await expect(page.locator('.tile[data-hinted]')).toBeVisible()
+  const before = (await voice.spoken()).length
+  await setHidden(page, true)
+  await setHidden(page, false)
+  await expect.poll(async () => (await voice.spoken()).slice(before)).toEqual(['Make cat.', 'Drag the a into the gap.'])
+})
+
 test('a question heard to the end is asked again after the iPad was locked', async ({ page }) => {
   const voice = await giveVoice(page)
   const question = await firstQuestion(page, voice)
@@ -315,6 +325,8 @@ test('the first tap plays the recorded sounds, one after another', async ({ page
     }
   })
   await page.goto('/#/pattern/short-a')
+  // Safari gives no sound before the first tap, so the button to hear it glows.
+  await page.getByRole('button', { name: 'Hear it again' }).tap({ force: true })
   await makeWords(page)
   await page.getByRole('button', { name: 'cat', exact: true }).tap()
   await expect.poll(async () => (await page.evaluate(() => (window as unknown as { played: string[] }).played)).slice(-4)).toEqual(['sound/k', 'sound/a', 'sound/t', 'word/cat'])

@@ -191,7 +191,9 @@
 }
 
 /* A long word gets smaller letters, so that the board stays on the screen: jumping, training. */
-.board:has(> :nth-child(6)) {
+/* `MakeStep` counts for itself, because one tile can hold more than one letter. */
+.board:has(> :nth-child(6)),
+.board[data-does='take'] {
   --count: 6;
   font-size: min(var(--size), (100vw - 3.5rem - var(--count) * var(--gap)) / (var(--count) * 1.2));
 }

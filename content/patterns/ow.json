@@ -48,7 +48,7 @@
         "put": "Drag the o and e into the gap."
       }
     ],
-    "hint": "o and w can say oh. At the end, o and e can say oh too.",
+    "hint": "o and w can say oh. o and e can say oh too.",
     "why": {
       "low": "It has o and w together, and they say oh.",
       "lot": "It has o with no w, so the o says ah.",

@@ -30,7 +30,9 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
     if (after.misses > spelling.misses) {
       setJustMissed(tile)
       if (after.misses === 1) onAnswer?.('missed')
-      const why = whyNot({ pattern, word, at: spelling.landed.length, tried: tiles[tile]!, first: after.misses === 1 })
+      const at = spelling.landed.length
+      const tried = tiles[tile]!
+      const why = whyNot({ pattern, word, at, tried, comesLater: word.text.includes(tried, at + 1), first: after.misses === 1 })
       await say(...why, sayLine(line('listen')), ...soundsOf(word))
       return
     }

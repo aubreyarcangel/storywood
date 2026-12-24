@@ -19,9 +19,9 @@ it('makes the word, says the rule, takes the letters off and puts them back', ()
 
 it('fills a gap, and says the rule once when there are two words', () => {
   expect(turns('ou')).toEqual([
-    ['put', 'Drag the o and u into the gap.'],
+    ['put', 'Make cloud.', 'Drag the o and u into the gap.'],
     ['listen', 'cloud', 'o and u say ow, as in cloud. o and w can say ow too, as in cow.'],
-    ['put', 'Drag the o and w into the gap.'],
+    ['put', 'Make cow.', 'Drag the o and w into the gap.'],
     ['listen', 'cow'],
   ])
 })

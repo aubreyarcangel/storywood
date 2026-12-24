@@ -16,9 +16,11 @@ interface Props {
 export function RuleBreakersStep({ breakers: { line, words }, onDone }: Props) {
   const [tapped, setTapped] = useState<ReadonlySet<string>>(new Set())
   const allHeard = tapped.size === words.length
-  const { unheard, ask } = usePrompt([sayLine(line)], allHeard)
+  const { heard, unheard, ask } = usePrompt([sayLine(line)], allHeard)
 
   async function hear(word: RuleBreaker) {
+    // The line says how they break the rule, so a tap does not cut it short.
+    if (!heard && !unheard) return
     if ((await say(sayWord(word))) === 'heard') setTapped((before) => new Set(before).add(word.text))
   }
 

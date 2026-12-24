@@ -60,7 +60,7 @@ export interface Pattern {
   chains: readonly Chain[]
   /** For a pattern whose letters have a second sound: words where the first one does not make a word. */
   otherSound: OtherSound | undefined
-  /** What Spell Book's lesson steps say and do. Missing where the owner has not approved it yet. */
+  /** What the child makes in the lesson, the reasons after a miss, and the words that break the rule. Missing where the owner has not approved it yet. */
   teaching?: Teaching | undefined
   /** Words to spell, with their tiles in the order they are laid out. */
   spelling: readonly SpellingWord[]

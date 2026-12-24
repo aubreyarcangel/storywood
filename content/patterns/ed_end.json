@@ -48,13 +48,13 @@
     "hint": "Add e and d: it already happened.",
     "why": {
       "jumped": "It has e and d at the end: it already happened.",
-      "jump": "It has no e and d at the end.",
+      "jump": "Nothing is added at the end.",
       "kicked": "It has e and d at the end: it already happened.",
-      "kick": "It has no e and d at the end.",
+      "kick": "Nothing is added at the end.",
       "filled": "It has e and d at the end: it already happened.",
-      "fill": "It has no e and d at the end.",
+      "fill": "Nothing is added at the end.",
       "landed": "It has e and d at the end: it already happened.",
-      "land": "It has no e and d at the end."
+      "land": "Nothing is added at the end."
     },
     "breakers": {
       "line": "Surprise! Rule breakers! They already happened, but they have no e and d. Tap each word to hear it.",

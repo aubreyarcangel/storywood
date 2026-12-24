@@ -15,7 +15,7 @@ export function line(name: LineName, word?: Word): string {
 }
 
 /** What a lesson says as a child makes a word, and after a wrong letter. Only a pattern's `teaching` uses them. */
-export const lessonLines = { putBack: lessonFile.putBack, thatSays: lessonFile.thatSays, comesLater: lessonFile.comesLater, stays: lessonFile.stays }
+export const lessonLines = { putBack: lessonFile.putBack, putThemBack: lessonFile.putThemBack, thatSays: lessonFile.thatSays, comesLater: lessonFile.comesLater, stays: lessonFile.stays }
 export const lessonLinesApproved = lessonFile.approval === 'approved'
 
 /** The words on buttons. */
