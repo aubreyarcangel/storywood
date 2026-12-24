@@ -41,6 +41,8 @@ TAKEN = {
     'zh': ('vˈɪʒən.', 810, 860, 420), 'm': ('hˈæm mˈæn.', 850, 915, 450),
     'n': ('fˈʌn nˈʌt.', 830, 1010, 450), 'ng': ('sˈɪŋ ˈɑn.', 805, 865, 450), 'l': ('bˈɛl lˈɪp.', 815, 880, 420),
     'r': ('kˈɑɹ ɹˈʌn.', 825, 885, 420), 'ks': ('bˈɑks.', 1035, 1240, 0), 'ch': ('mˈæʧ.', 1010, 1170, 0),
+    # Two sounds said fast, for the lines of the two blend lessons only.
+    'fr': ('fɹˈɑɡ.', 562, 795, 0), 'st': ('nˈɛst.', 915, 1180, 0),
 }
 # Said for too short a time to hold that way, which buzzes. The breath in them is new noise with the same tone as the
 # voice's own: where that is (phrase, speed, start and end ms), and how loud. A sound with a hum in it has the hum as well.
@@ -93,6 +95,15 @@ def after_pause(audio):
         if run > longest:
             longest, end = run, i
     return audio[end * step:]
+
+
+def after_first_pause(audio):
+    """What follows the first silence, for a line said after "Yes.": the longest one can be inside a word, before a t or a p."""
+    step = RATE // 100
+    loud = [np.sqrt((audio[at:at + step] ** 2).mean()) >= 0.006 for at in range(0, len(audio) - step, step)]
+    pause = loud.index(False, loud.index(True) + 20)
+    start = next(i for i in range(pause, len(loud)) if all(loud[i:i + 4]))
+    return audio[max(pause, start - 3) * step:]
 
 
 def mouth_opens(audio):
@@ -240,11 +251,15 @@ class Speaker:
         noise = new_noise(self.cut(*BREATH[breath][:4]), len(hum)) * amount
         return ((hum + noise) * swell(len(hum), 0.05, 0.1)).astype(np.float32)
 
+    def after_yes(self, phonemes, speed, cut):
+        """Said after "Yes.", which is then cut off. It starts cleanly, with no hum in front."""
+        audio = self.kokoro.create('jˈɛs. ' + phonemes, voice=VOICE, speed=speed, is_phonemes=True)[0]
+        return cut(np.asarray(audio, dtype=np.float32))
+
     def word(self, text, phonemes):
         take = self.pronounce['takes'].get(text)
         if take == 'after yes':
-            audio = self.kokoro.create('jˈɛs. ' + phonemes, voice=VOICE, speed=0.88, is_phonemes=True)[0]
-            return np.asarray(after_pause(audio), dtype=np.float32)
+            return self.after_yes(phonemes, 0.88, after_first_pause if ' ' in text else after_pause)
         for speed in [take] if take else WORD_SPEEDS:
             audio = np.asarray(self.kokoro.create(phonemes, voice=VOICE, speed=speed, is_phonemes=True)[0], dtype=np.float32)
             if take or not STARTS_WITHOUT_VOICE.match(phonemes) or clean_start(audio):
@@ -253,17 +268,13 @@ class Speaker:
         return audio
 
     def line(self, phonemes):
-        """A line with a consonant in it, such as "The s says {z}.", is said in parts, with the recorded sound between.
-        Sounds written together, such as {f}{r}, follow each other with no gap."""
+        """A line with a consonant in it, such as "The s says {z}.", is said in parts, with the recorded sound between."""
         parts = SOUND_IN_LINE.split(phonemes)
         gap = np.zeros(RATE // 12, dtype=np.float32)
-        said, joined = [], False
+        said = []
         for i, part in enumerate(parts):
             if i % 2:
-                sound = self.record('sound', part, self.phonemes('sound', part))
-                said += [*([] if joined else [gap]), sound]
-                joined = parts[i + 1] == ''
-                said += [] if joined else [gap]
+                said += [gap, self.record('sound', part, self.phonemes('sound', part)), gap]
             elif re.search(r'\w', part):
                 said.append(self.record('line', part, part.strip(' .,')))
         return np.concatenate(said)
@@ -271,6 +282,8 @@ class Speaker:
     def record(self, kind, text, phonemes):
         if kind == 'line' and SOUND_IN_LINE.search(phonemes):
             return self.line(phonemes)
+        if kind == 'line' and text in self.pronounce['takes']:
+            return tidy(self.word(text, phonemes))
         if kind == 'word':
             return tidy(self.word(text, phonemes))
         if kind == 'sound' and text in VOWELS:
@@ -290,6 +303,9 @@ class Speaker:
             audio = audio[:vowel_start(audio)]
         elif kind == 'sound' and text in OPENED:
             audio = audio[:mouth_opens(audio) + RATE * OPENED[text][1] // 1000]
+        elif kind == 'line' and STARTS_WITHOUT_VOICE.match(phonemes) and not clean_start(audio):
+            # "Spell nest." often starts with a hum.
+            audio = self.after_yes(phonemes, SPEED, after_first_pause)
         # An iPad can skip a clip that is only a few hundredths of a second long.
         return tidy(audio, shortest=0.25 if kind == 'sound' else 0)
 
@@ -309,7 +325,7 @@ def main():
         phonemes = speaker.phonemes(kind, text)
         # The name changes with the recording, so a browser never plays an old one.
         settings = [VOICE, WORD_SPEEDS if kind == 'word' else SPEED, phonemes]
-        if kind == 'word':
+        if kind == 'word' or text in speaker.pronounce['takes']:
             settings.append(speaker.pronounce['takes'].get(text))
         for sound in [text] if kind == 'sound' else SOUND_IN_LINE.findall(phonemes):
             settings += [TAKEN.get(sound), TAKEN_SPEED, OPENED.get(sound), sound in CLIPPED]
