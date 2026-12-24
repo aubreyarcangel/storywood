@@ -13,6 +13,8 @@ import pyworld
 from kokoro_onnx import Kokoro
 from misaki import en, espeak
 
+from smooth import PAUSE, SETTINGS, TimedKokoro, sound_out
+
 HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
 MODEL_URL = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'
@@ -23,13 +25,13 @@ VOICE, SPEED, RATE = 'af_heart', 0.92, 24000
 WORD_SPEEDS = (1.0, 0.97, 1.03, 0.94, 1.06, 0.91, 1.09, 0.88, 1.12)
 STARTS_WITHOUT_VOICE = re.compile('[ˈˌ]?[fsʃθʧtkph]')
 
-# Kokoro cannot say a vowel alone either: its pitch swoops and "ih" slides to "eh". So each vowel is cut out of a word said
-# after "Yes.": this word, at this speed. Of several words, these came closest to how the voice says the vowel in others.
-# `oo`, `oh` and `er` are the vowel itself after "Yes.": cut from a word, `oh` came out as "bow" or "no", and `er` as "sir".
+# Kokoro cannot say a vowel alone either: its pitch swoops and "ih" slides to "eh". So each vowel is cut out of what it says
+# after "Yes.": this, at this speed. Nothing may come before the vowel: cut from "bow", `ow` was still heard as "bow". Of the
+# endings and speeds tried, these were heard as another word least often, and kept the vowel steady.
 VOWELS = {
-    'a': ('bˈæd', 0.88), 'e': ('hˈɛt', 0.75), 'i': ('hˈɪd', 0.75), 'o': ('hˈɑt', 0.75), 'u': ('bˈʌd', 0.75), 'uh': ('bˈʌd', 0.75),
-    'uu': ('bˈʊd', 0.88), 'ay': ('hˈA', 0.88), 'ee': ('hˈi', 0.88), 'igh': ('bˈI', 0.88), 'oh': ('ˈO', 0.75), 'you': ('jˈu', 0.88),
-    'oo': ('ˈu', 0.88), 'ow': ('bˈW', 0.88), 'oy': ('bˈY', 0.88), 'aw': ('sˈɔ', 0.88), 'ar': ('bˈɑɹ', 0.88), 'or': ('bˈɔɹ', 0.88),
+    'a': ('ˈæt', 0.75), 'e': ('ˈɛ', 0.75), 'i': ('ˈɪt', 0.75), 'o': ('ˈɑd', 0.88), 'u': ('ˈʌ', 0.75), 'uh': ('ˈʌ', 0.75),
+    'uu': ('ˈʊt', 0.75), 'ay': ('ˈA', 0.75), 'ee': ('ˈi', 0.75), 'igh': ('ˈI', 0.75), 'oh': ('ˈO', 0.75), 'you': ('jˈu', 0.88),
+    'oo': ('ˈu', 0.88), 'ow': ('ˈW', 0.75), 'oy': ('ˈYt', 0.75), 'aw': ('ˈɔ', 0.75), 'ar': ('ˈɑɹ', 0.75), 'or': ('ˈɔɹ', 0.88),
     'er': ('ˈɜɹ', 0.88),
 }
 # Kokoro cannot say a consonant alone: asked for "sss" it says "uhs". So each one is cut out of speech, where it is said
@@ -70,8 +72,14 @@ WRITTEN = {
     'g': 'ɡ', 'j': 'ʤ', 'ng': 'ŋ', 'r': 'ɹ', 'y': 'j', 'sh': 'ʃ', 'ch': 'ʧ', 'th': 'θ', 'dh': 'ð', 'zh': 'ʒ',
 }
 
-# A consonant inside a line, written {z} in pronounce.json.
+# A sentence that ends in a letter with its sound written out, up to the next one.
+AFTER_LETTER = re.compile(r'(?<=/\)[.!?]) +(?=\S)')
+# A sound inside a line, written {z} in pronounce.json.
 SOUND_IN_LINE = re.compile(r'\{(\w+)\}')
+
+
+# An mp3 made here plays this many milliseconds behind what went into it.
+MP3_LATE = 46
 
 
 def pitched(piece):
@@ -238,8 +246,17 @@ class Speaker:
         self.kokoro = Kokoro.from_session(session, str(models / MODEL_FILES[1]))
         self.to_phonemes = en.G2P(trf=False, british=False, fallback=espeak.EspeakFallback(british=False))
         self.pronounce = json.loads((HERE / 'pronounce.json').read_text('utf8'))
+        self.timed = TimedKokoro(self.kokoro, models / MODEL_FILES[0], VOICE)
+
+    def smooth(self, text):
+        """A word sounded out in one stretch, and when each of its sounds starts, in milliseconds."""
+        said, starts = sound_out(self.timed, text.split('-'), **self.pronounce['smooth'].get(text, {}))
+        said = np.concatenate([tidy(said), np.zeros(int(PAUSE * RATE), dtype=np.float32)])
+        return said, [round(start * 1000 / RATE) + MP3_LATE for start in starts]
 
     def phonemes(self, kind, text):
+        if kind == 'smooth':
+            return text
         if kind == 'sound':
             if text in VOWELS:
                 return 'jˈɛs. ' + VOWELS[text][0] + '.'
@@ -252,7 +269,13 @@ class Speaker:
         if kind == 'word':
             return self.to_phonemes(text + '.')[0]
         parts = SOUND_IN_LINE.split(text)
-        return ''.join('{' + part + '}' if i % 2 else self.to_phonemes(part)[0] for i, part in enumerate(parts))
+        return ''.join('{' + part + '}' if i % 2 else self.sentences(part) for i, part in enumerate(parts))
+
+    def sentences(self, text):
+        """A sentence that ends in a letter with its sound written out, such as "This is [a](/ˈA/).", loses its full stop and
+        garbles the next one. So what comes after it is turned into phonemes on its own."""
+        *before, last = AFTER_LETTER.split(text)
+        return ''.join(self.to_phonemes(part)[0].rstrip(' .!?') + part[-1] + ' ' for part in before) + self.to_phonemes(last)[0]
 
     def cut(self, phrase, speed, start, end):
         audio = self.kokoro.create(phrase, voice=VOICE, speed=speed, is_phonemes=True, trim=False)[0]
@@ -346,10 +369,14 @@ def main():
 
     speaker = Speaker(options.models)
     out = ROOT / 'public' / 'voice'
+    starts_file = ROOT / 'src' / 'voice' / 'smooth.json'
+    clips_file = ROOT / 'src' / 'voice' / 'clips.json'
+    # When the sounds start is known only for the recordings of the last run that finished.
+    before, known, starts = json.loads(clips_file.read_text('utf8')), json.loads(starts_file.read_text('utf8')), {}
     clips, made = {}, 0
     for key, text in sorted(line.split('\t') for line in options.list.read_text('utf8').splitlines()):
         kind, name = key.split('/')
-        text = name if kind == 'sound' else key if kind == 'beat' else text
+        text = name if kind in ('sound', 'smooth') else key if kind == 'beat' else text
         phonemes = speaker.phonemes(kind, text)
         # The name changes with the recording, so a browser never plays an old one.
         settings = [VOICE, WORD_SPEEDS if kind in ('word', 'beat') else SPEED, phonemes]
@@ -362,18 +389,27 @@ def main():
                 settings += [VOWELS.get(sound), BREATH.get(breath), HUM.get(sound), HELD]
                 if breath in TONE:
                     settings.append(TONE[breath])
+        if kind == 'smooth':
+            settings = [VOICE, SETTINGS, text, speaker.pronounce['smooth'].get(text)]
         tag = hashlib.sha1(json.dumps(settings).encode()).hexdigest()[:6]
         path = out / kind / f'{name[:60]}.{tag}.mp3'
         clips[key] = f'{kind}/{path.name}'
-        if not path.exists():
+        if kind == 'smooth' and path.exists() and key in known and before.get(key) == clips[key]:
+            starts[key] = known[key]
+        elif kind == 'smooth' or not path.exists():
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(mp3(speaker.record(kind, text, phonemes)))
+            if kind == 'smooth':
+                audio, starts[key] = speaker.smooth(text)
+            else:
+                audio = speaker.record(kind, text, phonemes)
+            path.write_bytes(mp3(audio))
             made += 1
-    for kind in ('sound', 'word', 'line', 'beat'):
+    for kind in ('sound', 'word', 'line', 'beat', 'smooth'):
         for path in (out / kind).glob('*.mp3'):
             if f'{kind}/{path.name}' not in clips.values():
                 path.unlink()
-    (ROOT / 'src' / 'voice' / 'clips.json').write_text(json.dumps(clips, indent=2) + '\n', 'utf8')
+    clips_file.write_text(json.dumps(clips, indent=2) + '\n', 'utf8')
+    starts_file.write_text('{\n' + ',\n'.join(f'  {json.dumps(key)}: {json.dumps(starts[key])}' for key in sorted(starts)) + '\n}\n', 'utf8')
     print(f'{made} recorded, {len(clips)} in all')
 
 

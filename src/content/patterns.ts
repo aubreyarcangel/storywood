@@ -8,6 +8,7 @@ interface WrittenPattern {
   id: string
   approval: string
   waitsFor?: string
+  partOf?: string
   order: number
   grade: string
   clearing: string
@@ -94,6 +95,7 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   id: pattern.id,
   approval: approval(pattern.approval),
   ...(pattern.waitsFor && { waitsFor: oneOf(['pictures'], pattern.waitsFor) }),
+  ...(pattern.partOf && { partOf: pattern.partOf }),
   clearing: oneOf(CLEARINGS, pattern.clearing),
   grade: oneOf(GRADES, pattern.grade),
   label: pattern.label,

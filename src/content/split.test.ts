@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { allPatterns } from './patterns'
 import { VOWEL_SOUNDS } from './sounds'
-import { beatStarts, halvesOf, isSaidAlready, placesToTry } from './split'
+import { beatStarts, halvesOf, partsSaid, placesToTry } from './split'
 import { word } from './word'
 
 const textOf = (written: string) => halvesOf(word(written)).map(({ from, to }) => word(written).text.slice(from, to))
@@ -27,7 +27,7 @@ it('says a side as a word only when it sounds like that word', () => {
 })
 
 it('says a double letter once when a word is sounded out', () => {
-  const said = (written: string) => word(written).parts.map(({ sound }, i) => (isSaidAlready(word(written), i) ? '' : sound)).join('')
+  const said = (written: string) => partsSaid(word(written)).map((i) => word(written).parts[i]!.sound).join('')
   expect(said('r a b / b i t')).toBe('rabit')
   expect(said('n a p / k i n')).toBe('napkin')
 })

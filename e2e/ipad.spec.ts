@@ -81,7 +81,7 @@ for (const { name, ...size } of SCREENS) {
     }
     await page.goto('/#/story/the-cake')
     await page.getByRole('button', { name: 'Read by myself' }).click()
-    for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Next', exact: true }).click()
+    for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Next', exact: true }).click()
     await look('a page of a story')
     for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next', exact: true }).click()
     await page.getByRole('button', { name: 'I read it!' }).click()
@@ -331,7 +331,7 @@ test('the first tap plays the recorded sounds, one after another', async ({ page
   await page.getByRole('button', { name: 'Hear it again' }).tap({ force: true })
   await makeWords(page)
   await page.getByRole('button', { name: 'cat', exact: true }).tap()
-  await expect.poll(async () => (await page.evaluate(() => (window as unknown as { played: string[] }).played)).slice(-4)).toEqual(['sound/k', 'sound/a', 'sound/t', 'word/cat'])
+  await expect.poll(async () => (await page.evaluate(() => (window as unknown as { played: string[] }).played)).slice(-2)).toEqual(['smooth/k-a-t', 'word/cat'])
 })
 
 test('it can be added to the home screen as an app of its own', async ({ page, request }) => {

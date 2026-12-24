@@ -12,7 +12,7 @@ interface Props {
   onDone: () => void
 }
 
-/** Words that have the pattern's letters but break its rule. The child hears each one, and nothing is asked. */
+/** Words that break the pattern's rule. The child hears each one, and nothing is asked. */
 export function RuleBreakersStep({ breakers: { line, words }, onDone }: Props) {
   const [tapped, setTapped] = useState<ReadonlySet<string>>(new Set())
   const allHeard = tapped.size === words.length

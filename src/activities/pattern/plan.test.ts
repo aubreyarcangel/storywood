@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { allPatterns, allSentences } from '../../content/patterns'
-import { firstAsking, lastSentence, moveOn, planSteps, type Shuffle } from './plan'
+import { firstAsking, lastSentence, moveOn, planSteps, stepAfter, type Shuffle } from './plan'
 import { isSpelled, litTile, nextTile, startSpelling, tryTile } from '../questions/spelling'
 
 const [shortA, shortVowels] = allPatterns as [(typeof allPatterns)[0], (typeof allPatterns)[0]]
@@ -63,6 +63,17 @@ describe('one sitting', () => {
 
   it('has no pairs in a pattern without any', () => {
     expect(kinds({ pattern: { ...shortA, pairs: [] } })).not.toContain('pair')
+  })
+
+  it('passes over the rule breakers after more than one miss in the pairs or in the chains', () => {
+    const steps = planSteps({ pattern: allPatterns.find(({ id }) => id === 'o_e')!, warmUpFrom: [], sentence, isTaught: () => true, shuffle: inOrder })
+    const before = steps.findIndex(({ kind }) => kind === 'rule-breakers') - 1
+    const next = (pair: number, chain: number, at = before) => steps[stepAfter(steps, at, { pair, chain })]?.kind
+    expect(next(1, 1)).toBe('rule-breakers')
+    expect(next(2, 0)).toBe('sentence')
+    expect(next(0, 2)).toBe('sentence')
+    expect(steps[before]!.kind).toBe('other-sound')
+    expect(next(5, 5, before - 1)).toBe('other-sound')
   })
 
   it('knows why the other word of a pair was not the one asked for', () => {
