@@ -54,6 +54,11 @@ input {
 }
 
 button {
+  /* An iPad ignores the padding of a button that keeps Safari's own look, and puts in one as wide as its letters. In large type that leaves
+     no room for what is inside. */
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0;
   font: inherit;
   color: inherit;
   cursor: pointer;

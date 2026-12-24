@@ -13,9 +13,21 @@ const SCREENS = [
   { name: 'smallest phone', width: 320, height: 454 },
 ]
 
-/** What sticks out sideways, or is covered or cut off so that a finger could never reach it. */
-const unreachable = (page: Page) =>
+/**
+ * What an iPad does to a button that keeps Safari's own look, even one with its own background: takes away its padding and puts one letter's
+ * width on each side. Safari's engine on other machines leaves this out. Only `appearance: none` stops it (WebKit's RenderThemeIOS.mm).
+ */
+const padLikeAnIPad = (page: Page) =>
   page.evaluate(() => {
+    for (const button of document.querySelectorAll('button')) {
+      if (getComputedStyle(button).appearance !== 'none') button.style.setProperty('padding', '0 1em', 'important')
+    }
+  })
+
+/** What sticks out sideways, or is covered or cut off so that a finger could never reach it. */
+const unreachable = async (page: Page) => {
+  await padLikeAnIPad(page)
+  return page.evaluate(() => {
     const problems: string[] = []
     if (document.documentElement.scrollWidth > innerWidth) problems.push('the page is wider than the screen')
     const start = scrollY
@@ -30,10 +42,14 @@ const unreachable = (page: Page) =>
       if (!el.matches('.tap') && (box.left < 0 || box.right > innerWidth + 1)) problems.push(`${name} runs off the side`)
       // Words in a line of reading are as big as the text.
       if (!el.matches('.sounded-word') && Math.min(box.width, box.height) < 40) problems.push(`${name} is too small for a finger`)
+      if (el.matches('button') && getComputedStyle(el).appearance !== 'none') problems.push(`${name} keeps Safari's own button look`)
+      const picture = el.querySelector('img')?.getBoundingClientRect()
+      if (picture && picture.width < box.width / 2) problems.push(`${name} has a picture too small to see`)
     }
     scrollTo(0, start)
     return problems
   })
+}
 
 const PLACES = [
   '#/', '#/children', '#/grown-ups', '#/starting-check', '#/clearing/short-vowels', '#/clearing/gliding-vowels', '#/clearing/two-letters-one-sound', '#/clearing/magic-e',
