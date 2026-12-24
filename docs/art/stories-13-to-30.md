@@ -52,7 +52,8 @@ new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", 
 - stories/the-band-on-the-hill-10.png: take out the big, round, smooth green hill behind the frog. It looks like the hill in the story, which has just turned out to be the elk. Put low, distant hills there instead, as in `stories/the-band-on-the-hill-9.png`.
 - stories/a-box-for-hen-3.png: the hen has two paws on the box as well as its wing. Take the paws away. It has only its two wings, and rests the tip of one wing on the edge of the box.
 - stories/chirp-roar-8.png: the leg the cub stands on ends in a plain stump. Give it a whole foot like the cub's other one, flat on the sand.
-- stories/friends-31.png: the chimney of the cake house has red and white stripes. Make it one plain, smooth pink candy chimney, with no stripes and nothing white on top. Keep the other five things exactly as they are. Make this before any page of The Sticky Key.
+- stories/friends-31.png: two changes. The lit bulbs on the string at the upper right are red, green and pink. Make them yellow, blue and pink in turn, with no red or green one. The chimney of the cake house has red and white stripes. Make it one plain, smooth pink candy chimney, with no stripes and nothing white on top. Keep the other four things exactly as they are. Make this before the three pages below and before any page of The Sticky Key.
+- stories/the-long-string-8.png, stories/the-long-string-9.png and stories/the-long-string-10.png: every lit bulb is yellow, blue or pink, in turn, as on the new `stories/friends-31.png`, and none is red or green. Change the glow around the bulbs to match. Keep everything else exactly as it is, the unlit gray bulbs on page 8 too.
 
 ## Look
 
