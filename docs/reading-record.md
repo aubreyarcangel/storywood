@@ -45,9 +45,19 @@ These limits shape only what the lantern lights. A child can always choose anyth
 
 ## The starting check
 
-It goes through the patterns in order. Two right answers find a pattern, two misses do not, and it ends at the second pattern not
-found. A beginner answers four questions. With twelve patterns, nobody answers more than thirty-six,
-and a strong reader answers about twenty-four, which is long. Each question has three choices, so guessing rarely finds a pattern. It does not say whether an answer was right.
+It never asks more than twelve questions, however many patterns there are. Patterns are taught in order, so the check looks for
+the child's place in that order. It starts at the first pattern, jumps ahead after right answers, and closes in on the place
+where they stop. A beginner is done after four to six questions, and never gets past the second pattern.
+
+- Patterns before the child's place are found **without being asked about**. Two right answers must be at a pattern or beyond it.
+- The rules allow for lucky guesses (one in three) and slips (about one in twelve, a guess of ours). They call a pattern
+  found when they are 85% sure.
+- One missed pattern can be a gap, so the check looks past it once and leaves it out.
+- In a simulation, a child who never guesses or slips is placed exactly with up to twelve patterns, and at most four patterns
+  too early with fifty-five. A child who guesses can be placed too far ahead: with twelve patterns, about one beginner in
+  six gets three or more patterns too many. The next day's checks then bring those back for practice, at most two a day.
+
+Each question has three choices. It does not say whether an answer was right.
 Each find is saved at once, so leaving early keeps it. A child who left before the first answer can still have it, from the page for grown-ups.
 
 A pattern found this way is met, not known. Its first check comes the next day, and passing it hatches the creature.
