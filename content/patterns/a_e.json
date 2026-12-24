@@ -821,7 +821,7 @@
     },
     {
       "id": "a_e-7",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The kid has a plate.",
       "pattern": "a_e",
       "patternWords": [
@@ -967,10 +967,10 @@
         },
         {
           "from": "cake",
-          "to": "ham",
+          "to": "tape",
           "picture": {
             "kind": "scene",
-            "who": "ham",
+            "who": "tape",
             "relation": "on",
             "place": "plate"
           }

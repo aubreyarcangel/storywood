@@ -87,7 +87,6 @@ export const sillyPicture = ({ who, relation, place }: Required<Silly>): Picture
 })
 
 const KINDS: readonly { kind: Kind; name: string }[] = [
-  { kind: 'person', name: 'People' },
   { kind: 'animal', name: 'Animals' },
   { kind: 'thing', name: 'Things' },
 ]

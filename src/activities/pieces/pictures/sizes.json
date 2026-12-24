@@ -175,22 +175,6 @@
     "width": 344,
     "height": 422
   },
-  "man": {
-    "width": 263,
-    "height": 481
-  },
-  "kid": {
-    "width": 230,
-    "height": 424
-  },
-  "clown": {
-    "width": 272,
-    "height": 489
-  },
-  "ham": {
-    "width": 334,
-    "height": 260
-  },
   "jam": {
     "width": 231,
     "height": 273
@@ -614,14 +598,6 @@
   "white-mouse": {
     "width": 323,
     "height": 351
-  },
-  "she": {
-    "width": 235,
-    "height": 432
-  },
-  "doll": {
-    "width": 331,
-    "height": 396
   },
   "white-duck": {
     "width": 249,

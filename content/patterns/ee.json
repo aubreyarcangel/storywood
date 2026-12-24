@@ -940,10 +940,10 @@
       "wrong": [
         {
           "from": "she",
-          "to": "he",
+          "to": "we",
           "picture": {
             "kind": "drawn",
-            "id": "he-can-feed-sheep"
+            "id": "we-can-feed-sheep"
           }
         },
         {

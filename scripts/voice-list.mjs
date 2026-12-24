@@ -24,6 +24,7 @@ if (!only) {
   const { spelled } = await load('/src/content/spellings.ts')
   const { allTrickyWordPractice } = await load('/src/content/tricky-word-practice.ts')
   const { default: words } = await load('/content/words.json')
+  const { default: meanings } = await load('/content/word-meanings.json')
   const { default: tricky } = await load('/content/tricky-words.json')
   const { whoChoices, relationChoices, placeChoices, sillyHalves } = await load('/src/activities/sentence/silly.ts')
 
@@ -42,6 +43,7 @@ if (!only) {
     ...allPatterns.flatMap(({ otherSound }) => (otherSound?.words ?? []).map(({ firstTry }) => saySmooth(firstTry))),
     ...[
       ...tricky.words.map(({ line }) => line),
+      ...meanings.words.map(({ line }) => line),
       ...allSentences.map(({ text }) => text),
       ...Object.values(checkLines),
       mixLines.begin,

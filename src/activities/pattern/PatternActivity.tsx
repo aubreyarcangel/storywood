@@ -4,6 +4,7 @@ import type { Pattern, Word } from '../../content/types'
 import { dayOf, hasMade, hasMet, placeIn, warmUpFor, type Misses, type Place, type ReadingRecord } from '../../record'
 import { StepsScreen } from '../../ui/StepsScreen'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
+import { pictureOf } from '../pieces/pieces'
 import { PairQuestion } from '../questions/PairQuestion'
 import { SpellingQuestion } from '../questions/SpellingQuestion'
 import type { ActivityProps } from '../types'
@@ -130,6 +131,7 @@ function StepScreen({ step, pattern, onTrickyTaught, onMiss, onMade, onDone }: S
           {(tricky, next) => (
             <TrickyWordCard
               tricky={tricky}
+              picture={pictureOf(tricky)}
               onNext={(heard) => {
                 if (heard) onTrickyTaught(tricky.word.text)
                 next()

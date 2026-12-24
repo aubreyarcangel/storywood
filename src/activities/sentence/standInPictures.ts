@@ -6,37 +6,37 @@ import type { Picture } from '../../content/types'
  */
 const EMOJI: Readonly<Record<string, string>> = {
   // Who
-  bat: '🦇', bug: '🐞', cat: '🐈', clown: '🤡', cow: '🐄', dog: '🐕', fish: '🐟', fox: '🦊', hen: '🐔', kid: '🧒',
-  man: '👨', mouse: '🐭', owl: '🦉', pig: '🐖', rat: '🐀', snake: '🐍',
+  bat: '🦇', bug: '🐞', cat: '🐈', cow: '🐄', dog: '🐕', fish: '🐟', fox: '🦊', hen: '🐔', kid: '🐐',
+  mouse: '🐭', owl: '🦉', pig: '🐖', rat: '🐀', snake: '🐍',
   chick: '🐥', chimp: '🐒', duck: '🦆', moth: '🦋', mule: '🫏',
   ant: '🐜', frog: '🐸', crab: '🦀', cub: '🐻', skunk: '🦨', squid: '🦑',
-  bee: '🐝', crow: '🐦‍⬛', doe: '🦌', goat: '🐐', he: '👨', seal: '🦭', sheep: '🐑', she: '👩', snail: '🐌', toad: '🐊', we: '👯', whale: '🐋',
+  bee: '🐝', crow: '🐦‍⬛', doe: '🦌', goat: '🐐', he: '🐈', seal: '🦭', sheep: '🐑', she: '🐕', snail: '🐌', toad: '🐊', we: '🐈🐕', whale: '🐋',
   // Things
-  bone: '🦴', cake: '🎂', can: '🥫', cane: '🦯', cap: '🧢', cape: '🦸', dish: '🥣', fan: '🪭', gown: '👗',
-  grape: '🍇', ham: '🍖', jam: '🍓', map: '🗺️', note: '📝', pan: '🍳', pen: '🖊️', pin: '📌', rake: '🧹', robe: '🥋',
+  bone: '🦴', cake: '🎂', can: '🥫', cane: '🦯', cap: '🧢', cape: '🧣', dish: '🥣', fan: '🪭', gown: '👗',
+  grape: '🍇', jam: '🍓', map: '🗺️', note: '📝', pan: '🍳', pen: '🖊️', pin: '📌', rake: '🧹', robe: '🥋',
   rope: '🪢', rose: '🌹', shell: '🐚', tape: '📼', yam: '🍠',
   block: '🧱', chip: '🍟', clock: '🕰️', cube: '🧊', flute: '🪈', kite: '🪁', lime: '🍋‍🟩', lock: '🔒', ring: '💍', rock: '🗿',
   sock: '🧦', stick: '🥢', tube: '🧴',
-  bell: '🔔', belt: '➰', doll: '🪆', dress: '👚', drum: '🥁', flag: '🚩', gift: '🎁', lamp: '💡', milk: '🥛', plant: '🪴', plum: '🟣',
+  bell: '🔔', belt: '➰', dress: '👚', drum: '🥁', flag: '🚩', gift: '🎁', lamp: '💡', milk: '🥛', plant: '🪴', plum: '🟣',
   quill: '🪶', quilt: '🟪',
   ball: '⚽', boat: '⛵', bowl: '🥣', brush: '🖌️', coat: '🧥', leaf: '🍃', loaf: '🍞', pail: '🪣', peach: '🍑', seed: '🌱', soap: '🧼', whisk: '🍴', wheel: '🛞',
   // Places
-  bag: '👜', bed: '🛏️', box: '📦', bus: '🚌', cave: '⛰️', cloud: '☁️', couch: '🛋️', cup: '🥤', gate: '⛩️', hat: '🎩',
+  bag: '👜', bed: '🛏️', box: '📦', bus: '🚌', cave: '⛰️', cloud: '☁️', couch: '🛋️', cup: '🥤', gate: '🔓', hat: '🎩',
   hole: '🕳️', house: '🏠', hut: '🛖', lake: '🏞️', log: '🪵', mat: '🟩', mud: '🟤', net: '🥅', plane: '✈️', plate: '🍽️',
   pole: '💈', pot: '🍲', rug: '🧶', shed: '🏚️', ship: '🚢', shop: '🏪', stone: '🪨', sun: '☀️', tub: '🛁', van: '🚐',
   web: '🕸️',
   bath: '🚿', bench: '💺', bike: '🚲', chest: '🧰', hive: '🐝', path: '🛤️', slide: '🛝', swing: '🎠', truck: '🚚',
-  bunk: '🛌', desk: '🗄️', glass: '🥃', grass: '🌿', hill: '🌄', nest: '🪺', pond: '🪷', raft: '🚣', sand: '🏖️', sink: '🚰', sled: '🛷',
+  bunk: '🛌', desk: '🗄️', glass: '🥃', grass: '🌿', hill: '🌄', nest: '🪺', pond: '🪷', raft: '🛶', sand: '🏖️', sink: '🚰', sled: '🛷',
   tank: '🐠', tent: '⛺', trunk: '🧳',
   beach: '⛱️', rain: '🌧️', road: '🛣️', seat: '🪑', snow: '❄️', train: '🚂', tray: '🧇', tree: '🌳', wall: '🧱',
   // What they are like, and what they do
   brown: '🟫', red: '🟥', wet: '💧',
   black: '⬛', cute: '🥰', long: '📏', thick: '🟰', thin: '〰️',
-  ate: '😋', dash: '💨', dig: '⛏️', found: '🔍', hid: '🫥', made: '🧑‍🍳', nap: '💤', run: '🏃', sat: '🪑',
-  down: '⬇️', go: '🏁', hide: '🙈', lick: '👅', like: '❤️', lunch: '🥪', make: '🧑‍🍳', munch: '😋', pick: '🫳', ran: '🏃', ride: '🏇',
-  sang: '🎶', eating: '🍴', drinking: '🧋', fishing: '🎣', jumping: '🤸', kicking: '🦵', playing: '🎲', raining: '🌧️', singing: '🎤', sleeping: '💤', smelling: '👃', snowing: '❄️', throwing: '🤾',
+  ate: '😋', dash: '💨', dig: '⛏️', found: '🔍', hid: '🫥', made: '🥣', nap: '💤', run: '💨', sat: '🪑',
+  down: '⬇️', go: '🏁', hide: '🙈', lick: '👅', like: '❤️', lunch: '🥪', make: '🥣', munch: '😋', pick: '🫳', ran: '💨', ride: '🚲',
+  sang: '🎶', eating: '🍴', drinking: '🧋', jumping: '🐇', kicking: '🦵', playing: '🎲', raining: '🌧️', singing: '🎤', sleeping: '💤', smelling: '👃', snowing: '❄️', throwing: '🎯',
   dream: '💭', eat: '🍴', feed: '🥣', filled: '🫗', float: '🛟', gray: '🩶', green: '🟩', hi: '👋', hop: '🐇', kick: '🦵', licked: '👅', mix: '🥣', painted: '🎨', planted: '🌱', play: '🎲', sit: '🪑',
-  sleep: '💤', small: '🔹', tall: '🔺', throw: '🤾', toast: '🍞', two: '2️⃣', three: '3️⃣', wait: '⌚', white: '⬜', clap: '👏', drink: '🧋', hug: '🤗', jump: '🤸', kiss: '😘', pink: '🩷', quack: '🗯️', quick: '⚡', smell: '👃', swim: '🏊', wink: '😉', sing: '🎤', tune: '🎵', up: '⬆️',
+  sleep: '💤', small: '🔹', tall: '🔺', throw: '🎯', toast: '🍞', two: '2️⃣', three: '3️⃣', wait: '⌚', white: '⬜', clap: '👏', drink: '🧋', hug: '🤗', jump: '🐇', kiss: '😘', pink: '🩷', quack: '🗯️', quick: '⚡', smell: '👃', swim: '🫧', wink: '😉', sing: '🎤', tune: '🎵', up: '⬆️',
 }
 
 /** More than one of something is shown twice. */

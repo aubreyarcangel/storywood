@@ -2,13 +2,13 @@
   "approval": "approved",
   "note": "The words on a printed reading sheet that do not come from its pattern, and the screens that open it. The live site has reading sheets only while this is approved. `notBeside` holds words of one pattern that read badly together. They are never set side by side, or one under the other. `notTogether` holds sentences that are never on the same sheet.",
   "notBeside": [
-    ["mug", "men"], ["wet", "bed"], ["hush", "shut"], ["bone", "hole"], ["bone", "pole"], ["bone", "poke"], ["pole", "poke"], ["hole", "poke"], ["nose", "poke"], ["back", "luck"], ["lick", "duck"], ["kick", "duck"],
+    ["wet", "bed"], ["hush", "shut"], ["bone", "hole"], ["bone", "pole"], ["bone", "poke"], ["pole", "poke"], ["hole", "poke"], ["nose", "poke"], ["back", "luck"], ["lick", "duck"], ["kick", "duck"],
     ["lick", "pick"], ["long", "thing"], ["kiss", "off"], ["smell", "doll"], ["smell", "dress"],
     ["cut", "cat"], ["cut", "cub"], ["cut", "kid"], ["cut", "cow"], ["kick", "cat"], ["kick", "cub"], ["kick", "kid"], ["kick", "cow"],
     ["quit", "quest"], ["eat", "seal"], ["toad", "toast"], ["goat", "toast"], ["throw", "crow"], ["low", "blow"],
     ["dress", "less"], ["doll", "less"], ["sniff", "dress"], ["sniff", "doll"], ["puff", "smell"], ["buzz", "off"], ["pole", "rode"], ["pole", "hole"],
     ["licked", "kissed"], ["thick", "mouth"], ["drinking", "throwing"], ["eating", "throwing"], ["eating", "smelling"], ["belt", "ant"],
-    ["bugs", "beds"], ["she", "he"], ["mug", "cut"], ["red", "men"], ["nut", "fun"], ["nut", "bun"], ["bun", "tug"], ["nut", "tug"], ["rode", "bone"]
+    ["bugs", "beds"], ["she", "he"], ["mug", "cut"], ["nut", "fun"], ["nut", "bun"], ["bun", "tug"], ["nut", "tug"], ["rode", "bone"]
   ],
   "notTogether": [["all-8", "all-9"]],
   "sheet": {
