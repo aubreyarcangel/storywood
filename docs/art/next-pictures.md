@@ -41,13 +41,9 @@ picture that exists as a reference, and save the new one over the old one. Then 
 the newest `next-pictures-made.md` says was finished in a separate run. **Being listed under the older "Made again" heading does
 not count:** some of these were made again once already and need one more change.
 
-1. `sentences/chimp-sat-with-moth.png`: the moth is the one in `sentences/duck-sat-with-moth.png`, with a round face, a stitched smile and no beak.
-2. `sentences/duck-can-lick-rose.png`: the duck licks a rose that is still growing on the bush, leaning in with both wings down. It holds nothing, because holding a picked rose is what `duck-can-pick-rose.png` shows.
-3. `stories/hop-in-4.png`: the bus has two wheels, as in `stories/hop-in-1.png`. Take away the third one, behind the open door.
-4. `stories/the-note-8.png` and `stories/the-note-9.png`: only the shed's door changes, to the one in `stories/the-note-6.png`: solid pale maple boards with ONE slanting brace, like a Z, and a round brown knob. No X, and no green showing through it.
-5. `stories/the-note-10.png`: the same shed door, and all four party hats are plain with no dots, as in `stories/the-note-9.png`.
-
-Then make the one picture that is still missing: `places/hive.png`, in Part 3.
+1. `stories/hop-in-4.png`: the bus has two wheels, as in `stories/hop-in-1.png`. Take away the third one, behind the open door.
+2. `stories/the-note-8.png` and `stories/the-note-9.png`: only the shed's door changes, to the one in `stories/the-note-6.png`: solid pale maple boards with ONE slanting brace, like a Z, and a round brown knob. No X, and no green showing through it.
+3. `stories/the-note-10.png`: the same shed door, and all four party hats are plain with no dots, as in `stories/the-note-9.png`.
 
 ## Look
 

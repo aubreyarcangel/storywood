@@ -7,7 +7,7 @@ import { useSettled } from '../../ui/useSettled'
 import { sentenceLines as lines } from '../../content/lines'
 import { StepButton } from './StepButton'
 import { helpFor, type Round, type RoundAction } from './round'
-import { isReady, ScenePicture } from './ScenePicture'
+import { isMade, ScenePicture } from './ScenePicture'
 
 interface Props {
   round: Round
@@ -56,7 +56,7 @@ function Pictures({ round, onPlay }: Pick<Props, 'round' | 'onPlay'>) {
   const help = helpFor(round)
   const [failed, setFailed] = useState(false)
   // One picture in another style would stand out, so all four are pictures or none is.
-  const allReady = !failed && choices.every(({ picture }) => isReady(picture))
+  const allReady = !failed && choices.every(({ picture }) => isMade(picture))
   return (
     <div className="pictures" onErrorCapture={() => setFailed(true)}>
       {choices.map((choice, i) => {
