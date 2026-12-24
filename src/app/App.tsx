@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { CheckActivity } from '../activities/check/CheckActivity'
 import { PatternActivity } from '../activities/pattern/PatternActivity'
 import { SentenceActivity } from '../activities/sentence/SentenceActivity'
@@ -16,7 +16,7 @@ import { GradeButtons } from '../wood/GradeButtons'
 import { catalogShowing, gradesOn } from '../wood/grades'
 import { lanternSpot } from '../wood/lanternSpot'
 import { Wood } from '../wood/Wood'
-import { go, type Route, useRoute } from './route'
+import { go, goInstead, type Route, useRoute } from './route'
 import { catalog, saving, useSaving } from './saving'
 import { useToday } from './useToday'
 
@@ -31,6 +31,13 @@ export function App() {
     const grades = gradesOn(patterns, child?.grades)
     return patterns.filter(({ grade }) => grades.includes(grade))
   }, [child?.grades])
+
+  const inside = route.place === 'clearing' && isClearing(route.id) ? clearingsIn(shown).get(route.id) : undefined
+  // A clearing whose grades are off is not there. Without this, turning one on would drop the child into it.
+  const nowhere = route.place === 'clearing' && !inside
+  useEffect(() => {
+    if (nowhere) goInstead({ place: 'wood' })
+  }, [nowhere])
 
   const activity: ActivityProps = {
     record,
@@ -76,11 +83,8 @@ export function App() {
     const view = to.place === 'pattern' ? viewPattern(record, to.id, dayOf(new Date())) : undefined
     go(to.place === 'pattern' && view?.checkDue && !view.wantsPractice ? { place: 'check', id: to.id } : to)
   }
-  if (route.place === 'clearing' && isClearing(route.id)) {
-    const inside = clearingsIn(shown).get(route.id)
-    if (inside) {
-      return <Clearing key={route.id} clearing={route.id} patterns={inside} catalog={catalog} childId={child.id} record={record} today={today} lantern={lantern} onGo={goFromClearing} />
-    }
+  if (route.place === 'clearing' && isClearing(route.id) && inside) {
+    return <Clearing key={route.id} clearing={route.id} patterns={inside} catalog={catalog} childId={child.id} record={record} today={today} lantern={lantern} onGo={goFromClearing} />
   }
   return (
     <>

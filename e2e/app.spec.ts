@@ -31,6 +31,12 @@ test('the wood shows only the grades that are on, and remembers them for each ch
   await expect(page.getByTestId('lantern')).toBeVisible()
   await page.getByRole('button', { name: 'Back to the wood' }).click()
 
+  // The address of a hidden clearing leads to the wood, and turning its grade on does not open it.
+  await page.goto('/#/clearing/short-vowels')
+  await expect(page).toHaveURL(/#\/$/)
+  await grade('Kindergarten').click()
+  await expect(page.getByRole('button', { name: 'Short vowels' })).toBeVisible()
+
   await addChild(page, 'Ben')
   await expect(page.getByRole('button', { name: 'Short vowels' })).toBeVisible()
 })

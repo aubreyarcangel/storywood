@@ -57,6 +57,27 @@ test('a child reads a story to someone, answers, sees the pictures and finds it 
   await expect(page.getByText('Read a story and it will live here.')).toBeHidden()
 })
 
+test('pictures that do not load give way to their stand-ins', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.route('**/*.webp', (route) => route.abort())
+  await page.goto('/#/story/the-cake')
+  await tap(page, 'Read by myself')
+  const finished = page.getByRole('button', { name: 'I read it!' })
+  while (!(await finished.isVisible())) await tap(page, 'Next')
+  await finished.click()
+  await expect(page.getByRole('button', { name: 'pig', exact: true })).toHaveText('🐷')
+  await expect(page.locator('.story-choice img')).toHaveCount(0)
+  for (const answer of ['pig', 'dish', 'hen']) {
+    await tap(page, answer)
+    await tap(page, 'Next')
+  }
+  await expect(page.getByRole('img').getByText('🎂')).toBeVisible()
+  await readTo(page, 5)
+  await tap(page, 'To the treehouse')
+  await expect(page.locator('.shelf-book.is-read .shelf-picture')).toContainText('🐷')
+})
+
 test('leaving a story partway loses nothing', async ({ page }) => {
   await giveVoice(page)
   await addChild(page, 'Ada')

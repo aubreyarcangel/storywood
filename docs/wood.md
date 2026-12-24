@@ -35,6 +35,8 @@ grade on or off, all are on to begin with, and the last one on wobbles and stays
 
 - Only nests of the chosen grades show. A clearing with none left gives way to trees, and comes back with its creatures as they were.
 - The lantern suggests only patterns and sentences that show. A check on a hidden pattern waits until its grade is on again.
+- When a pattern's own sentences are read, its pond goes on to any the child is ready for, also from a hidden grade. They have met those patterns, so it is practice.
+- Restoring a backup keeps the choice a child already has on this device.
 - The treehouse always shows, because a story mixes patterns from several grades.
 - Each pattern's grade is in its file in `content/patterns/`, from the approved list in `docs/pattern-order.md`. It says around when schools
   teach the pattern, not what a child in that grade should know.

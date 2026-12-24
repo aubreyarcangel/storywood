@@ -185,7 +185,14 @@
   border-radius: 50%;
   background: var(--page);
   color: var(--ink);
-  font-size: 1.75rem;
+}
+.story-hear .icon {
+  display: block;
+  margin: auto;
+}
+.story-button .icon {
+  width: 1.5em;
+  vertical-align: middle;
 }
 .story-choices {
   display: grid;
