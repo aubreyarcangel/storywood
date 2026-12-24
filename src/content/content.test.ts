@@ -1,4 +1,6 @@
+import { readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { patternFiles } from './pattern-files'
 import { allPatterns, allSentences } from './patterns'
 import type { Word } from './types'
 import { chainMove } from '../activities/questions/chainMove'
@@ -43,6 +45,20 @@ describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s'
     const sentence = allSentences.find(({ id }) => id === pattern.sentence)
     expect(sentence?.words.some(hasPattern)).toBe(true)
   })
+})
+
+// The recorder and the American English check read this list, and pass over a pattern that is not on it.
+it('lists every pattern file', () => {
+  expect(patternFiles.map(({ id }) => `${id}.json`).sort()).toEqual(readdirSync('content/patterns').sort())
+})
+
+// A small thing in a bed is drawn almost the same as on it, so a child could not tell which picture is right.
+it('never asks a child to tell in the bed from on the bed', () => {
+  const sameBed = allSentences.filter(({ picture, wrong }) => {
+    const beds = [picture, ...wrong.map((one) => one.picture)].flatMap((one) => (one.kind === 'scene' && one.place === 'bed' && one.relation !== 'has' ? [one] : []))
+    return beds.some((one) => beds.some((other) => other.who === one.who && other.relation !== one.relation))
+  })
+  expect(sameBed.map(({ text }) => text)).toEqual([])
 })
 
 it('writes each sentence and its words the same way', () => {
