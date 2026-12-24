@@ -1,5 +1,6 @@
 import { Fragment, useRef, useState, type ReactNode } from 'react'
 import type { Chain, Pattern } from '../../content/types'
+import type { Answer } from '../../record'
 import { ChainQuestion } from '../questions/ChainQuestion'
 import type { QuestionProps } from '../questions/types'
 import { firstAsking, moveOn } from './plan'
@@ -32,7 +33,6 @@ export function EachQuestion<Q>({ items, onMiss, onDone, children }: EachProps<Q
   if (!now) return null
 
   function next() {
-    if (missed.current && !now?.again) onMiss?.()
     const rest = moveOn(waiting, missed.current)
     missed.current = false
     if (rest.length === 0) return onDone()
@@ -40,9 +40,15 @@ export function EachQuestion<Q>({ items, onMiss, onDone, children }: EachProps<Q
     setAsked(asked + 1)
   }
 
+  const { question, again } = now
+  function onAnswer(answer: Answer) {
+    missed.current = answer === 'missed'
+    if (missed.current && !again) onMiss?.()
+  }
+
   return (
     <Fragment key={asked}>
-      {children(now.question, { onAnswer: (answer) => (missed.current = answer === 'missed'), onDone: next })}
+      {children(question, { onAnswer, onDone: next })}
     </Fragment>
   )
 }

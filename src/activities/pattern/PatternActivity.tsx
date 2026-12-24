@@ -36,6 +36,12 @@ function Sitting({ pattern, record, report, onLeave, onAgain }: Props & { onAgai
   const misses = useRef<Misses>(place?.misses ?? { pair: 0, chain: 0 })
   const step = steps[at]
 
+  /** Reported at once, because a child who leaves before the step is done would otherwise start again with none. */
+  function miss(part: keyof Misses) {
+    misses.current = { ...misses.current, [part]: misses.current[part] + 1 }
+    report({ type: 'pattern paused', pattern: pattern.id, stepsDone: at - lessonAt - 1, misses: misses.current })
+  }
+
   function finishStep() {
     const next = stepAfter(steps, at, misses.current)
     if (step?.kind === 'lesson') report({ type: 'pattern taught', pattern: pattern.id })
@@ -52,7 +58,7 @@ function Sitting({ pattern, record, report, onLeave, onAgain }: Props & { onAgai
           step={step}
           pattern={pattern}
           onTrickyTaught={(word) => report({ type: 'tricky word taught', word })}
-          onMiss={(part) => (misses.current = { ...misses.current, [part]: misses.current[part] + 1 })}
+          onMiss={miss}
           onDone={finishStep}
         />
       ) : (
