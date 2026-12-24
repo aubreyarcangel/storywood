@@ -1,0 +1,27 @@
+name: iPad simulator (temporary)
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  ipad:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm run build
+      - run: |
+          mkdir shots
+          (npm run preview -- --port 4173 --strictPort --host >preview.log 2>&1 &)
+          xcrun simctl list devices available | grep -i ipad
+          ID=$(xcrun simctl list devices available | grep -i ipad | head -1 | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot $ID; xcrun simctl bootstatus $ID | tail -1
+          sudo safaridriver --enable
+          (safaridriver -p 4445 >driver.log 2>&1 &)
+          sleep 5
+          python3 sim/play.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: shots, path: shots }

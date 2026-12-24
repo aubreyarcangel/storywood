@@ -118,6 +118,22 @@ test('a question cut off by locking the iPad is asked again when the child comes
   expect((await voice.spoken()).at(-1)).toMatch(/^Tap \w+\.$/)
 })
 
+test('the first tap plays the recorded sounds, one after another', async ({ page, browserName }) => {
+  test.skip(browserName !== 'webkit', 'It listens to how Safari plays, with no stand-in for the voice')
+  await page.addInitScript(() => {
+    const played: string[] = []
+    Object.assign(window, { played })
+    const play = HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play = function () {
+      if (!this.src.startsWith('data:')) this.addEventListener('ended', () => played.push(this.currentSrc.replace(/^.*\//, '')), { once: true })
+      return play.call(this)
+    }
+  })
+  await page.goto('/#/pattern/short-a')
+  await page.getByRole('button', { name: 'cat', exact: true }).tap()
+  await expect.poll(() => page.evaluate(() => (window as unknown as { played: string[] }).played)).toEqual(['k.mp3', 'a.mp3', 't.mp3'])
+})
+
 test('it can be added to the home screen as an app of its own', async ({ page, request }) => {
   await page.goto('/')
   const link = (rel: string) => page.locator(`link[rel="${rel}"]`).evaluate((el: HTMLLinkElement) => el.href)
