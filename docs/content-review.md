@@ -17,7 +17,8 @@ not check. `npm run check` catches part of this and proves none of it.
 5. **Pictures match the words**: color, number, and who is where. Someone who has not seen the word can name the picture: a lamp was once
    drawn as a light bulb. What a page shows late, such as boots, is in the earlier pictures too. The choices are easy to tell apart.
    A creature is the same animal at every age and in every card of a set, with no white ring round its eyes: put hatching, baby and grown side by side, and match its colors, markings and stitching.
-   Look at each one enlarged: hands, feet, clothes, faces, stray marks, and what it suggests about anyone. Read picture notes too: write *round*, not *fat*.
+   Look at each one enlarged: hands, feet, clothes, faces, stray marks, and what it suggests about anyone. A dark, short face under a hat
+   or hair can read as a person, so what makes it that animal, such as its antlers or its long muzzle, shows clearly at a child's size. Read picture notes too: write *round*, not *fat*.
    Count legs, ears and tails, because a made picture can have one too many. Then look at the finished scene, not only its parts: a sleeping cub's
    closed eyes were once hidden by the boat. Look inside holes too: a racket, under a raised arm, between fence boards. A held thing
    is in the paws, and footprints are that animal's own. Red and white stripes, or red beside green, look like Christmas.

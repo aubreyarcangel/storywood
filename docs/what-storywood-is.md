@@ -12,8 +12,8 @@ The first 30 lessons still have a few people and ham, from before. The update th
 - **Calm, warm and funny.** A problem in a story is a puzzle, a surprise or a joke, and it ends well for everyone.
 - **A wood of animals, and one robot.** There are no people: no boy, girl, man, lady, clown, cowboy, fairy, gnome or knight. A *kid* is a baby goat.
 - **Animals do the jobs.** Each job is the same animal everywhere, and one plain thing it wears or holds shows the job:
-  teacher owl, doctor goose, pilot crow, mechanic badger and farmer goat are *she*, and painter fox, baker pig, cook moose and sailor walrus are *he*.
-  The owner has not seen these nine yet.
+  teacher owl, doctor goose, pilot crow, mechanic badger and farmer goat are *she*, and painter fox, the pig who is both baker and cook, and sailor walrus are *he*.
+  The owner has approved all nine animals. The pig as the cook, in place of a moose, still waits for the owner's yes.
 - **Everyone does everything.** *He* and *she* share the jobs, the leading, fixing, exploring and being brave, and also the helping and caring.
 
 ## What it leaves out
