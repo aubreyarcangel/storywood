@@ -471,14 +471,6 @@
     "width": 560,
     "height": 560
   },
-  "cow-can-hug-pig-in-tub": {
-    "width": 560,
-    "height": 560
-  },
-  "cow-can-scrub-dog-in-tub": {
-    "width": 560,
-    "height": 560
-  },
   "owl-can-play-in-night": {
     "width": 560,
     "height": 560
@@ -492,6 +484,22 @@
     "height": 560
   },
   "owl-can-play-in-rain": {
+    "width": 560,
+    "height": 560
+  },
+  "she-can-ride-bike-at-night-with-light": {
+    "width": 560,
+    "height": 560
+  },
+  "we-can-ride-bike-at-night-with-light": {
+    "width": 560,
+    "height": 560
+  },
+  "she-can-ride-boat-at-night-with-light": {
+    "width": 560,
+    "height": 560
+  },
+  "she-can-ride-bike-at-night-with-kite": {
     "width": 560,
     "height": 560
   },
@@ -524,6 +532,22 @@
     "height": 560
   },
   "cow-can-dry-my-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-behind-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "toad-behind-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-in-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-behind-tent": {
     "width": 560,
     "height": 560
   },
