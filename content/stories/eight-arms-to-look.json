@@ -5,21 +5,21 @@
   "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "ou", "ck", "ch", "th", "i_e", "start-blends", "end-blends", "nk", "wh", "s_end", "open", "ee", "ea", "ai", "ow", "ed_end", "y_eye", "old", "ar", "or", "er", "oo", "oobook", "ew", "rabbit", "tiger", "dbl", "er_end", "nt", "mark", "ph", "ch_k", "eigh"],
-  "trickyWords": ["and", "are", "to", "for", "has", "the", "have", "a", "was"],
+  "trickyWords": ["and", "are", "they", "to", "has", "the", "have", "a", "was"],
   "pages": [
-    { "text": "Octopus and Chameleon are neighbors. After school, they like to play hide and seek.", "picture": "A purple octopus and a green chameleon with school backpacks smile at each other in front of a small red schoolhouse" },
+    { "text": "Octopus and Chameleon are neighbors. After school, they like to play hide-and-seek.", "picture": "A purple octopus and a green chameleon with school backpacks smile at each other in front of a small red schoolhouse" },
     { "text": "Octopus counted to eight. That isn't hard for an octopus. She has an arm for each number!", "picture": "The octopus sits on the school steps with its face turned to the wall and holds up its eight arms to count. The chameleon tiptoes off with a grin" },
     { "text": "Then she looked in the pink orchids. Did an orchid just blink?", "picture": "The octopus looks into a bed of pink orchids. The chameleon is among them, pink all over, with one eye half shut and a big grin. The octopus looks the other way" },
     { "text": "She looked by the big gray anchor. Did the anchor have a tail?", "picture": "The octopus looks around a big gray anchor that stands on the grass. The chameleon hugs the anchor, gray all over, and its curly tail sticks out" },
     { "text": "She looked in the red sleigh, on the sleigh and behind the sleigh. She has the arms for it! Did the sleigh have a grin?", "picture": "The octopus feels in, on and behind a red sleigh with its eight arms. The chameleon clings to the side of the sleigh, red all over, and grins" },
     { "text": "Octopus sat down on a green bench to think. Hee, hee, hee! Can a bench laugh?", "picture": "The octopus sits on a green bench and looks down in surprise. The chameleon stretches along the back of the bench, green all over, and giggles as the tip of an arm tickles its side" },
     { "text": "It was Chameleon! And when he laughs, he can't stay green. He went pink, red, yellow and blue!", "picture": "The chameleon stands on the bench and laughs, with pink, red, yellow and blue patches all over, and the octopus claps with all its arms" },
-    { "text": "Then Octopus went to hide, and Chameleon counted to eight.", "picture": "The chameleon counts on the school steps with its face turned to the wall, and the octopus hurries over the grass to a small, thin tree" },
+    { "text": "Then Octopus went to hide behind a thin tree, and Chameleon counted to eight.", "picture": "The chameleon counts on the school steps with its face turned to the wall, and the octopus hurries over the grass to a small, thin tree" },
     { "text": "But it's hard to hide eight arms! An arm went up, an arm went down, and six arms waved.", "picture": "The octopus stands behind the thin tree, smiling. One arm is up, one arm is down and six arms wave out on both sides of the trunk" },
-    { "text": "Chameleon laughed and ran to hug her. She hugged him back with eight arms. It was the best hug in school!", "picture": "The octopus wraps all eight arms around the chameleon in a big hug beside the tree, and the chameleon is spotted with every color" }
+    { "text": "Chameleon laughed and ran to hug her. She hugged him back with eight arms. It was the best hug at school!", "picture": "The octopus wraps all eight arms around the chameleon in a big hug beside the tree, and the chameleon is spotted with every color" }
   ],
   "questions": [
-    { "ask": "Where did the hee, hee, hee come from?", "answer": "bench", "wrong": ["sleigh", "anchor", "orchid"] },
+    { "ask": "Where did Octopus sit to think?", "answer": "bench", "wrong": ["sleigh", "anchor", "orchid"] },
     { "ask": "Who has eight arms?", "answer": "octopus", "wrong": ["chameleon", "frog", "snail"] },
     { "ask": "Where did Octopus hide?", "answer": "tree", "wrong": ["sleigh", "bench", "anchor"] }
   ]
