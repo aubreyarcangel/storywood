@@ -142,7 +142,7 @@ function positioned(someone: Piece, big: number, way: Way, height: number, inTwo
   const size = fit(someone, way.who * big, way.how === 'rim' ? (inTwoRows ? way.rx * 200 : Math.min(way.who * big * 1.15, way.rx * 280)) : undefined)
   const x = way.x * 100
   if (way.how === 'stand') return { at: { ...size, x: x - size.width / 2, y: way.y * height - size.height } }
-  const y = way.y * height
+  const y = ((inTwoRows && way.twoRows) || way.y) * height
   const ry = way.ry * height
   const rx = way.rx * 100
   const nearRim = y + ry
