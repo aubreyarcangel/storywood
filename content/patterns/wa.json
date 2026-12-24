@@ -1,0 +1,994 @@
+{
+  "id": "wa",
+  "approval": "draft",
+  "waitsFor": "pictures",
+  "order": 64,
+  "grade": "2",
+  "label": "wa wor",
+  "spokenName": "w and a, and w, o, r.",
+  "clearing": "vowels-with-r",
+  "example": "swan",
+  "graphemes": [
+    "w a",
+    "w or"
+  ],
+  "source": "Spell Book, where the owner approved it. Two Spell Book pages in one. Without wasp and workers. New here: wanted, washing, watching, wander, swamp, water, wallet, waffle, words, worked, working, worms, two word pairs, the chains, the starting check, the rule breaker wagon and the sentences",
+  "lesson": {
+    "lines": [
+      "After w, a can say ah: want, swan.",
+      "After w, o, r can say er: word, worm."
+    ],
+    "words": [
+      "want",
+      "swan",
+      "worm"
+    ]
+  },
+  "ruleBreakers": [
+    "wag",
+    "wax",
+    "wagon"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "want",
+        "letters": "a",
+        "put": "Drag the a into the gap."
+      },
+      {
+        "word": "worm",
+        "letters": "or",
+        "put": "Drag o and r into the gap."
+      }
+    ],
+    "hint": "After w, a can say ah, and o, r can say er.",
+    "why": {
+      "want": "It has a after w, and the a says ah.",
+      "wash": "It has a after w, and the a says ah.",
+      "pant": "It has no w before the a, so the a says aaa.",
+      "cash": "It has no w before the a, so the a says aaa.",
+      "work": "It has o and r after w, and they say er.",
+      "worm": "It has o and r after w, and they say er.",
+      "fork": "It has no w before o and r, so they say or.",
+      "form": "It has no w before o and r, so they say or."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have a after w, but the a says aaa. Tap each word to hear it.",
+      "words": {
+        "wag": [
+          "a"
+        ],
+        "wax": [
+          "a"
+        ],
+        "wagon": [
+          "a"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "w",
+    "o",
+    "er"
+  ],
+  "words": [
+    "want",
+    "wanted",
+    "wash",
+    "washing",
+    "watch",
+    "watching",
+    "wand",
+    "wander",
+    "swan",
+    "swap",
+    "swamp",
+    "water",
+    "wallet",
+    "waffle",
+    "word",
+    "words",
+    "work",
+    "worked",
+    "working",
+    "worm",
+    "worms",
+    "world"
+  ],
+  "pairs": [
+    {
+      "word": "want",
+      "other": "pant"
+    },
+    {
+      "word": "wash",
+      "other": "cash"
+    },
+    {
+      "word": "work",
+      "other": "fork"
+    },
+    {
+      "word": "worm",
+      "other": "form"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "want",
+        "others": [
+          "went",
+          "wind",
+          "wait"
+        ]
+      },
+      {
+        "word": "wash",
+        "others": [
+          "wish",
+          "cash",
+          "wave"
+        ]
+      },
+      {
+        "word": "word",
+        "others": [
+          "wood",
+          "wore",
+          "weed"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "pant",
+      "steps": [
+        {
+          "word": "want",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "cash",
+      "steps": [
+        {
+          "word": "wash",
+          "decoy": "v"
+        }
+      ]
+    },
+    {
+      "start": "wand",
+      "steps": [
+        {
+          "word": "want",
+          "decoy": "p"
+        }
+      ]
+    },
+    {
+      "start": "swap",
+      "steps": [
+        {
+          "word": "swan",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "form",
+      "steps": [
+        {
+          "word": "worm",
+          "decoy": "d"
+        }
+      ]
+    },
+    {
+      "start": "fork",
+      "steps": [
+        {
+          "word": "work",
+          "decoy": "c"
+        },
+        {
+          "word": "word",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "want",
+      "tiles": [
+        "n",
+        "a",
+        "t",
+        "w",
+        "m"
+      ]
+    },
+    {
+      "word": "wanted",
+      "tiles": [
+        "n",
+        "t",
+        "w",
+        "e",
+        "a",
+        "v",
+        "d"
+      ]
+    },
+    {
+      "word": "wash",
+      "tiles": [
+        "v",
+        "w",
+        "s",
+        "a",
+        "h"
+      ]
+    },
+    {
+      "word": "washing",
+      "tiles": [
+        "k",
+        "s",
+        "g",
+        "i",
+        "w",
+        "n",
+        "h",
+        "a"
+      ]
+    },
+    {
+      "word": "watch",
+      "tiles": [
+        "a",
+        "c",
+        "k",
+        "t",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "word": "wand",
+      "tiles": [
+        "d",
+        "n",
+        "a",
+        "m",
+        "w"
+      ]
+    },
+    {
+      "word": "wander",
+      "tiles": [
+        "e",
+        "f",
+        "w",
+        "a",
+        "d",
+        "n",
+        "r"
+      ]
+    },
+    {
+      "word": "swan",
+      "tiles": [
+        "f",
+        "a",
+        "s",
+        "n",
+        "w"
+      ]
+    },
+    {
+      "word": "swap",
+      "tiles": [
+        "p",
+        "v",
+        "a",
+        "s",
+        "w"
+      ]
+    },
+    {
+      "word": "swamp",
+      "tiles": [
+        "m",
+        "p",
+        "a",
+        "s",
+        "t",
+        "w"
+      ]
+    },
+    {
+      "word": "water",
+      "tiles": [
+        "r",
+        "e",
+        "k",
+        "t",
+        "a",
+        "w"
+      ]
+    },
+    {
+      "word": "wallet",
+      "tiles": [
+        "t",
+        "e",
+        "l",
+        "w",
+        "l",
+        "k",
+        "a"
+      ]
+    },
+    {
+      "word": "waffle",
+      "tiles": [
+        "f",
+        "a",
+        "f",
+        "e",
+        "l",
+        "t",
+        "w"
+      ]
+    },
+    {
+      "word": "word",
+      "tiles": [
+        "r",
+        "k",
+        "o",
+        "d",
+        "w"
+      ]
+    },
+    {
+      "word": "words",
+      "tiles": [
+        "o",
+        "b",
+        "d",
+        "r",
+        "s",
+        "w"
+      ]
+    },
+    {
+      "word": "work",
+      "tiles": [
+        "r",
+        "w",
+        "o",
+        "f",
+        "k"
+      ]
+    },
+    {
+      "word": "worked",
+      "tiles": [
+        "w",
+        "r",
+        "f",
+        "d",
+        "e",
+        "o",
+        "k"
+      ]
+    },
+    {
+      "word": "working",
+      "tiles": [
+        "k",
+        "o",
+        "g",
+        "i",
+        "n",
+        "r",
+        "w",
+        "m"
+      ]
+    },
+    {
+      "word": "worm",
+      "tiles": [
+        "f",
+        "o",
+        "m",
+        "w",
+        "r"
+      ]
+    },
+    {
+      "word": "worms",
+      "tiles": [
+        "o",
+        "s",
+        "w",
+        "m",
+        "r",
+        "n"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "wa-1",
+      "approval": "draft",
+      "text": "The swan is in the lake.",
+      "pattern": "wa",
+      "patternWords": [
+        "swan"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "wa"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "swan",
+        "relation": "in",
+        "place": "lake"
+      },
+      "wrong": [
+        {
+          "from": "swan",
+          "to": "seal",
+          "picture": {
+            "kind": "scene",
+            "who": "seal",
+            "relation": "in",
+            "place": "lake"
+          }
+        },
+        {
+          "from": "swan",
+          "to": "snail",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "in",
+            "place": "lake"
+          }
+        },
+        {
+          "from": "lake",
+          "to": "boat",
+          "picture": {
+            "kind": "scene",
+            "who": "swan",
+            "relation": "in",
+            "place": "boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wa-2",
+      "approval": "draft",
+      "text": "The worm is on the leaf.",
+      "pattern": "wa",
+      "patternWords": [
+        "worm"
+      ],
+      "needs": [
+        "short-vowels",
+        "ea",
+        "wa"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "worm",
+        "relation": "on",
+        "place": "leaf"
+      },
+      "wrong": [
+        {
+          "from": "worm",
+          "to": "bee",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "on",
+            "place": "leaf"
+          }
+        },
+        {
+          "from": "worm",
+          "to": "snail",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "on",
+            "place": "leaf"
+          }
+        },
+        {
+          "from": "leaf",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "worm",
+            "relation": "on",
+            "place": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wa-3",
+      "approval": "draft",
+      "text": "The watch is in the box.",
+      "pattern": "wa",
+      "patternWords": [
+        "watch"
+      ],
+      "needs": [
+        "short-vowels",
+        "tch",
+        "wa"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "watch",
+        "relation": "in",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "watch",
+          "to": "whisk",
+          "picture": {
+            "kind": "scene",
+            "who": "whisk",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "watch",
+          "to": "wheel",
+          "picture": {
+            "kind": "scene",
+            "who": "wheel",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bag",
+          "picture": {
+            "kind": "scene",
+            "who": "watch",
+            "relation": "in",
+            "place": "bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wa-4",
+      "approval": "draft",
+      "text": "The fairy has a wand.",
+      "pattern": "wa",
+      "patternWords": [
+        "wand"
+      ],
+      "needs": [
+        "end-blends",
+        "y_ee",
+        "tiger",
+        "air",
+        "wa"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fairy",
+        "relation": "has",
+        "place": "wand"
+      },
+      "wrong": [
+        {
+          "from": "fairy",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "has",
+            "place": "wand"
+          }
+        },
+        {
+          "from": "wand",
+          "to": "wheel",
+          "picture": {
+            "kind": "scene",
+            "who": "fairy",
+            "relation": "has",
+            "place": "wheel"
+          }
+        },
+        {
+          "from": "wand",
+          "to": "watch",
+          "picture": {
+            "kind": "scene",
+            "who": "fairy",
+            "relation": "has",
+            "place": "watch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wa-5",
+      "approval": "draft",
+      "text": "The waffle is on the plate.",
+      "pattern": "wa",
+      "patternWords": [
+        "waffle"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "rabbit",
+        "le",
+        "wa"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "waffle",
+        "relation": "on",
+        "place": "plate"
+      },
+      "wrong": [
+        {
+          "from": "waffle",
+          "to": "walnut",
+          "picture": {
+            "kind": "scene",
+            "who": "walnut",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "waffle",
+          "to": "pie",
+          "picture": {
+            "kind": "scene",
+            "who": "pie",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "napkin",
+          "picture": {
+            "kind": "scene",
+            "who": "waffle",
+            "relation": "on",
+            "place": "napkin"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wa-6",
+      "approval": "draft",
+      "text": "The worm has a red hat.",
+      "pattern": "wa",
+      "patternWords": [
+        "worm"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "wa"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "worm",
+        "relation": "has",
+        "place": "red-hat"
+      },
+      "wrong": [
+        {
+          "from": "worm",
+          "to": "whale",
+          "picture": {
+            "kind": "scene",
+            "who": "whale",
+            "relation": "has",
+            "place": "red-hat"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "worm",
+            "relation": "has",
+            "place": "green-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "boot",
+          "picture": {
+            "kind": "scene",
+            "who": "worm",
+            "relation": "has",
+            "place": "red-boot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wa-7",
+      "approval": "draft",
+      "text": "The swan is on the sand.",
+      "pattern": "wa",
+      "patternWords": [
+        "swan"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "wa"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "swan",
+        "relation": "on",
+        "place": "sand"
+      },
+      "wrong": [
+        {
+          "from": "swan",
+          "to": "seal",
+          "picture": {
+            "kind": "scene",
+            "who": "seal",
+            "relation": "on",
+            "place": "sand"
+          }
+        },
+        {
+          "from": "swan",
+          "to": "snake",
+          "picture": {
+            "kind": "scene",
+            "who": "snake",
+            "relation": "on",
+            "place": "sand"
+          }
+        },
+        {
+          "from": "sand",
+          "to": "sled",
+          "picture": {
+            "kind": "scene",
+            "who": "swan",
+            "relation": "on",
+            "place": "sled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wa-8",
+      "approval": "draft",
+      "text": "The wallet is on the desk.",
+      "pattern": "wa",
+      "patternWords": [
+        "wallet"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "rabbit",
+        "wa"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "wallet",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "wallet",
+          "to": "walnut",
+          "picture": {
+            "kind": "scene",
+            "who": "walnut",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "wallet",
+          "to": "watch",
+          "picture": {
+            "kind": "scene",
+            "who": "watch",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "wallet",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wa-9",
+      "approval": "draft",
+      "text": "The duck and the swan wash the car.",
+      "pattern": "wa",
+      "patternWords": [
+        "swan",
+        "wash"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ck",
+        "start-blends",
+        "ar",
+        "wa"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-and-swan-wash-car"
+      },
+      "wrong": [
+        {
+          "from": "swan",
+          "to": "seal",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-and-seal-wash-car"
+          }
+        },
+        {
+          "from": "wash",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-and-swan-paint-car"
+          }
+        },
+        {
+          "from": "car",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-and-swan-wash-cat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wa-10",
+      "approval": "draft",
+      "text": "The cub can watch the worm.",
+      "pattern": "wa",
+      "patternWords": [
+        "watch",
+        "worm"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "tch",
+        "wa"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cub-can-watch-worm"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-can-watch-worm"
+          }
+        },
+        {
+          "from": "watch",
+          "to": "wash",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-wash-worm"
+          }
+        },
+        {
+          "from": "worm",
+          "to": "swan",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-watch-swan"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1555,6 +1555,328 @@
       "kind": "thing",
       "pattern": "tiger",
       "silly": false
+    },
+    {
+      "id": "apple",
+      "word": "apple",
+      "kind": "thing",
+      "pattern": "le",
+      "silly": false
+    },
+    {
+      "id": "bottle",
+      "word": "bottle",
+      "kind": "thing",
+      "pattern": "le",
+      "silly": false
+    },
+    {
+      "id": "candle",
+      "word": "candle",
+      "kind": "thing",
+      "pattern": "le",
+      "silly": false
+    },
+    {
+      "id": "pickle",
+      "word": "pickle",
+      "kind": "thing",
+      "pattern": "le",
+      "silly": false
+    },
+    {
+      "id": "turtle",
+      "word": "turtle",
+      "kind": "animal",
+      "pattern": "le",
+      "silly": false
+    },
+    {
+      "id": "beetle",
+      "word": "beetle",
+      "kind": "animal",
+      "pattern": "le",
+      "silly": false
+    },
+    {
+      "id": "pony",
+      "word": "pony",
+      "kind": "animal",
+      "pattern": "y_to_i",
+      "silly": false
+    },
+    {
+      "id": "ponies",
+      "word": "ponies",
+      "kind": "animal",
+      "pattern": "y_to_i",
+      "silly": false
+    },
+    {
+      "id": "puppies",
+      "word": "puppies",
+      "kind": "animal",
+      "pattern": "y_to_i",
+      "silly": false
+    },
+    {
+      "id": "bunnies",
+      "word": "bunnies",
+      "kind": "animal",
+      "pattern": "y_to_i",
+      "silly": false
+    },
+    {
+      "id": "ladies",
+      "word": "ladies",
+      "kind": "person",
+      "pattern": "y_to_i",
+      "silly": false
+    },
+    {
+      "id": "candies",
+      "word": "candies",
+      "kind": "thing",
+      "pattern": "y_to_i",
+      "silly": false
+    },
+    {
+      "id": "cookies",
+      "word": "cookies",
+      "kind": "thing",
+      "pattern": "y_to_i",
+      "silly": false
+    },
+    {
+      "id": "letter",
+      "word": "letter",
+      "kind": "thing",
+      "pattern": "er_end",
+      "silly": false
+    },
+    {
+      "id": "dollar",
+      "word": "dollar",
+      "kind": "thing",
+      "pattern": "er_end",
+      "silly": false
+    },
+    {
+      "id": "collar",
+      "word": "collar",
+      "kind": "thing",
+      "pattern": "er_end",
+      "silly": false
+    },
+    {
+      "id": "hammer",
+      "word": "hammer",
+      "kind": "thing",
+      "pattern": "er_end",
+      "silly": false
+    },
+    {
+      "id": "ladder",
+      "word": "ladder",
+      "kind": "thing",
+      "pattern": "er_end",
+      "silly": false
+    },
+    {
+      "id": "doctor",
+      "word": "doctor",
+      "kind": "person",
+      "pattern": "er_end",
+      "silly": false
+    },
+    {
+      "id": "sailor",
+      "word": "sailor",
+      "kind": "person",
+      "pattern": "er_end",
+      "silly": false
+    },
+    {
+      "id": "teacher",
+      "word": "teacher",
+      "kind": "person",
+      "pattern": "er_who",
+      "silly": false
+    },
+    {
+      "id": "farmer",
+      "word": "farmer",
+      "kind": "person",
+      "pattern": "er_who",
+      "silly": false
+    },
+    {
+      "id": "painter",
+      "word": "painter",
+      "kind": "person",
+      "pattern": "er_who",
+      "silly": false
+    },
+    {
+      "id": "baker",
+      "word": "baker",
+      "kind": "person",
+      "pattern": "er_who",
+      "silly": false
+    },
+    {
+      "id": "swimmer",
+      "word": "swimmer",
+      "kind": "person",
+      "pattern": "er_who",
+      "silly": false
+    },
+    {
+      "id": "hare",
+      "word": "hare",
+      "kind": "animal",
+      "pattern": "air",
+      "silly": false
+    },
+    {
+      "id": "fairy",
+      "word": "fairy",
+      "kind": "person",
+      "pattern": "air",
+      "silly": false
+    },
+    {
+      "id": "square",
+      "word": "square",
+      "kind": "thing",
+      "pattern": "air",
+      "silly": false
+    },
+    {
+      "id": "chair",
+      "word": "chair",
+      "kind": "thing",
+      "pattern": "air",
+      "silly": false
+    },
+    {
+      "id": "deer",
+      "word": "deer",
+      "kind": "animal",
+      "pattern": "ear",
+      "silly": false
+    },
+    {
+      "id": "earmuffs",
+      "word": "earmuffs",
+      "kind": "thing",
+      "pattern": "ear",
+      "silly": false
+    },
+    {
+      "id": "gear",
+      "word": "gear",
+      "kind": "thing",
+      "pattern": "ear",
+      "silly": false
+    },
+    {
+      "id": "socks",
+      "word": "socks",
+      "kind": "thing",
+      "pattern": "ear",
+      "silly": false
+    },
+    {
+      "id": "swan",
+      "word": "swan",
+      "kind": "animal",
+      "pattern": "wa",
+      "silly": false
+    },
+    {
+      "id": "worm",
+      "word": "worm",
+      "kind": "animal",
+      "pattern": "wa",
+      "silly": false
+    },
+    {
+      "id": "watch",
+      "word": "watch",
+      "kind": "thing",
+      "pattern": "wa",
+      "silly": false
+    },
+    {
+      "id": "wand",
+      "word": "wand",
+      "kind": "thing",
+      "pattern": "wa",
+      "silly": false
+    },
+    {
+      "id": "waffle",
+      "word": "waffle",
+      "kind": "thing",
+      "pattern": "wa",
+      "silly": false
+    },
+    {
+      "id": "wallet",
+      "word": "wallet",
+      "kind": "thing",
+      "pattern": "wa",
+      "silly": false
+    },
+    {
+      "id": "knight",
+      "word": "knight",
+      "kind": "person",
+      "pattern": "kn",
+      "silly": false
+    },
+    {
+      "id": "gnome",
+      "word": "gnome",
+      "kind": "person",
+      "pattern": "kn",
+      "silly": false
+    },
+    {
+      "id": "gnat",
+      "word": "gnat",
+      "kind": "animal",
+      "pattern": "kn",
+      "silly": false
+    },
+    {
+      "id": "sign",
+      "word": "sign",
+      "kind": "thing",
+      "pattern": "kn",
+      "silly": false
+    },
+    {
+      "id": "wren",
+      "word": "wren",
+      "kind": "animal",
+      "pattern": "wr",
+      "silly": false
+    },
+    {
+      "id": "wrench",
+      "word": "wrench",
+      "kind": "thing",
+      "pattern": "wr",
+      "silly": false
+    },
+    {
+      "id": "wreath",
+      "word": "wreath",
+      "kind": "thing",
+      "pattern": "wr",
+      "silly": false
     }
   ],
   "places": [
@@ -2952,6 +3274,87 @@
       ],
       "on": [],
       "pattern": "tiger",
+      "silly": false
+    },
+    {
+      "id": "table",
+      "word": "table",
+      "in": [],
+      "on": [
+        "animal",
+        "thing"
+      ],
+      "pattern": "le",
+      "silly": false
+    },
+    {
+      "id": "puddle",
+      "word": "puddle",
+      "in": [
+        "animal",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "le",
+      "silly": false
+    },
+    {
+      "id": "tractor",
+      "word": "tractor",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "er_end",
+      "silly": false
+    },
+    {
+      "id": "ladder",
+      "word": "ladder",
+      "in": [],
+      "on": [
+        "animal",
+        "person"
+      ],
+      "pattern": "er_end",
+      "silly": false
+    },
+    {
+      "id": "chair",
+      "word": "chair",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "air",
+      "silly": false
+    },
+    {
+      "id": "stairs",
+      "word": "stairs",
+      "in": [],
+      "on": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "pattern": "air",
+      "silly": false
+    },
+    {
+      "id": "airplane",
+      "word": "airplane",
+      "in": [
+        "animal",
+        "person",
+        "thing"
+      ],
+      "on": [],
+      "pattern": "air",
       "silly": false
     }
   ]

@@ -406,3 +406,88 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The pig is awake on the log. | asleep, rock |
 | The dog ran around the tree. | up, tent |
 | The mouse ran across the bridge. | under, beach |
+| The apple is on the table. | corn, bed |
+| The turtle has a purple hat. | boot |
+| The candle is on the cake. | candy, coin, plate |
+| The duck is in the puddle. | pail, tub |
+| The bottle is on the table. | bell, book, rug |
+| The beetle is on the leaf. | log |
+| The turtle is in the puddle. | bed |
+| The pickle is on the plate. | pie, peach, bench |
+| The king can juggle the balls. | bells |
+| The dog is digging in the sun. | running, mud |
+| The rabbit is hopping on the bed. | napping, box |
+| The robot is mopping the kitchen. | painting, cabin |
+| The chimp is riding a bike. | hiding, kite |
+| The magpie is baking a pie. | cake |
+| The seal is diving in the pool. | waving, tub |
+| The girl is sliding down the hill. | running, path |
+| The cub is biking to the lake. | hiking, cave |
+| The cook is making a cake. | kite |
+| The mouse is hiding behind the rock. | singing, sock |
+| The ball is smaller than the box. | bell, bigger, bag |
+| The pig has the tallest hat. | smallest, cake |
+| The duck has the smallest boat. | biggest, bed |
+| The hen has the biggest egg. | smallest, bed |
+| The kite is higher than the tree. | lower, house |
+| The puppies are in the basket. | bathtub |
+| The bunnies are on the bench. | bed |
+| The ponies are in the barn. | boat |
+| The ladies are on the stage. | slide |
+| The candies are in the jar. | candy, cookies, bag |
+| The puppies are on the couch. | cloud |
+| The ponies are in the field. | fort |
+| The bunnies are in the wagon. | van |
+| The doctor is in the tractor. | train |
+| The letter is in the box. | lemon, leaf, bag |
+| The sailor is in the boat. | bath |
+| The dollar is in the purse. | doll, dish, pail |
+| The ladder is on the truck. | lamp, leaf, train |
+| The hammer is on the desk. | ham, hat, bed |
+| The sailor has a silver ring. | bell |
+| The mouse can run under the ladder. | up, leaf |
+| The farmer is in the barn. | bus |
+| The painter is on the ladder. | slide |
+| The baker has a pie. | pencil |
+| The farmer is in the truck. | train |
+| The painter has a blue hat. | horn |
+| The swimmer is in the pool. | hammer, letter, car |
+| The teacher is on the stage. | slide |
+| The cat is on the chair. | chest, bed |
+| The hare is on the stairs. | stone |
+| The fairy has a crown. | clock |
+| The pig is on the stairs. | stage, slide |
+| The hat is on the chair. | ham, chest, box |
+| The fairy is in the airplane. | train |
+| The king can brush his hair. | dry, hat |
+| The deer is in the field. | fort |
+| The deer is on the bridge. | bed |
+| The deer has a scarf. | star |
+| The earmuffs are in the box. | bells, shells, bag |
+| The deer is in the boat. | bath |
+| The earmuffs are on the bed. | drums, hats, bench |
+| The gear is on the book. | key, bell, bench |
+| The deer can hear the bell. | hold |
+| The swan is in the lake. | boat |
+| The worm is on the leaf. | log |
+| The watch is in the box. | whisk, wheel, bag |
+| The fairy has a wand. | wheel, watch |
+| The waffle is on the plate. | walnut, pie, napkin |
+| The swan is on the sand. | sled |
+| The wallet is on the desk. | walnut, watch, bed |
+| The gnome is on the log. | bed |
+| The gnat is on the rose. | rock |
+| The sign is on the gate. | sock, bell, wall |
+| The knight has a gem. | drum |
+| The gnome is in the boat. | bath |
+| The knight is in the wagon. | van |
+| The queen can knit a scarf. | wash, sock |
+| The gnome can knock on the gate. | sit, drum |
+| The wren is in the nest. | tree |
+| The wrench is on the desk. | whisk, wheel, rug |
+| The wreath is on the gate. | wheel, leaf, bed |
+| The wren is on the fence. | bench |
+| The wrench is in the truck. | whisk, fork, train |
+| The robot has a wrench. | whisk, wheel |
+| The wreath is in the box. | wheel, leaf, bag |
+| The king can wrap the gift. | find, bike |

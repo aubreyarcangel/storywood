@@ -43,7 +43,7 @@ function splitLike(word) {
   const parts = words[word]?.split(' ') ?? [];
   const at = parts.lastIndexOf('/');
   if (at < 0 || parts[at - 1].endsWith(':uh')) return undefined;
-  const isVowel = (part) => /^[aeiou]/.test(part) || part.startsWith('y:');
+  const isVowel = (part) => /^\+?[aeiou]/.test(part) || part.startsWith('y:');
   return isVowel(parts[at - 1]) || isVowel(parts[at + 1]) ? 'tiger' : 'rabbit';
 }
 
@@ -88,10 +88,13 @@ function changes(a, b) {
 }
 
 // Letters a child may fairly pick for the same sound. "noze" is right by ear, so *nose* must not offer a z.
-const soundsLike = { igh: ['y', 'e'], y: ['i', 'e'], oo: ['u', 'e'], or: ['e', 'a', 'u'], ore: ['a', 'u'], oar: ['e', 'u'], er: ['i', 'u', 'o'], ir: ['e', 'u', 'o'], ur: ['e', 'i', 'o'], c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'], ee: ['a'], ea: ['e'], ai: ['y', 'e'], ay: ['i', 'e'], oa: ['w', 'e'], oe: ['w', 'a'], a: ['o'] };
+const soundsLike = { le: ['e', 'a', 'o', 'u', 'i'], air: ['e', 'y'], are: ['i', 'y'], ear: ['i', 'y'], eer: ['a', 'i', 'y'], kn: ['g'], gn: ['k'], wr: ['h'], igh: ['y', 'e'], y: ['i', 'e'], oo: ['u', 'e'], or: ['e', 'a', 'u'], ore: ['a', 'u'], oar: ['e', 'u'], er: ['i', 'u', 'o'], ir: ['e', 'u', 'o'], ur: ['e', 'i', 'o'], c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'], ee: ['a'], ea: ['e'], ai: ['y', 'e'], ay: ['i', 'e'], oa: ['w', 'e'], oe: ['w', 'a'], a: ['o'] };
 // After an s, p, t and k are said like b, d and g: *spell* sounds like "sbell".
 const afterS = { p: 'b', t: 'd', k: 'g', c: 'g', ck: 'g' };
-const endings = ['es', 'ed', 'ing'];
+const endings = ['es', 'ed', 'ing', 'er', 'est', 'le'];
+/** Whether a word is the one before it with an ending, and the change that ending brings: *hop, hopping*, *ride, riding* and *puppy, puppies*. */
+const withEnding = (before, word) => endings.some((end) => word === before + end || word === before + before.at(-1) + end
+  || (before.endsWith('e') && word === before.slice(0, -1) + end) || (before.endsWith('y') && word === `${before.slice(0, -1)}i${end}`));
 function alsoRight(word) {
   return (partsOf(word) ?? []).flatMap((part, i, parts) => {
     const [, sound] = part.split(':');
@@ -132,7 +135,7 @@ for (const p of patterns) {
   for (const { start, steps } of p.chains) {
     [start, ...steps.map((step) => step.word)].forEach((word, i, chain) => {
       expect(words[word], `${p.id}: chain word ${word} has no parts`);
-      const isEnding = endings.some((end) => word === chain[i - 1] + end || word + end === chain[i - 1])
+      const isEnding = (i && (withEnding(chain[i - 1], word) || withEnding(word, chain[i - 1])))
         || (p.joinsWords && Boolean(joinedTo(chain[i - 1], word)));
       if (i) expect(isEnding || changes(chain[i - 1], word) === 1, `${p.id}: ${chain[i - 1]} to ${word} is not one letter`);
     });
