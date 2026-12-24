@@ -60,7 +60,7 @@ Make the rest with code, from pieces that exist, so that the shape stays the sam
 Each sentence has one right card and three with one thing changed. The place, size and light are the same on all four: put them together with code from single cut-outs.
 What is after "Changes" replaces the thing it differs from. The name of every card is in `content/patterns/`, and its layout is in the layout script (see "How they are made" below).
 
-Of the 226 cards that these sentences use, 172 are drawn for this list. The other 54 exist already or belong to earlier lessons. They are marked "shared": use those.
+Of the 226 cards that these sentences use, 175 are drawn for this list. The other 51 exist already or belong to earlier lessons. They are marked "shared": use those.
 
 Who is who: she is the dog and he is the cat. The baker is the pig in his apron and flat hat, the cook is the same pig, never the moose, and the doctor is the goose in her
 coat. The pig and goose without those clothes are plain animals, so never leave the clothes off a baker, cook or doctor, or put them on anyone else, and never ask a child to tell a cook from a baker.
