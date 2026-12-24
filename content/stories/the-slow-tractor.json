@@ -1,7 +1,7 @@
 {
   "id": "the-slow-tractor",
   "title": "The Slow Tractor",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ch", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "s_end", "open", "ee", "ea", "ai", "ow", "ing_end", "ed_end", "or", "er", "oobook", "rabbit", "tiger", "le", "dbl", "drop_e", "er_est", "y_to_i", "er_end"],

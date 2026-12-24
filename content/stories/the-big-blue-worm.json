@@ -1,7 +1,7 @@
 {
   "id": "the-big-blue-worm",
   "title": "The Big Blue Worm",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "ch", "th", "ng", "start-blends", "end-blends", "ff", "all", "s_end", "open", "ee", "ing_end", "ed_end", "start3", "igh", "ar", "or", "er", "oobook", "aw", "ew", "rabbit", "tiger", "a_start", "dbl", "er_est", "er_end", "er_who", "air", "ear", "wa"],

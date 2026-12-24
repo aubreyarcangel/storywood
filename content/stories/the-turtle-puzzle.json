@@ -1,7 +1,7 @@
 {
   "id": "the-turtle-puzzle",
   "title": "The Turtle Puzzle",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "th", "start-blends", "end-blends", "ff", "nk", "qu", "all", "s_end", "es_end", "open", "ee", "ing_end", "ed_end", "or", "er", "oobook", "ie", "soft_c", "rabbit", "tiger", "le", "dbl"],
