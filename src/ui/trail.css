@@ -2,15 +2,17 @@
   display: flex;
   flex: 1;
   justify-content: center;
-  gap: clamp(0.4rem, 1.4vw, 0.9rem);
+  gap: clamp(0.2rem, 1.4vw, 0.9rem);
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .trail li {
-  flex: none;
-  width: clamp(0.7rem, 2vw, 1rem);
+  /* A long trail on a small phone shrinks its dots to stay on the screen. */
+  flex: 0 1 clamp(0.7rem, 2vw, 1rem);
+  min-width: 0;
   aspect-ratio: 1;
   border-radius: 50%;
   border: 3px solid var(--wood-mid);
