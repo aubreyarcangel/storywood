@@ -83,6 +83,12 @@ describe('sentence content', () => {
       '"wet-cat in bag" may not be shown',
     ],
   ]
+  it('catches one animal as the wrong picture for "it\'s", since children call it *it* too', () => {
+    const its = { ...catOnMat, words: [{ text: "It's" }, ...catOnMat.words.slice(1)] } as Sentence
+    const wrong = [{ ...first, from: "it's", to: "he's", picture: { kind: 'scene', who: 'frog', relation: 'on', place: 'mat' } as const }, second, third]
+    expect(checkSentence({ ...its, wrong }, pieces)).toContain('the picture for "he\'s" also fits "it\'s": frog on mat')
+  })
+
   it.each(broken)('catches %s', (_what, change, problem) => {
     expect(checkSentence({ ...catOnMat, ...change }, pieces)).toContain(problem)
   })
