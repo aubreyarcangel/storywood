@@ -119,6 +119,27 @@ test('hearing the question again puts out the letters of a word that was being s
   await expect(page.locator('[data-sounding]')).toHaveCount(0)
 })
 
+test('the thread around the last word does not cross the tails of its letters', async ({ page }) => {
+  await giveVoice(page)
+  // From the last step, which is the sentence, to the end.
+  await openAfter(page, 'ing_end', 99)
+  await button(page, 'I read it').click()
+  await button(page, 'Next').click()
+  const word = page.locator('.end-word')
+  await expect(word).toHaveText('jumping')
+  const room = await word.evaluate((card) => {
+    const pen = document.createElement('canvas').getContext('2d')!
+    pen.font = getComputedStyle(card).font
+    const { fontBoundingBoxDescent, actualBoundingBoxDescent } = pen.measureText('jumping')
+    const letters = document.createRange()
+    letters.selectNodeContents(card.querySelector('.letters')!.firstElementChild!)
+    const tails = letters.getBoundingClientRect().bottom - fontBoundingBoxDescent + actualBoundingBoxDescent
+    return card.getBoundingClientRect().bottom - tails
+  })
+  // A stitch reaches this far in from the edge.
+  expect(room).toBeGreaterThanOrEqual(10)
+})
+
 test('misses in the pairs still count after the child leaves partway', async ({ page }) => {
   const voice = await giveVoice(page)
   await openAfter(page, 'o_e', 0)

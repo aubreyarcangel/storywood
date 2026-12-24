@@ -129,6 +129,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
 | Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
 | Hearing a question again in the middle of a word left its letters lit | `pattern.spec.ts` |
+| The thread around *jumping* crossed the tails of its letters at the end of a lesson | `pattern.spec.ts` |
 
 ### Building and saving
 
