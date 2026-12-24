@@ -1,13 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Route } from '../app/route'
-import type { ClearingId, Pattern } from '../content/types'
+import type { ClearingId, Pattern, PatternId } from '../content/types'
 import { type Catalog, type Day, type PatternView, type ReadingRecord, hasMet, viewPattern } from '../record'
 import { BackToWood } from '../ui/BackToWood'
 import { placeNames } from '../content/lines'
+import { SETTLE_MS } from '../ui/useSettled'
+import { sayLine, sayWord } from '../voice/speech'
+import { hush, say } from '../voice/voice'
 import { Lantern } from './Lantern'
 import { hasLily, type LanternSpot } from './lanternSpot'
 import { HEIGHT, insideClearing, isCrowded, isTall, WAY_OUT_REACHES } from './layout'
-import { InsideArt, NestArt, PondArt, TileArt } from './pictures'
+import { GoArt, InsideArt, NestArt, PondArt, TileArt } from './pictures'
 import { Tap } from './Tap'
 import { useWidth } from './useWidth'
 import './wood.css'
@@ -29,7 +32,8 @@ interface ClearingProps {
 /** How each creature looked when the child last saw it, so that a new one can be seen to hatch or grow. */
 const lastSeen = new Map<string, PatternView['creature']>()
 
-/** Inside one clearing: a nest for each pattern, and the pond for sentences. */
+/** Inside one clearing: a nest for each pattern, and the pond for sentences. The first tap on a nest says its name, for a child who cannot
+ *  read its tile yet, and the next one opens it. */
 export function Clearing({ clearing, patterns, catalog, childId, record, today, lantern, onGo }: ClearingProps) {
   const width = useWidth()
   // The way out is sized in pixels.
@@ -39,6 +43,20 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
   useEffect(() => {
     for (const { id } of patterns) lastSeen.set(`${childId}/${id}`, viewPattern(record, id, today).creature)
   }, [childId, patterns, record, today])
+
+  const [chosen, setChosen] = useState<PatternId>()
+  const chosenAt = useRef(0)
+  useEffect(() => hush, [])
+  function tapNest(pattern: Pattern) {
+    if (chosen === pattern.id) {
+      // The second tap of a double tap would cut the name off.
+      if (Date.now() - chosenAt.current >= SETTLE_MS) onGo({ place: 'pattern', id: pattern.id })
+      return
+    }
+    chosenAt.current = Date.now()
+    setChosen(pattern.id)
+    void say(sayLine(pattern.spokenName), sayWord(pattern.example))
+  }
 
   // The pond opens on the pattern whose sentence the lantern suggests, or the newest one here that the child has met.
   const suggested = lantern && 'pattern' in lantern ? patterns.find(({ id }) => id === lantern.pattern) : undefined
@@ -72,12 +90,17 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
           const seen = before.get(`${childId}/${pattern.id}`)
           const changed = seen !== undefined && seen !== stage
           return (
-            <Tap key={pattern.id} name={pattern.spokenName} x={at.x} y={at.y} size={size} onTap={() => onGo({ place: 'pattern', id: pattern.id })}>
+            <Tap key={pattern.id} name={pattern.spokenName} x={at.x} y={at.y} size={size} chosen={chosen === pattern.id} onTap={() => tapNest(pattern)}>
               <rect x="-100" y="-145" width="200" height="270" fill="transparent" />
               <NestArt pattern={pattern.id} stage={stage} changed={changed} />
               <g transform="translate(0 44)">
                 <TileArt label={pattern.label} />
               </g>
+              {chosen === pattern.id && (
+                <g transform="translate(66 -84)">
+                  <GoArt />
+                </g>
+              )}
             </Tap>
           )
         })}

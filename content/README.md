@@ -9,6 +9,10 @@ Everything a child reads or hears about words and sentences. `node content/check
   inside one spelling. A word can have both marks (`s u n | f l ow / er`).
 - `tricky-words.json`: words taught by themselves, spelled the same way in `parts`. `odd` holds the letters that do not say what they should.
   A word added after the owner read the file is marked `draft` itself.
+- `tricky-word-practice.json`: how a tricky word comes back on a later day. `others` are three real words it is found beside, all of
+  them readable by the first sentence or story that teaches it, and `tiles` are its
+  letters and one more. No tile may be right by ear: no `e` for *said*. *Two* has none, because *to* sounds the same, so it is only ever found. Every tricky word of two letters or more needs an entry.
+  Until the file is `approved`, no word comes back on the live site.
 - `patterns/<id>.json`: a pattern's lesson, words, pairs, chains, spelling tiles and sentences. A chain step that takes a
   letter away has no decoy. A wrong tile never lands, so a tray never shows a word that is not in the list.
   Spelling tiles lie in the order they are written, so the check reads each tray from both ends for bad words. Read it yourself too.
@@ -18,6 +22,9 @@ Everything a child reads or hears about words and sentences. `node content/check
   `splitsWords` marks the two about beats: `rabbit` for a slash between two consonants, `tiger` for a slash beside one. They have no `graphemes` either: the last beat is their part.
 - `grade` in a pattern is `K`, `1` or `2`, as `docs/pattern-order.md` lists it. `grade-lines.json` holds the buttons that choose grades.
 - `new-clearing-names.json` names the clearings that open after the first twelve patterns.
+- `cheers.json` holds the word shown for a moment when a child finds or spells a word. While it is a draft, the live site shows the sparkles without one.
+- `partOf` in a pattern names the later one that mixes it with others: *short-i* is part of *short-vowels*. See "A pattern that mixes others" in
+  `docs/reading-record.md`. Only the part's own sentences list it in `needs`.
 - `closeWords` in a pattern holds sets for the starting check. A child hears `word`, and `others` are two or three real words
   that only the pattern tells apart from it (*cat*, not *cut* or *cot*). It has its own `approval`. Until that is
   `approved`, or where there are fewer than three sets, the check uses the pairs.
@@ -40,6 +47,12 @@ Everything a child reads or hears about words and sentences. `node content/check
 A picture is a `scene` made from pieces, or `drawn` whole when the sentence is an action. A scene is *in*, *on* or *has*.
 A name such as `wet-cat` or `red-robe` is a variant of a piece.
 
+## American English
+
+`check.mjs` holds the sounds in `words.json`, `tricky-words.json` and the voice's `pronounce.json` to CMUdict, an American dictionary. For a
+word it does not have, look in Merriam-Webster and add it to `LOOKED_UP` in `american.mjs`. The vowels of *hot* and *dog* count as one, because many Americans
+use one for both.
+
 ## Stories
 
 `stories/<id>.json` holds a story, and `stories/lines.json` holds everything else the story activity says.
@@ -49,8 +62,8 @@ no sadness, anger, fear, meanness, danger, loss, or anyone hurt, stuck or left o
 with a happy puzzle, a surprise or a joke.
 
 **Keep talking to a minimum** (the owner, 2026-12-24). Quoted speech is harder for a new reader, so the pages tell what happens.
-New stories have no quoted speech up to pattern 22, and at most two short spoken lines after that. The first six stories came before this.
-*The Note*, *Snake at the Shop* and *The Loud Cave* also came before the patterns for blends. They use a few blends that they do
+Stories have no quoted speech up to pattern 22, and at most two short spoken lines after that.
+*The Note*, *Snake at the Shop* and *The Loud Cave* came before the patterns for blends. They use a few blends that they do
 not list, so they can still be read early.
 
 `check.mjs` holds words to this with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that

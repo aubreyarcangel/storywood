@@ -58,6 +58,37 @@
   transform: scale(0.96);
 }
 
+/* Chosen: a ring of thread around its tile, and the arrow. */
+.tap[aria-pressed='true']:not(:active) .tap-press {
+  transform: scale(1.06);
+}
+
+.tap[aria-pressed='true'] .ring {
+  stroke: var(--lantern-bright);
+  stroke-width: 9;
+}
+
+.go {
+  fill: var(--lantern);
+  stroke: var(--felt-edge);
+  stroke-width: 5;
+  animation: go 280ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.go path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes go {
+  from {
+    transform: scale(0.3);
+  }
+}
+
 .tile-label {
   font: 700 54px var(--font-reading);
   fill: var(--ink);

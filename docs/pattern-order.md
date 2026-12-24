@@ -3,7 +3,7 @@
 **82 patterns, and each is one lesson. The owner approved this list on 2026-12-24**, in place of an earlier one of 55. It goes from short
 words to the end of second grade. Why 82, and what it asks of the app, is in `docs/research/how-many-lessons.md`.
 
-Patterns 1 to 12 are live and in `content/patterns/`. They keep their numbers. 2a to 2d come before 2 when they are made. The rest have no words yet.
+Patterns 1 to 12 are live and in `content/patterns/`. They keep their numbers. 2a to 2d come before 2, which mixes them, and are 1.2 to 1.8 in their files' `order`. The rest have no words yet.
 
 **The rule for a new one:** a lesson teaches one new thing, and has enough words to practice it. Spellings share a lesson only when the
 place in the word says which to use, when the move is the same, or when one is rare and has a partner with the same sound.
@@ -13,10 +13,10 @@ The order only decides what the lantern suggests and which words a sentence may 
 | | Pattern | Such as | Around | Spell Book pages | Note |
 |---|---|---|---|---|---|
 | 1 | short a | cat, map | Kindergarten | new |  |
-| 2a | short i | pig, sit | Kindergarten | new | Not made yet, and can be made last |
-| 2b | short o | dog, hop | Kindergarten | new | Not made yet, and can be made last |
-| 2c | short u | sun, cup | Kindergarten | new | Not made yet, and can be made last |
-| 2d | short e | bed, hen | Kindergarten | new | Not made yet, and can be made last |
+| 2a | short i | pig, sit | Kindergarten | new | Made, and waits for its creature's pictures |
+| 2b | short o | dog, hop | Kindergarten | new | Made, and waits for its creature's pictures |
+| 2c | short u | sun, cup | Kindergarten | new | Made, and waits for its creature's pictures |
+| 2d | short e | bed, hen | Kindergarten | new | Made, and waits for its creature's pictures |
 | 2 | short e, i, o, u mixed | pig, sun | Kindergarten | new | Live as *short e, i, o, u* |
 | 3 | sh | ship, fish | Kindergarten | 6 |  |
 | 4 | magic e with a | cake, snake | First grade | 16 |  |

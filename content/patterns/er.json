@@ -461,6 +461,7 @@
         "turn"
       ],
       "needs": [
+        "short-a",
         "short-vowels",
         "sh",
         "er"
@@ -565,6 +566,7 @@
         "curl"
       ],
       "needs": [
+        "short-a",
         "short-vowels",
         "ch",
         "or",

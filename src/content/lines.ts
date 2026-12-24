@@ -3,6 +3,7 @@ import lessonFile from '../../content/lesson-lines.json'
 import splittingFile from '../../content/splitting-lines.json'
 import gradeFile from '../../content/grade-lines.json'
 import sentenceFile from '../../content/sentence-lines.json'
+import cheerFile from '../../content/cheers.json'
 import newClearings from '../../content/new-clearing-names.json'
 import type { ClearingId, Grade, Word } from './types'
 
@@ -25,6 +26,9 @@ export const splittingLinesApproved = splittingFile.approval === 'approved'
 
 /** The words on buttons. */
 export const buttons = written.buttons
+
+/** Shown after a right answer, and never said. The live site has none until the owner has approved them. */
+export const cheers: readonly string[] = __SHOW_DRAFTS__ || cheerFile.approval === 'approved' ? cheerFile.cheers : []
 
 /** What the starting check and the later checks say. A child hears each, and reads it too. */
 export const checkLines = written.checks

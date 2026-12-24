@@ -11,7 +11,7 @@ Storywood is hosted on Vercel. `vercel.json` holds every setting, so there is no
 - Every other branch gets a preview, which shows drafts. A new project's previews ask for a Vercel sign-in
   ([Vercel](https://vercel.com/docs/deployment-protection)). Leave that on.
 - `npm run drafts` prints what the live site leaves out and what stops it. Draft patterns, sentences, stories, close
-  words, picture pieces and the `teaching` in a pattern (with `lesson-lines.json`) are left out, and so is an approved pattern marked `waitsFor`. Other buttons and spoken lines cannot be, so while one of those files is a draft, no
+  words, picture pieces, building sentences, tricky words coming back, the cheers and the `teaching` in a pattern (with `lesson-lines.json`) are left out, and so is an approved pattern marked `waitsFor`. Other buttons and spoken lines cannot be, so while one of those files is a draft, no
   pattern is approved, or an approved pattern has no approved sentence or is in a clearing whose name is a draft (`content/new-clearing-names.json`), the live build stops with a message. Vercel then keeps
   showing the version before it. `scripts/drafts.ts` holds the rule.
 - The check knows only about words. Pictures and recordings have no `approval`, so ask the owner about those.
@@ -37,5 +37,7 @@ before play starts.
   and starts it once the child is in the wood. It never interrupts an activity, and it waits while progress cannot be saved.
 - An update does not touch saved progress. If its shape changes, raise `VERSION` in `src/record/saved-file.ts` and teach
   `readFile` the older shape in the same change. Never rename the `storywood` key.
+- A part that is only added, such as how tricky words are going, does not raise `VERSION`. An older app opens the file and drops that part when it
+  saves, which costs less than refusing the file and saving nothing.
 - Going back to an older version is safe only if `VERSION` did not change. An older app will not open a newer file, though it
   does not harm it.
