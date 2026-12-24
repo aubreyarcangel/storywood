@@ -1,7 +1,7 @@
 {
   "id": "no-knocking",
   "title": "No Knocking!",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "ch", "th", "ng", "start-blends", "end-blends", "ff", "nk", "wh", "s_end", "open", "ee", "ea", "ai", "ing_end", "ed_end", "y_eye", "ar", "er", "y_ee", "aw", "ew", "ie", "rabbit", "tiger", "a_start", "le", "dbl", "er_est", "er_end", "er_who", "kn", "wr"],
