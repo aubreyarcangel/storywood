@@ -41,6 +41,7 @@ const stand = (x: number, y: number, who: number): Stand => ({ how: 'stand', x, 
 export const waysIn: Readonly<Record<string, Way>> = {
   bag: rim(0.5, 0.16, 0.24, 0.09, 55),
   bath: rim(0.5, 0.3, 0.45, 0.12, 60),
+  bathtub: { ...rim(0.5, 0.3, 0.45, 0.12, 60), piece: 'bath' },
   bed: rim(0.5, 0.44, 0.4, 0, 62),
   box: rim(0.45, 0.67, 0.4, 0, 70),
   // Its windows are small, so they lean out over the sill, and the back of it is off the card.
@@ -66,6 +67,7 @@ export const waysIn: Readonly<Record<string, Way>> = {
   shed: { ...door(0.21, 0.42, 0.62, 0.93), piece: 'shed-open' },
   ship: rim(0.5, 0.7, 0.42, 0.04, 62),
   shop: rim(0.5, 0.74, 0.34, 0, 56),
+  store: { ...rim(0.5, 0.74, 0.34, 0, 56), piece: 'shop' },
   truck: rim(0.73, 0.33, 0.24, 0.02, 45),
   tub: rim(0.5, 0.22, 0.36, 0.2, 68),
   van: window(0.29, 0.18, 0.89, 0.53),
