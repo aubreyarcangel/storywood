@@ -11,6 +11,14 @@ it('leaves kind words that look like negative ones', () => {
   for (const word of ['string', 'sing', 'dishes', 'means', 'class', 'shell', 'skill', 'button', 'hats', 'butter', 'prickly', 'shaggy']) expect(wrongWith(word), word).toBeUndefined()
 })
 
+it('finds royalty, in a line, by a wrong tile and in a tray', () => {
+  for (const word of ['king', 'kings', 'queen', 'prince', 'princess', 'princesses', 'crown', 'crowns', 'castle', 'castles', 'sandcastles']) expect(wrongWith(word), word).toBe('royalty')
+  for (const word of ['kingfisher', 'knight', 'ring', 'kicking', 'crow', 'brown']) expect(wrongWith(word), word).toBeUndefined()
+  expect(wrongWithLine('The king has a crown.')).toHaveLength(2)
+  expect(wrongWithTry('king', real)).toBe('royalty')
+  expect(badInTiles('wing', 'k', ['w', 'k', 'i', 'n', 'g'])).toBe('king')
+})
+
 it('finds words that are negative only together', () => {
   expect(wrongWithLine('"Go away!" said Fox.')).toHaveLength(1)
   expect(wrongWithLine('The hen is stuck in the mud.')).not.toEqual([])

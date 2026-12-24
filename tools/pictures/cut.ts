@@ -53,14 +53,14 @@ async function cutCards(file: string, names: readonly string[], widest: number):
   const boxes = cardsOf(data, width, height, names.length / 2, 2)
   if (!boxes) throw new Error(`${file}: found no straight white gap between its ${names.length} cards`)
   return Promise.all(
-    boxes.map(async (box, i) => {
+    boxes.flatMap((box, i) => (names[i] === '~' ? [] : { box, name: names[i] })).map(async ({ box, name }) => {
       const { data: webp, info: size } = await sharp(data, { raw: { width, height, channels: 4 } })
         .removeAlpha()
         .extract(box)
         .resize({ width: widest, withoutEnlargement: true })
         .webp({ quality: 82 })
         .toBuffer({ resolveWithObject: true })
-      return { file: `${names[i]}.webp`, webp, width: size.width, height: size.height }
+      return { file: `${name}.webp`, webp, width: size.width, height: size.height }
     }),
   )
 }

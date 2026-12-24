@@ -29,6 +29,9 @@ const negative = {
     mess messy hiss trouble problem starve starving homeless poor`,
   'not for a child': `
     beer wine gin rum vodka whisky whiskey drunk booze drug cigar cigarette smoke vape sexy`,
+  // The owner's rule (2026-12-24): "No royalty at all". A knight may stay.
+  royalty: `
+    king queen prince princess crown throne castle sandcastle palace royal royalty`,
 };
 
 /** Two or more words that are only unkind or sad together. */

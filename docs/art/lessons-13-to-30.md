@@ -5,6 +5,8 @@ sentence cards. It is **75 images**. Most hold several pictures, and the app's o
 the layout of each image matters as much as what is in it. It is written to be run more than once: each run makes what is still missing.
 The owner has approved the words and sentences.
 
+**The owner took all royalty out on 2026-12-24.** Any king, queen, crown or sandcastle below is history: its picture was taken out on purpose, so do not make it again.
+
 The owner pastes this:
 
 ```text
