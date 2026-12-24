@@ -43,8 +43,8 @@ test('the words a child makes in a lesson are in their book, today and after the
   await button(page, made[0]!).click()
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe(made[0])
 
-  await page.goto('/#/treehouse')
-  await page.reload()
+  // Another address starts the app again. Reloading a page that has only just opened now and then breaks Safari's engine.
+  await page.goto('/?again#/treehouse')
   await page.getByRole('button', { name: `My words ${made.length} words` }).click()
   await page.locator('.word-page-card').click()
   await expect(page.locator('.word-page .sounded-word')).toHaveText(made)
@@ -59,15 +59,14 @@ test('a child turns the pages, and progress saved before there was a book is kep
     page.evaluate((kept) => localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, current: 'a', children: [{ id: 'a', name: 'Ada', addedOn: '2026-01-01', record: kept }] })), before)
   await page.goto('/')
   await open(record)
-  await page.goto('/#/words')
-  await page.reload()
+  await page.goto('/?1#/words')
   await expect(page.getByText('Make a word and it will live here.')).toBeVisible()
   expect(await saved(page)).toEqual(record)
 
   // A word that has left the lessons since is kept, and not shown. *Cat* is also a word of c or k, which this child has not met.
   const patterns = { 'short-a': pattern, sh: pattern, es_end: pattern }
   await open({ ...record, patterns, wordsMade: { cat: '2026-01-01', ship: '2026-01-02', glasses: '2026-01-03', zebra: '2026-01-03' } })
-  await page.reload()
+  await page.goto('/?2#/words')
   await expect(page.locator('.word-page-card')).toHaveCount(3)
   await page.locator('.word-page-card').first().click()
   await expect(button(page, 'Back')).toBeHidden()
@@ -95,7 +94,6 @@ test('a lesson stopped partway goes on with the chain it was about to ask, not t
     const record = { patterns: { sh }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {}, wordsMade: Object.fromEntries(made.map((word) => [word, today])) }
     localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, current: 'a', children: [{ id: 'a', name: 'Ada', addedOn: today, record }] }))
   }, chains[1]!.steps.map(({ word }) => word))
-  await page.goto('/#/pattern/sh')
-  await page.reload()
+  await page.goto('/?again#/pattern/sh')
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe(`Make ${chains[0]!.steps[0]!.word}.`)
 })

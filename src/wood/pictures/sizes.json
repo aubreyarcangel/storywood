@@ -443,6 +443,54 @@
     "width": 534,
     "height": 588
   },
+  "chimp-hatching": {
+    "width": 323,
+    "height": 423
+  },
+  "chimp-baby": {
+    "width": 377,
+    "height": 463
+  },
+  "chimp-grown": {
+    "width": 489,
+    "height": 600
+  },
+  "dog-hatching": {
+    "width": 379,
+    "height": 423
+  },
+  "dog-baby": {
+    "width": 455,
+    "height": 462
+  },
+  "dog-grown": {
+    "width": 541,
+    "height": 599
+  },
+  "cub-hatching": {
+    "width": 318,
+    "height": 423
+  },
+  "cub-baby": {
+    "width": 388,
+    "height": 463
+  },
+  "cub-grown": {
+    "width": 508,
+    "height": 600
+  },
+  "hen-hatching": {
+    "width": 296,
+    "height": 423
+  },
+  "hen-baby": {
+    "width": 350,
+    "height": 463
+  },
+  "hen-grown": {
+    "width": 410,
+    "height": 600
+  },
   "inside-green": {
     "width": 1536,
     "height": 1024

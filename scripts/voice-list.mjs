@@ -17,7 +17,7 @@ const said = allPatterns
 
 if (!only) {
   const { SOUNDS } = await load('/src/content/sounds.ts')
-  const { checkLines, line, sentenceLines } = await load('/src/content/lines.ts')
+  const { checkLines, line, mixLines, sentenceLines } = await load('/src/content/lines.ts')
   const { buildLines } = await load('/src/content/building.ts')
   const { allPieces } = await load('/src/content/pieces.ts')
   const { allStories, lines: storyLines } = await load('/src/content/stories.ts')
@@ -44,6 +44,7 @@ if (!only) {
       ...tricky.words.map(({ line }) => line),
       ...allSentences.map(({ text }) => text),
       ...Object.values(checkLines),
+      mixLines.begin,
       ...allTrickyWordPractice.flatMap(({ tricky: { word }, others, spelling }) => [
         ...['pairAsk', 'yes', ...(spelling ? ['spellAsk'] : [])].map((name) => line(name, word)),
         ...others.map((other) => line('pairMiss', other)),

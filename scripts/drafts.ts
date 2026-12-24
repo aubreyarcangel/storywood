@@ -4,7 +4,7 @@
  *   npm run drafts
  *
  * A draft pattern, sentence, story, picture piece or `teaching` part of a pattern is left out of the live site, and so are building sentences,
- * tricky words coming back, the reading sheets to print, the cheers after a right answer, the word book and `lesson-lines.json`, which only those parts use. Other buttons and spoken lines cannot be left out,
+ * tricky words coming back, the mix, the reading sheets to print, the cheers after a right answer, the word book and `lesson-lines.json`, which only those parts use. Other buttons and spoken lines cannot be left out,
  * because the screens need them. So while any of those is a draft, no pattern is approved, an approved pattern has no
  * approved sentence, or it is in a clearing whose name is a draft, the live site will not build, and Vercel keeps showing the version
  * before it.
@@ -33,7 +33,7 @@ interface WrittenSentence {
 
 const isPattern = (file: string) => file.startsWith('patterns/')
 /** What the live site can go without. `src/content/` hides it, or for the names of clearings, nothing uses them yet. */
-const OPTIONAL = ['pieces.json', 'cheers.json', 'build-sentences.json', 'tricky-word-practice.json', 'new-clearing-names.json', 'lesson-lines.json', 'reading-sheets.json', 'word-book-lines.json']
+const OPTIONAL = ['pieces.json', 'cheers.json', 'build-sentences.json', 'tricky-word-practice.json', 'new-clearing-names.json', 'lesson-lines.json', 'mix-lines.json', 'reading-sheets.json', 'word-book-lines.json']
 const canBeLeftOut = (file: string) => isPattern(file) || OPTIONAL.includes(file) || (file.startsWith('stories/') && file !== 'stories/lines.json')
 
 export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; stops: string[] } {

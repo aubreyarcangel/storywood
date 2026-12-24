@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { allPatterns, allSentences } from '../../content/patterns'
 import type { Word } from '../../content/types'
 import { wordsToMake } from '../../content/made-words'
-import { shuffle } from '../shuffle'
-import { firstAsking, lastSentence, moveOn, planSteps, stepAfter, type Shuffle } from './plan'
+import { shuffle, type Shuffle } from '../shuffle'
+import { firstAsking, lastSentence, moveOn, planSteps, stepAfter } from './plan'
 import { isSpelled, nextTile, startSpelling, tryTile } from '../questions/spelling'
 
 const [shortA, shortVowels] = allPatterns as [(typeof allPatterns)[0], (typeof allPatterns)[0]]
