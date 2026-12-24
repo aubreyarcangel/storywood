@@ -33,6 +33,43 @@
       "brown"
     ]
   },
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "snow",
+        "letters": "ow",
+        "put": "Drag the o and w into the gap."
+      },
+      {
+        "word": "toe",
+        "letters": "oe",
+        "put": "Drag the o and e into the gap."
+      }
+    ],
+    "hint": "o and w can say oh. o and e can say oh too.",
+    "why": {
+      "low": "It has o and w together, and they say oh.",
+      "lot": "It has o with no w, so the o says ah.",
+      "bowl": "It has o and w together, and they say oh.",
+      "ball": "It has a, l, l, and they say all.",
+      "toe": "It has o and e together, and they say oh.",
+      "top": "It has o with no e, so the o says ah.",
+      "doe": "It has o and e together, and they say oh.",
+      "dot": "It has o with no e, so the o says ah."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have o and e, but they do not say oh. Tap each word to hear it.",
+      "words": {
+        "does": [
+          "oe"
+        ],
+        "shoe": [
+          "oe"
+        ]
+      }
+    }
+  },
   "sounds": [
     "oh"
   ],

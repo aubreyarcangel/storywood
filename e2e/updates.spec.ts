@@ -10,8 +10,21 @@ async function publishNewVersion(page: Page) {
   })
   await page.evaluate(() => Object.assign(window, { oldPage: true }))
 }
+/** The child comes back to the app. Done when the app has read what the site answered, and not only when the answer has come. */
 const comeBack = (page: Page) =>
-  Promise.all([page.waitForResponse((response) => new URL(response.url()).pathname === '/'), page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))])
+  page.evaluate(
+    () =>
+      new Promise<void>((done) => {
+        const text = Response.prototype.text
+        Response.prototype.text = async function () {
+          Response.prototype.text = text
+          const read = await text.call(this)
+          setTimeout(done)
+          return read
+        }
+        document.dispatchEvent(new Event('visibilitychange'))
+      }),
+  )
 const isOldPage = (page: Page) => page.evaluate(() => 'oldPage' in window)
 
 test('a new version waits for the wood, and the child and their progress stay', async ({ page }) => {
@@ -20,7 +33,7 @@ test('a new version waits for the wood, and the child and their progress stay', 
   await page.goto('/#/pattern/short-a')
   await publishNewVersion(page)
   await comeBack(page)
-  await expect(page.getByRole('button', { name: 'cat', exact: true })).toBeVisible()
+  await expect(page.locator('.board')).toBeVisible()
   expect(await isOldPage(page)).toBe(true)
   const saved = await page.evaluate(() => localStorage.getItem('storywood'))
 

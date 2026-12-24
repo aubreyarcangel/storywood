@@ -5,8 +5,8 @@ const approved = (file: string) => ({ file, approval: 'approved' })
 const draft = (file: string) => ({ file, approval: 'draft' })
 
 it('leaves out drafts that can be missing, and builds', () => {
-  const files = [approved('lines.json'), approved('patterns/sh.json'), draft('patterns/ou.json'), draft('stories/a-story.json'), draft('pieces.json')]
-  expect(liveSite(files)).toEqual({ leftOut: ['patterns/ou.json', 'stories/a-story.json', 'pieces.json'], stops: [] })
+  const files = [approved('lines.json'), approved('patterns/sh.json'), draft('patterns/ou.json'), draft('stories/a-story.json'), draft('pieces.json'), draft('build-sentences.json'), draft('cheers.json'), draft('tricky-word-practice.json'), draft('lesson-lines.json')]
+  expect(liveSite(files)).toEqual({ leftOut: ['patterns/ou.json', 'stories/a-story.json', 'pieces.json', 'build-sentences.json', 'cheers.json', 'tricky-word-practice.json', 'lesson-lines.json'], stops: [] })
 })
 
 it('does not build while wording every screen needs is a draft', () => {
@@ -44,7 +44,7 @@ it('leaves out an approved pattern that waits for its pictures, whatever its cle
 
 it('names the draft parts of an approved pattern', () => {
   const sentences = [{ id: 'sh-1', approval: 'approved' }, { id: 'sh-2', approval: 'draft' }, { id: 'sh-3' }]
-  const names = (approval: string) => draftParts('patterns/sh.json', { approval, sentences, closeWords: { approval: 'draft' } }).map(({ file }) => file)
-  expect(names('approved')).toEqual(['patterns/sh.json (sh-2)', 'patterns/sh.json (sh-3)', 'patterns/sh.json (close words)'])
+  const names = (approval: string) => draftParts('patterns/sh.json', { approval, sentences, closeWords: { approval: 'draft' }, teaching: { approval: 'draft' } }).map(({ file }) => file)
+  expect(names('approved')).toEqual(['patterns/sh.json (sh-2)', 'patterns/sh.json (sh-3)', 'patterns/sh.json (close words)', 'patterns/sh.json (teaching)'])
   expect(names('draft')).toEqual([])
 })

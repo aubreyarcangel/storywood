@@ -2,6 +2,7 @@ import type { TrickyWord } from '../content/spellings'
 import { sayLine, sayWord } from '../voice/speech'
 import { HearButton } from './HearButton'
 import { NextButton } from './NextButton'
+import { OddLetters } from './OddLetters'
 import { usePrompt } from './usePrompt'
 
 interface Props {
@@ -16,12 +17,8 @@ export function TrickyWordCard({ tricky: { word, line, oddAt }, onNext }: Props)
   return (
     <section className="question">
       <HearButton onHear={ask} unheard={unheard} />
-      <h1 className="tricky-word reading" aria-label={word.text}>
-        {[...word.text].map((letter, place) => (
-          <span key={place} data-odd={oddAt.includes(place) || undefined}>
-            {letter}
-          </span>
-        ))}
+      <h1 className="tricky-word" aria-label={word.text}>
+        <OddLetters text={word.text} oddAt={oddAt} />
       </h1>
       <div className="next-place">{(heard || unheard) && <NextButton onNext={() => onNext(heard)} />}</div>
     </section>

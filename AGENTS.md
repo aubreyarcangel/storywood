@@ -48,7 +48,7 @@ GitHub's minutes will be limited once this repository is private, so its check r
   not a pass. Only a pull request whose every file is under `docs/`, or another path `check.yml` ignores, needs none.
 - Never add a temporary workflow or use GitHub's Mac machines, which cost ten times as much. Safari's engine runs on your own machine.
 
-`npm run one-page` builds a page, its large pictures and one file of recordings that can be hosted anywhere, in `dist-page/`, to share before there is a live site.
+`npm run one-page` builds a page, its large pictures and a few files of recordings that can be hosted anywhere, in `dist-page/`, to share before there is a live site.
 `npm run drafts` prints what the live site would leave out, and what stops it from going live (`docs/hosting.md`).
 After changing `content/`, record what is new: `tools/voice/README.md`.
 
@@ -56,12 +56,12 @@ After changing `content/`, record what is new: `tools/voice/README.md`.
 |---|---|
 | `src/content/` | The shape of the content (`types.ts`), how a word is written (`word.ts`) and the loaders. Nothing outside this folder opens a file in `content/` |
 | `src/record/` | The reading record's rules, with no screen code (`docs/reading-record.md`). `save.ts` is the only module that saves |
-| `src/voice/` | `say(sayWord(word))`, `saySound`, `sayLine`. It answers whether the child heard it |
+| `src/voice/` | `say(sayWord(word))`, `saySound`, `sayLine`. `saySmoothly` sounds a word out in one stretch, and tells which sound has started. They answer whether the child heard it. `chime.ts` plays the note under it |
 | `src/activities/` | `pattern/`, `sentence/` and `story/`, the `starting-check/`, and `check/` for the later checks. `questions/` is shared. Each takes `ActivityProps` and knows nothing of the others |
 | `src/activities/pieces/` | The cut-out pictures that stories and sentences share, by name |
-| `src/children/` | Choosing and adding a child, and the page for grown-ups: names, removing, backup |
+| `src/children/` | Choosing and adding a child, and the page for grown-ups: names, how each child is doing, removing, backup |
 | `src/wood/` | The wood |
-| `src/ui/` | Shared pieces, such as `SoundedWord`, and the colors, felt and sizes in `base.css`. Patterns and later checks sit in the pattern's own clearing (`StepsScreen`). There and in sentences, words to read go on felt and letters and words to move on maple |
+| `src/ui/` | Shared pieces, such as `SoundedWord`, `celebrate(around)` for a right answer about a word, and the colors, felt and sizes in `base.css`. Patterns and later checks sit in the pattern's own clearing (`StepsScreen`). There and in sentences, words to read go on felt and letters and words to move on maple |
 | `src/app/` | Joins them together: addresses, the catalog the rules read, and what activities report going into the record |
 | `tools/pictures/` | `npm run pictures` cuts sheets of made pictures into pieces with see-through backgrounds, `npm run felt` makes the felt and thread behind the words, and `npm run icon` makes the home screen icon |
 

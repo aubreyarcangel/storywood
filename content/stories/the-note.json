@@ -4,22 +4,22 @@
   "approval": "approved",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou"],
-  "trickyWords": ["the", "a", "and", "his", "to", "was", "said", "you", "are"],
+  "trickyWords": ["the", "a", "and", "his", "to", "was"],
   "pages": [
-    { "text": "Fox got up and went out. A note was on the house. \"Run to the gate,\" said the note.", "picture": "A fox on the doorstep of a cozy house reads a note pinned to the wall" },
-    { "text": "Fox ran to the gate. Fox found a note. \"Hop to the rose,\" it said.", "picture": "The fox finds a second note tied to a garden gate" },
-    { "text": "Hop, hop, hop! A note was on the rose. \"Dig at the log,\" it said.", "picture": "The fox hops up to a big rose with a note on its stem" },
+    { "text": "Fox got up and went out. A note was on the house. It sent Fox to the gate.", "picture": "A fox on the doorstep of a cozy house reads a note pinned to the wall" },
+    { "text": "Fox ran to the gate. Fox found a note. It sent Fox to the rose.", "picture": "The fox finds a second note tied to a garden gate" },
+    { "text": "Hop, hop, hop! A note was on the rose. It sent Fox to dig at the log.", "picture": "The fox hops up to a big rose with a note on its stem" },
     { "text": "Fox dug and dug. Fox found a box. It had a red hat in it!", "picture": "Beside a log, the fox lifts a red party hat out of a box" },
-    { "text": "And it had a note in it! \"Set the hat on. Run to the shed,\" it said.", "picture": "The fox, wearing the red hat, reads the next note" },
-    { "text": "Fox ran to the shed. It was shut. \"Shout YES,\" said the note on the shed.", "picture": "The fox in its red hat reads a note on the door of a garden shed with ribbons on it" },
-    { "text": "\"YES!\" said Fox. Out came Pig! Out came Cow! Out came Mouse!", "picture": "Three friends in party hats burst out of the shed, laughing" },
-    { "text": "\"You found us!\" said Pig. Cow had a big cake. It had a fox on it!", "picture": "The cow holds a big cake with a little sugar fox on top" },
+    { "text": "Fox had the hat on. And the box had a note in it! It sent Fox to the shed.", "picture": "The fox, wearing the red hat, reads the next note" },
+    { "text": "Fox ran to the shed. It was shut. The note on the shed got Fox to shout!", "picture": "The fox in its red hat reads a note on the door of a garden shed with ribbons on it" },
+    { "text": "Fox gave a big shout. Out came Pig! Out came Cow! Out came Mouse!", "picture": "Three friends in party hats burst out of the shed, laughing" },
+    { "text": "And Cow had a big cake. It had a fox on it!", "picture": "The cow holds a big cake with a little sugar fox on top" },
     { "text": "Fox had cake. Pig and Cow had cake. Mouse got cake on his nose!", "picture": "The friends eat cake in the garden and the mouse has a dab of icing on its nose" },
-    { "text": "Now Fox made a note. \"You are fun,\" it said.", "picture": "The fox holds up a note to its beaming friends" }
+    { "text": "Now Fox made a note. It sent a hug to Pig, Cow and Mouse!", "picture": "The fox holds up a note to its beaming friends" }
   ],
   "questions": [
     { "ask": "What was in the box?", "answer": "hat", "wrong": ["rose", "bone", "cake"] },
     { "ask": "Where were Pig, Cow and Mouse?", "answer": "shed", "wrong": ["bed", "box", "log"] },
-    { "ask": "What did Cow have?", "answer": "cake", "wrong": ["hat", "box", "rose"] }
+    { "ask": "What did Cow have?", "answer": "cake", "wrong": ["bone", "box", "rose"] }
   ]
 }

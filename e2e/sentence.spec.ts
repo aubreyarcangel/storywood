@@ -72,9 +72,8 @@ test('the voice answers a child who tapped a word for help', async ({ page }) =>
   await expect.poll(voice.spoken).toContain('Look at this word again.')
 })
 
-/** Misreads *mat*, after tapping it for help or not, and says how many misreadings of short a that left. */
-async function misreadMat(page: Page, withHelp: boolean): Promise<number> {
-  await giveVoice(page)
+/** Starts with a child who has met short a. */
+async function meetShortA(page: Page) {
   await page.addInitScript(() => {
     const day = '2026-01-01'
     const shortA = {
@@ -85,6 +84,12 @@ async function misreadMat(page: Page, withHelp: boolean): Promise<number> {
     const children = [{ id: 'x', name: 'Ada', addedOn: day, record }]
     localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
   })
+}
+
+/** Misreads *mat*, after tapping it for help or not, and says how many misreadings of short a that left. */
+async function misreadMat(page: Page, withHelp: boolean): Promise<number> {
+  await giveVoice(page)
+  await meetShortA(page)
   await openSentence(page)
   await expect(page.getByRole('button', { name: 'I read it!' })).toBeEnabled()
   // Both taps at once, so that "I read it!" cuts the word short.
@@ -111,7 +116,7 @@ test('two misses sound the word out and light the answer', async ({ page }) => {
   await picture(page, 'The rat is on the mat.').click()
   await picture(page, 'The cat is on the hat.').click()
   await expect(picture(page, RIGHT)).toHaveClass(/is-glowing/)
-  await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual(['/m/', '/a/', '/t/', 'mat'])
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['/m-a-t/', 'mat'])
 })
 
 test('a double tap on Next does not skip the reading', async ({ page }) => {
@@ -142,6 +147,93 @@ test('a child makes a silly sentence, changes it, and goes back to reading', asy
   await expect(page.getByText('In or on?')).toBeVisible()
   await page.getByRole('button', { name: 'Back to reading' }).click()
   await expect(page.getByRole('button', { name: 'I read it!' })).toBeVisible()
+})
+
+/** Reads the first sentence right. The next one, "The cat has a hat.", is to build. */
+async function openBuilding(page: Page) {
+  await meetShortA(page)
+  await openSentence(page)
+  await page.getByRole('button', { name: 'I read it!' }).click()
+  await picture(page, RIGHT).click()
+  await page.getByRole('button', { name: 'Next' }).click()
+  for (const word of ['has', 'a']) {
+    await expect(page.getByRole('heading', { name: word, exact: true })).toBeVisible()
+    await page.getByRole('button', { name: 'Next' }).click()
+  }
+  await expect(page.locator('.word-tray .tile')).toHaveCount(6)
+  // They wait out a double tap first.
+  await page.waitForTimeout(600)
+}
+
+const tile = (page: Page, word: string) => page.locator('.word-tray .tile:not([data-gone])').filter({ hasText: new RegExp(`^${word}$`) })
+const extraTile = (page: Page) => page.locator('.word-tray .tile').filter({ hasText: /^(ham|bag)$/ })
+
+test('a child builds a sentence, puts in the wrong word twice, and is shown the right one', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openBuilding(page)
+  await expect.poll(voice.spoken).toContain('Make the sentence for this picture.')
+  await expectReadable(page)
+  for (const word of ['The', 'cat', 'has', 'a']) await tile(page, word).click()
+  await extraTile(page).click()
+  await expect(page.locator('.placed-word[data-wrong]')).toHaveCount(1)
+  await expect.poll(voice.spoken).toContain('Look at the picture again.')
+
+  // The right start stays.
+  await expect(page.locator('.placed-word')).toHaveText(['The', 'cat', 'has', 'a'])
+  await expect(page.locator('.tile[data-hinted]')).toHaveCount(0)
+  await extraTile(page).click()
+  await expect(page.locator('.tile[data-hinted]')).toHaveText('hat')
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['/h-a-t/', 'hat'])
+  await tile(page, 'hat').click()
+
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('The cat has a hat.')
+  await expect(page.locator('.sentence-line')).toBeVisible()
+  await expectReadable(page)
+  const record = await page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record)
+  expect(record.sentences['short-a-2'].lastReadOn).toBeTruthy()
+  expect(record.sentences['short-a-2'].rightOn).toBeUndefined()
+
+  // Then one to read again.
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.locator('.word-tray')).toHaveCount(0)
+})
+
+test('the first answer stands when a child makes a silly sentence before trying again', async ({ page }) => {
+  await giveVoice(page)
+  await openBuilding(page)
+  for (const word of ['The', 'cat', 'has', 'a']) await tile(page, word).click()
+  await extraTile(page).click()
+  await page.getByRole('button', { name: 'Make a silly sentence' }).click()
+  await page.getByRole('button', { name: 'Back to reading' }).click()
+  await expect(page.locator('.placed-word')).toHaveCount(0)
+  await page.waitForTimeout(600)
+  for (const word of ['The', 'cat', 'has', 'a', 'hat']) await tile(page, word).click()
+  await expect(page.locator('.sentence-line')).toBeVisible()
+  const { sentences } = await page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record)
+  expect(sentences['short-a-2'].rightOn).toBeUndefined()
+})
+
+test('a word can be dragged to the sentence, and tapped to take it back', async ({ page }) => {
+  await giveVoice(page)
+  await openBuilding(page)
+  const from = (await tile(page, 'cat').boundingBox())!
+  const to = (await page.locator('.word-board').boundingBox())!
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 5 })
+  await page.mouse.up()
+  await expect(page.locator('.placed-word')).toHaveText(['cat'])
+  await page.locator('.placed-word').click()
+  await expect(page.locator('.placed-word')).toHaveCount(0)
+  await expect(tile(page, 'cat')).toBeVisible()
+})
+
+test('everything for building a sentence shows at once', async ({ page }) => {
+  await giveVoice(page)
+  await openBuilding(page)
+  const bottom = await page.locator('.build-sentence').evaluate((all) => all.getBoundingClientRect().bottom)
+  expect(bottom).toBeLessThanOrEqual(await page.evaluate(() => innerHeight))
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
 
 test('nothing runs off the side of the screen', async ({ page }) => {

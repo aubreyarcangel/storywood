@@ -16,7 +16,7 @@ interface Props {
   onHelped?: () => void
 }
 
-/** A word a child can tap to hear sounded out, one spelling at a time, and then said whole. */
+/** A word a child can tap to hear sounded out in one stretch, and then said whole. */
 export function SoundedWord({ word, lit, shown, firstTry, onSounded, onHelped }: Props) {
   const { sounding, soundOut, settle } = useSoundOut()
   const taps = useRef(0)

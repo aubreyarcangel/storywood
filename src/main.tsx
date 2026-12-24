@@ -6,9 +6,11 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './app/App'
 import { keepUpToDate } from './app/updates'
+import { readyChimeOnTap } from './voice/chime'
 import { stopWhenHidden, wakeOnFirstTap } from './voice/voice'
 
 wakeOnFirstTap()
+readyChimeOnTap()
 stopWhenHidden()
 keepUpToDate()
 

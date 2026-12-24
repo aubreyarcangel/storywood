@@ -32,6 +32,39 @@
       "spread"
     ]
   },
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "set",
+        "word": "seat",
+        "put": "Drag the a in, after the e.",
+        "away": "Take the a away."
+      }
+    ],
+    "hint": "e and a together say ee.",
+    "why": {
+      "seat": "It has e and a together, and they say ee.",
+      "neat": "It has e and a together, and they say ee.",
+      "seal": "It has e and a together, and they say ee.",
+      "bean": "It has e and a together, and they say ee.",
+      "set": "It has e with no a, so the e says eh.",
+      "net": "It has e with no a, so the e says eh.",
+      "sell": "It has e with no a, so the e says eh.",
+      "bin": "It has i in the middle, and i says ih."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have e and a, but they say ay. Tap each word to hear it.",
+      "words": {
+        "great": [
+          "ea"
+        ],
+        "break": [
+          "ea"
+        ]
+      }
+    }
+  },
   "sounds": [
     "ee"
   ],
