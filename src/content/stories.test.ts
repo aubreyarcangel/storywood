@@ -12,6 +12,8 @@ const NOT_HAPPY = new Set(
 )
 /** Letters a child knows before the first pattern. */
 const KNOWN_LETTERS = new Set('b c d f g h j k l m n p r s se t v w x y z'.split(' '))
+/** Written before the limit on talking in content/README.md. Add no new story here. */
+const TALKS_FREELY = new Set(['the-cake', 'the-loud-cave', 'got-you', 'hop-in', 'the-note', 'snake-at-the-shop'])
 
 const graphemes = (text: string) => graphemesOf(spelled(text))
 
@@ -42,6 +44,12 @@ describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_
     const asked = story.questions.map((question) => question.ask)
     const words = [story.title, ...story.pages.map((page) => page.text), ...asked].join(' ').toLowerCase().match(/[a-z]+/g) ?? []
     expect(words.filter((word) => NOT_HAPPY.has(word))).toEqual([])
+  })
+
+  it.skipIf(TALKS_FREELY.has(story.id))('keeps talking to a minimum', () => {
+    const lastLesson = Math.max(...patterns.filter(({ id }) => story.patterns.includes(id)).map(({ order }) => order))
+    const spoken = story.pages.flatMap((page) => page.text.match(/["“][^"”]*["”]/g) ?? [])
+    expect(spoken.length, spoken.join(' ')).toBeLessThanOrEqual(lastLesson <= 22 ? 0 : 2)
   })
 
   it('gives every page back unchanged from its words', () => {

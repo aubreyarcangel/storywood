@@ -4,8 +4,8 @@ A phonics and reading app for early elementary children (kindergarten to about s
 inspired by three earlier web games: Spell Book, Story Time and Word Magic. What each one does, and what is worth
 carrying over, is in `docs/research/source-games.md`. Take ideas from them, not code.
 
-**Status:** building the first version. The owner approved `docs/plan.md` on 2026-12-23. It holds every decision from the
-design interview, so read it first.
+**Status:** live. Every merge to the default branch publishes (`docs/hosting.md`). `docs/plan.md` holds the decisions from the design
+interview, so read it first. `docs/pattern-order.md` is the approved list of lessons.
 
 ## Rules
 
@@ -20,6 +20,20 @@ design interview, so read it first.
   1. Run `node content/check.mjs`. It fails on negative and rude words, and on those a wrong tile makes.
   2. Read every new line, wrong answer and picture through yourself, against "Read it through" in `content/README.md`. The check cannot see meaning.
   3. Fix what you find, then say in the hand-back that you did both, and what you changed.
+
+## Before the owner reads new content
+
+1. The three steps above are done.
+2. An agent that did not write it goes through `docs/content-review.md`.
+3. The fixes are in. The ask says what changed since the owner last read it.
+
+## Before a merge
+
+- The owner said yes to this pull request.
+- The `code-review` skill has covered the whole branch. Each finding is fixed, or listed in the pull request with the reason.
+- The `pr` skill wrote the description, with screenshots of anything a person will see change.
+- The run named `check` passed on the last commit. Every push to an open pull request starts one, so do the rest of the testing on
+  your own machine and open the pull request when the work is finished. Safari's engine runs once, there, just before the merge.
 
 ## Code
 
@@ -51,6 +65,7 @@ After changing `content/`, record what is new: `tools/voice/README.md`.
 
 Skills live in `.agents/skills/`, where any agent can read them. Claude Code finds the same files through links in
 `.claude/skills/`. If your agent does not discover skills by itself, open `.agents/skills/<name>/SKILL.md` and follow it.
+Some start only when a person asks, and your skill tool may call them unknown. When the owner asks for one, follow its file the same way.
 Sources, versions and how to update them are in `third_party/README.md`.
 
 - **Engineering:** Matt Pocock's set. `ask-matt` says which one fits.
