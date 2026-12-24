@@ -327,7 +327,7 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "fox",
+        "who": "dog",
         "relation": "in",
         "place": "truck"
       },
@@ -337,7 +337,7 @@
           "to": "we're",
           "picture": {
             "kind": "scene",
-            "who": "foxes",
+            "who": "dogs",
             "relation": "in",
             "place": "truck"
           }
@@ -347,7 +347,7 @@
           "to": "van",
           "picture": {
             "kind": "scene",
-            "who": "fox",
+            "who": "dog",
             "relation": "in",
             "place": "van"
           }
@@ -357,7 +357,7 @@
           "to": "shop",
           "picture": {
             "kind": "scene",
-            "who": "fox",
+            "who": "dog",
             "relation": "in",
             "place": "shop"
           }
@@ -446,16 +446,6 @@
       "wrong": [
         {
           "from": "it's",
-          "to": "he's",
-          "picture": {
-            "kind": "scene",
-            "who": "frog",
-            "relation": "on",
-            "place": "slide"
-          }
-        },
-        {
-          "from": "it's",
           "to": "they're",
           "picture": {
             "kind": "scene",
@@ -472,6 +462,16 @@
             "who": "kite",
             "relation": "on",
             "place": "sled"
+          }
+        },
+        {
+          "from": "slide",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "kite",
+            "relation": "on",
+            "place": "bench"
           }
         }
       ]

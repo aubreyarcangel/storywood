@@ -494,7 +494,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | He's on the bike. | we're, slide, sled |
 | She's in the truck. | we're, van, shop |
 | They're on the sled. | he's, bench, slide |
-| It's on the slide. | he's, they're, sled |
+| It's on the slide. | they're, sled, bench |
 | We're in the boat. | he's, bus, tent |
 | We'll nap in the tent. | I'll, sing, bus |
 | We'll go down the slide. | I'll, hill, path |
