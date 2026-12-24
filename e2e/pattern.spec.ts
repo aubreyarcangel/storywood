@@ -106,6 +106,19 @@ test('a child hears the words that break the rule', async ({ page }) => {
   await expect(button(page, 'Next')).toBeVisible()
 })
 
+test('hearing the question again puts out the letters of a word that was being sounded out', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openAfter(page, 'o_e', 0)
+  const card = page.locator('.word-card')
+  await expect(card.first()).toHaveAttribute('aria-disabled', 'false')
+  const asked = /^Tap (\w+)\.$/.exec((await voice.spoken()).at(-1)!)![1]!
+  await voice.stopAt(5000)
+  await card.filter({ hasNotText: new RegExp(`^${asked}$`) }).click()
+  await expect(page.locator('[data-sounding]')).not.toHaveCount(0)
+  await button(page, 'Hear it again').click()
+  await expect(page.locator('[data-sounding]')).toHaveCount(0)
+})
+
 test('misses in the pairs still count after the child leaves partway', async ({ page }) => {
   const voice = await giveVoice(page)
   await openAfter(page, 'o_e', 0)

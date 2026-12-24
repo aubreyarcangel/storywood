@@ -11,7 +11,8 @@ venv/bin/python tools/voice/record.py list.tsv
 ```
 
 It needs Python 3.12 or older, because of misaki. Run the last two after any change to `content/`. They record only what is new, delete what is no longer said, and write
-`src/voice/clips.json`, which the app reads. Until then the device's own voice says anything that has no recording.
+`src/voice/clips.json` and `src/voice/smooth.json`, which the app reads. Until then the device's own voice says a word or a line that has no
+recording, a letter sound is silent, and a word is sounded out one recorded sound at a time.
 The first run downloads the model (about 340 MB).
 
 - **Letter sounds.** Kokoro cannot say one sound alone: asked for "sss" it adds a vowel in front, and a vowel swoops and
