@@ -93,6 +93,7 @@
   border: 2px solid var(--pattern);
   border-radius: 1rem;
   background: var(--page-raised);
+  color: var(--ink);
 }
 
 .who-is-reading {

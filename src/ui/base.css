@@ -1,5 +1,6 @@
 /* Felt and wood, the look the owner chose. The colors are sampled from `docs/art/looks/felt/`: spruce and plum wool, sky,
-   mustard thread and maple. Change a value here, and every activity follows. */
+   mustard thread and maple. Change a value here, and every activity follows.
+   A card sets its text color along with its background. Otherwise its letters take the color of the page it is put on, and vanish. */
 :root {
   --wood-deep: #1d4237;
   --wood-mid: #2f6350;

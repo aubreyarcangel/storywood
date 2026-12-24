@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { giveVoice } from './fakeVoice'
+import { expectReadable } from './readable'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 
@@ -45,11 +46,21 @@ async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, look: (
       await expect(screen.locator('[data-ready]')).toBeVisible({ timeout: 4000 })
       await lookOnce('read')
       const words = screen.locator('.read-word')
+      // A word must first be there to try, and only later be ready to check.
+      await screen.locator('.read-words').evaluate((list) => {
+        const tried = new Set([list.querySelector('[data-ready]')])
+        new MutationObserver(() => {
+          const now = list.querySelector('[aria-current]')
+          if (now?.hasAttribute('data-ready') && !tried.has(now)) list.setAttribute('data-too-soon', now.textContent!)
+          tried.add(now)
+        }).observe(list, { attributes: true, subtree: true, attributeFilter: ['aria-current', 'data-ready'] })
+      })
       for (let i = 0; i < (await words.count()); i++) {
         await expect(words.nth(i)).toHaveAttribute('data-ready', 'true', { timeout: 4000 })
         await words.nth(i).click()
         await expect(words.nth(i)).toHaveAttribute('data-read', 'true')
       }
+      await expect(screen.locator('[data-too-soon]')).toHaveCount(0)
       await button(page, 'Next').click()
     } else if (await screen.locator('.tricky-word').isVisible()) {
       await lookOnce('tricky')
@@ -93,8 +104,10 @@ test('a child plays short a from the lesson to the sentence', async ({ page }, i
     if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-${name}.png` })
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
     expect(wide, `${name} is wider than the screen`).toBeLessThanOrEqual(0)
+    await expectReadable(page, name)
   })
   await expect(page.getByRole('heading', { name: 'You did it!' })).toBeVisible()
+  await expectReadable(page)
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-end.png` })
   expect(problems).toEqual([])
 

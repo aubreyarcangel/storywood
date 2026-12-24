@@ -1,6 +1,6 @@
 {
   "id": "th",
-  "approval": "draft",
+  "approval": "approved",
   "order": 9,
   "label": "th",
   "spokenName": "t and h together.",
@@ -61,7 +61,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "bath",

@@ -2,6 +2,7 @@ import { readdirSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
+import { expectReadable } from './readable'
 import { MOST_STARTING_QUESTIONS } from '../src/record/starting-check'
 
 const savedChildren = (page: Page) =>
@@ -22,6 +23,7 @@ test('a new child answers the starting check by ear, and it finds what they have
     await page.getByRole('button', { name: word, exact: true }).click()
   }
   await expect(thanks).toBeVisible()
+  await expectReadable(page)
   await page.locator('.big-button').click()
   await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
   const { patterns: found } = (await savedChildren(page))[0].record
@@ -90,5 +92,6 @@ test('a grown-up is told when the device will not save, and play goes on', async
   })
   await addChild(page, 'Ada')
   await expect(page.getByRole('alert')).toContainText('not saving progress')
+  await expectReadable(page)
   await expect(page.getByRole('button', { name: 'Short vowels' })).toBeVisible()
 })

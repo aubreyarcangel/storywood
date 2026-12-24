@@ -1,5 +1,5 @@
 /**
- * The wood's pictures: felt and carved wood, cut out of `docs/art/wood/` by `npm run pictures`. Each piece is drawn around
+ * The wood's pictures: felt and carved wood, cut out of the sheets in `docs/art/` by `npm run pictures`. Each piece is drawn around
  * the point where it stands, so `layout.ts` decides where and this file decides how big.
  */
 import type { ReactNode } from 'react'
@@ -24,7 +24,7 @@ const LANDS: Record<ClearingId, Land> = {
 
 /** Fetches what the other screens show, so that a clearing is not empty for a moment when a child walks in. */
 export function fetchAhead(clearings: Iterable<ClearingId>) {
-  new Image().src = fileOf('treehouse-inside')
+  new Image().src = fileOf('treehouse-room')
   for (const clearing of clearings) new Image().src = fileOf(`inside-${LANDS[clearing]}`)
 }
 

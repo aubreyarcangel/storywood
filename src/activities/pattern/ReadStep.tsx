@@ -22,14 +22,15 @@ interface Props {
 export function ReadStep({ words, lit, onDone }: Props) {
   const { heard, unheard, ask } = usePrompt(sayLine(line('readAsk')))
   const [read, setRead] = useState(0)
-  const [ready, setReady] = useState(false)
+  // Which word may be checked, so that the next one never starts out ready.
+  const [readyAt, setReadyAt] = useState<number>()
+  const ready = readyAt === read
   const [early, setEarly] = useState(0)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     if (!heard) return
-    setReady(false)
-    const wait = setTimeout(() => setReady(true), TRY_FIRST_MS)
+    const wait = setTimeout(() => setReadyAt(read), TRY_FIRST_MS)
     return () => clearTimeout(wait)
   }, [heard, read])
 
