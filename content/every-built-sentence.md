@@ -405,4 +405,4 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The queen is asleep in the train. | awake, car |
 | The pig is awake on the log. | asleep, rock |
 | The dog ran around the tree. | up, tent |
-| The mouse ran across the bridge. | under, log |
+| The mouse ran across the bridge. | under, beach |
