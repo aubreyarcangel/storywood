@@ -1,0 +1,843 @@
+{
+  "id": "y_eye",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 33,
+  "grade": "1",
+  "label": "my",
+  "spokenName": "y at the end.",
+  "clearing": "long-vowels",
+  "example": "fly",
+  "graphemes": [
+    "y"
+  ],
+  "source": "Spell Book, where the owner approved it, without cry and shy. New here: flying, trying, drying, one word pair and the sentences",
+  "lesson": {
+    "lines": [
+      "At the end of a short word, y says I: my."
+    ],
+    "words": [
+      "my",
+      "fly",
+      "sky"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "my",
+        "letters": "y",
+        "put": "Drag the y into the gap."
+      },
+      {
+        "word": "fly",
+        "letters": "y",
+        "put": "Drag the y into the gap."
+      }
+    ],
+    "hint": "At the end of a short word, y says I.",
+    "why": {
+      "my": "The y is at the end, so it says I.",
+      "me": "The e is at the end, so it says its name.",
+      "by": "The y is at the end, so it says I.",
+      "be": "The e is at the end, so it says its name.",
+      "try": "The y is at the end, so it says I.",
+      "tree": "It has e and e together, and they say ee.",
+      "fry": "The y is at the end, so it says I.",
+      "free": "It has e and e together, and they say ee."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "igh"
+  ],
+  "words": [
+    "my",
+    "by",
+    "fly",
+    "try",
+    "dry",
+    "fry",
+    "sky",
+    "why",
+    "spy",
+    "flying",
+    "trying",
+    "drying"
+  ],
+  "pairs": [
+    {
+      "word": "my",
+      "other": "me"
+    },
+    {
+      "word": "by",
+      "other": "be"
+    },
+    {
+      "word": "try",
+      "other": "tree"
+    },
+    {
+      "word": "fry",
+      "other": "free"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "fly",
+        "others": [
+          "flow",
+          "flea",
+          "flag"
+        ]
+      },
+      {
+        "word": "my",
+        "others": [
+          "me",
+          "may",
+          "am"
+        ]
+      },
+      {
+        "word": "try",
+        "others": [
+          "tree",
+          "tray",
+          "train"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "fry",
+      "steps": [
+        {
+          "word": "fly",
+          "decoy": "m"
+        },
+        {
+          "word": "flying",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "dry",
+      "steps": [
+        {
+          "word": "try",
+          "decoy": "g"
+        },
+        {
+          "word": "trying",
+          "decoy": "p"
+        }
+      ]
+    },
+    {
+      "start": "sky",
+      "steps": [
+        {
+          "word": "spy",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "my",
+      "steps": [
+        {
+          "word": "by",
+          "decoy": "z"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "my",
+      "tiles": [
+        "y",
+        "m",
+        "n"
+      ]
+    },
+    {
+      "word": "by",
+      "tiles": [
+        "y",
+        "b",
+        "o"
+      ]
+    },
+    {
+      "word": "fly",
+      "tiles": [
+        "y",
+        "f",
+        "l",
+        "m"
+      ]
+    },
+    {
+      "word": "try",
+      "tiles": [
+        "t",
+        "z",
+        "r",
+        "y"
+      ]
+    },
+    {
+      "word": "dry",
+      "tiles": [
+        "y",
+        "r",
+        "d",
+        "u"
+      ]
+    },
+    {
+      "word": "fry",
+      "tiles": [
+        "y",
+        "r",
+        "n",
+        "f"
+      ]
+    },
+    {
+      "word": "sky",
+      "tiles": [
+        "k",
+        "o",
+        "s",
+        "y"
+      ]
+    },
+    {
+      "word": "why",
+      "tiles": [
+        "o",
+        "h",
+        "w",
+        "y"
+      ]
+    },
+    {
+      "word": "spy",
+      "tiles": [
+        "s",
+        "m",
+        "y",
+        "p"
+      ]
+    },
+    {
+      "word": "flying",
+      "tiles": [
+        "g",
+        "l",
+        "i",
+        "n",
+        "u",
+        "f",
+        "y"
+      ]
+    },
+    {
+      "word": "trying",
+      "tiles": [
+        "y",
+        "z",
+        "g",
+        "n",
+        "t",
+        "r",
+        "i"
+      ]
+    },
+    {
+      "word": "drying",
+      "tiles": [
+        "y",
+        "i",
+        "g",
+        "n",
+        "u",
+        "r",
+        "d"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "y_eye-1",
+      "approval": "approved",
+      "text": "The kite is in the sky.",
+      "pattern": "y_eye",
+      "patternWords": [
+        "sky"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "start-blends",
+        "y_eye"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kite",
+        "relation": "in",
+        "place": "sky"
+      },
+      "wrong": [
+        {
+          "from": "kite",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "cake",
+            "relation": "in",
+            "place": "sky"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "bike",
+          "picture": {
+            "kind": "scene",
+            "who": "bike",
+            "relation": "in",
+            "place": "sky"
+          }
+        },
+        {
+          "from": "sky",
+          "to": "sink",
+          "picture": {
+            "kind": "scene",
+            "who": "kite",
+            "relation": "in",
+            "place": "sink"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_eye-2",
+      "approval": "approved",
+      "text": "The fly is on my cake.",
+      "pattern": "y_eye",
+      "patternWords": [
+        "fly",
+        "my"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "y_eye"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fly",
+        "relation": "on",
+        "place": "cake"
+      },
+      "wrong": [
+        {
+          "from": "fly",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "cake"
+          }
+        },
+        {
+          "from": "fly",
+          "to": "flag",
+          "picture": {
+            "kind": "scene",
+            "who": "flag",
+            "relation": "on",
+            "place": "cake"
+          }
+        },
+        {
+          "from": "cake",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "fly",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_eye-3",
+      "approval": "approved",
+      "text": "The fly has a hat.",
+      "pattern": "y_eye",
+      "patternWords": [
+        "fly"
+      ],
+      "needs": [
+        "short-a",
+        "start-blends",
+        "y_eye"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fly",
+        "relation": "has",
+        "place": "hat"
+      },
+      "wrong": [
+        {
+          "from": "fly",
+          "to": "fish",
+          "picture": {
+            "kind": "scene",
+            "who": "fish",
+            "relation": "has",
+            "place": "hat"
+          }
+        },
+        {
+          "from": "fly",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "has",
+            "place": "hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "fly",
+            "relation": "has",
+            "place": "cup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_eye-4",
+      "approval": "approved",
+      "text": "The owl is in the sky.",
+      "pattern": "y_eye",
+      "patternWords": [
+        "sky"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "y_eye"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "owl",
+        "relation": "in",
+        "place": "sky"
+      },
+      "wrong": [
+        {
+          "from": "owl",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "in",
+            "place": "sky"
+          }
+        },
+        {
+          "from": "sky",
+          "to": "ship",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "in",
+            "place": "ship"
+          }
+        },
+        {
+          "from": "sky",
+          "to": "sink",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "in",
+            "place": "sink"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_eye-5",
+      "approval": "approved",
+      "text": "The fly is on my hat.",
+      "pattern": "y_eye",
+      "patternWords": [
+        "fly",
+        "my"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "y_eye"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fly",
+        "relation": "on",
+        "place": "hat"
+      },
+      "wrong": [
+        {
+          "from": "fly",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "hat"
+          }
+        },
+        {
+          "from": "fly",
+          "to": "ant",
+          "picture": {
+            "kind": "scene",
+            "who": "ant",
+            "relation": "on",
+            "place": "hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "hut",
+          "picture": {
+            "kind": "scene",
+            "who": "fly",
+            "relation": "on",
+            "place": "hut"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_eye-6",
+      "approval": "approved",
+      "text": "The ball is in the sky.",
+      "pattern": "y_eye",
+      "patternWords": [
+        "sky"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "all",
+        "y_eye"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "ball",
+        "relation": "in",
+        "place": "sky"
+      },
+      "wrong": [
+        {
+          "from": "ball",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "bell",
+            "relation": "in",
+            "place": "sky"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "bowl",
+          "picture": {
+            "kind": "scene",
+            "who": "bowl",
+            "relation": "in",
+            "place": "sky"
+          }
+        },
+        {
+          "from": "sky",
+          "to": "sink",
+          "picture": {
+            "kind": "scene",
+            "who": "ball",
+            "relation": "in",
+            "place": "sink"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_eye-7",
+      "approval": "approved",
+      "text": "The fly is on the swing.",
+      "pattern": "y_eye",
+      "patternWords": [
+        "fly"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "start-blends",
+        "y_eye"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fly",
+        "relation": "on",
+        "place": "swing"
+      },
+      "wrong": [
+        {
+          "from": "fly",
+          "to": "flag",
+          "picture": {
+            "kind": "scene",
+            "who": "flag",
+            "relation": "on",
+            "place": "swing"
+          }
+        },
+        {
+          "from": "fly",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "swing"
+          }
+        },
+        {
+          "from": "swing",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "fly",
+            "relation": "on",
+            "place": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_eye-8",
+      "approval": "approved",
+      "text": "The red kite is in the sky.",
+      "pattern": "y_eye",
+      "patternWords": [
+        "sky"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "start-blends",
+        "y_eye"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "red-kite",
+        "relation": "in",
+        "place": "sky"
+      },
+      "wrong": [
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "green-kite",
+            "relation": "in",
+            "place": "sky"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "bike",
+          "picture": {
+            "kind": "scene",
+            "who": "red-bike",
+            "relation": "in",
+            "place": "sky"
+          }
+        },
+        {
+          "from": "sky",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "red-kite",
+            "relation": "in",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_eye-9",
+      "approval": "approved",
+      "text": "The duck can fly by the tree.",
+      "pattern": "y_eye",
+      "patternWords": [
+        "fly",
+        "by"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "ee",
+        "y_eye"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-can-fly-by-tree"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "bug",
+          "picture": {
+            "kind": "drawn",
+            "id": "bug-can-fly-by-tree"
+          }
+        },
+        {
+          "from": "fly",
+          "to": "sleep",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-sleep-by-tree"
+          }
+        },
+        {
+          "from": "tree",
+          "to": "train",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-fly-by-train"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_eye-10",
+      "approval": "approved",
+      "text": "The cow can dry my coat.",
+      "pattern": "y_eye",
+      "patternWords": [
+        "dry",
+        "my"
+      ],
+      "needs": [
+        "short-a",
+        "ou",
+        "start-blends",
+        "oa",
+        "y_eye"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cow-can-dry-my-coat"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-can-dry-my-coat"
+          }
+        },
+        {
+          "from": "dry",
+          "to": "fold",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-fold-my-coat"
+          }
+        },
+        {
+          "from": "coat",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-dry-my-boat"
+          }
+        }
+      ]
+    }
+  ]
+}

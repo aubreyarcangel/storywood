@@ -69,24 +69,11 @@
   width: clamp(6rem, 18vh, 9rem);
 }
 
-/* Clear of the way out, which is in the corner. */
-@media (max-width: 37.5rem) {
-  .word-pages {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-
-  .word-page-top {
-    padding-left: var(--tap);
-    gap: 0.5rem;
-  }
-}
-
 /* One sheet of felt for all the words, sewn once around. A card for each would be a lot to look at. */
 .word-page {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(7.5rem, 40%), 1fr));
+  grid-template-columns: repeat(4, 1fr); /* WORDS_IN_A_ROW in src/content/apart.ts, which keeps apart the words that meet */
   align-content: center;
   gap: 0.25rem 1rem;
   width: 100%;
@@ -119,6 +106,23 @@
   visibility: hidden;
 }
 
+/* Clear of the way out, which is in the corner. */
+@media (max-width: 37.5rem) {
+  .word-pages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .word-page {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .word-page-top {
+    padding-left: var(--tap);
+    gap: 0.5rem;
+  }
+}
+
 /* The smallest phone. */
 @media (max-width: 24rem) {
   .word-page-top {
@@ -129,11 +133,11 @@
     width: 4.5rem;
   }
 
-  .word-book .collected {
+  .word-book .word-count {
     font-size: 1rem;
   }
 
-  .word-book .collected-thread {
+  .word-book .word-count-thread {
     min-width: 0;
   }
 

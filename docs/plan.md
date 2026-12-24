@@ -26,9 +26,10 @@ One wood that a child wanders through, three activities, and one reading record 
 3. Warm-up pair.
 4. Word chain (*hop, hope, rope*).
 5. Read the words aloud, tapping each to check it. A golden outline goes around the word while the child tries it, and it can be tapped once the outline is whole.
-6. Spell with chunky wooden letter tiles.
-7. Words that break the rule (*come*, *love*), where there are some. The child taps to hear them, and nothing is asked.
-8. *New:* read one sentence that uses the pattern.
+6. In a lesson on long words, split some: the child hears *sunset* and taps the place where it comes apart (`docs/research/splitting-words.md`).
+7. Spell with chunky wooden letter tiles.
+8. Words that break the rule (*come*, *love*), where there are some. The child taps to hear them, and nothing is asked.
+9. *New:* read one sentence that uses the pattern.
 
 A wrong answer is told why, in kind words, and never called wrong: what the word tapped says ("It has no magic e, so the o says ah"), or the sound
 of the letter chosen. Spell Book does the same.

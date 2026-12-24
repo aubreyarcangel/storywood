@@ -62,6 +62,7 @@ export function settleDays(record: ReadingRecord, today: Day): ReadingRecord {
       ...settleOptional('practicedOn', p.practicedOn),
       ...settleOptional('checkedOn', p.checkedOn),
       ...settleOptional('mixedOn', p.mixedOn),
+      ...settleOptional('misreadOn', p.misreadOn),
       ...settleOptional('knownOn', p.knownOn),
     })),
     sentences: mapValues(record.sentences, (s) => ({
@@ -141,6 +142,7 @@ function patternRecord(value: unknown): PatternRecord {
     ...optionalDay(raw, 'practicedOn'),
     ...optionalDay(raw, 'checkedOn'),
     ...optionalDay(raw, 'mixedOn'),
+    ...optionalDay(raw, 'misreadOn'),
     steps: count(raw.steps),
     gapFrom: day(raw.gapFrom),
     passedCheck: yesOrNo(raw.passedCheck),

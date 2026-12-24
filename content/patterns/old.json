@@ -1,0 +1,913 @@
+{
+  "id": "old",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 34,
+  "grade": "1",
+  "label": "old ind",
+  "spokenName": "o, l, d, and i, n, d, and i, l, d.",
+  "clearing": "long-vowels",
+  "example": "gold",
+  "graphemes": [
+    "o l d",
+    "i n d",
+    "i l d"
+  ],
+  "where": "end",
+  "source": "Spell Book, where the owner approved it, two of its pages in one, without blind. New here: one word pair, two chains and the sentences",
+  "lesson": {
+    "lines": [
+      "Before l, d, the o says its name: gold. Before n, d or l, d, the i can too: kind, child."
+    ],
+    "words": [
+      "gold",
+      "kind",
+      "child"
+    ]
+  },
+  "ruleBreakers": [
+    "wind"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "cod",
+        "word": "cold",
+        "put": "Drag the l in, after the o.",
+        "away": "Take the l away."
+      },
+      {
+        "from": "fin",
+        "word": "find",
+        "put": "Drag the d to the end."
+      }
+    ],
+    "hint": "Before l, d, the o says its name. Before n, d or l, d, the i can too.",
+    "why": {
+      "cold": "It has l and d after the o, so the o says its name.",
+      "cod": "It has o with no l, so the o says ah.",
+      "hold": "It has l and d after the o, so the o says its name.",
+      "hole": "It has the magic e, so the o says its name.",
+      "find": "It has n and d after the i, so the i says its name.",
+      "fin": "It has an i, and the i says ih.",
+      "child": "It has l and d after the i, so the i says its name.",
+      "chill": "It has an i, and the i says ih."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It has i, n, d, but the i does not say its name. Tap it to hear it.",
+      "words": {
+        "wind": [
+          "i"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "oh",
+    "igh",
+    "l",
+    "n",
+    "d"
+  ],
+  "words": [
+    "old",
+    "cold",
+    "hold",
+    "told",
+    "gold",
+    "fold",
+    "bold",
+    "sold",
+    "kind",
+    "find",
+    "mind",
+    "behind",
+    "child",
+    "wild",
+    "mild"
+  ],
+  "pairs": [
+    {
+      "word": "cold",
+      "other": "cod"
+    },
+    {
+      "word": "hold",
+      "other": "hole"
+    },
+    {
+      "word": "find",
+      "other": "fin"
+    },
+    {
+      "word": "child",
+      "other": "chill"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "cold",
+        "others": [
+          "cod",
+          "coat",
+          "call"
+        ]
+      },
+      {
+        "word": "find",
+        "others": [
+          "fin",
+          "fine",
+          "found"
+        ]
+      },
+      {
+        "word": "child",
+        "others": [
+          "chill",
+          "chin",
+          "chip"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "cod",
+      "steps": [
+        {
+          "word": "cold",
+          "decoy": "n"
+        },
+        {
+          "word": "gold",
+          "decoy": "v"
+        },
+        {
+          "word": "hold",
+          "decoy": "n"
+        },
+        {
+          "word": "told",
+          "decoy": "y"
+        }
+      ]
+    },
+    {
+      "start": "fin",
+      "steps": [
+        {
+          "word": "find",
+          "decoy": "p"
+        },
+        {
+          "word": "kind",
+          "decoy": "g"
+        },
+        {
+          "word": "mind",
+          "decoy": "v"
+        },
+        {
+          "word": "mild",
+          "decoy": "g"
+        },
+        {
+          "word": "wild",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "chill",
+      "steps": [
+        {
+          "word": "child",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "old",
+      "tiles": [
+        "d",
+        "u",
+        "o",
+        "l"
+      ]
+    },
+    {
+      "word": "cold",
+      "tiles": [
+        "d",
+        "m",
+        "o",
+        "c",
+        "l"
+      ]
+    },
+    {
+      "word": "hold",
+      "tiles": [
+        "o",
+        "d",
+        "b",
+        "h",
+        "l"
+      ]
+    },
+    {
+      "word": "told",
+      "tiles": [
+        "d",
+        "s",
+        "o",
+        "l",
+        "t"
+      ]
+    },
+    {
+      "word": "gold",
+      "tiles": [
+        "l",
+        "p",
+        "d",
+        "g",
+        "o"
+      ]
+    },
+    {
+      "word": "fold",
+      "tiles": [
+        "u",
+        "d",
+        "o",
+        "f",
+        "l"
+      ]
+    },
+    {
+      "word": "bold",
+      "tiles": [
+        "b",
+        "d",
+        "o",
+        "l",
+        "s"
+      ]
+    },
+    {
+      "word": "sold",
+      "tiles": [
+        "m",
+        "d",
+        "s",
+        "o",
+        "l"
+      ]
+    },
+    {
+      "word": "kind",
+      "tiles": [
+        "d",
+        "k",
+        "n",
+        "i",
+        "s"
+      ]
+    },
+    {
+      "word": "find",
+      "tiles": [
+        "d",
+        "f",
+        "n",
+        "p",
+        "i"
+      ]
+    },
+    {
+      "word": "mind",
+      "tiles": [
+        "d",
+        "n",
+        "i",
+        "m",
+        "s"
+      ]
+    },
+    {
+      "word": "behind",
+      "tiles": [
+        "e",
+        "p",
+        "d",
+        "h",
+        "n",
+        "b",
+        "i"
+      ]
+    },
+    {
+      "word": "child",
+      "tiles": [
+        "d",
+        "h",
+        "c",
+        "b",
+        "i",
+        "l"
+      ]
+    },
+    {
+      "word": "wild",
+      "tiles": [
+        "l",
+        "w",
+        "i",
+        "s",
+        "d"
+      ]
+    },
+    {
+      "word": "mild",
+      "tiles": [
+        "i",
+        "s",
+        "m",
+        "l",
+        "d"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "old-1",
+      "approval": "approved",
+      "text": "The child is on the sled.",
+      "pattern": "old",
+      "patternWords": [
+        "child"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "start-blends",
+        "old"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "child",
+        "relation": "on",
+        "place": "sled"
+      },
+      "wrong": [
+        {
+          "from": "child",
+          "to": "chick",
+          "picture": {
+            "kind": "scene",
+            "who": "chick",
+            "relation": "on",
+            "place": "sled"
+          }
+        },
+        {
+          "from": "child",
+          "to": "cub",
+          "picture": {
+            "kind": "scene",
+            "who": "cub",
+            "relation": "on",
+            "place": "sled"
+          }
+        },
+        {
+          "from": "sled",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "child",
+            "relation": "on",
+            "place": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "old-2",
+      "approval": "approved",
+      "text": "The king has a gold ring.",
+      "pattern": "old",
+      "patternWords": [
+        "gold"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "old"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "king",
+        "relation": "has",
+        "place": "gold-ring"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "queen",
+          "picture": {
+            "kind": "scene",
+            "who": "queen",
+            "relation": "has",
+            "place": "gold-ring"
+          }
+        },
+        {
+          "from": "gold",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "green-ring"
+          }
+        },
+        {
+          "from": "ring",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "gold-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "old-3",
+      "approval": "approved",
+      "text": "The child has a kite.",
+      "pattern": "old",
+      "patternWords": [
+        "child"
+      ],
+      "needs": [
+        "ch",
+        "i_e",
+        "old"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "child",
+        "relation": "has",
+        "place": "kite"
+      },
+      "wrong": [
+        {
+          "from": "child",
+          "to": "chick",
+          "picture": {
+            "kind": "scene",
+            "who": "chick",
+            "relation": "has",
+            "place": "kite"
+          }
+        },
+        {
+          "from": "child",
+          "to": "cub",
+          "picture": {
+            "kind": "scene",
+            "who": "cub",
+            "relation": "has",
+            "place": "kite"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "child",
+            "relation": "has",
+            "place": "cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "old-4",
+      "approval": "approved",
+      "text": "The gold bell is on the box.",
+      "pattern": "old",
+      "patternWords": [
+        "gold"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff",
+        "old"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "gold-bell",
+        "relation": "on",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "gold",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "red-bell",
+            "relation": "on",
+            "place": "box"
+          }
+        },
+        {
+          "from": "bell",
+          "to": "ball",
+          "picture": {
+            "kind": "scene",
+            "who": "gold-ball",
+            "relation": "on",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "gold-bell",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "old-5",
+      "approval": "approved",
+      "text": "The queen has a gold dress.",
+      "pattern": "old",
+      "patternWords": [
+        "gold"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "qu",
+        "ee",
+        "old"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "queen",
+        "relation": "has",
+        "place": "gold-dress"
+      },
+      "wrong": [
+        {
+          "from": "queen",
+          "to": "king",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "gold-dress"
+          }
+        },
+        {
+          "from": "gold",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "queen",
+            "relation": "has",
+            "place": "green-dress"
+          }
+        },
+        {
+          "from": "dress",
+          "to": "drum",
+          "picture": {
+            "kind": "scene",
+            "who": "queen",
+            "relation": "has",
+            "place": "gold-drum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "old-6",
+      "approval": "approved",
+      "text": "The child is in the boat.",
+      "pattern": "old",
+      "patternWords": [
+        "child"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "oa",
+        "old"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "child",
+        "relation": "in",
+        "place": "boat"
+      },
+      "wrong": [
+        {
+          "from": "child",
+          "to": "chick",
+          "picture": {
+            "kind": "scene",
+            "who": "chick",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "child",
+          "to": "cub",
+          "picture": {
+            "kind": "scene",
+            "who": "cub",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "bus",
+          "picture": {
+            "kind": "scene",
+            "who": "child",
+            "relation": "in",
+            "place": "bus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "old-7",
+      "approval": "approved",
+      "text": "The crow has a gold crown.",
+      "pattern": "old",
+      "patternWords": [
+        "gold"
+      ],
+      "needs": [
+        "ou",
+        "start-blends",
+        "ow",
+        "old"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "crow",
+        "relation": "has",
+        "place": "gold-crown"
+      },
+      "wrong": [
+        {
+          "from": "crow",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "gold-crown"
+          }
+        },
+        {
+          "from": "gold",
+          "to": "black",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "has",
+            "place": "black-crown"
+          }
+        },
+        {
+          "from": "crown",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "has",
+            "place": "gold-cup"
+          }
+        }
+      ]
+    },
+    {
+      "id": "old-8",
+      "approval": "approved",
+      "text": "The gold leaf is on the path.",
+      "pattern": "old",
+      "patternWords": [
+        "gold"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "ea",
+        "old"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "gold-leaf",
+        "relation": "on",
+        "place": "path"
+      },
+      "wrong": [
+        {
+          "from": "gold",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "green-leaf",
+            "relation": "on",
+            "place": "path"
+          }
+        },
+        {
+          "from": "leaf",
+          "to": "loaf",
+          "picture": {
+            "kind": "scene",
+            "who": "gold-loaf",
+            "relation": "on",
+            "place": "path"
+          }
+        },
+        {
+          "from": "path",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "gold-leaf",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "old-9",
+      "approval": "approved",
+      "text": "The child can hold the chick.",
+      "pattern": "old",
+      "patternWords": [
+        "child",
+        "hold"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "ch",
+        "old"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "child-can-hold-chick"
+      },
+      "wrong": [
+        {
+          "from": "child",
+          "to": "king",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-can-hold-chick"
+          }
+        },
+        {
+          "from": "hold",
+          "to": "feed",
+          "picture": {
+            "kind": "drawn",
+            "id": "child-can-feed-chick"
+          }
+        },
+        {
+          "from": "chick",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "child-can-hold-duck"
+          }
+        }
+      ]
+    },
+    {
+      "id": "old-10",
+      "approval": "approved",
+      "text": "The child can find the cat behind the tree.",
+      "pattern": "old",
+      "patternWords": [
+        "child",
+        "find",
+        "behind"
+      ],
+      "needs": [
+        "short-a",
+        "ch",
+        "start-blends",
+        "end-blends",
+        "ee",
+        "old"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "child-can-find-cat-behind-tree"
+      },
+      "wrong": [
+        {
+          "from": "child",
+          "to": "chick",
+          "picture": {
+            "kind": "drawn",
+            "id": "chick-can-find-cat-behind-tree"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "coat",
+          "picture": {
+            "kind": "drawn",
+            "id": "child-can-find-coat-behind-tree"
+          }
+        },
+        {
+          "from": "tree",
+          "to": "tent",
+          "picture": {
+            "kind": "drawn",
+            "id": "child-can-find-cat-behind-tent"
+          }
+        }
+      ]
+    }
+  ]
+}

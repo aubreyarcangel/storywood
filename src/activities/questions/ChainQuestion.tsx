@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import { line } from '../../content/lines'
 import type { ChainStep, Pattern, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
@@ -47,6 +47,9 @@ export function ChainQuestion({ from, step, pattern, onAnswer, onSolved, onDone 
   const after = from.text.slice(at + out)
   const tiles = decoy === null ? [] : rightFirst ? [letters, decoy] : [decoy, letters]
 
+  // For the size of the letters, the same before and after the change. The ones that share a place sit closer together than letters on their own.
+  const count = Math.max(from.text.length - Math.floor(out / 2), word.text.length - Math.floor(letters.length / 2))
+
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} disabled={made} />
@@ -66,7 +69,16 @@ export function ChainQuestion({ from, step, pattern, onAnswer, onSolved, onDone 
           ))}
         </div>
       ) : (
-        <div ref={board} className="board reading" data-drop data-made={made || undefined} role="img" aria-label={made ? word.text : from.text}>
+        <div
+          ref={board}
+          className="board reading"
+          data-drop
+          data-made={made || undefined}
+          data-counted
+          role="img"
+          aria-label={made ? word.text : from.text}
+          style={{ '--count': count } as CSSProperties}
+        >
           {[...before].map((letter, i) => (
             <span className="board-letter" key={`before-${i}`}>
               {letter}

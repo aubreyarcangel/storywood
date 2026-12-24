@@ -1,5 +1,6 @@
 import written from '../../content/lines.json'
 import lessonFile from '../../content/lesson-lines.json'
+import splittingFile from '../../content/splitting-lines.json'
 import gradeFile from '../../content/grade-lines.json'
 import sentenceFile from '../../content/sentence-lines.json'
 import cheerFile from '../../content/cheers.json'
@@ -22,6 +23,10 @@ export function line(name: LineName, word?: Word): string {
 export const lessonLines = { putBack: lessonFile.putBack, putThemBack: lessonFile.putThemBack, thatSays: lessonFile.thatSays, comesLater: lessonFile.comesLater, stays: lessonFile.stays }
 export const lessonLinesApproved = lessonFile.approval === 'approved'
 
+/** What the voice says when a long word comes apart. Only a pattern's `splitting` uses them. */
+export const splittingLines = { first: splittingFile.first, ask: splittingFile.ask }
+export const splittingLinesApproved = splittingFile.approval === 'approved'
+
 /** The words on buttons. */
 export const buttons = written.buttons
 
@@ -31,7 +36,7 @@ export const cheers: readonly string[] = __SHOW_DRAFTS__ || cheerFile.approval =
 /** The book of words a child has made. The live site has none until the owner has approved its words. */
 export const showsWordBook = __SHOW_DRAFTS__ || wordBookFile.approval === 'approved'
 export const wordBookLines = wordBookFile
-export const collectedLine = (made: number, all: number): string => wordBookFile.count.replace('{made}', String(made)).replace('{all}', String(all))
+export const wordCountLine = (made: number, all: number): string => wordBookFile.count.replace('{made}', String(made)).replace('{all}', String(all))
 export const wordsMadeLine = (made: number): string => (made === 1 ? wordBookFile.one : wordBookFile.many.replace('{made}', String(made)))
 
 /** What a mix says and shows. The live site has no mix until the owner has approved them. */

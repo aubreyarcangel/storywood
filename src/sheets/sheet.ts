@@ -1,5 +1,6 @@
 /** What goes on a pattern's printed reading sheet. Every word and sentence is one of that pattern's own, from `content/`. */
 import { allPatterns, sentences } from '../content'
+import { isPairIn, keptApart } from '../content/apart'
 import { notBeside, notTogether } from '../content/lines'
 import { patternsIn } from '../content/spellings'
 import type { Pattern, Sentence } from '../content/types'
@@ -52,23 +53,10 @@ function evenlyFrom(all: readonly string[]): string[] {
  */
 function scattered(words: readonly string[]): string[] {
   const step = words.length % 5 === 0 ? 7 : 5
-  const order = inOrder([], words.map((_, i) => words[(i * step) % words.length]!))
+  const order = keptApart(words.map((_, i) => words[(i * step) % words.length]!), notBeside, [1, COLUMNS])
   if (!order) throw new Error(`No order keeps these apart: ${words.join(', ')}`)
   return order
 }
-
-function inOrder(placed: readonly string[], left: readonly string[]): string[] | undefined {
-  if (left.length === 0) return [...placed]
-  for (const word of left) {
-    if (readBadly(word, placed.at(-1)) || readBadly(word, placed.at(-COLUMNS))) continue
-    const order = inOrder([...placed, word], left.filter((one) => one !== word))
-    if (order) return order
-  }
-  return undefined
-}
-
-const readBadly = (word: string, other: string | undefined): boolean =>
-  other !== undefined && notBeside.some((pair) => pair.includes(word) && pair.includes(other))
 
 /** Sentences a child can read by now while there are any, each bringing as many new words of the pattern as it can, in the order they are written. */
 function chooseSentences(own: readonly Sentence[], most: number, readable: (text: string) => boolean): Sentence[] {
@@ -78,7 +66,7 @@ function chooseSentences(own: readonly Sentence[], most: number, readable: (text
   const shown = new Set<string>()
   const newWords = ({ patternWords }: Sentence) => patternWords.filter((word) => !shown.has(word)).length
   while (chosen.length < Math.min(most, own.length)) {
-    const left = own.filter((sentence) => !chosen.includes(sentence) && !chosen.some(({ id }) => notTogether.some((pair) => pair.includes(id) && pair.includes(sentence.id))))
+    const left = own.filter((sentence) => !chosen.includes(sentence) && !chosen.some(({ id }) => isPairIn(notTogether, id, sentence.id)))
     if (left.length === 0) break
     const easy = left.filter(isEasy)
     // The last ones written say the most, so they win a tie.

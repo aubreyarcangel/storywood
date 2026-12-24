@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { patterns, sentences } from '../content'
+import { pairsMeeting } from '../content/apart'
 import { notBeside, notTogether } from '../content/lines'
 import { onePage } from './pdf'
 import { COLUMNS, sheetFor } from './sheet'
@@ -24,9 +25,7 @@ describe.each(patterns.map((pattern) => [pattern.id, pattern] as const))('the re
   })
 
   it('sets no two words together that read badly', () => {
-    const met = words.flatMap((word, i) => [[word, words[i + 1]], [word, words[i + COLUMNS]]])
-    const bad = met.filter((two) => notBeside.some((pair) => pair.every((word) => two.includes(word))))
-    expect(bad).toEqual([])
+    expect(pairsMeeting(words, notBeside, [1, COLUMNS])).toEqual([])
   })
 })
 

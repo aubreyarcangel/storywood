@@ -130,4 +130,13 @@ describe('saving them', () => {
     expect(mergeRecords(missed, practiced).patterns.sh!.wantsPractice).toBe(false)
     expect(mergeRecords(practiced, missed).patterns.sh!.wantsPractice).toBe(false)
   })
+
+  it('keeps the practice that misreading asked for, on whichever copy it is', () => {
+    const learned = play([[1, finished('sh')]], playBefore([]))
+    const misread = { type: 'sentence answered', sentence: 'sh-1', answer: 'missed', misread: ['sh'] } as RecordEvent
+    const missed = play([[5, misread], [6, misread]], learned)
+    const played = play([[2, finished('sh')]], learned)
+    expect(missed.patterns.sh!.wantsPractice).toBe(true)
+    for (const both of [mergeRecords(missed, played), mergeRecords(played, missed)]) expect(both.patterns.sh!.wantsPractice).toBe(true)
+  })
 })

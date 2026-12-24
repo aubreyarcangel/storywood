@@ -76,7 +76,6 @@
     "fine",
     "hive",
     "hike",
-    "wife",
     "like"
   ],
   "pairs": [
@@ -397,16 +396,6 @@
         "e",
         "h",
         "a"
-      ]
-    },
-    {
-      "word": "wife",
-      "tiles": [
-        "o",
-        "e",
-        "w",
-        "f",
-        "i"
       ]
     },
     {

@@ -1,0 +1,939 @@
+{
+  "id": "y_ee",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 39,
+  "grade": "1",
+  "label": "y ey",
+  "spokenName": "y at the end of a longer word, and e y.",
+  "clearing": "long-vowels",
+  "example": "candy",
+  "graphemes": [
+    "y",
+    "ey"
+  ],
+  "where": "end",
+  "source": "Spell Book, where the owner approved it, two of its pages in one. Happy, funny, sunny, bunny and pretty wait for lesson 52, which teaches a double letter in the middle, and baby, lady, tiny, monkey, honey, money, easy and family have a sound not taught yet. New here: sleepy, lucky, fluffy, fuzzy, silly, jelly, party, twenty, thirty, turkey, chimney, the chains and the sentences",
+  "lesson": {
+    "lines": [
+      "At the end of a longer word, y can say ee: candy. So can e, y: key."
+    ],
+    "words": [
+      "candy",
+      "party",
+      "key"
+    ]
+  },
+  "ruleBreakers": [
+    "they",
+    "reply"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "rain",
+        "word": "rainy",
+        "put": "Drag the y to the end.",
+        "away": "Take the y away."
+      },
+      {
+        "word": "key",
+        "letters": "ey",
+        "put": "Drag the e and y into the gap."
+      }
+    ],
+    "hint": "At the end of a longer word, y can say ee. So can e and y.",
+    "why": {
+      "rainy": "It has y at the end, and the y says ee.",
+      "rain": "It has no y at the end.",
+      "sandy": "It has y at the end, and the y says ee.",
+      "sand": "It has no y at the end.",
+      "fluffy": "It has y at the end, and the y says ee.",
+      "fluff": "It has no y at the end.",
+      "key": "It has e and y together, and they say ee.",
+      "kit": "It has an i, and the i says ih."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They end with y, but the y does not say ee. Tap each word to hear it.",
+      "words": {
+        "they": [
+          "ey"
+        ],
+        "reply": [
+          "y"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "ee"
+  ],
+  "words": [
+    "candy",
+    "handy",
+    "sandy",
+    "windy",
+    "rainy",
+    "snowy",
+    "sleepy",
+    "lucky",
+    "fluffy",
+    "fuzzy",
+    "silly",
+    "jelly",
+    "party",
+    "twenty",
+    "thirty",
+    "key",
+    "donkey",
+    "turkey",
+    "hockey",
+    "valley",
+    "chimney"
+  ],
+  "pairs": [
+    {
+      "word": "rainy",
+      "other": "rain"
+    },
+    {
+      "word": "sandy",
+      "other": "sand"
+    },
+    {
+      "word": "fluffy",
+      "other": "fluff"
+    },
+    {
+      "word": "key",
+      "other": "kit"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "candy",
+        "others": [
+          "can",
+          "sandy",
+          "cane"
+        ]
+      },
+      {
+        "word": "rainy",
+        "others": [
+          "rain",
+          "ran",
+          "raining"
+        ]
+      },
+      {
+        "word": "key",
+        "others": [
+          "kit",
+          "keep",
+          "kick"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "sand",
+      "steps": [
+        {
+          "word": "sandy",
+          "decoy": "m"
+        },
+        {
+          "word": "handy",
+          "decoy": "f"
+        },
+        {
+          "word": "candy",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "rain",
+      "steps": [
+        {
+          "word": "rainy",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "luck",
+      "steps": [
+        {
+          "word": "lucky",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "snow",
+      "steps": [
+        {
+          "word": "snowy",
+          "decoy": "b"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "candy",
+      "tiles": [
+        "o",
+        "y",
+        "c",
+        "d",
+        "n",
+        "a"
+      ]
+    },
+    {
+      "word": "handy",
+      "tiles": [
+        "y",
+        "m",
+        "n",
+        "h",
+        "d",
+        "a"
+      ]
+    },
+    {
+      "word": "sandy",
+      "tiles": [
+        "y",
+        "d",
+        "s",
+        "a",
+        "n",
+        "v"
+      ]
+    },
+    {
+      "word": "windy",
+      "tiles": [
+        "i",
+        "d",
+        "y",
+        "n",
+        "w",
+        "b"
+      ]
+    },
+    {
+      "word": "rainy",
+      "tiles": [
+        "y",
+        "a",
+        "r",
+        "w",
+        "i",
+        "n"
+      ]
+    },
+    {
+      "word": "snowy",
+      "tiles": [
+        "w",
+        "s",
+        "n",
+        "o",
+        "b",
+        "y"
+      ]
+    },
+    {
+      "word": "sleepy",
+      "tiles": [
+        "l",
+        "s",
+        "y",
+        "p",
+        "e",
+        "v",
+        "e"
+      ]
+    },
+    {
+      "word": "lucky",
+      "tiles": [
+        "y",
+        "k",
+        "c",
+        "l",
+        "u",
+        "v"
+      ]
+    },
+    {
+      "word": "fluffy",
+      "tiles": [
+        "f",
+        "o",
+        "l",
+        "u",
+        "f",
+        "y",
+        "f"
+      ]
+    },
+    {
+      "word": "fuzzy",
+      "tiles": [
+        "y",
+        "u",
+        "f",
+        "z",
+        "z",
+        "m"
+      ]
+    },
+    {
+      "word": "silly",
+      "tiles": [
+        "o",
+        "y",
+        "l",
+        "l",
+        "s",
+        "i"
+      ]
+    },
+    {
+      "word": "jelly",
+      "tiles": [
+        "y",
+        "m",
+        "l",
+        "l",
+        "j",
+        "e"
+      ]
+    },
+    {
+      "word": "party",
+      "tiles": [
+        "a",
+        "r",
+        "o",
+        "p",
+        "t",
+        "y"
+      ]
+    },
+    {
+      "word": "twenty",
+      "tiles": [
+        "e",
+        "n",
+        "t",
+        "m",
+        "t",
+        "w",
+        "y"
+      ]
+    },
+    {
+      "word": "thirty",
+      "tiles": [
+        "r",
+        "t",
+        "i",
+        "b",
+        "t",
+        "h",
+        "y"
+      ]
+    },
+    {
+      "word": "key",
+      "tiles": [
+        "v",
+        "k",
+        "y",
+        "e"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "y_ee-1",
+      "approval": "approved",
+      "text": "The donkey has a key.",
+      "pattern": "y_ee",
+      "patternWords": [
+        "donkey",
+        "key"
+      ],
+      "needs": [
+        "short-vowels",
+        "nk",
+        "y_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "donkey",
+        "relation": "has",
+        "place": "key"
+      },
+      "wrong": [
+        {
+          "from": "donkey",
+          "to": "turkey",
+          "picture": {
+            "kind": "scene",
+            "who": "turkey",
+            "relation": "has",
+            "place": "key"
+          }
+        },
+        {
+          "from": "key",
+          "to": "kite",
+          "picture": {
+            "kind": "scene",
+            "who": "donkey",
+            "relation": "has",
+            "place": "kite"
+          }
+        },
+        {
+          "from": "key",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "donkey",
+            "relation": "has",
+            "place": "cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_ee-2",
+      "approval": "approved",
+      "text": "The candy is in the jar.",
+      "pattern": "y_ee",
+      "patternWords": [
+        "candy"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ar",
+        "y_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "candy",
+        "relation": "in",
+        "place": "jar"
+      },
+      "wrong": [
+        {
+          "from": "candy",
+          "to": "corn",
+          "picture": {
+            "kind": "scene",
+            "who": "corn",
+            "relation": "in",
+            "place": "jar"
+          }
+        },
+        {
+          "from": "candy",
+          "to": "key",
+          "picture": {
+            "kind": "scene",
+            "who": "key",
+            "relation": "in",
+            "place": "jar"
+          }
+        },
+        {
+          "from": "jar",
+          "to": "car",
+          "picture": {
+            "kind": "scene",
+            "who": "candy",
+            "relation": "in",
+            "place": "car"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_ee-3",
+      "approval": "approved",
+      "text": "The turkey is on the donkey.",
+      "pattern": "y_ee",
+      "patternWords": [
+        "turkey",
+        "donkey"
+      ],
+      "needs": [
+        "short-vowels",
+        "nk",
+        "er",
+        "y_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "turkey",
+        "relation": "on",
+        "place": "donkey"
+      },
+      "wrong": [
+        {
+          "from": "turkey",
+          "to": "stork",
+          "picture": {
+            "kind": "scene",
+            "who": "stork",
+            "relation": "on",
+            "place": "donkey"
+          }
+        },
+        {
+          "from": "donkey",
+          "to": "couch",
+          "picture": {
+            "kind": "scene",
+            "who": "turkey",
+            "relation": "on",
+            "place": "couch"
+          }
+        },
+        {
+          "from": "donkey",
+          "to": "desk",
+          "picture": {
+            "kind": "scene",
+            "who": "turkey",
+            "relation": "on",
+            "place": "desk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_ee-4",
+      "approval": "approved",
+      "text": "The jelly is on the plate.",
+      "pattern": "y_ee",
+      "patternWords": [
+        "jelly"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "ff",
+        "y_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "jelly",
+        "relation": "on",
+        "place": "plate"
+      },
+      "wrong": [
+        {
+          "from": "jelly",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "shell",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "jelly",
+          "to": "key",
+          "picture": {
+            "kind": "scene",
+            "who": "key",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "plane",
+          "picture": {
+            "kind": "scene",
+            "who": "jelly",
+            "relation": "on",
+            "place": "plane"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_ee-5",
+      "approval": "approved",
+      "text": "The key is on the desk.",
+      "pattern": "y_ee",
+      "patternWords": [
+        "key"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "y_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "key",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "key",
+          "to": "kite",
+          "picture": {
+            "kind": "scene",
+            "who": "kite",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "key",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "cake",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "key",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_ee-6",
+      "approval": "approved",
+      "text": "The donkey has a green hat.",
+      "pattern": "y_ee",
+      "patternWords": [
+        "donkey"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "nk",
+        "ee",
+        "y_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "donkey",
+        "relation": "has",
+        "place": "green-hat"
+      },
+      "wrong": [
+        {
+          "from": "donkey",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "green-hat"
+          }
+        },
+        {
+          "from": "green",
+          "to": "gray",
+          "picture": {
+            "kind": "scene",
+            "who": "donkey",
+            "relation": "has",
+            "place": "gray-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "ham",
+          "picture": {
+            "kind": "scene",
+            "who": "donkey",
+            "relation": "has",
+            "place": "green-ham"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_ee-7",
+      "approval": "approved",
+      "text": "The turkey is in the barn.",
+      "pattern": "y_ee",
+      "patternWords": [
+        "turkey"
+      ],
+      "needs": [
+        "short-vowels",
+        "ar",
+        "er",
+        "y_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "turkey",
+        "relation": "in",
+        "place": "barn"
+      },
+      "wrong": [
+        {
+          "from": "turkey",
+          "to": "shark",
+          "picture": {
+            "kind": "scene",
+            "who": "shark",
+            "relation": "in",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "turkey",
+          "to": "key",
+          "picture": {
+            "kind": "scene",
+            "who": "key",
+            "relation": "in",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "bath",
+          "picture": {
+            "kind": "scene",
+            "who": "turkey",
+            "relation": "in",
+            "place": "bath"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_ee-8",
+      "approval": "approved",
+      "text": "The key is in the purse.",
+      "pattern": "y_ee",
+      "patternWords": [
+        "key"
+      ],
+      "needs": [
+        "short-vowels",
+        "er",
+        "y_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "key",
+        "relation": "in",
+        "place": "purse"
+      },
+      "wrong": [
+        {
+          "from": "key",
+          "to": "candy",
+          "picture": {
+            "kind": "scene",
+            "who": "candy",
+            "relation": "in",
+            "place": "purse"
+          }
+        },
+        {
+          "from": "key",
+          "to": "corn",
+          "picture": {
+            "kind": "scene",
+            "who": "corn",
+            "relation": "in",
+            "place": "purse"
+          }
+        },
+        {
+          "from": "purse",
+          "to": "pail",
+          "picture": {
+            "kind": "scene",
+            "who": "key",
+            "relation": "in",
+            "place": "pail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_ee-9",
+      "approval": "approved",
+      "text": "The donkey and the turkey play hockey.",
+      "pattern": "y_ee",
+      "patternWords": [
+        "donkey",
+        "turkey",
+        "hockey"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "nk",
+        "ai",
+        "er",
+        "y_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "donkey-and-turkey-play-hockey"
+      },
+      "wrong": [
+        {
+          "from": "donkey",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-and-turkey-play-hockey"
+          }
+        },
+        {
+          "from": "turkey",
+          "to": "king",
+          "picture": {
+            "kind": "drawn",
+            "id": "donkey-and-king-play-hockey"
+          }
+        },
+        {
+          "from": "hockey",
+          "to": "cards",
+          "picture": {
+            "kind": "drawn",
+            "id": "donkey-and-turkey-play-cards"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_ee-10",
+      "approval": "approved",
+      "text": "The silly donkey can twirl at the party.",
+      "pattern": "y_ee",
+      "patternWords": [
+        "silly",
+        "donkey",
+        "party"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "nk",
+        "ar",
+        "er",
+        "y_ee"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "silly-donkey-can-twirl-at-party"
+      },
+      "wrong": [
+        {
+          "from": "donkey",
+          "to": "turkey",
+          "picture": {
+            "kind": "drawn",
+            "id": "silly-turkey-can-twirl-at-party"
+          }
+        },
+        {
+          "from": "twirl",
+          "to": "sleep",
+          "picture": {
+            "kind": "drawn",
+            "id": "silly-donkey-can-sleep-at-party"
+          }
+        },
+        {
+          "from": "party",
+          "to": "park",
+          "picture": {
+            "kind": "drawn",
+            "id": "silly-donkey-can-twirl-at-park"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { WORDS_IN_A_ROW } from '../src/content/apart'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
 import { button, playToTheEnd } from './play'
@@ -79,6 +80,9 @@ test('a child turns the pages, and progress saved before there was a book is kep
   await expect(button(page, 'ship')).toBeVisible()
   await button(page, 'Next').click()
   await expect(button(page, 'glasses')).toBeVisible()
+  // The order that keeps some words apart goes by this many in a row.
+  const inARow = await page.locator('.word-page').evaluate((list) => getComputedStyle(list).gridTemplateColumns.split(' ').length)
+  expect(inARow).toBe(page.viewportSize()!.width <= 600 ? WORDS_IN_A_ROW[0] : WORDS_IN_A_ROW[1])
   await expectNoWider(page)
   await expect(button(page, 'Next')).toBeHidden()
   await button(page, 'All my words').click()
