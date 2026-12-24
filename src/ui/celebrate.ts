@@ -5,6 +5,7 @@ import './celebrate.css'
 /** How many, how far and how long are Spell Book's, or less. The owner likes how subtle it is there (2026-12-24). */
 const SPARKLES = 8
 const REACH = 36
+/** As long as `cheer` in celebrate.css. */
 const WORD_LASTS_MS = 1400
 
 const SPARKLE = '<svg viewBox="-12 -12 24 24"><path d="M0-11Q2.5-2.5 11 0 2.5 2.5 0 11-2.5 2.5-11 0-2.5-2.5 0-11Z"/></svg>'

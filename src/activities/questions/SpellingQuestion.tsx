@@ -41,7 +41,7 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
     setJustMissed(null)
     if (!isSpelled(after)) return
     if (after.misses === 0) onAnswer?.('right')
-    if ((await sayYes(word, board.current, { cheer: true })) !== 'cut') onDone()
+    if ((await sayYes(word, board.current, 'cheer')) !== 'cut') onDone()
   }
 
   return (

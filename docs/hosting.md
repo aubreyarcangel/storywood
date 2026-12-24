@@ -11,7 +11,7 @@ Storywood is hosted on Vercel. `vercel.json` holds every setting, so there is no
 - Every other branch gets a preview, which shows drafts. A new project's previews ask for a Vercel sign-in
   ([Vercel](https://vercel.com/docs/deployment-protection)). Leave that on.
 - `npm run drafts` prints what the live site leaves out and what stops it. Draft patterns, sentences, stories, close
-  words, picture pieces and the `teaching` in a pattern (with `lesson-lines.json`) are left out, and so is an approved pattern marked `waitsFor`. Other buttons and spoken lines cannot be, so while one of those files is a draft, no
+  words, picture pieces, building sentences, the cheers and the `teaching` in a pattern (with `lesson-lines.json`) are left out, and so is an approved pattern marked `waitsFor`. Other buttons and spoken lines cannot be, so while one of those files is a draft, no
   pattern is approved, or an approved pattern has no approved sentence or is in a clearing whose name is a draft (`content/new-clearing-names.json`), the live build stops with a message. Vercel then keeps
   showing the version before it. `scripts/drafts.ts` holds the rule.
 - The check knows only about words. Pictures and recordings have no `approval`, so ask the owner about those.

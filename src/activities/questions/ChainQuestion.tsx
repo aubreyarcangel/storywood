@@ -34,7 +34,7 @@ export function ChainQuestion({ from, step, pattern, onAnswer, onDone }: Props) 
     if (wrong.length === 0) onAnswer?.(right ? 'right' : 'missed')
     if (right) {
       setMade(true)
-      if ((await sayYes(word, board.current)) !== 'cut') onDone()
+      if ((await sayYes(word, board.current, 'sparkles')) !== 'cut') onDone()
       return
     }
     setWrong([...wrong, choice])

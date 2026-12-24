@@ -6,7 +6,6 @@ import { Letters } from '../../ui/Letters'
 import { usePrompt } from '../../ui/usePrompt'
 import { useSoundOut } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
-import { say } from '../../voice/voice'
 import { sayYes } from './sayYes'
 import type { QuestionProps } from './types'
 
@@ -35,8 +34,7 @@ export function PairQuestion({ shown, asked, lit, why, quiet = false, onAnswer, 
     if (right) {
       setFound(true)
       settle()
-      const said = await (quiet ? say(sayLine(line('yes', asked))) : sayYes(asked, card, { cheer: true }))
-      if (said !== 'cut') onDone()
+      if ((await sayYes(asked, card, quiet ? 'quiet' : 'cheer')) !== 'cut') onDone()
       return
     }
     setMissed(true)

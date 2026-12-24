@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { watchCelebrations } from './celebrations'
 import { giveVoice } from './fakeVoice'
 import { button, makeWords, playToTheEnd } from './play'
 import { expectReadable } from './readable'
@@ -117,10 +118,12 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     await expect(page.locator('[data-wrong]')).toBeVisible()
     await expect(page.locator('.celebration')).toHaveCount(0)
 
-    await watchForCelebration(page)
+    const seen = await watchCelebrations(page)
     await button(page, asked).click()
-    await expect(page.locator('body')).toHaveAttribute('data-celebrated', `Yes! ${reducedMotion === 'reduce' ? 0 : 8} none`)
-    await expect(page.locator('.celebration')).toHaveCount(0)
+    // Eight sparkles and the word, and gone with the voice. By itself it would stay for 1.4 seconds.
+    await expect.poll(async () => (await seen.celebrations())[0]?.lasted).toBeLessThan(1000)
+    expect(await seen.celebrations()).toMatchObject([{ word: 'Yes!', moving: reducedMotion === 'reduce' ? 0 : 9, letsTapsThrough: true }])
+    expect(await seen.notes()).toBe(1)
   })
 }
 
@@ -129,11 +132,12 @@ test('the warm-up from earlier patterns goes without the sparkles', async ({ pag
   await openAfter(page, 'short-a', 0)
   await page.goto('/#/pattern/ck')
   await expect(page.locator('.word-card').first()).toHaveAttribute('aria-disabled', 'false')
-  await watchForCelebration(page)
+  const seen = await watchCelebrations(page)
   const asked = /^Tap (\w+)\.$/.exec((await voice.spoken()).at(-1)!)![1]!
   await button(page, asked).click()
   await expect.poll(voice.spoken).toContain(`Yes! ${asked}.`)
-  await expect(page.locator('body')).not.toHaveAttribute('data-celebrated')
+  expect(await seen.celebrations()).toEqual([])
+  expect(await seen.notes()).toBe(0)
 })
 
 test('a child who stops partway goes on from there the same day', async ({ page }) => {
@@ -193,27 +197,15 @@ test('a wrong tile never lands, and the right one can be dragged', async ({ page
     const box = (await what.boundingBox())!
     return [box.x + box.width / 2, box.y + box.height / 2] as const
   }
-  await watchForCelebration(page)
+  const seen = await watchCelebrations(page)
   await page.mouse.move(...(await middle(right)))
   await page.mouse.down()
   await page.mouse.move(...(await middle(board)), { steps: 5 })
   await page.mouse.up()
   await expect(page.getByRole('img', { name: 'hat' })).toBeVisible()
   // Making the next word in a chain has the sparkles and no word, as in Spell Book.
-  await expect(page.locator('body')).toHaveAttribute('data-celebrated', 'no word 8 none')
+  await expect.poll(seen.celebrations).toMatchObject([{ word: null, moving: 8 }])
 })
-
-/** Notes on the page what a celebration showed, because it is gone again in about a second. */
-async function watchForCelebration(page: Page) {
-  await page.evaluate(() => {
-    new MutationObserver((changes) => {
-      const layer = changes.flatMap(({ addedNodes }) => [...addedNodes]).find((node) => node instanceof Element && node.matches('.celebration'))
-      if (!(layer instanceof Element)) return
-      const moving = [...layer.querySelectorAll('.sparkle')].filter((sparkle) => getComputedStyle(sparkle).animationName !== 'none').length
-      document.body.dataset.celebrated = `${layer.querySelector('.cheer')?.textContent ?? 'no word'} ${moving} ${getComputedStyle(layer).pointerEvents}`
-    }).observe(document.body, { childList: true })
-  })
-}
 
 /** Opens a pattern after so many steps past its lesson, as if the child had stopped there earlier today. */
 async function openAfter(page: Page, id: string, stepsDone: number) {
