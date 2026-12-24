@@ -253,8 +253,8 @@ export function insideClearing(width: number, nestCount: number, top: number): I
   }
 }
 
-/** A nest from the tallest creature's ears to the foot of its tile, with a little air. Its tile may be seven letters long. */
-const NEST = { width: 236, height: 326, above: 191 }
+/** A nest from the tallest creature's ears to the foot of its tile, with a little air. Its tile is never wider. */
+export const NEST = { width: 236, height: 326, above: 191 }
 const POND = { width: 310, height: 200 }
 
 /** Rows of nests as big as the screen allows. The pond has a row of its own, or the middle of the last one when that leaves more room. */

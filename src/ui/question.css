@@ -434,9 +434,11 @@ button.board-letter::after {
   margin: 0;
   padding: 0.12em 0.45em 0.28em;
   color: var(--pattern);
-  font-size: clamp(3.5rem, min(17vw, 20vh), 8rem);
+  /* A long name, such as old ild ind, is smaller so that it stays on one line. */
+  font-size: min(clamp(3.5rem, min(17vw, 20vh), 8rem), 88vw / (var(--letters) * 0.5 + 0.9));
   font-weight: 700;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .lesson-words {

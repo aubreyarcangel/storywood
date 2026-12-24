@@ -119,6 +119,46 @@ for (const { name, ...size } of SCREENS) {
   })
 }
 
+test('the longest lesson names fit their signs and the lesson', async ({ page }, info) => {
+  test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own sizes, so once in each engine is enough')
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  for (const { name, width, height } of SCREENS) {
+    await page.setViewportSize({ width, height })
+    for (const clearing of ['long-vowels', 'gliding-vowels', 'vowels-with-r']) {
+      await page.goto(`/#/clearing/${clearing}`)
+      await expect(page.locator('.tile-label').first()).toBeVisible()
+      const problems = () => page.evaluate(() => {
+        const signs = [...document.querySelectorAll('.tile-label')].map((label) => ({
+          name: label.textContent!,
+          words: label.getBoundingClientRect(),
+          sign: label.parentElement!.querySelector('.ring')!.getBoundingClientRect(),
+        }))
+        return signs.flatMap(({ name, words, sign }, i) => [
+          ...(sign.left < 0 || sign.right > innerWidth ? [`${name} runs off the screen`] : []),
+          ...(words.left < sign.left || words.right > sign.right ? [`${name} runs off its sign`] : []),
+          ...signs.slice(i + 1).filter((other) => sign.left < other.sign.right && other.sign.left < sign.right && sign.top < other.sign.bottom && other.sign.top < sign.bottom).map((other) => `${name} touches ${other.name}`),
+        ])
+      })
+      // The wood is drawn again after the screen changes size.
+      await expect.poll(problems, { message: `${clearing} on: ${name}` }).toEqual([])
+    }
+  }
+  await page.goto('/#/pattern/old')
+  await makeWords(page)
+  for (const { name, width, height } of SCREENS) {
+    await page.setViewportSize({ width, height })
+    const fits = await page.locator('.pattern-letters').evaluate((letters) => {
+      const box = letters.getBoundingClientRect()
+      const words = document.createRange()
+      words.selectNodeContents(letters)
+      const lines = [...words.getClientRects()]
+      return box.left >= 0 && box.right <= innerWidth && lines.length === 1 && lines[0]!.left >= box.left && lines[0]!.right <= box.right
+    })
+    expect(fits, name).toBe(true)
+  }
+})
+
 test('turning the iPad keeps the child where they are', async ({ page }) => {
   await giveVoice(page)
   await page.goto('/#/pattern/short-a')

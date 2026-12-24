@@ -5,7 +5,7 @@
 import type { ReactNode } from 'react'
 import type { ClearingId, PatternId } from '../content/types'
 import type { PatternView } from '../record'
-import { LANTERN, MIX } from './layout'
+import { LANTERN, MIX, NEST } from './layout'
 import sizes from './pictures/sizes.json'
 
 type Picture = keyof typeof sizes
@@ -164,10 +164,15 @@ export function NestArt({ pattern, stage, changed = false }: NestProps) {
 
 const TILE = 80
 const TILE_END = 22
+/** The room a nest has for its tile, less a little air between neighbors. */
+const WIDEST_TILE = NEST.width - 4
 
-/** A chunky wooden tile with a pattern's label on it. A wide one stretches the middle and keeps its corners round. */
+/** A chunky wooden tile with a pattern's label on it. A wide one stretches the middle and keeps its corners round, and a label too long
+ *  for the widest one is written smaller. */
 export function TileArt({ label }: { label: string }) {
-  const width = Math.max(92, label.length * 26 + 40)
+  const letters = label.length * 26
+  const width = Math.min(WIDEST_TILE, Math.max(92, letters + 40))
+  const fit = Math.min(1, (WIDEST_TILE - 28) / letters)
   const share = (sizes.tile.width * TILE_END) / TILE
   const end = (from: number, x: number) => (
     <svg x={x} width={TILE_END} height={TILE} viewBox={`${from} 0 ${share} ${sizes.tile.height}`} preserveAspectRatio="none">
@@ -180,7 +185,7 @@ export function TileArt({ label }: { label: string }) {
       {end(0, -width / 2)}
       {end(sizes.tile.width - share, width / 2 - TILE_END)}
       <rect className="ring" x={-width / 2} width={width} height={TILE} rx="12" fill="transparent" />
-      <text className="tile-label" y="56">
+      <text className="tile-label" transform={`translate(0 ${40 + 16 * fit}) scale(${fit})`}>
         {label}
       </text>
     </>
