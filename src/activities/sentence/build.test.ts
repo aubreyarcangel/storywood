@@ -21,12 +21,36 @@ describe('which sentences can be built', () => {
     ['short-a-10', 'two animals, in either order'],
     ['all-4', 'a small hat, or a small pig'],
     ['a_e-10', 'the cake could eat the snake'],
+    ['short-vowels-10', 'the dog in the sun can dig'],
+    ['ck-1', 'the rock could be on the duck'],
     ['er_est-5', 'the tallest hat, or the tallest pig'],
     ['ear-6', 'big ears, or a big dog'],
     ['un-7', 'an unpeeled orange, or an unpeeled pig'],
     ['ful-2', 'a spotless plate, or a spotless desk'],
     ['ly-10', 'loudly fits in two places'],
   ])('leaves out %s: %s', (id) => expect(extraWords(find(id))).toEqual([]))
+
+  it('leaves out the opposite of a comparison: the box is bigger than the ball', () => {
+    const compared = allSentences.filter(({ text }) => / than /.test(text))
+    expect(compared.length).toBeGreaterThan(0)
+    for (const sentence of compared) {
+      const said = sentence.text.split(' ')
+      expect(extraWords(sentence).map(({ from }) => from)).not.toContain(said[said.indexOf('than') - 1])
+    }
+  })
+
+  it('never offers "on" with something heavy: the truck is on the pig', () => {
+    const inside = allSentences.filter(({ text }) => /^The (pig|chimp|cow|rat) is in the (truck|train|bus|house|van)\.$/.test(text))
+    expect(inside.length).toBeGreaterThan(0)
+    for (const sentence of inside) expect(extraWords(sentence).map(({ to }) => to)).not.toContain('on')
+  })
+
+  // "The dog can dig in the sun" and "The dog in the sun can dig" are both right.
+  it('has no place that could move next to who or what is there', () => {
+    const couldMove = allSentences.filter((sentence) => extraWords(sentence).length > 0 && / (in|on|under) the \w+\.$/.test(sentence.text))
+      .filter(({ text }) => !/^((The|This|That|My|Eight)( \w+){1,2} (is|are)|(He|She|I|We|They)|\w+'(s|re)|I am) (is |are )?(in|on|under) the \w+\.$/.test(text))
+    expect(couldMove.map(({ text }) => text)).toEqual([])
+  })
 
   // "The spotless plate is on the desk" and "The plate is on the spotless desk" can both be true of one picture. The words listed
   // here do not move to the other thing in their picture. Before adding one, move it to the other word and read that too.
