@@ -27,6 +27,9 @@ export function halvesOf(word: Word): [Half, Half] {
   return [half(0, letter, word.parts.slice(0, at)), half(letter, word.text.length, word.parts.slice(at))]
 }
 
+/** Whether a part repeats the sound just before it, across a split: the second b of *rabbit*. Sounding the word out says it once. */
+export const isSaidAlready = ({ parts, beatsAt = [] }: Word, index: number): boolean => beatsAt.includes(index) && parts[index]?.sound === parts[index - 1]?.sound
+
 /** The places between letters where a child may try to split a word. None is inside one spelling, such as the sh of *starfish*. */
 export const placesToTry = ({ text, parts }: Word): number[] =>
   [...text].map((_, place) => place).filter((place) => place > 0 && parts.every(({ at }) => at.every((one) => one < place) || at.every((one) => one >= place)))

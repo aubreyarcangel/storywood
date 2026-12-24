@@ -63,6 +63,23 @@ describe('patternsIn', () => {
   })
 })
 
+describe('partsSpelled in a word of two beats', () => {
+  const rabbit = { graphemes: [], splitsWords: 'rabbit' } as const
+  const tiger = { graphemes: [], splitsWords: 'tiger' } as const
+
+  it('tells rabbit words from tiger and camel words, and gives the last beat', () => {
+    expect(partsSpelled(word('n a p / k i n'), rabbit)).toEqual([3, 4, 5])
+    for (const written of ['t i:igh / g er', 'c a m / e:uh l', 'o:oh / p e:uh n']) {
+      expect(partsSpelled(word(written), rabbit)).toEqual([])
+      expect(partsSpelled(word(written), tiger).length).toBeGreaterThan(0)
+    }
+  })
+
+  it('leaves out a soft first beat, and a word with no slash', () => {
+    for (const written of ['a:uh / w ay', 's u n | s e t', 'c a t']) for (const kind of [rabbit, tiger]) expect(partsSpelled(word(written), kind)).toEqual([])
+  })
+})
+
 describe('partsSpelled in two words joined', () => {
   it('gives the joining pattern the second word', () => {
     expect(partsSpelled(word('s u n | s e t'), { graphemes: [], joinsWords: true })).toEqual([3, 4, 5])

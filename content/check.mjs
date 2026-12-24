@@ -37,6 +37,16 @@ for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) =>
 // Where a word comes apart: at its bar, or else at its slashes.
 const halvesOf = (word) => (words[word] ?? '').split(words[word]?.includes('|') ? ' | ' : ' / ').map((half) => spell(half.split(' ')));
 
+// Which pattern a slash belongs to: *rabbit* has a consonant on both sides, *tiger* and *camel* on one. A soft first beat, as in *away*, has its own.
+// The app does the same in src/content/uses.ts, so change both.
+function splitLike(word) {
+  const parts = words[word]?.split(' ') ?? [];
+  const at = parts.lastIndexOf('/');
+  if (at < 0 || parts[at - 1].endsWith(':uh')) return undefined;
+  const isVowel = (part) => /^[aeiou]/.test(part) || part.startsWith('y:');
+  return isVowel(parts[at - 1]) || isVowel(parts[at + 1]) ? 'tiger' : 'rabbit';
+}
+
 // Whether two words share their first word, as *snow, snowman, snowball* do, so that one move puts the second word on.
 const joinedTo = (before, word) => {
   const [first, second] = words[word]?.split(' | ') ?? [];
@@ -47,6 +57,7 @@ const joinedTo = (before, word) => {
 // The app does the same in src/content/uses.ts, so change both.
 function uses(p, word) {
   if (p.joinsWords) return Boolean(words[word]?.includes('|'));
+  if (p.splitsWords) return splitLike(word) === p.splitsWords;
   return Boolean(words[word]?.split(' | ').some((half) => halfUses(p, half)));
 }
 
@@ -108,6 +119,8 @@ const taught = new Set('b c d f g h j k l m n p r s t v w x y z ll'.split(' '));
 for (const p of patterns) {
   // A pattern may teach a spelling's other sound too, such as the th of *this* (`th:dh`).
   if (p.joinsWords) taught.add('|');
+  // In a long word a vowel can say its name before the split, and go soft in the other beat.
+  if (p.splitsWords) ['a:ay', 'e:ee', 'i:igh', 'o:oh', 'u:you', 'a:uh', 'e:uh', 'i:uh', 'o:uh'].forEach((part) => taught.add(part));
   for (const g of p.graphemes.flatMap((grapheme) => grapheme.split(' '))) [g, ...p.sounds.map((sound) => `${g}:${sound}`)].forEach((part) => taught.add(part));
   const known = (word) => partsOf(word)?.every((part) => part === 'se:s' || part === 's:z' || taught.has(part));
 

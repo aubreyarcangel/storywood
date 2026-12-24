@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { allPatterns } from './patterns'
 import { VOWEL_SOUNDS } from './sounds'
-import { halvesOf, placesToTry } from './split'
+import { halvesOf, isSaidAlready, placesToTry } from './split'
 import { word } from './word'
 
 const textOf = (written: string) => halvesOf(word(written)).map(({ from, to }) => word(written).text.slice(from, to))
@@ -17,6 +17,12 @@ it('says a side as a word only when it sounds like that word', () => {
   expect(halvesOf(word('s u n | s e t')).map((half) => half.word?.text)).toEqual(['sun', 'set'])
   // The ten of *kitten* is said "tun".
   expect(halvesOf(word('k i t / t e:uh n')).map((half) => half.word?.text)).toEqual(['kit', undefined])
+})
+
+it('says a double letter once when a word is sounded out', () => {
+  const said = (written: string) => word(written).parts.map(({ sound }, i) => (isSaidAlready(word(written), i) ? '' : sound)).join('')
+  expect(said('r a b / b i t')).toBe('rabit')
+  expect(said('n a p / k i n')).toBe('napkin')
 })
 
 it('can be tried between spellings, and never inside one', () => {

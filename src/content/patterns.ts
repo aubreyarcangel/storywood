@@ -19,6 +19,7 @@ interface WrittenPattern {
   where?: string
   /** For the pattern that joins two words, as in *sunset*. */
   joinsWords?: boolean
+  splitsWords?: string
   sounds: string[]
   lesson: { lines: string[]; words: string[] }
   pairs: { word: string; other: string }[]
@@ -98,7 +99,7 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   label: pattern.label,
   spokenName: pattern.spokenName,
   example: spelled(pattern.example),
-  spellings: { graphemes: pattern.graphemes, ...(pattern.where && { where: oneOf(['start', 'end'], pattern.where) }), ...(pattern.joinsWords && { joinsWords: true }) },
+  spellings: { graphemes: pattern.graphemes, ...(pattern.where && { where: oneOf(['start', 'end'], pattern.where) }), ...(pattern.joinsWords && { joinsWords: true }), ...(pattern.splitsWords && { splitsWords: oneOf(['rabbit', 'tiger'], pattern.splitsWords) }) },
   sounds: pattern.sounds.map((sound) => oneOf(Object.keys(SOUNDS) as SoundId[], sound)),
   lesson: { lines: pattern.lesson.lines, words: pattern.lesson.words.map(spelled) },
   pairs: pattern.pairs.map(({ word, other }) => ({ word: spelled(word), other: spelled(other) })),
