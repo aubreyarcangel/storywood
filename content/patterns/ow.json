@@ -1,0 +1,868 @@
+{
+  "id": "ow",
+  "approval": "draft",
+  "order": 28,
+  "grade": "1",
+  "label": "ow oe",
+  "spokenName": "o and w, o and e.",
+  "clearing": "long-vowels",
+  "example": "snow",
+  "graphemes": [
+    "ow",
+    "oe"
+  ],
+  "source": "Spell Book, where the owner approved it, two of its pages in one, without grown, yellow, window, follow, goes and tiptoe. New here: three word pairs and the sentences",
+  "lesson": {
+    "lines": [
+      "o and w can say oh, as in snow. At the end, o and e can say oh too: toe."
+    ],
+    "words": [
+      "snow",
+      "crow",
+      "toe"
+    ]
+  },
+  "ruleBreakers": [
+    "does",
+    "shoe"
+  ],
+  "otherSound": {
+    "line": "That did not make a word. o and w can say ow too, as in cow.",
+    "words": [
+      "cow",
+      "brown"
+    ]
+  },
+  "sounds": [
+    "oh"
+  ],
+  "words": [
+    "snow",
+    "show",
+    "slow",
+    "low",
+    "grow",
+    "glow",
+    "blow",
+    "flow",
+    "crow",
+    "throw",
+    "own",
+    "bowl",
+    "toe",
+    "toes",
+    "doe"
+  ],
+  "pairs": [
+    {
+      "word": "low",
+      "other": "lot"
+    },
+    {
+      "word": "bowl",
+      "other": "ball"
+    },
+    {
+      "word": "toe",
+      "other": "top"
+    },
+    {
+      "word": "doe",
+      "other": "dot"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "snow",
+        "others": [
+          "slow",
+          "show",
+          "snap"
+        ]
+      },
+      {
+        "word": "bowl",
+        "others": [
+          "ball",
+          "bell",
+          "bill"
+        ]
+      },
+      {
+        "word": "toe",
+        "others": [
+          "top",
+          "ten",
+          "tan"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "low",
+      "steps": [
+        {
+          "word": "slow",
+          "decoy": "t"
+        },
+        {
+          "word": "snow",
+          "decoy": "v"
+        },
+        {
+          "word": "show",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "blow",
+      "steps": [
+        {
+          "word": "flow",
+          "decoy": "m"
+        },
+        {
+          "word": "glow",
+          "decoy": "t"
+        },
+        {
+          "word": "grow",
+          "decoy": "d"
+        },
+        {
+          "word": "crow",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "doe",
+      "steps": [
+        {
+          "word": "toe",
+          "decoy": "v"
+        },
+        {
+          "word": "toes",
+          "decoy": "f"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "snow",
+      "tiles": [
+        "w",
+        "i",
+        "o",
+        "n",
+        "s"
+      ]
+    },
+    {
+      "word": "show",
+      "tiles": [
+        "s",
+        "w",
+        "o",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "word": "slow",
+      "tiles": [
+        "m",
+        "o",
+        "s",
+        "l",
+        "w"
+      ]
+    },
+    {
+      "word": "low",
+      "tiles": [
+        "o",
+        "w",
+        "l",
+        "d"
+      ]
+    },
+    {
+      "word": "grow",
+      "tiles": [
+        "w",
+        "o",
+        "g",
+        "r",
+        "h"
+      ]
+    },
+    {
+      "word": "glow",
+      "tiles": [
+        "k",
+        "o",
+        "g",
+        "l",
+        "w"
+      ]
+    },
+    {
+      "word": "blow",
+      "tiles": [
+        "l",
+        "b",
+        "k",
+        "o",
+        "w"
+      ]
+    },
+    {
+      "word": "flow",
+      "tiles": [
+        "g",
+        "f",
+        "w",
+        "o",
+        "l"
+      ]
+    },
+    {
+      "word": "crow",
+      "tiles": [
+        "m",
+        "o",
+        "c",
+        "r",
+        "w"
+      ]
+    },
+    {
+      "word": "throw",
+      "tiles": [
+        "o",
+        "h",
+        "w",
+        "t",
+        "d",
+        "r"
+      ]
+    },
+    {
+      "word": "own",
+      "tiles": [
+        "d",
+        "w",
+        "n",
+        "o"
+      ]
+    },
+    {
+      "word": "bowl",
+      "tiles": [
+        "w",
+        "b",
+        "l",
+        "v",
+        "o"
+      ]
+    },
+    {
+      "word": "toe",
+      "tiles": [
+        "h",
+        "e",
+        "o",
+        "t"
+      ]
+    },
+    {
+      "word": "toes",
+      "tiles": [
+        "t",
+        "k",
+        "s",
+        "o",
+        "e"
+      ]
+    },
+    {
+      "word": "doe",
+      "tiles": [
+        "o",
+        "d",
+        "e",
+        "m"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ow-1",
+      "approval": "draft",
+      "text": "The crow is on the snow.",
+      "pattern": "ow",
+      "patternWords": [
+        "crow",
+        "snow"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ow"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "crow",
+        "relation": "on",
+        "place": "snow"
+      },
+      "wrong": [
+        {
+          "from": "crow",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "on",
+            "place": "snow"
+          }
+        },
+        {
+          "from": "crow",
+          "to": "clown",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "on",
+            "place": "snow"
+          }
+        },
+        {
+          "from": "snow",
+          "to": "road",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "on",
+            "place": "road"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ow-2",
+      "approval": "draft",
+      "text": "The crow has a bowl.",
+      "pattern": "ow",
+      "patternWords": [
+        "crow",
+        "bowl"
+      ],
+      "needs": [
+        "start-blends",
+        "ow"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "crow",
+        "relation": "has",
+        "place": "bowl"
+      },
+      "wrong": [
+        {
+          "from": "crow",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "has",
+            "place": "bowl"
+          }
+        },
+        {
+          "from": "bowl",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "has",
+            "place": "bell"
+          }
+        },
+        {
+          "from": "bowl",
+          "to": "ball",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "has",
+            "place": "ball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ow-3",
+      "approval": "draft",
+      "text": "The peach is in the bowl.",
+      "pattern": "ow",
+      "patternWords": [
+        "bowl"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "ea",
+        "ow"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "peach",
+        "relation": "in",
+        "place": "bowl"
+      },
+      "wrong": [
+        {
+          "from": "peach",
+          "to": "leaf",
+          "picture": {
+            "kind": "scene",
+            "who": "leaf",
+            "relation": "in",
+            "place": "bowl"
+          }
+        },
+        {
+          "from": "bowl",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "peach",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "bowl",
+          "to": "boat",
+          "picture": {
+            "kind": "scene",
+            "who": "peach",
+            "relation": "in",
+            "place": "boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ow-4",
+      "approval": "draft",
+      "text": "The doe is on the path.",
+      "pattern": "ow",
+      "patternWords": [
+        "doe"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "ow"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "doe",
+        "relation": "on",
+        "place": "path"
+      },
+      "wrong": [
+        {
+          "from": "doe",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "on",
+            "place": "path"
+          }
+        },
+        {
+          "from": "doe",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "on",
+            "place": "path"
+          }
+        },
+        {
+          "from": "path",
+          "to": "hill",
+          "picture": {
+            "kind": "scene",
+            "who": "doe",
+            "relation": "on",
+            "place": "hill"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ow-5",
+      "approval": "draft",
+      "text": "The goat is in the snow.",
+      "pattern": "ow",
+      "patternWords": [
+        "snow"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "oa",
+        "ow"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "goat",
+        "relation": "in",
+        "place": "snow"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "toad",
+          "picture": {
+            "kind": "scene",
+            "who": "toad",
+            "relation": "in",
+            "place": "snow"
+          }
+        },
+        {
+          "from": "goat",
+          "to": "crow",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "in",
+            "place": "snow"
+          }
+        },
+        {
+          "from": "snow",
+          "to": "mud",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "in",
+            "place": "mud"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ow-6",
+      "approval": "draft",
+      "text": "The queen has a red bowl.",
+      "pattern": "ow",
+      "patternWords": [
+        "bowl"
+      ],
+      "needs": [
+        "short-vowels",
+        "qu",
+        "ee",
+        "ow"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "queen",
+        "relation": "has",
+        "place": "red-bowl"
+      },
+      "wrong": [
+        {
+          "from": "queen",
+          "to": "crow",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "has",
+            "place": "red-bowl"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "queen",
+            "relation": "has",
+            "place": "green-bowl"
+          }
+        },
+        {
+          "from": "bowl",
+          "to": "ball",
+          "picture": {
+            "kind": "scene",
+            "who": "queen",
+            "relation": "has",
+            "place": "red-ball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ow-7",
+      "approval": "draft",
+      "text": "The crow is in the tree.",
+      "pattern": "ow",
+      "patternWords": [
+        "crow"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ee",
+        "ow"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "crow",
+        "relation": "in",
+        "place": "tree"
+      },
+      "wrong": [
+        {
+          "from": "crow",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "in",
+            "place": "tree"
+          }
+        },
+        {
+          "from": "crow",
+          "to": "bee",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "in",
+            "place": "tree"
+          }
+        },
+        {
+          "from": "tree",
+          "to": "van",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "in",
+            "place": "van"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ow-8",
+      "approval": "draft",
+      "text": "The bowl is on the tray.",
+      "pattern": "ow",
+      "patternWords": [
+        "bowl"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ai",
+        "ow"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bowl",
+        "relation": "on",
+        "place": "tray"
+      },
+      "wrong": [
+        {
+          "from": "bowl",
+          "to": "ball",
+          "picture": {
+            "kind": "scene",
+            "who": "ball",
+            "relation": "on",
+            "place": "tray"
+          }
+        },
+        {
+          "from": "bowl",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "bell",
+            "relation": "on",
+            "place": "tray"
+          }
+        },
+        {
+          "from": "tray",
+          "to": "desk",
+          "picture": {
+            "kind": "scene",
+            "who": "bowl",
+            "relation": "on",
+            "place": "desk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ow-9",
+      "approval": "draft",
+      "text": "The doe and the crow play in the snow.",
+      "pattern": "ow",
+      "patternWords": [
+        "doe",
+        "crow",
+        "snow"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ai",
+        "ow"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "doe-and-crow-play-in-snow"
+      },
+      "wrong": [
+        {
+          "from": "doe",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-and-crow-play-in-snow"
+          }
+        },
+        {
+          "from": "play",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "doe-and-crow-nap-in-snow"
+          }
+        },
+        {
+          "from": "snow",
+          "to": "rain",
+          "picture": {
+            "kind": "drawn",
+            "id": "doe-and-crow-play-in-rain"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ow-10",
+      "approval": "draft",
+      "text": "The cub can throw the ball to the crow.",
+      "pattern": "ow",
+      "patternWords": [
+        "throw",
+        "crow"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "start-blends",
+        "ff",
+        "all",
+        "ow"
+      ],
+      "trickyWords": [
+        "the",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cub-can-throw-ball-to-crow"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-throw-ball-to-crow"
+          }
+        },
+        {
+          "from": "throw",
+          "to": "kick",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-kick-ball-to-crow"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "bowl",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-throw-bowl-to-crow"
+          }
+        }
+      ]
+    }
+  ]
+}

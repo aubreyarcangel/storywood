@@ -15,6 +15,8 @@ export type Approval = 'draft' | 'approved'
 export interface WordPart {
   sound: SoundId
   at: readonly number[]
+  /** It is an ending added to a whole word, such as the s of *cats*. */
+  ending?: true
 }
 
 export interface Word {

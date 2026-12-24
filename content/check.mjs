@@ -14,19 +14,17 @@ const patterns = readdirSync(new URL('patterns/', import.meta.url))
 
 const problems = [];
 const expect = (ok, message) => ok || problems.push(message);
-const letters = (part) => part.split(':')[0];
+const letters = (part) => part.split(':')[0].replace('+', '');
 const tokens = (text) => text.toLowerCase().replace(/[.,!?]/g, '').split(/\s+/);
 
 function spell(parts) {
-  let end = '';
+  let quiet = '';
   let out = '';
   for (const part of parts.map(letters)) {
-    if (part.endsWith('_e')) {
-      out += part[0];
-      end = 'e';
-    } else out += part;
+    out += part.endsWith('_e') ? part[0] : part + quiet;
+    quiet = part.endsWith('_e') ? 'e' : '';
   }
-  return out + end;
+  return out;
 }
 
 for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) => [t.word, t.parts])]) {
@@ -35,7 +33,7 @@ for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) =>
 
 // Whether a word has one of a pattern's spellings, where the pattern wants it. A spelling such as `f r` is a run of two.
 function uses(p, word) {
-  const parts = words[word]?.split(' ').map(letters) ?? [];
+  const parts = words[word]?.split(' ').map((part) => part.split(':')[0]) ?? [];
   return p.graphemes.some((grapheme) => {
     const run = grapheme.split(' ');
     return parts.some((_, i) => run.every((part, j) => parts[i + j] === part)
@@ -59,10 +57,13 @@ function changes(a, b) {
 }
 
 // Letters a child may fairly pick for the same sound. "noze" is right by ear, so *nose* must not offer a z.
-const soundsLike = { c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'] };
+const soundsLike = { c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'], ee: ['a'], ea: ['e'], ai: ['y', 'e'], ay: ['i', 'e'], oa: ['w', 'e'], oe: ['w', 'a'] };
+const endings = ['es', 'ed', 'ing'];
 function alsoRight(word) {
   return (words[word]?.split(' ') ?? []).flatMap((part) => {
-    const [spelling, sound] = part.split(':');
+    const [, sound] = part.split(':');
+    const spelling = letters(part);
+    if (spelling === 'ow' && sound === 'oh') return ['e', 'a', 'u'];
     if (spelling === 'ou') return ['w'];
     if (spelling === 'ow') return ['u'];
     if (spelling === 's' && sound !== 'z') return [];
@@ -85,7 +86,8 @@ for (const p of patterns) {
   for (const { start, steps } of p.chains) {
     [start, ...steps.map((step) => step.word)].forEach((word, i, chain) => {
       expect(words[word], `${p.id}: chain word ${word} has no parts`);
-      if (i) expect(changes(chain[i - 1], word) === 1, `${p.id}: ${chain[i - 1]} to ${word} is not one letter`);
+      const isEnding = endings.some((end) => word === chain[i - 1] + end || word + end === chain[i - 1]);
+      if (i) expect(isEnding || changes(chain[i - 1], word) === 1, `${p.id}: ${chain[i - 1]} to ${word} is not one letter`);
     });
     steps.forEach(({ word, decoy }, i) => {
       const before = i ? steps[i - 1].word : start;

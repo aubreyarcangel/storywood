@@ -1,0 +1,942 @@
+{
+  "id": "ee",
+  "approval": "draft",
+  "order": 24,
+  "grade": "1",
+  "label": "ee",
+  "spokenName": "e and e together.",
+  "clearing": "long-vowels",
+  "example": "tree",
+  "graphemes": [
+    "ee"
+  ],
+  "source": "Spell Book, where the owner approved it, without steep, speed, steel and free. New here: sweet, keep, week, two word pairs, two chains and the sentences",
+  "lesson": {
+    "lines": [
+      "e and e together say ee: fed, feed."
+    ],
+    "words": [
+      "tree",
+      "bee",
+      "sheep"
+    ]
+  },
+  "ruleBreakers": [
+    "been"
+  ],
+  "otherSound": null,
+  "sounds": [
+    "ee"
+  ],
+  "words": [
+    "tree",
+    "bee",
+    "sheep",
+    "wheel",
+    "queen",
+    "feet",
+    "feed",
+    "seed",
+    "see",
+    "need",
+    "three",
+    "green",
+    "sleep",
+    "sweet",
+    "teeth",
+    "deep",
+    "keep",
+    "week",
+    "cheek",
+    "meet"
+  ],
+  "pairs": [
+    {
+      "word": "feed",
+      "other": "fed"
+    },
+    {
+      "word": "meet",
+      "other": "met"
+    },
+    {
+      "word": "sheep",
+      "other": "ship"
+    },
+    {
+      "word": "feet",
+      "other": "fit"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "sheep",
+        "others": [
+          "ship",
+          "shop",
+          "shape"
+        ]
+      },
+      {
+        "word": "feed",
+        "others": [
+          "fed",
+          "fade",
+          "feet"
+        ]
+      },
+      {
+        "word": "keep",
+        "others": [
+          "cape",
+          "cap",
+          "kept"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "fed",
+      "steps": [
+        {
+          "word": "feed",
+          "decoy": "o"
+        },
+        {
+          "word": "feet",
+          "decoy": "p"
+        },
+        {
+          "word": "meet",
+          "decoy": "g"
+        },
+        {
+          "word": "met",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "see",
+      "steps": [
+        {
+          "word": "seed",
+          "decoy": "g"
+        },
+        {
+          "word": "weed",
+          "decoy": "v"
+        },
+        {
+          "word": "week",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "sheep",
+      "steps": [
+        {
+          "word": "sleep",
+          "decoy": "r"
+        },
+        {
+          "word": "sweep",
+          "decoy": "t"
+        },
+        {
+          "word": "sweet",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "tree",
+      "steps": [
+        {
+          "word": "three",
+          "decoy": "l"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "tree",
+      "tiles": [
+        "m",
+        "e",
+        "t",
+        "r",
+        "e"
+      ]
+    },
+    {
+      "word": "bee",
+      "tiles": [
+        "o",
+        "e",
+        "b",
+        "e"
+      ]
+    },
+    {
+      "word": "sheep",
+      "tiles": [
+        "p",
+        "s",
+        "e",
+        "e",
+        "h",
+        "u"
+      ]
+    },
+    {
+      "word": "wheel",
+      "tiles": [
+        "l",
+        "w",
+        "h",
+        "e",
+        "r",
+        "e"
+      ]
+    },
+    {
+      "word": "queen",
+      "tiles": [
+        "q",
+        "e",
+        "n",
+        "u",
+        "e",
+        "b"
+      ]
+    },
+    {
+      "word": "feet",
+      "tiles": [
+        "t",
+        "e",
+        "b",
+        "f",
+        "e"
+      ]
+    },
+    {
+      "word": "feed",
+      "tiles": [
+        "m",
+        "e",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "word": "seed",
+      "tiles": [
+        "e",
+        "d",
+        "m",
+        "e",
+        "s"
+      ]
+    },
+    {
+      "word": "see",
+      "tiles": [
+        "e",
+        "o",
+        "s",
+        "e"
+      ]
+    },
+    {
+      "word": "need",
+      "tiles": [
+        "d",
+        "n",
+        "e",
+        "e",
+        "u"
+      ]
+    },
+    {
+      "word": "three",
+      "tiles": [
+        "e",
+        "b",
+        "e",
+        "r",
+        "h",
+        "t"
+      ]
+    },
+    {
+      "word": "green",
+      "tiles": [
+        "o",
+        "g",
+        "n",
+        "e",
+        "r",
+        "e"
+      ]
+    },
+    {
+      "word": "sleep",
+      "tiles": [
+        "e",
+        "s",
+        "l",
+        "e",
+        "p",
+        "b"
+      ]
+    },
+    {
+      "word": "sweet",
+      "tiles": [
+        "e",
+        "v",
+        "w",
+        "t",
+        "s",
+        "e"
+      ]
+    },
+    {
+      "word": "teeth",
+      "tiles": [
+        "e",
+        "e",
+        "h",
+        "t",
+        "m",
+        "t"
+      ]
+    },
+    {
+      "word": "deep",
+      "tiles": [
+        "d",
+        "o",
+        "e",
+        "p",
+        "e"
+      ]
+    },
+    {
+      "word": "keep",
+      "tiles": [
+        "e",
+        "k",
+        "e",
+        "p",
+        "u"
+      ]
+    },
+    {
+      "word": "week",
+      "tiles": [
+        "w",
+        "k",
+        "e",
+        "r",
+        "e"
+      ]
+    },
+    {
+      "word": "cheek",
+      "tiles": [
+        "g",
+        "e",
+        "k",
+        "c",
+        "e",
+        "h"
+      ]
+    },
+    {
+      "word": "meet",
+      "tiles": [
+        "t",
+        "e",
+        "u",
+        "m",
+        "e"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ee-1",
+      "approval": "draft",
+      "text": "The bee is in the tree.",
+      "pattern": "ee",
+      "patternWords": [
+        "bee",
+        "tree"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ee"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bee",
+        "relation": "in",
+        "place": "tree"
+      },
+      "wrong": [
+        {
+          "from": "bee",
+          "to": "bat",
+          "picture": {
+            "kind": "scene",
+            "who": "bat",
+            "relation": "in",
+            "place": "tree"
+          }
+        },
+        {
+          "from": "tree",
+          "to": "tent",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "in",
+            "place": "tent"
+          }
+        },
+        {
+          "from": "tree",
+          "to": "truck",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "in",
+            "place": "truck"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-2",
+      "approval": "draft",
+      "text": "The sheep is in the shed.",
+      "pattern": "ee",
+      "patternWords": [
+        "sheep"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ee"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "sheep",
+        "relation": "in",
+        "place": "shed"
+      },
+      "wrong": [
+        {
+          "from": "sheep",
+          "to": "ship",
+          "picture": {
+            "kind": "scene",
+            "who": "ship",
+            "relation": "in",
+            "place": "shed"
+          }
+        },
+        {
+          "from": "sheep",
+          "to": "snake",
+          "picture": {
+            "kind": "scene",
+            "who": "snake",
+            "relation": "in",
+            "place": "shed"
+          }
+        },
+        {
+          "from": "shed",
+          "to": "tent",
+          "picture": {
+            "kind": "scene",
+            "who": "sheep",
+            "relation": "in",
+            "place": "tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-3",
+      "approval": "draft",
+      "text": "The queen has a green dress.",
+      "pattern": "ee",
+      "patternWords": [
+        "queen",
+        "green"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "qu",
+        "ee"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "queen",
+        "relation": "has",
+        "place": "green-dress"
+      },
+      "wrong": [
+        {
+          "from": "queen",
+          "to": "king",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "green-dress"
+          }
+        },
+        {
+          "from": "green",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "queen",
+            "relation": "has",
+            "place": "red-dress"
+          }
+        },
+        {
+          "from": "dress",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "queen",
+            "relation": "has",
+            "place": "green-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-4",
+      "approval": "draft",
+      "text": "The hen has three seeds.",
+      "pattern": "ee",
+      "patternWords": [
+        "three",
+        "seeds"
+      ],
+      "needs": [
+        "short-vowels",
+        "th",
+        "s_end",
+        "ee"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hen",
+        "relation": "has",
+        "place": "three-seeds"
+      },
+      "wrong": [
+        {
+          "from": "hen",
+          "to": "bee",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "has",
+            "place": "three-seeds"
+          }
+        },
+        {
+          "from": "three",
+          "to": "two",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "two-seeds"
+          }
+        },
+        {
+          "from": "seeds",
+          "to": "shells",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "three-shells"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-5",
+      "approval": "draft",
+      "text": "The pig has a wheel.",
+      "pattern": "ee",
+      "patternWords": [
+        "wheel"
+      ],
+      "needs": [
+        "short-vowels",
+        "wh",
+        "ee"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "wheel"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "sheep",
+          "picture": {
+            "kind": "scene",
+            "who": "sheep",
+            "relation": "has",
+            "place": "wheel"
+          }
+        },
+        {
+          "from": "wheel",
+          "to": "whale",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "whale"
+          }
+        },
+        {
+          "from": "wheel",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-6",
+      "approval": "draft",
+      "text": "The bee has a green cup.",
+      "pattern": "ee",
+      "patternWords": [
+        "bee",
+        "green"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ee"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bee",
+        "relation": "has",
+        "place": "green-cup"
+      },
+      "wrong": [
+        {
+          "from": "bee",
+          "to": "queen",
+          "picture": {
+            "kind": "scene",
+            "who": "queen",
+            "relation": "has",
+            "place": "green-cup"
+          }
+        },
+        {
+          "from": "green",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "has",
+            "place": "red-cup"
+          }
+        },
+        {
+          "from": "cup",
+          "to": "cap",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "has",
+            "place": "green-cap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-7",
+      "approval": "draft",
+      "text": "The queen is on the swing.",
+      "pattern": "ee",
+      "patternWords": [
+        "queen"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "start-blends",
+        "qu",
+        "ee"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "queen",
+        "relation": "on",
+        "place": "swing"
+      },
+      "wrong": [
+        {
+          "from": "queen",
+          "to": "king",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "on",
+            "place": "swing"
+          }
+        },
+        {
+          "from": "queen",
+          "to": "bee",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "on",
+            "place": "swing"
+          }
+        },
+        {
+          "from": "swing",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "queen",
+            "relation": "on",
+            "place": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-8",
+      "approval": "draft",
+      "text": "The seeds are in the glass.",
+      "pattern": "ee",
+      "patternWords": [
+        "seeds"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ff",
+        "s_end",
+        "ee"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "seeds",
+        "relation": "in",
+        "place": "glass"
+      },
+      "wrong": [
+        {
+          "from": "seeds",
+          "to": "shells",
+          "picture": {
+            "kind": "scene",
+            "who": "shells",
+            "relation": "in",
+            "place": "glass"
+          }
+        },
+        {
+          "from": "glass",
+          "to": "grass",
+          "picture": {
+            "kind": "scene",
+            "who": "seeds",
+            "relation": "in",
+            "place": "grass"
+          }
+        },
+        {
+          "from": "glass",
+          "to": "dish",
+          "picture": {
+            "kind": "scene",
+            "who": "seeds",
+            "relation": "in",
+            "place": "dish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-9",
+      "approval": "draft",
+      "text": "The sheep can sleep in the tree.",
+      "pattern": "ee",
+      "patternWords": [
+        "sheep",
+        "sleep",
+        "tree"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "ee"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sheep-can-sleep-in-tree"
+      },
+      "wrong": [
+        {
+          "from": "sheep",
+          "to": "bee",
+          "picture": {
+            "kind": "drawn",
+            "id": "bee-can-sleep-in-tree"
+          }
+        },
+        {
+          "from": "sleep",
+          "to": "sing",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-can-sing-in-tree"
+          }
+        },
+        {
+          "from": "tree",
+          "to": "tent",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-can-sleep-in-tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee-10",
+      "approval": "draft",
+      "text": "The king and the queen feed the sheep.",
+      "pattern": "ee",
+      "patternWords": [
+        "queen",
+        "feed",
+        "sheep"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ng",
+        "qu",
+        "ee"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "king-and-queen-feed-sheep"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "kid",
+          "picture": {
+            "kind": "drawn",
+            "id": "kid-and-queen-feed-sheep"
+          }
+        },
+        {
+          "from": "feed",
+          "to": "hug",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-queen-hug-sheep"
+          }
+        },
+        {
+          "from": "sheep",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-queen-feed-duck"
+          }
+        }
+      ]
+    }
+  ]
+}

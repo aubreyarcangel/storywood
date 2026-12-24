@@ -2,7 +2,7 @@ import trickyFile from '../../content/tricky-words.json'
 import plain from '../../content/words.json'
 import { patternFiles } from './pattern-files'
 import type { PatternId, Word } from './types'
-import { partsSpelled, type Spellings } from './uses'
+import { partsTaught, type Spellings } from './uses'
 import { word } from './word'
 
 export interface TrickyWord {
@@ -48,6 +48,6 @@ export function patternsIn(text: string): PatternId[] {
   if (!Object.hasOwn(plain, text)) return []
   const found = spelled(text)
   return patternFiles
-    .filter((pattern) => !('choosesSpelling' in pattern) && partsSpelled(found, pattern as Spellings).length > 0)
+    .filter((pattern) => !('choosesSpelling' in pattern) && partsTaught(found, { spellings: pattern as Spellings, sounds: pattern.sounds }).length > 0)
     .map(({ id }) => id)
 }

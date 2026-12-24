@@ -1,0 +1,908 @@
+{
+  "id": "ai",
+  "approval": "draft",
+  "order": 26,
+  "grade": "1",
+  "label": "ai ay",
+  "spokenName": "a and i, a and y.",
+  "clearing": "long-vowels",
+  "example": "rain",
+  "graphemes": [
+    "ai",
+    "ay"
+  ],
+  "source": "Spell Book, where the owner approved it, without pain, pay, lay and today. New here: tray, stay, gray, two word pairs and the sentences",
+  "lesson": {
+    "lines": [
+      "a and i say ay: ran, rain. At the end, a and y say ay: day."
+    ],
+    "words": [
+      "rain",
+      "snail",
+      "day"
+    ]
+  },
+  "ruleBreakers": [
+    "said",
+    "says",
+    "again"
+  ],
+  "otherSound": null,
+  "sounds": [
+    "ay"
+  ],
+  "words": [
+    "rain",
+    "train",
+    "snail",
+    "tail",
+    "mail",
+    "nail",
+    "pail",
+    "sail",
+    "paint",
+    "wait",
+    "day",
+    "play",
+    "say",
+    "way",
+    "clay",
+    "tray",
+    "stay",
+    "gray"
+  ],
+  "pairs": [
+    {
+      "word": "rain",
+      "other": "ran"
+    },
+    {
+      "word": "paint",
+      "other": "pant"
+    },
+    {
+      "word": "sail",
+      "other": "sell"
+    },
+    {
+      "word": "tray",
+      "other": "tree"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "rain",
+        "others": [
+          "ran",
+          "run"
+        ]
+      },
+      {
+        "word": "tail",
+        "others": [
+          "tell",
+          "tall"
+        ]
+      },
+      {
+        "word": "paint",
+        "others": [
+          "pant",
+          "plant",
+          "pan"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "ran",
+      "steps": [
+        {
+          "word": "rain",
+          "decoy": "o"
+        },
+        {
+          "word": "rail",
+          "decoy": "g"
+        },
+        {
+          "word": "tail",
+          "decoy": "g"
+        },
+        {
+          "word": "sail",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "pail",
+      "steps": [
+        {
+          "word": "mail",
+          "decoy": "g"
+        },
+        {
+          "word": "nail",
+          "decoy": "g"
+        },
+        {
+          "word": "snail",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "say",
+      "steps": [
+        {
+          "word": "day",
+          "decoy": "f"
+        },
+        {
+          "word": "way",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "pay",
+      "steps": [
+        {
+          "word": "play",
+          "decoy": "r"
+        },
+        {
+          "word": "clay",
+          "decoy": "t"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "rain",
+      "tiles": [
+        "i",
+        "r",
+        "n",
+        "o",
+        "a"
+      ]
+    },
+    {
+      "word": "train",
+      "tiles": [
+        "u",
+        "n",
+        "a",
+        "t",
+        "i",
+        "r"
+      ]
+    },
+    {
+      "word": "snail",
+      "tiles": [
+        "l",
+        "i",
+        "a",
+        "s",
+        "n",
+        "g"
+      ]
+    },
+    {
+      "word": "tail",
+      "tiles": [
+        "i",
+        "l",
+        "t",
+        "m",
+        "a"
+      ]
+    },
+    {
+      "word": "mail",
+      "tiles": [
+        "a",
+        "d",
+        "m",
+        "i",
+        "l"
+      ]
+    },
+    {
+      "word": "nail",
+      "tiles": [
+        "a",
+        "d",
+        "l",
+        "i",
+        "n"
+      ]
+    },
+    {
+      "word": "pail",
+      "tiles": [
+        "a",
+        "l",
+        "i",
+        "p",
+        "v"
+      ]
+    },
+    {
+      "word": "sail",
+      "tiles": [
+        "s",
+        "h",
+        "a",
+        "i",
+        "l"
+      ]
+    },
+    {
+      "word": "paint",
+      "tiles": [
+        "i",
+        "o",
+        "t",
+        "p",
+        "a",
+        "n"
+      ]
+    },
+    {
+      "word": "wait",
+      "tiles": [
+        "i",
+        "w",
+        "a",
+        "t",
+        "u"
+      ]
+    },
+    {
+      "word": "day",
+      "tiles": [
+        "a",
+        "y",
+        "m",
+        "d"
+      ]
+    },
+    {
+      "word": "play",
+      "tiles": [
+        "a",
+        "m",
+        "y",
+        "p",
+        "l"
+      ]
+    },
+    {
+      "word": "say",
+      "tiles": [
+        "y",
+        "s",
+        "b",
+        "a"
+      ]
+    },
+    {
+      "word": "way",
+      "tiles": [
+        "d",
+        "a",
+        "w",
+        "y"
+      ]
+    },
+    {
+      "word": "clay",
+      "tiles": [
+        "v",
+        "l",
+        "a",
+        "y",
+        "c"
+      ]
+    },
+    {
+      "word": "tray",
+      "tiles": [
+        "a",
+        "r",
+        "y",
+        "t",
+        "h"
+      ]
+    },
+    {
+      "word": "stay",
+      "tiles": [
+        "y",
+        "a",
+        "o",
+        "t",
+        "s"
+      ]
+    },
+    {
+      "word": "gray",
+      "tiles": [
+        "r",
+        "a",
+        "y",
+        "b",
+        "g"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ai-1",
+      "approval": "draft",
+      "text": "The snail is on the train.",
+      "pattern": "ai",
+      "patternWords": [
+        "snail",
+        "train"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ai"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "snail",
+        "relation": "on",
+        "place": "train"
+      },
+      "wrong": [
+        {
+          "from": "snail",
+          "to": "snake",
+          "picture": {
+            "kind": "scene",
+            "who": "snake",
+            "relation": "on",
+            "place": "train"
+          }
+        },
+        {
+          "from": "train",
+          "to": "truck",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "on",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "train",
+          "to": "tray",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "on",
+            "place": "tray"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-2",
+      "approval": "draft",
+      "text": "The shell is in the pail.",
+      "pattern": "ai",
+      "patternWords": [
+        "pail"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ff",
+        "ai"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "shell",
+        "relation": "in",
+        "place": "pail"
+      },
+      "wrong": [
+        {
+          "from": "shell",
+          "to": "snail",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "in",
+            "place": "pail"
+          }
+        },
+        {
+          "from": "pail",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "shell",
+            "relation": "in",
+            "place": "cup"
+          }
+        },
+        {
+          "from": "pail",
+          "to": "bag",
+          "picture": {
+            "kind": "scene",
+            "who": "shell",
+            "relation": "in",
+            "place": "bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-3",
+      "approval": "draft",
+      "text": "The snail has a pail.",
+      "pattern": "ai",
+      "patternWords": [
+        "snail",
+        "pail"
+      ],
+      "needs": [
+        "start-blends",
+        "ai"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "snail",
+        "relation": "has",
+        "place": "pail"
+      },
+      "wrong": [
+        {
+          "from": "snail",
+          "to": "seal",
+          "picture": {
+            "kind": "scene",
+            "who": "seal",
+            "relation": "has",
+            "place": "pail"
+          }
+        },
+        {
+          "from": "pail",
+          "to": "peach",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "has",
+            "place": "peach"
+          }
+        },
+        {
+          "from": "pail",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "has",
+            "place": "bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-4",
+      "approval": "draft",
+      "text": "The cake is on the tray.",
+      "pattern": "ai",
+      "patternWords": [
+        "tray"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "ai"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cake",
+        "relation": "on",
+        "place": "tray"
+      },
+      "wrong": [
+        {
+          "from": "cake",
+          "to": "snail",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "on",
+            "place": "tray"
+          }
+        },
+        {
+          "from": "cake",
+          "to": "peach",
+          "picture": {
+            "kind": "scene",
+            "who": "peach",
+            "relation": "on",
+            "place": "tray"
+          }
+        },
+        {
+          "from": "tray",
+          "to": "train",
+          "picture": {
+            "kind": "scene",
+            "who": "cake",
+            "relation": "on",
+            "place": "train"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-5",
+      "approval": "draft",
+      "text": "The pig is in the train.",
+      "pattern": "ai",
+      "patternWords": [
+        "train"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ai"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "in",
+        "place": "train"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "king",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "in",
+            "place": "train"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "train"
+          }
+        },
+        {
+          "from": "train",
+          "to": "van",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "in",
+            "place": "van"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-6",
+      "approval": "draft",
+      "text": "The mouse has a gray hat.",
+      "pattern": "ai",
+      "patternWords": [
+        "gray"
+      ],
+      "needs": [
+        "short-a",
+        "ou",
+        "start-blends",
+        "ai"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "mouse",
+        "relation": "has",
+        "place": "gray-hat"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "snail",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "has",
+            "place": "gray-hat"
+          }
+        },
+        {
+          "from": "gray",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "has",
+            "place": "green-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "cap",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "has",
+            "place": "gray-cap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-7",
+      "approval": "draft",
+      "text": "The snail is on the leaf.",
+      "pattern": "ai",
+      "patternWords": [
+        "snail"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ea",
+        "ai"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "snail",
+        "relation": "on",
+        "place": "leaf"
+      },
+      "wrong": [
+        {
+          "from": "snail",
+          "to": "bee",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "on",
+            "place": "leaf"
+          }
+        },
+        {
+          "from": "leaf",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "leaf",
+          "to": "tray",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "on",
+            "place": "tray"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-8",
+      "approval": "draft",
+      "text": "The pail is on the sand.",
+      "pattern": "ai",
+      "patternWords": [
+        "pail"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "ai"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pail",
+        "relation": "on",
+        "place": "sand"
+      },
+      "wrong": [
+        {
+          "from": "pail",
+          "to": "snail",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "on",
+            "place": "sand"
+          }
+        },
+        {
+          "from": "pail",
+          "to": "peach",
+          "picture": {
+            "kind": "scene",
+            "who": "peach",
+            "relation": "on",
+            "place": "sand"
+          }
+        },
+        {
+          "from": "sand",
+          "to": "desk",
+          "picture": {
+            "kind": "scene",
+            "who": "pail",
+            "relation": "on",
+            "place": "desk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-9",
+      "approval": "draft",
+      "text": "The duck can play in the rain.",
+      "pattern": "ai",
+      "patternWords": [
+        "play",
+        "rain"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "ai"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-can-play-in-rain"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "snail",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-can-play-in-rain"
+          }
+        },
+        {
+          "from": "play",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-nap-in-rain"
+          }
+        },
+        {
+          "from": "rain",
+          "to": "tent",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-play-in-tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-10",
+      "approval": "draft",
+      "text": "The king and the queen wait for the train.",
+      "pattern": "ai",
+      "patternWords": [
+        "wait",
+        "train"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "start-blends",
+        "qu",
+        "ee",
+        "ai"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "for"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "king-and-queen-wait-for-train"
+      },
+      "wrong": [
+        {
+          "from": "queen",
+          "to": "snail",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-snail-wait-for-train"
+          }
+        },
+        {
+          "from": "wait",
+          "to": "sing",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-queen-sing-for-train"
+          }
+        },
+        {
+          "from": "train",
+          "to": "bus",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-queen-wait-for-bus"
+          }
+        }
+      ]
+    }
+  ]
+}

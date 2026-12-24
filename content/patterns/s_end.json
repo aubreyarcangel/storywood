@@ -1,0 +1,868 @@
+{
+  "id": "s_end",
+  "approval": "draft",
+  "order": 21,
+  "grade": "1",
+  "label": "-s",
+  "spokenName": "Add s.",
+  "clearing": "word-endings",
+  "example": "cats",
+  "graphemes": [
+    "+s"
+  ],
+  "source": "Spell Book, where the owner approved it. New here: hats, rocks, kites, shells, bells, the chains and the sentences",
+  "lesson": {
+    "lines": [
+      "Add s for more than one: cat, cats. The s can say s or z: cats, dogs."
+    ],
+    "words": [
+      "cats",
+      "dogs",
+      "ducks"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "s",
+    "z"
+  ],
+  "words": [
+    "cats",
+    "dogs",
+    "bugs",
+    "pigs",
+    "hens",
+    "ducks",
+    "cups",
+    "hats",
+    "beds",
+    "frogs",
+    "rocks",
+    "kites",
+    "shells",
+    "bells"
+  ],
+  "pairs": [
+    {
+      "word": "cats",
+      "other": "cat"
+    },
+    {
+      "word": "dogs",
+      "other": "dog"
+    },
+    {
+      "word": "bugs",
+      "other": "bug"
+    },
+    {
+      "word": "hens",
+      "other": "hen"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "cats",
+        "others": [
+          "cat",
+          "cuts",
+          "cups"
+        ]
+      },
+      {
+        "word": "dogs",
+        "others": [
+          "dog",
+          "dots",
+          "logs"
+        ]
+      },
+      {
+        "word": "pigs",
+        "others": [
+          "pig",
+          "pins"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "cat",
+      "steps": [
+        {
+          "word": "cats",
+          "decoy": "f"
+        },
+        {
+          "word": "hats",
+          "decoy": "g"
+        },
+        {
+          "word": "hat",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "dog",
+      "steps": [
+        {
+          "word": "dogs",
+          "decoy": "t"
+        },
+        {
+          "word": "logs",
+          "decoy": "v"
+        },
+        {
+          "word": "log",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "cup",
+      "steps": [
+        {
+          "word": "cups",
+          "decoy": "f"
+        },
+        {
+          "word": "cubs",
+          "decoy": "d"
+        },
+        {
+          "word": "cub",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "pig",
+      "steps": [
+        {
+          "word": "pigs",
+          "decoy": "m"
+        },
+        {
+          "word": "pins",
+          "decoy": "d"
+        },
+        {
+          "word": "pin",
+          "decoy": null
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "cats",
+      "tiles": [
+        "c",
+        "m",
+        "t",
+        "s",
+        "a"
+      ]
+    },
+    {
+      "word": "dogs",
+      "tiles": [
+        "v",
+        "o",
+        "d",
+        "s",
+        "g"
+      ]
+    },
+    {
+      "word": "bugs",
+      "tiles": [
+        "s",
+        "b",
+        "g",
+        "u",
+        "r"
+      ]
+    },
+    {
+      "word": "pigs",
+      "tiles": [
+        "s",
+        "g",
+        "i",
+        "w",
+        "p"
+      ]
+    },
+    {
+      "word": "hens",
+      "tiles": [
+        "s",
+        "n",
+        "a",
+        "e",
+        "h"
+      ]
+    },
+    {
+      "word": "ducks",
+      "tiles": [
+        "o",
+        "c",
+        "u",
+        "d",
+        "k",
+        "s"
+      ]
+    },
+    {
+      "word": "cups",
+      "tiles": [
+        "u",
+        "s",
+        "m",
+        "p",
+        "c"
+      ]
+    },
+    {
+      "word": "hats",
+      "tiles": [
+        "t",
+        "a",
+        "s",
+        "r",
+        "h"
+      ]
+    },
+    {
+      "word": "beds",
+      "tiles": [
+        "b",
+        "s",
+        "r",
+        "d",
+        "e"
+      ]
+    },
+    {
+      "word": "frogs",
+      "tiles": [
+        "o",
+        "g",
+        "s",
+        "f",
+        "m",
+        "r"
+      ]
+    },
+    {
+      "word": "rocks",
+      "tiles": [
+        "k",
+        "w",
+        "c",
+        "s",
+        "o",
+        "r"
+      ]
+    },
+    {
+      "word": "kites",
+      "tiles": [
+        "o",
+        "i",
+        "t",
+        "e",
+        "s",
+        "k"
+      ]
+    },
+    {
+      "word": "shells",
+      "tiles": [
+        "s",
+        "s",
+        "l",
+        "l",
+        "m",
+        "e",
+        "h"
+      ]
+    },
+    {
+      "word": "bells",
+      "tiles": [
+        "b",
+        "l",
+        "e",
+        "v",
+        "s",
+        "l"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s_end-1",
+      "approval": "draft",
+      "text": "The cats are on the rug.",
+      "pattern": "s_end",
+      "patternWords": [
+        "cats"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "s_end"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cats",
+        "relation": "on",
+        "place": "rug"
+      },
+      "wrong": [
+        {
+          "from": "cats",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "cats",
+          "to": "dogs",
+          "picture": {
+            "kind": "scene",
+            "who": "dogs",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "rug",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "cats",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_end-2",
+      "approval": "draft",
+      "text": "The dog has two bones.",
+      "pattern": "s_end",
+      "patternWords": [
+        "bones"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e",
+        "s_end"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "two"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dog",
+        "relation": "has",
+        "place": "bones"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "has",
+            "place": "bones"
+          }
+        },
+        {
+          "from": "bones",
+          "to": "bone",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "bone"
+          }
+        },
+        {
+          "from": "bones",
+          "to": "rocks",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "rocks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_end-3",
+      "approval": "draft",
+      "text": "The ducks are in the pond.",
+      "pattern": "s_end",
+      "patternWords": [
+        "ducks"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "end-blends",
+        "s_end"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "ducks",
+        "relation": "in",
+        "place": "pond"
+      },
+      "wrong": [
+        {
+          "from": "ducks",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "in",
+            "place": "pond"
+          }
+        },
+        {
+          "from": "ducks",
+          "to": "frogs",
+          "picture": {
+            "kind": "scene",
+            "who": "frogs",
+            "relation": "in",
+            "place": "pond"
+          }
+        },
+        {
+          "from": "pond",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "ducks",
+            "relation": "in",
+            "place": "tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_end-4",
+      "approval": "draft",
+      "text": "The king has two hats.",
+      "pattern": "s_end",
+      "patternWords": [
+        "hats"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ng",
+        "s_end"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "two"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "king",
+        "relation": "has",
+        "place": "hats"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "clown",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "has",
+            "place": "hats"
+          }
+        },
+        {
+          "from": "hats",
+          "to": "hat",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "hat"
+          }
+        },
+        {
+          "from": "hats",
+          "to": "cats",
+          "picture": {
+            "kind": "scene",
+            "who": "king",
+            "relation": "has",
+            "place": "cats"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_end-5",
+      "approval": "draft",
+      "text": "The frogs are on the log.",
+      "pattern": "s_end",
+      "patternWords": [
+        "frogs"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "s_end"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "frogs",
+        "relation": "on",
+        "place": "log"
+      },
+      "wrong": [
+        {
+          "from": "frogs",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "frogs",
+          "to": "dogs",
+          "picture": {
+            "kind": "scene",
+            "who": "dogs",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "log",
+          "to": "raft",
+          "picture": {
+            "kind": "scene",
+            "who": "frogs",
+            "relation": "on",
+            "place": "raft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_end-6",
+      "approval": "draft",
+      "text": "The shells are on the sand.",
+      "pattern": "s_end",
+      "patternWords": [
+        "shells"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "end-blends",
+        "ff",
+        "s_end"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "shells",
+        "relation": "on",
+        "place": "sand"
+      },
+      "wrong": [
+        {
+          "from": "shells",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "shell",
+            "relation": "on",
+            "place": "sand"
+          }
+        },
+        {
+          "from": "shells",
+          "to": "bells",
+          "picture": {
+            "kind": "scene",
+            "who": "bells",
+            "relation": "on",
+            "place": "sand"
+          }
+        },
+        {
+          "from": "sand",
+          "to": "rock",
+          "picture": {
+            "kind": "scene",
+            "who": "shells",
+            "relation": "on",
+            "place": "rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_end-7",
+      "approval": "draft",
+      "text": "The pigs are in the mud.",
+      "pattern": "s_end",
+      "patternWords": [
+        "pigs"
+      ],
+      "needs": [
+        "short-vowels",
+        "s_end"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pigs",
+        "relation": "in",
+        "place": "mud"
+      },
+      "wrong": [
+        {
+          "from": "pigs",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "in",
+            "place": "mud"
+          }
+        },
+        {
+          "from": "pigs",
+          "to": "hens",
+          "picture": {
+            "kind": "scene",
+            "who": "hens",
+            "relation": "in",
+            "place": "mud"
+          }
+        },
+        {
+          "from": "mud",
+          "to": "tent",
+          "picture": {
+            "kind": "scene",
+            "who": "pigs",
+            "relation": "in",
+            "place": "tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_end-8",
+      "approval": "draft",
+      "text": "The kid has two kites.",
+      "pattern": "s_end",
+      "patternWords": [
+        "kites"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "s_end"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "two"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kid",
+        "relation": "has",
+        "place": "kites"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "man",
+          "picture": {
+            "kind": "scene",
+            "who": "man",
+            "relation": "has",
+            "place": "kites"
+          }
+        },
+        {
+          "from": "kites",
+          "to": "kite",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "kite"
+          }
+        },
+        {
+          "from": "kites",
+          "to": "cakes",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "cakes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_end-9",
+      "approval": "draft",
+      "text": "The dogs and the cats nap in the sun.",
+      "pattern": "s_end",
+      "patternWords": [
+        "dogs",
+        "cats"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "s_end"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dogs-and-cats-nap-in-sun"
+      },
+      "wrong": [
+        {
+          "from": "dogs",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-and-cats-nap-in-sun"
+          }
+        },
+        {
+          "from": "cats",
+          "to": "hens",
+          "picture": {
+            "kind": "drawn",
+            "id": "dogs-and-hens-nap-in-sun"
+          }
+        },
+        {
+          "from": "nap",
+          "to": "run",
+          "picture": {
+            "kind": "drawn",
+            "id": "dogs-and-cats-run-in-sun"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_end-10",
+      "approval": "draft",
+      "text": "The ducks and the frogs swim in the lake.",
+      "pattern": "s_end",
+      "patternWords": [
+        "ducks",
+        "frogs"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ck",
+        "start-blends",
+        "s_end"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "ducks-and-frogs-swim-in-lake"
+      },
+      "wrong": [
+        {
+          "from": "ducks",
+          "to": "dogs",
+          "picture": {
+            "kind": "drawn",
+            "id": "dogs-and-frogs-swim-in-lake"
+          }
+        },
+        {
+          "from": "frogs",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "ducks-and-frog-swim-in-lake"
+          }
+        },
+        {
+          "from": "swim",
+          "to": "jump",
+          "picture": {
+            "kind": "drawn",
+            "id": "ducks-and-frogs-jump-in-lake"
+          }
+        }
+      ]
+    }
+  ]
+}

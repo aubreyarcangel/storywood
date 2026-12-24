@@ -16,7 +16,9 @@ export function chainMove(from: Word, to: Word): ChainMove {
       return lettersOf(to, part) === lettersOf(from, before) ? [] : [{ part, before }]
     })
     const [only] = swapped
-    if (swapped.length === 1 && only && only.part.at.length === only.before.at.length) {
+    // Not for magic e, whose letters are apart: *whale* to *while* changes one letter.
+    const together = only?.part.at.every((place, i) => place === only.part.at[0]! + i)
+    if (swapped.length === 1 && only && together && only.part.at.length === only.before.at.length) {
       return { at: only.before.at[0]!, out: only.before.at.length, letters: lettersOf(to, only.part) }
     }
   }

@@ -1,4 +1,4 @@
-import type { Pattern, Word } from './types'
+import type { Word } from './types'
 import { graphemesOf } from './word'
 
 /** Which spellings are a pattern's own. One written `f r` is a run of two, such as the start of *frog*. */
@@ -22,6 +22,12 @@ export function partsSpelled(word: Word, { graphemes, where }: Spellings): numbe
   return [...found].sort((a, b) => a - b)
 }
 
+/** What a pattern teaches: some spellings and the sounds they make in it. */
+export interface Teaches {
+  spellings: Spellings
+  sounds: readonly string[]
+}
+
 /** The same, but only where they make the pattern's sound: the ow of *cow*, not of *snow*. */
-export const partsTaught = (word: Word, pattern: Pattern): number[] =>
-  partsSpelled(word, pattern.spellings).filter((part) => pattern.sounds.includes(word.parts[part]!.sound))
+export const partsTaught = (word: Word, { spellings, sounds }: Teaches): number[] =>
+  partsSpelled(word, spellings).filter((part) => sounds.includes(word.parts[part]!.sound))
