@@ -13,7 +13,7 @@ interface Props {
 
 /** The end of a sitting. The creature hatches where the child goes next, in the clearing. */
 export function EndStep({ pattern, onAgain, onLeave }: Props) {
-  usePrompt(sayLine(line('done')))
+  usePrompt([sayLine(line('done'))])
   return (
     <div className="question">
       <h1 className="sign done">{line('done')}</h1>

@@ -20,8 +20,8 @@ interface Props {
 
 /** The child reads each word out loud, then taps it to check. The app cannot hear them, so nothing is scored. */
 export function ReadStep({ words, lit, onDone }: Props) {
-  const { heard, unheard, ask } = usePrompt(sayLine(line('readAsk')))
   const [read, setRead] = useState(0)
+  const { heard, unheard, ask } = usePrompt([sayLine(line('readAsk'))], read === words.length)
   // Which word may be checked, so that the next one never starts out ready.
   const [readyAt, setReadyAt] = useState<number>()
   const ready = readyAt === read

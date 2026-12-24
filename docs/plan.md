@@ -49,6 +49,7 @@ stories. A miss can bring a pattern back for practice. It never takes away anyth
 
 - Tapping a word sounds it out.
 - The first answer is the one that counts, and a question the child could not hear is not scored.
+- A question not yet answered is asked again when the child comes back to the app, such as after the iPad was locked.
 - No timers.
 - Tricky words are taught before they are needed.
 - The owner reads everything a child will read, see or hear before a child does. Nothing is made up while the app runs.

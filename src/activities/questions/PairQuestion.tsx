@@ -19,10 +19,10 @@ interface Props extends QuestionProps {
 
 /** Hear a word, and tap it. */
 export function PairQuestion({ shown, asked, lit, onAnswer, onDone }: Props) {
-  const { heard, unheard, ask } = usePrompt(sayLine(line('pairAsk', asked)))
   const { sounding, soundOut, settle } = useSoundOut()
   const [missed, setMissed] = useState(false)
   const [found, setFound] = useState(false)
+  const { heard, unheard, ask } = usePrompt([sayLine(line('pairAsk', asked))], found)
 
   async function choose(word: Word) {
     if (!heard || found) return

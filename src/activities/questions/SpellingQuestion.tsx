@@ -16,10 +16,10 @@ interface Props extends QuestionProps {
 
 /** Hear a word, and build it from wooden letters. */
 export function SpellingQuestion({ spelling: { word, tiles }, onAnswer, onDone }: Props) {
-  const { heard, unheard, ask } = usePrompt(sayLine(line('spellAsk', word)))
   const [spelling, setSpelling] = useState(() => startSpelling(word.text, tiles))
   const [justMissed, setJustMissed] = useState<number | null>(null)
   const spelled = isSpelled(spelling)
+  const { heard, unheard, ask } = usePrompt([sayLine(line('spellAsk', word))], spelled)
 
   async function choose(tile: number) {
     if (!heard || spelled) return

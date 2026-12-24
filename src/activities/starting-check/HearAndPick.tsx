@@ -19,8 +19,8 @@ const PAUSE_MS = 500
  * only finds out what a child knows. In a lesson or a later check, `PairQuestion` does say.
  */
 export function HearAndPick({ word, choices, onAnswer }: Props) {
-  const { heard, unheard, ask } = usePrompt(sayLine(line('pairAsk', word)))
   const [picked, setPicked] = useState<Word>()
+  const { heard, unheard, ask } = usePrompt([sayLine(line('pairAsk', word))], picked !== undefined)
   const next = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(next.current), [])
 
