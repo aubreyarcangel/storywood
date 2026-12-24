@@ -1,0 +1,939 @@
+{
+  "id": "tiger",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 53,
+  "grade": "2",
+  "label": "tiger",
+  "spokenName": "Tiger and camel.",
+  "clearing": "word-endings",
+  "example": "tiger",
+  "graphemes": [],
+  "splitsWords": "tiger",
+  "source": "Spell Book, where the owner approved it, without human, silent, visit, level and metal. New here: baby, pony, tiny, even, melon, cabin, planet, the word pairs, the starting check, the chains and the sentences. It sits with the word endings until the long words clearing is made",
+  "lesson": {
+    "lines": [
+      "One letter in the middle? Split before it, and the first vowel says its name: ti, ger.",
+      "If that is not a word, split after it, and say it short: cam, el."
+    ],
+    "words": [
+      "tiger",
+      "robot",
+      "camel"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "tin",
+        "word": "tiny",
+        "put": "Drag the y to the end.",
+        "away": "Take the y away."
+      }
+    ],
+    "hint": "Listen for two beats.",
+    "why": {
+      "baby": "It has two beats.",
+      "bay": "It has one beat.",
+      "tiny": "It has two beats.",
+      "tin": "It has one beat.",
+      "lemon": "It starts with l, and l says lll.",
+      "melon": "It starts with m, and m says mmm.",
+      "camel": "It has two beats.",
+      "came": "It has one beat."
+    },
+    "breakers": null
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split before the letter in the middle. The first vowel says its name.",
+        "words": [
+          "tiger",
+          "robot",
+          "paper",
+          "spider",
+          "pilot",
+          "open",
+          "baby",
+          "pony",
+          "tiny",
+          "even"
+        ]
+      },
+      {
+        "hint": "Split after the letter in the middle. The first vowel is short.",
+        "words": [
+          "camel",
+          "lemon",
+          "melon",
+          "seven",
+          "cabin",
+          "planet",
+          "wagon",
+          "river"
+        ]
+      }
+    ]
+  },
+  "sounds": [],
+  "words": [
+    "tiger",
+    "robot",
+    "paper",
+    "spider",
+    "pilot",
+    "music",
+    "open",
+    "baby",
+    "pony",
+    "tiny",
+    "even",
+    "camel",
+    "lemon",
+    "melon",
+    "seven",
+    "cabin",
+    "planet",
+    "wagon",
+    "river"
+  ],
+  "pairs": [
+    {
+      "word": "baby",
+      "other": "bay"
+    },
+    {
+      "word": "tiny",
+      "other": "tin"
+    },
+    {
+      "word": "lemon",
+      "other": "melon"
+    },
+    {
+      "word": "camel",
+      "other": "came"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "tiny",
+        "others": [
+          "tin",
+          "tie",
+          "time"
+        ]
+      },
+      {
+        "word": "baby",
+        "others": [
+          "bay",
+          "bee",
+          "bib"
+        ]
+      },
+      {
+        "word": "camel",
+        "others": [
+          "came",
+          "camp",
+          "can"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "tin",
+      "steps": [
+        {
+          "word": "tiny",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "bay",
+      "steps": [
+        {
+          "word": "baby",
+          "decoy": "k"
+        }
+      ]
+    },
+    {
+      "start": "even",
+      "steps": [
+        {
+          "word": "seven",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "came",
+      "steps": [
+        {
+          "word": "camel",
+          "decoy": "t"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "tiger",
+      "tiles": [
+        "t",
+        "m",
+        "g",
+        "e",
+        "i",
+        "r"
+      ]
+    },
+    {
+      "word": "robot",
+      "tiles": [
+        "b",
+        "o",
+        "o",
+        "t",
+        "r",
+        "d"
+      ]
+    },
+    {
+      "word": "paper",
+      "tiles": [
+        "r",
+        "p",
+        "e",
+        "p",
+        "a",
+        "m"
+      ]
+    },
+    {
+      "word": "spider",
+      "tiles": [
+        "e",
+        "r",
+        "d",
+        "m",
+        "i",
+        "s",
+        "p"
+      ]
+    },
+    {
+      "word": "pilot",
+      "tiles": [
+        "p",
+        "l",
+        "o",
+        "t",
+        "m",
+        "i"
+      ]
+    },
+    {
+      "word": "music",
+      "tiles": [
+        "d",
+        "s",
+        "u",
+        "m",
+        "i",
+        "c"
+      ]
+    },
+    {
+      "word": "open",
+      "tiles": [
+        "n",
+        "d",
+        "e",
+        "o",
+        "p"
+      ]
+    },
+    {
+      "word": "baby",
+      "tiles": [
+        "a",
+        "b",
+        "b",
+        "p",
+        "y"
+      ]
+    },
+    {
+      "word": "pony",
+      "tiles": [
+        "o",
+        "m",
+        "y",
+        "n",
+        "p"
+      ]
+    },
+    {
+      "word": "tiny",
+      "tiles": [
+        "v",
+        "t",
+        "y",
+        "n",
+        "i"
+      ]
+    },
+    {
+      "word": "even",
+      "tiles": [
+        "m",
+        "e",
+        "n",
+        "e",
+        "v"
+      ]
+    },
+    {
+      "word": "camel",
+      "tiles": [
+        "p",
+        "a",
+        "m",
+        "l",
+        "e",
+        "c"
+      ]
+    },
+    {
+      "word": "seven",
+      "tiles": [
+        "e",
+        "d",
+        "n",
+        "s",
+        "e",
+        "v"
+      ]
+    },
+    {
+      "word": "cabin",
+      "tiles": [
+        "c",
+        "i",
+        "b",
+        "n",
+        "m",
+        "a"
+      ]
+    },
+    {
+      "word": "planet",
+      "tiles": [
+        "v",
+        "e",
+        "p",
+        "n",
+        "l",
+        "a",
+        "t"
+      ]
+    },
+    {
+      "word": "wagon",
+      "tiles": [
+        "v",
+        "n",
+        "w",
+        "o",
+        "a",
+        "g"
+      ]
+    },
+    {
+      "word": "river",
+      "tiles": [
+        "r",
+        "v",
+        "i",
+        "m",
+        "e",
+        "r"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "tiger-1",
+      "approval": "approved",
+      "text": "The tiger is in the wagon.",
+      "pattern": "tiger",
+      "patternWords": [
+        "tiger",
+        "wagon"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "er",
+        "tiger"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "tiger",
+        "relation": "in",
+        "place": "wagon"
+      },
+      "wrong": [
+        {
+          "from": "tiger",
+          "to": "toad",
+          "picture": {
+            "kind": "scene",
+            "who": "toad",
+            "relation": "in",
+            "place": "wagon"
+          }
+        },
+        {
+          "from": "tiger",
+          "to": "turkey",
+          "picture": {
+            "kind": "scene",
+            "who": "turkey",
+            "relation": "in",
+            "place": "wagon"
+          }
+        },
+        {
+          "from": "wagon",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "tiger",
+            "relation": "in",
+            "place": "tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiger-2",
+      "approval": "approved",
+      "text": "The robot has a lemon.",
+      "pattern": "tiger",
+      "patternWords": [
+        "robot",
+        "lemon"
+      ],
+      "needs": [
+        "short-vowels",
+        "tiger"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "robot",
+        "relation": "has",
+        "place": "lemon"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "rabbit",
+          "picture": {
+            "kind": "scene",
+            "who": "rabbit",
+            "relation": "has",
+            "place": "lemon"
+          }
+        },
+        {
+          "from": "lemon",
+          "to": "leaf",
+          "picture": {
+            "kind": "scene",
+            "who": "robot",
+            "relation": "has",
+            "place": "leaf"
+          }
+        },
+        {
+          "from": "lemon",
+          "to": "lamp",
+          "picture": {
+            "kind": "scene",
+            "who": "robot",
+            "relation": "has",
+            "place": "lamp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiger-3",
+      "approval": "approved",
+      "text": "The camel is in the cabin.",
+      "pattern": "tiger",
+      "patternWords": [
+        "camel",
+        "cabin"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "tiger"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "camel",
+        "relation": "in",
+        "place": "cabin"
+      },
+      "wrong": [
+        {
+          "from": "camel",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "in",
+            "place": "cabin"
+          }
+        },
+        {
+          "from": "cabin",
+          "to": "cave",
+          "picture": {
+            "kind": "scene",
+            "who": "camel",
+            "relation": "in",
+            "place": "cave"
+          }
+        },
+        {
+          "from": "cabin",
+          "to": "bus",
+          "picture": {
+            "kind": "scene",
+            "who": "camel",
+            "relation": "in",
+            "place": "bus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiger-4",
+      "approval": "approved",
+      "text": "The lemon is in the bowl.",
+      "pattern": "tiger",
+      "patternWords": [
+        "lemon"
+      ],
+      "needs": [
+        "short-vowels",
+        "ow",
+        "tiger"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "lemon",
+        "relation": "in",
+        "place": "bowl"
+      },
+      "wrong": [
+        {
+          "from": "lemon",
+          "to": "leaf",
+          "picture": {
+            "kind": "scene",
+            "who": "leaf",
+            "relation": "in",
+            "place": "bowl"
+          }
+        },
+        {
+          "from": "lemon",
+          "to": "lamp",
+          "picture": {
+            "kind": "scene",
+            "who": "lamp",
+            "relation": "in",
+            "place": "bowl"
+          }
+        },
+        {
+          "from": "bowl",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "lemon",
+            "relation": "in",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiger-5",
+      "approval": "approved",
+      "text": "The robot is on the camel.",
+      "pattern": "tiger",
+      "patternWords": [
+        "robot",
+        "camel"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "tiger"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "robot",
+        "relation": "on",
+        "place": "camel"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "puppet",
+          "picture": {
+            "kind": "scene",
+            "who": "puppet",
+            "relation": "on",
+            "place": "camel"
+          }
+        },
+        {
+          "from": "robot",
+          "to": "tiger",
+          "picture": {
+            "kind": "scene",
+            "who": "tiger",
+            "relation": "on",
+            "place": "camel"
+          }
+        },
+        {
+          "from": "camel",
+          "to": "couch",
+          "picture": {
+            "kind": "scene",
+            "who": "robot",
+            "relation": "on",
+            "place": "couch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiger-6",
+      "approval": "approved",
+      "text": "The duck is in the river.",
+      "pattern": "tiger",
+      "patternWords": [
+        "river"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "er",
+        "tiger"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "duck",
+        "relation": "in",
+        "place": "river"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "boat",
+          "picture": {
+            "kind": "scene",
+            "who": "boat",
+            "relation": "in",
+            "place": "river"
+          }
+        },
+        {
+          "from": "river",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "in",
+            "place": "tub"
+          }
+        },
+        {
+          "from": "river",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "in",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiger-7",
+      "approval": "approved",
+      "text": "The tiger has a tiny hat.",
+      "pattern": "tiger",
+      "patternWords": [
+        "tiger",
+        "tiny"
+      ],
+      "needs": [
+        "short-a",
+        "er",
+        "y_ee",
+        "tiger"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "tiger",
+        "relation": "has",
+        "place": "tiny-hat"
+      },
+      "wrong": [
+        {
+          "from": "tiger",
+          "to": "turkey",
+          "picture": {
+            "kind": "scene",
+            "who": "turkey",
+            "relation": "has",
+            "place": "tiny-hat"
+          }
+        },
+        {
+          "from": "tiny",
+          "to": "large",
+          "picture": {
+            "kind": "scene",
+            "who": "tiger",
+            "relation": "has",
+            "place": "large-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "horn",
+          "picture": {
+            "kind": "scene",
+            "who": "tiger",
+            "relation": "has",
+            "place": "tiny-horn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiger-8",
+      "approval": "approved",
+      "text": "The melon is on the stool.",
+      "pattern": "tiger",
+      "patternWords": [
+        "melon"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "oo",
+        "tiger"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "melon",
+        "relation": "on",
+        "place": "stool"
+      },
+      "wrong": [
+        {
+          "from": "melon",
+          "to": "moon",
+          "picture": {
+            "kind": "scene",
+            "who": "moon",
+            "relation": "on",
+            "place": "stool"
+          }
+        },
+        {
+          "from": "melon",
+          "to": "muffin",
+          "picture": {
+            "kind": "scene",
+            "who": "muffin",
+            "relation": "on",
+            "place": "stool"
+          }
+        },
+        {
+          "from": "stool",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "melon",
+            "relation": "on",
+            "place": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiger-9",
+      "approval": "approved",
+      "text": "The robot and the tiger play music.",
+      "pattern": "tiger",
+      "patternWords": [
+        "robot",
+        "tiger",
+        "music"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ai",
+        "er",
+        "tiger"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "robot-and-tiger-play-music"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "rabbit",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-and-tiger-play-music"
+          }
+        },
+        {
+          "from": "tiger",
+          "to": "turkey",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-and-turkey-play-music"
+          }
+        },
+        {
+          "from": "music",
+          "to": "tennis",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-and-tiger-play-tennis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tiger-10",
+      "approval": "approved",
+      "text": "The pilot and the tiger wave from the plane.",
+      "pattern": "tiger",
+      "patternWords": [
+        "pilot",
+        "tiger"
+      ],
+      "needs": [
+        "a_e",
+        "start-blends",
+        "er",
+        "tiger"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "from"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pilot-and-tiger-wave-from-plane"
+      },
+      "wrong": [
+        {
+          "from": "pilot",
+          "to": "cook",
+          "picture": {
+            "kind": "drawn",
+            "id": "cook-and-tiger-wave-from-plane"
+          }
+        },
+        {
+          "from": "tiger",
+          "to": "puppy",
+          "picture": {
+            "kind": "drawn",
+            "id": "pilot-and-puppy-wave-from-plane"
+          }
+        },
+        {
+          "from": "plane",
+          "to": "train",
+          "picture": {
+            "kind": "drawn",
+            "id": "pilot-and-tiger-wave-from-train"
+          }
+        }
+      ]
+    }
+  ]
+}

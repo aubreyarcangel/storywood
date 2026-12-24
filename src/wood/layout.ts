@@ -130,11 +130,12 @@ export const mixSize = (radius: number, tall: boolean): number => radius / (tall
 
 /** The lantern's own shape at size 1. It hangs `foot` above its place. */
 export const LANTERN = { width: 84, height: 133, foot: 20 }
-export const lanternSize = (tall: boolean): number => (tall ? 0.62 : 0.85)
+/** Smaller beside a small clearing, or it would hide a nest. */
+export const lanternSize = (radius: number, tall: boolean): number => Math.min(tall ? 0.62 : 0.85, radius * 0.0055)
 
 /** The room the lantern takes when it stands here. Its place is the middle of it. */
-export function lanternRoom({ x, y }: Point, tall: boolean): Point & { width: number; height: number } {
-  const size = lanternSize(tall)
+export function lanternRoom({ x, y }: Point, radius: number, tall: boolean): Point & { width: number; height: number } {
+  const size = lanternSize(radius, tall)
   const height = LANTERN.height * size
   return { x, y: y - LANTERN.foot * size - height / 2, width: LANTERN.width * size, height }
 }
@@ -149,21 +150,21 @@ export function standsBy(spot: Spot, { radius, spots, width, full }: Pick<WholeW
   const { x, y } = at
   if (spot === 'treehouse') return { x: x - radius * 0.6, y: y + radius * 0.5 }
   if (spot === 'mix') return tall ? { x: x - radius * 0.95, y: y + radius * 0.2 } : { x, y: y - radius * 0.35 }
-  const room = lanternRoom(at, tall)
+  const room = lanternRoom(at, radius, tall)
   const mix = spots.get('mix')
   // The first wood is left behind before a clearing is crowded.
   const seats = seatsFromAbove(full ? MOST_NESTS : 4)
   const nests = seats.map((seat) => ({ x: x + (seat.x * radius) / 190, y: y + (seat.y * radius) / 190 }))
   const nextDoor = [...spots].filter(([other]) => other !== spot && other !== 'mix' && other !== 'treehouse')
   const isClear = (place: Point) => {
-    const box = lanternRoom(place, tall)
+    const box = lanternRoom(place, radius, tall)
     const covers = (thing: Point, width = 0, height = 0) =>
       Math.abs(thing.x - box.x) < (width + box.width) / 2 && Math.abs(thing.y - box.y) < (height + box.height) / 2
     if (mix && covers(mix, MIX.width * mixSize(radius, tall), MIX.height * mixSize(radius, tall))) return false
     // Its edge may touch a nest of its own clearing, but it must not look as if it belongs to another.
     return !nests.some((nest) => covers(nest, -0.2 * box.width)) && !nextDoor.some(([, mat]) => covers(mat, radius * 1.7, radius * 0.8))
   }
-  const lowest = HEIGHT + LANTERN.foot * lanternSize(tall)
+  const lowest = HEIGHT + LANTERN.foot * lanternSize(radius, tall)
   const places = [-1, 1].flatMap((side) =>
     [0.78, 1.1].map((down) => ({ x: Math.min(width - room.width / 2, Math.max(room.width / 2, x + side * radius * 1.08)), y: Math.min(lowest, y + radius * down) })),
   )
@@ -253,8 +254,8 @@ export function insideClearing(width: number, nestCount: number, top: number): I
   }
 }
 
-/** A nest from the tallest creature's ears to the foot of its tile, with a little air. Its tile may be seven letters long. */
-const NEST = { width: 236, height: 326, above: 191 }
+/** A nest from the tallest creature's ears to the foot of its tile, with a little air. Its tile is never wider. */
+export const NEST = { width: 236, height: 326, above: 191 }
 const POND = { width: 310, height: 200 }
 
 /** Rows of nests as big as the screen allows. The pond has a row of its own, or the middle of the last one when that leaves more room. */

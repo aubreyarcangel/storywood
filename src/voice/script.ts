@@ -1,7 +1,8 @@
-import { lessonLines, line } from '../content/lines'
+import { lessonLines, line, splittingLines } from '../content/lines'
+import { halvesOf, partsSaid } from '../content/split'
 import { wordsToShow } from '../content/meanings'
 import type { Pattern, Sentence, Word } from '../content/types'
-import { clipKey, sayLine, saySmooth, saySound, sayWord, type Speech } from './speech'
+import { clipKey, sayBeat, sayLine, saySmooth, saySound, sayWord, type Speech } from './speech'
 
 /** Everything a child can hear in one pattern: the list to record from, each thing once. */
 export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Speech[] {
@@ -9,7 +10,8 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
   const pairs = pattern.pairs.flatMap((pair) => [pair.word, pair.other])
   const made = pattern.chains.flatMap((chain) => chain.steps.map((step) => step.word))
   const spelled = pattern.spelling.map((spelling) => spelling.word)
-  const { teaching } = pattern
+  const { teaching, splitting } = pattern
+  const split = splitting?.words.map(({ word }) => word) ?? []
   const words = [
     pattern.example,
     ...pattern.lesson.words,
@@ -18,6 +20,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
     ...pattern.chains.map((chain) => chain.start),
     ...made,
     ...spelled,
+    ...split,
     ...(pattern.otherSound?.words.map(({ word }) => word) ?? []),
     ...(sentence?.words ?? []),
   ]
@@ -32,7 +35,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
     ...pattern.closeWords.sets.map(({ word }) => about('pairAsk')(word)),
     ...made.map(about('chainAsk')),
     ...spelled.map(about('spellAsk')),
-    ...[...pairs, ...made, ...spelled].map(about('yes')),
+    ...[...pairs, ...made, ...spelled, ...split].map(about('yes')),
     ...(sentence ? [sayLine(sentence.text), ...wordsToShow(sentence).map((tricky) => sayLine(tricky.line))] : []),
     ...words.map(sayWord),
     ...(teaching
@@ -42,7 +45,13 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
           ...(teaching.breakers ? [sayLine(teaching.breakers.line), ...teaching.breakers.words.map(sayWord)] : []),
         ]
       : []),
-    ...words.map((word) => saySmooth(word.parts.map((part) => part.sound))),
+    ...(splitting
+      ? [
+          ...[...Object.values(splittingLines), ...splitting.words.map(({ hint }) => hint)].map(sayLine),
+          ...split.flatMap(halvesOf).map(({ word, sounds }) => (word ? sayWord(word) : sayBeat(sounds))),
+        ]
+      : []),
+    ...words.map((word) => saySmooth(partsSaid(word).map((index) => word.parts[index]!.sound))),
     ...(pattern.otherSound?.words.map(({ firstTry }) => saySmooth(firstTry)) ?? []),
     ...words.flatMap((word) => word.parts.map((part) => saySound(part.sound))),
     ...pattern.sounds.map(saySound),

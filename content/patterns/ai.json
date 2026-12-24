@@ -894,7 +894,7 @@
     },
     {
       "id": "ai-10",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The snail and the sheep wait for the train.",
       "pattern": "ai",
       "patternWords": [

@@ -30,7 +30,7 @@ function AllSheets({ onGo }: { onGo: (route: Route) => void }) {
           <li key={id}>
             <button type="button" className="quiet-button" onClick={() => onGo({ place: 'sheets', id })}>
               <span>
-                <b>{label}</b> {example.text}
+                <b>{label}</b> {example.text !== label && example.text}
               </span>
             </button>
           </li>

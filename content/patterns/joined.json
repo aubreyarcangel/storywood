@@ -1,0 +1,928 @@
+{
+  "id": "joined",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 40,
+  "grade": "1",
+  "label": "sunset",
+  "spokenName": "Two words in one.",
+  "clearing": "word-endings",
+  "example": "sunset",
+  "graphemes": [],
+  "joinsWords": true,
+  "source": "Spell Book, where the owner approved it, two of its pages in one. Its longer words, such as banana and kangaroo, use sounds taught later, and so do cowboy, sunflower, toothbrush, myself, without, someone, everyone, everything and yourself. New here: pancake, sandbox, bathtub, rainbow, raincoat, snowflake, snowball, seashell, backpack, treetop, sailboat, beehive, lunchbox, bedtime, inside, two word pairs, the chains and the sentences. It sits with the word endings until the long words clearing is made",
+  "lesson": {
+    "lines": [
+      "Two short words can make one long word. Clap each beat: sun, set, sunset."
+    ],
+    "words": [
+      "sunset",
+      "cupcake",
+      "starfish"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "sun",
+        "word": "sunset",
+        "put": "Drag set to the end."
+      },
+      {
+        "from": "cup",
+        "word": "cupcake",
+        "put": "Drag cake to the end."
+      }
+    ],
+    "hint": "Look for two short words in it.",
+    "why": {
+      "sunset": "It is two words: sun and set.",
+      "sun": "It is just one short word.",
+      "cupcake": "It is two words: cup and cake.",
+      "cup": "It is just one short word.",
+      "starfish": "It is two words: star and fish.",
+      "star": "It is just one short word.",
+      "rainbow": "It is two words: rain and bow.",
+      "rain": "It is just one short word."
+    },
+    "breakers": null
+  },
+  "sounds": [],
+  "words": [
+    "sunset",
+    "cupcake",
+    "pancake",
+    "popcorn",
+    "starfish",
+    "sandbox",
+    "bathtub",
+    "rainbow",
+    "raincoat",
+    "snowflake",
+    "snowball",
+    "seashell",
+    "backpack",
+    "treetop",
+    "sailboat",
+    "beehive",
+    "lunchbox",
+    "bedtime",
+    "inside",
+    "outside"
+  ],
+  "pairs": [
+    {
+      "word": "sunset",
+      "other": "sun"
+    },
+    {
+      "word": "cupcake",
+      "other": "cup"
+    },
+    {
+      "word": "starfish",
+      "other": "star"
+    },
+    {
+      "word": "rainbow",
+      "other": "rain"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "sunset",
+        "others": [
+          "sun",
+          "set"
+        ]
+      },
+      {
+        "word": "cupcake",
+        "others": [
+          "cup",
+          "cake",
+          "pancake"
+        ]
+      },
+      {
+        "word": "snowflake",
+        "others": [
+          "snow",
+          "flake",
+          "snowball"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "sun",
+      "steps": [
+        {
+          "word": "sunset",
+          "decoy": "tub"
+        }
+      ]
+    },
+    {
+      "start": "cup",
+      "steps": [
+        {
+          "word": "cupcake",
+          "decoy": "bed"
+        }
+      ]
+    },
+    {
+      "start": "snow",
+      "steps": [
+        {
+          "word": "snowflake",
+          "decoy": "box"
+        },
+        {
+          "word": "snowball",
+          "decoy": "cup"
+        }
+      ]
+    },
+    {
+      "start": "rain",
+      "steps": [
+        {
+          "word": "rainbow",
+          "decoy": "tub"
+        },
+        {
+          "word": "raincoat",
+          "decoy": "bed"
+        }
+      ]
+    }
+  ],
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "It comes apart between the two short words.",
+        "words": [
+          "sunset",
+          "cupcake",
+          "pancake",
+          "popcorn",
+          "starfish",
+          "sandbox",
+          "bathtub",
+          "rainbow",
+          "raincoat",
+          "snowflake",
+          "snowball",
+          "seashell",
+          "backpack",
+          "treetop",
+          "sailboat",
+          "beehive",
+          "lunchbox",
+          "bedtime",
+          "inside",
+          "outside"
+        ]
+      }
+    ]
+  },
+  "spelling": [
+    {
+      "word": "sunset",
+      "tiles": [
+        "n",
+        "u",
+        "m",
+        "s",
+        "t",
+        "e",
+        "s"
+      ]
+    },
+    {
+      "word": "cupcake",
+      "tiles": [
+        "e",
+        "a",
+        "c",
+        "l",
+        "k",
+        "p",
+        "u",
+        "c"
+      ]
+    },
+    {
+      "word": "pancake",
+      "tiles": [
+        "e",
+        "n",
+        "l",
+        "c",
+        "a",
+        "a",
+        "k",
+        "p"
+      ]
+    },
+    {
+      "word": "popcorn",
+      "tiles": [
+        "c",
+        "n",
+        "o",
+        "o",
+        "v",
+        "p",
+        "p",
+        "r"
+      ]
+    },
+    {
+      "word": "sandbox",
+      "tiles": [
+        "d",
+        "f",
+        "b",
+        "a",
+        "o",
+        "n",
+        "s",
+        "x"
+      ]
+    },
+    {
+      "word": "bathtub",
+      "tiles": [
+        "a",
+        "t",
+        "u",
+        "b",
+        "t",
+        "b",
+        "g",
+        "h"
+      ]
+    },
+    {
+      "word": "rainbow",
+      "tiles": [
+        "a",
+        "o",
+        "w",
+        "i",
+        "b",
+        "n",
+        "l",
+        "r"
+      ]
+    },
+    {
+      "word": "treetop",
+      "tiles": [
+        "e",
+        "p",
+        "t",
+        "r",
+        "o",
+        "e",
+        "t",
+        "g"
+      ]
+    },
+    {
+      "word": "beehive",
+      "tiles": [
+        "u",
+        "e",
+        "b",
+        "v",
+        "e",
+        "h",
+        "i",
+        "e"
+      ]
+    },
+    {
+      "word": "bedtime",
+      "tiles": [
+        "e",
+        "m",
+        "d",
+        "e",
+        "w",
+        "b",
+        "i",
+        "t"
+      ]
+    },
+    {
+      "word": "inside",
+      "tiles": [
+        "s",
+        "e",
+        "i",
+        "m",
+        "d",
+        "i",
+        "n"
+      ]
+    },
+    {
+      "word": "outside",
+      "tiles": [
+        "f",
+        "s",
+        "e",
+        "t",
+        "u",
+        "o",
+        "d",
+        "i"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "joined-1",
+      "approval": "approved",
+      "text": "The starfish has a cupcake.",
+      "pattern": "joined",
+      "patternWords": [
+        "starfish",
+        "cupcake"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "a_e",
+        "start-blends",
+        "ar",
+        "joined"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "starfish",
+        "relation": "has",
+        "place": "cupcake"
+      },
+      "wrong": [
+        {
+          "from": "starfish",
+          "to": "shark",
+          "picture": {
+            "kind": "scene",
+            "who": "shark",
+            "relation": "has",
+            "place": "cupcake"
+          }
+        },
+        {
+          "from": "cupcake",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "starfish",
+            "relation": "has",
+            "place": "cup"
+          }
+        },
+        {
+          "from": "cupcake",
+          "to": "pancake",
+          "picture": {
+            "kind": "scene",
+            "who": "starfish",
+            "relation": "has",
+            "place": "pancake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "joined-2",
+      "approval": "approved",
+      "text": "The pancake is on the plate.",
+      "pattern": "joined",
+      "patternWords": [
+        "pancake"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "joined"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pancake",
+        "relation": "on",
+        "place": "plate"
+      },
+      "wrong": [
+        {
+          "from": "pancake",
+          "to": "pan",
+          "picture": {
+            "kind": "scene",
+            "who": "pan",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "pancake",
+          "to": "cupcake",
+          "picture": {
+            "kind": "scene",
+            "who": "cupcake",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "plane",
+          "picture": {
+            "kind": "scene",
+            "who": "pancake",
+            "relation": "on",
+            "place": "plane"
+          }
+        }
+      ]
+    },
+    {
+      "id": "joined-3",
+      "approval": "approved",
+      "text": "The cupcake is on the porch.",
+      "pattern": "joined",
+      "patternWords": [
+        "cupcake"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ch",
+        "or",
+        "joined"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cupcake",
+        "relation": "on",
+        "place": "porch"
+      },
+      "wrong": [
+        {
+          "from": "cupcake",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "cup",
+            "relation": "on",
+            "place": "porch"
+          }
+        },
+        {
+          "from": "cupcake",
+          "to": "pancake",
+          "picture": {
+            "kind": "scene",
+            "who": "pancake",
+            "relation": "on",
+            "place": "porch"
+          }
+        },
+        {
+          "from": "porch",
+          "to": "path",
+          "picture": {
+            "kind": "scene",
+            "who": "cupcake",
+            "relation": "on",
+            "place": "path"
+          }
+        }
+      ]
+    },
+    {
+      "id": "joined-4",
+      "approval": "approved",
+      "text": "The popcorn is in the backpack.",
+      "pattern": "joined",
+      "patternWords": [
+        "popcorn",
+        "backpack"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "or",
+        "joined"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "popcorn",
+        "relation": "in",
+        "place": "backpack"
+      },
+      "wrong": [
+        {
+          "from": "popcorn",
+          "to": "corn",
+          "picture": {
+            "kind": "scene",
+            "who": "corn",
+            "relation": "in",
+            "place": "backpack"
+          }
+        },
+        {
+          "from": "popcorn",
+          "to": "pancake",
+          "picture": {
+            "kind": "scene",
+            "who": "pancake",
+            "relation": "in",
+            "place": "backpack"
+          }
+        },
+        {
+          "from": "backpack",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "popcorn",
+            "relation": "in",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "joined-5",
+      "approval": "approved",
+      "text": "The snail has a raincoat.",
+      "pattern": "joined",
+      "patternWords": [
+        "raincoat"
+      ],
+      "needs": [
+        "start-blends",
+        "ai",
+        "oa",
+        "joined"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "snail",
+        "relation": "has",
+        "place": "raincoat"
+      },
+      "wrong": [
+        {
+          "from": "snail",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "has",
+            "place": "raincoat"
+          }
+        },
+        {
+          "from": "raincoat",
+          "to": "cupcake",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "has",
+            "place": "cupcake"
+          }
+        },
+        {
+          "from": "raincoat",
+          "to": "scarf",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "has",
+            "place": "scarf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "joined-6",
+      "approval": "approved",
+      "text": "The cub is in the sandbox.",
+      "pattern": "joined",
+      "patternWords": [
+        "sandbox"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "joined"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cub",
+        "relation": "in",
+        "place": "sandbox"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "in",
+            "place": "sandbox"
+          }
+        },
+        {
+          "from": "cub",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "in",
+            "place": "sandbox"
+          }
+        },
+        {
+          "from": "sandbox",
+          "to": "bathtub",
+          "picture": {
+            "kind": "scene",
+            "who": "cub",
+            "relation": "in",
+            "place": "bathtub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "joined-7",
+      "approval": "approved",
+      "text": "The cow is in the bathtub.",
+      "pattern": "joined",
+      "patternWords": [
+        "bathtub"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "th",
+        "joined"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cow",
+        "relation": "in",
+        "place": "bathtub"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "crow",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "in",
+            "place": "bathtub"
+          }
+        },
+        {
+          "from": "cow",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "in",
+            "place": "bathtub"
+          }
+        },
+        {
+          "from": "bathtub",
+          "to": "sandbox",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "in",
+            "place": "sandbox"
+          }
+        }
+      ]
+    },
+    {
+      "id": "joined-8",
+      "approval": "approved",
+      "text": "The red backpack is on the bench.",
+      "pattern": "joined",
+      "patternWords": [
+        "backpack"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "ch",
+        "joined"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "red-backpack",
+        "relation": "on",
+        "place": "bench"
+      },
+      "wrong": [
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "green-backpack",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "backpack",
+          "to": "pancake",
+          "picture": {
+            "kind": "scene",
+            "who": "red-pancake",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "bench",
+          "to": "beach",
+          "picture": {
+            "kind": "scene",
+            "who": "red-backpack",
+            "relation": "on",
+            "place": "beach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "joined-9",
+      "approval": "approved",
+      "text": "The cub can throw the snowball.",
+      "pattern": "joined",
+      "patternWords": [
+        "snowball"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "start-blends",
+        "ff",
+        "all",
+        "ow",
+        "joined"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cub-can-throw-snowball"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-can-throw-snowball"
+          }
+        },
+        {
+          "from": "throw",
+          "to": "kick",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-kick-snowball"
+          }
+        },
+        {
+          "from": "snowball",
+          "to": "ball",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-throw-ball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "joined-10",
+      "approval": "approved",
+      "text": "The starfish and the crab see the sunset.",
+      "pattern": "joined",
+      "patternWords": [
+        "starfish",
+        "sunset"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "ee",
+        "ar",
+        "joined"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "starfish-and-crab-see-sunset"
+      },
+      "wrong": [
+        {
+          "from": "starfish",
+          "to": "stork",
+          "picture": {
+            "kind": "drawn",
+            "id": "stork-and-crab-see-sunset"
+          }
+        },
+        {
+          "from": "crab",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "starfish-and-crow-see-sunset"
+          }
+        },
+        {
+          "from": "sunset",
+          "to": "rainbow",
+          "picture": {
+            "kind": "drawn",
+            "id": "starfish-and-crab-see-rainbow"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,966 @@
+{
+  "id": "soft_c",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 50,
+  "grade": "2",
+  "label": "ce ci",
+  "spokenName": "c before e, i or y.",
+  "clearing": "magic-e",
+  "example": "face",
+  "graphemes": [
+    "c",
+    "ce"
+  ],
+  "source": "Spell Book, where the owner approved it, without since. New here: slice, place, space, fancy, twice, bounce, juice, sauce, circus, voice, two word pairs, three chains and the sentences",
+  "lesson": {
+    "lines": [
+      "c before e, i or y says sss: face, city."
+    ],
+    "words": [
+      "face",
+      "mice",
+      "city"
+    ]
+  },
+  "ruleBreakers": [
+    "soccer"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "face",
+        "letters": "c",
+        "put": "Drag the c into the gap."
+      },
+      {
+        "word": "city",
+        "letters": "c",
+        "put": "Drag the c into the gap."
+      }
+    ],
+    "hint": "c before e, i or y says sss.",
+    "why": {
+      "race": "The c comes before e, so it says sss.",
+      "rake": "It has a k, and k says kuh.",
+      "lace": "The c comes before e, so it says sss.",
+      "lake": "It has a k, and k says kuh.",
+      "place": "The c comes before e, so it says sss.",
+      "plate": "It has a t, and t says tuh.",
+      "slice": "The c comes before e, so it says sss.",
+      "slide": "It has a d, and d says duh."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It has c before e, but the c does not say sss. Tap it to hear it.",
+      "words": {
+        "soccer": [
+          "cc"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "s"
+  ],
+  "words": [
+    "ice",
+    "mice",
+    "nice",
+    "rice",
+    "slice",
+    "face",
+    "race",
+    "lace",
+    "place",
+    "space",
+    "city",
+    "pencil",
+    "fancy",
+    "twice",
+    "dance",
+    "fence",
+    "bounce",
+    "juice",
+    "sauce",
+    "circus",
+    "voice"
+  ],
+  "pairs": [
+    {
+      "word": "race",
+      "other": "rake"
+    },
+    {
+      "word": "lace",
+      "other": "lake"
+    },
+    {
+      "word": "place",
+      "other": "plate"
+    },
+    {
+      "word": "slice",
+      "other": "slide"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "race",
+        "others": [
+          "rake",
+          "ran",
+          "rail"
+        ]
+      },
+      {
+        "word": "rice",
+        "others": [
+          "ride",
+          "rich",
+          "right"
+        ]
+      },
+      {
+        "word": "place",
+        "others": [
+          "plate",
+          "play",
+          "plane"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "rake",
+      "steps": [
+        {
+          "word": "race",
+          "decoy": "m"
+        },
+        {
+          "word": "lace",
+          "decoy": "v"
+        },
+        {
+          "word": "face",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "lake",
+      "steps": [
+        {
+          "word": "lace",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "rice",
+      "steps": [
+        {
+          "word": "mice",
+          "decoy": "b"
+        },
+        {
+          "word": "nice",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "slide",
+      "steps": [
+        {
+          "word": "slice",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "plate",
+      "steps": [
+        {
+          "word": "place",
+          "decoy": "b"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "ice",
+      "tiles": [
+        "i",
+        "e",
+        "c",
+        "m"
+      ]
+    },
+    {
+      "word": "mice",
+      "tiles": [
+        "c",
+        "m",
+        "b",
+        "e",
+        "i"
+      ]
+    },
+    {
+      "word": "nice",
+      "tiles": [
+        "i",
+        "e",
+        "n",
+        "c",
+        "b"
+      ]
+    },
+    {
+      "word": "rice",
+      "tiles": [
+        "e",
+        "t",
+        "r",
+        "c",
+        "i"
+      ]
+    },
+    {
+      "word": "slice",
+      "tiles": [
+        "m",
+        "c",
+        "s",
+        "e",
+        "l",
+        "i"
+      ]
+    },
+    {
+      "word": "face",
+      "tiles": [
+        "a",
+        "f",
+        "c",
+        "e",
+        "b"
+      ]
+    },
+    {
+      "word": "race",
+      "tiles": [
+        "n",
+        "a",
+        "e",
+        "c",
+        "r"
+      ]
+    },
+    {
+      "word": "lace",
+      "tiles": [
+        "g",
+        "c",
+        "e",
+        "a",
+        "l"
+      ]
+    },
+    {
+      "word": "place",
+      "tiles": [
+        "e",
+        "a",
+        "d",
+        "l",
+        "p",
+        "c"
+      ]
+    },
+    {
+      "word": "space",
+      "tiles": [
+        "a",
+        "p",
+        "s",
+        "c",
+        "e",
+        "t"
+      ]
+    },
+    {
+      "word": "city",
+      "tiles": [
+        "y",
+        "c",
+        "t",
+        "i",
+        "v"
+      ]
+    },
+    {
+      "word": "pencil",
+      "tiles": [
+        "t",
+        "e",
+        "n",
+        "p",
+        "i",
+        "l",
+        "c"
+      ]
+    },
+    {
+      "word": "fancy",
+      "tiles": [
+        "c",
+        "m",
+        "f",
+        "y",
+        "a",
+        "n"
+      ]
+    },
+    {
+      "word": "dance",
+      "tiles": [
+        "e",
+        "c",
+        "b",
+        "a",
+        "n",
+        "d"
+      ]
+    },
+    {
+      "word": "fence",
+      "tiles": [
+        "n",
+        "m",
+        "e",
+        "c",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "word": "bounce",
+      "tiles": [
+        "u",
+        "m",
+        "n",
+        "b",
+        "c",
+        "e",
+        "o"
+      ]
+    },
+    {
+      "word": "juice",
+      "tiles": [
+        "e",
+        "d",
+        "j",
+        "i",
+        "u",
+        "c"
+      ]
+    },
+    {
+      "word": "sauce",
+      "tiles": [
+        "b",
+        "e",
+        "c",
+        "u",
+        "a",
+        "s"
+      ]
+    },
+    {
+      "word": "voice",
+      "tiles": [
+        "o",
+        "m",
+        "e",
+        "i",
+        "v",
+        "c"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "soft_c-1",
+      "approval": "approved",
+      "text": "The mice are on the fence.",
+      "pattern": "soft_c",
+      "patternWords": [
+        "mice",
+        "fence"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "soft_c"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "mice",
+        "relation": "on",
+        "place": "fence"
+      },
+      "wrong": [
+        {
+          "from": "mice",
+          "to": "ducks",
+          "picture": {
+            "kind": "scene",
+            "who": "ducks",
+            "relation": "on",
+            "place": "fence"
+          }
+        },
+        {
+          "from": "mice",
+          "to": "cats",
+          "picture": {
+            "kind": "scene",
+            "who": "cats",
+            "relation": "on",
+            "place": "fence"
+          }
+        },
+        {
+          "from": "fence",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "mice",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_c-2",
+      "approval": "approved",
+      "text": "The mice have a pencil.",
+      "pattern": "soft_c",
+      "patternWords": [
+        "mice",
+        "pencil"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "soft_c"
+      ],
+      "trickyWords": [
+        "the",
+        "have",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "mice",
+        "relation": "has",
+        "place": "pencil"
+      },
+      "wrong": [
+        {
+          "from": "mice",
+          "to": "cats",
+          "picture": {
+            "kind": "scene",
+            "who": "cats",
+            "relation": "has",
+            "place": "pencil"
+          }
+        },
+        {
+          "from": "pencil",
+          "to": "peach",
+          "picture": {
+            "kind": "scene",
+            "who": "mice",
+            "relation": "has",
+            "place": "peach"
+          }
+        },
+        {
+          "from": "pencil",
+          "to": "pan",
+          "picture": {
+            "kind": "scene",
+            "who": "mice",
+            "relation": "has",
+            "place": "pan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_c-3",
+      "approval": "approved",
+      "text": "The rice is in the bowl.",
+      "pattern": "soft_c",
+      "patternWords": [
+        "rice"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "ow",
+        "soft_c"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "rice",
+        "relation": "in",
+        "place": "bowl"
+      },
+      "wrong": [
+        {
+          "from": "rice",
+          "to": "rock",
+          "picture": {
+            "kind": "scene",
+            "who": "rock",
+            "relation": "in",
+            "place": "bowl"
+          }
+        },
+        {
+          "from": "rice",
+          "to": "rose",
+          "picture": {
+            "kind": "scene",
+            "who": "rose",
+            "relation": "in",
+            "place": "bowl"
+          }
+        },
+        {
+          "from": "bowl",
+          "to": "pail",
+          "picture": {
+            "kind": "scene",
+            "who": "rice",
+            "relation": "in",
+            "place": "pail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_c-4",
+      "approval": "approved",
+      "text": "The moose is on the ice.",
+      "pattern": "soft_c",
+      "patternWords": [
+        "ice"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "oo",
+        "soft_c"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "moose",
+        "relation": "on",
+        "place": "ice"
+      },
+      "wrong": [
+        {
+          "from": "moose",
+          "to": "goose",
+          "picture": {
+            "kind": "scene",
+            "who": "goose",
+            "relation": "on",
+            "place": "ice"
+          }
+        },
+        {
+          "from": "ice",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "moose",
+            "relation": "on",
+            "place": "slide"
+          }
+        },
+        {
+          "from": "ice",
+          "to": "stool",
+          "picture": {
+            "kind": "scene",
+            "who": "moose",
+            "relation": "on",
+            "place": "stool"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_c-5",
+      "approval": "approved",
+      "text": "The juice is in the glass.",
+      "pattern": "soft_c",
+      "patternWords": [
+        "juice"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "ew",
+        "soft_c"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "juice",
+        "relation": "in",
+        "place": "glass"
+      },
+      "wrong": [
+        {
+          "from": "juice",
+          "to": "pencil",
+          "picture": {
+            "kind": "scene",
+            "who": "pencil",
+            "relation": "in",
+            "place": "glass"
+          }
+        },
+        {
+          "from": "juice",
+          "to": "plant",
+          "picture": {
+            "kind": "scene",
+            "who": "plant",
+            "relation": "in",
+            "place": "glass"
+          }
+        },
+        {
+          "from": "glass",
+          "to": "bowl",
+          "picture": {
+            "kind": "scene",
+            "who": "juice",
+            "relation": "in",
+            "place": "bowl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_c-6",
+      "approval": "approved",
+      "text": "The cat is on the fence.",
+      "pattern": "soft_c",
+      "patternWords": [
+        "fence"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "soft_c"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "on",
+        "place": "fence"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "on",
+            "place": "fence"
+          }
+        },
+        {
+          "from": "fence",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "fence",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_c-7",
+      "approval": "approved",
+      "text": "The blue pencil is on the desk.",
+      "pattern": "soft_c",
+      "patternWords": [
+        "pencil"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "ew",
+        "soft_c"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "blue-pencil",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "red-pencil",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "pencil",
+          "to": "spoon",
+          "picture": {
+            "kind": "scene",
+            "who": "blue-spoon",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "blue-pencil",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_c-8",
+      "approval": "approved",
+      "text": "The ice is in the pail.",
+      "pattern": "soft_c",
+      "patternWords": [
+        "ice"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "ai",
+        "soft_c"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "ice",
+        "relation": "in",
+        "place": "pail"
+      },
+      "wrong": [
+        {
+          "from": "ice",
+          "to": "rice",
+          "picture": {
+            "kind": "scene",
+            "who": "rice",
+            "relation": "in",
+            "place": "pail"
+          }
+        },
+        {
+          "from": "ice",
+          "to": "juice",
+          "picture": {
+            "kind": "scene",
+            "who": "juice",
+            "relation": "in",
+            "place": "pail"
+          }
+        },
+        {
+          "from": "pail",
+          "to": "bowl",
+          "picture": {
+            "kind": "scene",
+            "who": "ice",
+            "relation": "in",
+            "place": "bowl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_c-9",
+      "approval": "approved",
+      "text": "The nice dog and the mice dance on the ice.",
+      "pattern": "soft_c",
+      "patternWords": [
+        "nice",
+        "mice",
+        "dance",
+        "ice"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "i_e",
+        "soft_c"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "nice-dog-and-mice-dance-on-ice"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "nice-pig-and-mice-dance-on-ice"
+          }
+        },
+        {
+          "from": "mice",
+          "to": "ducks",
+          "picture": {
+            "kind": "drawn",
+            "id": "nice-dog-and-ducks-dance-on-ice"
+          }
+        },
+        {
+          "from": "dance",
+          "to": "sing",
+          "picture": {
+            "kind": "drawn",
+            "id": "nice-dog-and-mice-sing-on-ice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soft_c-10",
+      "approval": "approved",
+      "text": "The goat can race the mice to the fence.",
+      "pattern": "soft_c",
+      "patternWords": [
+        "race",
+        "mice",
+        "fence"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "i_e",
+        "oa",
+        "soft_c"
+      ],
+      "trickyWords": [
+        "the",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-can-race-mice-to-fence"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-can-race-mice-to-fence"
+          }
+        },
+        {
+          "from": "mice",
+          "to": "ducks",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-race-ducks-to-fence"
+          }
+        },
+        {
+          "from": "fence",
+          "to": "slide",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-race-mice-to-slide"
+          }
+        }
+      ]
+    }
+  ]
+}

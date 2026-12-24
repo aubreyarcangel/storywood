@@ -1,0 +1,932 @@
+{
+  "id": "aw",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 44,
+  "grade": "2",
+  "label": "aw au",
+  "spokenName": "a, w, and a, u.",
+  "clearing": "gliding-vowels",
+  "example": "paw",
+  "graphemes": [
+    "aw",
+    "au"
+  ],
+  "source": "Spell Book, where the owner approved it, without raw, law, claw and sauce, which has a soft c. New here: paws, drawing, fawn, yawning, crawl, crawling, hawk, shawl, launch, laundry, three word pairs and the sentences",
+  "lesson": {
+    "lines": [
+      "a and w say aw, as in paw. In the middle, a and u can say aw too: haul."
+    ],
+    "words": [
+      "paw",
+      "straw",
+      "haul"
+    ]
+  },
+  "ruleBreakers": [
+    "aunt"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "paw",
+        "letters": "aw",
+        "put": "Drag the a and w into the gap."
+      },
+      {
+        "word": "haul",
+        "letters": "au",
+        "put": "Drag the a and u into the gap."
+      }
+    ],
+    "hint": "a and w say aw. In the middle, a and u can say aw too.",
+    "why": {
+      "paw": "It has a and w together, and they say aw.",
+      "pay": "It has a and y together, and they say ay.",
+      "dawn": "It has a and w together, and they say aw.",
+      "down": "It has o and w together, and they say ow.",
+      "lawn": "It has a and w together, and they say aw.",
+      "lane": "It has the magic e, so the a says its name.",
+      "hawk": "It has a and w together, and they say aw.",
+      "hook": "It has o and o together, as in book."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It has a and u, but they do not say aw. Tap it to hear it.",
+      "words": {
+        "aunt": [
+          "au"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "aw"
+  ],
+  "words": [
+    "saw",
+    "paw",
+    "paws",
+    "jaw",
+    "straw",
+    "draw",
+    "drawing",
+    "drawn",
+    "dawn",
+    "lawn",
+    "fawn",
+    "yawn",
+    "yawning",
+    "crawl",
+    "crawling",
+    "hawk",
+    "shawl",
+    "haul",
+    "launch",
+    "laundry"
+  ],
+  "pairs": [
+    {
+      "word": "paw",
+      "other": "pay"
+    },
+    {
+      "word": "dawn",
+      "other": "down"
+    },
+    {
+      "word": "lawn",
+      "other": "lane"
+    },
+    {
+      "word": "hawk",
+      "other": "hook"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "saw",
+        "others": [
+          "say",
+          "sea",
+          "so"
+        ]
+      },
+      {
+        "word": "lawn",
+        "others": [
+          "lane",
+          "line"
+        ]
+      },
+      {
+        "word": "hawk",
+        "others": [
+          "hook",
+          "hike"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "saw",
+      "steps": [
+        {
+          "word": "paw",
+          "decoy": "v"
+        },
+        {
+          "word": "jaw",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "dawn",
+      "steps": [
+        {
+          "word": "lawn",
+          "decoy": "k"
+        },
+        {
+          "word": "fawn",
+          "decoy": "m"
+        },
+        {
+          "word": "yawn",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "draw",
+      "steps": [
+        {
+          "word": "drawn",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "crawl",
+      "steps": [
+        {
+          "word": "crawling",
+          "decoy": "s"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "saw",
+      "tiles": [
+        "a",
+        "s",
+        "w",
+        "m"
+      ]
+    },
+    {
+      "word": "paw",
+      "tiles": [
+        "w",
+        "p",
+        "g",
+        "a"
+      ]
+    },
+    {
+      "word": "paws",
+      "tiles": [
+        "a",
+        "d",
+        "s",
+        "p",
+        "w"
+      ]
+    },
+    {
+      "word": "jaw",
+      "tiles": [
+        "a",
+        "w",
+        "v",
+        "j"
+      ]
+    },
+    {
+      "word": "straw",
+      "tiles": [
+        "a",
+        "t",
+        "s",
+        "w",
+        "r",
+        "m"
+      ]
+    },
+    {
+      "word": "draw",
+      "tiles": [
+        "w",
+        "g",
+        "d",
+        "r",
+        "a"
+      ]
+    },
+    {
+      "word": "drawing",
+      "tiles": [
+        "w",
+        "m",
+        "i",
+        "n",
+        "d",
+        "g",
+        "a",
+        "r"
+      ]
+    },
+    {
+      "word": "drawn",
+      "tiles": [
+        "a",
+        "n",
+        "r",
+        "k",
+        "d",
+        "w"
+      ]
+    },
+    {
+      "word": "dawn",
+      "tiles": [
+        "w",
+        "d",
+        "n",
+        "g",
+        "a"
+      ]
+    },
+    {
+      "word": "lawn",
+      "tiles": [
+        "n",
+        "a",
+        "w",
+        "v",
+        "l"
+      ]
+    },
+    {
+      "word": "fawn",
+      "tiles": [
+        "b",
+        "n",
+        "a",
+        "w",
+        "f"
+      ]
+    },
+    {
+      "word": "yawn",
+      "tiles": [
+        "w",
+        "d",
+        "y",
+        "a",
+        "n"
+      ]
+    },
+    {
+      "word": "yawning",
+      "tiles": [
+        "i",
+        "n",
+        "a",
+        "y",
+        "w",
+        "n",
+        "g",
+        "m"
+      ]
+    },
+    {
+      "word": "crawl",
+      "tiles": [
+        "w",
+        "l",
+        "a",
+        "g",
+        "r",
+        "c"
+      ]
+    },
+    {
+      "word": "hawk",
+      "tiles": [
+        "p",
+        "h",
+        "k",
+        "a",
+        "w"
+      ]
+    },
+    {
+      "word": "shawl",
+      "tiles": [
+        "h",
+        "l",
+        "w",
+        "s",
+        "d",
+        "a"
+      ]
+    },
+    {
+      "word": "haul",
+      "tiles": [
+        "v",
+        "a",
+        "u",
+        "h",
+        "l"
+      ]
+    },
+    {
+      "word": "launch",
+      "tiles": [
+        "n",
+        "c",
+        "u",
+        "k",
+        "h",
+        "a",
+        "l"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "aw-1",
+      "approval": "approved",
+      "text": "The fawn is on the lawn.",
+      "pattern": "aw",
+      "patternWords": [
+        "fawn",
+        "lawn"
+      ],
+      "needs": [
+        "short-vowels",
+        "aw"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fawn",
+        "relation": "on",
+        "place": "lawn"
+      },
+      "wrong": [
+        {
+          "from": "fawn",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "lawn"
+          }
+        },
+        {
+          "from": "fawn",
+          "to": "fan",
+          "picture": {
+            "kind": "scene",
+            "who": "fan",
+            "relation": "on",
+            "place": "lawn"
+          }
+        },
+        {
+          "from": "lawn",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "fawn",
+            "relation": "on",
+            "place": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aw-2",
+      "approval": "approved",
+      "text": "The cow has a straw.",
+      "pattern": "aw",
+      "patternWords": [
+        "straw"
+      ],
+      "needs": [
+        "ou",
+        "start-blends",
+        "start3",
+        "aw"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cow",
+        "relation": "has",
+        "place": "straw"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "crow",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "has",
+            "place": "straw"
+          }
+        },
+        {
+          "from": "straw",
+          "to": "star",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "star"
+          }
+        },
+        {
+          "from": "straw",
+          "to": "spoon",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "spoon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aw-3",
+      "approval": "approved",
+      "text": "The hawk is on the barn.",
+      "pattern": "aw",
+      "patternWords": [
+        "hawk"
+      ],
+      "needs": [
+        "short-vowels",
+        "ar",
+        "aw"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hawk",
+        "relation": "on",
+        "place": "barn"
+      },
+      "wrong": [
+        {
+          "from": "hawk",
+          "to": "hat",
+          "picture": {
+            "kind": "scene",
+            "who": "hat",
+            "relation": "on",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "hawk",
+          "to": "horse",
+          "picture": {
+            "kind": "scene",
+            "who": "horse",
+            "relation": "on",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "bus",
+          "picture": {
+            "kind": "scene",
+            "who": "hawk",
+            "relation": "on",
+            "place": "bus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aw-4",
+      "approval": "approved",
+      "text": "The goat has a shawl.",
+      "pattern": "aw",
+      "patternWords": [
+        "shawl"
+      ],
+      "needs": [
+        "sh",
+        "oa",
+        "aw"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "goat",
+        "relation": "has",
+        "place": "shawl"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "hawk",
+          "picture": {
+            "kind": "scene",
+            "who": "hawk",
+            "relation": "has",
+            "place": "shawl"
+          }
+        },
+        {
+          "from": "shawl",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "has",
+            "place": "shell"
+          }
+        },
+        {
+          "from": "shawl",
+          "to": "shirt",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "has",
+            "place": "shirt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aw-5",
+      "approval": "approved",
+      "text": "The bike is on the lawn.",
+      "pattern": "aw",
+      "patternWords": [
+        "lawn"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "aw"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bike",
+        "relation": "on",
+        "place": "lawn"
+      },
+      "wrong": [
+        {
+          "from": "bike",
+          "to": "kite",
+          "picture": {
+            "kind": "scene",
+            "who": "kite",
+            "relation": "on",
+            "place": "lawn"
+          }
+        },
+        {
+          "from": "lawn",
+          "to": "rug",
+          "picture": {
+            "kind": "scene",
+            "who": "bike",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "lawn",
+          "to": "roof",
+          "picture": {
+            "kind": "scene",
+            "who": "bike",
+            "relation": "on",
+            "place": "roof"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aw-6",
+      "approval": "approved",
+      "text": "The straw is in the glass.",
+      "pattern": "aw",
+      "patternWords": [
+        "straw"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "start3",
+        "aw"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "straw",
+        "relation": "in",
+        "place": "glass"
+      },
+      "wrong": [
+        {
+          "from": "straw",
+          "to": "star",
+          "picture": {
+            "kind": "scene",
+            "who": "star",
+            "relation": "in",
+            "place": "glass"
+          }
+        },
+        {
+          "from": "straw",
+          "to": "spoon",
+          "picture": {
+            "kind": "scene",
+            "who": "spoon",
+            "relation": "in",
+            "place": "glass"
+          }
+        },
+        {
+          "from": "glass",
+          "to": "bowl",
+          "picture": {
+            "kind": "scene",
+            "who": "straw",
+            "relation": "in",
+            "place": "bowl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aw-7",
+      "approval": "approved",
+      "text": "The hawk has a red scarf.",
+      "pattern": "aw",
+      "patternWords": [
+        "hawk"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ar",
+        "aw"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hawk",
+        "relation": "has",
+        "place": "red-scarf"
+      },
+      "wrong": [
+        {
+          "from": "hawk",
+          "to": "horse",
+          "picture": {
+            "kind": "scene",
+            "who": "horse",
+            "relation": "has",
+            "place": "red-scarf"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "hawk",
+            "relation": "has",
+            "place": "green-scarf"
+          }
+        },
+        {
+          "from": "scarf",
+          "to": "skirt",
+          "picture": {
+            "kind": "scene",
+            "who": "hawk",
+            "relation": "has",
+            "place": "red-skirt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aw-8",
+      "approval": "approved",
+      "text": "The fawn is in the tent.",
+      "pattern": "aw",
+      "patternWords": [
+        "fawn"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "aw"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fawn",
+        "relation": "in",
+        "place": "tent"
+      },
+      "wrong": [
+        {
+          "from": "fawn",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "in",
+            "place": "tent"
+          }
+        },
+        {
+          "from": "fawn",
+          "to": "fern",
+          "picture": {
+            "kind": "scene",
+            "who": "fern",
+            "relation": "in",
+            "place": "tent"
+          }
+        },
+        {
+          "from": "tent",
+          "to": "train",
+          "picture": {
+            "kind": "scene",
+            "who": "fawn",
+            "relation": "in",
+            "place": "train"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aw-9",
+      "approval": "approved",
+      "text": "The fawn can yawn on the lawn.",
+      "pattern": "aw",
+      "patternWords": [
+        "fawn",
+        "yawn",
+        "lawn"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "aw"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fawn-can-yawn-on-lawn"
+      },
+      "wrong": [
+        {
+          "from": "fawn",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-can-yawn-on-lawn"
+          }
+        },
+        {
+          "from": "yawn",
+          "to": "jump",
+          "picture": {
+            "kind": "drawn",
+            "id": "fawn-can-jump-on-lawn"
+          }
+        },
+        {
+          "from": "lawn",
+          "to": "bed",
+          "picture": {
+            "kind": "drawn",
+            "id": "fawn-can-yawn-on-bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "aw-10",
+      "approval": "approved",
+      "text": "The fawn can draw a hawk.",
+      "pattern": "aw",
+      "patternWords": [
+        "fawn",
+        "draw",
+        "hawk"
+      ],
+      "needs": [
+        "short-a",
+        "start-blends",
+        "aw"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fawn-can-draw-hawk"
+      },
+      "wrong": [
+        {
+          "from": "fawn",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-can-draw-hawk"
+          }
+        },
+        {
+          "from": "draw",
+          "to": "feed",
+          "picture": {
+            "kind": "drawn",
+            "id": "fawn-can-feed-hawk"
+          }
+        },
+        {
+          "from": "hawk",
+          "to": "house",
+          "picture": {
+            "kind": "drawn",
+            "id": "fawn-can-draw-house"
+          }
+        }
+      ]
+    }
+  ]
+}

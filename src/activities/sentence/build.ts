@@ -31,7 +31,7 @@ const wordsOf = ({ text }: Sentence) => text.replace(/[^A-Za-z' ]/g, '').split('
 const same = (a: string | undefined, b: string | undefined) => a?.toLowerCase() === b?.toLowerCase()
 
 /** *The duck is sleeping in the nest* could also be *The duck in the nest is sleeping*. After *is*, the place can only come last. */
-const placeCouldMove = (words: readonly string[]) => words.some((word, i) => /^(in|on|up|down)$/.test(word) && !/^(is|are)$/.test(words[i - 1] ?? ''))
+const placeCouldMove = (words: readonly string[]) => words.some((word, i) => /^(in|on|up|down|under)$/.test(word) && !/(^is|^are|'s|'re)$/.test(words[i - 1] ?? ''))
 
 /**
  * The extra words that may be offered with this sentence, or none when it cannot be built. Only one order may fit the
@@ -45,7 +45,9 @@ export function extraWords(sentence: Sentence): ExtraWord[] {
   if (words.some(couldSquash)) return []
   // In *The pig is in the truck*, "on" would let the truck go on the pig.
   const letsSquash = (word: string) => word === 'on' && words.some(isHeavy) && words.some(isLiving)
-  return sentence.wrong.filter(({ to }) => !isLiving(to) && !couldSquash(to) && !letsSquash(to) && !notBuiltWith.has(to) && !words.includes(to)).map(({ from, to }) => ({ from, to }))
+  // *The ball is smaller than the box* and *The box is bigger than the ball* are both right.
+  const turnsItAround = (word: string) => words[words.indexOf('than') - 1] === word
+  return sentence.wrong.filter(({ from, to }) => !isLiving(to) && !couldSquash(to) && !letsSquash(to) && !turnsItAround(from) && !notBuiltWith.has(to) && !words.includes(to)).map(({ from, to }) => ({ from, to }))
 }
 
 export function startBuild(sentence: Sentence, extra: ExtraWord, random: () => number): Build {

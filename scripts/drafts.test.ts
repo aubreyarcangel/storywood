@@ -9,6 +9,10 @@ it('leaves out drafts that can be missing, and builds', () => {
   expect(liveSite(files)).toEqual({ leftOut: ['patterns/ou.json', 'stories/a-story.json', 'pieces.json', 'build-sentences.json', 'cheers.json', 'tricky-word-practice.json', 'lesson-lines.json', 'mix-lines.json', 'word-book-lines.json'], stops: [] })
 })
 
+it('names a splitting part that the owner has not read', () => {
+  expect(draftParts('patterns/joined.json', { approval: 'approved', splitting: { approval: 'draft' } })).toEqual([draft('patterns/joined.json (splitting)')])
+})
+
 it('does not build while wording every screen needs is a draft', () => {
   const files = [approved('patterns/sh.json'), draft('lines.json'), draft('stories/lines.json')]
   expect(liveSite(files).stops).toEqual(['lines.json is a draft', 'stories/lines.json is a draft'])
@@ -40,6 +44,13 @@ it('leaves out an approved pattern that waits for its pictures, whatever its cle
   expect(liveSite([ee]).stops).toEqual(['no pattern is approved'])
   const unread = { ...ee, sentences: [{ id: 'ee-1', approval: 'draft' }] }
   expect(liveSite([approved('patterns/sh.json'), unread, names]).stops).toEqual([])
+})
+
+it('leaves out a story until every pattern it uses is live', () => {
+  const story = { ...approved('stories/a-story.json'), patterns: ['sh', 'ee'] }
+  const ee = approved('patterns/ee.json')
+  expect(liveSite([approved('patterns/sh.json'), { ...ee, waitsFor: 'pictures' }, story]).leftOut).toEqual(['patterns/ee.json (waits for pictures)', 'stories/a-story.json (waits for ee)'])
+  expect(liveSite([approved('patterns/sh.json'), ee, story]).leftOut).toEqual([])
 })
 
 it('names the draft parts of an approved pattern', () => {

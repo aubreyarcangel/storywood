@@ -107,6 +107,11 @@ export const keptStarts = {
   robe: 'rob',
   paint: 'pain',
   painted: 'pain',
+  scarf: 'scar',
+  pool: 'poo',
+  badge: 'bad',
+  badger: 'bad',
+  robot: 'rob',
 };
 
 function unscramble(text) {

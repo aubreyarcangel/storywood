@@ -1,0 +1,816 @@
+{
+  "id": "ore",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 37,
+  "grade": "1",
+  "label": "ore oar",
+  "spokenName": "o, r, e, and o, a, r.",
+  "clearing": "vowels-with-r",
+  "example": "store",
+  "graphemes": [
+    "ore",
+    "oar"
+  ],
+  "source": "Spell Book, where the owner approved it. New here: wore, before, soar, oar, the word pairs, two chains and the sentences",
+  "lesson": {
+    "lines": [
+      "o, r, e can say or too: store. So can o, a, r: roar."
+    ],
+    "words": [
+      "store",
+      "shore",
+      "roar"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "store",
+        "letters": "ore",
+        "put": "Drag o, r, e into the gap."
+      },
+      {
+        "word": "roar",
+        "letters": "oar",
+        "put": "Drag o, a, r into the gap."
+      }
+    ],
+    "hint": "o, r, e can say or. So can o, a, r.",
+    "why": {
+      "store": "It has o, r, e together, and they say or.",
+      "star": "It has a and r together, and they say ar.",
+      "core": "It has o, r, e together, and they say or.",
+      "car": "It has a and r together, and they say ar.",
+      "snore": "It has o, r, e together, and they say or.",
+      "snow": "It has o and w together, and they say oh.",
+      "roar": "It has o, a, r together, and they say or.",
+      "road": "It has o and a together, and they say oh."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "or"
+  ],
+  "words": [
+    "store",
+    "more",
+    "shore",
+    "snore",
+    "score",
+    "core",
+    "wore",
+    "before",
+    "roar",
+    "soar",
+    "oar",
+    "board"
+  ],
+  "pairs": [
+    {
+      "word": "store",
+      "other": "star"
+    },
+    {
+      "word": "core",
+      "other": "car"
+    },
+    {
+      "word": "snore",
+      "other": "snow"
+    },
+    {
+      "word": "roar",
+      "other": "road"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "store",
+        "others": [
+          "star",
+          "stone",
+          "stove"
+        ]
+      },
+      {
+        "word": "roar",
+        "others": [
+          "road",
+          "roam",
+          "rope"
+        ]
+      },
+      {
+        "word": "board",
+        "others": [
+          "boat",
+          "barn",
+          "band"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "short",
+      "steps": [
+        {
+          "word": "shore",
+          "decoy": "p"
+        },
+        {
+          "word": "snore",
+          "decoy": "f"
+        },
+        {
+          "word": "store",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "wore",
+      "steps": [
+        {
+          "word": "more",
+          "decoy": "z"
+        },
+        {
+          "word": "core",
+          "decoy": "v"
+        },
+        {
+          "word": "score",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "road",
+      "steps": [
+        {
+          "word": "roar",
+          "decoy": "g"
+        },
+        {
+          "word": "soar",
+          "decoy": "z"
+        },
+        {
+          "word": "oar",
+          "decoy": null
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "store",
+      "tiles": [
+        "t",
+        "r",
+        "o",
+        "s",
+        "e",
+        "i"
+      ]
+    },
+    {
+      "word": "more",
+      "tiles": [
+        "o",
+        "m",
+        "d",
+        "e",
+        "r"
+      ]
+    },
+    {
+      "word": "shore",
+      "tiles": [
+        "s",
+        "e",
+        "h",
+        "r",
+        "o",
+        "p"
+      ]
+    },
+    {
+      "word": "snore",
+      "tiles": [
+        "o",
+        "e",
+        "p",
+        "s",
+        "n",
+        "r"
+      ]
+    },
+    {
+      "word": "score",
+      "tiles": [
+        "l",
+        "r",
+        "c",
+        "o",
+        "e",
+        "s"
+      ]
+    },
+    {
+      "word": "core",
+      "tiles": [
+        "o",
+        "c",
+        "e",
+        "r",
+        "z"
+      ]
+    },
+    {
+      "word": "wore",
+      "tiles": [
+        "w",
+        "e",
+        "r",
+        "o",
+        "i"
+      ]
+    },
+    {
+      "word": "before",
+      "tiles": [
+        "e",
+        "o",
+        "r",
+        "f",
+        "e",
+        "p",
+        "b"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ore-1",
+      "approval": "approved",
+      "text": "The shark is in the store.",
+      "pattern": "ore",
+      "patternWords": [
+        "store"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "ar",
+        "ore"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "shark",
+        "relation": "in",
+        "place": "store"
+      },
+      "wrong": [
+        {
+          "from": "shark",
+          "to": "stork",
+          "picture": {
+            "kind": "scene",
+            "who": "stork",
+            "relation": "in",
+            "place": "store"
+          }
+        },
+        {
+          "from": "shark",
+          "to": "sheep",
+          "picture": {
+            "kind": "scene",
+            "who": "sheep",
+            "relation": "in",
+            "place": "store"
+          }
+        },
+        {
+          "from": "store",
+          "to": "car",
+          "picture": {
+            "kind": "scene",
+            "who": "shark",
+            "relation": "in",
+            "place": "car"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ore-2",
+      "approval": "approved",
+      "text": "The crab is on the shore.",
+      "pattern": "ore",
+      "patternWords": [
+        "shore"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "ore"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "crab",
+        "relation": "on",
+        "place": "shore"
+      },
+      "wrong": [
+        {
+          "from": "crab",
+          "to": "crow",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "on",
+            "place": "shore"
+          }
+        },
+        {
+          "from": "shore",
+          "to": "sled",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "on",
+            "place": "sled"
+          }
+        },
+        {
+          "from": "shore",
+          "to": "street",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "on",
+            "place": "street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ore-3",
+      "approval": "approved",
+      "text": "The goat has two oars.",
+      "pattern": "ore",
+      "patternWords": [
+        "oars"
+      ],
+      "needs": [
+        "s_end",
+        "oa",
+        "ore"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "two"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "goat",
+        "relation": "has",
+        "place": "oars"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "has",
+            "place": "oars"
+          }
+        },
+        {
+          "from": "two",
+          "to": "three",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "has",
+            "place": "three-oars"
+          }
+        },
+        {
+          "from": "oars",
+          "to": "cars",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "has",
+            "place": "cars"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ore-4",
+      "approval": "approved",
+      "text": "The shell is on the shore.",
+      "pattern": "ore",
+      "patternWords": [
+        "shore"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ff",
+        "ore"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "shell",
+        "relation": "on",
+        "place": "shore"
+      },
+      "wrong": [
+        {
+          "from": "shell",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "bell",
+            "relation": "on",
+            "place": "shore"
+          }
+        },
+        {
+          "from": "shell",
+          "to": "seal",
+          "picture": {
+            "kind": "scene",
+            "who": "seal",
+            "relation": "on",
+            "place": "shore"
+          }
+        },
+        {
+          "from": "shore",
+          "to": "shed",
+          "picture": {
+            "kind": "scene",
+            "who": "shell",
+            "relation": "on",
+            "place": "shed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ore-5",
+      "approval": "approved",
+      "text": "The horse is in the store.",
+      "pattern": "ore",
+      "patternWords": [
+        "store"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "or",
+        "ore"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "horse",
+        "relation": "in",
+        "place": "store"
+      },
+      "wrong": [
+        {
+          "from": "horse",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "in",
+            "place": "store"
+          }
+        },
+        {
+          "from": "store",
+          "to": "car",
+          "picture": {
+            "kind": "scene",
+            "who": "horse",
+            "relation": "in",
+            "place": "car"
+          }
+        },
+        {
+          "from": "store",
+          "to": "stream",
+          "picture": {
+            "kind": "scene",
+            "who": "horse",
+            "relation": "in",
+            "place": "stream"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ore-6",
+      "approval": "approved",
+      "text": "The boat is on the shore.",
+      "pattern": "ore",
+      "patternWords": [
+        "shore"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "oa",
+        "ore"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "boat",
+        "relation": "on",
+        "place": "shore"
+      },
+      "wrong": [
+        {
+          "from": "boat",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "on",
+            "place": "shore"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "coat",
+          "picture": {
+            "kind": "scene",
+            "who": "coat",
+            "relation": "on",
+            "place": "shore"
+          }
+        },
+        {
+          "from": "shore",
+          "to": "ship",
+          "picture": {
+            "kind": "scene",
+            "who": "boat",
+            "relation": "on",
+            "place": "ship"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ore-7",
+      "approval": "approved",
+      "text": "The red board is on the cart.",
+      "pattern": "ore",
+      "patternWords": [
+        "board"
+      ],
+      "needs": [
+        "short-vowels",
+        "ar",
+        "ore"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "red-board",
+        "relation": "on",
+        "place": "cart"
+      },
+      "wrong": [
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "green-board",
+            "relation": "on",
+            "place": "cart"
+          }
+        },
+        {
+          "from": "board",
+          "to": "boat",
+          "picture": {
+            "kind": "scene",
+            "who": "red-boat",
+            "relation": "on",
+            "place": "cart"
+          }
+        },
+        {
+          "from": "cart",
+          "to": "car",
+          "picture": {
+            "kind": "scene",
+            "who": "red-board",
+            "relation": "on",
+            "place": "car"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ore-8",
+      "approval": "approved",
+      "text": "The seal is on the board.",
+      "pattern": "ore",
+      "patternWords": [
+        "board"
+      ],
+      "needs": [
+        "short-vowels",
+        "ea",
+        "ore"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "seal",
+        "relation": "on",
+        "place": "board"
+      },
+      "wrong": [
+        {
+          "from": "seal",
+          "to": "snail",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "on",
+            "place": "board"
+          }
+        },
+        {
+          "from": "board",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "seal",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "board",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "seal",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ore-9",
+      "approval": "approved",
+      "text": "The pig can snore in the store.",
+      "pattern": "ore",
+      "patternWords": [
+        "snore",
+        "store"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ore"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-can-snore-in-store"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-snore-in-store"
+          }
+        },
+        {
+          "from": "snore",
+          "to": "sing",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-sing-in-store"
+          }
+        },
+        {
+          "from": "store",
+          "to": "car",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-snore-in-car"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ore-10",
+      "approval": "approved",
+      "text": "The cub can roar on the shore.",
+      "pattern": "ore",
+      "patternWords": [
+        "roar",
+        "shore"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "ore"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cub-can-roar-on-shore"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-can-roar-on-shore"
+          }
+        },
+        {
+          "from": "roar",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-nap-on-shore"
+          }
+        },
+        {
+          "from": "shore",
+          "to": "shed",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-roar-on-shed"
+          }
+        }
+      ]
+    }
+  ]
+}

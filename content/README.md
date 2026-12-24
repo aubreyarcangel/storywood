@@ -4,6 +4,9 @@ Everything a child reads or hears about words and sentences. `node content/check
 
 - `words.json`: how each word is split into spellings, with a sound named only when it is not the usual one (`s n ow:oh`).
   An ending added to a word has a plus (`c a t +s`), so the s of *cats* is not the s of *bus*.
+  Two words in one have a bar between them (`s u n | s e t`). Each half is read as a word of its own.
+  The beats of a long word have a slash between them (`r a b / b i t`, `c a m / e:uh l`). Every beat has one vowel sound, and a slash is never
+  inside one spelling. A word can have both marks (`s u n | f l ow / er`).
 - `tricky-words.json`: words taught by themselves, spelled the same way in `parts`. `odd` holds the letters that do not say what they should.
   A word added after the owner read the file is marked `draft` itself.
 - `tricky-word-practice.json`: how a tricky word comes back on a later day. `others` are three real words it is found beside, all of
@@ -14,7 +17,9 @@ Everything a child reads or hears about words and sentences. `node content/check
   letter away has no decoy. A wrong tile never lands, so a tray never shows a word that is not in the list.
   Spelling tiles lie in the order they are written, so the check reads each tray from both ends for bad words. Read it yourself too.
 - `graphemes` in a pattern are the spellings it teaches. `f r` is two in a row. `where` keeps them to the `start` or `end` of a word.
-  `choosesSpelling` marks a pattern about which letter to write, *c or k*. Only there may a spare tile make the right sound. A word is read but not spelled when a letter of its own would also sound right too soon, such as the d of *rested* after the s.
+  `choosesSpelling` marks a pattern about which letter to write, *c or k*. Only there may a spare tile make the right sound. A word is read but not spelled when a letter of its own would also sound right too soon, such as the d of *stood* after the s.
+  `joinsWords` marks the pattern that puts two words together. It has no `graphemes`: the second word is its part.
+  `splitsWords` marks the two about beats: `rabbit` for a slash between two consonants, `tiger` for a slash beside one. They have no `graphemes` either: the last beat is their part.
 - `grade` in a pattern is `K`, `1` or `2`, as `docs/pattern-order.md` lists it. `grade-lines.json` holds the buttons that choose grades.
 - `new-clearing-names.json` names the clearings that open after the first twelve patterns.
 - `word-meanings.json` holds what the voice says, once for each child, before the first sentence with a word they may know as something else, such as *kid*.
@@ -36,6 +41,10 @@ Everything a child reads or hears about words and sentences. `node content/check
   - `why`: what the letters of each word in the pairs do. A child who taps the wrong one hears it. Say what its letters do, or what is not there (*no magic e*), and never *wrong*.
   - `hint`: the rule in a few words, after a miss on the pattern's own letters.
   - `breakers`: words that break the rule, with their odd letters. Every one in `ruleBreakers` is here or in `otherSound`.
+- `splitting` in a pattern has its own `approval`, and `splitting-lines.json` holds what the voice says around it. Until both are `approved`, the
+  live site has the lesson without it. It lists the words a child takes apart, in `groups` that share a `hint`, which a child who tapped another place hears.
+  Where a word comes apart is written in `words.json`: at its bar, or else at its one slash. A word with neither, or with two slashes and no bar, cannot be
+  listed. Read each half by itself too, because a child sees and hears it: is it kind? The example is shown first, then three others are asked.
 - `pieces.json`: who and where the pictures and silly sentences can use. A place lists who may be in it or on it. What is not
   listed is not allowed. `"silly": false` keeps a piece out of silly sentences. `every-silly-sentence.md` lists all of those.
 - `build-sentences.json`: what the voice says when a child builds a sentence from tiles, and the words that keep a sentence from being built.
@@ -55,8 +64,7 @@ use one for both.
 
 `stories/<id>.json` holds a story, and `stories/lines.json` holds everything else the story activity says.
 
-**Nothing here is negative, in a story or a sentence** (the owner, 2026-12-23). That covers its words, questions, wrong answers and pictures:
-no sadness, anger, fear, meanness, danger, loss, or anyone hurt, stuck or left out. A plot can still pull a child along,
+**Every story and sentence fits `docs/what-storywood-is.md`**: its words, questions, wrong answers and pictures. A plot can still pull a child along,
 with a happy puzzle, a surprise or a joke.
 
 **Keep talking to a minimum** (the owner, 2026-12-24). Quoted speech is harder for a new reader, so the pages tell what happens.
@@ -64,14 +72,18 @@ Stories have no quoted speech up to pattern 22, and at most two short spoken lin
 *The Note*, *Snake at the Shop* and *The Loud Cave* came before the patterns for blends. They use a few blends that they do
 not list, so they can still be read early.
 
-`check.mjs` holds words to this, and to no royalty, with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that
+`check.mjs` holds words to part of that page, with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that
 is kind after all, add the whole line to `allowed` there and say why. Add a word to the list whenever a read-through finds one it missed.
+
+It also looks at each word while it is half spelled: *night* was taken out of spelling because of its first three letters, and children
+still read it. The few left, such as *made*, are named in `keptStarts`.
 
 A sentence has its own `approval`, apart from its pattern's, and counts as a draft without one. The live site shows it only when both
 are approved. A sentence that changes, or whose pictures change, goes back to `draft`.
 
 A pattern marked `"waitsFor": "pictures"` is approved but its pictures are not all made. The live site leaves it out. Remove the
-line once its sentences and creature have their pictures. A story can have the same line, until every page has its picture.
+line once its sentences and creature have their pictures. A story can have the same line, until every page has its picture. Even without it, the live
+site shows a story only when every pattern it uses is live.
 
 `approval` is `draft` until the owner has read the file. Only the owner's yes makes it `approved`.
 
@@ -84,4 +96,4 @@ The list does not know what a line means. Read each new line, and look at or ima
 - **Does a problem in a story feel like a game, and end well for everyone?**
 - **Does a word have a second meaning, or sound like a rude one**, said out loud or with one letter changed?
 - **What do the wrong answers say?** A child reads and sees those too.
-- **Does it lean on a gender stereotype?** Nobody is rescued by a prince, and girls have their own adventures. See item 8 in `docs/content-review.md`.
+- **Does it fit every line of `docs/what-storywood-is.md`?** Who is in it, what do they do, and what does it suggest about any group of people?

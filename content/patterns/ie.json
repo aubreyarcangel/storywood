@@ -1,0 +1,883 @@
+{
+  "id": "ie",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 47,
+  "grade": "2",
+  "label": "ie",
+  "spokenName": "i and e together.",
+  "clearing": "long-vowels",
+  "example": "pie",
+  "graphemes": [
+    "ie"
+  ],
+  "source": "Spell Book, where the owner approved it, two of its pages in one, without lie, cried, niece and piece, which has a soft c. New here: necktie, magpie, dried, tried, skies, fields, brief, cookie, cookies, brownie, the word pairs, three chains and the sentences",
+  "lesson": {
+    "lines": [
+      "i and e can say I, as in pie. In some words they say ee: field, cookie."
+    ],
+    "words": [
+      "pie",
+      "field",
+      "cookie"
+    ]
+  },
+  "ruleBreakers": [
+    "friend"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "pie",
+        "letters": "ie",
+        "put": "Drag the i and e into the gap."
+      },
+      {
+        "word": "field",
+        "letters": "ie",
+        "put": "Drag the i and e into the gap."
+      }
+    ],
+    "hint": "i and e can say I, or ee.",
+    "why": {
+      "pie": "It has i and e together, and they say I.",
+      "pay": "It has a and y together, and they say ay.",
+      "tie": "It has i and e together, and they say I.",
+      "toe": "It has o and e together, and they say oh.",
+      "field": "It has i and e together, and they say ee.",
+      "fold": "It has o before l, d, so the o says its name.",
+      "shield": "It has i and e together, and they say ee.",
+      "shell": "It has an e, and the e says eh."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It has i and e, but they say eh. Tap it to hear it.",
+      "words": {
+        "friend": [
+          "ie"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "igh",
+    "ee"
+  ],
+  "words": [
+    "pie",
+    "pies",
+    "tie",
+    "ties",
+    "tied",
+    "necktie",
+    "magpie",
+    "dried",
+    "fried",
+    "tried",
+    "skies",
+    "field",
+    "fields",
+    "shield",
+    "yield",
+    "brief",
+    "cookie",
+    "cookies",
+    "brownie"
+  ],
+  "pairs": [
+    {
+      "word": "pie",
+      "other": "pay"
+    },
+    {
+      "word": "tie",
+      "other": "toe"
+    },
+    {
+      "word": "field",
+      "other": "fold"
+    },
+    {
+      "word": "shield",
+      "other": "shell"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "pie",
+        "others": [
+          "pay",
+          "paw",
+          "pea"
+        ]
+      },
+      {
+        "word": "tie",
+        "others": [
+          "toe",
+          "tea",
+          "toy"
+        ]
+      },
+      {
+        "word": "field",
+        "others": [
+          "fold",
+          "fed",
+          "food"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "toe",
+      "steps": [
+        {
+          "word": "tie",
+          "decoy": "a"
+        },
+        {
+          "word": "pie",
+          "decoy": "g"
+        },
+        {
+          "word": "pies",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "tie",
+      "steps": [
+        {
+          "word": "tied",
+          "decoy": "k"
+        }
+      ]
+    },
+    {
+      "start": "field",
+      "steps": [
+        {
+          "word": "fields",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "fried",
+      "steps": [
+        {
+          "word": "tried",
+          "decoy": "m"
+        },
+        {
+          "word": "dried",
+          "decoy": "v"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "pie",
+      "tiles": [
+        "m",
+        "i",
+        "p",
+        "e"
+      ]
+    },
+    {
+      "word": "tie",
+      "tiles": [
+        "i",
+        "t",
+        "e",
+        "w"
+      ]
+    },
+    {
+      "word": "necktie",
+      "tiles": [
+        "k",
+        "c",
+        "e",
+        "t",
+        "v",
+        "n",
+        "i",
+        "e"
+      ]
+    },
+    {
+      "word": "magpie",
+      "tiles": [
+        "v",
+        "a",
+        "p",
+        "g",
+        "m",
+        "i",
+        "e"
+      ]
+    },
+    {
+      "word": "field",
+      "tiles": [
+        "l",
+        "f",
+        "d",
+        "e",
+        "z",
+        "i"
+      ]
+    },
+    {
+      "word": "fields",
+      "tiles": [
+        "m",
+        "i",
+        "l",
+        "s",
+        "e",
+        "d",
+        "f"
+      ]
+    },
+    {
+      "word": "shield",
+      "tiles": [
+        "e",
+        "s",
+        "i",
+        "d",
+        "h",
+        "v",
+        "l"
+      ]
+    },
+    {
+      "word": "yield",
+      "tiles": [
+        "i",
+        "m",
+        "d",
+        "e",
+        "y",
+        "l"
+      ]
+    },
+    {
+      "word": "brief",
+      "tiles": [
+        "r",
+        "e",
+        "b",
+        "i",
+        "m",
+        "f"
+      ]
+    },
+    {
+      "word": "cookie",
+      "tiles": [
+        "i",
+        "c",
+        "v",
+        "k",
+        "o",
+        "o",
+        "e"
+      ]
+    },
+    {
+      "word": "cookies",
+      "tiles": [
+        "c",
+        "k",
+        "v",
+        "o",
+        "e",
+        "o",
+        "i",
+        "s"
+      ]
+    },
+    {
+      "word": "brownie",
+      "tiles": [
+        "m",
+        "o",
+        "r",
+        "w",
+        "b",
+        "e",
+        "n",
+        "i"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ie-1",
+      "approval": "approved",
+      "text": "The pig has a pie.",
+      "pattern": "ie",
+      "patternWords": [
+        "pie"
+      ],
+      "needs": [
+        "short-vowels",
+        "ie"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "pie"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "bee",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "has",
+            "place": "pie"
+          }
+        },
+        {
+          "from": "pie",
+          "to": "plum",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "plum"
+          }
+        },
+        {
+          "from": "pie",
+          "to": "pail",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "pail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-2",
+      "approval": "approved",
+      "text": "The cow is in the field.",
+      "pattern": "ie",
+      "patternWords": [
+        "field"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "ie"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cow",
+        "relation": "in",
+        "place": "field"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "crow",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "in",
+            "place": "field"
+          }
+        },
+        {
+          "from": "field",
+          "to": "fort",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "in",
+            "place": "fort"
+          }
+        },
+        {
+          "from": "field",
+          "to": "pool",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "in",
+            "place": "pool"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-3",
+      "approval": "approved",
+      "text": "The magpie is on the gate.",
+      "pattern": "ie",
+      "patternWords": [
+        "magpie"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "joined",
+        "ie"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "magpie",
+        "relation": "on",
+        "place": "gate"
+      },
+      "wrong": [
+        {
+          "from": "magpie",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "on",
+            "place": "gate"
+          }
+        },
+        {
+          "from": "magpie",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "on",
+            "place": "gate"
+          }
+        },
+        {
+          "from": "gate",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "magpie",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-4",
+      "approval": "approved",
+      "text": "The cookie is on the plate.",
+      "pattern": "ie",
+      "patternWords": [
+        "cookie"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "oobook",
+        "ie"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cookie",
+        "relation": "on",
+        "place": "plate"
+      },
+      "wrong": [
+        {
+          "from": "cookie",
+          "to": "key",
+          "picture": {
+            "kind": "scene",
+            "who": "key",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "cookie",
+          "to": "corn",
+          "picture": {
+            "kind": "scene",
+            "who": "corn",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "book",
+          "picture": {
+            "kind": "scene",
+            "who": "cookie",
+            "relation": "on",
+            "place": "book"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-5",
+      "approval": "approved",
+      "text": "The goat has a red tie.",
+      "pattern": "ie",
+      "patternWords": [
+        "tie"
+      ],
+      "needs": [
+        "short-vowels",
+        "oa",
+        "ie"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "goat",
+        "relation": "has",
+        "place": "red-tie"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "red-tie"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "has",
+            "place": "green-tie"
+          }
+        },
+        {
+          "from": "tie",
+          "to": "belt",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "has",
+            "place": "red-belt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-6",
+      "approval": "approved",
+      "text": "The pie is on the stool.",
+      "pattern": "ie",
+      "patternWords": [
+        "pie"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "oo",
+        "ie"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pie",
+        "relation": "on",
+        "place": "stool"
+      },
+      "wrong": [
+        {
+          "from": "pie",
+          "to": "pan",
+          "picture": {
+            "kind": "scene",
+            "who": "pan",
+            "relation": "on",
+            "place": "stool"
+          }
+        },
+        {
+          "from": "pie",
+          "to": "purse",
+          "picture": {
+            "kind": "scene",
+            "who": "purse",
+            "relation": "on",
+            "place": "stool"
+          }
+        },
+        {
+          "from": "stool",
+          "to": "sled",
+          "picture": {
+            "kind": "scene",
+            "who": "pie",
+            "relation": "on",
+            "place": "sled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-7",
+      "approval": "approved",
+      "text": "The horse has a blue tie.",
+      "pattern": "ie",
+      "patternWords": [
+        "tie"
+      ],
+      "needs": [
+        "start-blends",
+        "or",
+        "ew",
+        "ie"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "horse",
+        "relation": "has",
+        "place": "blue-tie"
+      },
+      "wrong": [
+        {
+          "from": "horse",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "has",
+            "place": "blue-tie"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "horse",
+            "relation": "has",
+            "place": "red-tie"
+          }
+        },
+        {
+          "from": "tie",
+          "to": "skirt",
+          "picture": {
+            "kind": "scene",
+            "who": "horse",
+            "relation": "has",
+            "place": "blue-skirt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-8",
+      "approval": "approved",
+      "text": "The cookie is in the jar.",
+      "pattern": "ie",
+      "patternWords": [
+        "cookie"
+      ],
+      "needs": [
+        "short-vowels",
+        "ar",
+        "oobook",
+        "ie"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cookie",
+        "relation": "in",
+        "place": "jar"
+      },
+      "wrong": [
+        {
+          "from": "cookie",
+          "to": "coin",
+          "picture": {
+            "kind": "scene",
+            "who": "coin",
+            "relation": "in",
+            "place": "jar"
+          }
+        },
+        {
+          "from": "cookie",
+          "to": "key",
+          "picture": {
+            "kind": "scene",
+            "who": "key",
+            "relation": "in",
+            "place": "jar"
+          }
+        },
+        {
+          "from": "jar",
+          "to": "pail",
+          "picture": {
+            "kind": "scene",
+            "who": "cookie",
+            "relation": "in",
+            "place": "pail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-9",
+      "approval": "approved",
+      "text": "The magpie can bake a pie.",
+      "pattern": "ie",
+      "patternWords": [
+        "magpie",
+        "pie"
+      ],
+      "needs": [
+        "short-a",
+        "a_e",
+        "joined",
+        "ie"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "magpie-can-bake-pie"
+      },
+      "wrong": [
+        {
+          "from": "magpie",
+          "to": "mouse",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-can-bake-pie"
+          }
+        },
+        {
+          "from": "bake",
+          "to": "eat",
+          "picture": {
+            "kind": "drawn",
+            "id": "magpie-can-eat-pie"
+          }
+        },
+        {
+          "from": "pie",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "magpie-can-bake-cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ie-10",
+      "approval": "approved",
+      "text": "The goat and the cow run in the field.",
+      "pattern": "ie",
+      "patternWords": [
+        "field"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "oa",
+        "ie"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-and-cow-run-in-field"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-and-crow-run-in-field"
+          }
+        },
+        {
+          "from": "run",
+          "to": "sleep",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-and-cow-sleep-in-field"
+          }
+        },
+        {
+          "from": "field",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-and-cow-run-in-barn"
+          }
+        }
+      ]
+    }
+  ]
+}
