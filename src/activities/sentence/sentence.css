@@ -51,6 +51,20 @@
   padding-block: 0.05em 0.15em;
 }
 
+/* These cards are short. Full-size thread leaves no room for a whole stitch down their sides, and squashes it. */
+.is-choosing .sentence-line,
+.is-done .sentence-line,
+.silly-sentence .sentence-line {
+  border-radius: 15px;
+}
+
+.is-choosing .sentence-line::after,
+.is-done .sentence-line::after,
+.silly-sentence .sentence-line::after {
+  inset: -3.75px;
+  border-width: 25px;
+}
+
 .sentence-line .is-glowing .sounded-word {
   border-radius: 0.15em;
   background: var(--lantern);
@@ -72,6 +86,13 @@
 
   .read-and-choose {
     gap: 1.1rem;
+  }
+}
+
+/* On a phone on its side, all four show without scrolling. */
+@media (max-height: 30rem) {
+  .pictures {
+    width: min(100%, 165vh);
   }
 }
 
