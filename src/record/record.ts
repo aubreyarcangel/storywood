@@ -83,6 +83,7 @@ export interface StoryRecord {
 export interface ReadingRecord {
   startingCheckOn?: Day
   patterns: Record<PatternId, PatternRecord>
+  /** In the order they were last read. */
   sentences: Record<SentenceId, SentenceRecord>
   /** Finished stories: the shelf. */
   stories: Record<StoryId, StoryRecord>
@@ -356,9 +357,11 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       const right = event.answer === 'right'
       const rightOn = own(record.sentences, sentence.id)?.rightOn ?? (right ? today : undefined)
       const sentenceRecord = { lastReadOn: today, ...(rightOn && { rightOn }) }
+      const { [sentence.id]: _before, ...others } = record.sentences
       const read = {
         ...record,
-        sentences: { ...record.sentences, [sentence.id]: sentenceRecord },
+        // Moved to the end, so that the order says which was read last on the same day.
+        sentences: { ...others, [sentence.id]: sentenceRecord },
         ...(event.pond && { readAtPond: { ...record.readAtPond, [event.pond]: (own(record.readAtPond ?? {}, event.pond) ?? 0) + 1 } }),
       }
       if (event.withGrownUp) return read

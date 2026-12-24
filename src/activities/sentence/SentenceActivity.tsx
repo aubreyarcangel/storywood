@@ -39,7 +39,7 @@ export function SentenceActivity({ record, report, onLeave, pattern, pondIn }: P
   // A child who left partway through a set goes on from there.
   const [inSet, setInSet] = useState(readInSet)
   const [ending, setEnding] = useState<'silly' | 'done'>()
-  // The record keeps days. This keeps the order within a day.
+  // What this visit has read, whatever day it is by now.
   const [readNow, setReadNow] = useState<readonly string[]>([])
   const [round, setRound] = useState(() => begin(record, pond, []))
   const latest = useRef(round)
@@ -162,7 +162,8 @@ const backBefore = (round: Round | undefined, record: ReadingRecord) =>
   round?.ready && round.toTeach.length === 0 ? wordComingBack(record) : undefined
 
 function begin(record: ReadingRecord, pattern: PatternId, readNow: readonly string[]): Round | undefined {
-  const lastRead = new Map(Object.entries(record.sentences).map(([id, { lastReadOn }]) => [id, Date.parse(lastReadOn)]))
+  // The record keeps days, and the order within a day.
+  const lastRead = new Map(Object.entries(record.sentences).map(([id, { lastReadOn }], order) => [id, Date.parse(lastReadOn) + order]))
   // Later than any day, which in some time zones starts later than now.
   readNow.forEach((id, order) => lastRead.set(id, Number.MAX_SAFE_INTEGER - readNow.length + order))
 

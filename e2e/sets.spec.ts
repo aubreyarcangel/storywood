@@ -15,14 +15,14 @@ const sentences = [all, ...files].flatMap((file) => file.sentences)
 
 const DAY = '2026-01-01'
 
-/** A child who has met everything up to *all*, and every tricky word, so that only sentences come. `read` is how many of them were read at this pond. */
-async function openPond(page: Page, readAtPond = 0, at = 'all') {
+/** A child who has met everything up to *all*, or up to another place in the order, and every tricky word, so that only sentences come. `read` is how many of them were read at this pond. */
+async function openPond(page: Page, readAtPond = 0, at = 'all', upTo = all.order) {
   const met = { metOn: DAY, metBy: 'lesson', finishedOn: DAY, practicedOn: DAY, steps: 0, gapFrom: DAY, passedCheck: false, wantsPractice: false, readings: [], misreadings: 0 }
   // Every word was asked for today, so none comes back between the sentences.
   const today = new Date().toLocaleDateString('en-CA')
   const words = [...new Set(sentences.flatMap(({ trickyWords }) => trickyWords))]
   const record = {
-    patterns: Object.fromEntries(files.filter(({ order }) => order <= all.order).map(({ id }) => [id, met])),
+    patterns: Object.fromEntries(files.filter(({ order }) => order <= upTo).map(({ id }) => [id, met])),
     sentences: {}, stories: {}, bookmarks: {},
     trickyWords: Object.fromEntries(words.map((word) => [word, today])),
     readAtPond: { [at]: readAtPond },
@@ -86,6 +86,7 @@ test('sentences come five at a time, and playing again brings the other five', a
     // A silly sentence is the last thing. The double tap did not go through it.
     await expect(page.locator('.silly-sentence')).toBeVisible()
     await expect(button(page, 'Back to reading')).toHaveCount(0)
+    await expect(next(page)).toBeInViewport({ ratio: 1 })
     await page.waitForTimeout(600)
     await next(page).dblclick()
     await expect(page.getByRole('heading', { name: 'You did it!' })).toBeVisible()
@@ -162,4 +163,25 @@ test('a set begun on one lesson goes on when the pond opens on another, and turn
   await arrived(page)
   await page.getByRole('button', { name: 'Sentences' }).click()
   await expect(dots(page)).toHaveCount(2)
+})
+
+test('a beginner who has read everything gets the ones read longest ago, also after leaving and coming back that day', async ({ page }) => {
+  test.setTimeout(90_000)
+  await giveVoice(page)
+  await openPond(page, 0, 'short-a', files.find(({ id }) => id === 'short-a')!.order)
+  const visits: string[][] = []
+  for (let visit = 0; visit < 4; visit++) {
+    await page.goto('/#/sentences/short-a')
+    await arrived(page)
+    const read: string[] = []
+    for (let i = 0; i < 5; i++) {
+      read.push(await answer(page))
+      await next(page).click()
+    }
+    visits.push(read)
+    await button(page, 'Back to the wood').click()
+    await expect(page.locator('.wood-inside')).toBeVisible()
+  }
+  expect(new Set(visits.slice(0, 2).flat()).size).toBe(10)
+  expect(visits.slice(2)).toEqual(visits.slice(0, 2))
 })

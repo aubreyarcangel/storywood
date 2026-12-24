@@ -198,6 +198,32 @@
   width: min(28dvh, 60vw);
 }
 
+/* On a phone, the way on shows without scrolling. The picture is small until there is something to see. */
+@media (max-width: 37.5rem) and (orientation: portrait) {
+  .silly-sentence {
+    gap: 0.75rem;
+  }
+
+  .silly-sentence .sentence-line {
+    font-size: 2rem;
+  }
+
+  .is-asking .silly-picture {
+    width: 13dvh;
+  }
+
+  .is-asking .word-tiles {
+    gap: 0.6rem;
+  }
+
+  .is-asking .word-tile {
+    min-width: 6rem;
+    min-height: 4rem;
+    padding: 0 0.6rem;
+    font-size: 1.9rem;
+  }
+}
+
 .silly-part {
   display: flex;
   align-items: flex-start;

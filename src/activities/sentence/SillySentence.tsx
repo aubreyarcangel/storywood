@@ -83,7 +83,7 @@ export function SillySentence({ pieces, record, first = '', endsSet = false, onD
   ]
 
   return (
-    <div className="silly-sentence">
+    <div className={`silly-sentence ${asking ? 'is-asking' : ''}`}>
       <div className="silly-picture">
         {isFinished(silly) ? <ScenePicture picture={sillyPicture(silly)} /> : silly.who && <LonePicture who={silly.who.id} />}
       </div>

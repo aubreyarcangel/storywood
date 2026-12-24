@@ -45,3 +45,8 @@ test('a set left partway goes on from there, whenever that is', () => {
 test('a sentence read with a grown-up counts toward a set', () => {
   expect(readInSet(play([[1, { type: 'sentence answered', sentence: 'sh-1', answer: 'right', pond: 'sh', withGrownUp: true }]]), 'sh')).toBe(1)
 })
+
+test('the record keeps the order sentences were last read in, also within a day', () => {
+  const record = play([[1, sentence('sh-1')], [1, sentence('sh-2')], [1, sentence('sh-1')]])
+  expect(Object.keys(record.sentences)).toEqual(['sh-2', 'sh-1'])
+})

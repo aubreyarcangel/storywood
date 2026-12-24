@@ -150,6 +150,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A double tap on Back or "To the treehouse" went through to the next screen, and one turned off kindergarten. The same could happen after choosing a name | `app.spec.ts` |
 | The guard against double taps covered the screen again in the middle of a first lesson, because a child was added then | `pattern.spec.ts`, "a child drags the e" |
 | Sentences went on forever, though Word Magic stopped after ten | `sets.spec.ts`, screen 10 |
+| A child who had read everything got the same five sentences on every visit that day | `sets.spec.ts` |
 | Leaving a screen crashed the app, because an effect returned what `scrollTo` gives back | `sets.spec.ts` |
 | Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
 | Trees hid the nests at the edges of a full clearing | `layout.test.ts` |
