@@ -59,7 +59,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Two answers were right, or a wrong picture also fitted | content 2 |
 | A frog was the wrong picture for *it's*, and children call a frog *it* | `sentence.test.ts` |
 | A goat is always drawn with a beard, so every goat fitted "The goat has a beard." | content 2 |
-| Two animals waiting for a train looked the same as two singing for it | content 2 |
 | A fox was *she* in one lesson and the painter, a *he*, in another | content 10 |
 | Silly sentences put an animal somewhere unkind | `sentence.test.ts`, `build.test.ts`, and the lists of every sentence |
 | *In* and *on* pictures looked the same, here only for a small thing and a bed | `content.test.ts` |
