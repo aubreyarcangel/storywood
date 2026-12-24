@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { backgroundOf, columnsOf, softEdge } from './mask'
+import { backgroundOf, betweenRows, cardsOf, columnsOf, softEdge } from './mask'
 
 const WIDTH = 200
 const HEIGHT = 80
@@ -19,6 +19,29 @@ test('finds each thing, from left to right', () => {
     { left: 10, top: 20, width: 40, height: 30 },
     { left: 120, top: 10, width: 50, height: 60 },
   ])
+})
+
+test('finds each thing in two rows', () => {
+  const all = things(sheet({ x: 20, y: 5, w: 60, h: 25, shade: 90 }, { x: 10, y: 45, w: 40, h: 30, shade: 60 }, { x: 60, y: 50, w: 40, h: 25, shade: 60 }))
+  const middle = betweenRows(all)
+  expect(middle).toBe(37)
+  expect(columnsOf(all, 0, middle)).toEqual([{ left: 20, top: 5, width: 60, height: 25 }])
+  expect(columnsOf(all, middle).map(({ left }) => left)).toEqual([10, 60])
+})
+
+test('cuts a grid into square cards, where its gaps really are', () => {
+  const grid = sheet(
+    { x: 0, y: 0, w: 98, h: 36, shade: 90 }, { x: 106, y: 0, w: 94, h: 36, shade: 60 },
+    { x: 0, y: 42, w: 98, h: 38, shade: 60 }, { x: 106, y: 42, w: 94, h: 38, shade: 90 },
+  )
+  const cards = cardsOf(grid, WIDTH, HEIGHT, 2, 2)!
+  expect(cards.map(({ width, height }) => [width, height])).toEqual([[28, 28], [28, 28], [30, 30], [30, 30]])
+  expect(cards[1]!.left).toBeGreaterThan(106)
+  expect(cards[2]!.top).toBe(46)
+})
+
+test('a grid without a gap is not cut', () => {
+  expect(cardsOf(sheet({ x: 0, y: 0, w: WIDTH, h: HEIGHT, shade: 90 }), WIDTH, HEIGHT, 2, 2)).toBeUndefined()
 })
 
 test('a speck is not a thing', () => {

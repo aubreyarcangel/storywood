@@ -1,0 +1,850 @@
+{
+  "id": "oobook",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 42,
+  "grade": "2",
+  "label": "book",
+  "spokenName": "o and o, as in book.",
+  "clearing": "gliding-vowels",
+  "example": "book",
+  "graphemes": [
+    "oo"
+  ],
+  "source": "Spell Book, where the owner approved it. New here: books, looking, woof, football, cookbook, two word pairs, two chains and the sentences",
+  "lesson": {
+    "lines": [
+      "o and o can make another sound, as in book."
+    ],
+    "words": [
+      "book",
+      "foot",
+      "wood"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": {
+    "line": "That did not make a word. o and o can say oo too, as in moon.",
+    "words": [
+      "moon",
+      "spoon"
+    ]
+  },
+  "sounds": [
+    "uu"
+  ],
+  "words": [
+    "book",
+    "books",
+    "cook",
+    "look",
+    "looking",
+    "hook",
+    "took",
+    "good",
+    "hood",
+    "wood",
+    "wool",
+    "foot",
+    "stood",
+    "woof",
+    "football",
+    "cookbook"
+  ],
+  "pairs": [
+    {
+      "word": "look",
+      "other": "lock"
+    },
+    {
+      "word": "foot",
+      "other": "feet"
+    },
+    {
+      "word": "book",
+      "other": "back"
+    },
+    {
+      "word": "cook",
+      "other": "cake"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "book",
+        "others": [
+          "back",
+          "bake",
+          "boot"
+        ]
+      },
+      {
+        "word": "foot",
+        "others": [
+          "feet",
+          "fit",
+          "fort"
+        ]
+      },
+      {
+        "word": "look",
+        "others": [
+          "lock",
+          "lake",
+          "lick"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "book",
+      "steps": [
+        {
+          "word": "cook",
+          "decoy": "v"
+        },
+        {
+          "word": "look",
+          "decoy": "p"
+        },
+        {
+          "word": "hook",
+          "decoy": "v"
+        }
+      ]
+    },
+    {
+      "start": "good",
+      "steps": [
+        {
+          "word": "hood",
+          "decoy": "v"
+        },
+        {
+          "word": "wood",
+          "decoy": "j"
+        },
+        {
+          "word": "wool",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "look",
+      "steps": [
+        {
+          "word": "looking",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "book",
+      "tiles": [
+        "k",
+        "o",
+        "o",
+        "i",
+        "b"
+      ]
+    },
+    {
+      "word": "books",
+      "tiles": [
+        "k",
+        "b",
+        "o",
+        "s",
+        "v",
+        "o"
+      ]
+    },
+    {
+      "word": "cook",
+      "tiles": [
+        "k",
+        "o",
+        "o",
+        "c",
+        "a"
+      ]
+    },
+    {
+      "word": "look",
+      "tiles": [
+        "o",
+        "o",
+        "k",
+        "a",
+        "l"
+      ]
+    },
+    {
+      "word": "looking",
+      "tiles": [
+        "n",
+        "v",
+        "o",
+        "o",
+        "l",
+        "g",
+        "i",
+        "k"
+      ]
+    },
+    {
+      "word": "hook",
+      "tiles": [
+        "h",
+        "i",
+        "o",
+        "k",
+        "o"
+      ]
+    },
+    {
+      "word": "took",
+      "tiles": [
+        "v",
+        "k",
+        "o",
+        "o",
+        "t"
+      ]
+    },
+    {
+      "word": "good",
+      "tiles": [
+        "o",
+        "d",
+        "g",
+        "m",
+        "o"
+      ]
+    },
+    {
+      "word": "hood",
+      "tiles": [
+        "a",
+        "o",
+        "d",
+        "h",
+        "o"
+      ]
+    },
+    {
+      "word": "wood",
+      "tiles": [
+        "y",
+        "d",
+        "o",
+        "o",
+        "w"
+      ]
+    },
+    {
+      "word": "wool",
+      "tiles": [
+        "o",
+        "i",
+        "o",
+        "l",
+        "w"
+      ]
+    },
+    {
+      "word": "foot",
+      "tiles": [
+        "g",
+        "o",
+        "o",
+        "f",
+        "t"
+      ]
+    },
+    {
+      "word": "stood",
+      "tiles": [
+        "t",
+        "s",
+        "o",
+        "o",
+        "d",
+        "m"
+      ]
+    },
+    {
+      "word": "woof",
+      "tiles": [
+        "o",
+        "f",
+        "o",
+        "a",
+        "w"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "oobook-1",
+      "approval": "approved",
+      "text": "The goose is on the book.",
+      "pattern": "oobook",
+      "patternWords": [
+        "book"
+      ],
+      "needs": [
+        "short-vowels",
+        "oo",
+        "oobook"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "goose",
+        "relation": "on",
+        "place": "book"
+      },
+      "wrong": [
+        {
+          "from": "goose",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "on",
+            "place": "book"
+          }
+        },
+        {
+          "from": "book",
+          "to": "block",
+          "picture": {
+            "kind": "scene",
+            "who": "goose",
+            "relation": "on",
+            "place": "block"
+          }
+        },
+        {
+          "from": "book",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "goose",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oobook-2",
+      "approval": "approved",
+      "text": "The moose has a book.",
+      "pattern": "oobook",
+      "patternWords": [
+        "book"
+      ],
+      "needs": [
+        "oo",
+        "oobook"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "moose",
+        "relation": "has",
+        "place": "book"
+      },
+      "wrong": [
+        {
+          "from": "moose",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "has",
+            "place": "book"
+          }
+        },
+        {
+          "from": "book",
+          "to": "boot",
+          "picture": {
+            "kind": "scene",
+            "who": "moose",
+            "relation": "has",
+            "place": "boot"
+          }
+        },
+        {
+          "from": "book",
+          "to": "ball",
+          "picture": {
+            "kind": "scene",
+            "who": "moose",
+            "relation": "has",
+            "place": "ball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oobook-3",
+      "approval": "approved",
+      "text": "The book is on the stool.",
+      "pattern": "oobook",
+      "patternWords": [
+        "book"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "oo",
+        "oobook"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "book",
+        "relation": "on",
+        "place": "stool"
+      },
+      "wrong": [
+        {
+          "from": "book",
+          "to": "boot",
+          "picture": {
+            "kind": "scene",
+            "who": "boot",
+            "relation": "on",
+            "place": "stool"
+          }
+        },
+        {
+          "from": "book",
+          "to": "bike",
+          "picture": {
+            "kind": "scene",
+            "who": "bike",
+            "relation": "on",
+            "place": "stool"
+          }
+        },
+        {
+          "from": "stool",
+          "to": "sled",
+          "picture": {
+            "kind": "scene",
+            "who": "book",
+            "relation": "on",
+            "place": "sled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oobook-4",
+      "approval": "approved",
+      "text": "The wool is in the box.",
+      "pattern": "oobook",
+      "patternWords": [
+        "wool"
+      ],
+      "needs": [
+        "short-vowels",
+        "oobook"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "wool",
+        "relation": "in",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "wool",
+          "to": "wheel",
+          "picture": {
+            "kind": "scene",
+            "who": "wheel",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "wool",
+          "to": "ball",
+          "picture": {
+            "kind": "scene",
+            "who": "ball",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "boat",
+          "picture": {
+            "kind": "scene",
+            "who": "wool",
+            "relation": "in",
+            "place": "boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oobook-5",
+      "approval": "approved",
+      "text": "The cook has a spoon.",
+      "pattern": "oobook",
+      "patternWords": [
+        "cook"
+      ],
+      "needs": [
+        "start-blends",
+        "oo",
+        "oobook"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cook",
+        "relation": "has",
+        "place": "spoon"
+      },
+      "wrong": [
+        {
+          "from": "cook",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "spoon"
+          }
+        },
+        {
+          "from": "cook",
+          "to": "clown",
+          "picture": {
+            "kind": "scene",
+            "who": "clown",
+            "relation": "has",
+            "place": "spoon"
+          }
+        },
+        {
+          "from": "spoon",
+          "to": "star",
+          "picture": {
+            "kind": "scene",
+            "who": "cook",
+            "relation": "has",
+            "place": "star"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oobook-6",
+      "approval": "approved",
+      "text": "The wood is on the truck.",
+      "pattern": "oobook",
+      "patternWords": [
+        "wood"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "oobook"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "wood",
+        "relation": "on",
+        "place": "truck"
+      },
+      "wrong": [
+        {
+          "from": "wood",
+          "to": "wheel",
+          "picture": {
+            "kind": "scene",
+            "who": "wheel",
+            "relation": "on",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "wood",
+          "to": "goose",
+          "picture": {
+            "kind": "scene",
+            "who": "goose",
+            "relation": "on",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "truck",
+          "to": "train",
+          "picture": {
+            "kind": "scene",
+            "who": "wood",
+            "relation": "on",
+            "place": "train"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oobook-7",
+      "approval": "approved",
+      "text": "The bird has a green book.",
+      "pattern": "oobook",
+      "patternWords": [
+        "book"
+      ],
+      "needs": [
+        "start-blends",
+        "ee",
+        "er",
+        "oobook"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bird",
+        "relation": "has",
+        "place": "green-book"
+      },
+      "wrong": [
+        {
+          "from": "bird",
+          "to": "bee",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "has",
+            "place": "green-book"
+          }
+        },
+        {
+          "from": "green",
+          "to": "gray",
+          "picture": {
+            "kind": "scene",
+            "who": "bird",
+            "relation": "has",
+            "place": "gray-book"
+          }
+        },
+        {
+          "from": "book",
+          "to": "boot",
+          "picture": {
+            "kind": "scene",
+            "who": "bird",
+            "relation": "has",
+            "place": "green-boot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oobook-8",
+      "approval": "approved",
+      "text": "The football is in the tree.",
+      "pattern": "oobook",
+      "patternWords": [
+        "football"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "all",
+        "ee",
+        "joined",
+        "oobook"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "football",
+        "relation": "in",
+        "place": "tree"
+      },
+      "wrong": [
+        {
+          "from": "football",
+          "to": "book",
+          "picture": {
+            "kind": "scene",
+            "who": "book",
+            "relation": "in",
+            "place": "tree"
+          }
+        },
+        {
+          "from": "football",
+          "to": "fork",
+          "picture": {
+            "kind": "scene",
+            "who": "fork",
+            "relation": "in",
+            "place": "tree"
+          }
+        },
+        {
+          "from": "tree",
+          "to": "tent",
+          "picture": {
+            "kind": "scene",
+            "who": "football",
+            "relation": "in",
+            "place": "tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oobook-9",
+      "approval": "approved",
+      "text": "The cook and the cub look at the book.",
+      "pattern": "oobook",
+      "patternWords": [
+        "cook",
+        "look",
+        "book"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "oobook"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cook-and-cub-look-at-book"
+      },
+      "wrong": [
+        {
+          "from": "cook",
+          "to": "king",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-cub-look-at-book"
+          }
+        },
+        {
+          "from": "cub",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cook-and-cat-look-at-book"
+          }
+        },
+        {
+          "from": "book",
+          "to": "boot",
+          "picture": {
+            "kind": "drawn",
+            "id": "cook-and-cub-look-at-boot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oobook-10",
+      "approval": "approved",
+      "text": "The goose took the cookbook to the pool.",
+      "pattern": "oobook",
+      "patternWords": [
+        "took",
+        "cookbook"
+      ],
+      "needs": [
+        "joined",
+        "oo",
+        "oobook"
+      ],
+      "trickyWords": [
+        "the",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goose-took-cookbook-to-pool"
+      },
+      "wrong": [
+        {
+          "from": "goose",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-took-cookbook-to-pool"
+          }
+        },
+        {
+          "from": "cookbook",
+          "to": "cupcake",
+          "picture": {
+            "kind": "drawn",
+            "id": "goose-took-cupcake-to-pool"
+          }
+        },
+        {
+          "from": "pool",
+          "to": "store",
+          "picture": {
+            "kind": "drawn",
+            "id": "goose-took-cookbook-to-store"
+          }
+        }
+      ]
+    }
+  ]
+}

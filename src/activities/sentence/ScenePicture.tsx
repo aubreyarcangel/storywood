@@ -8,7 +8,13 @@ import { standInFor } from './standInPictures'
 const drawn = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 
 /** Names that share a picture. A ship someone has is a toy, not the one they sail in. */
-const SAME_AS: Readonly<Record<string, string>> = { ship: 'toy-ship', he: 'man', 'red-robe': 'robe', 'red-rose': 'rose' }
+const SAME_AS: Readonly<Record<string, string>> = {
+  ship: 'toy-ship', he: 'man', 'red-robe': 'robe', 'red-rose': 'rose',
+  ball: 'red-ball', belt: 'red-belt', boat: 'red-boat', bowl: 'red-bowl', coat: 'red-coat', dress: 'red-dress', flag: 'red-flag', lamp: 'tall-lamp', leaf: 'green-leaf', quilt: 'pink-quilt',
+  board: 'red-board', book: 'green-book', boot: 'red-boot', car: 'red-car', child: 'kid', light: 'red-light', scarf: 'red-scarf', string: 'green-string',
+  'gold-bell': 'bell', 'gold-crown': 'crown', 'gold-loaf': 'loaf', 'gold-ring': 'ring', 'green-lime': 'lime', 'red-bike': 'bike',
+  'small-ball': 'red-ball', 'small-bell': 'bell', 'small-drum': 'drum', 'small-hat': 'hat',
+}
 const cutOut = (name: string) => pieceNamed(SAME_AS[name] ?? name)
 
 /** Whether every part of this picture has been made. Until then it is shown in emoji. */
@@ -70,7 +76,10 @@ function Scene({ boxes, runsOff = false, children }: { boxes: readonly Box[]; ru
 /** How big each is next to the others. Anyone not listed is 1, and so is a thing next to other things. */
 const BUILD: Readonly<Record<string, number>> = {
   bug: 0.62, mouse: 0.8, chick: 0.8, rat: 0.88, moth: 0.88, fish: 0.75, cow: 1.12, mule: 1.15, man: 1.15, king: 1.18, clown: 1.12,
+  ant: 0.6, bee: 0.7, snail: 0.75, crab: 0.8, toad: 0.8, crow: 0.88, squid: 0.9, doe: 1.1, whale: 1.25, she: 1.13, queen: 1.17,
 }
+/** How much smaller a small thing is than a plain one. */
+const SMALL = 0.6
 /** A thing somewhere is smaller than an animal there would be. */
 const THING = 0.72
 /** Animals and people. */
@@ -78,7 +87,8 @@ const LIVING = new Set(allPieces.who.filter(({ kind }) => kind !== 'thing').map(
 
 function build(name: string): number {
   const plain = name.split('-').at(-1)!
-  return LIVING.has(plain) ? (BUILD[plain] ?? 1) : THING
+  if (LIVING.has(plain)) return BUILD[plain] ?? 1
+  return name.startsWith('small-') ? THING * SMALL : THING
 }
 
 /** The largest size within `tall`, and within `wide`, that keeps the picture's shape. */
@@ -132,19 +142,22 @@ function positioned(someone: Piece, big: number, way: Way, height: number): { at
   const rx = way.rx * 100
   const nearRim = y + ry
   // About a third of them is hidden, and less of a thing, which has no face to know it by.
-  const at = { ...size, x: x - size.width / 2, y: nearRim - size.height * (big === THING ? 0.85 : 0.7) }
+  const at = { ...size, x: x - size.width / 2, y: nearRim - size.height * (big <= THING ? 0.85 : 0.7) }
   return { at, shape: `M-200 ${y}H${x - rx}A${rx} ${ry} 0 0 0 ${x + rx} ${y}H300V-400H-200z` }
 }
 
 /** Big things someone can have, such as a house, are drawn nearer their own size. */
 const BIG = new Set(['house', 'plane', 'cloud', 'bike', 'robe', 'gown', 'cape', 'toy-ship', 'kite', 'rake', 'cane'])
 
+/** What there is more than one of is wider, or each would be tiny. */
+const SEVERAL = new Set(['bones', 'rocks', 'hats', 'kites', 'cakes', 'cats', 'bells', 'boxes', 'dresses', 'drums', 'brushes', 'two-seeds', 'three-seeds', 'three-shells'])
+
 /** Someone with a thing beside them. */
 function Beside({ who, thing }: { who: string; thing: string }) {
   const [someone, something] = [cutOut(who)!, cutOut(thing)!]
   const living = LIVING.has(thing)
   const a = fit(someone, 78 * Math.max(0.8, build(who)))
-  const b = fit(something, living ? 78 * build(thing) : thing === 'long-robe' ? 92 : BIG.has(thing) ? 66 : 46)
+  const b = fit(something, living ? 78 * build(thing) : thing === 'long-robe' ? 92 : BIG.has(thing) ? 66 : thing.startsWith('small-') ? 46 * SMALL : 46, SEVERAL.has(thing) ? 88 : undefined)
   const left = { ...a, x: 0, y: -a.height }
   const right = { ...b, x: a.width + 3, y: -b.height }
   return (
