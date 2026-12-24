@@ -1,0 +1,26 @@
+{
+  "id": "the-tiny-music",
+  "title": "The Tiny Music",
+  "approval": "draft",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "all", "open", "ee", "ai", "ow", "ed_end", "or", "ore", "er", "y_ee", "oobook", "al", "dge", "rabbit", "tiger", "a_start"],
+  "trickyWords": ["a", "the", "was", "to", "and"],
+  "pages": [
+    { "text": "Tiger went for a walk along the river. He had a red wagon with a big basket in it.", "picture": "A tiger pulls a red wagon along a sunny riverbank. In the wagon is a big basket with its lid on" },
+    { "text": "Ting, ting, ting! It was tiny music! Tiger looked around.", "picture": "The tiger stops with one paw at its ear and looks around, smiling" },
+    { "text": "Was it the river? The river went swish. It did not go ting.", "picture": "The tiger bends down to listen to the river, with the wagon behind it" },
+    { "text": "Was it Owl? Owl was asleep in a tree. She did not go ting.", "picture": "An owl sleeps on a branch with a smile, and the tiger looks up at it" },
+    { "text": "Camel came along to help. Ting, ting, ting! Was it across the bridge?", "picture": "A camel joins the tiger and the wagon, and they look toward a wooden bridge" },
+    { "text": "Tiger and Camel went across the bridge with the wagon. Ting, ting, ting! The music went across the bridge!", "picture": "The tiger and the camel walk over the wooden bridge, and the wagon with the basket rolls behind them" },
+    { "text": "Tiger went fast, and so did the music. Tiger went slow, and so did the music.", "picture": "The tiger trots along with the wagon bumping behind it, and the camel follows with a grin" },
+    { "text": "Then Tiger stood still. Ting, ting, ting! The music was in the wagon!", "picture": "The tiger and the camel both turn and look at the basket in the wagon with wide, happy eyes" },
+    { "text": "Camel took the lid off the basket. A tiny robot was asleep in it! It did not snore. It went ting, ting, ting!", "picture": "The camel lifts the lid. A tiny robot sleeps curled up on a soft blanket in the basket with a smile" },
+    { "text": "Now the robot was awake. It had a ride on Camel, and it sang for them all the way home.", "picture": "The tiny robot rides on the camel's back and sings, and the tiger pulls the wagon beside them toward a cabin" }
+  ],
+  "questions": [
+    { "ask": "Who was asleep in the tree?", "answer": "owl", "wrong": ["tiger", "camel", "robot"] },
+    { "ask": "Who came along to help Tiger?", "answer": "camel", "wrong": ["owl", "robot", "duck"] },
+    { "ask": "Where was the robot?", "answer": "basket", "wrong": ["tree", "boat", "bed"] }
+  ]
+}

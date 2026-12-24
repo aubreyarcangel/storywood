@@ -1,0 +1,26 @@
+{
+  "id": "the-magic-hat",
+  "title": "The Magic Hat",
+  "approval": "draft",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "ch", "th", "i_e", "ng", "u_e", "start-blends", "end-blends", "open", "ee", "ow", "or", "er", "y_ee", "oobook", "soft_c", "soft_g", "rabbit"],
+  "trickyWords": ["a", "the", "and", "to", "of", "was"],
+  "pages": [
+    { "text": "Rabbit had a magic hat. He set it on the stage. Kitten and Gerbil sat down to see the show.", "picture": "A rabbit on a high wooden stage sets down a tall black hat, and a kitten and a gerbil sit on the grass in front" },
+    { "text": "Tap, tap! Out of the hat came a muffin.", "picture": "The rabbit taps the hat, and a muffin rises out of it" },
+    { "text": "Tap, tap! Out came an orange. Tap, tap! Out came a mitten.", "picture": "The rabbit holds an orange and a red mitten beside the hat, and the kitten and the gerbil clap" },
+    { "text": "Tap, tap! Out came a huge picnic basket. How did it fit in the hat?", "picture": "A picnic basket, far wider than the hat, comes up out of it, and the gerbil stares with its mouth open in a smile" },
+    { "text": "Tap, tap! Up came a face with a big smile!", "picture": "A giraffe's smiling face pokes out of the hat, and the rabbit grins" },
+    { "text": "Up came a neck. Up, up, up! It was a long, long neck.", "picture": "The giraffe's long neck rises high out of the hat, up above the stage" },
+    { "text": "It was Giraffe! How did Giraffe fit in the hat? Kitten and Gerbil had to look under the stage.", "picture": "The kitten and the gerbil lift the cloth at the front of the stage to peek under it, with the giraffe's neck above" },
+    { "text": "Under the stage was the rest of Giraffe! The magic hat had no top, and the stage had a gap in it.", "picture": "A cutaway of the stage: the giraffe sits comfortably on cushions in a roomy space below, with its neck up through a gap in the stage and through the hat" },
+    { "text": "It was such a funny trick! Then Gerbil gave the hat a tap.", "picture": "The gerbil, up on the stage, reaches up on tiptoe and taps the hat, and the kitten and the giraffe watch. The rabbit is nowhere to be seen" },
+    { "text": "Tap, tap! Out of the hat came Rabbit! And then it was time for the picnic.", "picture": "The rabbit pops up out of the hat with a muffin, and the giraffe, the kitten and the gerbil laugh around the open picnic basket" }
+  ],
+  "questions": [
+    { "ask": "What came out of the hat first?", "answer": "muffin", "wrong": ["orange", "mitten", "basket"] },
+    { "ask": "Who was under the stage?", "answer": "giraffe", "wrong": ["rabbit", "kitten", "gerbil"] },
+    { "ask": "Who came out of the hat last?", "answer": "rabbit", "wrong": ["giraffe", "gerbil", "kitten"] }
+  ]
+}

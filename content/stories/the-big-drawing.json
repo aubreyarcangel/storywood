@@ -1,0 +1,26 @@
+{
+  "id": "the-big-drawing",
+  "title": "The Big Drawing",
+  "approval": "draft",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ch", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "s_end", "open", "ee", "ea", "ai", "oa", "ing_end", "ed_end", "start3", "igh", "y_eye", "ar", "or", "oo", "oobook", "oi", "aw"],
+  "trickyWords": ["the", "a", "of", "and", "was", "to"],
+  "pages": [
+    { "text": "At dawn, Fawn went out on the lawn with a cart of straw.", "picture": "A fawn pulls a small wooden cart full of loose golden straw onto a wide green lawn as the sun comes up" },
+    { "text": "She made a long, long line of straw. It went up and down and round and round.", "picture": "The fawn lays a long, winding line of straw on the lawn, seen from close to the ground so that its shape cannot be made out" },
+    { "text": "Frog came by. Was it a road? Hop, hop, hop went Frog down the long line.", "picture": "A frog hops along the line of straw with a big smile" },
+    { "text": "Cow came by. Was it lunch? Munch, munch, munch! Cow ate a bit of the straw.", "picture": "A cow happily munches a small bit of the straw line, and the fawn smiles" },
+    { "text": "It was a drawing! But it was so big that Frog and Cow did not see it.", "picture": "The frog and the cow stand in the middle of the straw lines and look around them with puzzled smiles, and the fawn grins" },
+    { "text": "Fawn pointed up. Hawk was high in the sky.", "picture": "The fawn points up at a hawk flying high in the blue sky" },
+    { "text": "Hawk looked down. She saw a beak. She saw wings. She saw a tail.", "picture": "From above, behind the hawk's shoulder: parts of the straw drawing show below, a beak, wings and a tail" },
+    { "text": "It was Hawk! The drawing was a big straw hawk.", "picture": "The whole lawn from high above: the straw makes a big hawk with its wings spread. A small curved gap in the line is its smile" },
+    { "text": "Frog and Cow ran up the hill to look down. At last, Frog and Cow saw it!", "picture": "The frog and the cow stand on top of a green hill and look down at the straw hawk with delight" },
+    { "text": "Hawk did a loop for joy. And the bit of straw that Cow ate? It left a big grin on the straw hawk!", "picture": "The hawk loops in the sky over the straw hawk, which has a big grin, while the fawn, the frog and the cow cheer" }
+  ],
+  "questions": [
+    { "ask": "Who ate a bit of the straw?", "answer": "cow", "wrong": ["frog", "fawn", "hawk"] },
+    { "ask": "What did the drawing look like from the sky?", "answer": "hawk", "wrong": ["frog", "cow", "fawn"] },
+    { "ask": "Where did Frog and Cow go to look down?", "answer": "hill", "wrong": ["pond", "bed", "boat"] }
+  ]
+}
