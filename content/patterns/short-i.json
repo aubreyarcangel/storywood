@@ -1,0 +1,855 @@
+{
+  "id": "short-i",
+  "approval": "draft",
+  "order": 1.2,
+  "grade": "K",
+  "label": "i",
+  "spokenName": "Short i.",
+  "clearing": "short-vowels",
+  "example": "pig",
+  "graphemes": [
+    "i"
+  ],
+  "source": "new",
+  "lesson": {
+    "lines": [
+      "This is i. It says ih, as in pig."
+    ],
+    "words": [
+      "pig",
+      "sit",
+      "zip"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "pig",
+        "letters": "i",
+        "put": "Drag the i into the gap."
+      }
+    ],
+    "hint": "i says ih, as in pig.",
+    "why": {
+      "pin": "It has i in the middle, and i says ih.",
+      "pan": "It has a in the middle, and a says aaa.",
+      "big": "It has i in the middle, and i says ih.",
+      "bag": "It has a in the middle, and a says aaa.",
+      "sit": "It has i in the middle, and i says ih.",
+      "sat": "It has a in the middle, and a says aaa.",
+      "lip": "It has i in the middle, and i says ih.",
+      "lap": "It has a in the middle, and a says aaa.",
+      "fin": "It has i in the middle, and i says ih.",
+      "fan": "It has a in the middle, and a says aaa."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "i"
+  ],
+  "words": [
+    "pig",
+    "big",
+    "dig",
+    "wig",
+    "fig",
+    "pin",
+    "fin",
+    "bin",
+    "tin",
+    "win",
+    "in",
+    "sit",
+    "fit",
+    "it",
+    "lip",
+    "zip",
+    "tip",
+    "sip",
+    "kid",
+    "lid",
+    "six",
+    "mix"
+  ],
+  "pairs": [
+    {
+      "word": "pin",
+      "other": "pan"
+    },
+    {
+      "word": "big",
+      "other": "bag"
+    },
+    {
+      "word": "sit",
+      "other": "sat"
+    },
+    {
+      "word": "lip",
+      "other": "lap"
+    },
+    {
+      "word": "fin",
+      "other": "fan"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "tip",
+        "others": [
+          "tap",
+          "top"
+        ]
+      },
+      {
+        "word": "big",
+        "others": [
+          "bag",
+          "bug"
+        ]
+      },
+      {
+        "word": "fin",
+        "others": [
+          "fan",
+          "fun"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "pan",
+      "steps": [
+        {
+          "word": "pin",
+          "decoy": "o"
+        },
+        {
+          "word": "fin",
+          "decoy": "l"
+        },
+        {
+          "word": "win",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "sat",
+      "steps": [
+        {
+          "word": "sit",
+          "decoy": "u"
+        },
+        {
+          "word": "sip",
+          "decoy": "b"
+        },
+        {
+          "word": "lip",
+          "decoy": "f"
+        },
+        {
+          "word": "zip",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "pig",
+      "steps": [
+        {
+          "word": "big",
+          "decoy": "m"
+        },
+        {
+          "word": "dig",
+          "decoy": "l"
+        },
+        {
+          "word": "wig",
+          "decoy": "k"
+        },
+        {
+          "word": "win",
+          "decoy": "d"
+        }
+      ]
+    },
+    {
+      "start": "kid",
+      "steps": [
+        {
+          "word": "lid",
+          "decoy": "b"
+        },
+        {
+          "word": "lip",
+          "decoy": "g"
+        },
+        {
+          "word": "tip",
+          "decoy": "z"
+        },
+        {
+          "word": "tin",
+          "decoy": "m"
+        },
+        {
+          "word": "tan",
+          "decoy": "o"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "pig",
+      "tiles": [
+        "g",
+        "i",
+        "p",
+        "a"
+      ]
+    },
+    {
+      "word": "sit",
+      "tiles": [
+        "t",
+        "u",
+        "s",
+        "i"
+      ]
+    },
+    {
+      "word": "zip",
+      "tiles": [
+        "p",
+        "z",
+        "i",
+        "a"
+      ]
+    },
+    {
+      "word": "fin",
+      "tiles": [
+        "n",
+        "i",
+        "f",
+        "o"
+      ]
+    },
+    {
+      "word": "kid",
+      "tiles": [
+        "d",
+        "i",
+        "k",
+        "a"
+      ]
+    },
+    {
+      "word": "lip",
+      "tiles": [
+        "p",
+        "i",
+        "l",
+        "o"
+      ]
+    },
+    {
+      "word": "six",
+      "tiles": [
+        "x",
+        "a",
+        "s",
+        "i"
+      ]
+    },
+    {
+      "word": "win",
+      "tiles": [
+        "n",
+        "u",
+        "w",
+        "i"
+      ]
+    },
+    {
+      "word": "dig",
+      "tiles": [
+        "g",
+        "i",
+        "d",
+        "o"
+      ]
+    },
+    {
+      "word": "pin",
+      "tiles": [
+        "n",
+        "p",
+        "i",
+        "a"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "short-i-1",
+      "approval": "draft",
+      "text": "The pig is on the mat.",
+      "pattern": "short-i",
+      "patternWords": [
+        "pig"
+      ],
+      "needs": [
+        "short-a",
+        "short-i"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "on"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "on",
+        "place": "mat"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "mat"
+          }
+        },
+        {
+          "from": "pig",
+          "to": "man",
+          "picture": {
+            "kind": "scene",
+            "who": "man",
+            "relation": "on",
+            "place": "mat"
+          }
+        },
+        {
+          "from": "mat",
+          "to": "van",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "van"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-i-2",
+      "approval": "draft",
+      "text": "The kid has a cap.",
+      "pattern": "short-i",
+      "patternWords": [
+        "kid"
+      ],
+      "needs": [
+        "short-a",
+        "short-i"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kid",
+        "relation": "has",
+        "place": "cap"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "man",
+          "picture": {
+            "kind": "scene",
+            "who": "man",
+            "relation": "has",
+            "place": "cap"
+          }
+        },
+        {
+          "from": "cap",
+          "to": "map",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "map"
+          }
+        },
+        {
+          "from": "cap",
+          "to": "can",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "can"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-i-3",
+      "approval": "draft",
+      "text": "The pig has a hat.",
+      "pattern": "short-i",
+      "patternWords": [
+        "pig"
+      ],
+      "needs": [
+        "short-a",
+        "short-i"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "hat"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "map",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "map"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "can",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "can"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-i-4",
+      "approval": "draft",
+      "text": "The kid has a map.",
+      "pattern": "short-i",
+      "patternWords": [
+        "kid"
+      ],
+      "needs": [
+        "short-a",
+        "short-i"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kid",
+        "relation": "has",
+        "place": "map"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "map"
+          }
+        },
+        {
+          "from": "kid",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "map"
+          }
+        },
+        {
+          "from": "map",
+          "to": "fan",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "fan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-i-5",
+      "approval": "draft",
+      "text": "The pig is in the van.",
+      "pattern": "short-i",
+      "patternWords": [
+        "pig",
+        "in"
+      ],
+      "needs": [
+        "short-a",
+        "short-i"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "in",
+        "place": "van"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "bat",
+          "picture": {
+            "kind": "scene",
+            "who": "bat",
+            "relation": "in",
+            "place": "van"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "van"
+          }
+        },
+        {
+          "from": "van",
+          "to": "hat",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "in",
+            "place": "hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-i-6",
+      "approval": "draft",
+      "text": "The kid has jam.",
+      "pattern": "short-i",
+      "patternWords": [
+        "kid"
+      ],
+      "needs": [
+        "short-a",
+        "short-i"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kid",
+        "relation": "has",
+        "place": "jam"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "jam"
+          }
+        },
+        {
+          "from": "kid",
+          "to": "man",
+          "picture": {
+            "kind": "scene",
+            "who": "man",
+            "relation": "has",
+            "place": "jam"
+          }
+        },
+        {
+          "from": "jam",
+          "to": "ham",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "ham"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-i-7",
+      "approval": "draft",
+      "text": "The pin is in the bag.",
+      "pattern": "short-i",
+      "patternWords": [
+        "pin",
+        "in"
+      ],
+      "needs": [
+        "short-a",
+        "short-i"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pin",
+        "relation": "in",
+        "place": "bag"
+      },
+      "wrong": [
+        {
+          "from": "pin",
+          "to": "pan",
+          "picture": {
+            "kind": "scene",
+            "who": "pan",
+            "relation": "in",
+            "place": "bag"
+          }
+        },
+        {
+          "from": "pin",
+          "to": "fan",
+          "picture": {
+            "kind": "scene",
+            "who": "fan",
+            "relation": "in",
+            "place": "bag"
+          }
+        },
+        {
+          "from": "bag",
+          "to": "hat",
+          "picture": {
+            "kind": "scene",
+            "who": "pin",
+            "relation": "in",
+            "place": "hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-i-8",
+      "approval": "draft",
+      "text": "The kid is on the mat.",
+      "pattern": "short-i",
+      "patternWords": [
+        "kid"
+      ],
+      "needs": [
+        "short-a",
+        "short-i"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "on"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kid",
+        "relation": "on",
+        "place": "mat"
+      },
+      "wrong": [
+        {
+          "from": "kid",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "mat"
+          }
+        },
+        {
+          "from": "kid",
+          "to": "man",
+          "picture": {
+            "kind": "scene",
+            "who": "man",
+            "relation": "on",
+            "place": "mat"
+          }
+        },
+        {
+          "from": "mat",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "on",
+            "place": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-i-9",
+      "approval": "draft",
+      "text": "The pig has a fan.",
+      "pattern": "short-i",
+      "patternWords": [
+        "pig"
+      ],
+      "needs": [
+        "short-a",
+        "short-i"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "fan"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "rat",
+          "picture": {
+            "kind": "scene",
+            "who": "rat",
+            "relation": "has",
+            "place": "fan"
+          }
+        },
+        {
+          "from": "pig",
+          "to": "kid",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "fan"
+          }
+        },
+        {
+          "from": "fan",
+          "to": "can",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "can"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-i-10",
+      "approval": "draft",
+      "text": "The pig can dig.",
+      "pattern": "short-i",
+      "patternWords": [
+        "pig",
+        "dig"
+      ],
+      "needs": [
+        "short-a",
+        "short-i"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-can-dig-in-sun"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-dig-in-sun"
+          }
+        },
+        {
+          "from": "dig",
+          "to": "sip",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-is-drinking"
+          }
+        },
+        {
+          "from": "dig",
+          "to": "eat",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-is-eating"
+          }
+        }
+      ]
+    }
+  ]
+}

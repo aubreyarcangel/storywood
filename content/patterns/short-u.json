@@ -1,0 +1,857 @@
+{
+  "id": "short-u",
+  "approval": "draft",
+  "order": 1.6,
+  "grade": "K",
+  "label": "u",
+  "spokenName": "Short u.",
+  "clearing": "short-vowels",
+  "example": "sun",
+  "graphemes": [
+    "u"
+  ],
+  "source": "new",
+  "lesson": {
+    "lines": [
+      "This is u. It says uh, as in sun."
+    ],
+    "words": [
+      "sun",
+      "cup",
+      "bug"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "sun",
+        "letters": "u",
+        "put": "Drag the u into the gap."
+      }
+    ],
+    "hint": "u says uh, as in sun.",
+    "why": {
+      "cup": "It has u in the middle, and u says uh.",
+      "cap": "It has a in the middle, and a says aaa.",
+      "bug": "It has u in the middle, and u says uh.",
+      "big": "It has i in the middle, and i says ih.",
+      "hut": "It has u in the middle, and u says uh.",
+      "hot": "It has o in the middle, and o says ah.",
+      "run": "It has u in the middle, and u says uh.",
+      "ran": "It has a in the middle, and a says aaa.",
+      "fun": "It has u in the middle, and u says uh.",
+      "fin": "It has i in the middle, and i says ih."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "u"
+  ],
+  "words": [
+    "sun",
+    "run",
+    "fun",
+    "bun",
+    "cup",
+    "up",
+    "bug",
+    "hug",
+    "mug",
+    "rug",
+    "tug",
+    "mud",
+    "tub",
+    "cub",
+    "rub",
+    "cut",
+    "hut",
+    "nut",
+    "bus",
+    "us"
+  ],
+  "pairs": [
+    {
+      "word": "cup",
+      "other": "cap"
+    },
+    {
+      "word": "bug",
+      "other": "big"
+    },
+    {
+      "word": "hut",
+      "other": "hot"
+    },
+    {
+      "word": "run",
+      "other": "ran"
+    },
+    {
+      "word": "fun",
+      "other": "fin"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "bug",
+        "others": [
+          "bag",
+          "big"
+        ]
+      },
+      {
+        "word": "hut",
+        "others": [
+          "hat",
+          "hot"
+        ]
+      },
+      {
+        "word": "fun",
+        "others": [
+          "fan",
+          "fin"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "fin",
+      "steps": [
+        {
+          "word": "fun",
+          "decoy": "e"
+        },
+        {
+          "word": "run",
+          "decoy": "l"
+        },
+        {
+          "word": "sun",
+          "decoy": "t"
+        },
+        {
+          "word": "bun",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "cap",
+      "steps": [
+        {
+          "word": "cup",
+          "decoy": "e"
+        },
+        {
+          "word": "cut",
+          "decoy": "d"
+        },
+        {
+          "word": "hut",
+          "decoy": "n"
+        },
+        {
+          "word": "hot",
+          "decoy": "a"
+        }
+      ]
+    },
+    {
+      "start": "big",
+      "steps": [
+        {
+          "word": "bug",
+          "decoy": "a"
+        },
+        {
+          "word": "rug",
+          "decoy": "t"
+        },
+        {
+          "word": "hug",
+          "decoy": "l"
+        },
+        {
+          "word": "mug",
+          "decoy": "p"
+        }
+      ]
+    },
+    {
+      "start": "rub",
+      "steps": [
+        {
+          "word": "tub",
+          "decoy": "n"
+        },
+        {
+          "word": "cub",
+          "decoy": "h"
+        },
+        {
+          "word": "cup",
+          "decoy": "t"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "sun",
+      "tiles": [
+        "n",
+        "u",
+        "s",
+        "i"
+      ]
+    },
+    {
+      "word": "cup",
+      "tiles": [
+        "p",
+        "c",
+        "u",
+        "a"
+      ]
+    },
+    {
+      "word": "bug",
+      "tiles": [
+        "g",
+        "u",
+        "b",
+        "a"
+      ]
+    },
+    {
+      "word": "run",
+      "tiles": [
+        "n",
+        "u",
+        "r",
+        "a"
+      ]
+    },
+    {
+      "word": "mud",
+      "tiles": [
+        "d",
+        "u",
+        "m",
+        "i"
+      ]
+    },
+    {
+      "word": "hug",
+      "tiles": [
+        "g",
+        "i",
+        "h",
+        "u"
+      ]
+    },
+    {
+      "word": "bus",
+      "tiles": [
+        "s",
+        "a",
+        "b",
+        "u"
+      ]
+    },
+    {
+      "word": "tub",
+      "tiles": [
+        "b",
+        "u",
+        "t",
+        "a"
+      ]
+    },
+    {
+      "word": "rug",
+      "tiles": [
+        "g",
+        "u",
+        "r",
+        "i"
+      ]
+    },
+    {
+      "word": "hut",
+      "tiles": [
+        "t",
+        "u",
+        "h",
+        "o"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "short-u-1",
+      "approval": "draft",
+      "text": "The cub is in the tub.",
+      "pattern": "short-u",
+      "patternWords": [
+        "cub",
+        "tub"
+      ],
+      "needs": [
+        "short-i",
+        "short-u"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cub",
+        "relation": "in",
+        "place": "tub"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "tub"
+          }
+        },
+        {
+          "from": "cub",
+          "to": "kid",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "in",
+            "place": "tub"
+          }
+        },
+        {
+          "from": "tub",
+          "to": "mud",
+          "picture": {
+            "kind": "scene",
+            "who": "cub",
+            "relation": "in",
+            "place": "mud"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-u-2",
+      "approval": "draft",
+      "text": "The bug is on the rug.",
+      "pattern": "short-u",
+      "patternWords": [
+        "bug",
+        "rug"
+      ],
+      "needs": [
+        "short-o",
+        "short-u"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bug",
+        "relation": "on",
+        "place": "rug"
+      },
+      "wrong": [
+        {
+          "from": "bug",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "bug",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "rug",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "on",
+            "place": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-u-3",
+      "approval": "draft",
+      "text": "The cub has a cup.",
+      "pattern": "short-u",
+      "patternWords": [
+        "cub",
+        "cup"
+      ],
+      "needs": [
+        "short-u"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cub",
+        "relation": "has",
+        "place": "cup"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "cup"
+          }
+        },
+        {
+          "from": "cup",
+          "to": "cap",
+          "picture": {
+            "kind": "scene",
+            "who": "cub",
+            "relation": "has",
+            "place": "cap"
+          }
+        },
+        {
+          "from": "cup",
+          "to": "pot",
+          "picture": {
+            "kind": "scene",
+            "who": "cub",
+            "relation": "has",
+            "place": "pot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-u-4",
+      "approval": "draft",
+      "text": "The dog is in the mud.",
+      "pattern": "short-u",
+      "patternWords": [
+        "mud"
+      ],
+      "needs": [
+        "short-i",
+        "short-o",
+        "short-u"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dog",
+        "relation": "in",
+        "place": "mud"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "cub",
+          "picture": {
+            "kind": "scene",
+            "who": "cub",
+            "relation": "in",
+            "place": "mud"
+          }
+        },
+        {
+          "from": "dog",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "in",
+            "place": "mud"
+          }
+        },
+        {
+          "from": "mud",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-u-5",
+      "approval": "draft",
+      "text": "The pig is in the hut.",
+      "pattern": "short-u",
+      "patternWords": [
+        "hut"
+      ],
+      "needs": [
+        "short-i",
+        "short-u"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "in",
+        "place": "hut"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "cub",
+          "picture": {
+            "kind": "scene",
+            "who": "cub",
+            "relation": "in",
+            "place": "hut"
+          }
+        },
+        {
+          "from": "pig",
+          "to": "kid",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "in",
+            "place": "hut"
+          }
+        },
+        {
+          "from": "hut",
+          "to": "van",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "in",
+            "place": "van"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-u-6",
+      "approval": "draft",
+      "text": "The cup is on the rug.",
+      "pattern": "short-u",
+      "patternWords": [
+        "cup",
+        "rug"
+      ],
+      "needs": [
+        "short-o",
+        "short-u"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cup",
+        "relation": "on",
+        "place": "rug"
+      },
+      "wrong": [
+        {
+          "from": "cup",
+          "to": "cap",
+          "picture": {
+            "kind": "scene",
+            "who": "cap",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "cup",
+          "to": "can",
+          "picture": {
+            "kind": "scene",
+            "who": "can",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "rug",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "cup",
+            "relation": "on",
+            "place": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-u-7",
+      "approval": "draft",
+      "text": "The cub is on the log.",
+      "pattern": "short-u",
+      "patternWords": [
+        "cub"
+      ],
+      "needs": [
+        "short-o",
+        "short-u"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cub",
+        "relation": "on",
+        "place": "log"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "bug",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "cub",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "log",
+          "to": "rug",
+          "picture": {
+            "kind": "scene",
+            "who": "cub",
+            "relation": "on",
+            "place": "rug"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-u-8",
+      "approval": "draft",
+      "text": "The bug has a cap.",
+      "pattern": "short-u",
+      "patternWords": [
+        "bug"
+      ],
+      "needs": [
+        "short-a",
+        "short-u"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bug",
+        "relation": "has",
+        "place": "cap"
+      },
+      "wrong": [
+        {
+          "from": "bug",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "cap"
+          }
+        },
+        {
+          "from": "cap",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "has",
+            "place": "cup"
+          }
+        },
+        {
+          "from": "cap",
+          "to": "can",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "has",
+            "place": "can"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-u-9",
+      "approval": "draft",
+      "text": "The cat is in the tub.",
+      "pattern": "short-u",
+      "patternWords": [
+        "tub"
+      ],
+      "needs": [
+        "short-a",
+        "short-i",
+        "short-u"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "in",
+        "place": "tub"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "cub",
+          "picture": {
+            "kind": "scene",
+            "who": "cub",
+            "relation": "in",
+            "place": "tub"
+          }
+        },
+        {
+          "from": "tub",
+          "to": "hut",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "in",
+            "place": "hut"
+          }
+        },
+        {
+          "from": "tub",
+          "to": "van",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "in",
+            "place": "van"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-u-10",
+      "approval": "draft",
+      "text": "The bug is in the hut.",
+      "pattern": "short-u",
+      "patternWords": [
+        "bug",
+        "hut"
+      ],
+      "needs": [
+        "short-i",
+        "short-u"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bug",
+        "relation": "in",
+        "place": "hut"
+      },
+      "wrong": [
+        {
+          "from": "bug",
+          "to": "bat",
+          "picture": {
+            "kind": "scene",
+            "who": "bat",
+            "relation": "in",
+            "place": "hut"
+          }
+        },
+        {
+          "from": "bug",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "hut"
+          }
+        },
+        {
+          "from": "hut",
+          "to": "van",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "in",
+            "place": "van"
+          }
+        }
+      ]
+    }
+  ]
+}

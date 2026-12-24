@@ -1,0 +1,845 @@
+{
+  "id": "short-o",
+  "approval": "draft",
+  "order": 1.4,
+  "grade": "K",
+  "label": "o",
+  "spokenName": "Short o.",
+  "clearing": "short-vowels",
+  "example": "pot",
+  "graphemes": [
+    "o"
+  ],
+  "source": "new",
+  "lesson": {
+    "lines": [
+      "This is o. It says ah, as in pot."
+    ],
+    "words": [
+      "pot",
+      "fox",
+      "hop"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "pot",
+        "letters": "o",
+        "put": "Drag the o into the gap."
+      }
+    ],
+    "hint": "o says ah, as in pot.",
+    "why": {
+      "pot": "It has o in the middle, and o says ah.",
+      "pat": "It has a in the middle, and a says aaa.",
+      "top": "It has o in the middle, and o says ah.",
+      "tip": "It has i in the middle, and i says ih.",
+      "mop": "It has o in the middle, and o says ah.",
+      "map": "It has a in the middle, and a says aaa.",
+      "hop": "It has o in the middle, and o says ah.",
+      "hip": "It has i in the middle, and i says ih.",
+      "hot": "It has o in the middle, and o says ah.",
+      "hat": "It has a in the middle, and a says aaa."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "o"
+  ],
+  "words": [
+    "pot",
+    "hot",
+    "dot",
+    "lot",
+    "got",
+    "not",
+    "cot",
+    "top",
+    "mop",
+    "hop",
+    "box",
+    "fox",
+    "dog",
+    "log",
+    "hog",
+    "fog",
+    "on",
+    "mom",
+    "rod"
+  ],
+  "pairs": [
+    {
+      "word": "pot",
+      "other": "pat"
+    },
+    {
+      "word": "top",
+      "other": "tip"
+    },
+    {
+      "word": "mop",
+      "other": "map"
+    },
+    {
+      "word": "hop",
+      "other": "hip"
+    },
+    {
+      "word": "hot",
+      "other": "hat"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "top",
+        "others": [
+          "tip",
+          "tap"
+        ]
+      },
+      {
+        "word": "cot",
+        "others": [
+          "cat",
+          "cut"
+        ]
+      },
+      {
+        "word": "hot",
+        "others": [
+          "hat",
+          "hut"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "map",
+      "steps": [
+        {
+          "word": "mop",
+          "decoy": "e"
+        },
+        {
+          "word": "top",
+          "decoy": "l"
+        },
+        {
+          "word": "hop",
+          "decoy": "r"
+        },
+        {
+          "word": "hot",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "hot",
+      "steps": [
+        {
+          "word": "pot",
+          "decoy": "f"
+        },
+        {
+          "word": "not",
+          "decoy": "j"
+        },
+        {
+          "word": "lot",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "box",
+      "steps": [
+        {
+          "word": "fox",
+          "decoy": "l"
+        },
+        {
+          "word": "fix",
+          "decoy": "e"
+        },
+        {
+          "word": "six",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "dig",
+      "steps": [
+        {
+          "word": "dog",
+          "decoy": "u"
+        },
+        {
+          "word": "log",
+          "decoy": "j"
+        },
+        {
+          "word": "lot",
+          "decoy": "p"
+        },
+        {
+          "word": "dot",
+          "decoy": "n"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "pot",
+      "tiles": [
+        "t",
+        "a",
+        "p",
+        "o"
+      ]
+    },
+    {
+      "word": "hot",
+      "tiles": [
+        "t",
+        "o",
+        "h",
+        "a"
+      ]
+    },
+    {
+      "word": "top",
+      "tiles": [
+        "p",
+        "o",
+        "t",
+        "i"
+      ]
+    },
+    {
+      "word": "mop",
+      "tiles": [
+        "p",
+        "m",
+        "a",
+        "o"
+      ]
+    },
+    {
+      "word": "hop",
+      "tiles": [
+        "p",
+        "h",
+        "o",
+        "i"
+      ]
+    },
+    {
+      "word": "fox",
+      "tiles": [
+        "x",
+        "o",
+        "f",
+        "i"
+      ]
+    },
+    {
+      "word": "box",
+      "tiles": [
+        "x",
+        "o",
+        "b",
+        "u"
+      ]
+    },
+    {
+      "word": "dog",
+      "tiles": [
+        "g",
+        "a",
+        "d",
+        "o"
+      ]
+    },
+    {
+      "word": "log",
+      "tiles": [
+        "g",
+        "o",
+        "l",
+        "i"
+      ]
+    },
+    {
+      "word": "dot",
+      "tiles": [
+        "t",
+        "u",
+        "o",
+        "d"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "short-o-1",
+      "approval": "draft",
+      "text": "The fox is on the box.",
+      "pattern": "short-o",
+      "patternWords": [
+        "fox",
+        "on",
+        "box"
+      ],
+      "needs": [
+        "short-o"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fox",
+        "relation": "on",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "on",
+            "place": "box"
+          }
+        },
+        {
+          "from": "fox",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "on",
+            "place": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-o-2",
+      "approval": "draft",
+      "text": "The dog is on the log.",
+      "pattern": "short-o",
+      "patternWords": [
+        "dog",
+        "on",
+        "log"
+      ],
+      "needs": [
+        "short-o"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dog",
+        "relation": "on",
+        "place": "log"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "dog",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "log",
+          "to": "mat",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "on",
+            "place": "mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-o-3",
+      "approval": "draft",
+      "text": "The man has a pot.",
+      "pattern": "short-o",
+      "patternWords": [
+        "pot"
+      ],
+      "needs": [
+        "short-a",
+        "short-o"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "man",
+        "relation": "has",
+        "place": "pot"
+      },
+      "wrong": [
+        {
+          "from": "man",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "pot"
+          }
+        },
+        {
+          "from": "pot",
+          "to": "pan",
+          "picture": {
+            "kind": "scene",
+            "who": "man",
+            "relation": "has",
+            "place": "pan"
+          }
+        },
+        {
+          "from": "pot",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "man",
+            "relation": "has",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-o-4",
+      "approval": "draft",
+      "text": "The dog has a box.",
+      "pattern": "short-o",
+      "patternWords": [
+        "dog",
+        "box"
+      ],
+      "needs": [
+        "short-o"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dog",
+        "relation": "has",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "has",
+            "place": "box"
+          }
+        },
+        {
+          "from": "dog",
+          "to": "kid",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "has",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bag",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-o-5",
+      "approval": "draft",
+      "text": "The jam is in the pot.",
+      "pattern": "short-o",
+      "patternWords": [
+        "pot"
+      ],
+      "needs": [
+        "short-a",
+        "short-i",
+        "short-o"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "jam",
+        "relation": "in",
+        "place": "pot"
+      },
+      "wrong": [
+        {
+          "from": "jam",
+          "to": "ham",
+          "picture": {
+            "kind": "scene",
+            "who": "ham",
+            "relation": "in",
+            "place": "pot"
+          }
+        },
+        {
+          "from": "jam",
+          "to": "yam",
+          "picture": {
+            "kind": "scene",
+            "who": "yam",
+            "relation": "in",
+            "place": "pot"
+          }
+        },
+        {
+          "from": "pot",
+          "to": "pan",
+          "picture": {
+            "kind": "scene",
+            "who": "jam",
+            "relation": "in",
+            "place": "pan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-o-6",
+      "approval": "draft",
+      "text": "The fox is in the van.",
+      "pattern": "short-o",
+      "patternWords": [
+        "fox"
+      ],
+      "needs": [
+        "short-a",
+        "short-i",
+        "short-o"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fox",
+        "relation": "in",
+        "place": "van"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "van"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "on",
+            "place": "van"
+          }
+        },
+        {
+          "from": "van",
+          "to": "hat",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "in",
+            "place": "hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-o-7",
+      "approval": "draft",
+      "text": "The can is in the box.",
+      "pattern": "short-o",
+      "patternWords": [
+        "box"
+      ],
+      "needs": [
+        "short-a",
+        "short-i",
+        "short-o"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "can",
+        "relation": "in",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "can",
+          "to": "pan",
+          "picture": {
+            "kind": "scene",
+            "who": "pan",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "can",
+          "to": "cap",
+          "picture": {
+            "kind": "scene",
+            "who": "cap",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bag",
+          "picture": {
+            "kind": "scene",
+            "who": "can",
+            "relation": "in",
+            "place": "bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-o-8",
+      "approval": "draft",
+      "text": "The cat is on the box.",
+      "pattern": "short-o",
+      "patternWords": [
+        "on",
+        "box"
+      ],
+      "needs": [
+        "short-a",
+        "short-o"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "on",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "on",
+            "place": "box"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "rat",
+          "picture": {
+            "kind": "scene",
+            "who": "rat",
+            "relation": "on",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-o-9",
+      "approval": "draft",
+      "text": "The man is on the log.",
+      "pattern": "short-o",
+      "patternWords": [
+        "on",
+        "log"
+      ],
+      "needs": [
+        "short-a",
+        "short-o"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "man",
+        "relation": "on",
+        "place": "log"
+      },
+      "wrong": [
+        {
+          "from": "man",
+          "to": "kid",
+          "picture": {
+            "kind": "scene",
+            "who": "kid",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "man",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "log",
+          "to": "mat",
+          "picture": {
+            "kind": "scene",
+            "who": "man",
+            "relation": "on",
+            "place": "mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-o-10",
+      "approval": "draft",
+      "text": "The dog can hop.",
+      "pattern": "short-o",
+      "patternWords": [
+        "dog",
+        "hop"
+      ],
+      "needs": [
+        "short-a",
+        "short-o"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-is-jumping"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-is-jumping"
+          }
+        },
+        {
+          "from": "hop",
+          "to": "dig",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-dig-in-sun"
+          }
+        },
+        {
+          "from": "hop",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-is-sleeping"
+          }
+        }
+      ]
+    }
+  ]
+}
