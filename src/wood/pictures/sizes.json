@@ -587,86 +587,6 @@
     "width": 453,
     "height": 598
   },
-  "chimp-hatching": {
-    "width": 323,
-    "height": 423
-  },
-  "chimp-baby": {
-    "width": 377,
-    "height": 463
-  },
-  "chimp-grown": {
-    "width": 489,
-    "height": 600
-  },
-  "dog-hatching": {
-    "width": 379,
-    "height": 423
-  },
-  "dog-baby": {
-    "width": 455,
-    "height": 462
-  },
-  "dog-grown": {
-    "width": 541,
-    "height": 599
-  },
-  "cub-hatching": {
-    "width": 318,
-    "height": 423
-  },
-  "cub-baby": {
-    "width": 388,
-    "height": 463
-  },
-  "cub-grown": {
-    "width": 508,
-    "height": 600
-  },
-  "hen-hatching": {
-    "width": 296,
-    "height": 423
-  },
-  "hen-baby": {
-    "width": 350,
-    "height": 463
-  },
-  "hen-grown": {
-    "width": 410,
-    "height": 600
-  },
-  "inside-green": {
-    "width": 1536,
-    "height": 1024
-  },
-  "inside-birch": {
-    "width": 1536,
-    "height": 1024
-  },
-  "inside-plum": {
-    "width": 1536,
-    "height": 1024
-  },
-  "inside-autumn": {
-    "width": 1536,
-    "height": 1024
-  },
-  "inside-blossom": {
-    "width": 1536,
-    "height": 1024
-  },
-  "inside-fir": {
-    "width": 1536,
-    "height": 1024
-  },
-  "inside-sand": {
-    "width": 1536,
-    "height": 1024
-  },
-  "treehouse-room": {
-    "width": 1536,
-    "height": 1024
-  },
   "koi-hatching": {
     "width": 345,
     "height": 428
@@ -681,7 +601,7 @@
   },
   "fawn-hatching": {
     "width": 263,
-    "height": 428
+    "height": 413
   },
   "fawn-baby": {
     "width": 309,
@@ -717,7 +637,7 @@
   },
   "magpie-hatching": {
     "width": 310,
-    "height": 428
+    "height": 437
   },
   "magpie-baby": {
     "width": 340,
@@ -810,5 +730,85 @@
   "agouti-grown": {
     "width": 499,
     "height": 639
+  },
+  "chimp-hatching": {
+    "width": 323,
+    "height": 423
+  },
+  "chimp-baby": {
+    "width": 377,
+    "height": 463
+  },
+  "chimp-grown": {
+    "width": 489,
+    "height": 600
+  },
+  "dog-hatching": {
+    "width": 379,
+    "height": 423
+  },
+  "dog-baby": {
+    "width": 455,
+    "height": 462
+  },
+  "dog-grown": {
+    "width": 541,
+    "height": 599
+  },
+  "cub-hatching": {
+    "width": 318,
+    "height": 423
+  },
+  "cub-baby": {
+    "width": 388,
+    "height": 463
+  },
+  "cub-grown": {
+    "width": 508,
+    "height": 600
+  },
+  "hen-hatching": {
+    "width": 296,
+    "height": 423
+  },
+  "hen-baby": {
+    "width": 350,
+    "height": 463
+  },
+  "hen-grown": {
+    "width": 410,
+    "height": 600
+  },
+  "inside-green": {
+    "width": 1536,
+    "height": 1024
+  },
+  "inside-birch": {
+    "width": 1536,
+    "height": 1024
+  },
+  "inside-plum": {
+    "width": 1536,
+    "height": 1024
+  },
+  "inside-autumn": {
+    "width": 1536,
+    "height": 1024
+  },
+  "inside-blossom": {
+    "width": 1536,
+    "height": 1024
+  },
+  "inside-fir": {
+    "width": 1536,
+    "height": 1024
+  },
+  "inside-sand": {
+    "width": 1536,
+    "height": 1024
+  },
+  "treehouse-room": {
+    "width": 1536,
+    "height": 1024
   }
 }
