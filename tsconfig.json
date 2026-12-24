@@ -17,5 +17,5 @@
     "noEmit": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["src", "e2e", "tools", "*.config.ts"]
+  "include": ["src", "e2e", "tools", "scripts", "*.config.ts"]
 }
