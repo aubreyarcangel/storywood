@@ -102,6 +102,7 @@ export const sets: readonly PictureSet[] = [
       'places/ground-1': ['mud', 'lake', 'hole'],
       'places/homes-1': ['house', 'hut', 'shed-open'],
       'places/homes-2': ['shop', 'cave'],
+      'places/hive': ['hive'],
       'places/ride-1': ['plane', 'truck'],
       'places/ride-2': ['ship', 'slide', 'swing'],
       'places/flat-1': ['mat', 'plate', 'stone', 'rock'],

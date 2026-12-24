@@ -15,7 +15,7 @@ import {
   whoChoices,
   type Silly,
 } from './silly'
-import { isMade, isReady } from './ScenePicture'
+import { isMade } from './ScenePicture'
 import { standInFor, standInKey } from './standInPictures'
 
 it('shows a can only where the word is a thing', () => {
@@ -47,10 +47,9 @@ describe('sentence content', () => {
     expect(missing.map(({ id }) => id)).toEqual([])
   })
 
-  it('has pictures ready for every sentence but those waiting for one', () => {
-    const waiting = allSentences.filter(({ picture, wrong }) => ![picture, ...wrong.map((each) => each.picture)].every(isReady))
-    // The hive is not made yet, and the duck licking a rose looks as if it picked one.
-    expect(waiting.map(({ id }) => id).sort()).toEqual(['ck-10', 'i_e-6'])
+  it('has a picture for every choice of every sentence', () => {
+    const missing = allSentences.filter(({ picture, wrong }) => ![picture, ...wrong.map((each) => each.picture)].every(isMade))
+    expect(missing.map(({ id }) => id)).toEqual([])
   })
 
   it('has a picture for every silly sentence', () => {

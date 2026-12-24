@@ -35,24 +35,13 @@ or left out.
 
 ## Make these again
 
-The first run made all of these, and something in each has to change. Replace every one. Keep everything that is not mentioned as it is: attach the picture that
-exists as a reference. Save the new one over the old one. Then list it under "Made again" in `next-pictures-made.md`, and on a
-later run leave out only what is already listed there. If "Made again" is not in that file yet, none of these are done.
+These were made in earlier runs, and something in each has to change. Keep everything that is not mentioned as it is: attach the
+picture that exists as a reference, and save the new one over the old one. Then list it in `next-pictures-made.md` under
+"Made again, second round", starting that heading if it is not there. Leave out only what is listed under that heading, or what
+the newest `next-pictures-made.md` says was finished in a separate run. **Being listed under the older "Made again" heading does
+not count:** some of these were made again once already and need one more change.
 
-1. `stories/things-3.png`: two changes, and both are in its line in Part 1. The bus must be long, with a row of windows, because it now differs from the van only in color and a child has to tell them apart. The shed must look like a garden shed and not like a cupboard.
-2. `stories/hop-in-1.png` to `stories/hop-in-5.png`: the same scenes with the new long bus.
-3. `places/homes-1.png`: only the shed changes, to match the new one, with its door open.
-4. `stories/the-note-7.png`: the shed is the green one with the pointed roof from `stories/the-note-6.png`, with its door open.
-5. `stories/the-note-8.png` and `stories/the-note-9.png`: the friends wear the party hats they have on page 7: pig plum, cow mustard, mouse pale blue. The fox's stays red.
-6. `stories/the-note-10.png`: the fox's hat is red, the pig's plum, the cow's mustard and the mouse's pale blue.
-7. `sentences/dog-can-dash-to-shed.png` and `sentences/pig-can-dash-to-shed.png`: the shed is the new one from `stories/things-3.png`.
-8. `stories/snake-at-the-shop-8.png`: the dog is in the rug, rolled up in it with only its happy face and front paws showing, still rolling, while the snake cheers.
-9. `creatures/creature-moth.png`: a moth's face with no beak, as its line in Part 2 now says. It looks like the owl.
-10. `sentences/duck-sat-with-moth.png` and `sentences/chimp-sat-with-moth.png`: the moth becomes the new one from item 9.
-11. `pieces/food-2.png`: only the tin can changes, to shiny metal. It looks like a spool of thread.
-12. `sentences/duck-can-lick-rose.png`: the duck licks a rose that is still growing on the bush, leaning in with both wings down. It holds nothing, because holding a picked rose is what `duck-can-pick-rose.png` shows.
-
-Then make the one picture that is new since the first run: `places/hive.png`, in Part 2.
+Nothing is waiting: every picture on the earlier lists has been made again, and all 131 are in the app.
 
 ## Look
 
