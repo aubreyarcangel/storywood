@@ -7,7 +7,7 @@ const SPARKLES = 8
 const REACH = 36
 const WORD_LASTS_MS = 1400
 
-const SPARKLE = '<svg viewBox="-12 -12 24 24"><path d="M0-10Q1.5-1.5 10 0 1.5 1.5 0 10-1.5 1.5-10 0-1.5-1.5 0-10Z"/></svg>'
+const SPARKLE = '<svg viewBox="-12 -12 24 24"><path d="M0-11Q2.5-2.5 11 0 2.5 2.5 0 11-2.5 2.5-11 0-2.5-2.5 0-11Z"/></svg>'
 
 let cheersGiven = 0
 

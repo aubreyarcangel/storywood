@@ -27,6 +27,11 @@
     opacity: 1;
     transform: translate(-50%, -50%) scale(0.3);
   }
+  /* Out past the edge and full size before it fades, or it would be lost among the stitches. */
+  45% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--x) * 0.75), calc(-50% + var(--y) * 0.75));
+  }
   to {
     opacity: 0;
     transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)));
