@@ -10,7 +10,7 @@ Paths are inside `docs/art/`. From the second page of a story on, attach the fir
 - Dog, cow or frog: `stories/animals-1.png`. Pig or fox: `stories/animals-2.png`. Bug: `stories/things-3.png`. Snake: `stories/things-4.png`.
 - Owl: the grown one in `wood/creature-owl.png`. Duck, goat, hedgehog or camel: the grown one, on the right, in `creatures/creature-duck.png`, `creatures/creature-goat.png`, `creatures/creature-hedgehog.png` or `creatures/creature-camel.png`.
 
-New, and approved by the owner. Each picture shows one:
+New, and the owner has approved the animals and the robot. Each picture shows one:
 
 - Fawn, newt, giraffe, rabbit, tiger, hawk, gerbil, kitten or robot: `references/<name>.png`, such as `references/fawn.png`. The two mice: `references/mice.png`.
 - Blue suit, gold badge, fudge, muffin, ice, bridge or red wagon: `references/blue-suit.png`, `references/gold-badge.png`, `references/fudge.png`, `references/muffin.png`, `references/ice.png`, `references/bridge.png` or `references/wagon.png`.
@@ -21,7 +21,7 @@ On the cut-out sheet below: the long green sock, the magic hat and the basket wi
 
 ## The cut-out sheet
 
-- stories/friends-43.png: 1536 x 1024 on a plain pure white background, no scenery and no shadow on it. Three things in one row, well apart, not touching, nothing cropped, with complete, crisp outlines and no loose fibers. On the left, one very long, thin, spruce green knitted sock, laid out in a gentle curve, with one square red felt patch near its toe. In the middle, a tall black felt top hat with a mustard band, standing on its brim. On the right, a big, round woven basket with a flat woven lid on it, shut, and no handle.
+- stories/friends-43.png: 1536 x 1024 on a plain pure white background, no scenery and no shadow on it. Three things in one row, well apart, not touching, nothing cropped, with complete, crisp outlines and no loose fibers. On the left, one very long, thin, spruce green knitted sock, laid out in a gentle curve, with one square red felt patch near its toe. In the middle, a tall black felt top hat with a mustard band, standing on its brim. On the right, a big, round woven basket with a flat woven lid on it, shut, and no handle, like `references/basket.png` but with the lid.
 
 ## The pages
 

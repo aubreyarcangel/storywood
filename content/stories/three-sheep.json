@@ -2,7 +2,6 @@
   "id": "three-sheep",
   "title": "Three Sheep",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "ch", "th", "i_e", "start-blends", "end-blends", "ff", "s_end", "open", "ee", "ea"],
   "trickyWords": ["the", "was", "to", "a", "for", "you", "said", "and"],

@@ -2,7 +2,6 @@
   "id": "the-band-on-the-hill",
   "title": "The Band on the Hill",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "a_e", "ou", "ck", "th", "ng", "start-blends", "end-blends", "ff"],
   "trickyWords": ["a", "the", "was"],

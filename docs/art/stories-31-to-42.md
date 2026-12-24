@@ -68,7 +68,7 @@ The Long, Long Scarf. A farm yard with green grass, a red barn, the red car and 
 - stories/the-long-long-scarf-5.png: the scarf runs up the yard and back down it in wide curves. The stork, proud, stands beside the empty cart with the finished end.
 - stories/the-long-long-scarf-6.png: large and close: the scarf is one big, soft heap, and the mouse's laughing face and round ears peek out of the top. The stork looks for the mouse, smiling.
 - stories/the-long-long-scarf-7.png: sunset. The horse walks out of the barn, and the goat comes up the path with a tray of four steaming ears of corn. The stork and the mouse, by the heap of scarf, wave.
-- stories/the-long-long-scarf-8.png: the stork lays the one long scarf over the shoulders of the mouse, the goat, the horse and itself, all sitting in a row on the grass.
+- stories/the-long-long-scarf-8.png: the stork lays the one long scarf over the shoulders of the mouse, the goat, the horse and himself, all sitting in a row on the grass.
 - stories/the-long-long-scarf-9.png: a soft blue, starry night. Snug under the one scarf, the mouse, the goat, the horse and the stork each hold an ear of corn. The mouse munches happily.
 - stories/the-long-long-scarf-10.png: large and close: the four friends cuddle under the one scarf, smiling, and the mouse hugs the stork.
 
