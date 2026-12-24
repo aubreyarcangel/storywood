@@ -12,8 +12,9 @@ Everything a child reads or hears about words and sentences. `node content/check
   Until the file is `approved`, no word comes back on the live site.
 - `patterns/<id>.json`: a pattern's lesson, words, pairs, chains, spelling tiles and sentences. A chain step that takes a
   letter away has no decoy. A wrong tile never lands, so a tray never shows a word that is not in the list.
+  Spelling tiles lie in the order they are written, so the check reads each tray from both ends for bad words. Read it yourself too.
 - `graphemes` in a pattern are the spellings it teaches. `f r` is two in a row. `where` keeps them to the `start` or `end` of a word.
-  `choosesSpelling` marks a pattern about which letter to write, *c or k*. Only there may a spare tile make the right sound.
+  `choosesSpelling` marks a pattern about which letter to write, *c or k*. Only there may a spare tile make the right sound. A word is read but not spelled when a letter of its own would also sound right too soon, such as the d of *rested* after the s.
 - `grade` in a pattern is `K`, `1` or `2`, as `docs/pattern-order.md` lists it. `grade-lines.json` holds the buttons that choose grades.
 - `new-clearing-names.json` names the clearings that open after the first twelve patterns.
 - `cheers.json` holds the word shown for a moment when a child finds or spells a word. While it is a draft, the live site shows the sparkles without one.
@@ -36,6 +37,12 @@ Everything a child reads or hears about words and sentences. `node content/check
 
 A picture is a `scene` made from pieces, or `drawn` whole when the sentence is an action. A scene is *in*, *on* or *has*.
 A name such as `wet-cat` or `red-robe` is a variant of a piece.
+
+## American English
+
+`check.mjs` holds the sounds in `words.json`, `tricky-words.json` and the voice's `pronounce.json` to CMUdict, an American dictionary. For a
+word it does not have, look in Merriam-Webster and add it to `LOOKED_UP` in `american.mjs`. The vowels of *hot* and *dog* count as one, because many Americans
+use one for both.
 
 ## Stories
 

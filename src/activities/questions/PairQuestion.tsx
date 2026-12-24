@@ -45,9 +45,15 @@ export function PairQuestion({ shown, asked, lit, why, quiet = false, onAnswer, 
     if ((await soundOut(asked, [sayLine(line('pairMiss', word)), ...(why ? [sayLine(why)] : [])])) !== 'cut') settle()
   }
 
+  function hearAgain() {
+    // Asking again stops a word partway through its sounds, with letters still lit.
+    settle()
+    ask()
+  }
+
   return (
     <div className="question">
-      <HearButton onHear={ask} unheard={unheard} disabled={found} />
+      <HearButton onHear={hearAgain} unheard={unheard} disabled={found} />
       <div className="pair" data-count={shown.length}>
         {shown.map((word) => {
           const isAsked = word.text === asked.text
