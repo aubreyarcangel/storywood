@@ -1,20 +1,16 @@
+import { askPairs, type PairItem } from '../questions/pairs'
+import type { Shuffle } from '../shuffle'
 import type { TrickyWord } from '../../content/spellings'
 import type { Misses } from '../../record'
-import type { Chain, OtherSound, Pattern, PatternId, RuleBreakers, Sentence, SpellingWord, Word } from '../../content/types'
-
-/** Two words on screen. The voice asks for one of them. */
-export interface PairItem {
-  shown: readonly [Word, Word]
-  asked: Word
-  /** What the letters of the other word do, for a child who taps it. */
-  why?: string | undefined
-}
+import type { Chain, OtherSound, Pattern, PatternId, RuleBreakers, Sentence, SpellingWord, SplitWord, Word } from '../../content/types'
 
 export type Step =
   | { kind: 'warm-up' | 'pair'; items: readonly PairItem[] }
   | { kind: 'lesson' }
   | { kind: 'chain'; chain: Chain }
   | { kind: 'read'; words: readonly Word[] }
+  /** `first` is shown how, and the rest are asked. */
+  | { kind: 'split'; first: SplitWord; words: readonly SplitWord[] }
   | { kind: 'spelling'; words: readonly SpellingWord[] }
   | { kind: 'tricky'; words: readonly TrickyWord[] }
   | { kind: 'other-sound'; other: OtherSound }
@@ -26,8 +22,7 @@ export type Step =
 const WARM_UPS_EACH = 2
 const CHAINS = 2
 const SPELLINGS = 4
-
-export type Shuffle = <T>(items: readonly T[]) => T[]
+const SPLITS = 3
 
 interface Input {
   pattern: Pattern
@@ -38,18 +33,12 @@ interface Input {
   together?: boolean
   /** Tricky words the child has been taught already. */
   isTaught: (trickyWord: string) => boolean
+  /** Words of this pattern the child has not made yet. A sitting asks for these first. */
+  toMake?: readonly string[]
+  /** The chains of a sitting that goes on, by their place in the pattern's list. */
+  chosen?: readonly number[] | undefined
   shuffle: Shuffle
 }
-
-/** Asks for either word of each pair, so the pattern's own word is not always the answer. */
-export const askPairs = ({ pairs, teaching }: Pick<Pattern, 'pairs' | 'teaching'>, shuffle: Shuffle, count = pairs.length): PairItem[] =>
-  shuffle(pairs)
-    .slice(0, count)
-    .map(({ word, other }) => {
-      const [first, second] = shuffle([word, other]) as [Word, Word]
-      const [asked, unasked] = shuffle([word, other]) as [Word, Word]
-      return { shown: [first, second], asked, why: teaching?.why[unasked.text] }
-    })
 
 /** The sentence that ends a pattern: its own if the child has met everything in it, or else another one they can read. */
 export function lastSentence(
@@ -64,22 +53,36 @@ export function lastSentence(
   return other ? { sentence: other, together: false } : { sentence: own, together: true }
 }
 
+/** The pattern's own example is taken apart first, and then a few others. */
+function splitStep({ splitting, example }: Pattern, shuffle: Shuffle): Step[] {
+  const words = splitting?.words ?? []
+  const first = words.find(({ word }) => word.text === example.text) ?? words[0]
+  return first ? [{ kind: 'split', first, words: shuffle(words.filter((one) => one !== first)).slice(0, SPLITS) }] : []
+}
+
 /** Works out one sitting of the pattern activity. */
-export function planSteps({ pattern, warmUpFrom, sentence, together = false, isTaught, shuffle }: Input): Step[] {
+export function planSteps({ pattern, warmUpFrom, sentence, together = false, isTaught, toMake = [], chosen, shuffle }: Input): Step[] {
   const warmUps = warmUpFrom.flatMap((one) => askPairs(one, shuffle, WARM_UPS_EACH))
   const newTricky = sentence?.trickyWords.filter(({ word }) => !isTaught(word.text)) ?? []
+
+  // As in Spell Book: the chains with the most new words, then new words to spell. Those already made come after, in any order.
+  const makesOf = ({ steps }: Chain) => steps.map(({ word }) => word.text)
+  const newIn = (chain: Chain) => new Set(makesOf(chain).filter((text) => toMake.includes(text))).size
+  const chains = chosen?.flatMap((at) => pattern.chains[at] ?? []) ?? shuffle(pattern.chains).sort((a, b) => newIn(b) - newIn(a)).slice(0, CHAINS)
+  const inChains = new Set(chains.flatMap(makesOf))
+  const isNew = ({ word }: SpellingWord) => Number(toMake.includes(word.text) && !inChains.has(word.text))
+  const spelling = shuffle(pattern.spelling).sort((a, b) => isNew(b) - isNew(a)).slice(0, SPELLINGS)
 
   return [
     ...(warmUps.length > 0 ? [{ kind: 'warm-up', items: warmUps } as const] : []),
     { kind: 'lesson' },
-    { kind: 'pair', items: askPairs(pattern, shuffle) },
-    ...shuffle(pattern.chains)
-      .slice(0, CHAINS)
-      .flatMap((chain): Step[] => [
-        { kind: 'chain', chain },
-        { kind: 'read', words: [chain.start, ...chain.steps.map((step) => step.word)] },
-      ]),
-    { kind: 'spelling', words: shuffle(pattern.spelling).slice(0, SPELLINGS) },
+    ...(pattern.pairs.length > 0 ? [{ kind: 'pair', items: askPairs(pattern, shuffle) } as const] : []),
+    ...chains.flatMap((chain): Step[] => [
+      { kind: 'chain', chain },
+      { kind: 'read', words: [chain.start, ...chain.steps.map((step) => step.word)] },
+    ]),
+    ...splitStep(pattern, shuffle),
+    { kind: 'spelling', words: spelling },
     ...(pattern.otherSound ? [{ kind: 'other-sound', other: pattern.otherSound } as const] : []),
     ...(pattern.teaching?.breakers ? [{ kind: 'rule-breakers', breakers: pattern.teaching.breakers } as const] : []),
     ...(newTricky.length > 0 ? [{ kind: 'tricky', words: newTricky } as const] : []),

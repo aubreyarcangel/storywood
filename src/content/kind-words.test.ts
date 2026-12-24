@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { chainTry, rudeInTiles, spellingTries, wrongWith, wrongWithLine, wrongWithTry } from '../../content/kind-words.mjs'
+import { badInTiles, chainTry, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from '../../content/kind-words.mjs'
 
 const real = (word: string) => word === 'as'
 
@@ -27,6 +27,19 @@ it('finds what a wrong tile makes, by eye and by ear', () => {
 })
 
 it('reads a tray as a child might, side by side', () => {
-  expect(rudeInTiles('fat', 'r', ['f', 'a', 'r', 't'])).toBe('fart')
-  expect(rudeInTiles('cat', 'm', ['t', 'm', 'c', 'a'])).toBeUndefined()
+  expect(badInTiles('fat', 'r', ['f', 'a', 'r', 't'])).toBe('fart')
+  expect(badInTiles('cat', 'm', ['t', 'm', 'c', 'a'])).toBeUndefined()
+})
+
+it('reads a tray from right to left too', () => {
+  expect(badInTiles('flag', 'm', ['g', 'a', 'f', 'm', 'l'])).toBeTruthy()
+  expect(badInTiles('pool', 'm', ['m', 'o', 'o', 'p', 'l'])).toBe('poo')
+  expect(badInTiles('pool', 'm', ['o', 'p', 'l', 'm', 'o'])).toBeUndefined()
+})
+
+it('finds a bad word in the start of a kind one', () => {
+  expect(wrongStart('made')).toBe('mad')
+  expect(wrongStart('butter')).toBe('butt')
+  expect(wrongStart('light')).toBeUndefined()
+  expect(wrongStart('bad')).toBeUndefined()
 })

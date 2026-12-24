@@ -25,6 +25,12 @@ export function spelled(text: string): Word {
   return found
 }
 
+/** A word with these letters and these sounds, if there is one. */
+export function spelledSame(text: string, sounds: readonly string[]): Word | undefined {
+  const found = Object.hasOwn(allWords, text) ? allWords[text] : undefined
+  return found?.parts.map(({ sound }) => sound).join() === sounds.join() ? found : undefined
+}
+
 /** The same for a word in a sentence, which may have a capital only because it comes first. */
 export const spelledInSentence = (text: string): Word => spelled(Object.hasOwn(allWords, text) ? text : text.toLowerCase())
 
@@ -49,11 +55,18 @@ export function oddPlaces(text: string, odds: readonly string[]): number[] {
  * The patterns a child uses to read this word. A word that is only ever tricky has none. *In* and *on* are tricky just
  * until short vowels are taught, so `words.json` lists them too. A pattern about choosing a spelling, such as c or k, is not
  * needed to read, so no word counts for it.
+ *
+ * A pattern such as *short-i* is part of a later one, *short-vowels*. Only its own sentences count its words for it, so pass the
+ * pattern a sentence belongs to as `home`. Everywhere else the later pattern stands for all its parts.
  */
-export function patternsIn(text: string): PatternId[] {
+export function patternsIn(text: string, home?: PatternId): PatternId[] {
   if (!Object.hasOwn(plain, text)) return []
   const found = spelled(text)
+  const whole = wholeOf(patternFiles.find(({ id }) => id === home))
+  const counts = (pattern: (typeof patternFiles)[number]) => (whole ? pattern.id !== whole : !wholeOf(pattern))
   return patternFiles
-    .filter((pattern) => !('choosesSpelling' in pattern) && partsTaught(found, { spellings: pattern as Spellings, sounds: pattern.sounds }).length > 0)
+    .filter((pattern) => !('choosesSpelling' in pattern) && counts(pattern) && partsTaught(found, { spellings: pattern as Spellings, sounds: pattern.sounds }).length > 0)
     .map(({ id }) => id)
 }
+
+const wholeOf = (pattern: object | undefined) => (pattern && 'partOf' in pattern ? pattern.partOf : undefined)

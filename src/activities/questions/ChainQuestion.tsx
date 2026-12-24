@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import { line } from '../../content/lines'
 import type { ChainStep, Pattern, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
@@ -19,7 +19,7 @@ interface Props extends QuestionProps {
 }
 
 /** Change one word into the next, by putting a tile on the board or taking a letter off it. */
-export function ChainQuestion({ from, step, pattern, onAnswer, onDone }: Props) {
+export function ChainQuestion({ from, step, pattern, onAnswer, onSolved, onDone }: Props) {
   const { word, decoy } = step
   const { at, out, letters } = chainMove(from, word)
   const [rightFirst] = useState(() => Math.random() < 0.5)
@@ -34,6 +34,7 @@ export function ChainQuestion({ from, step, pattern, onAnswer, onDone }: Props) 
     if (wrong.length === 0) onAnswer?.(right ? 'right' : 'missed')
     if (right) {
       setMade(true)
+      onSolved?.()
       if ((await sayYes(word, board.current, 'sparkles')) !== 'cut') onDone()
       return
     }
@@ -45,6 +46,9 @@ export function ChainQuestion({ from, step, pattern, onAnswer, onDone }: Props) 
   const before = from.text.slice(0, at)
   const after = from.text.slice(at + out)
   const tiles = decoy === null ? [] : rightFirst ? [letters, decoy] : [decoy, letters]
+
+  // For the size of the letters, the same before and after the change. The ones that share a place sit closer together than letters on their own.
+  const count = Math.max(from.text.length - Math.floor(out / 2), word.text.length - Math.floor(letters.length / 2))
 
   return (
     <div className="question">
@@ -65,7 +69,16 @@ export function ChainQuestion({ from, step, pattern, onAnswer, onDone }: Props) 
           ))}
         </div>
       ) : (
-        <div ref={board} className="board reading" data-drop data-made={made || undefined} role="img" aria-label={made ? word.text : from.text}>
+        <div
+          ref={board}
+          className="board reading"
+          data-drop
+          data-made={made || undefined}
+          data-counted
+          role="img"
+          aria-label={made ? word.text : from.text}
+          style={{ '--count': count } as CSSProperties}
+        >
           {[...before].map((letter, i) => (
             <span className="board-letter" key={`before-${i}`}>
               {letter}

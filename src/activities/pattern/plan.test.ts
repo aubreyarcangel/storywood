@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { allPatterns, allSentences } from '../../content/patterns'
-import { firstAsking, lastSentence, moveOn, planSteps, stepAfter, type Shuffle } from './plan'
-import { isSpelled, nextTile, startSpelling, tryTile } from '../questions/spelling'
+import type { Word } from '../../content/types'
+import { wordsToMake } from '../../content/made-words'
+import { shuffle, type Shuffle } from '../shuffle'
+import { firstAsking, lastSentence, moveOn, planSteps, stepAfter } from './plan'
+import { isSpelled, litTile, nextTile, startSpelling, tryTile } from '../questions/spelling'
 
 const [shortA, shortVowels] = allPatterns as [(typeof allPatterns)[0], (typeof allPatterns)[0]]
 const sentence = allSentences.find(({ id }) => id === shortA.sentence)!
@@ -51,6 +54,20 @@ describe('one sitting', () => {
     expect(kinds({ pattern: { ...magicO, teaching: undefined } })).not.toContain('rule-breakers')
   })
 
+  it('takes the example apart first, then three other long words, before the spelling', () => {
+    const joined = allPatterns.find(({ id }) => id === 'joined')!
+    const steps = planSteps({ pattern: joined, warmUpFrom: [], sentence, isTaught: () => true, shuffle: inOrder })
+    const at = steps.findIndex(({ kind }) => kind === 'split')
+    const step = steps[at]
+    expect(steps[at + 1]?.kind).toBe('spelling')
+    expect(step?.kind === 'split' && [step.first, ...step.words].map(({ word }) => word.text)).toEqual(['sunset', 'cupcake', 'pancake', 'popcorn'])
+    expect(kinds({ pattern: { ...joined, splitting: undefined } })).not.toContain('split')
+  })
+
+  it('has no pairs in a pattern without any', () => {
+    expect(kinds({ pattern: { ...shortA, pairs: [] } })).not.toContain('pair')
+  })
+
   it('passes over the rule breakers after more than one miss in the pairs or in the chains', () => {
     const steps = planSteps({ pattern: allPatterns.find(({ id }) => id === 'o_e')!, warmUpFrom: [], sentence, isTaught: () => true, shuffle: inOrder })
     const before = steps.findIndex(({ kind }) => kind === 'rule-breakers') - 1
@@ -65,6 +82,34 @@ describe('one sitting', () => {
   it('knows why the other word of a pair was not the one asked for', () => {
     const step = planSteps({ pattern: shortA, warmUpFrom: [], sentence, isTaught: () => true, shuffle: inOrder }).find(({ kind }) => kind === 'pair')
     expect(step?.kind === 'pair' && step.items[0]).toMatchObject({ asked: { text: 'cat' }, why: 'It has u in the middle, and u says uh.' })
+  })
+
+  it('asks first for the words that have not been made', () => {
+    const last = shortA.chains.at(-1)!
+    const fresh = [...last.steps.map(({ word }) => word.text), shortA.spelling.at(-1)!.word.text]
+    const steps = planSteps({ pattern: shortA, warmUpFrom: [], sentence, isTaught: () => true, toMake: fresh, shuffle: inOrder })
+    expect(steps.flatMap((step) => (step.kind === 'chain' ? [step.chain] : []))[0]).toBe(last)
+    expect(steps.flatMap((step) => (step.kind === 'spelling' ? step.words : [])).map(({ word }) => word.text)).toContain(fresh.at(-1))
+  })
+
+  it('goes on with the chains it began with, though their words are made by then', () => {
+    const chains = (made: Partial<Parameters<typeof planSteps>[0]>) =>
+      planSteps({ pattern: shortA, warmUpFrom: [], sentence, isTaught: () => true, shuffle: inOrder, ...made }).flatMap((step) => (step.kind === 'chain' ? [step.chain] : []))
+    expect(chains({ chosen: [2, 0], toMake: wordsToMake(shortA).map(({ text }) => text) })).toEqual([shortA.chains[2], shortA.chains[0]])
+  })
+
+  it.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('has asked for every word of %s after a few sittings', (_id, pattern) => {
+    let left = wordsToMake(pattern).map(({ text }) => text)
+    let sittings = 0
+    for (; left.length > 0 && sittings < 10; sittings++) {
+      const asked = planSteps({ pattern, warmUpFrom: [], sentence: undefined, isTaught: () => true, toMake: left, shuffle }).flatMap((step): readonly { word: Word }[] => {
+        if (step.kind === 'lesson') return pattern.teaching?.makes ?? []
+        if (step.kind === 'chain') return step.chain.steps
+        return step.kind === 'spelling' ? step.words : []
+      })
+      left = left.filter((text) => !asked.some(({ word }) => word.text === text))
+    }
+    expect(left).toEqual([])
   })
 
   it('starts with a warm-up once another pattern is met', () => {
@@ -110,5 +155,20 @@ describe('spelling', () => {
     let dad = startSpelling('dad', ['d', 'a', 'd', 'i'])
     for (const tile of [2, 1]) dad = tryTile(dad, tile)
     expect(nextTile(dad)).toBe(0)
+  })
+
+  it('lights the next tile after two misses, until the beat ends', () => {
+    let sunset = startSpelling('sunset', [...'sunseta'], [3])
+    for (const tile of [6, 6]) sunset = tryTile(sunset, tile)
+    expect(litTile(sunset)).toBe(0)
+    for (const tile of [0, 1]) sunset = tryTile(sunset, tile)
+    expect(litTile(sunset)).toBe(2)
+    sunset = tryTile(sunset, 2)
+    expect(litTile(sunset)).toBeUndefined()
+    expect(sunset.misses).toBe(2)
+    for (const tile of [6, 6]) sunset = tryTile(sunset, tile)
+    expect(litTile(sunset)).toBe(3)
+    // The record goes by this count, so it never starts again: one word is one first answer.
+    expect(sunset.misses).toBe(4)
   })
 })

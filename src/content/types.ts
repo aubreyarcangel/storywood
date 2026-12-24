@@ -22,6 +22,10 @@ export interface WordPart {
 export interface Word {
   text: string
   parts: readonly WordPart[]
+  /** For two words in one, such as *sunset*: the place in `parts` where the second begins. */
+  secondWordAt?: number
+  /** The places in `parts` where a new beat begins, such as the second b of *rabbit*. A bar is not one of them. */
+  beatsAt?: readonly number[]
 }
 
 export type PatternId = string
@@ -41,6 +45,8 @@ export interface Pattern {
   approval: Approval
   /** What an approved pattern still needs before children see it on the live site. */
   waitsFor?: 'pictures'
+  /** The later pattern that mixes this one with others: *short-i* is part of *short-vowels*. */
+  partOf?: PatternId
   clearing: ClearingId
   grade: Grade
   /** What a child sees on the way in, such as "a" or "sh". */
@@ -53,6 +59,8 @@ export interface Pattern {
   spellings: Spellings
   sounds: readonly SoundId[]
   lesson: Lesson
+  /** All its words, for a printed reading sheet. */
+  words: readonly Word[]
   /** Two words that differ only by the pattern. The voice asks for either. */
   pairs: readonly Pair[]
   /** For the starting check. It uses the pairs where there are not enough of these. */
@@ -62,6 +70,8 @@ export interface Pattern {
   otherSound: OtherSound | undefined
   /** What the child makes in the lesson, the reasons after a miss, and the words that break the rule. Missing where the owner has not approved it yet. */
   teaching?: Teaching | undefined
+  /** Long words to take apart. Missing in a pattern that has none, or where the owner has not approved it yet. */
+  splitting?: Splitting | undefined
   /** Words to spell, with their tiles in the order they are laid out. */
   spelling: readonly SpellingWord[]
   /** The sentence that ends the activity. */
@@ -111,6 +121,19 @@ export interface Make {
   put: string
   /** Asks for the letters to be taken off again, to hear the difference. Then they go back. */
   away?: string | undefined
+}
+
+/** Approved apart from the pattern, because it was written after it. */
+export interface Splitting {
+  approval: Approval
+  words: readonly SplitWord[]
+}
+
+/** A long word that comes apart in one place. The child finds the place. */
+export interface SplitWord {
+  word: Word
+  /** Where it comes apart, for a child who tapped another place. */
+  hint: string
 }
 
 /** Words that break the pattern's rule, such as *come* for magic e, or *ran* for -ed. The child taps each to hear it. */

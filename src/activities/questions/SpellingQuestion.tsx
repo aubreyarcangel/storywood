@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { emptySpace, line } from '../../content/lines'
+import { beatStarts } from '../../content/split'
 import type { Pattern, SpellingWord } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { NextButton } from '../../ui/NextButton'
@@ -9,7 +10,7 @@ import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { sayYes } from './sayYes'
-import { isSpelled, nextTile, startSpelling, tryTile } from './spelling'
+import { isSpelled, litTile, startSpelling, tryTile } from './spelling'
 import type { QuestionProps } from './types'
 import { whyNot } from './whyNot'
 
@@ -21,7 +22,7 @@ interface Props extends QuestionProps {
 
 /** Hear a word, and build it from wooden letters. */
 export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer, onSolved, onDone, onSkip }: Props) {
-  const [spelling, setSpelling] = useState(() => startSpelling(word.text, tiles))
+  const [spelling, setSpelling] = useState(() => startSpelling(word.text, tiles, beatStarts(word)))
   const [justMissed, setJustMissed] = useState<number | null>(null)
   const board = useRef<HTMLDivElement>(null)
   const spelled = isSpelled(spelling)
@@ -80,7 +81,7 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
             letters={letter}
             gone={spelling.landed.includes(tile)}
             bounced={tile === justMissed}
-            hinted={spelling.misses > 1 && tile === nextTile(spelling)}
+            hinted={tile === litTile(spelling)}
             onChoose={() => void choose(tile)}
           />
         ))}

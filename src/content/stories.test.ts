@@ -16,7 +16,7 @@ describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_
   const plainWords = wordsIn(story).filter((word) => !story.trickyWords.includes(word))
 
   it('names every pattern its words use, and no other', () => {
-    const used = new Set(plainWords.flatMap(patternsIn))
+    const used = new Set(plainWords.flatMap((text) => patternsIn(text)))
     if (OFFERED_BEFORE_BLENDS.has(story.id)) for (const id of ['start-blends', 'end-blends']) used.delete(id)
     expect([...used].sort()).toEqual([...story.patterns].sort())
     expect(story.patterns).toEqual(patterns.map(({ id }) => id).filter((id) => story.patterns.includes(id)))

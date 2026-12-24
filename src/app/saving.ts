@@ -1,16 +1,18 @@
 import { useSyncExternalStore } from 'react'
 import { patterns, sentences } from '../content'
+import { alikeTo } from '../content/alike'
+import { mixLines } from '../content/lines'
 import { patternsIn } from '../content/spellings'
 import type { PatternId, Sentence } from '../content/types'
 import { stories } from '../content/stories'
 import { openSaving, type Catalog } from '../record'
 
 /** The patterns in the words that the wrong pictures change. */
-const patternsAsked = ({ wrong }: Sentence): PatternId[] => [...new Set(wrong.flatMap(({ from }) => patternsIn(from)))]
+const patternsAsked = ({ pattern, wrong }: Sentence): PatternId[] => [...new Set(wrong.flatMap(({ from }) => patternsIn(from, pattern)))]
 
 /** What the rules read of the content. */
 export const catalog: Catalog = {
-  patterns,
+  patterns: patterns.map((pattern) => ({ ...pattern, alike: alikeTo(pattern.id) })),
   sentences: sentences.map((sentence) => ({
     id: sentence.id,
     home: sentence.pattern,
@@ -19,6 +21,7 @@ export const catalog: Catalog = {
     trickyWords: sentence.trickyWords.map((tricky) => tricky.word.text),
   })),
   stories,
+  mixes: mixLines !== undefined,
 }
 
 export const saving = openSaving({ catalog, shelf: () => window.localStorage })

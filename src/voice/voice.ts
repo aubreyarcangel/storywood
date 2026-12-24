@@ -89,11 +89,8 @@ export async function saySmoothly(smooth: Smooth, onSound: (index: number) => vo
 export const soundAt = (starts: readonly number[], milliseconds: number): number =>
   Math.max(0, starts.filter((start) => start <= milliseconds).length - 1)
 
-/** Whether anything can say this. A letter sound, or a word sounded out, cannot be said without its recording. */
-export const canSay = (speech: Speech): boolean => !needsRecording(speech) || clipKey(speech) in clips
-
-const needsRecording = (speech: Speech): speech is Extract<Speech, { kind: 'sound' } | Smooth> =>
-  speech.kind === 'sound' || speech.kind === 'smooth'
+/** Whether anything can say this. A letter sound, a beat or a word sounded out cannot be said without its recording. */
+export const canSay = (speech: Speech): boolean => 'text' in speech || clipKey(speech) in clips
 
 /** Stops talking. */
 export function hush(): void {
@@ -105,7 +102,7 @@ function sayOne(speech: Speech): Promise<boolean> {
   const clip = clips[clipKey(speech)]
   if (clip) return playClip(clip)
   // The device's voice reads a letter sound as a letter name, which would teach the wrong thing. Better to say nothing.
-  return needsRecording(speech) ? Promise.resolve(false) : playPieces(speech.text)
+  return 'text' in speech ? playPieces(speech.text) : Promise.resolve(false)
 }
 
 /** Sounds as lines write them. The device's voice would read "aaa" as three letter names. */

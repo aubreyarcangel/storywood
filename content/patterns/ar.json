@@ -1,0 +1,975 @@
+{
+  "id": "ar",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 35,
+  "grade": "1",
+  "label": "ar",
+  "spokenName": "a and r together.",
+  "clearing": "vowels-with-r",
+  "example": "car",
+  "graphemes": [
+    "ar"
+  ],
+  "source": "Spell Book, where the owner approved it, without charm, sharp, party and garden. New here: scarf, spark, one word pair, one chain and the sentences. The lesson does not call the r bossy",
+  "lesson": {
+    "lines": [
+      "a and r together say ar: cat, cart."
+    ],
+    "words": [
+      "car",
+      "star",
+      "shark"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "cat",
+        "word": "cart",
+        "put": "Drag the r in, after the a.",
+        "away": "Take the r away."
+      }
+    ],
+    "hint": "a and r together say ar.",
+    "why": {
+      "cart": "It has a and r together, and they say ar.",
+      "cat": "It has a with no r, so the a says aaa.",
+      "hard": "It has a and r together, and they say ar.",
+      "had": "It has a with no r, so the a says aaa.",
+      "chart": "It has a and r together, and they say ar.",
+      "chat": "It has a with no r, so the a says aaa.",
+      "bark": "It has a and r together, and they say ar.",
+      "back": "It has a with no r, so the a says aaa."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "ar"
+  ],
+  "words": [
+    "car",
+    "far",
+    "star",
+    "jar",
+    "barn",
+    "cart",
+    "card",
+    "yard",
+    "yarn",
+    "hard",
+    "shark",
+    "arm",
+    "farm",
+    "park",
+    "bark",
+    "part",
+    "art",
+    "chart",
+    "march",
+    "start",
+    "smart",
+    "scarf",
+    "spark"
+  ],
+  "pairs": [
+    {
+      "word": "cart",
+      "other": "cat"
+    },
+    {
+      "word": "hard",
+      "other": "had"
+    },
+    {
+      "word": "chart",
+      "other": "chat"
+    },
+    {
+      "word": "bark",
+      "other": "back"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "cart",
+        "others": [
+          "cat",
+          "cot",
+          "coat"
+        ]
+      },
+      {
+        "word": "star",
+        "others": [
+          "stay",
+          "stop",
+          "step"
+        ]
+      },
+      {
+        "word": "park",
+        "others": [
+          "pack",
+          "pick"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "cat",
+      "steps": [
+        {
+          "word": "cart",
+          "decoy": "m"
+        },
+        {
+          "word": "card",
+          "decoy": "g"
+        },
+        {
+          "word": "yard",
+          "decoy": "v"
+        },
+        {
+          "word": "yarn",
+          "decoy": "k"
+        },
+        {
+          "word": "barn",
+          "decoy": "v"
+        }
+      ]
+    },
+    {
+      "start": "car",
+      "steps": [
+        {
+          "word": "far",
+          "decoy": "l"
+        },
+        {
+          "word": "jar",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "star",
+      "steps": [
+        {
+          "word": "start",
+          "decoy": "g"
+        },
+        {
+          "word": "smart",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "chat",
+      "steps": [
+        {
+          "word": "chart",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "car",
+      "tiles": [
+        "u",
+        "a",
+        "c",
+        "r"
+      ]
+    },
+    {
+      "word": "far",
+      "tiles": [
+        "f",
+        "r",
+        "n",
+        "a"
+      ]
+    },
+    {
+      "word": "star",
+      "tiles": [
+        "r",
+        "t",
+        "l",
+        "s",
+        "a"
+      ]
+    },
+    {
+      "word": "jar",
+      "tiles": [
+        "a",
+        "j",
+        "g",
+        "r"
+      ]
+    },
+    {
+      "word": "barn",
+      "tiles": [
+        "a",
+        "n",
+        "g",
+        "b",
+        "r"
+      ]
+    },
+    {
+      "word": "cart",
+      "tiles": [
+        "r",
+        "o",
+        "a",
+        "t",
+        "c"
+      ]
+    },
+    {
+      "word": "card",
+      "tiles": [
+        "a",
+        "n",
+        "c",
+        "d",
+        "r"
+      ]
+    },
+    {
+      "word": "yard",
+      "tiles": [
+        "o",
+        "d",
+        "y",
+        "r",
+        "a"
+      ]
+    },
+    {
+      "word": "yarn",
+      "tiles": [
+        "n",
+        "y",
+        "u",
+        "a",
+        "r"
+      ]
+    },
+    {
+      "word": "hard",
+      "tiles": [
+        "u",
+        "a",
+        "h",
+        "r",
+        "d"
+      ]
+    },
+    {
+      "word": "shark",
+      "tiles": [
+        "u",
+        "r",
+        "a",
+        "s",
+        "k",
+        "h"
+      ]
+    },
+    {
+      "word": "arm",
+      "tiles": [
+        "a",
+        "m",
+        "r",
+        "g"
+      ]
+    },
+    {
+      "word": "farm",
+      "tiles": [
+        "r",
+        "a",
+        "f",
+        "l",
+        "m"
+      ]
+    },
+    {
+      "word": "park",
+      "tiles": [
+        "a",
+        "p",
+        "r",
+        "k",
+        "n"
+      ]
+    },
+    {
+      "word": "bark",
+      "tiles": [
+        "o",
+        "a",
+        "k",
+        "r",
+        "b"
+      ]
+    },
+    {
+      "word": "part",
+      "tiles": [
+        "t",
+        "r",
+        "a",
+        "g",
+        "p"
+      ]
+    },
+    {
+      "word": "art",
+      "tiles": [
+        "a",
+        "t",
+        "n",
+        "r"
+      ]
+    },
+    {
+      "word": "chart",
+      "tiles": [
+        "h",
+        "t",
+        "r",
+        "a",
+        "c",
+        "l"
+      ]
+    },
+    {
+      "word": "march",
+      "tiles": [
+        "c",
+        "r",
+        "m",
+        "g",
+        "h",
+        "a"
+      ]
+    },
+    {
+      "word": "start",
+      "tiles": [
+        "r",
+        "a",
+        "t",
+        "t",
+        "o",
+        "s"
+      ]
+    },
+    {
+      "word": "smart",
+      "tiles": [
+        "t",
+        "m",
+        "a",
+        "s",
+        "r",
+        "u"
+      ]
+    },
+    {
+      "word": "scarf",
+      "tiles": [
+        "s",
+        "n",
+        "r",
+        "a",
+        "c",
+        "f"
+      ]
+    },
+    {
+      "word": "spark",
+      "tiles": [
+        "k",
+        "p",
+        "a",
+        "s",
+        "r",
+        "d"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ar-1",
+      "approval": "approved",
+      "text": "The shark is in the car.",
+      "pattern": "ar",
+      "patternWords": [
+        "shark",
+        "car"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ar"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "shark",
+        "relation": "in",
+        "place": "car"
+      },
+      "wrong": [
+        {
+          "from": "shark",
+          "to": "sheep",
+          "picture": {
+            "kind": "scene",
+            "who": "sheep",
+            "relation": "in",
+            "place": "car"
+          }
+        },
+        {
+          "from": "shark",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "shell",
+            "relation": "in",
+            "place": "car"
+          }
+        },
+        {
+          "from": "car",
+          "to": "cave",
+          "picture": {
+            "kind": "scene",
+            "who": "shark",
+            "relation": "in",
+            "place": "cave"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ar-2",
+      "approval": "approved",
+      "text": "The star is on the barn.",
+      "pattern": "ar",
+      "patternWords": [
+        "star",
+        "barn"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ar"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "star",
+        "relation": "on",
+        "place": "barn"
+      },
+      "wrong": [
+        {
+          "from": "star",
+          "to": "stick",
+          "picture": {
+            "kind": "scene",
+            "who": "stick",
+            "relation": "on",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "star",
+          "to": "sock",
+          "picture": {
+            "kind": "scene",
+            "who": "sock",
+            "relation": "on",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "star",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ar-3",
+      "approval": "approved",
+      "text": "The pig has a scarf.",
+      "pattern": "ar",
+      "patternWords": [
+        "scarf"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ar"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "scarf"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "scarf"
+          }
+        },
+        {
+          "from": "scarf",
+          "to": "sock",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "sock"
+          }
+        },
+        {
+          "from": "scarf",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "shell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ar-4",
+      "approval": "approved",
+      "text": "The goat is in the barn.",
+      "pattern": "ar",
+      "patternWords": [
+        "barn"
+      ],
+      "needs": [
+        "short-vowels",
+        "oa",
+        "ar"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "goat",
+        "relation": "in",
+        "place": "barn"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "coat",
+          "picture": {
+            "kind": "scene",
+            "who": "coat",
+            "relation": "in",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "boat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "bus",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "in",
+            "place": "bus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ar-5",
+      "approval": "approved",
+      "text": "The shark has a star.",
+      "pattern": "ar",
+      "patternWords": [
+        "shark",
+        "star"
+      ],
+      "needs": [
+        "sh",
+        "start-blends",
+        "ar"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "shark",
+        "relation": "has",
+        "place": "star"
+      },
+      "wrong": [
+        {
+          "from": "shark",
+          "to": "sheep",
+          "picture": {
+            "kind": "scene",
+            "who": "sheep",
+            "relation": "has",
+            "place": "star"
+          }
+        },
+        {
+          "from": "star",
+          "to": "scarf",
+          "picture": {
+            "kind": "scene",
+            "who": "shark",
+            "relation": "has",
+            "place": "scarf"
+          }
+        },
+        {
+          "from": "star",
+          "to": "stick",
+          "picture": {
+            "kind": "scene",
+            "who": "shark",
+            "relation": "has",
+            "place": "stick"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ar-6",
+      "approval": "approved",
+      "text": "The jar is on the cart.",
+      "pattern": "ar",
+      "patternWords": [
+        "jar",
+        "cart"
+      ],
+      "needs": [
+        "short-vowels",
+        "ar"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "jar",
+        "relation": "on",
+        "place": "cart"
+      },
+      "wrong": [
+        {
+          "from": "jar",
+          "to": "star",
+          "picture": {
+            "kind": "scene",
+            "who": "star",
+            "relation": "on",
+            "place": "cart"
+          }
+        },
+        {
+          "from": "jar",
+          "to": "shark",
+          "picture": {
+            "kind": "scene",
+            "who": "shark",
+            "relation": "on",
+            "place": "cart"
+          }
+        },
+        {
+          "from": "cart",
+          "to": "couch",
+          "picture": {
+            "kind": "scene",
+            "who": "jar",
+            "relation": "on",
+            "place": "couch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ar-7",
+      "approval": "approved",
+      "text": "The yarn is on the cart.",
+      "pattern": "ar",
+      "patternWords": [
+        "yarn",
+        "cart"
+      ],
+      "needs": [
+        "short-vowels",
+        "ar"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "yarn",
+        "relation": "on",
+        "place": "cart"
+      },
+      "wrong": [
+        {
+          "from": "yarn",
+          "to": "yam",
+          "picture": {
+            "kind": "scene",
+            "who": "yam",
+            "relation": "on",
+            "place": "cart"
+          }
+        },
+        {
+          "from": "yarn",
+          "to": "star",
+          "picture": {
+            "kind": "scene",
+            "who": "star",
+            "relation": "on",
+            "place": "cart"
+          }
+        },
+        {
+          "from": "cart",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "yarn",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ar-8",
+      "approval": "approved",
+      "text": "The red car is on the road.",
+      "pattern": "ar",
+      "patternWords": [
+        "car"
+      ],
+      "needs": [
+        "short-vowels",
+        "oa",
+        "ar"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "red-car",
+        "relation": "on",
+        "place": "road"
+      },
+      "wrong": [
+        {
+          "from": "red",
+          "to": "gray",
+          "picture": {
+            "kind": "scene",
+            "who": "gray-car",
+            "relation": "on",
+            "place": "road"
+          }
+        },
+        {
+          "from": "car",
+          "to": "cart",
+          "picture": {
+            "kind": "scene",
+            "who": "red-cart",
+            "relation": "on",
+            "place": "road"
+          }
+        },
+        {
+          "from": "road",
+          "to": "grass",
+          "picture": {
+            "kind": "scene",
+            "who": "red-car",
+            "relation": "on",
+            "place": "grass"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ar-9",
+      "approval": "approved",
+      "text": "The dog can bark at the star.",
+      "pattern": "ar",
+      "patternWords": [
+        "bark",
+        "star"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ar"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-can-bark-at-star"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "seal",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-can-bark-at-star"
+          }
+        },
+        {
+          "from": "bark",
+          "to": "wink",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-wink-at-star"
+          }
+        },
+        {
+          "from": "star",
+          "to": "car",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-bark-at-car"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ar-10",
+      "approval": "approved",
+      "text": "The pig and the goat park the car at the farm.",
+      "pattern": "ar",
+      "patternWords": [
+        "park",
+        "car",
+        "farm"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "oa",
+        "ar"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-and-goat-park-car-at-farm"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "king",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-and-goat-park-car-at-farm"
+          }
+        },
+        {
+          "from": "goat",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-and-crow-park-car-at-farm"
+          }
+        },
+        {
+          "from": "car",
+          "to": "cart",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-and-goat-park-cart-at-farm"
+          }
+        }
+      ]
+    }
+  ]
+}

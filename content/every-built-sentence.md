@@ -14,6 +14,33 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The rat is on the bag. | van |
 | The rat has a fan. | pan, can |
 | The cat has ham. | jam |
+| The pig is on the mat. | van |
+| The kid has a cap. | map, can |
+| The pig has a hat. | map, can |
+| The kid has a map. | fan |
+| The pig is in the van. | on, hat |
+| The kid has jam. | ham |
+| The pin is in the bag. | pan, fan, hat |
+| The pig has a fan. | can |
+| The pig can dig. | sip |
+| The man has a pot. | pan, box |
+| The dog has a box. | bag |
+| The ham is in the pot. | jam, yam, pan |
+| The fox is in the van. | on, hat |
+| The can is in the box. | pan, cap, bag |
+| The dog can hop. | dig, nap |
+| The cub is in the tub. | mud |
+| The cub has a cup. | cap, pot |
+| The dog is in the mud. | tub |
+| The pig is in the hut. | van |
+| The cup is on the rug. | cap, can, log |
+| The bug has a cap. | cup, can |
+| The cat is in the tub. | hut, van |
+| The bug is in the hut. | van |
+| The hen has a pen. | cup, can |
+| The pen is in the box. | pan, can, cup |
+| The hen is in the hut. | van |
+| The kid is in bed. | tub |
 | The pig is in the mud. | tub |
 | The kid is in the hut. | tub, bus |
 | The dog has a pot. | pen |
@@ -176,3 +203,153 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The pig is fishing. | drinking |
 | The dog smelled the rose. | picked, cake |
 | The kid painted a tree. | planted, train |
+| The frog is in the stream. | tree |
+| The cat has a string. | ring, stick |
+| The bike is on the street. | kite, sand |
+| The bug is on the string. | swing |
+| The string is in the box. | ring, stick, bowl |
+| The boat is in the stream. | bone, tub |
+| The light is on the desk. | lime, leaf, bed |
+| The bat has a light. | kite, leaf |
+| The light is in the tent. | lime, loaf, tub |
+| The light is on the train. | lime, kite, truck |
+| The moth is on the light. | leaf |
+| The light is in the cave. | leaf, loaf, van |
+| The kite is in the sky. | cake, bike, sink |
+| The fly is on my cake. | flag |
+| The fly has a hat. | cup |
+| The owl is in the sky. | ship, sink |
+| The fly is on my hat. | hut |
+| The ball is in the sky. | bell, bowl, sink |
+| The fly is on the swing. | flag |
+| The cow can dry my coat. | fold, boat |
+| The king has a gold ring. | bell |
+| The child has a kite. | cake |
+| The gold bell is on the box. | ball, bed |
+| The queen has a gold dress. | drum |
+| The child is in the boat. | bus |
+| The crow has a gold crown. | cup |
+| The gold leaf is on the path. | loaf, bed |
+| The shark is in the car. | shell, cave |
+| The star is on the barn. | stick, sock, bed |
+| The pig has a scarf. | sock, shell |
+| The goat is in the barn. | coat, boat, bus |
+| The shark has a star. | scarf, stick |
+| The jar is on the cart. | star, couch |
+| The yarn is on the cart. | yam, star, bed |
+| The dog can bark at the star. | wink, car |
+| The stork has a fork. | flag, star |
+| The corn is on the porch. | cake, coat, path |
+| The horse is in the barn. | boat |
+| The king has a horn. | corn, ham |
+| The fork is in the jar. | flag, corn, pail |
+| The corn is on the plate. | cake, loaf, plane |
+| The shark is in the store. | car |
+| The crab is on the shore. | street |
+| The goat has two oars. | three, cars |
+| The shell is on the shore. | bell, shed |
+| The horse is in the store. | car, stream |
+| The boat is on the shore. | coat, ship |
+| The bird is on the fern. | barn |
+| The girl can turn the ship. | paint, car |
+| The bird has a shirt. | shell, sock |
+| The purse is in the car. | barn |
+| The fern is in the pot. | fork, corn, pail |
+| The donkey has a key. | kite, cake |
+| The candy is in the jar. | corn, key, car |
+| The jelly is on the plate. | shell, key, plane |
+| The key is on the desk. | kite, cake, bed |
+| The turkey is in the barn. | key, bath |
+| The key is in the purse. | candy, corn, pail |
+| The starfish has a cupcake. | cup, pancake |
+| The pancake is on the plate. | pan, cupcake, plane |
+| The snowman is on the porch. | path |
+| The popcorn is in the backpack. | corn, pancake, box |
+| The snowman has a raincoat. | cupcake, scarf |
+| The kid is in the sandbox. | bathtub |
+| The cow is in the bathtub. | sandbox |
+| The goose is on the moon. | mat |
+| The moose has a spoon. | broom, shell |
+| The broom is on the roof. | boot, raft |
+| The goose is in the pool. | bed |
+| The spoon is in the bowl. | star, soap, boat |
+| The moon is in the sky. | kite, tree |
+| The moose has a book. | boot, ball |
+| The book is on the stool. | boot, bike, sled |
+| The wool is in the box. | wheel, ball, boat |
+| The cook has a spoon. | star |
+| The wood is on the truck. | wheel, train |
+| The football is in the tree. | book, fork, tent |
+| The boy has a coin. | corn, cake |
+| The coin is in the jar. | corn, key, pail |
+| The toys are on the rug. | rocks, shells, bed |
+| The seeds are in the soil. | shells, sink, pail |
+| The toys are in the box. | rocks, cakes, bed |
+| The gold coin is on the book. | bell, box |
+| The fawn is on the lawn. | fan |
+| The cow has a straw. | star, spoon |
+| The hawk is on the barn. | hat, bus |
+| The queen has a shawl. | shell, shirt |
+| The bike is on the lawn. | kite, rug, roof |
+| The straw is in the glass. | star, spoon, bowl |
+| The fawn is in the tent. | fern, train |
+| The pig has the chalk. | clock, cake |
+| The salt is on the desk. | soap, sock, bed |
+| The walnut is in the bowl. | wool, peach, box |
+| The chalk is in the box. | clock, corn, bag |
+| The bike is on the sidewalk. | ball, sled, sand |
+| The clown has a blue suit. | skirt |
+| The fruit is in the bowl. | flute, glue, bag |
+| The glue is on the desk. | gift, grape, bench |
+| The newt has a blue crown. | horn |
+| The blue kite is on the bench. | key, slide |
+| The suit is on the bed. | soap, sock, bench |
+| The pig has a pie. | plum, pail |
+| The cow is in the field. | fort, pool |
+| The cookie is on the plate. | key, corn, book |
+| The pie is on the stool. | pan, purse, sled |
+| The horse has a blue tie. | skirt |
+| The cookie is in the jar. | coin, key, pail |
+| The magpie can bake a pie. | cake |
+| The hen is on the hutch. | stool |
+| The cook is in the kitchen. | barn, boat |
+| The king is in the kitchen. | car, pool |
+| The pie is in the kitchen. | pan, cart, cave |
+| The quilt has a blue patch. | coat, bell |
+| The chick is on the hutch. | swing |
+| The badger has a badge. | book, ball |
+| The milk is in the fridge. | boot, clock, bag |
+| The fudge is on the plate. | fork, flag, bench |
+| The car is on the bridge. | beach, bed |
+| The hedgehog has a pie. | tie |
+| The gold badge is in the box. | blue, bell, purse |
+| The badger is in the lodge. | tent, car |
+| The mice have a pencil. | peach, pan |
+| The rice is in the bowl. | rock, rose, pail |
+| The princess is on the ice. | stool |
+| The juice is in the glass. | pencil, plant, bowl |
+| The blue pencil is on the desk. | spoon, bed |
+| The giraffe is on the stage. | beach |
+| The gem is in the box. | jam, ham, bowl |
+| The gerbil has a gem. | drum, jar |
+| The orange is on the plate. | corn, purse, desk |
+| The gerbil is in the boat. | bed |
+| The gerbil has a large hat. | horn |
+| The giraffe is in the barn. | boat, bath |
+| The gerbil can hold a large gem. | bell |
+| The rabbit has a muffin. | mitten, moon |
+| The kitten is in the basket. | mitten, bathtub |
+| The muffin is on the napkin. | mitten, magnet, plate |
+| The helmet is in the basket. | horn, bell, bus |
+| The puppet is on the stage. | pie, stool |
+| The bunny has a helmet. | magnet, bell |
+| The magnet is on the desk. | mitten, muffin, bed |
+| The tiger is in the wagon. | tub |
+| The robot has a lemon. | leaf, lamp |
+| The camel is in the cabin. | cave, bus |
+| The lemon is in the bowl. | leaf, lamp, box |
+| The duck is in the river. | boat, tub, bed |
+| The tiger has a tiny hat. | large, horn |
+| The melon is on the stool. | moon, muffin, slide |
+| The dog ran around the tree. | up, tent |
+| The mouse ran across the bridge. | under, beach |

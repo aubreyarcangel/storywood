@@ -20,8 +20,9 @@ long wood dragged sideways, where far places are off screen.
 |---|---|---|
 | A **nest** in a clearing, with a wooden tile saying its pattern | the pattern, on the second tap. The first says its name and an example, and shows an arrow | An egg, then a creature that grows from baby to grown, as `viewPattern` says |
 | The **pond** in a clearing | sentences, starting from that clearing's patterns | A water lily once one of its sentences has been read right |
-| The **treehouse** | stories | Books to read, and finished ones on the shelf. One that is not ready shows a big and a small person |
-| The **lantern** | nothing; it marks the suggestion | It stands beside the clearing, and once inside, beside the exact nest or pond. If the suggestion is elsewhere, it waits by the way out |
+| The **treehouse** | stories, and the word book | Books to read, and finished ones on the shelf. One that is not ready shows a big and a small person |
+| Three jumbled **tiles**, *m i x* | mixed questions (`docs/reading-record.md`) | They lie beside the path once three hatched patterns show |
+| The **lantern** | nothing; it marks the suggestion | It stands beside the clearing, and once inside, beside the exact nest or pond. It also stands by the treehouse or the *mix* tiles. If the suggestion is elsewhere, it waits by the way out |
 
 - When the suggestion changes, the lantern travels to its new place. That is the only thing in the wood that moves by itself.
 - Nothing is grayed out, crossed out or locked. An egg looks as inviting as a creature.
@@ -45,7 +46,7 @@ grade on or off, all are on to begin with, and the last one on wobbles and stays
 
 Each creature's name uses its pattern: *cat*, *pig*, *sheep*, *snake*, *mole*, *owl*, *duck*, *chick*, *moth*, *Spike* the hedgehog, *kingfisher*, *mule*, *frog*, *elephant*, *puffin*, *camel*, *skunk*, *squirrel*, *whale*, *wallaby*, a pair of
 *ducks*, a pair of *foxes*, *hippo*, *bee*, *seal*, *snail*, *goat*, *crow*, *starling*, *red panda*. The owner has not
-approved these.
+approved these. For *short i, o, u* and *e* the owner approved a *chimp*, a *dog*, a bear *cub* and a *hen* on 2026-12-24.
 
 ## Pictures
 
@@ -63,7 +64,7 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 
 - The voice saying a clearing's name when a child walks in.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
-- The eighth clearing, *long words*: its three pictures, then its name in `content/new-clearing-names.json`, its place in `CLEARINGS` and its land in `src/wood/pictures.tsx`. Needed by pattern 40.
+- The eighth clearing, *long words*: its three pictures, then its name in `content/new-clearing-names.json`, its place in `CLEARINGS` and its land in `src/wood/pictures.tsx`. Needed by pattern 40, which sits with the word endings until then.
 - A creature for each pattern after the thirtieth. One without its own picture shows the owl.
 
 ## How it grows to 82 patterns
