@@ -7,7 +7,7 @@
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "ch", "th", "ng", "start-blends", "end-blends", "ff", "all", "s_end", "open", "ee", "ing_end", "ed_end", "start3", "igh", "ar", "or", "er", "oobook", "aw", "ew", "rabbit", "tiger", "a_start", "dbl", "er_est", "er_end", "er_who", "air", "ear", "wa"],
   "trickyWords": ["to", "the", "was", "and", "a", "his"],
   "pages": [
-    { "text": "Worm wanted to see the world. But Worm was small, and the world was big.", "picture": "A chubby pink worm sits up on a small mound of soil beside a daisy much taller than it and looks out at green hills" },
+    { "text": "Worm wanted to see the world. But Worm was small, and the world was big.", "picture": "A round pink worm sits up on a small mound of soil beside a daisy much taller than it and looks out at green hills" },
     { "text": "Deer came near. She let Worm sit next to her ear. Now Worm was as high as a deer!", "picture": "A spotted deer smiles with the worm snug on top of her head beside one ear" },
     { "text": "Worm saw the yard and the swamp. Was that the world? No, the world was bigger.", "picture": "From behind the deer's head, with the worm by her ear: a small yard, and past it a green swamp with lily pads" },
     { "text": "Swan was in the swamp, washing his wings in the water. He wanted to help!", "picture": "A white swan splashes water on his wings and smiles up at the worm and the deer at the edge of the water" },

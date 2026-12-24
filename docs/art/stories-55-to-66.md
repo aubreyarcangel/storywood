@@ -19,7 +19,7 @@ If a sheet for an animal is missing, leave out the pages that need it. If one fo
 
 ## The cut-out sheet
 
-- stories/friends-55.png: 1536 x 1024 on a plain pure white background, no scenery and no shadow on it. Two things in one row, well apart, not touching, nothing cropped, with complete, crisp outlines and no loose fibers. On the left, a small, chubby pink felt worm with soft rings, pink cheeks and a stitched smile, half sitting up, no arms and no legs. On the right, a small, chunky tractor seen from the side, painted silver gray, with an open seat, two big back wheels, two small front wheels and a tow hook at the back.
+- stories/friends-55.png: 1536 x 1024 on a plain pure white background, no scenery and no shadow on it. Two things in one row, well apart, not touching, nothing cropped, with complete, crisp outlines and no loose fibers. On the left, a small, round pink felt worm with soft rings, pink cheeks and a stitched smile, half sitting up, no arms and no legs. On the right, a small, chunky tractor seen from the side, painted silver gray, with an open seat, two big back wheels, two small front wheels and a tow hook at the back.
 
 ## The pages
 
