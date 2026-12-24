@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { mergeRecords } from './merge'
-import { openSaving, type Shelf } from './save'
+import { openSaving, type DeviceStorage } from './save'
 import { catalog, check, finished, jan, play, sentence, taught } from './test-catalog'
 
 function device() {
@@ -8,7 +8,7 @@ function device() {
   const faults = { full: false }
   const clock = { now: new Date(2027, 0, 1, 12) }
   let ids = 0
-  const shelf: Shelf = {
+  const shelf: DeviceStorage = {
     getItem: (key) => kept.get(key) ?? null,
     setItem: (key, value) => {
       if (faults.full) throw new DOMException('full', 'QuotaExceededError')

@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { patterns, pieces, sentences } from '../../content'
 import { patternsIn } from '../../content/spellings'
 import type { PatternId, Sentence } from '../../content/types'
-import { hasMet, type ReadingRecord } from '../../record'
+import { dayOf, hasMet, type ReadingRecord } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
 import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
@@ -27,6 +27,7 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
   // The record keeps days. This keeps the order within a day.
   const [readNow, setReadNow] = useState<readonly string[]>([])
   const [round, setRound] = useState(() => begin(record, pattern, []))
+  const latest = useRef(round)
   const [turn, setTurn] = useState(0)
   const [silly, setSilly] = useState(false)
 
@@ -39,10 +40,18 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
     )
   }
 
-  function play(before: Round, action: RoundAction) {
+  function show(next: Round | undefined) {
+    latest.current = next
+    setRound(next)
+  }
+
+  function play(action: RoundAction) {
+    // A word that was cut short reports late, from before the tap that cut it, so the round is not taken from the screen.
+    const before = latest.current
+    if (!before) return
     const after = playRound(before, action)
     if (after === before) return
-    setRound(after)
+    show(after)
 
     if (action.type === 'taught' && action.heard) report({ type: 'tricky word taught', word: before.toTeach[0]!.word.text })
     if (action.type === 'read') void say(sayLine(lines.whichPicture))
@@ -61,7 +70,7 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
 
   function next() {
     hush()
-    setRound(begin(record, pattern, readNow))
+    show(begin(record, pattern, readNow))
     setTurn(turn + 1)
     setSilly(readNow.length % READ_BEFORE_SILLY === 0)
   }
@@ -76,7 +85,8 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
           // A new sentence starts from a clean screen. An answer does not, or it would hush what the voice says back.
           key={turn}
           round={round}
-          onPlay={(action) => play(round, action)}
+          // A late report about a word in the last sentence is not about this one.
+          onPlay={(action) => latest.current?.sentence === round.sentence && play(action)}
           onNext={next}
           onSilly={() => {
             hush()
@@ -92,11 +102,17 @@ function begin(record: ReadingRecord, pattern: PatternId | undefined, readNow: r
   const lastRead = new Map(Object.entries(record.sentences).map(([id, { lastReadOn }]) => [id, Date.parse(lastReadOn)]))
   readNow.forEach((id, order) => lastRead.set(id, Date.now() + order))
 
+  const today = dayOf(new Date())
+  const toRetry = new Set(
+    Object.entries(record.sentences).flatMap(([id, read]) => (!read.rightOn && read.lastReadOn < today && !readNow.includes(id) ? [id] : [])),
+  )
+
   const next = nextSentence({
     sentences,
     pattern: pattern ?? workedOnLast(record) ?? patterns[0]?.id ?? '',
     met: new Set(patterns.filter(({ id }) => hasMet(record, id)).map(({ id }) => id)),
     lastRead,
+    toRetry,
   })
   return next && startRound({ ...next, taught: new Set(Object.keys(record.trickyWords)), random: Math.random })
 }

@@ -26,7 +26,7 @@ at iPad and phone size. Run both before pushing.
 
 | Folder | What it holds |
 |---|---|
-| `src/content/` | The shape of the content (`types.ts`), how a word is written (`word.ts`) and the only way to read content (`index.ts`) |
+| `src/content/` | The shape of the content (`types.ts`), how a word is written (`word.ts`) and the loaders. Nothing outside this folder opens a file in `content/` |
 | `src/record/` | The reading record's rules, with no screen code (`docs/reading-record.md`). `save.ts` is the only module that saves |
 | `src/voice/` | `say(sayWord(word))`, `saySound`, `sayLine`. It answers whether the child heard it |
 | `src/activities/` | `pattern/`, `sentence/` and `story/`, the `starting-check/`, and `check/` for the later checks. `questions/` is shared. Each takes `ActivityProps` and knows nothing of the others |
@@ -36,7 +36,7 @@ at iPad and phone size. Run both before pushing.
 | `src/app/` | Joins them together: addresses, the catalog the rules read, and what activities report going into the record |
 | `tools/pictures/` | `npm run pictures` cuts sheets of made pictures into pieces with see-through backgrounds |
 
-- Content marked `draft` is left out of the live site and shown everywhere else. Only the owner's yes makes it `approved`.
+- Content marked `draft` is left out of the live site and shown everywhere else. The live site cannot be built while a file every activity shares, such as `lines.json`, is a draft. Only the owner's yes makes it `approved`.
 - Report only a child's first answer to a question, as `unheard` when `say` did not answer `heard`. The record's rules decide
   what it is worth.
 

@@ -1,5 +1,6 @@
 import type { Story } from '../../content/story'
 import type { Answer, ReadingMark } from '../../record'
+import { shuffle } from '../shuffle'
 
 /**
  * One reading of one story: the invitation, any new tricky words, the pages without pictures, the questions,
@@ -62,7 +63,7 @@ export function newSession(story: Story, taught: readonly string[], random: () =
     page: 0,
     helped: [],
     question: 0,
-    choices: story.questions.map((question) => shuffled([question.answer, ...question.wrong], random)),
+    choices: story.questions.map((question) => shuffle([question.answer, ...question.wrong], random)),
     misses: [],
     settled: false,
     heard: false,
@@ -148,13 +149,4 @@ function pick(story: Story, session: StorySession, picture: string): StorySessio
   if (right) return { ...session, answers, settled: true }
   const misses = [...session.misses, picture]
   return { ...session, answers, misses, settled: misses.length >= MISSES_BEFORE_ANSWER }
-}
-
-function shuffled<T>(items: T[], random: () => number): T[] {
-  const copy = [...items]
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1))
-    ;[copy[i], copy[j]] = [copy[j]!, copy[i]!]
-  }
-  return copy
 }
