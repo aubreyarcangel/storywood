@@ -54,8 +54,7 @@ use one for both.
 
 `stories/<id>.json` holds a story, and `stories/lines.json` holds everything else the story activity says.
 
-**Nothing here is negative, in a story or a sentence** (the owner, 2026-12-23). That covers its words, questions, wrong answers and pictures:
-no sadness, anger, fear, meanness, danger, loss, or anyone hurt, stuck or left out. A plot can still pull a child along,
+**Every story and sentence fits `docs/what-storywood-is.md`**: its words, questions, wrong answers and pictures. A plot can still pull a child along,
 with a happy puzzle, a surprise or a joke.
 
 **Keep talking to a minimum** (the owner, 2026-12-24). Quoted speech is harder for a new reader, so the pages tell what happens.
@@ -63,7 +62,7 @@ Stories have no quoted speech up to pattern 22, and at most two short spoken lin
 *The Note*, *Snake at the Shop* and *The Loud Cave* came before the patterns for blends. They use a few blends that they do
 not list, so they can still be read early.
 
-`check.mjs` holds words to this, and to no royalty, with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that
+`check.mjs` holds words to part of that page, with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that
 is kind after all, add the whole line to `allowed` there and say why. Add a word to the list whenever a read-through finds one it missed.
 
 A sentence has its own `approval`, apart from its pattern's, and counts as a draft without one. The live site shows it only when both
@@ -83,4 +82,4 @@ The list does not know what a line means. Read each new line, and look at or ima
 - **Does a problem in a story feel like a game, and end well for everyone?**
 - **Does a word have a second meaning, or sound like a rude one**, said out loud or with one letter changed?
 - **What do the wrong answers say?** A child reads and sees those too.
-- **Does it lean on a gender stereotype?** Nobody is rescued by a prince, and girls have their own adventures. See item 8 in `docs/content-review.md`.
+- **Does it fit every line of `docs/what-storywood-is.md`?** Who is in it, what do they do, and what does it suggest about any group of people?

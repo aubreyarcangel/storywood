@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { watchCelebrations } from './celebrations'
+import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
 import { button, madeEveryShortA, makeWords, playToTheEnd } from './play'
 import { expectReadable } from './readable'
@@ -34,6 +35,7 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await page.goto('/#/pattern/short-a')
   await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
   await voice.silence(false)
+  await arrived(page)
   // It pulses until it is tapped, and Playwright waits for things to hold still.
   await button(page, 'Hear it again').click({ force: true })
   await makeWords(page)
@@ -76,6 +78,7 @@ test('a child drags the e onto hop, takes it off, and puts it back', async ({ pa
     await page.mouse.up()
   }
   await expect(e).toBeVisible()
+  await arrived(page)
   // Let go too soon, it goes back to its place.
   await drag({ x: (await middle(e)).x, y: (await middle(e)).y - 20 })
   await expect(board).toHaveAttribute('data-does', 'put')

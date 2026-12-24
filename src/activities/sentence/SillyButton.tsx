@@ -5,7 +5,7 @@ import { useSettled } from '../../ui/useSettled'
 export function SillyButton({ onSilly }: { onSilly: () => void }) {
   const settled = useSettled()
   return (
-    <button type="button" className="quiet-button" disabled={!settled} onClick={onSilly}>
+    <button type="button" className="quiet-button" aria-disabled={!settled} onClick={() => settled && onSilly()}>
       {sentenceLines.makeSilly}
     </button>
   )

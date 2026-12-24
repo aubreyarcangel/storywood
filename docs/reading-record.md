@@ -35,7 +35,7 @@ used.
 - A part that the starting check asked about and the child missed stays new, so they get its lesson.
 - Outside the parts' own sentences, a word such as *pig* counts for *short-vowels* only. So later sentences and stories need that and not its parts.
 - When the lantern offers any ready sentence (rule 7 below), those of a part the child was never taught come last.
-- When two copies of a record are equally far with a pattern, the one tried or misread last says whether it wants practice. A copy in which the child did something beats one where the pattern was only found or counted as met.
+- When two copies of a record are equally far with a pattern, the one that was last checked, practiced or brought back by misreading says whether it wants practice. A copy in which the child did something beats one where the pattern was only found or counted as met.
 
 ## Tricky words
 
