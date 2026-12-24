@@ -79,10 +79,10 @@ coat. The pig and goose without those clothes are plain animals, so never leave 
 
 **70.**
 - 9. The elephant and the frog laugh together, holding their bellies, eyes happy. *Changes:* the owl for the elephant; both nap side by side; the fox for the frog.
-- 10. The dolphin, in a pool, and the elephant, beside it, toss a red ball to each other. *Changes:* the dog for the dolphin; the owl for the elephant; they hold picture cards at a small table.
+- 10. The dolphin, in a pool, and the elephant, beside it, toss a red ball to each other. *Changes:* the dog for the dolphin; the owl for the elephant; they hold yellow playing cards, the dolphin in the pool.
 
 **71.**
-- 9. The mouse rides a bike, in a helmet, up the path to the school. *Changes:* the moose, with no hat or apron; the mouse on a horse, in the same helmet; to the store, with fruit outside.
+- 9. The mouse rides a bike, in a helmet, up the path to the school. *Changes:* the moose, in the same helmet, with no apron; the mouse on a horse, in the same helmet; to the store, with fruit outside.
 - 10. The chorus is four animals in two rows on a stage: the cow, the pig, the duck and the frog. They sing, mouths wide. *Changes:* one horse sings alone; the four nap on the stage; the four sing in a row down a slide.
 
 **72.**
@@ -136,7 +136,7 @@ Slowly is a relaxed step. Quickly is a wide stride with three wind lines behind.
 
 **78.** Dark is a deep blue evening with stars, never black.
 - 1: shared.
-- 2. The dog rides a bike in the evening, with a light on the front. *Changes:* the dog and the frog on two bikes ("we"); a boat with a light for the bike; the bike in the snow by day.
+- 2. The dog rides a bike in the evening, with a light on the front. *Changes:* the pig and the fox on the bike ("they"); a boat with a light for the bike; the bike in the snow by day.
 - 3. The pig stretches on a long blue exercise mat, arms up. *Changes:* the hen; a mat shaped like a fish; an exercise bike.
 - 5: shared, but for the frog leaping.
 - 6. The goose balances a cup on its head and holds out its wings, laughing. *Changes:* the cow; the goose naps; the goose in a very fluffy suit, standing still.
