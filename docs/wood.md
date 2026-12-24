@@ -48,4 +48,4 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 - The voice saying a clearing's name when a child walks in. The names need the owner's approval first.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
 - Room to grow. The next six drafted patterns fill two clearings to their four nests, and the proposed order to the end of second grade needs about ten more clearings. The whole wood is laid out from pieces, so no picture has to be made again, but one screen will not hold fourteen clearings at a size a finger can tap. Look at four nests on screen when those patterns arrive, and settle how the wood grows before a sixth clearing.
-- A creature for each new pattern. One without its own picture shows the owl. Candidates that use their pattern: duck (ck), chick (ch), moth (th), mule (magic e with u).
+- A creature for each new pattern. One without its own picture shows the owl. Candidates that use their pattern: duck (ck), chick (ch), moth (th), mule (magic e with u), kingfisher (ng), pike (magic e with i, though a fish may look odd in a nest).
