@@ -1,0 +1,911 @@
+{
+  "id": "er",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 38,
+  "grade": "1",
+  "label": "er ir",
+  "spokenName": "e r, i r and u r.",
+  "clearing": "vowels-with-r",
+  "example": "bird",
+  "graphemes": [
+    "er",
+    "ir",
+    "ur"
+  ],
+  "source": "Spell Book, where the owner approved it, without burn, hurt, serve and sir. New here: perch, third, stir, twirl, swirl, chirp, curl, surf, the word pairs, the chains and the sentences",
+  "lesson": {
+    "lines": [
+      "e, r and i, r and u, r all say er: her, bird, fur."
+    ],
+    "words": [
+      "her",
+      "bird",
+      "fur"
+    ]
+  },
+  "ruleBreakers": [
+    "here",
+    "very"
+  ],
+  "otherSound": null,
+  "sounds": [
+    "er"
+  ],
+  "words": [
+    "her",
+    "herd",
+    "fern",
+    "perch",
+    "bird",
+    "girl",
+    "shirt",
+    "skirt",
+    "first",
+    "third",
+    "stir",
+    "twirl",
+    "swirl",
+    "chirp",
+    "fur",
+    "turn",
+    "curl",
+    "surf",
+    "nurse",
+    "purse",
+    "church"
+  ],
+  "pairs": [
+    {
+      "word": "bird",
+      "other": "board"
+    },
+    {
+      "word": "shirt",
+      "other": "short"
+    },
+    {
+      "word": "fur",
+      "other": "far"
+    },
+    {
+      "word": "fern",
+      "other": "fan"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "bird",
+        "others": [
+          "board",
+          "bed",
+          "bid"
+        ]
+      },
+      {
+        "word": "shirt",
+        "others": [
+          "short",
+          "shut",
+          "shark"
+        ]
+      },
+      {
+        "word": "fur",
+        "others": [
+          "far",
+          "for",
+          "fun"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "hen",
+      "steps": [
+        {
+          "word": "her",
+          "decoy": "g"
+        },
+        {
+          "word": "herd",
+          "decoy": "v"
+        }
+      ]
+    },
+    {
+      "start": "bid",
+      "steps": [
+        {
+          "word": "bird",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "shirt",
+      "steps": [
+        {
+          "word": "skirt",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "twirl",
+      "steps": [
+        {
+          "word": "swirl",
+          "decoy": "f"
+        }
+      ]
+    },
+    {
+      "start": "purse",
+      "steps": [
+        {
+          "word": "nurse",
+          "decoy": "g"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "her",
+      "tiles": [
+        "r",
+        "h",
+        "e",
+        "m"
+      ]
+    },
+    {
+      "word": "herd",
+      "tiles": [
+        "k",
+        "e",
+        "d",
+        "r",
+        "h"
+      ]
+    },
+    {
+      "word": "fern",
+      "tiles": [
+        "e",
+        "n",
+        "g",
+        "f",
+        "r"
+      ]
+    },
+    {
+      "word": "perch",
+      "tiles": [
+        "p",
+        "c",
+        "e",
+        "g",
+        "r",
+        "h"
+      ]
+    },
+    {
+      "word": "bird",
+      "tiles": [
+        "b",
+        "d",
+        "i",
+        "r",
+        "z"
+      ]
+    },
+    {
+      "word": "girl",
+      "tiles": [
+        "l",
+        "m",
+        "r",
+        "g",
+        "i"
+      ]
+    },
+    {
+      "word": "shirt",
+      "tiles": [
+        "i",
+        "t",
+        "s",
+        "m",
+        "r",
+        "h"
+      ]
+    },
+    {
+      "word": "skirt",
+      "tiles": [
+        "z",
+        "k",
+        "r",
+        "s",
+        "t",
+        "i"
+      ]
+    },
+    {
+      "word": "first",
+      "tiles": [
+        "i",
+        "s",
+        "t",
+        "m",
+        "r",
+        "f"
+      ]
+    },
+    {
+      "word": "third",
+      "tiles": [
+        "z",
+        "i",
+        "h",
+        "d",
+        "t",
+        "r"
+      ]
+    },
+    {
+      "word": "stir",
+      "tiles": [
+        "s",
+        "r",
+        "m",
+        "i",
+        "t"
+      ]
+    },
+    {
+      "word": "twirl",
+      "tiles": [
+        "z",
+        "w",
+        "t",
+        "l",
+        "i",
+        "r"
+      ]
+    },
+    {
+      "word": "swirl",
+      "tiles": [
+        "l",
+        "r",
+        "s",
+        "m",
+        "w",
+        "i"
+      ]
+    },
+    {
+      "word": "chirp",
+      "tiles": [
+        "i",
+        "c",
+        "r",
+        "h",
+        "d",
+        "p"
+      ]
+    },
+    {
+      "word": "fur",
+      "tiles": [
+        "r",
+        "f",
+        "z",
+        "u"
+      ]
+    },
+    {
+      "word": "turn",
+      "tiles": [
+        "m",
+        "u",
+        "n",
+        "t",
+        "r"
+      ]
+    },
+    {
+      "word": "curl",
+      "tiles": [
+        "r",
+        "u",
+        "l",
+        "c",
+        "v"
+      ]
+    },
+    {
+      "word": "surf",
+      "tiles": [
+        "d",
+        "s",
+        "r",
+        "f",
+        "u"
+      ]
+    },
+    {
+      "word": "church",
+      "tiles": [
+        "r",
+        "k",
+        "u",
+        "c",
+        "h",
+        "c",
+        "h"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "er-1",
+      "approval": "approved",
+      "text": "The bird is on the fern.",
+      "pattern": "er",
+      "patternWords": [
+        "bird",
+        "fern"
+      ],
+      "needs": [
+        "short-vowels",
+        "er"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bird",
+        "relation": "on",
+        "place": "fern"
+      },
+      "wrong": [
+        {
+          "from": "bird",
+          "to": "bat",
+          "picture": {
+            "kind": "scene",
+            "who": "bat",
+            "relation": "on",
+            "place": "fern"
+          }
+        },
+        {
+          "from": "bird",
+          "to": "bug",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "on",
+            "place": "fern"
+          }
+        },
+        {
+          "from": "fern",
+          "to": "barn",
+          "picture": {
+            "kind": "scene",
+            "who": "bird",
+            "relation": "on",
+            "place": "barn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er-2",
+      "approval": "approved",
+      "text": "The girl has a purse.",
+      "pattern": "er",
+      "patternWords": [
+        "girl",
+        "purse"
+      ],
+      "needs": [
+        "er"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "girl",
+        "relation": "has",
+        "place": "purse"
+      },
+      "wrong": [
+        {
+          "from": "girl",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "has",
+            "place": "purse"
+          }
+        },
+        {
+          "from": "purse",
+          "to": "peach",
+          "picture": {
+            "kind": "scene",
+            "who": "girl",
+            "relation": "has",
+            "place": "peach"
+          }
+        },
+        {
+          "from": "purse",
+          "to": "pail",
+          "picture": {
+            "kind": "scene",
+            "who": "girl",
+            "relation": "has",
+            "place": "pail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er-3",
+      "approval": "approved",
+      "text": "The bird has a shirt.",
+      "pattern": "er",
+      "patternWords": [
+        "bird",
+        "shirt"
+      ],
+      "needs": [
+        "sh",
+        "er"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bird",
+        "relation": "has",
+        "place": "shirt"
+      },
+      "wrong": [
+        {
+          "from": "bird",
+          "to": "shark",
+          "picture": {
+            "kind": "scene",
+            "who": "shark",
+            "relation": "has",
+            "place": "shirt"
+          }
+        },
+        {
+          "from": "shirt",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "bird",
+            "relation": "has",
+            "place": "shell"
+          }
+        },
+        {
+          "from": "shirt",
+          "to": "sock",
+          "picture": {
+            "kind": "scene",
+            "who": "bird",
+            "relation": "has",
+            "place": "sock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er-4",
+      "approval": "approved",
+      "text": "The nurse is on the porch.",
+      "pattern": "er",
+      "patternWords": [
+        "nurse"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "or",
+        "er"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "nurse",
+        "relation": "on",
+        "place": "porch"
+      },
+      "wrong": [
+        {
+          "from": "nurse",
+          "to": "horse",
+          "picture": {
+            "kind": "scene",
+            "who": "horse",
+            "relation": "on",
+            "place": "porch"
+          }
+        },
+        {
+          "from": "nurse",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "on",
+            "place": "porch"
+          }
+        },
+        {
+          "from": "porch",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "nurse",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er-5",
+      "approval": "approved",
+      "text": "The girl is on the bike.",
+      "pattern": "er",
+      "patternWords": [
+        "girl"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "er"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "girl",
+        "relation": "on",
+        "place": "bike"
+      },
+      "wrong": [
+        {
+          "from": "girl",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "on",
+            "place": "bike"
+          }
+        },
+        {
+          "from": "girl",
+          "to": "bird",
+          "picture": {
+            "kind": "scene",
+            "who": "bird",
+            "relation": "on",
+            "place": "bike"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "girl",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er-6",
+      "approval": "approved",
+      "text": "The purse is in the car.",
+      "pattern": "er",
+      "patternWords": [
+        "purse"
+      ],
+      "needs": [
+        "short-vowels",
+        "ar",
+        "er"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "purse",
+        "relation": "in",
+        "place": "car"
+      },
+      "wrong": [
+        {
+          "from": "purse",
+          "to": "horse",
+          "picture": {
+            "kind": "scene",
+            "who": "horse",
+            "relation": "in",
+            "place": "car"
+          }
+        },
+        {
+          "from": "purse",
+          "to": "bird",
+          "picture": {
+            "kind": "scene",
+            "who": "bird",
+            "relation": "in",
+            "place": "car"
+          }
+        },
+        {
+          "from": "car",
+          "to": "barn",
+          "picture": {
+            "kind": "scene",
+            "who": "purse",
+            "relation": "in",
+            "place": "barn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er-7",
+      "approval": "approved",
+      "text": "The stork has a red skirt.",
+      "pattern": "er",
+      "patternWords": [
+        "skirt"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "or",
+        "er"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "stork",
+        "relation": "has",
+        "place": "red-skirt"
+      },
+      "wrong": [
+        {
+          "from": "stork",
+          "to": "shark",
+          "picture": {
+            "kind": "scene",
+            "who": "shark",
+            "relation": "has",
+            "place": "red-skirt"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "stork",
+            "relation": "has",
+            "place": "green-skirt"
+          }
+        },
+        {
+          "from": "skirt",
+          "to": "scarf",
+          "picture": {
+            "kind": "scene",
+            "who": "stork",
+            "relation": "has",
+            "place": "red-scarf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er-8",
+      "approval": "approved",
+      "text": "The fern is in the pot.",
+      "pattern": "er",
+      "patternWords": [
+        "fern"
+      ],
+      "needs": [
+        "short-vowels",
+        "er"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "fern",
+        "relation": "in",
+        "place": "pot"
+      },
+      "wrong": [
+        {
+          "from": "fern",
+          "to": "fork",
+          "picture": {
+            "kind": "scene",
+            "who": "fork",
+            "relation": "in",
+            "place": "pot"
+          }
+        },
+        {
+          "from": "fern",
+          "to": "corn",
+          "picture": {
+            "kind": "scene",
+            "who": "corn",
+            "relation": "in",
+            "place": "pot"
+          }
+        },
+        {
+          "from": "pot",
+          "to": "pail",
+          "picture": {
+            "kind": "scene",
+            "who": "fern",
+            "relation": "in",
+            "place": "pail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er-9",
+      "approval": "approved",
+      "text": "The girl can twirl with the bird.",
+      "pattern": "er",
+      "patternWords": [
+        "girl",
+        "twirl",
+        "bird"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "start-blends",
+        "er"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "girl-can-twirl-with-bird"
+      },
+      "wrong": [
+        {
+          "from": "girl",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-twirl-with-bird"
+          }
+        },
+        {
+          "from": "twirl",
+          "to": "swim",
+          "picture": {
+            "kind": "drawn",
+            "id": "girl-can-swim-with-bird"
+          }
+        },
+        {
+          "from": "bird",
+          "to": "bee",
+          "picture": {
+            "kind": "drawn",
+            "id": "girl-can-twirl-with-bee"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er-10",
+      "approval": "approved",
+      "text": "The shark can surf with the bird.",
+      "pattern": "er",
+      "patternWords": [
+        "surf",
+        "bird"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "th",
+        "ar",
+        "er"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "shark-can-surf-with-bird"
+      },
+      "wrong": [
+        {
+          "from": "shark",
+          "to": "stork",
+          "picture": {
+            "kind": "drawn",
+            "id": "stork-can-surf-with-bird"
+          }
+        },
+        {
+          "from": "surf",
+          "to": "sing",
+          "picture": {
+            "kind": "drawn",
+            "id": "shark-can-sing-with-bird"
+          }
+        },
+        {
+          "from": "bird",
+          "to": "bat",
+          "picture": {
+            "kind": "drawn",
+            "id": "shark-can-surf-with-bat"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,929 @@
+{
+  "id": "start3",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 31,
+  "grade": "1",
+  "label": "str spl",
+  "spokenName": "Three sounds at the start.",
+  "clearing": "short-vowels",
+  "example": "string",
+  "graphemes": [
+    "s t r",
+    "s p r",
+    "s p l",
+    "s c r"
+  ],
+  "where": "start",
+  "source": "Spell Book, where the owner approved it, without the pairs sting, trap and spit. New here: splat, strum, spray, stream, street, stripe, screen, sprint, sprout, strand, the pairs, the chains and the sentences",
+  "lesson": {
+    "lines": [
+      "Three letters, three sounds, said fast: s, t, r, str, as in string."
+    ],
+    "words": [
+      "string",
+      "splash",
+      "scrub"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "sounds": [
+    "s",
+    "t",
+    "r",
+    "p",
+    "l",
+    "k"
+  ],
+  "words": [
+    "string",
+    "spring",
+    "strong",
+    "splash",
+    "scrub",
+    "strap",
+    "split",
+    "splat",
+    "strum",
+    "spray",
+    "stream",
+    "street",
+    "stripe",
+    "screen",
+    "sprint",
+    "sprout",
+    "strand"
+  ],
+  "pairs": [
+    {
+      "word": "stream",
+      "other": "steam"
+    },
+    {
+      "word": "strong",
+      "other": "song"
+    },
+    {
+      "word": "scrub",
+      "other": "rub"
+    },
+    {
+      "word": "sprint",
+      "other": "print"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "string",
+        "others": [
+          "spring",
+          "ring",
+          "strong"
+        ]
+      },
+      {
+        "word": "scrub",
+        "others": [
+          "rub",
+          "crab",
+          "cub"
+        ]
+      },
+      {
+        "word": "stream",
+        "others": [
+          "steam",
+          "team",
+          "dream"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "spring",
+      "steps": [
+        {
+          "word": "sprung",
+          "decoy": "m"
+        },
+        {
+          "word": "strung",
+          "decoy": "k"
+        },
+        {
+          "word": "strong",
+          "decoy": "e"
+        },
+        {
+          "word": "string",
+          "decoy": "e"
+        }
+      ]
+    },
+    {
+      "start": "team",
+      "steps": [
+        {
+          "word": "steam",
+          "decoy": "p"
+        },
+        {
+          "word": "stream",
+          "decoy": "l"
+        }
+      ]
+    },
+    {
+      "start": "print",
+      "steps": [
+        {
+          "word": "sprint",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "sand",
+      "steps": [
+        {
+          "word": "stand",
+          "decoy": "p"
+        },
+        {
+          "word": "strand",
+          "decoy": "l"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "string",
+      "tiles": [
+        "t",
+        "r",
+        "n",
+        "g",
+        "b",
+        "i",
+        "s"
+      ]
+    },
+    {
+      "word": "spring",
+      "tiles": [
+        "i",
+        "g",
+        "r",
+        "d",
+        "n",
+        "s",
+        "p"
+      ]
+    },
+    {
+      "word": "strong",
+      "tiles": [
+        "f",
+        "r",
+        "o",
+        "n",
+        "s",
+        "g",
+        "t"
+      ]
+    },
+    {
+      "word": "splash",
+      "tiles": [
+        "p",
+        "l",
+        "s",
+        "w",
+        "a",
+        "h",
+        "s"
+      ]
+    },
+    {
+      "word": "scrub",
+      "tiles": [
+        "r",
+        "b",
+        "c",
+        "u",
+        "w",
+        "s"
+      ]
+    },
+    {
+      "word": "strap",
+      "tiles": [
+        "p",
+        "s",
+        "m",
+        "a",
+        "r",
+        "t"
+      ]
+    },
+    {
+      "word": "split",
+      "tiles": [
+        "t",
+        "s",
+        "l",
+        "i",
+        "d",
+        "p"
+      ]
+    },
+    {
+      "word": "splat",
+      "tiles": [
+        "t",
+        "a",
+        "g",
+        "l",
+        "p",
+        "s"
+      ]
+    },
+    {
+      "word": "strum",
+      "tiles": [
+        "r",
+        "g",
+        "m",
+        "s",
+        "u",
+        "t"
+      ]
+    },
+    {
+      "word": "spray",
+      "tiles": [
+        "s",
+        "r",
+        "a",
+        "y",
+        "p",
+        "h"
+      ]
+    },
+    {
+      "word": "stream",
+      "tiles": [
+        "m",
+        "a",
+        "s",
+        "e",
+        "b",
+        "r",
+        "t"
+      ]
+    },
+    {
+      "word": "street",
+      "tiles": [
+        "s",
+        "e",
+        "t",
+        "e",
+        "t",
+        "m",
+        "r"
+      ]
+    },
+    {
+      "word": "stripe",
+      "tiles": [
+        "i",
+        "h",
+        "p",
+        "r",
+        "s",
+        "e",
+        "t"
+      ]
+    },
+    {
+      "word": "screen",
+      "tiles": [
+        "e",
+        "e",
+        "r",
+        "h",
+        "n",
+        "c",
+        "s"
+      ]
+    },
+    {
+      "word": "sprint",
+      "tiles": [
+        "n",
+        "g",
+        "p",
+        "r",
+        "i",
+        "s",
+        "t"
+      ]
+    },
+    {
+      "word": "sprout",
+      "tiles": [
+        "f",
+        "t",
+        "u",
+        "r",
+        "p",
+        "o",
+        "s"
+      ]
+    },
+    {
+      "word": "strand",
+      "tiles": [
+        "r",
+        "a",
+        "t",
+        "d",
+        "n",
+        "s",
+        "g"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "start3-1",
+      "approval": "approved",
+      "text": "The frog is in the stream.",
+      "pattern": "start3",
+      "patternWords": [
+        "stream"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ea",
+        "start3"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "frog",
+        "relation": "in",
+        "place": "stream"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "in",
+            "place": "stream"
+          }
+        },
+        {
+          "from": "frog",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "in",
+            "place": "stream"
+          }
+        },
+        {
+          "from": "stream",
+          "to": "tree",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "in",
+            "place": "tree"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start3-2",
+      "approval": "approved",
+      "text": "The cat has a string.",
+      "pattern": "start3",
+      "patternWords": [
+        "string"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ng",
+        "start-blends",
+        "start3"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "has",
+        "place": "string"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "rat",
+          "picture": {
+            "kind": "scene",
+            "who": "rat",
+            "relation": "has",
+            "place": "string"
+          }
+        },
+        {
+          "from": "string",
+          "to": "ring",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "ring"
+          }
+        },
+        {
+          "from": "string",
+          "to": "stick",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "stick"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start3-3",
+      "approval": "approved",
+      "text": "The bike is on the street.",
+      "pattern": "start3",
+      "patternWords": [
+        "street"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "start-blends",
+        "ee",
+        "start3"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bike",
+        "relation": "on",
+        "place": "street"
+      },
+      "wrong": [
+        {
+          "from": "bike",
+          "to": "kite",
+          "picture": {
+            "kind": "scene",
+            "who": "kite",
+            "relation": "on",
+            "place": "street"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "bee",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "on",
+            "place": "street"
+          }
+        },
+        {
+          "from": "street",
+          "to": "sand",
+          "picture": {
+            "kind": "scene",
+            "who": "bike",
+            "relation": "on",
+            "place": "sand"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start3-4",
+      "approval": "approved",
+      "text": "The snail has a green string.",
+      "pattern": "start3",
+      "patternWords": [
+        "string"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "start-blends",
+        "ee",
+        "ai",
+        "start3"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "snail",
+        "relation": "has",
+        "place": "green-string"
+      },
+      "wrong": [
+        {
+          "from": "snail",
+          "to": "seal",
+          "picture": {
+            "kind": "scene",
+            "who": "seal",
+            "relation": "has",
+            "place": "green-string"
+          }
+        },
+        {
+          "from": "green",
+          "to": "gray",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "has",
+            "place": "gray-string"
+          }
+        },
+        {
+          "from": "string",
+          "to": "ring",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "has",
+            "place": "green-ring"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start3-5",
+      "approval": "approved",
+      "text": "The bug is on the string.",
+      "pattern": "start3",
+      "patternWords": [
+        "string"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "start-blends",
+        "start3"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bug",
+        "relation": "on",
+        "place": "string"
+      },
+      "wrong": [
+        {
+          "from": "bug",
+          "to": "bee",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "on",
+            "place": "string"
+          }
+        },
+        {
+          "from": "string",
+          "to": "swing",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "on",
+            "place": "swing"
+          }
+        },
+        {
+          "from": "string",
+          "to": "stone",
+          "picture": {
+            "kind": "scene",
+            "who": "bug",
+            "relation": "on",
+            "place": "stone"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start3-6",
+      "approval": "approved",
+      "text": "The string is in the box.",
+      "pattern": "start3",
+      "patternWords": [
+        "string"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "start-blends",
+        "start3"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "string",
+        "relation": "in",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "string",
+          "to": "ring",
+          "picture": {
+            "kind": "scene",
+            "who": "ring",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "string",
+          "to": "stick",
+          "picture": {
+            "kind": "scene",
+            "who": "stick",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bowl",
+          "picture": {
+            "kind": "scene",
+            "who": "string",
+            "relation": "in",
+            "place": "bowl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start3-7",
+      "approval": "approved",
+      "text": "The boat is in the stream.",
+      "pattern": "start3",
+      "patternWords": [
+        "stream"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ea",
+        "oa",
+        "start3"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "boat",
+        "relation": "in",
+        "place": "stream"
+      },
+      "wrong": [
+        {
+          "from": "boat",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "in",
+            "place": "stream"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "bone",
+          "picture": {
+            "kind": "scene",
+            "who": "bone",
+            "relation": "in",
+            "place": "stream"
+          }
+        },
+        {
+          "from": "stream",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "boat",
+            "relation": "in",
+            "place": "tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start3-8",
+      "approval": "approved",
+      "text": "The red bike is on the street.",
+      "pattern": "start3",
+      "patternWords": [
+        "street"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "start-blends",
+        "ee",
+        "start3"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "red-bike",
+        "relation": "on",
+        "place": "street"
+      },
+      "wrong": [
+        {
+          "from": "red",
+          "to": "black",
+          "picture": {
+            "kind": "scene",
+            "who": "black-bike",
+            "relation": "on",
+            "place": "street"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "red-box",
+            "relation": "on",
+            "place": "street"
+          }
+        },
+        {
+          "from": "street",
+          "to": "beach",
+          "picture": {
+            "kind": "scene",
+            "who": "red-bike",
+            "relation": "on",
+            "place": "beach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start3-9",
+      "approval": "approved",
+      "text": "The dog can splash in the stream.",
+      "pattern": "start3",
+      "patternWords": [
+        "splash",
+        "stream"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "ea",
+        "start3"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-can-splash-in-stream"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-can-splash-in-stream"
+          }
+        },
+        {
+          "from": "splash",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-nap-in-stream"
+          }
+        },
+        {
+          "from": "stream",
+          "to": "mud",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-splash-in-mud"
+          }
+        }
+      ]
+    },
+    {
+      "id": "start3-10",
+      "approval": "approved",
+      "text": "The king can scrub the pig in the tub.",
+      "pattern": "start3",
+      "patternWords": [
+        "scrub"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ng",
+        "start-blends",
+        "start3"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "king-can-scrub-pig-in-tub"
+      },
+      "wrong": [
+        {
+          "from": "king",
+          "to": "queen",
+          "picture": {
+            "kind": "drawn",
+            "id": "queen-can-scrub-pig-in-tub"
+          }
+        },
+        {
+          "from": "scrub",
+          "to": "hug",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-can-hug-pig-in-tub"
+          }
+        },
+        {
+          "from": "pig",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "king-can-scrub-dog-in-tub"
+          }
+        }
+      ]
+    }
+  ]
+}

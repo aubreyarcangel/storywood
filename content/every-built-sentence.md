@@ -226,3 +226,92 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | It rained on the tent. | snowed, train, boat |
 | The duck played in the rain. | rested, tent |
 | The kid painted a tree. | planted, train |
+| The frog is in the stream. | tree |
+| The cat has a string. | ring, stick |
+| The bike is on the street. | kite, sand |
+| The bug is on the string. | swing, stone |
+| The string is in the box. | ring, stick, bowl |
+| The boat is in the stream. | bone, tub |
+| The dog can splash in the stream. | nap, mud |
+| The light is on the desk. | lime, leaf, bed |
+| The bat has a light. | kite, leaf |
+| The light is in the tent. | lime, loaf, tub |
+| The light is on the train. | lime, kite, truck |
+| The moth is on the light. | leaf, log |
+| The light is in the cave. | leaf, loaf, van |
+| The owl can play in the night. | nap, rain |
+| The kite is in the sky. | cake, bike, sink |
+| The fly is on my cake. | flag, bed |
+| The fly has a hat. | cup |
+| The owl is in the sky. | ship, sink |
+| The fly is on my hat. | hut |
+| The ball is in the sky. | bell, bowl, sink |
+| The fly is on the swing. | flag, slide |
+| The cow can dry my coat. | fold, boat |
+| The child is on the sled. | slide |
+| The king has a gold ring. | bell |
+| The child has a kite. | cake |
+| The gold bell is on the box. | ball, bed |
+| The queen has a gold dress. | drum |
+| The child is in the boat. | bus |
+| The crow has a gold crown. | cup |
+| The gold leaf is on the path. | loaf, bed |
+| The shark is in the car. | shell, cave |
+| The star is on the barn. | stick, sock, bed |
+| The pig has a scarf. | sock, shell |
+| The goat is in the barn. | coat, boat, bus |
+| The shark has a star. | scarf, stick |
+| The jar is on the cart. | star, couch |
+| The yarn is on the cart. | yam, star, bed |
+| The dog can bark at the star. | wink, car |
+| The stork has a fork. | flag, star |
+| The corn is on the porch. | cake, coat, path |
+| The horse is in the barn. | boat |
+| The stork is on the fort. | log |
+| The king has a horn. | corn, ham |
+| The fork is in the jar. | flag, corn, pail |
+| The horse is on the porch. | couch |
+| The corn is on the plate. | cake, loaf, plane |
+| The shark is in the store. | car |
+| The crab is on the shore. | sled, street |
+| The goat has two oars. | three, cars |
+| The shell is on the shore. | bell, shed |
+| The horse is in the store. | car, stream |
+| The boat is on the shore. | coat, ship |
+| The seal is on the board. | bed, bench |
+| The pig can snore in the store. | sing, car |
+| The cub can roar on the shore. | nap, shed |
+| The bird is on the fern. | barn |
+| The girl has a purse. | peach, pail |
+| The bird has a shirt. | shell, sock |
+| The nurse is on the porch. | bench |
+| The girl is on the bike. | bed |
+| The purse is in the car. | barn |
+| The fern is in the pot. | fork, corn, pail |
+| The donkey has a key. | kite, cake |
+| The candy is in the jar. | corn, key, car |
+| The jelly is on the plate. | shell, key, plane |
+| The key is on the desk. | kite, cake, bed |
+| The turkey is in the barn. | key, bath |
+| The key is in the purse. | candy, corn, pail |
+| The starfish has a cupcake. | cup, pancake |
+| The pancake is on the plate. | pan, cupcake, plane |
+| The snowman is on the porch. | path |
+| The popcorn is in the backpack. | corn, pancake, box |
+| The snowman has a raincoat. | cupcake, scarf |
+| The kid is in the sandbox. | bathtub |
+| The cow is in the bathtub. | sandbox |
+| The goose is on the moon. | mat |
+| The moose has a spoon. | broom, shell |
+| The broom is on the roof. | boot, raft |
+| The goose is in the pool. | bed |
+| The moose is on the stool. | slide, sled |
+| The spoon is in the bowl. | star, soap, boat |
+| The moon is in the sky. | kite, tree |
+| The goose is on the book. | block, bed |
+| The moose has a book. | boot, ball |
+| The book is on the stool. | boot, bike, sled |
+| The wool is in the box. | wheel, ball, boat |
+| The cook has a spoon. | star |
+| The wood is on the truck. | wheel, train |
+| The football is in the tree. | book, fork, tent |

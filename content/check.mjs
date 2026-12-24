@@ -21,7 +21,7 @@ const tokens = (text) => text.toLowerCase().replace(/[.,!?]/g, '').split(/\s+/);
 function spell(parts) {
   let quiet = '';
   let out = '';
-  for (const part of parts.map(letters)) {
+  for (const part of parts.filter((one) => one !== '|').map(letters)) {
     out += part.endsWith('_e') ? part[0] : part + quiet;
     quiet = part.endsWith('_e') ? 'e' : '';
   }
@@ -32,10 +32,21 @@ for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) =>
   expect(spell(parts.split(' ')) === word, `${word}: its parts spell ${spell(parts.split(' '))}`);
 }
 
+// Whether two words share their first word, as *snow, snowman, snowball* do, so that one move puts the second word on.
+const joinedTo = (before, word) => {
+  const [first, second] = words[word]?.split(' | ') ?? [];
+  return second && words[before]?.split(' | ')[0] === first;
+};
+
 // Whether a word has one of a pattern's spellings, where the pattern wants it. A spelling such as `f r` is a run of two.
 // The app does the same in src/content/uses.ts, so change both.
 function uses(p, word) {
-  const parts = words[word]?.split(' ').map((part) => part.split(':')[0]) ?? [];
+  if (p.joinsWords) return Boolean(words[word]?.includes('|'));
+  return Boolean(words[word]?.split(' | ').some((half) => halfUses(p, half)));
+}
+
+function halfUses(p, half) {
+  const parts = half.split(' ').map((part) => part.split(':')[0]);
   const added = parts.findIndex((part) => part.startsWith('+'));
   return p.graphemes.some((grapheme) => {
     const run = grapheme.split(' ');
@@ -61,7 +72,7 @@ function changes(a, b) {
 }
 
 // Letters a child may fairly pick for the same sound. "noze" is right by ear, so *nose* must not offer a z.
-const soundsLike = { c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'], ee: ['a'], ea: ['e'], ai: ['y', 'e'], ay: ['i', 'e'], oa: ['w', 'e'], oe: ['w', 'a'], a: ['o'] };
+const soundsLike = { igh: ['y', 'e'], y: ['i', 'e'], oo: ['u', 'e'], or: ['e', 'a', 'u'], ore: ['a', 'u'], oar: ['e', 'u'], er: ['i', 'u', 'o'], ir: ['e', 'u', 'o'], ur: ['e', 'i', 'o'], c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'], ee: ['a'], ea: ['e'], ai: ['y', 'e'], ay: ['i', 'e'], oa: ['w', 'e'], oe: ['w', 'a'], a: ['o'] };
 // After an s, p, t and k are said like b, d and g: *spell* sounds like "sbell".
 const afterS = { p: 'b', t: 'd', k: 'g', c: 'g', ck: 'g' };
 const endings = ['es', 'ed', 'ing'];
@@ -91,6 +102,7 @@ function spareTiles(word, tiles) {
 const taught = new Set('b c d f g h j k l m n p r s t v w x y z ll'.split(' '));
 for (const p of patterns) {
   // A pattern may teach a spelling's other sound too, such as the th of *this* (`th:dh`).
+  if (p.joinsWords) taught.add('|');
   for (const g of p.graphemes.flatMap((grapheme) => grapheme.split(' '))) [g, ...p.sounds.map((sound) => `${g}:${sound}`)].forEach((part) => taught.add(part));
   const known = (word) => words[word]?.split(' ').every((part) => part === 'se:s' || part === 's:z' || taught.has(part));
 
@@ -102,7 +114,8 @@ for (const p of patterns) {
   for (const { start, steps } of p.chains) {
     [start, ...steps.map((step) => step.word)].forEach((word, i, chain) => {
       expect(words[word], `${p.id}: chain word ${word} has no parts`);
-      const isEnding = endings.some((end) => word === chain[i - 1] + end || word + end === chain[i - 1]);
+      const isEnding = endings.some((end) => word === chain[i - 1] + end || word + end === chain[i - 1])
+        || (p.joinsWords && Boolean(joinedTo(chain[i - 1], word)));
       if (i) expect(isEnding || changes(chain[i - 1], word) === 1, `${p.id}: ${chain[i - 1]} to ${word} is not one letter`);
     });
     steps.forEach(({ word, decoy }, i) => {

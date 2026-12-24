@@ -18,10 +18,12 @@ The first run downloads the model (about 340 MB).
   earlier set and called the vowels, f, v and both th sounds weird. They were remade on 2026-12-24 and nobody has confirmed
   the new ones by ear. Least sure: `or`, then f and the th of *thin*, which this voice says almost alike.
 - **Letters and sounds inside a line** ("The s says zzz.") are spelled out in `pronounce.json`, or it reads them wrongly.
-  `{z}` puts the recorded letter sound there. A changed line needs its entry changed too. `{fr}` and `{st}` are two sounds said
-  fast, cut from *frog* and *nest*.
+  The letter I just before a full stop is read together with the stop, and what follows is doubled,
+  so write `[eye](/ˈI/).` there. `{z}` puts the recorded letter sound there. A changed line needs its entry changed too. `{fr}`, `{st}` and `{str}` are sounds said
+  fast, cut from *frog*, *nest* and *string*.
 - **Words on their own** can start with a hum or come out as a neighbour ("cane" as "tan"). `takes` in `pronounce.json` gives
-  such a word another speed, or `"after yes"`: it is said after "Yes.", and only the word is kept.
+  such a word another speed, or `"after yes"`: it is said after "Yes.",
+  and only the word is kept. `"after yes 0.8"` says it at that speed, for a word that loses its start the first way ("hook" as "k").
 - **Lines** can start with a hum too ("a-Spell nest."). `record.py` finds that and says the line after "Yes." instead, but only when
   it records: a line recorded before 2026-12-24 keeps its hum until its file is deleted. Lines take entries in `takes` as well.
   Where two words run together ("Make kit." as "Make it."), a comma after the first one in `lines` parts them.

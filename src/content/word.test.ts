@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { patternsIn } from './spellings'
+import { partsSpelled } from './uses'
 import { lettersOf, word } from './word'
 
 describe('word', () => {
@@ -30,6 +31,12 @@ describe('word', () => {
     expect(word('s n ow:oh').parts[2]?.sound).toBe('oh')
   })
 
+  it('knows where the second word begins in two words joined', () => {
+    expect(word('s u n | s e t')).toMatchObject({ text: 'sunset', secondWordAt: 3 })
+    expect(word('c u p | c a_e k').text).toBe('cupcake')
+    for (const bad of ['| s u n', 's u n |', 'a | b | c', 'c a_e | k']) expect(() => word(bad)).toThrow()
+  })
+
   it('refuses a spelling with no sound, and a quiet e with nowhere to land', () => {
     expect(() => word('c ae t')).toThrow('No sound for "ae"')
     expect(() => word('h o_e')).toThrow('quiet letter')
@@ -41,5 +48,23 @@ describe('patternsIn', () => {
     expect(patternsIn('shade')).toEqual(['sh', 'a_e'])
     expect(patternsIn('in')).toEqual(['short-vowels'])
     expect(patternsIn('said')).toEqual([])
+  })
+
+  it('counts a run only when every letter in it makes the sound that is taught', () => {
+    expect(patternsIn('kind')).toContain('old')
+    expect(patternsIn('wind')).not.toContain('old')
+  })
+})
+
+describe('partsSpelled in two words joined', () => {
+  it('gives the joining pattern the second word', () => {
+    expect(partsSpelled(word('s u n | s e t'), { graphemes: [], joinsWords: true })).toEqual([3, 4, 5])
+    expect(partsSpelled(word('s u n'), { graphemes: [], joinsWords: true })).toEqual([])
+  })
+
+  it('reads each half as a word of its own', () => {
+    expect(partsSpelled(word('s a n d | b o x'), { graphemes: ['n d'], where: 'end' })).toEqual([2, 3])
+    expect(partsSpelled(word('t r ee | t o p'), { graphemes: ['t'], where: 'start' })).toEqual([0, 3])
+    expect(partsSpelled(word('s u n | s e t'), { graphemes: ['n s'] })).toEqual([])
   })
 })

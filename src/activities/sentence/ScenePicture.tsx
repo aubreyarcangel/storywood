@@ -11,6 +11,8 @@ const drawn = import.meta.glob<string>('./pictures/*.webp', { eager: true, query
 const SAME_AS: Readonly<Record<string, string>> = {
   ship: 'toy-ship', he: 'man', 'red-robe': 'robe', 'red-rose': 'rose',
   ball: 'red-ball', belt: 'red-belt', boat: 'red-boat', bowl: 'red-bowl', coat: 'red-coat', dress: 'red-dress', flag: 'red-flag', lamp: 'tall-lamp', leaf: 'green-leaf', quilt: 'pink-quilt',
+  board: 'red-board', book: 'green-book', boot: 'red-boot', car: 'red-car', child: 'kid', light: 'red-light', scarf: 'red-scarf', string: 'green-string',
+  'gold-bell': 'bell', 'gold-crown': 'crown', 'gold-loaf': 'loaf', 'gold-ring': 'ring', 'green-lime': 'lime', 'red-bike': 'bike',
   'small-ball': 'red-ball', 'small-bell': 'bell', 'small-drum': 'drum', 'small-hat': 'hat',
 }
 const cutOut = (name: string) => pieceNamed(SAME_AS[name] ?? name)

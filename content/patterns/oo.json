@@ -1,0 +1,922 @@
+{
+  "id": "oo",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 41,
+  "grade": "2",
+  "label": "moon",
+  "spokenName": "o and o together.",
+  "clearing": "gliding-vowels",
+  "example": "moon",
+  "graphemes": [
+    "oo"
+  ],
+  "source": "Spell Book, where the owner approved it, without boom, tools and choose. New here: pool, roof, hoop, loop, scoop, stool, goose, moose, two word pairs, one chain and the sentences",
+  "lesson": {
+    "lines": [
+      "o and o together say oo, as in moon."
+    ],
+    "words": [
+      "moon",
+      "spoon",
+      "boot"
+    ]
+  },
+  "ruleBreakers": [
+    "door",
+    "floor"
+  ],
+  "otherSound": null,
+  "sounds": [
+    "oo"
+  ],
+  "words": [
+    "moon",
+    "soon",
+    "noon",
+    "spoon",
+    "zoo",
+    "boot",
+    "room",
+    "broom",
+    "food",
+    "cool",
+    "tool",
+    "pool",
+    "roof",
+    "tooth",
+    "hoop",
+    "loop",
+    "scoop",
+    "stool",
+    "goose",
+    "moose"
+  ],
+  "pairs": [
+    {
+      "word": "boot",
+      "other": "boat"
+    },
+    {
+      "word": "food",
+      "other": "feed"
+    },
+    {
+      "word": "moon",
+      "other": "man"
+    },
+    {
+      "word": "cool",
+      "other": "call"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "moon",
+        "others": [
+          "man",
+          "men",
+          "mine"
+        ]
+      },
+      {
+        "word": "boot",
+        "others": [
+          "boat",
+          "bat",
+          "bite"
+        ]
+      },
+      {
+        "word": "food",
+        "others": [
+          "feed",
+          "fed",
+          "found"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "moon",
+      "steps": [
+        {
+          "word": "noon",
+          "decoy": "f"
+        },
+        {
+          "word": "soon",
+          "decoy": "v"
+        },
+        {
+          "word": "spoon",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "pool",
+      "steps": [
+        {
+          "word": "cool",
+          "decoy": "n"
+        },
+        {
+          "word": "tool",
+          "decoy": "b"
+        },
+        {
+          "word": "stool",
+          "decoy": "d"
+        }
+      ]
+    },
+    {
+      "start": "room",
+      "steps": [
+        {
+          "word": "broom",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "hoop",
+      "steps": [
+        {
+          "word": "loop",
+          "decoy": "n"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "moon",
+      "tiles": [
+        "o",
+        "i",
+        "m",
+        "o",
+        "n"
+      ]
+    },
+    {
+      "word": "soon",
+      "tiles": [
+        "o",
+        "o",
+        "a",
+        "s",
+        "n"
+      ]
+    },
+    {
+      "word": "noon",
+      "tiles": [
+        "o",
+        "v",
+        "n",
+        "o",
+        "n"
+      ]
+    },
+    {
+      "word": "spoon",
+      "tiles": [
+        "d",
+        "n",
+        "o",
+        "s",
+        "o",
+        "p"
+      ]
+    },
+    {
+      "word": "zoo",
+      "tiles": [
+        "o",
+        "z",
+        "o",
+        "v"
+      ]
+    },
+    {
+      "word": "boot",
+      "tiles": [
+        "d",
+        "o",
+        "t",
+        "o",
+        "b"
+      ]
+    },
+    {
+      "word": "room",
+      "tiles": [
+        "y",
+        "o",
+        "m",
+        "r",
+        "o"
+      ]
+    },
+    {
+      "word": "broom",
+      "tiles": [
+        "o",
+        "o",
+        "m",
+        "b",
+        "k",
+        "r"
+      ]
+    },
+    {
+      "word": "food",
+      "tiles": [
+        "i",
+        "d",
+        "o",
+        "f",
+        "o"
+      ]
+    },
+    {
+      "word": "cool",
+      "tiles": [
+        "y",
+        "o",
+        "o",
+        "c",
+        "l"
+      ]
+    },
+    {
+      "word": "tool",
+      "tiles": [
+        "d",
+        "l",
+        "o",
+        "t",
+        "o"
+      ]
+    },
+    {
+      "word": "pool",
+      "tiles": [
+        "m",
+        "o",
+        "o",
+        "p",
+        "l"
+      ]
+    },
+    {
+      "word": "roof",
+      "tiles": [
+        "i",
+        "o",
+        "r",
+        "o",
+        "f"
+      ]
+    },
+    {
+      "word": "tooth",
+      "tiles": [
+        "h",
+        "y",
+        "o",
+        "t",
+        "t",
+        "o"
+      ]
+    },
+    {
+      "word": "hoop",
+      "tiles": [
+        "o",
+        "h",
+        "i",
+        "o",
+        "p"
+      ]
+    },
+    {
+      "word": "loop",
+      "tiles": [
+        "o",
+        "a",
+        "o",
+        "p",
+        "l"
+      ]
+    },
+    {
+      "word": "scoop",
+      "tiles": [
+        "a",
+        "o",
+        "o",
+        "p",
+        "s",
+        "c"
+      ]
+    },
+    {
+      "word": "stool",
+      "tiles": [
+        "l",
+        "s",
+        "o",
+        "o",
+        "t",
+        "k"
+      ]
+    },
+    {
+      "word": "goose",
+      "tiles": [
+        "o",
+        "g",
+        "o",
+        "s",
+        "v",
+        "e"
+      ]
+    },
+    {
+      "word": "moose",
+      "tiles": [
+        "o",
+        "o",
+        "m",
+        "e",
+        "s",
+        "d"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "oo-1",
+      "approval": "approved",
+      "text": "The goose is on the moon.",
+      "pattern": "oo",
+      "patternWords": [
+        "goose",
+        "moon"
+      ],
+      "needs": [
+        "short-vowels",
+        "oo"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "goose",
+        "relation": "on",
+        "place": "moon"
+      },
+      "wrong": [
+        {
+          "from": "goose",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "on",
+            "place": "moon"
+          }
+        },
+        {
+          "from": "goose",
+          "to": "moose",
+          "picture": {
+            "kind": "scene",
+            "who": "moose",
+            "relation": "on",
+            "place": "moon"
+          }
+        },
+        {
+          "from": "moon",
+          "to": "mat",
+          "picture": {
+            "kind": "scene",
+            "who": "goose",
+            "relation": "on",
+            "place": "mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oo-2",
+      "approval": "approved",
+      "text": "The moose has a spoon.",
+      "pattern": "oo",
+      "patternWords": [
+        "moose",
+        "spoon"
+      ],
+      "needs": [
+        "start-blends",
+        "oo"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "moose",
+        "relation": "has",
+        "place": "spoon"
+      },
+      "wrong": [
+        {
+          "from": "moose",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "has",
+            "place": "spoon"
+          }
+        },
+        {
+          "from": "spoon",
+          "to": "broom",
+          "picture": {
+            "kind": "scene",
+            "who": "moose",
+            "relation": "has",
+            "place": "broom"
+          }
+        },
+        {
+          "from": "spoon",
+          "to": "shell",
+          "picture": {
+            "kind": "scene",
+            "who": "moose",
+            "relation": "has",
+            "place": "shell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oo-3",
+      "approval": "approved",
+      "text": "The broom is on the roof.",
+      "pattern": "oo",
+      "patternWords": [
+        "broom",
+        "roof"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "oo"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "broom",
+        "relation": "on",
+        "place": "roof"
+      },
+      "wrong": [
+        {
+          "from": "broom",
+          "to": "bird",
+          "picture": {
+            "kind": "scene",
+            "who": "bird",
+            "relation": "on",
+            "place": "roof"
+          }
+        },
+        {
+          "from": "broom",
+          "to": "boot",
+          "picture": {
+            "kind": "scene",
+            "who": "boot",
+            "relation": "on",
+            "place": "roof"
+          }
+        },
+        {
+          "from": "roof",
+          "to": "raft",
+          "picture": {
+            "kind": "scene",
+            "who": "broom",
+            "relation": "on",
+            "place": "raft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oo-4",
+      "approval": "approved",
+      "text": "The goose is in the pool.",
+      "pattern": "oo",
+      "patternWords": [
+        "goose",
+        "pool"
+      ],
+      "needs": [
+        "short-vowels",
+        "oo"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "goose",
+        "relation": "in",
+        "place": "pool"
+      },
+      "wrong": [
+        {
+          "from": "goose",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "in",
+            "place": "pool"
+          }
+        },
+        {
+          "from": "goose",
+          "to": "moose",
+          "picture": {
+            "kind": "scene",
+            "who": "moose",
+            "relation": "in",
+            "place": "pool"
+          }
+        },
+        {
+          "from": "pool",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "goose",
+            "relation": "in",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oo-5",
+      "approval": "approved",
+      "text": "The moose is on the stool.",
+      "pattern": "oo",
+      "patternWords": [
+        "moose",
+        "stool"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "oo"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "moose",
+        "relation": "on",
+        "place": "stool"
+      },
+      "wrong": [
+        {
+          "from": "moose",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "on",
+            "place": "stool"
+          }
+        },
+        {
+          "from": "stool",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "moose",
+            "relation": "on",
+            "place": "slide"
+          }
+        },
+        {
+          "from": "stool",
+          "to": "sled",
+          "picture": {
+            "kind": "scene",
+            "who": "moose",
+            "relation": "on",
+            "place": "sled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oo-6",
+      "approval": "approved",
+      "text": "The spoon is in the bowl.",
+      "pattern": "oo",
+      "patternWords": [
+        "spoon"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ow",
+        "oo"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "spoon",
+        "relation": "in",
+        "place": "bowl"
+      },
+      "wrong": [
+        {
+          "from": "spoon",
+          "to": "star",
+          "picture": {
+            "kind": "scene",
+            "who": "star",
+            "relation": "in",
+            "place": "bowl"
+          }
+        },
+        {
+          "from": "spoon",
+          "to": "soap",
+          "picture": {
+            "kind": "scene",
+            "who": "soap",
+            "relation": "in",
+            "place": "bowl"
+          }
+        },
+        {
+          "from": "bowl",
+          "to": "boat",
+          "picture": {
+            "kind": "scene",
+            "who": "spoon",
+            "relation": "in",
+            "place": "boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oo-7",
+      "approval": "approved",
+      "text": "The cow has a red boot.",
+      "pattern": "oo",
+      "patternWords": [
+        "boot"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "oo"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cow",
+        "relation": "has",
+        "place": "red-boot"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "crow",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "has",
+            "place": "red-boot"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "green-boot"
+          }
+        },
+        {
+          "from": "boot",
+          "to": "boat",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "red-boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oo-8",
+      "approval": "approved",
+      "text": "The moon is in the sky.",
+      "pattern": "oo",
+      "patternWords": [
+        "moon"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "y_eye",
+        "oo"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "moon",
+        "relation": "in",
+        "place": "sky"
+      },
+      "wrong": [
+        {
+          "from": "moon",
+          "to": "man",
+          "picture": {
+            "kind": "scene",
+            "who": "man",
+            "relation": "in",
+            "place": "sky"
+          }
+        },
+        {
+          "from": "moon",
+          "to": "kite",
+          "picture": {
+            "kind": "scene",
+            "who": "kite",
+            "relation": "in",
+            "place": "sky"
+          }
+        },
+        {
+          "from": "sky",
+          "to": "tree",
+          "picture": {
+            "kind": "scene",
+            "who": "moon",
+            "relation": "in",
+            "place": "tree"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oo-9",
+      "approval": "approved",
+      "text": "The moose can sweep the room with a broom.",
+      "pattern": "oo",
+      "patternWords": [
+        "moose",
+        "room",
+        "broom"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "start-blends",
+        "ee",
+        "oo"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "moose-can-sweep-room-with-broom"
+      },
+      "wrong": [
+        {
+          "from": "moose",
+          "to": "mouse",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-can-sweep-room-with-broom"
+          }
+        },
+        {
+          "from": "room",
+          "to": "roof",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-can-sweep-roof-with-broom"
+          }
+        },
+        {
+          "from": "broom",
+          "to": "brush",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-can-sweep-room-with-brush"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oo-10",
+      "approval": "approved",
+      "text": "The goose can hop up to the moon.",
+      "pattern": "oo",
+      "patternWords": [
+        "goose",
+        "moon"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "oo"
+      ],
+      "trickyWords": [
+        "the",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goose-can-hop-up-to-moon"
+      },
+      "wrong": [
+        {
+          "from": "goose",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-hop-up-to-moon"
+          }
+        },
+        {
+          "from": "hop",
+          "to": "float",
+          "picture": {
+            "kind": "drawn",
+            "id": "goose-can-float-up-to-moon"
+          }
+        },
+        {
+          "from": "moon",
+          "to": "man",
+          "picture": {
+            "kind": "drawn",
+            "id": "goose-can-hop-up-to-man"
+          }
+        }
+      ]
+    }
+  ]
+}

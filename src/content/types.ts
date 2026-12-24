@@ -22,6 +22,8 @@ export interface WordPart {
 export interface Word {
   text: string
   parts: readonly WordPart[]
+  /** For two words in one, such as *sunset*: the place in `parts` where the second begins. */
+  secondWordAt?: number
 }
 
 export type PatternId = string

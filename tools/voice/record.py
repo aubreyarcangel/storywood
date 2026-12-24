@@ -41,8 +41,8 @@ TAKEN = {
     'zh': ('vˈɪʒən.', 810, 860, 420), 'm': ('hˈæm mˈæn.', 850, 915, 450),
     'n': ('fˈʌn nˈʌt.', 830, 1010, 450), 'ng': ('sˈɪŋ ˈɑn.', 805, 865, 450), 'l': ('bˈɛl lˈɪp.', 815, 880, 420),
     'r': ('kˈɑɹ ɹˈʌn.', 825, 885, 420), 'ks': ('bˈɑks.', 1035, 1240, 0), 'ch': ('mˈæʧ.', 1010, 1170, 0),
-    # Two sounds said fast, for the lines of the two blend lessons only.
-    'fr': ('fɹˈɑɡ.', 562, 795, 0), 'st': ('nˈɛst.', 915, 1180, 0),
+    # Two or three sounds said fast, for the lines of the blend lessons only.
+    'fr': ('fɹˈɑɡ.', 562, 795, 0), 'st': ('nˈɛst.', 915, 1180, 0), 'str': ('stɹˈɪŋ.', 575, 862, 0),
 }
 # Said for too short a time to hold that way, which buzzes. The breath in them is new noise with the same tone as the
 # voice's own: where that is (phrase, speed, start and end ms), and how loud. A sound with a hum in it has the hum as well.
@@ -260,6 +260,9 @@ class Speaker:
         take = self.pronounce['takes'].get(text)
         if take == 'after yes':
             return self.after_yes(phonemes, 0.88, after_first_pause if ' ' in text else after_pause)
+        if isinstance(take, str):
+            # "after yes 0.8": at that speed. The longest silence can be inside a word, before the k of "hook".
+            return self.after_yes(phonemes, float(take.removeprefix('after yes ')), after_first_pause)
         for speed in [take] if take else WORD_SPEEDS:
             audio = np.asarray(self.kokoro.create(phonemes, voice=VOICE, speed=speed, is_phonemes=True)[0], dtype=np.float32)
             if take or not STARTS_WITHOUT_VOICE.match(phonemes) or clean_start(audio):
