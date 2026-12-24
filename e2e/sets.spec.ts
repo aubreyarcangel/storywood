@@ -16,7 +16,7 @@ const sentences = [all, ...files].flatMap((file) => file.sentences)
 const DAY = '2026-01-01'
 
 /** A child who has met everything up to *all*, and every tricky word, so that only sentences come. `read` is how many of them were read at this pond. */
-async function openPond(page: Page, readAtPond = 0) {
+async function openPond(page: Page, readAtPond = 0, at = 'all') {
   const met = { metOn: DAY, metBy: 'lesson', finishedOn: DAY, practicedOn: DAY, steps: 0, gapFrom: DAY, passedCheck: false, wantsPractice: false, readings: [], misreadings: 0 }
   // Every word was asked for today, so none comes back between the sentences.
   const today = new Date().toLocaleDateString('en-CA')
@@ -25,7 +25,7 @@ async function openPond(page: Page, readAtPond = 0) {
     patterns: Object.fromEntries(files.filter(({ order }) => order <= all.order).map(({ id }) => [id, met])),
     sentences: {}, stories: {}, bookmarks: {},
     trickyWords: Object.fromEntries(words.map((word) => [word, today])),
-    readAtPond: { all: readAtPond },
+    readAtPond: { [at]: readAtPond },
   }
   const file = { app: 'storywood', version: 1, current: 'x', children: [{ id: 'x', name: 'Ada', addedOn: DAY, record }] }
   await page.addInitScript((text) => localStorage.getItem('storywood') ?? localStorage.setItem('storywood', text), JSON.stringify(file))
@@ -39,7 +39,12 @@ const dots = (page: Page) => page.locator('.trail li[data-done]')
 
 /** Reads or builds the sentence on the screen, wrong at first or not, and says which one it was. */
 async function answer(page: Page, missFirst = false): Promise<string> {
-  await expect(button(page, 'I read it!').or(page.locator('.word-tray'))).toBeVisible()
+  const ready = button(page, 'I read it!').or(page.locator('.word-tray'))
+  const card = page.locator('.tricky-word')
+  await expect(ready.or(card).first()).toBeVisible()
+  // A word that is new in this sentence is taught first.
+  if (await card.isVisible()) await next(page).click()
+  await expect(ready).toBeVisible()
   if (await page.locator('.word-tray').isVisible()) {
     const tray = (await page.locator('.word-tray .tile').allTextContents()).sort()
     // One word is extra.
@@ -136,4 +141,25 @@ test('a full pond stays full', async ({ page }) => {
   await next(page).click()
   await expect(page.locator('.end-pond .lily')).toHaveCount(7)
   await expect(page.locator('.end-pond .creature-changed')).toHaveCount(0)
+})
+
+test('a set begun on one lesson goes on when the pond opens on another, and turning a grade off takes no lily away', async ({ page }) => {
+  await giveVoice(page)
+  // Seven read while the pond was open on a first grade pattern: one lily, and two toward the next.
+  await openPond(page, 7, 'ff')
+  await page.goto('/#/')
+  await arrived(page)
+  const seeLilies = async () => {
+    await page.goto('/#/clearing/short-vowels')
+    await expect(page.locator('.wood-inside .lily')).toHaveCount(1)
+  }
+  await seeLilies()
+  await page.goto('/#/')
+  await arrived(page)
+  await page.getByRole('button', { name: 'First grade' }).click()
+  await seeLilies()
+  await expect(page.getByRole('button', { name: 'f f, l l, s s and z z.' })).toHaveCount(0)
+  await arrived(page)
+  await page.getByRole('button', { name: 'Sentences' }).click()
+  await expect(dots(page)).toHaveCount(2)
 })

@@ -3,7 +3,7 @@ import { findPattern, patterns, pieces, sentences } from '../../content'
 import { canBuild } from '../../content/building'
 import { patternsIn } from '../../content/spellings'
 import type { ClearingId, PatternId, Sentence } from '../../content/types'
-import { dayOf, hasMet, readInSet, SENTENCES_IN_A_SET, type ReadingRecord } from '../../record'
+import { dayOf, hasMet, SENTENCES_IN_A_SET, type PondView, type ReadingRecord } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
 import { Trail } from '../../ui/Trail'
 import { soundsOf } from '../../ui/useSoundOut'
@@ -26,19 +26,18 @@ import './sentence.css'
 interface Props extends ActivityProps {
   /** Where the child came from. Without it, the pattern they worked on last. */
   pattern?: PatternId
-  /** How many water lilies are on a clearing's pond. */
-  liliesAt(clearing: ClearingId): number
+  pondIn(clearing: ClearingId): PondView
 }
 
 /** Sentences to read and build, a set at a time. A set ends with a silly sentence, and then the child chooses whether to go on. */
-export function SentenceActivity({ record, report, onLeave, pattern, liliesAt }: Props) {
+export function SentenceActivity({ record, report, onLeave, pattern, pondIn }: Props) {
   // Fixed at the start, so that the whole visit is at one pond.
-  const [pond] = useState(() => pattern ?? workedOnLast(record) ?? patterns[0]?.id ?? '')
+  const [pond] = useState(() => (pattern && findPattern(pattern)?.id) ?? workedOnLast(record) ?? patterns[0]?.id ?? '')
   const clearing = findPattern(pond)?.clearing
-  const lilies = clearing ? liliesAt(clearing) : 0
+  const { lilies, readInSet } = clearing ? pondIn(clearing) : { lilies: 0, readInSet: 0 }
   const [liliesBefore, setLiliesBefore] = useState(lilies)
   // A child who left partway through a set goes on from there.
-  const [inSet, setInSet] = useState(() => readInSet(record, pond))
+  const [inSet, setInSet] = useState(readInSet)
   const [ending, setEnding] = useState<'silly' | 'done'>()
   // The record keeps days. This keeps the order within a day.
   const [readNow, setReadNow] = useState<readonly string[]>([])
@@ -46,6 +45,7 @@ export function SentenceActivity({ record, report, onLeave, pattern, liliesAt }:
   const latest = useRef(round)
   const [back, setBack] = useState(() => backBefore(round, record))
   const [turn, setTurn] = useState(0)
+  const answeredTurn = useRef<number>(undefined)
   const [silly, setSilly] = useState(false)
   // Reading and building take turns, and reading is first. A sentence that cannot be built is read, and building waits for the next.
   const [extra, setExtra] = useState<ExtraWord>()
@@ -85,6 +85,7 @@ export function SentenceActivity({ record, report, onLeave, pattern, liliesAt }:
   }
 
   function answered(answer: SentenceAnswered) {
+    answeredTurn.current = turn
     report({ ...answer, pond })
     setInSet(inSet + 1)
     setReadNow([...readNow, answer.sentence])
@@ -137,7 +138,7 @@ export function SentenceActivity({ record, report, onLeave, pattern, liliesAt }:
           sentence={round.sentence}
           extra={extra}
           // A child who made a silly sentence halfway starts this one over, but their first answer still stands.
-          onAnswer={(answer) => readNow.at(-1) !== answer.sentence && answered(answer)}
+          onAnswer={(answer) => answeredTurn.current !== turn && answered(answer)}
           onNext={next}
           onSilly={makeSilly}
         />
@@ -162,7 +163,8 @@ const backBefore = (round: Round | undefined, record: ReadingRecord) =>
 
 function begin(record: ReadingRecord, pattern: PatternId, readNow: readonly string[]): Round | undefined {
   const lastRead = new Map(Object.entries(record.sentences).map(([id, { lastReadOn }]) => [id, Date.parse(lastReadOn)]))
-  readNow.forEach((id, order) => lastRead.set(id, Date.now() + order))
+  // Later than any day, which in some time zones starts later than now.
+  readNow.forEach((id, order) => lastRead.set(id, Number.MAX_SAFE_INTEGER - readNow.length + order))
 
   const today = dayOf(new Date())
   const toRetry = new Set(

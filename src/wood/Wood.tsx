@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import type { Route } from '../app/route'
 import type { ClearingId, Pattern } from '../content/types'
-import { type Catalog, type Day, type ReadingRecord, mixFor, viewPattern } from '../record'
+import { type Catalog, type Day, type PondView, type ReadingRecord, mixFor, viewPattern } from '../record'
 import { mixLines, placeNames } from '../content/lines'
 import { clearingsIn } from './clearings'
 import { Lantern } from './Lantern'
@@ -19,15 +19,14 @@ interface WoodProps {
   all: readonly Pattern[]
   catalog: Catalog
   record: ReadingRecord
-  /** How many water lilies are on a clearing's pond. */
-  liliesAt: (clearing: ClearingId) => number
+  pondIn: (clearing: ClearingId) => PondView
   today: Day
   lantern: LanternSpot | undefined
   onGo: (route: Route) => void
 }
 
 /** The whole wood on one screen. The treehouse is there when it has stories. */
-export function Wood({ patterns, all, catalog, record, liliesAt, today, lantern, onGo }: WoodProps) {
+export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, onGo }: WoodProps) {
   const width = useWidth()
   const tall = isTall(width)
   const clearings = useMemo(() => clearingsIn(patterns), [patterns])
@@ -77,7 +76,7 @@ export function Wood({ patterns, all, catalog, record, liliesAt, today, lantern,
             ))}
             {!bare && (
               <g transform={inside.length > 1 ? 'translate(14 68) scale(.34)' : 'translate(104 36) scale(.4)'}>
-                <PondArt lilies={liliesAt(clearing)} />
+                <PondArt lilies={pondIn(clearing).lilies} />
               </g>
             )}
           </Tap>

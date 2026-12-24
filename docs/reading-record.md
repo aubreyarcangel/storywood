@@ -130,8 +130,9 @@ and it gives no scores.
 ## Sets of sentences
 
 Sentences come in sets of five. Then there is a silly sentence and "You did it!", and the child goes back to the wood or plays again. A set left partway
-goes on from there, on another day too. The record keeps one number for each pattern, how many sentences were read at its pond, and that number
-decides nothing but the marks and the water lilies (`docs/wood.md`). Joining two copies keeps the larger number.
+goes on from there, on another day too. The record keeps one number for each pattern: how many sentences were read while the pond was open on it.
+A pond adds up its patterns' numbers, so a set begun on one can end on another. They decide nothing but the marks and the water lilies
+(`docs/wood.md`). Joining two copies keeps the larger of each.
 
 Word Magic rested after ten. Five is design judgement: these sentences have pictures to choose from or words to put in order, and a pattern's
 ten make two sets. "Play again" brings the pattern's other sentences before any comes back.

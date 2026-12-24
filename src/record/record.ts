@@ -94,7 +94,7 @@ export interface ReadingRecord {
   trickyWordChecks?: Record<string, TrickyWordRecord>
   /** The day each word was first made from letters. It is the child's word book, and decides nothing else. */
   wordsMade?: Record<string, Day>
-  /** How many sentences have been read at each pattern's pond, again or not. Never goes down, so a set left partway goes on from there. */
+  /** How many sentences have been read at a pond while it was open on this pattern, again or not. Never goes down. `viewPond` adds them up. */
   readAtPond?: Record<PatternId, number>
   /** Checks and mixes done one after another, with no reading, lesson or practice since. It counts only on that day. */
   checksInARow?: ChecksInARow
@@ -148,7 +148,7 @@ export type RecordEvent =
       type: 'sentence answered'
       sentence: SentenceId
       answer: Answer
-      /** The pattern whose pond the child is at. Its own sentences come first there, and then others. */
+      /** The pattern the pond is open on. Its own sentences come first there, and then others. */
       pond?: PatternId
       /** After a miss: the patterns in the word that the chosen picture got wrong. */
       misread?: readonly PatternId[]
@@ -183,17 +183,21 @@ export function trickyWordRecord(record: ReadingRecord, word: string): TrickyWor
 
 export const hasMet = (record: ReadingRecord, pattern: PatternId): boolean => Object.hasOwn(record.patterns, pattern)
 
-/** How many sentences of the set the child is in are already read. */
-export const readInSet = (record: ReadingRecord, pond: PatternId): number => (own(record.readAtPond ?? {}, pond) ?? 0) % SENTENCES_IN_A_SET
+/** What a child sees of a pond that several patterns share. */
+export interface PondView {
+  lilies: number
+  /** How many sentences of the set the child is in are already read. */
+  readInSet: number
+}
 
 /**
- * How many water lilies are on the pond that these patterns share: the first for a sentence of theirs read right, and one for each set
- * finished there, whatever the answers were.
+ * One pond, by the patterns that share it. A set is five sentences read there, whichever patterns they were for and whatever the answers were.
+ * The first lily is for a sentence of theirs read right, and each set finished adds one.
  */
-export function liliesOn(record: ReadingRecord, catalog: Pick<Catalog, 'sentences'>, patterns: readonly PatternId[]): number {
+export function viewPond(record: ReadingRecord, catalog: Pick<Catalog, 'sentences'>, patterns: readonly PatternId[]): PondView {
   const first = catalog.sentences.some(({ id, home }) => patterns.includes(home) && own(record.sentences, id)?.rightOn) ? 1 : 0
-  const sets = patterns.reduce((sum, id) => sum + Math.floor((own(record.readAtPond ?? {}, id) ?? 0) / SENTENCES_IN_A_SET), 0)
-  return Math.min(MOST_LILIES, first + sets)
+  const read = patterns.reduce((sum, id) => sum + (own(record.readAtPond ?? {}, id) ?? 0), 0)
+  return { lilies: Math.min(MOST_LILIES, first + Math.floor(read / SENTENCES_IN_A_SET)), readInSet: read % SENTENCES_IN_A_SET }
 }
 
 export const hasMade = (record: ReadingRecord, word: string): boolean => Object.hasOwn(record.wordsMade ?? {}, word)
