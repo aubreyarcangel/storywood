@@ -297,7 +297,7 @@
         "t",
         "l",
         "s",
-        "o"
+        "r"
       ]
     },
     {
@@ -305,7 +305,7 @@
       "tiles": [
         "f",
         "s",
-        "r",
+        "n",
         "a",
         "t"
       ]
@@ -569,7 +569,7 @@
     },
     {
       "id": "end-blends-3",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The hen is in the nest.",
       "pattern": "end-blends",
       "patternWords": [
@@ -612,12 +612,12 @@
         },
         {
           "from": "nest",
-          "to": "net",
+          "to": "bed",
           "picture": {
             "kind": "scene",
             "who": "hen",
             "relation": "in",
-            "place": "net"
+            "place": "bed"
           }
         }
       ]

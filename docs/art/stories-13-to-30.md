@@ -140,7 +140,7 @@ Pig and the Wind. A round green hill with a sunny farmyard at its foot, the same
 - stories/pig-and-the-wind-5.png: beside the finished green gate, the goat hands the paint-splashed pig a strip of green cloth.
 - stories/pig-and-the-wind-6.png: the pig and the duck carry the log raft between them, and the duck holds out the pink flag to the pig. The pig is clean again.
 - stories/pig-and-the-wind-7.png: the pig, the hen, the goat and the duck rest on top of the hill. One leaf flies up off the pig's head, and all look at it, excited.
-- stories/pig-and-the-wind-8.png: the kite shoots up into the sky on its string, held by the pig. The hen, the goat and the duck cheer.
+- stories/pig-and-the-wind-8.png: the kite soars up into the sky on its string, held by the pig. The hen, the goat and the duck cheer.
 - stories/pig-and-the-wind-9.png: large in the sky: the kite with one long tail, on which are a red strip, a green strip and the pink flag, in that order. The four friends are small on the hill below.
 - stories/pig-and-the-wind-10.png: the pig, the hen, the goat and the duck hug on top of the hill, with the kite and its long tail flying above them.
 

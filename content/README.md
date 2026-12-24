@@ -32,6 +32,19 @@ with a happy puzzle, a surprise or a joke.
 **Keep talking to a minimum** (the owner, 2026-12-24). Quoted speech is harder for a new reader, so the pages tell what happens.
 New stories have no quoted speech up to lesson 22, and at most two short spoken lines after that. The first six stories came before this.
 
+`check.mjs` holds words to this with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that
+is kind after all, add the whole line to `allowed` there and say why. Add a word to the list whenever a read-through finds one it missed.
+
+### Read it through
+
+The list does not know what a line means. Read each new line, and look at or imagine each picture, right and wrong, and ask:
+
+- **Is anyone caught, stuck, cold, lost, left out, laughed at or told off?** *The hen is in the net* has no bad word, but the hen looks caught.
+- **Could a picture worry a child?** An animal asleep in a stream may not look asleep. An animal in a pan looks like dinner.
+- **Does a problem in a story feel like a game, and end well for everyone?**
+- **Does a word have a second meaning, or sound like a rude one**, said out loud or with one letter changed?
+- **What do the wrong answers say?** A child reads and sees those too.
+
 A sentence has its own `approval`, apart from its pattern's, and counts as a draft without one. The live site shows it only when both
 are approved. A sentence that changes, or whose pictures change, goes back to `draft`.
 
