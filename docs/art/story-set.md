@@ -6,6 +6,8 @@ each page, and the pictures the questions use. Run it after the wood's pictures 
 The pieces that only the sentences need are left out until the owner has approved the sentences. They are listed in
 `content/pieces.json`, and the pieces made here are reused there.
 
+The pictures are in `docs/art/stories/`. `npm run pictures` cuts them for the app, as `tools/pictures/sheets.ts` lists them.
+
 ```text
 Make 20 pictures for the Storywood app, save them in the repository aubreyarcangel/storywood, and open one pull request. Do all of it in one go without asking me questions. If something is unclear, choose sensibly and note it in the pull request.
 

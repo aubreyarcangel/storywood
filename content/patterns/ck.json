@@ -1,7 +1,8 @@
 {
   "id": "ck",
-  "approval": "draft",
+  "approval": "approved",
   "order": 7,
+  "grade": "K",
   "label": "ck",
   "spokenName": "c and k together.",
   "clearing": "short-vowels",
@@ -64,7 +65,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "duck",

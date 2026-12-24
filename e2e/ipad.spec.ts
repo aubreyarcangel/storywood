@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
+import { expectReadable } from './readable'
 
 /** What Safari leaves for a page on each device, from an iPad mini on its side to the smallest phone. */
 const SCREENS = [
@@ -35,7 +36,7 @@ const unreachable = (page: Page) =>
   })
 
 const PLACES = [
-  '#/', '#/children', '#/grown-ups', '#/starting-check', '#/clearing/short-vowels', '#/clearing/gliding-vowels',
+  '#/', '#/children', '#/grown-ups', '#/starting-check', '#/clearing/short-vowels', '#/clearing/gliding-vowels', '#/clearing/two-letters-one-sound', '#/clearing/magic-e',
   '#/pattern/short-a', '#/pattern/a_e', '#/sentences/short-a', '#/treehouse', '#/story/the-cake', '#/story/the-loud-cave',
 ]
 
@@ -48,6 +49,7 @@ for (const { name, ...size } of SCREENS) {
     const look = async (place: string) => {
       if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name} ${size.width} ${place.replace(/\W+/g, '-')}.png` })
       expect.soft(await unreachable(page), place).toEqual([])
+      await expectReadable(page, place)
     }
     for (const place of PLACES) {
       await page.goto(`/${place}`)
@@ -96,27 +98,43 @@ test('turning the iPad keeps the child where they are', async ({ page }) => {
   await expect.poll(() => unreachable(page)).toEqual([])
 })
 
+const setHidden = (page: Page, hidden: boolean) =>
+  page.evaluate((value) => {
+    Object.defineProperty(document, 'hidden', { value, configurable: true })
+    document.dispatchEvent(new Event('visibilitychange'))
+  }, hidden)
+
 test('a question cut off by locking the iPad is asked again when the child comes back', async ({ page }) => {
   const voice = await giveVoice(page)
-  const setHidden = (hidden: boolean) =>
-    page.evaluate((value) => {
-      Object.defineProperty(document, 'hidden', { value, configurable: true })
-      document.dispatchEvent(new Event('visibilitychange'))
-    }, hidden)
   await page.goto('/#/pattern/short-a')
   for (const word of ['cat', 'map', 'bag']) {
     await page.getByRole('button', { name: word, exact: true }).click()
     await expect(page.locator('[data-tapped]').filter({ has: page.getByRole('button', { name: word, exact: true }) })).toBeVisible()
   }
-  await setHidden(true)
+  await setHidden(page, true)
   const before = (await voice.spoken()).length
   await page.getByRole('button', { name: 'Next' }).click()
   await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
   await expect(page.locator('.word-card').first()).toHaveAttribute('aria-disabled', 'true')
   expect(await voice.spoken()).toHaveLength(before)
-  await setHidden(false)
+  await setHidden(page, false)
   await expect(page.locator('.word-card').first()).toHaveAttribute('aria-disabled', 'false')
   expect((await voice.spoken()).at(-1)).toMatch(/^Tap \w+\.$/)
+})
+
+test('a story question is asked again too', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.goto('/#/story/the-cake')
+  await page.getByRole('button', { name: 'Read by myself' }).click()
+  const finished = page.getByRole('button', { name: 'I read it!' })
+  while (!(await finished.isVisible())) await page.getByRole('button', { name: 'Next', exact: true }).click()
+  await setHidden(page, true)
+  await finished.click()
+  const question = (await page.locator('.story-ask h1').textContent())!
+  expect(await voice.spoken()).not.toContain(question)
+  await setHidden(page, false)
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe(question)
 })
 
 test('the first tap plays the recorded sounds, one after another', async ({ page, browserName }) => {

@@ -18,6 +18,10 @@ _Avoid_: Parent, teacher, admin
 One spelling-to-sound rule taught as a unit, such as magic e with o (*hope*) or *sh* (*ship*).
 _Avoid_: Page, lesson, skill, level
 
+**Grade**:
+Around when schools teach a pattern: kindergarten, first or second grade. The wood can show only the patterns of chosen grades.
+_Avoid_: Level, year
+
 **Activity**:
 One of the three kinds of practice: working with a pattern, reading and building a sentence, or reading a story.
 _Avoid_: Game, mode

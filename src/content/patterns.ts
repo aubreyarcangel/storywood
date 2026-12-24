@@ -1,13 +1,14 @@
 /** Reads `content/patterns/*.json`, and refuses to start the app on a word or sound that does not exist. */
 import { patternFiles } from './pattern-files'
 import { SOUNDS, VOWEL_SOUNDS, type SoundId } from './sounds'
-import { CLEARINGS, type Approval, type Pattern, type Picture, type Sentence, type TwoTries, type Word } from './types'
+import { CLEARINGS, GRADES, type Approval, type Pattern, type Picture, type Sentence, type TwoTries, type Word } from './types'
 import { spelled, spelledInSentence, trickyWord } from './spellings'
 
 interface WrittenPattern {
   id: string
   approval: string
   order: number
+  grade: string
   clearing: string
   label: string
   spokenName: string
@@ -49,6 +50,7 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   id: pattern.id,
   approval: approval(pattern.approval),
   clearing: oneOf(CLEARINGS, pattern.clearing),
+  grade: oneOf(GRADES, pattern.grade),
   label: pattern.label,
   spokenName: pattern.spokenName,
   example: spelled(pattern.example),

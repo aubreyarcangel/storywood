@@ -1,7 +1,8 @@
 {
   "id": "ng",
-  "approval": "draft",
+  "approval": "approved",
   "order": 11,
+  "grade": "1",
   "label": "ng",
   "spokenName": "n and g together.",
   "clearing": "two-letters-one-sound",
@@ -57,7 +58,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "rang",

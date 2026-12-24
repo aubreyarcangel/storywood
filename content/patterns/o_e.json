@@ -2,6 +2,7 @@
   "id": "o_e",
   "approval": "approved",
   "order": 5,
+  "grade": "1",
   "label": "o_e",
   "spokenName": "Magic e, with o.",
   "clearing": "magic-e",
@@ -72,7 +73,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "note",

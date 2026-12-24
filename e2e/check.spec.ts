@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { giveVoice } from './fakeVoice'
+import { expectReadable } from './readable'
 
 /** A child who finished short a long ago, so its first check is due. */
 async function seedDueCheck(page: Page) {
@@ -26,6 +27,7 @@ async function answerAll(page: Page, spoken: () => Promise<string[]>, slip = fal
     const kind = ['Tap', 'Make', 'Spell'][Math.floor(done / 2)]!
     const asks = async () => (await spoken()).filter((said) => said.startsWith(`${kind} `))
     await expect.poll(async () => (await asks()).length).toBe((done % 2) + 1)
+    await expectReadable(page, `a ${kind} question`)
     const word = (await asks()).at(-1)!.replace(/^\w+ (.*)\.$/, '$1')
     if (kind === 'Tap') {
       if (slip) {
@@ -55,6 +57,7 @@ test('a nest whose check is due opens it, and passing helps the creature grow', 
   await page.getByRole('button', { name: 'Short a', exact: false }).first().click()
   await answerAll(page, voice.spoken)
   await expect(page.getByRole('heading', { name: 'You remembered!' })).toBeVisible()
+  await expectReadable(page)
   await expect.poll(voice.spoken).toContain('You remembered!')
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-check-end.png` })
   expect(await shortA(page)).toMatchObject({ steps: 1, passedCheck: true })

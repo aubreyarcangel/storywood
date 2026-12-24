@@ -1,7 +1,8 @@
 {
   "id": "u_e",
-  "approval": "draft",
+  "approval": "approved",
   "order": 12,
+  "grade": "1",
   "label": "u_e",
   "spokenName": "Magic e, with u.",
   "clearing": "magic-e",
@@ -50,7 +51,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "cube",

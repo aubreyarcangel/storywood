@@ -1,7 +1,8 @@
 {
   "id": "ch",
-  "approval": "draft",
+  "approval": "approved",
   "order": 8,
+  "grade": "K",
   "label": "ch",
   "spokenName": "c and h together.",
   "clearing": "two-letters-one-sound",
@@ -64,7 +65,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "chip",
