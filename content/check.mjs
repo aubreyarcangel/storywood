@@ -47,12 +47,23 @@ function changes(a, b) {
   return row[b.length];
 }
 
+// Letters a child may fairly pick for the same sound. "noze" is right by ear, so *nose* must not offer a z.
+const soundsLike = { c: 'k', k: 'c', s: 'z' };
+function alsoRight(word) {
+  return words[word].split(' ').flatMap((part) => {
+    const [spelling, sound] = part.split(':');
+    if (spelling === 'ou') return ['w'];
+    if (spelling === 'ow') return ['u'];
+    if (spelling === 's' && sound !== 'z') return [];
+    return soundsLike[spelling] ?? [];
+  });
+}
+
 const taught = new Set('b c d f g h j k l m n p r s t v w x y z ll'.split(' '));
 for (const p of patterns) {
   // A pattern may teach a spelling's other sound too, such as the th of *this* (`th:dh`).
   for (const g of p.graphemes) [g, ...p.sounds.map((sound) => `${g}:${sound}`)].forEach((part) => taught.add(part));
-  const known = (word) => words[word]?.split(' ').every((part) => part === 'se:s' || part === 's:z' || taught.has(part) ||
-    (['ch', 'th'].includes(part) && p.words.includes(word)));
+  const known = (word) => words[word]?.split(' ').every((part) => part === 'se:s' || part === 's:z' || taught.has(part));
 
   expect(new Set(p.words).size === p.words.length, `${p.id}: a word is listed twice`);
   for (const word of p.words) {
@@ -63,6 +74,11 @@ for (const p of patterns) {
     [start, ...steps.map((step) => step.word)].forEach((word, i, chain) => {
       expect(words[word], `${p.id}: chain word ${word} has no parts`);
       if (i) expect(changes(chain[i - 1], word) === 1, `${p.id}: ${chain[i - 1]} to ${word} is not one letter`);
+    });
+    steps.forEach(({ word, decoy }, i) => {
+      const before = i ? steps[i - 1].word : start;
+      const put = [...word].find((letter, at) => letter !== before[at]);
+      expect(!(soundsLike[put] === decoy && alsoRight(word).includes(decoy)), `${p.id}: ${decoy} could be right by ear in ${word}`);
     });
   }
   for (const { word, others } of p.closeWords?.sets ?? []) {
@@ -79,6 +95,8 @@ for (const p of patterns) {
     [...word].forEach((letter) => left.splice(left.indexOf(letter), left.includes(letter) ? 1 : 0));
     expect(p.words.includes(word) && left.length === 1 && tiles.length === word.length + 1,
       `${p.id}: the tiles for ${word} are not its letters and one more`);
+    const either = tiles.find((tile) => alsoRight(word).includes(tile));
+    expect(!either, `${p.id}: ${either} could be right by ear in ${word}`);
     expect(!tiles.join('').startsWith(word), `${p.id}: the tiles for ${word} already spell it`);
   }
 
