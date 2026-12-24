@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { emptySpace, line } from '../../content/lines'
 import type { Pattern, SpellingWord } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
@@ -8,6 +8,7 @@ import { usePrompt } from '../../ui/usePrompt'
 import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
+import { sayYes } from './sayYes'
 import { isSpelled, nextTile, startSpelling, tryTile } from './spelling'
 import type { QuestionProps } from './types'
 import { whyNot } from './whyNot'
@@ -22,6 +23,7 @@ interface Props extends QuestionProps {
 export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer, onSolved, onDone, onSkip }: Props) {
   const [spelling, setSpelling] = useState(() => startSpelling(word.text, tiles))
   const [justMissed, setJustMissed] = useState<number | null>(null)
+  const board = useRef<HTMLDivElement>(null)
   const spelled = isSpelled(spelling)
   const { heard, unheard, ask } = usePrompt([sayLine(line('spellAsk', word))], spelled)
 
@@ -42,13 +44,14 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
     if (!isSpelled(after)) return
     if (after.misses === 0) onAnswer?.('right')
     onSolved?.()
-    if ((await say(sayLine(line('yes', word)))) !== 'cut') onDone()
+    if ((await sayYes(word, board.current, 'cheer')) !== 'cut') onDone()
   }
 
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} disabled={spelled} />
       <div
+        ref={board}
         className="board reading"
         data-drop
         data-made={spelled || undefined}

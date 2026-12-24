@@ -56,6 +56,7 @@ stories. A miss can bring a pattern back for practice. It never takes away anyth
 - The first answer is the one that counts, and a question the child could not hear is not scored.
 - A question not yet answered is asked again when the child comes back to the app, such as after the iPad was locked.
 - No timers.
+- A right answer about a word gets a few small sparkles and one soft note, and in pairs and spelling a short word too. The warm-up from earlier patterns and the starting check have none of it. It is no bigger, longer or more frequent than in Spell Book, because the owner likes how subtle it is there. The lesson never waits for it, and with less motion set on the device nothing moves.
 - Tricky words are taught before they are needed.
 - The owner reads everything a child will read, see or hear before a child does. Nothing is made up while the app runs.
 - A child can do everything alone.

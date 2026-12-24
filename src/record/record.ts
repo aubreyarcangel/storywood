@@ -38,11 +38,23 @@ export interface PatternRecord {
   /** How many decided checks there have been, so that each can ask about other words. */
   checks?: number
   /** Where a sitting stopped partway: how many steps after the lesson were done, and on which day. */
-  place?: { on: Day; stepsDone: number }
+  place?: { on: Day } & Place
   wantsPractice: boolean
   /** Sentences and stories read right since the next check fell due. */
   readings: string[]
   misreadings: number
+}
+
+export interface Place {
+  stepsDone: number
+  /** Questions missed so far in that sitting. Nothing in the record is worth less for them. */
+  misses?: Misses
+}
+
+/** Questions a child missed at first in one sitting of a pattern: among its pairs, and in its chains. */
+export interface Misses {
+  pair: number
+  chain: number
 }
 
 export interface SentenceRecord {
@@ -95,7 +107,7 @@ export type RecordEvent =
   /** The lesson step is over. Send it then, so that stopping halfway loses nothing. */
   | { type: 'pattern taught'; pattern: PatternId }
   /** A step after the lesson is done. Finishing the pattern clears it. */
-  | { type: 'pattern paused'; pattern: PatternId; stepsDone: number }
+  | ({ type: 'pattern paused'; pattern: PatternId } & Place)
   /** Every step is done, the first time or again. Do not also report the sentence at the end of the lesson. */
   | { type: 'pattern finished'; pattern: PatternId }
   /** Send only when the child reached the end of the check. */
@@ -171,10 +183,10 @@ export function isCheckDue(pattern: PatternRecord, today: Day): boolean {
   )
 }
 
-/** How many steps after the lesson are done, if the child stopped partway today. Another day starts from the beginning. */
-export function placeIn(record: ReadingRecord, id: PatternId, today: Day): number | undefined {
+/** How many steps after the lesson are done, and what was missed, if the child stopped partway today. Another day starts from the beginning. */
+export function placeIn(record: ReadingRecord, id: PatternId, today: Day): Place | undefined {
   const place = own(record.patterns, id)?.place
-  return place?.on === today ? place.stepsDone : undefined
+  return place?.on === today ? place : undefined
 }
 
 /** How many checks the child has just done with nothing else between them. */
@@ -210,9 +222,10 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       })
 
     case 'pattern paused': {
+      const { stepsDone, misses } = event
       const before = own(record.patterns, event.pattern)
       return before
-        ? withPattern(record, event.pattern, { ...before, place: { on: today, stepsDone: event.stepsDone } })
+        ? withPattern(record, event.pattern, { ...before, place: { on: today, stepsDone, ...(misses && { misses }) } })
         : record
     }
 

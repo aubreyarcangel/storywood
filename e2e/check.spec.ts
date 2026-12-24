@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { watchCelebrations } from './celebrations'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
 
@@ -65,8 +66,11 @@ test('a nest whose check is due opens it, and passing helps the creature grow', 
   await seedDueCheck(page)
   await page.goto('/#/clearing/short-vowels')
   await openNest(page)
+  const seen = await watchCelebrations(page)
   await answerAll(page, voice.spoken)
   await expect(page.getByRole('heading', { name: 'You remembered!' })).toBeVisible()
+  // Two pairs, two words made in a chain and two spelled. Only the chain goes without a word.
+  expect((await seen.celebrations()).map(({ word }) => word !== null)).toEqual([true, true, false, false, true, true])
   await expectReadable(page)
   await expect.poll(voice.spoken).toContain('You remembered!')
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-check-end.png` })

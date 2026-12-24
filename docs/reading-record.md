@@ -86,6 +86,8 @@ plays only 10 minutes, five days a week, would spend about half of it in checks 
 
 A pattern stopped partway goes on from the same step for the rest of that day. On a later day it starts from the warm-up and the
 lesson again, because by then they are worth hearing again. What was learned is kept either way.
+The words that break the rule show only after a lesson that went well: at most one question missed in the pairs, and one in the chains, as
+in Spell Book. Those misses are kept with the place, for that sitting only, and cost nothing else.
 
 These limits shape only what the lantern lights. A child can always choose anything that shows, except the check of a pattern the lantern offers as practice (rule 9). Turning a grade off in the wood
 (`docs/wood.md`) hides its patterns, and the lantern then passes over them and their sentences. What was done today still counts

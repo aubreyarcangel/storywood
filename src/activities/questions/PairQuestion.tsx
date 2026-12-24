@@ -7,7 +7,7 @@ import { NextButton } from '../../ui/NextButton'
 import { usePrompt } from '../../ui/usePrompt'
 import { useSoundOut } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
-import { say } from '../../voice/voice'
+import { sayYes } from './sayYes'
 import type { QuestionProps } from './types'
 
 interface Props extends QuestionProps {
@@ -18,17 +18,19 @@ interface Props extends QuestionProps {
   lit?: Pattern | undefined
   /** What the letters of the other word do. A child who taps it hears this. */
   why?: string | undefined
+  /** Goes without the sparkles, the note and the short word. */
+  quiet?: boolean
 }
 
 /** Hear a word, and tap it. */
-export function PairQuestion({ shown, asked, lit, why, onAnswer, onSolved, onDone, onSkip }: Props) {
+export function PairQuestion({ shown, asked, lit, why, quiet = false, onAnswer, onSolved, onDone, onSkip }: Props) {
   const { sounding, soundOut, settle } = useSoundOut()
   const [wrong, setWrong] = useState<readonly string[]>([])
   const missed = wrong.length > 0
   const [found, setFound] = useState(false)
   const { heard, unheard, ask } = usePrompt([sayLine(line('pairAsk', asked))], found)
 
-  async function choose(word: Word) {
+  async function choose(word: Word, card: Element) {
     if (!heard || found) return
     const right = word.text === asked.text
     if (!missed) onAnswer?.(right ? 'right' : 'missed')
@@ -36,7 +38,7 @@ export function PairQuestion({ shown, asked, lit, why, onAnswer, onSolved, onDon
       setFound(true)
       onSolved?.()
       settle()
-      if ((await say(sayLine(line('yes', asked)))) !== 'cut') onDone()
+      if ((await sayYes(asked, card, quiet ? 'quiet' : 'cheer')) !== 'cut') onDone()
       return
     }
     setWrong([...wrong, word.text])
@@ -59,7 +61,7 @@ export function PairQuestion({ shown, asked, lit, why, onAnswer, onSolved, onDon
               data-wrong={wrong.includes(word.text) || undefined}
               data-hinted={(isAsked && missed && !found) || undefined}
               aria-disabled={!heard}
-              onClick={() => void choose(word)}
+              onClick={({ currentTarget }) => void choose(word, currentTarget)}
             >
               <Letters word={word} lit={missed || found ? lit : undefined} sounding={isAsked ? sounding : null} />
             </button>

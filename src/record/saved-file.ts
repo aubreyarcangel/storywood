@@ -1,6 +1,6 @@
 import { GRADES, type Grade } from '../content/types'
 import { earlier, isDay, type Day } from './day'
-import type { ChecksInARow, PatternRecord, ReadingRecord, SentenceRecord, StoryRecord, TrickyWordRecord } from './record'
+import type { ChecksInARow, Misses, PatternRecord, ReadingRecord, SentenceRecord, StoryRecord, TrickyWordRecord } from './record'
 
 /** Raise this when an older app could not read what a newer one writes, and teach `readFile` the older shape. */
 const VERSION = 1
@@ -151,7 +151,12 @@ function patternRecord(value: unknown): PatternRecord {
 
 function place(value: unknown): PatternRecord['place'] {
   const raw = object(value)
-  return { on: day(raw.on), stepsDone: count(raw.stepsDone) }
+  return { on: day(raw.on), stepsDone: count(raw.stepsDone), ...(raw.misses !== undefined && { misses: misses(raw.misses) }) }
+}
+
+function misses(value: unknown): Misses {
+  const raw = object(value)
+  return { pair: count(raw.pair), chain: count(raw.chain) }
 }
 
 function sentenceRecord(value: unknown): SentenceRecord {
