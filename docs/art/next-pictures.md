@@ -28,6 +28,7 @@ or left out.
 
 - Work on the branch `art/next-pictures`. If it exists, carry on from it. If not, start it from `claude/project-thread-nlkaau`.
 - Every path below is inside `docs/art/`. A picture is finished when its file is there and pushed. Make only what is missing, in the order below.
+- These instructions can change between runs. Read the newest copy on `claude/project-thread-nlkaau`, even if your branch has an older one. Check the story pages and sentence pictures that are already made against "Keep every scene plain", and make again any that break it.
 - Commit and push after every group, so that nothing is lost if you are stopped.
 - At the end of the first run, finished or not, open one pull request from `art/next-pictures` into `claude/project-thread-nlkaau`. On later runs, update it. Do not merge it.
 - Change nothing else in the repository.
