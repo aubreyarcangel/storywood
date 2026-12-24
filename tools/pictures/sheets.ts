@@ -370,6 +370,8 @@ export const sets: readonly PictureSet[] = [
       'cards/a_start-8': ['dog-ran-around-tree', 'frog-ran-around-tree', 'dog-ran-up-tree', 'dog-ran-around-tent'],
       'cards/a_start-9': ['bee-can-fly-around-rose', 'crow-can-fly-around-rose', 'bee-can-fly-under-rose', 'bee-can-fly-around-bell'],
       'cards/a_start-10': ['mouse-ran-across-bridge', 'moose-ran-across-bridge', 'mouse-ran-under-bridge', 'mouse-ran-across-beach'],
+      'cards/le-9': ['turtle-and-frog-paddle-boat', 'tiger-and-frog-paddle-boat', 'turtle-and-fox-paddle-boat', 'turtle-and-frog-paint-boat'],
+      'cards/le-10': ['turtle-can-juggle-balls', 'beetle-can-juggle-balls', 'turtle-can-kick-balls', 'turtle-can-juggle-bells'],
     },
     scenes: made('sentences'),
     sceneWidth: 560,
