@@ -72,7 +72,7 @@ it.each(allSentences.map((sentence) => [sentence.id, sentence] as const))('%s ne
   const orderOf = (id: string) => allPatterns.findIndex((one) => one.id === id)
   const tricky = trickyWords.map(({ word }) => word.text.toLowerCase())
   const plain = words.map(({ text }) => text.toLowerCase()).filter((text) => !tricky.includes(text))
-  const used = new Set([pattern, ...plain.flatMap(patternsIn)])
+  const used = new Set([pattern, ...plain.flatMap((text) => patternsIn(text, pattern))])
   expect(needs.filter((id) => !used.has(id)), 'listed, but not used').toEqual([])
   expect([...used].filter((id) => !needs.includes(id) && orderOf(id) <= orderOf(pattern)), 'used, but not listed').toEqual([])
 })

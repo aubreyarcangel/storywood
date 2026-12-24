@@ -6,7 +6,7 @@ import { stories } from '../content/stories'
 import { openSaving, type Catalog } from '../record'
 
 /** The patterns in the words that the wrong pictures change. */
-const patternsAsked = ({ wrong }: Sentence): PatternId[] => [...new Set(wrong.flatMap(({ from }) => patternsIn(from)))]
+const patternsAsked = ({ pattern, wrong }: Sentence): PatternId[] => [...new Set(wrong.flatMap(({ from }) => patternsIn(from, pattern)))]
 
 /** What the rules read of the content. */
 export const catalog: Catalog = {
