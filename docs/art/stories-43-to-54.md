@@ -12,12 +12,13 @@ On `claude/project-thread-a5vs6w`:
 - Dog, cow or frog: `stories/animals-1.png`. Pig or fox: `stories/animals-2.png`. Bug: `stories/things-3.png`. Snake: `stories/things-4.png`.
 - Owl: the grown one in `wood/creature-owl.png`. Duck, goat, hedgehog or camel: the grown one, on the right, in `creatures/creature-duck.png`, `creatures/creature-goat.png`, `creatures/creature-hedgehog.png` or `creatures/creature-camel.png`.
 
-On `claude/project-thread-a0t8do`, made for the lessons:
+On `claude/project-thread-a0t8do`, one thing to a file, in `pieces/singles/`:
 
-- Fawn, newt, two mice, giraffe, rabbit or tiger: the grown one in `creatures/creature-fawn.png`, `creatures/creature-newt.png`, `creatures/creature-mice.png`, `creatures/creature-giraffe.png`, `creatures/creature-rabbit.png` or `creatures/creature-tiger.png`.
-- Hawk, gerbil or kitten: `pieces/animals-6.png`. Robot: `pieces/people-4.png`.
-- Blue suit: `pieces/colors-16.png`. Pie or cookie: `pieces/colors-17.png`. Gold badge: `pieces/colors-18.png`. Fudge: `pieces/colors-19.png`. Orange or red mitten: `pieces/colors-20.png`. Muffin: `pieces/asleep-2.png`.
-- Ice or bridge: `places/more-9.png`. Red wagon or log cabin: `places/more-10.png`.
+- Fawn: `pieces/singles/creature-fawn.png`. Newt: `pieces/singles/creature-newt.png`. The two mice: `pieces/singles/creature-mice.png`. Giraffe: `pieces/singles/creature-giraffe.png`. Rabbit: `pieces/singles/creature-rabbit.png`. Tiger: `pieces/singles/creature-tiger.png`.
+- Hawk: `pieces/singles/hawk.png`. Gerbil: `pieces/singles/gerbil.png`. Kitten: `pieces/singles/kitten.png`. Robot: `pieces/singles/robot.png`.
+- Blue suit: `pieces/singles/blue-suit.png`. Gold badge: `pieces/singles/gold-badge.png`. Muffin: `pieces/singles/muffin.png`. Red wagon: `pieces/singles/wagon.png`.
+
+With no picture yet, so follow the words: pie, cookie, fudge, orange, red mitten, ice, bridge and cabin.
 
 On the cut-out sheet below: the long green sock, the magic hat and the basket with a lid.
 
@@ -25,7 +26,7 @@ If a sheet for an animal or a person is missing, leave out the pages that need i
 
 ## The cut-out sheet
 
-- stories/friends-43.png: 1536 x 1024 on a plain pure white background, no scenery and no shadow on it. Three things in one row, well apart, not touching, nothing cropped, with complete, crisp outlines and no loose fibers. On the left, one very long, thin, spruce green knitted sock, laid out in a gentle curve, with one square red felt patch near its toe. In the middle, a tall black felt top hat with a mustard band, standing on its brim. On the right, a big, round woven basket with a flat woven lid on it, shut, and no handle.
+- stories/friends-43.png: 1536 x 1024 on a plain pure white background, no scenery and no shadow on it. Three things in one row, well apart, not touching, nothing cropped, with complete, crisp outlines and no loose fibers. On the left, one very long, thin, spruce green knitted sock, laid out in a gentle curve, with one square red felt patch near its toe. In the middle, a tall black felt top hat with a mustard band, standing on its brim. On the right, a big, round woven basket with a flat woven lid on it, shut, and no handle, like `pieces/singles/basket.png` but with the lid.
 
 ## The pages
 
