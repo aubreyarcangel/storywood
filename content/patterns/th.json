@@ -60,6 +60,35 @@
       "other": "mat"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "bath",
+        "others": [
+          "both",
+          "bat",
+          "back"
+        ]
+      },
+      {
+        "word": "math",
+        "others": [
+          "moth",
+          "mash",
+          "mat"
+        ]
+      },
+      {
+        "word": "thick",
+        "others": [
+          "tick",
+          "kick",
+          "chick"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "bath",

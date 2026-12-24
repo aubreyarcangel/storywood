@@ -49,6 +49,35 @@
       "other": "tube"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "cube",
+        "others": [
+          "cub",
+          "cob",
+          "cab"
+        ]
+      },
+      {
+        "word": "tune",
+        "others": [
+          "tone",
+          "ten",
+          "tan"
+        ]
+      },
+      {
+        "word": "cute",
+        "others": [
+          "cut",
+          "cot",
+          "cat"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "cub",

@@ -72,6 +72,35 @@
       "other": "fine"
     }
   ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "bike",
+        "others": [
+          "bake",
+          "back",
+          "book"
+        ]
+      },
+      {
+        "word": "ride",
+        "others": [
+          "rid",
+          "red",
+          "rod"
+        ]
+      },
+      {
+        "word": "bite",
+        "others": [
+          "bit",
+          "bat",
+          "but"
+        ]
+      }
+    ]
+  },
   "chains": [
     {
       "start": "kit",
