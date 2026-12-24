@@ -50,7 +50,7 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 Make these again even though their files exist. Attach the picture that exists as a reference, keep everything that is not mentioned, and save the
 new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", and leave out what is already listed there.
 
-- stories/friends-31.png: change only the chimney of the cake house. Make it one plain, rounded, glossy pink candy chimney, as shiny and chunky as the red candy key, sitting snugly on the icing roof, with no stripes and nothing white on top. Keep everything else exactly as it is, the yellow, blue and pink bulbs too. Make this before any page of The Sticky Key.
+Nothing right now. Go straight on to the new pictures.
 
 **Attach the picture from the newest `claude/project-thread-hkrwsv`**, not the one on your own branch, for these and for every page of a story that is part made: some were corrected there. Bring in that branch first: `git merge FETCH_HEAD`.
 
