@@ -9,7 +9,9 @@
   --ink: #152c25;
   --ink-soft: #3b534c;
   --lantern: #f5bb3d;
-  /* The same, see-through. Written out because Safari 15 cannot mix colors. */
+  /* Brighter, to stand out on grass. */
+  --lantern-bright: #ffd34f;
+  /* The lantern's color, see-through. Written out because Safari 15 cannot mix colors. */
   --lantern-glow: rgb(245 187 61 / 35%);
   --pattern: #7d1f52;
   --right: #23683f;

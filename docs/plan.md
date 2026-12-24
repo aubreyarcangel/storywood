@@ -24,7 +24,7 @@ One wood that a child wanders through, three activities, and one reading record 
 2. Lesson.
 3. Warm-up pair.
 4. Word chain (*hop, hope, rope*).
-5. Read the words aloud, tapping each to check it.
+5. Read the words aloud, tapping each to check it. A golden outline goes around the word while the child tries it, and it can be tapped once the outline is whole.
 6. Spell with chunky wooden letter tiles.
 7. *New:* read one sentence that uses the pattern.
 
