@@ -1,8 +1,9 @@
 # The pictures for the stories in lessons 55 to 66
 
-One cut-out sheet and ten pages for each of four stories: **41 images**. The owner has approved the words, which are in `content/stories/`.
-Two more stories, The Big Trade and No Knocking!, join this list when their new words are approved. How to work, the look, the rules, the checks and
-how to finish are in `docs/art/stories-13-to-30.md`, and hold here too. Everyone is an animal.
+One cut-out sheet, then ten pages for each of six stories: **61 images**. Everyone is an animal. The owner has approved the words, which are in
+`content/stories/`. How to work, the look, the rules, the checks and how to finish are in `docs/art/stories-13-to-30.md`, and hold here too.
+
+**Make the first 41 now. The last 20, under "Wait with these", must not be made yet.**
 
 ## References
 
@@ -19,7 +20,7 @@ If a sheet for an animal is missing, leave out the pages that need it. If one fo
 
 ## The cut-out sheet
 
-- stories/friends-55.png: 1536 x 1024 on a plain pure white background, no scenery and no shadow on it. Two things in one row, well apart, not touching, nothing cropped, with complete, crisp outlines and no loose fibers. On the left, a small, chubby pink felt worm with soft rings, pink cheeks and a stitched smile, half sitting up, no arms and no legs. On the right, a small, chunky tractor seen from the side, painted silver gray, with an open seat, two big back wheels, two small front wheels and a tow hook at the back.
+- stories/friends-55.png: 1536 x 1024 on a plain pure white background, no scenery and no shadow on it. Two things in one row, well apart, not touching, nothing cropped, with complete, crisp outlines and no loose fibers. On the left, a small, round pink felt worm with soft rings, pink cheeks and a stitched smile, half sitting up, no arms and no legs. On the right, a small, chunky tractor seen from the side, painted silver gray, with an open seat, two big back wheels, two small front wheels and a tow hook at the back.
 
 ## The pages
 
@@ -72,3 +73,33 @@ The Big Blue Worm. Green hills, small farms and a wide, calm river that winds be
 - stories/the-big-blue-worm-8.png: the swan glides low, and the blue shape is now plainly a river, with reeds, round stones and a small maple bridge. The worm looks at it, amazed and happy.
 - stories/the-big-blue-worm-9.png: the swan sits on the grass at the edge of the river. The worm, on its back, waves the tip of its tail, and one small, round blue wave curls up from the water like a waving hand.
 - stories/the-big-blue-worm-10.png: at sunset the pink worm sits on its mound with the deer and the swan behind it, and tells its story to a ring of eight smiling worms in many colors.
+
+## Wait with these: The Big Trade and No Knocking!
+
+**Do not make these 20 until this line is gone.** The owner has not seen the fox painter, the pig baker, the goat farmer, or the otter and the gnat in these stories.
+
+References, besides the ones above: Hare: `references/hare.png`. Otter: `references/otter.png`. Wren: `references/wren.png`. Painter: `references/fox-painter.png`. Baker: `references/pig-baker.png`. Farmer: `references/goat-farmer.png`. Gnat: `references/gnat.png`. The last four are not here yet.
+
+The Big Trade. A sunny green meadow with a small fair: colored flags and one open maple stand with three wide steps up to it, a table and a plain back wall. The painter is the fox in a plum beret. The baker is the pig in a tall white baker's hat. From page 2 on they have traded hats: the fox wears the white hat and the pig wears the beret. The cake is flat and square with a neat pattern of red and blue squares. The painting is of one round, golden pie, on a plain square canvas.
+- stories/the-big-trade-1.png: in front of the stand, the fox in its plum beret holds pots of paint, and the pig in its white hat holds two cake pans. They grin at each other.
+- stories/the-big-trade-2.png: the pig, now in the plum beret, has the paint and a brush, and the fox, now in the white hat, has the pans. Both laugh.
+- stories/the-big-trade-3.png: at the table, the fox in the white hat smiles proudly at the square cake with its red and blue squares.
+- stories/the-big-trade-4.png: the pig in the plum beret sits on a maple chair at an easel and paints the golden pie, which looks real.
+- stories/the-big-trade-5.png: the hare runs up the steps of the stand with a big, hopeful smile.
+- stories/the-big-trade-6.png: the painting of the pie stands on the table. The hare sniffs at it from very near, with a puzzled smile. It does not touch it.
+- stories/the-big-trade-7.png: the square cake is propped up on a small stand on the table, so that it looks like a painting. The farmer, the goat, looks at it, delighted. The hare stands behind.
+- stories/the-big-trade-8.png: the goat holds up the square cake with its front feet sunk softly into the sides, and its eyebrows are up in happy surprise.
+- stories/the-big-trade-9.png: the fox, the pig, the hare and the goat laugh together, between the painting of the pie and the square cake.
+- stories/the-big-trade-10.png: the painting of the pie hangs on the wall. In front of it the fox, the pig, the hare and the goat each hold a plate with one square slice of cake. All four slices are the same size.
+
+No Knocking!. A cottage garden with a green maple gate as high as the otter's chin, and a low fence. On the gate hangs one thick, round wreath of green leaves and small yellow flowers: no red berries, no ribbon and nothing about a holiday. The sign is a big plain maple board, and always seen from behind or from the side, so that no writing shows. The gnat is as big as the otter's head, so that it can hold the sign and shows well. Until page 8 only the tip of the wren's short brown tail sticks out of the wreath.
+- stories/no-knocking-1.png: seen from behind the gate: the gnat hangs the big sign on it, next to the wreath. The tip of the tail sticks out of the leaves.
+- stories/no-knocking-2.png: the otter, with a ball of red yarn under one arm, stops with the other hand just short of the gate and looks at the sign.
+- stories/no-knocking-3.png: the gnat sits on top of the gate with one foot at its lips and winks at the otter, who grins.
+- stories/no-knocking-4.png: the farmer, the goat, comes to the gate with one chunky gray wrench and stops to look at the sign. The otter, sitting on the grass, points at it and smiles.
+- stories/no-knocking-5.png: the goat sits on the grass. Beside it the otter, with the red yarn on its knees, knits a long red scarf with two thick maple needles. The gnat sits on top of the gate.
+- stories/no-knocking-6.png: large and close: the goat and the otter look at each other with wide, curious eyes and smiles. The goat's front feet are in its lap, and the otter's hands hold the knitting.
+- stories/no-knocking-7.png: the gnat beams and points at the wreath on the gate. The otter and the goat lean in to look.
+- stories/no-knocking-8.png: large and close: in the leaves of the wreath is a small, soft nest. The tiny brown wren sits on its edge beside three speckled eggs, and looks at them, delighted.
+- stories/no-knocking-9.png: large and close: three fluffy baby wrens sit in the nest in their open eggshells, with their beaks open in a happy cheep. The wren spreads its wings for joy.
+- stories/no-knocking-10.png: the long red scarf is wrapped around the wreath and tied in a knot below, and the nest is open at the top with the wren and the three baby wrens in it. The gnat holds up a new sign, turned away from us. The otter and the goat smile at the wrens.
