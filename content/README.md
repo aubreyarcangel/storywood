@@ -35,6 +35,12 @@ Everything a child reads or hears about words and sentences. `node content/check
 A picture is a `scene` made from pieces, or `drawn` whole when the sentence is an action. A scene is *in*, *on* or *has*.
 A name such as `wet-cat` or `red-robe` is a variant of a piece.
 
+## American English
+
+`check.mjs` holds the sounds in `words.json`, `tricky-words.json` and the voice's `pronounce.json` to CMUdict, an American dictionary. For a
+word it does not have, look in Merriam-Webster and add it to `LOOKED_UP` in `american.mjs`. The vowels of *hot* and *dog* count as one, because many Americans
+use one for both.
+
 ## Stories
 
 `stories/<id>.json` holds a story, and `stories/lines.json` holds everything else the story activity says.
