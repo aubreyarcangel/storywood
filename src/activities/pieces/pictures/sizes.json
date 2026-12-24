@@ -968,8 +968,40 @@
     "height": 334
   },
   "star": {
-    "width": 325,
-    "height": 305
+    "width": 334,
+    "height": 318
+  },
+  "fork": {
+    "width": 112,
+    "height": 416
+  },
+  "spoon": {
+    "width": 120,
+    "height": 415
+  },
+  "broom": {
+    "width": 216,
+    "height": 416
+  },
+  "key": {
+    "width": 206,
+    "height": 416
+  },
+  "oar": {
+    "width": 106,
+    "height": 416
+  },
+  "horn": {
+    "width": 317,
+    "height": 181
+  },
+  "football": {
+    "width": 317,
+    "height": 196
+  },
+  "wood": {
+    "width": 316,
+    "height": 297
   },
   "corn": {
     "width": 256,
@@ -980,11 +1012,11 @@
     "height": 181
   },
   "jelly": {
-    "width": 314,
+    "width": 317,
     "height": 343
   },
   "cupcake": {
-    "width": 291,
+    "width": 292,
     "height": 416
   },
   "pancake": {
@@ -1001,7 +1033,7 @@
   },
   "wool": {
     "width": 316,
-    "height": 299
+    "height": 300
   },
   "black-bike": {
     "width": 317,
@@ -1094,6 +1126,30 @@
   "moon": {
     "width": 318,
     "height": 268
+  },
+  "stream": {
+    "width": 441,
+    "height": 184
+  },
+  "street": {
+    "width": 441,
+    "height": 227
+  },
+  "string-line": {
+    "width": 441,
+    "height": 203
+  },
+  "sky": {
+    "width": 441,
+    "height": 250
+  },
+  "barn": {
+    "width": 441,
+    "height": 278
+  },
+  "fort": {
+    "width": 441,
+    "height": 232
   },
   "camel": {
     "width": 571,
@@ -1206,6 +1262,14 @@
   "three-shells": {
     "width": 780,
     "height": 238
+  },
+  "oars": {
+    "width": 218,
+    "height": 416
+  },
+  "three-oars": {
+    "width": 330,
+    "height": 416
   },
   "cars": {
     "width": 653,

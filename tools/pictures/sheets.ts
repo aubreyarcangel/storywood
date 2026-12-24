@@ -204,6 +204,8 @@ export const sets: readonly PictureSet[] = [
       'pieces/colors-11': [['green-string', 'gray-string', 'red-light', 'green-light'], ['gray-light', 'red-kite', 'green-kite', 'green-ring']],
       'pieces/colors-12': [['black-bike', 'gold-ball', 'gold-dress', 'gold-drum'], ['gold-cup', 'gold-leaf', 'green-ham']],
       'pieces/colors-13': [['red-car', 'gray-car', 'red-cart', 'red-scarf'], ['red-board', 'green-board', 'red-skirt', 'green-skirt']],
+      // The cart things stand on is blue, so that a red board on it can be seen.
+      'pieces/cart': ['cart'],
       'pieces/colors-14': [['red-boot', 'green-boot', 'green-book', 'gray-book'], ['red-backpack', 'green-backpack', 'red-pancake', 'moon']],
       'places/more-5': [['stream', 'street', 'string-line'], ['sky', 'barn', 'fort']],
       'places/more-6': [['porch', 'sandbox', 'roof'], ['pool', 'stool', 'book-flat']],

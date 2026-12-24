@@ -81,6 +81,7 @@ function Scene({ boxes, runsOff = false, children }: { boxes: readonly Box[]; ru
 const BUILD: Readonly<Record<string, number>> = {
   bug: 0.62, mouse: 0.8, chick: 0.8, rat: 0.88, moth: 0.88, fish: 0.75, cow: 1.12, mule: 1.15, man: 1.15, king: 1.18, clown: 1.12,
   ant: 0.8, bee: 0.7, snail: 0.75, crab: 0.8, toad: 0.8, crow: 0.88, squid: 0.9, doe: 1.1, whale: 1.25, she: 1.13, queen: 1.17,
+  horse: 1.2, moose: 1.2, cook: 1.15, donkey: 1.1, stork: 1.1, bird: 0.8, fly: 0.6,
 }
 /** How big a thing is next to a plain one, by the first part of its name. */
 const SIZES: Readonly<Record<string, number>> = { tiny: 0.4, small: 0.6, large: 1.5 }
