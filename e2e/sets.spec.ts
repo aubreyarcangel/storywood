@@ -88,6 +88,14 @@ test('sentences come five at a time, and playing again brings the other five', a
     await expect(button(page, 'Back to reading')).toHaveCount(0)
     await expect(next(page)).toBeInViewport({ ratio: 1 })
     await page.waitForTimeout(600)
+    if (set === 1) {
+      while ((await page.locator('.word-tile').count()) > 0) {
+        await page.locator('.word-tile:enabled').first().click()
+        await page.waitForTimeout(600)
+      }
+      await expect(button(page, 'Make another')).toBeVisible()
+      await expect(next(page)).toBeInViewport({ ratio: 1 })
+    }
     await next(page).dblclick()
     await expect(page.getByRole('heading', { name: 'You did it!' })).toBeVisible()
     await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('You did it!')

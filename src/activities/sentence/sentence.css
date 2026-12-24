@@ -208,6 +208,10 @@
     font-size: 2rem;
   }
 
+  .silly-picture {
+    width: 20dvh;
+  }
+
   .is-asking .silly-picture {
     width: 13dvh;
   }
