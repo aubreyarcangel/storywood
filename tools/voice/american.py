@@ -26,7 +26,7 @@ LONE_SOUND = re.compile(r'\b(aaa|sss|zzz|vvv|fff|lll|mmm|nnn|rrr|shhh|eh|ih|ah|u
 
 # The letter a in a line, which the voice says as the small word a ("uh") unless pronounce.json writes its name.
 LETTER_A = re.compile(r"\ba(?=, (?:and |or )?[a-z]\b)|\ba(?= and [a-z]\b)|(?<=\b[b-z], )a\b|(?<=\b[b-z] and )a\b|(?<=\b[b-z] or )a\b"
-                      r"|(?<=\bthe )a\b|\ba(?= (?:says?|can|or|after|before)\b)")
+                      r"|(?<=\bthe )a\b(?![.!?]|$)|\ba(?= (?:says?|can|or|after|before)\b)")
 
 
 def plain(said):
