@@ -79,7 +79,6 @@
     "cow",
     "kid",
     "kit",
-    "king",
     "kick",
     "kept",
     "kelp",
@@ -326,16 +325,6 @@
       ]
     },
     {
-      "word": "king",
-      "tiles": [
-        "c",
-        "k",
-        "i",
-        "g",
-        "n"
-      ]
-    },
-    {
       "word": "kick",
       "tiles": [
         "g",
@@ -473,10 +462,10 @@
       "wrong": [
         {
           "from": "kid",
-          "to": "king",
+          "to": "cow",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "cow",
             "relation": "on",
             "place": "couch"
           }
@@ -563,16 +552,15 @@
     {
       "id": "c_or_k-4",
       "approval": "approved",
-      "text": "The king has a cane.",
+      "text": "The cow has a cane.",
       "pattern": "c_or_k",
       "patternWords": [
-        "king",
+        "cow",
         "cane"
       ],
       "needs": [
-        "short-vowels",
         "a_e",
-        "ng",
+        "ou",
         "c_or_k"
       ],
       "trickyWords": [
@@ -582,13 +570,13 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "cow",
         "relation": "has",
         "place": "cane"
       },
       "wrong": [
         {
-          "from": "king",
+          "from": "cow",
           "to": "kid",
           "picture": {
             "kind": "scene",
@@ -602,7 +590,7 @@
           "to": "can",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "cow",
             "relation": "has",
             "place": "can"
           }
@@ -612,7 +600,7 @@
           "to": "cape",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "cow",
             "relation": "has",
             "place": "cape"
           }
@@ -657,10 +645,10 @@
         },
         {
           "from": "cow",
-          "to": "king",
+          "to": "kid",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "kid",
             "relation": "in",
             "place": "cave"
           }
@@ -821,10 +809,10 @@
       "wrong": [
         {
           "from": "kid",
-          "to": "king",
+          "to": "cub",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "cub",
             "relation": "has",
             "place": "black-cat"
           }
@@ -853,7 +841,7 @@
     },
     {
       "id": "c_or_k-9",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The cow can kiss the cat.",
       "pattern": "c_or_k",
       "patternWords": [
@@ -879,10 +867,10 @@
       "wrong": [
         {
           "from": "cow",
-          "to": "king",
+          "to": "cub",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-kiss-cat"
+            "id": "cub-can-kiss-cat"
           }
         },
         {

@@ -628,15 +628,14 @@
     {
       "id": "ow-6",
       "approval": "approved",
-      "text": "The queen has a red bowl.",
+      "text": "The doe has a red bowl.",
       "pattern": "ow",
       "patternWords": [
+        "doe",
         "bowl"
       ],
       "needs": [
         "short-vowels",
-        "qu",
-        "ee",
         "ow"
       ],
       "trickyWords": [
@@ -646,17 +645,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "queen",
+        "who": "doe",
         "relation": "has",
         "place": "red-bowl"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "crow",
+          "from": "doe",
+          "to": "dog",
           "picture": {
             "kind": "scene",
-            "who": "crow",
+            "who": "dog",
             "relation": "has",
             "place": "red-bowl"
           }
@@ -666,7 +665,7 @@
           "to": "green",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "doe",
             "relation": "has",
             "place": "green-bowl"
           }
@@ -676,7 +675,7 @@
           "to": "ball",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "doe",
             "relation": "has",
             "place": "red-ball"
           }

@@ -243,12 +243,6 @@
       "pattern": "o_e"
     },
     {
-      "id": "crown",
-      "word": "crown",
-      "kind": "thing",
-      "pattern": "ou"
-    },
-    {
       "id": "gown",
       "word": "gown",
       "kind": "thing",
@@ -350,13 +344,6 @@
       "word": "lime",
       "kind": "thing",
       "pattern": "i_e",
-      "silly": false
-    },
-    {
-      "id": "king",
-      "word": "king",
-      "kind": "person",
-      "pattern": "ng",
       "silly": false
     },
     {
@@ -727,13 +714,6 @@
       "id": "sheep",
       "word": "sheep",
       "kind": "animal",
-      "pattern": "ee",
-      "silly": false
-    },
-    {
-      "id": "queen",
-      "word": "queen",
-      "kind": "person",
       "pattern": "ee",
       "silly": false
     },

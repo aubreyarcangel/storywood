@@ -89,7 +89,7 @@
     "cloud",
     "house",
     "mouse",
-    "crown",
+    "wow",
     "cow",
     "owl",
     "howl",
@@ -246,14 +246,12 @@
       ]
     },
     {
-      "word": "crown",
+      "word": "wow",
       "tiles": [
+        "w",
         "a",
         "o",
-        "w",
-        "c",
-        "r",
-        "n"
+        "w"
       ]
     },
     {
@@ -509,55 +507,56 @@
     {
       "id": "ou-2",
       "approval": "approved",
-      "text": "The mouse has a crown.",
+      "text": "The brown cat is in the house.",
       "pattern": "ou",
       "patternWords": [
-        "mouse",
-        "crown"
+        "brown",
+        "house"
       ],
       "needs": [
+        "short-a",
         "ou"
       ],
       "trickyWords": [
         "the",
-        "has",
-        "a"
+        "is",
+        "in"
       ],
       "picture": {
         "kind": "scene",
-        "who": "mouse",
-        "relation": "has",
-        "place": "crown"
+        "who": "brown-cat",
+        "relation": "in",
+        "place": "house"
       },
       "wrong": [
         {
-          "from": "mouse",
-          "to": "cow",
+          "from": "brown",
+          "to": "red",
           "picture": {
             "kind": "scene",
-            "who": "cow",
-            "relation": "has",
-            "place": "crown"
+            "who": "red-cat",
+            "relation": "in",
+            "place": "house"
           }
         },
         {
-          "from": "crown",
-          "to": "gown",
+          "from": "cat",
+          "to": "dog",
           "picture": {
             "kind": "scene",
-            "who": "mouse",
-            "relation": "has",
-            "place": "gown"
+            "who": "brown-dog",
+            "relation": "in",
+            "place": "house"
           }
         },
         {
-          "from": "crown",
-          "to": "cloud",
+          "from": "house",
+          "to": "hut",
           "picture": {
             "kind": "scene",
-            "who": "mouse",
-            "relation": "has",
-            "place": "cloud"
+            "who": "brown-cat",
+            "relation": "in",
+            "place": "hut"
           }
         }
       ]
@@ -664,12 +663,12 @@
         },
         {
           "from": "mouse",
-          "to": "crown",
+          "to": "gown",
           "picture": {
             "kind": "scene",
             "who": "clown",
             "relation": "has",
-            "place": "crown"
+            "place": "gown"
           }
         }
       ]
@@ -776,12 +775,12 @@
         },
         {
           "from": "gown",
-          "to": "crown",
+          "to": "cloud",
           "picture": {
             "kind": "scene",
             "who": "owl",
             "relation": "has",
-            "place": "crown"
+            "place": "cloud"
           }
         }
       ]
@@ -954,7 +953,7 @@
     },
     {
       "id": "ou-10",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The dog found a mouse.",
       "pattern": "ou",
       "patternWords": [
@@ -992,10 +991,10 @@
         },
         {
           "from": "mouse",
-          "to": "crown",
+          "to": "owl",
           "picture": {
             "kind": "drawn",
-            "id": "dog-found-crown"
+            "id": "dog-found-owl"
           }
         }
       ]

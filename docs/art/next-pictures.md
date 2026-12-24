@@ -1,5 +1,7 @@
 # The next pictures
 
+**The owner took all royalty out on 2026-12-24.** Any king, queen, crown or sandcastle below is history: its picture was taken out on purpose, so do not make it again.
+
 Instructions for an agent that can make pictures and open a pull request: the four newer stories, the pieces and whole
 pictures for the sentences, and the creatures for patterns 7 to 12. It is 131 pictures, so it is written to be run more than
 once: each run makes what is still missing. The words these show are all approved by the owner. The creatures are a proposal.
