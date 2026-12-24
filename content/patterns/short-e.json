@@ -17,7 +17,7 @@
     ],
     "words": [
       "bed",
-      "hen",
+      "web",
       "net"
     ]
   },
@@ -42,8 +42,8 @@
       "pot": "It has o in the middle, and o says ah.",
       "led": "It has e in the middle, and e says eh.",
       "lid": "It has i in the middle, and i says ih.",
-      "pen": "It has e in the middle, and e says eh.",
-      "pan": "It has a in the middle, and a says aaa."
+      "get": "It has e in the middle, and e says eh.",
+      "got": "It has o in the middle, and o says ah."
     },
     "breakers": null
   },
@@ -88,8 +88,8 @@
       "other": "lid"
     },
     {
-      "word": "pen",
-      "other": "pan"
+      "word": "get",
+      "other": "got"
     }
   ],
   "closeWords": {

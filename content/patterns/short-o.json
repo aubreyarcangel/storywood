@@ -517,7 +517,7 @@
     {
       "id": "short-o-5",
       "approval": "draft",
-      "text": "The jam is in the pot.",
+      "text": "The ham is in the pot.",
       "pattern": "short-o",
       "patternWords": [
         "pot"
@@ -533,23 +533,23 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "jam",
+        "who": "ham",
         "relation": "in",
         "place": "pot"
       },
       "wrong": [
         {
-          "from": "jam",
-          "to": "ham",
+          "from": "ham",
+          "to": "jam",
           "picture": {
             "kind": "scene",
-            "who": "ham",
+            "who": "jam",
             "relation": "in",
             "place": "pot"
           }
         },
         {
-          "from": "jam",
+          "from": "ham",
           "to": "yam",
           "picture": {
             "kind": "scene",
@@ -563,7 +563,7 @@
           "to": "pan",
           "picture": {
             "kind": "scene",
-            "who": "jam",
+            "who": "ham",
             "relation": "in",
             "place": "pan"
           }
