@@ -319,7 +319,7 @@ export const sets: readonly PictureSet[] = [
       'cards/ing_end-10': ['frog-and-duck-are-playing-in-snow', 'dog-and-duck-are-playing-in-snow', 'frog-and-duck-are-sleeping-in-snow', '~'],
       'cards/ed_end-9': ['~', 'crow-filled-bowl-with-milk', '~', '~'],
       'cards/start3-9': ['dog-can-splash-in-stream', 'frog-can-splash-in-stream', 'dog-can-nap-in-stream', 'dog-can-splash-in-mud'],
-      'cards/start3-10': ['cow-can-scrub-pig-in-tub', 'cub-can-scrub-pig-in-tub', 'cow-can-hug-pig-in-tub', 'cow-can-scrub-dog-in-tub'],
+      'cards/start3-10': ['cow-can-scrub-pig-in-tub', 'cub-can-scrub-pig-in-tub', '~', '~'],
       'cards/igh-9': ['owl-can-play-in-night', 'cow-can-play-in-night', 'owl-can-nap-in-night', 'owl-can-play-in-rain'],
       'cards/igh-10': ['she-can-ride-bike-at-night-with-light', 'we-can-ride-bike-at-night-with-light', 'she-can-ride-boat-at-night-with-light', 'she-can-ride-bike-at-night-with-kite'],
       'cards/y_eye-9': ['duck-can-fly-by-tree', 'bug-can-fly-by-tree', 'duck-can-sleep-by-tree', 'duck-can-fly-by-train'],

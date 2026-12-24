@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { patterns, sentences } from '../content'
 import { pairsMeeting } from '../content/apart'
-import { notBeside, notTogether } from '../content/lines'
+import { notBeside, notTogether, sheetLines } from '../content/lines'
 import { onePage } from './pdf'
 import { inLines } from './layout'
 import { sheetFor } from './sheet'
@@ -48,6 +48,13 @@ it('never has two sentences together that read badly', () => {
     const shown = sheetFor(patterns.find(({ id }) => id === first!.pattern)!).sentences
     expect(shown.includes(first!.text) && shown.includes(second!.text), pair.join(' and ')).toBe(false)
   }
+})
+
+// Taking the words for people out of the lessons once took *child* out of these too.
+it('still says "your child" to a grown-up', () => {
+  const lines = Object.values(sheetLines).flat()
+  expect(lines.filter((line) => line.includes('your child'))).toHaveLength(3)
+  expect(lines.filter((line) => /\byour\b(?! child)/.test(line))).toEqual([])
 })
 
 it('breaks a sentence too long for a line before its last part', () => {
