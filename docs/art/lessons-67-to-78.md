@@ -12,7 +12,7 @@ words, letters, numbers or music notes, except the notes this file asks for.
 
 **There is no royalty in Storywood: no king, queen, prince or princess, no crown and no castle.**
 
-**Nobody is drawn by habit.** Doctors, farmers, painters, pilots and sailors are women. Teachers and bakers are men. The swimmer is a girl, and the cook is a man. The mechanic in
+**Nobody is drawn by habit.** Doctors, farmers, painters, pilots and sailors are women. Teachers and bakers are men. The swimmer is a girl. The cook is a woman. The mechanic in
 lesson 71 is a woman. Women and girls, such as the daughter in lesson 73, often wear pants.
 
 ## 1. Creatures
@@ -41,7 +41,7 @@ The dolphin and the chameleon are in sentences too: cut the grown one out as a p
 Draw these 33. One thing each, on white, with a flat drawing as the guide for anything the app puts something into or onto.
 
 - **Animals and people (8):** elephant (gray-blue, big ears, no tusks); lamb (small, white and curly, plainly younger than the sheep); mechanic (a woman in blue overalls, dark skin, a
-  plum headscarf, no name badge); the puppy playing, the pig playing and the fox playing (front down, tail up, laughing); "we" (the app's "he" and "she" side by side, waving, one piece); the cook awake and standing, plainly the same man as the sleeping cook.
+  plum headscarf, no name badge); the puppy playing, the pig playing and the fox playing (front down, tail up, laughing); "we" (the app's "he" and "she" side by side, waving, one piece). The cook awake is the approved cook, a woman, already made.
 - **Places (2):** school (maple, a bell on the roof, a very big open doorway, no sign); sleigh (plum, gold runners, open top, empty).
 - **Things (13):** thistle (a round, purple, prickly flower on a green stem, plainly not the fern); phone (a flat one with a plain, dark screen); trophy (silver, two handles); comb (mustard, wide teeth); whistle (red, on a cord); crumbs (six, big, sewn onto one flat patch); anchor (navy);
   orchid (pink, in a small pot); photo (a print with a white edge: the cat, smiling); fitness ball (big, sky blue, with ridges round it, never red); sleeveless shirt (green); striped shirt (the same with long sleeves and stripes); peeled orange (segments showing, peel beside it).

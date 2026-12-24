@@ -221,7 +221,8 @@
     "whistles": "after yes 1.0",
     "e, i, g, h together can say ay: eight.": "after yes 0.75",
     "e, i, g, h can say ay. The g and h are quiet.": "after yes 0.75",
-    "Drag n, e, s, s to the end.": 0.8
+    "Drag n, e, s, s to the end.": 0.8,
+    "At the end, it has ness.": 0.85
   },
   "lines": {
     "Yes! chore.": "Yes! [chore](/ʧˈɔːɹ/).",
@@ -619,7 +620,7 @@
     "Sometimes g and h say fff too: laugh.": "Sometimes [g](/ʤˈi/) and [h](/ˈAʧ/) say {f} too: laugh.",
     "p and h say fff. Sometimes g and h say fff too.": "[p](/pˈi/) and [h](/ˈAʧ/) say {f}. Sometimes [g](/ʤˈi/) and [h](/ˈAʧ/) say {f} too.",
     "It has p and h together, and they say fff.": "It has [p](/pˈi/) and [h](/ˈAʧ/) together, and they say {f}.",
-    "It ends with s and s, and they say sss.": "It ends with [s](/ˈɛs/) and [s](/ˈɛs/), and they say {s}.",
+    "It ends with double s, and it says sss.": "It ends with double [s](/ˈɛs/), and it says {s}.",
     "It ends with g and h, and they say fff.": "It ends with [g](/ʤˈi/) and [h](/ˈAʧ/), and they say {f}.",
     "Drag the p and h into the gap.": "Drag the [p](/pˈi/) and [h](/ˈAʧ/) into the gap.",
     "Drag the g and h into the gap.": "Drag the [g](/ʤˈi/) and [h](/ˈAʧ/) into the gap.",
@@ -679,7 +680,7 @@
     "Surprise! Rule breakers! They end with l and y, but they do not tell how. Tap each word to hear it.": "Surprise! Rule breakers! They end with [l](/ˈɛl/) and [y](/wˈI/), but they do not tell how. Tap each word to hear it.",
     "ness at the end makes a naming word: kind, kindness.": "[ness](/nˈɛs/) at the end makes a naming word: kind, kindness.",
     "Look for n, e, s, s at the end.": "Look for [n](/ˈɛn/), [e](/ˈi/), [s](/ˈɛs/), [s](/ˈɛs/) at the end.",
-    "It has ness at the end.": "It has [ness](/nˈɛs/) at the end.",
+    "At the end, it has ness.": "At the end, it has [ness](/nˈɛs/).",
     "It has ly at the end, not ness.": "It has [ly](/lˈi/) at the end, not [ness](/nˈɛs/).",
     "Drag n, e, s, s to the end.": "Drag [n](/ˈɛn/), [e](/ˈi/), [s](/ˈɛs/), [s](/ˈɛs/) to the end.",
     "Take n, e, s, s away.": "Take [n](/ˈɛn/), [e](/ˈi/), [s](/ˈɛs/), [s](/ˈɛs/) away.",

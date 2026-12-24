@@ -39,13 +39,13 @@
     ],
     "hint": "Look for n, e, s, s at the end.",
     "why": {
-      "kindness": "It has ness at the end.",
+      "kindness": "At the end, it has ness.",
       "kindly": "It has ly at the end, not ness.",
-      "softness": "It has ness at the end.",
+      "softness": "At the end, it has ness.",
       "soft": "Nothing is added at the end.",
-      "goodness": "It has ness at the end.",
+      "goodness": "At the end, it has ness.",
       "good": "Nothing is added at the end.",
-      "fitness": "It has ness at the end.",
+      "fitness": "At the end, it has ness.",
       "fit": "Nothing is added at the end."
     },
     "breakers": {
