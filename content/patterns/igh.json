@@ -599,15 +599,15 @@
     {
       "id": "igh-7",
       "approval": "approved",
-      "text": "The clown has a green light.",
+      "text": "The crow has a green light.",
       "pattern": "igh",
       "patternWords": [
         "light"
       ],
       "needs": [
-        "ou",
         "start-blends",
         "ee",
+        "ow",
         "igh"
       ],
       "trickyWords": [
@@ -617,17 +617,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "clown",
+        "who": "crow",
         "relation": "has",
         "place": "green-light"
       },
       "wrong": [
         {
-          "from": "clown",
-          "to": "crow",
+          "from": "crow",
+          "to": "frog",
           "picture": {
             "kind": "scene",
-            "who": "crow",
+            "who": "frog",
             "relation": "has",
             "place": "green-light"
           }
@@ -637,7 +637,7 @@
           "to": "gray",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "crow",
             "relation": "has",
             "place": "gray-light"
           }
@@ -647,7 +647,7 @@
           "to": "lime",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "crow",
             "relation": "has",
             "place": "green-lime"
           }
@@ -789,10 +789,10 @@
       "wrong": [
         {
           "from": "she",
-          "to": "he",
+          "to": "we",
           "picture": {
             "kind": "drawn",
-            "id": "he-can-ride-bike-at-night-with-light"
+            "id": "we-can-ride-bike-at-night-with-light"
           }
         },
         {

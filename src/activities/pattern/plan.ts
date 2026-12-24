@@ -1,6 +1,6 @@
 import { askPairs, type PairItem } from '../questions/pairs'
 import type { Shuffle } from '../shuffle'
-import type { TrickyWord } from '../../content/spellings'
+import { wordsToShow, type WordToShow } from '../../content/meanings'
 import type { Misses } from '../../record'
 import type { Chain, OtherSound, Pattern, PatternId, RuleBreakers, Sentence, SpellingWord, SplitWord, Word } from '../../content/types'
 
@@ -12,7 +12,7 @@ export type Step =
   /** `first` is shown how, and the rest are asked. */
   | { kind: 'split'; first: SplitWord; words: readonly SplitWord[] }
   | { kind: 'spelling'; words: readonly SpellingWord[] }
-  | { kind: 'tricky'; words: readonly TrickyWord[] }
+  | { kind: 'tricky'; words: readonly WordToShow[] }
   | { kind: 'other-sound'; other: OtherSound }
   | { kind: 'rule-breakers'; breakers: RuleBreakers }
   /** `together` when it has a pattern the child has not met, so it is one to read with someone. */
@@ -63,7 +63,7 @@ function splitStep({ splitting, example }: Pattern, shuffle: Shuffle): Step[] {
 /** Works out one sitting of the pattern activity. */
 export function planSteps({ pattern, warmUpFrom, sentence, together = false, isTaught, toMake = [], chosen, shuffle }: Input): Step[] {
   const warmUps = warmUpFrom.flatMap((one) => askPairs(one, shuffle, WARM_UPS_EACH))
-  const newTricky = sentence?.trickyWords.filter(({ word }) => !isTaught(word.text)) ?? []
+  const newTricky = (sentence ? wordsToShow(sentence) : []).filter(({ word }) => !isTaught(word.text))
 
   // As in Spell Book: the chains with the most new words, then new words to spell. Those already made come after, in any order.
   const makesOf = ({ steps }: Chain) => steps.map(({ word }) => word.text)

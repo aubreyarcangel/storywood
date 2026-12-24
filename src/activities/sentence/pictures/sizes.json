@@ -47,22 +47,6 @@
     "width": 560,
     "height": 560
   },
-  "kid-has-milk-and-pig-has-plum": {
-    "width": 560,
-    "height": 560
-  },
-  "kid-has-jam-and-pig-has-plum": {
-    "width": 560,
-    "height": 560
-  },
-  "kid-has-milk-and-chimp-has-plum": {
-    "width": 560,
-    "height": 560
-  },
-  "kid-has-milk-and-pig-has-cake": {
-    "width": 560,
-    "height": 560
-  },
   "dog-can-smell-rose": {
     "width": 560,
     "height": 560
@@ -103,26 +87,6 @@
     "width": 560,
     "height": 560
   },
-  "cow-can-kiss-kid": {
-    "width": 560,
-    "height": 560
-  },
-  "cat-and-kid-nap-on-couch": {
-    "width": 560,
-    "height": 560
-  },
-  "cow-and-kid-nap-on-couch": {
-    "width": 560,
-    "height": 560
-  },
-  "cat-and-kid-sing-on-couch": {
-    "width": 560,
-    "height": 560
-  },
-  "cat-and-kid-nap-on-raft": {
-    "width": 560,
-    "height": 560
-  },
   "skunk-can-drink-milk": {
     "width": 560,
     "height": 560
@@ -136,10 +100,6 @@
     "height": 560
   },
   "skunk-can-hug-milk": {
-    "width": 560,
-    "height": 560
-  },
-  "cow-and-skunk-wink-at-clown": {
     "width": 560,
     "height": 560
   },
@@ -187,10 +147,6 @@
     "width": 560,
     "height": 560
   },
-  "clown-can-mix-cake-with-whisk": {
-    "width": 560,
-    "height": 560
-  },
   "dog-and-cub-kick-ball": {
     "width": 560,
     "height": 560
@@ -207,19 +163,7 @@
     "width": 560,
     "height": 560
   },
-  "kid-can-jump-up-on-small-wall": {
-    "width": 560,
-    "height": 560
-  },
   "cub-can-jump-up-on-small-wall": {
-    "width": 560,
-    "height": 560
-  },
-  "kid-can-sit-up-on-small-wall": {
-    "width": 560,
-    "height": 560
-  },
-  "kid-can-jump-up-on-tall-wall": {
     "width": 560,
     "height": 560
   },
@@ -284,102 +228,6 @@
     "height": 560
   },
   "foxes-and-frogs-jump-on-box": {
-    "width": 560,
-    "height": 560
-  },
-  "we-nap-in-tent": {
-    "width": 560,
-    "height": 560
-  },
-  "he-nap-in-tent": {
-    "width": 560,
-    "height": 560
-  },
-  "we-sing-in-tent": {
-    "width": 560,
-    "height": 560
-  },
-  "we-nap-in-bus": {
-    "width": 560,
-    "height": 560
-  },
-  "he-said-hi-to-duck": {
-    "width": 560,
-    "height": 560
-  },
-  "she-said-hi-to-duck": {
-    "width": 560,
-    "height": 560
-  },
-  "he-said-hi-to-frog": {
-    "width": 560,
-    "height": 560
-  },
-  "he-said-hi-to-pig": {
-    "width": 560,
-    "height": 560
-  },
-  "we-go-down-slide": {
-    "width": 560,
-    "height": 560
-  },
-  "he-go-down-slide": {
-    "width": 560,
-    "height": 560
-  },
-  "we-go-down-hill": {
-    "width": 560,
-    "height": 560
-  },
-  "we-go-down-path": {
-    "width": 560,
-    "height": 560
-  },
-  "she-can-hop-and-he-can-clap": {
-    "width": 560,
-    "height": 560
-  },
-  "we-can-hop-and-he-can-clap": {
-    "width": 560,
-    "height": 560
-  },
-  "she-can-nap-and-he-can-clap": {
-    "width": 560,
-    "height": 560
-  },
-  "she-can-hop-and-he-can-sing": {
-    "width": 560,
-    "height": 560
-  },
-  "we-had-so-much-jam": {
-    "width": 560,
-    "height": 560
-  },
-  "she-had-so-much-jam": {
-    "width": 560,
-    "height": 560
-  },
-  "he-had-so-much-jam": {
-    "width": 560,
-    "height": 560
-  },
-  "we-had-so-much-cake": {
-    "width": 560,
-    "height": 560
-  },
-  "he-can-hug-dog-and-she-can-hug-cat": {
-    "width": 560,
-    "height": 560
-  },
-  "we-can-hug-dog-and-she-can-hug-cat": {
-    "width": 560,
-    "height": 560
-  },
-  "he-can-hug-duck-and-she-can-hug-cat": {
-    "width": 560,
-    "height": 560
-  },
-  "he-can-hug-dog-and-she-can-hug-cub": {
     "width": 560,
     "height": 560
   },
@@ -519,14 +367,6 @@
     "width": 490,
     "height": 490
   },
-  "pig-is-fishing": {
-    "width": 490,
-    "height": 490
-  },
-  "seal-is-fishing": {
-    "width": 490,
-    "height": 490
-  },
   "pig-is-eating": {
     "width": 490,
     "height": 490
@@ -600,18 +440,6 @@
     "height": 560
   },
   "frog-and-duck-are-sleeping-in-snow": {
-    "width": 560,
-    "height": 560
-  },
-  "kid-painted-tree": {
-    "width": 560,
-    "height": 560
-  },
-  "kid-planted-tree": {
-    "width": 560,
-    "height": 560
-  },
-  "kid-painted-train": {
     "width": 560,
     "height": 560
   },
@@ -752,38 +580,6 @@
     "height": 560
   },
   "goat-filled-bowl-with-milk": {
-    "width": 560,
-    "height": 560
-  },
-  "kid-hide-bike": {
-    "width": 560,
-    "height": 560
-  },
-  "kid-like-bike": {
-    "width": 560,
-    "height": 560
-  },
-  "kid-like-dog": {
-    "width": 560,
-    "height": 560
-  },
-  "kid-like-kite": {
-    "width": 560,
-    "height": 560
-  },
-  "kid-ran-down-path-with-dog": {
-    "width": 560,
-    "height": 560
-  },
-  "kid-ran-down-path-with-duck": {
-    "width": 560,
-    "height": 560
-  },
-  "kid-ran-down-rock-with-dog": {
-    "width": 560,
-    "height": 560
-  },
-  "man-and-cat-nap": {
     "width": 560,
     "height": 560
   },

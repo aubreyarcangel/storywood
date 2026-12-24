@@ -58,7 +58,6 @@
     "hen",
     "pen",
     "ten",
-    "men",
     "net",
     "wet",
     "jet",
@@ -369,10 +368,10 @@
       "wrong": [
         {
           "from": "hen",
-          "to": "man",
+          "to": "dog",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "dog",
             "relation": "has",
             "place": "pen"
           }
@@ -652,10 +651,10 @@
       "wrong": [
         {
           "from": "kid",
-          "to": "man",
+          "to": "cat",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "cat",
             "relation": "has",
             "place": "red-pen"
           }
@@ -819,10 +818,10 @@
       "wrong": [
         {
           "from": "kid",
-          "to": "man",
+          "to": "dog",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "dog",
             "relation": "in",
             "place": "bed"
           }

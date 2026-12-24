@@ -879,10 +879,10 @@
       "wrong": [
         {
           "from": "badger",
-          "to": "kid",
+          "to": "frog",
           "picture": {
             "kind": "drawn",
-            "id": "hedgehog-and-kid-eat-fudge-on-bridge"
+            "id": "hedgehog-and-frog-eat-fudge-on-bridge"
           }
         },
         {
