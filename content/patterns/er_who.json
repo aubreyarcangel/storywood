@@ -483,10 +483,10 @@
         },
         {
           "from": "painter",
-          "to": "robot",
+          "to": "puppet",
           "picture": {
             "kind": "scene",
-            "who": "robot",
+            "who": "puppet",
             "relation": "on",
             "place": "ladder"
           }

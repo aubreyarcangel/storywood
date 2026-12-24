@@ -45,16 +45,16 @@ Draw the grown one first and use it as the reference for the other two. Make bee
 
 Grown-ups are as tall as the queen. They must be easy to tell apart, by shape and color, at the size of a thumb.
 
-- doctor: a grown woman with brown skin, short black hair, a white coat over plum trousers and a stethoscope round her neck.
-- sailor: a grown woman with light skin and short red curls, a navy and white striped shirt, wide navy trousers and a round white sailor cap.
-- farmer: a grown woman with tan skin and a gray braid, a straw hat, a checked red shirt and green dungarees.
+- doctor: a grown woman with brown skin, short black hair, a white coat over plum pants and a stethoscope round her neck.
+- sailor: a grown woman with light skin and short red curls, a navy and white striped shirt, wide navy pants and a round white sailor cap.
+- farmer: a grown woman with tan skin and a gray braid, a straw hat, a checked red shirt and green overalls.
 - teacher: a grown man with dark brown skin, round glasses, a mustard cardigan and a plum bow tie.
-- painter: a grown woman with light brown skin, a long black braid, a plum beret, trousers and a smock with spots of paint.
+- painter: a grown woman with light brown skin, a long black braid, a plum beret, pants and a smock with spots of paint.
 - baker: a grown man with a round belly, tan skin, a mustache, a tall white baker's hat and a white apron.
-- swimmer: a girl with brown skin, a blue swimming suit with sleeves and with legs to the knee, a red swimming cap and goggles on her forehead.
-- fairy: a small fairy with dark curly hair, a pale green top, trousers and little brown boots, and two round, pale blue wings.
+- swimmer: a girl with brown skin, a blue swimsuit with sleeves and with legs to the knee, a red swimming cap and goggles on her forehead.
+- fairy: a small fairy with dark curly hair, a pale green top, pants and little brown boots, and two round, pale blue wings.
 - knight: a young woman in soft gray felt armor with a plum plume, face plainly seen, no sword and no shield.
-- gnome: a short, round garden gnome with a long white beard, a tall pointed red hat and blue trousers.
+- gnome: a short, round garden gnome with a long white beard, a tall pointed red hat and blue pants.
 
 ## 3. Animals (2)
 
