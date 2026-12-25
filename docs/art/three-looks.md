@@ -56,8 +56,8 @@ Also add docs/art/looks/README.md with the image model you used, the final promp
 
 PULL REQUEST
 Title: Add three looks for the wood
-In the description, show all 9 pictures so they can be seen on a phone without opening files, grouped by look, with picture A first. Embed each one as a Markdown image whose address is this, followed by the file's path in the repository:
-https://raw.githubusercontent.com/aubreyarcangel/storywood/art/three-looks/
+In the description, link all 9 pictures, grouped by look, with picture A first. Give each one a plain link whose address is this, followed by the file's path in the repository:
+https://github.com/aubreyarcangel/storywood/blob/art/three-looks/
 Under each look, write one or two plain sentences on how well the style held across its three pictures. Do not pick a winner.
 
 When you are done, give me the pull request link and list anything you could not do.

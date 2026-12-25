@@ -478,5 +478,5 @@ request what is still wrong with it.
 
 - Save every image as PNG with the names above, moving them from wherever your image tool puts them.
 - Add `docs/art/lessons-13-to-30-made.md` with the image model you used and anything you changed from these instructions.
-- Pull request title: "Add the pictures for lessons 13 to 30". Its description starts with how many of the 75 images are made and which are missing. Then it shows them by part, so they can be seen on a phone without opening files. Embed each as a Markdown image whose address is `https://raw.githubusercontent.com/aubreyarcangel/storywood/art/lessons-13-to-30/docs/art/` followed by its path above. List anything that is still wrong.
+- Pull request title: "Add the pictures for lessons 13 to 30". Its description starts with how many of the 75 images are made and which are missing. Then it shows them by part, each as a plain link to its file, `https://github.com/aubreyarcangel/storywood/blob/art/lessons-13-to-30/docs/art/` followed by its path above. Do not use raw.githubusercontent.com addresses: they stop working in a private repository. List anything that is still wrong.
 - Last, reply with the pull request link, how many images are made, and whether to run this again.

@@ -98,6 +98,6 @@ Then shrink the trees and mats, old and new together, to about 100 pixels wide a
 
 - Save every picture as PNG with the names above, moving them from wherever your image tool puts them.
 - Add `docs/art/new-clearings-made.md` with the image model you used and anything you changed from these instructions.
-- Pull request title: "Add three new kinds of clearing". Its description starts with how many of the 6 files are made and which are missing. Then it shows each one, so they can be seen on a phone without opening files.
-  Embed each as a Markdown image whose address is `https://raw.githubusercontent.com/aubreyarcangel/storywood/art/new-clearings/docs/art/` followed by its path above. List anything that is still wrong.
+- Pull request title: "Add three new kinds of clearing". Its description starts with how many of the 6 files are made and which are missing. Then it links each one.
+  Give each a plain link whose address is `https://github.com/aubreyarcangel/storywood/blob/art/new-clearings/docs/art/` followed by its path above. List anything that is still wrong.
 - Last, reply with the pull request link, how many files are made, and whether to run this again.

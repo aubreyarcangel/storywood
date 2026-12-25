@@ -35,6 +35,8 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 
 ## Git, and how to carry on
 
+- **Before the first commit of every run**, in this repository's folder: `git config user.email aubreyarcangel@users.noreply.github.com`. If `git var GIT_AUTHOR_IDENT` or `git var GIT_COMMITTER_IDENT` then shows another address, unset
+  `GIT_AUTHOR_EMAIL` and `GIT_COMMITTER_EMAIL`. Never commit with any other address: GitHub cannot tell whose it is, and then the site does not build. Leave commits that are already pushed as they are.
 - Work on the branch `art/stories-13-to-30`. If it exists on GitHub, carry on from it. If not, start it from `claude/project-thread-hkrwsv`.
 - Every path below is inside `docs/art/`. First make everything under "Make these again", even though those files exist. After that, an image is finished when its file is there and pushed, so make only what is missing.
 - These instructions and lists can change between runs, and lists are added. Always follow the newest copies: `git fetch origin claude/project-thread-hkrwsv`, then `git show FETCH_HEAD:docs/art/stories-13-to-30.md`, and the same for each list.
@@ -193,5 +195,5 @@ request what is still wrong with it.
 
 - Save every image as PNG with the names above, moving them from wherever your image tool puts them.
 - Add `docs/art/stories-13-to-30-made.md` with the image model you used and anything you changed from these instructions.
-- Check the pull request's title and whether it is still a draft, as "Git, and how to carry on" says. Its description starts with how many images of each list are made and which are missing. Then it shows them in story order, so they can be seen on a phone without opening files. Embed each as a Markdown image whose address is `https://raw.githubusercontent.com/aubreyarcangel/storywood/art/stories-13-to-30/docs/art/` followed by its path above. List anything that is still wrong.
+- Check the pull request's title and whether it is still a draft, as "Git, and how to carry on" says. Its description starts with how many images of each list are made and which are missing. Then it shows them in story order, each as a plain link to its file, `https://github.com/aubreyarcangel/storywood/blob/art/stories-13-to-30/docs/art/` followed by its path above. Do not use raw.githubusercontent.com addresses: they stop working in a private repository. List anything that is still wrong.
 - Last, reply with the pull request link, how many images are made, and whether to run this again.
