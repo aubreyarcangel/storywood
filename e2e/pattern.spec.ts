@@ -6,7 +6,7 @@ import { button, madeEveryShortA, makeWords, playToTheEnd } from './play'
 import { expectReadable } from './readable'
 import { tapEverythingTwice } from './tapTwice'
 
-for (const id of ['short-a', 'ing_end', 'joined']) test(`a child who taps everything twice plays ${id} to the end`, async ({ page }, info) => {
+for (const id of ['short-a', 'ing_end', 'joined', 'nt']) test(`a child who taps everything twice plays ${id} to the end`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
   test.setTimeout(90_000)
   const voice = await giveVoice(page)

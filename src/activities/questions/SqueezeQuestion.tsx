@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { lessonLines, line } from '../../content/lines'
-import type { Pattern, SqueezedWord } from '../../content/types'
+import type { SqueezedWord, Squeezing } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { usePrompt } from '../../ui/usePrompt'
 import { sayLine, sayWord } from '../../voice/speech'
@@ -11,11 +11,11 @@ import type { QuestionProps } from './types'
 
 interface Props extends QuestionProps {
   squeezed: SqueezedWord
-  pattern: Pattern
+  squeezing: Squeezing
 }
 
 /** Make one word out of two, by taking a letter out. */
-export function SqueezeQuestion({ squeezed, pattern, onAnswer, onSolved, onDone }: Props) {
+export function SqueezeQuestion({ squeezed, squeezing, onAnswer, onSolved, onDone }: Props) {
   const { word, from, outAt } = squeezed
   const [wrong, setWrong] = useState<readonly number[]>([])
   const [made, setMade] = useState(false)
@@ -34,8 +34,7 @@ export function SqueezeQuestion({ squeezed, pattern, onAnswer, onSolved, onDone 
     }
     setWrong([...wrong, place])
     // The rule first. A child who still needs help is told which letter, and it lights up.
-    const help = wrong.length === 0 ? pattern.teaching?.hint : pattern.squeezing?.ask
-    await say(sayLine(lessonLines.stays), ...(help ? [sayLine(help)] : []))
+    await say(sayLine(lessonLines.stays), sayLine(wrong.length === 0 ? squeezing.hint : squeezing.ask))
   }
 
   return (

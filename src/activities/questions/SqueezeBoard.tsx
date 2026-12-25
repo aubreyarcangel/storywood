@@ -15,19 +15,13 @@ interface Props {
   ref?: Ref<HTMLDivElement>
 }
 
-/** Two words side by side. Every letter can come off, so nothing but the words says which one does. */
+/**
+ * Two words side by side. The first is only read, and stays as it is. Every letter of the second can come off. If those of the first could
+ * too, *is not* would show another word without its *i*.
+ */
 export function SqueezeBoard({ squeezed: { word, from, outAt }, made, wrong, hinted, onChoose, ref }: Props) {
   const [first, second] = from
-  const letters = [...first.text + second.text]
-  const place = (at: number) =>
-    made ? (
-      <span className="board-letter" key={at} data-lit={at === outAt || undefined}>
-        {word.text[at]}
-      </span>
-    ) : (
-      <Tile key={at} letters={letters[at]!} comesOff wrong={wrong.includes(at)} hinted={hinted && at === outAt} onChoose={() => onChoose(at)} />
-    )
-  const places = letters.map((_, at) => at)
+  const start = first.text.length
 
   return (
     <div
@@ -38,11 +32,23 @@ export function SqueezeBoard({ squeezed: { word, from, outAt }, made, wrong, hin
       role="group"
       aria-label={made ? word.text : `${first.text} ${second.text}`}
       // The room between the words takes about as much as a letter.
-      style={{ '--count': letters.length + 1 } as CSSProperties}
+      style={{ '--count': word.text.length + 1 } as CSSProperties}
     >
-      {places.slice(0, first.text.length).map(place)}
+      {[...first.text].map((letter, at) => (
+        <span className="board-letter" key={at}>
+          {letter}
+        </span>
+      ))}
       <span className="between-words" />
-      {places.slice(first.text.length).map(place)}
+      {[...second.text].map((letter, i) => {
+        const at = start + i
+        if (!made) return <Tile key={at} letters={letter} comesOff wrong={wrong.includes(at)} hinted={hinted && at === outAt} onChoose={() => onChoose(at)} />
+        return (
+          <span className="board-letter" key={at} data-lit={at === outAt || undefined}>
+            {word.text[at]}
+          </span>
+        )
+      })}
     </div>
   )
 }

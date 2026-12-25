@@ -217,12 +217,13 @@ for (const p of patterns) {
     for (const [word, from] of Object.entries(squeezed)) {
       expect(p.words.includes(word), `${p.id}: ${word} is squeezed, but is not one of its words`);
       expect(from.split(' ').length === 2 && from.split(' ').every(hasParts), `${p.id}: ${word} needs two words that have parts, not "${from}"`);
-      // While a finger holds a letter away, a child sees what is left.
-      for (const half of from.split(' ')) {
-        for (let i = 0; i < half.length; i++) {
-          const left = half.slice(0, i) + half.slice(i + 1);
-          const wrong = wrongWithTry(left, (made) => made in words);
-          expect(!wrong, `${p.id}: ${from} shows ${left} while a letter is held away (${wrong})`);
+      const [first, second = ''] = from.split(' ');
+      // While a finger holds a letter of the second word away, a child sees what is left, and may read past the space.
+      for (let i = 0; i < second.length; i++) {
+        const left = second.slice(0, i) + second.slice(i + 1);
+        for (const seen of [left, first + left]) {
+          const wrong = wrongWithTry(seen, (made) => made in words);
+          expect(!wrong, `${p.id}: ${from} shows ${seen} while a letter is held away (${wrong})`);
         }
       }
     }

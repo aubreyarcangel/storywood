@@ -21,8 +21,9 @@ interface Props extends QuestionProps {
 
 /** Change one word into the next. How depends on what the pattern teaches. */
 export function ChainQuestion(props: Props) {
-  const squeezed = props.pattern.squeezing?.words.find(({ word }) => word.text === props.step.word.text)
-  if (squeezed) return <SqueezeQuestion {...props} squeezed={squeezed} />
+  const { pattern: { squeezing }, step, onAnswer, onSolved, onDone } = props
+  const squeezed = squeezing?.words.find(({ word }) => word.text === step.word.text)
+  if (squeezing && squeezed) return <SqueezeQuestion {...{ squeezing, squeezed, onDone }} {...(onAnswer && { onAnswer })} {...(onSolved && { onSolved })} />
   return <OneMove {...props} />
 }
 

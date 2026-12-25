@@ -110,6 +110,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | "That did not make a word" followed a real word: *head* read as *heed* | content 4 |
 | The plot made a wrong answer true too | content 2 |
 | Something seen late in a story was missing from the earlier pictures | content 5 |
+| Two words that become one showed a rude word while a letter of the first was held away: *is not* without its *i* | `content/check.mjs`, and only the second word's letters move, in `e2e/squeeze.spec.ts` |
+| A hint said where the little mark goes while the letter was still there | content 4 |
 | Too much quoted speech | `stories.test.ts` |
 | Children were asked to hear *pen* from *pin* | content 2 |
 | Kings, queens and crowns, which the owner does not want | `kind-words.test.ts` for words, content 1 for pictures |

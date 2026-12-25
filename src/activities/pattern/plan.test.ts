@@ -105,7 +105,7 @@ describe('one sitting', () => {
     let sittings = 0
     for (; left.length > 0 && sittings < 10; sittings++) {
       const asked = planSteps({ pattern, warmUpFrom: [], sentence: undefined, isTaught: () => true, toMake: left, shuffle }).flatMap((step): readonly { word: Word }[] => {
-        if (step.kind === 'lesson') return pattern.teaching?.makes ?? []
+        if (step.kind === 'lesson') return pattern.squeezing?.lesson ?? pattern.teaching?.makes ?? []
         if (step.kind === 'chain') return step.chain.steps
         return step.kind === 'spelling' ? step.words : []
       })

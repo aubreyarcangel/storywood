@@ -13,7 +13,8 @@ not check. `npm run check` catches part of this and proves none of it.
    hear *pen* from *pin* or *ten* from *tin*, which many Americans say the same.
 3. **Taught by then.** Every spelling and tricky word comes earlier in `docs/pattern-order.md`, starting check choices included. No word is
    called a rule breaker when a later lesson teaches its rule.
-4. **True lines.** "That did not make a word" follows only a try that is not a word. *Head* read with a long *e* is *heed*.
+4. **True lines.** "That did not make a word" follows only a try that is not a word. *Head* read with a long *e* is *heed*. A line is true at the
+   moment it is said: "where the o was" waits until the o is gone.
 5. **Pictures match the words**: color, number, and who is where. Someone who has not seen the word can name the picture: a lamp was once
    drawn as a light bulb. *In* shows the thing itself inside: juice was once a carton standing in a glass. The picture on a nest's sign is small, so look at it at phone size. Colors can change what a thing seems to be: a straw
    with red and white stripes looked like a candy cane. What a page shows late, such as boots, is in the earlier pictures too. The choices are easy to tell apart.

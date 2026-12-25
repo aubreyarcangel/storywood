@@ -60,6 +60,7 @@
   "squeezing": {
     "approval": "draft",
     "ask": "Drag the o out of not.",
+    "hint": "n't is a short way to say not: is not, isn't.",
     "lesson": [
       "isn't",
       "don't"

@@ -358,6 +358,18 @@
   font-size: inherit;
 }
 
+/* The little mark is what the child has made, and it is tiny on a phone. */
+.squeezes .board-letter[data-lit] {
+  font-weight: 700;
+  font-size: 1.35em;
+  min-width: calc(1.15em / 1.35);
+  height: calc(1.4em / 1.35);
+}
+
+.squeezes .tile {
+  border-radius: 0.3em;
+}
+
 /* The corners of the maple picture would meet in the middle of a small one, and it would look like a button. */
 .squeezes .tile::before {
   border-width: min(26px, 0.4em);

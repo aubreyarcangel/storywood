@@ -6,7 +6,8 @@ import { expectReadable } from './readable'
 import { tapTwice } from './tapTwice'
 
 const board = (page: Page) => page.locator('.squeezes')
-const letter = (page: Page, place: number) => board(page).locator('.tile').nth(place)
+/** One of the letters that move: those of *not*. */
+const letter = (page: Page, name: 'n' | 'o' | 't') => board(page).getByRole('button', { name, exact: true })
 
 async function dragBy(page: Page, tile: Locator, y: number) {
   await arrived(page)
@@ -43,23 +44,23 @@ test('in the lesson a child drags the o out of "is not", and then out of "do not
   const voice = await giveVoice(page)
   await page.goto('/#/pattern/nt')
   await expect(board(page)).toHaveAccessibleName('is not')
-  await expect(letter(page, 3)).toHaveAttribute('data-hinted')
+  await expect(letter(page, 'o')).toHaveAttribute('data-hinted')
   await expectReadable(page, 'two words')
 
   // Let go on the board, the o goes back. So does another letter, wherever it is let go.
-  await dragBy(page, letter(page, 3), 15)
+  await dragBy(page, letter(page, 'o'), 15)
   await expect(board(page)).toHaveAccessibleName('is not')
-  await dragBy(page, letter(page, 1), await offBoard(page))
-  await expect(letter(page, 1)).toHaveAttribute('data-wrong')
+  await dragBy(page, letter(page, 'n'), await offBoard(page))
+  await expect(letter(page, 'n')).toHaveAttribute('data-wrong')
   await expect(board(page)).toHaveAccessibleName('is not')
   await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['That one stays in the word.', 'Drag the o out of not.'])
 
-  await dragBy(page, letter(page, 3), await offBoard(page))
+  await dragBy(page, letter(page, 'o'), await offBoard(page))
   await expect(board(page)).toHaveAccessibleName('do not')
-  await expect(letter(page, 3)).toHaveAttribute('data-hinted')
-  await dragBy(page, letter(page, 3), await offBoard(page))
+  await expect(letter(page, 'o')).toHaveAttribute('data-hinted')
+  await dragBy(page, letter(page, 'o'), await offBoard(page))
   await expect(page.locator('.pattern-letters')).toBeVisible()
-  expect(await voice.spoken()).toEqual([
+  await expect.poll(voice.spoken).toEqual([
     'is', 'not', 'Drag the o out of not.', 'That one stays in the word.', 'Drag the o out of not.',
     "isn't", "n't is a short way to say not: is not, isn't.", 'The little mark is an apostrophe. It shows where the o was taken out.',
     'do', 'not', 'Drag the o out of not.', "don't", 'Tap each word to hear it.',
@@ -77,15 +78,15 @@ test('a wrong letter goes back with a reason, help comes after two, and only the
   const misses = async () => (await saved(page)).patterns.nt.place.misses
 
   await arrived(page)
-  await letter(page, 4).click()
-  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['That one stays in the word.', 'n\'t is short for not. The little mark goes where the o was.'])
+  await letter(page, 't').click()
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['That one stays in the word.', "n't is a short way to say not: is not, isn't."])
   await expect(page.locator('[data-hinted]')).toHaveCount(0)
   expect(await misses()).toEqual({ pair: 0, chain: 1 })
 
-  await dragBy(page, letter(page, 0), await offBoard(page))
+  await dragBy(page, letter(page, 'n'), await offBoard(page))
   await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['That one stays in the word.', 'Drag the o out of not.'])
-  await expect(letter(page, 3)).toHaveAttribute('data-hinted')
-  await letter(page, 3).click()
+  await expect(letter(page, 'o')).toHaveAttribute('data-hinted')
+  await dragBy(page, letter(page, 'o'), await offBoard(page))
   await expect.poll(voice.spoken).toContain("Yes! isn't.")
   expect(await misses()).toEqual({ pair: 0, chain: 1 })
   await expect(page.locator('.read-words')).toBeVisible()
@@ -101,9 +102,12 @@ test('the two words stay apart until the o is out, and then close up around the 
     const [a, b] = [(await left.boundingBox())!, (await right.boundingBox())!]
     return b.x - a.x - a.width
   }
-  const beside = await between(letter(page, 0), letter(page, 1))
+  const letters = board(page).locator('.board-letter, .tile')
+  const beside = await between(letters.nth(0), letters.nth(1))
+  // The first word is only for reading.
+  await expect(board(page).locator('.tile')).toHaveText(['n', 'o', 't'])
   // "is not" with no room in it reads as another word.
-  expect(await between(letter(page, 3), letter(page, 4))).toBeGreaterThan(beside + 18)
+  expect(await between(letters.nth(3), letters.nth(4))).toBeGreaterThan(beside + 18)
   // A finger can take hold of every letter of the longest one, on a phone too.
   for (const tile of await board(page).locator('.tile').all()) expect((await tile.boundingBox())!.width).toBeGreaterThan(30)
   const all = (await board(page).boundingBox())!
@@ -120,23 +124,24 @@ test('the two words stay apart until the o is out, and then close up around the 
   }))
   // The word stays while the voice says it.
   await voice.hold(true)
-  await letter(page, 5).click()
+  await letter(page, 'o').click()
   // The mark is there before the words move.
   expect(await inOrder).toBe("haven't still apart")
   await expect(board(page).locator('[data-lit]')).toHaveText("'")
-  await expect.poll(() => between(board(page).locator('.board-letter').nth(3), board(page).locator('.board-letter').nth(4))).toBeCloseTo(beside, 0)
+  await expect.poll(() => between(letters.nth(3), letters.nth(4))).toBeCloseTo(beside, 0)
 })
 
-for (const place of [3, 0]) test(`a double tap on letter ${place} is one try`, async ({ page }) => {
+for (const name of ['o', 'n'] as const) test(`a double tap on the ${name} is one try`, async ({ page }) => {
   const voice = await giveVoice(page)
   await hadLesson(page, 1)
   await page.goto('/#/pattern/nt')
   await expect.poll(voice.spoken).toContain("Make isn't.")
   await arrived(page)
-  await tapTwice(letter(page, place))
-  if (place === 3) {
+  await tapTwice(letter(page, name))
+  if (name === 'o') {
     await expect(page.locator('.read-words')).toBeVisible()
     expect((await saved(page)).patterns.nt.place.misses).toEqual({ pair: 0, chain: 0 })
+    expect((await voice.spoken()).filter((said) => said === "Yes! isn't.")).toHaveLength(1)
   } else {
     await expect(page.locator('[data-wrong]')).toHaveCount(1)
     expect((await saved(page)).patterns.nt.place.misses).toEqual({ pair: 0, chain: 1 })
@@ -150,12 +155,12 @@ test('nothing can be taken out until the child has heard the question', async ({
   await page.goto('/#/pattern/nt')
   await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
   await arrived(page)
-  await letter(page, 0).click()
+  await letter(page, 'n').click()
   await expect(page.locator('[data-wrong]')).toHaveCount(0)
   await voice.silence(false)
   await button(page, 'Hear it again').click({ force: true })
   await expect.poll(voice.spoken).toContain("Make isn't.")
-  await letter(page, 3).click()
+  await letter(page, 'o').click()
   await expect(page.locator('.read-words')).toBeVisible()
 })
 
@@ -171,6 +176,6 @@ test('a later check asks for two words to be squeezed as well', async ({ page })
   await expect(board(page)).toHaveAccessibleName('is not')
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe("Make isn't.")
   await arrived(page)
-  await letter(page, 3).click()
+  await letter(page, 'o').click()
   await expect(board(page)).toHaveAccessibleName('did not')
 })

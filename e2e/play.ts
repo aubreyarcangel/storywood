@@ -20,7 +20,7 @@ export async function makeWords(page: Page, look: (name: string) => Promise<void
 
 /** Squeezes the lesson's words: takes out the letter that is lit. */
 async function squeezeWords(page: Page, look: (name: string) => Promise<void>) {
-  while (await page.locator('.squeezes').isVisible()) {
+  while (await page.locator('[data-teaches] .squeezes').isVisible()) {
     const letter = page.locator('.squeezes .tile[data-hinted]')
     if (await letter.isVisible()) {
       await look('squeezing two words')
@@ -59,7 +59,7 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
     if (await screen.locator('.done').isVisible()) return
     if (await screen.locator('.board[data-does]').isVisible()) {
       await makeWords(page, lookOnce)
-    } else if ((await screen.locator('.squeezes').isVisible()) && !(await page.getByRole('img', { name: /^[1-9]\d* of \d+ steps done$/ }).isVisible())) {
+    } else if (await page.locator('[data-teaches] .squeezes').isVisible()) {
       await squeezeWords(page, lookOnce)
     } else if (await screen.locator('.comes-apart').isVisible()) {
       await expect.poll(async () => (await spoken()).at(-1)).toBe('Tap where it comes apart.')
@@ -129,7 +129,7 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
       if (await screen.locator('.squeezes').isVisible()) {
         await lookOnce('two words to squeeze')
         // The letter whose place the little mark takes.
-        await board.locator('.tile').nth(word.indexOf("'")).click()
+        await board.locator('.tile').nth(word.indexOf("'") - (await board.locator('.board-letter').count())).click()
       } else if (await board.locator('button').first().isVisible()) {
         await lookOnce('taking a letter away')
         const from = (await board.getAttribute('aria-label'))!

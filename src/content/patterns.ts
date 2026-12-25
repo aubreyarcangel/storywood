@@ -32,7 +32,7 @@ interface WrittenPattern {
   /** Words that come apart, with one hint for all in a group. */
   splitting?: { approval: string; groups: { hint: string; words: string[] }[] }
   /** Each word with the two it is squeezed from. */
-  squeezing?: { approval: string; ask: string; lesson: string[]; words: Record<string, string> }
+  squeezing?: { approval: string; ask: string; hint: string; lesson: string[]; words: Record<string, string> }
   chains: { start: string; steps: { word: string; decoy: string | null }[] }[]
   spelling: { word: string; tiles: string[] }[]
   sentences: { id: string; approval?: string; text: string; needs: string[]; trickyWords: string[]; patternWords: string[]; picture: WrittenPicture; wrong: WrittenWrong[] }[]
@@ -104,14 +104,15 @@ function squeezedFrom(text: string, twoWords: string): SqueezedWord {
   return { word: spelled(text), from: [spelled(first), spelled(second)], outAt }
 }
 
-function squeezingOf({ approval: own, ask, lesson, words }: NonNullable<WrittenPattern['squeezing']>): Squeezing {
+function squeezingOf({ approval: own, ask, hint, lesson, words }: NonNullable<WrittenPattern['squeezing']>): Squeezing {
   const all = Object.entries(words).map(([text, from]) => squeezedFrom(text, from))
+  if (lesson.length === 0) throw new Error('Nothing is squeezed in the lesson')
   const inLesson = lesson.map((text) => {
     const found = all.find(({ word }) => word.text === text)
     if (!found) throw new Error(`"${text}" is squeezed in the lesson, but the two words behind it are missing`)
     return found
   })
-  return { approval: approval(own), ask, lesson: inLesson, words: all }
+  return { approval: approval(own), ask, hint, lesson: inLesson, words: all }
 }
 
 const approval = (value: string) => oneOf<Approval>(['draft', 'approved'], value)

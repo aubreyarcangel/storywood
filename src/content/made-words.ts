@@ -8,8 +8,7 @@ import type { Pattern, Word } from './types'
  */
 export function wordsToMake({ teaching, squeezing, chains, spelling }: Pattern): Word[] {
   const asked = [
-    ...(teaching?.makes ?? []).map(({ word }) => word),
-    ...(squeezing?.lesson ?? []).map(({ word }) => word),
+    ...(squeezing?.lesson ?? teaching?.makes ?? []).map(({ word }) => word),
     ...chains.flatMap(({ steps }) => steps.map(({ word }) => word)),
     ...spelling.map(({ word }) => word),
   ]

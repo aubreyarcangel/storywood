@@ -145,6 +145,8 @@ export interface Squeezing {
   approval: Approval
   /** Tells the child which letter comes out. */
   ask: string
+  /** The rule, after a first miss. The letter is still there, so it says nothing about where the mark is. */
+  hint: string
   /** The words made in the lesson. The first one is what the lesson's rule is said about. */
   lesson: readonly SqueezedWord[]
   /** Every word that is squeezed wherever a chain asks for it, those of the lesson too. */

@@ -58,7 +58,7 @@ function SqueezeTurn({ squeezed, ask, rule, onMade, onDone }: TurnProps) {
   }
 
   return (
-    <div className="question">
+    <div className="question" data-teaches>
       {made ? (
         <Says key="made" speech={[sayWord(word), ...rule.map(sayLine)]} onHeard={onDone} />
       ) : (
