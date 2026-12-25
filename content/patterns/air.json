@@ -702,7 +702,7 @@
         "kind": "scene",
         "who": "red-square",
         "relation": "on",
-        "place": "book"
+        "place": "blue-book"
       },
       "wrong": [
         {
@@ -712,7 +712,7 @@
             "kind": "scene",
             "who": "blue-square",
             "relation": "on",
-            "place": "book"
+            "place": "blue-book"
           }
         },
         {
@@ -722,7 +722,7 @@
             "kind": "scene",
             "who": "red-ball",
             "relation": "on",
-            "place": "book"
+            "place": "blue-book"
           }
         },
         {
@@ -732,7 +732,7 @@
             "kind": "scene",
             "who": "red-bell",
             "relation": "on",
-            "place": "book"
+            "place": "blue-book"
           }
         }
       ]

@@ -52,6 +52,29 @@ describe('sentence content', () => {
     expect(unfair).toEqual([])
   })
 
+  // It looks like Christmas. The blue box, book, mat, pan and bowl in `places.ts` are for these.
+  it('never puts a red thing in or on a green one, or a green thing in the red bowl', () => {
+    const isRed = (who: string) => who.startsWith('red-') || ['ball', 'jam', 'gem', 'toys'].includes(who)
+    const isGreen = (who: string) => who.startsWith('green-') || ['string', 'leaf'].includes(who)
+    const greenPlaces = ['box', 'book', 'mat', 'pan']
+    const clashes = allSentences.flatMap(({ id, picture, wrong }) =>
+      [picture, ...wrong.map((one) => one.picture)].flatMap((one) =>
+        one.kind === 'scene' && one.relation !== 'has' && ((isRed(one.who) && greenPlaces.includes(one.place)) || (isGreen(one.who) && one.place === 'bowl'))
+          ? [`${id}: ${one.who} ${one.relation} ${one.place}`]
+          : [],
+      ),
+    )
+    expect(clashes).toEqual([])
+  })
+
+  it('keeps one thing one color in all of a sentence\'s pictures, so its color never gives the answer away', () => {
+    const mixed = allSentences.filter(({ picture, wrong }) => {
+      const places = [picture, ...wrong.map((one) => one.picture)].flatMap((one) => (one.kind === 'scene' && one.relation !== 'has' ? [one.place] : []))
+      return places.some((place) => places.includes(`blue-${place}`))
+    })
+    expect(mixed.map(({ id }) => id)).toEqual([])
+  })
+
   // A child who picks one of these has read *bug* right.
   it('never offers another bug as a wrong picture for *bug*', () => {
     const bugs = ['ant', 'bee', 'beetle', 'butterfly', 'ladybug', 'moth']

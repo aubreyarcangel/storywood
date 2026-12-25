@@ -241,7 +241,7 @@ for (const p of patterns) {
         continue;
       }
       const who = pieces.who.find((w) => w.id === picture.who || picture.who.endsWith(`-${w.id}`));
-      const place = pieces.places.find((x) => x.id === picture.place || picture.place.endsWith(`-${x.id}`));
+      const place = pieces.places.find((x) => picture.place === x.id || picture.place.endsWith(`-${x.id}`));
       expect(who && place?.[picture.relation].includes(who.kind),
         `${s.id}: ${picture.who} may not be ${picture.relation} the ${picture.place}`);
     }

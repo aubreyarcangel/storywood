@@ -715,7 +715,7 @@
             "kind": "scene",
             "who": "string",
             "relation": "in",
-            "place": "bowl"
+            "place": "blue-bowl"
           }
         }
       ]
