@@ -14,7 +14,8 @@ jobs:
   check:
     if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # A run takes 13 to 20 minutes, longer with more lessons, and this stops one that hangs.
+    timeout-minutes: 30
     steps:
       # Without the large sheets of made pictures, which nothing here opens.
       - uses: actions/checkout@v5
