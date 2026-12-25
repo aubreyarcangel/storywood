@@ -159,7 +159,7 @@
 
 .picture.is-right {
   z-index: 1;
-  border-color: var(--right);
+  border-color: var(--right-on-paper);
   transform: scale(1.08);
 }
 
@@ -545,7 +545,7 @@
 }
 
 .build-sentence.is-done .build-picture {
-  border-color: var(--right);
+  border-color: var(--right-on-paper);
 }
 
 /* On a phone on its side, the picture sits beside the words. */

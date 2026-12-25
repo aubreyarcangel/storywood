@@ -5,7 +5,8 @@
   --wood-deep: #1d4237;
   --wood-mid: #2f6350;
   /* The evening look. Words are read on dark paper everywhere: story pages, felt cards and plain screens. To change the look, change these
-     and run `npm run felt`, which dyes the felt to match. The last color in each line is oat, a light look that was built and works. */
+     and run `npm run felt`, which dyes the felt to match. The last color in each line is oat, a light look that was built and works (ee0f32a3).
+     Going back to it also takes the water and the green thread in `felt.ts`, the faint stitches in `word-count.css` and the tests in `colors.test.ts`. */
   --paper: #122b24; /* #e6d3ae */
   --paper-button: #345c4e; /* #d9c08f */
   --paper-line: #6f9485; /* #bfa270 */
@@ -27,8 +28,6 @@
   --lantern-glow: rgb(245 187 61 / 35%);
   /* The lantern's color for a letter or word that lights up on paper. On oat it has to be deeper than the lantern. */
   --lantern-on-paper: #f5bb3d; /* #f0a01c */
-  --pattern: #7d1f52;
-  --right: #23683f;
   --tile: #e6bb82;
   --tile-edge: #a9743c;
 
@@ -103,7 +102,7 @@ button {
 }
 
 :focus-visible {
-  outline: 4px solid var(--wood-deep);
+  outline: 4px solid var(--lantern-bright);
   outline-offset: 3px;
 }
 
@@ -216,10 +215,6 @@ button {
   color: var(--on-paper);
   padding: var(--below-back) max(1.5rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom))
     max(1.5rem, env(safe-area-inset-left));
-}
-
-.screen :focus-visible {
-  outline-color: var(--lantern);
 }
 
 .screen.is-in-clearing {

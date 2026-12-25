@@ -52,6 +52,8 @@
   display: block;
   width: 100%;
   max-width: 8.5rem;
+  border-radius: 1rem;
+  background: var(--picture-card);
 }
 
 /* Another arrow than the one that leaves the book. */

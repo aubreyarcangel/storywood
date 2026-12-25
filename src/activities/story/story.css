@@ -279,9 +279,6 @@
     linear-gradient(var(--scene-shade), var(--scene-shade)),
     var(--tile) url('../../wood/pictures/treehouse-room.webp') center top / cover;
 }
-.story.treehouse button:focus-visible {
-  outline-color: var(--wood-deep);
-}
 .treehouse h2 {
   margin-bottom: 1rem;
   width: fit-content;
