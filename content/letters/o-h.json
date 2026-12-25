@@ -8,21 +8,21 @@
     { "letter": "h", "picture": "h", "line": "This is the letter h. It says h, as in horse." }
   ],
   "lookBack": [
-    { "letter": "n", "choices": ["f", "p", "n"] },
-    { "letter": "f", "choices": ["f", "n", "i"] }
+    { "letter": "n", "choices": ["n", "f", "a"] },
+    { "letter": "f", "choices": ["p", "n", "f"] }
   ],
   "find": [
-    { "letter": "o", "choices": ["s", "o", "h"] },
-    { "letter": "h", "choices": ["h", "m", "o"] },
+    { "letter": "h", "choices": ["h", "i", "o"] },
+    { "letter": "o", "choices": ["h", "o", "f"] },
     { "letter": "h", "choices": ["o", "i", "h"] },
-    { "letter": "o", "choices": ["h", "o", "s"] }
+    { "letter": "o", "choices": ["h", "o", "n"] }
   ],
   "firsts": [
-    { "word": "hat", "choices": ["h", "i", "o"] },
-    { "word": "octopus", "choices": ["s", "h", "o"] },
-    { "word": "moon", "choices": ["f", "m", "o"] },
-    { "word": "horse", "choices": ["o", "m", "h"] },
-    { "word": "fan", "choices": ["f", "o", "i"] }
+    { "word": "hat", "choices": ["o", "m", "h"] },
+    { "word": "octopus", "choices": ["f", "o", "h"] },
+    { "word": "moon", "choices": ["m", "o", "i"] },
+    { "word": "house", "choices": ["o", "a", "h"] },
+    { "word": "fan", "choices": ["o", "p", "f"] }
   ],
   "makes": [
     { "word": "hop", "at": 0, "line": "Drag the h to the start." },

@@ -9,17 +9,16 @@
   ],
   "lookBack": [],
   "find": [
-    { "letter": "a", "choices": ["a", "m"] },
     { "letter": "m", "choices": ["a", "m"] },
+    { "letter": "a", "choices": ["a", "m"] },
     { "letter": "m", "choices": ["m", "a"] },
     { "letter": "a", "choices": ["m", "a"] }
   ],
   "firsts": [
-    { "word": "mouse", "choices": ["a", "m"] },
+    { "word": "moon", "choices": ["a", "m"] },
     { "word": "apple", "choices": ["a", "m"] },
     { "word": "map", "choices": ["m", "a"] },
-    { "word": "ant", "choices": ["m", "a"] },
-    { "word": "muffin", "choices": ["a", "m"] }
+    { "word": "muffin", "choices": ["m", "a"] }
   ],
   "makes": [
     { "word": "am", "at": 1, "line": "Drag the m to the end." }

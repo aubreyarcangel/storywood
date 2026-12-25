@@ -8,21 +8,21 @@
     { "letter": "r", "picture": "r", "line": "This is the letter r. It says rrr, as in rabbit." }
   ],
   "lookBack": [
-    { "letter": "d", "choices": ["s", "u", "d"] },
-    { "letter": "u", "choices": ["u", "d", "f"] }
+    { "letter": "d", "choices": ["f", "d", "u"] },
+    { "letter": "u", "choices": ["d", "m", "u"] }
   ],
   "find": [
-    { "letter": "c", "choices": ["r", "c", "s"] },
     { "letter": "r", "choices": ["r", "f", "c"] },
-    { "letter": "r", "choices": ["c", "f", "r"] },
-    { "letter": "c", "choices": ["r", "c", "m"] }
+    { "letter": "c", "choices": ["r", "c", "u"] },
+    { "letter": "r", "choices": ["m", "c", "r"] },
+    { "letter": "c", "choices": ["u", "c", "r"] }
   ],
   "firsts": [
-    { "word": "cow", "choices": ["c", "d", "r"] },
-    { "word": "rabbit", "choices": ["c", "s", "r"] },
-    { "word": "duck", "choices": ["c", "d", "n"] },
-    { "word": "robot", "choices": ["u", "c", "r"] },
-    { "word": "cup", "choices": ["c", "r", "u"] }
+    { "word": "cow", "choices": ["f", "c", "r"] },
+    { "word": "ring", "choices": ["d", "r", "c"] },
+    { "word": "dog", "choices": ["d", "n", "c"] },
+    { "word": "robot", "choices": ["c", "s", "r"] },
+    { "word": "cup", "choices": ["r", "c", "i"] }
   ],
   "makes": [
     { "word": "run", "at": 0, "line": "Drag the r to the start." },

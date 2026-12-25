@@ -8,25 +8,26 @@
     { "letter": "w", "picture": "w", "line": "This is the letter w. It says w, as in worm." }
   ],
   "lookBack": [
-    { "letter": "b", "choices": ["e", "f", "b"] },
-    { "letter": "e", "choices": ["e", "b", "l"] }
+    { "letter": "b", "choices": ["e", "l", "b"] },
+    { "letter": "e", "choices": ["e", "b", "m"] },
+    { "letter": "u", "choices": ["b", "u", "i"] }
   ],
   "find": [
-    { "letter": "j", "choices": ["w", "j", "n"] },
-    { "letter": "w", "choices": ["w", "t", "j"] },
-    { "letter": "w", "choices": ["n", "j", "w"] },
-    { "letter": "j", "choices": ["w", "j", "u"] }
+    { "letter": "j", "choices": ["a", "j", "w"] },
+    { "letter": "w", "choices": ["j", "d", "w"] },
+    { "letter": "w", "choices": ["w", "n", "j"] },
+    { "letter": "j", "choices": ["j", "c", "w"] }
   ],
   "firsts": [
-    { "word": "jar", "choices": ["j", "w", "b"] },
-    { "word": "worm", "choices": ["a", "j", "w"] },
-    { "word": "hen", "choices": ["a", "h", "j"] },
-    { "word": "jelly", "choices": ["t", "w", "j"] },
-    { "word": "wagon", "choices": ["w", "j", "d"] }
+    { "word": "jar", "choices": ["t", "w", "j"] },
+    { "word": "watch", "choices": ["w", "o", "j"] },
+    { "word": "hen", "choices": ["j", "h", "m"] },
+    { "word": "jelly", "choices": ["o", "j", "w"] },
+    { "word": "wagon", "choices": ["n", "j", "w"] }
   ],
   "makes": [
     { "word": "jet", "at": 0, "line": "Drag the j to the start." },
     { "word": "wet", "at": 0, "line": "Drag the w to the start." }
   ],
-  "read": [{ "word": "jam", "pictures": ["jar", "jam", "map"] }]
+  "read": [{ "word": "jam", "pictures": ["juice", "jam", "map"] }]
 }

@@ -8,21 +8,21 @@
     { "letter": "i", "picture": "i", "line": "This is the letter i. It says ih, as in iguana." }
   ],
   "lookBack": [
-    { "letter": "s", "choices": ["t", "m", "s"] },
-    { "letter": "t", "choices": ["t", "s", "m"] }
+    { "letter": "s", "choices": ["a", "t", "s"] },
+    { "letter": "t", "choices": ["m", "s", "t"] }
   ],
   "find": [
-    { "letter": "p", "choices": ["i", "p", "m"] },
-    { "letter": "i", "choices": ["i", "p", "t"] },
     { "letter": "i", "choices": ["m", "p", "i"] },
-    { "letter": "p", "choices": ["a", "p", "i"] }
+    { "letter": "p", "choices": ["p", "i", "m"] },
+    { "letter": "i", "choices": ["p", "t", "i"] },
+    { "letter": "p", "choices": ["i", "p", "m"] }
   ],
   "firsts": [
-    { "word": "pig", "choices": ["p", "i", "m"] },
-    { "word": "tent", "choices": ["i", "s", "t"] },
-    { "word": "panda", "choices": ["i", "p", "a"] },
+    { "word": "pot", "choices": ["m", "i", "p"] },
+    { "word": "tent", "choices": ["i", "t", "s"] },
+    { "word": "panda", "choices": ["a", "i", "p"] },
     { "word": "sock", "choices": ["m", "p", "s"] },
-    { "word": "pie", "choices": ["p", "i", "a"] }
+    { "word": "mop", "choices": ["m", "p", "a"] }
   ],
   "makes": [
     { "word": "sit", "at": 1, "line": "Drag the i to the middle." },

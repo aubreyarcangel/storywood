@@ -8,8 +8,11 @@ const lettersOf = ({ letters }: LetterLesson | { letters: [] }) => letters.map((
 
 /** Letters that look alike, or whose sounds a child mixes up by ear. */
 const ALIKE = new Set(
-  'mn nu hn nr un il ij jl ij hb hu db dp dq pb pq gq gy uv vw wm vy wy ft ce co oa oe ae ai ei eu ou au fs fv fh vb vz sz pt pk pc dt dg gk gc gj kt ct td hk hp ck rw rl wl'.split(' ').flatMap((two) => [two, two[1]! + two[0]!]),
+  'mn hl bh nu hn nr un il ij jl ij hb hu db dp dq pb pq gq gy uv vw wm vy wy ft ce co oa oe ae ai ei eu ou au fs fv fh vb vz sz pt pk pc dt dg gk gc gj kt ct td hk hp ck rw rl wl'.split(' ').flatMap((two) => [two, two[1]! + two[0]!]),
 )
+
+/** Slang, short forms and brands that no list of words has. Reviewers found the first of these in a draft. */
+const SHORT_FOR = /ho$|hos|fu|vd|ky|ju|mf|bs|bj|jb|fk|kf|kk|ipa|pcp|std|uds|gfe|foh|fro|lfg|bfe|smh/
 
 it('teaches the lessons and letters of the letter garden, in its order', () => {
   expect(allLetterLessons.map((lesson) => lettersOf(lesson).join(' '))).toEqual(garden.nests)
@@ -29,8 +32,11 @@ describe.each(allLetterLessons)('the letter lesson $id', ({ id, letters, lookBac
     }
   })
 
-  it('looks back at the letters of the lesson before', () => {
-    expect(lookBack.map(({ letter }) => letter).sort()).toEqual(lettersOf(allLetterLessons[place - 1] ?? { letters: [] }).sort())
+  it('looks back at the letters of the lesson before, and at an older vowel now and then', () => {
+    const before = lettersOf(allLetterLessons[place - 1] ?? { letters: [] })
+    const asked = lookBack.map(({ letter }) => letter)
+    expect(asked.slice(0, before.length).sort()).toEqual([...before].sort())
+    for (const older of asked.slice(before.length)) expect('aeiou'.includes(older) && known.includes(older) && ![...before, ...taught].includes(older), older).toBe(true)
   })
 
   it('has no choice that looks or sounds like the right one', () => {
@@ -50,7 +56,7 @@ describe.each(allLetterLessons)('the letter lesson $id', ({ id, letters, lookBac
 
   it('spells nothing unkind in a row of choices, from either end', () => {
     const rows = questions.flatMap(({ choices }) => [choices.join(''), [...choices].reverse().join('')])
-    expect(rows.filter((row) => wrongWith(row))).toEqual([])
+    expect(rows.filter((row) => wrongWith(row) || SHORT_FOR.test(row))).toEqual([])
   })
 
   it('names the letter it teaches or asks for', () => {

@@ -8,25 +8,26 @@
     { "letter": "l", "picture": "l", "line": "This is the letter l. It says lll, as in lamb." }
   ],
   "lookBack": [
-    { "letter": "c", "choices": ["u", "r", "c"] },
-    { "letter": "r", "choices": ["r", "c", "i"] }
+    { "letter": "c", "choices": ["c", "f", "r"] },
+    { "letter": "r", "choices": ["s", "r", "c"] },
+    { "letter": "o", "choices": ["o", "r", "f"] }
   ],
   "find": [
-    { "letter": "g", "choices": ["l", "g", "m"] },
-    { "letter": "l", "choices": ["l", "h", "g"] },
-    { "letter": "l", "choices": ["f", "g", "l"] },
-    { "letter": "g", "choices": ["l", "g", "s"] }
+    { "letter": "g", "choices": ["m", "l", "g"] },
+    { "letter": "l", "choices": ["a", "l", "g"] },
+    { "letter": "l", "choices": ["l", "g", "f"] },
+    { "letter": "g", "choices": ["g", "m", "l"] }
   ],
   "firsts": [
-    { "word": "goat", "choices": ["g", "f", "l"] },
-    { "word": "lemon", "choices": ["g", "h", "l"] },
-    { "word": "cat", "choices": ["a", "c", "l"] },
-    { "word": "lamb", "choices": ["h", "g", "l"] },
-    { "word": "gift", "choices": ["g", "m", "l"] }
+    { "word": "gate", "choices": ["g", "l", "a"] },
+    { "word": "lemon", "choices": ["o", "l", "g"] },
+    { "word": "cat", "choices": ["c", "l", "n"] },
+    { "word": "ladder", "choices": ["g", "f", "l"] },
+    { "word": "gift", "choices": ["l", "f", "g"] }
   ],
   "makes": [
     { "word": "hug", "at": 2, "line": "Drag the g to the end." },
-    { "word": "lot", "at": 0, "line": "Drag the l to the start." }
+    { "word": "lid", "at": 0, "line": "Drag the l to the start." }
   ],
   "read": [{ "word": "log", "pictures": ["log", "dog", "lemon"] }]
 }

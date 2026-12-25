@@ -8,25 +8,26 @@
     { "letter": "z", "picture": "z", "line": "This is the letter z. It says zzz, as in zebra." }
   ],
   "lookBack": [
-    { "letter": "k", "choices": ["d", "v", "k"] },
-    { "letter": "v", "choices": ["v", "k", "i"] }
+    { "letter": "k", "choices": ["v", "a", "k"] },
+    { "letter": "v", "choices": ["i", "v", "k"] },
+    { "letter": "e", "choices": ["m", "e", "k"] }
   ],
   "find": [
-    { "letter": "y", "choices": ["m", "y", "z"] },
-    { "letter": "z", "choices": ["z", "y", "u"] },
-    { "letter": "z", "choices": ["y", "b", "z"] },
-    { "letter": "y", "choices": ["z", "y", "n"] }
+    { "letter": "y", "choices": ["z", "y", "e"] },
+    { "letter": "z", "choices": ["y", "z", "u"] },
+    { "letter": "z", "choices": ["y", "p", "z"] },
+    { "letter": "y", "choices": ["y", "z", "o"] }
   ],
   "firsts": [
-    { "word": "yarn", "choices": ["y", "z", "m"] },
-    { "word": "zebra", "choices": ["p", "y", "z"] },
-    { "word": "kite", "choices": ["r", "k", "y"] },
-    { "word": "jar", "choices": ["z", "r", "j"] },
-    { "word": "hen", "choices": ["h", "e", "y"] }
+    { "word": "yarn", "choices": ["y", "f", "z"] },
+    { "word": "zebra", "choices": ["z", "m", "y"] },
+    { "word": "lemon", "choices": ["n", "l", "y"] },
+    { "word": "ring", "choices": ["a", "y", "r"] },
+    { "word": "hen", "choices": ["s", "y", "h"] }
   ],
   "makes": [
     { "word": "yes", "at": 0, "line": "Drag the y to the start." },
     { "word": "zip", "at": 0, "line": "Drag the z to the start." }
   ],
-  "read": [{ "word": "yam", "pictures": ["yarn", "jam", "yam"] }]
+  "read": [{ "word": "yam", "pictures": ["yarn", "yam", "jam"] }]
 }
