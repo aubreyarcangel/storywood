@@ -55,6 +55,8 @@ export interface Pattern {
   spokenName: string
   /** The word that stands for the pattern, such as *cat*. */
   example: Word
+  /** The cut-out of the example on its nest's sign, for a child who cannot read the letters yet. Missing where no picture shows a word of it clearly. */
+  signPicture?: string
   /** The spellings and the sounds that belong to this pattern. Letters that are both light up. */
   spellings: Spellings
   sounds: readonly SoundId[]
@@ -221,7 +223,7 @@ export type Picture =
   | { kind: 'scene'; who: string; relation: Relation; place: string }
 
 /** What a piece is, which decides where it may be shown. */
-export type Kind = 'person' | 'animal' | 'thing'
+export type Kind = 'animal' | 'thing'
 
 /** Someone or something that can be put in a picture. */
 export interface Who {

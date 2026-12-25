@@ -3,7 +3,7 @@ import { pictureNames } from '../activities/story/pictures'
 import { patternFiles as patterns } from './pattern-files'
 import { patternsIn, spelled, trickyWord } from './spellings'
 import { allStories } from './stories'
-import { tokens, wordsIn } from './story'
+import { storiesFor, tokens, wordsIn } from './story'
 
 /** A reminder, not a filter: the rule is in content/README.md, and a person has to read for it. */
 const NOT_HAPPY = new Set(
@@ -11,6 +11,13 @@ const NOT_HAPPY = new Set(
 )
 /** Written before the patterns for blends, and still offered before them. Each has a word or two such as *frog* or *went*. */
 const OFFERED_BEFORE_BLENDS = new Set(['the-note', 'snake-at-the-shop', 'the-loud-cave'])
+
+it('is left out until every pattern it uses is live', () => {
+  const story = allStories.find(({ id }) => id === 'the-map-to-the-gold')!
+  const taught = patterns.filter(({ id }) => story.patterns.includes(id))
+  expect(storiesFor([story], taught)).toEqual([story])
+  for (const missing of story.patterns) expect(storiesFor([story], taught.filter(({ id }) => id !== missing)), missing).toEqual([])
+})
 
 describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_title, story) => {
   const plainWords = wordsIn(story).filter((word) => !story.trickyWords.includes(word))

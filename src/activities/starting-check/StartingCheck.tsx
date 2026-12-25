@@ -54,6 +54,7 @@ export function StartingCheck({ report, onLeave }: Omit<ActivityProps, 'record'>
         <HearAndPick
           key={answers.length}
           {...startingQuestion(pattern, step.question)}
+          opening={answers.length === 0 ? checkLines.startingBegin : undefined}
           onAnswer={(answer) => setAnswers((before) => [...before, { pattern: pattern.id, answer }])}
         />
       ) : (

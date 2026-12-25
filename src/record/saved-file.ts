@@ -62,7 +62,7 @@ export function settleDays(record: ReadingRecord, today: Day): ReadingRecord {
       ...settleOptional('practicedOn', p.practicedOn),
       ...settleOptional('checkedOn', p.checkedOn),
       ...settleOptional('mixedOn', p.mixedOn),
-      ...settleOptional('misreadOn', p.misreadOn),
+      ...settleOptional('broughtBackOn', p.broughtBackOn),
       ...settleOptional('knownOn', p.knownOn),
     })),
     sentences: mapValues(record.sentences, (s) => ({
@@ -112,6 +112,7 @@ function readingRecord(value: unknown): ReadingRecord {
     trickyWords: mapValues(object(raw.trickyWords), day),
     ...(raw.trickyWordChecks !== undefined && { trickyWordChecks: mapValues(object(raw.trickyWordChecks), trickyWordRecord) }),
     ...(raw.wordsMade !== undefined && { wordsMade: mapValues(object(raw.wordsMade), day) }),
+    ...(raw.readAtPond !== undefined && { readAtPond: mapValues(object(raw.readAtPond), count) }),
     ...(raw.checksInARow !== undefined && { checksInARow: checksInARow(raw.checksInARow) }),
   }
 }
@@ -142,7 +143,7 @@ function patternRecord(value: unknown): PatternRecord {
     ...optionalDay(raw, 'practicedOn'),
     ...optionalDay(raw, 'checkedOn'),
     ...optionalDay(raw, 'mixedOn'),
-    ...optionalDay(raw, 'misreadOn'),
+    ...optionalDay(raw, 'broughtBackOn'),
     steps: count(raw.steps),
     gapFrom: day(raw.gapFrom),
     passedCheck: yesOrNo(raw.passedCheck),

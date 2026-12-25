@@ -7,6 +7,7 @@
   "spokenName": "Magic e, with a.",
   "clearing": "magic-e",
   "example": "cake",
+  "signPicture": "cake",
   "graphemes": [
     "a_e"
   ],
@@ -967,10 +968,10 @@
         },
         {
           "from": "cake",
-          "to": "ham",
+          "to": "tape",
           "picture": {
             "kind": "scene",
-            "who": "ham",
+            "who": "tape",
             "relation": "on",
             "place": "plate"
           }

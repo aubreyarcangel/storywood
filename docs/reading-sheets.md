@@ -5,16 +5,18 @@ One US Letter page for each pattern, opened from the page for grown-ups. The wor
 
 ## What is on one
 
-- **Up to 16 of the pattern's words**, at 30 points. Words that need a pattern taught later are left out, unless fewer than seven would
+- **Up to 16 of the pattern's words**, at 30 points. Words made of two, such as *snowball*, stand in three columns, so there are 12. A word of more than
+  eight letters is left out, because it crowds the words beside it. Words that need a pattern taught later are left out, unless fewer than seven would
   be left. The order is fixed and keeps rhymes apart.
 - **Four to six of its sentences**, at 25 points: more where there are fewer words. Those a child can read by now come first, then those
-  that bring the most new words of the pattern.
+  that bring the most new words of the pattern. One too long for a line breaks before its last *on*, *to* and so on, so words that belong together stay together.
 - **The tricky words** of those sentences.
 - **Four leaves** to color, one for each time it is read. They are outlines, and nothing on the page is filled in, to save ink.
 
 Everything comes from `content/`, and on the live site only what is approved, so a sheet changes when its pattern does. Read it through again then. Words that are fine
 alone can be rude or unkind side by side, as *kiss off* was on a sheet of Spell Book's. Add such a pair to `notBeside`, or to
-`notTogether` for two sentences, and read that pattern's sheet again, because its words move.
+`notTogether` for two sentences, and read that pattern's sheet again, because its words move. Rhymes that touch let a child guess the second word from
+the first. Where many do, write that sheet's words in a better order in `order`. Read across, from the end of a row to the start of the next, and down.
 
 ## Why it differs from Spell Book's
 

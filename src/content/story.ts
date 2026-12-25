@@ -17,6 +17,10 @@ export interface Story {
   questions: StoryQuestion[]
 }
 
+/** The stories a child can be given where these patterns are taught. A story that uses any other pattern is left out. */
+export const storiesFor = (stories: readonly Story[], taught: readonly { id: PatternId }[]): Story[] =>
+  stories.filter((story) => story.patterns.every((needed) => taught.some(({ id }) => id === needed)))
+
 export interface StoryPage {
   text: string
   /** What the finished art shows. For whoever makes the picture, and read out by screen readers. */

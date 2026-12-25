@@ -5,12 +5,19 @@ const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query
 
 /* Things a question names whose cut-out is called something else: sentences need it in more than one color, or one stands for several. */
 const CUT_OUTS: Record<string, string> = {
+  badge: 'gold-badge',
   ball: 'red-ball',
   boat: 'red-boat',
+  book: 'green-book',
+  boot: 'red-boot',
+  candy: 'purple-candy',
   coat: 'red-coat',
   flags: 'flag',
+  key: 'red-key',
   leaf: 'green-leaf',
+  mitten: 'red-mitten',
   socks: 'sock',
+  suit: 'blue-suit',
 }
 
 /** The picture of a thing by name. Undefined until it has been made and cut (`npm run pictures`), as for a page. */
@@ -19,6 +26,9 @@ export const pictureOf = (name: string): string | undefined =>
 
 /** The picture of a story's page, counting pages from 0. */
 export const pictureOfPage = (story: Story, page: number): string | undefined => pictureOf(`${story.id}-${page + 1}`)
+
+/** The small copy of a story's first page, for the shelf, where every finished story shows at once. */
+export const coverOf = (story: Story): string | undefined => files[`./pictures/${story.id}-1-small.webp`] ?? pictureOfPage(story, 0)
 
 /* Stand-ins for things whose picture is not made yet. They exist so the activity can be played, and are never final. */
 const STAND_INS: Record<string, string> = {
@@ -31,7 +41,7 @@ const STAND_INS: Record<string, string> = {
   bell: '🔔',
   bells: '🔔',
   bird: '🐦',
-  boat: '🚣',
+  boat: '⛵',
   bone: '🦴',
   book: '📗',
   boot: '🥾',
@@ -95,7 +105,7 @@ const STAND_INS: Record<string, string> = {
   pig: '🐷',
   plum: '🟣',
   pond: '💧',
-  pool: '🏊',
+  pool: '💦',
   rabbit: '🐰',
   robe: '👘',
   robot: '🤖',
@@ -119,7 +129,7 @@ const STAND_INS: Record<string, string> = {
   socks: '🧦',
   spoon: '🥄',
   stork: '🕊️',
-  suit: '🤵',
+  suit: '🥼',
   sun: '☀️',
   tent: '⛺',
   tiger: '🐯',

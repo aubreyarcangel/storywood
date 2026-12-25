@@ -2,7 +2,6 @@
   "id": "goose-on-the-roof",
   "title": "Goose on the Roof",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "th", "i_e", "start-blends", "end-blends", "nk", "wh", "s_end", "open", "ee", "ed_end", "igh", "y_eye", "old", "oo", "oobook"],
   "trickyWords": ["two", "to", "the", "go", "on", "a", "and", "of", "was", "for", "in", "his", "said"],

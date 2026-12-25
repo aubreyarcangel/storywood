@@ -8,6 +8,7 @@
   "spokenName": "i, g, h.",
   "clearing": "long-vowels",
   "example": "light",
+  "signPicture": "yellow-light",
   "graphemes": [
     "igh"
   ],
@@ -599,15 +600,15 @@
     {
       "id": "igh-7",
       "approval": "approved",
-      "text": "The clown has a green light.",
+      "text": "The crow has a green light.",
       "pattern": "igh",
       "patternWords": [
         "light"
       ],
       "needs": [
-        "ou",
         "start-blends",
         "ee",
+        "ow",
         "igh"
       ],
       "trickyWords": [
@@ -617,17 +618,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "clown",
+        "who": "crow",
         "relation": "has",
         "place": "green-light"
       },
       "wrong": [
         {
-          "from": "clown",
-          "to": "crow",
+          "from": "crow",
+          "to": "frog",
           "picture": {
             "kind": "scene",
-            "who": "crow",
+            "who": "frog",
             "relation": "has",
             "place": "green-light"
           }
@@ -637,7 +638,7 @@
           "to": "gray",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "crow",
             "relation": "has",
             "place": "gray-light"
           }
@@ -647,7 +648,7 @@
           "to": "lime",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "crow",
             "relation": "has",
             "place": "green-lime"
           }
@@ -763,7 +764,7 @@
     {
       "id": "igh-10",
       "approval": "approved",
-      "text": "The king can ride the bike at night with a light.",
+      "text": "She can ride the bike at night with a light.",
       "pattern": "igh",
       "patternWords": [
         "night",
@@ -772,9 +773,10 @@
       "needs": [
         "short-a",
         "short-vowels",
+        "sh",
         "th",
         "i_e",
-        "ng",
+        "open",
         "igh"
       ],
       "trickyWords": [
@@ -783,15 +785,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-can-ride-bike-at-night-with-light"
+        "id": "she-can-ride-bike-at-night-with-light"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "queen",
+          "from": "she",
+          "to": "we",
           "picture": {
             "kind": "drawn",
-            "id": "queen-can-ride-bike-at-night-with-light"
+            "id": "we-can-ride-bike-at-night-with-light"
           }
         },
         {
@@ -799,7 +801,7 @@
           "to": "boat",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-ride-boat-at-night-with-light"
+            "id": "she-can-ride-boat-at-night-with-light"
           }
         },
         {
@@ -807,7 +809,7 @@
           "to": "kite",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-ride-bike-at-night-with-kite"
+            "id": "she-can-ride-bike-at-night-with-kite"
           }
         }
       ]

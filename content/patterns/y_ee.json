@@ -8,6 +8,7 @@
   "spokenName": "y at the end of a longer word, and e y.",
   "clearing": "long-vowels",
   "example": "candy",
+  "signPicture": "purple-candy",
   "graphemes": [
     "y",
     "ey"
@@ -704,12 +705,12 @@
         },
         {
           "from": "hat",
-          "to": "ham",
+          "to": "bell",
           "picture": {
             "kind": "scene",
             "who": "donkey",
             "relation": "has",
-            "place": "green-ham"
+            "place": "green-bell"
           }
         }
       ]
@@ -865,10 +866,10 @@
         },
         {
           "from": "turkey",
-          "to": "king",
+          "to": "toad",
           "picture": {
             "kind": "drawn",
-            "id": "donkey-and-king-play-hockey"
+            "id": "donkey-and-toad-play-hockey"
           }
         },
         {
@@ -884,18 +885,18 @@
     {
       "id": "y_ee-10",
       "approval": "approved",
-      "text": "The silly donkey can twirl at the party.",
+      "text": "The lucky donkey can twirl at the party.",
       "pattern": "y_ee",
       "patternWords": [
-        "silly",
+        "lucky",
         "donkey",
         "party"
       ],
       "needs": [
         "short-a",
         "short-vowels",
+        "ck",
         "start-blends",
-        "ff",
         "nk",
         "ar",
         "er",

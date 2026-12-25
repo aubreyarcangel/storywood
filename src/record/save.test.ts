@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { mergeRecords } from './merge'
+import type { RecordEvent } from './record'
 import { openSaving, type DeviceStorage } from './save'
 import { catalog, check, finished, jan, play, sentence, taught } from './test-catalog'
 
@@ -223,6 +224,23 @@ describe('the backup file', () => {
     expect(saving.restoreBackup('holiday photo')).toEqual({ problem: 'damaged' })
     expect(saving.restoreBackup('{"app":"storywood","version":9}')).toEqual({ problem: 'from a newer app' })
     expect(saving.getState()).toBe(before)
+  })
+
+  it('keeps the lilies in a backup, and the most of either copy when two are joined', () => {
+    const { open } = device()
+    const saving = open()
+    saving.addChild('One')
+    const atPond: RecordEvent = { type: 'sentence answered', sentence: 'sh-1', answer: 'missed', pond: 'sh' }
+    for (let i = 0; i < 6; i++) saving.record(atPond)
+    const other = device().open()
+    expect(other.restoreBackup(saving.makeBackup().text)).toEqual({ restored: 1 })
+    expect(other.getState().children[0]!.record.readAtPond).toEqual({ sh: 6 })
+
+    const a = play([[1, atPond], [1, atPond]])
+    const b = play([[2, atPond], [2, { ...atPond, pond: 'a_e' }]])
+    expect(mergeRecords(a, b).readAtPond).toEqual({ sh: 2, a_e: 1 })
+    expect(mergeRecords(b, a).readAtPond).toEqual({ sh: 2, a_e: 1 })
+    expect(mergeRecords(play([]), play([]))).not.toHaveProperty('readAtPond')
   })
 
   it('merges two records the same way round or the other', () => {

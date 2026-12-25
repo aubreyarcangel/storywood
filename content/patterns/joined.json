@@ -10,7 +10,7 @@
   "example": "sunset",
   "graphemes": [],
   "joinsWords": true,
-  "source": "Spell Book, where the owner approved it, two of its pages in one. Its longer words, such as banana and kangaroo, use sounds taught later, and so do cowboy, sunflower, toothbrush, myself, without, someone, everyone, everything and yourself. New here: pancake, sandbox, bathtub, rainbow, raincoat, snowman, snowball, seashell, backpack, treetop, sailboat, beehive, lunchbox, bedtime, inside, two word pairs, the chains and the sentences. It sits with the word endings until the long words clearing is made",
+  "source": "Spell Book, where the owner approved it, two of its pages in one. Its longer words, such as banana and kangaroo, use sounds taught later, and so do cowboy, sunflower, toothbrush, myself, without, someone, everyone, everything and yourself. New here: pancake, sandbox, bathtub, rainbow, raincoat, snowflake, snowball, seashell, backpack, treetop, sailboat, beehive, lunchbox, bedtime, inside, two word pairs, the chains and the sentences. It sits with the word endings until the long words clearing is made",
   "lesson": {
     "lines": [
       "Two short words can make one long word. Clap each beat: sun, set, sunset."
@@ -61,7 +61,7 @@
     "bathtub",
     "rainbow",
     "raincoat",
-    "snowman",
+    "snowflake",
     "snowball",
     "seashell",
     "backpack",
@@ -110,10 +110,10 @@
         ]
       },
       {
-        "word": "snowman",
+        "word": "snowflake",
         "others": [
           "snow",
-          "man",
+          "flake",
           "snowball"
         ]
       }
@@ -142,7 +142,7 @@
       "start": "snow",
       "steps": [
         {
-          "word": "snowman",
+          "word": "snowflake",
           "decoy": "box"
         },
         {
@@ -180,7 +180,7 @@
           "bathtub",
           "rainbow",
           "raincoat",
-          "snowman",
+          "snowflake",
           "snowball",
           "seashell",
           "backpack",
@@ -284,19 +284,6 @@
         "n",
         "l",
         "r"
-      ]
-    },
-    {
-      "word": "snowman",
-      "tiles": [
-        "m",
-        "n",
-        "o",
-        "a",
-        "s",
-        "n",
-        "l",
-        "w"
       ]
     },
     {
@@ -487,17 +474,15 @@
     {
       "id": "joined-3",
       "approval": "approved",
-      "text": "The snowman is on the porch.",
+      "text": "The cupcake is on the porch.",
       "pattern": "joined",
       "patternWords": [
-        "snowman"
+        "cupcake"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
+        "a_e",
         "ch",
-        "start-blends",
-        "ow",
         "or",
         "joined"
       ],
@@ -507,27 +492,27 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "snowman",
+        "who": "cupcake",
         "relation": "on",
         "place": "porch"
       },
       "wrong": [
         {
-          "from": "snowman",
-          "to": "man",
+          "from": "cupcake",
+          "to": "cup",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "cup",
             "relation": "on",
             "place": "porch"
           }
         },
         {
-          "from": "snowman",
-          "to": "snail",
+          "from": "cupcake",
+          "to": "pancake",
           "picture": {
             "kind": "scene",
-            "who": "snail",
+            "who": "pancake",
             "relation": "on",
             "place": "porch"
           }
@@ -537,7 +522,7 @@
           "to": "path",
           "picture": {
             "kind": "scene",
-            "who": "snowman",
+            "who": "cupcake",
             "relation": "on",
             "place": "path"
           }
@@ -606,18 +591,15 @@
     {
       "id": "joined-5",
       "approval": "approved",
-      "text": "The snowman has a raincoat.",
+      "text": "The snail has a raincoat.",
       "pattern": "joined",
       "patternWords": [
-        "snowman",
         "raincoat"
       ],
       "needs": [
-        "short-a",
         "start-blends",
         "ai",
         "oa",
-        "ow",
         "joined"
       ],
       "trickyWords": [
@@ -627,17 +609,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "snowman",
+        "who": "snail",
         "relation": "has",
         "place": "raincoat"
       },
       "wrong": [
         {
-          "from": "snowman",
-          "to": "man",
+          "from": "snail",
+          "to": "crab",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "crab",
             "relation": "has",
             "place": "raincoat"
           }
@@ -647,7 +629,7 @@
           "to": "cupcake",
           "picture": {
             "kind": "scene",
-            "who": "snowman",
+            "who": "snail",
             "relation": "has",
             "place": "cupcake"
           }
@@ -657,7 +639,7 @@
           "to": "scarf",
           "picture": {
             "kind": "scene",
-            "who": "snowman",
+            "who": "snail",
             "relation": "has",
             "place": "scarf"
           }
@@ -667,7 +649,7 @@
     {
       "id": "joined-6",
       "approval": "approved",
-      "text": "The kid is in the sandbox.",
+      "text": "The cub is in the sandbox.",
       "pattern": "joined",
       "patternWords": [
         "sandbox"
@@ -684,13 +666,13 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "kid",
+        "who": "cub",
         "relation": "in",
         "place": "sandbox"
       },
       "wrong": [
         {
-          "from": "kid",
+          "from": "cub",
           "to": "crab",
           "picture": {
             "kind": "scene",
@@ -700,11 +682,11 @@
           }
         },
         {
-          "from": "kid",
-          "to": "king",
+          "from": "cub",
+          "to": "cow",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "cow",
             "relation": "in",
             "place": "sandbox"
           }
@@ -714,7 +696,7 @@
           "to": "bathtub",
           "picture": {
             "kind": "scene",
-            "who": "kid",
+            "who": "cub",
             "relation": "in",
             "place": "bathtub"
           }
@@ -759,10 +741,10 @@
         },
         {
           "from": "cow",
-          "to": "clown",
+          "to": "crab",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "crab",
             "relation": "in",
             "place": "bathtub"
           }
@@ -840,14 +822,14 @@
     {
       "id": "joined-9",
       "approval": "approved",
-      "text": "The snowman can throw the snowball.",
+      "text": "The cub can throw the snowball.",
       "pattern": "joined",
       "patternWords": [
-        "snowman",
         "snowball"
       ],
       "needs": [
         "short-a",
+        "short-vowels",
         "th",
         "start-blends",
         "ff",
@@ -860,15 +842,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "snowman-can-throw-snowball"
+        "id": "cub-can-throw-snowball"
       },
       "wrong": [
         {
-          "from": "snowman",
-          "to": "man",
+          "from": "cub",
+          "to": "crow",
           "picture": {
             "kind": "drawn",
-            "id": "man-can-throw-snowball"
+            "id": "crow-can-throw-snowball"
           }
         },
         {
@@ -876,7 +858,7 @@
           "to": "kick",
           "picture": {
             "kind": "drawn",
-            "id": "snowman-can-kick-snowball"
+            "id": "cub-can-kick-snowball"
           }
         },
         {
@@ -884,7 +866,7 @@
           "to": "ball",
           "picture": {
             "kind": "drawn",
-            "id": "snowman-can-throw-ball"
+            "id": "cub-can-throw-ball"
           }
         }
       ]

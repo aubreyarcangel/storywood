@@ -6,7 +6,8 @@
   "label": "ou ow",
   "spokenName": "o and u, o and w.",
   "clearing": "gliding-vowels",
-  "example": "cloud",
+  "example": "mouse",
+  "signPicture": "mouse",
   "graphemes": [
     "ou",
     "ow"
@@ -89,11 +90,11 @@
     "cloud",
     "house",
     "mouse",
-    "crown",
+    "wow",
     "cow",
     "owl",
     "howl",
-    "clown",
+    "ground",
     "down",
     "town",
     "gown",
@@ -128,11 +129,11 @@
     "approval": "approved",
     "sets": [
       {
-        "word": "clown",
+        "word": "ground",
         "others": [
-          "clone",
-          "clan",
-          "clean"
+          "round",
+          "grand",
+          "green"
         ]
       },
       {
@@ -246,14 +247,12 @@
       ]
     },
     {
-      "word": "crown",
+      "word": "wow",
       "tiles": [
+        "w",
         "a",
         "o",
-        "w",
-        "c",
-        "r",
-        "n"
+        "w"
       ]
     },
     {
@@ -282,17 +281,6 @@
         "a",
         "l",
         "o"
-      ]
-    },
-    {
-      "word": "clown",
-      "tiles": [
-        "o",
-        "c",
-        "n",
-        "w",
-        "l",
-        "a"
       ]
     },
     {
@@ -509,55 +497,56 @@
     {
       "id": "ou-2",
       "approval": "approved",
-      "text": "The mouse has a crown.",
+      "text": "The brown cat is in the house.",
       "pattern": "ou",
       "patternWords": [
-        "mouse",
-        "crown"
+        "brown",
+        "house"
       ],
       "needs": [
+        "short-a",
+        "short-vowels",
         "ou"
       ],
       "trickyWords": [
         "the",
-        "has",
-        "a"
+        "is"
       ],
       "picture": {
         "kind": "scene",
-        "who": "mouse",
-        "relation": "has",
-        "place": "crown"
+        "who": "brown-cat",
+        "relation": "in",
+        "place": "house"
       },
       "wrong": [
         {
-          "from": "mouse",
-          "to": "cow",
+          "from": "brown",
+          "to": "red",
           "picture": {
             "kind": "scene",
-            "who": "cow",
-            "relation": "has",
-            "place": "crown"
+            "who": "red-cat",
+            "relation": "in",
+            "place": "house"
           }
         },
         {
-          "from": "crown",
-          "to": "gown",
+          "from": "cat",
+          "to": "dog",
           "picture": {
             "kind": "scene",
-            "who": "mouse",
-            "relation": "has",
-            "place": "gown"
+            "who": "brown-dog",
+            "relation": "in",
+            "place": "house"
           }
         },
         {
-          "from": "crown",
-          "to": "cloud",
+          "from": "house",
+          "to": "hut",
           "picture": {
             "kind": "scene",
-            "who": "mouse",
-            "relation": "has",
-            "place": "cloud"
+            "who": "brown-cat",
+            "relation": "in",
+            "place": "hut"
           }
         }
       ]
@@ -621,55 +610,55 @@
     {
       "id": "ou-4",
       "approval": "approved",
-      "text": "The clown has a mouse.",
+      "text": "The mouse is on the cloud.",
       "pattern": "ou",
       "patternWords": [
-        "clown",
-        "mouse"
+        "mouse",
+        "cloud"
       ],
       "needs": [
+        "short-vowels",
         "ou"
       ],
       "trickyWords": [
         "the",
-        "has",
-        "a"
+        "is"
       ],
       "picture": {
         "kind": "scene",
-        "who": "clown",
-        "relation": "has",
-        "place": "mouse"
+        "who": "mouse",
+        "relation": "on",
+        "place": "cloud"
       },
       "wrong": [
         {
-          "from": "clown",
-          "to": "cow",
+          "from": "mouse",
+          "to": "owl",
           "picture": {
             "kind": "scene",
-            "who": "cow",
-            "relation": "has",
-            "place": "mouse"
+            "who": "owl",
+            "relation": "on",
+            "place": "cloud"
           }
         },
         {
-          "from": "mouse",
+          "from": "cloud",
           "to": "house",
           "picture": {
             "kind": "scene",
-            "who": "clown",
-            "relation": "has",
+            "who": "mouse",
+            "relation": "on",
             "place": "house"
           }
         },
         {
-          "from": "mouse",
-          "to": "crown",
+          "from": "cloud",
+          "to": "bed",
           "picture": {
             "kind": "scene",
-            "who": "clown",
-            "relation": "has",
-            "place": "crown"
+            "who": "mouse",
+            "relation": "on",
+            "place": "bed"
           }
         }
       ]
@@ -700,10 +689,10 @@
       "wrong": [
         {
           "from": "mouse",
-          "to": "clown",
+          "to": "owl",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "owl",
             "relation": "in",
             "place": "house"
           }
@@ -776,12 +765,12 @@
         },
         {
           "from": "gown",
-          "to": "crown",
+          "to": "cloud",
           "picture": {
             "kind": "scene",
             "who": "owl",
             "relation": "has",
-            "place": "crown"
+            "place": "cloud"
           }
         }
       ]
@@ -812,10 +801,10 @@
       "wrong": [
         {
           "from": "cow",
-          "to": "clown",
+          "to": "dog",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "dog",
             "relation": "on",
             "place": "cloud"
           }
@@ -900,10 +889,10 @@
     {
       "id": "ou-9",
       "approval": "approved",
-      "text": "The clown is in the tub.",
+      "text": "The owl is in the tub.",
       "pattern": "ou",
       "patternWords": [
-        "clown"
+        "owl"
       ],
       "needs": [
         "short-vowels",
@@ -915,13 +904,13 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "clown",
+        "who": "owl",
         "relation": "in",
         "place": "tub"
       },
       "wrong": [
         {
-          "from": "clown",
+          "from": "owl",
           "to": "cow",
           "picture": {
             "kind": "scene",
@@ -931,7 +920,7 @@
           }
         },
         {
-          "from": "clown",
+          "from": "owl",
           "to": "mouse",
           "picture": {
             "kind": "scene",
@@ -945,7 +934,7 @@
           "to": "bed",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "owl",
             "relation": "in",
             "place": "bed"
           }
@@ -992,10 +981,10 @@
         },
         {
           "from": "mouse",
-          "to": "crown",
+          "to": "owl",
           "picture": {
             "kind": "drawn",
-            "id": "dog-found-crown"
+            "id": "dog-found-owl"
           }
         }
       ]

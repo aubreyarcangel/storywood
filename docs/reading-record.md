@@ -35,7 +35,7 @@ used.
 - A part that the starting check asked about and the child missed stays new, so they get its lesson.
 - Outside the parts' own sentences, a word such as *pig* counts for *short-vowels* only. So later sentences and stories need that and not its parts.
 - When the lantern offers any ready sentence (rule 7 below), those of a part the child was never taught come last.
-- When two copies of a record are equally far with a pattern, the one tried or misread last says whether it wants practice. A copy in which the child did something beats one where the pattern was only found or counted as met.
+- When two copies of a record are equally far with a pattern, the one that was last checked, practiced or brought back by misreading says whether it wants practice. A copy in which the child did something beats one where the pattern was only found or counted as met.
 
 ## Tricky words
 
@@ -127,6 +127,16 @@ The page for grown-ups puts every pattern a child has met in one of three places
 It shows patterns of every grade, also those turned off in the wood. A child may look at the page too, so its words are kind
 and it gives no scores.
 
+## Sets of sentences
+
+Sentences come in sets of five. Then there is a silly sentence and "You did it!", and the child goes back to the wood or plays again. A set left partway
+goes on from there, on another day too. The record keeps one number for each pattern: how many sentences were read while the pond was open on it.
+A pond adds up its patterns' numbers, so a set begun on one can end on another. They decide nothing but the marks and the water lilies
+(`docs/wood.md`). Joining two copies keeps the larger of each.
+
+Word Magic rested after ten. Five is design judgement: these sentences have pictures to choose from or words to put in order, and a pattern's
+ten make two sets. "Play again" brings the pattern's other sentences before any comes back.
+
 ## The suggestion
 
 The first of these that applies:
@@ -167,6 +177,9 @@ These limits shape only what the lantern lights. A child can always choose anyth
 toward the limits. Nothing in the record changes, and any child can turn the grade on again.
 
 ## The starting check
+
+It opens with one spoken line, so that a child who meets words they cannot read knows that is fine. The line is said once, and
+"Hear it again" repeats only the question.
 
 It never asks more than twelve questions, however many patterns there are. Patterns are taught in order, so the check looks for
 the child's place in that order. It starts at the first pattern, jumps ahead after right answers, and closes in on the place

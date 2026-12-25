@@ -437,10 +437,10 @@
       "wrong": [
         {
           "from": "cook",
-          "to": "clown",
+          "to": "crow",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "crow",
             "relation": "in",
             "place": "kitchen"
           }
@@ -528,14 +528,15 @@
     {
       "id": "tch-4",
       "approval": "approved",
-      "text": "The king is in the kitchen.",
+      "text": "The clock is in the kitchen.",
       "pattern": "tch",
       "patternWords": [
         "kitchen"
       ],
       "needs": [
         "short-vowels",
-        "ng",
+        "ck",
+        "start-blends",
         "tch"
       ],
       "trickyWords": [
@@ -544,17 +545,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "clock",
         "relation": "in",
         "place": "kitchen"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "queen",
+          "from": "clock",
+          "to": "block",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "block",
             "relation": "in",
             "place": "kitchen"
           }
@@ -564,7 +565,7 @@
           "to": "car",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "clock",
             "relation": "in",
             "place": "car"
           }
@@ -574,7 +575,7 @@
           "to": "pool",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "clock",
             "relation": "in",
             "place": "pool"
           }
@@ -867,7 +868,7 @@
     {
       "id": "tch-10",
       "approval": "approved",
-      "text": "The boy can stretch in the kitchen.",
+      "text": "The cub can stretch in the kitchen.",
       "pattern": "tch",
       "patternWords": [
         "stretch",
@@ -878,7 +879,6 @@
         "short-vowels",
         "start-blends",
         "start3",
-        "oi",
         "tch"
       ],
       "trickyWords": [
@@ -886,15 +886,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "boy-can-stretch-in-kitchen"
+        "id": "cub-can-stretch-in-kitchen"
       },
       "wrong": [
         {
-          "from": "boy",
-          "to": "cub",
+          "from": "cub",
+          "to": "crow",
           "picture": {
             "kind": "drawn",
-            "id": "cub-can-stretch-in-kitchen"
+            "id": "crow-can-stretch-in-kitchen"
           }
         },
         {
@@ -902,7 +902,7 @@
           "to": "sing",
           "picture": {
             "kind": "drawn",
-            "id": "boy-can-sing-in-kitchen"
+            "id": "cub-can-sing-in-kitchen"
           }
         },
         {
@@ -910,7 +910,7 @@
           "to": "pool",
           "picture": {
             "kind": "drawn",
-            "id": "boy-can-stretch-in-pool"
+            "id": "cub-can-stretch-in-pool"
           }
         }
       ]

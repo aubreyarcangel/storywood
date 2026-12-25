@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { watchCelebrations } from './celebrations'
+import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
 import { button, madeEveryShortA, makeWords, playToTheEnd } from './play'
 import { expectReadable } from './readable'
@@ -34,6 +35,7 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await page.goto('/#/pattern/short-a')
   await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
   await voice.silence(false)
+  await arrived(page)
   // It pulses until it is tapped, and Playwright waits for things to hold still.
   await button(page, 'Hear it again').click({ force: true })
   await makeWords(page)
@@ -76,6 +78,7 @@ test('a child drags the e onto hop, takes it off, and puts it back', async ({ pa
     await page.mouse.up()
   }
   await expect(e).toBeVisible()
+  await arrived(page)
   // Let go too soon, it goes back to its place.
   await drag({ x: (await middle(e)).x, y: (await middle(e)).y - 20 })
   await expect(board).toHaveAttribute('data-does', 'put')
@@ -117,6 +120,27 @@ test('hearing the question again puts out the letters of a word that was being s
   await expect(page.locator('[data-sounding]')).not.toHaveCount(0)
   await button(page, 'Hear it again').click()
   await expect(page.locator('[data-sounding]')).toHaveCount(0)
+})
+
+test('the thread around the last word does not cross the tails of its letters', async ({ page }) => {
+  await giveVoice(page)
+  // From the last step, which is the sentence, to the end.
+  await openAfter(page, 'ing_end', 99)
+  await button(page, 'I read it').click()
+  await button(page, 'Next').click()
+  const word = page.locator('.end-word')
+  await expect(word).toHaveText('jumping')
+  const room = await word.evaluate((card) => {
+    const pen = document.createElement('canvas').getContext('2d')!
+    pen.font = getComputedStyle(card).font
+    const { fontBoundingBoxDescent, actualBoundingBoxDescent } = pen.measureText('jumping')
+    const letters = document.createRange()
+    letters.selectNodeContents(card.querySelector('.letters')!.firstElementChild!)
+    const tails = letters.getBoundingClientRect().bottom - fontBoundingBoxDescent + actualBoundingBoxDescent
+    return card.getBoundingClientRect().bottom - tails
+  })
+  // A stitch reaches this far in from the edge.
+  expect(room).toBeGreaterThanOrEqual(10)
 })
 
 test('misses in the pairs still count after the child leaves partway', async ({ page }) => {
@@ -377,6 +401,17 @@ test('a child finds where a long word comes apart', async ({ page }) => {
   await expect(page.locator('.split-place[data-hinted]')).toHaveCount(0)
 })
 
+test('hearing a long word again puts out the letters of the half that was being said', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openAfter(page, 'joined', 5)
+  await expect(page.locator('.split-place[data-hinted]')).toBeVisible()
+  await voice.holdOn('sun')
+  await button(page, 's unset').click()
+  await expect(page.locator('[data-sounding]')).toHaveCount(3)
+  await button(page, 'Hear it again').click()
+  await expect(page.locator('[data-sounding]')).toHaveCount(0)
+})
+
 test('the light that helps with one half of a long word goes out for the next', async ({ page }) => {
   const voice = await giveVoice(page)
   await page.addInitScript(() => (Math.random = () => 0.999))
@@ -441,9 +476,9 @@ test('a long word fits its card, without making it wider than the other', async 
 
 test('changing a long word keeps the board on the screen', async ({ page }) => {
   await giveVoice(page)
-  // Always the same two chains. The second one is snow, snowman, snowball.
+  // Always the same two chains. The first one is snow, snowflake, snowball: a chain with more new words comes before one with fewer.
   await page.addInitScript(() => (Math.random = () => 0))
-  await openAfter(page, 'joined', 3)
+  await openAfter(page, 'joined', 1)
   const fits = async (word: string) => {
     const board = page.getByRole('img', { name: word, exact: true })
     for (const size of SMALL_SCREENS) {
@@ -454,10 +489,10 @@ test('changing a long word keeps the board on the screen', async ({ page }) => {
     }
   }
   await fits('snow')
-  await button(page, 'man').click()
-  // The next question starts from it, with its last three letters in one place.
+  await button(page, 'flake').click()
+  // The next question starts from it, with its last letters in one place.
   await expect(button(page, 'ball')).toBeVisible()
-  await fits('snowman')
+  await fits('snowflake')
 })
 
 test('three long words and Next show at once on an iPad mini', async ({ page }) => {

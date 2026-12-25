@@ -22,6 +22,7 @@ Everything a child reads or hears about words and sentences. `node content/check
   `splitsWords` marks the two about beats: `rabbit` for a slash between two consonants, `tiger` for a slash beside one. They have no `graphemes` either: the last beat is their part.
 - `grade` in a pattern is `K`, `1` or `2`, as `docs/pattern-order.md` lists it. `grade-lines.json` holds the buttons that choose grades.
 - `new-clearing-names.json` names the clearings that open after the first twelve patterns.
+- `word-meanings.json` holds what the voice says, once for each child, before the first sentence with a word they may know as something else, such as *kid*.
 - `mix-lines.json` holds what a mix says, and the letters on its tiles in the wood. While it is a draft, the live site has no mix.
 - `cheers.json` holds the word shown for a moment when a child finds or spells a word. While it is a draft, the live site shows the sparkles without one.
 - `word-book-lines.json` holds what the book of words a child has made says. While it is a draft, the live site has no book and no count, but words are kept.
@@ -29,6 +30,9 @@ Everything a child reads or hears about words and sentences. `node content/check
   `reading-sheets.json`, or in `apart` here if the sheets need not change.
 - `reading-sheets.json`: the words a printed reading sheet adds to a pattern's own, the screens that open it, and `notBeside`, the words
   that read badly side by side, and `notTogether`, the same for sentences. After changing a pattern's `words` or sentences, read its sheet through: `docs/reading-sheets.md`.
+- `example` in a pattern is the word the voice says after its name, and `signPicture` is the cut-out of that word on its nest's sign. The cut-out
+  is from `src/activities/pieces/pictures/`, and stands out from a wooden sign: nothing all wood or all white. Leave it out where no picture shows a word of the lesson clearly, and say so in
+  `src/wood/signs.test.ts`.
 - `partOf` in a pattern names the later one that mixes it with others: *short-i* is part of *short-vowels*. See "A pattern that mixes others" in
   `docs/reading-record.md`. Only the part's own sentences list it in `needs`.
 - `closeWords` in a pattern holds sets for the starting check. A child hears `word`, and `others` are two or three real words
@@ -63,8 +67,7 @@ use one for both.
 
 `stories/<id>.json` holds a story, and `stories/lines.json` holds everything else the story activity says.
 
-**Nothing here is negative, in a story or a sentence** (the owner, 2026-12-23). That covers its words, questions, wrong answers and pictures:
-no sadness, anger, fear, meanness, danger, loss, or anyone hurt, stuck or left out. A plot can still pull a child along,
+**Every story and sentence fits `docs/what-storywood-is.md`**: its words, questions, wrong answers and pictures. A plot can still pull a child along,
 with a happy puzzle, a surprise or a joke.
 
 **Keep talking to a minimum** (the owner, 2026-12-24). Quoted speech is harder for a new reader, so the pages tell what happens.
@@ -73,7 +76,7 @@ A quote is fine where an animal is plainly talking and telling it any other way 
 *The Note*, *Snake at the Shop* and *The Loud Cave* came before the patterns for blends. They use a few blends that they do
 not list, so they can still be read early.
 
-`check.mjs` holds words to this with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that
+`check.mjs` holds words to part of that page, with the list in `kind-words.mjs`, and tries out what each wrong tile makes. If it stops a line that
 is kind after all, add the whole line to `allowed` there and say why. Add a word to the list whenever a read-through finds one it missed.
 
 It also looks at each word while it is half spelled: *night* was taken out of spelling because of its first three letters, and children
@@ -83,7 +86,8 @@ A sentence has its own `approval`, apart from its pattern's, and counts as a dra
 are approved. A sentence that changes, or whose pictures change, goes back to `draft`.
 
 A pattern marked `"waitsFor": "pictures"` is approved but its pictures are not all made. The live site leaves it out. Remove the
-line once its sentences and creature have their pictures. A story can have the same line, until every page has its picture.
+line once its sentences and creature have their pictures. A story can have the same line, until every page has its picture. Even without it, the live
+site shows a story only when every pattern it uses is live.
 
 `approval` is `draft` until the owner has read the file. Only the owner's yes makes it `approved`.
 
@@ -96,4 +100,4 @@ The list does not know what a line means. Read each new line, and look at or ima
 - **Does a problem in a story feel like a game, and end well for everyone?**
 - **Does a word have a second meaning, or sound like a rude one**, said out loud or with one letter changed?
 - **What do the wrong answers say?** A child reads and sees those too.
-- **Does it lean on a gender stereotype?** Nobody is rescued by a prince, and girls have their own adventures. See item 8 in `docs/content-review.md`.
+- **Does it fit every line of `docs/what-storywood-is.md`?** Who is in it, what do they do, and what does it suggest about any group of people?

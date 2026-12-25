@@ -1,4 +1,5 @@
 import { CLEARINGS, type ClearingId } from '../content/types'
+import sizes from './pictures/sizes.json'
 
 /**
  * Where things stand in the wood. Plain arithmetic, no screen code.
@@ -84,6 +85,9 @@ export interface WholeWood {
   spots: ReadonlyMap<Spot, Point>
   path: string
   trees: readonly Tree[]
+  width: number
+  /** Whether it has room for all eight clearings. */
+  full: boolean
 }
 
 /**
@@ -98,7 +102,7 @@ export function wholeWood(width: number, shown: readonly Spot[], full = false): 
   const all = new Map(Object.entries(places).map(([spot, { x, y }]) => [spot as Spot, { x: x * width, y: y * HEIGHT }]))
   const spots = new Map([...all].filter(([spot]) => shown.includes(spot)))
   const { path, along } = pathThrough([{ x: -40, y: 960 }, ...[...spots].flatMap(([spot, at]) => (spot === 'mix' ? [] : [at]))])
-  return { radius, spots, path, trees: plant(width, tall, radius, spots, along, all) }
+  return { radius, spots, path, width, full, trees: plant(width, tall, radius, spots, along, all) }
 }
 
 function pathThrough(stops: readonly Point[]): { path: string; along: Point[] } {
@@ -125,8 +129,70 @@ function pathThrough(stops: readonly Point[]): { path: string; along: Point[] } 
 export const MIX = { width: 250, height: 165 }
 export const mixSize = (radius: number, tall: boolean): number => radius / (tall ? 165 : 235)
 
+/** The lantern's own shape at size 1. It hangs `foot` above its place. */
+export const LANTERN = { width: 84, height: 133, foot: 20 }
+/** The light around it: half its width at size 1, and how far its middle is above the lantern's place. */
+export const LIGHT = { radius: 150, up: 74 }
+/** Smaller beside a small clearing, or it would hide a nest. */
+export const lanternSize = (radius: number, tall: boolean): number => Math.min(tall ? 0.62 : 0.85, radius * 0.0055)
+
+/** The room the lantern takes when it stands here. Its place is the middle of it. */
+export function lanternRoom({ x, y }: Point, radius: number, tall: boolean): Point & { width: number; height: number } {
+  const size = lanternSize(radius, tall)
+  const height = LANTERN.height * size
+  return { x, y: y - LANTERN.foot * size - height / 2, width: LANTERN.width * size, height }
+}
+
+/**
+ * Where the lantern stands so that it covers nothing: at a clearing's lower left, or else a little lower or on the right, off the
+ * tiles of the mix and the clearings next door. By the mix on a wide screen it is behind the tiles, which lie close between two clearings.
+ */
+export function standsBy(spot: Spot, { radius, spots, width, full }: Pick<WholeWood, 'radius' | 'spots' | 'width' | 'full'>, tall: boolean): Point | undefined {
+  const at = spots.get(spot)
+  if (!at) return undefined
+  const { x, y } = at
+  if (spot === 'treehouse') return { x: x - radius * 0.6, y: y + radius * 0.5 }
+  if (spot === 'mix') return tall ? { x: x - radius * 0.95, y: y + radius * 0.2 } : { x, y: y - radius * 0.35 }
+  const room = lanternRoom(at, radius, tall)
+  const mix = spots.get('mix')
+  // The first wood is left behind before a clearing is crowded.
+  const seats = seatsFromAbove(full ? MOST_NESTS : 4)
+  const nests = seats.map((seat) => ({ x: x + (seat.x * radius) / 190, y: y + (seat.y * radius) / 190 }))
+  const nextDoor = [...spots].filter(([other]) => other !== spot && other !== 'mix' && other !== 'treehouse')
+  const isClear = (place: Point) => {
+    const box = lanternRoom(place, radius, tall)
+    const covers = (thing: Point, width = 0, height = 0) =>
+      Math.abs(thing.x - box.x) < (width + box.width) / 2 && Math.abs(thing.y - box.y) < (height + box.height) / 2
+    if (mix && covers(mix, MIX.width * mixSize(radius, tall), MIX.height * mixSize(radius, tall))) return false
+    // Its edge may touch a nest of its own clearing, but it must not look as if it belongs to another.
+    return !nests.some((nest) => covers(nest, -0.2 * box.width)) && !nextDoor.some(([, mat]) => covers(mat, radius * 1.7, radius * 0.8))
+  }
+  const lowest = HEIGHT + LANTERN.foot * lanternSize(radius, tall)
+  const places = [-1, 1].flatMap((side) =>
+    [0.78, 1.1].map((down) => ({ x: Math.min(width - room.width / 2, Math.max(room.width / 2, x + side * radius * 1.08)), y: Math.min(lowest, y + radius * down) })),
+  )
+  return places.find(isClear) ?? places[0]
+}
+
+/** Each clearing's colors and trees. */
+export const LANDS = {
+  'short-vowels': 'green',
+  'two-letters-one-sound': 'birch',
+  'magic-e': 'plum',
+  'gliding-vowels': 'autumn',
+  'long-vowels': 'blossom',
+  'vowels-with-r': 'sand',
+  'word-endings': 'fir',
+} as const satisfies Record<ClearingId, string>
+
 /** A tree's height at size 1. Its place is the foot of its trunk. */
 const TREE_HEIGHT = 250
+/** A tree's width at size 1. Some kinds are twice as wide as others. */
+export const treeWidth = (near: ClearingId): number => sizes[`tree-${LANDS[near]}`].width * TREE_SCALE
+/** How big a tree's picture is drawn at size 1. */
+export const TREE_SCALE = 0.46
+/** How far from the middle of a clearing its nests reach, for a clearing half as wide as 1. They stick out a little over its edge. */
+const NESTS_REACH = 1.02
 
 function plant(
   width: number,
@@ -147,16 +213,19 @@ function plant(
     const crown = TREE_HEIGHT * size
     if (path.some((point) => Math.hypot(point.x - x, point.y - y + 30) < fromPath)) continue
     if (trees.some((tree) => Math.hypot(tree.x - x, (tree.y - y) * 1.5) < apart)) continue
+    const far = (land: Point) => Math.hypot(land.x - x, land.y - y)
+    const near = lands.reduce((a, b) => (far(b) < far(a) ? b : a)).clearing
     const covers = [...spots].some(([spot, at]) => {
       const across = Math.abs(at.x - x)
       const below = y - at.y
       if (spot === 'mix') return across < MIX.width * mixSize(radius, tall) * 0.6 + 60 * size && below > -20 && below < 40 + crown
       if (spot === 'treehouse') return across < radius * 1.05 && below > -radius * 2.2 && below < radius * 0.35 + crown
-      return across < radius + 30 * size && below > -radius * 0.55 && below < radius * 0.5 + crown
+      // One standing behind a clearing may reach over its edge. One in front would hide a nest.
+      const room = below > 0 ? radius * NESTS_REACH + (treeWidth(near) / 2) * size : radius + 30 * size
+      return across < room && below > -radius * 0.55 && below < radius * 0.5 + crown
     })
     if (covers) continue
-    const far = (land: Point) => Math.hypot(land.x - x, land.y - y)
-    trees.push({ x, y, size, near: lands.reduce((a, b) => (far(b) < far(a) ? b : a)).clearing })
+    trees.push({ x, y, size, near })
   }
   return trees
 }
@@ -208,7 +277,7 @@ export function insideClearing(width: number, nestCount: number, top: number): I
   }
 }
 
-/** A nest from the tallest creature's ears to the foot of its tile, with a little air. Its tile may be seven letters long. */
+/** A nest from the tallest creature's ears to the foot of its tile, with a little air. Its tile is never wider than `WIDEST_SIGN`. */
 const NEST = { width: 236, height: 326, above: 191 }
 const POND = { width: 310, height: 200 }
 
@@ -250,6 +319,38 @@ function insideCrowdedClearing(width: number, nestCount: number, top: number): I
   })
   const pondY = shared ? nests.at(-1)!.y + 20 * size : HEIGHT - 14 - (POND.height / 2) * size
   return { size, nests, pond: { x: width / 2, y: pondY } }
+}
+
+/** How wide each letter is on a sign, when nothing is made smaller to fit. */
+const LETTER = 33
+const LETTERS: Readonly<Record<string, number>> = { ' ': 15, i: 18, j: 18, l: 18, '-': 25, f: 23, r: 26, s: 27, t: 24, m: 46, w: 41 }
+const SIGN_PICTURE = 60
+/** In a crowded clearing on a phone, a wider sign would touch the next one. */
+export const WIDEST_SIGN = 200
+
+export interface Sign {
+  width: number
+  /** What the letters and the picture are drawn at, so that a long sign fits. */
+  scale: number
+  /** The middle of the picture and of the letters, from the middle of the sign, and the picture's room, all at `scale` 1. */
+  pictureAt: number
+  lettersAt: number
+  room: number
+}
+
+/** A sign with its letters, and a picture beside them if it has one. */
+export function signFor(label: string, hasPicture: boolean): Sign {
+  const letters = [...label].reduce((sum, letter) => sum + (LETTERS[letter] ?? LETTER), 0)
+  const beside = hasPicture ? 12 + SIGN_PICTURE + 10 : 14
+  const natural = Math.max(hasPicture ? 0 : 92, beside + letters + 14)
+  const scale = Math.min(1, WIDEST_SIGN / natural)
+  return {
+    width: natural * scale,
+    scale,
+    pictureAt: -natural / 2 + 12 + SIGN_PICTURE / 2,
+    lettersAt: hasPicture ? natural / 2 - 14 - letters / 2 : 0,
+    room: SIGN_PICTURE,
+  }
 }
 
 export interface Seat extends Point {

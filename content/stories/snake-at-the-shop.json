@@ -11,11 +11,11 @@
     { "text": "Snake sat up. Now the robe was a tent!", "picture": "The snake sits up tall in the robe, which looks just like a red tent" },
     { "text": "Dog got a hat. The hat came down on Snake. Now the hat was a cave!", "picture": "The snake grins out from under a very big hat" },
     { "text": "Dog got a brown rug. Snake got in. Round and round and round went Snake!", "picture": "The snake rolls itself up in a brown rug" },
-    { "text": "Now Snake was a hot dog!", "picture": "The snake, rolled in the brown rug, looks just like a hot dog in a bun" },
-    { "text": "But Snake was not a dog. Dog was the dog!", "picture": "The dog points at itself and laughs" },
+    { "text": "Now Snake was a log!", "picture": "The snake, rolled in the brown rug, looks just like a log" },
+    { "text": "Dog was not a log. Dog was a dog!", "picture": "The dog points at itself and laughs" },
     { "text": "Now Dog got in the rug. Round and round and round went Dog!", "picture": "The dog rolls up in the rug while the snake cheers" },
     { "text": "Was it fun? Yes! And it was hot in the rug.", "picture": "The dog beams out of the end of the rolled-up rug" },
-    { "text": "Now Dog was a HOT dog!", "picture": "The dog in the rug and the snake laugh together" }
+    { "text": "Now Dog was a log!", "picture": "The dog in the rug and the snake laugh together" }
   ],
   "questions": [
     { "ask": "What did Snake come in to get?", "answer": "robe", "wrong": ["hat", "box", "bed"] },

@@ -5,6 +5,8 @@ sentence cards. It is **49 images**. Most hold several pictures, and the app's o
 the layout of each image matters as much as what is in it. It is written to be run more than once: each run makes what is still missing.
 The owner has approved the words and sentences.
 
+**There are only animals now, and no people** (`docs/what-storywood-is.md`). Anything below that asks for a person is history, so do not make it. No royalty either.
+
 The owner pastes this:
 
 ```text
@@ -52,9 +54,9 @@ Attach reference images to every picture, and match their style, materials, colo
 few references, join several into one contact sheet, and keep that sheet out of the repository.
 
 - Always: `looks/felt/a-wood.png`.
-- Mouse, dog, cow or frog: `stories/animals-1.png`. Pig, hen or cat: `stories/animals-2.png`. Bat: `pieces/animals-3.png`. Man, kid or king: `pieces/people.png`.
+- Mouse, dog, cow or frog: `stories/animals-1.png`. Pig, hen or cat: `stories/animals-2.png`. Bat: `pieces/animals-3.png`. Man, kid or clown: `pieces/people.png`.
 - Owl: the grown one in `wood/creature-owl.png`. Duck or chick: the grown one, on the right, in its sheet in `creatures/`. Bug: `stories/things-3.png`.
-- Goat, crow, seal or bee: the grown one in its sheet in `creatures/`, from lessons 13 to 30. Crab or cub: `pieces/animals-4.png`. Queen: `pieces/people-2.png`.
+- Goat, crow, seal or bee: the grown one in its sheet in `creatures/`, from lessons 13 to 30. Crab or cub: `pieces/animals-4.png`. The woman: `pieces/people-2.png`. Toad: `pieces/animals-4.png`.
 - Shark, stork, donkey, starfish or moose: the grown one in its sheet here, once you have made it.
 - Horse, bird, goose, turkey, snowman, girl or cook: `pieces/animals-5.png` and `pieces/people-3.png`, once you have made them.
 - Cake: `stories/things-1.png`. Tub: `places/open-1.png`. Bike and kite: `pieces/toys-2.png`. Coat: `pieces/things-6.png`. Boat: `pieces/colors-10.png`. Tree and train: `places/more-3.png`. Tent: `places/more-1.png`. Shop counter, for a store: `places/homes-2.png`. Shed: `stories/things-3.png`. Socks: `pieces/clothes.png`. Rocks: `places/flat-1.png`.
@@ -109,7 +111,7 @@ Animals and people sit or stand facing us, full body, happy, with their hands or
 - pieces/things-7.png: upper row: a big maple fork with four thick prongs; a big maple spoon; a broom with a maple handle and a wide mustard brush, plainly different from the rake in `pieces/tools-2.png`; a chunky gold key with a round head whose hole is filled in with plum felt. Lower row: one boat oar in maple with a wide blue blade, standing upright; a gold horn to blow into, one curl and a wide bell, plainly an instrument; a brown football, pointed at both ends, with cream laces; a neat stack of three short cut logs, their pale cut ends facing us.
 - pieces/food-3.png: upper row: one ear of yellow corn with its green leaves pulled down; one round red and cream striped candy in a twisted wrapper; a small, squat glass jar with no lid, no label and no writing, full to the brim with dark purple grape jelly, plainly purple and not the red jam in `pieces/food.png`; one cupcake with a tall pink swirl and a red cherry. Lower row: a stack of two golden pancakes with a square of butter; a red and cream striped tub piled high with popcorn; a ball of plum yarn with one loose end; a fluffy, cloud-shaped heap of cream wool with a loose tuft, plainly not a ball.
 - pieces/colors-11.png: upper row: a piece of thick string tied in a loose, floppy bow, green; exactly that string in gray; a round light bulb, softly glowing, in a square maple base with a flat top edge, red; exactly that light in green. Lower row: exactly that light in gray; the kite from `pieces/toys-2.png` in the same shape, all red; that kite all green; the ring from `pieces/toys-2.png` in the same shape, its band and its stone all green.
-- pieces/colors-12.png: upper row: the bike from `pieces/toys-2.png` in the same shape, all black; the red ball from `pieces/colors-9.png` in gold; the red dress from `pieces/things-6.png` in gold; the drum from `pieces/things-5.png` in the same shape, all gold. Lower row: the crown from `pieces/clothes.png` in the same shape, all black; the cup from `places/open-2.png` in gold; the green leaf from `pieces/colors-10.png` in gold; the ham from `pieces/food.png` in the same shape, its meat all green, a silly one.
+- pieces/colors-12.png: three in each row. Upper row: the bike from `pieces/toys-2.png` in the same shape, all black; the red ball from `pieces/colors-9.png` in gold; the drum from `pieces/things-5.png` in the same shape, all gold. Lower row: the cup from `places/open-2.png` in gold; the green leaf from `pieces/colors-10.png` in gold; the ham from `pieces/food.png` in the same shape, its meat all green, a silly one.
 - pieces/colors-13.png: upper row: a small round car seen from the side, red, with one very big OPEN window and no glass, and a long FLAT roof; exactly that car in gray; a low, flat pull cart seen from the side, red, with four maple wheels, a wide FLAT top with no sides, and a handle at one end; a long knitted scarf with fringes, looped once, red. Lower row: a wide, thick plank, red, lying flat, seen from slightly above, with a FLAT top; exactly that board in green; a knee-length pleated skirt with a waistband, red, plainly not a dress; exactly that skirt in green.
 - pieces/colors-14.png: upper row: one tall rubber boot, red; exactly that boot in green; a thick shut book standing upright, seen from the front and a little from the side, with cream pages and nothing on its cover, green; exactly that book in gray. Lower row: a shut backpack with two straps and one front pocket, red; exactly that backpack in green; the stack of pancakes from `pieces/food-3.png` in red; a fat cream crescent moon lying on its back like a cradle, points up, with a wide, smooth dip in the middle; no face.
 
@@ -146,11 +148,11 @@ In every set:
   3. the dog naps on its back on a round swim ring in the calm stream, eyes shut and smiling; no splashes.
   4. the dog jumps and splashes, laughing, in a big puddle of brown mud; no stream.
 
-"The king can scrub the pig in the tub."
+"The cub can scrub the pig in the tub."
 - cards/start3-10.png, a set of four:
-  1. the king scrubs the giggling pig's back with a big brush. The pig sits in a tin wash tub full of white bubbles.
-  2. the same with the queen instead of the king.
-  3. the king hugs the pig in the same tub with both arms; no brush.
+  1. the cub scrubs the giggling pig's back with a big brush. The pig sits in a tin wash tub full of white bubbles.
+  2. the same with the cow instead of the cub.
+  3. the cub hugs the pig in the same tub with both arms; no brush.
   4. the first again with the dog instead of the pig.
 
 "The owl can play in the night."
@@ -160,11 +162,11 @@ In every set:
   3. the owl naps on a cushion under the same night sky, eyes shut and smiling; no ball.
   4. the owl tosses the red ball in daylight, in big blue raindrops of felt; no moon and no stars.
 
-"The king can ride the bike at night with a light."
+"She can ride the bike at night with a light."
 - cards/igh-10.png, a set of four:
-  1. the king rides a red bike under a deep blue night sky with stars and holds up a round glowing yellow light.
-  2. the same with the queen instead of the king.
-  3. the king sits in a red boat on calm water under the same sky and holds up the same light; no bike.
+  1. the woman rides a red bike under a deep blue night sky with stars and holds up a round glowing yellow light.
+  2. the same with the man instead of the woman.
+  3. the woman sits in a red boat on calm water under the same sky and holds up the same light; no bike.
   4. the first again with a bright kite on a string instead of the light.
 
 "The duck can fly by the tree."
@@ -184,7 +186,7 @@ In every set:
 "The child can hold the chick."
 - cards/old-9.png, a set of four:
   1. the child stands and gently holds the yellow chick in both arms, against their chest.
-  2. the same with the king instead of the child.
+  2. the same with the clown instead of the child.
   3. the child kneels and holds out a handful of seeds to the chick, which stands on the grass and eats.
   4. the first again with the grown duck instead of the chick.
 
@@ -205,7 +207,7 @@ In every set:
 "The pig and the goat park the car at the farm."
 - cards/ar-10.png, a set of four:
   1. the pig and the goat sit side by side in a small red open-topped car, parked beside a red barn and a fence.
-  2. the same with the king instead of the pig.
+  2. the same with the dog instead of the pig.
   3. the first again with the crow, large, instead of the goat.
   4. the pig and the goat stand beside a flat red pull cart and hold its handle, at the same barn; no car.
 
@@ -269,12 +271,12 @@ In every set:
 - cards/y_ee-9.png, a set of four:
   1. the donkey and the turkey, each with a hockey stick, slide a black puck between them on pale blue ice, laughing.
   2. the same with the dog instead of the donkey.
-  3. the first again with the king instead of the turkey.
+  3. the first again with the toad instead of the turkey.
   4. the donkey and the turkey sit at a small maple table and hold fans of cards with plain colored shapes on them; no ice.
 
-"The silly donkey can twirl at the party."
+"The lucky donkey can twirl at the party."
 - cards/y_ee-10.png, a set of four:
-  1. the donkey, in a crooked striped party hat, spins on one leg with a goofy grin among balloons and paper chains.
+  1. the donkey, in a crooked striped party hat, spins on one leg with a happy smile among balloons and paper chains.
   2. the same with the turkey instead of the donkey.
   3. the donkey, in the same hat, sleeps on a cushion among the same balloons and paper chains, eyes shut and smiling.
   4. the donkey, in the same hat, spins in a green park with a slide and trees; no balloons and no paper chains.
@@ -310,7 +312,7 @@ In every set:
 "The cook and the cub look at the book."
 - cards/oobook-9.png, a set of four:
   1. the cook and the cub sit side by side and look down, delighted, at one big open green book with only plain pictures of fruit.
-  2. the same with the king instead of the cook.
+  2. the same with the cow instead of the cook.
   3. the first again with the cat instead of the cub.
   4. the cook and the cub sit side by side and look down, delighted, at one big red boot; no book.
 

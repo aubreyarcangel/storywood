@@ -7,6 +7,7 @@ import { BackToWood } from '../../ui/BackToWood'
 import { HearIcon } from '../../ui/icons'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { usePrompt } from '../../ui/usePrompt'
+import { useSettled } from '../../ui/useSettled'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
 import { ComeBack } from '../questions/ComeBack'
@@ -115,7 +116,7 @@ function Invitation({ story, ready, send }: { story: Story; ready: boolean; send
       <p className="story-line">{line}</p>
       <div className="story-actions">
         <button type="button" className="story-button is-main" onClick={() => send({ type: 'begin', readingTo: 'someone' })}>
-          <span aria-hidden="true">🧑‍🤝‍🧑</span> {lines.foundSomeone}
+          <span aria-hidden="true">🦉🐥</span> {lines.foundSomeone}
         </button>
         <button type="button" className="story-button" onClick={() => send({ type: 'begin', readingTo: 'nobody' })}>
           <span aria-hidden="true">🙂</span> {lines.readAlone}
@@ -144,6 +145,9 @@ function Book({
   useEffect(() => {
     if (upNext) new Image().src = upNext
   }, [upNext])
+  // Both buttons stay where they are, so the second tap of a double tap must not turn another page.
+  const settled = useSettled(`${session.stage} ${session.page}`)
+  const turn = (by: 1 | -1) => settled && send({ type: 'turn', by })
   if (!page) return null
   const withPictures = session.stage === 'pictures'
   const last = session.page === story.pages.length - 1
@@ -167,13 +171,13 @@ function Book({
         )}
       </div>
       <nav className="story-turn">
-        <button type="button" className="story-button" disabled={session.page === 0} onClick={() => send({ type: 'turn', by: -1 })}>
+        <button type="button" className="story-button" disabled={session.page === 0} aria-disabled={!settled} onClick={() => turn(-1)}>
           {lines.back}
         </button>
         <span className="story-place">
           {lines.pageOf.replace('{page}', String(session.page + 1)).replace('{pages}', String(story.pages.length))}
         </span>
-        <button type="button" className="story-button is-main" onClick={() => send({ type: 'turn', by: 1 })}>
+        <button type="button" className="story-button is-main" aria-disabled={!settled} onClick={() => turn(1)}>
           {last && !withPictures ? lines.finishedReading : lines.next}
         </button>
       </nav>

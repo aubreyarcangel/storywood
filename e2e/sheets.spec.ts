@@ -35,10 +35,14 @@ test('every sheet keeps its words apart and inside the page', async ({ page }) =
     await openSheet(page, id)
     const wrong = await page.locator('.sheet').evaluate((sheet: SVGSVGElement) => {
       const { width, height } = sheet.viewBox.baseVal
-      const boxes = [...sheet.querySelectorAll('text')].map((text) => ({ says: text.textContent, box: text.getBBox() }))
+      const boxes = [...sheet.querySelectorAll('text')].map((text) => ({ says: text.textContent, size: text.getAttribute('font-size'), box: text.getBBox() }))
       // A line of type is taller than its letters, so only its middle has to be clear of the next.
       const meet = (a: DOMRect, b: DOMRect) => a.x < b.x + b.width + 6 && b.x < a.x + a.width + 6 && Math.abs(a.y + a.height / 2 - b.y - b.height / 2) < 12
+      // Less than two spaces between a row's words, and *snowball* and *lunchbox* look like one.
+      const words = boxes.filter(({ size }) => size === '40')
+      const close = words.filter(({ box }, i) => words[i - 1]?.box.y === box.y && box.x - words[i - 1]!.box.x - words[i - 1]!.box.width < 24)
       return [
+        ...close.map(({ says }) => `${says} is too close to the word before it`),
         ...boxes.filter(({ box }) => box.x < 0 || box.x + box.width > width || box.y + box.height > height + 4).map(({ says }) => `${says} runs off`),
         ...boxes.flatMap((a, i) => boxes.slice(i + 1).filter((b) => meet(a.box, b.box)).map((b) => `${a.says} meets ${b.says}`)),
       ]
@@ -69,13 +73,12 @@ test('a sheet as wide as the paper is shorter than the paper', async ({ page }) 
   // US Letter inside margins of an inch, half an inch and none, in CSS pixels.
   for (const [width, height] of [[624, 864], [720, 960], [816, 1056]] as const) {
     await page.setViewportSize({ width, height })
-    // Safari's engine now and then takes a moment to lay the page out at its new size.
-    await page.waitForFunction((wanted) => document.documentElement.clientWidth === wanted, width)
-    const { tall, wide, others } = await page.evaluate(() => {
-      const { height, width } = document.querySelector('.sheet')!.getBoundingClientRect()
-      return { tall: height, wide: width, others: document.body.scrollHeight - height }
+    // Safari's engine now and then says the page has its new size before the sheet is laid out at it.
+    await expect.poll(() => page.locator('.sheet').evaluate((sheet) => sheet.getBoundingClientRect().width)).toBe(width)
+    const { tall, others } = await page.evaluate(() => {
+      const { height } = document.querySelector('.sheet')!.getBoundingClientRect()
+      return { tall: height, others: document.body.scrollHeight - height }
     })
-    expect(wide).toBe(width)
     expect(tall).toBeLessThan(height)
     expect(others).toBeLessThan(2)
   }

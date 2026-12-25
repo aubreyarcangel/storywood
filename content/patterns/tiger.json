@@ -8,9 +8,10 @@
   "spokenName": "Tiger and camel.",
   "clearing": "word-endings",
   "example": "tiger",
+  "signPicture": "tiger",
   "graphemes": [],
   "splitsWords": "tiger",
-  "source": "Spell Book, where the owner approved it, without human, silent, visit, level and metal. New here: baby, lady, tiny, even, melon, cabin, planet, the word pairs, the starting check, the chains and the sentences. It sits with the word endings until the long words clearing is made",
+  "source": "Spell Book, where the owner approved it, without human, silent, visit, level and metal. New here: baby, pony, tiny, even, melon, cabin, planet, the word pairs, the starting check, the chains and the sentences. It sits with the word endings until the long words clearing is made",
   "lesson": {
     "lines": [
       "One letter in the middle? Split before it, and the first vowel says its name: ti, ger.",
@@ -60,7 +61,7 @@
           "pilot",
           "open",
           "baby",
-          "lady",
+          "pony",
           "tiny",
           "even"
         ]
@@ -90,7 +91,7 @@
     "music",
     "open",
     "baby",
-    "lady",
+    "pony",
     "tiny",
     "even",
     "camel",
@@ -276,13 +277,13 @@
       ]
     },
     {
-      "word": "lady",
+      "word": "pony",
       "tiles": [
-        "p",
-        "a",
-        "d",
+        "o",
+        "m",
         "y",
-        "l"
+        "n",
+        "p"
       ]
     },
     {
@@ -605,16 +606,15 @@
     {
       "id": "tiger-5",
       "approval": "approved",
-      "text": "The lady is on the camel.",
+      "text": "The robot is on the camel.",
       "pattern": "tiger",
       "patternWords": [
-        "lady",
+        "robot",
         "camel"
       ],
       "needs": [
         "short-a",
         "short-vowels",
-        "y_ee",
         "tiger"
       ],
       "trickyWords": [
@@ -623,27 +623,27 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "lady",
+        "who": "robot",
         "relation": "on",
         "place": "camel"
       },
       "wrong": [
         {
-          "from": "lady",
-          "to": "robot",
+          "from": "robot",
+          "to": "puppet",
           "picture": {
             "kind": "scene",
-            "who": "robot",
+            "who": "puppet",
             "relation": "on",
             "place": "camel"
           }
         },
         {
-          "from": "lady",
-          "to": "chimp",
+          "from": "robot",
+          "to": "tiger",
           "picture": {
             "kind": "scene",
-            "who": "chimp",
+            "who": "tiger",
             "relation": "on",
             "place": "camel"
           }
@@ -653,7 +653,7 @@
           "to": "couch",
           "picture": {
             "kind": "scene",
-            "who": "lady",
+            "who": "robot",
             "relation": "on",
             "place": "couch"
           }
@@ -888,16 +888,16 @@
     {
       "id": "tiger-10",
       "approval": "approved",
-      "text": "The pilot and the baby wave from the plane.",
+      "text": "The pilot and the tiger wave from the plane.",
       "pattern": "tiger",
       "patternWords": [
         "pilot",
-        "baby"
+        "tiger"
       ],
       "needs": [
         "a_e",
         "start-blends",
-        "y_ee",
+        "er",
         "tiger"
       ],
       "trickyWords": [
@@ -907,7 +907,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "pilot-and-baby-wave-from-plane"
+        "id": "pilot-and-tiger-wave-from-plane"
       },
       "wrong": [
         {
@@ -915,11 +915,11 @@
           "to": "cook",
           "picture": {
             "kind": "drawn",
-            "id": "cook-and-baby-wave-from-plane"
+            "id": "cook-and-tiger-wave-from-plane"
           }
         },
         {
-          "from": "baby",
+          "from": "tiger",
           "to": "puppy",
           "picture": {
             "kind": "drawn",
@@ -931,7 +931,7 @@
           "to": "train",
           "picture": {
             "kind": "drawn",
-            "id": "pilot-and-baby-wave-from-train"
+            "id": "pilot-and-tiger-wave-from-train"
           }
         }
       ]

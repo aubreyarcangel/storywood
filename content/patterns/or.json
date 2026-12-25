@@ -8,6 +8,7 @@
   "spokenName": "o and r together.",
   "clearing": "vowels-with-r",
   "example": "corn",
+  "signPicture": "corn",
   "graphemes": [
     "or"
   ],
@@ -569,14 +570,14 @@
     {
       "id": "or-5",
       "approval": "approved",
-      "text": "The king has a horn.",
+      "text": "The crow has a horn.",
       "pattern": "or",
       "patternWords": [
         "horn"
       ],
       "needs": [
-        "short-vowels",
-        "ng",
+        "start-blends",
+        "ow",
         "or"
       ],
       "trickyWords": [
@@ -586,17 +587,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "crow",
         "relation": "has",
         "place": "horn"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "queen",
+          "from": "crow",
+          "to": "cow",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "cow",
             "relation": "has",
             "place": "horn"
           }
@@ -606,19 +607,19 @@
           "to": "corn",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "crow",
             "relation": "has",
             "place": "corn"
           }
         },
         {
           "from": "horn",
-          "to": "ham",
+          "to": "hat",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "crow",
             "relation": "has",
-            "place": "ham"
+            "place": "hat"
           }
         }
       ]
@@ -870,10 +871,10 @@
       "wrong": [
         {
           "from": "pig",
-          "to": "kid",
+          "to": "cub",
           "picture": {
             "kind": "drawn",
-            "id": "kid-can-sort-socks-for-horse"
+            "id": "cub-can-sort-socks-for-horse"
           }
         },
         {

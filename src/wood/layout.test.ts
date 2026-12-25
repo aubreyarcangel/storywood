@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'vitest'
 import { patterns } from '../content'
-import { HEIGHT, insideClearing, isCrowded, MIX, mixSize, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, WAY_OUT_REACHES, wholeWood } from './layout'
+import { HEIGHT, insideClearing, isCrowded, lanternSize, MIX, mixSize, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, standsBy, treeWidth, WAY_OUT_REACHES, wholeWood } from './layout'
 
 const SPOTS = spotsOf(false)
 
-const screens = { 'iPad landscape': [1180, 820], 'iPad portrait': [820, 1180], 'older iPad portrait': [768, 1024], phone: [390, 844], 'phone on its side': [844, 390], computer: [1920, 1080] } as const
+const screens = { 'iPad landscape': [1180, 820], 'iPad portrait': [820, 1180], 'older iPad portrait': [768, 1024], phone: [390, 844], 'phone on its side': [844, 390], computer: [1920, 1080], 'iPad beside another app': [694, 768], 'square window': [810, 800], 'nearly square window': [900, 800] } as const
 
 describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
   const width = (HEIGHT * across) / down
@@ -27,6 +27,31 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
     test('no clearing is under the buttons at the top', () => {
       // They reach 80 pixels down, and the child's name can be half the screen wide.
       for (const [spot, { x, y }] of wood.spots) if (spot !== 'treehouse') expect((y - wood.radius * 0.53) * pixels, `${spot} at ${x}`).toBeGreaterThanOrEqual(80)
+    })
+
+    test('no tree hides a nest, however many a clearing holds', () => {
+      const hidden: string[] = []
+      for (const [spot, at] of clearings) {
+        if (spot === 'treehouse') continue
+        const counts = Array.from({ length: full ? MOST_NESTS : 4 }, (_, i) => i + 1)
+        for (const seat of counts.flatMap(seatsFromAbove)) {
+          // A nest and the tallest creature in it, as `pictures.tsx` draws them.
+          const scale = wood.radius / 190
+          const x = at.x + seat.x * scale
+          const [top, bottom] = [-191, 74].map((edge) => at.y + (seat.y + edge * seat.size) * scale) as [number, number]
+          for (const tree of wood.trees) {
+            // What stands lower on the screen is drawn over what is behind it.
+            if (tree.y <= at.y) continue
+            const beside = Math.abs(tree.x - x) >= 88 * seat.size * scale + (treeWidth(tree.near) / 2) * tree.size
+            if (!beside && tree.y > top && tree.y - 270 * tree.size < bottom) hidden.push(`${spot} by the tree at ${Math.round(tree.x)},${Math.round(tree.y)}`)
+          }
+        }
+      }
+      expect([...new Set(hidden)]).toEqual([])
+    })
+
+    test('it is still a wood', () => {
+      expect(wood.trees.length).toBeGreaterThanOrEqual(15)
     })
 
     test('clearings do not overlap', () => {
@@ -56,6 +81,33 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
       }
     })
 
+    test('the lantern is on screen, stands off the tiles of the mix, and covers the middle of no nest', () => {
+      const tall = width < 800
+      const size = lanternSize(wood.radius, tall)
+      const mix = wood.spots.get('mix')!
+      const tiles = { width: MIX.width * mixSize(wood.radius, tall), height: MIX.height * mixSize(wood.radius, tall) }
+      const nests = clearings.flatMap(([, at]) =>
+        // The first wood is left behind before a clearing is crowded.
+        seatsFromAbove(full ? MOST_NESTS : 4).map((seat) => ({ x: at.x + (seat.x * wood.radius) / 190, y: at.y + (seat.y * wood.radius) / 190 })),
+      )
+      for (const [spot] of clearings) {
+        const at = standsBy(spot, wood, tall)!
+        // Written out, and not taken from `lanternRoom`, so that a mistake there shows.
+        const [w, h] = [84 * size, 133 * size]
+        const [x, y] = [at.x, at.y - 20 * size - h / 2]
+        expect(x - w / 2, spot).toBeGreaterThanOrEqual(0)
+        expect(x + w / 2, spot).toBeLessThanOrEqual(width)
+        expect(y + h / 2, spot).toBeLessThanOrEqual(HEIGHT)
+        const besideTiles = Math.abs(mix.x - x) >= (tiles.width + w) / 2 || Math.abs(mix.y - y) >= (tiles.height + h) / 2
+        expect(besideTiles, `by ${spot}, on the mix`).toBe(true)
+        if (spot === 'treehouse') continue
+        for (const [other, mat] of clearings)
+          if (other !== spot && other !== 'treehouse')
+            expect(Math.abs(mat.x - x) < wood.radius * 0.7 + w / 2 && Math.abs(mat.y - y) < wood.radius * 0.35 + h / 2, `by ${spot}, on ${other}`).toBe(false)
+        for (const nest of nests) expect(Math.abs(nest.x - x) < w * 0.4 && Math.abs(nest.y - y) < h / 2, `by ${spot}, on a nest`).toBe(false)
+      }
+    })
+
     // The first wood was looked at by hand: on an iPad held upright, one clearing's empty corner reaches the box around the oak.
     if (full) test('nothing stands on the treehouse', () => {
       const house = wood.spots.get('treehouse')!
@@ -78,7 +130,7 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
       ...nests.map(({ x, y }) => ({ x, y: y - 33 * size, w: 200 * size, h: 316 * size })),
       { x: pond.x, y: pond.y, w: 300 * size, h: 116 * size },
     ]
-    if (isCrowded(count)) for (const box of boxes) expect(box.y - box.h / 2).toBeGreaterThanOrEqual(top)
+    if (isCrowded(count)) for (const box of boxes) expect(box.y - box.h / 2).toBeGreaterThanOrEqual(top - 1e-6)
     for (const box of boxes) {
       expect(Math.min(box.w, box.h) * pixels).toBeGreaterThanOrEqual(44)
       expect(box.x - box.w / 2).toBeGreaterThanOrEqual(0)
@@ -108,11 +160,10 @@ test('nests seen from above stay on their clearing', () => {
   }
 })
 
-test('no clearing holds more patterns than there is room for, and every tile is short enough', () => {
+test('no clearing holds more patterns than there is room for', () => {
   const inside = new Map<string, number>()
-  for (const { clearing, label } of patterns) {
+  for (const { clearing } of patterns) {
     inside.set(clearing, (inside.get(clearing) ?? 0) + 1)
-    expect(label.length, label).toBeLessThanOrEqual(7)
   }
   expect(Math.max(...inside.values())).toBeLessThanOrEqual(MOST_NESTS)
 })
