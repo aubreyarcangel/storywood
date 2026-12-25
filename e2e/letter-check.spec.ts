@@ -210,3 +210,32 @@ test('the keyboard’s Go button answers nothing for the grown-up', async ({ pag
   await addChild(page, 'Ada')
   expect(await saved(page)).toHaveLength(1)
 })
+
+test('the button on the page for grown-ups and the abc button always agree', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  const letters = page.getByRole('group', { name: 'Grades to show' }).getByRole('button').first()
+  const agree = async (on: boolean) => {
+    await page.goto('/#/')
+    await expect(letters).toHaveAttribute('aria-pressed', String(on))
+    await page.goto('/#/grown-ups')
+    await expect(button(page, on ? written.stop : written.start)).toBeVisible()
+  }
+  await agree(false)
+  await button(page, written.start).click()
+  await expect(page).toHaveURL(/#\/letter-check$/)
+  await agree(true)
+  await button(page, written.stop).click()
+  await agree(false)
+  await page.goto('/#/')
+  await letters.click()
+  await agree(true)
+  // Letters that finish every lesson there is do not change what a grown-up chose.
+  await page.evaluate(() => {
+    const file = JSON.parse(localStorage.getItem('storywood')!)
+    file.children[0].record.letters.finished = { 's-t': '2026-01-01' }
+    localStorage.setItem('storywood', JSON.stringify(file))
+  })
+  await page.reload()
+  await agree(true)
+})

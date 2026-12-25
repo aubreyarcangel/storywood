@@ -36,11 +36,12 @@ export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, a
   const full = needsFullWood(everyClearing.keys())
   // Once one is crowded, the tiles would be too small to read from up here, so no clearing shows them, or its pond.
   const bare = [...everyClearing.values()].some((inside) => isCrowded(inside.length))
+  const hasArch = arch !== undefined
   const drawing = useRef<SVGSVGElement>(null)
   useEffect(() => {
     const creatures = patterns.map(({ id }) => ({ pattern: id, stage: viewPattern(record, id, today).creature }))
-    return drawing.current ? fetchAhead(drawing.current, clearings.keys(), creatures) : undefined
-  }, [clearings, patterns, record, today])
+    return drawing.current ? fetchAhead(drawing.current, clearings.keys(), creatures, hasArch) : undefined
+  }, [clearings, patterns, record, today, hasArch])
   const hasStories = catalog.stories.length > 0
   // The same patterns as in the wood, so that a mix has only those whose grades are on.
   const mix = mixFor(record, { patterns, mixes: catalog.mixes }, today) && mixLines
@@ -52,7 +53,7 @@ export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, a
   const mixAt = spots.get('mix')
   const treehouse = spots.get('treehouse')
   const archAt = arch && archIn({ radius, spots, width })
-  const lanternAt = lantern && lantern.in !== 'letter-garden' ? standsBy(lantern.in, { radius, spots, width, full }, tall) : undefined
+  const lanternAt = lantern && lantern.in !== 'letter-garden' ? standsBy(lantern.in, { radius, spots, width, full }, tall, archAt) : undefined
 
   // What stands lower on the screen is nearer, so it is drawn later.
   const standing = [

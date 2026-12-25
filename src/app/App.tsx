@@ -18,7 +18,7 @@ import { WhoIsReading } from '../children/WhoIsReading'
 import { findPattern, patterns } from '../content'
 import { showsLetterStart } from '../content/letter-start'
 import { findLetterLesson, letterCatalog } from '../content/letters'
-import { mixLines, showSheets, showsWordBook } from '../content/lines'
+import { buttons, mixLines, showSheets, showsWordBook } from '../content/lines'
 import { Garden } from '../garden/Garden'
 import { gardenLantern } from '../garden/garden'
 import { checkRound, dayOf, emptyRecord, hasMet, inLetterGarden, mixFor, opensCheck, suggest, viewPond } from '../record'
@@ -49,8 +49,10 @@ export function App() {
   const inside = route.place === 'clearing' && isClearing(route.id) ? clearingsIn(shown).get(route.id) : undefined
   // The patterns of the next mix. There is none until enough of what shows is finished.
   const toMix = route.place === 'mix' ? mixFor(record, catalogShowing(catalog, shown), today) : undefined
-  // A clearing whose grades are off is not there. Without this, turning one on would drop the child into it.
-  const nowhere = (route.place === 'clearing' && !inside) || (route.place === 'mix' && !toMix)
+  // The arch stays when the last letter lesson is done, so that a child can look back.
+  const hasGarden = showsGarden && record.letters?.chosen?.learning === true
+  // A clearing whose grades are off is not there. Without this, turning one on would drop the child into it. So it is with the letter garden.
+  const nowhere = (route.place === 'clearing' && !inside) || (route.place === 'mix' && !toMix) || (route.place === 'letter-garden' && !hasGarden)
   useEffect(() => {
     if (nowhere) goInstead({ place: 'wood' })
   }, [nowhere])
@@ -97,7 +99,11 @@ export function App() {
     return <MixActivity key={child?.id} patterns={toMix.flatMap((id) => findPattern(id) ?? [])} opening={mixLines.begin} report={saving.record} onLeave={activity.onLeave} />
   }
   const letters = route.place === 'letters' ? findLetterLesson(route.id) : undefined
-  if (letters) return <LetterActivity key={letters.id} lesson={letters} report={saving.record} onLeave={() => go({ place: showsGarden ? 'letter-garden' : 'wood' })} />
+  if (letters) {
+    // Only a child who learns letters has a garden to go back to.
+    const [back, home]: [string, Route] = hasGarden ? [gardenLines.back, { place: 'letter-garden' }] : [buttons.wood, { place: 'wood' }]
+    return <LetterActivity key={letters.id} lesson={letters} report={saving.record} back={back} onLeave={() => go(home)} />
+  }
   // Read again as they leave, because what the check has just saved can change where they belong.
   const leaveCheck = () => go({ place: homeOf(saving.getState().current) })
   if (route.place === 'letter-check' && showsLetterStart && child) {
@@ -128,7 +134,7 @@ export function App() {
 
   const learnsLetters = showsGarden && inLetterGarden(record, letterCatalog)
   // The app opens in the garden for a child who belongs there. The arch goes to the wood by its address, so it does not end up here again.
-  if (showsGarden && (route.place === 'letter-garden' || (route.place === 'wood' && learnsLetters && hasNoAddress()))) {
+  if (hasGarden && (route.place === 'letter-garden' || (route.place === 'wood' && learnsLetters && hasNoAddress()))) {
     return (
       <>
         <Garden key={child.id} childId={child.id} record={record} today={today} onGo={go} />
@@ -140,8 +146,6 @@ export function App() {
   const offered = suggest(record, catalogShowing(catalog, shown), today)
   // For a child who learns letters, the lantern only shows the way back to the garden, on a day with a lesson left.
   const lantern: LanternSpot | undefined = learnsLetters ? gardenLantern(record, letterCatalog, today) && { in: 'letter-garden' } : lanternSpot(offered, catalog, shown)
-  // It stays when the last lesson is done, so that a child can look back.
-  const hasGarden = record.letters?.chosen?.learning === true
   const tapLetters = () => {
     // With no address, the app would go straight to the garden.
     go({ place: 'wood' })
@@ -155,7 +159,7 @@ export function App() {
   }
   return (
     <>
-      <Wood pondIn={pondIn} patterns={shown} all={patterns} catalog={catalog} record={record} today={today} lantern={lantern} arch={showsGarden && hasGarden ? gardenLines : undefined} onGo={go} />
+      <Wood pondIn={pondIn} patterns={shown} all={patterns} catalog={catalog} record={record} today={today} lantern={lantern} arch={hasGarden ? gardenLines : undefined} onGo={go} />
       <GradeButtons
         key={child.id}
         patterns={patterns}

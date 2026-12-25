@@ -4,7 +4,7 @@ import { ARCH, archIn, HEIGHT, insideClearing, isCrowded, lanternSize, MIX, mixS
 
 const SPOTS = spotsOf(false)
 
-const screens = { 'iPad landscape': [1180, 820], 'iPad portrait': [820, 1180], 'older iPad portrait': [768, 1024], phone: [390, 844], 'phone on its side': [844, 390], computer: [1920, 1080], 'iPad beside another app': [694, 768], 'square window': [810, 800], 'nearly square window': [900, 800] } as const
+const screens = { 'iPad landscape': [1180, 820], 'iPad portrait': [820, 1180], 'older iPad portrait': [768, 1024], phone: [390, 844], 'phone on its side': [844, 390], computer: [1920, 1080], 'iPad mini 4 landscape': [1024, 768], 'iPad Pro landscape': [1366, 1024], 'iPad beside another app': [694, 768], 'square window': [810, 800], 'nearly square window': [900, 800] } as const
 
 describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
   const width = (HEIGHT * across) / down
@@ -129,6 +129,16 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
         const across = Math.max(0, left - x, x - left - w) / wood.radius
         const down = Math.max(0, top - y, y - top - h) / (0.53 * wood.radius)
         expect(Math.hypot(across, down), spot).toBeGreaterThan(1)
+      }
+      for (const spot of wood.spots.keys()) {
+        const size = lanternSize(wood.radius, width < 800)
+        const at = standsBy(spot, wood, width < 800, arch)!
+        const [across, up] = [84 * size, 133 * size]
+        const [x, y] = [at.x, at.y - 20 * size - up / 2]
+        expect(x - across / 2, `the lantern by ${spot}`).toBeGreaterThanOrEqual(-1e-6)
+        expect(x + across / 2, `the lantern by ${spot}`).toBeLessThanOrEqual(width + 1e-6)
+        const overlaps = Math.abs(x - arch.x) < (across + w) / 2 && y - up / 2 < top + h && y + up / 2 > top
+        expect(overlaps, `the lantern by ${spot}, on the arch`).toBe(false)
       }
       for (const tree of treesBeside(wood.trees, arch)) {
         // What stands lower on the screen is drawn over what is behind it.

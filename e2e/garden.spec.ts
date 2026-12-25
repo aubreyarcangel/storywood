@@ -58,6 +58,10 @@ test('a child who learns letters opens the app in the garden, and the arch goes 
   await expect(page.locator('.tap[aria-label^="Letters "]')).toHaveCount(12)
   await expect(page.getByTestId('lantern')).toBeVisible()
   await look(page, info.project.name, 'garden')
+  await arrived(page)
+  const boxes = await page.locator('.wood-inside .tap').evaluateAll((all) => all.map((one) => (({ x, y, right, bottom }) => ({ x, y, right, bottom }))(one.getBoundingClientRect())))
+  const [wayOut, nests] = [boxes.at(-1)!, boxes.slice(0, -1)]
+  expect(nests.filter((one) => one.x < wayOut.right && one.right > wayOut.x && one.bottom > wayOut.y + 1), 'nests under the arch').toEqual([])
   // The first tap says the letters' sounds, and only a nest with a lesson opens.
   await arrived(page)
   await nest(page, 'p and i').click()
@@ -70,7 +74,7 @@ test('a child who learns letters opens the app in the garden, and the arch goes 
   await arrived(page)
   await nest(page, 's and t').click()
   await expect(page.getByRole('img', { name: '0 of 7 steps done' })).toBeVisible()
-  await button(page, 'Back to the wood').click()
+  await button(page, 'Back to the garden').click()
   await expect(nest(page, 's and t')).toBeVisible()
   await arrived(page)
   await button(page, 'Back to the wood').click()
@@ -91,16 +95,35 @@ test('after the last lesson the app opens in the wood, and the garden is still t
   await look(page, info.project.name, 'hatched')
 })
 
-test('a child who taps everything twice goes through the arch once', async ({ page }) => {
+test('the grade buttons, with one for letters, leave a long name room', async ({ page }) => {
   await giveVoice(page)
-  await addChild(page, 'Ada')
-  await letters(page).click()
-  await arrived(page)
+  await addChild(page, 'Bartholomew Alexander')
+  const last = (await button(page, 'Second grade').boundingBox())!
+  const name = (await page.locator('.who-is-reading').boundingBox())!
+  expect(name.x).toBeGreaterThanOrEqual(last.x + last.width)
+  expect(name.width).toBeGreaterThanOrEqual(64)
+})
+
+test('a child who taps everything twice turns the letters on and goes through the arch once', async ({ page }) => {
+  await giveVoice(page)
   const twice = await tapEverythingTwice(page)
+  await addChild(page, 'Ada')
+  await arrived(page)
+  await letters(page).click()
+  await twice.hitNothingNew()
+  await expect(letters(page)).toHaveAttribute('aria-pressed', 'true')
   await arch(page).click()
   await expect(nest(page, 's and t')).toBeVisible()
   await arrived(page)
   await nest(page, 's and t').click()
-  await expect(page.locator('.go')).toBeVisible()
   await twice.hitNothingNew()
+  await expect(page.locator('.go')).toBeVisible()
+})
+
+test('the garden is not there for a child who does not learn letters', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.goto('/#/letter-garden')
+  await expect(letters(page)).toBeVisible()
+  await expect(page).not.toHaveURL(/letter-garden/)
 })

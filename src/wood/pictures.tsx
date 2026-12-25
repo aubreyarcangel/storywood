@@ -49,11 +49,11 @@ function fetchPicture(file: string): Promise<void> {
  * Fetches what the other screens show, so that a clearing is not empty for a moment when a child walks in. It waits for every picture in
  * the drawing of the wood, which would otherwise share a slow connection with these. Calling what it returns stops it from fetching more.
  */
-export function fetchAhead(wood: Element, clearings: Iterable<ClearingId>, creatures: readonly Pick<NestProps, 'pattern' | 'stage'>[]): () => void {
+export function fetchAhead(wood: Element, clearings: Iterable<ClearingId>, creatures: readonly Pick<NestProps, 'pattern' | 'stage'>[], hasGarden: boolean): () => void {
   let stopped = false
   const shown = new Set([...wood.querySelectorAll('image')].map((image) => image.href.baseVal))
   const rest = [
-    [fileOf('treehouse-room'), ...[...clearings].map(clearingPicture)],
+    [fileOf('treehouse-room'), ...[...clearings].map(clearingPicture), ...(hasGarden ? [gardenPicture] : [])],
     creatures.map(({ pattern, stage }) => fileOf(creatureAt(pattern, stage))),
   ]
   const fetchInTurn = async () => {
@@ -209,8 +209,9 @@ const CREATURE_SCALE = 0.29
 
 function creatureAt(pattern: PatternId, stage: PatternView['creature']): Picture {
   const creature = CREATURES[pattern] ?? GARDEN_CREATURES[pattern]
-  if (!creature && stage === 'egg') return 'plain-egg'
-  return `${creature ?? 'owl'}-${({ egg: 'egg', baby: 'hatching', growing: 'baby', grown: 'grown' } as const)[stage]}`
+  // One that is not made yet stays an egg.
+  if (!creature) return 'plain-egg'
+  return `${creature}-${({ egg: 'egg', baby: 'hatching', growing: 'baby', grown: 'grown' } as const)[stage]}`
 }
 
 /** The full picture once it is here, and its small copy until then. */
@@ -228,7 +229,7 @@ function CreatureArt({ pattern, stage, fromAbove }: Pick<NestProps, 'pattern' | 
   // An egg has no small copy. It is small already.
   const small = files[`./pictures/${picture}-small.webp`] ?? fileOf(picture)
   const file = useSharpest(small, fromAbove ? small : fileOf(picture))
-  if (stage === 'egg') return <Piece picture={picture} width={74} foot={24} />
+  if (picture.endsWith('-egg')) return <Piece picture={picture} width={74} foot={24} />
   return <Piece picture={picture} file={file} width={sizes[picture].width * CREATURE_SCALE} foot={30} />
 }
 
