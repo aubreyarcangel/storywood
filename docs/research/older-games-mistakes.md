@@ -229,3 +229,4 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A gray wrench nearly vanished on the gray-green card behind it | `colors.test.ts` measures every cut-out picture against the card |
 | When the part of Safari that loads files stopped while the app was opening, the screen stayed empty until it was opened again | `app.spec.ts`; `src/steadyReact.ts` |
 | A hare who was only sniffing a pie had a slanted eyebrow, and looked worried | content 5, faces, enlarged |
+| *Scarf* in place of *earmuffs* made "has blue scarf", which a child could have built. It is *socks* now | "One right answer" in `docs/content-review.md` |

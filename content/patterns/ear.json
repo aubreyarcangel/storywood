@@ -541,12 +541,12 @@
         },
         {
           "from": "earmuffs",
-          "to": "scarf",
+          "to": "socks",
           "picture": {
             "kind": "scene",
             "who": "polar-bear",
             "relation": "has",
-            "place": "blue-scarf"
+            "place": "blue-socks"
           }
         }
       ]
