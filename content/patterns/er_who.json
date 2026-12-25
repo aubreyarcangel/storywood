@@ -1,7 +1,6 @@
 {
   "id": "er_who",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 61,
   "grade": "2",
   "label": "teacher",
@@ -228,7 +227,7 @@
       "word": "farmer",
       "tiles": [
         "e",
-        "p",
+        "n",
         "a",
         "m",
         "f",
@@ -287,12 +286,12 @@
     {
       "word": "baker",
       "tiles": [
-        "b",
+        "k",
         "e",
         "r",
-        "k",
+        "b",
         "a",
-        "p"
+        "m"
       ]
     },
     {
@@ -312,7 +311,7 @@
       "tiles": [
         "d",
         "r",
-        "n",
+        "b",
         "i",
         "e",
         "r"
@@ -322,10 +321,10 @@
       "word": "skater",
       "tiles": [
         "t",
+        "z",
         "k",
         "s",
         "r",
-        "m",
         "a",
         "e"
       ]
@@ -358,7 +357,7 @@
     {
       "word": "drummer",
       "tiles": [
-        "n",
+        "l",
         "u",
         "r",
         "m",

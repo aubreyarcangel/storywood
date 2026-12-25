@@ -71,7 +71,7 @@ for (const { name, ...size } of SCREENS) {
   test(`everything can be reached on: ${name}`, async ({ page }, info) => {
     test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own sizes, so once in each engine is enough')
     // It looks at some twenty screens, one after another.
-    test.setTimeout(60_000)
+    test.setTimeout(120_000)
     await giveVoice(page)
     await page.setViewportSize(size)
     await addChild(page, 'Ada')

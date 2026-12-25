@@ -1,7 +1,6 @@
 {
   "id": "augh",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 73,
   "grade": "2",
   "label": "augh",
@@ -196,7 +195,7 @@
         "r",
         "b",
         "o",
-        "d",
+        "f",
         "u",
         "h",
         "t"
@@ -220,7 +219,7 @@
       "tiles": [
         "h",
         "g",
-        "n",
+        "f",
         "o",
         "t",
         "u"

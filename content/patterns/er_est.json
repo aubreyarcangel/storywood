@@ -1,7 +1,6 @@
 {
   "id": "er_est",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 58,
   "grade": "2",
   "label": "-est",
@@ -212,13 +211,13 @@
     {
       "word": "taller",
       "tiles": [
-        "l",
-        "l",
         "t",
-        "m",
+        "l",
+        "l",
         "r",
         "a",
-        "e"
+        "e",
+        "b"
       ]
     },
     {
@@ -229,7 +228,7 @@
         "a",
         "s",
         "t",
-        "g",
+        "m",
         "t",
         "e"
       ]
@@ -255,14 +254,14 @@
         "f",
         "e",
         "r",
-        "p",
+        "w",
         "a"
       ]
     },
     {
       "word": "fastest",
       "tiles": [
-        "w",
+        "l",
         "a",
         "s",
         "t",
@@ -275,7 +274,7 @@
     {
       "word": "softer",
       "tiles": [
-        "n",
+        "g",
         "o",
         "s",
         "t",
@@ -332,7 +331,7 @@
         "n",
         "e",
         "k",
-        "p"
+        "m"
       ]
     },
     {

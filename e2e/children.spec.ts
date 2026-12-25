@@ -171,6 +171,8 @@ test('no button takes the place of "Add a child" or "Go back" in time for the se
   await expect(back).toHaveAttribute('data-arriving', waiting)
   await back.click()
   await expect(add).toHaveAttribute('data-arriving', waiting)
+  // It moves when the screen changes, so it waits too.
+  await expect(page.getByRole('button', { name: 'For grown-ups' })).toHaveAttribute('data-arriving', waiting)
   await page.getByRole('button', { name: 'For grown-ups' }).click()
   const restore = page.locator('label').filter({ hasText: 'Restore a backup' })
   await expect(restore).toHaveAttribute('data-arriving', waiting)

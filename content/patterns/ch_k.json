@@ -1,7 +1,6 @@
 {
   "id": "ch_k",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 71,
   "grade": "2",
   "label": "ch",
@@ -172,7 +171,7 @@
       "word": "school",
       "tiles": [
         "s",
-        "m",
+        "p",
         "l",
         "o",
         "c",
@@ -239,7 +238,7 @@
         "h",
         "c",
         "o",
-        "t",
+        "n",
         "i"
       ]
     },
@@ -259,7 +258,7 @@
         "c",
         "t",
         "h",
-        "m",
+        "s",
         "e"
       ]
     }
