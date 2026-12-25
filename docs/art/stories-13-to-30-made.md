@@ -9,6 +9,7 @@ I used OpenAI ImageGen. The tool did not report a model version. I used temporar
 Image generation reached its usage limit on page 6 of The Pink Thing. Resume there. All references were available, including those on the lesson art branch. No changes to the story content were needed.
 
 ## Made again
+- `stories/the-big-trade-9.png` — Match the flat white hat and four by four icing.
 - `stories/the-big-trade-4.png` — Remove the extra white bump under the beret.
 - `stories/no-knocking-1.png` — Turn the smiling gnat toward the viewer.
 - `stories/the-big-trade-3.png` — Match the flat hat and alternate the cake squares.
