@@ -13,13 +13,15 @@ interface Props {
   gone?: boolean
   /** It is on the board, and a child drags it off. */
   comesOff?: boolean
+  /** It has only just appeared, and does nothing yet. */
+  waiting?: boolean
 }
 
 /** A finger that has moved this far, in pixels, is dragging and not tapping. */
 export const DRAG_STARTS_AT = 8
 
 /** A wooden letter. A child can tap it, or drag it onto the element marked `data-drop`, or off it. */
-export function Tile({ letters, onChoose, wrong = false, bounced = false, hinted = false, gone = false, comesOff = false }: Props) {
+export function Tile({ letters, onChoose, wrong = false, bounced = false, hinted = false, gone = false, comesOff = false, waiting = false }: Props) {
   const from = useRef<{ x: number; y: number } | null>(null)
   const dragged = useRef(false)
   const [offset, setOffset] = useState<{ x: number; y: number } | null>(null)
@@ -43,7 +45,7 @@ export function Tile({ letters, onChoose, wrong = false, bounced = false, hinted
   function release(event: PointerEvent) {
     const wasDragged = from.current !== null && dragged.current
     letGo()
-    if (wasDragged && isOverBoard(event) !== comesOff) onChoose()
+    if (wasDragged && !waiting && isOverBoard(event) !== comesOff) onChoose()
   }
 
   function letGo() {
@@ -61,6 +63,7 @@ export function Tile({ letters, onChoose, wrong = false, bounced = false, hinted
       data-gone={gone || undefined}
       data-dragging={offset !== null || undefined}
       disabled={gone || wrong}
+      aria-disabled={waiting || undefined}
       style={offset ? { transform: `translate(${offset.x}px, ${offset.y}px)` } : undefined}
       onPointerDown={press}
       onPointerMove={move}
@@ -68,7 +71,7 @@ export function Tile({ letters, onChoose, wrong = false, bounced = false, hinted
       onPointerCancel={letGo}
       // A drag ends in a click too, and has already been dealt with.
       onClick={() => {
-        if (!dragged.current) onChoose()
+        if (!dragged.current && !waiting) onChoose()
         dragged.current = false
       }}
     >

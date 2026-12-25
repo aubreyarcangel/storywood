@@ -97,7 +97,8 @@ export function BuildSentence({ sentence, extra, onAnswer, onNext, onSilly }: Pr
                 letters={word}
                 gone={board.includes(tile)}
                 hinted={tile === hinted}
-                onChoose={() => settled && play({ type: 'place', tile })}
+                waiting={!settled}
+                onChoose={() => play({ type: 'place', tile })}
               />
             ))}
           </div>
