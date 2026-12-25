@@ -39,10 +39,13 @@ export function inLines(sentence: string): string[] {
   return width > 38 && place > 0 ? [sentence.slice(0, place), sentence.slice(place + 1)] : [sentence]
 }
 
-export function layOut({ label, example, columns, rows, tricky, sentences }: ReadingSheet): Mark[] {
+export function layOut({ label, labelLines = [label], example, columns, rows, tricky, sentences }: ReadingSheet): Mark[] {
   const marks: Mark[] = [
     // A little in from the edge, because the tail of a *y* reaches back past where the letter starts.
-    { text: apart(label), x: 4, y: 48, size: label.length > LONG_LABEL ? 36 : 46, bold: true },
+    ...labelLines.map((line, i): Mark => {
+      if (labelLines.length > 1) return { text: apart(line), x: 4, y: 28 + i * 32, size: 28, bold: true }
+      return { text: apart(line), x: 4, y: 48, size: line.length > LONG_LABEL ? 36 : 46, bold: true }
+    }),
     // *moon* is both the name of its pattern and the example.
     ...(example === undefined || example === label ? [] : [{ text: example, x: label.length > LONG_LABEL ? 205 : 190, y: 48, size: 30 }]),
     { text: sheetLines.name, x: 370, y: 48, size: 18 },

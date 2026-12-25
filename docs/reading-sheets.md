@@ -22,10 +22,15 @@ the first. Where many do, write that sheet's words in a better order in `order`.
 
 On a pattern's own sheet nearly every word has the same spelling, so a child can read it without looking closely. A mixed sheet has words from
 four to six patterns, so the child has to look at each one. It looks the same: 16 words, four sentences, their tricky words and four leaves. Its
-heading is its patterns' letters.
+heading is its patterns' letters, in two lines where they are long.
+
+There are 16. Each clearing of the wood has two, its first lessons on one and its last on the other, and every lesson is on just one sheet. A sheet
+shows once all of its lessons are live and the owner has approved it. A new lesson fails a test until it is on one.
+
+The sentences practise every lesson of a sheet where they can. On two sheets of six lessons they reach four or five, because none of their sentences has two of those spellings.
 
 The words and sentences are chosen by hand, in the order they are printed, in `content/mixed-sheets.json`. `mixed.test.ts` holds the rules: only
-approved words and sentences of its patterns, an equal share for each, no word that two of them could claim (*think* has th and nk), no two words of one
+approved words and sentences of its patterns, an equal share for each, no word that two of them could claim (*think* has th and nk), unless one pattern adds to the other, as in *hopping*, no two words of one
 pattern beside or under each other, and nothing taught after its last pattern. It keeps rhymes
 apart, and the pairs in `notBeside` there, such as *sink ship*. It cannot see meaning, so read each new sheet through too, and vary the vowels: a child
 who sees *i* in most words can guess it.

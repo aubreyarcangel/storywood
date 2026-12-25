@@ -4,15 +4,132 @@
   "about": "The sheets at the end mix several lessons, named by their letters. Print one after your child has played all of those lessons.",
   "notBeside": [
     ["sink", "ship"], ["sink", "fish"], ["fish", "lunch"], ["fish", "chip"], ["moth", "lunch"], ["wing", "thin"], ["sing", "thin"], ["thin", "chin"], ["thin", "chest"], ["pink", "chest"], ["long", "chest"],
-    ["long", "pink"], ["much", "long"], ["this", "ship"], ["long", "thing"]
+    ["long", "pink"], ["much", "long"], ["this", "ship"], ["long", "thing"],
+    ["knot", "laugh"], ["knot", "write"], ["knot", "when"], ["knot", "school"], ["knot", "wrap"], ["knot", "knee"], ["lamb", "knee"], ["lamb", "whisk"], ["lamb", "wrap"],
+    ["school", "whale"], ["gnat", "wrap"], ["wrap", "wren"], ["cow", "fudge"], ["cow", "juice"], ["cow", "cup"], ["badge", "fudge"], ["small", "foot"], ["small", "toy"],
+    ["small", "moon"], ["fruit", "daughter"], ["fruit", "bought"], ["daughter", "bought"], ["daughter", "launch"], ["daughter", "thought"], ["daughter", "walnut"], ["daughter", "paw"], ["fork", "bird"],
+    ["fork", "horse"], ["fork", "shark"], ["fork", "north"], ["horse", "board"], ["worm", "doctor"], ["worm", "water"], ["worm", "letter"], ["worm", "hare"], ["worm", "chair"],
+    ["swan", "square"], ["hopping", "hoping"], ["baking", "hens"], ["baking", "cats"], ["baking", "foxes"], ["foxes", "hens"], ["helped", "foxes"], ["baking", "landed"], ["baking", "played"],
+    ["cats", "kites"], ["teacher", "slowly"], ["teacher", "smallest"], ["teacher", "taller"], ["baker", "puppies"], ["baker", "taller"], ["painter", "slowly"], ["puppies", "smallest"], ["kindness", "softness"],
+    ["playful", "puppies"], ["snow", "bowl"], ["feet", "leaf"], ["soap", "bowl"], ["hi", "go"], ["hi", "rain"], ["go", "rain"], ["eight", "neigh"], ["eight", "fly"],
+    ["eight", "pie"], ["eight", "candy"], ["eight", "field"], ["eight", "wild"], ["high", "candy"], ["high", "fly"], ["high", "wild"], ["high", "why"], ["high", "light"],
+    ["high", "night"], ["high", "pie"], ["high", "neigh"], ["night", "candy"], ["sky", "light"], ["sky", "night"], ["candy", "pie"], ["wild", "night"], ["find", "why"],
+    ["tiger", "kitten"], ["muffin", "kitten"], ["asleep", "purple"], ["little", "purple"], ["little", "tiger"], ["van", "bed"], ["pig", "fox"], ["six", "hop"], ["moss", "sock"],
+    ["pack", "sock"], ["kitchen", "lamp"], ["horse", "shirt"], ["bird", "shirt"], ["baker", "softness"], ["eight", "high"], ["hi", "so"], ["so", "go"], ["so", "beach"],
+    ["go", "so"], ["so", "goat"], ["so", "team"], ["so", "rain"], ["so", "play"], ["it's", "unplug"]
   ],
   "sheets": [
+    {
+      "id": "mixed-short-vowels",
+      "approval": "draft",
+      "patterns": ["short-a", "short-i", "short-o", "short-u", "short-e"],
+      "words": "cat web pig van cup lid log net fox sun six jam bed map rug hop",
+      "sentences": ["short-i-10", "short-o-6", "short-u-3", "short-e-5"]
+    },
+    {
+      "id": "mixed-blends",
+      "approval": "draft",
+      "patterns": ["ck", "start-blends", "end-blends", "ff", "start3", "tch"],
+      "words": "moss duck string lamp catch buzz sock swim splash jump bell nest kitchen flag pack frog",
+      "sentences": ["start-blends-7", "ff-4", "start3-9", "tch-10"]
+    },
     {
       "id": "mixed-two-letters",
       "approval": "approved",
       "patterns": ["sh", "ch", "th", "ng", "nk", "qu"],
       "words": "ship much wing quack bunk this quilt thin shell chip moth bench long sink dash sing",
       "sentences": ["sh-10", "th-7", "nk-2", "qu-6"]
+    },
+    {
+      "id": "mixed-quiet-letters",
+      "approval": "draft",
+      "patterns": ["wh", "kn", "wr", "mb", "ph", "ch_k"],
+      "words": "laugh gnat when wrap knee write echo climb phone school whisk knot lamb wren listen whale",
+      "sentences": ["kn-10", "mb-4", "ph-9", "ch_k-4"]
+    },
+    {
+      "id": "mixed-magic-e",
+      "approval": "draft",
+      "patterns": ["a_e", "o_e", "i_e", "u_e"],
+      "words": "tune cake kite home time cute rope gate rose wave bike cube game five mule note",
+      "sentences": ["a_e-6", "o_e-5", "i_e-6", "u_e-10"]
+    },
+    {
+      "id": "mixed-soft-c-and-g",
+      "approval": "draft",
+      "patterns": ["c_or_k", "dge", "soft_c", "soft_g"],
+      "words": "magic cow ice bridge city stage badge cup fudge kite juice gem kid fence giraffe lodge",
+      "sentences": ["c_or_k-1", "dge-2", "soft_c-9", "soft_g-10"]
+    },
+    {
+      "id": "mixed-moon-and-cow",
+      "approval": "draft",
+      "patterns": ["ou", "all", "oo", "oobook", "oi"],
+      "words": "toy moon coin roof book ball zoo wood point house foot owl wall goose cloud small",
+      "sentences": ["ou-10", "all-9", "oobook-10", "oi-8"]
+    },
+    {
+      "id": "mixed-saw-and-new",
+      "approval": "draft",
+      "patterns": ["aw", "al", "ew", "augh"],
+      "words": "bought paw thought launch flew chalk blue walnut draw new also lawn daughter salt taught fruit",
+      "sentences": ["aw-10", "al-10", "ew-10", "augh-5"]
+    },
+    {
+      "id": "mixed-vowels-with-r",
+      "approval": "draft",
+      "patterns": ["ar", "or", "ore", "er"],
+      "words": "car curl corn shark bird store yard fern board north shirt roar fork farm before horse",
+      "sentences": ["ar-9", "or-9", "ore-10", "er-10"]
+    },
+    {
+      "id": "mixed-chair-and-deer",
+      "approval": "draft",
+      "patterns": ["er_end", "air", "ear", "wa"],
+      "words": "deer stairs beard swan letter wash doctor hare years dollar nearby winter chair water square worm",
+      "sentences": ["er_end-9", "air-9", "ear-9", "wa-9"]
+    },
+    {
+      "id": "mixed-endings",
+      "approval": "draft",
+      "patterns": ["s_end", "es_end", "ing_end", "ed_end", "dbl", "drop_e"],
+      "words": "kites foxes landed hoping boxes cats jumping played singing helped baking snowing hopping dishes swimming hens",
+      "sentences": ["es_end-10", "ed_end-5", "dbl-10", "drop_e-7"]
+    },
+    {
+      "id": "mixed-long-endings",
+      "approval": "draft",
+      "patterns": ["er_est", "y_to_i", "er_who", "ful", "ly", "ness"],
+      "words": "playful taller slowly cities softness quickly smallest painter spotless teacher helpful happiest kindness puppies faster baker",
+      "sentences": ["er_est-10", "y_to_i-9", "ful-9", "ness-9"]
+    },
+    {
+      "id": "mixed-long-vowels",
+      "approval": "draft",
+      "patterns": ["open", "ee", "ea", "ai", "oa", "ow"],
+      "words": "soap sheep so feet team rain bowl snail goat snow hi tree beach play leaf go",
+      "sentences": ["ee-10", "ai-7", "oa-10", "ow-9"]
+    },
+    {
+      "id": "mixed-night-and-sky",
+      "approval": "draft",
+      "patterns": ["igh", "y_eye", "old", "y_ee", "ie", "eigh"],
+      "words": "pie wild valley eight light fly night why gold candy field neigh sky find high key",
+      "sentences": ["igh-9", "y_ee-10", "ie-9", "eigh-3"]
+    },
+    {
+      "id": "mixed-long-words",
+      "approval": "draft",
+      "patterns": ["joined", "rabbit", "tiger", "a_start", "le"],
+      "words": "robot away kitten sunset basket rainbow little around purple tiger backpack puzzle muffin popcorn music asleep",
+      "sentences": ["joined-9", "tiger-9", "a_start-4", "le-10"]
+    },
+    {
+      "id": "mixed-shortened-words",
+      "approval": "draft",
+      "patterns": ["nt", "mark", "un", "re"],
+      "words": "isn't redraw they're didn't refill that's unlock remix unfold can't replay unpack we'll unplug don't it's",
+      "sentences": ["nt-7", "mark-9", "un-10", "re-2"]
     }
   ]
 }

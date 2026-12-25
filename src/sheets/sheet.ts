@@ -7,6 +7,8 @@ import type { Pattern, PatternId, Sentence } from '../content/types'
 
 export interface ReadingSheet {
   label: string
+  /** The label in two lines, where it is too long for one. */
+  labelLines?: readonly string[]
   /** A mixed sheet has none. */
   example?: string
   /** How many words are in a full row. */

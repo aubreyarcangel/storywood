@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { allPatterns, patterns, sentences } from '../content'
 import { pairsMeeting } from '../content/apart'
 import { mixedSheetFile, notBeside, notTogether } from '../content/lines'
+import type { PatternId } from '../content/types'
 import { patternsIn } from '../content/spellings'
 import { mixedSheets } from './mixed'
 
@@ -10,8 +11,28 @@ it('has every sheet that is written', () => {
   for (const { id } of mixedSheets) expect(patterns.map((pattern) => pattern.id)).not.toContain(id)
 })
 
+it('has every lesson on just one sheet', () => {
+  const on = mixedSheetFile.sheets.flatMap(({ patterns: ids }) => ids)
+  // Its words are those of the four short vowels, which have lessons of their own.
+  expect([...on, 'short-vowels'].sort()).toEqual(allPatterns.map(({ id }) => id).sort())
+})
+
+/** Lessons that add to another on their sheet, so that their words have its spelling too: *hopping* also has the -ing of *jumping*. */
+const ADDS_TO: Partial<Record<PatternId, readonly PatternId[]>> = {
+  start3: ['start-blends'],
+  es_end: ['s_end'],
+  dbl: ['ing_end'],
+  drop_e: ['ing_end'],
+  er_est: ['er_who'],
+  y_to_i: ['er_est'],
+  er_who: ['er_est'],
+  le: ['rabbit', 'tiger'],
+}
+
 describe.each(mixedSheets.map((mixed) => [mixed.id, mixed] as const))('the mixed sheet %s', (_id, { patterns: its, sheet }) => {
   const words = sheet.rows.flat()
+  /** On the sheet for the short vowels, each counts by itself. */
+  const spellingsIn = (text: string) => patternsIn(text, its.at(-1)!.id)
   const patternsOf = (word: string) => its.filter((pattern) => pattern.words.some(({ text }) => text === word)).map(({ id }) => id)
   const shown = sheet.sentences.map((text) => sentences.find((sentence) => sentence.text === text)!)
   const last = Math.max(...its.map(({ id }) => allPatterns.findIndex((pattern) => pattern.id === id)))
@@ -21,7 +42,9 @@ describe.each(mixedSheets.map((mixed) => [mixed.id, mixed] as const))('the mixed
     expect(new Set(words).size).toBe(16)
     for (const word of words) {
       expect(patternsOf(word), word).toHaveLength(1)
-      expect(patternsIn(word).filter((id) => its.some((pattern) => pattern.id === id)), word).toHaveLength(1)
+      const own = patternsOf(word)[0]!
+      const others = spellingsIn(word).filter((id) => id !== own && its.some((pattern) => pattern.id === id))
+      expect(ADDS_TO[own] ?? [], word).toEqual(expect.arrayContaining(others))
     }
   })
 
@@ -51,15 +74,17 @@ describe.each(mixedSheets.map((mixed) => [mixed.id, mixed] as const))('the mixed
     for (const pair of notTogether) expect(shown.filter(({ id }) => pair.includes(id)).length).toBeLessThan(2)
   })
 
-  it('has four sentences of its lessons, and between them every lesson', () => {
+  it('has four sentences of its lessons, and between them every lesson, or at least four', () => {
     expect(shown).toHaveLength(4)
     for (const { pattern } of shown) expect(its.map(({ id }) => id)).toContain(pattern)
-    const used = shown.flatMap(({ words: all }) => all.flatMap(({ text }) => patternsIn(text)))
-    expect(used).toEqual(expect.arrayContaining(its.map(({ id }) => id)))
+    const used = shown.flatMap(({ pattern, words: all }) => [pattern, ...all.flatMap(({ text }) => spellingsIn(text))])
+    const practised = its.filter(({ id }) => used.includes(id)).map(({ id }) => id)
+    // Where no sentence has two of its lessons, four sentences cannot reach all six.
+    expect(practised.length, practised.join()).toBeGreaterThanOrEqual(4)
   })
 
   it('needs no lesson later than its last', () => {
     const plain = shown.flatMap(({ words: all, trickyWords }) => all.map(({ text }) => text).filter((text) => !trickyWords.some(({ word }) => word.text === text)))
-    for (const text of [...words, ...plain]) for (const id of patternsIn(text)) expect(taught, text).toContain(id)
+    for (const text of [...words, ...plain]) for (const id of spellingsIn(text)) expect(taught, text).toContain(id)
   })
 })
