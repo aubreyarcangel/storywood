@@ -233,10 +233,10 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A gray wrench nearly vanished on the gray-green card behind it | `colors.test.ts` measures every cut-out picture against the card |
 | When the part of Safari that loads files stopped while the app was opening, the screen stayed empty until it was opened again | `app.spec.ts`; `src/steadyReact.ts` |
 | A hare who was only sniffing a pie had a slanted eyebrow, and looked worried | content 5, faces, enlarged |
-| Four letters to choose from ended in slang when read across or down, though no word check knew it | `src/activities/letter-check/rules.test.ts` reads them every way, on both layouts |
-| A child who read well but left the starting check early was kept among the letters | `e2e/letter-check.spec.ts` |
-| Every browser test took the new way in, and none pressed the Start button that the live site still had | `e2e/live-site.spec.ts` plays the live build |
 | The lantern of *Mix it up* stood in the arch to the letter garden on a wide iPad | `layout.test.ts`, "the arch stands on nothing" |
 | A double tap on the *abc* button turned the letters on and off again, and its test could not fail, because it began after the page had opened | `garden.spec.ts`, "taps everything twice" |
 | A new version never started for a child who opens the app in the letter garden | `updates.spec.ts` |
 | Going back in the browser opened the letter garden for a child who does not learn letters | `garden.spec.ts` |
+| Four letters to choose from ended in slang when read across or down, though no word check knew it | `src/activities/letter-check/rules.test.ts` reads them every way, on both layouts |
+| A child who read well but left the starting check early was kept among the letters | `e2e/letter-check.spec.ts` |
+| Every browser test took the new way in, and none pressed the Start button that the live site still had | `e2e/live-site.spec.ts` plays the live build |
