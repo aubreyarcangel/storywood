@@ -8,12 +8,13 @@ import { Stories } from '../activities/story/Stories'
 import type { ActivityProps } from '../activities/types'
 import { wordsInBook } from '../activities/word-book/pages'
 import { WordBook } from '../activities/word-book/WordBook'
+import type { ClearingId } from '../content/types'
 import { Children } from '../children/Children'
 import { GrownUps } from '../children/GrownUps'
 import { WhoIsReading } from '../children/WhoIsReading'
 import { findPattern, patterns } from '../content'
 import { mixLines, showSheets, showsWordBook } from '../content/lines'
-import { checkRound, dayOf, emptyRecord, hasMet, mixFor, opensCheck, suggest } from '../record'
+import { checkRound, dayOf, emptyRecord, hasMet, mixFor, opensCheck, suggest, viewPond } from '../record'
 import { ReadingSheets } from '../sheets/ReadingSheets'
 import { Arriving } from '../ui/Arriving'
 import { Clearing } from '../wood/Clearing'
@@ -64,10 +65,14 @@ function Screen({ route }: { route: Route }) {
     onLeave: () => go({ place: 'wood' }),
   }
 
+  // Counted from every pattern of the clearing, so that turning a grade off takes nothing away.
+  const pondIn = (clearing: ClearingId) =>
+    viewPond(record, catalog, patterns.filter((pattern) => pattern.clearing === clearing).map(({ id }) => id))
+
   if (route.place === 'sentences') {
     const home = route.id && findPattern(route.id)
     const leave = () => go(home ? { place: 'clearing', id: home.clearing } : { place: 'wood' })
-    return <SentenceActivity key={route.id} {...activity} onLeave={leave} pattern={route.id} />
+    return <SentenceActivity key={route.id} {...activity} onLeave={leave} pattern={route.id} pondIn={pondIn} />
   }
   if (route.place === 'treehouse' || route.place === 'story') {
     return <Stories {...activity} wordsMade={wordsInBook(record)} storyId={route.place === 'story' ? route.id : null} go={go} />
@@ -107,11 +112,11 @@ function Screen({ route }: { route: Route }) {
     go(to.place === 'pattern' && opensCheck(record, to.id, offered, dayOf(new Date())) ? { place: 'check', id: to.id } : to)
   }
   if (route.place === 'clearing' && isClearing(route.id) && inside) {
-    return <Clearing key={route.id} clearing={route.id} patterns={inside} catalog={catalog} childId={child.id} record={record} today={today} lantern={lantern} onGo={goFromClearing} />
+    return <Clearing key={route.id} clearing={route.id} patterns={inside} lilies={pondIn(route.id).lilies} childId={child.id} record={record} today={today} lantern={lantern} onGo={goFromClearing} />
   }
   return (
     <>
-      <Wood patterns={shown} all={patterns} catalog={catalog} record={record} today={today} lantern={lantern} onGo={go} />
+      <Wood pondIn={pondIn} patterns={shown} all={patterns} catalog={catalog} record={record} today={today} lantern={lantern} onGo={go} />
       <GradeButtons key={child.id} patterns={patterns} chosen={child.grades} onChoose={saving.showGrades} />
       <WhoIsReading onGo={go} />
     </>

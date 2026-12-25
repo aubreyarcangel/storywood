@@ -89,7 +89,7 @@
     "fitness",
     "wetness",
     "redness",
-    "newness",
+    "loudness",
     "sweetness",
     "brightness",
     "neatness",
@@ -243,19 +243,6 @@
         "s",
         "s"
       ]
-    },
-    {
-      "word": "newness",
-      "tiles": [
-        "n",
-        "g",
-        "e",
-        "n",
-        "w",
-        "e",
-        "s",
-        "s"
-      ]
     }
   ],
   "sentences": [
@@ -335,7 +322,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "she-can-ride-bike-at-night-with-light"
+        "id": "she-can-ride-bike-in-darkness"
       },
       "wrong": [
         {
@@ -343,7 +330,7 @@
           "to": "they",
           "picture": {
             "kind": "drawn",
-            "id": "they-can-ride-bike-at-night-with-light"
+            "id": "they-can-ride-bike-in-darkness"
           }
         },
         {
@@ -351,7 +338,7 @@
           "to": "boat",
           "picture": {
             "kind": "drawn",
-            "id": "she-can-ride-boat-at-night-with-light"
+            "id": "she-can-ride-boat-in-darkness"
           }
         },
         {

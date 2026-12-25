@@ -13,7 +13,9 @@ One wood that a child wanders through, three activities, and one reading record 
 
 - Each family of patterns is a **clearing**. Creatures live where they hatched. Stories are in the **treehouse**.
 - A **lantern** lights the one suggested next thing. Nothing is locked, and a child can go anywhere.
-- There is no stopping point. The app never winds a child down, and stopping at any moment loses nothing.
+- Everything a child does comes to an end, and going on is their choice. Stopping at any moment loses nothing. This changes an early decision,
+  "no stopping point: kids stop when they're done" (the owner, 2026-12-23). Tried with a child, the sentences had no end in sight, so the owner
+  asked for one (2026-12-24). A set is now five sentences, and then "You did it!".
 - A **starting check** finds where a new child begins.
 
 ## The activities
@@ -38,7 +40,7 @@ of the letter chosen. Spell Book does the same.
 a pattern needs it, such as *cloud* and *snow*, not as a step in every lesson.
 
 **Sentence.** Read a sentence, then choose the picture it matches. Each wrong picture differs by one word. There are about
-ten fixed sentences for each pattern. A child can also build a silly sentence of their own, which is never scored.
+ten fixed sentences for each pattern. They come in sets of five. A child can also build a silly sentence of their own, which is never scored.
 
 **Story.** Before it starts, the child is invited to go and find someone to read to, and can skip that. Three
 questions with picture answers come after reading. Then come the pictures, which would give the answers away, and the story

@@ -297,10 +297,10 @@
       "wrong": [
         {
           "from": "he",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "scene",
-            "who": "frogs",
+            "who": "ducks",
             "relation": "on",
             "place": "sled"
           }
@@ -354,10 +354,10 @@
       "wrong": [
         {
           "from": "she",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "scene",
-            "who": "hens",
+            "who": "pigs",
             "relation": "has",
             "place": "red-hat"
           }
@@ -409,10 +409,10 @@
       "wrong": [
         {
           "from": "he",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "scene",
-            "who": "cats",
+            "who": "ducks",
             "relation": "has",
             "place": "kite"
           }
@@ -466,10 +466,10 @@
       "wrong": [
         {
           "from": "she",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "scene",
-            "who": "dogs",
+            "who": "frogs",
             "relation": "in",
             "place": "van"
           }
@@ -570,10 +570,10 @@
       "wrong": [
         {
           "from": "he",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "drawn",
-            "id": "we-said-hi-to-duck"
+            "id": "they-said-hi-to-duck"
           }
         },
         {
@@ -677,10 +677,10 @@
       "wrong": [
         {
           "from": "she",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "drawn",
-            "id": "we-can-hop-and-he-can-clap"
+            "id": "they-can-hop-and-he-can-clap"
           }
         },
         {
@@ -776,10 +776,10 @@
       "wrong": [
         {
           "from": "he",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "drawn",
-            "id": "we-have-kite-and-she-has-ball"
+            "id": "they-have-kite-and-she-has-ball"
           }
         },
         {

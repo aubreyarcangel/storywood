@@ -584,10 +584,10 @@
       "wrong": [
         {
           "from": "she",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "drawn",
-            "id": "we-kicking-ball"
+            "id": "they-are-kicking-ball"
           }
         },
         {
@@ -636,10 +636,10 @@
       "wrong": [
         {
           "from": "he",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "drawn",
-            "id": "we-throwing-ball"
+            "id": "they-are-throwing-ball"
           }
         },
         {

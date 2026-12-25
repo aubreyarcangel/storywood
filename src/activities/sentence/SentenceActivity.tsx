@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react'
-import { patterns, pieces, sentences } from '../../content'
+import { findPattern, patterns, pieces, sentences } from '../../content'
 import { canBuild } from '../../content/building'
 import { patternsIn } from '../../content/spellings'
-import type { PatternId, Sentence } from '../../content/types'
-import { dayOf, hasMet, type ReadingRecord } from '../../record'
+import type { ClearingId, PatternId, Sentence } from '../../content/types'
+import { dayOf, hasMet, SENTENCES_IN_A_SET, type PondView, type ReadingRecord } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
+import { Trail } from '../../ui/Trail'
 import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
@@ -18,24 +19,33 @@ import { BuildSentence } from './BuildSentence'
 import { extraWords, type ExtraWord } from './build'
 import { answerOf, helpFor, playRound, startRound, type Round, type RoundAction, type SentenceAnswered } from './round'
 import { isMade } from './ScenePicture'
+import { SetEnd } from './SetEnd'
 import { SillySentence } from './SillySentence'
 import './sentence.css'
-
-/** A silly sentence is offered each time this many sentences have been read. */
-const READ_BEFORE_SILLY = 5
 
 interface Props extends ActivityProps {
   /** Where the child came from. Without it, the pattern they worked on last. */
   pattern?: PatternId
+  pondIn(clearing: ClearingId): PondView
 }
 
-export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
-  // The record keeps days. This keeps the order within a day.
+/** Sentences to read and build, a set at a time. A set ends with a silly sentence, and then the child chooses whether to go on. */
+export function SentenceActivity({ record, report, onLeave, pattern, pondIn }: Props) {
+  // Fixed at the start, so that the whole visit is at one pond.
+  const [pond] = useState(() => (pattern && findPattern(pattern)?.id) ?? workedOnLast(record) ?? patterns[0]?.id ?? '')
+  const clearing = findPattern(pond)?.clearing
+  const { lilies, readInSet } = clearing ? pondIn(clearing) : { lilies: 0, readInSet: 0 }
+  const [liliesBefore, setLiliesBefore] = useState(lilies)
+  // A child who left partway through a set goes on from there.
+  const [inSet, setInSet] = useState(readInSet)
+  const [ending, setEnding] = useState<'silly' | 'done'>()
+  // What this visit has read, whatever day it is by now.
   const [readNow, setReadNow] = useState<readonly string[]>([])
-  const [round, setRound] = useState(() => begin(record, pattern, []))
+  const [round, setRound] = useState(() => begin(record, pond, []))
   const latest = useRef(round)
   const [back, setBack] = useState(() => backBefore(round, record))
   const [turn, setTurn] = useState(0)
+  const answeredTurn = useRef<number>(undefined)
   const [silly, setSilly] = useState(false)
   // Reading and building take turns, and reading is first. A sentence that cannot be built is read, and building waits for the next.
   const [extra, setExtra] = useState<ExtraWord>()
@@ -75,18 +85,32 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
   }
 
   function answered(answer: SentenceAnswered) {
-    report(answer)
+    answeredTurn.current = turn
+    report({ ...answer, pond })
+    setInSet(inSet + 1)
     setReadNow([...readNow, answer.sentence])
   }
 
   function next() {
+    if (inSet < SENTENCES_IN_A_SET) return goOn()
     hush()
-    const upNext = begin(record, pattern, readNow)
+    setEnding('silly')
+  }
+
+  function playAgain() {
+    setInSet(0)
+    setLiliesBefore(lilies)
+    setEnding(undefined)
+    goOn()
+  }
+
+  function goOn() {
+    hush()
+    const upNext = begin(record, pond, readNow)
     show(upNext)
     setBack(backBefore(upNext, record))
     setExtra(extra || !upNext ? undefined : extraFor(upNext, record))
     setTurn(turn + 1)
-    setSilly(readNow.length % READ_BEFORE_SILLY === 0)
   }
 
   function makeSilly() {
@@ -97,7 +121,14 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
   return (
     <main className="sentence-activity">
       <BackToWood onLeave={onLeave} />
-      {silly ? (
+      <header>
+        <Trail done={inSet} of={SENTENCES_IN_A_SET} name="questions" />
+      </header>
+      {ending === 'done' ? (
+        <SetEnd lilies={lilies} before={liliesBefore} onAgain={playAgain} onLeave={onLeave} />
+      ) : ending === 'silly' ? (
+        <SillySentence pieces={pieces} record={record} first={patterns[0]?.id} endsSet onDone={() => setEnding('done')} />
+      ) : silly ? (
         <SillySentence pieces={pieces} record={record} first={patterns[0]?.id} onDone={() => setSilly(false)} />
       ) : back ? (
         <ComeBack key={turn} back={back} report={report} onDone={() => setBack(undefined)} />
@@ -107,7 +138,7 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
           sentence={round.sentence}
           extra={extra}
           // A child who made a silly sentence halfway starts this one over, but their first answer still stands.
-          onAnswer={(answer) => readNow.at(-1) !== answer.sentence && answered(answer)}
+          onAnswer={(answer) => answeredTurn.current !== turn && answered(answer)}
           onNext={next}
           onSilly={makeSilly}
         />
@@ -130,9 +161,11 @@ export function SentenceActivity({ record, report, onLeave, pattern }: Props) {
 const backBefore = (round: Round | undefined, record: ReadingRecord) =>
   round?.ready && round.toTeach.length === 0 ? wordComingBack(record) : undefined
 
-function begin(record: ReadingRecord, pattern: PatternId | undefined, readNow: readonly string[]): Round | undefined {
-  const lastRead = new Map(Object.entries(record.sentences).map(([id, { lastReadOn }]) => [id, Date.parse(lastReadOn)]))
-  readNow.forEach((id, order) => lastRead.set(id, Date.now() + order))
+function begin(record: ReadingRecord, pattern: PatternId, readNow: readonly string[]): Round | undefined {
+  // The record keeps days, and the order within a day.
+  const lastRead = new Map(Object.entries(record.sentences).map(([id, { lastReadOn }], order) => [id, Date.parse(lastReadOn) + order]))
+  // Later than any day, which in some time zones starts later than now.
+  readNow.forEach((id, order) => lastRead.set(id, Number.MAX_SAFE_INTEGER - readNow.length + order))
 
   const today = dayOf(new Date())
   const toRetry = new Set(
@@ -141,7 +174,7 @@ function begin(record: ReadingRecord, pattern: PatternId | undefined, readNow: r
 
   const next = nextSentence({
     sentences,
-    pattern: pattern ?? workedOnLast(record) ?? patterns[0]?.id ?? '',
+    pattern,
     met: new Set(patterns.filter(({ id }) => hasMet(record, id)).map(({ id }) => id)),
     lastRead,
     toRetry,

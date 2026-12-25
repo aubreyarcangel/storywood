@@ -10,8 +10,8 @@ export type Names = readonly string[] | readonly (readonly string[])[]
 export interface Several {
   of: string
   count: number
-  /** Friends sit close, overlapping. Things in a row are apart. */
-  as: 'friends' | 'row' | 'stack'
+  /** Friends sit close, overlapping. Things in a row are apart. Rows are two even ones, smaller, so that a child can count them. */
+  as: 'friends' | 'row' | 'stack' | 'rows'
 }
 
 /** Pictures for one part of the app. They are named by where they are in `docs/art/`, whose `.md` files hold the prompts. */
@@ -24,10 +24,14 @@ export interface PictureSet {
   several?: Readonly<Record<string, Several>>
   /** What the picture named `egg` is dyed into, one for each creature, and the shells of the `-hatching` pictures with it. */
   eggs?: Readonly<Record<string, Egg>>
+  /** Things lifted off the pond they were made on, by the name of the picture with both. That picture itself is not kept. */
+  offWater?: Readonly<Record<string, string>>
   /** Pictures that are kept whole. */
   scenes: readonly string[]
   /** Scenes and cards wider than this are made smaller. */
   sceneWidth: number
+  /** Pictures that also get a small copy, named `<name>-small`, for a screen that shows many at once: which ones, and how wide. */
+  small?: { of: RegExp; width: (full: number) => number }
 }
 
 const woodSheets = {
@@ -37,6 +41,8 @@ const woodSheets = {
   'wood/trees-2': ['tree-blossom', 'tree-fir', 'tree-sand'],
   'wood/clearings-3': ['clearing-blossom', 'clearing-fir'],
   'wood/clearings-4': ['clearing-sand'],
+  'wood/trees-3': ['tree-puff'],
+  'wood/clearings-5': ['clearing-puff'],
   'wood/nest': ['nest', 'egg', 'tile'],
   'wood/ponds': ['pond', 'pond-lily'],
   'wood/lantern': ['lantern'],
@@ -95,6 +101,18 @@ const woodSheets = {
   'creatures/creature-rabbit': ages('rabbit'),
   'creatures/creature-tiger': ages('tiger'),
   'creatures/creature-agouti': ages('agouti'),
+  'creatures/creature-penguin': ages('penguin'),
+  'creatures/creature-parrot': ages('parrot'),
+  'creatures/creature-koala': ages('koala'),
+  'creatures/creature-dolphin': ages('dolphin'),
+  'creatures/creature-chameleon': ages('chameleon'),
+  'creatures/creature-octopus': ages('octopus'),
+  'creatures/creature-kangaroo': ages('kangaroo'),
+  'creatures/creature-armadillo': ages('armadillo'),
+  'creatures/creature-retriever': ages('retriever'),
+  'creatures/creature-panda': ages('panda'),
+  'creatures/creature-sloth': ages('sloth'),
+  'creatures/creature-alpaca': ages('alpaca'),
   'creatures/creature-beetle': ages('beetle'),
   'creatures/creature-otter': ages('otter'),
   'creatures/creature-glider': ages('glider'),
@@ -126,11 +144,14 @@ export const sets: readonly PictureSet[] = [
     to: 'src/wood/pictures',
     sheets: woodSheets,
     eggs,
+    offWater: { lily: 'pond-lily' },
     scenes: [
-      ...['green', 'birch', 'plum', 'autumn', 'blossom', 'fir', 'sand'].map((land) => `wood/inside-${land}`),
+      ...['green', 'birch', 'plum', 'autumn', 'blossom', 'fir', 'sand', 'puff'].map((land) => `wood/inside-${land}`),
       'stories/treehouse-room',
     ],
     sceneWidth: 1536,
+    // In the whole wood, on the largest iPad, a creature is drawn at a little under this share of its size.
+    small: { of: /-(hatching|baby|grown)$/, width: (full) => Math.round(full * 0.4) },
   },
   {
     to: 'src/activities/story/pictures',
@@ -153,6 +174,8 @@ export const sets: readonly PictureSet[] = [
       ...pages('the-long-long-scarf', 10),
     ],
     sceneWidth: 1280,
+    // The cover on the shelf, at the sharpest a phone shows it.
+    small: { of: /-1$/, width: () => 540 },
   },
   {
     // The cut-outs that stories and sentences share.
@@ -247,6 +270,9 @@ export const sets: readonly PictureSet[] = [
       'creatures/creature-newt': ['~', '~', 'newt'],
       'creatures/creature-magpie': ['~', '~', 'magpie'],
       'creatures/creature-badger': ['~', '~', 'badger'],
+      'creatures/creature-elephant': ['~', '~', 'elephant'],
+      // Without her wrench, because a sentence asks what she has.
+      'pieces/mechanic': ['mechanic'],
       'creatures/creature-giraffe': ['~', '~', 'giraffe'],
       'creatures/creature-rabbit': ['~', '~', 'rabbit'],
       'creatures/creature-tiger': ['~', '~', 'tiger'],
@@ -262,6 +288,14 @@ export const sets: readonly PictureSet[] = [
       'pieces/colors-18': [['blue-tie', 'red-patch', 'green-patch', 'blue-patch'], ['green-rose', 'blue-bell', 'green-scarf', 'gold-badge']],
       'pieces/colors-19': [['blue-badge', 'fudge', 'milk', 'pencil'], ['blue-pencil', 'red-pencil', 'blue-spoon', 'green-bike']],
       'pieces/colors-20': [['rice', 'juice', 'red-gem', 'green-gem'], ['orange', 'red-mitten', 'blue-mitten', 'magnet']],
+      'pieces/changed-1': [['zipped-bag', 'unzipped-bag', 'folded-quilt', 'unfolded-quilt'], ['locked-chest', 'unlocked-chest', 'locked-box', 'unlocked-box']],
+      'pieces/changed-2': [['unplugged-lamp', 'plugged-lamp', 'unplugged-fan', 'unwrapped-gift'], ['rolled-map', 'unrolled-map', 'green-ball']],
+      'pieces/changed-3': [['white-kite', 'colorful-kite', 'colorful-bike'], ['spotted-plate', 'spotted-car', 'red-slide']],
+      'pieces/changed-4': [['blue-comb', 'red-comb', 'gold-trophy'], ['blue-sleigh', 'yellow-sleigh']],
+      'pieces/things-67-1': [['lamb', 'playful-puppy', 'playful-pig', 'playful-fox'], ['dolphin', 'chameleon', 'thistle', 'orchid']],
+      'pieces/things-67-2': [['trophy', 'comb', 'whistle', 'crumbs'], ['phone', 'photo', 'anchor', 'fitness-ball']],
+      'pieces/things-67-3': [['sleeveless-shirt', 'striped-shirt', '~'], ['school', 'sleigh']],
+      'pieces/again-67': ['peeled-orange'],
       // The red bulb and the red candy in other colors, for signs.
       'pieces/colors-21': ['yellow-light', 'purple-candy', 'straw'],
       'places/more-8': [['planter', 'lawn', 'sidewalk'], ['beanstalk', 'field', 'hutch']],
@@ -317,6 +351,15 @@ export const sets: readonly PictureSet[] = [
       'three-oars': { of: 'oar', count: 3, as: 'row' },
       cars: { of: 'red-car', count: 2, as: 'row' },
       mice: { of: 'mouse', count: 2, as: 'friends' },
+      'two-cups': { of: 'cup', count: 2, as: 'row' },
+      'two-ducks': { of: 'duck', count: 2, as: 'row' },
+      'eight-bells': { of: 'bell', count: 8, as: 'rows' },
+      'eight-cakes': { of: 'cake', count: 8, as: 'rows' },
+      'eight-cups': { of: 'cup', count: 8, as: 'rows' },
+      'eight-ducks': { of: 'duck', count: 8, as: 'rows' },
+      'eight-dogs': { of: 'dog', count: 8, as: 'rows' },
+      'eight-seeds': { of: 'seed', count: 8, as: 'rows' },
+      'eight-shells': { of: 'shell', count: 8, as: 'rows' },
       deer: { of: 'doe', count: 1, as: 'row' },
       bathtub: { of: 'bath', count: 1, as: 'row' },
       airplane: { of: 'plane', count: 1, as: 'row' },
@@ -467,6 +510,49 @@ export const sets: readonly PictureSet[] = [
       'cards/kn-10': ['goat-can-knock-on-gate', 'hen-can-knock-on-gate', 'goat-can-sit-on-gate', 'goat-can-knock-on-drum'],
       'cards/wr-9': ['teacher-can-wrap-gift', 'wren-can-wrap-gift', 'teacher-can-find-gift', 'teacher-can-wrap-bike'],
       'cards/wr-10': ['wren-can-write-letter-to-doctor', 'goat-can-write-letter-to-doctor', 'wren-can-throw-letter-to-doctor', 'wren-can-write-letter-to-cook'],
+      'cards/mb-9': ['cub-can-climb-hill', 'cub-can-paint-hill', 'crab-can-climb-hill', 'cub-can-climb-slide'],
+      'cards/mb-10': ['baker-can-whistle-and-lamb-can-dance', 'baker-can-yawn-and-lamb-can-dance', 'baker-can-whistle-and-frog-can-dance', 'baker-can-whistle-and-lamb-can-nap'],
+      'cards/ph-9': ['elephant-can-laugh-with-frog', 'owl-can-laugh-with-frog', 'elephant-can-nap-with-frog', 'elephant-can-laugh-with-fox'],
+      'cards/ph-10': ['dolphin-and-elephant-play-ball', 'dog-and-elephant-play-ball', 'dolphin-and-owl-play-ball', 'dolphin-and-elephant-play-cards'],
+      'cards/ch_k-9': ['mouse-can-ride-bike-to-school', 'moose-can-ride-bike-to-school', 'mouse-can-ride-horse-to-school', 'mouse-can-ride-bike-to-store'],
+      'cards/ch_k-10': ['chorus-can-sing-on-stage', 'horse-can-sing-on-stage', 'chorus-can-nap-on-stage', 'chorus-can-sing-on-slide'],
+      'cards/eigh-9': ['horse-can-neigh-at-moon', 'mouse-can-neigh-at-moon', 'horse-can-wink-at-moon', 'horse-can-neigh-at-star'],
+      'cards/eigh-10': ['cook-can-weigh-melon', 'cow-can-weigh-melon', 'cook-can-hug-melon', 'cook-can-weigh-lemon'],
+      'cards/augh-1': ['pig-and-daughter-have-kite', 'dog-and-daughter-have-kite', 'pig-and-duck-have-kite', 'pig-and-daughter-have-cake'],
+      'cards/augh-2': ['dog-brought-ball', 'frog-brought-ball', 'dog-painted-ball', 'dog-brought-hat'],
+      'cards/augh-3': ['cow-bought-hat', 'crow-bought-hat', 'cow-painted-hat', 'cow-bought-cake'],
+      'cards/augh-5': ['goat-thought-about-moon', 'duck-thought-about-moon', 'goat-sang-about-moon', 'goat-thought-about-star'],
+      'cards/augh-6': ['sheep-and-lamb-sing', 'sheep-and-dog-sing', 'goat-and-lamb-sing', 'sheep-and-lamb-nap'],
+      'cards/augh-7': ['pig-bought-lamp', 'cub-bought-lamp', 'pig-painted-lamp', 'pig-bought-toy-lamb'],
+      'cards/augh-8': ['owl-taught-frogs', 'cow-taught-frogs', 'owl-tickled-frogs', 'owl-taught-dogs'],
+      'cards/augh-9': ['dog-brought-doctor-gift', 'duck-brought-doctor-gift', 'dog-wrapped-doctor-gift', 'dog-brought-doctor-book'],
+      'cards/augh-10': ['dog-thought-about-bone', 'duck-thought-about-bone', 'dog-sang-about-bone', 'dog-thought-about-phone'],
+      'cards/un-9': ['rabbit-can-make-coin-disappear', 'cow-can-make-coin-disappear', 'rabbit-can-make-corn-disappear', 'rabbit-can-make-coin-float'],
+      'cards/un-10': ['frog-and-cub-unpack-bag', 'dog-and-cub-unpack-bag', 'frog-and-cub-paint-bag', 'frog-and-cub-unpack-box'],
+      'cards/re-5': ['frog-can-fold-my-coat', 'fox-can-fold-my-coat', 'frog-can-dry-my-coat', 'frog-can-fold-my-quilt'],
+      'cards/re-9': ['dog-can-reuse-box', 'frog-can-reuse-box', 'dog-can-hug-box', 'dog-can-reuse-boot'],
+      'cards/re-10': ['baker-can-heat-pie', 'bird-can-heat-pie', 'baker-can-eat-pie', 'baker-can-heat-peach'],
+      'cards/ful-6': ['kite-in-cloudless-sky', 'bike-in-cloudless-sky', 'moon-in-cloudless-sky', 'kite-in-cloudy-sky'],
+      'cards/ful-9': ['cheerful-cow-can-dance-in-rain', 'sleepy-cow-in-rain', 'cheerful-crow-can-dance-in-rain', 'cheerful-cow-can-dance-in-snow'],
+      'cards/ful-10': ['joyful-lamb-can-jump-in-field', 'sleepy-lamb-in-field', 'joyful-goat-can-jump-in-field', 'joyful-lamb-can-jump-in-pool'],
+      'cards/ly-1': ['cow-and-chick-sing-softly', 'crow-and-chick-sing-softly', 'cow-and-chimp-sing-softly', 'cow-and-chick-sing-loudly'],
+      'cards/ly-2': ['pig-can-snore-loudly-in-store', 'dog-can-snore-loudly-in-store', 'pig-can-snore-softly-in-store', 'pig-can-snore-loudly-in-car'],
+      'cards/ly-3': ['dog-can-bark-loudly-at-star', 'seal-can-bark-loudly-at-star', 'dog-can-bark-softly-at-star', 'dog-can-bark-loudly-at-car'],
+      'cards/ly-7': ['cub-can-roar-loudly-on-shore', 'cat-can-roar-loudly-on-shore', 'cub-can-roar-softly-on-shore', 'cub-can-roar-loudly-on-shed'],
+      'cards/ly-8': ['mouse-can-sing-softly-in-kitchen', 'bee-can-sing-softly-in-kitchen', 'mouse-can-sing-loudly-in-kitchen', 'mouse-can-sing-softly-in-car'],
+      'cards/ly-10': ['duck-can-play-drum-loudly', 'dog-can-play-drum-loudly', 'duck-can-play-flute-loudly', 'duck-can-play-drum-softly'],
+      'cards/ness-2': ['she-can-ride-bike-in-darkness', 'they-can-ride-bike-in-darkness', 'she-can-ride-boat-in-darkness', 'she-can-ride-bike-in-snow'],
+      'cards/ness-3': ['pig-on-fitness-mat', 'hen-on-fitness-mat', 'pig-on-fish-mat', 'pig-on-fitness-bike'],
+      'cards/ness-6': ['silly-goose', 'silly-cow', 'sleepy-goose', 'fluffy-goose'],
+      'cards/ness-7': ['sleepy-puppy', 'sleepy-pig', 'sleepy-bunny', 'silly-puppy'],
+      'cards/ness-8': ['cub-can-feel-soft-quilt', 'cow-can-feel-soft-quilt', 'cub-can-feel-wet-quilt', 'cub-can-feel-soft-sheep'],
+      'cards/ness-9': ['goat-showed-kindness-to-frog', 'duck-showed-kindness-to-frog', 'goat-showed-silliness-to-frog', 'goat-showed-kindness-to-fox'],
+      'cards/ness-10': ['mouse-can-see-red-rose', 'moose-can-see-red-rose', 'mouse-can-see-wet-rose', 'mouse-can-see-red-kite'],
+      'cards/extra-67-to-78-1': ['duck-can-smell-rose', 'they-are-throwing-ball', 'robot-is-throwing-ball', 'they-said-hi-to-duck'],
+      'cards/extra-67-to-78-2': ['they-can-hop-and-he-can-clap', 'they-are-kicking-ball', 'crab-painted-drum', 'dog-painted-train'],
+      'cards/extra-67-to-78-3': ['pig-ride-train', 'dog-planted-tree', 'pig-planted-rose', 'cook-and-cub-wrap-book'],
+      'cards/extra-67-to-78-4': ['robot-and-tiger-paint-music', 'goat-can-wrap-gift', 'goat-can-paint-gift', 'goat-can-wrap-bike'],
+      'cards/extra-67-to-78-5': ['frog-and-crab-swim-quickly', 'duck-is-sleeping-loudly-in-nest', 'duck-and-fawn-walk-quickly-on-beach', 'goat-can-float-up-to-moon'],
     },
     scenes: made('sentences'),
     sceneWidth: 560,

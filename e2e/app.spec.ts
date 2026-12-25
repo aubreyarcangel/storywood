@@ -1,6 +1,7 @@
-import { expect, type Page, test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
+import { tapTwice } from './tapTwice'
 import starts from '../src/voice/smooth.json' with { type: 'json' }
 import { makeWords } from './play'
 
@@ -44,29 +45,19 @@ test('the wood shows only the grades that are on, and remembers them for each ch
   await expect(grade('Second grade')).toHaveAttribute('aria-pressed', 'true')
 })
 
-/** Two taps in one place as a child makes them. `dblclick` is so fast that the next screen has not opened yet. */
-async function tapTwice(page: Page, name: string) {
-  const button = page.getByRole('button', { name })
-  await button.click({ trial: true })
-  const { x, y, width, height } = (await button.boundingBox())!
-  await page.mouse.click(x + width / 2, y + height / 2)
-  await page.waitForTimeout(150)
-  await page.mouse.click(x + width / 2, y + height / 2)
-}
-
 test('the second tap of a double tap does nothing on the screen that opens', async ({ page }) => {
   await giveVoice(page)
   await addChild(page, 'Ada')
   const kindergarten = page.getByRole('button', { name: 'Kindergarten' })
   for (const place of ['Short vowels', 'Treehouse']) {
     await page.getByRole('button', { name: place }).click()
-    await tapTwice(page, 'Back to the wood')
+    await tapTwice(page.getByRole('button', { name: 'Back to the wood' }))
     await expect(kindergarten).toHaveAttribute('aria-pressed', 'true')
     await page.waitForTimeout(600)
     await expect(kindergarten).toHaveAttribute('aria-pressed', 'true')
   }
   // The clearing opens, and nothing in it is chosen.
-  await tapTwice(page, 'Short vowels')
+  await tapTwice(page.getByRole('button', { name: 'Short vowels' }))
   await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
   await page.waitForTimeout(600)
   await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)

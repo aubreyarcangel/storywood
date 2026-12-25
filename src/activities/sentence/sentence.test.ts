@@ -42,19 +42,21 @@ describe('sentence content', () => {
     expect(new Set(pictures.map(standInKey)).size, 'the stand-in pictures all differ').toBe(4)
   })
 
+  it('never offers "we" in place of one animal', () => {
+    const unfair = allSentences.flatMap(({ id, wrong }) => wrong.filter(({ from, to }) => /^(he|she)\b/i.test(from) && /^we\b/i.test(to)).map(({ to }) => `${id}: ${to}`))
+    expect(unfair).toEqual([])
+  })
+
+  it('never sets he against she', () => {
+    const unfair = allSentences.flatMap(({ id, wrong }) => wrong.filter(({ from, to }) => /^(he|she)\b/i.test(from) && /^(he|she)\b/i.test(to)).map(({ to }) => `${id}: ${to}`))
+    expect(unfair).toEqual([])
+  })
+
   // A child who picks one of these has read *bug* right.
   it('never offers another bug as a wrong picture for *bug*', () => {
     const bugs = ['ant', 'bee', 'beetle', 'butterfly', 'ladybug', 'moth']
     const wrongToo = allSentences.filter(({ text, wrong }) => /\bbugs?\b/i.test(text) && wrong.some(({ from, to }) => /^bugs?$/i.test(from) && bugs.includes(to)))
     expect(wrongToo.map(({ id }) => id)).toEqual([])
-  })
-
-  it('never offers "we", or he against she, for one animal in lessons 67 to 78', () => {
-    const last = new Set(['nt', 'mark', 'mb', 'ph', 'ch_k', 'eigh', 'augh', 'un', 're', 'ful', 'ly', 'ness'])
-    const unfair = allSentences
-      .filter(({ pattern }) => last.has(pattern))
-      .flatMap(({ id, wrong }) => wrong.filter(({ from, to }) => /^(he|she)\b/i.test(from) && /^(he|she|we)\b/i.test(to)).map(({ to }) => `${id}: ${to}`))
-    expect(unfair).toEqual([])
   })
 
   it('has a stand-in picture for every piece', () => {
