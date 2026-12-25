@@ -15,6 +15,8 @@ export type Route =
   | { place: 'check'; id: string }
   /** Questions from several finished patterns. */
   | { place: 'mix' }
+  /** A lesson on two letters, before the first pattern. Nothing in the app leads here yet. */
+  | { place: 'letters'; id: string }
   | { place: 'starting-check' }
   | { place: 'children' }
   | { place: 'grown-ups' }
@@ -26,6 +28,7 @@ export function parseRoute(hash: string): Route {
   if (place === 'clearing' && id) return { place, id }
   if (place === 'pattern' && id) return { place, id }
   if (place === 'story' && id) return { place, id }
+  if (place === 'letters' && id) return { place, id }
   if (place === 'sentences' || place === 'words' || place === 'sheets') return id ? { place, id } : { place }
   if (place === 'check' && id) return { place, id }
   if (place === 'treehouse' || place === 'mix' || place === 'starting-check' || place === 'children' || place === 'grown-ups') return { place }

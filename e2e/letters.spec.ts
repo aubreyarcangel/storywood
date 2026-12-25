@@ -1,0 +1,126 @@
+import { expect, test, type Page } from '@playwright/test'
+import { arrived } from './arrived'
+import { giveVoice } from './fakeVoice'
+import { button } from './play'
+import { expectReadable } from './readable'
+import { tapEverythingTwice } from './tapTwice'
+
+const STARTS: Record<string, string> = { sock: 's', tent: 't', moon: 'm', seal: 's' }
+
+/** Plays the lesson on s and t by listening, and misses each question first if told to. */
+async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss = false, look }: { miss?: boolean; look?: (name: string) => Promise<void> } = {}) {
+  const screen = page.locator('.question')
+  const praised = async () => (await spoken()).filter((said) => said.startsWith('Yes!')).length
+  let answered = 0
+  for (let turn = 0; turn < 60; turn++) {
+    if (await screen.locator('.done').isVisible()) return
+    await arrived(page)
+    if (await screen.locator('.meet-letter').isVisible()) {
+      const letter = (await screen.locator('.letter-card').textContent())!
+      await look?.(`meet ${letter}`)
+      await button(page, 'Next').click()
+      await expect(screen.locator('.letter-card').filter({ hasText: letter }).and(screen.locator('.meet-letter > button'))).toHaveCount(0)
+    } else if (await screen.locator('.board').isVisible()) {
+      const hinted = screen.locator('.tile[data-hinted]')
+      if (await hinted.isVisible()) {
+        await look?.('put a letter in')
+        await hinted.click()
+      }
+      await page.waitForTimeout(40)
+    } else {
+      // Waits for a question that has not been answered yet, and works out its answer from what was said.
+      let right = ''
+      await expect
+        .poll(async () => {
+          const all = await spoken()
+          const asks = all.flatMap((said, i) => {
+            const word = /^Which letter does (\w+) start with\?$/.exec(said)?.[1]
+            if (word) return STARTS[word]!
+            if (said === 'Read the word. Then tap its picture.') return 'mat'
+            return said === 'Tap the letter that says' && all[i + 1] ? all[i + 1]!.replaceAll('/', '') : []
+          })
+          right = asks.length > answered ? asks.at(-1)! : ''
+          answered = right ? asks.length : answered
+          return right
+        })
+        .not.toBe('')
+      const cards = screen.locator('.word-card')
+      await expect(cards.first()).toHaveAttribute('aria-disabled', 'false')
+      const kind = (await screen.locator('.picture-card').count()) > 0 ? 'read' : (await screen.locator('.word-picture').count()) > 0 ? 'first letter' : 'find'
+      await look?.(kind)
+      if (miss) {
+        const wrong = (await cards.evaluateAll((all) => all.map((one) => one.getAttribute('aria-label') ?? one.textContent))).find((one) => one !== right)!
+        await button(page, wrong).click()
+        await expect(screen.locator('[data-hinted]')).toHaveCount(1)
+        await look?.(`${kind} missed`)
+      }
+      const before = await praised()
+      await button(page, right).click()
+      await expect.poll(praised).toBeGreaterThan(before)
+    }
+  }
+  throw new Error('The lesson never ended')
+}
+
+// The lesson has fourteen questions, and each waits for its screen to hold still.
+test.setTimeout(90_000)
+
+test('a child plays the lesson on s and t to the end', async ({ page }, info) => {
+  const problems: string[] = []
+  page.on('pageerror', (error) => problems.push(error.message))
+  const voice = await giveVoice(page)
+  await page.goto('/#/letters/s-t')
+  await playLetters(page, voice.spoken, {
+    look: async (name) => {
+      if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-${name}.png` })
+      const [wide, high] = await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight])
+      expect(wide, `${name} is wider than the screen`).toBeLessThanOrEqual(0)
+      expect(high, `${name} has to be scrolled`).toBeLessThanOrEqual(0)
+      await expectReadable(page, name)
+    },
+  })
+  await arrived(page)
+  await expectReadable(page)
+  if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-end.png` })
+  expect(problems).toEqual([])
+  await button(page, 'Play again').click()
+  await expect(page.getByRole('img', { name: '0 of 7 steps done' })).toBeVisible()
+})
+
+test('a letter that is missed is shown, said, and asked once more', async ({ page }, info) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/letters/s-t')
+  await playLetters(page, voice.spoken, {
+    miss: true,
+    look: async (name) => {
+      if (process.env.LOOK && name.endsWith('missed')) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-${name}.png` })
+    },
+  })
+  const said = await voice.spoken()
+  expect(said.join(' ')).toContain('That one says /a/ Listen. /m/')
+  expect(said).toContain('That one is map. Listen.')
+  // Two, four and four questions, and each twice.
+  expect(said.filter((one) => one === 'Tap the letter that says')).toHaveLength(12)
+  expect(said.filter((one) => one.startsWith('Which letter'))).toHaveLength(8)
+})
+
+test('a child who taps everything twice gets through the lesson on s and t', async ({ page }) => {
+  const voice = await giveVoice(page)
+  const twice = await tapEverythingTwice(page)
+  await page.goto('/#/letters/s-t')
+  await playLetters(page, voice.spoken)
+  await twice.hitNothingNew()
+})
+
+test('no letter can be chosen until the child has heard which one', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.addInitScript(() => Object.assign((window as unknown as { fakeVoice: object }).fakeVoice, { silent: true }))
+  await page.goto('/#/letters/s-t')
+  await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
+  await arrived(page)
+  await page.locator('.word-card').first().click({ force: true })
+  await expect(page.locator('[data-found], [data-wrong]')).toHaveCount(0)
+  await voice.silence(false)
+  await button(page, 'Hear it again').click({ force: true })
+  await expect(page.locator('.word-card').first()).toHaveAttribute('aria-disabled', 'false')
+})

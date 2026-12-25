@@ -1,9 +1,7 @@
 import { Fragment, useRef, useState, type ReactNode } from 'react'
-import type { Chain, Pattern, Word } from '../../content/types'
 import type { Answer } from '../../record'
-import { ChainQuestion } from '../questions/ChainQuestion'
-import type { QuestionProps } from '../questions/types'
-import { firstAsking, moveOn } from './plan'
+import type { QuestionProps } from './types'
+import { firstAsking, moveOn } from './waiting'
 
 interface EachProps<T, Given> {
   items: readonly T[]
@@ -19,7 +17,7 @@ export function EachInTurn<T>({ items, onDone, children }: EachProps<T, () => vo
   return <Fragment key={at}>{children(item, () => (at + 1 < items.length ? setAt(at + 1) : onDone()))}</Fragment>
 }
 
-interface OnMiss {
+export interface OnMiss {
   /** A question was missed. One that has come back does not count again. */
   onMiss?: (() => void) | undefined
 }
@@ -50,23 +48,5 @@ export function EachQuestion<Q>({ items, onMiss, onDone, children }: EachProps<Q
     <Fragment key={asked}>
       {children(question, { onAnswer, onDone: next })}
     </Fragment>
-  )
-}
-
-/** A chain, one change after another. */
-export function ChainScreen({ chain, pattern, onMiss, onMade, onDone }: { chain: Chain; pattern: Pattern; onMade: (word: Word) => void; onDone: () => void } & OnMiss) {
-  return (
-    <EachInTurn items={chain.steps.map((step, i) => ({ step, from: chain.steps[i - 1]?.word ?? chain.start }))} onDone={onDone}>
-      {({ step, from }, next) => (
-        <ChainQuestion
-          from={from}
-          step={step}
-          pattern={pattern}
-          onAnswer={(answer) => answer === 'missed' && onMiss?.()}
-          onSolved={() => onMade(step.word)}
-          onDone={next}
-        />
-      )}
-    </EachInTurn>
   )
 }

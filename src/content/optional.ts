@@ -1,6 +1,8 @@
 import building from '../../content/build-sentences.json'
 import cheers from '../../content/cheers.json'
 import lessonLines from '../../content/lesson-lines.json'
+import letterLines from '../../content/letter-lines.json'
+import lettersST from '../../content/letters/s-t.json'
 import mixLines from '../../content/mix-lines.json'
 import pieces from '../../content/pieces.json'
 import sheets from '../../content/reading-sheets.json'
@@ -21,6 +23,8 @@ const files: Readonly<Record<OptionalFile, { approval: string; waitsFor?: string
   'reading-sheets.json': sheets,
   'word-book-lines.json': wordBook,
   'word-meanings.json': meanings,
+  'letter-lines.json': letterLines,
+  'letters/s-t.json': lettersST,
 }
 
 /** Whether the live site has what is in this file. */

@@ -1,0 +1,33 @@
+# Letter lessons
+
+For a child who does not read yet: letters and their sounds, before the first pattern (issue 37). The owner approved this plan on 2026-12-25. The words of
+each lesson still need their own yes.
+
+**Order of work.** The owner hears every letter's sound by itself, then tries the lesson on *s* and *t*. The other eleven, the letter garden and the
+way in come after that. Until then `#/letters/s-t` opens the lesson wherever drafts show, nothing in the app leads to it, and nothing goes in the reading record.
+
+**The plan**
+- Twelve lessons of two letters: a m, s t, p i, n f, o h, d u, c r, g l, b e, j w, k v, y z. *Qu* and *x* come later, with their patterns.
+- They live in a letter garden of their own, joined to the wood by an open arch, so no clearing moves. A child who reads never sees it.
+- On the name screen, "Can [name] read short words, like cat and sun?" takes the place of the Start button. *Not yet* and *Not sure* lead to a few letters
+  first, and *Yes* to the starting check, which turns to letters if the child misses its first two words.
+- `prototypes/letter-garden/` shows the garden and the way in, with what other programs do.
+
+**One lesson**, about five minutes
+1. Find the two letters of the lesson before, by sound.
+2. Meet each new letter: an animal in its shape, its name once, and its sound.
+3. Hear a sound and find its letter. Then hear a word and find the letter it starts with.
+4. Put the new letter into a word, and hear it sounded out.
+5. Read a word that the voice does not say, and tap its picture. One wrong picture starts with the same letter, so the first letter is not enough.
+
+A miss says the sound of the letter the child chose and then the right one. The question comes back once, after the others.
+
+**Rules for writing one**
+- A letter is asked for by its one usual sound. A first word starts with that sound by itself: *sock*, never *ship* or *stop*.
+- The two letters of a lesson look and sound unlike each other.
+- A word to read has only letters the child has met.
+- The animal is in the shape of the small letter, and its face is never above a crossbar, where it looks like an animal with its arms held out.
+- `src/content/letters.test.ts` holds what a machine can check.
+
+**Evidence.** Why letters with sounds, why two at a time and why an animal in the letter's shape is in `docs/research/letter-sounds.md`. That there are twelve lessons,
+seven steps and four questions in each is judgement.

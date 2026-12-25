@@ -1,0 +1,74 @@
+/* Letters and pictures to choose from, all in one row. */
+.letter-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 13rem));
+  justify-content: center;
+  gap: clamp(1rem, 3.5vw, 2.5rem);
+  width: 100%;
+}
+
+.letter-choices[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 13rem));
+}
+
+/* Andika's letters sit low in their line. */
+.letter-card {
+  padding: 0 0 0.22em;
+  font-size: clamp(4.5rem, min(20vw, 20vh), 8.5rem);
+  line-height: 1;
+}
+
+.letter-choices .word-card {
+  min-height: clamp(7.5rem, 27vh, 13rem);
+}
+
+.picture-card {
+  display: grid;
+  place-items: center;
+  padding: 0.35rem;
+}
+
+.picture-card img {
+  width: 88%;
+  height: clamp(5rem, 19vh, 9.5rem);
+  object-fit: contain;
+}
+
+/* A new letter, and the animal in its shape, both the same size. */
+.meet-letter {
+  display: grid;
+  grid-template-columns: repeat(2, min(42vw, 21rem));
+  gap: clamp(1rem, 4vw, 3rem);
+}
+
+.meet-letter .word-card {
+  display: grid;
+  place-items: end center;
+  height: min(48vh, 56vw, 24rem);
+  padding: 0;
+}
+
+/* A small s stays smaller than a t, and both stand on the line that the plain letter stands on. */
+.meet-letter img {
+  max-width: 88%;
+  height: 62%;
+  margin-bottom: 11%;
+  object-fit: contain;
+}
+
+.meet-letter img[data-tall] {
+  height: 80%;
+}
+
+.meet-letter .letter-card {
+  place-items: center;
+  padding-bottom: 0.3em;
+  color: var(--pattern-on-paper);
+  font-size: min(46vh, 52vw, 23rem);
+  font-weight: 700;
+}
+
+.letters-met {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2rem);
+}

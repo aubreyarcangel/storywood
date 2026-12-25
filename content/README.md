@@ -27,6 +27,9 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `grade` in a pattern is `K`, `1` or `2`, as `docs/pattern-order.md` lists it. `grade-lines.json` holds the buttons that choose grades.
 - `new-clearing-names.json` names the clearings that open after the first twelve patterns.
 - `word-meanings.json` holds what the voice says, once for each child, before the first sentence with a word they may know as something else, such as *kid*.
+- `letters/<letters>.json`: a lesson on two letters, before the first pattern. The choices show in the order they are written, so read each row from both
+  ends. `letter-lines.json` holds what every one of them says. A letter's sound is played right after `tap` and `yes`.
+  While either is a draft, the live site has no such lesson.
 - `mix-lines.json` holds what a mix says, and the letters on its tiles in the wood. While it is a draft, the live site has no mix.
 - `cheers.json` holds the word shown for a moment when a child finds or spells a word. While it is a draft, the live site shows the sparkles without one.
 - `word-book-lines.json` holds what the book of words a child has made says. While it is a draft, the live site has no book and no count, but words are kept.

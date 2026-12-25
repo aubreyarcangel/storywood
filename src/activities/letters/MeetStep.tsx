@@ -1,0 +1,28 @@
+import { type LetterLesson, soundOfLetter } from '../../content/letters'
+import { HearButton } from '../../ui/HearButton'
+import { NextButton } from '../../ui/NextButton'
+import { usePrompt } from '../../ui/usePrompt'
+import { sayLine, saySound } from '../../voice/speech'
+import { say } from '../../voice/voice'
+
+const pictures = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
+
+/** A new letter, beside an animal in its shape. The child can tap the letter to hear its sound as often as they like. */
+export function MeetStep({ letter: { letter, picture, line }, onDone }: { letter: LetterLesson['letters'][number]; onDone: () => void }) {
+  const { heard, unheard, ask } = usePrompt([sayLine(line)])
+  return (
+    <div className="question">
+      <HearButton onHear={ask} unheard={unheard} />
+      <div className="meet-letter">
+        <div className="word-card">
+          <img src={pictures[`./pictures/${picture}.webp`]} alt="" data-tall={/[bdfhklt]/.test(letter) || undefined} />
+        </div>
+        <button type="button" className="word-card letter-card reading" aria-disabled={!heard} onClick={() => heard && void say(saySound(soundOfLetter(letter)))}>
+          {letter}
+        </button>
+      </div>
+      {/* Nothing is asked here, so having no sound must not stop the child. */}
+      <div className="next-place">{(heard || unheard) && <NextButton onNext={onDone} />}</div>
+    </div>
+  )
+}

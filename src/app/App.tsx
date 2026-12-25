@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { CheckActivity } from '../activities/check/CheckActivity'
+import { LetterActivity } from '../activities/letters/LetterActivity'
 import { MixActivity } from '../activities/mix/MixActivity'
 import { PatternActivity } from '../activities/pattern/PatternActivity'
 import { SentenceActivity } from '../activities/sentence/SentenceActivity'
@@ -13,6 +14,7 @@ import { Children } from '../children/Children'
 import { GrownUps } from '../children/GrownUps'
 import { WhoIsReading } from '../children/WhoIsReading'
 import { findPattern, patterns } from '../content'
+import { findLetterLesson } from '../content/letters'
 import { mixLines, showSheets, showsWordBook } from '../content/lines'
 import { checkRound, dayOf, emptyRecord, hasMet, mixFor, opensCheck, suggest, viewPond } from '../record'
 import { ReadingSheets } from '../sheets/ReadingSheets'
@@ -88,6 +90,8 @@ export function App() {
   if (route.place === 'mix' && toMix && mixLines) {
     return <MixActivity key={child?.id} patterns={toMix.flatMap((id) => findPattern(id) ?? [])} opening={mixLines.begin} report={saving.record} onLeave={activity.onLeave} />
   }
+  const letters = route.place === 'letters' ? findLetterLesson(route.id) : undefined
+  if (letters) return <LetterActivity key={letters.id} lesson={letters} onLeave={activity.onLeave} />
   if (route.place === 'starting-check') return <StartingCheck key={child?.id} {...activity} />
   if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />
   if (route.place === 'sheets' && showSheets) return <ReadingSheets pattern={route.id === undefined ? undefined : findPattern(route.id)} onGo={go} />

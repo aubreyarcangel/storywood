@@ -1,5 +1,6 @@
 import { everySillyHalf } from '../activities/sentence/silly'
 import { buildLines } from '../content/building'
+import { allLetterLessons, firstLetterLine, letterLessonsLive, letterLines, type LetterLesson, soundOfLetter } from '../content/letters'
 import { checkLines, lessonLines, line, mixLines, sentenceLines, splittingLines } from '../content/lines'
 import { type Content, onLiveSite } from '../content/live'
 import { explained, wordsToShow } from '../content/meanings'
@@ -80,8 +81,9 @@ const everything: Content = { patterns: allPatterns, sentences: allSentences, st
 
 /** The one list of what the voice says. The recorder, the test browsers' voice and the check that nothing is missing all use it. */
 export function fullScript(content = everything): Script {
-  const byContent = saidIn(content)
-  const mustHave = new Set([...saidIn(onLiveSite(content)), ...shared()].map(clipKey))
+  const letters = allLetterLessons.flatMap(saidInLetters)
+  const byContent = [...saidIn(content), ...letters]
+  const mustHave = new Set([...saidIn(onLiveSite(content)), ...(letterLessonsLive ? letters : []), ...shared()].map(clipKey))
   return {
     all: onceEach([...byContent, ...shared(), ...writtenOut()]),
     mayWait: new Set(byContent.map(clipKey).filter((key) => !mustHave.has(key))),
@@ -110,6 +112,19 @@ function saidIn({ patterns, sentences, stories, pieces }: Content): Speech[] {
     ...everySillyHalf(silly).map(sayLine),
     // A child can tap each word of a silly sentence.
     ...[...silly.who, ...silly.places].flatMap(({ word }) => wordAndSounds(word)),
+  ]
+}
+
+/** Everything a child can hear in a lesson on two letters. */
+function saidInLetters({ letters, lookBack, find, firsts, makes, read }: LetterLesson): Speech[] {
+  const readings = read.flatMap(({ word, pictures }) => [word, ...pictures])
+  return [
+    ...[...Object.values(letterLines), ...letters.map(({ line }) => line), ...makes.map(({ line }) => line), ...firsts.map(({ word }) => firstLetterLine(word))].map(sayLine),
+    ...[lessonLines.thatSays, line('listen'), line('done')].map(sayLine),
+    ...[...lookBack, ...find, ...firsts].flatMap(({ choices }) => choices).map((letter) => saySound(soundOfLetter(letter))),
+    ...firsts.flatMap(({ word }) => [sayWord(word), sayLine(line('yes', word))]),
+    ...[...makes.map(({ word }) => word), ...readings].flatMap(wordAndSounds),
+    ...readings.flatMap((word) => [sayLine(line('yes', word)), sayLine(line('pairMiss', word))]),
   ]
 }
 
