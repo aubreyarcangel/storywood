@@ -103,11 +103,6 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
       await button(page, 'Next').click()
     } else if (await screen.locator('.board .slot[data-next]').isVisible()) {
       const word = await nextAsk(/^Spell ([\w']+)\.$/)
-      // A word asked for by its beats is not asked for until the first beat is said too. "First," goes before it.
-      if (await screen.locator('.board[data-beats]').isVisible()) {
-        await expect.poll(async () => (await spoken()).slice(-3)).toEqual([`Spell ${word}.`, 'First,', expect.any(String)])
-        await expect(screen.locator('.board[data-heard]')).toBeVisible()
-      }
       for (const [i, letter] of [...word].entries()) {
         if (i === 1) await lookOnce('spelling')
         await screen.locator('.tile:not([data-gone])', { hasText: letter }).first().click()

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import { beatLines, emptySpace, line } from '../../content/lines'
 import { beatStarts, halvesToSpell } from '../../content/split'
 import type { Pattern, SpellingWord } from '../../content/types'
@@ -35,49 +35,41 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
   const onSecond = secondAt !== undefined && spelling.landed.length >= secondAt
   const half = halves?.[onSecond ? 1 : 0]
   const askHalf = half ? [sayLine(onSecond ? beatLines.next : beatLines.first), ...sayHalf(half)] : []
-  const { heard, unheard, ask } = usePrompt([sayLine(line('spellAsk', word)), ...askHalf], spelled)
-
-  const pause = useRef<ReturnType<typeof setTimeout>>(undefined)
-  useEffect(() => () => clearTimeout(pause.current), [])
+  const { heard, unheard, ask, sayLater, dropLater } = usePrompt([sayLine(line('spellAsk', word))], spelled, undefined, askHalf)
 
   async function choose(tile: number) {
     if (!heard || spelled) return
     const after = tryTile(spelling, tile)
     setSpelling(after)
     if (after.misses > spelling.misses) {
-      clearTimeout(pause.current)
+      dropLater()
       setJustMissed(tile)
       if (after.misses === 1) onAnswer?.('missed')
       const at = spelling.landed.length
       const tried = tiles[tile]!
-      const why = pattern ? whyNot({ pattern, word, at, tried, comesLater: word.text.includes(tried, at + 1), first: halves ? after.missesInBeat === 1 : after.misses === 1 }) : []
+      // The voice has just named the beat, so the rule, which tells a child to look for it, is not said.
+      const why = pattern ? whyNot({ pattern, word, at, tried, comesLater: word.text.includes(tried, at + 1), first: !halves && after.misses === 1 }) : []
       await say(...why, sayLine(line('listen')), ...(half ? soundsOfHalf(half) : soundsOf(word)))
       return
     }
     setJustMissed(null)
     if (halves && after.landed.length === secondAt) {
-      pause.current = setTimeout(() => void say(sayLine(beatLines.next), ...sayHalf(halves[1])), PAUSE_MS)
+      sayLater([sayLine(beatLines.next), ...sayHalf(halves[1])], PAUSE_MS)
     }
     if (!isSpelled(after)) return
-    clearTimeout(pause.current)
+    dropLater()
     if (after.misses === 0) onAnswer?.('right')
     onSolved?.()
     if ((await sayYes(word, board.current, 'cheer')) !== 'cut') onDone()
   }
 
-  function hearAgain() {
-    clearTimeout(pause.current)
-    ask()
-  }
-
   return (
     <div className="question">
-      <HearButton onHear={hearAgain} unheard={unheard} disabled={spelled} />
+      <HearButton onHear={ask} unheard={unheard} disabled={spelled} />
       <div
         ref={board}
         className="board reading"
         data-beats={halves ? true : undefined}
-        data-heard={heard || undefined}
         // One more than its letters, for the gap between its beats.
         style={halves && ({ '--count': word.text.length + 1 } as CSSProperties)}
         data-drop

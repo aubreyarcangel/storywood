@@ -11,7 +11,7 @@ The step comes before spelling, with the lesson's example and three more words.
 In a lesson listed in `content/spelling-by-beats.json`, a word the child takes apart is also spelled one beat at a time: "Spell unlock. First, un." and,
 after a short pause, "Now, lock." There is a gap between the beats from the start. After a wrong letter, only the beat being spelled is sounded
 out, and help starts afresh with the second beat. The reading record still counts one answer for each word. Two things differ from Spell Book. A child
-may go on during "Now, lock.", where Spell Book waits until it has been said. And every wrong letter gets the same help, where Spell Book says the
+may go on during "First, un." and "Now, lock.", where Spell Book waits until each has been said. And every wrong letter gets the same help, where Spell Book says the
 whole word after the second in a beat and nothing after the third.
 
 ## Next to Spell Book

@@ -229,3 +229,5 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A gray wrench nearly vanished on the gray-green card behind it | `colors.test.ts` measures every cut-out picture against the card |
 | When the part of Safari that loads files stopped while the app was opening, the screen stayed empty until it was opened again | `app.spec.ts`; `src/steadyReact.ts` |
 | A hare who was only sniffing a pie had a slanted eyebrow, and looked worried | content 5, faces, enlarged |
+| A spare letter made a slur once the second beat of a long word was spelled by itself, and the tiles could build it too. The spare letters of three words were changed | `check.mjs` tries every spare letter in each beat alone, and `builtWithSpare` on those trays |
+| Taps were ignored until both the word and its first beat had been said, so a child who started at once lost a letter, and the next one counted as a miss | `pattern.spec.ts`, starting before the first beat has been said |

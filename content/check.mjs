@@ -291,11 +291,18 @@ for (const id of byBeats.lessons) {
   const p = patterns.find((one) => one.id === id);
   expect(p?.splitting, `spelling-by-beats.json: ${id} has no words that come apart`);
   const apart = p?.splitting?.groups.flatMap((group) => group.words) ?? [];
-  for (const { word } of p?.spelling ?? []) {
+  for (const { word, tiles } of p?.spelling ?? []) {
     if (!apart.includes(word)) continue;
-    const [, second] = halvesOf(word);
-    const start = wrongStart(second);
+    const halves = halvesOf(word);
+    const start = wrongStart(halves[1]);
     expect(!start, `${id}: spelling ${word} by its beats shows ${start} after the gap`);
+    // A beat is asked for alone, so a wrong tile is tried in it alone: a g for the h of *hook*.
+    for (const spare of spareTiles(word, tiles)) {
+      const made = halves.flatMap((half) => spellingTries(half, spare)).find((one) => wrongWithTry(one, () => false));
+      expect(!made, `${id}: spelling ${word} by its beats, the spare ${spare} makes ${made}`);
+      const built = builtWithSpare(spare, tiles);
+      expect(!built, `${id}: with the spare ${spare}, the tiles for ${word} can build ${built}`);
+    }
   }
 }
 for (const word of Object.keys(keptStarts)) expect(spelled.includes(word), `${word} is in keptStarts, but nobody spells it`);

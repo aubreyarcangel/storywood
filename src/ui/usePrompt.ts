@@ -9,32 +9,48 @@ import { useAskAgain } from './useAskAgain'
  * again until it is `answered`. Without that, there is nothing to answer, and it is said again only if they had not heard it all.
  * `opening` is said before it, once: never again after anything has sounded here, not even when the child cuts it short.
  * If it alone cannot be played, the question is asked without it.
+ * `help` is said right after it, but the child may answer without waiting for that.
  */
-export function usePrompt(speech: readonly Speech[], answered?: boolean, opening?: Speech) {
+export function usePrompt(speech: readonly Speech[], answered?: boolean, opening?: Speech, help: readonly Speech[] = []) {
   const [heard, setHeard] = useState(false)
   const [unheard, setUnheard] = useState(false)
-  const latest = useRef({ speech, opening })
+  const latest = useRef({ speech, opening, help })
   useEffect(() => {
-    latest.current = { speech, opening }
+    latest.current = { speech, opening, help }
   })
   const [soundsBefore] = useState(soundsStarted)
 
+  const waiting = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const dropLater = useCallback(() => clearTimeout(waiting.current), [])
+  /** Says this after a pause, unless the question is asked again or `dropLater` is called first. */
+  const sayLater = useCallback((speech: readonly Speech[], ms: number) => {
+    clearTimeout(waiting.current)
+    waiting.current = setTimeout(() => void say(...speech), ms)
+  }, [])
+
   const ask = useCallback(async () => {
+    dropLater()
     setUnheard(false)
     const { speech, opening } = latest.current
     if (opening && soundsStarted() === soundsBefore && (await say(opening)) === 'cut') return 'cut'
-    const result = await say(...speech)
-    if (result === 'heard') setHeard(true)
+    let result = await say(...speech)
+    if (result === 'heard') {
+      setHeard(true)
+      if (latest.current.help.length > 0) result = await say(...latest.current.help)
+    }
     if (result === 'unheard') setUnheard(true)
     return result
-  }, [soundsBefore])
+  }, [soundsBefore, dropLater])
 
   useEffect(() => {
     void ask()
-    return hush
-  }, [ask])
+    return () => {
+      dropLater()
+      hush()
+    }
+  }, [ask, dropLater])
 
   useAskAgain(ask, answered ?? heard)
 
-  return { heard, unheard, ask: () => void ask() }
+  return { heard, unheard, ask: () => void ask(), sayLater, dropLater }
 }

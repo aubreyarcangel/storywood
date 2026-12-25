@@ -502,7 +502,7 @@ async function spellUnzip(page: Page) {
   const voice = await giveVoice(page)
   await page.addInitScript(() => (Math.random = () => 0.999))
   await openAfter(page, 'un', 6)
-  await expect(page.locator('.board[data-heard]')).toBeVisible()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('the beat u n')
   await arrived(page)
   const tile = (letter: string) => page.locator('.tile:not([data-gone])', { hasText: letter }).first()
   const said = async (count: number) => (await voice.spoken()).slice(-count)
@@ -522,18 +522,18 @@ test('a long word is spelled one beat at a time', async ({ page }) => {
 test('a wrong letter in a long word gets help with its own beat only', async ({ page }) => {
   const { voice, tile, said } = await spellUnzip(page)
   const lit = page.locator('.tile[data-hinted]')
-  await tile('g').click()
+  await tile('l').click()
   await expect.poll(() => said(3)).toEqual(['Listen.', '/u-n/', 'the beat u n'])
-  await tile('g').click()
+  await tile('l').click()
   await expect(lit).toHaveText('u')
   await tile('u').click()
   await tile('n').click()
   await expect(lit).toHaveCount(0)
   await expect.poll(() => said(2)).toEqual(['Now,', 'zip'])
-  await tile('g').click()
+  await tile('l').click()
   await expect.poll(() => said(3)).toEqual(['Listen.', '/z-i-p/', 'zip'])
   await expect(lit).toHaveCount(0)
-  await tile('g').click()
+  await tile('l').click()
   await expect(lit).toHaveText('z')
   for (const letter of 'zip') await tile(letter).click()
   await expect.poll(voice.spoken).toContain('Yes! unzip.')
@@ -546,7 +546,7 @@ test('a fast child is not held up between two beats, and a wrong letter there is
   await page.evaluate(() => {
     const tap = (letter: string) => [...document.querySelectorAll<HTMLElement>('.tile:not([data-gone])')].find((tile) => tile.textContent === letter)!.click()
     tap('n')
-    setTimeout(() => tap('g'), 50)
+    setTimeout(() => tap('l'), 50)
   })
   await expect(board('un')).toBeVisible()
   await expect.poll(() => said(3)).toEqual(['Listen.', '/z-i-p/', 'zip'])
@@ -555,6 +555,20 @@ test('a fast child is not held up between two beats, and a wrong letter there is
   expect(await voice.spoken()).not.toContain('Now,')
   for (const letter of 'zip') await tile(letter).click()
   await expect.poll(voice.spoken).toContain('Yes! unzip.')
+})
+
+test('a child may start on a long word before its first beat has been said', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.addInitScript(() => {
+    Math.random = () => 0.999
+    Object.assign((window as unknown as { fakeVoice: object }).fakeVoice, { holdOn: '/line/first.' })
+  })
+  await openAfter(page, 'un', 6)
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('First,')
+  await arrived(page)
+  await page.locator('.tile', { hasText: 'u' }).click()
+  await expect(page.getByRole('img', { name: 'u', exact: true })).toBeVisible()
+  expect((await voice.spoken()).at(-1)).toBe('First,')
 })
 
 test('hearing a long word again, or coming back to it, asks for the beat the child is on', async ({ page }) => {
