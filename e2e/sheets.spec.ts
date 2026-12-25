@@ -73,13 +73,12 @@ test('a sheet as wide as the paper is shorter than the paper', async ({ page }) 
   // US Letter inside margins of an inch, half an inch and none, in CSS pixels.
   for (const [width, height] of [[624, 864], [720, 960], [816, 1056]] as const) {
     await page.setViewportSize({ width, height })
-    // Safari's engine now and then takes a moment to lay the page out at its new size.
-    await page.waitForFunction((wanted) => document.documentElement.clientWidth === wanted, width)
-    const { tall, wide, others } = await page.evaluate(() => {
-      const { height, width } = document.querySelector('.sheet')!.getBoundingClientRect()
-      return { tall: height, wide: width, others: document.body.scrollHeight - height }
+    // Safari's engine now and then says the page has its new size before the sheet is laid out at it.
+    await expect.poll(() => page.locator('.sheet').evaluate((sheet) => sheet.getBoundingClientRect().width)).toBe(width)
+    const { tall, others } = await page.evaluate(() => {
+      const { height } = document.querySelector('.sheet')!.getBoundingClientRect()
+      return { tall: height, others: document.body.scrollHeight - height }
     })
-    expect(wide).toBe(width)
     expect(tall).toBeLessThan(height)
     expect(others).toBeLessThan(2)
   }
