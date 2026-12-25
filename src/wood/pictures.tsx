@@ -50,7 +50,7 @@ export function fetchAhead(wood: Element, clearings: Iterable<ClearingId>, creat
   let stopped = false
   const shown = new Set([...wood.querySelectorAll('image')].map((image) => image.href.baseVal))
   const rest = [
-    [fileOf('treehouse-room'), ...[...clearings].map(clearingPicture)],
+    [fileOf('treehouse-room'), fileOf('flower'), ...[...clearings].map(clearingPicture)],
     creatures.map(({ pattern, stage }) => fileOf(creatureAt(pattern, stage))),
   ]
   const fetchInTurn = async () => {
@@ -216,9 +216,18 @@ function CreatureArt({ pattern, stage, fromAbove }: Pick<NestProps, 'pattern' | 
   return <Piece picture={picture} file={file} width={sizes[picture].width * CREATURE_SCALE} foot={30} />
 }
 
+/** Where each flower is on the nest's rim, in the order they open, and how wide it is. The first is on the right, because the lantern stands on the
+ *  left. Inside a clearing, none reaches the tile below or the nests beside it. */
+const FLOWERS: readonly { x: number; y: number; width: number; turn: number }[] = [
+  { x: 64, y: 20, width: 40, turn: 10 }, { x: -64, y: 20, width: 40, turn: -8 }, { x: 83, y: -8, width: 30, turn: -14 },
+]
+
 interface NestProps {
   pattern: PatternId
   stage: PatternView['creature']
+  flowers: PatternView['flowers']
+  /** The last of the flowers, as many as this, open now, in front of the child. */
+  newFlowers?: number
   /** The creature is not as the child last saw it. */
   changed?: boolean
   /** Seen in the whole wood, where creatures are small. */
@@ -226,7 +235,7 @@ interface NestProps {
 }
 
 /** A creature sitting in its nest: the nest's near rim is drawn again in front of it. */
-export function NestArt({ pattern, stage, changed = false, fromAbove = false }: NestProps) {
+export function NestArt({ pattern, stage, flowers, newFlowers = 0, changed = false, fromAbove = false }: NestProps) {
   const nest: ReactNode = <Piece picture="nest" width={176} foot={74} />
   return (
     <>
@@ -239,6 +248,13 @@ export function NestArt({ pattern, stage, changed = false, fromAbove = false }: 
         <CreatureArt pattern={pattern} stage={stage} fromAbove={fromAbove} />
       </g>
       <g clipPath="url(#nest-rim)">{nest}</g>
+      {FLOWERS.slice(0, flowers).map(({ x, y, width, turn }, i) => (
+        <g key={i} className="flower" transform={`translate(${x} ${y}) rotate(${turn})`}>
+          <g className={i >= flowers - newFlowers ? 'creature-changed' : undefined}>
+            <Piece picture="flower" width={width} foot={width / 2} />
+          </g>
+        </g>
+      ))}
     </>
   )
 }
