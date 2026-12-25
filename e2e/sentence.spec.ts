@@ -199,15 +199,33 @@ test('a child builds a sentence, puts in the wrong word twice, and is shown the 
   await expect(page.locator('.word-tray')).toHaveCount(0)
 })
 
-test('a double tap on "Back to reading" does not open the silly sentence again', async ({ page }) => {
+for (const standStill of [false, true]) {
+  test(`a double tap on "Back to reading" does not open the silly sentence again${standStill ? ', also when the iPad stands still' : ''}`, async ({ page }) => {
+    await giveVoice(page)
+    await openBuilding(page)
+    await page.getByRole('button', { name: 'Make a silly sentence' }).click()
+    await tapTwice(page.getByRole('button', { name: 'Back to reading' }), { standStill })
+    await expect(page.locator('.word-tray')).toBeVisible()
+    await page.waitForTimeout(600)
+    await expect(page.getByText('Who?')).toHaveCount(0)
+    await expect(page.locator('.word-tray')).toBeVisible()
+  })
+}
+
+test('a double tap on the last word does not hit the Next that comes', async ({ page }) => {
   await giveVoice(page)
   await openBuilding(page)
-  await page.getByRole('button', { name: 'Make a silly sentence' }).click()
-  await tapTwice(page.getByRole('button', { name: 'Back to reading' }))
-  await expect(page.locator('.word-tray')).toBeVisible()
+  for (const word of ['The', 'cat', 'has', 'a']) await tile(page, word).click()
+  // Where Next comes depends on the screen, so the second tap goes to Next itself.
+  await tile(page, 'hat').evaluate(async (last) => {
+    ;(last as HTMLElement).click()
+    await new Promise((done) => setTimeout(done, 150))
+    document.querySelector<HTMLElement>('.next-button')!.click()
+  })
   await page.waitForTimeout(600)
-  await expect(page.getByText('Who?')).toHaveCount(0)
-  await expect(page.locator('.word-tray')).toBeVisible()
+  await expect(page.locator('.build-sentence.is-done .sentence-line')).toBeVisible()
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.locator('.build-sentence.is-done')).toHaveCount(0)
 })
 
 test('the first answer stands when a child makes a silly sentence before trying again', async ({ page }) => {

@@ -45,24 +45,38 @@ test('the wood shows only the grades that are on, and remembers them for each ch
   await expect(grade('Second grade')).toHaveAttribute('aria-pressed', 'true')
 })
 
-test('the second tap of a double tap does nothing on the screen that opens', async ({ page }) => {
-  await giveVoice(page)
-  await addChild(page, 'Ada')
-  const kindergarten = page.getByRole('button', { name: 'Kindergarten' })
-  for (const place of ['Short vowels', 'Treehouse']) {
-    await page.getByRole('button', { name: place }).click()
-    await tapTwice(page.getByRole('button', { name: 'Back to the wood' }))
-    await expect(kindergarten).toHaveAttribute('aria-pressed', 'true')
+for (const standStill of [false, true]) {
+  test(`the second tap of a double tap does nothing on the screen that opens${standStill ? ', also when the iPad stands still' : ''}`, async ({ page }) => {
+    await giveVoice(page)
+    await addChild(page, 'Ada')
+    const kindergarten = page.getByRole('button', { name: 'Kindergarten' })
+    for (const place of ['Short vowels', 'Treehouse']) {
+      await page.getByRole('button', { name: place }).click()
+      await tapTwice(page.getByRole('button', { name: 'Back to the wood' }), { standStill })
+      await expect(kindergarten).toHaveAttribute('aria-pressed', 'true')
+      await page.waitForTimeout(600)
+      await expect(kindergarten).toHaveAttribute('aria-pressed', 'true')
+    }
+    // The clearing opens, and nothing in it is chosen.
+    await tapTwice(page.getByRole('button', { name: 'Short vowels' }), { standStill })
+    await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
     await page.waitForTimeout(600)
-    await expect(kindergarten).toHaveAttribute('aria-pressed', 'true')
-  }
-  // The clearing opens, and nothing in it is chosen.
-  await tapTwice(page.getByRole('button', { name: 'Short vowels' }))
-  await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
-  await page.waitForTimeout(600)
-  await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
-  await expect(page.locator('[aria-pressed="true"]')).toHaveCount(0)
-})
+    await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
+    await expect(page.locator('[aria-pressed="true"]')).toHaveCount(0)
+    // A nest says its name, and does not open.
+    const nest = page.getByRole('button', { name: 'Short a.' })
+    await tapTwice(nest, { standStill })
+    await expect(nest).toHaveAttribute('aria-pressed', 'true')
+    await page.waitForTimeout(600)
+    await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
+    // The same when the child has just been to another nest and back.
+    await page.getByRole('button', { name: 'Short e, i, o and u.' }).click()
+    await tapTwice(nest, { standStill })
+    await page.waitForTimeout(600)
+    await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
+    await expect(nest).toHaveAttribute('aria-pressed', 'true')
+  })
+}
 
 test('a double tap on a name does nothing in the wood, which can open without a new address', async ({ page }) => {
   await giveVoice(page)
