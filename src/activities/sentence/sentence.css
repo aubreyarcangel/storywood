@@ -185,14 +185,8 @@
   font-weight: 700;
 }
 
-/* It is only waiting out a double tap, so it should not look switched off. */
-.word-tile:disabled,
 .picture:disabled {
   color: var(--ink);
-}
-
-.step-button:disabled {
-  color: var(--on-dark);
 }
 
 .silly-picture {

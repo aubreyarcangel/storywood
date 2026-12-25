@@ -1,0 +1,25 @@
+{
+  "id": "the-big-elephant-photo",
+  "title": "The Big Elephant Photo",
+  "approval": "approved",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "ch", "th", "i_e", "start-blends", "end-blends", "ff", "nk", "s_end", "open", "ee", "ea", "ai", "ed_end", "ar", "or", "er", "oo", "oobook", "ew", "rabbit", "tiger", "le", "dbl", "ear", "wa", "kn", "mb", "ph"],
+  "trickyWords": ["a", "to", "of", "was", "his", "the", "and", "they", "from"],
+  "pages": [
+    { "text": "Koala had a new phone. She wanted to take a photo of Elephant. He gave her a big smile.", "picture": "A gray koala holds up a blue phone and points it at a very big, smiling gray elephant in a sunny field" },
+    { "text": "Click! It was a photo of an ear. Elephant was so big that just his ear fit in the photo!", "picture": "The phone, seen close up in the koala's paws. The photo on it shows one big gray elephant ear, and a small, round, dark gray bump in the bottom corner" },
+    { "text": "Koala went back three steps. Click! Now she had a photo of a trunk.", "picture": "The koala stands farther back with the phone. The photo on it shows a curled elephant trunk, and the same small bump in the bottom corner" },
+    { "text": "Koala climbed up a tree and sat on a limb. Click! But Elephant hopped. Now she had a photo of a knee!", "picture": "The koala sits on a low branch with the phone and laughs, and the elephant hops happily in front of it. The photo on the phone shows a round, wrinkled elephant knee, and the same small bump in the bottom corner" },
+    { "text": "Elephant laughed. He was too big for a photo! But Koala had a plan.", "picture": "The elephant laughs with its trunk up, and the koala, back on the grass, lifts the phone high with a bright smile" },
+    { "text": "She took a photo of each part of Elephant. Click, click, click! First his feet, then his back and then his tail.", "picture": "The koala trots around the elephant with the phone, and the elephant looks back over its shoulder with a grin" },
+    { "text": "Gopher helped her print the photos. Then they set them down on the grass like a big puzzle.", "picture": "A gopher carries a stack of big square photos from a small printer on a tree stump, and the koala lays photos side by side on the grass" },
+    { "text": "It was Elephant from his trunk to his tail! It was a photo as big as Elephant.", "picture": "Seen from above: the square photos on the grass fit together into one big elephant, with small gaps between them. The real elephant stands beside it, the same size, and beams" },
+    { "text": "But each photo had a little gray bump in the corner. Was it a rock? Was it a nose?", "picture": "The gopher and the elephant bend down and look closely at the photos. Each photo has the same small, round, dark gray bump in its bottom corner" },
+    { "text": "Koala looked at the phone. She looked at her hand. It was her thumb! So Koala was in the big photo too.", "picture": "The koala holds the phone in one paw and looks at her own round, dark gray thumb, which covers the corner of the lens. The gopher and the elephant laugh with her beside the big puzzle" }
+  ],
+  "questions": [
+    { "ask": "What was in the first photo?", "answer": "ear", "wrong": ["knee", "trunk", "tail"] },
+    { "ask": "Who helped Koala print the photos?", "answer": "gopher", "wrong": ["elephant", "dolphin", "rabbit"] },
+    { "ask": "What was the little gray bump?", "answer": "thumb", "wrong": ["rock", "nose", "shell"] }
+  ]
+}

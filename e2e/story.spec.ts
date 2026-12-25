@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
+import { tapEverythingTwice, tapTwice } from './tapTwice'
 
 const tap = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click()
 
@@ -78,20 +79,79 @@ test('pictures that do not load give way to their stand-ins', async ({ page }) =
   await expect(page.locator('.shelf-book.is-read .shelf-picture')).toContainText('🐷')
 })
 
-test('a double tap on Next or Back turns one page', async ({ page }) => {
+for (const standStill of [false, true]) {
+  test(`a double tap on Next or Back turns one page${standStill ? ', also when the iPad stands still' : ''}`, async ({ page }) => {
+    await giveVoice(page)
+    await addChild(page, 'Ada')
+    await page.goto('/#/story/the-cake')
+    await tap(page, 'Read by myself')
+    await readTo(page, 6)
+    await expect(page.getByText('1 of 5')).toBeVisible()
+    const next = page.getByRole('button', { name: 'Next', exact: true })
+    await tapTwice(next, { standStill })
+    await expect(page.getByText('2 of 5')).toBeVisible()
+    await tapTwice(next, { standStill })
+    await expect(page.getByText('3 of 5')).toBeVisible()
+    await tapTwice(page.getByRole('button', { name: 'Back', exact: true }), { standStill })
+    await expect(page.getByText('2 of 5')).toBeVisible()
+  })
+}
+
+test('no button in a story takes the second tap of a double tap on the screen before', async ({ page }) => {
   await giveVoice(page)
   await addChild(page, 'Ada')
   await page.goto('/#/story/the-cake')
   await tap(page, 'Read by myself')
-  await readTo(page, 6)
+  await readTo(page, 10)
+  // What a finger would touch on each button, just after a tap has brought it.
+  const touchedAfter = (name: string) =>
+    page.getByRole('button', { name, exact: true }).evaluate(async (first) => {
+      ;(first as HTMLElement).click()
+      await new Promise((done) => setTimeout(done, 150))
+      // The way back to the wood is on every screen, in the same place.
+      const buttons = [...document.querySelectorAll('.story button:not(:disabled, .back-to-wood)')]
+      return buttons.flatMap((button) => {
+        button.scrollIntoView({ block: 'center' })
+        const { x, y, width, height } = button.getBoundingClientRect()
+        return button.contains(document.elementFromPoint(x + width / 2, y + height / 2)) ? [button.className] : []
+      })
+    })
+  for (const name of ['I read it!', 'hen', 'Look back', 'Close the story', 'pig', 'Next', 'dish', 'Next', 'hen', 'Next']) {
+    await page.getByRole('button', { name, exact: true }).click({ trial: true })
+    const wrong = name === 'hen' && (await page.getByText('Who made the cake?').isVisible())
+    const touched = await touchedAfter(name)
+    // An answer opens no new screen. After a wrong one the child may try again at once, and after a right one Next has only just come.
+    if (wrong) expect(touched, name).toContain('story-choice')
+    else if (['pig', 'dish', 'hen'].includes(name)) expect(touched, name).toEqual(['story-hear', 'story-choice is-answer'])
+    else expect(touched, name).toEqual([])
+  }
   await expect(page.getByText('1 of 5')).toBeVisible()
-  const next = page.getByRole('button', { name: 'Next', exact: true })
-  await next.dblclick()
+  // "Hear this page" stays when a page turns, and moves with the length of the words above it.
+  await page.getByRole('button', { name: 'Next', exact: true }).click({ trial: true })
+  expect(await touchedAfter('Next')).toEqual([])
   await expect(page.getByText('2 of 5')).toBeVisible()
-  await next.dblclick()
-  await expect(page.getByText('3 of 5')).toBeVisible()
-  await page.getByRole('button', { name: 'Back', exact: true }).dblclick()
-  await expect(page.getByText('2 of 5')).toBeVisible()
+})
+
+for (const sound of [true, false]) test(`a child who taps everything twice reads a story to the end${sound ? '' : ', without sound'}`, async ({ page }) => {
+  const voice = await giveVoice(page)
+  const twice = await tapEverythingTwice(page)
+  await addChild(page, 'Ada')
+  if (!sound) await voice.silence(true)
+  await page.goto('/#/story/the-cake')
+  await tap(page, 'Read by myself')
+  await readTo(page, 6)
+  for (let i = 1; i <= 5; i++) {
+    await expect(page.getByText(`${i} of 5`)).toBeVisible()
+    await tap(page, i < 5 ? 'Next' : 'I read it!')
+  }
+  for (const name of ['hen', 'Look back', 'Close the story', 'pig', 'Next', 'dish', 'Next', 'hen', 'Next']) await tap(page, name)
+  for (let i = 1; i <= 5; i++) {
+    await expect(page.getByText(`${i} of 5`)).toBeVisible()
+    await tap(page, 'Next')
+  }
+  await tap(page, 'To the treehouse')
+  await expect(page.locator('.shelf-book.is-read')).toBeVisible()
+  await twice.hitNothingNew()
 })
 
 test('leaving a story partway loses nothing', async ({ page }) => {

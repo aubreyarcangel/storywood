@@ -32,8 +32,7 @@ const stageOf = (n: number) => (n > reached ? (n % 9 === 0 ? 'baby' : 'egg') : n
 const tint = (filter?: string) => (filter ? { filter } : undefined)
 const still = { animation: 'none' }
 
-/** The eighth clearing is drawn as the first one, tinted. */
-const artOf = (spot: Exclude<Spot, 'treehouse'>): ClearingId => (spot === 'long-words' ? 'short-vowels' : spot)
+const artOf = (spot: Exclude<Spot, 'treehouse'>): ClearingId => spot
 
 function WoodWithEight({ on }: { on: readonly Grade[] }) {
   const width = useWidth()
@@ -120,7 +119,6 @@ function InsideOne({ group, nests }: { group: Group; nests: readonly Nest[] }) {
 /** The app's own screens, with patterns that have only what those screens read. */
 function InTheApp({ on }: { on: readonly Grade[] }) {
   const all = filled
-    .filter(({ group }) => group.spot !== 'long-words')
     .flatMap(({ group, nests }) => nests.map(({ creature, number, label, grade, n }) => ({ id: n <= 12 ? creature : number, label, grade, spokenName: label, clearing: group.spot, n })))
     .sort((a, b) => a.n - b.n)
   const patterns = all as unknown as readonly Pattern[]

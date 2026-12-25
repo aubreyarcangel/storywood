@@ -9,6 +9,8 @@ interface Miss {
   word: Word
   /** Where in the word a letter was wanted. */
   at: number
+  /** How many letters were wanted from there. In a chain a whole ending can go in at once, such as the ger of *bigger*. */
+  count?: number
   /** The letters the child chose. */
   tried: string
   /** Its turn comes later in the word. Only in spelling, where a tile can be tried again. */
@@ -21,12 +23,13 @@ interface Miss {
  * Why a letter did not go there, in kind words: that it comes later, or the sound it makes. Then the pattern's rule, if its own letters
  * were wanted. Says nothing for a pattern whose `teaching` is missing.
  */
-export function whyNot({ pattern, word, at, tried, comesLater = false, first }: Miss): Speech[] {
+export function whyNot({ pattern, word, at, count = 1, tried, comesLater = false, first }: Miss): Speech[] {
   const { teaching } = pattern
   if (!teaching) return []
   const wanted = word.parts.findIndex((part) => part.at.includes(at))
   const about = comesLater ? [sayLine(lessonLines.comesLater)] : aboutSound(tried, word.parts[wanted]?.sound)
-  return first && partsTaught(word, pattern).includes(wanted) ? [...about, sayLine(teaching.hint)] : about
+  const ruled = partsTaught(word, pattern).some((part) => word.parts[part]!.at.some((place) => place >= at && place < at + count))
+  return first && ruled ? [...about, sayLine(teaching.hint)] : about
 }
 
 function aboutSound(tried: string, wantedSound: string | undefined): Speech[] {

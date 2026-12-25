@@ -4,7 +4,7 @@
   "approval": "approved",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "th", "ng", "start-blends", "end-blends", "ff", "nk", "s_end", "open", "ee", "start3", "igh"],
-  "trickyWords": ["was", "a", "to", "the", "on", "and", "of", "in"],
+  "trickyWords": ["was", "a", "to", "the", "and", "of"],
   "pages": [
     { "text": "It was night. Cat had a lamp to light the path.", "picture": "A cat walks along a path in soft blue moonlight and holds up a glowing lamp" },
     { "text": "A string was on the path! It was long, and it went on and on.", "picture": "The cat finds a long green string with small unlit bulbs all along it. It runs along the path and out of sight. The bulbs are on the string in every picture" },

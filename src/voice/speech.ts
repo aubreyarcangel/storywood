@@ -30,6 +30,8 @@ export function clipKey(speech: Speech): string {
   if (speech.kind === 'beat' || speech.kind === 'smooth') return `${speech.kind}/${speech.sounds.join('-')}`
   const slug = speech.text
     .toLowerCase()
+    // "we'll" and "we're" are not "well" and "were".
+    .replace(/['’](?=(ll|re|d)\b)/g, '-')
     .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')

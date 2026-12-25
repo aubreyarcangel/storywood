@@ -1,0 +1,878 @@
+{
+  "id": "ph",
+  "approval": "approved",
+  "waitsFor": "owner",
+  "order": 70,
+  "grade": "2",
+  "label": "ph gh",
+  "spokenName": "p, h and g, h.",
+  "clearing": "two-letters-one-sound",
+  "example": "phone",
+  "signPicture": "phone",
+  "graphemes": [
+    "ph",
+    "gh"
+  ],
+  "source": "Spell Book, where the owner approved it, two of its pages in one, without cough.",
+  "lesson": {
+    "lines": [
+      "p and h together say fff: phone.",
+      "Sometimes g and h say fff too: laugh."
+    ],
+    "words": [
+      "phone",
+      "dolphin",
+      "laugh"
+    ]
+  },
+  "ruleBreakers": [
+    "high",
+    "night"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "phone",
+        "letters": "ph",
+        "put": "Drag the p and h into the gap."
+      },
+      {
+        "word": "laugh",
+        "letters": "gh",
+        "put": "Drag the g and h into the gap."
+      }
+    ],
+    "hint": "p and h say fff. Sometimes g and h say fff too.",
+    "why": {
+      "phone": "It has p and h together, and they say fff.",
+      "bone": "It starts with b, and b says buh.",
+      "graph": "It has p and h together, and they say fff.",
+      "grass": "It ends with double s, and it says sss.",
+      "laugh": "It ends with g and h, and they say fff.",
+      "lap": "It ends with p, and p says puh.",
+      "rough": "It ends with g and h, and they say fff.",
+      "rug": "It ends with g, and g says guh."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have g and h, but the g and h are quiet. Tap each word to hear it.",
+      "words": {
+        "high": [
+          "gh"
+        ],
+        "night": [
+          "gh"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "f"
+  ],
+  "words": [
+    "phone",
+    "phones",
+    "photo",
+    "photos",
+    "graph",
+    "graphs",
+    "dolphin",
+    "dolphins",
+    "elephant",
+    "elephants",
+    "alphabet",
+    "trophy",
+    "gopher",
+    "laugh",
+    "laughs",
+    "laughing",
+    "rough",
+    "tough",
+    "enough"
+  ],
+  "pairs": [
+    {
+      "word": "phone",
+      "other": "bone"
+    },
+    {
+      "word": "graph",
+      "other": "grass"
+    },
+    {
+      "word": "laugh",
+      "other": "lap"
+    },
+    {
+      "word": "rough",
+      "other": "rug"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "phone",
+        "others": [
+          "bone",
+          "cone",
+          "home"
+        ]
+      },
+      {
+        "word": "graph",
+        "others": [
+          "grass",
+          "grape",
+          "crab"
+        ]
+      },
+      {
+        "word": "laugh",
+        "others": [
+          "lap",
+          "lamp",
+          "last"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "phone",
+      "steps": [
+        {
+          "word": "phones",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "photo",
+      "steps": [
+        {
+          "word": "photos",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "graph",
+      "steps": [
+        {
+          "word": "graphs",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "laugh",
+      "steps": [
+        {
+          "word": "laughing",
+          "decoy": "s"
+        }
+      ]
+    },
+    {
+      "start": "rough",
+      "steps": [
+        {
+          "word": "tough",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "dolphin",
+      "steps": [
+        {
+          "word": "dolphins",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "phone",
+      "tiles": [
+        "p",
+        "o",
+        "h",
+        "n",
+        "e",
+        "m"
+      ]
+    },
+    {
+      "word": "phones",
+      "tiles": [
+        "e",
+        "s",
+        "p",
+        "o",
+        "h",
+        "n",
+        "d"
+      ]
+    },
+    {
+      "word": "photo",
+      "tiles": [
+        "h",
+        "o",
+        "g",
+        "o",
+        "p",
+        "t"
+      ]
+    },
+    {
+      "word": "photos",
+      "tiles": [
+        "t",
+        "b",
+        "o",
+        "p",
+        "s",
+        "h",
+        "o"
+      ]
+    },
+    {
+      "word": "graph",
+      "tiles": [
+        "p",
+        "a",
+        "n",
+        "g",
+        "h",
+        "r"
+      ]
+    },
+    {
+      "word": "graphs",
+      "tiles": [
+        "h",
+        "p",
+        "r",
+        "g",
+        "m",
+        "a",
+        "s"
+      ]
+    },
+    {
+      "word": "dolphin",
+      "tiles": [
+        "d",
+        "n",
+        "h",
+        "i",
+        "p",
+        "g",
+        "o",
+        "l"
+      ]
+    },
+    {
+      "word": "trophy",
+      "tiles": [
+        "p",
+        "r",
+        "y",
+        "t",
+        "o",
+        "h",
+        "d"
+      ]
+    },
+    {
+      "word": "gopher",
+      "tiles": [
+        "r",
+        "g",
+        "o",
+        "p",
+        "h",
+        "e",
+        "t"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ph-1",
+      "approval": "approved",
+      "text": "The phone is on the desk.",
+      "pattern": "ph",
+      "patternWords": [
+        "phone"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e",
+        "end-blends",
+        "ph"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "phone",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "phone",
+          "to": "bone",
+          "picture": {
+            "kind": "scene",
+            "who": "bone",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "phone",
+          "to": "bowl",
+          "picture": {
+            "kind": "scene",
+            "who": "bowl",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "phone",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ph-2",
+      "approval": "approved",
+      "text": "The elephant has a phone.",
+      "pattern": "ph",
+      "patternWords": [
+        "elephant",
+        "phone"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e",
+        "end-blends",
+        "ph"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "elephant",
+        "relation": "has",
+        "place": "phone"
+      },
+      "wrong": [
+        {
+          "from": "elephant",
+          "to": "owl",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "has",
+            "place": "phone"
+          }
+        },
+        {
+          "from": "phone",
+          "to": "bone",
+          "picture": {
+            "kind": "scene",
+            "who": "elephant",
+            "relation": "has",
+            "place": "bone"
+          }
+        },
+        {
+          "from": "phone",
+          "to": "flute",
+          "picture": {
+            "kind": "scene",
+            "who": "elephant",
+            "relation": "has",
+            "place": "flute"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ph-3",
+      "approval": "approved",
+      "text": "The dolphin is in the lake.",
+      "pattern": "ph",
+      "patternWords": [
+        "dolphin"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "rabbit",
+        "ph"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dolphin",
+        "relation": "in",
+        "place": "lake"
+      },
+      "wrong": [
+        {
+          "from": "dolphin",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "in",
+            "place": "lake"
+          }
+        },
+        {
+          "from": "dolphin",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "lake"
+          }
+        },
+        {
+          "from": "lake",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "dolphin",
+            "relation": "in",
+            "place": "tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ph-4",
+      "approval": "approved",
+      "text": "The elephant is in the pool.",
+      "pattern": "ph",
+      "patternWords": [
+        "elephant"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "oo",
+        "ph"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "elephant",
+        "relation": "in",
+        "place": "pool"
+      },
+      "wrong": [
+        {
+          "from": "elephant",
+          "to": "owl",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "in",
+            "place": "pool"
+          }
+        },
+        {
+          "from": "elephant",
+          "to": "ant",
+          "picture": {
+            "kind": "scene",
+            "who": "ant",
+            "relation": "in",
+            "place": "pool"
+          }
+        },
+        {
+          "from": "pool",
+          "to": "barn",
+          "picture": {
+            "kind": "scene",
+            "who": "elephant",
+            "relation": "in",
+            "place": "barn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ph-5",
+      "approval": "approved",
+      "text": "The dolphin has a red ball.",
+      "pattern": "ph",
+      "patternWords": [
+        "dolphin"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff",
+        "all",
+        "rabbit",
+        "ph"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dolphin",
+        "relation": "has",
+        "place": "red-ball"
+      },
+      "wrong": [
+        {
+          "from": "dolphin",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "red-ball"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "dolphin",
+            "relation": "has",
+            "place": "green-ball"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "dolphin",
+            "relation": "has",
+            "place": "red-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ph-6",
+      "approval": "approved",
+      "text": "The trophy is on the box.",
+      "pattern": "ph",
+      "patternWords": [
+        "trophy"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "y_ee",
+        "tiger",
+        "ph"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "trophy",
+        "relation": "on",
+        "place": "blue-box"
+      },
+      "wrong": [
+        {
+          "from": "trophy",
+          "to": "turkey",
+          "picture": {
+            "kind": "scene",
+            "who": "turkey",
+            "relation": "on",
+            "place": "blue-box"
+          }
+        },
+        {
+          "from": "trophy",
+          "to": "drum",
+          "picture": {
+            "kind": "scene",
+            "who": "drum",
+            "relation": "on",
+            "place": "blue-box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "trophy",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ph-7",
+      "approval": "approved",
+      "text": "The photo is in the box.",
+      "pattern": "ph",
+      "patternWords": [
+        "photo"
+      ],
+      "needs": [
+        "short-vowels",
+        "open",
+        "tiger",
+        "ph"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "photo",
+        "relation": "in",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "photo",
+          "to": "phone",
+          "picture": {
+            "kind": "scene",
+            "who": "phone",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "photo",
+          "to": "football",
+          "picture": {
+            "kind": "scene",
+            "who": "football",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bag",
+          "picture": {
+            "kind": "scene",
+            "who": "photo",
+            "relation": "in",
+            "place": "bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ph-8",
+      "approval": "approved",
+      "text": "The elephant has a gold trophy.",
+      "pattern": "ph",
+      "patternWords": [
+        "elephant",
+        "trophy"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "old",
+        "y_ee",
+        "tiger",
+        "ph"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "elephant",
+        "relation": "has",
+        "place": "gold-trophy"
+      },
+      "wrong": [
+        {
+          "from": "elephant",
+          "to": "owl",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "has",
+            "place": "gold-trophy"
+          }
+        },
+        {
+          "from": "trophy",
+          "to": "drum",
+          "picture": {
+            "kind": "scene",
+            "who": "elephant",
+            "relation": "has",
+            "place": "gold-drum"
+          }
+        },
+        {
+          "from": "trophy",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "elephant",
+            "relation": "has",
+            "place": "gold-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ph-9",
+      "approval": "approved",
+      "text": "The elephant can laugh with the frog.",
+      "pattern": "ph",
+      "patternWords": [
+        "elephant",
+        "laugh"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "start-blends",
+        "end-blends",
+        "ph"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "elephant-can-laugh-with-frog"
+      },
+      "wrong": [
+        {
+          "from": "elephant",
+          "to": "owl",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-can-laugh-with-frog"
+          }
+        },
+        {
+          "from": "laugh",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "elephant-can-nap-with-frog"
+          }
+        },
+        {
+          "from": "frog",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "elephant-can-laugh-with-fox"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ph-10",
+      "approval": "approved",
+      "text": "The dolphin and the elephant play ball.",
+      "pattern": "ph",
+      "patternWords": [
+        "dolphin",
+        "elephant"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "ff",
+        "all",
+        "ai",
+        "rabbit",
+        "ph"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dolphin-and-elephant-play-ball"
+      },
+      "wrong": [
+        {
+          "from": "dolphin",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-and-elephant-play-ball"
+          }
+        },
+        {
+          "from": "elephant",
+          "to": "owl",
+          "picture": {
+            "kind": "drawn",
+            "id": "dolphin-and-owl-play-ball"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "cards",
+          "picture": {
+            "kind": "drawn",
+            "id": "dolphin-and-elephant-play-cards"
+          }
+        }
+      ]
+    }
+  ]
+}

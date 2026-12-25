@@ -14,7 +14,7 @@ for (const sound of Object.keys(SOUNDS)) if (!ARPABET[sound]) throw new Error(`a
 // The sounds of the voice's own spelling (misaki's), as pronounce.json writes them.
 const VOICE = {
   A: 'EY', I: 'AY', O: 'OW', W: 'AW', Y: 'OY', i: 'IY', u: 'UW', ɑ: 'AA', ɔ: 'AO', o: 'AO', æ: 'AE', ɛ: 'EH', e: 'EH', ɪ: 'IH', ᵻ: 'IH', ʌ: 'AH',
-  ə: 'AH', ɐ: 'AH', ʊ: 'UH', ɡ: 'G', ŋ: 'NG', ʃ: 'SH', ʧ: 'CH', ʤ: 'JH', θ: 'TH', ð: 'DH', ʒ: 'ZH', j: 'Y', ɹ: 'R', h: 'HH', ɾ: 'T', T: 'T',
+  ə: 'AH', ᵊ: 'AH', ɐ: 'AH', ʊ: 'UH', ɡ: 'G', ŋ: 'NG', ʃ: 'SH', ʧ: 'CH', ʤ: 'JH', θ: 'TH', ð: 'DH', ʒ: 'ZH', j: 'Y', ɹ: 'R', h: 'HH', ɾ: 'T', T: 'T',
 };
 
 /** Words the dictionary lacks, or has another way, with what an American dictionary says. Look a word up before adding it. */
@@ -32,10 +32,14 @@ const LOOKED_UP = {
   thirty: 'TH ER1 T IY0',
   sunnier: 'S AH1 N IY0 ER0', // Merriam-Webster, under sunny
   reuse: 'R IY0 Y UW1 Z', // Merriam-Webster, to do it. The noun ends in S
+  sloth: 'S L AA1 TH', // Merriam-Webster gives the vowel of *cloth* first, and *both* last
+  kangaroo: 'K AE2 NG G AH0 R UW1', // Merriam-Webster
+  octopus: 'AA1 K T AH0 P AH0 S', // Merriam-Webster gives this one first
+  wiggling: 'W IH1 G L IH0 NG', // Merriam-Webster has it with and without a soft vowel after the g
   "wasn't": 'W AH1 Z AH0 N T', // Merriam-Webster gives this one first
 };
-/** Said near the vowel of its word and not in it, because this voice then sounds right. Three listeners heard each one as its word. */
-const TUNED = new Set(['met', 'step', 'send']);
+/** Said near the vowel of its word and not in it, because this voice then sounds right. Three listeners heard the first three as their words. */
+const TUNED = new Set(['met', 'step', 'send', 'to']); // A quick *to* inside a line is *tuh*.
 
 const bare = (sounds) => sounds.replace(/\d/g, '').split(' ');
 // Americans differ on the vowels of hot and dog, and many use one for both, so either counts.

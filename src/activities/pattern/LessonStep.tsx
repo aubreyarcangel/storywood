@@ -47,12 +47,13 @@ interface HearEveryWordProps {
 function HearEveryWord({ says, words, lit, onDone, children }: HearEveryWordProps) {
   const [tapped, setTapped] = useState<ReadonlySet<string>>(new Set())
   const { unheard, ask } = usePrompt(says.map(sayLine), tapped.size === words.length)
+  const letters = words.reduce((sum, { word }) => sum + word.text.length, 0)
 
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} />
       {children}
-      <div className="lesson-words">
+      <div className="lesson-words" style={{ '--letters': letters } as CSSProperties}>
         {words.map(({ word, firstTry }) => (
           <div className="lesson-word" key={word.text} data-tapped={tapped.has(word.text) || undefined}>
             <SoundedWord

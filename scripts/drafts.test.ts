@@ -79,6 +79,12 @@ it('names the draft parts of an approved pattern', () => {
   expect(names('draft')).toEqual([])
 })
 
+it('does not take the order of the words on the reading sheets for a place among the patterns', () => {
+  const sheets = { ...approved('reading-sheets.json'), order: { sh: ['ship'] } as unknown as number }
+  const files = [{ ...approved('patterns/sh.json'), order: 1 }, { ...approved('patterns/ee.json'), order: 2, waitsFor: 'pictures' }, sheets]
+  expect(liveSite(files).leftOut).toEqual(['patterns/ee.json (waits for pictures)'])
+})
+
 it('does not build while wording every screen needs waits for something', () => {
   const lines = { ...approved('lines.json'), waitsFor: 'pictures' }
   expect(liveSite([approved('patterns/sh.json'), lines])).toEqual({ leftOut: [], stops: ['lines.json waits for pictures'] })

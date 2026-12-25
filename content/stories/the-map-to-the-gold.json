@@ -4,7 +4,7 @@
   "approval": "approved",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "th", "start-blends", "end-blends", "ff", "wh", "s_end", "open", "ee", "oa", "ow", "y_eye", "old"],
-  "trickyWords": ["was", "a", "to", "and", "the", "said", "go", "in", "no", "some", "on", "of"],
+  "trickyWords": ["was", "a", "to", "and", "the", "said", "some", "of"],
   "pages": [
     { "text": "Crow had an old, old map. It was a map to find gold!", "picture": "A crow holds up an old, curled map with a gold spot on it" },
     { "text": "Fox ran up to see it. Then Crow and Fox set out to find the gold.", "picture": "The crow shows a fox the map, and they set out along a path" },

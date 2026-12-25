@@ -1,0 +1,816 @@
+{
+  "id": "kn",
+  "approval": "approved",
+  "waitsFor": "owner",
+  "order": 65,
+  "grade": "2",
+  "label": "kn gn",
+  "spokenName": "k, n, and g, n.",
+  "clearing": "two-letters-one-sound",
+  "example": "knee",
+  "graphemes": [
+    "kn",
+    "gn"
+  ],
+  "source": "Spell Book, where the owner approved it. Two Spell Book pages in one. Without knife, design, knight and gnome. New here: knees, knitted, knitting, knots, knocked, knocking, kneeling, known, two word pairs, the chains, the starting check and the sentences. Words that sound like another word (knot, know, knew) are read and not spelled",
+  "lesson": {
+    "lines": [
+      "At the start, k and n say nnn: knee. The k is quiet.",
+      "g and n can say nnn too: gnat, sign."
+    ],
+    "words": [
+      "knee",
+      "knit",
+      "gnat"
+    ]
+  },
+  "ruleBreakers": [
+    "magnet"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "knee",
+        "letters": "kn",
+        "put": "Drag k and n into the gap."
+      },
+      {
+        "from": "kit",
+        "word": "knit",
+        "put": "Drag the n in, after the k.",
+        "away": "Take the n away."
+      },
+      {
+        "word": "gnat",
+        "letters": "gn",
+        "put": "Drag g and n into the gap."
+      }
+    ],
+    "hint": "Remember the quiet letter: k, n or g, n.",
+    "why": {
+      "knit": "It has k and n at the start, and the k is quiet.",
+      "knee": "It has k and n at the start, and the k is quiet.",
+      "knock": "It has k and n at the start, and the k is quiet.",
+      "kit": "It has no n after the k, so you hear the k.",
+      "key": "It has no n after the k, so you hear the k.",
+      "lock": "It starts with l, and l says lll.",
+      "sign": "It has g and n together, and the g is quiet.",
+      "sing": "It has n and g together, and they say ng."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It has g and n, but you hear the g. Tap it to hear it.",
+      "words": {
+        "magnet": [
+          "g"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "n"
+  ],
+  "words": [
+    "knee",
+    "knees",
+    "knit",
+    "knitted",
+    "knitting",
+    "knot",
+    "knots",
+    "knock",
+    "knocked",
+    "knocking",
+    "kneel",
+    "kneeling",
+    "know",
+    "known",
+    "knew",
+    "gnat",
+    "gnaw",
+    "sign"
+  ],
+  "pairs": [
+    {
+      "word": "knit",
+      "other": "kit"
+    },
+    {
+      "word": "knee",
+      "other": "key"
+    },
+    {
+      "word": "knock",
+      "other": "lock"
+    },
+    {
+      "word": "sign",
+      "other": "sing"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "knee",
+        "others": [
+          "key",
+          "need",
+          "neat"
+        ]
+      },
+      {
+        "word": "knit",
+        "others": [
+          "kit",
+          "net",
+          "not"
+        ]
+      },
+      {
+        "word": "gnat",
+        "others": [
+          "not",
+          "net",
+          "neat"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "kit",
+      "steps": [
+        {
+          "word": "knit",
+          "decoy": "r"
+        },
+        {
+          "word": "knot",
+          "decoy": "e"
+        }
+      ]
+    },
+    {
+      "start": "knee",
+      "steps": [
+        {
+          "word": "kneel",
+          "decoy": "p"
+        }
+      ]
+    },
+    {
+      "start": "know",
+      "steps": [
+        {
+          "word": "known",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "gnaw",
+      "steps": [
+        {
+          "word": "gnat",
+          "decoy": "p"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "knee",
+      "tiles": [
+        "e",
+        "m",
+        "e",
+        "k",
+        "n"
+      ]
+    },
+    {
+      "word": "knees",
+      "tiles": [
+        "s",
+        "k",
+        "d",
+        "e",
+        "n",
+        "e"
+      ]
+    },
+    {
+      "word": "knit",
+      "tiles": [
+        "n",
+        "v",
+        "t",
+        "k",
+        "i"
+      ]
+    },
+    {
+      "word": "knock",
+      "tiles": [
+        "k",
+        "c",
+        "o",
+        "n",
+        "k",
+        "p"
+      ]
+    },
+    {
+      "word": "knocked",
+      "tiles": [
+        "c",
+        "k",
+        "d",
+        "n",
+        "o",
+        "m",
+        "k",
+        "e"
+      ]
+    },
+    {
+      "word": "kneel",
+      "tiles": [
+        "n",
+        "e",
+        "k",
+        "l",
+        "t",
+        "e"
+      ]
+    },
+    {
+      "word": "gnat",
+      "tiles": [
+        "g",
+        "t",
+        "a",
+        "w",
+        "n"
+      ]
+    },
+    {
+      "word": "gnaw",
+      "tiles": [
+        "g",
+        "b",
+        "a",
+        "n",
+        "w"
+      ]
+    },
+    {
+      "word": "sign",
+      "tiles": [
+        "t",
+        "n",
+        "s",
+        "i",
+        "g"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "kn-1",
+      "approval": "approved",
+      "text": "The rope has a knot.",
+      "pattern": "kn",
+      "patternWords": [
+        "knot"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e",
+        "kn"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "rope-has-knot"
+      },
+      "wrong": [
+        {
+          "from": "rope",
+          "to": "scarf",
+          "picture": {
+            "kind": "drawn",
+            "id": "scarf-has-knot"
+          }
+        },
+        {
+          "from": "knot",
+          "to": "ring",
+          "picture": {
+            "kind": "drawn",
+            "id": "rope-has-ring"
+          }
+        },
+        {
+          "from": "knot",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "rope-has-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kn-2",
+      "approval": "approved",
+      "text": "The gnat is on the log.",
+      "pattern": "kn",
+      "patternWords": [
+        "gnat"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "kn"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "gnat",
+        "relation": "on",
+        "place": "log"
+      },
+      "wrong": [
+        {
+          "from": "gnat",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "gnat",
+          "to": "goose",
+          "picture": {
+            "kind": "scene",
+            "who": "goose",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "log",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "gnat",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kn-3",
+      "approval": "approved",
+      "text": "The gnat is on the rose.",
+      "pattern": "kn",
+      "patternWords": [
+        "gnat"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "o_e",
+        "kn"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "gnat",
+        "relation": "on",
+        "place": "rose"
+      },
+      "wrong": [
+        {
+          "from": "gnat",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "on",
+            "place": "rose"
+          }
+        },
+        {
+          "from": "gnat",
+          "to": "snail",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "on",
+            "place": "rose"
+          }
+        },
+        {
+          "from": "rose",
+          "to": "rock",
+          "picture": {
+            "kind": "scene",
+            "who": "gnat",
+            "relation": "on",
+            "place": "rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kn-4",
+      "approval": "approved",
+      "text": "The sign is on the gate.",
+      "pattern": "kn",
+      "patternWords": [
+        "sign"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "kn"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "sign",
+        "relation": "on",
+        "place": "gate"
+      },
+      "wrong": [
+        {
+          "from": "sign",
+          "to": "sock",
+          "picture": {
+            "kind": "scene",
+            "who": "sock",
+            "relation": "on",
+            "place": "gate"
+          }
+        },
+        {
+          "from": "sign",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "bell",
+            "relation": "on",
+            "place": "gate"
+          }
+        },
+        {
+          "from": "gate",
+          "to": "wall",
+          "picture": {
+            "kind": "scene",
+            "who": "sign",
+            "relation": "on",
+            "place": "wall"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kn-5",
+      "approval": "approved",
+      "text": "The cow can kneel by the pond.",
+      "pattern": "kn",
+      "patternWords": [
+        "kneel"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "end-blends",
+        "ee",
+        "y_eye",
+        "kn"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cow-can-kneel-by-pond"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-can-kneel-by-pond"
+          }
+        },
+        {
+          "from": "kneel",
+          "to": "jump",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-jump-by-pond"
+          }
+        },
+        {
+          "from": "pond",
+          "to": "gate",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-kneel-by-gate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kn-6",
+      "approval": "approved",
+      "text": "The sign is in the boat.",
+      "pattern": "kn",
+      "patternWords": [
+        "sign"
+      ],
+      "needs": [
+        "short-vowels",
+        "oa",
+        "kn"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "sign",
+        "relation": "in",
+        "place": "boat"
+      },
+      "wrong": [
+        {
+          "from": "sign",
+          "to": "gnat",
+          "picture": {
+            "kind": "scene",
+            "who": "gnat",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "sign",
+          "to": "goose",
+          "picture": {
+            "kind": "scene",
+            "who": "goose",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "bath",
+          "picture": {
+            "kind": "scene",
+            "who": "sign",
+            "relation": "in",
+            "place": "bath"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kn-7",
+      "approval": "approved",
+      "text": "The gnat has a green hat.",
+      "pattern": "kn",
+      "patternWords": [
+        "gnat"
+      ],
+      "needs": [
+        "short-a",
+        "start-blends",
+        "ee",
+        "kn"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "gnat",
+        "relation": "has",
+        "place": "green-hat"
+      },
+      "wrong": [
+        {
+          "from": "gnat",
+          "to": "goose",
+          "picture": {
+            "kind": "scene",
+            "who": "goose",
+            "relation": "has",
+            "place": "green-hat"
+          }
+        },
+        {
+          "from": "green",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "gnat",
+            "relation": "has",
+            "place": "red-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "cap",
+          "picture": {
+            "kind": "scene",
+            "who": "gnat",
+            "relation": "has",
+            "place": "green-cap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kn-8",
+      "approval": "approved",
+      "text": "The cub can knit a mitten.",
+      "pattern": "kn",
+      "patternWords": [
+        "knit"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "rabbit",
+        "kn"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cub-can-knit-mitten"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-can-knit-mitten"
+          }
+        },
+        {
+          "from": "knit",
+          "to": "wash",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-wash-mitten"
+          }
+        },
+        {
+          "from": "mitten",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-knit-hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kn-9",
+      "approval": "approved",
+      "text": "The cook can knit a scarf.",
+      "pattern": "kn",
+      "patternWords": [
+        "knit"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ar",
+        "oobook",
+        "kn"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cook-can-knit-scarf"
+      },
+      "wrong": [
+        {
+          "from": "cook",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-knit-scarf"
+          }
+        },
+        {
+          "from": "knit",
+          "to": "wash",
+          "picture": {
+            "kind": "drawn",
+            "id": "cook-can-wash-scarf"
+          }
+        },
+        {
+          "from": "scarf",
+          "to": "sock",
+          "picture": {
+            "kind": "drawn",
+            "id": "cook-can-knit-sock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kn-10",
+      "approval": "approved",
+      "text": "The goat can knock on the gate.",
+      "pattern": "kn",
+      "patternWords": [
+        "knock"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "ck",
+        "oa",
+        "kn"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-can-knock-on-gate"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-can-knock-on-gate"
+          }
+        },
+        {
+          "from": "knock",
+          "to": "sit",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-sit-on-gate"
+          }
+        },
+        {
+          "from": "gate",
+          "to": "drum",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-knock-on-drum"
+          }
+        }
+      ]
+    }
+  ]
+}

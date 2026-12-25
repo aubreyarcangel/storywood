@@ -6,3 +6,4 @@ export function spellingTries(word: string, spare: string, only?: string): strin
 export function badInTiles(word: string, spare: string, tiles: string[]): string | undefined
 export const keptStarts: Readonly<Record<string, string>>
 export function wrongStart(word: string): string | undefined
+export function builtWithSpare(spare: string, tiles: string[]): string | undefined

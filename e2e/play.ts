@@ -30,7 +30,7 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
     let word = ''
     await expect
       .poll(async () => {
-        const asks = (await spoken()).filter((said) => /^(Tap|Make|Spell) \w+\.$/.test(said))
+        const asks = (await spoken()).filter((said) => /^(Tap|Make|Spell) [\w']+\.$/.test(said))
         const last = asks.length > answered ? asks.at(-1)! : ''
         word = kind.exec(last)?.[1] ?? ''
         if (word) answered = asks.length
@@ -69,7 +69,7 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
       }
       await button(page, 'Next').click()
     } else if (await screen.locator('.pair').isVisible()) {
-      const word = await nextAsk(/^Tap (\w+)\.$/)
+      const word = await nextAsk(/^Tap ([\w']+)\.$/)
       await lookOnce('pair')
       await button(page, word).click()
       await expect.poll(async () => (await spoken()).at(-1)).not.toBe(`Tap ${word}.`)
@@ -102,13 +102,13 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
       await lookOnce('sentence')
       await button(page, 'Next').click()
     } else if (await screen.locator('.board .slot[data-next]').isVisible()) {
-      const word = await nextAsk(/^Spell (\w+)\.$/)
+      const word = await nextAsk(/^Spell ([\w']+)\.$/)
       for (const [i, letter] of [...word].entries()) {
         if (i === 1) await lookOnce('spelling')
         await screen.locator('.tile:not([data-gone])', { hasText: letter }).first().click()
       }
     } else if (await screen.locator('.board').isVisible()) {
-      const word = await nextAsk(/^Make (\w+)\.$/)
+      const word = await nextAsk(/^Make ([\w']+)\.$/)
       const board = screen.locator('.board')
       if (await board.locator('button').first().isVisible()) {
         await lookOnce('taking a letter away')

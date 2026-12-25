@@ -3,8 +3,8 @@
   "title": "Goose on the Roof",
   "approval": "approved",
   "source": "New for Storywood.",
-  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "th", "i_e", "start-blends", "end-blends", "nk", "wh", "s_end", "open", "ee", "ed_end", "igh", "y_eye", "old", "oo", "oobook"],
-  "trickyWords": ["two", "to", "the", "go", "on", "a", "and", "of", "was", "for", "in", "his", "said"],
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "th", "i_e", "start-blends", "end-blends", "nk", "wh", "s_end", "open", "ee", "ed_end", "igh", "y_eye", "old", "or", "oo", "oobook"],
+  "trickyWords": ["two", "to", "the", "a", "and", "of", "was", "his", "said"],
   "pages": [
     { "text": "Goose took two stools up to the roof. Moose looked up. Why go up on the roof?", "picture": "A goose carries two stools up wide steps to a flat roof with a rail around it. A moose in big red boots looks up from the grass. He wears the boots in every picture" },
     { "text": "Then Goose took a broom up. Sweep, sweep, sweep!", "picture": "The goose sweeps the flat roof, and the moose watches from below" },

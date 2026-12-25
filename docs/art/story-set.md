@@ -73,8 +73,8 @@ Save the finished pictures as PNG in docs/art/stories/ with the names above, mov
 
 PULL REQUEST
 Title: Add the story pictures
-In the description, show all 20 pictures so they can be seen on a phone without opening files, with each story's pages in order. Embed each one as a Markdown image whose address is this, followed by the file's path in the repository:
-https://raw.githubusercontent.com/aubreyarcangel/storywood/art/story-set/
+In the description, link all 20 pictures, with each story's pages in order. Give each one a plain link whose address is this, followed by the file's path in the repository:
+https://github.com/aubreyarcangel/storywood/blob/art/story-set/
 List anything that is still wrong.
 
 When you are done, give me the pull request link and list anything you could not do.

@@ -96,7 +96,7 @@ const approval = (value: string) => oneOf<Approval>(['draft', 'approved'], value
 export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   id: pattern.id,
   approval: approval(pattern.approval),
-  ...(pattern.waitsFor && { waitsFor: oneOf(['pictures'], pattern.waitsFor) }),
+  ...(pattern.waitsFor && { waitsFor: oneOf(['pictures', 'owner'], pattern.waitsFor) }),
   ...(pattern.partOf && { partOf: pattern.partOf }),
   clearing: oneOf(CLEARINGS, pattern.clearing),
   grade: oneOf(GRADES, pattern.grade),

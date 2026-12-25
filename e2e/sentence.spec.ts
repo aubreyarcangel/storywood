@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
 import { tapTwice } from './tapTwice'
@@ -53,13 +54,13 @@ test('a double tap on "I read it!" picks nothing', async ({ page }) => {
   await giveVoice(page)
   await openSentence(page)
   const readIt = page.getByRole('button', { name: 'I read it!' })
-  await expect(readIt).toBeEnabled()
+  await arrived(page)
   const box = (await readIt.boundingBox())!
   const tap = () => page.mouse.click(box.x + 20, box.y + box.height / 2)
   await tap()
   await expect(page.locator('.pictures')).toBeVisible()
   await tap()
-  await expect(page.locator('.picture').first()).toBeEnabled()
+  await arrived(page)
   await expect(page.locator('.picture.is-faded, .picture.is-right')).toHaveCount(0)
 })
 
@@ -92,7 +93,7 @@ async function misreadMat(page: Page, withHelp: boolean): Promise<number> {
   await giveVoice(page)
   await meetShortA(page)
   await openSentence(page)
-  await expect(page.getByRole('button', { name: 'I read it!' })).toBeEnabled()
+  await arrived(page)
   // Both taps at once, so that "I read it!" cuts the word short.
   await page.evaluate((help) => {
     if (help) document.querySelector<HTMLElement>('.sentence-line [aria-label="mat"]')!.click()
@@ -199,15 +200,33 @@ test('a child builds a sentence, puts in the wrong word twice, and is shown the 
   await expect(page.locator('.word-tray')).toHaveCount(0)
 })
 
-test('a double tap on "Back to reading" does not open the silly sentence again', async ({ page }) => {
+for (const standStill of [false, true]) {
+  test(`a double tap on "Back to reading" does not open the silly sentence again${standStill ? ', also when the iPad stands still' : ''}`, async ({ page }) => {
+    await giveVoice(page)
+    await openBuilding(page)
+    await page.getByRole('button', { name: 'Make a silly sentence' }).click()
+    await tapTwice(page.getByRole('button', { name: 'Back to reading' }), { standStill })
+    await expect(page.locator('.word-tray')).toBeVisible()
+    await page.waitForTimeout(600)
+    await expect(page.getByText('Who?')).toHaveCount(0)
+    await expect(page.locator('.word-tray')).toBeVisible()
+  })
+}
+
+test('a double tap on the last word does not hit the Next that comes', async ({ page }) => {
   await giveVoice(page)
   await openBuilding(page)
-  await page.getByRole('button', { name: 'Make a silly sentence' }).click()
-  await tapTwice(page.getByRole('button', { name: 'Back to reading' }))
-  await expect(page.locator('.word-tray')).toBeVisible()
+  for (const word of ['The', 'cat', 'has', 'a']) await tile(page, word).click()
+  // Where Next comes depends on the screen, so the second tap goes to Next itself.
+  await tile(page, 'hat').evaluate(async (last) => {
+    ;(last as HTMLElement).click()
+    await new Promise((done) => setTimeout(done, 150))
+    document.querySelector<HTMLElement>('.next-button')!.click()
+  })
   await page.waitForTimeout(600)
-  await expect(page.getByText('Who?')).toHaveCount(0)
-  await expect(page.locator('.word-tray')).toBeVisible()
+  await expect(page.locator('.build-sentence.is-done .sentence-line')).toBeVisible()
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.locator('.build-sentence.is-done')).toHaveCount(0)
 })
 
 test('the first answer stands when a child makes a silly sentence before trying again', async ({ page }) => {

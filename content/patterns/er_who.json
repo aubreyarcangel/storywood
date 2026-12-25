@@ -1,0 +1,976 @@
+{
+  "id": "er_who",
+  "approval": "approved",
+  "waitsFor": "owner",
+  "order": 61,
+  "grade": "2",
+  "label": "teacher",
+  "spokenName": "e r at the end, someone who does it.",
+  "clearing": "word-endings",
+  "example": "teacher",
+  "graphemes": [
+    "+er"
+  ],
+  "source": "Spell Book, where the owner approved it. New here: camper, dreamer, surfer, reader, catcher, driver, rider, skater, hiker, dancer, drummer, winner, one word pair, the chains, the starting check, the rule breakers and the sentences",
+  "lesson": {
+    "lines": [
+      "Add e, r for someone who does it: teach, teacher.",
+      "Spell the first part as you do before i, n, g: run, runner."
+    ],
+    "words": [
+      "teacher",
+      "farmer",
+      "runner"
+    ]
+  },
+  "ruleBreakers": [
+    "winter",
+    "letter",
+    "ladder"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "teach",
+        "word": "teacher",
+        "put": "Drag e and r to the end.",
+        "away": "Take e and r away."
+      },
+      {
+        "from": "run",
+        "word": "runner",
+        "put": "Double the n, then add e, r."
+      }
+    ],
+    "hint": "Add e, r for someone who does it.",
+    "why": {
+      "teacher": "It has e and r at the end: someone who does it.",
+      "farmer": "It has e and r at the end: someone who does it.",
+      "singer": "It has e and r at the end: someone who does it.",
+      "baker": "It has e and r at the end: someone who does it.",
+      "teach": "Nothing is added at the end.",
+      "farm": "Nothing is added at the end.",
+      "sing": "Nothing is added at the end.",
+      "bake": "Nothing is added at the end."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They end with e and r, but they don't tell who does it. Tap each word to hear it.",
+      "words": {
+        "winter": [],
+        "letter": [],
+        "ladder": []
+      }
+    }
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split before the part at the end.",
+        "words": [
+          "teacher",
+          "farmer",
+          "painter",
+          "singer",
+          "helper",
+          "player",
+          "camper",
+          "dreamer",
+          "surfer",
+          "reader",
+          "catcher"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "er"
+  ],
+  "words": [
+    "teacher",
+    "farmer",
+    "painter",
+    "singer",
+    "helper",
+    "player",
+    "camper",
+    "dreamer",
+    "surfer",
+    "reader",
+    "catcher",
+    "baker",
+    "driver",
+    "rider",
+    "skater",
+    "hiker",
+    "dancer",
+    "swimmer",
+    "runner",
+    "drummer",
+    "winner"
+  ],
+  "pairs": [
+    {
+      "word": "teacher",
+      "other": "teach"
+    },
+    {
+      "word": "farmer",
+      "other": "farm"
+    },
+    {
+      "word": "singer",
+      "other": "sing"
+    },
+    {
+      "word": "baker",
+      "other": "bake"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "teacher",
+        "others": [
+          "teach",
+          "teaching",
+          "reader"
+        ]
+      },
+      {
+        "word": "farmer",
+        "others": [
+          "farm",
+          "far",
+          "form"
+        ]
+      },
+      {
+        "word": "baker",
+        "others": [
+          "bake",
+          "baking",
+          "back"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "teach",
+      "steps": [
+        {
+          "word": "teacher",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "farm",
+      "steps": [
+        {
+          "word": "farmer",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "sing",
+      "steps": [
+        {
+          "word": "singer",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "bake",
+      "steps": [
+        {
+          "word": "baker",
+          "decoy": "d"
+        }
+      ]
+    },
+    {
+      "start": "run",
+      "steps": [
+        {
+          "word": "runner",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "swim",
+      "steps": [
+        {
+          "word": "swimmer",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "dinner",
+      "steps": [
+        {
+          "word": "winner",
+          "decoy": "f"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "farmer",
+      "tiles": [
+        "e",
+        "p",
+        "a",
+        "m",
+        "f",
+        "r",
+        "r"
+      ]
+    },
+    {
+      "word": "singer",
+      "tiles": [
+        "e",
+        "i",
+        "t",
+        "n",
+        "r",
+        "g",
+        "s"
+      ]
+    },
+    {
+      "word": "helper",
+      "tiles": [
+        "e",
+        "p",
+        "l",
+        "k",
+        "e",
+        "h",
+        "r"
+      ]
+    },
+    {
+      "word": "player",
+      "tiles": [
+        "b",
+        "e",
+        "r",
+        "l",
+        "y",
+        "p",
+        "a"
+      ]
+    },
+    {
+      "word": "camper",
+      "tiles": [
+        "c",
+        "e",
+        "a",
+        "p",
+        "r",
+        "w",
+        "m"
+      ]
+    },
+    {
+      "word": "baker",
+      "tiles": [
+        "b",
+        "e",
+        "r",
+        "k",
+        "a",
+        "p"
+      ]
+    },
+    {
+      "word": "driver",
+      "tiles": [
+        "i",
+        "r",
+        "r",
+        "m",
+        "e",
+        "d",
+        "v"
+      ]
+    },
+    {
+      "word": "rider",
+      "tiles": [
+        "d",
+        "r",
+        "n",
+        "i",
+        "e",
+        "r"
+      ]
+    },
+    {
+      "word": "skater",
+      "tiles": [
+        "t",
+        "k",
+        "s",
+        "r",
+        "m",
+        "a",
+        "e"
+      ]
+    },
+    {
+      "word": "swimmer",
+      "tiles": [
+        "i",
+        "e",
+        "s",
+        "n",
+        "w",
+        "r",
+        "m",
+        "m"
+      ]
+    },
+    {
+      "word": "runner",
+      "tiles": [
+        "m",
+        "n",
+        "e",
+        "u",
+        "r",
+        "r",
+        "n"
+      ]
+    },
+    {
+      "word": "drummer",
+      "tiles": [
+        "n",
+        "u",
+        "r",
+        "m",
+        "r",
+        "m",
+        "e",
+        "d"
+      ]
+    },
+    {
+      "word": "winner",
+      "tiles": [
+        "r",
+        "e",
+        "i",
+        "w",
+        "p",
+        "n",
+        "n"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "er_who-1",
+      "approval": "approved",
+      "text": "The farmer is in the barn.",
+      "pattern": "er_who",
+      "patternWords": [
+        "farmer"
+      ],
+      "needs": [
+        "short-vowels",
+        "ar",
+        "tiger",
+        "er_est",
+        "er_who"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "farmer",
+        "relation": "in",
+        "place": "barn"
+      },
+      "wrong": [
+        {
+          "from": "farmer",
+          "to": "fawn",
+          "picture": {
+            "kind": "scene",
+            "who": "fawn",
+            "relation": "in",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "farmer",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "in",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "bus",
+          "picture": {
+            "kind": "scene",
+            "who": "farmer",
+            "relation": "in",
+            "place": "bus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_who-2",
+      "approval": "approved",
+      "text": "The painter is on the ladder.",
+      "pattern": "er_who",
+      "patternWords": [
+        "painter"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "ai",
+        "er",
+        "rabbit",
+        "tiger",
+        "er_est",
+        "er_who"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "painter",
+        "relation": "on",
+        "place": "ladder"
+      },
+      "wrong": [
+        {
+          "from": "painter",
+          "to": "puppy",
+          "picture": {
+            "kind": "scene",
+            "who": "puppy",
+            "relation": "on",
+            "place": "ladder"
+          }
+        },
+        {
+          "from": "painter",
+          "to": "puppet",
+          "picture": {
+            "kind": "scene",
+            "who": "puppet",
+            "relation": "on",
+            "place": "ladder"
+          }
+        },
+        {
+          "from": "ladder",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "painter",
+            "relation": "on",
+            "place": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_who-3",
+      "approval": "approved",
+      "text": "The teacher has a red book.",
+      "pattern": "er_who",
+      "patternWords": [
+        "teacher"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "ea",
+        "oobook",
+        "tiger",
+        "er_est",
+        "er_who"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "plain-teacher",
+        "relation": "has",
+        "place": "red-book"
+      },
+      "wrong": [
+        {
+          "from": "teacher",
+          "to": "tiger",
+          "picture": {
+            "kind": "scene",
+            "who": "tiger",
+            "relation": "has",
+            "place": "red-book"
+          }
+        },
+        {
+          "from": "red",
+          "to": "green",
+          "picture": {
+            "kind": "scene",
+            "who": "plain-teacher",
+            "relation": "has",
+            "place": "green-book"
+          }
+        },
+        {
+          "from": "book",
+          "to": "boot",
+          "picture": {
+            "kind": "scene",
+            "who": "plain-teacher",
+            "relation": "has",
+            "place": "red-boot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_who-4",
+      "approval": "approved",
+      "text": "The baker has a pie.",
+      "pattern": "er_who",
+      "patternWords": [
+        "baker"
+      ],
+      "needs": [
+        "ie",
+        "er_est",
+        "er_who"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "baker",
+        "relation": "has",
+        "place": "pie"
+      },
+      "wrong": [
+        {
+          "from": "baker",
+          "to": "beetle",
+          "picture": {
+            "kind": "scene",
+            "who": "beetle",
+            "relation": "has",
+            "place": "pie"
+          }
+        },
+        {
+          "from": "baker",
+          "to": "bird",
+          "picture": {
+            "kind": "scene",
+            "who": "bird",
+            "relation": "has",
+            "place": "pie"
+          }
+        },
+        {
+          "from": "pie",
+          "to": "pencil",
+          "picture": {
+            "kind": "scene",
+            "who": "baker",
+            "relation": "has",
+            "place": "pencil"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_who-5",
+      "approval": "approved",
+      "text": "The farmer is in the truck.",
+      "pattern": "er_who",
+      "patternWords": [
+        "farmer"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "ar",
+        "tiger",
+        "er_est",
+        "er_who"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "farmer",
+        "relation": "in",
+        "place": "truck"
+      },
+      "wrong": [
+        {
+          "from": "farmer",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "in",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "farmer",
+          "to": "fawn",
+          "picture": {
+            "kind": "scene",
+            "who": "fawn",
+            "relation": "in",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "truck",
+          "to": "train",
+          "picture": {
+            "kind": "scene",
+            "who": "farmer",
+            "relation": "in",
+            "place": "train"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_who-6",
+      "approval": "approved",
+      "text": "The painter has a blue hat.",
+      "pattern": "er_who",
+      "patternWords": [
+        "painter"
+      ],
+      "needs": [
+        "short-a",
+        "start-blends",
+        "end-blends",
+        "ai",
+        "ew",
+        "tiger",
+        "er_est",
+        "er_who"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "painter",
+        "relation": "has",
+        "place": "blue-hat"
+      },
+      "wrong": [
+        {
+          "from": "painter",
+          "to": "puppy",
+          "picture": {
+            "kind": "scene",
+            "who": "puppy",
+            "relation": "has",
+            "place": "blue-hat"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "painter",
+            "relation": "has",
+            "place": "red-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "horn",
+          "picture": {
+            "kind": "scene",
+            "who": "painter",
+            "relation": "has",
+            "place": "blue-horn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_who-7",
+      "approval": "approved",
+      "text": "The swimmer is in the pool.",
+      "pattern": "er_who",
+      "patternWords": [
+        "swimmer"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "oo",
+        "dbl",
+        "er_est",
+        "er_who"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "swimmer",
+        "relation": "in",
+        "place": "pool"
+      },
+      "wrong": [
+        {
+          "from": "swimmer",
+          "to": "hammer",
+          "picture": {
+            "kind": "scene",
+            "who": "hammer",
+            "relation": "in",
+            "place": "pool"
+          }
+        },
+        {
+          "from": "swimmer",
+          "to": "letter",
+          "picture": {
+            "kind": "scene",
+            "who": "letter",
+            "relation": "in",
+            "place": "pool"
+          }
+        },
+        {
+          "from": "pool",
+          "to": "car",
+          "picture": {
+            "kind": "scene",
+            "who": "swimmer",
+            "relation": "in",
+            "place": "car"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_who-8",
+      "approval": "approved",
+      "text": "The teacher is on the stage.",
+      "pattern": "er_who",
+      "patternWords": [
+        "teacher"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ch",
+        "start-blends",
+        "ea",
+        "soft_g",
+        "tiger",
+        "er_est",
+        "er_who"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "teacher",
+        "relation": "on",
+        "place": "stage"
+      },
+      "wrong": [
+        {
+          "from": "teacher",
+          "to": "tiger",
+          "picture": {
+            "kind": "scene",
+            "who": "tiger",
+            "relation": "on",
+            "place": "stage"
+          }
+        },
+        {
+          "from": "teacher",
+          "to": "turkey",
+          "picture": {
+            "kind": "scene",
+            "who": "turkey",
+            "relation": "on",
+            "place": "stage"
+          }
+        },
+        {
+          "from": "stage",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "teacher",
+            "relation": "on",
+            "place": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_who-9",
+      "approval": "approved",
+      "text": "The farmer and the teacher dance in the barn.",
+      "pattern": "er_who",
+      "patternWords": [
+        "farmer",
+        "teacher"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch",
+        "ea",
+        "ar",
+        "soft_c",
+        "tiger",
+        "er_est",
+        "er_who"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "farmer-and-teacher-dance-in-barn"
+      },
+      "wrong": [
+        {
+          "from": "farmer",
+          "to": "fawn",
+          "picture": {
+            "kind": "drawn",
+            "id": "fawn-and-teacher-dance-in-barn"
+          }
+        },
+        {
+          "from": "teacher",
+          "to": "tiger",
+          "picture": {
+            "kind": "drawn",
+            "id": "farmer-and-tiger-dance-in-barn"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "farmer-and-teacher-dance-in-boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_who-10",
+      "approval": "approved",
+      "text": "The baker can make a cake for the painter.",
+      "pattern": "er_who",
+      "patternWords": [
+        "baker",
+        "painter"
+      ],
+      "needs": [
+        "short-a",
+        "a_e",
+        "end-blends",
+        "ai",
+        "or",
+        "tiger",
+        "er_est",
+        "er_who"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "baker-can-make-cake-for-painter"
+      },
+      "wrong": [
+        {
+          "from": "baker",
+          "to": "bird",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-can-make-cake-for-painter"
+          }
+        },
+        {
+          "from": "cake",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "baker-can-make-kite-for-painter"
+          }
+        },
+        {
+          "from": "painter",
+          "to": "puppy",
+          "picture": {
+            "kind": "drawn",
+            "id": "baker-can-make-cake-for-puppy"
+          }
+        }
+      ]
+    }
+  ]
+}

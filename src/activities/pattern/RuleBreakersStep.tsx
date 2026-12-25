@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import type { RuleBreaker, RuleBreakers } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { NextButton } from '../../ui/NextButton'
@@ -16,6 +16,7 @@ interface Props {
 export function RuleBreakersStep({ breakers: { line, words }, onDone }: Props) {
   const [tapped, setTapped] = useState<ReadonlySet<string>>(new Set())
   const allHeard = tapped.size === words.length
+  const letters = words.reduce((sum, { text }) => sum + text.length, 0)
   const { heard, unheard, ask } = usePrompt([sayLine(line)], allHeard)
 
   async function hear(word: RuleBreaker) {
@@ -27,7 +28,7 @@ export function RuleBreakersStep({ breakers: { line, words }, onDone }: Props) {
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} />
-      <div className="lesson-words rule-breakers">
+      <div className="lesson-words rule-breakers" style={{ '--letters': letters } as CSSProperties}>
         {words.map((word) => (
           <div className="lesson-word" key={word.text} data-tapped={tapped.has(word.text) || undefined}>
             <button type="button" className="sounded-word" aria-label={word.text} onClick={() => void hear(word)}>

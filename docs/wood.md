@@ -58,9 +58,9 @@ The owner asked how a child tells one nest from another without tapping, and cho
 
 - **Eggs.** Each has its creature's colors and marks, such as green with yellow spots for the snake. When it hatches, the broken shell matches. In Spell Book every
   page's egg had its own color but the same spots. `tools/pictures/eggs.ts` holds them, and says how to add one.
-  `eggs.test.ts` fails when a lesson has none, or when two look alike, in color or in gray. A lesson after 54 that waits for its pictures may have none until it gets a creature.
+  `eggs.test.ts` fails when a lesson has none, or when two look alike, in color or in gray.
 - **Pictures on the tiles inside a clearing.** The cut-out shows the word the voice says on the first tap, which is `example` in the pattern's file, so some
-  examples changed to a word with a clear picture. *go he*, *-ing*, *-ed*, *old ild ind*, *sunset*, *aw au*, *tch* and *away* have letters alone, because no picture we have shows one of their words clearly. Spell Book's tiles had only letters.
+  examples changed to a word with a clear picture. *go he*, *-ing*, *-ed*, *old ild ind*, *sunset*, *aw au*, *tch*, *away* and 17 lessons after 54, such as *-le* and *n't*, have letters alone (`signs.test.ts` lists them), because no picture we have shows one of their words clearly. Spell Book's tiles had only letters.
 - The whole wood shows no tiles once a clearing is crowded, so there the eggs do the work.
 
 This is design judgement, not evidence. Watch whether a child uses the picture and stops looking at the letters.
@@ -72,6 +72,8 @@ Each creature's name uses its pattern: *cat*, *pig*, *sheep*, *snake*, *mole*, *
 approved these. For *short i, o, u* and *e* the owner approved a *chimp*, a *dog*, a bear *cub* and a *hen* on 2026-12-24.
 For lessons 31 to 54, which the owner approved the same day: *springbok*, *nightingale*, *butterfly*, *goldfish*, *shark*, *stork*, *boar*, *turtle*, *donkey*, *starfish*, *moose*, *woodpecker*, *koi*, *fawn*, *walrus*, *newt*,
 *magpie*, *nuthatch*, *badger*, a pair of *mice*, *giraffe*, *rabbit*, *tiger*, *agouti*.
+For lessons 55 to 78, which the owner approved that day too: *beetle*, *otter*, *glider*, *ostrich*, *ponies*, *beaver*, *grasshopper*, *hare*, *reindeer*, *swan*, *gnu*, *wren*, *penguin*, *parrot*, *koala*, *dolphin*,
+*chameleon*, *octopus*, *kangaroo*, *armadillo*, *retriever*, *panda*, *sloth*, *alpaca*.
 
 ## Pictures
 
@@ -89,8 +91,6 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 
 - The voice saying a clearing's name when a child walks in.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
-- The eighth clearing, *long words*: its three pictures, then its name in `content/new-clearing-names.json`, its place in `CLEARINGS` and its land in `src/wood/pictures.tsx`. Needed by pattern 40, which sits with the word endings until then.
-- A creature for each pattern after the fifty-fourth. One without its own picture shows the owl, and once it no longer waits for its pictures, `eggs.test.ts` fails until it has one, with its egg.
 
 ## How it grows to 82 patterns
 
@@ -111,13 +111,13 @@ Since then a nest's first tap says its name, which makes it three.
 | Clearing | Land | Patterns | How many |
 |---|---|---|---|
 | Short vowels | Green | 1, 2a to 2d, 2, 7, 13, 14, 15, 31, 48 | 12 |
-| Two letters, one sound | Birch | 3, 8, 9, 11, 17, 18, 19, 65 to 69 | 12 |
+| Two letters, one sound | Birch | 3, 8, 9, 11, 17, 18, 19, 65, 66, 69 to 71 | 12 |
 | Magic e, c and g | Plum | 4, 5, 10, 12, 16, 49, 50, 51 | 8 |
-| Long vowels | Blossom | 23 to 28, 32, 33, 34, 39, 47, 70 | 12 |
-| Other vowel sounds | Autumn | 6, 20, 41 to 46, 71 | 9 |
+| Long vowels | Blossom | 23 to 28, 32, 33, 34, 39, 47, 72 | 12 |
+| Other vowel sounds | Autumn | 6, 20, 41 to 46, 73 | 9 |
 | Vowels with r | Sand | 35 to 38, 60, 62, 63, 64 | 8 |
-| Word endings | Fir | 21, 22, 29, 30, 56 to 59, 61, 74, 75, 76 | 12 |
-| Long words | Not made | 40, 52 to 55, 72, 73, 77, 78 | 9 |
+| Word endings | Fir | 21, 22, 29, 30, 56 to 59, 61, 76, 77, 78 | 12 |
+| Long words | Puff: mint trees of three stacked puffs, apricot ground, acorns | 40, 52 to 55, 67, 68, 74, 75 | 9 |
 
 - *c or k*, *dge*, soft *c* and soft *g* are with magic e because the letter after the c or g, often an e, decides its sound. *tch* is with the short vowels, like *ck*.
 - *Magic e, c and g* was called *Magic e*, and *Other vowel sounds* was *Gliding vowels*, until they had to hold more. Their ids are still `magic-e` and `gliding-vowels`. Only a screen reader says these names now.

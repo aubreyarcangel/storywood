@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Route } from '../app/route'
 import type { ClearingId, Pattern, PatternId } from '../content/types'
 import { type Day, type PatternView, type ReadingRecord, hasMet, viewPattern } from '../record'
 import { BackToWood } from '../ui/BackToWood'
 import { placeNames } from '../content/lines'
-import { SETTLE_MS } from '../ui/useSettled'
 import { sayLine, sayWord } from '../voice/speech'
 import { hush, say } from '../voice/voice'
 import { Lantern } from './Lantern'
@@ -46,15 +45,12 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, l
   }, [childId, patterns, record, today])
 
   const [chosen, setChosen] = useState<PatternId>()
-  const chosenAt = useRef(0)
   useEffect(() => hush, [])
   function tapNest(pattern: Pattern) {
     if (chosen === pattern.id) {
-      // The second tap of a double tap would cut the name off.
-      if (Date.now() - chosenAt.current >= SETTLE_MS) onGo({ place: 'pattern', id: pattern.id })
+      onGo({ place: 'pattern', id: pattern.id })
       return
     }
-    chosenAt.current = Date.now()
     setChosen(pattern.id)
     void say(sayLine(pattern.spokenName), sayWord(pattern.example))
   }

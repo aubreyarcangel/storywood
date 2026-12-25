@@ -20,6 +20,7 @@
     "ready": "npm run check && playwright install --with-deps webkit && SAFARI=1 playwright test --workers=4",
     "drafts": "node scripts/drafts.ts",
     "icon": "node tools/pictures/icon.ts",
+    "link-preview": "node tools/pictures/link-preview.ts",
     "pictures": "node tools/pictures/cut.ts",
     "felt": "node tools/pictures/felt.ts"
   },

@@ -2,7 +2,7 @@ import type { Catalog, PatternId } from './catalog'
 import type { Answer } from './record'
 
 /** However many patterns there are, the check ends here with what it has found by then. */
-export const MOST_STARTING_QUESTIONS = 12
+export const MOST_STARTING_QUESTIONS = 16
 /** A word is never asked twice, so no pattern is asked about more often than it has words. */
 export const MOST_ABOUT_ONE_PATTERN = 3
 /**
@@ -18,6 +18,13 @@ const SLIPPED = 0.08
  * lessons they need are skipped.
  */
 const SURE_ENOUGH = 0.85
+/**
+ * How sure to be before a find is saved partway. What is saved is never taken back, so a few lucky guesses in a row must
+ * not be enough. The later answers can still correct everything else.
+ */
+const SURE_ENOUGH_TO_SAVE = 0.98
+/** After this many misses the check ends, unless the child has more right than missed. So a beginner is done soon. */
+const MISSES_TO_STOP = 5
 /** Sound that fails this often ends the check instead of asking for ever. */
 const UNHEARD_TO_STOP = 3
 
@@ -26,10 +33,16 @@ export interface StartingCheckAnswer {
   answer: Answer
 }
 
-export type StartingCheckStep =
+interface Finds {
+  /** What the child has, as far as the answers so far can tell. A later answer can take one back. */
+  found: PatternId[]
+  /** Those of `found` that are sure enough to save at once. None is ever taken back. */
+  certain: PatternId[]
+}
+
+export type StartingCheckStep = Finds &
   /** Ask a question on this pattern. `question` counts from 0 within the pattern, so each can be a different one. */
-  | { done: false; ask: PatternId; question: number; found: PatternId[] }
-  | { done: true; found: PatternId[] }
+  ({ done: false; ask: PatternId; question: number } | { done: true })
 
 /**
  * What the starting check does next, and what it has found so far. A child who leaves early keeps that. It is worked out
@@ -42,14 +55,19 @@ export function nextInStartingCheck(catalog: Catalog, answers: readonly Starting
   const ids = catalog.patterns.map(({ id }) => id)
   const heard = answers.filter(({ answer }) => answer !== 'unheard')
 
-  // Counted again after each answer, so that a find is never taken back.
-  const everFound = new Set(heard.flatMap((_, i) => foundIn(ids, heard.slice(0, i + 1))))
-  const found = ids.filter((id) => everFound.has(id))
+  // Counted again after each answer, so that none is ever taken back.
+  const everCertain = new Set(heard.flatMap((_, i) => foundIn(ids, heard.slice(0, i + 1), SURE_ENOUGH_TO_SAVE)))
+  const nowFound = new Set(foundIn(ids, heard, SURE_ENOUGH))
+  const certain = ids.filter((id) => everCertain.has(id))
+  const found = ids.filter((id) => everCertain.has(id) || nowFound.has(id))
 
-  const outOfQuestions = heard.length >= MOST_STARTING_QUESTIONS || answers.length - heard.length >= UNHEARD_TO_STOP
+  const misses = heard.filter(({ answer }) => answer === 'missed').length
+  const mostlyMissed = misses >= MISSES_TO_STOP && misses * 2 >= heard.length
+  const outOfQuestions =
+    mostlyMissed || heard.length >= MOST_STARTING_QUESTIONS || answers.length - heard.length >= UNHEARD_TO_STOP
   const left = withoutGap(ids, heard)
   const places = placesAfter(left, heard)
-  if (outOfQuestions || settledPlace(places) !== undefined) return { done: true, found }
+  if (outOfQuestions || settledPlace(places) !== undefined) return { done: true, found, certain }
 
   const askedAbout = (id: PatternId) => answers.filter(({ pattern }) => pattern === id).length
   // It starts at the first pattern and goes only so far past the last right answer, so a beginner meets nothing hard.
@@ -58,7 +76,7 @@ export function nextInStartingCheck(catalog: Catalog, answers: readonly Starting
   // The answer that tells the most is on the pattern the child is as likely to have as not.
   const doubt = (id: PatternId) => Math.abs(chanceOf(places, left.indexOf(id)) - 0.5)
   const [ask] = open.sort((a, b) => doubt(a) - doubt(b))
-  return ask === undefined ? { done: true, found } : { done: false, ask, question: askedAbout(ask), found }
+  return ask === undefined ? { done: true, found, certain } : { done: false, ask, question: askedAbout(ask), found, certain }
 }
 
 /**
@@ -109,9 +127,9 @@ const rightPlaces = (ids: readonly PatternId[], heard: readonly StartingCheckAns
  * Every pattern the child very likely has, most of them without being asked. Two right answers must be at a pattern or
  * beyond it, so one lucky guess finds nothing.
  */
-function foundIn(all: readonly PatternId[], heard: readonly StartingCheckAnswer[]): PatternId[] {
+function foundIn(all: readonly PatternId[], heard: readonly StartingCheckAnswer[], sureness: number): PatternId[] {
   const ids = withoutGap(all, heard)
   const places = placesAfter(ids, heard)
   const [, second = -1] = rightPlaces(ids, heard)
-  return ids.filter((id, at) => at <= second && chanceOf(places, at) >= SURE_ENOUGH && !isMissed(id, heard))
+  return ids.filter((id, at) => at <= second && chanceOf(places, at) >= sureness && !isMissed(id, heard))
 }

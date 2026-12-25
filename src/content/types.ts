@@ -33,7 +33,7 @@ export type SentenceId = string
 export type StoryId = string
 
 /** A family of patterns shares a clearing in the wood. */
-export const CLEARINGS = ['short-vowels', 'two-letters-one-sound', 'magic-e', 'gliding-vowels', 'long-vowels', 'vowels-with-r', 'word-endings'] as const
+export const CLEARINGS = ['short-vowels', 'two-letters-one-sound', 'magic-e', 'gliding-vowels', 'long-vowels', 'vowels-with-r', 'word-endings', 'long-words'] as const
 export type ClearingId = (typeof CLEARINGS)[number]
 
 /** About when schools teach a pattern: kindergarten, first grade or second grade. */
@@ -43,8 +43,8 @@ export type Grade = (typeof GRADES)[number]
 export interface Pattern {
   id: PatternId
   approval: Approval
-  /** What an approved pattern still needs before children see it on the live site. */
-  waitsFor?: 'pictures'
+  /** What an approved pattern still needs before children see it on the live site: its pictures, or the owner's yes to going live. */
+  waitsFor?: 'pictures' | 'owner'
   /** The later pattern that mixes this one with others: *short-i* is part of *short-vowels*. */
   partOf?: PatternId
   clearing: ClearingId

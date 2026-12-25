@@ -2,7 +2,6 @@
   "id": "the-tiny-music",
   "title": "The Tiny Music",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "all", "open", "ee", "ai", "ow", "ed_end", "or", "ore", "er", "y_ee", "oobook", "al", "dge", "rabbit", "tiger", "a_start"],
   "trickyWords": ["a", "the", "was", "to", "and"],
