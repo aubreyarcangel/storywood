@@ -46,8 +46,9 @@ for the next. A sentence for reading with a grown-up, or one whose picture is no
 **The extra word** is one that the sentence's wrong pictures already use (*hat* for *mat*), and only one the child can read.
 
 **Which sentences.** Only one order may fit the picture, and no order may be unkind, since a child can put the words in any order. So a
-sentence is only for reading when it has more than seven words, more than one person or animal, or a word listed in
-`content/build-sentences.json`: *The pig has a small hat* could also be *The small pig has a hat*. The extra word is never a person or animal.
+sentence is only for reading when it has more than seven words, more than one person or animal, a place that could move
+(*The duck in the nest is sleeping*), or a word listed in `content/build-sentences.json`: *The pig has a small hat* could also be *The small pig
+has a hat*. Heavy things are listed there too, so that nothing heavy can be put on an animal. The extra word is never a person or animal.
 The tests write every sentence that can be built to `content/every-built-sentence.md`. Read that list through when sentences change.
 
 **What gets reported** is the first full board, like the first picture. It counts against the pattern of the word left out only when the extra

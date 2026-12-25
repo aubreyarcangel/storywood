@@ -5,17 +5,20 @@ interface TapProps {
   x: number
   y: number
   size?: number
+  /** For a button that is chosen by one tap and opened by the next: whether it is chosen. */
+  chosen?: boolean
   onTap: () => void
   children: ReactNode
 }
 
 /** A button inside a drawing. The drawing's own button element cannot hold shapes, so this gives a shape a button's manners. */
-export function Tap({ name, x, y, size = 1, onTap, children }: TapProps) {
+export function Tap({ name, x, y, size = 1, chosen, onTap, children }: TapProps) {
   return (
     <g
       role="button"
       tabIndex={0}
       aria-label={name}
+      aria-pressed={chosen}
       className="tap"
       transform={`translate(${x} ${y}) scale(${size})`}
       onClick={onTap}

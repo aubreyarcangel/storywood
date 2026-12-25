@@ -1,18 +1,18 @@
 {
   "id": "soft_c",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 50,
   "grade": "2",
   "label": "ce ci",
   "spokenName": "c before e, i or y.",
   "clearing": "magic-e",
-  "example": "face",
+  "example": "pencil",
+  "signPicture": "pencil",
   "graphemes": [
     "c",
     "ce"
   ],
-  "source": "Spell Book, where the owner approved it, without since. New here: slice, place, space, prince, princess, bounce, juice, sauce, circus, voice, two word pairs, three chains and the sentences",
+  "source": "Spell Book, where the owner approved it, without since. New here: slice, place, space, fancy, twice, bounce, juice, sauce, circus, voice, two word pairs, three chains and the sentences",
   "lesson": {
     "lines": [
       "c before e, i or y says sss: face, city."
@@ -77,8 +77,8 @@
     "space",
     "city",
     "pencil",
-    "prince",
-    "princess",
+    "fancy",
+    "twice",
     "dance",
     "fence",
     "bounce",
@@ -319,14 +319,13 @@
       ]
     },
     {
-      "word": "prince",
+      "word": "fancy",
       "tiles": [
-        "p",
-        "i",
-        "m",
-        "r",
-        "e",
         "c",
+        "m",
+        "f",
+        "y",
+        "a",
         "n"
       ]
     },
@@ -459,35 +458,35 @@
     {
       "id": "soft_c-2",
       "approval": "approved",
-      "text": "The prince has a pencil.",
+      "text": "The mice have a pencil.",
       "pattern": "soft_c",
       "patternWords": [
-        "prince",
+        "mice",
         "pencil"
       ],
       "needs": [
         "short-vowels",
-        "start-blends",
+        "i_e",
         "soft_c"
       ],
       "trickyWords": [
         "the",
-        "has",
+        "have",
         "a"
       ],
       "picture": {
         "kind": "scene",
-        "who": "prince",
+        "who": "mice",
         "relation": "has",
         "place": "pencil"
       },
       "wrong": [
         {
-          "from": "prince",
-          "to": "pig",
+          "from": "mice",
+          "to": "cats",
           "picture": {
             "kind": "scene",
-            "who": "pig",
+            "who": "cats",
             "relation": "has",
             "place": "pencil"
           }
@@ -497,7 +496,7 @@
           "to": "peach",
           "picture": {
             "kind": "scene",
-            "who": "prince",
+            "who": "mice",
             "relation": "has",
             "place": "peach"
           }
@@ -507,7 +506,7 @@
           "to": "pan",
           "picture": {
             "kind": "scene",
-            "who": "prince",
+            "who": "mice",
             "relation": "has",
             "place": "pan"
           }
@@ -574,17 +573,15 @@
     {
       "id": "soft_c-4",
       "approval": "approved",
-      "text": "The princess is on the ice.",
+      "text": "The moose is on the ice.",
       "pattern": "soft_c",
       "patternWords": [
-        "princess",
         "ice"
       ],
       "needs": [
         "short-vowels",
         "i_e",
-        "start-blends",
-        "ff",
+        "oo",
         "soft_c"
       ],
       "trickyWords": [
@@ -593,17 +590,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "princess",
+        "who": "moose",
         "relation": "on",
         "place": "ice"
       },
       "wrong": [
         {
-          "from": "princess",
-          "to": "pig",
+          "from": "moose",
+          "to": "goose",
           "picture": {
             "kind": "scene",
-            "who": "pig",
+            "who": "goose",
             "relation": "on",
             "place": "ice"
           }
@@ -613,7 +610,7 @@
           "to": "slide",
           "picture": {
             "kind": "scene",
-            "who": "princess",
+            "who": "moose",
             "relation": "on",
             "place": "slide"
           }
@@ -623,7 +620,7 @@
           "to": "stool",
           "picture": {
             "kind": "scene",
-            "who": "princess",
+            "who": "moose",
             "relation": "on",
             "place": "stool"
           }
@@ -806,59 +803,56 @@
     {
       "id": "soft_c-8",
       "approval": "approved",
-      "text": "The princess has a green kite.",
+      "text": "The ice is in the pail.",
       "pattern": "soft_c",
       "patternWords": [
-        "princess"
+        "ice"
       ],
       "needs": [
         "short-vowels",
         "i_e",
-        "start-blends",
-        "ff",
-        "ee",
+        "ai",
         "soft_c"
       ],
       "trickyWords": [
         "the",
-        "has",
-        "a"
+        "is"
       ],
       "picture": {
         "kind": "scene",
-        "who": "princess",
-        "relation": "has",
-        "place": "green-kite"
+        "who": "ice",
+        "relation": "in",
+        "place": "pail"
       },
       "wrong": [
         {
-          "from": "princess",
-          "to": "pig",
+          "from": "ice",
+          "to": "rice",
           "picture": {
             "kind": "scene",
-            "who": "pig",
-            "relation": "has",
-            "place": "green-kite"
+            "who": "rice",
+            "relation": "in",
+            "place": "pail"
           }
         },
         {
-          "from": "green",
-          "to": "red",
+          "from": "ice",
+          "to": "juice",
           "picture": {
             "kind": "scene",
-            "who": "princess",
-            "relation": "has",
-            "place": "red-kite"
+            "who": "juice",
+            "relation": "in",
+            "place": "pail"
           }
         },
         {
-          "from": "kite",
-          "to": "bike",
+          "from": "pail",
+          "to": "bowl",
           "picture": {
             "kind": "scene",
-            "who": "princess",
-            "relation": "has",
-            "place": "green-bike"
+            "who": "ice",
+            "relation": "in",
+            "place": "bowl"
           }
         }
       ]
@@ -866,10 +860,10 @@
     {
       "id": "soft_c-9",
       "approval": "approved",
-      "text": "The prince and the mice dance on the ice.",
+      "text": "The nice dog and the mice dance on the ice.",
       "pattern": "soft_c",
       "patternWords": [
-        "prince",
+        "nice",
         "mice",
         "dance",
         "ice"
@@ -878,7 +872,6 @@
         "short-a",
         "short-vowels",
         "i_e",
-        "start-blends",
         "soft_c"
       ],
       "trickyWords": [
@@ -887,15 +880,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "prince-and-mice-dance-on-ice"
+        "id": "nice-dog-and-mice-dance-on-ice"
       },
       "wrong": [
         {
-          "from": "prince",
-          "to": "cook",
+          "from": "dog",
+          "to": "pig",
           "picture": {
             "kind": "drawn",
-            "id": "cook-and-mice-dance-on-ice"
+            "id": "nice-pig-and-mice-dance-on-ice"
           }
         },
         {
@@ -903,7 +896,7 @@
           "to": "ducks",
           "picture": {
             "kind": "drawn",
-            "id": "prince-and-ducks-dance-on-ice"
+            "id": "nice-dog-and-ducks-dance-on-ice"
           }
         },
         {
@@ -911,7 +904,7 @@
           "to": "sing",
           "picture": {
             "kind": "drawn",
-            "id": "prince-and-mice-sing-on-ice"
+            "id": "nice-dog-and-mice-sing-on-ice"
           }
         }
       ]

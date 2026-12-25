@@ -8,6 +8,7 @@
   "spokenName": "a, i, r, and a, r, e.",
   "clearing": "vowels-with-r",
   "example": "chair",
+  "signPicture": "blue-chair",
   "graphemes": [
     "air",
     "are"
@@ -515,13 +516,13 @@
       ],
       "needs": [
         "short-a",
+        "short-vowels",
         "ch",
         "air"
       ],
       "trickyWords": [
         "the",
-        "is",
-        "on"
+        "is"
       ],
       "picture": {
         "kind": "scene",
@@ -572,6 +573,7 @@
         "airplane"
       ],
       "needs": [
+        "short-vowels",
         "a_e",
         "start-blends",
         "joined",
@@ -579,8 +581,7 @@
       ],
       "trickyWords": [
         "the",
-        "is",
-        "in"
+        "is"
       ],
       "picture": {
         "kind": "scene",

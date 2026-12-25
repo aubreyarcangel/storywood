@@ -1,13 +1,13 @@
 {
   "id": "ie",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 47,
   "grade": "2",
   "label": "ie",
   "spokenName": "i and e together.",
   "clearing": "long-vowels",
   "example": "pie",
+  "signPicture": "pie",
   "graphemes": [
     "ie"
   ],
@@ -48,8 +48,8 @@
       "toe": "It has o and e together, and they say oh.",
       "field": "It has i and e together, and they say ee.",
       "fold": "It has o before l, d, so the o says its name.",
-      "chief": "It has i and e together, and they say ee.",
-      "chip": "It has an i, and the i says ih."
+      "shield": "It has i and e together, and they say ee.",
+      "shell": "It has an e, and the e says eh."
     },
     "breakers": {
       "line": "Surprise! A rule breaker! It has i and e, but they say eh. Tap it to hear it.",
@@ -79,7 +79,7 @@
     "field",
     "fields",
     "shield",
-    "chief",
+    "yield",
     "brief",
     "cookie",
     "cookies",
@@ -99,8 +99,8 @@
       "other": "fold"
     },
     {
-      "word": "chief",
-      "other": "chip"
+      "word": "shield",
+      "other": "shell"
     }
   ],
   "closeWords": {
@@ -262,14 +262,14 @@
       ]
     },
     {
-      "word": "chief",
+      "word": "yield",
       "tiles": [
-        "e",
-        "f",
-        "z",
-        "c",
         "i",
-        "h"
+        "m",
+        "d",
+        "e",
+        "y",
+        "l"
       ]
     },
     {
@@ -349,10 +349,10 @@
       "wrong": [
         {
           "from": "pig",
-          "to": "boy",
+          "to": "bee",
           "picture": {
             "kind": "scene",
-            "who": "boy",
+            "who": "bee",
             "relation": "has",
             "place": "pie"
           }
@@ -405,10 +405,10 @@
       "wrong": [
         {
           "from": "cow",
-          "to": "cook",
+          "to": "crow",
           "picture": {
             "kind": "scene",
-            "who": "cook",
+            "who": "crow",
             "relation": "in",
             "place": "field"
           }
@@ -554,15 +554,14 @@
     {
       "id": "ie-5",
       "approval": "approved",
-      "text": "The clown has a red tie.",
+      "text": "The goat has a red tie.",
       "pattern": "ie",
       "patternWords": [
         "tie"
       ],
       "needs": [
         "short-vowels",
-        "ou",
-        "start-blends",
+        "oa",
         "ie"
       ],
       "trickyWords": [
@@ -572,17 +571,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "clown",
+        "who": "goat",
         "relation": "has",
         "place": "red-tie"
       },
       "wrong": [
         {
-          "from": "clown",
-          "to": "king",
+          "from": "goat",
+          "to": "cow",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "cow",
             "relation": "has",
             "place": "red-tie"
           }
@@ -592,7 +591,7 @@
           "to": "green",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "goat",
             "relation": "has",
             "place": "green-tie"
           }
@@ -602,7 +601,7 @@
           "to": "belt",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "goat",
             "relation": "has",
             "place": "red-belt"
           }
@@ -694,10 +693,10 @@
       "wrong": [
         {
           "from": "horse",
-          "to": "nurse",
+          "to": "mouse",
           "picture": {
             "kind": "scene",
-            "who": "nurse",
+            "who": "mouse",
             "relation": "has",
             "place": "blue-tie"
           }
@@ -834,14 +833,14 @@
     {
       "id": "ie-10",
       "approval": "approved",
-      "text": "The goat and the king run in the field.",
+      "text": "The goat and the cow run in the field.",
       "pattern": "ie",
       "patternWords": [
         "field"
       ],
       "needs": [
         "short-vowels",
-        "ng",
+        "ou",
         "oa",
         "ie"
       ],
@@ -851,15 +850,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "goat-and-king-run-in-field"
+        "id": "goat-and-cow-run-in-field"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "cook",
+          "from": "cow",
+          "to": "crow",
           "picture": {
             "kind": "drawn",
-            "id": "goat-and-cook-run-in-field"
+            "id": "goat-and-crow-run-in-field"
           }
         },
         {
@@ -867,7 +866,7 @@
           "to": "sleep",
           "picture": {
             "kind": "drawn",
-            "id": "goat-and-king-sleep-in-field"
+            "id": "goat-and-cow-sleep-in-field"
           }
         },
         {
@@ -875,7 +874,7 @@
           "to": "barn",
           "picture": {
             "kind": "drawn",
-            "id": "goat-and-king-run-in-barn"
+            "id": "goat-and-cow-run-in-barn"
           }
         }
       ]

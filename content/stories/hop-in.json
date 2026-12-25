@@ -2,14 +2,14 @@
   "id": "hop-in",
   "title": "Hop In!",
   "approval": "approved",
-  "source": "Story Time, \"All Aboard!\", the book with hen, fox, bug and bus. Words unchanged; new title, because the old one cannot be read with these patterns.",
+  "source": "Story Time, \"All Aboard!\", the book with hen, fox, bug and bus. Most of the talking was taken out for Storywood; new title, because the old one cannot be read with these patterns.",
   "patterns": ["short-a", "short-vowels"],
-  "trickyWords": ["the", "and", "is", "I", "said", "are"],
+  "trickyWords": ["the", "and", "is", "are", "I"],
   "pages": [
     { "text": "The hen got in the bus.", "picture": "A cheerful hen climbs into a small bright bus" },
     { "text": "The fox got in the bus.", "picture": "A fox takes the seat next to the hen, both smiling" },
     { "text": "The bug ran up. \"Can I get in?\"", "picture": "A tiny bug waves up at the open bus door" },
-    { "text": "\"Yes! Hop in!\" said the hen.", "picture": "The hen holds out a wing to welcome the bug" },
+    { "text": "The hen got up. Yes! The bug can hop in!", "picture": "The hen holds out a wing to welcome the bug" },
     { "text": "The hen, the fox and the bug are in the bus. It is fun!", "picture": "All three friends sing in the bus" }
   ],
   "questions": [

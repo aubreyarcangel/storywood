@@ -566,6 +566,7 @@
         "school"
       ],
       "needs": [
+        "short-vowels",
         "ch",
         "ea",
         "oo",
@@ -576,8 +577,7 @@
       ],
       "trickyWords": [
         "the",
-        "is",
-        "in"
+        "is"
       ],
       "picture": {
         "kind": "scene",

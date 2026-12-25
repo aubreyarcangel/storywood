@@ -534,7 +534,7 @@
         "kind": "scene",
         "who": "candle",
         "relation": "on",
-        "place": "cake"
+        "place": "plain-cake"
       },
       "wrong": [
         {
@@ -544,7 +544,7 @@
             "kind": "scene",
             "who": "candy",
             "relation": "on",
-            "place": "cake"
+            "place": "plain-cake"
           }
         },
         {
@@ -554,7 +554,7 @@
             "kind": "scene",
             "who": "coin",
             "relation": "on",
-            "place": "cake"
+            "place": "plain-cake"
           }
         },
         {

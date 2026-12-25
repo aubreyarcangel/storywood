@@ -1,13 +1,13 @@
 {
   "id": "y_eye",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 33,
   "grade": "1",
   "label": "my",
   "spokenName": "y at the end.",
   "clearing": "long-vowels",
   "example": "fly",
+  "signPicture": "fly",
   "graphemes": [
     "y"
   ],
@@ -24,6 +24,33 @@
   },
   "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "my",
+        "letters": "y",
+        "put": "Drag the y into the gap."
+      },
+      {
+        "word": "fly",
+        "letters": "y",
+        "put": "Drag the y into the gap."
+      }
+    ],
+    "hint": "At the end of a short word, y says I.",
+    "why": {
+      "my": "The y is at the end, so it says I.",
+      "me": "The e is at the end, so it says its name.",
+      "by": "The y is at the end, so it says I.",
+      "be": "The e is at the end, so it says its name.",
+      "try": "The y is at the end, so it says I.",
+      "tree": "It has e and e together, and they say ee.",
+      "fry": "The y is at the end, so it says I.",
+      "free": "It has e and e together, and they say ee."
+    },
+    "breakers": null
+  },
   "sounds": [
     "igh"
   ],

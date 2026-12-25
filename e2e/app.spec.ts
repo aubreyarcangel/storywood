@@ -1,6 +1,7 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
+import starts from '../src/voice/smooth.json' with { type: 'json' }
 import { makeWords } from './play'
 
 test('the app opens on an iPad that stops at Safari 15', async ({ page }) => {
@@ -43,17 +44,99 @@ test('the wood shows only the grades that are on, and remembers them for each ch
   await expect(grade('Second grade')).toHaveAttribute('aria-pressed', 'true')
 })
 
+/** Two taps in one place as a child makes them. `dblclick` is so fast that the next screen has not opened yet. */
+async function tapTwice(page: Page, name: string) {
+  const button = page.getByRole('button', { name })
+  await button.click({ trial: true })
+  const { x, y, width, height } = (await button.boundingBox())!
+  await page.mouse.click(x + width / 2, y + height / 2)
+  await page.waitForTimeout(150)
+  await page.mouse.click(x + width / 2, y + height / 2)
+}
+
+test('the second tap of a double tap does nothing on the screen that opens', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  const kindergarten = page.getByRole('button', { name: 'Kindergarten' })
+  for (const place of ['Short vowels', 'Treehouse']) {
+    await page.getByRole('button', { name: place }).click()
+    await tapTwice(page, 'Back to the wood')
+    await expect(kindergarten).toHaveAttribute('aria-pressed', 'true')
+    await page.waitForTimeout(600)
+    await expect(kindergarten).toHaveAttribute('aria-pressed', 'true')
+  }
+  // The clearing opens, and nothing in it is chosen.
+  await tapTwice(page, 'Short vowels')
+  await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
+  await page.waitForTimeout(600)
+  await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
+  await expect(page.locator('[aria-pressed="true"]')).toHaveCount(0)
+})
+
+test('a double tap on a name does nothing in the wood, which can open without a new address', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await addChild(page, 'Ben')
+  // Ben goes, so nobody is chosen and the wood asks who is reading.
+  await page.goto('/#/grown-ups')
+  await page.getByRole('listitem').filter({ hasText: 'Ben' }).getByRole('button', { name: 'Remove' }).click()
+  await page.getByLabel('Type “remove”').fill('remove')
+  await page.getByRole('button', { name: 'Remove Ben' }).click()
+  await page.goto('/#/')
+  const cover = page.locator('.arriving')
+  await expect(page.getByRole('button', { name: 'Ada' })).toBeVisible()
+  await expect(cover).toHaveCount(0)
+  await page.getByRole('button', { name: 'Ada' }).click()
+  await expect(page.getByRole('button', { name: 'Treehouse' })).toBeVisible()
+  await expect(cover).toHaveCount(1)
+  await expect(cover).toHaveCount(0)
+})
+
 test('a child goes from the wood to a pattern, taps its word and comes back', async ({ page }) => {
   const voice = await giveVoice(page)
   await addChild(page, 'Ada')
   await page.getByRole('button', { name: 'Short vowels' }).click()
   await expect(page.getByTestId('lantern')).toBeVisible()
-  await page.getByRole('button', { name: 'Short a' }).click()
+  const nest = page.getByRole('button', { name: 'Short a.' })
+  const other = page.getByRole('button', { name: 'Short e, i, o and u.' })
+  // The first tap says its name and an example. Only a second tap on the same nest opens it.
+  await nest.click()
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Short a.', 'hat'])
+  await other.click()
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Short e, i, o and u.', 'bug'])
+  await expect(other).toHaveAttribute('aria-pressed', 'true')
+  await expect(nest).toHaveAttribute('aria-pressed', 'false')
+  // A double tap only says the name.
+  await nest.dblclick()
+  await expect(page).toHaveURL(/#\/clearing\/short-vowels/)
+  await page.waitForTimeout(500)
+  await nest.click()
   await makeWords(page)
   await page.getByRole('button', { name: 'cat', exact: true }).click()
-  await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual(['/k/', '/a/', '/t/', 'cat'])
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['/k-a-t/', 'cat'])
   await page.getByRole('button', { name: 'Back to the wood' }).click()
   await expect(page.getByRole('heading', { name: 'Short vowels' })).toBeVisible()
   await page.getByRole('button', { name: 'Back to the wood' }).click()
   await expect(page.getByRole('heading', { name: 'Storywood' })).toBeVisible()
+})
+
+test('letters light as their sounds start, and stay lit', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/pattern/a_e')
+  const word = page.locator('.lesson-words').getByRole('button', { name: 'cake', exact: true })
+  const lit = async () => (await word.locator('[data-sounding]').allTextContents()).join('')
+  const [, vowel = 0, last = 0] = starts['smooth/k-ay-k']!
+  await makeWords(page)
+
+  await voice.stopAt(0)
+  await word.click()
+  await expect.poll(lit).toBe('c')
+  // The quiet e lights with the a, before the k.
+  await voice.stopAt(vowel + 10)
+  await expect.poll(lit).toBe('cae')
+  await voice.stopAt(last + 10)
+  await expect.poll(lit).toBe('cake')
+  await voice.stopAt(null)
+  await expect.poll(lit).toBe('')
+  expect((await voice.spoken()).slice(-2)).toEqual(['/k-ay-k/', 'cake'])
 })

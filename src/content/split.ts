@@ -32,7 +32,10 @@ export const beatStarts = ({ parts, secondWordAt, beatsAt = [] }: Word): number[
   [secondWordAt, ...beatsAt].flatMap((at) => (at === undefined ? [] : (parts[at]?.at[0] ?? [])))
 
 /** Whether a part repeats the sound just before it, across a split: the second b of *rabbit*. Sounding the word out says it once. */
-export const isSaidAlready = ({ parts, beatsAt = [] }: Word, index: number): boolean => beatsAt.includes(index) && parts[index]?.sound === parts[index - 1]?.sound
+const isSaidAlready = ({ parts, beatsAt = [] }: Word, index: number): boolean => beatsAt.includes(index) && parts[index]?.sound === parts[index - 1]?.sound
+
+/** The places in `parts` of what the voice says when it sounds a word out: all of them, but for the second b of *rabbit*. */
+export const partsSaid = (word: Word): number[] => word.parts.map((_, index) => index).filter((index) => !isSaidAlready(word, index))
 
 /** The places between letters where a child may try to split a word. None is inside one spelling, such as the sh of *starfish*. */
 export const placesToTry = ({ text, parts }: Word): number[] =>

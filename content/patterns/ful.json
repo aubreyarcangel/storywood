@@ -804,6 +804,7 @@
       ],
       "needs": [
         "short-a",
+        "short-vowels",
         "ou",
         "ch",
         "ai",
@@ -813,8 +814,7 @@
         "ful"
       ],
       "trickyWords": [
-        "the",
-        "in"
+        "the"
       ],
       "picture": {
         "kind": "drawn",

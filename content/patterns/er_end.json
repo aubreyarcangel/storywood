@@ -567,14 +567,14 @@
         "sailor"
       ],
       "needs": [
+        "short-vowels",
         "ai",
         "oa",
         "er_end"
       ],
       "trickyWords": [
         "the",
-        "is",
-        "in"
+        "is"
       ],
       "picture": {
         "kind": "scene",
@@ -688,8 +688,7 @@
       ],
       "trickyWords": [
         "the",
-        "is",
-        "in"
+        "is"
       ],
       "picture": {
         "kind": "scene",
@@ -808,8 +807,7 @@
       ],
       "trickyWords": [
         "the",
-        "is",
-        "on"
+        "is"
       ],
       "picture": {
         "kind": "scene",

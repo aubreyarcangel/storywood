@@ -1,13 +1,13 @@
 {
   "id": "or",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 36,
   "grade": "1",
   "label": "or",
   "spokenName": "o and r together.",
   "clearing": "vowels-with-r",
   "example": "corn",
+  "signPicture": "corn",
   "graphemes": [
     "or"
   ],
@@ -22,11 +22,31 @@
       "horse"
     ]
   },
-  "ruleBreakers": [
-    "word",
-    "work"
-  ],
+  "ruleBreakers": [],
   "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "cod",
+        "word": "cord",
+        "put": "Drag the r in, after the o.",
+        "away": "Take the r away."
+      }
+    ],
+    "hint": "o and r together say or.",
+    "why": {
+      "cord": "It has o and r together, and they say or.",
+      "cod": "It has o with no r, so the o says ah.",
+      "port": "It has o and r together, and they say or.",
+      "pot": "It has o with no r, so the o says ah.",
+      "sport": "It has o and r together, and they say or.",
+      "spot": "It has o with no r, so the o says ah.",
+      "stork": "It has o and r together, and they say or.",
+      "stock": "It has o with no r, so the o says ah."
+    },
+    "breakers": null
+  },
   "sounds": [
     "or"
   ],
@@ -549,14 +569,14 @@
     {
       "id": "or-5",
       "approval": "approved",
-      "text": "The king has a horn.",
+      "text": "The crow has a horn.",
       "pattern": "or",
       "patternWords": [
         "horn"
       ],
       "needs": [
-        "short-vowels",
-        "ng",
+        "start-blends",
+        "ow",
         "or"
       ],
       "trickyWords": [
@@ -566,17 +586,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "crow",
         "relation": "has",
         "place": "horn"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "queen",
+          "from": "crow",
+          "to": "cow",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "cow",
             "relation": "has",
             "place": "horn"
           }
@@ -586,19 +606,19 @@
           "to": "corn",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "crow",
             "relation": "has",
             "place": "corn"
           }
         },
         {
           "from": "horn",
-          "to": "ham",
+          "to": "hat",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "crow",
             "relation": "has",
-            "place": "ham"
+            "place": "hat"
           }
         }
       ]
@@ -850,10 +870,10 @@
       "wrong": [
         {
           "from": "pig",
-          "to": "kid",
+          "to": "cub",
           "picture": {
             "kind": "drawn",
-            "id": "kid-can-sort-socks-for-horse"
+            "id": "cub-can-sort-socks-for-horse"
           }
         },
         {

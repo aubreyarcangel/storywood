@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react'
-import type { Make, Pattern } from '../../content/types'
+import type { Make, Pattern, Word } from '../../content/types'
 import { partsTaught } from '../../content/uses'
 import { HearButton } from '../../ui/HearButton'
 import { Tile } from '../../ui/Tile'
@@ -9,16 +9,22 @@ import { makeTurns, type Turn } from './makeTurns'
 interface Props {
   pattern: Pattern
   makes: readonly Make[]
+  onMade: (word: Word) => void
   onDone: () => void
 }
 
 /** The child makes the change that the lesson is about, and hears what it does. There is no wrong answer here. */
-export function MakeStep({ pattern, makes, onDone }: Props) {
+export function MakeStep({ pattern, makes, onMade, onDone }: Props) {
   const [turns] = useState(() => makeTurns(makes, pattern))
   const [at, setAt] = useState(0)
   const turn = turns[at]
   if (!turn) return null
-  return <TurnScreen key={at} turn={turn} lit={pattern} onDone={() => (at + 1 < turns.length ? setAt(at + 1) : onDone())} />
+  function finishTurn({ does, make }: Turn) {
+    if (does === 'put') onMade(make.word)
+    if (at + 1 < turns.length) setAt(at + 1)
+    else onDone()
+  }
+  return <TurnScreen key={at} turn={turn} lit={pattern} onDone={() => finishTurn(turn)} />
 }
 
 function TurnScreen({ turn: { make, does, says }, lit, onDone }: { turn: Turn; lit: Pattern; onDone: () => void }) {

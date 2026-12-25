@@ -8,21 +8,27 @@ export type Route =
   /** `id` is the pattern to start with, when the child came from one. */
   | { place: 'sentences'; id?: string }
   | { place: 'treehouse' }
+  /** The words a child has made: every page, or one pattern's. */
+  | { place: 'words'; id?: string }
   | { place: 'story'; id: string }
   /** The later checks of one pattern. */
   | { place: 'check'; id: string }
+  /** Questions from several finished patterns. */
+  | { place: 'mix' }
   | { place: 'starting-check' }
   | { place: 'children' }
   | { place: 'grown-ups' }
+  /** The reading sheets to print, or one pattern's. */
+  | { place: 'sheets'; id?: string }
 
 export function parseRoute(hash: string): Route {
   const [place, id] = hash.replace(/^#\/?/, '').split('/')
   if (place === 'clearing' && id) return { place, id }
   if (place === 'pattern' && id) return { place, id }
   if (place === 'story' && id) return { place, id }
-  if (place === 'sentences') return id ? { place, id } : { place }
+  if (place === 'sentences' || place === 'words' || place === 'sheets') return id ? { place, id } : { place }
   if (place === 'check' && id) return { place, id }
-  if (place === 'treehouse' || place === 'starting-check' || place === 'children' || place === 'grown-ups') return { place }
+  if (place === 'treehouse' || place === 'mix' || place === 'starting-check' || place === 'children' || place === 'grown-ups') return { place }
   return { place: 'wood' }
 }
 

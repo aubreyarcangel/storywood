@@ -155,6 +155,15 @@ describe('saving on the device', () => {
     },
   )
 
+  it('keeps a second damaged file beside the first', () => {
+    const { kept, open } = device()
+    for (const text of ['first', 'second', 'second']) {
+      kept.set('storywood', text)
+      expect(open().getState().problem).toBe('damaged')
+    }
+    expect(Object.fromEntries(kept)).toEqual({ storywood: 'second', 'storywood-damaged': 'first', 'storywood-damaged-2': 'second' })
+  })
+
   it('never writes over a file from a newer app', () => {
     const { open, kept } = device()
     const text = '{"app":"storywood","version":2}'

@@ -56,7 +56,7 @@
       "bake": "Nothing is added at the end."
     },
     "breakers": {
-      "line": "Surprise! Rule breakers! They end with e and r, but they are not people. Tap each word to hear it.",
+      "line": "Surprise! Rule breakers! They end with e and r, but they don't tell who does it. Tap each word to hear it.",
       "words": {
         "winter": [],
         "letter": [],
@@ -391,6 +391,7 @@
         "farmer"
       ],
       "needs": [
+        "short-vowels",
         "ar",
         "tiger",
         "er_est",
@@ -398,8 +399,7 @@
       ],
       "trickyWords": [
         "the",
-        "is",
-        "in"
+        "is"
       ],
       "picture": {
         "kind": "scene",
@@ -450,19 +450,18 @@
       ],
       "needs": [
         "short-a",
+        "short-vowels",
         "end-blends",
         "ai",
         "er",
         "rabbit",
         "tiger",
         "er_est",
-        "er_end",
         "er_who"
       ],
       "trickyWords": [
         "the",
-        "is",
-        "on"
+        "is"
       ],
       "picture": {
         "kind": "scene",
@@ -527,7 +526,7 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "teacher",
+        "who": "plain-teacher",
         "relation": "has",
         "place": "red-book"
       },
@@ -547,7 +546,7 @@
           "to": "green",
           "picture": {
             "kind": "scene",
-            "who": "teacher",
+            "who": "plain-teacher",
             "relation": "has",
             "place": "green-book"
           }
@@ -557,7 +556,7 @@
           "to": "boot",
           "picture": {
             "kind": "scene",
-            "who": "teacher",
+            "who": "plain-teacher",
             "relation": "has",
             "place": "red-boot"
           }
@@ -933,14 +932,14 @@
         "a_e",
         "end-blends",
         "ai",
+        "or",
         "tiger",
         "er_est",
         "er_who"
       ],
       "trickyWords": [
         "the",
-        "a",
-        "for"
+        "a"
       ],
       "picture": {
         "kind": "drawn",

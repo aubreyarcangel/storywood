@@ -321,6 +321,7 @@
       ],
       "needs": [
         "short-a",
+        "short-vowels",
         "sh",
         "i_e",
         "open",
@@ -330,7 +331,6 @@
       ],
       "trickyWords": [
         "a",
-        "in",
         "the"
       ],
       "picture": {

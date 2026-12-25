@@ -1,7 +1,9 @@
+import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
+import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
-import { makeWords } from './play'
+import { fillWordBook, makeWords, madeEveryShortA } from './play'
 import { expectReadable } from './readable'
 
 /** What Safari leaves for a page on each device, from an iPad mini on its side to the smallest phone. */
@@ -30,6 +32,7 @@ const padLikeAnIPad = (page: Page) =>
  * or is a button whose picture is squeezed small. It pads the page's buttons as an iPad does first.
  */
 const layoutProblems = async (page: Page) => {
+  await arrived(page)
   await padLikeAnIPad(page)
   return page.evaluate(() => {
     const problems: string[] = []
@@ -49,6 +52,9 @@ const layoutProblems = async (page: Page) => {
       if (el.matches('button') && getComputedStyle(el).appearance !== 'none') problems.push(`${name} keeps Safari's own button look`)
       const picture = el.querySelector('img')?.getBoundingClientRect()
       if (picture && picture.width < box.width / 2) problems.push(`${name} has a picture too small to see`)
+    }
+    for (const word of document.querySelectorAll('.word-page .sounded-word')) {
+      if (word.getBoundingClientRect().width > word.closest('li')!.getBoundingClientRect().width) problems.push(`${word.textContent} runs into the next word`)
     }
     scrollTo(0, start)
     return problems
@@ -107,8 +113,57 @@ for (const { name, ...size } of SCREENS) {
     // The longest letters that a child drags in a lesson, first beside the board and then on it.
     await page.goto('/#/pattern/ing_end')
     await makeWords(page, (name) => look(`${name}: jumping`))
+    await fillWordBook(page)
+    for (const place of ['#/words', '#/words/short-vowels', '#/words/ing_end', '#/treehouse']) {
+      await page.goto(`/${place}`)
+      await page.waitForTimeout(400)
+      await look(`${place}, with words`)
+    }
   })
 }
+
+test('every lesson name fits its sign, and the longest fits the lesson', async ({ page }, info) => {
+  test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own sizes, so once in each engine is enough')
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  const clearings = new Set(readdirSync('content/patterns').map((file) => (JSON.parse(readFileSync(`content/patterns/${file}`, 'utf8')) as { clearing: string }).clearing))
+  for (const { name, width, height } of SCREENS) {
+    await page.setViewportSize({ width, height })
+    for (const clearing of clearings) {
+      await page.goto(`/#/clearing/${clearing}`)
+      await expect(page.locator('.tile-label').first()).toBeVisible()
+      const problems = () => page.evaluate(() => {
+        const signs = [...document.querySelectorAll('.tile-label')].map((label) => ({
+          name: label.textContent!,
+          words: label.getBoundingClientRect(),
+          picture: label.parentElement!.querySelector('image')?.getBoundingClientRect(),
+          sign: label.parentElement!.parentElement!.querySelector(':scope > .ring:has(+ g > .tile-label)')!.getBoundingClientRect(),
+        }))
+        return signs.flatMap(({ name, words, picture, sign }, i) => [
+          ...(sign.left < 0 || sign.right > innerWidth ? [`${name} runs off the screen`] : []),
+          ...(words.left < sign.left || words.right > sign.right ? [`${name} runs off its sign`] : []),
+          ...(picture && (picture.left < sign.left || picture.right > words.left) ? [`${name} touches its picture`] : []),
+          ...signs.slice(i + 1).filter((other) => sign.left < other.sign.right && other.sign.left < sign.right && sign.top < other.sign.bottom && other.sign.top < sign.bottom).map((other) => `${name} touches ${other.name}`),
+        ])
+      })
+      // The wood is drawn again after the screen changes size.
+      await expect.poll(problems, { message: `${clearing} on: ${name}` }).toEqual([])
+    }
+  }
+  await page.goto('/#/pattern/old')
+  await makeWords(page)
+  for (const { name, width, height } of SCREENS) {
+    await page.setViewportSize({ width, height })
+    const fits = await page.locator('.pattern-letters').evaluate((letters) => {
+      const box = letters.getBoundingClientRect()
+      const words = document.createRange()
+      words.selectNodeContents(letters)
+      const lines = [...words.getClientRects()]
+      return box.left >= 0 && box.right <= innerWidth && lines.length === 1 && lines[0]!.left >= box.left && lines[0]!.right <= box.right
+    })
+    expect(fits, name).toBe(true)
+  }
+})
 
 test('turning the iPad keeps the child where they are', async ({ page }) => {
   await giveVoice(page)
@@ -235,6 +290,7 @@ test('while the iPad holds the sound back, a quick tap or a drag asks again and 
 
 test('after coming back in silence, a letter tile can be dragged again after one try', async ({ page }) => {
   const voice = await giveVoice(page)
+  await madeEveryShortA(page)
   await page.addInitScript(() => (Math.random = () => 0.999))
   await firstQuestion(page, voice)
   while (!(await page.locator('.tile').first().isVisible())) {
@@ -327,11 +383,12 @@ test('the first tap plays the recorded sounds, one after another', async ({ page
     }
   })
   await page.goto('/#/pattern/short-a')
+  await arrived(page)
   // Safari gives no sound before the first tap, so the button to hear it glows.
   await page.getByRole('button', { name: 'Hear it again' }).tap({ force: true })
   await makeWords(page)
   await page.getByRole('button', { name: 'cat', exact: true }).tap()
-  await expect.poll(async () => (await page.evaluate(() => (window as unknown as { played: string[] }).played)).slice(-4)).toEqual(['sound/k', 'sound/a', 'sound/t', 'word/cat'])
+  await expect.poll(async () => (await page.evaluate(() => (window as unknown as { played: string[] }).played)).slice(-2)).toEqual(['smooth/k-a-t', 'word/cat'])
 })
 
 test('it can be added to the home screen as an app of its own', async ({ page, request }) => {

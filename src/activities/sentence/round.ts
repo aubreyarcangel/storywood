@@ -1,5 +1,5 @@
 import type { PatternId, Picture, Sentence } from '../../content/types'
-import type { TrickyWord } from '../../content/spellings'
+import { wordsToShow, type WordToShow } from '../../content/meanings'
 import type { RecordEvent } from '../../record'
 import { shuffle } from '../shuffle'
 
@@ -20,8 +20,8 @@ export interface Round {
   /** False when it was offered for reading with a grown-up. */
   ready: boolean
   phase: 'tricky-words' | 'reading' | 'choosing' | 'done'
-  /** Tricky words still to be taught, first one showing. */
-  toTeach: readonly TrickyWord[]
+  /** Tricky words still to be taught, and words to explain, first one showing. */
+  toTeach: readonly WordToShow[]
   choices: readonly Choice[]
   /** Indexes into `choices` that were picked and are wrong. */
   faded: readonly number[]
@@ -46,7 +46,7 @@ export interface StartRound {
 }
 
 export function startRound({ sentence, ready, taught, random }: StartRound): Round {
-  const toTeach = sentence.trickyWords.filter(({ word }) => !taught.has(word.text))
+  const toTeach = wordsToShow(sentence).filter(({ word }) => !taught.has(word.text))
   const choices: Choice[] = [
     { picture: sentence.picture, meaning: sentence.text },
     ...sentence.wrong.map(({ from, to, picture }) => ({
@@ -114,7 +114,7 @@ export function answerOf(round: Round, patternsIn: (word: string) => PatternId[]
     // The question is on the screen, not in the voice, so there is always a right or wrong to report.
     answer: firstAnswer.misread === undefined ? 'right' : 'missed',
     misread: firstAnswer.misread === undefined ? [] : patternsIn(firstAnswer.misread),
-    helped: [...new Set(heard.flatMap(patternsIn))],
+    helped: [...new Set(heard.flatMap((word) => patternsIn(word)))],
     withGrownUp: !ready,
   }
 }

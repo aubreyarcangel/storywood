@@ -8,12 +8,14 @@ interface WrittenPattern {
   id: string
   approval: string
   waitsFor?: string
+  partOf?: string
   order: number
   grade: string
   clearing: string
   label: string
   spokenName: string
   example: string
+  signPicture?: string
   graphemes: string[]
   /** For a pattern that is only ever at one end of a word, such as the fr of *frog*. */
   where?: string
@@ -22,6 +24,7 @@ interface WrittenPattern {
   splitsWords?: string
   sounds: string[]
   lesson: { lines: string[]; words: string[] }
+  words: string[]
   pairs: { word: string; other: string }[]
   closeWords?: { approval: string; sets: { word: string; others: string[] }[] }
   otherSound: { line: string; words: string[] } | null
@@ -94,14 +97,17 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   id: pattern.id,
   approval: approval(pattern.approval),
   ...(pattern.waitsFor && { waitsFor: oneOf(['pictures'], pattern.waitsFor) }),
+  ...(pattern.partOf && { partOf: pattern.partOf }),
   clearing: oneOf(CLEARINGS, pattern.clearing),
   grade: oneOf(GRADES, pattern.grade),
   label: pattern.label,
   spokenName: pattern.spokenName,
   example: spelled(pattern.example),
+  ...(pattern.signPicture && { signPicture: pattern.signPicture }),
   spellings: { graphemes: pattern.graphemes, ...(pattern.where && { where: oneOf(['start', 'end'], pattern.where) }), ...(pattern.joinsWords && { joinsWords: true }), ...(pattern.splitsWords && { splitsWords: oneOf(['rabbit', 'tiger'], pattern.splitsWords) }) },
   sounds: pattern.sounds.map((sound) => oneOf(Object.keys(SOUNDS) as SoundId[], sound)),
   lesson: { lines: pattern.lesson.lines, words: pattern.lesson.words.map(spelled) },
+  words: pattern.words.map(spelled),
   pairs: pattern.pairs.map(({ word, other }) => ({ word: spelled(word), other: spelled(other) })),
   closeWords: {
     approval: approval(pattern.closeWords?.approval ?? 'draft'),

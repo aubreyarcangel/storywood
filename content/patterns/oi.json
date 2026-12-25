@@ -1,26 +1,26 @@
 {
   "id": "oi",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 43,
   "grade": "2",
   "label": "oi oy",
   "spokenName": "o, i, and o, y.",
   "clearing": "gliding-vowels",
   "example": "coin",
+  "signPicture": "coin",
   "graphemes": [
     "oi",
     "oy"
   ],
-  "source": "Spell Book, where the owner approved it, without spoil. New here: joining, pointing, coins, foil, cowboy, two word pairs, three chains and the sentences",
+  "source": "Spell Book, where the owner approved it, without spoil. New here: joining, pointing, coins, foil, oink, two word pairs, three chains and the sentences",
   "lesson": {
     "lines": [
-      "o and i say oy, as in coin. At the end, o and y say oy: boy."
+      "o and i say oy, as in coin. At the end, o and y say oy: toy."
     ],
     "words": [
       "coin",
       "toy",
-      "boy"
+      "point"
     ]
   },
   "ruleBreakers": [],
@@ -34,7 +34,7 @@
         "put": "Drag the o and i into the gap."
       },
       {
-        "word": "boy",
+        "word": "toy",
         "letters": "oy",
         "put": "Drag the o and y into the gap."
       }
@@ -58,6 +58,7 @@
   "words": [
     "coin",
     "coins",
+    "oink",
     "oil",
     "boil",
     "soil",
@@ -66,13 +67,10 @@
     "joining",
     "point",
     "pointing",
-    "boy",
-    "boys",
     "toy",
     "toys",
     "joy",
-    "enjoy",
-    "cowboy"
+    "enjoy"
   ],
   "pairs": [
     {
@@ -125,10 +123,6 @@
     {
       "start": "toy",
       "steps": [
-        {
-          "word": "boy",
-          "decoy": "d"
-        },
         {
           "word": "joy",
           "decoy": "v"
@@ -267,22 +261,13 @@
       ]
     },
     {
-      "word": "boy",
+      "word": "oink",
       "tiles": [
-        "b",
-        "k",
+        "n",
         "o",
-        "y"
-      ]
-    },
-    {
-      "word": "boys",
-      "tiles": [
-        "y",
-        "s",
-        "b",
+        "k",
         "m",
-        "o"
+        "i"
       ]
     },
     {
@@ -323,31 +308,19 @@
         "j",
         "m"
       ]
-    },
-    {
-      "word": "cowboy",
-      "tiles": [
-        "o",
-        "g",
-        "y",
-        "w",
-        "c",
-        "o",
-        "b"
-      ]
     }
   ],
   "sentences": [
     {
       "id": "oi-1",
       "approval": "approved",
-      "text": "The boy has a coin.",
+      "text": "The goat has a coin.",
       "pattern": "oi",
       "patternWords": [
-        "boy",
         "coin"
       ],
       "needs": [
+        "oa",
         "oi"
       ],
       "trickyWords": [
@@ -357,17 +330,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "boy",
+        "who": "goat",
         "relation": "has",
         "place": "coin"
       },
       "wrong": [
         {
-          "from": "boy",
-          "to": "bee",
+          "from": "goat",
+          "to": "goose",
           "picture": {
             "kind": "scene",
-            "who": "bee",
+            "who": "goose",
             "relation": "has",
             "place": "coin"
           }
@@ -377,7 +350,7 @@
           "to": "corn",
           "picture": {
             "kind": "scene",
-            "who": "boy",
+            "who": "goat",
             "relation": "has",
             "place": "corn"
           }
@@ -387,7 +360,7 @@
           "to": "cake",
           "picture": {
             "kind": "scene",
-            "who": "boy",
+            "who": "goat",
             "relation": "has",
             "place": "cake"
           }
@@ -453,14 +426,13 @@
     {
       "id": "oi-3",
       "approval": "approved",
-      "text": "The boy is on the bike.",
+      "text": "The toy box is on the rug.",
       "pattern": "oi",
       "patternWords": [
-        "boy"
+        "toy"
       ],
       "needs": [
         "short-vowels",
-        "i_e",
         "oi"
       ],
       "trickyWords": [
@@ -469,37 +441,37 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "boy",
+        "who": "toybox",
         "relation": "on",
-        "place": "bike"
+        "place": "rug"
       },
       "wrong": [
         {
-          "from": "boy",
-          "to": "bee",
+          "from": "toy",
+          "to": "gift",
           "picture": {
             "kind": "scene",
-            "who": "bee",
+            "who": "gift",
             "relation": "on",
-            "place": "bike"
+            "place": "rug"
           }
         },
         {
-          "from": "boy",
-          "to": "bird",
+          "from": "box",
+          "to": "ship",
           "picture": {
             "kind": "scene",
-            "who": "bird",
+            "who": "ship",
             "relation": "on",
-            "place": "bike"
+            "place": "rug"
           }
         },
         {
-          "from": "bike",
+          "from": "rug",
           "to": "bed",
           "picture": {
             "kind": "scene",
-            "who": "boy",
+            "who": "toybox",
             "relation": "on",
             "place": "bed"
           }
@@ -678,16 +650,13 @@
     {
       "id": "oi-7",
       "approval": "approved",
-      "text": "The cowboy has a red hat.",
+      "text": "The dog has a toy box.",
       "pattern": "oi",
       "patternWords": [
-        "cowboy"
+        "toy"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
-        "ou",
-        "joined",
         "oi"
       ],
       "trickyWords": [
@@ -697,39 +666,39 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "cowboy",
+        "who": "dog",
         "relation": "has",
-        "place": "red-hat"
+        "place": "toybox"
       },
       "wrong": [
         {
-          "from": "cowboy",
-          "to": "cow",
+          "from": "dog",
+          "to": "frog",
           "picture": {
             "kind": "scene",
-            "who": "cow",
+            "who": "frog",
             "relation": "has",
-            "place": "red-hat"
+            "place": "toybox"
           }
         },
         {
-          "from": "cowboy",
-          "to": "clown",
+          "from": "toy",
+          "to": "gift",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "dog",
             "relation": "has",
-            "place": "red-hat"
+            "place": "gift"
           }
         },
         {
-          "from": "red",
-          "to": "green",
+          "from": "box",
+          "to": "ship",
           "picture": {
             "kind": "scene",
-            "who": "cowboy",
+            "who": "dog",
             "relation": "has",
-            "place": "green-hat"
+            "place": "ship"
           }
         }
       ]
@@ -794,14 +763,14 @@
     {
       "id": "oi-9",
       "approval": "approved",
-      "text": "The boy and the goose point at the moon.",
+      "text": "The fox and the goose point at the moon.",
       "pattern": "oi",
       "patternWords": [
-        "boy",
         "point"
       ],
       "needs": [
         "short-a",
+        "short-vowels",
         "end-blends",
         "oo",
         "oi"
@@ -812,23 +781,23 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "boy-and-goose-point-at-moon"
+        "id": "fox-and-goose-point-at-moon"
       },
       "wrong": [
         {
-          "from": "boy",
-          "to": "girl",
+          "from": "fox",
+          "to": "frog",
           "picture": {
             "kind": "drawn",
-            "id": "girl-and-goose-point-at-moon"
+            "id": "frog-and-goose-point-at-moon"
           }
         },
         {
-          "from": "goose",
-          "to": "goat",
+          "from": "point",
+          "to": "jump",
           "picture": {
             "kind": "drawn",
-            "id": "boy-and-goat-point-at-moon"
+            "id": "fox-and-goose-jump-at-moon"
           }
         },
         {
@@ -836,7 +805,7 @@
           "to": "star",
           "picture": {
             "kind": "drawn",
-            "id": "boy-and-goose-point-at-star"
+            "id": "fox-and-goose-point-at-star"
           }
         }
       ]
@@ -844,18 +813,15 @@
     {
       "id": "oi-10",
       "approval": "approved",
-      "text": "The cowboy can join the king in the pool.",
+      "text": "The goat can join the goose in the pool.",
       "pattern": "oi",
       "patternWords": [
-        "cowboy",
         "join"
       ],
       "needs": [
         "short-a",
         "short-vowels",
-        "ou",
-        "ng",
-        "joined",
+        "oa",
         "oo",
         "oi"
       ],
@@ -864,23 +830,23 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "cowboy-can-join-king-in-pool"
+        "id": "goat-can-join-goose-in-pool"
       },
       "wrong": [
         {
-          "from": "cowboy",
-          "to": "cow",
+          "from": "join",
+          "to": "feed",
           "picture": {
             "kind": "drawn",
-            "id": "cow-can-join-king-in-pool"
+            "id": "goat-can-feed-goose-in-pool"
           }
         },
         {
-          "from": "king",
-          "to": "queen",
+          "from": "goose",
+          "to": "moose",
           "picture": {
             "kind": "drawn",
-            "id": "cowboy-can-join-queen-in-pool"
+            "id": "goat-can-join-moose-in-pool"
           }
         },
         {
@@ -888,7 +854,7 @@
           "to": "car",
           "picture": {
             "kind": "drawn",
-            "id": "cowboy-can-join-king-in-car"
+            "id": "goat-can-join-goose-in-car"
           }
         }
       ]

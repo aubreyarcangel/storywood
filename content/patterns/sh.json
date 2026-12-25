@@ -7,6 +7,7 @@
   "spokenName": "s and h together.",
   "clearing": "two-letters-one-sound",
   "example": "ship",
+  "signPicture": "ship",
   "graphemes": [
     "sh"
   ],
@@ -415,7 +416,7 @@
     {
       "id": "sh-3",
       "approval": "approved",
-      "text": "The ham is in the dish.",
+      "text": "The yam is in the dish.",
       "pattern": "sh",
       "patternWords": [
         "dish"
@@ -431,23 +432,23 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "ham",
+        "who": "yam",
         "relation": "in",
         "place": "dish"
       },
       "wrong": [
         {
-          "from": "ham",
-          "to": "yam",
+          "from": "yam",
+          "to": "jam",
           "picture": {
             "kind": "scene",
-            "who": "yam",
+            "who": "jam",
             "relation": "in",
             "place": "dish"
           }
         },
         {
-          "from": "ham",
+          "from": "yam",
           "to": "shell",
           "picture": {
             "kind": "scene",
@@ -461,7 +462,7 @@
           "to": "pan",
           "picture": {
             "kind": "scene",
-            "who": "ham",
+            "who": "yam",
             "relation": "in",
             "place": "pan"
           }
@@ -695,13 +696,12 @@
     {
       "id": "sh-8",
       "approval": "approved",
-      "text": "The man has a red dish.",
+      "text": "The pig has a red dish.",
       "pattern": "sh",
       "patternWords": [
         "dish"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "sh"
       ],
@@ -712,13 +712,13 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "man",
+        "who": "pig",
         "relation": "has",
         "place": "red-dish"
       },
       "wrong": [
         {
-          "from": "man",
+          "from": "pig",
           "to": "hen",
           "picture": {
             "kind": "scene",
@@ -732,7 +732,7 @@
           "to": "fish",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "pig",
             "relation": "has",
             "place": "red-fish"
           }
@@ -742,7 +742,7 @@
           "to": "ship",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "pig",
             "relation": "has",
             "place": "red-ship"
           }

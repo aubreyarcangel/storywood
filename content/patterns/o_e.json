@@ -6,7 +6,8 @@
   "label": "o_e",
   "spokenName": "Magic e, with o.",
   "clearing": "magic-e",
-  "example": "hope",
+  "example": "rose",
+  "signPicture": "rose",
   "graphemes": [
     "o_e"
   ],
@@ -579,10 +580,10 @@
       "wrong": [
         {
           "from": "hen",
-          "to": "man",
+          "to": "dog",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "dog",
             "relation": "has",
             "place": "red-robe"
           }

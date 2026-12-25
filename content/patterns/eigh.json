@@ -318,14 +318,14 @@
         "sleigh"
       ],
       "needs": [
+        "short-vowels",
         "start-blends",
         "oo",
         "eigh"
       ],
       "trickyWords": [
         "the",
-        "is",
-        "in"
+        "is"
       ],
       "picture": {
         "kind": "scene",

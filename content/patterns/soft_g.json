@@ -1,13 +1,13 @@
 {
   "id": "soft_g",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 51,
   "grade": "2",
   "label": "ge gi",
   "spokenName": "g before e, i or y.",
   "clearing": "magic-e",
-  "example": "page",
+  "example": "orange",
+  "signPicture": "orange",
   "graphemes": [
     "g",
     "ge"
@@ -25,7 +25,6 @@
   },
   "ruleBreakers": [
     "get",
-    "girl",
     "gift",
     "give"
   ],
@@ -59,9 +58,6 @@
       "line": "Surprise! Rule breakers! They have g before e or i, but the g says guh. Tap each word to hear it.",
       "words": {
         "get": [
-          "g"
-        ],
-        "girl": [
           "g"
         ],
         "gift": [
@@ -339,10 +335,10 @@
         },
         {
           "from": "giraffe",
-          "to": "girl",
+          "to": "gerbil",
           "picture": {
             "kind": "scene",
-            "who": "girl",
+            "who": "gerbil",
             "relation": "on",
             "place": "stage"
           }
@@ -394,10 +390,10 @@
         },
         {
           "from": "gem",
-          "to": "ham",
+          "to": "yam",
           "picture": {
             "kind": "scene",
-            "who": "ham",
+            "who": "yam",
             "relation": "in",
             "place": "box"
           }
@@ -616,10 +612,10 @@
       "wrong": [
         {
           "from": "gerbil",
-          "to": "girl",
+          "to": "goat",
           "picture": {
             "kind": "scene",
-            "who": "girl",
+            "who": "goat",
             "relation": "has",
             "place": "large-hat"
           }
@@ -842,10 +838,10 @@
       "wrong": [
         {
           "from": "gerbil",
-          "to": "girl",
+          "to": "pig",
           "picture": {
             "kind": "drawn",
-            "id": "girl-can-hold-large-gem"
+            "id": "pig-can-hold-large-gem"
           }
         },
         {

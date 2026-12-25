@@ -4,7 +4,8 @@
  *   npm run drafts
  *
  * A draft pattern, sentence, story, picture piece, or `teaching` or `splitting` part of a pattern is left out of the live site, and so are
- * building sentences and the lines that only those parts use, `lesson-lines.json` and `splitting-lines.json`. Other buttons and spoken lines cannot be left out,
+ * building sentences, tricky words coming back, the mix, the reading sheets to print, the cheers after a right answer, the word book, the
+ * words whose meaning is explained, and the lines that only those parts use, `lesson-lines.json` and `splitting-lines.json`. Other buttons and spoken lines cannot be left out,
  * because the screens need them. So while any of those is a draft, no pattern is approved, an approved pattern has no
  * approved sentence, or it is in a clearing whose name is a draft, the live site will not build, and Vercel keeps showing the version
  * before it.
@@ -20,6 +21,10 @@ export interface ContentFile {
   sentences?: readonly WrittenSentence[]
   /** What an approved pattern is still missing. It is left out of the live site until then. */
   waitsFor?: string
+  /** The patterns a story uses. It is left out of the live site until they are all in it. */
+  patterns?: readonly string[]
+  /** A pattern's place in the lessons. The live site stops before the first that is not ready. */
+  order?: number
   /** The clearing a pattern is in. */
   clearing?: string
   /** The clearings that this file names. */
@@ -33,11 +38,23 @@ interface WrittenSentence {
 
 const isPattern = (file: string) => file.startsWith('patterns/')
 /** What the live site can go without. `src/content/` hides it, or for the names of clearings, nothing uses them yet. */
-const canBeLeftOut = (file: string) => isPattern(file) || file === 'pieces.json' || file === 'build-sentences.json' || file === 'new-clearing-names.json' || file === 'lesson-lines.json' || file === 'splitting-lines.json' || (file.startsWith('stories/') && file !== 'stories/lines.json')
+const OPTIONAL = [
+  'pieces.json', 'cheers.json', 'build-sentences.json', 'tricky-word-practice.json', 'new-clearing-names.json', 'lesson-lines.json',
+  'splitting-lines.json', 'mix-lines.json', 'reading-sheets.json', 'word-book-lines.json', 'word-meanings.json',
+]
+const canBeLeftOut = (file: string) => isPattern(file) || OPTIONAL.includes(file) || (file.startsWith('stories/') && file !== 'stories/lines.json')
 
 export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; stops: string[] } {
   const waiting = files.filter(({ approval, waitsFor }) => approval === 'approved' && waitsFor).map(({ file, waitsFor }) => `${file} (waits for ${waitsFor})`)
   const drafts = files.filter(({ approval }) => approval !== 'approved').map(({ file }) => file)
+  const isReady = ({ approval, waitsFor }: ContentFile) => approval === 'approved' && !waitsFor
+  const gap = Math.min(...files.filter((file) => !isReady(file)).map(({ order }) => order ?? Infinity))
+  const late = files.filter((file) => isReady(file) && (file.order ?? 0) > gap).map(({ file }) => file)
+  const live = new Set(files.filter(isReady).map(({ file }) => file).filter((file) => !late.includes(file)))
+  const early = files.flatMap(({ file, patterns = [] }) => {
+    const missing = patterns.filter((id) => !live.has(`patterns/${id}.json`))
+    return live.has(file) && missing.length > 0 ? [`${file} (waits for ${missing.join(', ')})`] : []
+  })
   const stops = drafts.filter((file) => !canBeLeftOut(file)).map((file) => `${file} is a draft`)
   if (!files.some(({ file, approval, waitsFor }) => isPattern(file) && approval === 'approved' && !waitsFor)) stops.push('no pattern is approved')
   for (const { file, approval, waitsFor, sentences } of files) {
@@ -47,13 +64,15 @@ export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; st
   for (const { file, approval, waitsFor, clearing } of files) {
     if (approval === 'approved' && !waitsFor && clearing && unnamed.includes(clearing)) stops.push(`${file} is in a clearing whose name is a draft`)
   }
-  return { leftOut: [...drafts.filter(canBeLeftOut), ...waiting], stops }
+  return { leftOut: [...drafts.filter(canBeLeftOut), ...waiting, ...late.map((file) => `${file} (waits for the lessons before it)`), ...early], stops }
 }
 
 interface Written {
   approval?: string
   waitsFor?: string
   sentences?: WrittenSentence[]
+  patterns?: string[]
+  order?: number
   closeWords?: { approval: string }
   teaching?: { approval: string }
   splitting?: { approval: string }
@@ -78,7 +97,7 @@ function contentFiles(): ContentFile[] {
     .sort()
     .flatMap((file) => {
       const written = JSON.parse(readFileSync(join(folder, file), 'utf8')) as Written
-      return written.approval === undefined ? [] : [{ file: file.replaceAll('\\', '/'), approval: written.approval, waitsFor: written.waitsFor, sentences: written.sentences, clearing: written.clearing, names: written.names && Object.keys(written.names) }, ...draftParts(file, written)]
+      return written.approval === undefined ? [] : [{ file: file.replaceAll('\\', '/'), approval: written.approval, waitsFor: written.waitsFor, sentences: written.sentences, patterns: written.patterns, order: written.order, clearing: written.clearing, names: written.names && Object.keys(written.names) }, ...draftParts(file, written)]
     })
 }
 

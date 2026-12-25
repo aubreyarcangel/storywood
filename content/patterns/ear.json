@@ -8,6 +8,7 @@
   "spokenName": "e, a, r, and e, e, r.",
   "clearing": "vowels-with-r",
   "example": "deer",
+  "signPicture": "deer",
   "graphemes": [
     "ear",
     "eer"
@@ -490,14 +491,16 @@
     {
       "id": "ear-4",
       "approval": "approved",
-      "text": "The owl has red earmuffs.",
+      "text": "The owl has blue earmuffs.",
       "pattern": "ear",
       "patternWords": [
         "earmuffs"
       ],
       "needs": [
         "short-vowels",
+        "start-blends",
         "ou",
+        "ew",
         "ff",
         "s_end",
         "joined",
@@ -511,7 +514,7 @@
         "kind": "scene",
         "who": "owl",
         "relation": "has",
-        "place": "red-earmuffs"
+        "place": "blue-earmuffs"
       },
       "wrong": [
         {
@@ -521,17 +524,17 @@
             "kind": "scene",
             "who": "cow",
             "relation": "has",
-            "place": "red-earmuffs"
+            "place": "blue-earmuffs"
           }
         },
         {
-          "from": "red",
-          "to": "green",
+          "from": "blue",
+          "to": "yellow",
           "picture": {
             "kind": "scene",
             "who": "owl",
             "relation": "has",
-            "place": "green-earmuffs"
+            "place": "yellow-earmuffs"
           }
         },
         {
@@ -541,7 +544,7 @@
             "kind": "scene",
             "who": "owl",
             "relation": "has",
-            "place": "red-socks"
+            "place": "blue-socks"
           }
         }
       ]
@@ -713,13 +716,13 @@
     {
       "id": "ear-8",
       "approval": "approved",
-      "text": "The goat has a beard.",
+      "text": "The pig has a beard.",
       "pattern": "ear",
       "patternWords": [
         "beard"
       ],
       "needs": [
-        "oa",
+        "short-vowels",
         "ear"
       ],
       "trickyWords": [
@@ -729,11 +732,11 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "goat-has-beard"
+        "id": "pig-has-beard"
       },
       "wrong": [
         {
-          "from": "goat",
+          "from": "pig",
           "to": "cow",
           "picture": {
             "kind": "drawn",
@@ -745,7 +748,7 @@
           "to": "bird",
           "picture": {
             "kind": "drawn",
-            "id": "goat-has-bird"
+            "id": "pig-has-bird"
           }
         },
         {
@@ -753,7 +756,7 @@
           "to": "board",
           "picture": {
             "kind": "drawn",
-            "id": "goat-has-board"
+            "id": "pig-has-board"
           }
         }
       ]

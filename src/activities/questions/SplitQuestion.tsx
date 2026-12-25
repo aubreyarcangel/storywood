@@ -53,10 +53,16 @@ export function SplitQuestion({ split: { word, hint }, shown = false, onAnswer, 
     if ((await say(sayLine(line('yes', word)))) !== 'cut') onDone()
   }
 
+  function hearAgain() {
+    // Asking again stops the halves partway, with letters still lit.
+    setSounding(null)
+    ask()
+  }
+
   const places = placesToTry(word)
   return (
     <div className="question">
-      <HearButton onHear={ask} unheard={unheard} disabled={apart} />
+      <HearButton onHear={hearAgain} unheard={unheard} disabled={apart} />
       <div
         className="board comes-apart reading"
         data-made={apart || undefined}

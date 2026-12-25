@@ -1,6 +1,6 @@
 {
   "approval": "approved",
-  "note": "For building a sentence from mixed-up word tiles. The voice says \"says\". A sentence is never built when it has a word from \"notWith\": some could be true of the picture in another order (the pig has a small hat, the small pig has a hat; the duck can play the drum loudly, the duck can loudly play the drum), and the others could be put in an unkind order (the cake ate the snake, the net has a dog). every-built-sentence.md lists what can be built.",
+  "note": "For building a sentence from mixed-up word tiles. The voice says \"says\". A sentence is never built when it has a word from \"notWith\": some could be true of the picture in another order (the pig has a small hat, the small pig has a hat; the duck can play the drum loudly, the duck can loudly play the drum; the box is on the toy rug), and the others could be put in an unkind order (the cake ate the snake, the net has a dog). Nor is it built when a word from \"heavy\" could go on top of an animal (the truck is on the duck). every-built-sentence.md lists what can be built.",
   "says": {
     "makeIt": "Make the sentence for this picture.",
     "lookAtPicture": "Look at the picture again."
@@ -9,7 +9,12 @@
     "and", "with",
     "wet", "red", "small", "tall", "long", "thin", "thick", "cute", "brown", "black", "white", "pink", "gray", "green", "quick",
     "big", "large", "tiny", "biggest", "smallest", "tallest", "spotless", "playful", "helpful", "restful", "peeled", "unpeeled",
-    "loudly", "softly", "quietly", "quickly", "slowly",
+    "toy", "loudly", "softly", "quietly", "quickly", "slowly",
     "eat", "ate", "eating", "kick", "kicked", "kicking", "throw", "throwing", "net"
+  ],
+  "heavy": [
+    "house", "shed", "wall", "gate", "chest", "couch", "bench", "bed", "desk", "bunk", "trunk",
+    "rock", "stone", "log", "block", "hill", "train", "truck", "bike", "sled", "slide",
+    "van", "bus", "car", "cart", "wagon", "tractor", "ship", "plane", "airplane", "barn", "stage", "stairs", "ladder", "hutch"
   ]
 }

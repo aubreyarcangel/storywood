@@ -152,6 +152,16 @@
   width: min(100%, 48rem);
 }
 
+/* Four words, two by two, all on the screen at once. */
+.pair[data-count='4'] {
+  gap: clamp(1.1rem, 3vw, 2rem);
+}
+
+.pair[data-count='4'] .word-card {
+  min-height: clamp(6.5rem, 22vh, 12rem);
+  font-size: clamp(2.5rem, min(11vw, 13vh), 5.5rem);
+}
+
 /* A long word gets smaller letters, and so does the word beside it: helping, help. */
 .pair:has(.letters > :nth-child(6)) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -428,9 +438,11 @@ button.board-letter::after {
   margin: 0;
   padding: 0.12em 0.45em 0.28em;
   color: var(--pattern);
-  font-size: clamp(3.5rem, min(17vw, 20vh), 8rem);
+  /* A long name, such as old ild ind, is smaller so that it stays on one line. */
+  font-size: min(clamp(3.5rem, min(17vw, 20vh), 8rem), 88vw / (var(--letters) * 0.5 + 0.9));
   font-weight: 700;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .lesson-words {
@@ -554,11 +566,22 @@ button.board-letter::after {
   }
 }
 
+.word-picture {
+  height: min(22vh, 14rem);
+  max-width: 80vw;
+  object-fit: contain;
+}
+
 .tricky-word {
   min-width: 2.4em;
   margin: 0;
   padding: 0 0.5em 0.1em;
   font-size: clamp(5rem, min(20vw, 26vh), 11rem);
+}
+
+/* Smaller, so that the button to go on is on the screen too. */
+.word-picture + .tricky-word {
+  font-size: clamp(3rem, min(18vw, 11vh), 7rem);
 }
 
 .tricky-word [data-odd],
@@ -583,7 +606,8 @@ button.board-letter::after {
 
 .end-word {
   margin: 0;
-  padding: 0 0.4em 0.1em;
+  /* Room below for the tails of j, p and g, clear of the thread. */
+  padding: 0.05em 0.4em 0.3em;
   font-size: clamp(4rem, 15vw, 8rem);
   line-height: 1.1;
 }
@@ -593,6 +617,24 @@ button.board-letter::after {
   flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
+}
+
+/* The words made so far, and the way to the book they are in. */
+.end-words {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: var(--tap);
+  padding: 0.5rem 1.5rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--felt);
+  box-shadow: var(--lift);
+  color: var(--ink);
+}
+
+.end-words .icon {
+  width: 2.25rem;
 }
 
 /* A phone on its side is short. The board and all its letters must show at once. */
