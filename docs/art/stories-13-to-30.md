@@ -36,8 +36,9 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 ## Git, and how to carry on
 
 - **Before the first commit of every run**, in this repository's folder: `git config user.email aubreyarcangel@users.noreply.github.com`. If `git var GIT_AUTHOR_IDENT` or `git var GIT_COMMITTER_IDENT` then shows another address, unset
-  `GIT_AUTHOR_EMAIL` and `GIT_COMMITTER_EMAIL`. Never commit with any other address: GitHub cannot tell whose it is, and then the site does not build. Leave commits that are already pushed as they are.
-- Work on the branch `art/stories-13-to-30`. If it exists on GitHub, carry on from it. If not, start it from `claude/project-thread-hkrwsv`.
+  `GIT_AUTHOR_EMAIL` and `GIT_COMMITTER_EMAIL`. Never commit with any other address: GitHub cannot tell whose it is, and then the site does not build.
+  Leave commits that are already pushed as they are.
+- Work on the branch `art/stories-13-to-30`. If it exists on GitHub, carry on from it. **Start every run from the copy on GitHub, not from one that is already on your machine:** `git fetch origin`, then `git checkout -B art/stories-13-to-30 origin/art/stories-13-to-30`. Never force-push, and never merge an older copy of this branch into it. If not, start it from `claude/project-thread-hkrwsv`.
 - Every path below is inside `docs/art/`. First make everything under "Make these again", even though those files exist. After that, an image is finished when its file is there and pushed, so make only what is missing.
 - These instructions and lists can change between runs, and lists are added. Always follow the newest copies: `git fetch origin claude/project-thread-hkrwsv`, then `git show FETCH_HEAD:docs/art/stories-13-to-30.md`, and the same for each list.
 - **Take reference pictures from the newest `claude/project-thread-hkrwsv`** (`git show FETCH_HEAD:docs/art/<path>`), whatever branch a list names, or from your own branch if you made them. Do not add someone else's to yours. **If the sheet for an animal is in neither place yet, leave out the pages that show it, make the others, and say so at the end.** A later run makes them.
@@ -74,6 +75,10 @@ new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", 
 - stories/eight-arms-to-look-7.png: the octopus has twelve arm ends. Give it exactly eight arms, four on each side, each with one end: the two upper ones meet in a clap, and the other six spread out. Leave the sleigh red here.
 - stories/eight-arms-to-look-8.png: the thin tree must be the very tree of `stories/eight-arms-to-look-9.png`, with a thin, light trunk and a few green leaves, not a round plum one. Leave the sleigh red here.
 - stories/unpack-robot-8.png: the kangaroo points with a finger, like a person. Let it hold out a whole, round paw toward the basket, with no finger.
+- stories/the-slow-race-8.png: the snail has an arm. A snail has none: take it away. It lifts its head and smiles at the sloth.
+- stories/the-tiny-music-3.png: the tiger stands on four legs and holds a fifth paw at its ear. Give it four in all: it sits on its back legs, leans on one front paw, and holds the other at its ear.
+- stories/the-tiny-music-5.png: the camel stands on four legs and points with a fifth, which has fingers. Give it four legs in all, all on the ground. It points at the bridge with its nose.
+- stories/the-tiny-music-9.png: the camel stands on four legs and holds the lid with a fifth. Give it four legs in all, all on the ground. It holds up the lid by its edge in its mouth, with a smile in its eyes.
 
 **Attach the picture that exists, from the newest `claude/project-thread-hkrwsv` if it is there, because some were corrected there, and otherwise from your own branch.** Do the same for the pages of a story that is part made. Bring in that branch first: `git merge FETCH_HEAD`.
 
