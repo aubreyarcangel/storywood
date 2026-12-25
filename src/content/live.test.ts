@@ -121,6 +121,20 @@ it('has an approval in every file of content', () => {
   expect([...content].filter(([file, written]) => readFile(file, written).length === 0).map(([file]) => file)).toEqual(['words.json'])
 })
 
+it('has no letter garden on the live site while any of what it needs is a draft', async () => {
+  const files = ['garden-lines.json', 'letter-lines.json', 'letters/s-t.json']
+  const shows = async (drafts: readonly string[]) => {
+    vi.resetModules()
+    vi.stubGlobal('__SHOW_DRAFTS__', false)
+    for (const file of files) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), ...(drafts.includes(file) ? draft : { approval: 'approved' }) } }))
+    const { showsGarden } = await import('./garden')
+    for (const file of files) vi.doUnmock(join(folder, file))
+    return showsGarden
+  }
+  expect(await shows([])).toBe(true)
+  for (const file of files) expect(await shows([file]), file).toBe(false)
+})
+
 it('opens no letter lesson on the live site while its words or the lines of all of them are drafts', async () => {
   const find = async (changes: Changes) => {
     vi.resetModules()

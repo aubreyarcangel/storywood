@@ -6,5 +6,6 @@
   "sign": "a b c",
   "name": "Letter garden",
   "letters": "Letters",
+  "back": "Back to the garden",
   "nest": "Letters {first} and {second}"
 }

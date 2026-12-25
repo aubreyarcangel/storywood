@@ -74,7 +74,7 @@ export function Garden({ childId, record, today, onGo }: GardenProps) {
           <ArchArt />
         </Tap>
       </svg>
-      {lit && <Lantern screen="letter-garden" at={{ x: Math.max(lit.x - 120 * size, 40 * size), y: lit.y + 66 * size }} size={size * 0.8} width={width} />}
+      {lit && <Lantern screen="letter-garden" at={{ x: Math.max(lit.x - 100 * size, 40 * size), y: lit.y + 66 * size }} size={size * 0.8} width={width} />}
       {lantern?.by === 'arch' && <Lantern screen="letter-garden" at={{ x: archAt.x, y: archAt.y + ARCH.foot * archSize }} size={archSize * ARCH.lantern} width={width} />}
     </main>
   )

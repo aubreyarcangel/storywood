@@ -145,15 +145,19 @@ export function lanternRoom({ x, y }: Point, radius: number, tall: boolean): Poi
 
 /**
  * Where the lantern stands so that it covers nothing: at a clearing's lower left, or else a little lower or on the right, off the
- * tiles of the mix and the clearings next door. By the mix on a wide screen it is behind the tiles, which lie close between two clearings.
+ * tiles of the mix, the clearings next door and the arch. By the mix on a wide screen it is behind the tiles, which lie close between two
+ * clearings. On a tall one it is on their left, or on their right when the arch is there.
  */
-export function standsBy(spot: Spot, { radius, spots, width, full }: Pick<WholeWood, 'radius' | 'spots' | 'width' | 'full'>, tall: boolean): Point | undefined {
+export function standsBy(spot: Spot, { radius, spots, width, full }: Pick<WholeWood, 'radius' | 'spots' | 'width' | 'full'>, tall: boolean, arch?: Arch): Point | undefined {
   const at = spots.get(spot)
   if (!at) return undefined
   const { x, y } = at
   if (spot === 'treehouse') return { x: x - radius * 0.6, y: y + radius * 0.5 }
-  if (spot === 'mix') return tall ? { x: x - radius * 0.95, y: y + radius * 0.2 } : { x, y: y - radius * 0.35 }
   const room = lanternRoom(at, radius, tall)
+  if (spot === 'mix') {
+    if (!tall) return { x, y: y - radius * 0.35 }
+    return { x: arch ? Math.min(width - room.width / 2, x + radius * 0.95) : x - radius * 0.95, y: y + radius * 0.2 }
+  }
   const mix = spots.get('mix')
   // The first wood is left behind before a clearing is crowded.
   const seats = seatsFromAbove(full ? MOST_NESTS : 4)
@@ -164,6 +168,7 @@ export function standsBy(spot: Spot, { radius, spots, width, full }: Pick<WholeW
     const covers = (thing: Point, width = 0, height = 0) =>
       Math.abs(thing.x - box.x) < (width + box.width) / 2 && Math.abs(thing.y - box.y) < (height + box.height) / 2
     if (mix && covers(mix, MIX.width * mixSize(radius, tall), MIX.height * mixSize(radius, tall))) return false
+    if (arch && covers({ x: arch.x, y: arch.y + (ARCH.height / 2 - ARCH.top) * arch.size }, ARCH.width * arch.size, ARCH.height * arch.size)) return false
     // Its edge may touch a nest of its own clearing, but it must not look as if it belongs to another.
     return !nests.some((nest) => covers(nest, -0.2 * box.width)) && !nextDoor.some(([, mat]) => covers(mat, radius * 1.7, radius * 0.8))
   }
@@ -186,8 +191,8 @@ export interface Arch extends Point {
 const SMALLEST_ARCH = 0.285
 
 /**
- * Where the arch stands in the wood, once the wood has room for all eight clearings: low, in the gap to the right of the first clearing.
- * Nothing else moves for it, so it is as big as that gap. On a phone it is small and stands lower, past the widest part of the clearing.
+ * Where the arch stands in the wood, once the wood has room for all eight clearings: in the gap to the right of the first clearing.
+ * Nothing else moves for it, so it is as big as that gap. On a wide screen the lantern of the mix has room below it. On a phone it is small and stands lower, past the widest part of the clearing.
  */
 export function archIn({ radius, spots, width }: Pick<WholeWood, 'radius' | 'spots' | 'width'>): Arch {
   const tall = isTall(width)
@@ -198,7 +203,7 @@ export function archIn({ radius, spots, width }: Pick<WholeWood, 'radius' | 'spo
   const right = tall ? (mix ? mix.x - (MIX.width / 2) * mixSize(radius, tall) : width) : places['magic-e'].x * width - radius * NESTS_REACH
   const size = Math.max(SMALLEST_ARCH, Math.min(tall ? 0.5 : 0.62, ((right - left) * 0.94) / ARCH.width))
   const x = Math.min((left + right) / 2, left + ARCH.width * size, right - (ARCH.width / 2) * size)
-  return { x, y: tall ? HEIGHT - 96 * size : 815, size }
+  return { x, y: tall ? HEIGHT - 96 * size : 700, size }
 }
 
 /** The trees that leave the arch in full view, and the way through it. */

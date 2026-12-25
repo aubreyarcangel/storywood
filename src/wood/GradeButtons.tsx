@@ -29,7 +29,8 @@ export function GradeButtons({ patterns, chosen, onChoose, letters }: GradeButto
   return (
     <div className="grade-buttons" role="group" aria-label={gradeLines.choose}>
       {letters && (
-        <button type="button" aria-label={letters.name} aria-pressed={letters.on} onClick={letters.onTap}>
+        // The second tap of a double tap would turn it off again.
+        <button type="button" aria-label={letters.name} aria-pressed={letters.on} data-showing={letters.on} onClick={letters.onTap}>
           {letters.button}
         </button>
       )}

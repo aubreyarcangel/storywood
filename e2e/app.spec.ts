@@ -19,7 +19,7 @@ test('the wood shows only the grades that are on, and remembers them for each ch
   await giveVoice(page)
   await addChild(page, 'Ada')
   const grade = (name: string) => page.getByRole('button', { name })
-  await expect(page.getByRole('group', { name: 'Grades to show' }).getByRole('button')).toHaveText(['K', '1st', '2nd'])
+  await expect(page.getByRole('group', { name: 'Grades to show' }).getByRole('button')).toHaveText(['abc', 'K', '1st', '2nd'])
   await grade('First grade').click()
   await grade('Second grade').click()
   await expect(grade('First grade')).toHaveAttribute('aria-pressed', 'false')
