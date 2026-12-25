@@ -141,6 +141,9 @@ are used here. The notes were read in shortened form, and comments in the code w
 | *Biggest* and *bubble*, sounded out, sounded rude, and only the larger recognizer heard it | voice, "Checking" |
 | About 50 words in lessons 1 to 54, sounded out, came out as a neighbor: *cups* as "cops", *lights* as "light". Only the smaller recognizer had played them | voice, "Checking" |
 | *Cook* got the long oo of *moon* to keep it from sounding rude, and *age* sounded like a robot. Software heard both right | `pronounce.test.ts` for the oo; voice, "Checking" |
+| "This is s." was heard as a rude word | `pronounce.test.ts` |
+| g and d alone were heard as other letters, and b, d and g had too much "uh" after them | voice, "Checking" 4 |
+| r, l and z alone sounded like a robot, though they were measured as clear | voice, "Checking" 4: play a lone sound to a person |
 
 ### iPad
 
