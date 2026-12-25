@@ -1306,7 +1306,7 @@
     "b-ee-h-igh-v": {"speed": 0.9, "held_vowel": 0.34},
     "k-uu-k-ee": {"speed": 0.75, "held_vowel": 0.2, "lower": 0.88},
     "m-i-t-uh-n": {"speed": 0.75, "held_vowel": 0.2},
-    "w-uu-l": {"speed": 0.75, "held_vowel": 0.34, "lower": 1.0, "vowel": "u"},
+    "w-uu-l": {"speed": 0.75, "held_vowel": 0.2},
     "h-u-ch": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.0, "vowel": "ʌ"},
     "f-e-ch": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.2, "vowel": "ɛ"},
     "s-w-i-m-s-oo-t": {"speed": 0.75, "held_vowel": 0.27, "lower": 1.0, "vowel": "ɪ"},
