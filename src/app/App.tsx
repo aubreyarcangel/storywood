@@ -16,7 +16,7 @@ import { GrownUps } from '../children/GrownUps'
 import { WhoIsReading } from '../children/WhoIsReading'
 import { findPattern, patterns } from '../content'
 import { findLetterLesson, letterCatalog } from '../content/letters'
-import { mixLines, showSheets, showsWordBook } from '../content/lines'
+import { buttons, mixLines, showSheets, showsWordBook } from '../content/lines'
 import { Garden } from '../garden/Garden'
 import { gardenLantern } from '../garden/garden'
 import { checkRound, dayOf, emptyRecord, hasMet, inLetterGarden, mixFor, opensCheck, suggest, viewPond } from '../record'
@@ -96,7 +96,11 @@ export function App() {
     return <MixActivity key={child?.id} patterns={toMix.flatMap((id) => findPattern(id) ?? [])} opening={mixLines.begin} report={saving.record} onLeave={activity.onLeave} />
   }
   const letters = route.place === 'letters' ? findLetterLesson(route.id) : undefined
-  if (letters) return <LetterActivity key={letters.id} lesson={letters} report={saving.record} onLeave={() => go({ place: showsGarden ? 'letter-garden' : 'wood' })} />
+  if (letters) {
+    // Only a child who learns letters has a garden to go back to.
+    const [back, home]: [string, Route] = hasGarden ? [gardenLines.back, { place: 'letter-garden' }] : [buttons.wood, { place: 'wood' }]
+    return <LetterActivity key={letters.id} lesson={letters} report={saving.record} back={back} onLeave={() => go(home)} />
+  }
   if (route.place === 'starting-check') return <StartingCheck key={child?.id} {...activity} />
   if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />
   if (route.place === 'sheets' && showSheets) return <ReadingSheets pattern={route.id === undefined ? undefined : findPattern(route.id)} onGo={go} />
