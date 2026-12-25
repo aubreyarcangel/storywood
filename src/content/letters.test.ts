@@ -26,7 +26,7 @@ describe.each(allLetterLessons)('the letter lesson $id', ({ letters, lookBack, f
   })
 
   it('names the letter it teaches or asks for', () => {
-    for (const { letter, line } of letters) expect(line).toMatch(new RegExp(`^This is ${letter}\\. It says `))
+    for (const { letter, line } of letters) expect(line).toMatch(new RegExp(`^This is the letter ${letter}\\. It says `))
     for (const { word, at, line } of makes) expect(line).toMatch(new RegExp(`^Drag the ${word.text[at]} to the ${at === 0 ? 'start' : 'end'}\\.$`))
     for (const { word } of firsts) expect(firstLetterLine(word)).toBe(`What sound does ${word.text} start with? Tap the letter.`)
   })
