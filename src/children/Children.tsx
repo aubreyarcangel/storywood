@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Route } from '../app/route'
 import { saving, useSaving } from '../app/saving'
 import { childrenLines } from '../content/lines'
+import { AddChild } from './AddChild'
 import { nameOf } from './nameOf'
 import { SavingNotice } from './SavingNotice'
 import './children.css'
@@ -67,27 +68,5 @@ function GrownUps({ onGo }: { onGo: (route: Route) => void }) {
     <button type="button" className="quiet-button" onClick={() => onGo({ place: 'grown-ups' })}>
       {childrenLines.grownUps}
     </button>
-  )
-}
-
-function AddChild({ onAdded }: { onAdded: () => void }) {
-  const [name, setName] = useState('')
-  return (
-    <form
-      className="add-child"
-      onSubmit={(event) => {
-        event.preventDefault()
-        saving.addChild(name.trim())
-        onAdded()
-      }}
-    >
-      <label>
-        {childrenLines.name}
-        <input value={name} maxLength={30} autoComplete="off" onChange={(event) => setName(event.target.value)} />
-      </label>
-      <button type="submit" className="big-button">
-        {childrenLines.start}
-      </button>
-    </form>
   )
 }

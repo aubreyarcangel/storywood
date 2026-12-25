@@ -1,16 +1,17 @@
 import { useState } from 'react'
 import type { Route } from '../app/route'
 import { saving, useSaving } from '../app/saving'
-import { sheetLines, showSheets } from '../content/lines'
+import { childrenLines, sheetLines, showSheets } from '../content/lines'
 import type { Child } from '../record'
 import { BackToWood } from '../ui/BackToWood'
 import { giveFile } from '../ui/giveFile'
+import { AddChild } from './AddChild'
 import { HowItIsGoing } from './HowItIsGoing'
 import { nameOf } from './nameOf'
 import { SavingNotice } from './SavingNotice'
 import './children.css'
 
-/** How each child is doing, names, removing a child, and the backup file. */
+/** How each child is doing, names, adding and removing a child, and the backup file. */
 export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route: Route) => void }) {
   const { children } = useSaving()
   return (
@@ -26,6 +27,7 @@ export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route:
             <ChildRow key={child.id} child={child} onGo={onGo} />
           ))}
         </ul>
+        <AnotherChild onAdded={() => onGo({ place: 'starting-check' })} />
       </section>
       {showSheets && (
         <section>
@@ -38,6 +40,25 @@ export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route:
       )}
       <Backup hasChildren={children.length > 0} />
     </main>
+  )
+}
+
+function AnotherChild({ onAdded }: { onAdded: () => void }) {
+  const [adding, setAdding] = useState(false)
+  if (!adding) {
+    return (
+      <button type="button" key="add" className="quiet-button another-child" onClick={() => setAdding(true)}>
+        {childrenLines.add}
+      </button>
+    )
+  }
+  return (
+    <div className="another-child">
+      <AddChild onAdded={onAdded} />
+      <button type="button" key="cancel" className="quiet-button" onClick={() => setAdding(false)}>
+        Cancel
+      </button>
+    </div>
   )
 }
 
