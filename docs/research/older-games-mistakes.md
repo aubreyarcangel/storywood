@@ -177,3 +177,5 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A creature whose full picture could not be fetched would have gone blank, though its small copy was there | `speed.spec.ts` |
 | Eyes were lost and scraps were left inside rackets and fences when pictures were cut out | content 5 |
 | A test of double taps sent the second one over a second late on a busy machine, and failed now and then | `e2e/tapTwice.ts` counts the time inside the page |
+| The last page of a story said the straw hawk had a grin, and its picture showed none | content 6 |
+| A long green sock with a red patch looked like a Christmas stocking | content 5 |
