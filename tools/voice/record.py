@@ -56,13 +56,13 @@ TAKEN = {
 # measure the times in the recording itself, and check what is cut with a speech recognizer.
 WEAK = {
     'f': ('jˈɛs. lˈif.', 1640, 1870, 0.045), 'th': ('jˈɛs. tˈiθ.', 1500, 1670, 0.03),
-    'v': ('jˈɛs. vˈɑn.', 1430, 1550, 0.08), 'dh': ('jˈɛs. smˈuð.', 1520, 1720, 0.08),
+    'v': ('jˈɛs. vˈɑn.', 1430, 1550, 0.18), 'dh': ('jˈɛs. smˈuð.', 1520, 1720, 0.08),
 }
 # A sound that is over at once. With no voice in it, it ends where the vowel starts. The others are the start of a word,
 # kept until this many milliseconds after the mouth opens, or they would not be heard at all.
-CLIPPED = {'p': 'p.', 't': 't.', 'k': 'k.'}
+CLIPPED = {'p': 'pˈɪn.', 't': 't.', 'k': 'k.'}
 OPENED = {
-    'b': ('bˈʌd.', 55), 'd': ('dˈʌɡ.', 55), 'g': ('ɡˈʌm.', 55), 'j': ('ʤˈʌmp.', 45), 'w': ('wˈʌn.', 45),
+    'b': ('bˈʌd.', 25), 'd': ('dˈʌɡ.', 10), 'g': ('ɡˈʌm.', 10), 'j': ('ʤˈʌmp.', 45), 'w': ('wˈʌn.', 45),
     'y': ('jˈʌm.', 45), 'kw': ('kwˈɪt.', 45),
 }
 
