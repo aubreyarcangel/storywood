@@ -6,7 +6,7 @@ import { button, madeEveryShortA, makeWords, playToTheEnd } from './play'
 import { expectReadable } from './readable'
 import { tapEverythingTwice, tapTwice } from './tapTwice'
 
-for (const id of ['short-a', 'ing_end', 'joined', 'dbl']) test(`a child who taps everything twice plays ${id} to the end`, async ({ page }, info) => {
+for (const id of ['short-a', 'ing_end', 'joined', 'dbl', 'nt']) test(`a child who taps everything twice plays ${id} to the end`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
   test.setTimeout(180_000)
   const voice = await giveVoice(page)
@@ -187,21 +187,29 @@ test('the thread around the last word does not cross the tails of its letters', 
   expect(room).toBeGreaterThanOrEqual(10)
 })
 
-test('misses in the pairs still count after the child leaves partway', async ({ page }) => {
+test('misses in the pairs still count after the child leaves partway, each pair once', async ({ page }) => {
   const voice = await giveVoice(page)
+  // From the start, or the first pair is any of them.
+  await page.addInitScript(() => (Math.random = () => 0.999))
   await openAfter(page, 'o_e', 0)
   const card = page.locator('.word-card')
   const misses = () => page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.patterns.o_e.place.misses)
-  for (const pair of [1, 2]) {
+  const missed = new Set<string>()
+  // The first pair is the same one when the child comes back, and then another. `luck` is for the next time.
+  for (const luck of [0.999, 0, 0]) {
     await expect(card.first()).toHaveAttribute('aria-disabled', 'false')
     const asked = /^Tap (\w+)\.$/.exec((await voice.spoken()).at(-1)!)![1]!
+    missed.add((await card.allTextContents()).sort().join())
     await card.filter({ hasNotText: new RegExp(`^${asked}$`) }).click()
-    await expect.poll(misses).toEqual({ pair, chain: 0 })
+    await expect(page.locator('[data-wrong]')).toBeVisible()
+    expect(await misses()).toEqual({ pair: missed.size, chain: 0 })
     // Not a reload, which would put back the record the test began with.
-    await page.evaluate(() => (location.hash = '#/'))
+    await page.evaluate((luck) => (Math.random = () => luck, location.hash = '#/'), luck)
     await expect(card).toHaveCount(0)
     await page.evaluate(() => (location.hash = '#/pattern/o_e'))
   }
+  // The same pair more than once, and another one.
+  expect(missed.size).toBe(2)
 })
 
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {
@@ -636,6 +644,20 @@ test('an ending tried before the p is doubled goes back, and the voice says what
   // Three misses, and one question.
   expect(await chainMisses(page)).toBe(1)
   expect((await voice.spoken()).join(' ')).not.toMatch(/hoping|hopped|hopp\b/)
+})
+
+test('a word missed again after the child left and came back counts once', async ({ page }) => {
+  const voice = await openTwoMoves(page)
+  for (let time = 0; time < 2; time++) {
+    await button(page, 'ing').click()
+    await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('First, double the last letter.')
+    expect(await chainMisses(page)).toBe(1)
+    await page.evaluate(() => (location.hash = '#/'))
+    await expect(page.locator('[data-two-moves]')).toHaveCount(0)
+    await page.evaluate(() => (location.hash = '#/pattern/dbl'))
+    await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make hopping.')
+    await arrived(page)
+  }
 })
 
 test('the line that says what to do first stops once it is done', async ({ page }) => {

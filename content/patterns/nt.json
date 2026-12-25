@@ -56,6 +56,26 @@
       }
     }
   },
+  "squeezing": {
+    "approval": "approved",
+    "asks": {
+      "not": "Drag the o out of not."
+    },
+    "hint": "n't is a short way to say not: is not, isn't.",
+    "lesson": [
+      "isn't",
+      "don't"
+    ],
+    "words": {
+      "isn't": "is not",
+      "don't": "do not",
+      "didn't": "did not",
+      "hasn't": "has not",
+      "wasn't": "was not",
+      "aren't": "are not",
+      "haven't": "have not"
+    }
+  },
   "sounds": [
     "n",
     "t"

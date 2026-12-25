@@ -262,6 +262,31 @@ for (const p of patterns) {
     expect(!read, `${p.id}: the tiles for ${word} can be read as ${read}`);
   }
 
+  if (p.squeezing) {
+    const { asks, lesson, words: squeezed } = p.squeezing;
+    const seconds = new Set(Object.values(squeezed).map((from) => from.split(' ')[1]));
+    expect(Object.keys(asks).every((second) => seconds.has(second)), `${p.id}: a word nobody squeezes has a line that asks for its letters`);
+    for (const word of lesson) expect(squeezed[word], `${p.id}: ${word} is squeezed in the lesson, but the two words behind it are missing`);
+    for (const [word, from] of Object.entries(squeezed)) {
+      expect(p.words.includes(word), `${p.id}: ${word} is squeezed, but is not one of its words`);
+      expect(from.split(' ').length === 2 && from.split(' ').every(hasParts), `${p.id}: ${word} needs two words that have parts, not "${from}"`);
+      const [first, second = ''] = from.split(' ');
+      // While a finger holds a letter of the second word away, a child sees what is left, and may read past the space.
+      // Letters that come out together share a tile, as in src/activities/questions/SqueezeBoard.tsx. Those are read past the space too:
+      // *he will* would show a rude word. The owner has read I'll, whose letters without the mark are *ill*.
+      const at = word.indexOf("'") - first.length;
+      const past = at + from.length - word.length;
+      for (let i = 0; i < second.length; i++) {
+        if (i > at && i < past) continue;
+        const left = second.slice(0, i) + second.slice(i === at ? past : i + 1);
+        for (const seen of i === at && word === "I'll" ? [left] : [left, first + left]) {
+          const wrong = wrongWithTry(seen, (made) => made in words);
+          expect(!wrong, `${p.id}: ${from} shows ${seen} while a letter is held away (${wrong})`);
+        }
+      }
+    }
+  }
+
   if (p.teaching) {
     const { makes, why, breakers } = p.teaching;
     for (const { word, from } of makes) expect(words[word] && uses(p, word) && (!from || hasParts(from)), `${p.id}: ${from ?? 'the gap'} to ${word} does not make the pattern`);

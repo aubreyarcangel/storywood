@@ -110,11 +110,15 @@ are used here. The notes were read in shortened form, and comments in the code w
 | "That did not make a word" followed a real word: *head* read as *heed* | content 4 |
 | The plot made a wrong answer true too | content 2 |
 | Something seen late in a story was missing from the earlier pictures | content 5 |
+| Two words that become one showed a rude word while a letter of the first was held away: *is not* without its *i* | `content/check.mjs`, and only the second word's letters move, in `e2e/squeeze.spec.ts` |
+| A hint said where the little mark goes while the letter was still there | content 4 |
 | Too much quoted speech | `stories.test.ts` |
 | Children were asked to hear *pen* from *pin* | content 2 |
 | Kings, queens and crowns, which the owner does not want | `kind-words.test.ts` for words, content 1 for pictures |
 | Jobs and roles followed a gender stereotype | content 8 |
 | A pronunciation or a picture was not American | `content/american.mjs`, American 6 and 7 |
+| A question missed, left, and missed again the same day counted as two misses, and the rule breakers were then left out | "each pair once" in `e2e/pattern.spec.ts`, "two questions" in `e2e/squeeze.spec.ts` |
+| The check of what a child sees while squeezing two words skipped the letters that come out, so it could not find a rude word there | `content/check.mjs` reads those too, all but *I'll* |
 | Every nest had the same egg, so a child who could not read the signs could not tell them apart | `eggs.test.ts`, `signs.test.ts` |
 | The word on a nest's sign did not have the sign's letters, so "flag" stood beside "fr cl" | `signs.test.ts` |
 | Juice "in the glass" was a carton standing in a glass, a red bell sat on a green box, and a popcorn tub had red and white stripes | "never puts a red thing in or on a green one" in `src/activities/sentence/sentence.test.ts`, and "Pictures match the words" in `docs/content-review.md` |

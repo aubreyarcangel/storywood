@@ -58,6 +58,34 @@
       }
     }
   },
+  "squeezing": {
+    "approval": "draft",
+    "asks": {
+      "will": "Drag the letters w and i out of will.",
+      "am": "Drag the letter a out of am.",
+      "is": "Drag the letter i out of is.",
+      "are": "Drag the letter a out of are."
+    },
+    "hint": "Two words can join into one. The little mark shows where letters were taken out: we will, we'll.",
+    "lesson": [
+      "we'll",
+      "I'm"
+    ],
+    "words": {
+      "we'll": "we will",
+      "I'm": "I am",
+      "he's": "he is",
+      "she's": "she is",
+      "it's": "it is",
+      "that's": "that is",
+      "we're": "we are",
+      "you're": "you are",
+      "they're": "they are",
+      "I'll": "I will",
+      "you'll": "you will",
+      "they'll": "they will"
+    }
+  },
   "sounds": [
     "m",
     "s",
@@ -168,6 +196,69 @@
       "steps": [
         {
           "word": "that's",
+          "decoy": "'m"
+        }
+      ]
+    },
+    {
+      "start": "I",
+      "steps": [
+        {
+          "word": "I'm",
+          "decoy": "'re"
+        }
+      ]
+    },
+    {
+      "start": "we",
+      "steps": [
+        {
+          "word": "we're",
+          "decoy": "'m"
+        }
+      ]
+    },
+    {
+      "start": "I",
+      "steps": [
+        {
+          "word": "I'll",
+          "decoy": "'re"
+        }
+      ]
+    },
+    {
+      "start": "you",
+      "steps": [
+        {
+          "word": "you're",
+          "decoy": "'m"
+        }
+      ]
+    },
+    {
+      "start": "they",
+      "steps": [
+        {
+          "word": "they're",
+          "decoy": "'m"
+        }
+      ]
+    },
+    {
+      "start": "you",
+      "steps": [
+        {
+          "word": "you'll",
+          "decoy": "'m"
+        }
+      ]
+    },
+    {
+      "start": "they",
+      "steps": [
+        {
+          "word": "they'll",
           "decoy": "'m"
         }
       ]

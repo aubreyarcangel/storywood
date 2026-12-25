@@ -40,19 +40,24 @@ function Sitting({ pattern, record, report, onLeave, onWords, onAgain }: Props &
   const chosen = chosenIn(pattern, steps)
   const [at, setAt] = useState(place ? Math.min(lessonAt + 1 + place.stepsDone, steps.length - 1) : 0)
   const misses = useRef<Misses>(place?.misses ?? { pair: 0, chain: 0 })
+  const missed = useRef<readonly string[]>(place?.missed ?? [])
   const step = steps[at]
 
   /** Reported at once, because a child who leaves before the step is done would otherwise start again with none. */
-  function miss(part: keyof Misses) {
+  function miss(part: keyof Misses, asked: string) {
+    const question = `${part} ${asked}`
+    // Asked again because the child left and came back.
+    if (missed.current.includes(question)) return
+    missed.current = [...missed.current, question]
     misses.current = { ...misses.current, [part]: misses.current[part] + 1 }
-    report({ type: 'pattern paused', pattern: pattern.id, stepsDone: at - lessonAt - 1, ...chosen, misses: misses.current })
+    report({ type: 'pattern paused', pattern: pattern.id, stepsDone: at - lessonAt - 1, ...chosen, misses: misses.current, missed: missed.current })
   }
 
   function finishStep() {
     const next = stepAfter(steps, at, misses.current)
     if (step?.kind === 'lesson') report({ type: 'pattern taught', pattern: pattern.id })
     else if (next >= steps.length) report({ type: 'pattern finished', pattern: pattern.id })
-    else if (at > lessonAt) report({ type: 'pattern paused', pattern: pattern.id, stepsDone: next - lessonAt - 1, ...chosen, misses: misses.current })
+    else if (at > lessonAt) report({ type: 'pattern paused', pattern: pattern.id, stepsDone: next - lessonAt - 1, ...chosen, misses: misses.current, missed: missed.current })
     setAt(next)
   }
 
@@ -94,7 +99,8 @@ interface StepProps {
   step: Step
   pattern: Pattern
   onTrickyTaught: (word: string) => void
-  onMiss: (part: keyof Misses) => void
+  /** `asked` tells the question from the others of its part. */
+  onMiss: (part: keyof Misses, asked: string) => void
   onMade: (word: Word) => void
   onDone: () => void
 }
@@ -104,7 +110,7 @@ function StepScreen({ step, pattern, onTrickyTaught, onMiss, onMade, onDone }: S
     case 'warm-up':
     case 'pair':
       return (
-        <EachQuestion items={step.items} onMiss={step.kind === 'pair' ? () => onMiss('pair') : undefined} onDone={onDone}>
+        <EachQuestion items={step.items} onMiss={step.kind === 'pair' ? ({ pair }) => onMiss('pair', pair.text) : undefined} onDone={onDone}>
           {(item, question) => (
             // Spell Book has no warm-up from earlier patterns, so celebrating here would make it more frequent than there.
             <PairQuestion {...item} {...question} lit={step.kind === 'pair' ? pattern : undefined} quiet={step.kind === 'warm-up'} />
@@ -114,7 +120,7 @@ function StepScreen({ step, pattern, onTrickyTaught, onMiss, onMade, onDone }: S
     case 'lesson':
       return <LessonStep pattern={pattern} onMade={onMade} onDone={onDone} />
     case 'chain':
-      return <ChainScreen chain={step.chain} pattern={pattern} onMiss={() => onMiss('chain')} onMade={onMade} onDone={onDone} />
+      return <ChainScreen chain={step.chain} pattern={pattern} onMiss={({ from, step }) => onMiss('chain', `${from.text} ${step.word.text}`)} onMade={onMade} onDone={onDone} />
     case 'two-moves':
       return (
         <EachInTurn items={step.words} onDone={onDone}>
@@ -122,7 +128,7 @@ function StepScreen({ step, pattern, onTrickyTaught, onMiss, onMade, onDone }: S
             <TwoMoveQuestion
               move={move}
               content={pattern.twoMoves!}
-              onAnswer={(answer) => answer === 'missed' && onMiss('chain')}
+              onAnswer={(answer) => answer === 'missed' && onMiss('chain', `${move.from.text} ${move.word.text}`)}
               onSolved={() => onMade(move.word)}
               onDone={next}
             />

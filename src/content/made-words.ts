@@ -7,9 +7,9 @@ import type { Pattern, Word } from './types'
  * same word, and it is then in both, so that a pattern has the same words whatever other patterns there are. Words made in two moves take
  * the place of the chains. The ones that do not change belong to an earlier pattern.
  */
-export function wordsToMake({ teaching, twoMoves, chains, spelling }: Pattern): Word[] {
+export function wordsToMake({ teaching, twoMoves, squeezing, chains, spelling }: Pattern): Word[] {
   const asked = [
-    ...(teaching?.makes ?? []).map(({ word }) => word),
+    ...(squeezing?.lesson ?? teaching?.makes ?? []).map(({ word }) => word),
     ...(twoMoves ? twoMoves.words.filter(({ spare }) => !spare) : chains.flatMap(({ steps }) => steps)).map(({ word }) => word),
     ...spelling.map(({ word }) => word),
   ]
