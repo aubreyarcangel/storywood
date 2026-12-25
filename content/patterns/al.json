@@ -691,7 +691,7 @@
         "kind": "scene",
         "who": "green-chalk",
         "relation": "on",
-        "place": "book"
+        "place": "blue-book"
       },
       "wrong": [
         {
@@ -701,7 +701,7 @@
             "kind": "scene",
             "who": "red-chalk",
             "relation": "on",
-            "place": "book"
+            "place": "blue-book"
           }
         },
         {
@@ -711,7 +711,7 @@
             "kind": "scene",
             "who": "green-clock",
             "relation": "on",
-            "place": "book"
+            "place": "blue-book"
           }
         },
         {

@@ -2,7 +2,6 @@
   "id": "chirp-roar",
   "title": "Chirp! Roar!",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ch", "th", "i_e", "ng", "start-blends", "end-blends", "open", "ee", "ed_end", "ore", "er"],
   "trickyWords": ["and", "on", "the", "a", "was", "for", "his", "to", "in", "from", "no"],

@@ -595,7 +595,7 @@
     "width": 560,
     "height": 560
   },
-  "dog-can-hold-cat-behind-tree": {
+  "dog-can-feed-cat-behind-tree": {
     "width": 560,
     "height": 560
   },
@@ -1112,6 +1112,22 @@
     "height": 560
   },
   "hedgehog-and-badger-eat-fudge-on-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "juice-in-glass": {
+    "width": 560,
+    "height": 560
+  },
+  "pencil-in-glass": {
+    "width": 560,
+    "height": 560
+  },
+  "plant-in-glass": {
+    "width": 560,
+    "height": 560
+  },
+  "juice-in-bowl": {
     "width": 560,
     "height": 560
   },

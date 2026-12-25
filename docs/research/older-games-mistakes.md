@@ -116,6 +116,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A pronunciation or a picture was not American | `content/american.mjs`, American 6 and 7 |
 | Every nest had the same egg, so a child who could not read the signs could not tell them apart | `eggs.test.ts`, `signs.test.ts` |
 | The word on a nest's sign did not have the sign's letters, so "flag" stood beside "fr cl" | `signs.test.ts` |
+| Juice "in the glass" was a carton standing in a glass, a red bell sat on a green box, and a popcorn tub had red and white stripes | "never puts a red thing in or on a green one" in `src/activities/sentence/sentence.test.ts`, and "Pictures match the words" in `docs/content-review.md` |
 | A red bulb on a sign looked like a warning light, and red and white candy and a striped straw looked like Christmas | "Pictures match the words" in `docs/content-review.md` |
 | Letters could run off a sign, because the test worked from guessed letter widths | "every lesson name fits its sign" in `e2e/ipad.spec.ts` measures them |
 | A new lesson was left out of the recordings and checks, because it was not on the list of patterns | `content.test.ts` |
@@ -133,8 +134,10 @@ are used here. The notes were read in shortened form, and comments in the code w
 | "a and i together say eh" was heard as "say ah", the wrong sound | `pronounce.test.ts` |
 | "s and h together" sounded rude | `pronounce.test.ts`, `tools/voice/listen.py` run by hand |
 | A recording in the list had no file | `clips.test.ts` |
+| Nothing noticed a word or line that had no recording: *fix* and *let* could not be sounded out in one stretch | `clips.test.ts`, and `fakeVoice.ts` for a line that is not on the list |
 | *Enjoy*, sounded out, stopped after "en", and its last letters lit in silence | `clips.test.ts` |
 | *Cook*, sounded out, sounded rude to one listener and right to another | voice, "Checking" |
+| About 50 words in lessons 1 to 54, sounded out, came out as a neighbor: *cups* as "cops", *lights* as "light". Only the smaller recognizer had played them | voice, "Checking" |
 | *Cook* got the long oo of *moon* to keep it from sounding rude, and *age* sounded like a robot. Software heard both right | `pronounce.test.ts` for the oo; voice, "Checking" |
 
 ### iPad
@@ -174,11 +177,12 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Joining two copies of a child's progress dropped a miss, or a practice that misreading asked for | `tricky-words.test.ts` for words, `parts.test.ts` for patterns, checked or misread |
 | Reading first allowed four checks in a row | `offer.test.ts` |
 | Lessons 43 to 54 would have gone live while 31 to 42 still waited for pictures | `content.test.ts`, `drafts.test.ts` |
-| The check on what goes live and the site itself held the same rule twice, and could disagree | both use `ready.ts`; `content.test.ts`, `drafts.test.ts` |
+| The check on what goes live and the site itself held the same rule twice, and could disagree | both use `ready.ts`; `live.test.ts` runs both over the real content and compares them |
 | "The bug is on the string" offered a bee, which is a bug, as a wrong picture | `sentence.test.ts` |
 | An animal was redrawn in another color after its egg was dyed, and the shell's dye covered its hoof | content 5, hatching, baby and grown side by side, enlarged |
 | A double tap on the last Next of a lesson opened the word book and skipped "You did it!" | `pattern.spec.ts` |
 | After two branches were joined, the wood kept small copies of a boar that had been redrawn in another color | `small.test.ts` |
+| A story left off the list of stories would never have appeared, and nothing would have said so. Found before it happened | `stories.test.ts` |
 | Two finished stories would have gone live before the lessons that teach their words | `stories.test.ts`, `drafts.test.ts` |
 | Two story pictures had an arm with no body and a pig with three front legs | content 5, hands and feet, enlarged |
 | GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
@@ -191,3 +195,11 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A creature whose full picture could not be fetched would have gone blank, though its small copy was there | `speed.spec.ts` |
 | Eyes were lost and scraps were left inside rackets and fences when pictures were cut out | content 5 |
 | A test of double taps sent the second one over a second late on a busy machine, and failed now and then | `e2e/tapTwice.ts` counts the time inside the page |
+| Pages were nearly white and the bars around them pale blue, too bright to read from in the evening | `expectReadable` in `e2e/readable.ts`, on every screen the tests visit; `felt.test.ts` |
+| On the dark evening page, black animals and things nearly vanished | cut-out pictures sit on a middle color; `colors.test.ts` |
+| On the evening page, the green around a finished word and a right picture could not be told from the grass and the border | `colors.test.ts` |
+| A letter fading from dark to lit passed through its own color and was gone for a moment | `expectReadable` in `pattern.spec.ts` |
+| The last page of a story said the straw hawk had a grin, and its picture showed none | content 6 |
+| A long green sock with a red patch looked like a Christmas stocking | content 5 |
+| On an iPad held sideways, a long page pushed Next below the screen while the child looked at the pictures | `ipad.spec.ts`, under the longest page of every story |
+| When the part of Safari that loads files stopped while the app was opening, the screen stayed empty until it was opened again | `app.spec.ts`; `src/steadyReact.ts` |

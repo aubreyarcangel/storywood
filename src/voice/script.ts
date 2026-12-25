@@ -1,6 +1,16 @@
-import { lessonLines, line, splittingLines } from '../content/lines'
+import { everySillyHalf } from '../activities/sentence/silly'
+import { buildLines } from '../content/building'
+import { checkLines, lessonLines, line, mixLines, sentenceLines, splittingLines } from '../content/lines'
+import { type Content, onLiveSite } from '../content/live'
+import { explained, wordsToShow } from '../content/meanings'
+import { allPatterns, allSentences } from '../content/patterns'
+import { allPieces } from '../content/pieces'
+import { SOUNDS, type SoundId } from '../content/sounds'
+import { allTrickyWords, everyWord, spelled, trickyWord } from '../content/spellings'
 import { halvesOf, partsSaid } from '../content/split'
-import { wordsToShow } from '../content/meanings'
+import { allStories, lines as storyLines } from '../content/stories'
+import { wordsIn } from '../content/story'
+import { allTrickyWordPractice } from '../content/tricky-word-practice'
 import type { Pattern, Sentence, Word } from '../content/types'
 import { clipKey, sayBeat, sayLine, saySmooth, saySound, sayWord, type Speech } from './speech'
 
@@ -51,10 +61,94 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
           ...split.flatMap(halvesOf).map(({ word, sounds }) => (word ? sayWord(word) : sayBeat(sounds))),
         ]
       : []),
-    ...words.map((word) => saySmooth(partsSaid(word).map((index) => word.parts[index]!.sound))),
+    ...words.map(smoothly),
     ...(pattern.otherSound?.words.map(({ firstTry }) => saySmooth(firstTry)) ?? []),
     ...words.flatMap((word) => word.parts.map((part) => saySound(part.sound))),
     ...pattern.sounds.map(saySound),
   ]
-  return [...new Map(speech.map((one) => [clipKey(one), one])).values()]
+  return onceEach(speech)
 }
+
+export interface Script {
+  /** Everything the voice says anywhere in the app, drafts too, each thing once. */
+  all: readonly Speech[]
+  /** The names of recordings that may still be missing, because only content that the live site leaves out needs them. */
+  mayWait: ReadonlySet<string>
+}
+
+const everything: Content = { patterns: allPatterns, sentences: allSentences, stories: allStories, pieces: allPieces }
+
+/** The one list of what the voice says. The recorder, the test browsers' voice and the check that nothing is missing all use it. */
+export function fullScript(content = everything): Script {
+  const byContent = saidIn(content)
+  const mustHave = new Set([...saidIn(onLiveSite(content)), ...shared()].map(clipKey))
+  return {
+    all: onceEach([...byContent, ...shared(), ...writtenOut()]),
+    mayWait: new Set(byContent.map(clipKey).filter((key) => !mustHave.has(key))),
+  }
+}
+
+function saidIn({ patterns, sentences, stories, pieces }: Content): Speech[] {
+  const isHere = (piece: { pattern: string }) => patterns.some(({ id }) => id === piece.pattern)
+  const silly = { who: pieces.who.filter(isHere), places: pieces.places.filter(isHere) }
+  return [
+    ...patterns.flatMap((pattern) => [
+      ...scriptFor(pattern, sentences.find(({ id }) => id === pattern.sentence)),
+      ...[...pattern.words, ...pattern.closeWords.sets.flatMap(({ word, others }) => [word, ...others])].flatMap(wordAndSounds),
+    ]),
+    ...sentences.flatMap((sentence) => [
+      sayLine(sentence.text),
+      ...sentence.words.flatMap(wordAndSounds),
+      ...wordsToShow(sentence).map(({ line }) => sayLine(line)),
+      ...sentence.trickyWords.flatMap(({ word }) => trickyAgain(word.text)),
+    ]),
+    ...stories.flatMap((story) => [
+      ...[story.title, ...story.pages.map(({ text }) => text), ...story.questions.map(({ ask }) => ask)].map(sayLine),
+      ...wordsIn(story).flatMap((text) => wordAndSounds(spelled(text))),
+      ...story.trickyWords.flatMap((text) => [sayLine(trickyWord(text).line), ...trickyAgain(text)]),
+    ]),
+    ...everySillyHalf(silly).map(sayLine),
+    // A child can tap each word of a silly sentence.
+    ...[...silly.who, ...silly.places].flatMap(({ word }) => wordAndSounds(word)),
+  ]
+}
+
+/** What is said when a tricky word comes back on a later day. */
+function trickyAgain(text: string): Speech[] {
+  const practice = allTrickyWordPractice.find(({ tricky }) => tricky.word.text === text)
+  if (!practice) return []
+  const { tricky: { word }, others, spelling } = practice
+  return [
+    ...(['pairAsk', 'yes', ...(spelling ? (['spellAsk'] as const) : [])] as const).map((name) => sayLine(line(name, word))),
+    ...others.flatMap((other) => [sayLine(line('pairMiss', other)), ...wordAndSounds(other)]),
+  ]
+}
+
+/**
+ * What is said whatever content there is: the lines that screens need, the small words of every silly sentence, and every
+ * letter sound, because a wrong tile says its own.
+ */
+const shared = (): Speech[] => [
+  ...[
+    ...Object.values(checkLines),
+    ...(mixLines ? [mixLines.begin] : []),
+    ...Object.entries(storyLines).filter(([name, text]) => name !== 'approval' && !text.includes('{')).map(([, text]) => text),
+    ...Object.values(sentenceLines),
+    ...Object.values(buildLines),
+  ].map(sayLine),
+  ...['the', 'is', 'in', 'on'].flatMap((text) => wordAndSounds(spelled(text))),
+  ...(Object.keys(SOUNDS) as SoundId[]).map(saySound),
+]
+
+/** Every word that is written out with its spellings, whether or not anything uses it yet. */
+const writtenOut = (): Speech[] => [
+  ...everyWord.flatMap(wordAndSounds),
+  ...allTrickyWords.flatMap(({ word, line }) => [sayLine(line), ...trickyAgain(word.text)]),
+  ...explained.map(({ line }) => sayLine(line)),
+]
+
+/** A word sounded out in one stretch. */
+const smoothly = (word: Word): Speech => saySmooth(partsSaid(word).map((index) => word.parts[index]!.sound))
+const wordAndSounds = (word: Word): Speech[] => [sayWord(word), smoothly(word)]
+
+const onceEach = (speech: readonly Speech[]): Speech[] => [...new Map(speech.map((one) => [clipKey(one), one])).values()]

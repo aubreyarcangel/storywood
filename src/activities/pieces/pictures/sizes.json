@@ -111,6 +111,10 @@
     "width": 517,
     "height": 137
   },
+  "red-key": {
+    "width": 231,
+    "height": 440
+  },
   "owl": {
     "width": 507,
     "height": 581
@@ -558,6 +562,30 @@
   "path": {
     "width": 363,
     "height": 370
+  },
+  "blue-box-shut": {
+    "width": 409,
+    "height": 281
+  },
+  "blue-box-open": {
+    "width": 260,
+    "height": 337
+  },
+  "blue-book-flat": {
+    "width": 427,
+    "height": 153
+  },
+  "blue-bowl": {
+    "width": 313,
+    "height": 251
+  },
+  "blue-mat": {
+    "width": 381,
+    "height": 257
+  },
+  "blue-pan": {
+    "width": 282,
+    "height": 309
   },
   "box-shut": {
     "width": 408,
@@ -1025,7 +1053,7 @@
   },
   "popcorn": {
     "width": 317,
-    "height": 392
+    "height": 393
   },
   "yarn": {
     "width": 317,

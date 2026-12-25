@@ -78,3 +78,8 @@ it('names the draft parts of an approved pattern', () => {
   expect(names('approved')).toEqual(['patterns/sh.json (sh-2)', 'patterns/sh.json (sh-3)', 'patterns/sh.json (close words)', 'patterns/sh.json (teaching)'])
   expect(names('draft')).toEqual([])
 })
+
+it('does not build while wording every screen needs waits for something', () => {
+  const lines = { ...approved('lines.json'), waitsFor: 'pictures' }
+  expect(liveSite([approved('patterns/sh.json'), lines])).toEqual({ leftOut: [], stops: ['lines.json waits for pictures'] })
+})
