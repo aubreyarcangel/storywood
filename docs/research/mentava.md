@@ -2,7 +2,8 @@
 
 Read on 2026-12-23 from Mentava's site, its founder's writing and an interview, and outside reviews. All of it was read
 through a tool that summarises pages, and the app itself was not used. Mentava says little in public about how its
-stories are written, so nothing here says so either.
+stories are written, so nothing here says so either. How it teaches letter sounds and joining them, from its own level list, is in
+`docs/research/letter-sounds.md`.
 
 ## What it does
 
