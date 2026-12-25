@@ -1,7 +1,6 @@
 {
   "id": "dge",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 49,
   "grade": "2",
   "label": "dge",

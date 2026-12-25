@@ -5,7 +5,7 @@ One US Letter page for each pattern, opened from the page for grown-ups. The wor
 
 ## What is on one
 
-- **Up to 16 of the pattern's words**, at 30 points. Words made of two, such as *snowball*, stand in three columns, so there are 12. A word of more than
+- **Up to 16 of the pattern's words**, at 30 points. Words made of two, such as *snowball*, and the words of *hopping* and *-ness* stand in three columns, so there are 12. A word of more than
   eight letters is left out, because it crowds the words beside it. Words that need a pattern taught later are left out, unless fewer than seven would
   be left. The order is fixed and keeps rhymes apart.
 - **Four to six of its sentences**, at 25 points: more where there are fewer words. Those a child can read by now come first, then those

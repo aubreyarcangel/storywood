@@ -30,6 +30,12 @@ export function checkSentence(sentence: Sentence, pieces: Pieces): string[] {
   if (changed.size < 2) problems.push('only one word ever changes, so the rest need not be read')
   if (!sentence.patternWords.some((word) => changed.has(word))) problems.push('no wrong picture changes a pattern word')
 
+  // A dog smelling a cake didn't pick the rose either. Only another animal, or the word with n't, makes such a picture wrong.
+  const notAt = words.findIndex((word) => word === 'not' || word.endsWith("n't"))
+  for (const { from, to } of sentence.wrong) {
+    if (notAt >= 0 && words.indexOf(from) > notAt) problems.push(`"${from}" becomes "${to}" after a not, so its picture could be right too`)
+  }
+
   const pictures = [sentence.picture, ...sentence.wrong.map(({ picture }) => picture)]
   if (new Set(pictures.map(pictureKey)).size !== pictures.length) problems.push('two of the pictures are the same')
   for (const picture of pictures) problems.push(...checkPicture(picture, pieces))

@@ -4,6 +4,8 @@ Everything a child reads or hears about words and sentences. `node content/check
 
 - `words.json`: how each word is split into spellings, with a sound named only when it is not the usual one (`s n ow:oh`).
   An ending added to a word has a plus (`c a t +s`), so the s of *cats* is not the s of *bus*.
+  A letter doubled for it is one spelling (`h o pp:p +i +ng`), a dropped e leaves the vowel named (`h o:oh p +i +ng`), and a y that turned to i is
+  an i (`p u p / p i:ee +es:z`). Where the ending is a beat of its own, the slash comes first (`t ea ch / +er`).
   Two words in one have a bar between them (`s u n | s e t`). Each half is read as a word of its own.
   The beats of a long word have a slash between them (`r a b / b i t`, `c a m / e:uh l`). Every beat has one vowel sound, and a slash is never
   inside one spelling. A word can have both marks (`s u n | f l ow / er`).
@@ -18,6 +20,8 @@ Everything a child reads or hears about words and sentences. `node content/check
   Spelling tiles lie in the order they are written, so the check reads each tray from both ends for bad words. Read it yourself too.
 - `graphemes` in a pattern are the spellings it teaches. `f r` is two in a row. `where` keeps them to the `start` or `end` of a word.
   `choosesSpelling` marks a pattern about which letter to write, *c or k*. Only there may a spare tile make the right sound. A word is read but not spelled when a letter of its own would also sound right too soon, such as the d of *stood* after the s.
+  Word building in *y to i* is the one other exception: a wrong tile such as `ys` for *puppies* sounds right, because changing the y is the
+  whole lesson, and the line after a miss says so. Its spelling trays keep the rule.
   `joinsWords` marks the pattern that puts two words together. It has no `graphemes`: the second word is its part.
   `splitsWords` marks the two about beats: `rabbit` for a slash between two consonants, `tiger` for a slash beside one. They have no `graphemes` either: the last beat is their part.
 - `grade` in a pattern is `K`, `1` or `2`, as `docs/pattern-order.md` lists it. `grade-lines.json` holds the buttons that choose grades.
@@ -87,7 +91,8 @@ are approved. A sentence that changes, or whose pictures change, goes back to `d
 
 A pattern marked `"waitsFor": "pictures"` is approved but its pictures are not all made. The live site leaves it out. Remove the
 line once its sentences and creature have their pictures. A story can have the same line, until every page has its picture. Even without it, the live
-site shows a story only when every pattern it uses is live.
+site shows a story only when every pattern it uses is live. It also shows no pattern after the first one that is not ready, so that a
+child never skips a lesson.
 
 `approval` is `draft` until the owner has read the file. Only the owner's yes makes it `approved`.
 

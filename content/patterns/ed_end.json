@@ -614,10 +614,10 @@
       "wrong": [
         {
           "from": "she",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "drawn",
-            "id": "we-kicking-ball"
+            "id": "they-are-kicking-ball"
           }
         },
         {

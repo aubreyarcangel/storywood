@@ -19,29 +19,30 @@ test('the wood shows only the grades that are on, and remembers them for each ch
   await addChild(page, 'Ada')
   const grade = (name: string) => page.getByRole('button', { name })
   await expect(page.getByRole('group', { name: 'Grades to show' }).getByRole('button')).toHaveText(['K', '1st', '2nd'])
-  await grade('Kindergarten').click()
   await grade('First grade').click()
-  await expect(grade('Kindergarten')).toHaveAttribute('aria-pressed', 'false')
-  await expect(page.getByRole('button', { name: 'Two letters, one sound' })).toHaveCount(0)
+  await grade('Second grade').click()
+  await expect(grade('First grade')).toHaveAttribute('aria-pressed', 'false')
+  // These have nothing for kindergarten. Every clearing but the treehouse has something for second grade.
+  await expect(page.getByRole('button', { name: 'Other vowel sounds' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Vowels with r' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Treehouse' })).toBeVisible()
   // The last one stays on.
-  await grade('Second grade').click()
-  await expect(grade('Second grade')).toHaveAttribute('aria-pressed', 'true')
+  await grade('Kindergarten').click()
+  await expect(grade('Kindergarten')).toHaveAttribute('aria-pressed', 'true')
 
   await page.reload()
-  await page.getByRole('button', { name: 'Other vowel sounds' }).click()
+  await page.getByRole('button', { name: 'Two letters, one sound' }).click()
   await expect(page.getByTestId('lantern')).toBeVisible()
   await page.getByRole('button', { name: 'Back to the wood' }).click()
 
   // The address of a hidden clearing leads to the wood, and turning its grade on does not open it.
-  await page.goto('/#/clearing/two-letters-one-sound')
+  await page.goto('/#/clearing/vowels-with-r')
   await expect(page).toHaveURL(/#\/$/)
-  await grade('Kindergarten').click()
-  await expect(page.getByRole('button', { name: 'Two letters, one sound' })).toBeVisible()
+  await grade('First grade').click()
+  await expect(page.getByRole('button', { name: 'Vowels with r' })).toBeVisible()
 
   await addChild(page, 'Ben')
-  await expect(page.getByRole('button', { name: 'Two letters, one sound' })).toBeVisible()
+  await expect(grade('Second grade')).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('the second tap of a double tap does nothing on the screen that opens', async ({ page }) => {

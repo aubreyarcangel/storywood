@@ -1,7 +1,6 @@
 {
   "id": "oobook",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 42,
   "grade": "2",
   "label": "book",
@@ -492,7 +491,7 @@
         "kind": "scene",
         "who": "wool",
         "relation": "in",
-        "place": "box"
+        "place": "blue-box"
       },
       "wrong": [
         {
@@ -502,7 +501,7 @@
             "kind": "scene",
             "who": "wheel",
             "relation": "in",
-            "place": "box"
+            "place": "blue-box"
           }
         },
         {
@@ -512,7 +511,7 @@
             "kind": "scene",
             "who": "ball",
             "relation": "in",
-            "place": "box"
+            "place": "blue-box"
           }
         },
         {

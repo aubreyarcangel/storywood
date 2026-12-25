@@ -10,8 +10,8 @@ place they are written down, so other pages point here. The owner agreed to it o
 - **Calm, warm and funny.** A problem in a story is a puzzle, a surprise or a joke, and it ends well for everyone.
 - **A wood of animals, and one robot.** There are no people: no boy, girl, man, lady, clown, cowboy, fairy, gnome or knight. A *kid* is a baby goat.
 - **Animals do the jobs.** Each job is the same animal everywhere, and one plain thing it wears or holds shows the job:
-  teacher owl, doctor goose, pilot crow, mechanic badger and farmer goat are *she*, and painter fox, baker pig, cook moose and sailor walrus are *he*.
-  The owner has not seen these nine yet.
+  teacher owl, doctor goose, pilot crow, mechanic badger and farmer goat are *she*, and painter fox, the pig who is both baker and cook, and sailor walrus are *he*.
+  The owner has approved all of them, with the pig as the cook in place of a moose.
 - **Everyone does everything.** *He* and *she* share the jobs, the leading, fixing, exploring and being brave, and also the helping and caring.
 
 ## What it leaves out
@@ -21,7 +21,7 @@ place they are written down, so other pages point here. The owner agreed to it o
   family or money. An animal never stands in for a group of people.
 - **Royalty:** no king, queen, prince, princess, crown, throne or castle, sandcastles included.
 - **Meat:** no ham or any other. A fish can be a character, and nobody eats one.
-- **Holidays:** none, of any religion or country. A sleigh is a ride in the snow, and a wreath is leaves and flowers.
+- **Holidays:** none, of any religion or country. A sleigh is a ride in the snow, and a wreath is leaves and flowers. Reindeer are fine, as animals (the owner, 2026-12-24).
 - **Spells and witches.** Magic tricks are fine, such as a hat with a surprise in it. *Magic e* keeps its name.
 
 ## When something is not on this page

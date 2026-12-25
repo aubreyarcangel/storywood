@@ -57,7 +57,7 @@ const phrases = [
 ];
 
 /** Words that only look made from a negative one: *means* is not the unkind *mean*. */
-const fine = new Set(['means', 'meaning', 'meant', 'slipper', 'slippers']);
+const fine = new Set(['hammer', 'means', 'meaning', 'meant', 'slipper', 'slippers']);
 
 /** Rude words and slurs, each letter moved 13 places along, so that nobody has to read them here. */
 const rude = unscramble(`
@@ -164,7 +164,7 @@ export function wrongWithLine(text) {
   const line = ` ${words.join(' ')} `;
   return [
     ...words.flatMap((word) => (wrongWith(word) ? [`${word} (${wrongWith(word)})`] : [])),
-    ...words.flatMap((word) => [...roots(word)].flatMap((root) => (whyLeftOut.has(root) ? [`${word} (${whyLeftOut.get(root)})`] : []))),
+    ...words.filter((word) => !fine.has(word)).flatMap((word) => [...roots(word)].flatMap((root) => (whyLeftOut.has(root) ? [`${word} (${whyLeftOut.get(root)})`] : []))),
     ...phrases.filter((phrase) => line.includes(` ${phrase} `)).map((phrase) => `${phrase} (negative together)`),
   ];
 }

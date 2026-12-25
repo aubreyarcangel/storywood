@@ -1,12 +1,11 @@
 {
   "id": "joined",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 40,
   "grade": "1",
   "label": "sunset",
   "spokenName": "Two words in one.",
-  "clearing": "word-endings",
+  "clearing": "long-words",
   "example": "sunset",
   "graphemes": [],
   "joinsWords": true,

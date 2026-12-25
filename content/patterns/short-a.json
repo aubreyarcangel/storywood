@@ -598,7 +598,7 @@
         "kind": "scene",
         "who": "yam",
         "relation": "in",
-        "place": "pan"
+        "place": "blue-pan"
       },
       "wrong": [
         {
@@ -608,7 +608,7 @@
             "kind": "scene",
             "who": "jam",
             "relation": "in",
-            "place": "pan"
+            "place": "blue-pan"
           }
         },
         {
@@ -618,7 +618,7 @@
             "kind": "scene",
             "who": "map",
             "relation": "in",
-            "place": "pan"
+            "place": "blue-pan"
           }
         },
         {

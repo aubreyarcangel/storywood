@@ -1,7 +1,6 @@
 {
   "id": "al",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 45,
   "grade": "2",
   "label": "al",
@@ -692,7 +691,7 @@
         "kind": "scene",
         "who": "green-chalk",
         "relation": "on",
-        "place": "book"
+        "place": "blue-book"
       },
       "wrong": [
         {
@@ -702,7 +701,7 @@
             "kind": "scene",
             "who": "red-chalk",
             "relation": "on",
-            "place": "book"
+            "place": "blue-book"
           }
         },
         {
@@ -712,7 +711,7 @@
             "kind": "scene",
             "who": "green-clock",
             "relation": "on",
-            "place": "book"
+            "place": "blue-book"
           }
         },
         {

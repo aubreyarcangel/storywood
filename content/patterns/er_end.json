@@ -1,0 +1,1017 @@
+{
+  "id": "er_end",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 60,
+  "grade": "2",
+  "label": "dollar",
+  "spokenName": "e r, a r or o r at the end.",
+  "clearing": "vowels-with-r",
+  "example": "dollar",
+  "graphemes": [
+    "er",
+    "ar",
+    "or"
+  ],
+  "where": "end",
+  "source": "Spell Book, where the owner approved it, without together, mother, other, either and answer, whose other letters are not taught, and sugar and river. New here: after, ladder, dinner, winter, summer, silver, tractor, three word pairs, the chains, the starting check and the sentences",
+  "lesson": {
+    "lines": [
+      "At the end of a long word, e, r and a, r and o, r can all say er: letter, dollar, doctor."
+    ],
+    "words": [
+      "letter",
+      "dollar",
+      "doctor"
+    ]
+  },
+  "ruleBreakers": [
+    "guitar"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "letter",
+        "letters": "er",
+        "put": "Drag e and r to the end."
+      },
+      {
+        "from": "doll",
+        "word": "dollar",
+        "put": "Drag a and r to the end.",
+        "away": "Take a and r away."
+      },
+      {
+        "word": "doctor",
+        "letters": "or",
+        "put": "Drag o and r to the end."
+      }
+    ],
+    "hint": "At the end of a long word, e, r and a, r and o, r say er.",
+    "why": {
+      "letter": "It has e and r at the end, and they say er.",
+      "winter": "It has e and r at the end, and they say er.",
+      "dollar": "It has a and r at the end, and they say er.",
+      "doctor": "It has o and r at the end, and they say er.",
+      "let": "It has one beat.",
+      "win": "It has one beat.",
+      "doll": "It has one beat.",
+      "dock": "It has one beat."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! At the end of guitar, a and r say ar. Tap it to hear it.",
+      "words": {
+        "guitar": [
+          "ar"
+        ]
+      }
+    }
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split between the two letters in the middle.",
+        "words": [
+          "dollar",
+          "collar",
+          "letter",
+          "better",
+          "ladder",
+          "dinner",
+          "summer",
+          "under",
+          "after",
+          "sister",
+          "winter",
+          "corner",
+          "silver",
+          "doctor",
+          "tractor",
+          "actor"
+        ]
+      },
+      {
+        "hint": "Split before the letter in the middle. The first vowel says its name.",
+        "words": [
+          "over",
+          "motor"
+        ]
+      },
+      {
+        "hint": "Split after the letter in the middle. The first vowel is short.",
+        "words": [
+          "never"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "er"
+  ],
+  "words": [
+    "never",
+    "better",
+    "over",
+    "under",
+    "after",
+    "sister",
+    "letter",
+    "ladder",
+    "dinner",
+    "winter",
+    "summer",
+    "corner",
+    "silver",
+    "dollar",
+    "collar",
+    "doctor",
+    "sailor",
+    "motor",
+    "tractor",
+    "actor"
+  ],
+  "pairs": [
+    {
+      "word": "letter",
+      "other": "let"
+    },
+    {
+      "word": "winter",
+      "other": "win"
+    },
+    {
+      "word": "dollar",
+      "other": "doll"
+    },
+    {
+      "word": "doctor",
+      "other": "dock"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "never",
+        "others": [
+          "net",
+          "ever",
+          "seven"
+        ]
+      },
+      {
+        "word": "dollar",
+        "others": [
+          "doll",
+          "collar",
+          "dot"
+        ]
+      },
+      {
+        "word": "doctor",
+        "others": [
+          "dock",
+          "dot"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "ever",
+      "steps": [
+        {
+          "word": "never",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "letter",
+      "steps": [
+        {
+          "word": "better",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "collar",
+      "steps": [
+        {
+          "word": "dollar",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "tower",
+      "steps": [
+        {
+          "word": "power",
+          "decoy": "g"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "never",
+      "tiles": [
+        "r",
+        "n",
+        "e",
+        "e",
+        "m",
+        "v"
+      ]
+    },
+    {
+      "word": "better",
+      "tiles": [
+        "e",
+        "e",
+        "b",
+        "t",
+        "r",
+        "t",
+        "g"
+      ]
+    },
+    {
+      "word": "over",
+      "tiles": [
+        "e",
+        "o",
+        "r",
+        "k",
+        "v"
+      ]
+    },
+    {
+      "word": "under",
+      "tiles": [
+        "k",
+        "r",
+        "d",
+        "e",
+        "u",
+        "n"
+      ]
+    },
+    {
+      "word": "after",
+      "tiles": [
+        "t",
+        "e",
+        "f",
+        "a",
+        "p",
+        "r"
+      ]
+    },
+    {
+      "word": "sister",
+      "tiles": [
+        "t",
+        "r",
+        "n",
+        "s",
+        "i",
+        "e",
+        "s"
+      ]
+    },
+    {
+      "word": "letter",
+      "tiles": [
+        "e",
+        "t",
+        "b",
+        "t",
+        "r",
+        "e",
+        "l"
+      ]
+    },
+    {
+      "word": "ladder",
+      "tiles": [
+        "a",
+        "d",
+        "g",
+        "r",
+        "e",
+        "l",
+        "d"
+      ]
+    },
+    {
+      "word": "dinner",
+      "tiles": [
+        "n",
+        "i",
+        "n",
+        "p",
+        "d",
+        "r",
+        "e"
+      ]
+    },
+    {
+      "word": "winter",
+      "tiles": [
+        "w",
+        "g",
+        "t",
+        "n",
+        "i",
+        "r",
+        "e"
+      ]
+    },
+    {
+      "word": "summer",
+      "tiles": [
+        "t",
+        "r",
+        "m",
+        "s",
+        "u",
+        "e",
+        "m"
+      ]
+    },
+    {
+      "word": "corner",
+      "tiles": [
+        "r",
+        "o",
+        "r",
+        "n",
+        "v",
+        "c",
+        "e"
+      ]
+    },
+    {
+      "word": "silver",
+      "tiles": [
+        "i",
+        "r",
+        "l",
+        "e",
+        "p",
+        "v",
+        "s"
+      ]
+    },
+    {
+      "word": "dollar",
+      "tiles": [
+        "a",
+        "b",
+        "r",
+        "l",
+        "l",
+        "o",
+        "d"
+      ]
+    },
+    {
+      "word": "collar",
+      "tiles": [
+        "l",
+        "l",
+        "a",
+        "c",
+        "o",
+        "r",
+        "b"
+      ]
+    },
+    {
+      "word": "doctor",
+      "tiles": [
+        "o",
+        "r",
+        "w",
+        "o",
+        "d",
+        "c",
+        "t"
+      ]
+    },
+    {
+      "word": "motor",
+      "tiles": [
+        "p",
+        "m",
+        "o",
+        "t",
+        "r",
+        "o"
+      ]
+    },
+    {
+      "word": "tractor",
+      "tiles": [
+        "a",
+        "r",
+        "c",
+        "t",
+        "r",
+        "t",
+        "o",
+        "f"
+      ]
+    },
+    {
+      "word": "actor",
+      "tiles": [
+        "g",
+        "o",
+        "r",
+        "c",
+        "t",
+        "a"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "er_end-1",
+      "approval": "approved",
+      "text": "The doctor is in the tractor.",
+      "pattern": "er_end",
+      "patternWords": [
+        "doctor",
+        "tractor"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "rabbit",
+        "er_end"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "doctor",
+        "relation": "in",
+        "place": "tractor"
+      },
+      "wrong": [
+        {
+          "from": "doctor",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "tractor"
+          }
+        },
+        {
+          "from": "doctor",
+          "to": "robot",
+          "picture": {
+            "kind": "scene",
+            "who": "robot",
+            "relation": "in",
+            "place": "tractor"
+          }
+        },
+        {
+          "from": "tractor",
+          "to": "train",
+          "picture": {
+            "kind": "scene",
+            "who": "doctor",
+            "relation": "in",
+            "place": "train"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_end-2",
+      "approval": "approved",
+      "text": "The letter is in the box.",
+      "pattern": "er_end",
+      "patternWords": [
+        "letter"
+      ],
+      "needs": [
+        "short-vowels",
+        "er",
+        "rabbit",
+        "er_end"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "letter",
+        "relation": "in",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "letter",
+          "to": "lemon",
+          "picture": {
+            "kind": "scene",
+            "who": "lemon",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "letter",
+          "to": "leaf",
+          "picture": {
+            "kind": "scene",
+            "who": "leaf",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bag",
+          "picture": {
+            "kind": "scene",
+            "who": "letter",
+            "relation": "in",
+            "place": "bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_end-3",
+      "approval": "approved",
+      "text": "The sailor is in the boat.",
+      "pattern": "er_end",
+      "patternWords": [
+        "sailor"
+      ],
+      "needs": [
+        "short-vowels",
+        "ai",
+        "oa",
+        "er_end"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "sailor",
+        "relation": "in",
+        "place": "boat"
+      },
+      "wrong": [
+        {
+          "from": "sailor",
+          "to": "snake",
+          "picture": {
+            "kind": "scene",
+            "who": "snake",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "sailor",
+          "to": "snail",
+          "picture": {
+            "kind": "scene",
+            "who": "snail",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "bath",
+          "picture": {
+            "kind": "scene",
+            "who": "sailor",
+            "relation": "in",
+            "place": "bath"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_end-4",
+      "approval": "approved",
+      "text": "The dog has a red collar.",
+      "pattern": "er_end",
+      "patternWords": [
+        "collar"
+      ],
+      "needs": [
+        "short-vowels",
+        "rabbit",
+        "er_end"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dog",
+        "relation": "has",
+        "place": "red-collar"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "has",
+            "place": "red-collar"
+          }
+        },
+        {
+          "from": "red",
+          "to": "blue",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "blue-collar"
+          }
+        },
+        {
+          "from": "collar",
+          "to": "coat",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "red-coat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_end-5",
+      "approval": "approved",
+      "text": "The dollar is in the purse.",
+      "pattern": "er_end",
+      "patternWords": [
+        "dollar"
+      ],
+      "needs": [
+        "short-vowels",
+        "er",
+        "rabbit",
+        "er_end"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dollar",
+        "relation": "in",
+        "place": "purse"
+      },
+      "wrong": [
+        {
+          "from": "dollar",
+          "to": "collar",
+          "picture": {
+            "kind": "scene",
+            "who": "collar",
+            "relation": "in",
+            "place": "purse"
+          }
+        },
+        {
+          "from": "dollar",
+          "to": "dish",
+          "picture": {
+            "kind": "scene",
+            "who": "dish",
+            "relation": "in",
+            "place": "purse"
+          }
+        },
+        {
+          "from": "purse",
+          "to": "pail",
+          "picture": {
+            "kind": "scene",
+            "who": "dollar",
+            "relation": "in",
+            "place": "pail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_end-6",
+      "approval": "approved",
+      "text": "The ladder is on the truck.",
+      "pattern": "er_end",
+      "patternWords": [
+        "ladder"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "er",
+        "rabbit",
+        "er_end"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "ladder",
+        "relation": "on",
+        "place": "truck"
+      },
+      "wrong": [
+        {
+          "from": "ladder",
+          "to": "lamp",
+          "picture": {
+            "kind": "scene",
+            "who": "lamp",
+            "relation": "on",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "ladder",
+          "to": "leaf",
+          "picture": {
+            "kind": "scene",
+            "who": "leaf",
+            "relation": "on",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "truck",
+          "to": "train",
+          "picture": {
+            "kind": "scene",
+            "who": "ladder",
+            "relation": "on",
+            "place": "train"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_end-7",
+      "approval": "approved",
+      "text": "The hammer is on the desk.",
+      "pattern": "er_end",
+      "patternWords": [
+        "hammer"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "er",
+        "rabbit",
+        "er_end"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hammer",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "hammer",
+          "to": "jam",
+          "picture": {
+            "kind": "scene",
+            "who": "jam",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "hammer",
+          "to": "hat",
+          "picture": {
+            "kind": "scene",
+            "who": "hat",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "hammer",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_end-8",
+      "approval": "approved",
+      "text": "The sailor has a silver ring.",
+      "pattern": "er_end",
+      "patternWords": [
+        "sailor",
+        "silver"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "ai",
+        "er",
+        "rabbit",
+        "er_end"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "sailor",
+        "relation": "has",
+        "place": "silver-ring"
+      },
+      "wrong": [
+        {
+          "from": "sailor",
+          "to": "snake",
+          "picture": {
+            "kind": "scene",
+            "who": "snake",
+            "relation": "has",
+            "place": "silver-ring"
+          }
+        },
+        {
+          "from": "silver",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "sailor",
+            "relation": "has",
+            "place": "red-ring"
+          }
+        },
+        {
+          "from": "ring",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "sailor",
+            "relation": "has",
+            "place": "silver-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_end-9",
+      "approval": "approved",
+      "text": "The doctor and the sailor eat dinner.",
+      "pattern": "er_end",
+      "patternWords": [
+        "doctor",
+        "sailor",
+        "dinner"
+      ],
+      "needs": [
+        "short-vowels",
+        "ea",
+        "ai",
+        "er",
+        "rabbit",
+        "er_end"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "doctor-and-sailor-eat-dinner"
+      },
+      "wrong": [
+        {
+          "from": "doctor",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-and-sailor-eat-dinner"
+          }
+        },
+        {
+          "from": "sailor",
+          "to": "snake",
+          "picture": {
+            "kind": "drawn",
+            "id": "doctor-and-snake-eat-dinner"
+          }
+        },
+        {
+          "from": "eat",
+          "to": "make",
+          "picture": {
+            "kind": "drawn",
+            "id": "doctor-and-sailor-make-dinner"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_end-10",
+      "approval": "approved",
+      "text": "The mouse can run under the ladder.",
+      "pattern": "er_end",
+      "patternWords": [
+        "under",
+        "ladder"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "er",
+        "rabbit",
+        "er_end"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-can-run-under-ladder"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "snail",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-can-run-under-ladder"
+          }
+        },
+        {
+          "from": "under",
+          "to": "up",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-can-run-up-ladder"
+          }
+        },
+        {
+          "from": "ladder",
+          "to": "leaf",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-can-run-under-leaf"
+          }
+        }
+      ]
+    }
+  ]
+}

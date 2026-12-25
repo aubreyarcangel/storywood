@@ -1,0 +1,841 @@
+{
+  "id": "ch_k",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 71,
+  "grade": "2",
+  "label": "ch",
+  "spokenName": "c, h that says kuh.",
+  "clearing": "two-letters-one-sound",
+  "example": "school",
+  "signPicture": "school",
+  "graphemes": [
+    "ch"
+  ],
+  "source": "Spell Book, where the owner approved it, without ache.",
+  "lesson": {
+    "lines": [
+      "Sometimes c and h say kuh: school, echo."
+    ],
+    "words": [
+      "school",
+      "echo",
+      "anchor"
+    ]
+  },
+  "ruleBreakers": [
+    "chef",
+    "machine"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "school",
+        "letters": "ch",
+        "put": "Drag the c and h into the gap."
+      }
+    ],
+    "hint": "Here, c and h say kuh.",
+    "why": {
+      "school": "It has c and h together, and here they say kuh.",
+      "stool": "It has a t after the s, and t says tuh.",
+      "tech": "It has c and h together, and here they say kuh.",
+      "teach": "It has c and h together, and here they say ch.",
+      "chord": "It has c and h together, and here they say kuh.",
+      "chore": "It has c and h together, and here they say ch.",
+      "echo": "It has c and h together, and here they say kuh.",
+      "each": "It has c and h together, and here they say ch."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have c and h, but they say shhh. Tap each word to hear it.",
+      "words": {
+        "chef": [
+          "ch"
+        ],
+        "machine": [
+          "ch"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "k"
+  ],
+  "words": [
+    "school",
+    "schools",
+    "preschool",
+    "schoolhouse",
+    "anchor",
+    "anchors",
+    "orchid",
+    "orchids",
+    "chord",
+    "chords",
+    "echo",
+    "chorus",
+    "tech",
+    "stomach",
+    "character",
+    "mechanic",
+    "chameleon"
+  ],
+  "pairs": [
+    {
+      "word": "school",
+      "other": "stool"
+    },
+    {
+      "word": "tech",
+      "other": "teach"
+    },
+    {
+      "word": "chord",
+      "other": "chore"
+    },
+    {
+      "word": "echo",
+      "other": "each"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "school",
+        "others": [
+          "stool",
+          "cool",
+          "shell"
+        ]
+      },
+      {
+        "word": "tech",
+        "others": [
+          "teach",
+          "tent",
+          "peach"
+        ]
+      },
+      {
+        "word": "chord",
+        "others": [
+          "chore",
+          "card",
+          "fort"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "school",
+      "steps": [
+        {
+          "word": "schools",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "anchor",
+      "steps": [
+        {
+          "word": "anchors",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "orchid",
+      "steps": [
+        {
+          "word": "orchids",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "chord",
+      "steps": [
+        {
+          "word": "chords",
+          "decoy": "t"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "school",
+      "tiles": [
+        "s",
+        "m",
+        "l",
+        "o",
+        "c",
+        "h",
+        "o"
+      ]
+    },
+    {
+      "word": "schools",
+      "tiles": [
+        "o",
+        "s",
+        "h",
+        "l",
+        "p",
+        "s",
+        "o",
+        "c"
+      ]
+    },
+    {
+      "word": "anchor",
+      "tiles": [
+        "n",
+        "t",
+        "o",
+        "a",
+        "r",
+        "h",
+        "c"
+      ]
+    },
+    {
+      "word": "anchors",
+      "tiles": [
+        "h",
+        "d",
+        "o",
+        "a",
+        "c",
+        "n",
+        "r",
+        "s"
+      ]
+    },
+    {
+      "word": "orchid",
+      "tiles": [
+        "h",
+        "c",
+        "b",
+        "o",
+        "d",
+        "i",
+        "r"
+      ]
+    },
+    {
+      "word": "orchids",
+      "tiles": [
+        "s",
+        "d",
+        "r",
+        "h",
+        "c",
+        "o",
+        "t",
+        "i"
+      ]
+    },
+    {
+      "word": "echo",
+      "tiles": [
+        "e",
+        "h",
+        "t",
+        "c",
+        "o"
+      ]
+    },
+    {
+      "word": "tech",
+      "tiles": [
+        "c",
+        "t",
+        "h",
+        "m",
+        "e"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ch_k-1",
+      "approval": "approved",
+      "text": "The cat is in the school.",
+      "pattern": "ch_k",
+      "patternWords": [
+        "school"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "oo",
+        "ch_k"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "in",
+        "place": "school"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "in",
+            "place": "school"
+          }
+        },
+        {
+          "from": "school",
+          "to": "pool",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "in",
+            "place": "pool"
+          }
+        },
+        {
+          "from": "school",
+          "to": "shed",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "in",
+            "place": "shed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_k-2",
+      "approval": "approved",
+      "text": "The anchor is on the sand.",
+      "pattern": "ch_k",
+      "patternWords": [
+        "anchor"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "rabbit",
+        "er_end",
+        "ch_k"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "anchor",
+        "relation": "on",
+        "place": "sand"
+      },
+      "wrong": [
+        {
+          "from": "anchor",
+          "to": "ant",
+          "picture": {
+            "kind": "scene",
+            "who": "ant",
+            "relation": "on",
+            "place": "sand"
+          }
+        },
+        {
+          "from": "anchor",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "on",
+            "place": "sand"
+          }
+        },
+        {
+          "from": "sand",
+          "to": "sled",
+          "picture": {
+            "kind": "scene",
+            "who": "anchor",
+            "relation": "on",
+            "place": "sled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_k-3",
+      "approval": "approved",
+      "text": "The orchid is on the desk.",
+      "pattern": "ch_k",
+      "patternWords": [
+        "orchid"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "or",
+        "tiger",
+        "ch_k"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "orchid",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "orchid",
+          "to": "orange",
+          "picture": {
+            "kind": "scene",
+            "who": "orange",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "orchid",
+          "to": "horn",
+          "picture": {
+            "kind": "scene",
+            "who": "horn",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "orchid",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_k-4",
+      "approval": "approved",
+      "text": "The mechanic has a wrench.",
+      "pattern": "ch_k",
+      "patternWords": [
+        "mechanic"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch",
+        "tiger",
+        "wr",
+        "ch_k"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "mechanic",
+        "relation": "has",
+        "place": "wrench"
+      },
+      "wrong": [
+        {
+          "from": "mechanic",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "has",
+            "place": "wrench"
+          }
+        },
+        {
+          "from": "wrench",
+          "to": "wreath",
+          "picture": {
+            "kind": "scene",
+            "who": "mechanic",
+            "relation": "has",
+            "place": "wreath"
+          }
+        },
+        {
+          "from": "wrench",
+          "to": "whistle",
+          "picture": {
+            "kind": "scene",
+            "who": "mechanic",
+            "relation": "has",
+            "place": "whistle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_k-5",
+      "approval": "approved",
+      "text": "The anchor is on the ship.",
+      "pattern": "ch_k",
+      "patternWords": [
+        "anchor"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "rabbit",
+        "er_end",
+        "ch_k"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "anchor",
+        "relation": "on",
+        "place": "ship"
+      },
+      "wrong": [
+        {
+          "from": "anchor",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "on",
+            "place": "ship"
+          }
+        },
+        {
+          "from": "anchor",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "cake",
+            "relation": "on",
+            "place": "ship"
+          }
+        },
+        {
+          "from": "ship",
+          "to": "shed",
+          "picture": {
+            "kind": "scene",
+            "who": "anchor",
+            "relation": "on",
+            "place": "shed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_k-6",
+      "approval": "approved",
+      "text": "The teacher is in the school.",
+      "pattern": "ch_k",
+      "patternWords": [
+        "school"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "ea",
+        "oo",
+        "tiger",
+        "er_est",
+        "er_who",
+        "ch_k"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "teacher",
+        "relation": "in",
+        "place": "school"
+      },
+      "wrong": [
+        {
+          "from": "teacher",
+          "to": "mechanic",
+          "picture": {
+            "kind": "scene",
+            "who": "mechanic",
+            "relation": "in",
+            "place": "school"
+          }
+        },
+        {
+          "from": "school",
+          "to": "store",
+          "picture": {
+            "kind": "scene",
+            "who": "teacher",
+            "relation": "in",
+            "place": "store"
+          }
+        },
+        {
+          "from": "school",
+          "to": "pool",
+          "picture": {
+            "kind": "scene",
+            "who": "teacher",
+            "relation": "in",
+            "place": "pool"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_k-7",
+      "approval": "approved",
+      "text": "The mechanic is in the truck.",
+      "pattern": "ch_k",
+      "patternWords": [
+        "mechanic"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "tiger",
+        "ch_k"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "mechanic",
+        "relation": "in",
+        "place": "truck"
+      },
+      "wrong": [
+        {
+          "from": "mechanic",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "in",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "truck",
+          "to": "van",
+          "picture": {
+            "kind": "scene",
+            "who": "mechanic",
+            "relation": "in",
+            "place": "van"
+          }
+        },
+        {
+          "from": "truck",
+          "to": "boat",
+          "picture": {
+            "kind": "scene",
+            "who": "mechanic",
+            "relation": "in",
+            "place": "boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_k-8",
+      "approval": "approved",
+      "text": "The chameleon is on the log.",
+      "pattern": "ch_k",
+      "patternWords": [
+        "chameleon"
+      ],
+      "needs": [
+        "short-vowels",
+        "tiger",
+        "ch_k"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "chameleon",
+        "relation": "on",
+        "place": "log"
+      },
+      "wrong": [
+        {
+          "from": "chameleon",
+          "to": "camel",
+          "picture": {
+            "kind": "scene",
+            "who": "camel",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "chameleon",
+          "to": "chimp",
+          "picture": {
+            "kind": "scene",
+            "who": "chimp",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "log",
+          "to": "rock",
+          "picture": {
+            "kind": "scene",
+            "who": "chameleon",
+            "relation": "on",
+            "place": "rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_k-9",
+      "approval": "approved",
+      "text": "The mouse can ride the bike to school.",
+      "pattern": "ch_k",
+      "patternWords": [
+        "school"
+      ],
+      "needs": [
+        "short-a",
+        "ou",
+        "i_e",
+        "oo",
+        "ch_k"
+      ],
+      "trickyWords": [
+        "the",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-can-ride-bike-to-school"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "moose",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-can-ride-bike-to-school"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "horse",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-can-ride-horse-to-school"
+          }
+        },
+        {
+          "from": "school",
+          "to": "store",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-can-ride-bike-to-store"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_k-10",
+      "approval": "approved",
+      "text": "The chorus can sing on the stage.",
+      "pattern": "ch_k",
+      "patternWords": [
+        "chorus"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "ng",
+        "start-blends",
+        "or",
+        "soft_g",
+        "tiger",
+        "ch_k"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "chorus-can-sing-on-stage"
+      },
+      "wrong": [
+        {
+          "from": "chorus",
+          "to": "horse",
+          "picture": {
+            "kind": "drawn",
+            "id": "horse-can-sing-on-stage"
+          }
+        },
+        {
+          "from": "sing",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "chorus-can-nap-on-stage"
+          }
+        },
+        {
+          "from": "stage",
+          "to": "slide",
+          "picture": {
+            "kind": "drawn",
+            "id": "chorus-can-sing-on-slide"
+          }
+        }
+      ]
+    }
+  ]
+}

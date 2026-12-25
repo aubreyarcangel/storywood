@@ -1,7 +1,6 @@
 {
   "id": "igh",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 32,
   "grade": "1",
   "label": "igh",
@@ -790,10 +789,10 @@
       "wrong": [
         {
           "from": "she",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "drawn",
-            "id": "we-can-ride-bike-at-night-with-light"
+            "id": "they-can-ride-bike-at-night-with-light"
           }
         },
         {

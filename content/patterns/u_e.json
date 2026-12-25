@@ -457,7 +457,7 @@
         "kind": "scene",
         "who": "red-cube",
         "relation": "in",
-        "place": "box"
+        "place": "blue-box"
       },
       "wrong": [
         {
@@ -467,7 +467,7 @@
             "kind": "scene",
             "who": "black-cube",
             "relation": "in",
-            "place": "box"
+            "place": "blue-box"
           }
         },
         {
@@ -477,7 +477,7 @@
             "kind": "scene",
             "who": "red-tube",
             "relation": "in",
-            "place": "box"
+            "place": "blue-box"
           }
         },
         {

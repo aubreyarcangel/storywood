@@ -1,0 +1,869 @@
+{
+  "id": "eigh",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 72,
+  "grade": "2",
+  "label": "eigh",
+  "spokenName": "e, i, g, h.",
+  "clearing": "long-vowels",
+  "example": "eight",
+  "signPicture": "eight-ducks",
+  "graphemes": [
+    "eigh"
+  ],
+  "source": "Spell Book, where the owner approved it.",
+  "lesson": {
+    "lines": [
+      "e, i, g, h together can say ay: eight."
+    ],
+    "words": [
+      "eight",
+      "sleigh",
+      "neighbor"
+    ]
+  },
+  "ruleBreakers": [
+    "height"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "eight",
+        "letters": "eigh",
+        "put": "Drag e, i, g, h into the gap."
+      }
+    ],
+    "hint": "e, i, g, h can say ay. The g and h are quiet.",
+    "why": {
+      "eight": "It has e, i, g, h together, and they say ay.",
+      "eat": "It has e and a together, and they say ee.",
+      "sleigh": "It has e, i, g, h together, and they say ay.",
+      "slow": "It has o and w together, and they say oh.",
+      "neigh": "It has e, i, g, h together, and they say ay.",
+      "new": "It has e and w together, and they say oo.",
+      "weigh": "It has e, i, g, h together, and they say ay.",
+      "we": "The e is at the end, so it says its name."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It has e, i, g, h, but they say I. Tap it to hear it.",
+      "words": {
+        "height": [
+          "eigh"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "ay"
+  ],
+  "words": [
+    "eight",
+    "eighteen",
+    "eighty",
+    "weigh",
+    "weighs",
+    "weighing",
+    "weight",
+    "weights",
+    "sleigh",
+    "sleighs",
+    "neigh",
+    "neighs",
+    "neighing",
+    "neighbor",
+    "neighbors",
+    "freight"
+  ],
+  "pairs": [
+    {
+      "word": "eight",
+      "other": "eat"
+    },
+    {
+      "word": "sleigh",
+      "other": "slow"
+    },
+    {
+      "word": "neigh",
+      "other": "new"
+    },
+    {
+      "word": "weigh",
+      "other": "we"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "eight",
+        "others": [
+          "eat",
+          "out",
+          "it"
+        ]
+      },
+      {
+        "word": "sleigh",
+        "others": [
+          "slow",
+          "sled",
+          "slide"
+        ]
+      },
+      {
+        "word": "neigh",
+        "others": [
+          "new",
+          "no",
+          "nine"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "neigh",
+      "steps": [
+        {
+          "word": "weigh",
+          "decoy": "s"
+        },
+        {
+          "word": "weight",
+          "decoy": "p"
+        }
+      ]
+    },
+    {
+      "start": "sleigh",
+      "steps": [
+        {
+          "word": "sleighs",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "eight",
+      "steps": [
+        {
+          "word": "eighty",
+          "decoy": "p"
+        }
+      ]
+    },
+    {
+      "start": "neighbor",
+      "steps": [
+        {
+          "word": "neighbors",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "weigh",
+      "steps": [
+        {
+          "word": "weighing",
+          "decoy": "t"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "eight",
+      "tiles": [
+        "e",
+        "g",
+        "i",
+        "h",
+        "t",
+        "m"
+      ]
+    },
+    {
+      "word": "eighty",
+      "tiles": [
+        "h",
+        "t",
+        "e",
+        "m",
+        "y",
+        "g",
+        "i"
+      ]
+    },
+    {
+      "word": "weigh",
+      "tiles": [
+        "i",
+        "d",
+        "g",
+        "e",
+        "h",
+        "w"
+      ]
+    },
+    {
+      "word": "weighs",
+      "tiles": [
+        "g",
+        "b",
+        "h",
+        "w",
+        "s",
+        "e",
+        "i"
+      ]
+    },
+    {
+      "word": "weight",
+      "tiles": [
+        "g",
+        "t",
+        "h",
+        "e",
+        "n",
+        "w",
+        "i"
+      ]
+    },
+    {
+      "word": "weights",
+      "tiles": [
+        "s",
+        "t",
+        "e",
+        "g",
+        "i",
+        "w",
+        "m",
+        "h"
+      ]
+    },
+    {
+      "word": "sleigh",
+      "tiles": [
+        "h",
+        "s",
+        "g",
+        "e",
+        "i",
+        "m",
+        "l"
+      ]
+    },
+    {
+      "word": "sleighs",
+      "tiles": [
+        "l",
+        "s",
+        "s",
+        "h",
+        "g",
+        "p",
+        "i",
+        "e"
+      ]
+    },
+    {
+      "word": "neigh",
+      "tiles": [
+        "b",
+        "e",
+        "n",
+        "h",
+        "g",
+        "i"
+      ]
+    },
+    {
+      "word": "neighs",
+      "tiles": [
+        "g",
+        "s",
+        "n",
+        "i",
+        "e",
+        "t",
+        "h"
+      ]
+    },
+    {
+      "word": "freight",
+      "tiles": [
+        "m",
+        "g",
+        "r",
+        "e",
+        "t",
+        "f",
+        "h",
+        "i"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "eigh-1",
+      "approval": "approved",
+      "text": "The moose is in the sleigh.",
+      "pattern": "eigh",
+      "patternWords": [
+        "sleigh"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "oo",
+        "eigh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "moose",
+        "relation": "in",
+        "place": "sleigh"
+      },
+      "wrong": [
+        {
+          "from": "moose",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "in",
+            "place": "sleigh"
+          }
+        },
+        {
+          "from": "sleigh",
+          "to": "ship",
+          "picture": {
+            "kind": "scene",
+            "who": "moose",
+            "relation": "in",
+            "place": "ship"
+          }
+        },
+        {
+          "from": "sleigh",
+          "to": "train",
+          "picture": {
+            "kind": "scene",
+            "who": "moose",
+            "relation": "in",
+            "place": "train"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eigh-2",
+      "approval": "approved",
+      "text": "The hen has eight seeds.",
+      "pattern": "eigh",
+      "patternWords": [
+        "eight"
+      ],
+      "needs": [
+        "short-vowels",
+        "s_end",
+        "ee",
+        "eigh"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hen",
+        "relation": "has",
+        "place": "eight-seeds"
+      },
+      "wrong": [
+        {
+          "from": "hen",
+          "to": "bee",
+          "picture": {
+            "kind": "scene",
+            "who": "bee",
+            "relation": "has",
+            "place": "eight-seeds"
+          }
+        },
+        {
+          "from": "eight",
+          "to": "two",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "two-seeds"
+          }
+        },
+        {
+          "from": "seeds",
+          "to": "shells",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "eight-shells"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eigh-3",
+      "approval": "approved",
+      "text": "Eight ducks are in the pond.",
+      "pattern": "eigh",
+      "patternWords": [
+        "eight"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "end-blends",
+        "s_end",
+        "eigh"
+      ],
+      "trickyWords": [
+        "are",
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "eight-ducks",
+        "relation": "in",
+        "place": "pond"
+      },
+      "wrong": [
+        {
+          "from": "eight",
+          "to": "two",
+          "picture": {
+            "kind": "scene",
+            "who": "two-ducks",
+            "relation": "in",
+            "place": "pond"
+          }
+        },
+        {
+          "from": "ducks",
+          "to": "dogs",
+          "picture": {
+            "kind": "scene",
+            "who": "eight-dogs",
+            "relation": "in",
+            "place": "pond"
+          }
+        },
+        {
+          "from": "pond",
+          "to": "tub",
+          "picture": {
+            "kind": "scene",
+            "who": "eight-ducks",
+            "relation": "in",
+            "place": "tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eigh-4",
+      "approval": "approved",
+      "text": "The horse is in the sleigh.",
+      "pattern": "eigh",
+      "patternWords": [
+        "sleigh"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "or",
+        "eigh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "horse",
+        "relation": "in",
+        "place": "sleigh"
+      },
+      "wrong": [
+        {
+          "from": "horse",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "in",
+            "place": "sleigh"
+          }
+        },
+        {
+          "from": "sleigh",
+          "to": "ship",
+          "picture": {
+            "kind": "scene",
+            "who": "horse",
+            "relation": "in",
+            "place": "ship"
+          }
+        },
+        {
+          "from": "sleigh",
+          "to": "car",
+          "picture": {
+            "kind": "scene",
+            "who": "horse",
+            "relation": "in",
+            "place": "car"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eigh-5",
+      "approval": "approved",
+      "text": "The cow has eight bells.",
+      "pattern": "eigh",
+      "patternWords": [
+        "eight"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "ff",
+        "s_end",
+        "eigh"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cow",
+        "relation": "has",
+        "place": "eight-bells"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "crow",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "has",
+            "place": "eight-bells"
+          }
+        },
+        {
+          "from": "eight",
+          "to": "two",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "bells"
+          }
+        },
+        {
+          "from": "bells",
+          "to": "shells",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "eight-shells"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eigh-6",
+      "approval": "approved",
+      "text": "The blue sleigh is on the snow.",
+      "pattern": "eigh",
+      "patternWords": [
+        "sleigh"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ow",
+        "ew",
+        "eigh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "blue-sleigh",
+        "relation": "on",
+        "place": "snow"
+      },
+      "wrong": [
+        {
+          "from": "blue",
+          "to": "yellow",
+          "picture": {
+            "kind": "scene",
+            "who": "yellow-sleigh",
+            "relation": "on",
+            "place": "snow"
+          }
+        },
+        {
+          "from": "sleigh",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "slide",
+            "relation": "on",
+            "place": "snow"
+          }
+        },
+        {
+          "from": "snow",
+          "to": "grass",
+          "picture": {
+            "kind": "scene",
+            "who": "blue-sleigh",
+            "relation": "on",
+            "place": "grass"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eigh-7",
+      "approval": "approved",
+      "text": "The sleigh is on the road.",
+      "pattern": "eigh",
+      "patternWords": [
+        "sleigh"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "oa",
+        "eigh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "sleigh",
+        "relation": "on",
+        "place": "road"
+      },
+      "wrong": [
+        {
+          "from": "sleigh",
+          "to": "seal",
+          "picture": {
+            "kind": "scene",
+            "who": "seal",
+            "relation": "on",
+            "place": "road"
+          }
+        },
+        {
+          "from": "sleigh",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "slide",
+            "relation": "on",
+            "place": "road"
+          }
+        },
+        {
+          "from": "road",
+          "to": "sand",
+          "picture": {
+            "kind": "scene",
+            "who": "sleigh",
+            "relation": "on",
+            "place": "sand"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eigh-8",
+      "approval": "approved",
+      "text": "The pig has eight cups.",
+      "pattern": "eigh",
+      "patternWords": [
+        "eight"
+      ],
+      "needs": [
+        "short-vowels",
+        "s_end",
+        "eigh"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "eight-cups"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "has",
+            "place": "eight-cups"
+          }
+        },
+        {
+          "from": "eight",
+          "to": "two",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "two-cups"
+          }
+        },
+        {
+          "from": "cups",
+          "to": "cakes",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "eight-cakes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eigh-9",
+      "approval": "approved",
+      "text": "The horse can neigh at the moon.",
+      "pattern": "eigh",
+      "patternWords": [
+        "neigh"
+      ],
+      "needs": [
+        "short-a",
+        "or",
+        "oo",
+        "eigh"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "horse-can-neigh-at-moon"
+      },
+      "wrong": [
+        {
+          "from": "horse",
+          "to": "mouse",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-can-neigh-at-moon"
+          }
+        },
+        {
+          "from": "neigh",
+          "to": "wink",
+          "picture": {
+            "kind": "drawn",
+            "id": "horse-can-wink-at-moon"
+          }
+        },
+        {
+          "from": "moon",
+          "to": "star",
+          "picture": {
+            "kind": "drawn",
+            "id": "horse-can-neigh-at-star"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eigh-10",
+      "approval": "approved",
+      "text": "The cook can weigh the melon.",
+      "pattern": "eigh",
+      "patternWords": [
+        "weigh"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "oobook",
+        "tiger",
+        "eigh"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cook-can-weigh-melon"
+      },
+      "wrong": [
+        {
+          "from": "cook",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-weigh-melon"
+          }
+        },
+        {
+          "from": "weigh",
+          "to": "hug",
+          "picture": {
+            "kind": "drawn",
+            "id": "cook-can-hug-melon"
+          }
+        },
+        {
+          "from": "melon",
+          "to": "lemon",
+          "picture": {
+            "kind": "drawn",
+            "id": "cook-can-weigh-lemon"
+          }
+        }
+      ]
+    }
+  ]
+}

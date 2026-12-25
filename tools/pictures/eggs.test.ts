@@ -44,11 +44,7 @@ async function closest(gray: boolean) {
   return creatures.flatMap((one, i) => creatures.slice(i + 1).map((other, j) => ({ pair: `${one} and ${other}`, apart: apart(eggs[i]!, eggs[i + 1 + j]!) }))).sort((a, b) => a.apart - b.apart)
 }
 
-/** Every lesson up to *a_start*, the 54th, has its creature. A later one that waits for its pictures is checked from the day it gets its own. */
-const last = allPatterns.findIndex(({ id }) => id === 'a_start')
-const drawn = allPatterns.filter(({ id, waitsFor }, i) => i <= last || waitsFor !== 'pictures' || CREATURES[id])
-
-describe.each(drawn.map(({ id }) => [id, CREATURES[id]] as const))('%s', (_id, creature) => {
+describe.each(allPatterns.map(({ id }) => [id, CREATURES[id]] as const))('%s', (_id, creature) => {
   it('has a creature with an egg and all its ages', () => {
     expect(creature, 'add it to CREATURES in src/wood/pictures.tsx').toBeDefined()
     const missing = ['egg', 'hatching', 'baby', 'grown'].filter((age) => !existsSync(`${FOLDER}/${creature}-${age}.webp`))

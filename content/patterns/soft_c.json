@@ -1,7 +1,6 @@
 {
   "id": "soft_c",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 50,
   "grade": "2",
   "label": "ce ci",
@@ -630,7 +629,7 @@
     },
     {
       "id": "soft_c-5",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The juice is in the glass.",
       "pattern": "soft_c",
       "patternWords": [
@@ -649,40 +648,32 @@
         "is"
       ],
       "picture": {
-        "kind": "scene",
-        "who": "juice",
-        "relation": "in",
-        "place": "glass"
+        "kind": "drawn",
+        "id": "juice-in-glass"
       },
       "wrong": [
         {
           "from": "juice",
           "to": "pencil",
           "picture": {
-            "kind": "scene",
-            "who": "pencil",
-            "relation": "in",
-            "place": "glass"
+            "kind": "drawn",
+            "id": "pencil-in-glass"
           }
         },
         {
           "from": "juice",
           "to": "plant",
           "picture": {
-            "kind": "scene",
-            "who": "plant",
-            "relation": "in",
-            "place": "glass"
+            "kind": "drawn",
+            "id": "plant-in-glass"
           }
         },
         {
           "from": "glass",
           "to": "bowl",
           "picture": {
-            "kind": "scene",
-            "who": "juice",
-            "relation": "in",
-            "place": "bowl"
+            "kind": "drawn",
+            "id": "juice-in-bowl"
           }
         }
       ]

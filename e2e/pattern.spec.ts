@@ -6,7 +6,8 @@ import { button, madeEveryShortA, makeWords, playToTheEnd } from './play'
 import { expectReadable } from './readable'
 
 // Between them these have every kind of step: a second sound to try, endings that go on and come off, long words, and words to take apart.
-for (const id of ['short-a', 'ea', 'ing_end', 'joined']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
+// Lesson 67 has the little mark in every word it asks for.
+for (const id of ['short-a', 'ea', 'ing_end', 'joined', 'nt']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
   test.setTimeout(90_000)
   const problems: string[] = []
@@ -20,6 +21,9 @@ for (const id of ['short-a', 'ea', 'ing_end', 'joined']) test(`a child plays ${i
     await expectReadable(page, name)
   })
   await expect(page.getByRole('heading', { name: 'You did it!' })).toBeVisible()
+  // The word book is where Next was, and the second tap of a double tap would open it.
+  await expect(page.locator('.arriving')).toHaveCount(1)
+  await expect(page.locator('.arriving')).toHaveCount(0)
   await expectReadable(page)
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-${id}-end.png` })
   expect(problems).toEqual([])
@@ -101,6 +105,11 @@ test('a child hears the words that break the rule', async ({ page }) => {
   const voice = await giveVoice(page)
   await openAfter(page, 'o_e', 7)
   await expect.poll(async () => (await voice.spoken()).at(-1)).toMatch(/^Surprise! Rule breakers!/)
+  // They were once a quarter of this size on an iPad on its side, and right on a phone.
+  await page.setViewportSize({ width: 1180, height: 820 })
+  for (const word of await page.locator('.rule-breakers .lesson-word').all()) {
+    expect(await word.evaluate((one) => parseFloat(getComputedStyle(one).fontSize))).toBeGreaterThan(60)
+  }
   for (const word of ['come', 'love', 'one']) {
     await expect(button(page, 'Next')).toHaveCount(0)
     await button(page, word).click()
@@ -457,13 +466,20 @@ test('a long word fits the screen before and after it comes apart, with room to 
   }
 })
 
-test('a long word fits its card, without making it wider than the other', async ({ page }) => {
+// The first pair of ing_end, and one with an ending of four letters.
+for (const [id, random] of [['ing_end', 0.999], ['ness', 0.5]] as const) test(`a long word in ${id} fits its card, without making it wider than the other`, async ({ page }) => {
   await giveVoice(page)
-  // Always the first pair.
-  await page.addInitScript(() => (Math.random = () => 0.999))
-  await openAfter(page, 'ing_end', 0)
+  // Always the same pair.
+  await page.addInitScript((random) => (Math.random = () => random), random)
+  await openAfter(page, id, 0)
   await expect(page.locator('.word-card')).toHaveCount(2)
-  for (const size of SMALL_SCREENS) {
+  // The widest pair there is. Only its size matters here, and every letter is on its own.
+  if (id === 'ness') {
+    const letters = page.locator('.word-card', { hasText: 'kindness' }).locator('.letters > *')
+    await expect(letters).toHaveCount(8)
+    await letters.evaluateAll((all) => all.forEach((one, i) => (one.textContent = 'goodness'[i]!)))
+  }
+  for (const size of [{ width: 1080, height: 810 }, ...SMALL_SCREENS]) {
     await page.setViewportSize(size)
     const widths = await page.locator('.word-card').evaluateAll((cards) => cards.map((card) => Math.round(card.getBoundingClientRect().width)))
     expect(widths[0], `the cards at ${size.width} by ${size.height}`).toBe(widths[1])
@@ -495,14 +511,14 @@ test('changing a long word keeps the board on the screen', async ({ page }) => {
   await fits('snowflake')
 })
 
-test('three long words and Next show at once on an iPad mini', async ({ page }) => {
+for (const [id, words] of [['joined', ['sunset', 'starfish', 'cupcake']], ['dbl', ['hopping', 'hopped', 'running']], ['ness', ['kindness', 'softness', 'happiness']]] as const) test(`three long words and Next show at once on an iPad mini: ${id}`, async ({ page }) => {
   await giveVoice(page)
   await page.setViewportSize(SMALL_SCREENS[0]!)
-  await page.goto('/#/pattern/joined')
+  await page.goto(`/#/pattern/${id}`)
   // This lesson may start with words to make.
   await expect(page.locator('.board[data-does], .lesson-words')).toBeVisible()
   if (await page.locator('.board[data-does]').isVisible()) await makeWords(page)
-  for (const word of ['sunset', 'starfish', 'cupcake']) {
+  for (const word of words) {
     await button(page, word).click()
     await expect(page.locator('[data-tapped]').filter({ has: button(page, word) })).toBeVisible()
   }

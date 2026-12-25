@@ -1,12 +1,11 @@
 {
   "id": "tiger",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 53,
   "grade": "2",
   "label": "tiger",
   "spokenName": "Tiger and camel.",
-  "clearing": "word-endings",
+  "clearing": "long-words",
   "example": "tiger",
   "signPicture": "tiger",
   "graphemes": [],
@@ -568,7 +567,7 @@
         "kind": "scene",
         "who": "lemon",
         "relation": "in",
-        "place": "bowl"
+        "place": "blue-bowl"
       },
       "wrong": [
         {
@@ -578,7 +577,7 @@
             "kind": "scene",
             "who": "leaf",
             "relation": "in",
-            "place": "bowl"
+            "place": "blue-bowl"
           }
         },
         {
@@ -588,7 +587,7 @@
             "kind": "scene",
             "who": "lamp",
             "relation": "in",
-            "place": "bowl"
+            "place": "blue-bowl"
           }
         },
         {

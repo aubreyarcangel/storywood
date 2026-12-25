@@ -941,10 +941,10 @@
       "wrong": [
         {
           "from": "she",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "drawn",
-            "id": "we-can-feed-sheep"
+            "id": "they-can-feed-sheep"
           }
         },
         {

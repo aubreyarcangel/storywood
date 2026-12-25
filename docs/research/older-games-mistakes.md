@@ -106,6 +106,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The start of a word, half spelled, was a bad word | `kind-words.test.ts` |
 | A word's own tiles spelled it another right way by ear: *nurse* | content 2 |
 | The starting check used spellings taught later | content 3 |
+| The starting check saved each find too soon, so a few lucky guesses skipped lessons a child still needed, and later misses could not correct it | "seldom skips a lesson" in `starting-check.test.ts`, "lucky answers" in `e2e/children.spec.ts` |
 | "That did not make a word" followed a real word: *head* read as *heed* | content 4 |
 | The plot made a wrong answer true too | content 2 |
 | Something seen late in a story was missing from the earlier pictures | content 5 |
@@ -116,9 +117,14 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A pronunciation or a picture was not American | `content/american.mjs`, American 6 and 7 |
 | Every nest had the same egg, so a child who could not read the signs could not tell them apart | `eggs.test.ts`, `signs.test.ts` |
 | The word on a nest's sign did not have the sign's letters, so "flag" stood beside "fr cl" | `signs.test.ts` |
+| Juice "in the glass" was a carton standing in a glass, a red bell sat on a green box, and a popcorn tub had red and white stripes | "never puts a red thing in or on a green one" in `src/activities/sentence/sentence.test.ts`, and "Pictures match the words" in `docs/content-review.md` |
 | A red bulb on a sign looked like a warning light, and red and white candy and a striped straw looked like Christmas | "Pictures match the words" in `docs/content-review.md` |
 | Letters could run off a sign, because the test worked from guessed letter widths | "every lesson name fits its sign" in `e2e/ipad.spec.ts` measures them |
 | A new lesson was left out of the recordings and checks, because it was not on the list of patterns | `content.test.ts` |
+| An animal was drawn with the wrong hands or tail: a donkey with fists, and one with two tails | **content** 5 |
+| A thing an animal held was broken, with bits floating by it, and a picture's edge cut off an ear | **content** 5 |
+| The brown moose was drawn on its knees, scrubbing the floor, which could be read as a person made to serve. It stands and brushes a chair now | **content** 5 |
+| The gold leaf on the bed sat above the bird's head like a crown, once the two were put together | **content** 5 |
 
 ### Voice
 
@@ -129,6 +135,11 @@ are used here. The notes were read in shortened form, and comments in the code w
 | "a and i together say eh" was heard as "say ah", the wrong sound | `pronounce.test.ts` |
 | "s and h together" sounded rude | `pronounce.test.ts`, `tools/voice/listen.py` run by hand |
 | A recording in the list had no file | `clips.test.ts` |
+| *Enjoy*, sounded out, stopped after "en", and its last letters lit in silence | `clips.test.ts` |
+| *Cook*, sounded out, sounded rude to one listener and right to another | voice, "Checking" |
+| *Biggest* and *bubble*, sounded out, sounded rude, and only the larger recognizer heard it | voice, "Checking" |
+| About 50 words in lessons 1 to 54, sounded out, came out as a neighbor: *cups* as "cops", *lights* as "light". Only the smaller recognizer had played them | voice, "Checking" |
+| *Cook* got the long oo of *moon* to keep it from sounding rude, and *age* sounded like a robot. Software heard both right | `pronounce.test.ts` for the oo; voice, "Checking" |
 
 ### iPad
 
@@ -143,6 +154,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Words that read badly together stood one under the other | `made-words.test.ts`, `sheet.test.ts`, `word-book.spec.ts` |
 | Taking a word out everywhere also took it out of the lines for grown-ups: *ask your to read* | `sheet.test.ts` |
 | Rows on a printed sheet mocked how people speak, or suggested drugs | `sheet.test.ts` for listed pairs, `docs/content-review.md` 9 for the rest |
+| The sheets about *taller* and *happier* had no word with er, because *teacher*, taught later, is spelled with it too | `sheet.test.ts` |
+| *Under* and *dish* counted as words with un- and dis- added, so *under* was left off its printed sheet | `word.test.ts` |
 | Two long words on a printed sheet looked like one, and a long sentence ran off the paper | `sheets.spec.ts`, `sheet.test.ts` |
 | The lantern covered a nest, and then the tiles of Mix it up | `layout.test.ts` |
 | A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
@@ -166,9 +179,17 @@ are used here. The notes were read in shortened form, and comments in the code w
 |---|---|
 | Joining two copies of a child's progress dropped a miss, or a practice that misreading asked for | `tricky-words.test.ts` for words, `parts.test.ts` for patterns, checked or misread |
 | Reading first allowed four checks in a row | `offer.test.ts` |
+| Lessons 43 to 54 would have gone live while 31 to 42 still waited for pictures | `content.test.ts`, `drafts.test.ts` |
+| The check on what goes live and the site itself held the same rule twice, and could disagree | both use `ready.ts`; `content.test.ts`, `drafts.test.ts` |
+| "The bug is on the string" offered a bee, which is a bug, as a wrong picture | `sentence.test.ts` |
+| An animal was redrawn in another color after its egg was dyed, and the shell's dye covered its hoof | content 5, hatching, baby and grown side by side, enlarged |
+| A double tap on the last Next of a lesson opened the word book and skipped "You did it!" | `pattern.spec.ts` |
+| After two branches were joined, the wood kept small copies of a boar that had been redrawn in another color | `small.test.ts` |
 | Two finished stories would have gone live before the lessons that teach their words | `stories.test.ts`, `drafts.test.ts` |
 | Two story pictures had an arm with no body and a pig with three front legs | content 5, hands and feet, enlarged |
 | GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
+| The moose cook's antlers vanished into his white hat, and his dark, short face could read as a person. The pig is the cook now | "Pictures match the words" in `docs/content-review.md` |
+| Grass that two animals held out ran across a sheep's mouth, and looked like a tie over it. A pig slept in a car on a road, as if it were driving | "Pictures match the words" in `docs/content-review.md` |
 | A hatching magpie looked like a crow, and a hatching fawn was grayer than when grown | "Pictures match the words" in `docs/content-review.md` |
 | Safari's engine crashed in tests when a recording was loaded and dropped at once | `fakeVoice.ts` loads none |
 | A story paused before its words changed went on without teaching its new tricky word | `story/session.test.ts` |
@@ -177,5 +198,11 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A creature whose full picture could not be fetched would have gone blank, though its small copy was there | `speed.spec.ts` |
 | Eyes were lost and scraps were left inside rackets and fences when pictures were cut out | content 5 |
 | A test of double taps sent the second one over a second late on a busy machine, and failed now and then | `e2e/tapTwice.ts` counts the time inside the page |
+| A test left each page just after it opened, which now and then broke Safari's engine | `saved-progress.spec.ts` opens every place in a page of its own |
+| *Newness* sounded out could be heard as a rude word, and *rustle* as another word, with no better take to be had. Both words left their lessons | "Before new recordings are handed over", step 3, in `tools/voice/README.md` |
+| Rule breaker words shrank to a quarter of their size on an iPad on its side, because a size for long words was never told how many letters they had | `pattern.spec.ts` measures them |
+| A red whistle and a red drum were on a green box, which looks like Christmas, and the test for it did not know they were red | `sentence.test.ts` knows them now, and the red barn too. A new red or green piece goes on its lists |
 | The last page of a story said the straw hawk had a grin, and its picture showed none | content 6 |
 | A long green sock with a red patch looked like a Christmas stocking | content 5 |
+| A red truck, a red sleigh and a red knitted scarf stood among green pine trees, and looked like Christmas. They are blue now | content 5 |
+| An octopus had a ninth arm, a camel had a spike on its nose, and three animals pointed with a finger, in pictures that had already been looked at once | content 5, hands and feet, enlarged |

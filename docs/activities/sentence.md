@@ -79,6 +79,10 @@ sentence that breaks a rule fails the tests.
   becomes: *cat* becomes *rat*. The new word should look like the old one, so the picture is what a real misreading gives.
 - **At least one wrong picture changes a word that uses the pattern.**
 - **The three change at least two different words,** so reading one word is never enough.
+- **With *not* or *n't*, only that word or one before it changes.** For *The dog didn't pick the rose*, a dog with a cake is right
+  too.
+- **For *he* or *she*, the wrong picture is *they*: two other animals.** *We* has him or her in it, so it could be right too,
+  and *he* against *she* asks a child to tell which animal is which.
 - Four pictures that plainly differ at the size of a playing card. *In* and *on* must look different: *in* is behind the
   thing's front edge, *on* is standing on its top. Use a thing that is shut or flat for *on*.
 - Words that change must appear once in the sentence.

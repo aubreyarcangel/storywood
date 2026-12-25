@@ -54,3 +54,9 @@ test('a short e on its own is the recorded one', () => {
   const said = Object.entries(pronounce.lines).filter(([, says]) => says.includes('](/ˈɛ/)'))
   expect(said).toEqual([])
 })
+
+// "cook" and "took" were once sounded out with the oo of "moon", which the owner heard at once.
+test('no word with the oo of book is sounded out with the oo of moon', () => {
+  const long = Object.entries(pronounce.smooth).filter(([sounds, take]) => sounds.includes('uu') && 'vowel' in take && take.vowel === 'u')
+  expect(long).toEqual([])
+})

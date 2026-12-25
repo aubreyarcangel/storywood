@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, statSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import clips from './clips.json'
 import starts from './smooth.json'
@@ -15,6 +15,14 @@ test('every word sounded out says when each of its sounds starts, in order', () 
     ([key, times]) => times.length !== key.split('/')[1]!.split('-').length || times.some((time, i) => time < 0 || (i > 0 && time <= times[i - 1]!)),
   )
   expect(wrong).toEqual([])
+})
+
+// "enjoy" once stopped after "en", and its last letters lit in silence.
+test('every word sounded out is still being said when its last sound starts', () => {
+  // 48,000 bits a second, and 150 ms of silence at the end.
+  const lasts = (path: string) => (statSync(`public/voice/${path}`).size * 8) / 48 - 150
+  const cutShort = Object.entries(starts).filter(([key, times]) => times.at(-1)! > lasts(clips[key as keyof typeof clips]))
+  expect(cutShort).toEqual([])
 })
 
 test('the sound being said is the last one that has started', () => {

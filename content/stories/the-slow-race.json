@@ -1,0 +1,25 @@
+{
+  "id": "the-slow-race",
+  "title": "The Slow Race",
+  "approval": "approved",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "ch", "th", "ng", "start-blends", "end-blends", "ff", "qu", "s_end", "open", "ee", "ea", "ai", "ow", "ed_end", "igh", "old", "ar", "or", "er", "oobook", "al", "soft_c", "rabbit", "tiger", "a_start", "dbl", "er_est", "er_who", "ear", "ly", "ness"],
+  "trickyWords": ["a", "was", "the", "to", "is", "and", "ready", "of", "they"],
+  "pages": [
+    { "text": "Sloth had a plan for a race. It was a slow race! The last to get to the big tree is the winner.", "picture": "A sloth hangs from a low branch and points across a wide green meadow to one big round tree on a hill. A rabbit and a snail listen and smile" },
+    { "text": "Rabbit, Snail and Sloth got set. Ready, set, slow!", "picture": "The rabbit, the snail and the sloth, on its branch, are side by side at a ribbon on the grass, and all of them grin" },
+    { "text": "Rabbit went off quickly. No, no, no! She had to go slowly. How can a rabbit hop slowly?", "picture": "The rabbit stops in the middle of a hop, on tiptoe on one foot with its arms out, and laughs at itself" },
+    { "text": "So Rabbit sat down in the grass. She felt the softness of it. She hopped past that grass each day, but she never felt it!", "picture": "The rabbit sits in deep, soft grass and strokes it with both paws, with a look of happy surprise" },
+    { "text": "Snail went along quietly. She stopped to smell the sweetness of a rose.", "picture": "The snail stretches its neck up to a pink rose beside the path and smells it, with a happy smile" },
+    { "text": "And Sloth? He was still at the start. He smiled sleepily and waved a hand.", "picture": "The sloth hangs from the same low branch beside the ribbon, half asleep, and waves slowly with a big smile" },
+    { "text": "Then the sun went down. In the darkness, the stars came out brightly. Rabbit and Snail looked up and up and up.", "picture": "The rabbit and the snail rest side by side on the hill under the big tree and look up at a deep blue sky full of bright stars" },
+    { "text": "The next day, Sloth came up the hill with a basket. Slowly, slowly, slowly he came.", "picture": "In golden morning light the sloth walks up the hill with a round basket on its arm. The rabbit and the snail wave from under the big tree" },
+    { "text": "Sloth was the last to get to the tree. So he was the winner of the slow race! Rabbit and Snail cheered loudly.", "picture": "The sloth touches the trunk of the big tree with one paw, and the rabbit and the snail cheer" },
+    { "text": "The basket was full of kindness. It was also full of muffins! And they ate them slowly, slowly, slowly.", "picture": "The sloth, the rabbit and the snail sit under the big tree with a basket of muffins and each eat a muffin with a blissful smile" }
+  ],
+  "questions": [
+    { "ask": "Who had the plan for a slow race?", "answer": "sloth", "wrong": ["rabbit", "snail", "owl"] },
+    { "ask": "What did Snail stop to smell?", "answer": "rose", "wrong": ["muffin", "leaf", "grass"] },
+    { "ask": "What did Rabbit, Snail and Sloth each eat?", "answer": "muffin", "wrong": ["plum", "rose", "egg"] }
+  ]
+}

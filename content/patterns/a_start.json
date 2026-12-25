@@ -1,12 +1,11 @@
 {
   "id": "a_start",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 54,
   "grade": "2",
   "label": "away",
   "spokenName": "a at the start, saying uh.",
-  "clearing": "word-endings",
+  "clearing": "long-words",
   "example": "away",
   "graphemes": [
     "a"

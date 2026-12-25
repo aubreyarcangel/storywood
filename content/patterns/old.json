@@ -1,7 +1,6 @@
 {
   "id": "old",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 34,
   "grade": "1",
   "label": "old ild ind",
@@ -519,10 +518,10 @@
       "wrong": [
         {
           "from": "gold",
-          "to": "red",
+          "to": "black",
           "picture": {
             "kind": "scene",
-            "who": "red-bell",
+            "who": "black-bell",
             "relation": "on",
             "place": "box"
           }
@@ -823,7 +822,7 @@
     },
     {
       "id": "old-10",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The dog can find the cat behind the tree.",
       "pattern": "old",
       "patternWords": [
@@ -856,10 +855,10 @@
         },
         {
           "from": "find",
-          "to": "hold",
+          "to": "feed",
           "picture": {
             "kind": "drawn",
-            "id": "dog-can-hold-cat-behind-tree"
+            "id": "dog-can-feed-cat-behind-tree"
           }
         },
         {

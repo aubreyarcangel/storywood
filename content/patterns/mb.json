@@ -1,0 +1,916 @@
+{
+  "id": "mb",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 69,
+  "grade": "2",
+  "label": "mb st",
+  "spokenName": "Quiet b and quiet t.",
+  "clearing": "two-letters-one-sound",
+  "example": "lamb",
+  "signPicture": "lamb",
+  "graphemes": [
+    "mb",
+    "st"
+  ],
+  "source": "Spell Book, where the owner approved it, two of its pages in one, without often, which many Americans say with a t.",
+  "lesson": {
+    "lines": [
+      "After m, at the end of a word, b is quiet: lamb.",
+      "In whistle and listen, the t is quiet."
+    ],
+    "words": [
+      "lamb",
+      "whistle",
+      "thumb"
+    ]
+  },
+  "ruleBreakers": [
+    "number"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "lamb",
+        "letters": "b",
+        "put": "Drag the b into the gap."
+      },
+      {
+        "word": "whistle",
+        "letters": "t",
+        "put": "Drag the t into the gap."
+      }
+    ],
+    "hint": "The b is quiet after m at the end. The t can be quiet too.",
+    "why": {
+      "lamb": "It ends with m and b, and the b is quiet.",
+      "lamp": "It ends with m and p, and you can hear the p.",
+      "thumb": "It ends with m and b, and the b is quiet.",
+      "thump": "It ends with m and p, and you can hear the p.",
+      "comb": "It ends with m and b, and the b is quiet.",
+      "cone": "It has the magic e, so the o says its name.",
+      "fasten": "It has a t in the middle, and the t is quiet.",
+      "fast": "It ends with t, and you can hear the t."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In number, the b starts the second beat, so you hear it. Tap it to hear it.",
+      "words": {
+        "number": [
+          "mb"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "m",
+    "s"
+  ],
+  "words": [
+    "lamb",
+    "lambs",
+    "comb",
+    "combs",
+    "thumb",
+    "thumbs",
+    "crumb",
+    "crumbs",
+    "climb",
+    "climbs",
+    "climbing",
+    "thistle",
+    "whistle",
+    "whistles",
+    "whistling",
+    "listen",
+    "listening",
+    "fasten"
+  ],
+  "pairs": [
+    {
+      "word": "lamb",
+      "other": "lamp"
+    },
+    {
+      "word": "thumb",
+      "other": "thump"
+    },
+    {
+      "word": "comb",
+      "other": "cone"
+    },
+    {
+      "word": "fasten",
+      "other": "fast"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "lamb",
+        "others": [
+          "lamp",
+          "land",
+          "jam"
+        ]
+      },
+      {
+        "word": "thumb",
+        "others": [
+          "thump",
+          "thin",
+          "thick"
+        ]
+      },
+      {
+        "word": "comb",
+        "others": [
+          "cone",
+          "coat",
+          "home"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "limb",
+      "steps": [
+        {
+          "word": "lamb",
+          "decoy": "o"
+        },
+        {
+          "word": "lambs",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "comb",
+      "steps": [
+        {
+          "word": "combs",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "thumb",
+      "steps": [
+        {
+          "word": "thumbs",
+          "decoy": "f"
+        }
+      ]
+    },
+    {
+      "start": "crumb",
+      "steps": [
+        {
+          "word": "crumbs",
+          "decoy": "f"
+        }
+      ]
+    },
+    {
+      "start": "climb",
+      "steps": [
+        {
+          "word": "climbs",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "whistle",
+      "steps": [
+        {
+          "word": "whistles",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "lamb",
+      "tiles": [
+        "b",
+        "a",
+        "m",
+        "l",
+        "p"
+      ]
+    },
+    {
+      "word": "lambs",
+      "tiles": [
+        "s",
+        "d",
+        "m",
+        "b",
+        "l",
+        "a"
+      ]
+    },
+    {
+      "word": "comb",
+      "tiles": [
+        "o",
+        "g",
+        "c",
+        "m",
+        "b"
+      ]
+    },
+    {
+      "word": "combs",
+      "tiles": [
+        "m",
+        "v",
+        "b",
+        "c",
+        "o",
+        "s"
+      ]
+    },
+    {
+      "word": "thumb",
+      "tiles": [
+        "u",
+        "m",
+        "h",
+        "k",
+        "t",
+        "b"
+      ]
+    },
+    {
+      "word": "thumbs",
+      "tiles": [
+        "b",
+        "u",
+        "h",
+        "p",
+        "m",
+        "t",
+        "s"
+      ]
+    },
+    {
+      "word": "crumb",
+      "tiles": [
+        "c",
+        "b",
+        "m",
+        "r",
+        "u",
+        "d"
+      ]
+    },
+    {
+      "word": "crumbs",
+      "tiles": [
+        "m",
+        "r",
+        "s",
+        "c",
+        "u",
+        "b",
+        "g"
+      ]
+    },
+    {
+      "word": "climb",
+      "tiles": [
+        "v",
+        "l",
+        "c",
+        "b",
+        "m",
+        "i"
+      ]
+    },
+    {
+      "word": "climbs",
+      "tiles": [
+        "b",
+        "i",
+        "s",
+        "m",
+        "c",
+        "p",
+        "l"
+      ]
+    },
+    {
+      "word": "thistle",
+      "tiles": [
+        "h",
+        "t",
+        "n",
+        "l",
+        "s",
+        "t",
+        "i",
+        "e"
+      ]
+    },
+    {
+      "word": "whistle",
+      "tiles": [
+        "h",
+        "w",
+        "l",
+        "s",
+        "i",
+        "t",
+        "n",
+        "e"
+      ]
+    },
+    {
+      "word": "listen",
+      "tiles": [
+        "l",
+        "t",
+        "n",
+        "p",
+        "e",
+        "s",
+        "i"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "mb-1",
+      "approval": "approved",
+      "text": "The lamb is on the rug.",
+      "pattern": "mb",
+      "patternWords": [
+        "lamb"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "mb"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "lamb",
+        "relation": "on",
+        "place": "rug"
+      },
+      "wrong": [
+        {
+          "from": "lamb",
+          "to": "lamp",
+          "picture": {
+            "kind": "scene",
+            "who": "lamp",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "lamb",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "rug",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "lamb",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mb-2",
+      "approval": "approved",
+      "text": "The thistle is in the pot.",
+      "pattern": "mb",
+      "patternWords": [
+        "thistle"
+      ],
+      "needs": [
+        "short-vowels",
+        "th",
+        "tiger",
+        "le",
+        "mb"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "thistle",
+        "relation": "in",
+        "place": "pot"
+      },
+      "wrong": [
+        {
+          "from": "thistle",
+          "to": "whistle",
+          "picture": {
+            "kind": "scene",
+            "who": "whistle",
+            "relation": "in",
+            "place": "pot"
+          }
+        },
+        {
+          "from": "thistle",
+          "to": "fern",
+          "picture": {
+            "kind": "scene",
+            "who": "fern",
+            "relation": "in",
+            "place": "pot"
+          }
+        },
+        {
+          "from": "pot",
+          "to": "pail",
+          "picture": {
+            "kind": "scene",
+            "who": "thistle",
+            "relation": "in",
+            "place": "pail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mb-3",
+      "approval": "approved",
+      "text": "The comb is on the desk.",
+      "pattern": "mb",
+      "patternWords": [
+        "comb"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "mb"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "comb",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "comb",
+          "to": "coin",
+          "picture": {
+            "kind": "scene",
+            "who": "coin",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "comb",
+          "to": "cake",
+          "picture": {
+            "kind": "scene",
+            "who": "cake",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "comb",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mb-4",
+      "approval": "approved",
+      "text": "The lamb has a whistle.",
+      "pattern": "mb",
+      "patternWords": [
+        "lamb",
+        "whistle"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "wh",
+        "tiger",
+        "le",
+        "mb"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "lamb",
+        "relation": "has",
+        "place": "whistle"
+      },
+      "wrong": [
+        {
+          "from": "whistle",
+          "to": "whisk",
+          "picture": {
+            "kind": "scene",
+            "who": "lamb",
+            "relation": "has",
+            "place": "whisk"
+          }
+        },
+        {
+          "from": "whistle",
+          "to": "wheel",
+          "picture": {
+            "kind": "scene",
+            "who": "lamb",
+            "relation": "has",
+            "place": "wheel"
+          }
+        },
+        {
+          "from": "lamb",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "has",
+            "place": "whistle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mb-5",
+      "approval": "approved",
+      "text": "The crumbs are on the plate.",
+      "pattern": "mb",
+      "patternWords": [
+        "crumbs"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "s_end",
+        "mb"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "crumbs",
+        "relation": "on",
+        "place": "plate"
+      },
+      "wrong": [
+        {
+          "from": "crumbs",
+          "to": "cups",
+          "picture": {
+            "kind": "scene",
+            "who": "cups",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "crumbs",
+          "to": "cakes",
+          "picture": {
+            "kind": "scene",
+            "who": "cakes",
+            "relation": "on",
+            "place": "plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "desk",
+          "picture": {
+            "kind": "scene",
+            "who": "crumbs",
+            "relation": "on",
+            "place": "desk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mb-6",
+      "approval": "approved",
+      "text": "The whistle is in the box.",
+      "pattern": "mb",
+      "patternWords": [
+        "whistle"
+      ],
+      "needs": [
+        "short-vowels",
+        "wh",
+        "tiger",
+        "le",
+        "mb"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "whistle",
+        "relation": "in",
+        "place": "blue-box"
+      },
+      "wrong": [
+        {
+          "from": "whistle",
+          "to": "whisk",
+          "picture": {
+            "kind": "scene",
+            "who": "whisk",
+            "relation": "in",
+            "place": "blue-box"
+          }
+        },
+        {
+          "from": "whistle",
+          "to": "wheel",
+          "picture": {
+            "kind": "scene",
+            "who": "wheel",
+            "relation": "in",
+            "place": "blue-box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bowl",
+          "picture": {
+            "kind": "scene",
+            "who": "whistle",
+            "relation": "in",
+            "place": "bowl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mb-7",
+      "approval": "approved",
+      "text": "The lamb is in the barn.",
+      "pattern": "mb",
+      "patternWords": [
+        "lamb"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ar",
+        "mb"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "lamb",
+        "relation": "in",
+        "place": "barn"
+      },
+      "wrong": [
+        {
+          "from": "lamb",
+          "to": "lamp",
+          "picture": {
+            "kind": "scene",
+            "who": "lamp",
+            "relation": "in",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "lamb",
+          "to": "goat",
+          "picture": {
+            "kind": "scene",
+            "who": "goat",
+            "relation": "in",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "boat",
+          "picture": {
+            "kind": "scene",
+            "who": "lamb",
+            "relation": "in",
+            "place": "boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mb-8",
+      "approval": "approved",
+      "text": "The moose has a blue comb.",
+      "pattern": "mb",
+      "patternWords": [
+        "comb"
+      ],
+      "needs": [
+        "start-blends",
+        "oo",
+        "ew",
+        "mb"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "moose",
+        "relation": "has",
+        "place": "blue-comb"
+      },
+      "wrong": [
+        {
+          "from": "moose",
+          "to": "goose",
+          "picture": {
+            "kind": "scene",
+            "who": "goose",
+            "relation": "has",
+            "place": "blue-comb"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "moose",
+            "relation": "has",
+            "place": "red-comb"
+          }
+        },
+        {
+          "from": "comb",
+          "to": "kite",
+          "picture": {
+            "kind": "scene",
+            "who": "moose",
+            "relation": "has",
+            "place": "blue-kite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mb-9",
+      "approval": "approved",
+      "text": "The cub can climb the hill.",
+      "pattern": "mb",
+      "patternWords": [
+        "climb"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "mb"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cub-can-climb-hill"
+      },
+      "wrong": [
+        {
+          "from": "climb",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-paint-hill"
+          }
+        },
+        {
+          "from": "cub",
+          "to": "crab",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-can-climb-hill"
+          }
+        },
+        {
+          "from": "hill",
+          "to": "slide",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-climb-slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mb-10",
+      "approval": "approved",
+      "text": "The baker can whistle and the lamb can dance.",
+      "pattern": "mb",
+      "patternWords": [
+        "whistle",
+        "lamb"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "wh",
+        "soft_c",
+        "tiger",
+        "le",
+        "er_est",
+        "er_who",
+        "mb"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "baker-can-whistle-and-lamb-can-dance"
+      },
+      "wrong": [
+        {
+          "from": "whistle",
+          "to": "yawn",
+          "picture": {
+            "kind": "drawn",
+            "id": "baker-can-yawn-and-lamb-can-dance"
+          }
+        },
+        {
+          "from": "lamb",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "baker-can-whistle-and-frog-can-dance"
+          }
+        },
+        {
+          "from": "dance",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "baker-can-whistle-and-lamb-can-nap"
+          }
+        }
+      ]
+    }
+  ]
+}

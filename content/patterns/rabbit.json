@@ -1,12 +1,11 @@
 {
   "id": "rabbit",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 52,
   "grade": "2",
   "label": "rabbit",
   "spokenName": "Rabbit words.",
-  "clearing": "word-endings",
+  "clearing": "long-words",
   "example": "rabbit",
   "signPicture": "rabbit",
   "graphemes": [],

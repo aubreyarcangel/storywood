@@ -1,6 +1,6 @@
 {
   "words": {
-    "lawn": "lˈɔɔn",
+    "lawn": "lˈɔn",
     "catch": "kˈæʧ",
     "catching": "kˈæʧɪŋ",
     "drawing": "dɹˈɔɪŋ",
@@ -61,12 +61,54 @@
     "sir": "sˈɜɹ",
     "strung": "stɹˈəŋ",
     "shore": "ʃˈoɹ",
-    "cupcake": "kˈʌpkˈAk", "rainbow": "ɹˈAnbˌoʊ",
+    "cupcake": "kˈʌpkˈAk",
+    "rainbow": "ɹˈAnbˌoʊ",
     "am": "ˈæm",
     "awhile": "əwˈIl",
     "beat/b-oh": "bˈoʊ",
     "wind": "wˈɪnd",
-    "does": "dˈʌz"
+    "does": "dˈʌz",
+    "photo": "fˈOtˌO",
+    "unless": "ʌnlˈɛs",
+    "knew": "nˈuː",
+    "knit": "nˈɪːt",
+    "know": "nˈoʊ",
+    "knitted": "nˈɪTᵻd",
+    "known": "nˈoʊn",
+    "written": "ɹˈɪtᵊn",
+    "beat/m-oh": "mˈOː",
+    "beat/p-u-d": "pˈʌːd",
+    "near": "nˈɪɹ",
+    "nearby": "nˌɪɹbˈI",
+    "him": "hˈɪm",
+    "catcher": "kˈæʧəɹ",
+    "aren't": "ˈɑɹnt",
+    "I'm": "ˈIm",
+    "he's": "hˈiz",
+    "she's": "ʃˈiz",
+    "it's": "ˈɪts",
+    "I'll": "ˈIl",
+    "you'll": "jˈul",
+    "graphs": "ɡɹˈæfs",
+    "though": "ðˈO",
+    "refill": "ɹifˈɪl",
+    "replay": "ɹiplˈA",
+    "refold": "ɹifˈOld",
+    "reheat": "ɹihˈit",
+    "reread": "ɹiɹˈid",
+    "remix": "ɹimˈɪks",
+    "restart": "ɹistˈɑɹt",
+    "reuse": "ɹijˈuz",
+    "chameleon": "kəmˈiliən",
+    "they'll": "ðˈAl",
+    "they're": "ðˈɛɹ",
+    "we're": "wˈɪɹ",
+    "you're": "jˈʊɹ",
+    "fawn": "fˈɔɔn",
+    "puppy": "pˈʌpi",
+    "bear": "bˈɛɹ",
+    "fair": "fˈɛːɹ",
+    "ought": "ˈɔɔtt"
   },
   "takes": {
     "spoons": "after yes",
@@ -74,49 +116,297 @@
     "And Goose had a book for Moose. She had made it!": "after yes",
     "What did Goat bring?": "after yes 0.8",
     "And the cake house had a red lock on it. In went the key. It fit!": 0.86,
-    "fish": "after yes", "dish": "after yes", "hush": 0.76, "cake": 1.12, "lane": 1.12, "nose": 1.12, "sat": 1.12, "robe": 0.88,
-    "grape": "after yes", "mop": 0.88, "pot": 0.94, "sit": "after yes", "up": 0.94, "hop": 0.94, "hole": 1.06, "cane": "after yes",
-    "hut": "after yes 0.88", "mouth": "after yes", "no": "after yes", "sip": "after yes", "cot": "after yes", "chick": "after yes", "chip": "after yes", "kick": "after yes",
-    "kit": "after yes", "lime": "after yes", "line": "after yes", "moth": "after yes", "pick": "after yes", "rid": "after yes", "thick": "after yes", "thin": "after yes",
-    "thump": "after yes", "bench": "after yes", "wall": "after yes", "hens": "after yes", "send": "after yes", "kept": "after yes", "weed": "after yes 1.0", "seat": "after yes",
-    "should": "after yes", "whole": "after yes", "been": "after yes", "shoe": "after yes", "grip": "after yes", "hill": "after yes", "bank": "after yes", "feed": "after yes",
-    "coat": "after yes", "nest": 0.88, "fluff": "after yes", "all": "after yes", "fit": "after yes", "tea": "after yes", "doll": "after yes", "ball": "after yes",
-    "feet": "after yes", "foam": "after yes", "seed": "after yes", "packed": "after yes", "puff": "after yes", "hall": "after yes", "kicks": "after yes", "fill": "after yes",
-    "quite": "after yes", "see": "after yes", "sea": "after yes", "cuts": "after yes", "be": "after yes", "bee": "after yes", "jump": "after yes", "he": "after yes",
-    "teach": "after yes", "tack": "after yes", "off": "after yes", "moss": "after yes", "disk": "after yes", "thank": "after yes", "mall": "after yes", "lump": "after yes",
-    "band": "after yes", "neck": 0.94, "Spell doll.": "after yes", "Tap he.": "after yes", "Tap seat.": "after yes", "Spell cot.": "after yes", "That one is foxes. Listen.": 0.8, "Yes! cheek.": 0.8,
-    "Spell doe.": "after yes", "Make wall.": 0.96, "Make cubs.": 0.96, "Yes! seat.": 0.96, "Make tail.": 0.96, "Make crow.": 0.96, "Yes! kept.": 1.0, "Yes! wall.": 0.8,
-    "Tap kicked.": "after yes", "Make quit.": 1.04, "Yes! bowl.": 0.96, "Make hill.": 0.96, "Spell kept.": 1.0, "Make clay.": 0.88, "Yes! nest.": 0.96, "Yes! meet.": 0.96,
-    "Yes! sink.": 0.96, "Make toe.": "after yes", "That one is ten. Listen.": 0.96, "Tap hen.": "after yes", "Make she.": 0.96, "Spell seat.": "after yes", "Make cot.": 1.0, "Make pot.": 1.0,
-    "Tap coat.": 1.0, "Make no.": "after yes", "Spell coat.": 1.0, "Yes! whiff.": 1.04, "Make bed.": 1.0, "Make met.": 1.08, "Make nest.": 1.08, "Make send.": 1.0,
-    "Spell quilt.": 1.08, "Spell think.": "after yes", "Make chill.": 1.0, "Spell kit.": "after yes", "loaf": "after yes", "The bug is on the leaf.": 0.84, "Make kick.": "after yes", "leaf": "after yes",
-    "step": 1.0, "Spell buses.": 1.12, "Yes! buzz.": 0.96, "trip": 1.08, "fuzz": 1.04, "chunk": "after yes", "an": "after yes 1.0", "Spell buzz.": 1.04,
-    "peach": "after yes", "bowl": 0.96, "Make lid.": "after yes", "cups": "after yes", "Make will.": "after yes", "drip": 1.12, "call": "after yes", "Yes! doe.": "after yes",
-    "Make quiz.": 1.12, "beds": 1.12, "elk": 1.12, "Yes! fuzz.": 1.12, "clip": "after yes", "Who was the hill?": 1.08, "doe": "after yes", "Make call.": 0.96,
-    "The doe is on the path.": 0.88, "Spell honk.": "after yes", "Spell send.": "after yes", "pink": "after yes", "bed": 1.12, "Spell fuzz.": 1.04, "left": 1.12, "honk": 1.04,
-    "buzz": 1.12, "skip": "after yes", "Make kicked.": "after yes 0.75", "Who had a drum?": 1.08, "stack": "after yes", "Tap quit.": 1.12, "Make quilt.": 1.12, "bless": 1.04,
-    "Make kit.": "after yes 0.75", "squish": 1.12, "met": 1.04, "Spell bell.": 1.12, "What did Duck have?": 0.84, "That one is seat. Listen.": 1.0, "Make chick.": "after yes",
-    "bark": "after yes", "boot": "after yes", "goose": "after yes", "key": "after yes", "moose": "after yes", "pool": "after yes", "purse": "after yes",
-    "bathtub": "after yes", "cook": "after yes", "hoop": "after yes", "look": "after yes", "scoop": "after yes", "wool": "after yes", "woof": "after yes",
-    "windy": "after yes", "wore": "after yes", "hook": "after yes 0.8", "took": "after yes 0.8", "her": "after yes 0.8", "strung": "after yes 0.8",
-    "shore": "after yes 1.0", "porch": 0.92, "pancake": "after yes", "strum": 1.08, "Make yard.": "after yes", "Spell stir.": "after yes",
-    "That one is sit. Listen.": "after yes", "Yes! sprout.": 1.0, "Yes! strung.": "after yes", "Yes! wool.": "after yes", "Tap sit.": "after yes 0.75",
-    "That one is find. Listen.": 0.84, "Yes! mild.": "after yes", "Yes! stir.": "after yes", "Make cook.": 1.08, "Make strung.": 0.85,
+    "fish": "after yes",
+    "dish": "after yes",
+    "hush": 0.76,
+    "cake": 1.12,
+    "lane": 1.12,
+    "nose": 1.12,
+    "sat": 1.12,
+    "robe": 0.88,
+    "grape": "after yes",
+    "mop": 0.88,
+    "pot": 0.94,
+    "sit": "after yes",
+    "up": 0.94,
+    "hop": 0.94,
+    "hole": 1.06,
+    "cane": "after yes",
+    "hut": "after yes 0.88",
+    "mouth": "after yes",
+    "no": "after yes",
+    "sip": "after yes",
+    "cot": "after yes",
+    "chick": "after yes",
+    "chip": "after yes",
+    "kick": "after yes",
+    "kit": "after yes",
+    "lime": "after yes",
+    "line": "after yes",
+    "moth": "after yes",
+    "pick": "after yes",
+    "rid": "after yes",
+    "thick": "after yes",
+    "thin": "after yes",
+    "thump": "after yes",
+    "bench": "after yes",
+    "wall": "after yes",
+    "hens": "after yes",
+    "send": "after yes",
+    "kept": "after yes",
+    "weed": "after yes 1.0",
+    "seat": "after yes",
+    "should": "after yes",
+    "whole": "after yes",
+    "been": "after yes",
+    "shoe": "after yes",
+    "grip": "after yes",
+    "hill": "after yes",
+    "bank": "after yes",
+    "feed": "after yes",
+    "coat": "after yes",
+    "nest": 0.88,
+    "fluff": "after yes",
+    "all": "after yes",
+    "fit": "after yes",
+    "tea": "after yes",
+    "doll": "after yes",
+    "ball": "after yes",
+    "feet": "after yes",
+    "foam": "after yes",
+    "seed": "after yes",
+    "packed": "after yes",
+    "puff": "after yes",
+    "hall": "after yes",
+    "kicks": "after yes",
+    "fill": "after yes",
+    "quite": "after yes",
+    "see": "after yes",
+    "sea": "after yes",
+    "cuts": "after yes",
+    "be": "after yes",
+    "bee": "after yes",
+    "jump": "after yes",
+    "he": "after yes",
+    "teach": "after yes",
+    "tack": "after yes",
+    "off": "after yes",
+    "moss": "after yes",
+    "disk": "after yes",
+    "thank": "after yes",
+    "mall": "after yes",
+    "lump": "after yes",
+    "band": "after yes",
+    "neck": 0.94,
+    "Spell doll.": "after yes",
+    "Tap he.": "after yes",
+    "Tap seat.": "after yes",
+    "Spell cot.": "after yes",
+    "That one is foxes. Listen.": 0.8,
+    "Yes! cheek.": 0.8,
+    "Spell doe.": "after yes",
+    "Make wall.": 0.96,
+    "Make cubs.": 0.96,
+    "Yes! seat.": 0.96,
+    "Make tail.": 0.96,
+    "Make crow.": 0.96,
+    "Yes! kept.": 1.0,
+    "Yes! wall.": 0.8,
+    "Tap kicked.": "after yes",
+    "Make quit.": 1.04,
+    "Yes! bowl.": 0.96,
+    "Make hill.": 0.96,
+    "Spell kept.": 1.0,
+    "Make clay.": 0.88,
+    "Yes! nest.": 0.96,
+    "Yes! meet.": 0.96,
+    "Yes! sink.": 0.96,
+    "Make toe.": "after yes",
+    "That one is ten. Listen.": 0.96,
+    "Tap hen.": "after yes",
+    "Make she.": 0.96,
+    "Spell seat.": "after yes",
+    "Make cot.": 1.0,
+    "Make pot.": 1.0,
+    "Tap coat.": 1.0,
+    "Make no.": "after yes",
+    "Spell coat.": 1.0,
+    "Yes! whiff.": 1.04,
+    "Make bed.": 1.0,
+    "Make met.": 1.08,
+    "Make nest.": 1.08,
+    "Make send.": 1.0,
+    "Spell quilt.": 1.08,
+    "Spell think.": "after yes",
+    "Make chill.": 1.0,
+    "Spell kit.": "after yes",
+    "loaf": "after yes",
+    "The bug is on the leaf.": 0.84,
+    "Make kick.": "after yes",
+    "leaf": "after yes",
+    "step": 1.0,
+    "Spell buses.": 1.12,
+    "Yes! buzz.": 0.96,
+    "trip": 1.08,
+    "fuzz": 1.04,
+    "chunk": "after yes",
+    "an": "after yes 1.0",
+    "Spell buzz.": 1.04,
+    "peach": "after yes",
+    "bowl": 0.96,
+    "Make lid.": "after yes",
+    "cups": "after yes",
+    "Make will.": "after yes",
+    "drip": 1.12,
+    "call": "after yes",
+    "Yes! doe.": "after yes",
+    "Make quiz.": 1.12,
+    "beds": 1.12,
+    "elk": 1.12,
+    "Yes! fuzz.": 1.12,
+    "clip": "after yes",
+    "Who was the hill?": 1.08,
+    "doe": "after yes",
+    "Make call.": 0.96,
+    "The doe is on the path.": 0.88,
+    "Spell honk.": "after yes",
+    "Spell send.": "after yes",
+    "pink": "after yes",
+    "bed": 1.12,
+    "Spell fuzz.": 1.04,
+    "left": 1.12,
+    "honk": 1.04,
+    "buzz": 1.12,
+    "skip": "after yes",
+    "Make kicked.": "after yes 0.75",
+    "Who had a drum?": 1.08,
+    "stack": "after yes",
+    "Tap quit.": 1.12,
+    "Make quilt.": 1.12,
+    "bless": 1.04,
+    "Make kit.": "after yes 0.75",
+    "squish": 1.12,
+    "met": 1.04,
+    "Spell bell.": 1.12,
+    "What did Duck have?": 0.84,
+    "That one is seat. Listen.": 1.0,
+    "Make chick.": "after yes",
+    "bark": "after yes",
+    "boot": "after yes",
+    "goose": "after yes",
+    "key": "after yes",
+    "moose": "after yes",
+    "pool": "after yes",
+    "purse": "after yes",
+    "bathtub": "after yes",
+    "cook": "after yes",
+    "hoop": "after yes",
+    "look": "after yes",
+    "scoop": "after yes",
+    "wool": "after yes",
+    "woof": "after yes",
+    "windy": "after yes",
+    "wore": "after yes",
+    "hook": "after yes 0.8",
+    "took": "after yes 0.8",
+    "her": "after yes 0.8",
+    "strung": "after yes 0.8",
+    "shore": "after yes 1.0",
+    "porch": 0.92,
+    "pancake": "after yes",
+    "strum": 1.08,
+    "Make yard.": "after yes",
+    "Spell stir.": "after yes",
+    "That one is sit. Listen.": "after yes",
+    "Yes! sprout.": 1.0,
+    "Yes! strung.": "after yes",
+    "Yes! wool.": "after yes",
+    "Tap sit.": "after yes 0.75",
+    "That one is find. Listen.": 0.84,
+    "Yes! mild.": "after yes",
+    "Yes! stir.": "after yes",
+    "Make cook.": 1.08,
+    "Make strung.": 0.85,
     "beat/b-oh": "after yes 1.0",
-    "Make judge.": "after yes", "city": "after yes 0.75", "oil": "after yes", "hawk": "after yes 0.75", "hinge": "after yes", "puppy": "after yes 0.75",
-    "beat/n-i-k": "after yes 0.75", "beat/n-i-s": "after yes 0.75", "nudge": "after yes", "beat/oh": 1.08, "picnic": "after yes 0.75",
-    "Make catch.": "after yes 0.75", "mitten": "after yes", "Spell hutch.": "after yes 0.75", "newt": "after yes", "fringe": "after yes", "stage": "after yes",
-    "Spell drawing.": "after yes 0.75", "walnut": "after yes", "fence": "after yes 1.0", "beat/m-i-t": "after yes 0.75", "beat/uh-l": "after yes 1.0",
-    "brick": "after yes", "kitten": 0.84, "awhile": "after yes 1.0", "few": "after yes", "Make gems.": "after yes", "hutch": "after yes 1.0", "beat/d-er": "after yes",
-    "beat/d-ee": "after yes", "new": "after yes", "judge": "after yes", "ago": "after yes", "page": "after yes", "guppy": "after yes 1.0",
-    "Make mitten.": "after yes 0.75", "suit": "after yes 1.0", "Yes! mitten.": "after yes 1.0", "age": "after yes 0.75", "pitch": "after yes",
-    "Make city.": "after yes 0.75", "beat/uh-n": "after yes", "haul": "after yes 0.75", "aboard": "after yes 0.75", "lawn": 0.92, "Yes! fawn.": "after yes",
-    "Make gem.": "after yes 1.0", "Make newt.": "after yes 0.75", "Yes! fringe.": "after yes", "fudge": "after yes 0.75", "puppet": "after yes 1.0",
-    "drawing": "after yes", "beat/p-u-p": "after yes", "beat/p-i-k": "after yes 0.75", "walk": "after yes 1.0", "Yes! kitten.": "after yes", "beat/er": "after yes",
-    "bib": "after yes 0.75", "chalk": "after yes 0.75", "Yes! hinge.": "after yes 0.75", "brief": "after yes", "beat/t-i-k": "after yes 0.75",
-    "Tap chalk.": "after yes 0.75", "beat/n-ee": "after yes", "grew": "after yes",
-    "they": "after yes", "o and r together say or.": 0.85, "o and o together say oo.": 0.85,
-    "herd": "after yes", "cupcake": "after yes", "before": "after yes", "rainbow": 1.04, "Make cupcake.": "after yes", "Yes! cupcake.": "after yes", "Spell before.": 1.08, "Make rainbow.": 1.0,
+    "Make judge.": "after yes",
+    "city": "after yes 0.75",
+    "oil": "after yes",
+    "hawk": "after yes 0.75",
+    "hinge": "after yes",
+    "puppy": 0.88,
+    "beat/n-i-k": "after yes 0.75",
+    "beat/n-i-s": "after yes 0.75",
+    "nudge": "after yes",
+    "beat/oh": 1.08,
+    "picnic": "after yes 0.75",
+    "Make catch.": "after yes 0.75",
+    "mitten": "after yes",
+    "Spell hutch.": "after yes 0.75",
+    "newt": "after yes",
+    "fringe": "after yes",
+    "stage": "after yes",
+    "Spell drawing.": "after yes 0.75",
+    "walnut": "after yes",
+    "fence": "after yes 1.0",
+    "beat/m-i-t": "after yes 0.75",
+    "beat/uh-l": "after yes 1.0",
+    "brick": "after yes",
+    "kitten": 0.84,
+    "awhile": "after yes 1.0",
+    "few": "after yes",
+    "Make gems.": "after yes",
+    "hutch": "after yes 1.0",
+    "beat/d-er": "after yes",
+    "beat/d-ee": "after yes",
+    "new": "after yes",
+    "judge": "after yes",
+    "ago": "after yes",
+    "page": "after yes",
+    "guppy": "after yes 1.0",
+    "Make mitten.": "after yes 0.75",
+    "suit": "after yes 1.0",
+    "Yes! mitten.": "after yes 1.0",
+    "age": {
+      "ends": "The word is age.",
+      "speed": 0.8
+    },
+    "pitch": "after yes",
+    "Make city.": "after yes 0.75",
+    "beat/uh-n": "after yes",
+    "haul": "after yes 0.75",
+    "aboard": "after yes 0.75",
+    "lawn": "after yes 0.65",
+    "Yes! fawn.": "after yes",
+    "Make gem.": "after yes 1.0",
+    "Make newt.": "after yes 0.75",
+    "Yes! fringe.": "after yes",
+    "fudge": "after yes 0.75",
+    "puppet": "after yes 1.0",
+    "drawing": "after yes",
+    "beat/p-u-p": "after yes",
+    "beat/p-i-k": "after yes 0.75",
+    "walk": "after yes 1.0",
+    "Yes! kitten.": "after yes",
+    "beat/er": "after yes",
+    "bib": "after yes",
+    "chalk": "after yes 0.75",
+    "Yes! hinge.": "after yes 0.75",
+    "brief": "after yes",
+    "beat/t-i-k": "after yes 0.75",
+    "Tap chalk.": "after yes 0.75",
+    "beat/n-ee": "after yes",
+    "grew": "after yes",
+    "they": "after yes",
+    "o and r together say or.": 0.85,
+    "o and o together say oo.": 0.85,
+    "herd": "after yes",
+    "cupcake": "after yes",
+    "before": "after yes",
+    "rainbow": 1.04,
+    "Make cupcake.": "after yes",
+    "Yes! cupcake.": "after yes",
+    "Spell before.": 1.08,
+    "Make rainbow.": 1.0,
     "The tall blue suit went for a walk. Flip, flop, flip, flop!": "after yes",
     "Tap, tap! Out came an orange. Tap, tap! Out came a mitten.": "after yes",
     "Judge Hedgehog": "after yes",
@@ -198,7 +488,185 @@
     "Yes! jeep.": "after yes 0.75",
     "The fawn can draw a hawk.": 0.92,
     "main": "after yes",
-    "Make had.": "after yes 0.75"
+    "Make had.": "after yes 0.75",
+    "biggest": 1.08,
+    "knew": "after yes",
+    "knee": "after yes",
+    "hear": "after yes",
+    "digging": "after yes",
+    "bubble": "after yes",
+    "sitting": "after yes",
+    "beat/m-i-d": "after yes 0.75",
+    "beat/n-er": "after yes",
+    "beat/d-o-l": "after yes",
+    "Tap knit.": "after yes 0.75",
+    "Yes! knee.": "after yes 0.75",
+    "Make cheer.": "after yes",
+    "Make year.": "after yes 0.75",
+    "Yes! hair.": "after yes 0.75",
+    "Yes! hare.": "after yes 0.75",
+    "Tap singer.": "after yes 0.75",
+    "knit": 1.08,
+    "puddle": "after yes 0.75",
+    "hair": "after yes",
+    "hare": "after yes",
+    "humming": "after yes",
+    "hugging": "after yes",
+    "taping": "after yes",
+    "beat/b-u-b": "after yes 0.75",
+    "beat/m-er": "after yes 0.75",
+    "Make knit.": "after yes 0.65",
+    "The cub can knit a mitten.": "after yes",
+    "Tap want.": "after yes",
+    "Tap let.": "after yes 0.75",
+    "Make fair.": "after yes",
+    "know": "after yes",
+    "knitted": "after yes 0.75",
+    "wreath": "after yes",
+    "cities": "after yes 0.75",
+    "wren": "after yes",
+    "heat": "after yes",
+    "helper": "after yes 0.75",
+    "wander": "after yes",
+    "beat/h-a-n": "after yes",
+    "beat/m-oh": "after yes 0.8",
+    "Spell knit.": "after yes 0.75",
+    "Yes! knit.": "after yes 0.75",
+    "Make known.": "after yes",
+    "known": "after yes",
+    "Make chair.": "after yes",
+    "Tap chair.": "after yes 0.75",
+    "Spell swamp.": "after yes",
+    "Tap bake.": "after yes 0.75",
+    "Make runner.": "after yes",
+    "Make baker.": "after yes",
+    "knitting": "after yes 0.75",
+    "bear": 1.04,
+    "written": "after yes",
+    "higher": "after yes",
+    "juggle": "after yes",
+    "pear": "after yes",
+    "beat/p-u-z": "after yes 0.75",
+    "beat/s-i-s": "after yes 0.75",
+    "beat/p-u-d": "after yes 1.0",
+    "Make knee.": "after yes",
+    "That one is knee. Listen.": "after yes",
+    "lamb": "after yes",
+    "phone": "after yes 1.0",
+    "unhook": "after yes 0.75",
+    "bought": "after yes 0.75",
+    "you're": 0.97,
+    "unplug": "after yes 0.75",
+    "Yes! brought.": "after yes",
+    "The cub can roar loudly on the shore.": "after yes 0.9",
+    "Tap chore.": "after yes 1.0",
+    "Spell taught.": "after yes 0.65",
+    "Make he's.": "after yes 0.65",
+    "Make wasn't.": "after yes 0.75",
+    "Spell bought.": "after yes 0.65",
+    "Make phone.": "after yes 0.75",
+    "Yes! thumb.": "after yes 0.65",
+    "photo": "after yes",
+    "phones": 0.97,
+    "brought": 0.97,
+    "unroll": "after yes",
+    "Make aren't.": 0.85,
+    "Spell unhook.": "after yes 0.65",
+    "Spell retell.": "after yes 0.65",
+    "Yes! chore.": "after yes 1.0",
+    "Yes! taught.": "after yes 0.65",
+    "Yes! bought.": "after yes 0.75",
+    "Make she's.": "after yes 0.75",
+    "Make brought.": 0.85,
+    "The duck can play the drum loudly.": 0.85,
+    "Yes! unhook.": "after yes 0.65",
+    "though": "after yes",
+    "refill": "after yes",
+    "lioness": 0.85,
+    "taught": "after yes 0.75",
+    "that's": "after yes 0.75",
+    "graph": "after yes",
+    "unless": "after yes 0.75",
+    "Make it's.": "after yes",
+    "Spell unroll.": "after yes",
+    "Yes! end.": "after yes 0.75",
+    "Spell that's.": 0.97,
+    "Spell ought.": "after yes 0.65",
+    "Tap taught.": "after yes 0.65",
+    "Yes! unzip.": "after yes 1.0",
+    "Yes! comb.": "after yes 0.75",
+    "That one is did. Listen.": 0.8,
+    "Surprise! A rule breaker! Won't is a short way to say will not, but the will has changed. Tap it to hear it.": 0.8,
+    "Make phones.": "after yes",
+    "tough": "after yes 1.0",
+    "comb": "after yes",
+    "it's": "after yes",
+    "chore": "after yes 0.75",
+    "remix": "after yes 0.75",
+    "Yes! sleighs.": "after yes 1.0",
+    "Tap retell.": "after yes",
+    "The pig bought a lamp.": 0.95,
+    "Yes! that's.": "after yes",
+    "Yes! ought.": "after yes",
+    "Tap bought.": "after yes 0.65",
+    "Tap she's.": "after yes 0.75",
+    "Make hasn't.": "after yes",
+    "Spell brought.": "after yes 0.75",
+    "The owl isn't asleep.": 0.95,
+    "Make refill.": "after yes",
+    "Make combs.": "after yes 0.75",
+    "Spell unlock.": "after yes 0.75",
+    "a, u, g, h can say aw: taught.": 0.8,
+    "ful at the end means full of: joy, joyful. It has just one l.": "after yes 0.9",
+    "ought": "after yes",
+    "whistles": "after yes 1.0",
+    "e, i, g, h together can say ay: eight.": "after yes 0.75",
+    "e, i, g, h can say ay. The g and h are quiet.": "after yes 0.75",
+    "Drag n, e, s, s to the end.": 0.9,
+    "At the end, it has ness.": 0.85,
+    "The goat thought about the moon.": "after yes 0.9",
+    "juice": "after yes 0.88",
+    "fawn": "after yes 0.75",
+    "half": "after yes 0.75",
+    "torch": "after yes 0.75",
+    "Make fawn.": "after yes 0.75",
+    "Make key.": 0.88,
+    "Tap dawn.": "after yes 0.75",
+    "Tap rake.": "after yes 0.75",
+    "Tap had.": 0.88,
+    "The fawn is on the lawn.": "after yes 0.75",
+    "The fawn can yawn on the lawn.": "after yes 0.75",
+    "The puppy has a red mitten.": "after yes 0.75",
+    "If that is not a word, split after it, and say it short: cam, el.": "after yes 0.75",
+    "e r, i r and u r.": "after yes",
+    "fair": "after yes 0.75",
+    "keys": {
+      "ends": "These are my keys.",
+      "speed": 0.8,
+      "early": 0.0375
+    },
+    "rough": "after yes",
+    "Tap hair.": "after yes 0.75",
+    "Drag u, n to the start.": "after yes",
+    "Take u, n away.": "after yes",
+    "n't, for not.": "after yes 0.75",
+    "What did Otter knit?": "after yes 0.75",
+    "hung": "after yes",
+    "crack": "after yes 1.0",
+    "giggle": "after yes 1.0",
+    "giggled": "after yes 1.0",
+    "wiggle": "after yes 1.0",
+    "widest": "after yes 1.0",
+    "pop": "after yes",
+    "seek": "after yes 0.75",
+    "shadow": "after yes 1.0",
+    "bump": "after yes",
+    "steps": "after yes",
+    "hee": "after yes",
+    "cheered": "after yes",
+    "too": "after yes 0.75",
+    "unloaded": "after yes",
+    "Her daughter thought and thought. Then she had a plan. She asked Robot to unload the truck.": 0.85
   },
   "lines": {
     "Moose looked at his boots. Moose looked at the book. The moose in the book was Moose!": "Moose looked at his boots. Moose looked at the [book](/bʊk/). The moose in the [book](/bʊk/) was Moose!",
@@ -532,7 +1000,7 @@
     "It has no a at the start.": "It has no [a](/ˈA/) at the start.",
     "Drag the a to the start.": "Drag the [a](/ˈA/) to the start.",
     "One letter in the middle? Split before it, and the first vowel says its name: ti, ger.": "One letter in the middle? Split before it, and the first vowel says its name: [tie](/tˈI/), [ger](/ɡˈɜɹ/).",
-    "If that is not a word, split after it, and say it short: cam, el.": "If that is not a word, split after it, and say it short: [cam](/kˈæm/), [el](/ˈʌl/).",
+    "If that is not a word, split after it, and say it short: cam, el.": "If that is not a word, split after it, and say it short: [cam](/kˈæm/)... [el](/ˈʌl/).",
     "Spell drawing.": "Spell [drawing](/dɹˈɔɪŋ/).",
     "Yes! drawing.": "Yes! [drawing](/dɹˈɔɔɪŋ/).",
     "Tap catch.": "Tap [catch](/kˈæʧ/).",
@@ -621,8 +1089,11 @@
     "o and o can make the sound in book.": "[o](/ˈO/) and [o](/ˈO/) can make the sound in book.",
     "It has o and o together, as in book.": "It has [o](/ˈO/) and [o](/ˈO/) together, as in book.",
     "It has just one o, so the o says ah.": "It has just one [o](/ˈO/), so the [o](/ˈO/) says {o}.",
-    "Make key.": "Make, key.",
-    "Make cupcake.": "Make [cupcake](/kˈʌpkˈAk/).", "Yes! cupcake.": "Yes! [cupcake](/kˈʌpkˈAk/).", "Spell before.": "Spell [before](/bifˈɔɹ/).", "Make rainbow.": "Make, rainbow.",
+    "Make key.": "Make... key.",
+    "Make cupcake.": "Make [cupcake](/kˈʌpkˈAk/).",
+    "Yes! cupcake.": "Yes! [cupcake](/kˈʌpkˈAk/).",
+    "Spell before.": "Spell [before](/bifˈɔɹ/).",
+    "Make rainbow.": "Make, rainbow.",
     "The Big Drawing": "The Big [drawing](/dɹˈɔɔɪŋ/)",
     "What did the drawing look like from the sky?": "What did the [drawing](/dɹˈɔɪŋ/) look like from the sky?",
     "It was Hawk! The drawing was a big straw hawk.": "It was Hawk! The [drawing](/dɹˈɔɪŋ/) was a big straw hawk.",
@@ -722,7 +1193,7 @@
     "a and r together.": "[a](/ˈA/) and [r](/ˈɑɹ/) together.",
     "o and r together.": "[o](/ˈO/) and [r](/ˈɑɹ/) together.",
     "o, r, e, and o, a, r.": "[o](/ˈO/), [r](/ˈɑɹ/), [e](/ˈi/), and [o](/ˈO/), [a](/ˈA/), [r](/ˈɑɹ/);",
-    "e r, i r and u r.": "[e](/ˈi/) [r](/ˈɑɹ/), [i](/ˈI/) [r](/ˈɑɹ/) and [u](/jˈu/) [r](/ˈɑɹ/);",
+    "e r, i r and u r.": "[e](/ˈi/) [r](/ˈɑɹ/), [i](/ˈI/) [r](/ˈɑɹ/), and [u](/jˈu/) [r](/ˈɑɹ/).",
     "y at the end of a longer word, and e y.": "[y](/wˈI/) at the end of a longer word, and [e](/ˈi/) [y](/wˈI/);",
     "o and o together.": "[o](/ˈO/) and [o](/ˈO/) together.",
     "o and o, as in book.": "[o](/ˈO/) and [o](/ˈO/), as in book.",
@@ -777,7 +1248,293 @@
     "Tap ding.": "Tap... [ding](/dˈɪŋ/).",
     "o, l, d, and i, l, d, and i, n, d.": "[o](/ˈO/), [l](/ˈɛl/), [d](/dˈi/), and [i](/ˈI/), [l](/ˈɛl/), [d](/dˈi/), and [i](/ˈI/), [n](/ˈɛn/), [d](/dˈi/);",
     "It has a u, and the u says uh.": "It has a [u](/jˈu/), and the [u](/jˈu/) says {u}.",
-    "The fawn can draw a hawk.": "The [fawn](/fˈɔːn/) can draw a hawk."
+    "The fawn can draw a hawk.": "The [fawn](/fˈɔːn/) can draw a hawk.",
+    "Yes! chore.": "Yes! [chore](/ʧˈɔːɹ/).",
+    "Yes! catcher.": "Yes! [catcher](/kˈæʧəɹ/).",
+    "n't is a short way to say not: is not, isn't.": "[n't](/ˈɛn tˈi/) is a short way to say not: is not, isn't.",
+    "The little mark is an apostrophe. It shows where the o was taken out.": "The little mark is an apostrophe. It shows where the [o](/ˈO/) was taken out.",
+    "n't is short for not. The little mark goes where the o was.": "[n't](/ˈɛn tˈi/) is short for not. The little mark goes where the [o](/ˈO/) was.",
+    "It ends with n't: is not.": "It ends with [n't](/ˈʌnt/): is not.",
+    "It ends with n't: did not.": "It ends with [n't](/ˈʌnt/): did not.",
+    "It ends with n't: has not.": "It ends with [n't](/ˈʌnt/): has not.",
+    "It ends with n't: cannot.": "It ends with [n't](/ˈʌnt/): cannot.",
+    "Drag n, the little mark and t to the end.": "Drag [n](/ˈɛn/), the little mark and [t](/tˈi/) to the end.",
+    "Drag the little mark and l, l to the end.": "Drag the little mark and [l](/ˈɛl/), [l](/ˈɛl/) to the end.",
+    "Surprise! A rule breaker! In let's, the little mark is for the u of us: let us. Tap it to hear it.": "Surprise! A rule breaker! In let's, the little mark is for the [u](/jˈu/) of us: let us. Tap it to hear it.",
+    "After m, at the end of a word, b is quiet: lamb.": "After [m](/ˈɛm/), at the end of a word, [b](/bˈi/) is quiet: lamb.",
+    "In whistle and listen, the t is quiet.": "In whistle and listen, the [t](/tˈi/) is quiet.",
+    "The b is quiet after m at the end. The t can be quiet too.": "The [b](/bˈi/) is quiet after [m](/ˈɛm/) at the end. The [t](/tˈi/) can be quiet too.",
+    "It ends with m and b, and the b is quiet.": "It ends with [m](/ˈɛm/) and [b](/bˈi/), and the [b](/bˈi/) is quiet.",
+    "It ends with m and p, and you can hear the p.": "It ends with [m](/ˈɛm/) and [p](/pˈi/), and you can hear the [p](/pˈi/).",
+    "It has a t in the middle, and the t is quiet.": "It has a [t](/tˈi/) in the middle, and the [t](/tˈi/) is quiet.",
+    "It ends with t, and you can hear the t.": "It ends with [t](/tˈi/), and you can hear the [t](/tˈi/).",
+    "Drag the b into the gap.": "Drag the [b](/bˈi/) into the gap.",
+    "Drag the t into the gap.": "Drag the [t](/tˈi/) into the gap.",
+    "Surprise! A rule breaker! In number, the b starts the second beat, so you hear it. Tap it to hear it.": "Surprise! A rule breaker! In number, the [b](/bˈi/) starts the second beat, so you hear it. Tap it to hear it.",
+    "p and h together say fff: phone.": "[p](/pˈi/) and [h](/ˈAʧ/) together say {f}: phone.",
+    "Sometimes g and h say fff too: laugh.": "Sometimes [g](/ʤˈi/) and [h](/ˈAʧ/) say {f} too: laugh.",
+    "p and h say fff. Sometimes g and h say fff too.": "[p](/pˈi/) and [h](/ˈAʧ/) say {f}. Sometimes [g](/ʤˈi/) and [h](/ˈAʧ/) say {f} too.",
+    "It has p and h together, and they say fff.": "It has [p](/pˈi/) and [h](/ˈAʧ/) together, and they say {f}.",
+    "It ends with double s, and it says sss.": "It ends with double [s](/ˈɛs/), and it says {s}.",
+    "It ends with g and h, and they say fff.": "It ends with [g](/ʤˈi/) and [h](/ˈAʧ/), and they say {f}.",
+    "Drag the p and h into the gap.": "Drag the [p](/pˈi/) and [h](/ˈAʧ/) into the gap.",
+    "Drag the g and h into the gap.": "Drag the [g](/ʤˈi/) and [h](/ˈAʧ/) into the gap.",
+    "Surprise! Rule breakers! They have g and h, but the g and h are quiet. Tap each word to hear it.": "Surprise! Rule breakers! They have [g](/ʤˈi/) and [h](/ˈAʧ/), but the [g](/ʤˈi/) and [h](/ˈAʧ/) are quiet. Tap each word to hear it.",
+    "Sometimes c and h say kuh: school, echo.": "Sometimes [c](/sˈi/) and [h](/ˈAʧ/) say {k}: school, echo.",
+    "Here, c and h say kuh.": "Here, [c](/sˈi/) and [h](/ˈAʧ/) say {k}.",
+    "It has c and h together, and here they say kuh.": "It has [c](/sˈi/) and [h](/ˈAʧ/) together, and here they say {k}.",
+    "It has a t after the s, and t says tuh.": "It has a [t](/tˈi/) after the [s](/ˈɛs/), and [t](/tˈi/) says {t}.",
+    "It has c and h together, and here they say ch.": "It has [c](/sˈi/) and [h](/ˈAʧ/) together, and here they say {ch}.",
+    "Surprise! Rule breakers! They have c and h, but they say shhh. Tap each word to hear it.": "Surprise! Rule breakers! They have [c](/sˈi/) and [h](/ˈAʧ/), but they say {sh}. Tap each word to hear it.",
+    "e, i, g, h together can say ay: eight.": "[e](/ˈi/), [i](/ˈI/), [g](/ʤˈi/), [h](/ˈAʧ/) together can say [ay](/ˈA/): eight.",
+    "e, i, g, h can say ay. The g and h are quiet.": "[e](/ˈi/), [i](/ˈI/), [g](/ʤˈi/), [h](/ˈAʧ/) can say [ay](/ˈA/); The [g](/ʤˈi/) and [h](/ˈAʧ/) are quiet.",
+    "It has e, i, g, h together, and they say ay.": "It has [e](/ˈi/), [i](/ˈI/), [g](/ʤˈi/), [h](/ˈAʧ/) together, and they say [ay](/ˈA/).",
+    "Drag e, i, g, h into the gap.": "Drag [e](/ˈi/), [i](/ˈI/), [g](/ʤˈi/), [h](/ˈAʧ/) into the gap.",
+    "Surprise! A rule breaker! It has e, i, g, h, but they say I. Tap it to hear it.": "Surprise! A rule breaker! It has [e](/ˈi/), [i](/ˈI/), [g](/ʤˈi/), [h](/ˈAʧ/), but they say [eye](/ˈI/); Tap it to hear it.",
+    "a, u, g, h can say aw: taught.": "[a](/ˈA/), [u](/jˈu/), [g](/ʤˈi/), [h](/ˈAʧ/) can say [aw](/ˈɔ/): taught.",
+    "o, u, g, h can say aw too: thought.": "[o](/ˈO/), [u](/jˈu/), [g](/ʤˈi/), [h](/ˈAʧ/) can say [aw](/ˈɔ/) too: thought.",
+    "a, u, g, h can say aw. So can o, u, g, h.": "[a](/ˈA/), [u](/jˈu/), [g](/ʤˈi/), [h](/ˈAʧ/) can say [aw](/ˈɔ/); So can [o](/ˈO/), [u](/jˈu/), [g](/ʤˈi/), [h](/ˈAʧ/).",
+    "It has a, u, g, h together, and they say aw.": "It has [a](/ˈA/), [u](/jˈu/), [g](/ʤˈi/), [h](/ˈAʧ/) together, and they say [aw](/ˈɔ/).",
+    "It has o, u, g, h together, and they say aw.": "It has [o](/ˈO/), [u](/jˈu/), [g](/ʤˈi/), [h](/ˈAʧ/) together, and they say [aw](/ˈɔ/).",
+    "Drag a, u, g, h into the gap.": "Drag [a](/ˈA/), [u](/jˈu/), [g](/ʤˈi/), [h](/ˈAʧ/) into the gap.",
+    "Drag o, u, g, h into the gap.": "Drag [o](/ˈO/), [u](/jˈu/), [g](/ʤˈi/), [h](/ˈAʧ/) into the gap.",
+    "Surprise! Rule breakers! They have u, g, h, but they do not say aw. Tap each word to hear it.": "Surprise! Rule breakers! They have [u](/jˈu/), [g](/ʤˈi/), [h](/ˈAʧ/), but they do not say [aw](/ˈɔ/); Tap each word to hear it.",
+    "un at the start often makes the opposite: lock, unlock.": "[un](/ˈʌn/) at the start often makes the opposite: lock, unlock.",
+    "dis does too: agree, disagree.": "[dis](/dˈɪs/) [does](/dˈʌz/) too: agree, disagree.",
+    "It has un at the start, then lock.": "It has [un](/ˈʌn/) at the start, then lock.",
+    "It has un at the start, then load.": "It has [un](/ˈʌn/) at the start, then load.",
+    "It has un at the start.": "It has [un](/ˈʌn/) at the start.",
+    "It has dis at the start.": "It has [dis](/dˈɪs/) at the start.",
+    "Drag u, n to the start.": "Drag [u](/jˈu/)... [n](/ˈɛn/)... to the start.",
+    "Take u, n away.": "Take [u](/jˈu/)... [n](/ˈɛn/)... away.",
+    "Drag d, i, s to the start.": "Drag [d](/dˈi/), [i](/ˈI/), [s](/ˈɛs/) to the start.",
+    "re at the start often means again: fill, refill.": "[re](/ɹˈi/) at the start often means again: fill, [refill](/ɹifˈɪl/).",
+    "At the start, r, e often means again.": "At the start, [r](/ˈɑɹ/), [e](/ˈi/) often means again.",
+    "It has re at the start, then fill.": "It has [re](/ɹˈi/) at the start, then fill.",
+    "It has re at the start, then fold.": "It has [re](/ɹˈi/) at the start, then fold.",
+    "It has re at the start, and it means again.": "It has [re](/ɹˈi/) at the start, and it means again.",
+    "Drag r, e to the start.": "Drag [r](/ˈɑɹ/), [e](/ˈi/) to the start.",
+    "Take r, e away.": "Take [r](/ˈɑɹ/), [e](/ˈi/) away.",
+    "Surprise! Rule breakers! They start with r and e, but r, e is not a part you can take off. Tap each word to hear it.": "Surprise! Rule breakers! They start with [r](/ˈɑɹ/) and [e](/ˈi/), but [r](/ˈɑɹ/), [e](/ˈi/) is not a part you can take off. Tap each word to hear it.",
+    "ful at the end means full of: joy, joyful. It has just one l.": "[ful](/fˈʊl/) at the end means full of: joy, joyful. It has just one [l](/ˈɛl/).",
+    "less at the end means without: spot, spotless.": "[less](/lˈɛs/) at the end means without: spot, spotless.",
+    "It has ful at the end.": "It has [ful](/fˈʊl/) at the end.",
+    "It has less at the end.": "It has [less](/lˈɛs/) at the end.",
+    "It has ed at the end, not less.": "It has [ed](/ˈɛd/) at the end, not [less](/lˈɛs/).",
+    "Drag f, u, l to the end.": "Drag [f](/ˈɛf/), [u](/jˈu/), [l](/ˈɛl/) to the end.",
+    "Take f, u, l away.": "Take [f](/ˈɛf/), [u](/jˈu/), [l](/ˈɛl/) away.",
+    "Drag l, e, s, s to the end.": "Drag [l](/ˈɛl/), [e](/ˈi/), [s](/ˈɛs/), [s](/ˈɛs/) to the end.",
+    "Surprise! A rule breaker! It ends with less, but less is not a part you can take off. Tap it to hear it.": "Surprise! A rule breaker! It ends with [less](/lˈɛs/), but [less](/lˈɛs/) is not a part you can take off. Tap it to hear it.",
+    "ly at the end can tell how: slow, slowly.": "[ly](/lˈi/) at the end can tell how: slow, slowly.",
+    "l, y at the end can tell how.": "[l](/ˈɛl/), [y](/wˈI/) at the end can tell how.",
+    "It has ly at the end: it tells how.": "It has [ly](/lˈi/) at the end: it tells how.",
+    "It has er at the end, not ly.": "It has [er](/ˈɜɹ/) at the end, not [ly](/lˈi/).",
+    "Drag l, y to the end.": "Drag [l](/ˈɛl/), [y](/wˈI/) to the end.",
+    "Take l, y away.": "Take [l](/ˈɛl/), [y](/wˈI/) away.",
+    "Surprise! Rule breakers! They end with l and y, but they do not tell how. Tap each word to hear it.": "Surprise! Rule breakers! They end with [l](/ˈɛl/) and [y](/wˈI/), but they do not tell how. Tap each word to hear it.",
+    "ness at the end makes a naming word: kind, kindness.": "[ness](/nˈɛs/) at the end makes a naming word: kind, kindness.",
+    "Look for n, e, s, s at the end.": "Look for [n](/ˈɛn/), [e](/ˈi/), [s](/ˈɛs/), [s](/ˈɛs/) at the end.",
+    "At the end, it has ness.": "At the end, it has [ness](/nˈɛs/).",
+    "It has ly at the end, not ness.": "It has [ly](/lˈi/) at the end, not [ness](/nˈɛs/).",
+    "Drag n, e, s, s to the end.": "Drag [n](/ˈɛn/), [e](/ˈi/), [s](/ˈɛs/), [s](/ˈɛs/), [to](/tə/) [the](/ði/) end.",
+    "Take n, e, s, s away.": "Take [n](/ˈɛn/), [e](/ˈi/), [s](/ˈɛs/), [s](/ˈɛs/) away.",
+    "Surprise! A rule breaker! In lioness, the n belongs to lion, so ness is not a part you can take off. Tap it to hear it.": "Surprise! A rule breaker! In lioness, the [n](/ˈɛn/) belongs to lion, so [ness](/nˈɛs/) is not a part you can take off. Tap it to hear it.",
+    "That one is is. Listen.": "That one is [is](/ˈɪz/); Listen.",
+    "Tap did.": "Tap [did](/dˈɪd/).",
+    "That one is did. Listen.": "That one is [did](/dˈɪd/); Listen.",
+    "Tap has.": "Tap [has](/hˈæz/).",
+    "That one is has. Listen.": "That one is [has](/hˈæz/); Listen.",
+    "Make aren't.": "Make [aren't](/ˈɑɹnt/).",
+    "Spell aren't.": "Spell [aren't](/ˈɑɹnt/).",
+    "Yes! did.": "Yes! [did](/dˈɪd/).",
+    "Yes! has.": "Yes! [has](/hˈæz/).",
+    "Yes! aren't.": "Yes! [aren't](/ˈɑɹnt/).",
+    "Tap he's.": "Tap [he's](/hˈiz/).",
+    "That one is he's. Listen.": "That one is [he's](/hˈiz/); Listen.",
+    "Tap she's.": "Tap [she's](/ʃˈiz/).",
+    "That one is she's. Listen.": "That one is [she's](/ʃˈiz/); Listen.",
+    "Tap she.": "Tap [she](/ʃˈi/).",
+    "That one is she. Listen.": "That one is [she](/ʃˈi/); Listen.",
+    "Tap I'm.": "Tap [I'm](/ˈIm/).",
+    "That one is I'm. Listen.": "That one is [I'm](/ˈIm/); Listen.",
+    "Tap I.": "Tap [eye](/ˈI/).",
+    "That one is I. Listen.": "That one is [eye](/ˈI/); Listen.",
+    "Make he's.": "Make... [he's](/hˈiːz/).",
+    "Make she's.": "Make [she's](/ʃˈiz/).",
+    "Make it's.": "Make [it's](/ˈɪts/).",
+    "Spell I'm.": "Spell [I'm](/ˈIm/).",
+    "Spell he's.": "Spell [he's](/hˈiz/).",
+    "Spell she's.": "Spell [she's](/ʃˈiz/).",
+    "Spell I'll.": "Spell [I'll](/ˈIl/).",
+    "Spell you'll.": "Spell [you'll](/jˈul/).",
+    "Yes! he's.": "Yes! [he's](/hˈiz/).",
+    "Yes! she's.": "Yes! [she's](/ʃˈiz/).",
+    "Yes! I'm.": "Yes! [I'm](/ˈIm/).",
+    "Yes! I.": "Yes! [eye](/ˈI/).",
+    "Yes! it's.": "Yes! [it's](/ˈɪts/).",
+    "Yes! I'll.": "Yes! [I'll](/ˈIl/).",
+    "Yes! you'll.": "Yes! [you'll](/jˈul/).",
+    "Make graphs.": "Make [graphs](/ɡɹˈæfs/).",
+    "Spell graphs.": "Spell [graphs](/ɡɹˈæfs/).",
+    "Yes! graphs.": "Yes! [graphs](/ɡɹˈæfs/).",
+    "Tap refill.": "Tap [refill](/ɹifˈɪl/).",
+    "That one is refill. Listen.": "That one is [refill](/ɹifˈɪl/); Listen.",
+    "Tap refold.": "Tap [refold](/ɹifˈOld/).",
+    "That one is refold. Listen.": "That one is [refold](/ɹifˈOld/); Listen.",
+    "Tap replay.": "Tap [replay](/ɹiplˈA/).",
+    "That one is replay. Listen.": "That one is [replay](/ɹiplˈA/); Listen.",
+    "Make refill.": "Make [refill](/ɹifˈɪl/).",
+    "Make replay.": "Make [replay](/ɹiplˈA/).",
+    "Make reheat.": "Make [reheat](/ɹihˈit/).",
+    "Spell refill.": "Spell [refill](/ɹifˈɪl/).",
+    "Spell replay.": "Spell [replay](/ɹiplˈA/).",
+    "Spell refold.": "Spell [refold](/ɹifˈOld/).",
+    "Spell reread.": "Spell [reread](/ɹiɹˈid/).",
+    "Spell reheat.": "Spell [reheat](/ɹihˈit/).",
+    "Spell remix.": "Spell [remix](/ɹimˈɪks/).",
+    "Spell restart.": "Spell [restart](/ɹistˈɑɹt/).",
+    "Yes! refill.": "Yes! [refill](/ɹifˈɪl/).",
+    "Yes! refold.": "Yes! [refold](/ɹifˈOld/).",
+    "Yes! replay.": "Yes! [replay](/ɹiplˈA/).",
+    "Yes! reheat.": "Yes! [reheat](/ɹihˈit/).",
+    "Yes! reread.": "Yes! [reread](/ɹiɹˈid/).",
+    "Yes! remix.": "Yes! [remix](/ɹimˈɪks/).",
+    "Yes! restart.": "Yes! [restart](/ɹistˈɑɹt/).",
+    "Yes! reuse.": "Yes! [reuse](/ɹijˈuz/).",
+    "The crow can refill the bowl with milk.": "The crow can [refill](/ɹifˈɪl/) the bowl with milk.",
+    "The chameleon is on the log.": "The [chameleon](/kəmˈiliən/) is on the log.",
+    "The cow can refold my coat.": "The cow can [refold](/ɹifˈOld/) my coat.",
+    "The cook and the cub can reread the book.": "The cook and the cub can [reread](/ɹiɹˈid/) the book.",
+    "The robot and the tiger replay the music.": "The robot and the tiger [replay](/ɹiplˈA/) the music.",
+    "The dog can reuse the box.": "The dog can [reuse](/ɹijˈuz/) the box.",
+    "The baker can reheat the pie.": "The baker can [reheat](/ɹihˈit/) the pie.",
+    "At the end of a longer word, l and e can say ul: little, apple.": "At the end of a longer word, [l](/ˈɛl/) and [e](/ˈi/) can say... [ul](/ˈʊl/): little, apple.",
+    "At the end of a longer word, l and e can say ul.": "At the end of a longer word, [l](/ˈɛl/) and [e](/ˈi/) can say... [ul](/ˈʊl/).",
+    "It ends with l and e, and they say ul.": "It ends with [l](/ˈɛl/) and [e](/ˈi/), and they say... [ul](/ˈʊl/).",
+    "It has no l and e at the end.": "It has no [l](/ˈɛl/) and [e](/ˈi/) at the end.",
+    "Drag l and e to the end.": "Drag [l](/ˈɛl/) and [e](/ˈi/) to the end.",
+    "Take l and e away.": "Take [l](/ˈɛl/) and [e](/ˈi/) away.",
+    "Split before the letter that comes before l and e.": "Split before the letter that comes before [l](/ˈɛl/) and [e](/ˈi/).",
+    "One short vowel, then one letter at the end? Double that letter before you add i, n, g or e, d: hop, hopping, hopped.": "One short vowel, then one letter at the end? Double that letter before you add [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/) or [e](/ˈi/), [d](/dˈi/): hop, hopping, hopped.",
+    "The p is doubled, and i, n, g is added.": "The [p](/pˈi/) is doubled, and [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/) is added.",
+    "The n is doubled, and i, n, g is added.": "The [n](/ˈɛn/) is doubled, and [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/) is added.",
+    "The t is doubled, and i, n, g is added.": "The [t](/tˈi/) is doubled, and [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/) is added.",
+    "The p is doubled, and e, d is added.": "The [p](/pˈi/) is doubled, and [e](/ˈi/), [d](/dˈi/) is added.",
+    "Double the p, then add i, n, g.": "Double the [p](/pˈi/), then add [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/).",
+    "Take p, i, n, g away.": "Take [p](/pˈi/), [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/) away.",
+    "Double the t, then add i, n, g.": "Double the [t](/tˈi/), then add [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/).",
+    "Surprise! Rule breakers! x is never doubled. Tap each word to hear it.": "Surprise! Rule breakers! [x](/ˈɛks/) is never doubled. Tap each word to hear it.",
+    "A word with magic e drops the e before i, n, g: hope, hoping.": "A word with magic [e](/ˈi/) drops the [e](/ˈi/) before [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/): hope, hoping.",
+    "The magic e goes away before i, n, g.": "The magic [e](/ˈi/) goes away before [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/).",
+    "It has just one p, so the o says its name.": "It has just one [p](/pˈi/), so the [o](/ˈO/) says its name.",
+    "The p is doubled, so the o says ah.": "The [p](/pˈi/) is doubled, so the [o](/ˈO/) says [ah](/ˈɑ/).",
+    "It has just one p, so the a says its name.": "It has just one [p](/pˈi/), so the [a](/ˈA/) says its name.",
+    "The p is doubled, so the a says aaa.": "The [p](/pˈi/) is doubled, so the [a](/ˈA/) says {a}.",
+    "The magic e is gone, and i, n, g is added.": "The magic [e](/ˈi/) is gone, and [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/) is added.",
+    "It still has its magic e.": "It still has its magic [e](/ˈi/).",
+    "The magic e goes away. Drag i, n, g to the end.": "The magic [e](/ˈi/) goes away. Drag [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/) to the end.",
+    "Add e, r for more, and e, s, t for the most: tall, taller, tallest.": "Add [e](/ˈi/), [r](/ˈɑɹ/) for more, and [e](/ˈi/), [s](/ˈɛs/), [t](/tˈi/) for the most: tall, taller, tallest.",
+    "Big has a short vowel and one letter at the end, so double the g: bigger, biggest.": "Big has a short vowel and one letter at the end, so double the [g](/ʤˈi/): bigger, biggest.",
+    "Add e, r for more, and e, s, t for the most.": "Add [e](/ˈi/), [r](/ˈɑɹ/) for more, and [e](/ˈi/), [s](/ˈɛs/), [t](/tˈi/) for the most.",
+    "It has e and r at the end, for more.": "It has [e](/ˈi/) and [r](/ˈɑɹ/) at the end, for more.",
+    "It has e, s, t at the end, for the most.": "It has [e](/ˈi/), [s](/ˈɛs/), [t](/tˈi/) at the end, for the most.",
+    "The g is doubled, and e, r is added, for more.": "The [g](/ʤˈi/) is doubled, and [e](/ˈi/), [r](/ˈɑɹ/) is added, for more.",
+    "Drag e and r to the end.": "Drag [e](/ˈi/) and [r](/ˈɑɹ/) to the end.",
+    "Take e and r away.": "Take [e](/ˈi/) and [r](/ˈɑɹ/) away.",
+    "Drag e, s, t to the end.": "Drag [e](/ˈi/), [s](/ˈɛs/), [t](/tˈi/) to the end.",
+    "Surprise! Rule breakers! Good does not add e, r or e, s, t. It changes: good, better, best. Tap each word to hear it.": "Surprise! Rule breakers! Good [does](/dˈʌz/) not add [e](/ˈi/), [r](/ˈɑɹ/) or [e](/ˈi/), [s](/ˈɛs/), [t](/tˈi/); It changes: good, better, best. Tap each word to hear it.",
+    "Change the y to i before you add e, s: puppy, puppies.": "Change the [y](/wˈI/) to [i](/ˈI/) before you add [e](/ˈi/), [s](/ˈɛs/): puppy, puppies.",
+    "Do it for e, r and e, s, t too: happy, happier, happiest.": "Do it for [e](/ˈi/), [r](/ˈɑɹ/) and [e](/ˈi/), [s](/ˈɛs/), [t](/tˈi/) too: happy, happier, happiest.",
+    "Change the y to i.": "Change the [y](/wˈI/) to [eye](/ˈI/).",
+    "The y changed to i, and e, s is added.": "The [y](/wˈI/) changed to [i](/ˈI/), and [e](/ˈi/), [s](/ˈɛs/) is added.",
+    "The y changed to i, and e, r is added.": "The [y](/wˈI/) changed to [i](/ˈI/), and [e](/ˈi/), [r](/ˈɑɹ/) is added.",
+    "The y changed to i, and e, s, t is added.": "The [y](/wˈI/) changed to [i](/ˈI/), and [e](/ˈi/), [s](/ˈɛs/), [t](/tˈi/) is added.",
+    "It still has its y.": "It still has its [y](/wˈI/).",
+    "The y turns into i. Drag i, e, s to the end.": "The [y](/wˈI/) turns into [eye](/ˈI/). Drag [i](/ˈI/), [e](/ˈi/), [s](/ˈɛs/) to the end.",
+    "The y turns into i. Drag i, e, r to the end.": "The [y](/wˈI/) turns into [eye](/ˈI/). Drag [i](/ˈI/), [e](/ˈi/), [r](/ˈɑɹ/) to the end.",
+    "Surprise! After a, e or o, the y stays the same. Tap each word to hear it.": "Surprise! After [a](/ˈA/), [e](/ˈi/) or [o](/ˈO/), the [y](/wˈI/) stays the same. Tap each word to hear it.",
+    "At the end of a long word, e, r and a, r and o, r can all say er: letter, dollar, doctor.": "At the end of a long word, [e](/ˈi/), [r](/ˈɑɹ/) and [a](/ˈA/), [r](/ˈɑɹ/) and [o](/ˈO/), [r](/ˈɑɹ/) can all say [er](/ˈɜɹ/): letter, dollar, doctor.",
+    "At the end of a long word, e, r and a, r and o, r say er.": "At the end of a long word, [e](/ˈi/), [r](/ˈɑɹ/) and [a](/ˈA/), [r](/ˈɑɹ/) and [o](/ˈO/), [r](/ˈɑɹ/), say [er](/ˈɜɹ/).",
+    "It has e and r at the end, and they say er.": "It has [e](/ˈi/) and [r](/ˈɑɹ/) at the end, and they say [er](/ˈɜɹ/).",
+    "It has a and r at the end, and they say er.": "It has [a](/ˈA/) and [r](/ˈɑɹ/) at the end, and they say [er](/ˈɜɹ/).",
+    "It has o and r at the end, and they say er.": "It has [o](/ˈO/) and [r](/ˈɑɹ/) at the end, and they say [er](/ˈɜɹ/).",
+    "Drag a and r to the end.": "Drag [a](/ˈA/) and [r](/ˈɑɹ/) to the end.",
+    "Take a and r away.": "Take [a](/ˈA/) and [r](/ˈɑɹ/) away.",
+    "Drag o and r to the end.": "Drag [o](/ˈO/) and [r](/ˈɑɹ/) to the end.",
+    "Surprise! A rule breaker! At the end of guitar, a and r say ar. Tap it to hear it.": "Surprise! A rule breaker! At the end of guitar, [a](/ˈA/) and [r](/ˈɑɹ/) say [ar](/ˈɑɹ/). Tap it to hear it.",
+    "Add e, r for someone who does it: teach, teacher.": "Add [e](/ˈi/), [r](/ˈɑɹ/) for someone who [does](/dˈʌz/) it: teach, teacher.",
+    "Add e, r for someone who does it.": "Add [e](/ˈi/), [r](/ˈɑɹ/) for someone who [does](/dˈʌz/) it.",
+    "It has e and r at the end: someone who does it.": "It has [e](/ˈi/) and [r](/ˈɑɹ/) at the end: someone who [does](/dˈʌz/) it.",
+    "Double the n, then add e, r.": "Double the [n](/ˈɛn/), then add [e](/ˈi/), [r](/ˈɑɹ/).",
+    "Surprise! Rule breakers! They end with e and r, but they don't tell who does it. Tap each word to hear it.": "Surprise! Rule breakers! They end with [e](/ˈi/) and [r](/ˈɑɹ/), but they don't tell who [does](/dˈʌz/) it. Tap each word to hear it.",
+    "a, i, r and a, r, e can both say air: chair, care.": "[a](/ˈA/), [i](/ˈI/), [r](/ˈɑɹ/) and [a](/ˈA/), [r](/ˈɑɹ/), [e](/ˈi/) can both say [air](/ˈɛɹ/): chair, care.",
+    "a, i, r says air, and so does a, r, e.": "[a](/ˈA/), [i](/ˈI/), [r](/ˈɑɹ/) says [air](/ˈɛɹ/), and so [does](/dˈʌz/) [a](/ˈA/), [r](/ˈɑɹ/), [e](/ˈi/).",
+    "It has a, i, r together, and they say air.": "It has [a](/ˈA/), [i](/ˈI/), [r](/ˈɑɹ/) together, and they say [air](/ˈɛɹ/).",
+    "It has a, r, e together, and they say air.": "It has [a](/ˈA/), [r](/ˈɑɹ/), [e](/ˈi/) together, and they say [air](/ˈɛɹ/).",
+    "Drag a, i, r into the gap.": "Drag [a](/ˈA/), [i](/ˈI/), [r](/ˈɑɹ/) into the gap.",
+    "Surprise! A rule breaker! It has a, r, e, but they say ar. Tap it to hear it.": "Surprise! A rule breaker! It has [a](/ˈA/), [r](/ˈɑɹ/), [e](/ˈi/), but they say [ar](/ˈɑɹ/). Tap it to hear it.",
+    "e, a, r and e, e, r can both say ear: near, deer.": "[e](/ˈi/), [a](/ˈA/), [r](/ˈɑɹ/) and [e](/ˈi/), [e](/ˈi/), [r](/ˈɑɹ/) can both say ear: near, deer.",
+    "e, a, r says ear, and so does e, e, r.": "[e](/ˈi/), [a](/ˈA/), [r](/ˈɑɹ/) says ear, and so [does](/dˈʌz/) [e](/ˈi/), [e](/ˈi/), [r](/ˈɑɹ/).",
+    "It has e, a, r together, and they say ear.": "It has [e](/ˈi/), [a](/ˈA/), [r](/ˈɑɹ/) together, and they say ear.",
+    "It has e, e, r together, and they say ear.": "It has [e](/ˈi/), [e](/ˈi/), [r](/ˈɑɹ/) together, and they say ear.",
+    "Drag e, a, r into the gap.": "Drag [e](/ˈi/), [a](/ˈA/), [r](/ˈɑɹ/) into the gap.",
+    "Drag e, e, r into the gap.": "Drag [e](/ˈi/), [e](/ˈi/), [r](/ˈɑɹ/) into the gap.",
+    "Surprise! Rule breakers! They have e, a, r, but they say air. Tap each word to hear it.": "Surprise! Rule breakers! They have [e](/ˈi/), [a](/ˈA/), [r](/ˈɑɹ/), but they say [air](/ˈɛɹ/). Tap each word to hear it.",
+    "After w, a can say ah: want, swan.": "After [w](/dˈʌbəlju/), [a](/ˈA/) can say [ah](/ˈɑ/): want, swan.",
+    "After w, o, r can say er: word, worm.": "After [w](/dˈʌbəlju/), [o](/ˈO/), [r](/ˈɑɹ/) can say [er](/ˈɜɹ/): word, worm.",
+    "After w, a can say ah, and o, r can say er.": "After [w](/dˈʌbəlju/), [a](/ˈA/) can say [ah](/ˈɑ/), and [o](/ˈO/), [r](/ˈɑɹ/) can say [er](/ˈɜɹ/).",
+    "It has a after w, and the a says ah.": "It has [a](/ˈA/) after [w](/dˈʌbəlju/), and the [a](/ˈA/) says [ah](/ˈɑ/).",
+    "It has no w before the a, so the a says aaa.": "It has no [w](/dˈʌbəlju/) before the [a](/ˈA/), so the [a](/ˈA/) says {a}.",
+    "It has o and r after w, and they say er.": "It has [o](/ˈO/) and [r](/ˈɑɹ/) after [w](/dˈʌbəlju/), and they say [er](/ˈɜɹ/).",
+    "It has no w before o and r, so they say or.": "It has no [w](/dˈʌbəlju/) before [o](/ˈO/) and [r](/ˈɑɹ/), so they say [or](/ˈɔɹ/).",
+    "Drag o and r into the gap.": "Drag [o](/ˈO/) and [r](/ˈɑɹ/) into the gap.",
+    "Surprise! Rule breakers! They have a after w, but the a says aaa. Tap each word to hear it.": "Surprise! Rule breakers! They have [a](/ˈA/) after [w](/dˈʌbəlju/), but the [a](/ˈA/) says {a}. Tap each word to hear it.",
+    "At the start, k and n say nnn: knee. The k is quiet.": "At the start, [k](/kˈA/) and [n](/ˈɛn/) say {n}: knee. The [k](/kˈA/) is quiet.",
+    "g and n can say nnn too: gnat, sign.": "[g](/ʤˈi/) and [n](/ˈɛn/) can say {n} too: gnat, sign.",
+    "Remember the quiet letter: k, n or g, n.": "Remember the quiet letter: [k](/kˈA/), [n](/ˈɛn/) or [g](/ʤˈi/), [n](/ˈɛn/).",
+    "It has k and n at the start, and the k is quiet.": "It has [k](/kˈA/) and [n](/ˈɛn/) at the start, and the [k](/kˈA/) is quiet.",
+    "It has no n after the k, so you hear the k.": "It has no [n](/ˈɛn/) after the [k](/kˈA/), so you hear the [k](/kˈA/).",
+    "It has g and n together, and the g is quiet.": "It has [g](/ʤˈi/) and [n](/ˈɛn/) together, and the [g](/ʤˈi/) is quiet.",
+    "Drag k and n into the gap.": "Drag [k](/kˈA/) and [n](/ˈɛn/) into the gap.",
+    "Drag the n in, after the k.": "Drag the [n](/ˈɛn/) in, after the [k](/kˈA/).",
+    "Take the n away.": "Take the [n](/ˈɛn/) away.",
+    "Drag g and n into the gap.": "Drag [g](/ʤˈi/) and [n](/ˈɛn/) into the gap.",
+    "Surprise! A rule breaker! It has g and n, but you hear the g. Tap it to hear it.": "Surprise! A rule breaker! It has [g](/ʤˈi/) and [n](/ˈɛn/), but you hear the [g](/ʤˈi/); Tap it to hear it.",
+    "At the start, w and r say rrr: write. The w is quiet.": "At the start, [w](/dˈʌbəlju/) and [r](/ˈɑɹ/) say {r}: write. The [w](/dˈʌbəlju/) is quiet.",
+    "Remember the quiet w.": "Remember the quiet [w](/dˈʌbəlju/).",
+    "It has w and r at the start, and the w is quiet.": "It has [w](/dˈʌbəlju/) and [r](/ˈɑɹ/) at the start, and the [w](/dˈʌbəlju/) is quiet.",
+    "It starts with n, and n says nnn.": "It starts with [n](/ˈɛn/), and [n](/ˈɛn/) says {n}.",
+    "Drag w and r into the gap.": "Drag [w](/dˈʌbəlju/) and [r](/ˈɑɹ/) into the gap.",
+    "Make fawn.": "Make [fawn](/fˈɔɔn/).",
+    "Tap dawn.": "Tap... dawn.",
+    "Tap rake.": "Tap... rake.",
+    "Tap had.": "Tap... [had](/hˈæd/).",
+    "The fawn is on the lawn.": "The [fawn](/fˈɔɔn/) is on the [lawn](/lˈɔɔn/).",
+    "The fawn can yawn on the lawn.": "The [fawn](/fˈɔɔn/) can yawn on the [lawn](/lˈɔɔn/).",
+    "Make knit.": "Make... [knit](/nˈɪt/).",
+    "Tap hair.": "Tap... hair.",
+    "l and e at the end.": "[l](/ˈɛl/) and [e](/ˈi/) at the end.",
+    "e r, a r or o r at the end.": "[e](/ˈi/) [r](/ˈɑɹ/), [a](/ˈA/) [r](/ˈɑɹ/), or [o](/ˈO/) [r](/ˈɑɹ/) at the end.",
+    "e r at the end, someone who does it.": "[e](/ˈi/) [r](/ˈɑɹ/) at the end, someone who [does](/dˈʌz/) it.",
+    "a, i, r, and a, r, e.": "[a](/ˈA/), [i](/ˈI/), [r](/ˈɑɹ/)... and... [a](/ˈA/), [r](/ˈɑɹ/), [e](/ˈi/).",
+    "e, a, r, and e, e, r.": "[e](/ˈi/), [a](/ˈA/), [r](/ˈɑɹ/)... and... [e](/ˈi/), [e](/ˈi/), [r](/ˈɑɹ/).",
+    "w and a, and w, o, r.": "[w](/dˈʌbəlju/) and [a](/ˈA/)... and [w](/dˈʌbəlju/), [o](/ˈO/), [r](/ˈɑɹ/).",
+    "k, n, and g, n.": "[k](/kˈA/), [n](/ˈɛn/)... and [g](/ʤˈi/), [n](/ˈɛn/).",
+    "w and r together.": "[w](/dˈʌbəlju/) and [r](/ˈɑɹ/) together.",
+    "Quiet b and quiet t.": "Quiet [b](/bˈi/) and quiet [t](/tˈi/).",
+    "p, h and g, h.": "[p](/pˈi/), [h](/ˈAʧ/)... and [g](/ʤˈi/), [h](/ˈAʧ/).",
+    "c, h that says kuh.": "[c](/sˈi/), [h](/ˈAʧ/) that says kuh.",
+    "e, i, g, h.": "[e](/ˈi/), [i](/ˈI/), [g](/ʤˈi/), [h](/ˈAʧ/).",
+    "a, u, g, h and o, u, g, h.": "[a](/ˈA/), [u](/jˈu/), [g](/ʤˈi/), [h](/ˈAʧ/)... and [o](/ˈO/), [u](/jˈu/), [g](/ʤˈi/), [h](/ˈAʧ/).",
+    "l, y at the end.": "[l](/ˈɛl/), [y](/wˈI/) at the end.",
+    "n't, for not.": "[n't](/ˈʌnt/), for not.",
+    "re at the start.": "[re](/ɹˈi/) at the start.",
+    "un and dis at the start.": "[un](/ˈʌn/) and [dis](/dˈɪs/) at the start.",
+    "ness at the end.": "[ness](/nˈɛs/) [at](/ˈæt/) the end.",
+    "ful and less at the end.": "[ful](/fˈʊl/) and [less](/lˈɛs/), at the end.",
+    "The e and y together say ay.": "The [e](/ˈi/) and [y](/wˈI/) together say [ay](/ˈA/).",
+    "The e and a together say eh.": "The [e](/ˈi/) and [a](/ˈA/) together say {eh}.",
+    "Then Octopus went to hide behind a thin tree, and Chameleon counted to eight.": "Then Octopus went [to](/tˈu/) hide behind a thin tree, and Chameleon counted to eight."
   },
   "smooth": {
     "r-i-d": {
@@ -820,9 +1577,7 @@
       "held_vowel": 0.34
     },
     "b-r-u-sh-i-z": {
-      "speed": 0.75,
-      "lower": 1.12,
-      "held_vowel": 0.5
+      "slow": 0.55
     },
     "b-u-g-z": {
       "speed": 0.75,
@@ -836,15 +1591,12 @@
       "held_vowel": 0.34
     },
     "b-u-ng-k": {
-      "speed": 0.75,
-      "vowel": "ə",
-      "held_vowel": 0.34
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
     },
     "b-u-s-i-z": {
-      "speed": 0.6,
-      "vowel": "ʊ",
-      "lower": 0.95,
-      "held_vowel": 0.34
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
     },
     "b-u-z-i-ng": {
       "speed": 0.75,
@@ -853,13 +1605,12 @@
     },
     "d-e-k": {
       "speed": 0.75,
+      "held_vowel": 0.2,
       "lower": 1.2,
-      "held_vowel": 0.36
+      "vowel": "ɛ"
     },
     "d-e-s-k": {
-      "speed": 0.75,
-      "vowel": "ᵻ",
-      "held_vowel": 0.45
+      "slow": 0.5
     },
     "d-i-m": {
       "speed": 0.75,
@@ -900,10 +1651,8 @@
       "held_vowel": 0.45
     },
     "h-u-t": {
-      "speed": 0.6,
-      "vowel": "ʊ",
-      "lower": 0.95,
-      "held_vowel": 0.34
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
     },
     "k-e-l-p": {
       "speed": 0.75,
@@ -927,9 +1676,7 @@
       "held_vowel": 0.28
     },
     "k-u-p-s": {
-      "speed": 0.75,
-      "lower": 1.12,
-      "held_vowel": 0.5
+      "slow": 0.5
     },
     "k-u-t-s": {
       "speed": 0.75,
@@ -954,9 +1701,7 @@
       "held_vowel": 0.34
     },
     "l-u-k": {
-      "speed": 0.75,
-      "lower": 1.12,
-      "held_vowel": 0.5
+      "slow": 0.55
     },
     "l-u-n-ch": {
       "speed": 0.6,
@@ -1042,10 +1787,8 @@
       "held_vowel": 0.34
     },
     "n-u-t": {
-      "speed": 0.6,
-      "vowel": "ʊ",
-      "lower": 0.95,
-      "held_vowel": 0.48
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
     },
     "oh-k": {
       "speed": 0.9,
@@ -1056,17 +1799,16 @@
       "held_vowel": 0.34
     },
     "p-a-n-t": {
-      "speed": 0.75,
-      "held_vowel": 0.28
+      "slow": 0.55
     },
     "p-e-t": {
       "speed": 0.75,
+      "held_vowel": 0.2,
       "lower": 1.2,
-      "held_vowel": 0.36
+      "vowel": "ɛ"
     },
     "p-l-a-n-t": {
-      "speed": 0.6,
-      "held_vowel": 0.34
+      "slow": 0.55
     },
     "p-l-u-m": {
       "speed": 0.75,
@@ -1078,13 +1820,10 @@
       "held_vowel": 0.48
     },
     "p-u-f": {
-      "speed": 0.75,
-      "lower": 1.12,
-      "held_vowel": 0.5
+      "slow": 0.55
     },
     "r-a-m-p": {
-      "speed": 1.0,
-      "held_vowel": 0.3
+      "slow": 0.55
     },
     "r-u-b": {
       "speed": 0.75,
@@ -1102,10 +1841,8 @@
       "held_vowel": 0.34
     },
     "s-e-n-t": {
-      "speed": 0.75,
-      "vowel": "ᵻ",
-      "lower": 0.92,
-      "held_vowel": 0.4
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
     },
     "s-ee-l": {
       "speed": 0.6,
@@ -1181,14 +1918,12 @@
       "held_vowel": 0.5
     },
     "t-u-k": {
-      "speed": 0.75,
-      "vowel": "ʊ",
-      "lower": 0.88,
-      "held_vowel": 0.34
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
     },
     "th-a-ng-k": {
-      "speed": 0.6,
-      "held_vowel": 0.48
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
     },
     "th-r-ee-d": {
       "speed": 0.9,
@@ -1199,10 +1934,7 @@
       "held_vowel": 0.34
     },
     "th-u-m-p": {
-      "speed": 0.9,
-      "vowel": "ʊ",
-      "lower": 0.95,
-      "held_vowel": 0.34
+      "slow": 0.55
     },
     "u-p": {
       "speed": 0.75,
@@ -1253,49 +1985,779 @@
       "held_vowel": 0.34
     },
     "w-i-sh-i-z": {
-      "speed": 0.75,
-      "lower": 1.15,
-      "held_vowel": 0.45
+      "slow": 0.55
     },
-    "j-u-j": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʌ"},
-    "g-u-p-ee": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ə"},
-    "w-uu-f": {"speed": 0.75, "held_vowel": 0.26, "vowel": "ʊ", "lower": 1.12},
-    "f-ay-s": {"speed": 0.9, "held_vowel": 0.34},
-    "k-u-p-k-ay-k": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʌ"},
-    "i-ch": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ɪ"},
-    "s-oo-t": {"speed": 0.75, "held_vowel": 0.34},
-    "p-l-ay-s": {"speed": 0.75, "held_vowel": 0.34},
-    "b-i-b": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ɪ"},
-    "t-uu-k": {"speed": 0.9, "held_vowel": 0.45, "vowel": "ʊ", "lower": 1.12},
-    "w-i-n-d-ee": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ɪ"},
-    "s-u-n-s-e-t": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʌ"},
-    "l-e-m-uh-n": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ɛ", "lower": 1.3},
-    "sh-aw-l": {"speed": 0.75, "held_vowel": 0.34},
-    "k-ow-b-oy": {"speed": 0.75, "held_vowel": 0.26},
-    "l-u-n-ch-b-o-ks": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʌ", "lower": 1.3},
-    "ch-i-m-n-ee": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ɪ"},
-    "j-er-b-uh-l": {"speed": 0.9, "held_vowel": 0.34},
-    "m-igh-s": {"speed": 0.9, "held_vowel": 0.34},
-    "m-u-f-i-n": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʌ"},
-    "k-uu-k": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʊ"},
-    "j-e-m": {"speed": 0.6, "held_vowel": 0.34, "vowel": "ɛ", "lower": 1.3},
-    "j-e-l-ee": {"speed": 0.9, "held_vowel": 0.34, "vowel": "ɛ", "lower": 1.12},
-    "p-u-p-ee": {"speed": 0.6, "held_vowel": 0.34, "vowel": "ə", "lower": 1.12},
-    "r-igh-s": {"speed": 0.75, "held_vowel": 0.34},
-    "n-e-k-t-igh": {"speed": 0.9, "held_vowel": 0.45, "vowel": "ɛ", "lower": 1.12},
-    "s-igh-t": {"speed": 0.9, "held_vowel": 0.26},
-    "p-i-ch": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ɪ"},
-    "b-a-th-t-u-b": {"speed": 0.9, "held_vowel": 0.34},
-    "igh-s": {"speed": 0.9, "held_vowel": 0.26},
-    "m-e-l-uh-n": {"speed": 0.9, "held_vowel": 0.34, "vowel": "ɛ"},
-    "t-e-n-i-s": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ɛ"},
-    "s-u-n-ee": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʌ"},
-    "k-uu-k-ee-z": {"speed": 0.6, "held_vowel": 0.34, "vowel": "ʊ"},
-    "p-u-p-e-t": {"speed": 0.9, "held_vowel": 0.34, "vowel": "ə", "lower": 0.88},
-    "v-oy-s": {"speed": 0.9, "held_vowel": 0.34},
-    "b-ee-h-igh-v": {"speed": 0.9, "held_vowel": 0.34},
-    "k-uu-k-ee": {"speed": 0.75, "held_vowel": 0.2, "lower": 0.88},
-    "m-i-t-uh-n": {"speed": 0.75, "held_vowel": 0.2},
-    "w-uu-l": {"speed": 0.75, "held_vowel": 0.2}
+    "j-u-j": {
+      "speed": 0.75,
+      "held_vowel": 0.34,
+      "vowel": "ʌ"
+    },
+    "g-u-p-ee": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.1,
+      "vowel": "ʌ"
+    },
+    "w-uu-f": {
+      "speed": 0.75,
+      "held_vowel": 0.26,
+      "vowel": "ʊ",
+      "lower": 1.12
+    },
+    "f-ay-s": {
+      "speed": 0.9,
+      "held_vowel": 0.34
+    },
+    "k-u-p-k-ay-k": {
+      "speed": 0.75,
+      "held_vowel": 0.34,
+      "vowel": "ʌ"
+    },
+    "i-ch": {
+      "speed": 0.75,
+      "held_vowel": 0.34,
+      "vowel": "ɪ"
+    },
+    "s-oo-t": {
+      "speed": 0.75,
+      "held_vowel": 0.34
+    },
+    "p-l-ay-s": {
+      "speed": 0.75,
+      "held_vowel": 0.34
+    },
+    "b-i-b": {
+      "speed": 0.75,
+      "held_vowel": 0.34,
+      "vowel": "ɪ"
+    },
+    "t-uu-k": {
+      "speed": 0.9,
+      "held_vowel": 0.12,
+      "lower": 1.0,
+      "vowel": "ʊ"
+    },
+    "w-i-n-d-ee": {
+      "speed": 0.75,
+      "held_vowel": 0.34,
+      "vowel": "ɪ"
+    },
+    "s-u-n-s-e-t": {
+      "speed": 0.75,
+      "held_vowel": 0.34,
+      "vowel": "ʌ"
+    },
+    "l-e-m-uh-n": {
+      "speed": 0.75,
+      "held_vowel": 0.34,
+      "vowel": "ɛ",
+      "lower": 1.3
+    },
+    "sh-aw-l": {
+      "speed": 0.75,
+      "held_vowel": 0.34
+    },
+    "k-ow-b-oy": {
+      "speed": 0.75,
+      "held_vowel": 0.26
+    },
+    "l-u-n-ch-b-o-ks": {
+      "speed": 0.75,
+      "held_vowel": 0.34,
+      "vowel": "ʌ",
+      "lower": 1.3
+    },
+    "ch-i-m-n-ee": {
+      "speed": 0.75,
+      "held_vowel": 0.34,
+      "vowel": "ɪ"
+    },
+    "j-er-b-uh-l": {
+      "speed": 0.9,
+      "held_vowel": 0.34
+    },
+    "m-igh-s": {
+      "speed": 0.9,
+      "held_vowel": 0.34
+    },
+    "m-u-f-i-n": {
+      "speed": 0.75,
+      "held_vowel": 0.34,
+      "vowel": "ʌ"
+    },
+    "k-uu-k": {
+      "speed": 0.75,
+      "held_vowel": 0.12,
+      "lower": 1.15,
+      "vowel": "ʊ"
+    },
+    "j-e-m": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.2,
+      "vowel": "ɛ"
+    },
+    "j-e-l-ee": {
+      "speed": 0.9,
+      "held_vowel": 0.34,
+      "vowel": "ɛ",
+      "lower": 1.12
+    },
+    "p-u-p-ee": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "vowel": "ʊ",
+      "lower": 0.9
+    },
+    "r-igh-s": {
+      "speed": 0.75,
+      "held_vowel": 0.34
+    },
+    "n-e-k-t-igh": {
+      "speed": 0.9,
+      "held_vowel": 0.45,
+      "vowel": "ɛ",
+      "lower": 1.12
+    },
+    "s-igh-t": {
+      "speed": 0.9,
+      "held_vowel": 0.26
+    },
+    "p-i-ch": {
+      "speed": 0.75,
+      "held_vowel": 0.34,
+      "vowel": "ɪ"
+    },
+    "b-a-th-t-u-b": {
+      "speed": 0.9,
+      "held_vowel": 0.34
+    },
+    "igh-s": {
+      "speed": 0.9,
+      "held_vowel": 0.26
+    },
+    "m-e-l-uh-n": {
+      "speed": 0.9,
+      "held_vowel": 0.34,
+      "vowel": "ɛ"
+    },
+    "t-e-n-i-s": {
+      "speed": 0.75,
+      "held_vowel": 0.34,
+      "vowel": "ɛ"
+    },
+    "s-u-n-ee": {
+      "speed": 0.75,
+      "held_vowel": 0.34,
+      "vowel": "ʌ"
+    },
+    "k-uu-k-ee-z": {
+      "speed": 0.75,
+      "held_vowel": 0.12,
+      "lower": 1.15,
+      "vowel": "ʊ"
+    },
+    "p-u-p-e-t": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "vowel": "ə",
+      "lower": 1.0
+    },
+    "v-oy-s": {
+      "speed": 0.9,
+      "held_vowel": 0.34
+    },
+    "b-ee-h-igh-v": {
+      "speed": 0.9,
+      "held_vowel": 0.34
+    },
+    "k-uu-k-ee": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 0.88
+    },
+    "m-i-t-uh-n": {
+      "speed": 0.75,
+      "held_vowel": 0.2
+    },
+    "w-uu-l": {
+      "speed": 0.75,
+      "held_vowel": 0.2
+    },
+    "h-u-ch": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ʌ"
+    },
+    "f-e-ch": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.2,
+      "vowel": "ɛ"
+    },
+    "s-w-i-m-s-oo-t": {
+      "speed": 0.75,
+      "held_vowel": 0.27,
+      "lower": 1.0,
+      "vowel": "ɪ"
+    },
+    "k-i-t-uh-n": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.2,
+      "vowel": "ɪ"
+    },
+    "k-i-ch-uh-n": {
+      "speed": 0.75,
+      "held_vowel": 0.27,
+      "lower": 1.0,
+      "vowel": "ɪ"
+    },
+    "p-er-ch": {
+      "speed": 0.95,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "f-e-n-s": {
+      "speed": 0.67,
+      "held_vowel": 0.2,
+      "lower": 1.2,
+      "vowel": "ɛ"
+    },
+    "e-n-j-oy": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ɛ",
+      "stress": 2
+    },
+    "s-i-l-ee-n-e-s": {
+      "speed": 1.0,
+      "held_vowel": 0.25
+    },
+    "s-l-ee-p-ee-n-e-s": {
+      "speed": 0.9,
+      "held_vowel": 0.35
+    },
+    "k-uu-k-b-uu-k": {
+      "speed": 0.75,
+      "held_vowel": 0.12,
+      "lower": 1.15,
+      "vowel": "ʊ"
+    },
+    "b-uu-k-s": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.15,
+      "vowel": "ʊ"
+    },
+    "b-i-g-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "vowel": "ɪ",
+      "uh": "ə"
+    },
+    "f-a-s-t-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "k-igh-n-d-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "k-l-eer-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "oh-l-d-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "s-o-f-t-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "h-a-p-ee-er": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "s-i-l-ee-er": {
+      "speed": 0.9,
+      "held_vowel": 0.2,
+      "lower": 1.1,
+      "vowel": "ɪ"
+    },
+    "s-i-l-ee-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "vowel": "ɪ",
+      "uh": "ə"
+    },
+    "l-u-k-ee-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "vowel": "ə",
+      "uh": "ə"
+    },
+    "f-u-n-ee-er": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "f-u-n-ee-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "vowel": "ə",
+      "uh": "ə"
+    },
+    "s-u-n-ee-er": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "b-u-b-ul": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.15,
+      "vowel": "ɐ"
+    },
+    "b-u-n-ee-z": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "p-u-d-ul": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ʌ"
+    },
+    "p-u-z-ul": {
+      "speed": 0.9,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "p-u-p-ee-z": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "r-u-n-er": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.0,
+      "vowel": "ʊ"
+    },
+    "r-u-n-i-ng": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "h-u-g-i-ng": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "h-u-m-i-ng": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "s-u-m-er": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ʌ"
+    },
+    "d-r-u-m-er": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ʌ"
+    },
+    "k-r-u-m": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ʌ"
+    },
+    "k-u-l-er-f-uh-l": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "vowel": "ə",
+      "uh": "ə"
+    },
+    "t-u-f": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "u-n-h-uu-k": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ʌ"
+    },
+    "u-n-t-igh": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.0,
+      "vowel": "ʌ",
+      "stress": 2
+    },
+    "u-n-p-ee-l-d": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "u-p-s-t-air-z": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "g-r-ay-s-f-uh-l": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "h-oh-p-f-uh-l": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "p-l-ay-f-uh-l": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "l-igh-t-l-ee": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "w-e-t-n-e-s": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.2,
+      "vowel": "ɛ"
+    },
+    "r-i-p-air": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.0,
+      "vowel": "ɪ",
+      "stress": 2
+    },
+    "d-i-s-uh-p-eer": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "vowel": "ɪ",
+      "uh": "ᵻ"
+    },
+    "k-oh-m": {
+      "speed": 0.65,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "k-oh-m-z": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "r-ee-m-i-ks": {
+      "speed": 0.9,
+      "held_vowel": 0.3,
+      "lower": 1.0
+    },
+    "w-i-s-ul-z": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.2,
+      "vowel": "ɪ"
+    },
+    "th-i-s-ul": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.2,
+      "vowel": "ɪ"
+    },
+    "w-ay-i-ng": {
+      "speed": 0.65,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "s-ay-i-ng": {
+      "speed": 1.0,
+      "held_vowel": 0.24,
+      "lower": 1.0
+    },
+    "f-a-s-uh-n": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "e-l-uh-f-uh-n-t-s": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "vowel": "ɛ",
+      "uh": "ə"
+    },
+    "r-ee-th": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "uh-p-eer": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.0,
+      "vowel": "ə",
+      "stress": 2
+    },
+    "k-uh-m-p-air": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.0,
+      "vowel": "ə",
+      "stress": 2
+    },
+    "i-n-u-f": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.0,
+      "vowel": "ɪ",
+      "stress": 2
+    },
+    "r-igh-t-s": {
+      "speed": 0.6,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "u-n-z-i-p-t": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ʌ"
+    },
+    "s-k-oo-l-h-ow-s": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "w-o-n-t": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "r-i-t-uh-n": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "vowel": "ɪ",
+      "uh": "ə"
+    },
+    "n-ay-i-ng": {
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "k-a-n-t": {
+      "slow": 0.55
+    },
+    "b-e-d": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.2,
+      "vowel": "ɛ"
+    },
+    "b-u-g": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "b-u-n": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ʌ"
+    },
+    "b-u-n-ch-i-z": {
+      "slow": 0.55
+    },
+    "b-u-s": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ʌ"
+    },
+    "b-ow-n-s": {
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "b-r-ee-f": {
+      "slow": 0.55
+    },
+    "ee-v-uh-n": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "f-u-n-ee": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "h-ee": {
+      "speed": 1.0,
+      "held_vowel": 0.24,
+      "lower": 1.0
+    },
+    "h-o-ng-k": {
+      "slow": 0.55
+    },
+    "h-o-t": {
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "j-e-m-z": {
+      "slow": 0.55
+    },
+    "j-u-m-p-i-ng": {
+      "slow": 0.55
+    },
+    "k-i-s-i-z": {
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "kw-i-l": {
+      "slow": 0.55
+    },
+    "l-a-m-p": {
+      "slow": 0.55
+    },
+    "m-u-n-ch": {
+      "slow": 0.55
+    },
+    "p-a-l-z": {
+      "slow": 0.55
+    },
+    "p-e-n": {
+      "slow": 0.55
+    },
+    "r-ay-l": {
+      "slow": 0.55
+    },
+    "s-ay-f": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "s-e-n-d": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.2,
+      "vowel": "ɛ"
+    },
+    "s-k-e-ch": {
+      "slow": 0.55
+    },
+    "t-u-b": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "uh-g-oh": {
+      "slow": 0.55,
+      "stress": 2
+    },
+    "uh-l-igh-k": {
+      "slow": 0.55,
+      "stress": 2
+    },
+    "uh-l-o-ng": {
+      "slow": 0.55,
+      "stress": 2
+    },
+    "uh-l-ow-d": {
+      "slow": 0.55,
+      "stress": 2
+    },
+    "uh-w-igh-l": {
+      "slow": 0.55,
+      "stress": 2
+    },
+    "w-uh-z": {
+      "slow": 0.55
+    },
+    "l-igh-t-s": {
+      "slow": 0.55
+    },
+    "n-igh-t-s": {
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "k-u-m": {
+      "slow": 0.55
+    },
+    "d-u-k-s": {
+      "slow": 0.55,
+      "vowel": "ə"
+    },
+    "d-u-k": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.1,
+      "vowel": "ə"
+    },
+    "b-u-n-ee": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.1,
+      "vowel": "ə"
+    },
+    "d-u-g": {
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "r-u-ng": {
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "s-t-r-u-ng": {
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    }
   }
 }

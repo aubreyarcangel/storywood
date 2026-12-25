@@ -1,7 +1,6 @@
 {
   "id": "oi",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 43,
   "grade": "2",
   "label": "oi oy",
@@ -613,7 +612,7 @@
         "kind": "scene",
         "who": "toys",
         "relation": "in",
-        "place": "box"
+        "place": "blue-box"
       },
       "wrong": [
         {
@@ -623,7 +622,7 @@
             "kind": "scene",
             "who": "rocks",
             "relation": "in",
-            "place": "box"
+            "place": "blue-box"
           }
         },
         {
@@ -633,7 +632,7 @@
             "kind": "scene",
             "who": "cakes",
             "relation": "in",
-            "place": "box"
+            "place": "blue-box"
           }
         },
         {
@@ -726,7 +725,7 @@
         "kind": "scene",
         "who": "gold-coin",
         "relation": "on",
-        "place": "book"
+        "place": "blue-book"
       },
       "wrong": [
         {
@@ -736,7 +735,7 @@
             "kind": "scene",
             "who": "red-coin",
             "relation": "on",
-            "place": "book"
+            "place": "blue-book"
           }
         },
         {
@@ -746,7 +745,7 @@
             "kind": "scene",
             "who": "gold-bell",
             "relation": "on",
-            "place": "book"
+            "place": "blue-book"
           }
         },
         {

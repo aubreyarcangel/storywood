@@ -3,8 +3,8 @@
   "title": "The Sticky Key",
   "approval": "approved",
   "source": "New for Storywood.",
-  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "ch", "th", "i_e", "start-blends", "end-blends", "ff", "nk", "ee", "ed_end", "ar", "or", "er", "y_ee", "joined"],
-  "trickyWords": ["the", "was", "a", "and", "for", "has", "no", "of", "to", "on", "in", "from"],
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "ch", "th", "i_e", "start-blends", "end-blends", "ff", "nk", "open", "ee", "ed_end", "ar", "or", "er", "y_ee", "joined"],
+  "trickyWords": ["the", "was", "a", "and", "has", "of", "to", "from"],
   "pages": [
     { "text": "Donkey had lunch outside. But inside the lunchbox was a key!", "picture": "A donkey sits on the grass with an open lunchbox and holds up a big red key" },
     { "text": "It was a red key, and it was a bit sticky. Was it for the shed? It did not fit.", "picture": "The donkey tries the key at a wooden shed with a tiny lock" },

@@ -1,0 +1,933 @@
+{
+  "id": "y_to_i",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 59,
+  "grade": "2",
+  "label": "happier",
+  "spokenName": "Change the y to i.",
+  "clearing": "word-endings",
+  "example": "happier",
+  "graphemes": [
+    "i +es",
+    "i +er",
+    "i +e +s +t"
+  ],
+  "source": "Spell Book, where the owner approved it, without cried. Tried, dried, fried and skies stay in lesson 47. New here: bunnies, parties, candies, cities, spies, happier, happiest, funnier, funniest, sillier, silliest, sunnier, luckiest, fluffier, the word pairs, the chains, the starting check and the sentences. The last page of the lesson is words where the y stays, which Spell Book showed apart from its rule breakers",
+  "lesson": {
+    "lines": [
+      "Change the y to i before you add e, s: puppy, puppies.",
+      "Do it for e, r and e, s, t too: happy, happier, happiest."
+    ],
+    "words": [
+      "puppies",
+      "happier",
+      "flies"
+    ]
+  },
+  "ruleBreakers": [
+    "toys",
+    "days",
+    "keys"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "puppies",
+        "letters": "ies",
+        "put": "The y turns into i. Drag i, e, s to the end."
+      },
+      {
+        "word": "funnier",
+        "letters": "ier",
+        "put": "The y turns into i. Drag i, e, r to the end."
+      }
+    ],
+    "hint": "Change the y to i.",
+    "why": {
+      "puppies": "The y changed to i, and e, s is added.",
+      "babies": "The y changed to i, and e, s is added.",
+      "funnier": "The y changed to i, and e, r is added.",
+      "happiest": "The y changed to i, and e, s, t is added.",
+      "puppy": "It still has its y.",
+      "baby": "It still has its y.",
+      "funny": "It still has its y.",
+      "happy": "It still has its y."
+    },
+    "breakers": {
+      "line": "Surprise! After a, e or o, the y stays the same. Tap each word to hear it.",
+      "words": {
+        "toys": [
+          "y"
+        ],
+        "days": [
+          "y"
+        ],
+        "keys": [
+          "y"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "ee",
+    "igh",
+    "z",
+    "er",
+    "uh",
+    "s",
+    "t"
+  ],
+  "words": [
+    "puppies",
+    "babies",
+    "bunnies",
+    "ponies",
+    "pennies",
+    "parties",
+    "candies",
+    "cities",
+    "flies",
+    "spies",
+    "happier",
+    "happiest",
+    "funnier",
+    "funniest",
+    "sillier",
+    "silliest",
+    "sunnier",
+    "luckiest",
+    "fluffier"
+  ],
+  "pairs": [
+    {
+      "word": "puppies",
+      "other": "puppy"
+    },
+    {
+      "word": "babies",
+      "other": "baby"
+    },
+    {
+      "word": "funnier",
+      "other": "funny"
+    },
+    {
+      "word": "happiest",
+      "other": "happy"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "babies",
+        "others": [
+          "baby",
+          "bees"
+        ]
+      },
+      {
+        "word": "funnier",
+        "others": [
+          "funny",
+          "funniest"
+        ]
+      },
+      {
+        "word": "flies",
+        "others": [
+          "fly",
+          "flight",
+          "flea"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "puppy",
+      "steps": [
+        {
+          "word": "puppies",
+          "decoy": "ys"
+        }
+      ]
+    },
+    {
+      "start": "baby",
+      "steps": [
+        {
+          "word": "babies",
+          "decoy": "ys"
+        }
+      ]
+    },
+    {
+      "start": "happy",
+      "steps": [
+        {
+          "word": "happier",
+          "decoy": "yer"
+        }
+      ]
+    },
+    {
+      "start": "funny",
+      "steps": [
+        {
+          "word": "funnier",
+          "decoy": "yer"
+        },
+        {
+          "word": "sunnier",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "silly",
+      "steps": [
+        {
+          "word": "silliest",
+          "decoy": "yest"
+        }
+      ]
+    },
+    {
+      "start": "fly",
+      "steps": [
+        {
+          "word": "flies",
+          "decoy": "ys"
+        }
+      ]
+    },
+    {
+      "start": "bunny",
+      "steps": [
+        {
+          "word": "bunnies",
+          "decoy": "ys"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "puppies",
+      "tiles": [
+        "s",
+        "p",
+        "u",
+        "p",
+        "m",
+        "i",
+        "e",
+        "p"
+      ]
+    },
+    {
+      "word": "babies",
+      "tiles": [
+        "b",
+        "i",
+        "s",
+        "a",
+        "b",
+        "e",
+        "v"
+      ]
+    },
+    {
+      "word": "bunnies",
+      "tiles": [
+        "n",
+        "i",
+        "s",
+        "u",
+        "v",
+        "b",
+        "n",
+        "e"
+      ]
+    },
+    {
+      "word": "ponies",
+      "tiles": [
+        "i",
+        "s",
+        "o",
+        "n",
+        "p",
+        "f",
+        "e"
+      ]
+    },
+    {
+      "word": "parties",
+      "tiles": [
+        "p",
+        "t",
+        "e",
+        "m",
+        "i",
+        "r",
+        "s",
+        "a"
+      ]
+    },
+    {
+      "word": "candies",
+      "tiles": [
+        "a",
+        "e",
+        "i",
+        "n",
+        "d",
+        "v",
+        "s",
+        "c"
+      ]
+    },
+    {
+      "word": "flies",
+      "tiles": [
+        "e",
+        "p",
+        "i",
+        "f",
+        "l",
+        "s"
+      ]
+    },
+    {
+      "word": "happier",
+      "tiles": [
+        "a",
+        "p",
+        "h",
+        "r",
+        "e",
+        "p",
+        "i",
+        "b"
+      ]
+    },
+    {
+      "word": "funnier",
+      "tiles": [
+        "n",
+        "r",
+        "f",
+        "n",
+        "e",
+        "u",
+        "i",
+        "m"
+      ]
+    },
+    {
+      "word": "sillier",
+      "tiles": [
+        "i",
+        "s",
+        "m",
+        "l",
+        "i",
+        "r",
+        "e",
+        "l"
+      ]
+    },
+    {
+      "word": "sunnier",
+      "tiles": [
+        "v",
+        "u",
+        "n",
+        "i",
+        "n",
+        "s",
+        "r",
+        "e"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "y_to_i-1",
+      "approval": "approved",
+      "text": "The puppies are in the basket.",
+      "pattern": "y_to_i",
+      "patternWords": [
+        "puppies"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "open",
+        "rabbit",
+        "y_to_i"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "puppies",
+        "relation": "in",
+        "place": "basket"
+      },
+      "wrong": [
+        {
+          "from": "puppies",
+          "to": "puppy",
+          "picture": {
+            "kind": "scene",
+            "who": "puppy",
+            "relation": "in",
+            "place": "basket"
+          }
+        },
+        {
+          "from": "puppies",
+          "to": "pigs",
+          "picture": {
+            "kind": "scene",
+            "who": "pigs",
+            "relation": "in",
+            "place": "basket"
+          }
+        },
+        {
+          "from": "basket",
+          "to": "bathtub",
+          "picture": {
+            "kind": "scene",
+            "who": "puppies",
+            "relation": "in",
+            "place": "bathtub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_to_i-2",
+      "approval": "approved",
+      "text": "The bunnies are on the bench.",
+      "pattern": "y_to_i",
+      "patternWords": [
+        "bunnies"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "open",
+        "rabbit",
+        "y_to_i"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bunnies",
+        "relation": "on",
+        "place": "bench"
+      },
+      "wrong": [
+        {
+          "from": "bunnies",
+          "to": "bunny",
+          "picture": {
+            "kind": "scene",
+            "who": "bunny",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "bunnies",
+          "to": "ducks",
+          "picture": {
+            "kind": "scene",
+            "who": "ducks",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "bench",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "bunnies",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_to_i-3",
+      "approval": "approved",
+      "text": "The ponies are in the barn.",
+      "pattern": "y_to_i",
+      "patternWords": [
+        "ponies"
+      ],
+      "needs": [
+        "short-vowels",
+        "open",
+        "ar",
+        "tiger",
+        "y_to_i"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "ponies",
+        "relation": "in",
+        "place": "barn"
+      },
+      "wrong": [
+        {
+          "from": "ponies",
+          "to": "pony",
+          "picture": {
+            "kind": "scene",
+            "who": "pony",
+            "relation": "in",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "ponies",
+          "to": "puppies",
+          "picture": {
+            "kind": "scene",
+            "who": "puppies",
+            "relation": "in",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "boat",
+          "picture": {
+            "kind": "scene",
+            "who": "ponies",
+            "relation": "in",
+            "place": "boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_to_i-4",
+      "approval": "approved",
+      "text": "The ponies are in the boat.",
+      "pattern": "y_to_i",
+      "patternWords": [
+        "ponies"
+      ],
+      "needs": [
+        "short-vowels",
+        "open",
+        "oa",
+        "tiger",
+        "y_to_i"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "ponies",
+        "relation": "in",
+        "place": "boat"
+      },
+      "wrong": [
+        {
+          "from": "ponies",
+          "to": "pony",
+          "picture": {
+            "kind": "scene",
+            "who": "pony",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "ponies",
+          "to": "puppies",
+          "picture": {
+            "kind": "scene",
+            "who": "puppies",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "field",
+          "picture": {
+            "kind": "scene",
+            "who": "ponies",
+            "relation": "in",
+            "place": "field"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_to_i-5",
+      "approval": "approved",
+      "text": "The candies are in the jar.",
+      "pattern": "y_to_i",
+      "patternWords": [
+        "candies"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "open",
+        "ar",
+        "rabbit",
+        "y_to_i"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "candies",
+        "relation": "in",
+        "place": "jar"
+      },
+      "wrong": [
+        {
+          "from": "candies",
+          "to": "candy",
+          "picture": {
+            "kind": "scene",
+            "who": "candy",
+            "relation": "in",
+            "place": "jar"
+          }
+        },
+        {
+          "from": "candies",
+          "to": "cookies",
+          "picture": {
+            "kind": "scene",
+            "who": "cookies",
+            "relation": "in",
+            "place": "jar"
+          }
+        },
+        {
+          "from": "jar",
+          "to": "bag",
+          "picture": {
+            "kind": "scene",
+            "who": "candies",
+            "relation": "in",
+            "place": "bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_to_i-6",
+      "approval": "approved",
+      "text": "The puppies are on the couch.",
+      "pattern": "y_to_i",
+      "patternWords": [
+        "puppies"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "ch",
+        "open",
+        "rabbit",
+        "y_to_i"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "puppies",
+        "relation": "on",
+        "place": "couch"
+      },
+      "wrong": [
+        {
+          "from": "puppies",
+          "to": "puppy",
+          "picture": {
+            "kind": "scene",
+            "who": "puppy",
+            "relation": "on",
+            "place": "couch"
+          }
+        },
+        {
+          "from": "puppies",
+          "to": "bunnies",
+          "picture": {
+            "kind": "scene",
+            "who": "bunnies",
+            "relation": "on",
+            "place": "couch"
+          }
+        },
+        {
+          "from": "couch",
+          "to": "cloud",
+          "picture": {
+            "kind": "scene",
+            "who": "puppies",
+            "relation": "on",
+            "place": "cloud"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_to_i-7",
+      "approval": "approved",
+      "text": "The ponies are in the field.",
+      "pattern": "y_to_i",
+      "patternWords": [
+        "ponies"
+      ],
+      "needs": [
+        "short-vowels",
+        "open",
+        "ie",
+        "tiger",
+        "y_to_i"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "ponies",
+        "relation": "in",
+        "place": "field"
+      },
+      "wrong": [
+        {
+          "from": "ponies",
+          "to": "pony",
+          "picture": {
+            "kind": "scene",
+            "who": "pony",
+            "relation": "in",
+            "place": "field"
+          }
+        },
+        {
+          "from": "ponies",
+          "to": "pigs",
+          "picture": {
+            "kind": "scene",
+            "who": "pigs",
+            "relation": "in",
+            "place": "field"
+          }
+        },
+        {
+          "from": "field",
+          "to": "fort",
+          "picture": {
+            "kind": "scene",
+            "who": "ponies",
+            "relation": "in",
+            "place": "fort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_to_i-8",
+      "approval": "approved",
+      "text": "The bunnies are in the wagon.",
+      "pattern": "y_to_i",
+      "patternWords": [
+        "bunnies"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "open",
+        "rabbit",
+        "tiger",
+        "y_to_i"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "bunnies",
+        "relation": "in",
+        "place": "wagon"
+      },
+      "wrong": [
+        {
+          "from": "bunnies",
+          "to": "bunny",
+          "picture": {
+            "kind": "scene",
+            "who": "bunny",
+            "relation": "in",
+            "place": "wagon"
+          }
+        },
+        {
+          "from": "bunnies",
+          "to": "puppies",
+          "picture": {
+            "kind": "scene",
+            "who": "puppies",
+            "relation": "in",
+            "place": "wagon"
+          }
+        },
+        {
+          "from": "wagon",
+          "to": "van",
+          "picture": {
+            "kind": "scene",
+            "who": "bunnies",
+            "relation": "in",
+            "place": "van"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_to_i-9",
+      "approval": "approved",
+      "text": "The bunnies and the puppies hop on the bed.",
+      "pattern": "y_to_i",
+      "patternWords": [
+        "bunnies",
+        "puppies"
+      ],
+      "needs": [
+        "short-vowels",
+        "open",
+        "rabbit",
+        "y_to_i"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bunnies-and-puppies-hop-on-bed"
+      },
+      "wrong": [
+        {
+          "from": "bunnies",
+          "to": "ducks",
+          "picture": {
+            "kind": "drawn",
+            "id": "ducks-and-puppies-hop-on-bed"
+          }
+        },
+        {
+          "from": "puppies",
+          "to": "pigs",
+          "picture": {
+            "kind": "drawn",
+            "id": "bunnies-and-pigs-hop-on-bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "box",
+          "picture": {
+            "kind": "drawn",
+            "id": "bunnies-and-puppies-hop-on-box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_to_i-10",
+      "approval": "approved",
+      "text": "The bunnies and the ponies race on the beach.",
+      "pattern": "y_to_i",
+      "patternWords": [
+        "bunnies",
+        "ponies"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ch",
+        "open",
+        "ea",
+        "soft_c",
+        "rabbit",
+        "tiger",
+        "y_to_i"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bunnies-and-ponies-race-on-beach"
+      },
+      "wrong": [
+        {
+          "from": "bunnies",
+          "to": "frogs",
+          "picture": {
+            "kind": "drawn",
+            "id": "frogs-and-ponies-race-on-beach"
+          }
+        },
+        {
+          "from": "ponies",
+          "to": "puppies",
+          "picture": {
+            "kind": "drawn",
+            "id": "bunnies-and-puppies-race-on-beach"
+          }
+        },
+        {
+          "from": "beach",
+          "to": "bridge",
+          "picture": {
+            "kind": "drawn",
+            "id": "bunnies-and-ponies-race-on-bridge"
+          }
+        }
+      ]
+    }
+  ]
+}

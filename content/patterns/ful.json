@@ -1,0 +1,903 @@
+{
+  "id": "ful",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 76,
+  "grade": "2",
+  "label": "-ful",
+  "spokenName": "ful and less at the end.",
+  "clearing": "word-endings",
+  "example": "helpful",
+  "graphemes": [
+    "+f +u +l",
+    "+l +e +ss"
+  ],
+  "source": "Spell Book, where the owner approved it, two of its pages in one, without painful, helpless, hopeless, painless, restless, toothless, careless and fearless.",
+  "lesson": {
+    "lines": [
+      "ful at the end means full of: joy, joyful. It has just one l.",
+      "less at the end means without: spot, spotless."
+    ],
+    "words": [
+      "joyful",
+      "helpful",
+      "spotless"
+    ]
+  },
+  "ruleBreakers": [
+    "unless"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "help",
+        "word": "helpful",
+        "put": "Drag f, u, l to the end.",
+        "away": "Take f, u, l away."
+      },
+      {
+        "from": "spot",
+        "word": "spotless",
+        "put": "Drag l, e, s, s to the end."
+      }
+    ],
+    "hint": "Look for a part at the end.",
+    "why": {
+      "helpful": "It has ful at the end.",
+      "help": "Nothing is added at the end.",
+      "playful": "It has ful at the end.",
+      "play": "Nothing is added at the end.",
+      "spotless": "It has less at the end.",
+      "spotted": "It has ed at the end, not less.",
+      "endless": "It has less at the end.",
+      "end": "Nothing is added at the end."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It ends with less, but less is not a part you can take off. Tap it to hear it.",
+      "words": {
+        "unless": [
+          "less"
+        ]
+      }
+    }
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split before the part at the end.",
+        "words": [
+          "helpful",
+          "playful",
+          "joyful",
+          "hopeful",
+          "restful",
+          "thankful",
+          "cheerful",
+          "useful",
+          "careful",
+          "peaceful",
+          "graceful",
+          "spotless",
+          "endless",
+          "cloudless",
+          "seedless",
+          "sleeveless"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "f",
+    "uh",
+    "l",
+    "e",
+    "s"
+  ],
+  "words": [
+    "helpful",
+    "playful",
+    "joyful",
+    "hopeful",
+    "restful",
+    "thankful",
+    "cheerful",
+    "useful",
+    "careful",
+    "peaceful",
+    "graceful",
+    "colorful",
+    "spotless",
+    "endless",
+    "cloudless",
+    "seedless",
+    "sleeveless",
+    "wireless"
+  ],
+  "pairs": [
+    {
+      "word": "helpful",
+      "other": "help"
+    },
+    {
+      "word": "playful",
+      "other": "play"
+    },
+    {
+      "word": "spotless",
+      "other": "spotted"
+    },
+    {
+      "word": "endless",
+      "other": "end"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "helpful",
+        "others": [
+          "help",
+          "helping",
+          "helped"
+        ]
+      },
+      {
+        "word": "playful",
+        "others": [
+          "play",
+          "playing",
+          "plate"
+        ]
+      },
+      {
+        "word": "spotless",
+        "others": [
+          "spot",
+          "sport",
+          "spoon"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "help",
+      "steps": [
+        {
+          "word": "helpful",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "play",
+      "steps": [
+        {
+          "word": "playful",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "rest",
+      "steps": [
+        {
+          "word": "restful",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "spot",
+      "steps": [
+        {
+          "word": "spotless",
+          "decoy": "s"
+        }
+      ]
+    },
+    {
+      "start": "cloud",
+      "steps": [
+        {
+          "word": "cloudless",
+          "decoy": "s"
+        }
+      ]
+    },
+    {
+      "start": "seed",
+      "steps": [
+        {
+          "word": "seedless",
+          "decoy": "s"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "helpful",
+      "tiles": [
+        "h",
+        "l",
+        "p",
+        "u",
+        "e",
+        "l",
+        "f",
+        "m"
+      ]
+    },
+    {
+      "word": "playful",
+      "tiles": [
+        "f",
+        "p",
+        "a",
+        "u",
+        "d",
+        "l",
+        "y",
+        "l"
+      ]
+    },
+    {
+      "word": "joyful",
+      "tiles": [
+        "o",
+        "d",
+        "u",
+        "j",
+        "l",
+        "f",
+        "y"
+      ]
+    },
+    {
+      "word": "hopeful",
+      "tiles": [
+        "e",
+        "b",
+        "f",
+        "h",
+        "p",
+        "o",
+        "u",
+        "l"
+      ]
+    },
+    {
+      "word": "restful",
+      "tiles": [
+        "e",
+        "n",
+        "s",
+        "r",
+        "f",
+        "t",
+        "u",
+        "l"
+      ]
+    },
+    {
+      "word": "useful",
+      "tiles": [
+        "u",
+        "e",
+        "s",
+        "t",
+        "f",
+        "u",
+        "l"
+      ]
+    },
+    {
+      "word": "careful",
+      "tiles": [
+        "c",
+        "l",
+        "f",
+        "u",
+        "e",
+        "n",
+        "a",
+        "r"
+      ]
+    },
+    {
+      "word": "endless",
+      "tiles": [
+        "l",
+        "n",
+        "m",
+        "s",
+        "e",
+        "d",
+        "e",
+        "s"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ful-1",
+      "approval": "approved",
+      "text": "The colorful kite is in the sky.",
+      "pattern": "ful",
+      "patternWords": [
+        "colorful"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "start-blends",
+        "y_eye",
+        "tiger",
+        "er_end",
+        "ful"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "colorful-kite",
+        "relation": "in",
+        "place": "sky"
+      },
+      "wrong": [
+        {
+          "from": "colorful",
+          "to": "white",
+          "picture": {
+            "kind": "scene",
+            "who": "white-kite",
+            "relation": "in",
+            "place": "sky"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "bike",
+          "picture": {
+            "kind": "scene",
+            "who": "colorful-bike",
+            "relation": "in",
+            "place": "sky"
+          }
+        },
+        {
+          "from": "sky",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "colorful-kite",
+            "relation": "in",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ful-2",
+      "approval": "approved",
+      "text": "The spotless plate is on the desk.",
+      "pattern": "ful",
+      "patternWords": [
+        "spotless"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "end-blends",
+        "rabbit",
+        "ful"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "plate",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "spotless",
+          "to": "spotted",
+          "picture": {
+            "kind": "scene",
+            "who": "spotted-plate",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "cup",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "plate",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ful-3",
+      "approval": "approved",
+      "text": "The playful puppy has a ball.",
+      "pattern": "ful",
+      "patternWords": [
+        "playful"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "all",
+        "ai",
+        "y_ee",
+        "rabbit",
+        "tiger",
+        "ful"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "playful-puppy",
+        "relation": "has",
+        "place": "ball"
+      },
+      "wrong": [
+        {
+          "from": "playful",
+          "to": "sleepy",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-puppy",
+            "relation": "has",
+            "place": "ball"
+          }
+        },
+        {
+          "from": "puppy",
+          "to": "pig",
+          "picture": {
+            "kind": "scene",
+            "who": "playful-pig",
+            "relation": "has",
+            "place": "ball"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "playful-puppy",
+            "relation": "has",
+            "place": "bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ful-4",
+      "approval": "approved",
+      "text": "The sleeveless shirt is on the bed.",
+      "pattern": "ful",
+      "patternWords": [
+        "sleeveless"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "ee",
+        "er",
+        "rabbit",
+        "ful"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "sleeveless-shirt",
+        "relation": "on",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "sleeveless",
+          "to": "striped",
+          "picture": {
+            "kind": "scene",
+            "who": "striped-shirt",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "shirt",
+          "to": "skirt",
+          "picture": {
+            "kind": "scene",
+            "who": "skirt",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "sleeveless-shirt",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ful-5",
+      "approval": "approved",
+      "text": "The spotless car is on the road.",
+      "pattern": "ful",
+      "patternWords": [
+        "spotless"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "oa",
+        "ar",
+        "rabbit",
+        "ful"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "car",
+        "relation": "on",
+        "place": "road"
+      },
+      "wrong": [
+        {
+          "from": "spotless",
+          "to": "spotted",
+          "picture": {
+            "kind": "scene",
+            "who": "spotted-car",
+            "relation": "on",
+            "place": "road"
+          }
+        },
+        {
+          "from": "car",
+          "to": "cart",
+          "picture": {
+            "kind": "scene",
+            "who": "cart",
+            "relation": "on",
+            "place": "road"
+          }
+        },
+        {
+          "from": "road",
+          "to": "beach",
+          "picture": {
+            "kind": "scene",
+            "who": "car",
+            "relation": "on",
+            "place": "beach"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ful-6",
+      "approval": "approved",
+      "text": "The kite is in the cloudless sky.",
+      "pattern": "ful",
+      "patternWords": [
+        "cloudless"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "i_e",
+        "start-blends",
+        "y_eye",
+        "rabbit",
+        "ful"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kite-in-cloudless-sky"
+      },
+      "wrong": [
+        {
+          "from": "kite",
+          "to": "bike",
+          "picture": {
+            "kind": "drawn",
+            "id": "bike-in-cloudless-sky"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "moon",
+          "picture": {
+            "kind": "drawn",
+            "id": "moon-in-cloudless-sky"
+          }
+        },
+        {
+          "from": "cloudless",
+          "to": "cloudy",
+          "picture": {
+            "kind": "drawn",
+            "id": "kite-in-cloudy-sky"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ful-7",
+      "approval": "approved",
+      "text": "The restful fox is on the log.",
+      "pattern": "ful",
+      "patternWords": [
+        "restful"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "rabbit",
+        "ful"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "asleep-fox",
+        "relation": "on",
+        "place": "log"
+      },
+      "wrong": [
+        {
+          "from": "restful",
+          "to": "playful",
+          "picture": {
+            "kind": "scene",
+            "who": "playful-fox",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "fox",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-frog",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "log",
+          "to": "rug",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-fox",
+            "relation": "on",
+            "place": "rug"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ful-8",
+      "approval": "approved",
+      "text": "The helpful cub has a broom.",
+      "pattern": "ful",
+      "patternWords": [
+        "helpful"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "oo",
+        "rabbit",
+        "ful"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cub",
+        "relation": "has",
+        "place": "broom"
+      },
+      "wrong": [
+        {
+          "from": "helpful",
+          "to": "sleepy",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-cub",
+            "relation": "has",
+            "place": "broom"
+          }
+        },
+        {
+          "from": "cub",
+          "to": "cat",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "has",
+            "place": "broom"
+          }
+        },
+        {
+          "from": "broom",
+          "to": "book",
+          "picture": {
+            "kind": "scene",
+            "who": "cub",
+            "relation": "has",
+            "place": "book"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ful-9",
+      "approval": "approved",
+      "text": "The cheerful cow can dance in the rain.",
+      "pattern": "ful",
+      "patternWords": [
+        "cheerful"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "ch",
+        "ai",
+        "soft_c",
+        "tiger",
+        "ear",
+        "ful"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cheerful-cow-can-dance-in-rain"
+      },
+      "wrong": [
+        {
+          "from": "cheerful",
+          "to": "sleepy",
+          "picture": {
+            "kind": "drawn",
+            "id": "sleepy-cow-in-rain"
+          }
+        },
+        {
+          "from": "cow",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cheerful-crow-can-dance-in-rain"
+          }
+        },
+        {
+          "from": "rain",
+          "to": "snow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cheerful-cow-can-dance-in-snow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ful-10",
+      "approval": "approved",
+      "text": "The joyful lamb can jump in the field.",
+      "pattern": "ful",
+      "patternWords": [
+        "joyful"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "oi",
+        "ie",
+        "tiger",
+        "mb",
+        "ful"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "joyful-lamb-can-jump-in-field"
+      },
+      "wrong": [
+        {
+          "from": "joyful",
+          "to": "sleepy",
+          "picture": {
+            "kind": "drawn",
+            "id": "sleepy-lamb-in-field"
+          }
+        },
+        {
+          "from": "lamb",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "joyful-goat-can-jump-in-field"
+          }
+        },
+        {
+          "from": "field",
+          "to": "pool",
+          "picture": {
+            "kind": "drawn",
+            "id": "joyful-lamb-can-jump-in-pool"
+          }
+        }
+      ]
+    }
+  ]
+}
