@@ -665,10 +665,10 @@
       "wrong": [
         {
           "from": "she",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "scene",
-            "who": "dogs",
+            "who": "pigs",
             "relation": "on",
             "place": "seat"
           }

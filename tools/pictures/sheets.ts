@@ -261,6 +261,9 @@ export const sets: readonly PictureSet[] = [
       'creatures/creature-newt': ['~', '~', 'newt'],
       'creatures/creature-magpie': ['~', '~', 'magpie'],
       'creatures/creature-badger': ['~', '~', 'badger'],
+      'creatures/creature-elephant': ['~', '~', 'elephant'],
+      // Without her wrench, because a sentence asks what she has.
+      'pieces/mechanic': ['mechanic'],
       'creatures/creature-giraffe': ['~', '~', 'giraffe'],
       'creatures/creature-rabbit': ['~', '~', 'rabbit'],
       'creatures/creature-tiger': ['~', '~', 'tiger'],
