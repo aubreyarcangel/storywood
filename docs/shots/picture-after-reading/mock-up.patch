@@ -1,0 +1,57 @@
+diff -ru a/src/activities/pattern/ReadStep.tsx b/src/activities/pattern/ReadStep.tsx
+--- a/src/activities/pattern/ReadStep.tsx	2026-12-25 02:40:43.232062187 +0000
++++ b/src/activities/pattern/ReadStep.tsx	2026-12-25 04:44:24.671311079 +0000
+@@ -7,6 +7,7 @@
+ import { usePrompt } from '../../ui/usePrompt'
+ import { sayLine, sayWord } from '../../voice/speech'
+ import { say } from '../../voice/voice'
++import { pieceNamed } from '../pieces/pieces'
+ 
+ /** Long enough to try the word before checking it, and how long the outline takes to go around. A tap before this only wobbles the letters. */
+ const TRY_FIRST_MS = 1500
+@@ -66,6 +67,7 @@
+               </span>
+               {place === read && heard && <Outline />}
+             </button>
++            <span className="after-picture-place">{place < read && pieceNamed(word.text) && <img className="after-picture" alt="" src={pieceNamed(word.text)!.file} />}</span>
+           </li>
+         ))}
+       </ol>
+diff -ru a/src/activities/questions/SpellingQuestion.tsx b/src/activities/questions/SpellingQuestion.tsx
+--- a/src/activities/questions/SpellingQuestion.tsx	2026-12-25 02:40:43.246475671 +0000
++++ b/src/activities/questions/SpellingQuestion.tsx	2026-12-25 04:45:25.214048986 +0000
+@@ -12,6 +12,7 @@
+ import { sayYes } from './sayYes'
+ import { isSpelled, litTile, startSpelling, tryTile } from './spelling'
+ import type { QuestionProps } from './types'
++import { pieceNamed } from '../pieces/pieces'
+ import { whyNot } from './whyNot'
+ 
+ interface Props extends QuestionProps {
+@@ -73,7 +74,8 @@
+           )
+         })}
+       </div>
+-      <div className="tray">
++      <div className="tray" data-pictured={(spelled && !!pieceNamed(word.text)) || undefined}>
++        {spelled && pieceNamed(word.text) && <img className="after-picture big" alt="" src={pieceNamed(word.text)!.file} />}
+         {tiles.map((letter, tile) => (
+           <Tile
+             // A new key plays the wobble again when the same wrong tile is tried twice.
+diff -ru a/src/ui/question.css b/src/ui/question.css
+--- a/src/ui/question.css	2026-12-25 04:42:10.853811129 +0000
++++ b/src/ui/question.css	2026-12-25 04:45:25.214048986 +0000
+@@ -659,3 +659,13 @@
+     font-size: 2.5rem;
+   }
+ }
++
++.read-words li { display:flex; flex-direction:column; align-items:center; gap:clamp(.8rem,2vw,1.2rem); }
++.after-picture-place { height:clamp(5.5rem,17vh,9.5rem); display:grid; place-items:center; }
++.after-picture { box-sizing:border-box; height:clamp(5.5rem,17vh,9.5rem); width:clamp(5.5rem,17vh,9.5rem); object-fit:contain; padding:.6rem; border-radius:var(--card-corner); background:var(--picture-card); box-shadow:var(--lift); }
++.after-picture.big { height:clamp(7rem,24vh,13rem); width:clamp(7rem,24vh,13rem); }
++
++.tray{position:relative}
++.tray[data-pictured] .tile{visibility:hidden}
++.after-picture.big{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:2;height:max(100%,8.5rem);width:auto;aspect-ratio:1;max-height:11rem}
++@media (max-width:37.5rem){.after-picture-place,.read-words .after-picture{height:4.4rem}.read-words .after-picture{width:4.4rem;padding:.3rem}.read-words li{gap:.7rem}.read-words{gap:.9rem 1.1rem}}
