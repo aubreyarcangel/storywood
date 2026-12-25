@@ -188,6 +188,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The check on what goes live and the site itself held the same rule twice, and could disagree | both use `ready.ts`; `live.test.ts` runs both over the real content and compares them |
 | "The bug is on the string" offered a bee, which is a bug, as a wrong picture | `sentence.test.ts` |
 | An animal was redrawn in another color after its egg was dyed, and the shell's dye covered its hoof | content 5, hatching, baby and grown side by side, enlarged |
+| A double tap on Cancel under "Add a child" opened the reading sheets, which had moved up under the finger. Found before it was live | `children.spec.ts`, "no button takes the place" |
 | A double tap on the last Next of a lesson opened the word book and skipped "You did it!" | `pattern.spec.ts` |
 | After two branches were joined, the wood kept small copies of a boar that had been redrawn in another color | `small.test.ts` |
 | A story left off the list of stories would never have appeared, and nothing would have said so. Found before it happened | `stories.test.ts` |
