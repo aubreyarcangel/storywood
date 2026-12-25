@@ -3,8 +3,7 @@ import type { Route } from '../app/route'
 import { saving, useSaving } from '../app/saving'
 import { letterStartLines, showsLetterStart } from '../content/letter-start'
 import { childrenLines, sheetLines, showSheets } from '../content/lines'
-import { letterCatalog } from '../content/letters'
-import { inLetterGarden, type Child } from '../record'
+import type { Child } from '../record'
 import { BackToWood } from '../ui/BackToWood'
 import { giveFile } from '../ui/giveFile'
 import { AddChildForm } from './AddChildForm'
@@ -95,7 +94,8 @@ function ChildRow({ child, onGo }: { child: Child; onGo: (route: Route) => void 
 
 /** Turns learning letters on or off later. Nothing the child has done is lost either way. */
 function Letters({ child, onGo }: { child: Child; onGo: (route: Route) => void }) {
-  const learning = inLetterGarden(child.record, letterCatalog)
+  // The same as the abc button in the wood goes by, so that the two always agree.
+  const learning = child.record.letters?.chosen?.learning === true
   const known = Object.keys(child.record.letters?.found ?? {}).length > 0
   return (
     <button
