@@ -308,7 +308,7 @@
             "kind": "scene",
             "who": "ball",
             "relation": "on",
-            "place": "box"
+            "place": "blue-box"
           }
         }
       ]
@@ -653,7 +653,7 @@
             "kind": "scene",
             "who": "ball",
             "relation": "in",
-            "place": "box"
+            "place": "blue-box"
           }
         }
       ]

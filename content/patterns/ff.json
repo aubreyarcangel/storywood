@@ -891,7 +891,7 @@
         "kind": "scene",
         "who": "red-bell",
         "relation": "on",
-        "place": "box"
+        "place": "blue-box"
       },
       "wrong": [
         {
@@ -901,7 +901,7 @@
             "kind": "scene",
             "who": "black-bell",
             "relation": "on",
-            "place": "box"
+            "place": "blue-box"
           }
         },
         {
@@ -911,7 +911,7 @@
             "kind": "scene",
             "who": "red-shell",
             "relation": "on",
-            "place": "box"
+            "place": "blue-box"
           }
         },
         {
