@@ -9,7 +9,7 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
 - The first check comes 1 day after the first lesson is finished, then 2, 4, 7, 14 and 30 days after the last one passed. After
   that it comes every 30 days.
 - It is **known** at the third step, so 7 days after the lesson at the soonest. Checks go on after that, because a
-  pattern can still be forgotten.
+  pattern can still be forgotten. The two steps after it open flowers on the creature's nest (`docs/wood.md`).
 - A check has six questions, two each of pairs, chain steps and spelling, and allows one miss. The words change from one
   check to the next. Leaving partway counts for nothing. A missed check takes nothing away. The pattern asks for practice, and the check
   is offered again the next day.
