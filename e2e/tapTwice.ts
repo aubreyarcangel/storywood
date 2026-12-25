@@ -6,11 +6,11 @@ import type { Locator } from '@playwright/test'
  */
 export async function tapTwice(button: Locator): Promise<void> {
   await button.click({ trial: true })
-  await button.evaluate(async (first: HTMLElement) => {
+  await button.evaluate(async (first) => {
     const { x, y, width, height } = first.getBoundingClientRect()
-    first.click()
+    const tap = () => document.elementFromPoint(x + width / 2, y + height / 2)?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+    tap()
     await new Promise((done) => setTimeout(done, 150))
-    const second = document.elementFromPoint(x + width / 2, y + height / 2)
-    second?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+    tap()
   })
 }
