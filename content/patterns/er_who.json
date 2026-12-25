@@ -321,10 +321,10 @@
       "word": "skater",
       "tiles": [
         "t",
+        "y",
         "k",
         "s",
         "r",
-        "h",
         "a",
         "e"
       ]
@@ -357,7 +357,7 @@
     {
       "word": "drummer",
       "tiles": [
-        "n",
+        "l",
         "u",
         "r",
         "m",

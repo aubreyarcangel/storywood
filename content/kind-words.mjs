@@ -31,7 +31,7 @@ const negative = {
     beer wine gin rum vodka whisky whiskey drunk booze drug cigar cigarette smoke vape sexy meth heroin cocaine`,
   // The owner's rules (2026-12-25): "no drugs or drug paraphernalia related", "get rid of nude", and "I also don't want name-calling like dork".
   'about drugs': `
-    lsd scag scags chiba cig keg kegs mead roid roids addict beers bong boozer boozy cigars cigs dealer doobie doped dopes drugged drugs drunken drunks ecstasy
+    lsd khat qat scag scags chiba cig keg kegs mead roid roids addict beers bong boozer boozy cigars cigs dealer doobie doped dopes drugged drugs drunken drunks ecstasy
     fent ganja hash hashish hemp hooch junkie junky ketamine kush liquor ludes narc nicotine opiate opium oxy
     reefer rehab roach rums shrooms smoker snort snorted spliff stoned stoner syringe tobacco toke toked
     toker vaped vaper vapes vaping weed xanax`,
@@ -248,7 +248,7 @@ export const worst = unscramble(`
  * the spare tile must not build one, since the word on its own can be a name to call someone.
  */
 const secondMeaning = `
-    ale ales stout glock lunk karen aids dwarf nog dam dram lard spam
+    ale ales stout glock lunk karen aids std stds scat scats dwarf nog dam dram lard spam
     ape apes bang bangs bender blunt blunts bra bras broad buck bucks bud buds butt butts cheat cheats cig coke
     crack crank dab dabs darn darned devil fat gin goof goofs hog hogs hump humps junk lager molly mutt mutts
     nag nags needle nut nuts pig pigs pot pots rag rags rascal rat rats rogue rum sap saps scamp smoke smoked
@@ -259,17 +259,26 @@ const TILES_LEFT = 2;
 
 const plain = (text) => text.split(/\s+/).filter(Boolean);
 const nameToCall = plain('dumb lame fat fatty brat idiot moron dolt dope loser liar pest crook freak fool jerk creep bully brute stupid lazy thief cheat weak monster zombie witch');
+/** The ones that count with any number of tiles left over: a child can find them inside a long word. */
+const notEvenHidden = unscramble(`
+  tbbx cnxv jbc fcvp snt xvxr puvax pbba jrgonpx fyhg fynt pyvg jnax gjng fuvg cvff cravf phag pbpx cevpx gvgf fzhg juber encr
+  encrq encvfg phz phzf cbea obare qvyqb gubat ahqr ahqrf areq qbex qjrro gjrec qbcr zrgu incr urebva penpx fgno fgnof nohfr gjrex inqtr
+  fughc`);
 const notInTiles = [
-  ...worst, ...rude, ...group, ...drugs, ...secondMeaning,
+  ...notEvenHidden, ...worst, ...rude, ...group, ...drugs, ...secondMeaning,
   ...[nameToCall, ...['about drugs', 'a name to call someone', 'not for a child', 'royalty'].map((reason) => plain(negative[reason])), plain(leftOut.meat)]
     .flat().flatMap((word) => [word, `${word}s`]),
 ].filter((word) => word.length > 2);
+
+/** The owner wants this one gone from every tray, the word's own letters included. */
+const never = unscramble('qvpx');
 
 /** A word nobody should find in a tray, if the tiles for a spelling word plainly build it: with the spare one in it, and two tiles or fewer left over. */
 export function plainlyBuilt(spare, tiles) {
   const letters = tiles.filter((tile) => tile !== "'");
   return notInTiles.find((word) => {
-    if (word.includes(spare) && letters.length - word.length <= TILES_LEFT && canBuild(word, letters)) return true;
+    if (never.includes(word) && canBuild(word, letters)) return true;
+    if (word.includes(spare) && (letters.length - word.length <= TILES_LEFT || notEvenHidden.includes(word)) && canBuild(word, letters)) return true;
     // Side by side it counts with any number of tiles left over.
     return [letters.join(''), letters.toReversed().join('')].some((tray) => tray.includes(word));
   });

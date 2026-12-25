@@ -309,7 +309,7 @@
     {
       "word": "pencil",
       "tiles": [
-        "t",
+        "m",
         "e",
         "n",
         "p",
@@ -355,7 +355,7 @@
       "word": "bounce",
       "tiles": [
         "u",
-        "m",
+        "f",
         "n",
         "b",
         "c",
@@ -377,9 +377,9 @@
     {
       "word": "sauce",
       "tiles": [
-        "t",
         "e",
         "c",
+        "w",
         "u",
         "a",
         "s"

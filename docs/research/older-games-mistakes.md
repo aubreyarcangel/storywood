@@ -232,6 +232,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | More than 150 spare tiles could build a name to call someone, a drug word or *nude*, because the first lists held only the worst words | `plainlyBuilt` and the lists *about drugs* and *a name to call someone* in `kind-words.mjs`; the rule in `docs/what-storywood-is.md` |
 | The spare d for *eating* sounded right, because Americans say that t like a quick d | `alsoRight` in `check.mjs`, for t and d between two vowels |
 | In 22 words the spare spelling tile could help build a bad word | `plainlyBuilt` in `kind-words.mjs`, for every spelling word |
+| Long words hid a slur, a rude word or a drug that the first check called far-fetched. A second reader found about 50 | `notEvenHidden` in `kind-words.mjs`, which counts any number of tiles left over |
 | A rabbit was *she* in two stories and *he* in a third | content 10 |
 | A gray wrench nearly vanished on the gray-green card behind it | `colors.test.ts` measures every cut-out picture against the card |
 | When the part of Safari that loads files stopped while the app was opening, the screen stayed empty until it was opened again | `app.spec.ts`; `src/steadyReact.ts` |
