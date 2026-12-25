@@ -60,3 +60,9 @@ test('no word with the oo of book is sounded out with the oo of moon', () => {
   const long = Object.entries(pronounce.smooth).filter(([sounds, take]) => sounds.includes('uu') && 'vowel' in take && take.vowel === 'u')
   expect(long).toEqual([])
 })
+
+// "This is s." was heard as a rude word until its s was held.
+test('the letter s right after "is" is said with a long s', () => {
+  const short = Object.entries(pronounce.lines).filter(([, says]) => /\bis,? \[s\]\(\/ˈɛs\/\)/i.test(says))
+  expect(short).toEqual([])
+})
