@@ -230,4 +230,4 @@ are used here. The notes were read in shortened form, and comments in the code w
 | When the part of Safari that loads files stopped while the app was opening, the screen stayed empty until it was opened again | `app.spec.ts`; `src/steadyReact.ts` |
 | A hare who was only sniffing a pie had a slanted eyebrow, and looked worried | content 5, faces, enlarged |
 | The app and the content check each worked out which words use a pattern, and disagreed about *whistle* and *thistle* | `src/content/uses.test.ts` compares them on every word |
-| Stories and sentences each had their own list of names for the same pictures, and a story could not find five that were made | `src/activities/pieces/pieces.test.ts` |
+| Stories and sentences each had their own list of names for the same pictures, so one could miss a picture that the other found | `src/activities/pieces/pieces.test.ts` |

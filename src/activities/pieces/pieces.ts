@@ -31,22 +31,23 @@ const SAME_AS: Readonly<Record<string, string>> = {
   'awake-pig': 'pig', 'awake-tiger': 'tiger', 'awake-turkey': 'turkey',
 }
 
-/** Where stories and sentences differ on purpose. These win over `SAME_AS`, and over a picture with the name itself. */
+/** Where stories and sentences differ. These win over `SAME_AS`, and over a picture with the name itself. */
 const ONLY_IN = {
-  // A trunk is an elephant's, not a suitcase. One flag or sock stands for several, which a sentence about how many could not do. The rest are the color or the look that the story's own pages show.
+  // A trunk is an elephant's, not the chest that a sentence puts things in. One flag or sock stands for several, which a sentence about how many could not do. The rest are the color or the look that the story's own pages show.
   story: { anchor: 'gray-anchor', candy: 'purple-candy', flags: 'flag', key: 'red-key', scarf: 'blue-scarf', sleigh: 'blue-sleigh', socks: 'sock', tractor: 'silver-tractor', trunk: 'photo-of-trunk' },
   // A ship someone has is a toy, not the one they sail in. *She* is the dog and *he* is the cat, and not the other way around, which is a stereotype.
+  // Ice is cubes that fit in a cup, not a frozen pond. A bunny and a red rose have pictures of their own, and approved sentences show these instead.
   sentence: { bunny: 'rabbit', flag: 'red-flag', he: 'cat', ice: 'ice-cubes', 'red-rose': 'rose', scarf: 'red-scarf', she: 'dog', ship: 'toy-ship' },
 } satisfies Record<string, Readonly<Record<string, string>>>
 
-export type Where = keyof typeof ONLY_IN
+export type UsedIn = keyof typeof ONLY_IN
 
 /** Every other name that is written down, with the name of its picture, for the test that each has been made. */
 export const otherNames = { ...ONLY_IN, both: SAME_AS }
 
 /** The cut-out for what a story or a sentence calls by this name. Undefined until it has been made. */
-export function pieceFor(name: string, where: Where): Piece | undefined {
-  const own: Readonly<Record<string, string>> = ONLY_IN[where]
+export function pieceFor(name: string, usedIn: UsedIn): Piece | undefined {
+  const own: Readonly<Record<string, string>> = ONLY_IN[usedIn]
   return pieceNamed(own[name] ?? SAME_AS[name] ?? name)
 }
 

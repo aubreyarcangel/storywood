@@ -1,4 +1,5 @@
-// Which words use a pattern, from how they are written in `words.json`. The app works out the same in src/content/uses.ts.
+// Which words have a pattern's spelling, from how they are written in `words.json`. The app works out the same in src/content/uses.ts,
+// and then looks at the sound as well.
 // They are written twice on purpose, so that a mistake in one is caught by the other: src/content/uses.test.ts compares them.
 
 // Which pattern a slash belongs to: *rabbit* has a consonant on both sides, *tiger* and *camel* on one. A soft first beat, as in *away*, has its own.

@@ -5,13 +5,13 @@ import { allStories } from '../../content/stories'
 import type { Picture } from '../../content/types'
 import { isMade } from '../sentence/ScenePicture'
 import { pictureOf } from '../story/pictures'
-import { otherNames, pieceFor, pieceNamed, type Where } from './pieces'
+import { otherNames, pieceFor, pieceNamed, type UsedIn } from './pieces'
 
 /**
  * Pictures that are not made yet, by the name a story uses, or the sentence's whole picture, as *cat in box*. Add a name here when its content is written first, and
  * take it out when the picture is made. A name in neither place is a mistake: a child would see an emoji, and nobody was told.
  */
-const NOT_MADE_YET: Readonly<Record<Where, readonly string[]>> = { story: [], sentence: [] }
+const NOT_MADE_YET: Readonly<Record<UsedIn, readonly string[]>> = { story: [], sentence: [] }
 
 const tables = Object.entries(otherNames).flatMap(([table, names]) => Object.entries(names).map(([name, picture]) => [table, name, picture] as const))
 
@@ -24,7 +24,7 @@ it('writes a name for both only where no picture already has it', () => {
   expect(Object.keys(otherNames.both).filter(pieceNamed)).toEqual([])
 })
 
-// Drafts too, so a picture is missed when the content is written and not when it goes live.
+// Drafts too, so a missing picture is noticed when the content is written and not when it goes live.
 it('knows every name that a story asks for', () => {
   const names = allStories.flatMap(({ questions }) => questions.flatMap(({ answer, wrong }) => [answer, ...wrong]))
   expect(unmade(names, (name) => pictureOf(name) !== undefined)).toEqual(NOT_MADE_YET.story)
@@ -39,12 +39,13 @@ it('knows every name that a sentence asks for', () => {
   expect(unmade(alone, (name) => pieceFor(name, 'sentence') !== undefined)).toEqual([])
 })
 
-it('keeps the differences between stories and sentences that are on purpose', () => {
-  const fileOf = (name: string, where: Where) => pieceFor(name, where)?.file
-  expect(fileOf('ship', 'sentence')).toBe(pieceNamed('toy-ship')!.file)
-  expect(fileOf('ship', 'story')).toBe(pieceNamed('ship')!.file)
-  expect(fileOf('he', 'sentence')).toBe(pieceNamed('cat')!.file)
-  expect(fileOf('she', 'sentence')).toBe(pieceNamed('dog')!.file)
+// Written out again here, because another picture that exists would show a child the wrong thing and nothing else would notice.
+it.each([
+  ['story', { anchor: 'gray-anchor', candy: 'purple-candy', flag: 'flag', flags: 'flag', ice: 'ice', key: 'red-key', scarf: 'blue-scarf', ship: 'ship', sleigh: 'blue-sleigh', socks: 'sock', tractor: 'silver-tractor', trunk: 'photo-of-trunk' }],
+  ['sentence', { anchor: 'anchor', bunny: 'rabbit', candy: 'candy', flag: 'red-flag', he: 'cat', ice: 'ice-cubes', key: 'key', 'red-rose': 'rose', scarf: 'red-scarf', she: 'dog', ship: 'toy-ship', sleigh: 'sleigh', tractor: 'tractor', trunk: 'trunk' }],
+] as const)('keeps what a %s calls by a name that the other uses differently', (usedIn, pictures) => {
+  for (const [name, picture] of Object.entries(pictures)) expect(pieceFor(name, usedIn), name).toEqual(pieceNamed(picture))
+  expect(Object.keys(pictures)).toEqual(expect.arrayContaining(Object.keys(otherNames[usedIn])))
 })
 
 function unmade(names: readonly string[], made: (name: string) => boolean): string[] {
