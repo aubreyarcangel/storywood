@@ -1,7 +1,6 @@
 {
   "id": "y_to_i",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 59,
   "grade": "2",
   "label": "happier",
@@ -223,7 +222,7 @@
         "p",
         "u",
         "p",
-        "m",
+        "t",
         "i",
         "e",
         "p"
@@ -272,7 +271,7 @@
         "p",
         "t",
         "e",
-        "m",
+        "f",
         "i",
         "r",
         "s",

@@ -29,6 +29,19 @@ const negative = {
     mess messy hiss trouble problem starve starving homeless poor`,
   'not for a child': `
     beer wine gin rum vodka whisky whiskey drunk booze drug cigar cigarette smoke vape sexy meth heroin cocaine`,
+  // The owner's rules (2026-12-25): "no drugs or drug paraphernalia related", "get rid of nude", and "I also don't want name-calling like dork".
+  'about drugs': `
+    lsd khat qat scag scags chiba cig keg kegs mead roid roids addict beers bong boozer boozy cigars cigs dealer doobie doped dopes drugged drugs drunken drunks ecstasy
+    fent ganja hash hashish hemp hooch junkie junky ketamine kush liquor ludes narc nicotine opiate opium oxy
+    reefer rehab roach rums shrooms smoker snort snorted spliff stoned stoner syringe tobacco toke toked
+    toker vaped vaper vapes vaping weed xanax`,
+  'a name to call someone': `
+    asses berk bimbo boor brats bratty brutes bums cad chav cheater chub chump clod coward creeps cretin crooks
+    dimwit ditz dolts dopey dorks dorky dummy dunce dweeb fatso fink fools freaks geek geeky git goon grinch
+    grouch hags harlot hick hoes idiots jackass jerks jerky klutz kook kooky lamer liars loon losers lout meanie
+    morons nerds ninny nit nitwit noob numpty nutter nutty oaf patsy pests pillock plonker prat prig prude punk
+    putz runt schmo simp slacker slags slob snitch snob sod stooge sucker swine tart thug tramps twerp twits
+    weakling weirdo wimp wimpy wuss`,
   // The owner's rule (2026-12-24): "No royalty at all".
   royalty: `
     king queen prince princess crown throne castle sandcastle palace royal royalty`,
@@ -66,7 +79,12 @@ const rude = unscramble(`
   qntb qnza qvpx qvxr qvyqb qbat qbex qlxr snt sneg sbbx shpx tbbx tlc uryy ubr ubzb ubne uber ubeal uhzc wnc
   wrex wvmm xvxr xabo xenhg xhag yrfob yhfg anxrq arteb avt avttn avttre ahqr betl cnxv crr cravf cvff cbb cbbc
   cbbs cbea cevpx chor chff chffl dhrre encr ergneq fphz frzra frk funt fung fuvg fuvgr fxnax fynt fyhg fcnm
-  fcrez fcvp fdhnj fhpx grng gneq gvg gvggl genzc gheq gjng gjvg intvan jnax juber jbt jbc`);
+  fcrez fcvp encvfg fdhnj fhpx grng gneq gvg gvggl genzc gheq gjng gjvg intvan jnax juber jbt jbc
+  obaref avtf xyna arterff chgn chgb crqb crqbf fbqbz pyvgf phzf zvatr fzhg ubzbf encrf encre frzraf gheqf int anqf zvatvat
+  ones ovag pebgpu qrzbaf qrivyf snegf tbl tebva ahqrf cnagvrf cnagl crrq crrf cbbcf cbbf ehzc fynccre fgevccre
+  gnef grngf gvgf jnat zbsb
+  oernfg oernfgf crei creif ivetva ivetvaf dhvz dhvzf zvysf snc snccrq shtyl shtyvrf qvxf ovpu phyb phybf
+  yrjq gjrex funtf cbhs cbhsf cbba cbbaf qvx qvp`);
 
 /**
  * Words that are racist, sexist or unkind to any group of people, moved along in the same way. The owner's rule
@@ -75,13 +93,15 @@ const rude = unscramble(`
  */
 const group = unscramble(`
   puvax puvaxl puvaxf fcbbx fcbbxl tlc tlccrq tlcfl tlcfvrf tvc ubaxl ubaxvr ubaxvrf lvq tvzc tvzcl genaal vawha
-  erqfxva rfxvzb fnintr fynir fynirel zvqtrg fnzob znzzl qnexl qnexvr pbbyvr cvxrl jrgonpx uvyyovyyl erqarpx
+  erqfxva rfxvzb fnintr fynir fynirel zvqtrg fnzob snttbg znzzl qnexl qnexvr pbbyvr cvxrl jrgonpx uvyyovyyl erqarpx
   ubob orttne crnfnag urngura cntna bevragny wvtnobb wvttnobb cvpxnavaal unysoerrq fvffl fvffvrf cnafl unt pebar
   fcvafgre jrapu uhffl gbzobl tveyl obffl ubhfrjvsr areq areql ghool puhool fxvaal trrmre pevccyr pevccyrq
-  cflpub ybbal fcnfgvp zbatbybvq ternfre tevatb`);
+  cflpub jbtf uror urro ulzvr nob nobf zbat yrm gubg ybbal fcnfgvp zbatbybvq ternfre tevatb avc avcf
+  fcrq gnvt gnvtf pbbyl unbyr pnser avtre avten avture jvab jvabf yvzrl ubobf tbyyl crba crbaf cyro cyrof oyvpx`);
 
 /** Bits that only read as rude in a row of loose tiles, moved along in the same way. A kind word may hold them: *lucky* does. */
 const rudeInTray = new Set([...rude, ...unscramble(`
+  phx qvu
   nany nmm ones pbp pbx qvp qvx qbat szy shp shx tvg urpx ubr ubrf ube uber ubf wnc xhz xhag xlxr avc avcf abt
   bzt cnxv cvf cbbu chor chf fbq fhx gvgr ghfu hpx int jrr jbt jbc`)]);
 
@@ -198,6 +218,12 @@ export function badInTiles(word, spare, tiles) {
   return seen.find((made) => made.length > 2 && (rudeInTray.has(made) || wrongWith(made)));
 }
 
+/** Whether there is a tile for every letter, in any order. */
+function canBuild(word, tiles) {
+  const left = [...tiles];
+  return [...word].every((letter) => left.includes(letter) && left.splice(left.indexOf(letter), 1));
+}
+
 /** Drugs, which count with the rude words and the slurs when letters are only loose tiles. */
 const drugs = ['meth', 'heroin', 'cocaine'];
 
@@ -206,9 +232,55 @@ const drugs = ['meth', 'heroin', 'cocaine'];
  * *meth*. An ordinary word such as *sad* may be made: a wrong tile never stays on the board, so nobody reads it.
  */
 export function builtWithSpare(spare, tiles) {
-  return [...rude, ...group, ...drugs].find((word) => {
-    if (word.length < 3 || !word.includes(spare)) return false;
-    const left = [...tiles];
-    return [...word].every((letter) => left.includes(letter) && left.splice(left.indexOf(letter), 1));
+  return [...rude, ...group, ...drugs].find((word) => word.length > 2 && word.includes(spare) && canBuild(word, tiles));
+}
+
+/** The words above that must not be there to find in any order, moved along in the same way. A few are everyday words that are also slurs. */
+export const worst = unscramble(`
+  arteb avttre avttn avt fcvp qntb tbbx cnxv puvax pbba xvxr wnc snt snttbg qlxr qvxr ubzb yrfob gneq ergneq genaal tlcfl
+  encr encvfg cravf nahf nany frzra fcrez phz pbpx phag qvpx pyvg cevpx chffl gjng gvg jnax cbea fyhg juber frk fuvg fung
+  cvff shpx nff penc qnza ovgpu onfgneq zrgu urebva pbpnvar
+  avc avcf jbt jbtf uror urro ulzvr tvzc nob nobf zbat yrm fuvgr nefr gubg
+  obare obaref avtf xyna arterff chgn chgb crqb crqbf fbqbz pyvgf phzf zvatr fzhg ubzbf encrf encre frzraf gheq gheqf int qnexvr qvyqb anqf zvatvat ones ovag pebgpu qrzbaf qrivyf snegf tbl tebva ahqrf cnagvrf cnagl crrq crrf cbbcf cbbf ehzc fynccre fgevccre gnef grngf gvgf jnat zbsb`);
+
+/**
+ * Everyday words that are fine to read, and only a second meaning breaks the owner's rules of 2026-12-25: a child reads about a *pig*, but
+ * the spare tile must not build one, since the word on its own can be a name to call someone.
+ */
+const secondMeaning = `
+    ale ales stout glock lunk karen aids std stds scat scats dwarf nog dam dram lard spam
+    ape apes bang bangs bender blunt blunts bra bras broad buck bucks bud buds butt butts cheat cheats cig coke
+    crack crank dab dabs darn darned devil fat gin goof goofs hog hogs hump humps junk lager molly mutt mutts
+    nag nags needle nut nuts pig pigs pot pots rag rags rascal rat rats rogue rum sap saps scamp smoke smoked
+    smokes smoking sneak sneaks snuff sow sows stash strip strips tar trip tripping trips troll trolls`.split(/\s+/).filter(Boolean);
+
+/** Tiles a child would have to leave out before a bad word in a tray counts as far-fetched. */
+const TILES_LEFT = 2;
+
+const plain = (text) => text.split(/\s+/).filter(Boolean);
+const nameToCall = plain('dumb lame fat fatty brat idiot moron dolt dope loser liar pest crook freak fool jerk creep bully brute stupid lazy thief cheat weak monster zombie witch');
+/** The ones that count with any number of tiles left over: a child can find them inside a long word. */
+const notEvenHidden = unscramble(`
+  jrrq jrrqf ubr ubrf xhag yfq
+  tbbx cnxv jbc fcvp snt xvxr puvax pbba jrgonpx fyhg fynt pyvg jnax gjng fuvg cvff cravf phag pbpx cevpx gvgf fzhg juber encr
+  encrq encvfg phz phzf cbea obare qvyqb gubat ahqr ahqrf areq qbex qjrro gjrec qbcr zrgu incr urebva penpx fgno fgnof nohfr gjrex inqtr
+  fughc`);
+const notInTiles = [
+  ...notEvenHidden, ...worst, ...rude, ...group, ...drugs, ...secondMeaning,
+  ...[nameToCall, ...['about drugs', 'a name to call someone', 'not for a child', 'royalty'].map((reason) => plain(negative[reason])), plain(leftOut.meat)]
+    .flat().flatMap((word) => [word, `${word}s`]),
+].filter((word) => word.length > 2);
+
+/** The owner wants this one gone from every tray, the word's own letters included. */
+const never = unscramble('qvpx');
+
+/** A word nobody should find in a tray, if the tiles for a spelling word plainly build it: with the spare one in it, and two tiles or fewer left over. */
+export function plainlyBuilt(spare, tiles) {
+  const letters = tiles.filter((tile) => tile !== "'");
+  return notInTiles.find((word) => {
+    if (never.includes(word) && canBuild(word, letters)) return true;
+    if (word.includes(spare) && (letters.length - word.length <= TILES_LEFT || notEvenHidden.includes(word)) && canBuild(word, letters)) return true;
+    // Side by side it counts with any number of tiles left over.
+    return [letters.join(''), letters.toReversed().join('')].some((tray) => tray.includes(word));
   });
 }

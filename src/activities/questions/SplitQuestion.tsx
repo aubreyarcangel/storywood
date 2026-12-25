@@ -81,7 +81,7 @@ export function SplitQuestion({ split: { word, hint }, shown = false, onAnswer, 
           >
             {letter}
             {!apart && places.includes(at) && (
-              <Place
+              <SplitPlace
                 bounced={at === justMissed ? misses : 0}
                 aria-label={`${word.text.slice(0, at)} ${word.text.slice(at)}`}
                 data-hinted={(at === apartAt && heard && (shown || misses > 0)) || undefined}
@@ -96,7 +96,7 @@ export function SplitQuestion({ split: { word, hint }, shown = false, onAnswer, 
 }
 
 /** Between two letters. `bounced` is the number of the miss, when it was the last one tried. */
-function Place({ bounced, ...button }: ComponentProps<'button'> & { bounced: number }) {
+function SplitPlace({ bounced, ...button }: ComponentProps<'button'> & { bounced: number }) {
   return <button {...button} ref={useWobble(bounced)} type="button" className="split-place" data-bounced={bounced > 0 || undefined} />
 }
 

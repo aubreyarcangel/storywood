@@ -1,7 +1,6 @@
 {
   "id": "ful",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 76,
   "grade": "2",
   "label": "-ful",
@@ -230,7 +229,7 @@
         "e",
         "l",
         "f",
-        "m"
+        "g"
       ]
     },
     {
@@ -262,7 +261,7 @@
       "word": "hopeful",
       "tiles": [
         "e",
-        "b",
+        "g",
         "f",
         "h",
         "p",
@@ -290,7 +289,7 @@
         "u",
         "e",
         "s",
-        "t",
+        "m",
         "f",
         "u",
         "l"
@@ -314,7 +313,7 @@
       "tiles": [
         "l",
         "n",
-        "m",
+        "t",
         "s",
         "e",
         "d",

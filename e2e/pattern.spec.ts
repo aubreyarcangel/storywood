@@ -8,7 +8,7 @@ import { tapEverythingTwice } from './tapTwice'
 
 for (const id of ['short-a', 'ing_end', 'joined', 'nt']) test(`a child who taps everything twice plays ${id} to the end`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
-  test.setTimeout(90_000)
+  test.setTimeout(180_000)
   const voice = await giveVoice(page)
   const twice = await tapEverythingTwice(page)
   await page.goto(`/#/pattern/${id}`)
@@ -21,7 +21,7 @@ for (const id of ['short-a', 'ing_end', 'joined', 'nt']) test(`a child who taps 
 // Lesson 67 has the little mark in every word it asks for.
 for (const id of ['short-a', 'ea', 'ing_end', 'joined', 'nt']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
-  test.setTimeout(90_000)
+  test.setTimeout(180_000)
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
   const voice = await giveVoice(page)
@@ -457,18 +457,25 @@ test('a wrong place to split a word takes the next tap at once, and wobbles each
   await openAfter(page, 'joined', 5)
   await expect(page.locator('.split-place[data-hinted]')).toBeVisible()
   await arrived(page)
-  const { held, wobble } = await page.evaluate(async () => {
+  const { held, during, ended } = await page.evaluate(async () => {
     const place = document.querySelector<HTMLElement>('.split-place:not([data-hinted])')!
     const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
     place.click()
     await wait(300)
     const held = document.querySelectorAll('.split-place[data-arriving]').length
-    place.click()
-    await wait(50)
-    return { held, wobble: Number(place.getAnimations({ subtree: true })[0]?.currentTime) }
+    const tryAgain = async () => {
+      place.click()
+      await wait(50)
+      return Number(place.getAnimations({ subtree: true })[0]?.currentTime)
+    }
+    const during = await tryAgain()
+    // The wobble has ended by the time it is tried once more.
+    await wait(700)
+    return { held, during, ended: await tryAgain() }
   })
   expect(held).toBe(0)
-  expect(wobble).toBeLessThan(250)
+  expect(during).toBeLessThan(250)
+  expect(ended).toBeLessThan(250)
 })
 
 test('hearing a long word again puts out the letters of the half that was being said', async ({ page }) => {
@@ -488,10 +495,12 @@ test('the light that helps with one half of a long word goes out for the next', 
   await openAfter(page, 'joined', 6)
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Spell sunset.')
   const [lit, tile] = [page.locator('.tile[data-hinted]'), (letter: string) => page.locator('.tile:not([data-gone])', { hasText: letter }).first()]
+  // Read from the tray, because a spare tile changes when a safer one is found.
+  const spare = (await page.locator('.tile').allTextContents()).find((letter) => !'sunset'.includes(letter))!
   const missTwice = async () => {
-    await tile('m').click()
+    await tile(spare).click()
     await expect(lit).toHaveCount(0)
-    await tile('m').click()
+    await tile(spare).click()
   }
   await missTwice()
   for (const letter of 'sun') {

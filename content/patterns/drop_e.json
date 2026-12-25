@@ -1,7 +1,6 @@
 {
   "id": "drop_e",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 57,
   "grade": "2",
   "label": "hoping",
@@ -228,7 +227,7 @@
         "g",
         "o",
         "i",
-        "m",
+        "k",
         "n",
         "p",
         "h"
@@ -241,7 +240,7 @@
         "g",
         "m",
         "n",
-        "p",
+        "b",
         "k",
         "i"
       ]
@@ -276,7 +275,7 @@
         "w",
         "g",
         "v",
-        "f",
+        "l",
         "n",
         "i",
         "a"
