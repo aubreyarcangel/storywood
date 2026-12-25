@@ -54,8 +54,7 @@ async function answer(page: Page, missFirst = false): Promise<string> {
       const words = one.text.replace('.', '').split(' ')
       return words.length === tray.length - 1 && words.every((word) => left.includes(word) && left.splice(left.indexOf(word), 1))
     })!
-    await expect(page.locator('.word-tray .tile').first()).toBeEnabled()
-    await page.waitForTimeout(600)
+    await arrived(page)
     for (const [i, word] of text.replace('.', '').split(' ').entries()) {
       await page.locator('.word-tray .tile:not([data-gone])').filter({ hasText: new RegExp(`^${word}$`) }).first().click()
       await expect(page.locator('.placed-word').or(page.locator('.sentence-line .sounded-word')).nth(i)).toBeVisible()
@@ -92,7 +91,7 @@ test('sentences come five at a time, and playing again brings the other five', a
     if (set === 1) {
       while ((await page.locator('.word-tile').count()) > 0) {
         // The words change and Next moves, so the second tap of a double tap could come to it.
-        await page.locator('.word-tile:enabled').first().evaluate(async (word) => {
+        await page.locator('.word-tile').first().evaluate(async (word) => {
           ;(word as HTMLElement).click()
           await new Promise((done) => setTimeout(done, 150))
           document.querySelector<HTMLElement>('.next-button')!.click()
@@ -232,7 +231,7 @@ test('the way on after a finished silly sentence shows on a short phone', async 
   await next(page).click()
   await page.waitForTimeout(600)
   while ((await page.locator('.word-tile').count()) > 0) {
-    await page.locator('.word-tile:enabled').first().click()
+    await page.locator('.word-tile').first().click()
     await page.waitForTimeout(600)
   }
   await expect(button(page, 'Make another')).toBeVisible()

@@ -9,14 +9,15 @@ const SETTLE_MS = 500
 const TURN_MS = 100
 const LONGEST_TURN_MS = 150
 
-const BUTTONS = 'button, [role="button"]'
+/** The label is "Restore a backup", which a browser will not let a button do. */
+const BUTTONS = 'button, [role="button"], label.file-button'
 
 /**
  * Every button that has just appeared does nothing for a moment, on every screen, so that the second tap of a double tap is not taken by
  * whatever has come under the finger. The buttons that were there before go on working, so a child who answers fast is not slowed down.
  *
- * A button that stays, but is now about something else, such as Next in a story, or that moves when a screen changes, says so in
- * `data-showing`. When that changes, the button waits as a new one does.
+ * A button that stays, but is now about something else, such as Next in a story, or that moves when a screen changes, needs a new `key`,
+ * or a `data-showing` where it must not be built again. When that changes, the button waits as a new one does.
  */
 export function guardDoubleTaps(): void {
   /** Which wait a button is in, because it can start another before the last is over. */

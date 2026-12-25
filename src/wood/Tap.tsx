@@ -27,7 +27,8 @@ export function Tap({ name, x, y, size = 1, chosen, onTap, children }: TapProps)
       onKeyDown={(event) => {
         if (event.key !== 'Enter' && event.key !== ' ') return
         event.preventDefault()
-        onTap()
+        // `doubleTaps.ts` holds back clicks, and this is not one.
+        if (!event.currentTarget.hasAttribute('data-arriving')) onTap()
       }}
     >
       <g className="tap-press">{children}</g>

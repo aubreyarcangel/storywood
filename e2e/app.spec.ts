@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { arrived } from './arrived'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
 import { tapTwice } from './tapTwice'
@@ -76,6 +77,21 @@ for (const standStill of [false, true]) {
     await expect(nest).toHaveAttribute('aria-pressed', 'true')
   })
 }
+
+test('Enter pressed twice on a nest says its name and does not open it', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.goto('/#/clearing/short-vowels')
+  await arrived(page)
+  const nest = page.getByRole('button', { name: 'Short a.' })
+  await nest.press('Enter')
+  await nest.press('Enter')
+  await expect(nest).toHaveAttribute('aria-pressed', 'true')
+  await arrived(page)
+  await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
+  await nest.press('Enter')
+  await expect(page).toHaveURL(/#\/pattern\/short-a$/)
+})
 
 test('a double tap on a name does nothing in the wood, which can open without a new address', async ({ page }) => {
   await giveVoice(page)

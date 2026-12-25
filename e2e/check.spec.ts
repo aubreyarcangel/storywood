@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { arrived } from './arrived'
 import { watchCelebrations } from './celebrations'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
@@ -23,8 +24,8 @@ const shortA = (page: Page) =>
   page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.patterns['short-a'])
 
 /** Answers all six questions. With `slip`, the first try at each of the two pairs is wrong. */
-async function answerAll(page: Page, spoken: () => Promise<string[]>, slip = false) {
-  for (let done = 0; done < 6; done++) {
+async function answerAll(page: Page, spoken: () => Promise<string[]>, slip = false, upTo = 6) {
+  for (let done = 0; done < upTo; done++) {
     await expect(page.getByRole('img', { name: `${done} of 6 questions done` })).toBeVisible()
     const kind = ['Tap', 'Make', 'Spell'][Math.floor(done / 2)]!
     const asks = async () => (await spoken()).filter((said) => said.startsWith(`${kind} `))
@@ -94,6 +95,33 @@ test('a child who taps everything twice goes through a check', async ({ page }) 
   await page.locator('.big-button').click()
   await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
   await twice.hitNothingNew()
+})
+
+test('a letter tried too early can be put in the moment it is right, and wobbles each time it is tried', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await seedDueCheck(page)
+  await page.goto('/#/check/short-a')
+  await answerAll(page, voice.spoken, false, 4)
+  const asked = async () => (await voice.spoken()).find((said) => said.startsWith('Spell '))
+  await expect.poll(asked).toBeTruthy()
+  await arrived(page)
+  const word = (await asked())!.replace(/^Spell (.*)\.$/, '$1')
+  const wobble = await page.evaluate(async (word) => {
+    const tile = (letter: string) => [...document.querySelectorAll<HTMLElement>('.tile:not([data-gone])')].find(({ textContent }) => textContent === letter)!
+    const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
+    tile(word[1]!).click()
+    await wait(300)
+    tile(word[1]!).click()
+    await wait(50)
+    const time = Number(tile(word[1]!).getAnimations()[0]?.currentTime)
+    for (const letter of word) {
+      tile(letter).click()
+      await wait(50)
+    }
+    return time
+  }, word)
+  await expect(page.getByRole('img', { name: '5 of 6 questions done' })).toBeVisible()
+  expect(wobble).toBeLessThan(250)
 })
 
 test('two misses offer practice and take nothing away', async ({ page }) => {

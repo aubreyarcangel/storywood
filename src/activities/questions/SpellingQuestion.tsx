@@ -76,11 +76,10 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
       <div className="tray">
         {tiles.map((letter, tile) => (
           <Tile
-            // A new key plays the wobble again when the same wrong tile is tried twice.
-            key={tile === justMissed ? `${tile}-${spelling.misses}` : tile}
+            key={tile}
             letters={letter}
             gone={spelling.landed.includes(tile)}
-            bounced={tile === justMissed}
+            bounced={tile === justMissed ? spelling.misses : 0}
             hinted={tile === litTile(spelling)}
             onChoose={() => void choose(tile)}
           />

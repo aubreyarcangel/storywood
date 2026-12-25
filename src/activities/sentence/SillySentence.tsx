@@ -128,7 +128,7 @@ export function SillySentence({ pieces, record, first = '', endsSet = false, onD
       {endsSet ? (
         <NextButton key={showing} onNext={onDone} />
       ) : (
-        <button type="button" className="quiet-button" data-way-out data-showing={showing} onClick={onDone}>
+        <button type="button" key={showing} className="quiet-button" data-way-out onClick={onDone}>
           {lines.backToReading}
         </button>
       )}

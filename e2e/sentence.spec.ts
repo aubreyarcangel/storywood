@@ -93,7 +93,7 @@ async function misreadMat(page: Page, withHelp: boolean): Promise<number> {
   await giveVoice(page)
   await meetShortA(page)
   await openSentence(page)
-  await expect(page.getByRole('button', { name: 'I read it!' })).toBeEnabled()
+  await arrived(page)
   // Both taps at once, so that "I read it!" cuts the word short.
   await page.evaluate((help) => {
     if (help) document.querySelector<HTMLElement>('.sentence-line [aria-label="mat"]')!.click()
