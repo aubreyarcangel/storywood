@@ -139,8 +139,6 @@ async function atTheLongestPages(page: Page) {
 
 test('the way to the next page is in sight on an iPad, under the longest page of every story', async ({ page }, info) => {
   test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own size, so once in each engine is enough')
-  // It opens the app once for each story, so each new story takes it a little longer.
-  test.slow()
   await giveVoice(page)
   await page.setViewportSize(SCREENS[0]!)
   for (const id of await atTheLongestPages(page)) {
