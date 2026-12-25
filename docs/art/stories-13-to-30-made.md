@@ -9,6 +9,7 @@ I used OpenAI ImageGen. The tool did not report a model version. I used temporar
 Image generation reached its usage limit on page 6 of The Pink Thing. Resume there. All references were available, including those on the lesson art branch. No changes to the story content were needed.
 
 ## Made again
+- `stories/the-big-trade-3.png` — Match the flat hat and alternate the cake squares.
 - `stories/the-big-trade-2.png` — Match the flat white hat after the trade.
 - `stories/the-slow-tractor-10.png` — Show three puppy noses and three servings of pie.
 - `stories/the-slow-tractor-7.png` — Use one continuous wagon and round hooves.
