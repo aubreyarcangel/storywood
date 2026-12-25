@@ -228,6 +228,41 @@
   }
 }
 
+/* On a short phone too, such as a small one whose browser bars show. */
+@media (max-width: 37.5rem) and (max-height: 38rem) and (orientation: portrait) {
+  .sentence-activity:has(.silly-sentence),
+  .sentence-activity:has(.end-pond) {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  .silly-sentence {
+    gap: 0.5rem;
+  }
+
+  .silly-sentence .sentence-line {
+    font-size: 1.75rem;
+  }
+
+  .silly-picture,
+  .is-asking .silly-picture {
+    width: 12dvh;
+  }
+
+  .is-asking .word-tile,
+  .silly-sentence .step-button,
+  .silly-sentence .next-button {
+    min-height: 3.5rem;
+  }
+
+  .end-pond {
+    width: 36vh;
+  }
+
+  .sentence-activity .end-choices .big-button {
+    min-height: 4rem;
+  }
+}
+
 .silly-part {
   display: flex;
   align-items: flex-start;

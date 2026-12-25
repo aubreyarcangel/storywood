@@ -193,3 +193,21 @@ test('a beginner who has read everything gets the ones read longest ago, also af
   expect(new Set(visits.slice(0, 2).flat()).size).toBe(10)
   expect(visits.slice(2)).toEqual(visits.slice(0, 2))
 })
+
+test('the way on after a finished silly sentence shows on a short phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 553 })
+  await giveVoice(page)
+  await openPond(page, 4)
+  await answer(page)
+  await next(page).click()
+  await page.waitForTimeout(600)
+  while ((await page.locator('.word-tile').count()) > 0) {
+    await page.locator('.word-tile:enabled').first().click()
+    await page.waitForTimeout(600)
+  }
+  await expect(button(page, 'Make another')).toBeVisible()
+  await expect(next(page)).toBeInViewport({ ratio: 1 })
+  await next(page).click()
+  await expect(button(page, 'Play again')).toBeVisible()
+  await expect(button(page, 'Play again')).toBeInViewport({ ratio: 1 })
+})

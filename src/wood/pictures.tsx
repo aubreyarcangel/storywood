@@ -176,7 +176,7 @@ function useSharpest(small: string, full: string): string {
   const [fetched, setFetched] = useState<string>()
   const waits = small !== full && fetched !== full && !arrived.has(full)
   useEffect(() => {
-    if (waits) void fetchPicture(full).then(() => setFetched(full))
+    if (waits) void fetchPicture(full).then(() => arrived.has(full) && setFetched(full))
   }, [waits, full])
   return waits ? small : full
 }

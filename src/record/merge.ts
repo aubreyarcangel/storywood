@@ -10,10 +10,7 @@ export function mergeRecords(a: ReadingRecord, b: ReadingRecord): ReadingRecord 
   return {
     ...(startingCheckOn && { startingCheckOn }),
     patterns: mergeEach(a.patterns, b.patterns, mergePatterns),
-    sentences: mergeEach(a.sentences, b.sentences, (x, y) => {
-      const rightOn = pick(earlier, x.rightOn, y.rightOn)
-      return { lastReadOn: later(x.lastReadOn, y.lastReadOn), ...(rightOn && { rightOn }) }
-    }),
+    sentences: mergeSentences(a.sentences, b.sentences),
     stories: mergeEach(a.stories, b.stories, (x, y) => ({
       finishedOn: earlier(x.finishedOn, y.finishedOn),
       lastReadOn: later(x.lastReadOn, y.lastReadOn),
@@ -27,6 +24,24 @@ export function mergeRecords(a: ReadingRecord, b: ReadingRecord): ReadingRecord 
     ...((a.readAtPond || b.readAtPond) && { readAtPond: mergeEach(a.readAtPond ?? {}, b.readAtPond ?? {}, Math.max) }),
     ...((a.checksInARow || b.checksInARow) && { checksInARow: latestChecks(a.checksInARow, b.checksInARow) }),
   }
+}
+
+/** The one read more lately says when, and its place in the order says what was read after what that day. */
+function mergeSentences(a: ReadingRecord['sentences'], b: ReadingRecord['sentences']): ReadingRecord['sentences'] {
+  const merged = mergeEach(a, b, (x, y) => {
+    const rightOn = pick(earlier, x.rightOn, y.rightOn)
+    return { lastReadOn: later(x.lastReadOn, y.lastReadOn), ...(rightOn && { rightOn }) }
+  })
+  const placeIn = (sentences: ReadingRecord['sentences']) => new Map(Object.keys(sentences).map((id, place) => [id, place]))
+  const [inA, inB] = [placeIn(a), placeIn(b)]
+  const place = (id: string) => {
+    const [x, y] = [own(a, id), own(b, id)]
+    if (x && y && x.lastReadOn === y.lastReadOn) return Math.max(inA.get(id)!, inB.get(id)!)
+    return x && (!y || x.lastReadOn > y.lastReadOn) ? inA.get(id)! : inB.get(id)!
+  }
+  return Object.fromEntries(
+    Object.entries(merged).sort(([p, x], [q, y]) => (x.lastReadOn < y.lastReadOn ? -1 : x.lastReadOn > y.lastReadOn ? 1 : place(p) - place(q))),
+  )
 }
 
 /** The later day's, and the longer of two on the same day. */

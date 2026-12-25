@@ -172,3 +172,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A hatching magpie looked like a crow, and a hatching fawn was grayer than when grown | "Pictures match the words" in `docs/content-review.md` |
 | Safari's engine crashed in tests when a recording was loaded and dropped at once | `fakeVoice.ts` loads none |
 | A story paused before its words changed went on without teaching its new tricky word | `story/session.test.ts` |
+| The way on after a finished silly sentence was below the edge of a small phone | `sets.spec.ts` |
+| Joining a backup forgot which sentences were read last that day, so the same ones came again | `merge.test.ts` |
+| A creature whose full picture could not be fetched would have gone blank, though its small copy was there | `speed.spec.ts` |
+| Eyes were lost and scraps were left inside rackets and fences when pictures were cut out | content 5 |

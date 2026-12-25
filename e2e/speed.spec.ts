@@ -77,6 +77,25 @@ test('a creature up close is its small copy only until the full picture is here'
   expect(await creatures()).toContain('cat-grown')
 })
 
+test('a creature whose full picture cannot be fetched stays as its small copy', async ({ page }) => {
+  await giveVoice(page)
+  await seedEverything(page)
+  let failed = 0
+  await page.route('**/*-grown-*.webp', async (route) => {
+    if (nameOf(route.request().url()).endsWith('-grown')) {
+      failed++
+      return route.abort()
+    }
+    await route.continue()
+  })
+  await page.goto('/#/clearing/short-vowels', { waitUntil: 'commit' })
+  await expect.poll(() => failed).toBeGreaterThan(0)
+  await page.waitForTimeout(300)
+  const creatures = (await pictures(page, '.wood-inside image')).map(nameOf).filter((name) => name.includes('-grown'))
+  expect(creatures).toContain('cat-grown-small')
+  expect(creatures.filter((name) => !name.endsWith('-small'))).toEqual([])
+})
+
 test('nothing inside the drawing of the wood or a clearing moves without end', async ({ page }) => {
   await giveVoice(page)
   await seedEverything(page)
