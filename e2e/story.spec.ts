@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
+import { tapTwice } from './tapTwice'
 
 const tap = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click()
 
@@ -78,21 +79,23 @@ test('pictures that do not load give way to their stand-ins', async ({ page }) =
   await expect(page.locator('.shelf-book.is-read .shelf-picture')).toContainText('🐷')
 })
 
-test('a double tap on Next or Back turns one page', async ({ page }) => {
-  await giveVoice(page)
-  await addChild(page, 'Ada')
-  await page.goto('/#/story/the-cake')
-  await tap(page, 'Read by myself')
-  await readTo(page, 6)
-  await expect(page.getByText('1 of 5')).toBeVisible()
-  const next = page.getByRole('button', { name: 'Next', exact: true })
-  await next.dblclick()
-  await expect(page.getByText('2 of 5')).toBeVisible()
-  await next.dblclick()
-  await expect(page.getByText('3 of 5')).toBeVisible()
-  await page.getByRole('button', { name: 'Back', exact: true }).dblclick()
-  await expect(page.getByText('2 of 5')).toBeVisible()
-})
+for (const standStill of [false, true]) {
+  test(`a double tap on Next or Back turns one page${standStill ? ', also when the iPad stands still' : ''}`, async ({ page }) => {
+    await giveVoice(page)
+    await addChild(page, 'Ada')
+    await page.goto('/#/story/the-cake')
+    await tap(page, 'Read by myself')
+    await readTo(page, 6)
+    await expect(page.getByText('1 of 5')).toBeVisible()
+    const next = page.getByRole('button', { name: 'Next', exact: true })
+    await tapTwice(next, { standStill })
+    await expect(page.getByText('2 of 5')).toBeVisible()
+    await tapTwice(next, { standStill })
+    await expect(page.getByText('3 of 5')).toBeVisible()
+    await tapTwice(page.getByRole('button', { name: 'Back', exact: true }), { standStill })
+    await expect(page.getByText('2 of 5')).toBeVisible()
+  })
+}
 
 test('leaving a story partway loses nothing', async ({ page }) => {
   await giveVoice(page)

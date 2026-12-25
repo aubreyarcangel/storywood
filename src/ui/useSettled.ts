@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react'
 
 /** Long enough that the second tap of a double tap does not land on what has just appeared. */
-export const SETTLE_MS = 500
+const SETTLE_MS = 500
+
+/**
+ * It is counted in short turns. A busy iPad can stand still for half a second, and then handles a waiting tap and a timer that has run out in
+ * either order. Standing still uses up one turn at most, so a tap made meanwhile is handled before the last one.
+ */
+const TURNS = 5
 
 /**
  * False for a moment after something appears. Its buttons do nothing until it is true.
@@ -10,7 +16,11 @@ export const SETTLE_MS = 500
 export function useSettled(showing: string | number = ''): boolean {
   const [settledOn, setSettledOn] = useState<string | number>()
   useEffect(() => {
-    const timer = setTimeout(() => setSettledOn(showing), SETTLE_MS)
+    let timer: ReturnType<typeof setTimeout>
+    const wait = (turns: number) => {
+      timer = setTimeout(() => (turns > 1 ? wait(turns - 1) : setSettledOn(showing)), SETTLE_MS / TURNS)
+    }
+    wait(TURNS)
     return () => clearTimeout(timer)
   }, [showing])
   return settledOn === showing
