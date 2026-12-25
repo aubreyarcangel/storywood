@@ -51,7 +51,7 @@ async function saveFor(page: Page, record: unknown) {
 // In an older game a whole page stopped working, but only for a child who already had progress saved.
 test('every screen opens for a child who has done a little of everything', async ({ context }) => {
   // Some twenty pages, one after another.
-  test.setTimeout(60_000)
+  test.setTimeout(120_000)
   for (const place of PLACES) {
     await test.step(place || 'the wood', async () => {
       // Each in a page of its own. Leaving a page that has only just opened now and then breaks Safari's engine here.

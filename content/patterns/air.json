@@ -1,7 +1,6 @@
 {
   "id": "air",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 62,
   "grade": "2",
   "label": "air are",
@@ -197,7 +196,7 @@
       "word": "chair",
       "tiles": [
         "h",
-        "p",
+        "f",
         "c",
         "r",
         "a",
@@ -210,7 +209,7 @@
         "i",
         "r",
         "s",
-        "b",
+        "m",
         "a",
         "s",
         "t"
@@ -233,7 +232,7 @@
       "tiles": [
         "e",
         "r",
-        "d",
+        "m",
         "a",
         "c"
       ]
@@ -258,7 +257,7 @@
         "e",
         "u",
         "q",
-        "p"
+        "m"
       ]
     },
     {

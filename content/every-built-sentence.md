@@ -250,7 +250,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The bird can turn the ship. | paint, car |
 | The bird has a shirt. | shell, sock |
 | The purse is in the car. | barn |
-| The fern is in the pot. | fork, corn, pail |
+| The fern is in the pail. | fork, corn, bowl |
 | The donkey has a key. | kite, cake |
 | The candy is in the jar. | corn, key, car |
 | The jelly is on the plate. | shell, key, plane |
@@ -417,7 +417,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | We're in the boat. | he's, bus, tent |
 | He's saying hi to the duck. | they're |
 | The lamb is on the rug. | lamp |
-| The thistle is in the pot. | whistle, fern, pail |
+| The thistle is in the pot. | whistle, corn, pail |
 | The comb is on the desk. | coin, cake, bed |
 | The lamb has a whistle. | whisk, wheel |
 | The crumbs are on the plate. | cups, cakes, desk |
@@ -472,7 +472,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The colorful kite is in the sky. | bike, box |
 | The sleeveless shirt is on the bed. | striped, skirt, bench |
 | The kite is in the cloudless sky. | bike, moon, cloudy |
-| The elephant has a fitness ball. | bell |
+| The mouse has a fitness ball. | gold, bell |
 | The cat is full of happiness. | sleepiness |
 | The goose is full of silliness. | sleepiness, fluffiness |
 | The puppy is full of sleepiness. | silliness |

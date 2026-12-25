@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
-import { badInTiles, builtWithSpare, chainTry, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from '../../content/kind-words.mjs'
+import { badInTiles, builtWithSpare, chainTry, plainlyBuilt, spellingTries, worst, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from '../../content/kind-words.mjs'
 
 const real = (word: string) => word === 'as'
 
@@ -92,4 +92,25 @@ it('the tiles of a tricky word cannot be put in another order to build a rude wo
   expect(builtWithSpare('m', ['h', 'm', 'e', 't'])).toBe('meth')
   expect(builtWithSpare('d', ['s', 'd', 'h', 'a'])).toBeUndefined()
   expect(builtWithSpare('p', ['h', 'p', 'e', 't'])).toBeUndefined()
+})
+
+it('the tiles of a spelling word do not plainly build one of the worst words', () => {
+  expect(plainlyBuilt('m', ['h', 'e', 'c', 'f', 'm', 't'])).toBe('meth')
+  expect(plainlyBuilt('d', ['h', 'e', 'c', 'f', 'd', 't'])).toBeUndefined()
+  // An everyday word that is also a slur counts.
+  expect(plainlyBuilt('n', ['p', 'h', 'n', 's', 'i'])).toBe('nip')
+  // Drugs, a name to call someone, nudity, meat and royalty.
+  const tray = (word: string, rest: string) => [...word, ...rest]
+  for (const word of ['weed', 'dork', 'nerd', 'jerk', 'nude', 'beer', 'steak', 'crown']) expect(plainlyBuilt(word[0]!, tray(word, 'v')), word).toBe(word)
+  // One word is out of every tray, even when the word's own letters build it.
+  expect(plainlyBuilt('g', ['l', 'g', 'c', 'k', 'd', 'e', 'i'])).toBeTruthy()
+  // An apostrophe is not a tile left over.
+  expect(plainlyBuilt('p', ['r', 'e', "'", 'a', 'n', 't', 'p'])).toBeTruthy()
+  // Side by side, from either end, with any number left over.
+  expect(plainlyBuilt('z', [...'xyzkrodqwv'])).toBe('dork')
+  // A line or a wrong try must not hold one of them either.
+  expect([...worst].filter((word) => !wrongWith(word))).toEqual([])
+  // The worst ones count however many tiles are left over. A milder one does not with three, because a child would have to look for it.
+  expect(plainlyBuilt('m', ['a', 'w', 'e', 'h', 't', 'm', 'r'])).toBe('meth')
+  expect(plainlyBuilt('b', ['e', 'v', 'b', 'c', 'r', 'z', 'e'])).toBeUndefined()
 })

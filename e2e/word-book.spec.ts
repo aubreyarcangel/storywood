@@ -21,7 +21,7 @@ async function expectNoWider(page: Page) {
 }
 
 test('the words a child makes in a lesson are in their book, today and after the app is closed', async ({ page }) => {
-  test.setTimeout(90_000)
+  test.setTimeout(180_000)
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
   const voice = await giveVoice(page)

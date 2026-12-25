@@ -1,7 +1,6 @@
 {
   "id": "ear",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 63,
   "grade": "2",
   "label": "ear eer",
@@ -212,7 +211,7 @@
       "tiles": [
         "a",
         "e",
-        "g",
+        "k",
         "s",
         "r"
       ]
@@ -235,7 +234,7 @@
       "tiles": [
         "n",
         "a",
-        "k",
+        "h",
         "r",
         "e"
       ]
@@ -265,7 +264,7 @@
     {
       "word": "years",
       "tiles": [
-        "d",
+        "k",
         "s",
         "e",
         "y",
@@ -279,7 +278,7 @@
         "c",
         "a",
         "e",
-        "m",
+        "b",
         "r",
         "l"
       ]
@@ -287,18 +286,18 @@
     {
       "word": "gear",
       "tiles": [
-        "g",
         "a",
+        "d",
         "r",
-        "e",
-        "b"
+        "g",
+        "e"
       ]
     },
     {
       "word": "beard",
       "tiles": [
         "a",
-        "n",
+        "g",
         "d",
         "e",
         "r",
