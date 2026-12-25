@@ -491,7 +491,7 @@
     {
       "id": "ear-4",
       "approval": "approved",
-      "text": "The owl has blue earmuffs.",
+      "text": "The polar bear has blue earmuffs.",
       "pattern": "ear",
       "patternWords": [
         "earmuffs"
@@ -499,30 +499,32 @@
       "needs": [
         "short-vowels",
         "start-blends",
-        "ou",
         "ew",
         "ff",
         "s_end",
         "joined",
+        "tiger",
+        "er_end",
         "ear"
       ],
       "trickyWords": [
         "the",
+        "bear",
         "has"
       ],
       "picture": {
         "kind": "scene",
-        "who": "owl",
+        "who": "polar-bear",
         "relation": "has",
         "place": "blue-earmuffs"
       },
       "wrong": [
         {
-          "from": "owl",
-          "to": "cow",
+          "from": "polar",
+          "to": "panda",
           "picture": {
             "kind": "scene",
-            "who": "cow",
+            "who": "panda",
             "relation": "has",
             "place": "blue-earmuffs"
           }
@@ -532,7 +534,7 @@
           "to": "yellow",
           "picture": {
             "kind": "scene",
-            "who": "owl",
+            "who": "polar-bear",
             "relation": "has",
             "place": "yellow-earmuffs"
           }
@@ -542,7 +544,7 @@
           "to": "socks",
           "picture": {
             "kind": "scene",
-            "who": "owl",
+            "who": "polar-bear",
             "relation": "has",
             "place": "blue-socks"
           }

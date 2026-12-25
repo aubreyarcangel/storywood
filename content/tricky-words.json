@@ -198,6 +198,14 @@
         "ea"
       ],
       "line": "The e and a together say eh."
+    },
+    {
+      "word": "bear",
+      "parts": "b ear:air",
+      "odd": [
+        "ear"
+      ],
+      "line": "In this word, e, a and r together say air."
     }
   ]
 }
