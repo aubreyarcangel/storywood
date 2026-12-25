@@ -24,6 +24,7 @@ import theTallBlueSuit from '../../content/stories/the-tall-blue-suit.json'
 import theTinyMusic from '../../content/stories/the-tiny-music.json'
 import threeSheep from '../../content/stories/three-sheep.json'
 import { patterns } from '.'
+import { isReady } from './ready'
 import { type Story, storiesFor } from './story'
 
 /** Every story written so far, drafts too, with the easiest first. */
@@ -55,7 +56,7 @@ export const allStories = [
 ] as readonly Story[]
 
 /** What a child can see here: a story is shown only where every pattern it uses is. */
-export const stories = storiesFor(allStories.filter((story) => __SHOW_DRAFTS__ || (story.approval === 'approved' && !story.waitsFor)), patterns)
+export const stories = storiesFor(allStories.filter((story) => __SHOW_DRAFTS__ || isReady(story)), patterns)
 
 /** Everything the story activity says or shows a child besides the stories. */
 export const lines = storyLines

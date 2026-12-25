@@ -1,21 +1,17 @@
-import { withoutDraftParts } from '../content'
+import { everySillyHalf } from '../activities/sentence/silly'
 import { buildLines } from '../content/building'
 import { checkLines, lessonLines, line, mixLines, sentenceLines, splittingLines } from '../content/lines'
-import { wordsToShow } from '../content/meanings'
+import { type Content, onLiveSite } from '../content/live'
+import { explained, wordsToShow } from '../content/meanings'
 import { allPatterns, allSentences } from '../content/patterns'
-import { allPieces, piecesApproved } from '../content/pieces'
-import { isReady, patternsShown } from '../content/ready'
+import { allPieces } from '../content/pieces'
 import { SOUNDS, type SoundId } from '../content/sounds'
-import { spelled, trickyWord } from '../content/spellings'
+import { allTrickyWords, everyWord, spelled, trickyWord } from '../content/spellings'
 import { halvesOf, partsSaid } from '../content/split'
 import { allStories, lines as storyLines } from '../content/stories'
-import { storiesFor, wordsIn, type Story } from '../content/story'
+import { wordsIn } from '../content/story'
 import { allTrickyWordPractice } from '../content/tricky-word-practice'
-import type { Pattern, Pieces, Sentence, Word } from '../content/types'
-import { placeChoices, relationChoices, sillyHalves, whoChoices } from '../activities/sentence/silly'
-import plainWords from '../../content/words.json'
-import trickyFile from '../../content/tricky-words.json'
-import meanings from '../../content/word-meanings.json'
+import type { Pattern, Sentence, Word } from '../content/types'
 import { clipKey, sayBeat, sayLine, saySmooth, saySound, sayWord, type Speech } from './speech'
 
 /** Everything a child can hear in one pattern: the list to record from, each thing once. */
@@ -73,41 +69,28 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
   return onceEach(speech)
 }
 
-/** What a child can be given. The words, sounds and buttons they all share are not part of it. */
-export interface Written {
-  patterns: readonly Pattern[]
-  sentences: readonly Sentence[]
-  stories: readonly Story[]
-}
-
-const everything: Written = { patterns: allPatterns, sentences: allSentences, stories: allStories }
-
 export interface Script {
   /** Everything the voice says anywhere in the app, drafts too, each thing once. */
   all: readonly Speech[]
-  /** The names of recordings that may still be missing, because only drafts and content that waits need them. The live site leaves those out. */
+  /** The names of recordings that may still be missing, because only content that the live site leaves out needs them. */
   mayWait: ReadonlySet<string>
 }
 
+const everything: Content = { patterns: allPatterns, sentences: allSentences, stories: allStories, pieces: allPieces }
+
 /** The one list of what the voice says. The recorder, the test browsers' voice and the check that nothing is missing all use it. */
-export function fullScript(written: Written = everything): Script {
-  const byContent = saidIn(written, allPieces)
-  const live = onLiveSite(written)
-  const livePieces = { who: allPieces.who.filter(live.reaches), places: allPieces.places.filter(live.reaches) }
-  const mustHave = new Set([...saidIn(live, piecesApproved ? livePieces : { who: [], places: [] }), ...sharedLines()].map(clipKey))
+export function fullScript(content = everything): Script {
+  const byContent = saidIn(content)
+  const mustHave = new Set([...saidIn(onLiveSite(content)), ...shared()].map(clipKey))
   return {
-    all: onceEach([...byContent, ...sharedLines(), ...sharedWords()]),
+    all: onceEach([...byContent, ...shared(), ...writtenOut()]),
     mayWait: new Set(byContent.map(clipKey).filter((key) => !mustHave.has(key))),
   }
 }
 
-function onLiveSite({ patterns, sentences, stories }: Written): Written & { reaches: (one: { pattern: string }) => boolean } {
-  const shown = patternsShown(patterns, false).map(withoutDraftParts)
-  const reaches = ({ pattern }: { pattern: string }) => shown.some(({ id }) => id === pattern)
-  return { patterns: shown, sentences: sentences.filter((one) => one.approval === 'approved' && reaches(one)), stories: storiesFor(stories.filter(isReady), shown), reaches }
-}
-
-function saidIn({ patterns, sentences, stories }: Written, pieces: Pieces): Speech[] {
+function saidIn({ patterns, sentences, stories, pieces }: Content): Speech[] {
+  const isHere = (piece: { pattern: string }) => patterns.some(({ id }) => id === piece.pattern)
+  const silly = { who: pieces.who.filter(isHere), places: pieces.places.filter(isHere) }
   return [
     ...patterns.flatMap((pattern) => [
       ...scriptFor(pattern, sentences.find(({ id }) => id === pattern.sentence)),
@@ -124,7 +107,9 @@ function saidIn({ patterns, sentences, stories }: Written, pieces: Pieces): Spee
       ...wordsIn(story).flatMap((text) => wordAndSounds(spelled(text))),
       ...story.trickyWords.flatMap((text) => [sayLine(trickyWord(text).line), ...trickyAgain(text)]),
     ]),
-    ...sillySentences(pieces),
+    ...everySillyHalf(silly).map(sayLine),
+    // A child can tap each word of a silly sentence.
+    ...[...silly.who, ...silly.places].flatMap(({ word }) => wordAndSounds(word)),
   ]
 }
 
@@ -139,31 +124,27 @@ function trickyAgain(text: string): Speech[] {
   ]
 }
 
-function sillySentences({ who, places }: Pieces): Speech[] {
-  const usable = { who: who.filter(({ silly }) => silly), places: places.filter(({ silly }) => silly) }
-  return whoChoices(usable).flatMap((who) =>
-    relationChoices(usable, who).flatMap((relation) =>
-      placeChoices(usable, { who, relation }).flatMap((place) => sillyHalves({ who, relation, place }).map(sayLine)),
-    ),
-  )
-}
-
-/** Lines that the screens need, whatever content there is. */
-const sharedLines = (): Speech[] =>
-  [
+/**
+ * What is said whatever content there is: the lines that screens need, the small words of every silly sentence, and every
+ * letter sound, because a wrong tile says its own.
+ */
+const shared = (): Speech[] => [
+  ...[
     ...Object.values(checkLines),
     ...(mixLines ? [mixLines.begin] : []),
     ...Object.entries(storyLines).filter(([name, text]) => name !== 'approval' && !text.includes('{')).map(([, text]) => text),
     ...Object.values(sentenceLines),
     ...Object.values(buildLines),
-  ].map(sayLine)
-
-/** Every sound, and every word that is written out with its spellings, whether or not anything uses it yet. */
-const sharedWords = (): Speech[] => [
+  ].map(sayLine),
+  ...['the', 'is', 'in', 'on'].flatMap((text) => wordAndSounds(spelled(text))),
   ...(Object.keys(SOUNDS) as SoundId[]).map(saySound),
-  ...[...Object.keys(plainWords), ...trickyFile.words.map(({ word }) => word)].flatMap((text) => wordAndSounds(spelled(text))),
-  ...trickyFile.words.flatMap(({ word, line }) => [sayLine(line), ...trickyAgain(word)]),
-  ...meanings.words.map(({ line }) => sayLine(line)),
+]
+
+/** Every word that is written out with its spellings, whether or not anything uses it yet. */
+const writtenOut = (): Speech[] => [
+  ...everyWord.flatMap(wordAndSounds),
+  ...allTrickyWords.flatMap(({ word, line }) => [sayLine(line), ...trickyAgain(word.text)]),
+  ...explained.map(({ line }) => sayLine(line)),
 ]
 
 /** A word sounded out in one stretch. */

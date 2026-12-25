@@ -60,11 +60,11 @@ describe('a record with every field filled in', () => {
   })
 
   it('has no day left in the future after its days are settled', () => {
-    const { place, ...pattern } = full.patterns.sh!
+    const settled = settleDays(full, '2026-12-31')
     // A place to go on from counts only on its own day, so that one is left as it is.
-    const settled = settleDays({ ...full, patterns: { sh: pattern } }, '2026-12-31')
-    expect(JSON.stringify(settled)).not.toContain('2027-')
-    expect(place.on).toBe(jan(10))
+    const { place, ...pattern } = settled.patterns.sh!
+    expect(place).toEqual(full.patterns.sh!.place)
+    expect(JSON.stringify({ ...settled, patterns: { sh: pattern } })).not.toContain('2027-')
   })
 
   it('is the same after it is joined with itself, or with an empty one', () => {

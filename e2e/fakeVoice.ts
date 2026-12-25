@@ -25,7 +25,8 @@ interface FakeVoice {
 
 /**
  * Test browsers have no voice, so this one speaks at once. `spoken` lists what the child was told.
- * A test fails if the app says something that is not in `src/voice/script.ts`, because the device's own voice would read it.
+ * A test fails if the app says a word or a line that has no recording, because the device's own voice would read it. Either it is
+ * not in `src/voice/script.ts`, or it is there and nobody has recorded it yet.
  */
 export async function giveVoice(page: Page): Promise<FakeVoice> {
   await page.exposeFunction('saidWithoutRecording', (text: string) => expect.soft(text, 'said by the device, because it has no recording').toBe(''))

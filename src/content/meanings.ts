@@ -9,7 +9,8 @@ export interface WordToShow extends TrickyWord {
 }
 
 const shown = __SHOW_DRAFTS__ || written.approval === 'approved' ? written.words : []
-const explained: readonly WordToShow[] = shown.map(({ word, line, picture }) => ({ word: spelled(word), line, oddAt: [], picture }))
+/** The words a child is shown with a picture of what they mean. */
+export const explained: readonly WordToShow[] = shown.map(({ word, line, picture }) => ({ word: spelled(word), line, oddAt: [], picture }))
 
 /**
  * What to show a child before this sentence, the first time. Each is recorded as a tricky word is once it is taught. A word with
