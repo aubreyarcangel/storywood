@@ -1,7 +1,7 @@
 // Checks everything in this folder. Run: node content/check.mjs
 import { readFileSync, readdirSync } from 'node:fs';
 import { notAmerican, voiceNotAmerican } from './american.mjs';
-import { badInTiles, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from './kind-words.mjs';
+import { badInTiles, builtInBeat, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from './kind-words.mjs';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
@@ -381,6 +381,8 @@ for (const id of byBeats.lessons) {
     for (const spare of spareTiles(word, tiles)) {
       const made = halves.flatMap((half) => spellingTries(half, spare)).find((one) => wrongWithTry(one, () => false));
       expect(!made, `${id}: spelling ${word} by its beats, the spare ${spare} makes ${made}`);
+      const built = halves.map((half) => builtInBeat(spare, half)).find(Boolean);
+      expect(!built, `${id}: spelling ${word} by its beats, the spare ${spare} and one beat can be put in order as ${built}`);
     }
   }
 }

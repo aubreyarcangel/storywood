@@ -564,9 +564,25 @@ test("a wrong letter among the pattern's own brings its rule into a word spelled
   await arrived(page)
   const word = /^Spell (\w+)le\.$/.exec((await voice.spoken()).find((one) => one.startsWith('Spell '))!)![1]!
   const tile = (letter: string) => page.locator('.tile:not([data-gone])', { hasText: letter }).first()
+  // A miss in the first beat, too. It must not use up the rule for the second.
+  await tile('e').click()
   for (const letter of word) await tile(letter).click()
   await tile('e').click()
   await expect.poll(voice.spoken).toContain('At the end of a longer word, l and e can say ul.')
+})
+
+test('help with a letter stops once that letter is there', async ({ page }) => {
+  const { voice, tile, said, board } = await spellUnzip(page)
+  await voice.hold(true)
+  await tile('l').click()
+  await expect.poll(() => said(1)).toEqual(['That one says'])
+  const before = (await voice.spoken()).length
+  await tile('u').click()
+  await expect(board('u')).toBeVisible()
+  await voice.hold(false)
+  await page.waitForTimeout(500)
+  // Nothing more of it: no "Listen.", and no sounding out.
+  expect(await voice.spoken()).toHaveLength(before)
 })
 
 test('a fast child is not held up between two beats, and a wrong letter there is not talked over', async ({ page }) => {

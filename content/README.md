@@ -63,7 +63,7 @@ Everything a child reads or hears about words and sentences. `node content/check
   has the letter it does not need (`spare`) instead, so that a child has to decide. Each sitting has two of each kind, and each later check one, so there must be two or more of each. `shown` is one that does not change, made in the lesson after the others. `endings` are the tiles beside the letter.
   `first` is said to a child who tries an ending too soon, and `stays` to one who puts the letter on a word that does not change. The change may put a letter in or swap one.
   Taking a letter away, as in *hope* to *hoping*, is not built yet, and the check stops it.
-- `squeezing` in a pattern has its own `approval`. Until it is `approved`, the live site makes these words with tiles, as `chains` and `makes` say.
+- `squeezing` in a pattern has its own `approval`. Until it and `lesson-lines.json` are `approved`, the live site makes these words with tiles, as `chains` and `makes` say.
   `words` gives each word with the two it is made from (*isn't*, `is not`). Letters of the second word come out, where the little mark is. Two
   that come out together share a tile: *will* without its w is an unkind word. `asks` says what to drag out of each second word. *Can't* takes letters from
   *cannot*, and the lessons do not teach *does*, *could* or *would*, so those stay out. `lesson` names the ones made in the lesson, in place of `makes`.

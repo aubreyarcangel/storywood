@@ -59,7 +59,7 @@ describe('spelling a long word one beat at a time', () => {
   it('leaves alone a word that the lesson does not take apart, and other lessons', () => {
     expect(sides('lock')).toBeUndefined()
     expect(sides('unlocked')).toBeUndefined()
-    expect(sides('unlock', { ...pattern, spellsByBeats: false })).toBeUndefined()
+    expect(sides('unlock', { ...pattern, spellsByBeats: undefined })).toBeUndefined()
     // Their second beat would show something unkind by itself on the way.
     for (const [id, text] of [['re', 'repaint'], ['joined', 'beehive']] as const) expect(sides(text, allPatterns.find((one) => one.id === id)), text).toBeUndefined()
     expect(sides('unlock', { ...pattern, splitting: undefined })).toBeUndefined()

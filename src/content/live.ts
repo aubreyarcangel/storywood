@@ -32,7 +32,7 @@ function withoutDraftParts(pattern: Pattern): Pattern {
     closeWords: isApproved(closeWords) ? closeWords : { ...closeWords, sets: [] },
     teaching: teaching && isApproved(teaching) && isLive('lesson-lines.json') ? teaching : undefined,
     splitting: splitting && isApproved(splitting) && isLive('splitting-lines.json') ? splitting : undefined,
-    spellsByBeats: pattern.spellsByBeats && isLive('spelling-by-beats.json'),
+    spellsByBeats: isLive('spelling-by-beats.json') ? pattern.spellsByBeats : undefined,
     twoMoves: twoMoves && isApproved(twoMoves) ? twoMoves : undefined,
     // Its reasons after a wrong letter are the lesson's own.
     squeezing: squeezing && isApproved(squeezing) && isLive('lesson-lines.json') ? squeezing : undefined,

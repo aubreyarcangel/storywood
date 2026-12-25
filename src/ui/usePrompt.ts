@@ -25,7 +25,7 @@ export function usePrompt(speech: readonly Speech[], answered?: boolean, opening
   /** Says this after a pause, unless the question is asked again or `dropLater` is called first. */
   const sayLater = useCallback((speech: readonly Speech[], ms: number) => {
     clearTimeout(waiting.current)
-    waiting.current = setTimeout(() => void say(...speech), ms)
+    waiting.current = setTimeout(() => void say(...speech).then((result) => result === 'unheard' && setUnheard(true)), ms)
   }, [])
 
   const ask = useCallback(async () => {

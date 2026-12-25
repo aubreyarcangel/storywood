@@ -21,7 +21,7 @@ whole word after the second in a beat and nothing after the third.
 | Words to split in a sitting | 6 (a later check asks 3, or 5 for rabbit words) | 4, the first one shown (later checks do not ask) |
 | Pages with it | 15 | 11 |
 | The first word is shown | In the lesson, before any other step | At the start of the step |
-| Spelling a long word one beat at a time | 13 pages, 127 words | 11 lessons, 114 words |
+| Spelling a long word one beat at a time | 13 pages, 127 words | The `lessons` in `content/spelling-by-beats.json` |
 | In spelling, the light that shows the next letter goes out when a new beat begins | Help is counted for each beat | Yes |
 | Sorting words by how they split | Yes, on *tiger* and *beats* | No |
 

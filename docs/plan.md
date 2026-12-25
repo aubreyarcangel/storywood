@@ -26,10 +26,10 @@ One wood that a child wanders through, three activities, and one reading record 
 2. Lesson. The child drags in the letters that make the pattern (the e that turns *hop* into *hope*), hears the rule, and in most lessons takes them
    off and puts them back to hear the difference. Then they tap a few more words.
 3. Warm-up pair.
-4. Word chain (*hop, hope, rope*).
+4. Word chain (*hop, hope, rope*). Some words are made by hand in another way: *hopping* in two moves, *isn't* by squeezing *is not*.
 5. Read the words aloud, tapping each to check it. A golden outline goes around the word while the child tries it, and it can be tapped once the outline is whole.
 6. In a lesson on long words, split some: the child hears *sunset* and taps the place where it comes apart (`docs/research/splitting-words.md`).
-7. Spell with chunky wooden letter tiles.
+7. Spell with chunky wooden letter tiles. A long word that the lesson splits is spelled one beat at a time.
 8. Words that break the rule (*come*, *love*), where there are some. The child taps to hear them, and nothing is asked.
 9. *New:* read one sentence that uses the pattern.
 

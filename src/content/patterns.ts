@@ -153,7 +153,7 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
       words: pattern.splitting.groups.flatMap(({ hint, words }) => words.map((text) => ({ word: spelled(text), hint }))),
     },
   }),
-  ...(byBeats.lessons.includes(pattern.id) && { spellsByBeats: true }),
+  ...(byBeats.lessons.includes(pattern.id) && { spellsByBeats: { whole: byBeats.whole, saysRule: !byBeats.ruleUnsaid.includes(pattern.id) } }),
   ...(pattern.twoMoves && {
     twoMoves: {
       approval: approval(pattern.twoMoves.approval),

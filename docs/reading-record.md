@@ -10,7 +10,7 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
   that it comes every 30 days.
 - It is **known** at the third step, so 7 days after the lesson at the soonest. Checks go on after that, because a
   pattern can still be forgotten.
-- A check has six questions, two each of pairs, chain steps and spelling, and allows one miss. The words change from one
+- A check has six questions, two each of pairs, chain steps and spelling (where words are made in two moves, one that changes and one that does not, in place of the chain steps), and allows one miss. The words change from one
   check to the next. Leaving partway counts for nothing. A missed check takes nothing away. The pattern asks for practice, and the check
   is offered again the next day.
 - **Reading counts too.** Once a check is due, three different sentences, stories or mixes (below) stand in for it. Reading

@@ -284,3 +284,8 @@ export function plainlyBuilt(spare, tiles) {
     return [letters.join(''), letters.toReversed().join('')].some((tray) => tray.includes(word));
   });
 }
+
+/** A rude word, a slur, a drug or another of the worst that a beat's own letters build with the spare one, in any order: *pad* and a *j*. The tiles of the other beat lie there too, so milder words are not looked for. */
+export function builtInBeat(spare, beat) {
+  return [...rude, ...group, ...drugs, ...worst].find((word) => word.length > 2 && word.includes(spare) && canBuild(word, [...beat, spare]));
+}

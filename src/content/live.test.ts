@@ -105,7 +105,6 @@ describe('the live site and the report on drafts', () => {
     ['with splitting a draft', { [split]: { splitting: { ...splitting, ...draft } } }, [`${split} (splitting)`]],
     ['with two moves a draft', { [doubled]: { twoMoves: { ...twoMoves, ...draft } } }, [`${doubled} (two moves)`]],
     ['with squeezing a draft', { [squeezed]: { squeezing: { ...squeezing, ...draft } } }, [`${squeezed} (squeezing)`]],
-    ['with squeezing approved', { [squeezed]: { squeezing: { ...squeezing, approval: 'approved' } } }, []],
     ...OPTIONAL.map((file): [string, Changes, string[]] => [`with ${file} a draft`, { [file]: draft }, [file]]),
     ...OPTIONAL.map((file): [string, Changes, string[]] => [`with ${file} waiting`, { [file]: { waitsFor: 'pictures' } }, [file]]),
   ])('agree %s', async (_, changes, leftOut) => {

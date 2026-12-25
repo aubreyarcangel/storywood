@@ -81,6 +81,9 @@ _Avoid_: Syllable, chunk
 Making one word out of two by taking letters out, such as *isn't* from *is not*. The little mark takes their place.
 _Avoid_: Contraction, short form
 
+**Two moves**:
+Making a longer word by changing the word first and then putting its ending on: *hop*, *hopp*, *hopping*. A word that takes its ending as it is, such as *jump*, is mixed in.
+
 **Split**:
 To find the one place where a long word comes apart: between its two short words (*sun, set*), or between its two beats (*rab, bit*).
 _Avoid_: Divide, break

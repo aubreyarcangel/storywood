@@ -74,8 +74,8 @@ export interface Pattern {
   teaching?: Teaching | undefined
   /** Long words to take apart. Missing in a pattern that has none, or where the owner has not approved it yet. */
   splitting?: Splitting | undefined
-  /** The words of `splitting` are spelled one beat at a time. */
-  spellsByBeats?: boolean
+  /** The words of `splitting` are spelled one beat at a time, but for those in `whole`. `saysRule` when the lesson's rule still helps there after a miss. */
+  spellsByBeats?: { whole: readonly string[]; saysRule: boolean } | undefined
   /** Words made in two moves. Missing in a pattern that has none, or where the owner has not approved it yet. */
   twoMoves?: TwoMoves | undefined
   /** Words made by squeezing two into one. Missing in a pattern that has none, or where the owner has not approved it yet. */
