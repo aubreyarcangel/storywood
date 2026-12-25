@@ -6,3 +6,4 @@
 - the-big-elephant-photo-4.png — OpenAI ImageGen. Darkened the small rounded mark at the lower right of the phone screen.
 - unpack-robot-5.png — OpenAI ImageGen. Placed four boxes and the bag beside the empty truck and unrolled the rug along the path.
 - unpack-robot-6.png — OpenAI ImageGen. Loaded all four boxes beside the blue bag as the robot sets down the rolled rug.
+- the-big-trade-7.png — OpenAI ImageGen. Moved the farmer and seated hare onto the wooden platform above the three stair treads facing the square cake.
