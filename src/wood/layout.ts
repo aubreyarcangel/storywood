@@ -175,8 +175,8 @@ export function standsBy(spot: Spot, { radius, spots, width, full }: Pick<WholeW
 }
 
 /** The arch between the wood and the letter garden, at size 1. Its place is between its middle and its foot, `foot` above the ground. The lantern
- *  stands in its opening, at this share of the arch's size. */
-export const ARCH = { width: 184, height: 236, top: 146, foot: 82, lantern: 1 }
+ *  stands in its opening, below the sign, at this share of the arch's size. */
+export const ARCH = { width: 184, height: 236, top: 146, foot: 82, lantern: 0.65 }
 
 export interface Arch extends Point {
   size: number
