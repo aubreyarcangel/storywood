@@ -5,12 +5,18 @@ const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query
 
 /* Things a question names whose cut-out is called something else: sentences need it in more than one color, or one stands for several. */
 const CUT_OUTS: Record<string, string> = {
+  badge: 'gold-badge',
   ball: 'red-ball',
   boat: 'red-boat',
+  book: 'green-book',
+  boot: 'red-boot',
   coat: 'red-coat',
   flags: 'flag',
+  key: 'red-key',
   leaf: 'green-leaf',
+  mitten: 'red-mitten',
   socks: 'sock',
+  suit: 'blue-suit',
 }
 
 /** The picture of a thing by name. Undefined until it has been made and cut (`npm run pictures`), as for a page. */

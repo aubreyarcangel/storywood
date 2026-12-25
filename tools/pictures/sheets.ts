@@ -146,6 +146,14 @@ export const sets: readonly PictureSet[] = [
       ...pages('the-long-string', 10),
       ...pages('the-map-to-the-gold', 10),
       ...pages('the-long-long-scarf', 10),
+      ...pages('chirp-roar', 10),
+      ...pages('the-sticky-key', 10),
+      ...pages('goose-on-the-roof', 10),
+      ...pages('the-big-drawing', 10),
+      ...pages('the-tall-blue-suit', 10),
+      ...pages('a-match-for-the-sock', 10),
+      ...pages('judge-hedgehog', 10),
+      ...pages('the-magic-hat', 10),
     ],
     sceneWidth: 1280,
     // The cover on the shelf, at the sharpest a phone shows it.
@@ -162,7 +170,7 @@ export const sets: readonly PictureSet[] = [
       'stories/things-3': ['bug', 'bus', 'van', 'shed'],
       'stories/things-4': ['snake', 'robe', 'rug', 'rose'],
       'stories/friends-1': ['elk', 'flag'],
-      'stories/friends-31': [['~', '~', 'lights'], ['~', '~', '~']],
+      'stories/friends-31': [['~', '~', 'lights'], ['~', 'red-key', '~']],
       // The grown ones of the wood's creatures.
       'wood/creature-owl': ['~', '~', 'owl'],
       'creatures/creature-duck': ['~', '~', 'duck'],

@@ -2,7 +2,6 @@
   "id": "a-match-for-the-sock",
   "title": "A Match for the Sock",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "nk", "wh", "all", "s_end", "open", "ee", "oa", "start3", "old", "or", "oobook", "ew", "ie", "tch"],
   "trickyWords": ["a", "the", "to", "was", "and", "his", "from", "of"],
