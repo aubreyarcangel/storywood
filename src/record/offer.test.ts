@@ -136,6 +136,21 @@ describe('what the wood shows', () => {
     expect(look(15, ...lesson, [2, check('sh')], [4, check('sh')], [8, check('sh')], [15, check('sh', 0, 6)])).toBe('grown')
   })
 
+  it('puts one flower on the nest of a grown creature when it is remembered again, and then all three, and a miss takes none', () => {
+    const grown: [number, RecordEvent][] = [...learn(1, 'sh'), [2, check('sh')], [4, check('sh')], [8, check('sh')]]
+    const flowers = (day: number, ...events: [number, RecordEvent][]) => viewPattern(play([...grown, ...events]), 'sh', jan(day)).flowers
+    expect(viewPattern(play(grown.slice(0, -1)), 'sh', jan(4)).flowers).toBe(0)
+    expect(flowers(8)).toBe(0)
+    // Another check before it is due, and one that is missed, open nothing.
+    expect(flowers(9, [9, check('sh')])).toBe(0)
+    expect(flowers(15, [15, check('sh', 0, 6)])).toBe(0)
+    expect(flowers(15, [15, check('sh')])).toBe(1)
+    expect(flowers(29, [15, check('sh')], [29, check('sh', 0, 6)])).toBe(1)
+    expect(flowers(29, [15, check('sh')], [29, check('sh')])).toBe(3)
+    expect(flowers(59, [15, check('sh')], [29, check('sh')], [59, check('sh', 0, 6)])).toBe(3)
+    expect(flowers(59, [15, check('sh')], [29, check('sh')], [59, check('sh')])).toBe(3)
+  })
+
   it('hatches a pattern from the starting check at its first passed check', () => {
     const record = play([[1, found('sh')]])
     expect(viewPattern(record, 'sh', jan(2))).toMatchObject({ state: 'met', creature: 'egg', checkDue: true })

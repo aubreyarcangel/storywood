@@ -18,7 +18,7 @@ long wood dragged sideways, where far places are off screen.
 
 | In the wood | Opens | What shows there |
 |---|---|---|
-| A **nest** in a clearing, with a wooden tile saying its pattern and, inside the clearing, showing its example word | the pattern, on the second tap. The first says its name and that word, and shows an arrow | An egg that hints at who is inside, then a creature that grows from baby to grown, as `viewPattern` says |
+| A **nest** in a clearing, with a wooden tile saying its pattern and, inside the clearing, showing its example word | the pattern, on the second tap. The first says its name and that word, and shows an arrow | An egg that hints at who is inside, then a creature that grows from baby to grown, and then flowers, as `viewPattern` says |
 | The **pond** in a clearing | sentences, starting from that clearing's patterns | A water lily once one of its sentences has been read right, and one more for each set of five read there, up to seven |
 | The **treehouse** | stories, and the word book | Books to read, and finished ones on the shelf. One that is not ready shows an owl and a chick |
 | Three jumbled **tiles**, *m i x* | mixed questions (`docs/reading-record.md`) | They lie beside the path once three hatched patterns show |
@@ -38,6 +38,28 @@ A lily for each set gives a child a reason to come back to the sentences (the ow
 - A set counts however the answers went, and also when its sentences were read before.
 - A lily is never taken away, also not by turning a grade off.
 - The new one opens on the pond at the end of the set, and is there again in the clearing.
+
+## Flowers on the nest
+
+A creature is grown a week after its lesson at the soonest, and nothing changed after that. In Spell Book, stars kept coming for four weeks. The later
+checks were already there, so now a flower shows for them (the owner chose this from three mock-ups, 2026-12-25).
+
+- **One flower** opens on a grown creature's nest the next time its pattern is remembered, two weeks after the lesson at the soonest. **Two more** open the time after that, at
+  four weeks. Then it is full.
+- They ask for nothing extra: the same checks come on the same days, and reading can stand in for a check as it always could.
+- A flower opens once, in the clearing, where the child goes next. Nothing says it is coming, and nobody is told to come back for it.
+- A flower is never taken away. Nothing counts them.
+- They show in the whole wood and in the word book too.
+
+The evidence is thin. No study of rewards like these was found. In a review of experiments, prizes promised for doing a task lowered interest afterwards, more in children than
+in students, and unexpected ones did not ([Deci, Koestner and Ryan, 2001](https://www.selfdeterminationtheory.org/SDT/documents/2001_DeciKoestnerRyan.pdf), read through a tool
+that summarises pages). That is why nothing announces them.
+
+| | Spell Book | Storywood |
+|---|---|---|
+| Grown, days after the lesson at the soonest | 1 | 7 |
+| What comes later | five stars, on days 1, 3, 7, 14 and 28, then a golden page | flowers on days 14 and 28 |
+| Told that more is coming | yes, "Come back another day for the next star" | no |
 
 ## Choosing grades
 

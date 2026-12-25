@@ -29,8 +29,8 @@ interface ClearingProps {
   onGo: (route: Route) => void
 }
 
-/** How each creature looked when the child last saw it, so that a new one can be seen to hatch or grow. */
-const lastSeen = new Map<string, PatternView['creature']>()
+/** How each nest looked when the child last saw it, so that a creature can be seen to hatch or grow, and a flower to open. */
+const lastSeen = new Map<string, Pick<PatternView, 'creature' | 'flowers'>>()
 
 /** Inside one clearing: a nest for each pattern, and the pond for sentences. The first tap on a nest says its name, for a child who cannot
  *  read its tile yet, and the next one opens it. */
@@ -41,7 +41,7 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, l
   const { size, nests, pond } = insideClearing(width, patterns.length, WAY_OUT_REACHES * pixel)
   const [before] = useState(() => new Map(lastSeen))
   useEffect(() => {
-    for (const { id } of patterns) lastSeen.set(`${childId}/${id}`, viewPattern(record, id, today).creature)
+    for (const { id } of patterns) lastSeen.set(`${childId}/${id}`, viewPattern(record, id, today))
   }, [childId, patterns, record, today])
 
   const [chosen, setChosen] = useState<PatternId>()
@@ -84,13 +84,14 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, l
         {patterns.map((pattern, i) => {
           const at = nests[i]
           if (!at) return null
-          const stage = viewPattern(record, pattern.id, today).creature
+          const { creature, flowers } = viewPattern(record, pattern.id, today)
           const seen = before.get(`${childId}/${pattern.id}`)
-          const changed = seen !== undefined && seen !== stage
+          const changed = seen !== undefined && seen.creature !== creature
+          const opening = seen ? Math.max(0, flowers - seen.flowers) : 0
           return (
             <Tap key={pattern.id} name={pattern.spokenName} x={at.x} y={at.y} size={size} chosen={chosen === pattern.id} onTap={() => tapNest(pattern)}>
               <rect x="-100" y="-145" width="200" height="270" fill="transparent" />
-              <NestArt pattern={pattern.id} stage={stage} changed={changed} />
+              <NestArt pattern={pattern.id} stage={creature} flowers={flowers} changed={changed} opening={opening} />
               <g transform="translate(0 44)">
                 <TileArt label={pattern.label} picture={pattern.signPicture} />
               </g>
