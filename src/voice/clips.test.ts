@@ -1,4 +1,4 @@
-import { existsSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import type { Content } from '../content/live'
 import { isLive } from '../content/optional'
@@ -16,6 +16,14 @@ import { soundAt } from './voice'
 // The fake voice in e2e/ loads no recordings, so nothing else would notice a missing one.
 test('every recording in the list is there', () => {
   expect(Object.values(clips).filter((path) => !existsSync(`public/voice/${path}`))).toEqual([])
+})
+
+// Otherwise the device asks the site again each time a word is said. It may keep one only because a changed recording gets a new name.
+test('a device may keep the recordings it has played, and a changed one has a new name', () => {
+  const { headers } = JSON.parse(readFileSync('vercel.json', 'utf8')) as { headers: { source: string; headers: { key: string; value: string }[] }[] }
+  const rule = headers.find(({ source }) => source === '/voice/(.*)')
+  expect(rule?.headers).toEqual([{ key: 'Cache-Control', value: expect.stringMatching(/^public, max-age=[1-9]\d{5,}$/) }])
+  expect(Object.values(clips).filter((path) => !/\.[0-9a-f]{6}\.mp3$/.test(path))).toEqual([])
 })
 
 const { all, mayWait } = fullScript()

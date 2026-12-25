@@ -39,6 +39,9 @@ for days, so give a changed picture a new file name.
 ## How an update reaches an iPad
 
 - The page is checked with the site every time it opens. Files in `assets/` have a new name in every version, so they are kept.
+- Recordings in `voice/` may be kept for 30 days. A changed one gets a new name from `tools/voice/record.py`, so never replace one under the same name. In our test of
+  Safari's engine a recording was still fetched each time it played. Nobody has checked a real iPad.
+- There is no offline copy. Without internet the app does not open. One that is already open goes on with the pictures it has, but may have no voice.
 - An app on the home screen can stay open for weeks. When someone comes back to it, `src/app/updates.ts` looks for a new version
   and starts it once the child is in the wood. It never interrupts an activity, and it waits while progress cannot be saved.
 - An update does not touch saved progress. If its shape changes, raise `VERSION` in `src/record/saved-file.ts` and teach
