@@ -20,8 +20,9 @@ not check. `npm run check` catches part of this and proves none of it.
    A creature is the same animal at every age and in every card of a set, with no white ring round its eyes: put hatching, baby and grown side by side, and match its colors, markings and stitching.
    Look at each one at four times its size: hands, feet, clothes, faces, stray marks, and what it suggests about anyone. A dark, short face under a hat
    or hair can read as a person, so what makes it that animal, such as its antlers or its long muzzle, shows clearly at a child's size. An
-   animal doing a chore stands up: a dark brown moose was once drawn on its knees, scrubbing a floor. Read picture notes too: write *round*, not *fat*.
-   Look at every hand, paw, hoof and tail: a donkey was once drawn with fists in place of hooves, and with two tails. Count legs, ears and tails, because a made picture can have one too many. Feet touch the ground, nothing covers a face, no mouth turns down, and a belly
+   animal doing a chore stands up: a dark brown moose was once drawn on its knees, scrubbing a floor. Whoever sleeps in a car is parked on grass, not on a road. Read picture notes too: write *round*, not *fat*.
+   Look at every hand, paw, hoof and tail: a donkey was once drawn with fists in place of hooves, and with two tails. Count legs, ears and tails, because a made picture can have one too many. Feet touch the ground, nothing covers a face or runs across a mouth
+   (grass fed to a sheep from both sides once looked like a tie over it), no mouth turns down, and a belly
    patch does not look like a diaper. Look inside holes too: a racket, under a raised arm, between fence boards. A held thing
    is in the paws, a paw has no pointing finger, and footprints are that animal's own. Red and white stripes, or red beside green, look like Christmas.
    Look at what they hold and at the picture's edges too: a hockey stick once ended in a stump with bits floating by it, and an edge cut off a dog's ear.
