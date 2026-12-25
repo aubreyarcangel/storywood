@@ -19,7 +19,7 @@
   "firsts": [
     { "word": "bell", "choices": ["r", "b", "e"] },
     { "word": "elephant", "choices": ["f", "b", "e"] },
-    { "word": "lemon", "choices": ["l", "b", "n"] },
+    { "word": "lemon", "choices": ["l", "b", "m"] },
     { "word": "bus", "choices": ["e", "b", "f"] },
     { "word": "goat", "choices": ["h", "e", "g"] }
   ],

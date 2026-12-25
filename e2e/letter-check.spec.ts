@@ -256,13 +256,13 @@ test('a child who has done letter lessons is not asked for letters again', async
   await finish(['a-m', 's-t'])
   await page.goto('/#/grown-ups')
   await page.reload()
+  await expect(page.getByText('Letter lessons done: 2 of 12.')).toBeVisible()
   await button(page, written.start).click()
   await expect(page).toHaveURL(/#\/letter-garden$/)
   // With every lesson done there are no letters to turn to, however many words are missed.
   await finish(ALL_LESSONS)
   await page.goto('/#/starting-check')
   await page.reload()
-  const before = (await asked(voice.spoken)).length
-  await answer(page, voice.spoken, 'mmm', before)
+  await answer(page, voice.spoken, 'mmm')
   await expect(page).toHaveURL(/#\/starting-check$/)
 })

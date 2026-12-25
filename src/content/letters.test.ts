@@ -65,6 +65,14 @@ describe.each(allLetterLessons)('the letter lesson $id', ({ id, letters, lookBac
     for (const { word } of firsts) expect(firstLetterLine(word)).toBe(`What sound does ${word.text} start with? Tap the letter.`)
   })
 
+  // A child who listens to the end of "mop" would tap p.
+  it('offers no letter for the sound that ends the word', () => {
+    for (const { word, letter, choices } of firsts) {
+      const last = word.parts.filter(({ sound }) => sound).at(-1)?.sound
+      expect(choices.filter((choice) => choice !== letter && soundOfLetter(choice) === last), word.text).toEqual([])
+    }
+  })
+
   // "ship" starts with s and not with its sound, and "ice" starts with a sound that i is not taught with.
   it('asks only for a first letter that says its own sound', () => {
     for (const { word, letter } of firsts) expect(word.parts[0], word.text).toMatchObject({ sound: soundOfLetter(letter), at: [0] })

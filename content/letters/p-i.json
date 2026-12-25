@@ -21,7 +21,7 @@
     { "word": "tent", "choices": ["i", "t", "s"] },
     { "word": "panda", "choices": ["a", "i", "p"] },
     { "word": "sock", "choices": ["m", "p", "s"] },
-    { "word": "mop", "choices": ["m", "p", "a"] }
+    { "word": "mop", "choices": ["m", "i", "s"] }
   ],
   "makes": [
     { "word": "sit", "at": 1, "line": "Drag the i to the middle." },

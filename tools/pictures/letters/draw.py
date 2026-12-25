@@ -223,22 +223,6 @@ def side_face(picture, x, y, color, snout=62):
     patch(picture, blob([(x + 12, y + 14, x + 42, y + 44)]), (246, 150, 160))
 
 
-def whiten(art):
-    """Brown felt made white, so that a horse can be a zebra."""
-    a = np.asarray(art).astype(float)
-    r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    # The cheeks are pink: as much blue in them as green.
-    brown = np.clip((g - b - 12) / 16, 0, 1) * np.clip((r - b - 40) / 30, 0, 1)
-    brown = np.asarray(Image.fromarray((brown * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(1)), float)[..., None] / 255
-    shade = np.clip(0.66 + 0.34 * (r / 170), 0, 1)[..., None]
-    a[..., :3] = a[..., :3] * (1 - brown) + np.array((244, 240, 232)) * shade * brown
-    # The dark brown left at the seams and in the mane goes gray.
-    r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    rest = (np.clip((r - b - 8) / 12, 0, 1) * np.clip((205 - r) / 30, 0, 1))[..., None]
-    a[..., :3] = a[..., :3] * (1 - rest) + a[..., :3].mean(2, keepdims=True) * rest
-    return Image.fromarray(a.astype('uint8'), 'RGBA')
-
-
 def blob(shapes):
     """One mask from ovals (four numbers) and polygons (a list of points)."""
     mask = Image.new('L', SIZE)
@@ -329,9 +313,11 @@ def iguana():
     stem = line((250, 225), (250, 510))
     picture = Image.new('RGBA', SIZE)
     patch(picture, blob([[(284, y), (322, y + 22), (284, y + 42)] for y in range(196, 500, 38)]), dark)
-    patch(picture, blob([[(172, 262), (238, 250), (250, 360), (206, 330)]]), (150, 180, 84))
+    patch(picture, blob([(166, 226, 290, 356)]), (150, 180, 84))
+    for y in (410, 492):
+        patch(picture, stroke(path(line((250, y), (196, y + 4)), line((196, y + 4), (186, y + 20))), 24), dark)
     picture.alpha_composite(body([stem], 84, green, None, lambda whole: bands(stem, 84, 34, 9, whole, 3), (66, 112, 48)))
-    side_face(picture, 246, 220, green)
+    side_face(picture, 246, 220, green, 42)
     # The dot is a leaf, which an iguana eats.
     patch(picture, blob([(208, 52, 292, 136)]), (190, 200, 70))
     stitches(picture, line((250, 70), (250, 120)), 0, GOLD, gap=16, sides=(0,))
@@ -547,28 +533,9 @@ def yarn():
     save(picture, 'y')
 
 
-def zebra_marks(art, k):
-    """A zebra's stripes, for the whole horse. `k` is how much larger it is drawn."""
-    marks = Image.new('L', art.size)
-    draw = ImageDraw.Draw(marks)
-
-    def dash(*points, wide=8):
-        draw.line([(x * k, y * k) for x, y in points], fill=255, width=round(wide * k), joint='curve')
-
-    for y, reach in ((44, 13), (60, 17), (77, 19), (95, 15)):
-        dash((158 - reach, y), (158, y + 9), (158 + reach, y))
-    for side in (-1, 1):
-        for y, near, far in ((70, 74, 104), (90, 82, 110), (176, 84, 112), (194, 78, 108), (212, 66, 98)):
-            dash((158 + side * far, y - 5), (158 + side * near, y + 3))
-        for y in range(254, 395, 21):
-            dash((158 + side * 14, y + 7), (158 + side * 60, y), (158 + side * 116, y + 9), wide=9)
-    return marks
-
-
-def ink(art, marks):
-    dark = felt((44, 40, 44), art.size).convert('RGBA')
-    dark.putalpha(ImageChops.multiply(marks, art.getchannel('A')))
-    art.alpha_composite(dark)
+def garden_zebra():
+    """The zebra that grows in the letter garden, so that the child sees one zebra everywhere."""
+    return Image.open(ROOT / 'src/wood/pictures/zebra-grown.webp').convert('RGBA')
 
 
 def zebra():
@@ -578,32 +545,17 @@ def zebra():
     def stripes(whole):
         # The stripes stop short of the corners, where two directions would cross.
         slant, foot = parts[1][8:-16], parts[2][26:]
-        return ImageChops.lighter(bands(parts[0][:-14], wide, 40, 17, whole, 1), ImageChops.lighter(bands(slant, wide, 40, 17, whole, 1), bands(foot, wide, 40, 17, whole)))
+        return ImageChops.lighter(bands(parts[0][:-20], wide, 40, 17, whole, 1), ImageChops.lighter(bands(slant, wide, 40, 17, whole, 2), bands(foot, wide, 40, 17, whole)))
 
-    picture = body(parts, wide, (240, 236, 228), None, stripes, (44, 40, 44))
-    art = plain_zebra().crop((40 * 3, 0, 275 * 3, 238 * 3))
+    picture = body(parts, wide, (240, 226, 196), None, stripes, (44, 40, 44))
+    art = garden_zebra()
     keep = Image.new('L', art.size)
-    ImageDraw.Draw(keep).rectangle([0, 0, art.width, 140 * 3], fill=255)
-    ImageDraw.Draw(keep).ellipse([5 * 3, 25 * 3, 225 * 3, 238 * 3], fill=255)
+    ImageDraw.Draw(keep).rectangle([0, 0, art.width, 284], fill=255)
+    ImageDraw.Draw(keep).ellipse([88, 262, 278, 392], fill=255)
     art.putalpha(ImageChops.multiply(art.getchannel('A'), keep))
-    place(picture, art.resize((round(art.width * 205 * S / art.height), 205 * S), Image.LANCZOS), 118, 160)
+    art = art.crop((0, 0, 352, 392))
+    place(picture, art.resize((round(art.width * 235 * S / art.height), 235 * S), Image.LANCZOS), 118, 160)
     save(picture, 'z')
-
-
-def plain_zebra():
-    """The horse in white felt, with stripes where it was brown."""
-    k = 3
-    horse = Image.open(PIECES / 'horse.webp').convert('RGBA')
-    a = np.asarray(horse).astype(float)
-    brown = ((a[..., 1] - a[..., 2] > 16) & (a[..., 0] - a[..., 2] > 45) & (a[..., 0] < 205)).astype('uint8') * 255
-    brown = Image.fromarray(brown).filter(ImageFilter.MedianFilter(9))
-    size = (horse.width * k, horse.height * k)
-    art = whiten(horse).resize(size, Image.LANCZOS)
-    mask = brown.resize(size, Image.BILINEAR).point(lambda v: 255 if v > 127 else 0)
-    # The white blaze between its eyes takes stripes too.
-    ImageDraw.Draw(mask).polygon([(x * k, y * k) for x, y in ((140, 40), (176, 40), (182, 112), (134, 112))], fill=255)
-    ink(art, ImageChops.multiply(zebra_marks(art, k), mask).filter(ImageFilter.GaussianBlur(1)))
-    return art
 
 
 def plain_umbrella():
@@ -634,7 +586,7 @@ def plain_vase():
 def things():
     """Three cut-outs that the lessons ask about, as a sheet for `npm run pictures`."""
     sheet = Image.new('RGBA', (1536, 1024), 'white')
-    for i, one in enumerate((plain_umbrella(), plain_vase(), plain_zebra())):
+    for i, one in enumerate((plain_umbrella(), plain_vase(), garden_zebra())):
         one = one.crop(one.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox())
         k = min(420 / one.width, 760 / one.height)
         one = one.resize((round(one.width * k), round(one.height * k)), Image.LANCZOS)

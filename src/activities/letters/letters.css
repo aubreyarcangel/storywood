@@ -86,11 +86,12 @@
   font-weight: 700;
 }
 
-/* Lifted, so that its tail stays on the card. */
+/* Lifted and a little smaller, so that its tail and the dot of a j both stay on the card. */
 .meet-letter .letter-card[data-low] {
   place-content: start center;
   padding: 0;
-  line-height: 0.78;
+  font-size: min(41vh, 46vw, 20.5rem);
+  line-height: 0.88;
 }
 
 /* A phone on its side is short. Everything must show at once. */
@@ -121,6 +122,10 @@
     font-size: calc(var(--high) * 0.92);
   }
 
+  .meet-letter .letter-card[data-low] {
+    font-size: calc(var(--high) * 0.82);
+  }
+
   .letter-choices .word-card {
     min-height: clamp(5.5rem, 24vh, 9rem);
   }
@@ -137,6 +142,14 @@
 
   .meet-letter + .next-place .next-button {
     min-height: 3.5rem;
+  }
+
+  .question:has(.letters-met) .done {
+    font-size: 2.25rem;
+  }
+
+  .letters-met .end-word {
+    font-size: 3.25rem;
   }
 
   .letter-choices .letter-card {

@@ -26,6 +26,18 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
         return one.top >= card.top && one.bottom <= card.bottom && one.left >= card.left && one.right <= card.right
       })
       expect(inside, `the picture of ${letter} hangs out of its card`).toBe(true)
+      // Where the ink of the letter is: its box is taller. The tail of a p once ran into the stitches along the edge.
+      const [above, below] = await screen.locator('.letter-card').evaluate((card) => {
+        const mark = card.appendChild(Object.assign(document.createElement('span'), { style: 'display: inline-block' }))
+        const line = mark.getBoundingClientRect().bottom
+        mark.remove()
+        const pen = document.createElement('canvas').getContext('2d')!
+        pen.font = getComputedStyle(card).font
+        const ink = pen.measureText(card.textContent!)
+        const box = card.getBoundingClientRect()
+        return [line - ink.actualBoundingBoxAscent - box.top, box.bottom - line - ink.actualBoundingBoxDescent]
+      })
+      expect(Math.min(above!, below!), `${letter} touches the edge of its card`).toBeGreaterThan(5)
       await look?.(`meet ${letter}`)
       await button(page, 'Next').click()
       await expect(screen.locator('.letter-card').filter({ hasText: letter }).and(screen.locator('.meet-letter > button'))).toHaveCount(0)
@@ -187,6 +199,10 @@ for (const [name, size] of [['a phone on its side', { width: 844, height: 390 }]
       expect(high, `${name} has to be scrolled`).toBeLessThanOrEqual(0)
     },
   })
+  await arrived(page)
+  if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${size.width}-end.png` })
+  await expect(button(page, 'Play again')).toBeInViewport({ ratio: 1 })
+  expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight), 'the end has to be scrolled').toBeLessThanOrEqual(0)
 })
 
 test('a child who taps everything twice gets through the lesson on s and t', async ({ page }) => {

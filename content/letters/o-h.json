@@ -21,7 +21,7 @@
     { "word": "octopus", "choices": ["n", "o", "h"] },
     { "word": "moon", "choices": ["m", "p", "o"] },
     { "word": "house", "choices": ["o", "m", "h"] },
-    { "word": "fan", "choices": ["o", "n", "f"] }
+    { "word": "fish", "choices": ["o", "n", "f"] }
   ],
   "makes": [
     { "word": "hop", "at": 0, "line": "Drag the h to the start." },
