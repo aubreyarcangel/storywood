@@ -1538,6 +1538,7 @@
     "Then Octopus went to hide behind a thin tree, and Chameleon counted to eight.": "Then Octopus went [to](/tˈu/) hide behind a thin tree, and Chameleon counted to eight."
   },
   "smooth": {
+    "u-n": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.0, "vowel": "ʌ"},
     "r-i-d": {
       "speed": 0.75,
       "vowel": "ɪ",
