@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useRef, useState, type PointerEvent } from 'react'
+import { useWobble } from './useWobble'
 
 interface Props {
   letters: string
@@ -23,11 +24,7 @@ export function Tile({ letters, onChoose, wrong = false, bounced = 0, hinted = f
   const from = useRef<{ x: number; y: number } | null>(null)
   const dragged = useRef(false)
   const [offset, setOffset] = useState<{ x: number; y: number } | null>(null)
-  const tile = useRef<HTMLButtonElement>(null)
-  // A new `key` would play it again too, but a button that is built again does nothing for a moment (`doubleTaps.ts`).
-  useEffect(() => {
-    if (bounced > 0) for (const wobble of tile.current!.getAnimations()) wobble.currentTime = 0
-  }, [bounced])
+  const tile = useWobble(bounced)
 
   function press(event: PointerEvent<HTMLButtonElement>) {
     if (!event.isPrimary || event.button !== 0) return

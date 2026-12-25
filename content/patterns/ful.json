@@ -1,7 +1,7 @@
 {
   "id": "ful",
   "approval": "approved",
-  "waitsFor": "pictures",
+  "waitsFor": "owner",
   "order": 76,
   "grade": "2",
   "label": "-ful",

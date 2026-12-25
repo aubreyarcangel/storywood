@@ -6,7 +6,7 @@
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ch", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "s_end", "open", "ee", "ea", "ai", "ow", "ing_end", "ed_end", "or", "er", "oobook", "rabbit", "tiger", "le", "dbl", "drop_e", "er_est", "y_to_i", "er_end"],
   "trickyWords": ["a", "and", "was", "to", "the", "two"],
   "pages": [
-    { "text": "Beaver had a silver tractor and a long red wagon. She was taking dinner to her sister, over the hill.", "picture": "A beaver in a straw hat drives a small silver tractor along a farm lane. Behind it is a long red wagon with low sides and a big covered dinner basket in it" },
+    { "text": "Beaver had a silver tractor and a long red wagon. She was taking dinner to her sister, over the hill.", "picture": "A beaver drives a small silver tractor along a farm lane. Behind it is a long red wagon with low sides and a big covered dinner basket in it" },
     { "text": "Chug, chug, chug! After the first corner, the tractor went a little slower.", "picture": "The beaver looks ahead as she drives around a corner. Behind her back, three bunnies hop into the red wagon, grinning" },
     { "text": "After the next corner, it went even slower. Was it the motor? No, the motor was humming.", "picture": "The beaver bends her ear to the motor as she drives. Behind her, three puppies climb in beside the three bunnies" },
     { "text": "After the last corner, it was as slow as a snail! Was it the hill? No, it was just a little hill.", "picture": "The tractor goes up a low green hill beside a smiling snail. In the wagon, two small ponies have joined the bunnies and the puppies" },

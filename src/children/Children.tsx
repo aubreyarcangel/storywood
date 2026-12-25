@@ -23,7 +23,7 @@ export function Children({ onGo }: { onGo: (route: Route) => void }) {
               {childrenLines.goBack}
             </button>
           )}
-          <GrownUps onGo={onGo} />
+          <GrownUps key="adding" onGo={onGo} />
         </div>
         <SavingNotice />
         {/* Before play starts, because the browser and the home screen keep separate progress. */}
@@ -55,7 +55,7 @@ export function Children({ onGo }: { onGo: (route: Route) => void }) {
         <button type="button" key="add" className="quiet-button" onClick={() => setAdding(true)}>
           {childrenLines.add}
         </button>
-        <GrownUps onGo={onGo} />
+        <GrownUps key="choosing" onGo={onGo} />
       </div>
       <SavingNotice />
     </main>

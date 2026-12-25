@@ -18,9 +18,9 @@ export interface ReadingSheet {
 }
 
 const COLUMNS = 4
-/** For words made of two, nearly all long. In four columns *snowball* and *lunchbox* look like one word. */
+/** For patterns whose words are nearly all long, such as words made of two. In four columns *snowball* and *lunchbox* look like one word. */
 const COLUMNS_FOR_LONG = 3
-/** Patterns whose words are nearly all long too, such as *swimming* and *kindness*. */
+/** The others whose words are nearly all long, such as *swimming* and *kindness*. */
 const LONG_WORDS: readonly PatternId[] = ['dbl', 'ness']
 /** Patterns that teach the *er* of *taller* and *happier*, which is spelled like the one of *teacher*, taught later. */
 const TEACH_ER: readonly PatternId[] = ['er_est', 'y_to_i']

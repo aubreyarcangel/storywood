@@ -87,9 +87,9 @@ describe('sentence content', () => {
     expect(missing.map(({ id }) => id)).toEqual([])
   })
 
-  // A draft, or a pattern marked `waitsFor`, shows emoji until its pictures are made. The live site leaves both out.
+  // A draft, or a pattern that waits for pictures, shows emoji until its pictures are made. The live site leaves both out.
   it('has a picture for every choice of every approved sentence', () => {
-    const waiting = new Set(allPatterns.filter(({ waitsFor }) => waitsFor).map(({ id }) => id))
+    const waiting = new Set(allPatterns.filter(({ waitsFor }) => waitsFor === 'pictures').map(({ id }) => id))
     const missing = allSentences.filter(({ approval, pattern }) => approval === 'approved' && !waiting.has(pattern)).filter(({ picture, wrong }) => ![picture, ...wrong.map((each) => each.picture)].every(isMade))
     expect(missing.map(({ id }) => id)).toEqual([])
   })

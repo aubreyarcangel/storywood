@@ -1,7 +1,7 @@
 {
   "id": "y_to_i",
   "approval": "approved",
-  "waitsFor": "pictures",
+  "waitsFor": "owner",
   "order": 59,
   "grade": "2",
   "label": "happier",

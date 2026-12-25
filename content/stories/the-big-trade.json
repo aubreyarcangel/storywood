@@ -6,7 +6,7 @@
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ck", "ch", "th", "i_e", "start-blends", "end-blends", "ff", "qu", "all", "s_end", "open", "ai", "ing_end", "ed_end", "igh", "ar", "or", "er", "y_ee", "oobook", "aw", "ew", "ie", "rabbit", "tiger", "le", "dbl", "er_est", "er_who", "air"],
   "trickyWords": ["was", "the", "of", "and", "his", "a", "to"],
   "pages": [
-    { "text": "It was the day of the fair. The painter had his paint, and the baker had his pans. Then the pair had a funny plan.", "picture": "A fox in a plum beret, the painter, holds paint pots, and a pig in a round, flat white hat, the baker, holds cake pans. They grin at each other in front of a wooden fair stand with two steps" },
+    { "text": "It was the day of the fair. The painter had his paint, and the baker had his pans. Then the pair had a funny plan.", "picture": "A fox in a plum beret, the painter, holds paint pots, and a pig in a round, flat white hat, the baker, holds cake pans. They grin at each other in front of a wooden fair stand with three steps" },
     { "text": "It was time to trade! The baker took the paint, and the painter took the pans.", "picture": "The pig now has the paint pots, a brush and the plum beret, and the fox now has the pans and the round, flat white hat. They laugh" },
     { "text": "The painter made a square cake. It had red squares and blue squares on top.", "picture": "The fox, in the round, flat white hat, smiles at a flat, square cake with a neat pattern of red and blue squares, on a table" },
     { "text": "The baker sat on a chair and painted a pie. It looked just like a hot pie!", "picture": "The pig, in the plum beret, sits on a chair at an easel and paints a golden pie that looks real" },

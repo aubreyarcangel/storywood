@@ -89,8 +89,8 @@ still read it. The few left, such as *made*, are named in `keptStarts`.
 A sentence has its own `approval`, apart from its pattern's, and counts as a draft without one. The live site shows it only when both
 are approved. A sentence that changes, or whose pictures change, goes back to `draft`.
 
-A pattern marked `"waitsFor": "pictures"` is approved but its pictures are not all made. The live site leaves it out. Remove the
-line once its sentences and creature have their pictures. A story can have the same line, until every page has its picture. Even without it, the live
+A pattern marked `"waitsFor": "pictures"` is approved but its pictures are not all made. The live site leaves it out. Once its
+sentences and creature have their pictures, the line says `"owner"` until the owner says yes to it going live, and then it is removed. A story can wait for `"pictures"` too, until every page has its picture. Even without it, the live
 site shows a story only when every pattern it uses is live. It also shows no pattern after the first one that is not ready, so that a
 child never skips a lesson.
 

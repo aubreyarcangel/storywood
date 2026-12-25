@@ -1,7 +1,7 @@
 {
   "id": "ph",
   "approval": "approved",
-  "waitsFor": "pictures",
+  "waitsFor": "owner",
   "order": 70,
   "grade": "2",
   "label": "ph gh",

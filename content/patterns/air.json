@@ -1,7 +1,7 @@
 {
   "id": "air",
   "approval": "approved",
-  "waitsFor": "pictures",
+  "waitsFor": "owner",
   "order": 62,
   "grade": "2",
   "label": "air are",

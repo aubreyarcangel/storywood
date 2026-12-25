@@ -127,8 +127,7 @@ it('never offers a picture that could be the job in the sentence', () => {
   const animals: Readonly<Record<string, string>> = {
     teacher: 'owl', doctor: 'goose', pilot: 'crow', mechanic: 'badger', farmer: 'goat', painter: 'fox', baker: 'pig', cook: 'pig', sailor: 'walrus',
   }
-  const waiting: string[] = []
   const alike = (a: string, b: string) => animals[a] === b || animals[b] === a || (a === 'baker' && b === 'cook') || (a === 'cook' && b === 'baker')
   const found = allSentences.filter(({ wrong }) => wrong.some(({ from, to }) => alike(from, to))).map(({ id }) => id)
-  expect(found).toEqual(waiting)
+  expect(found).toEqual([])
 })

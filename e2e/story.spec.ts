@@ -126,6 +126,10 @@ test('no button in a story takes the second tap of a double tap on the screen be
     else expect(touched, name).toEqual([])
   }
   await expect(page.getByText('1 of 5')).toBeVisible()
+  // "Hear this page" stays when a page turns, and moves with the length of the words above it.
+  await page.getByRole('button', { name: 'Next', exact: true }).click({ trial: true })
+  expect(await touchedAfter('Next')).toEqual([])
+  await expect(page.getByText('2 of 5')).toBeVisible()
 })
 
 for (const sound of [true, false]) test(`a child who taps everything twice reads a story to the end${sound ? '' : ', without sound'}`, async ({ page }) => {

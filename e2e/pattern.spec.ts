@@ -445,6 +445,25 @@ test('a child finds where a long word comes apart', async ({ page }) => {
   await expect(page.locator('.split-place[data-hinted]')).toHaveCount(0)
 })
 
+test('a wrong place to split a word takes the next tap at once, and wobbles each time it is tried', async ({ page }) => {
+  await giveVoice(page)
+  await openAfter(page, 'joined', 5)
+  await expect(page.locator('.split-place[data-hinted]')).toBeVisible()
+  await arrived(page)
+  const { held, wobble } = await page.evaluate(async () => {
+    const place = document.querySelector<HTMLElement>('.split-place:not([data-hinted])')!
+    const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
+    place.click()
+    await wait(300)
+    const held = document.querySelectorAll('.split-place[data-arriving]').length
+    place.click()
+    await wait(50)
+    return { held, wobble: Number(place.getAnimations({ subtree: true })[0]?.currentTime) }
+  })
+  expect(held).toBe(0)
+  expect(wobble).toBeLessThan(250)
+})
+
 test('hearing a long word again puts out the letters of the half that was being said', async ({ page }) => {
   const voice = await giveVoice(page)
   await openAfter(page, 'joined', 5)

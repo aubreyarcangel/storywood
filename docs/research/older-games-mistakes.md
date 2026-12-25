@@ -224,5 +224,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | On the evening page, the green around a finished word and a right picture could not be told from the grass and the border | `colors.test.ts` |
 | A letter fading from dark to lit passed through its own color and was gone for a moment | `expectReadable` in `pattern.spec.ts` |
 | On an iPad held sideways, a long page pushed Next below the screen while the child looked at the pictures | `ipad.spec.ts`, under the longest page of every story |
+| A letter tried too early did nothing for half a second when it became the right one, and so did a wrong place to split a word | `check.spec.ts` |
+| *We'll* and *well* shared one recording | `speech.test.ts` |
 | A gray wrench nearly vanished on the gray-green card behind it | `colors.test.ts` measures every cut-out picture against the card |
 | When the part of Safari that loads files stopped while the app was opening, the screen stayed empty until it was opened again | `app.spec.ts`; `src/steadyReact.ts` |

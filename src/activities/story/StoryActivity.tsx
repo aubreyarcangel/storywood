@@ -144,7 +144,7 @@ function Book({
   useEffect(() => {
     if (upNext) new Image().src = upNext
   }, [upNext])
-  // Both buttons stay where they are, so the second tap of a double tap must not turn another page.
+  // These buttons stay, and Hear moves with the length of the page, so the second tap of a double tap must not turn another page or read it out.
   const showing = `${session.stage} ${session.page}`
   if (!page) return null
   const withPictures = session.stage === 'pictures'
@@ -163,7 +163,7 @@ function Book({
       <div className="story-leaf is-words">
         <StoryText key={page.text} text={page.text} onSoundOut={onSoundOut} />
         {withPictures && (
-          <button type="button" className="story-button is-small" onClick={() => void say(sayLine(page.text))}>
+          <button type="button" className="story-button is-small" data-showing={showing} onClick={() => void say(sayLine(page.text))}>
             <HearIcon /> {lines.hearPage}
           </button>
         )}

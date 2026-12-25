@@ -1,7 +1,7 @@
 {
   "id": "er_end",
   "approval": "approved",
-  "waitsFor": "pictures",
+  "waitsFor": "owner",
   "order": 60,
   "grade": "2",
   "label": "dollar",

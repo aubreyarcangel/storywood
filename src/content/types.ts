@@ -43,8 +43,8 @@ export type Grade = (typeof GRADES)[number]
 export interface Pattern {
   id: PatternId
   approval: Approval
-  /** What an approved pattern still needs before children see it on the live site. */
-  waitsFor?: 'pictures'
+  /** What an approved pattern still needs before children see it on the live site: its pictures, or the owner's yes to going live. */
+  waitsFor?: 'pictures' | 'owner'
   /** The later pattern that mixes this one with others: *short-i* is part of *short-vowels*. */
   partOf?: PatternId
   clearing: ClearingId
