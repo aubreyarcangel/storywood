@@ -30,6 +30,12 @@ Storywood is added again. Save a backup before removing it, because removing it 
 The browser and the home screen keep separate progress, so the first screen asks a grown-up to add Storywood to the home screen
 before play starts.
 
+## When someone shares the link
+
+The `og:` tags in `index.html` give the title, description and picture that a message or a post shows. The owner chose all three on 2026-12-24.
+`npm run link-preview` makes the picture. The tags hold the live address in full, so change them if the address ever changes. Apps keep their own copy
+for days, so give a changed picture a new file name.
+
 ## How an update reaches an iPad
 
 - The page is checked with the site every time it opens. Files in `assets/` have a new name in every version, so they are kept.
