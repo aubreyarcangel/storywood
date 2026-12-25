@@ -1556,6 +1556,134 @@
     "Drag the letter a out of are.": "Drag the letter [a](/ˈA/) out of [are](/ˈɑɹ/)."
   },
   "smooth": {
+    "p-u-p": {
+      "speed": 0.9,
+      "vowel": "ə",
+      "lower": 1.0,
+      "held_vowel": 0.2
+    },
+    "p-u-z": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "f-uh-l": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "uh-l": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "uh-n": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "p-uh-n": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "t-uh-n": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "l-uh-t": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "v-uh-n": {
+      "slow": 0.7
+    },
+    "b-ul": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "d-ul": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "t-ul": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "z-ul": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "p-ul": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "v-er": {
+      "slow": 0.7
+    },
+    "m-er": {
+      "slow": 0.7
+    },
+    "n-er": {
+      "slow": 0.7
+    },
+    "g-er": {
+      "slow": 0.7
+    },
+    "l-er": {
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "m-oh": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "b-e-t": {
+      "speed": 0.75,
+      "vowel": "ɛ",
+      "lower": 1.2,
+      "held_vowel": 0.2
+    },
+    "e-t": {
+      "speed": 0.75,
+      "vowel": "ɛ",
+      "lower": 1.2,
+      "held_vowel": 0.2
+    },
+    "k-e-t": {
+      "speed": 0.9,
+      "vowel": "ɛ",
+      "lower": 1.2,
+      "held_vowel": 0.2
+    },
+    "n-e-v": {
+      "speed": 0.75,
+      "vowel": "ɛ",
+      "lower": 1.2,
+      "held_vowel": 0.2
+    },
+    "n-e-s": {
+      "speed": 0.9,
+      "vowel": "ɛ",
+      "lower": 1.2,
+      "held_vowel": 0.2
+    },
+    "m-a-g": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "n-i-s": {
+      "slow": 0.7
+    },
+    "k-i-n": {
+      "slow": 0.7
+    },
+    "r-ee": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "p-l-a-s": {
+      "slow": 0.7
+    },
+    "p-u-d": {
+      "slow": 0.7,
+      "after": "ðə wˈɜɹd ɪz "
+    },
     "u-n": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.0, "vowel": "ʌ"},
     "r-i-d": {
       "speed": 0.75,
