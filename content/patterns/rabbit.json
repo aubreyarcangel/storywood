@@ -5,7 +5,7 @@
   "grade": "2",
   "label": "rabbit",
   "spokenName": "Rabbit words.",
-  "clearing": "word-endings",
+  "clearing": "long-words",
   "example": "rabbit",
   "signPicture": "rabbit",
   "graphemes": [],
@@ -192,7 +192,7 @@
     {
       "word": "kitten",
       "tiles": [
-        "d",
+        "l",
         "i",
         "t",
         "e",

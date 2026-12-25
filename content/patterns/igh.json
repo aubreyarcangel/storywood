@@ -192,11 +192,11 @@
     {
       "word": "high",
       "tiles": [
+        "h",
         "g",
         "h",
-        "p",
-        "i",
-        "h"
+        "d",
+        "i"
       ]
     },
     {
@@ -213,7 +213,7 @@
     {
       "word": "tight",
       "tiles": [
-        "o",
+        "m",
         "i",
         "g",
         "t",
@@ -228,7 +228,7 @@
         "g",
         "t",
         "h",
-        "p",
+        "r",
         "i"
       ]
     },
@@ -789,10 +789,10 @@
       "wrong": [
         {
           "from": "she",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "drawn",
-            "id": "we-can-ride-bike-at-night-with-light"
+            "id": "they-can-ride-bike-at-night-with-light"
           }
         },
         {

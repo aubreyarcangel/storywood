@@ -1,7 +1,7 @@
 // Checks everything in this folder. Run: node content/check.mjs
 import { readFileSync, readdirSync } from 'node:fs';
 import { notAmerican, voiceNotAmerican } from './american.mjs';
-import { badInTiles, chainTry, keptStarts, spellingTries, wrongStart, wrongWithLine, wrongWithTry } from './kind-words.mjs';
+import { badInTiles, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWithLine, wrongWithTry } from './kind-words.mjs';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
@@ -18,6 +18,8 @@ const patterns = readdirSync(new URL('patterns/', import.meta.url))
 const problems = [];
 // A word's spellings, without the slashes between its beats. The bar between two whole words stays.
 const partsOf = (word) => words[word]?.split(' ').filter((part) => part !== '/');
+// *Is* is taught by itself, and *isn't* is built on it.
+const hasParts = (word) => Boolean(words[word]) || trickyWords.some((one) => one.word === word);
 const expect = (ok, message) => ok || problems.push(message);
 const letters = (part) => part.split(':')[0].replace('+', '');
 const tokens = (text) => text.toLowerCase().replace(/[.,!?]/g, '').split(/\s+/);
@@ -45,7 +47,7 @@ function splitLike(word) {
   const parts = words[word]?.split(' ') ?? [];
   const at = parts.lastIndexOf('/');
   if (at < 0 || parts[at - 1].endsWith(':uh')) return undefined;
-  const isVowel = (part) => /^[aeiou]/.test(part) || part.startsWith('y:');
+  const isVowel = (part) => /^\+?[aeiou]/.test(part) || part.startsWith('y:');
   return isVowel(parts[at - 1]) || isVowel(parts[at + 1]) ? 'tiger' : 'rabbit';
 }
 
@@ -90,7 +92,7 @@ function changes(a, b) {
 }
 
 // Letters a child may fairly pick for the same sound. "noze" is right by ear, so *nose* must not offer a z.
-const soundsLike = { igh: ['y', 'e'], y: ['i', 'e'], oo: ['u', 'e'], or: ['e', 'a', 'u'], ore: ['a', 'u'], oar: ['e', 'u'], er: ['i', 'u', 'o'], ir: ['e', 'u', 'o'], ur: ['e', 'i', 'o'], c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'], ee: ['a'], ea: ['e'], ai: ['y', 'e'], ay: ['i', 'e'], oa: ['w', 'e'], oe: ['w', 'a'], a: ['o'] };
+const soundsLike = { le: ['e', 'a', 'o', 'u', 'i'], air: ['e', 'y'], are: ['i', 'y'], ear: ['i', 'y'], eer: ['a', 'i', 'y'], kn: ['g'], gn: ['k'], wr: ['h'], igh: ['y', 'e'], y: ['i', 'e'], oo: ['u', 'e'], or: ['e', 'a', 'u'], ore: ['a', 'u'], oar: ['e', 'u'], er: ['i', 'u', 'o'], ir: ['e', 'u', 'o'], ur: ['e', 'i', 'o'], c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'], ee: ['a'], ea: ['e'], ai: ['y', 'e'], ay: ['i', 'e'], oa: ['w', 'e'], oe: ['w', 'a'], a: ['o'] };
 // One more letter that makes another word with the same sound. *Red* must not offer an a, because *read* is right by ear.
 const addedLetter = {
   be: 'e', born: 'e', boy: 'u', by: 'eu', cord: 'h', for: 'eu', him: 'n', hole: 'w', in: 'n', jam: 'b', led: 'a', new: 'k', night: 'k', not: 'k',
@@ -98,12 +100,48 @@ const addedLetter = {
 };
 // After an s, p, t and k are said like b, d and g: *spell* sounds like "sbell".
 const afterS = { p: 'b', t: 'd', k: 'g', c: 'g', ck: 'g' };
-const endings = ['es', 'ed', 'ing'];
+// And between two vowels, where Americans say t and d alike.
+const between = { t: 'd', tt: 'd', d: 't', dd: 't' };
+// In *c or k* the spare is always the other letter, so this one cannot change.
+// The owner chose the l for *ready*.
+const mayBuild = { cub: 'buck', ready: 'lard' };
+// Its letters sound like a rude word with a k or a d put in twice, so it is read and never spelled.
+const neverSpelled = ['kid'];
+const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'ness', "n't", "'m", "'s", "'re", "'ll"];
+// Parts that go on the front as one move.
+const beginnings = ['un', 'dis', 're'];
+// Letters that say something else in just a few words, so they have no pattern of their own. Only these words may use them.
+const rareParts = {
+  'au:a': ['laugh', 'laughs', 'laughing'], 'ou:u': ['rough', 'tough', 'enough'], 'ou:oo': ["you'll"], 'ou:uu': ["you're"], 'ar:air': ['character'],
+  'a:u': ["wasn't"], 'oe:u': ["doesn't"], 'oul:uu': ["couldn't", "wouldn't"], 'are:ar': ["aren't"], 'ey:e': ["they're"], 'ey:ay': ["they'll"],
+  'o:u': ['colorful', 'stomach'], 'u:uu': ['full'], 'I:igh': ["I'm", "I'll"], 've:v': ["haven't", 'sleeveless'],
+};
+const isRare = (word, part) => Boolean(rareParts[part]?.includes(word));
+// *Aren't* is built on *are*, which a child already knows how to spell.
+const onTrickyWord = (word) => trickyWords.some((one) => endings.some((end) => word.toLowerCase() === one.word.toLowerCase() + end));
+/** Whether a word is the one before it with an ending, and the change that ending brings: *hop, hopping*, *ride, riding* and *puppy, puppies*. */
+const withEnding = (before, word) => endings.some((end) => word === before + end || word === before + before.at(-1) + end
+  || (before.endsWith('e') && word === before.slice(0, -1) + end) || (before.endsWith('y') && word === `${before.slice(0, -1)}i${end}`));
 function alsoRight(word) {
   return (partsOf(word) ?? []).flatMap((part, i, parts) => {
     const [, sound] = part.split(':');
     const spelling = letters(part);
     if (i && letters(parts[i - 1]) === 's' && afterS[spelling]) return [afterS[spelling], ...(soundsLike[spelling] ?? [])];
+    // Between two vowels an American t is a quick d: *eating*, *little*, *party*, *brighter*. A double letter may be two parts.
+    // The t of *kitten* is not said that way.
+    // The e of a split vowel is silent, as in *gate*.
+    if (between[spelling] && !(i && letters(parts[i - 1]).includes('_'))) {
+      // The e of a split vowel comes after the next part, and the line between two beats is no letter.
+      const at = parts.slice(0, i).reduce((sum, one, n) => sum + (one === '|' ? 0 : letters(one).includes('_') ? (n < i - 1 ? 2 : 1) : letters(one).length), 0);
+      const before = word.slice(0, at).replace(/(t|d)$/, spelling.length === 1 && word[at - 1] === spelling ? '' : '$1');
+      const after = word.slice(at + spelling.length).replace(/^(t|d)/, spelling.length === 1 && word[at + 1] === spelling ? '' : '$1');
+      if (/([aeiouywr]|gh)$/.test(before) && /^([aeiouy]|le)/.test(after) && after !== 'en') return [between[spelling], ...(soundsLike[spelling] ?? [])];
+    }
+    // *Tape* with an i is *taip*, and *note* with an a is *noat*. Both sound right.
+    if (spelling === 'a_e' || (spelling === 'a' && sound === 'ay')) return ['i', 'y'];
+    if (spelling === 'au' && sound !== 'a') return ['w'];
+    if (spelling === 'aw') return ['u'];
+    if (spelling === 'o_e') return ['a'];
     // Many people say *hall* with the o of *doll*.
     if (spelling === 'a' && sound !== 'aw') return [];
     if (spelling === 'ow' && sound === 'oh') return ['e', 'a', 'u'];
@@ -134,7 +172,7 @@ for (const p of patterns) {
   // In a long word a vowel can say its name before the split, and go soft in the other beat.
   if (p.splitsWords) ['a:ay', 'e:ee', 'i:igh', 'o:oh', 'u:you', 'a:uh', 'e:uh', 'i:uh', 'o:uh'].forEach((part) => taught.add(part));
   for (const g of p.graphemes.flatMap((grapheme) => grapheme.split(' '))) [g, ...p.sounds.map((sound) => `${g}:${sound}`)].forEach((part) => taught.add(part));
-  const known = (word) => partsOf(word)?.every((part) => ['se:s', 'e:uh', 'i:uh', 'a:i', 'ffe:f'].includes(part) || part === 's:z' || taught.has(part));
+  const known = (word) => partsOf(word)?.every((part) => ['se:s', 'e:uh', 'i:uh', 'a:i', 'ffe:f'].includes(part) || isRare(word, part) || part === 's:z' || taught.has(part));
 
   expect(new Set(p.words).size === p.words.length, `${p.id}: a word is listed twice`);
   for (const word of p.words) {
@@ -143,25 +181,26 @@ for (const p of patterns) {
   }
   for (const { start, steps } of p.chains) {
     [start, ...steps.map((step) => step.word)].forEach((word, i, chain) => {
-      expect(words[word], `${p.id}: chain word ${word} has no parts`);
-      const isEnding = endings.some((end) => word === chain[i - 1] + end || word + end === chain[i - 1])
+      expect(hasParts(word), `${p.id}: chain word ${word} has no parts`);
+      const isEnding = (i && (withEnding(chain[i - 1], word) || withEnding(word, chain[i - 1])))
+        || beginnings.some((part) => word === part + chain[i - 1])
         || (p.joinsWords && Boolean(joinedTo(chain[i - 1], word)));
       if (i) expect(isEnding || changes(chain[i - 1], word) === 1, `${p.id}: ${chain[i - 1]} to ${word} is not one letter`);
     });
     steps.forEach(({ word, decoy }, i) => {
       const before = i ? steps[i - 1].word : start;
       const put = [...word].find((letter, at) => letter !== before[at]);
-      expect(p.choosesSpelling || !((soundsLike[put]?.includes(decoy) || afterS[put] === decoy) && alsoRight(word).includes(decoy)), `${p.id}: ${decoy} could be right by ear in ${word}`);
+      expect(p.choosesSpelling || !((soundsLike[put]?.includes(decoy) || afterS[put] === decoy || between[put] === decoy) && alsoRight(word).includes(decoy)), `${p.id}: ${decoy} could be right by ear in ${word}`);
     });
   }
   for (const { word, others } of p.closeWords?.sets ?? []) {
     const all = [word, ...others];
     expect(others.length === 2 || others.length === 3, `${p.id}: ${word} needs two or three close words`);
     expect(new Set(all).size === all.length, `${p.id}: a close word for ${word} is there twice`);
-    for (const one of all) expect(words[one], `${p.id}: close word ${one} has no parts`);
+    for (const one of all) expect(hasParts(one), `${p.id}: close word ${one} has no parts`);
   }
   for (const { word, other } of p.pairs) {
-    expect(words[word] && words[other], `${p.id}: ${word} or ${other} has no parts`);
+    expect(hasParts(word) && hasParts(other), `${p.id}: ${word} or ${other} has no parts`);
   }
   for (const { word, tiles } of p.spelling) {
     const left = spareTiles(word, tiles);
@@ -174,6 +213,8 @@ for (const p of patterns) {
     expect(!own, `${p.id}: the ${own} in ${word} could be right by ear after the s, so read it but do not spell it`);
     expect(!left.some((tile) => addedLetter[word]?.includes(tile)), `${p.id}: with its spare letter, ${word} makes another word with the same sound`);
     expect(!tiles.join('').startsWith(word), `${p.id}: the tiles for ${word} already spell it`);
+    const odd = onTrickyWord(word) ? undefined : partsOf(word)?.find((part) => isRare(word, part) && !taught.has(part));
+    expect(!odd, `${p.id}: ${word} is spelled, but nobody has taught its ${odd?.split(':')[0]}`);
   }
 
   // The step shows the pattern's own example first.
@@ -194,7 +235,7 @@ for (const p of patterns) {
 
   if (p.teaching) {
     const { makes, why, breakers } = p.teaching;
-    for (const { word, from } of makes) expect(words[word] && uses(p, word) && (!from || words[from]), `${p.id}: ${from ?? 'the gap'} to ${word} does not make the pattern`);
+    for (const { word, from } of makes) expect(words[word] && uses(p, word) && (!from || hasParts(from)), `${p.id}: ${from ?? 'the gap'} to ${word} does not make the pattern`);
     const inPairs = p.pairs.flatMap(({ word, other }) => [word, other]);
     expect(inPairs.every((word) => why[word]) && Object.keys(why).every((word) => inPairs.includes(word)), `${p.id}: "why" does not have exactly the words of the pairs`);
     const shown = [...Object.keys(breakers?.words ?? {}), ...(p.otherSound?.words ?? [])];
@@ -257,6 +298,9 @@ for (const p of patterns) {
     if (spare) spellingTries(word, spare, partner).forEach((made) => tryOut(made, `the spare ${spare} for ${word}`));
     const read = spare && badInTiles(word, spare, tiles);
     expect(!read, `${p.id}: the tiles for ${word} can be read as a bad word`);
+    expect(!neverSpelled.includes(word), `${p.id}: ${word} is for reading and not for spelling`);
+    const built = spare && plainlyBuilt(spare, tiles);
+    expect(!built || built === mayBuild[word], `${p.id}: the tiles for ${word} can be put in order as a bad word, with the spare ${spare}`);
   }
 }
 
@@ -311,6 +355,8 @@ for (const { word, parts } of trickyWords) {
     expect(!wrong, `${word}: the spare ${spare} makes ${made} (${wrong})`);
   }
   expect(!badInTiles(word, spare, tiles), `${word}: the tiles can be read as a bad word`);
+  const built = builtWithSpare(spare, tiles) ?? plainlyBuilt(spare, tiles);
+  expect(!built || mayBuild[word] === built, `${word}: with the spare ${spare}, the tiles can build ${built}`);
 }
 for (const { word } of practice) expect(tricky.has(word.toLowerCase()), `${word}: is in tricky-word-practice.json but is not a tricky word`);
 

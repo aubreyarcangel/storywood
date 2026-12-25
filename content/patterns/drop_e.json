@@ -1,0 +1,925 @@
+{
+  "id": "drop_e",
+  "approval": "approved",
+  "order": 57,
+  "grade": "2",
+  "label": "hoping",
+  "spokenName": "Magic e goes away.",
+  "clearing": "word-endings",
+  "example": "hoping",
+  "graphemes": [
+    "o p +i +ng",
+    "a k +i +ng",
+    "a t +i +ng",
+    "a v +i +ng",
+    "a c +i +ng",
+    "i d +i +ng",
+    "i v +i +ng",
+    "i k +i +ng",
+    "i l +i +ng",
+    "i n +i +ng",
+    "o k +i +ng",
+    "a p +i +ng"
+  ],
+  "source": "Spell Book, where the owner approved it. New here: waking, racing, gliding, diving, biking, hiking, shining, joking, the word pairs, the chains, the starting check and the sentences",
+  "lesson": {
+    "lines": [
+      "A word with magic e drops the e before i, n, g: hope, hoping."
+    ],
+    "words": [
+      "hoping",
+      "riding",
+      "baking"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "riding",
+        "letters": "ing",
+        "put": "The magic e goes away. Drag i, n, g to the end."
+      },
+      {
+        "word": "smiling",
+        "letters": "ing",
+        "put": "The magic e goes away. Drag i, n, g to the end."
+      }
+    ],
+    "hint": "The magic e goes away before i, n, g.",
+    "why": {
+      "hoping": "It has just one p, so the o says its name.",
+      "hopping": "The p is doubled, so the o says ah.",
+      "taping": "It has just one p, so the a says its name.",
+      "tapping": "The p is doubled, so the a says aaa.",
+      "riding": "The magic e is gone, and i, n, g is added.",
+      "baking": "The magic e is gone, and i, n, g is added.",
+      "ride": "It still has its magic e.",
+      "bake": "It still has its magic e."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "oh",
+    "p",
+    "i",
+    "ng",
+    "ay",
+    "k",
+    "t",
+    "v",
+    "s",
+    "igh",
+    "d",
+    "l",
+    "n"
+  ],
+  "words": [
+    "hoping",
+    "making",
+    "taking",
+    "baking",
+    "waking",
+    "skating",
+    "waving",
+    "racing",
+    "riding",
+    "hiding",
+    "sliding",
+    "gliding",
+    "diving",
+    "biking",
+    "hiking",
+    "smiling",
+    "shining",
+    "joking"
+  ],
+  "pairs": [
+    {
+      "word": "hoping",
+      "other": "hopping"
+    },
+    {
+      "word": "taping",
+      "other": "tapping"
+    },
+    {
+      "word": "riding",
+      "other": "ride"
+    },
+    {
+      "word": "baking",
+      "other": "bake"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "hoping",
+        "others": [
+          "hopping",
+          "hope",
+          "helping"
+        ]
+      },
+      {
+        "word": "riding",
+        "others": [
+          "ride",
+          "hiding",
+          "ringing"
+        ]
+      },
+      {
+        "word": "baking",
+        "others": [
+          "bake",
+          "taking",
+          "picking"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "ride",
+      "steps": [
+        {
+          "word": "riding",
+          "decoy": "ding"
+        },
+        {
+          "word": "hiding",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "hope",
+      "steps": [
+        {
+          "word": "hoping",
+          "decoy": "ping"
+        }
+      ]
+    },
+    {
+      "start": "hopping",
+      "steps": [
+        {
+          "word": "hoping",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "bake",
+      "steps": [
+        {
+          "word": "baking",
+          "decoy": "ting"
+        },
+        {
+          "word": "taking",
+          "decoy": "v"
+        }
+      ]
+    },
+    {
+      "start": "hike",
+      "steps": [
+        {
+          "word": "hiking",
+          "decoy": "ting"
+        },
+        {
+          "word": "biking",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "smile",
+      "steps": [
+        {
+          "word": "smiling",
+          "decoy": "ling"
+        }
+      ]
+    },
+    {
+      "start": "wave",
+      "steps": [
+        {
+          "word": "waving",
+          "decoy": "ving"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "hoping",
+      "tiles": [
+        "g",
+        "o",
+        "i",
+        "k",
+        "n",
+        "p",
+        "h"
+      ]
+    },
+    {
+      "word": "making",
+      "tiles": [
+        "a",
+        "g",
+        "m",
+        "n",
+        "b",
+        "k",
+        "i"
+      ]
+    },
+    {
+      "word": "taking",
+      "tiles": [
+        "g",
+        "t",
+        "a",
+        "i",
+        "k",
+        "v",
+        "n"
+      ]
+    },
+    {
+      "word": "baking",
+      "tiles": [
+        "i",
+        "b",
+        "k",
+        "a",
+        "n",
+        "g",
+        "t"
+      ]
+    },
+    {
+      "word": "waving",
+      "tiles": [
+        "w",
+        "g",
+        "v",
+        "l",
+        "n",
+        "i",
+        "a"
+      ]
+    },
+    {
+      "word": "riding",
+      "tiles": [
+        "i",
+        "b",
+        "g",
+        "i",
+        "d",
+        "n",
+        "r"
+      ]
+    },
+    {
+      "word": "hiding",
+      "tiles": [
+        "d",
+        "g",
+        "f",
+        "n",
+        "i",
+        "i",
+        "h"
+      ]
+    },
+    {
+      "word": "sliding",
+      "tiles": [
+        "b",
+        "g",
+        "d",
+        "i",
+        "s",
+        "l",
+        "n",
+        "i"
+      ]
+    },
+    {
+      "word": "gliding",
+      "tiles": [
+        "i",
+        "g",
+        "v",
+        "n",
+        "g",
+        "i",
+        "l",
+        "d"
+      ]
+    },
+    {
+      "word": "diving",
+      "tiles": [
+        "i",
+        "d",
+        "m",
+        "n",
+        "g",
+        "i",
+        "v"
+      ]
+    },
+    {
+      "word": "biking",
+      "tiles": [
+        "g",
+        "k",
+        "i",
+        "b",
+        "i",
+        "v",
+        "n"
+      ]
+    },
+    {
+      "word": "hiking",
+      "tiles": [
+        "k",
+        "n",
+        "h",
+        "i",
+        "i",
+        "g",
+        "p"
+      ]
+    },
+    {
+      "word": "smiling",
+      "tiles": [
+        "s",
+        "n",
+        "b",
+        "m",
+        "l",
+        "g",
+        "i",
+        "i"
+      ]
+    },
+    {
+      "word": "shining",
+      "tiles": [
+        "i",
+        "i",
+        "n",
+        "s",
+        "d",
+        "n",
+        "h",
+        "g"
+      ]
+    },
+    {
+      "word": "joking",
+      "tiles": [
+        "j",
+        "d",
+        "i",
+        "o",
+        "k",
+        "g",
+        "n"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "drop_e-1",
+      "approval": "approved",
+      "text": "The chimp is riding a bike.",
+      "pattern": "drop_e",
+      "patternWords": [
+        "riding"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "i_e",
+        "end-blends",
+        "ing_end",
+        "drop_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "chimp-can-ride-bike"
+      },
+      "wrong": [
+        {
+          "from": "chimp",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-ride-bike"
+          }
+        },
+        {
+          "from": "riding",
+          "to": "hiding",
+          "picture": {
+            "kind": "drawn",
+            "id": "chimp-can-hide-bike"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "chimp-can-ride-kite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drop_e-2",
+      "approval": "approved",
+      "text": "The magpie is baking a pie.",
+      "pattern": "drop_e",
+      "patternWords": [
+        "baking"
+      ],
+      "needs": [
+        "short-a",
+        "ing_end",
+        "joined",
+        "ie",
+        "drop_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "magpie-can-bake-pie"
+      },
+      "wrong": [
+        {
+          "from": "magpie",
+          "to": "mouse",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-can-bake-pie"
+          }
+        },
+        {
+          "from": "baking",
+          "to": "eating",
+          "picture": {
+            "kind": "drawn",
+            "id": "magpie-can-eat-pie"
+          }
+        },
+        {
+          "from": "pie",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "magpie-can-bake-cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drop_e-3",
+      "approval": "approved",
+      "text": "The robot and the pig are skating.",
+      "pattern": "drop_e",
+      "patternWords": [
+        "skating"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ing_end",
+        "tiger",
+        "drop_e"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "robot-and-pig-are-skating"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "rabbit",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-and-pig-are-skating"
+          }
+        },
+        {
+          "from": "pig",
+          "to": "puppy",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-and-puppy-are-skating"
+          }
+        },
+        {
+          "from": "skating",
+          "to": "singing",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-and-pig-are-singing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drop_e-4",
+      "approval": "approved",
+      "text": "The mouse is waving at the bee.",
+      "pattern": "drop_e",
+      "patternWords": [
+        "waving"
+      ],
+      "needs": [
+        "short-a",
+        "ou",
+        "ee",
+        "ing_end",
+        "drop_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-is-waving-at-bee"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "moose",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-is-waving-at-bee"
+          }
+        },
+        {
+          "from": "waving",
+          "to": "winking",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-is-winking-at-bee"
+          }
+        },
+        {
+          "from": "bee",
+          "to": "bird",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-is-waving-at-bird"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drop_e-5",
+      "approval": "approved",
+      "text": "The seal is diving in the pool.",
+      "pattern": "drop_e",
+      "patternWords": [
+        "diving"
+      ],
+      "needs": [
+        "short-vowels",
+        "ea",
+        "ing_end",
+        "oo",
+        "drop_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "seal-is-diving-in-pool"
+      },
+      "wrong": [
+        {
+          "from": "seal",
+          "to": "sheep",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-is-diving-in-pool"
+          }
+        },
+        {
+          "from": "diving",
+          "to": "waving",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-is-waving-in-pool"
+          }
+        },
+        {
+          "from": "pool",
+          "to": "tub",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-is-diving-in-tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drop_e-6",
+      "approval": "approved",
+      "text": "The goat is sliding down the hill.",
+      "pattern": "drop_e",
+      "patternWords": [
+        "sliding"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "ff",
+        "oa",
+        "ing_end",
+        "drop_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-is-sliding-down-hill"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "goose",
+          "picture": {
+            "kind": "drawn",
+            "id": "goose-is-sliding-down-hill"
+          }
+        },
+        {
+          "from": "sliding",
+          "to": "running",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-is-running-down-hill"
+          }
+        },
+        {
+          "from": "hill",
+          "to": "path",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-is-sliding-down-path"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drop_e-7",
+      "approval": "approved",
+      "text": "The cub is biking to the lake.",
+      "pattern": "drop_e",
+      "patternWords": [
+        "biking"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ing_end",
+        "drop_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cub-is-biking-to-lake"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "crab",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-is-biking-to-lake"
+          }
+        },
+        {
+          "from": "biking",
+          "to": "hiking",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-is-hiking-to-lake"
+          }
+        },
+        {
+          "from": "lake",
+          "to": "cave",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-is-biking-to-cave"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drop_e-8",
+      "approval": "approved",
+      "text": "The tiger and the rabbit are racing to the tree.",
+      "pattern": "drop_e",
+      "patternWords": [
+        "racing"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ee",
+        "ing_end",
+        "er",
+        "soft_c",
+        "rabbit",
+        "tiger",
+        "drop_e"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "are",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "tiger-and-rabbit-are-racing-to-tree"
+      },
+      "wrong": [
+        {
+          "from": "tiger",
+          "to": "turkey",
+          "picture": {
+            "kind": "drawn",
+            "id": "turkey-and-rabbit-are-racing-to-tree"
+          }
+        },
+        {
+          "from": "rabbit",
+          "to": "robot",
+          "picture": {
+            "kind": "drawn",
+            "id": "tiger-and-robot-are-racing-to-tree"
+          }
+        },
+        {
+          "from": "racing",
+          "to": "waving",
+          "picture": {
+            "kind": "drawn",
+            "id": "tiger-and-rabbit-are-waving-to-tree"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drop_e-9",
+      "approval": "approved",
+      "text": "The cook is making a cake.",
+      "pattern": "drop_e",
+      "patternWords": [
+        "making"
+      ],
+      "needs": [
+        "a_e",
+        "ing_end",
+        "oobook",
+        "drop_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cook-is-making-cake"
+      },
+      "wrong": [
+        {
+          "from": "cook",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-is-making-cake"
+          }
+        },
+        {
+          "from": "making",
+          "to": "eating",
+          "picture": {
+            "kind": "drawn",
+            "id": "cook-is-eating-cake"
+          }
+        },
+        {
+          "from": "cake",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "cook-is-making-kite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drop_e-10",
+      "approval": "approved",
+      "text": "The bird is making a nest.",
+      "pattern": "drop_e",
+      "patternWords": [
+        "making"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "ing_end",
+        "er",
+        "drop_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bird-is-making-nest"
+      },
+      "wrong": [
+        {
+          "from": "bird",
+          "to": "bee",
+          "picture": {
+            "kind": "drawn",
+            "id": "bee-is-making-nest"
+          }
+        },
+        {
+          "from": "making",
+          "to": "painting",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-is-painting-nest"
+          }
+        },
+        {
+          "from": "nest",
+          "to": "net",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-is-making-net"
+          }
+        }
+      ]
+    }
+  ]
+}

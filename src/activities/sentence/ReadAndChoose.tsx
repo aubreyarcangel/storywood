@@ -4,7 +4,6 @@ import { NextButton } from '../../ui/NextButton'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { useAskAgain } from '../../ui/useAskAgain'
-import { useSettled } from '../../ui/useSettled'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { sentenceLines as lines } from '../../content/lines'
@@ -53,8 +52,6 @@ export function ReadAndChoose({ round, onPlay, onNext, onSilly }: Props) {
 }
 
 function Pictures({ round, onPlay }: Pick<Props, 'round' | 'onPlay'>) {
-  // They appear where "I read it!" was, so its second tap must not pick one.
-  const settled = useSettled()
   const { phase, choices, faded } = round
   useAskAgain(() => say(sayLine(lines.whichPicture)), phase === 'done')
   const help = helpFor(round)
@@ -77,7 +74,7 @@ function Pictures({ round, onPlay }: Pick<Props, 'round' | 'onPlay'>) {
             key={choice.meaning}
             className={classes.filter(Boolean).join(' ')}
             aria-label={choice.meaning}
-            disabled={!settled || faded.includes(i) || phase === 'done'}
+            disabled={faded.includes(i) || phase === 'done'}
             onClick={() => onPlay({ type: 'pick', choice: i })}
           >
             <ScenePicture picture={choice.picture} standIn={!allMade} />

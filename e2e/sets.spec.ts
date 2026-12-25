@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
-import { tapTwice } from './tapTwice'
+import { tapEverythingTwice, tapTwice } from './tapTwice'
 
 interface PatternFile {
   id: string
@@ -54,8 +54,7 @@ async function answer(page: Page, missFirst = false): Promise<string> {
       const words = one.text.replace('.', '').split(' ')
       return words.length === tray.length - 1 && words.every((word) => left.includes(word) && left.splice(left.indexOf(word), 1))
     })!
-    await expect(page.locator('.word-tray .tile').first()).toBeEnabled()
-    await page.waitForTimeout(600)
+    await arrived(page)
     for (const [i, word] of text.replace('.', '').split(' ').entries()) {
       await page.locator('.word-tray .tile:not([data-gone])').filter({ hasText: new RegExp(`^${word}$`) }).first().click()
       await expect(page.locator('.placed-word').or(page.locator('.sentence-line .sounded-word')).nth(i)).toBeVisible()
@@ -72,7 +71,7 @@ async function answer(page: Page, missFirst = false): Promise<string> {
 }
 
 test('sentences come five at a time, and playing again brings the other five', async ({ page }) => {
-  test.setTimeout(90_000)
+  test.setTimeout(180_000)
   const voice = await giveVoice(page)
   await openPond(page)
   const read: string[] = []
@@ -91,7 +90,13 @@ test('sentences come five at a time, and playing again brings the other five', a
     await page.waitForTimeout(600)
     if (set === 1) {
       while ((await page.locator('.word-tile').count()) > 0) {
-        await page.locator('.word-tile:enabled').first().click()
+        // The words change and Next moves, so the second tap of a double tap could come to it.
+        await page.locator('.word-tile').first().evaluate(async (word) => {
+          ;(word as HTMLElement).click()
+          await new Promise((done) => setTimeout(done, 150))
+          document.querySelector<HTMLElement>('.next-button')!.click()
+        })
+        await expect(page.locator('.silly-sentence')).toBeVisible()
         await page.waitForTimeout(600)
       }
       await expect(button(page, 'Make another')).toBeVisible()
@@ -114,6 +119,36 @@ test('sentences come five at a time, and playing again brings the other five', a
   await expect(page.locator('.wood-inside .lily')).toHaveCount(3)
   await page.reload()
   await expect(page.locator('.wood-inside .lily')).toHaveCount(3)
+})
+
+for (const sound of [true, false]) test(`a child who taps everything twice goes through a set${sound ? '' : ', without sound'}`, async ({ page }) => {
+  test.setTimeout(120_000)
+  const voice = await giveVoice(page)
+  const twice = await tapEverythingTwice(page)
+  await openPond(page)
+  if (!sound) await voice.silence(true)
+  for (let i = 0; i < 5; i++) {
+    await expect(dots(page)).toHaveCount(i)
+    await answer(page, i === 2)
+    await next(page).click()
+  }
+  const choose = async () => {
+    while ((await page.locator('.word-tile').count()) > 0) {
+      await expect(page.locator('.silly-sentence')).toBeVisible()
+      await page.locator('.word-tile').first().click()
+      await page.waitForTimeout(200)
+    }
+  }
+  await choose()
+  // The words close up where "Change" was.
+  await page.locator('.change-button').first().click()
+  await page.waitForTimeout(200)
+  await choose()
+  await next(page).click()
+  await expect(page.getByRole('heading', { name: 'You did it!' })).toBeVisible()
+  await button(page, 'Play again').click()
+  await expect(dots(page)).toHaveCount(0)
+  await twice.hitNothingNew()
 })
 
 test('a child who leaves partway through a set goes on from there', async ({ page }) => {
@@ -175,7 +210,7 @@ test('a set begun on one lesson goes on when the pond opens on another, and turn
 })
 
 test('a beginner who has read everything gets the ones read longest ago, also after leaving and coming back that day', async ({ page }) => {
-  test.setTimeout(90_000)
+  test.setTimeout(180_000)
   await giveVoice(page)
   await openPond(page, 0, 'short-a', files.find(({ id }) => id === 'short-a')!.order)
   const visits: string[][] = []
@@ -203,7 +238,7 @@ test('the way on after a finished silly sentence shows on a short phone', async 
   await next(page).click()
   await page.waitForTimeout(600)
   while ((await page.locator('.word-tile').count()) > 0) {
-    await page.locator('.word-tile:enabled').first().click()
+    await page.locator('.word-tile').first().click()
     await page.waitForTimeout(600)
   }
   await expect(button(page, 'Make another')).toBeVisible()

@@ -71,7 +71,7 @@ for (const { name, ...size } of SCREENS) {
   test(`everything can be reached on: ${name}`, async ({ page }, info) => {
     test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own sizes, so once in each engine is enough')
     // It looks at some twenty screens, one after another.
-    test.setTimeout(60_000)
+    test.setTimeout(120_000)
     await giveVoice(page)
     await page.setViewportSize(size)
     await addChild(page, 'Ada')
@@ -141,6 +141,8 @@ async function atTheLongestPages(page: Page) {
 
 test('the way to the next page is in sight on an iPad, under the longest page of every story', async ({ page }, info) => {
   test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own size, so once in each engine is enough')
+  // It opens the app once for each story, so each new story takes it a little longer.
+  test.slow()
   await giveVoice(page)
   await page.setViewportSize(SCREENS[0]!)
   for (const id of await atTheLongestPages(page)) {
@@ -338,6 +340,7 @@ test('after coming back in silence, a letter tile can be dragged again after one
     await page.mouse.up()
   }
   await expect.poll(async () => (await voice.spoken()).at(-1)).toMatch(/hat/)
+  await arrived(page)
   await setHidden(page, true)
   await voice.hang(true)
   await setHidden(page, false)

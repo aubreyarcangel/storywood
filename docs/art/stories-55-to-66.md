@@ -90,12 +90,12 @@ The Big Trade. A sunny green meadow with a small fair: colored flags and one ope
 
 No Knocking!. A cottage garden with a green maple gate as high as the otter's chin, and a low fence. On the gate hangs one thick, round wreath of green leaves and small yellow flowers: no red berries, no ribbon and nothing about a holiday. The sign is a big plain maple board, and always seen from behind or from the side, so that no writing shows. The gnat is as big as the otter's head, so that it can hold the sign and shows well. Until page 8 only the tip of the wren's short brown tail sticks out of the wreath.
 - stories/no-knocking-1.png: seen from behind the gate: the gnat hangs the big sign on it, next to the wreath. The tip of the tail sticks out of the leaves.
-- stories/no-knocking-2.png: the otter, with a ball of red yarn under one arm, stops with the other hand just short of the gate and looks at the sign.
+- stories/no-knocking-2.png: the otter, with a ball of blue yarn under one arm, stops with the other hand just short of the gate and looks at the sign.
 - stories/no-knocking-3.png: the gnat sits on top of the gate with one foot at its lips and winks at the otter, who grins.
 - stories/no-knocking-4.png: the farmer, the goat, comes to the gate with one chunky gray wrench and stops to look at the sign. The otter, sitting on the grass, points at it and smiles.
-- stories/no-knocking-5.png: the goat sits on the grass. Beside it the otter, with the red yarn on its knees, knits a long red scarf with two thick maple needles. The gnat sits on top of the gate.
+- stories/no-knocking-5.png: the goat sits on the grass. Beside it the otter, with the blue yarn on its knees, knits a long blue scarf with two thick maple needles. The gnat sits on top of the gate.
 - stories/no-knocking-6.png: large and close: the goat and the otter look at each other with wide, curious eyes and smiles. The goat's front feet are in its lap, and the otter's hands hold the knitting.
 - stories/no-knocking-7.png: the gnat beams and points at the wreath on the gate. The otter and the goat lean in to look.
 - stories/no-knocking-8.png: large and close: in the leaves of the wreath is a small, soft nest. The tiny brown wren sits on its edge beside three speckled eggs, and looks at them, delighted.
 - stories/no-knocking-9.png: large and close: three fluffy baby wrens sit in the nest in their open eggshells, with their beaks open in a happy cheep. The wren spreads its wings for joy.
-- stories/no-knocking-10.png: the long red scarf is wrapped around the wreath and tied in a knot below, and the nest is open at the top with the wren and the three baby wrens in it. The gnat holds up a new sign, turned away from us. The otter and the goat smile at the wrens.
+- stories/no-knocking-10.png: the long blue scarf is wrapped around the wreath and tied in a knot below, and the nest is open at the top with the wren and the three baby wrens in it. The gnat holds up a new sign, turned away from us. The otter and the goat smile at the wrens.

@@ -33,6 +33,7 @@ VOWELS = {
     'uh': ('ˈʌ', 0.75), 'uu': ('ˈʊt', 0.75), 'ay': ('ˈA', 0.75), 'ee': ('ˈi', 0.75), 'igh': ('ˈI', 0.75), 'oh': ('ˈO', 0.75),
     'you': ('jˈu', 0.88), 'oo': ('ˈu', 0.88), 'ow': ('ˈW', 0.75), 'oy': ('ˈYt', 0.75), 'aw': ('ˈɔ', 0.75), 'ar': ('ˈɑɹ', 0.75),
     'or': ('ˈɔɹ', 0.88), 'er': ('ˈɜɹ', 0.88),
+    'air': ('ˈɛɹ', 0.88), 'eer': ('ˈɪɹ', 0.88),
 }
 # Kokoro cannot say a consonant alone: asked for "sss" it says "uhs". So each one is cut out of speech, where it is said
 # cleanly: the phrase, where the consonant starts and ends in it (milliseconds), and how long to hold it (0: as it is).
@@ -45,6 +46,8 @@ TAKEN = {
     'n': ('fˈʌn nˈʌt.', 830, 1010, 450), 'ng': ('sˈɪŋ ˈɑn.', 805, 865, 450), 'l': ('bˈɛl lˈɪp.', 815, 880, 420),
     'r': ('kˈɑɹ ɹˈʌn.', 825, 885, 420), 'ks': ('bˈɑks.', 1035, 1240, 0), 'ch': ('mˈæʧ.', 1010, 1170, 0),
     'h': ('jˈɛs. hˈʌɡ.', 1235, 1312, 0),
+    # The end of *apple*. Alone, "ul" comes out as "oh".
+    'ul': ('ˈæpᵊl.', 930, 1180, 0),
     # Two or three sounds said fast, for the lines of the blend lessons only.
     'fr': ('fɹˈɑɡ.', 562, 795, 0), 'st': ('nˈɛst.', 915, 1180, 0), 'str': ('stɹˈɪŋ.', 575, 862, 0),
 }
@@ -68,6 +71,7 @@ OPENED = {
 WRITTEN = {
     'a': 'æ', 'e': 'ɛ', 'i': 'ɪ', 'o': 'ɑ', 'u': 'ʌ', 'uh': 'ʌ', 'ay': 'A', 'ee': 'i', 'igh': 'I', 'oh': 'O', 'you': 'ju', 'oo': 'u', 'uu': 'ʊ',
     'ow': 'W', 'oy': 'Y', 'aw': 'ɔ', 'ar': 'ɑɹ', 'or': 'ɔɹ', 'er': 'ɜɹ',
+    'air': 'ɛɹ', 'eer': 'ɪɹ', 'ul': 'ˈᵊl',
     'g': 'ɡ', 'j': 'ʤ', 'ng': 'ŋ', 'r': 'ɹ', 'y': 'j', 'sh': 'ʃ', 'ch': 'ʧ', 'th': 'θ', 'dh': 'ð', 'zh': 'ʒ',
 }
 
@@ -284,7 +288,7 @@ class Speaker:
             # "after yes 0.8": at that speed. The longest silence can be inside a word, before the k of "hook".
             return self.after_yes(phonemes, float(take.removeprefix('after yes ')), after_first_pause)
         if isinstance(take, dict):
-            return self.out_of_sentence(phonemes, take['ends'], take['speed'])
+            return self.out_of_sentence(phonemes, **take)
         for speed in [take] if take else WORD_SPEEDS:
             audio = np.asarray(self.kokoro.create(phonemes, voice=VOICE, speed=speed, is_phonemes=True)[0], dtype=np.float32)
             if take or not STARTS_WITHOUT_VOICE.match(phonemes) or clean_start(audio):
@@ -292,13 +296,14 @@ class Speaker:
         print('No clean start:', phonemes)
         return audio
 
-    def out_of_sentence(self, phonemes, sentence, speed):
-        """A word cut from the end of a sentence, for one that sounds like a robot on its own, as *age* did."""
-        whole = self.sentences(sentence)
+    def out_of_sentence(self, phonemes, ends, speed, early=0):
+        """A word cut from the end of the sentence `ends`, for one that sounds like a robot on its own, as *age* did. `early` is how many
+        seconds before its mark to cut, for a word whose first sound starts before it, such as the k of *keys*."""
+        whole = self.sentences(ends)
         if not whole.endswith(phonemes):
-            raise SystemExit(f'"{sentence}" does not end in {phonemes}: {whole}')
+            raise SystemExit(f'"{ends}" does not end in {phonemes}: {whole}')
         audio, places = self.timed.say(whole, speed)
-        return audio[int(places[len(whole) - len(phonemes)]):].astype(np.float32)
+        return audio[max(0, int(places[len(whole) - len(phonemes)] - early * RATE)):].astype(np.float32)
 
     def line(self, phonemes):
         """A line with a consonant in it, such as "The s says {z}.", is said in parts, with the recorded sound between."""

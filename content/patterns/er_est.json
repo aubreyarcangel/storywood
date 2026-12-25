@@ -1,0 +1,879 @@
+{
+  "id": "er_est",
+  "approval": "approved",
+  "order": 58,
+  "grade": "2",
+  "label": "-est",
+  "spokenName": "More, and the most.",
+  "clearing": "word-endings",
+  "example": "tallest",
+  "graphemes": [
+    "+er",
+    "+e +s +t"
+  ],
+  "source": "Spell Book, where the owner approved it. New here: higher, highest, brighter, brightest, softer, softest, sweeter, sweetest, kinder, kindest, older, oldest, two word pairs, the chains, the starting check and the sentences",
+  "lesson": {
+    "lines": [
+      "Add e, r for more, and e, s, t for the most: tall, taller, tallest.",
+      "Big has a short vowel and one letter at the end, so double the g: bigger, biggest."
+    ],
+    "words": [
+      "taller",
+      "tallest",
+      "bigger"
+    ]
+  },
+  "ruleBreakers": [
+    "good",
+    "better",
+    "best"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "tall",
+        "word": "taller",
+        "put": "Drag e and r to the end.",
+        "away": "Take e and r away."
+      },
+      {
+        "from": "tall",
+        "word": "tallest",
+        "put": "Drag e, s, t to the end."
+      }
+    ],
+    "hint": "Add e, r for more, and e, s, t for the most.",
+    "why": {
+      "taller": "It has e and r at the end, for more.",
+      "smaller": "It has e and r at the end, for more.",
+      "tallest": "It has e, s, t at the end, for the most.",
+      "fastest": "It has e, s, t at the end, for the most.",
+      "bigger": "The g is doubled, and e, r is added, for more.",
+      "small": "Nothing is added at the end.",
+      "fast": "Nothing is added at the end.",
+      "big": "Nothing is added at the end."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! Good does not add e, r or e, s, t. It changes: good, better, best. Tap each word to hear it.",
+      "words": {
+        "good": [],
+        "better": [],
+        "best": []
+      }
+    }
+  },
+  "sounds": [
+    "er",
+    "uh",
+    "s",
+    "t"
+  ],
+  "words": [
+    "taller",
+    "tallest",
+    "smaller",
+    "smallest",
+    "faster",
+    "fastest",
+    "bigger",
+    "biggest",
+    "higher",
+    "highest",
+    "brighter",
+    "brightest",
+    "softer",
+    "softest",
+    "sweeter",
+    "sweetest",
+    "kinder",
+    "kindest",
+    "older",
+    "oldest"
+  ],
+  "pairs": [
+    {
+      "word": "taller",
+      "other": "tallest"
+    },
+    {
+      "word": "small",
+      "other": "smaller"
+    },
+    {
+      "word": "fast",
+      "other": "fastest"
+    },
+    {
+      "word": "big",
+      "other": "bigger"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "taller",
+        "others": [
+          "tall",
+          "tallest",
+          "smaller"
+        ]
+      },
+      {
+        "word": "fastest",
+        "others": [
+          "fast",
+          "faster",
+          "first"
+        ]
+      },
+      {
+        "word": "bigger",
+        "others": [
+          "big",
+          "biggest"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "tall",
+      "steps": [
+        {
+          "word": "taller",
+          "decoy": "est"
+        }
+      ]
+    },
+    {
+      "start": "fast",
+      "steps": [
+        {
+          "word": "fastest",
+          "decoy": "er"
+        }
+      ]
+    },
+    {
+      "start": "small",
+      "steps": [
+        {
+          "word": "smaller",
+          "decoy": "est"
+        }
+      ]
+    },
+    {
+      "start": "big",
+      "steps": [
+        {
+          "word": "bigger",
+          "decoy": "est"
+        }
+      ]
+    },
+    {
+      "start": "old",
+      "steps": [
+        {
+          "word": "older",
+          "decoy": "est"
+        },
+        {
+          "word": "colder",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "kind",
+      "steps": [
+        {
+          "word": "kindest",
+          "decoy": "er"
+        }
+      ]
+    },
+    {
+      "start": "sweet",
+      "steps": [
+        {
+          "word": "sweetest",
+          "decoy": "er"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "taller",
+      "tiles": [
+        "t",
+        "l",
+        "l",
+        "r",
+        "a",
+        "e",
+        "b"
+      ]
+    },
+    {
+      "word": "tallest",
+      "tiles": [
+        "l",
+        "l",
+        "a",
+        "s",
+        "t",
+        "m",
+        "t",
+        "e"
+      ]
+    },
+    {
+      "word": "smaller",
+      "tiles": [
+        "l",
+        "l",
+        "r",
+        "a",
+        "m",
+        "e",
+        "k",
+        "s"
+      ]
+    },
+    {
+      "word": "faster",
+      "tiles": [
+        "s",
+        "t",
+        "f",
+        "e",
+        "r",
+        "w",
+        "a"
+      ]
+    },
+    {
+      "word": "fastest",
+      "tiles": [
+        "l",
+        "a",
+        "s",
+        "t",
+        "f",
+        "t",
+        "s",
+        "e"
+      ]
+    },
+    {
+      "word": "softer",
+      "tiles": [
+        "g",
+        "o",
+        "s",
+        "t",
+        "f",
+        "r",
+        "e"
+      ]
+    },
+    {
+      "word": "softest",
+      "tiles": [
+        "t",
+        "o",
+        "s",
+        "e",
+        "g",
+        "t",
+        "s",
+        "f"
+      ]
+    },
+    {
+      "word": "sweeter",
+      "tiles": [
+        "f",
+        "e",
+        "e",
+        "r",
+        "w",
+        "t",
+        "s",
+        "e"
+      ]
+    },
+    {
+      "word": "kinder",
+      "tiles": [
+        "r",
+        "n",
+        "d",
+        "v",
+        "e",
+        "i",
+        "k"
+      ]
+    },
+    {
+      "word": "kindest",
+      "tiles": [
+        "t",
+        "i",
+        "s",
+        "d",
+        "n",
+        "e",
+        "k",
+        "m"
+      ]
+    },
+    {
+      "word": "older",
+      "tiles": [
+        "b",
+        "e",
+        "l",
+        "o",
+        "r",
+        "d"
+      ]
+    },
+    {
+      "word": "oldest",
+      "tiles": [
+        "e",
+        "o",
+        "d",
+        "s",
+        "t",
+        "l",
+        "f"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "er_est-1",
+      "approval": "approved",
+      "text": "The giraffe is taller than the goat.",
+      "pattern": "er_est",
+      "patternWords": [
+        "taller"
+      ],
+      "needs": [
+        "short-a",
+        "th",
+        "ff",
+        "all",
+        "oa",
+        "soft_g",
+        "er_est"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "giraffe-is-taller-than-goat"
+      },
+      "wrong": [
+        {
+          "from": "giraffe",
+          "to": "horse",
+          "picture": {
+            "kind": "drawn",
+            "id": "horse-is-taller-than-goat"
+          }
+        },
+        {
+          "from": "taller",
+          "to": "smaller",
+          "picture": {
+            "kind": "drawn",
+            "id": "giraffe-is-smaller-than-goat"
+          }
+        },
+        {
+          "from": "goat",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "giraffe-is-taller-than-duck"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_est-2",
+      "approval": "approved",
+      "text": "The dog is bigger than the frog.",
+      "pattern": "er_est",
+      "patternWords": [
+        "bigger"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "start-blends",
+        "dbl",
+        "er_est"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-is-bigger-than-frog"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-is-bigger-than-frog"
+          }
+        },
+        {
+          "from": "bigger",
+          "to": "smaller",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-is-smaller-than-frog"
+          }
+        },
+        {
+          "from": "frog",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-is-bigger-than-fox"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_est-3",
+      "approval": "approved",
+      "text": "The ball is smaller than the box.",
+      "pattern": "er_est",
+      "patternWords": [
+        "smaller"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "start-blends",
+        "ff",
+        "all",
+        "er_est"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "ball-is-smaller-than-box"
+      },
+      "wrong": [
+        {
+          "from": "ball",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "bell-is-smaller-than-box"
+          }
+        },
+        {
+          "from": "smaller",
+          "to": "bigger",
+          "picture": {
+            "kind": "drawn",
+            "id": "ball-is-bigger-than-box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bag",
+          "picture": {
+            "kind": "drawn",
+            "id": "ball-is-smaller-than-bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_est-4",
+      "approval": "approved",
+      "text": "The moose is taller than the mouse.",
+      "pattern": "er_est",
+      "patternWords": [
+        "taller"
+      ],
+      "needs": [
+        "short-a",
+        "ou",
+        "th",
+        "ff",
+        "all",
+        "oo",
+        "er_est"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "moose-is-taller-than-mouse"
+      },
+      "wrong": [
+        {
+          "from": "moose",
+          "to": "goose",
+          "picture": {
+            "kind": "drawn",
+            "id": "goose-is-taller-than-mouse"
+          }
+        },
+        {
+          "from": "taller",
+          "to": "smaller",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-is-smaller-than-mouse"
+          }
+        },
+        {
+          "from": "mouse",
+          "to": "house",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-is-taller-than-house"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_est-5",
+      "approval": "approved",
+      "text": "The pig has the tallest hat.",
+      "pattern": "er_est",
+      "patternWords": [
+        "tallest"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ff",
+        "all",
+        "s_end",
+        "er_est"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-has-tallest-hat"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-has-tallest-hat"
+          }
+        },
+        {
+          "from": "tallest",
+          "to": "smallest",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-smallest-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-tallest-cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_est-6",
+      "approval": "approved",
+      "text": "The duck has the smallest boat.",
+      "pattern": "er_est",
+      "patternWords": [
+        "smallest"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "ff",
+        "all",
+        "s_end",
+        "oa",
+        "er_est"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-has-smallest-boat"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-has-smallest-boat"
+          }
+        },
+        {
+          "from": "smallest",
+          "to": "biggest",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-has-biggest-boat"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "bed",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-has-smallest-bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_est-7",
+      "approval": "approved",
+      "text": "The hen has the biggest egg.",
+      "pattern": "er_est",
+      "patternWords": [
+        "biggest"
+      ],
+      "needs": [
+        "short-vowels",
+        "s_end",
+        "dbl",
+        "er_est"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "hen-has-biggest-egg"
+      },
+      "wrong": [
+        {
+          "from": "hen",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-has-biggest-egg"
+          }
+        },
+        {
+          "from": "biggest",
+          "to": "smallest",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-has-smallest-egg"
+          }
+        },
+        {
+          "from": "egg",
+          "to": "bed",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-has-biggest-bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_est-8",
+      "approval": "approved",
+      "text": "The kite is higher than the tree.",
+      "pattern": "er_est",
+      "patternWords": [
+        "higher"
+      ],
+      "needs": [
+        "short-a",
+        "th",
+        "i_e",
+        "start-blends",
+        "ee",
+        "igh",
+        "er_est"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kite-is-higher-than-tree"
+      },
+      "wrong": [
+        {
+          "from": "kite",
+          "to": "bee",
+          "picture": {
+            "kind": "drawn",
+            "id": "bee-is-higher-than-tree"
+          }
+        },
+        {
+          "from": "higher",
+          "to": "lower",
+          "picture": {
+            "kind": "drawn",
+            "id": "kite-is-lower-than-tree"
+          }
+        },
+        {
+          "from": "tree",
+          "to": "house",
+          "picture": {
+            "kind": "drawn",
+            "id": "kite-is-higher-than-house"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_est-9",
+      "approval": "approved",
+      "text": "The rabbit is faster than the snail.",
+      "pattern": "er_est",
+      "patternWords": [
+        "faster"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "start-blends",
+        "end-blends",
+        "ai",
+        "rabbit",
+        "er_est"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "rabbit-is-faster-than-snail"
+      },
+      "wrong": [
+        {
+          "from": "rabbit",
+          "to": "robot",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-is-faster-than-snail"
+          }
+        },
+        {
+          "from": "faster",
+          "to": "slower",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-is-slower-than-snail"
+          }
+        },
+        {
+          "from": "snail",
+          "to": "seal",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-is-faster-than-seal"
+          }
+        }
+      ]
+    },
+    {
+      "id": "er_est-10",
+      "approval": "approved",
+      "text": "The cub can jump higher than the crab.",
+      "pattern": "er_est",
+      "patternWords": [
+        "higher"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "start-blends",
+        "end-blends",
+        "igh",
+        "er_est"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cub-can-jump-higher-than-crab"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-can-jump-higher-than-crab"
+          }
+        },
+        {
+          "from": "higher",
+          "to": "lower",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-jump-lower-than-crab"
+          }
+        },
+        {
+          "from": "crab",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-jump-higher-than-dog"
+          }
+        }
+      ]
+    }
+  ]
+}

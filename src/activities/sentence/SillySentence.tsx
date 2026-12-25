@@ -6,7 +6,6 @@ import { hasMet, type ReadingRecord } from '../../record'
 import { NextButton } from '../../ui/NextButton'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { useAskAgain } from '../../ui/useAskAgain'
-import { useSettled } from '../../ui/useSettled'
 import { sayLine, sayWord, type Speech } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { sentenceLines as lines } from '../../content/lines'
@@ -49,10 +48,11 @@ export function SillySentence({ pieces, record, first = '', endsSet = false, onD
   const [readable] = useState(() =>
     readablePieces(pieces, new Set(patterns.map(({ id }) => id).filter((id) => hasMet(record, id))), first),
   )
-  const settled = useSettled()
   const [silly, setSilly] = useState<Silly>({})
   const [asking, setAsking] = useState<Blank | undefined>('who')
   const [options, setOptions] = useState(() => optionsFor(readable, {}, 'who'))
+  // The way out moves when the words to choose from change, and can come under the finger that chose one.
+  const showing = asking ?? 'finished'
   useEffect(() => void say(sayLine(lines.who)), [])
   useAskAgain(() => say(sayLine(questionFor(asking ?? 'who', silly))), asking === undefined)
 
@@ -90,7 +90,8 @@ export function SillySentence({ pieces, record, first = '', endsSet = false, onD
 
       <div className="sentence-line">
         {blanks.map(({ blank, word, before }) => (
-          <span key={blank} className="silly-part">
+          // The words move when "Change" comes and goes, so they wait like the way out.
+          <span key={`${blank} ${showing}`} className="silly-part">
             <SoundedWord word={spelledInSentence(before)} shown={before} />
             <span className={`blank ${asking === blank ? 'is-asked' : ''}`}>
               {word ? (
@@ -126,10 +127,9 @@ export function SillySentence({ pieces, record, first = '', endsSet = false, onD
         </StepButton>
       )}
       {endsSet ? (
-        // It comes where Next was, so it waits out the second tap of a double tap.
-        <NextButton onNext={() => settled && onDone()} />
+        <NextButton key={showing} onNext={onDone} />
       ) : (
-        <button type="button" className="quiet-button" data-way-out onClick={onDone}>
+        <button type="button" key={showing} className="quiet-button" data-way-out onClick={onDone}>
           {lines.backToReading}
         </button>
       )}
@@ -138,7 +138,6 @@ export function SillySentence({ pieces, record, first = '', endsSet = false, onD
 }
 
 function WordTiles({ options, onChoose }: { options: readonly Option[]; onChoose: (option: Option) => void }) {
-  const settled = useSettled()
   return (
     <div className="word-tiles">
       {options.map((option) => (
@@ -146,7 +145,6 @@ function WordTiles({ options, onChoose }: { options: readonly Option[]; onChoose
           type="button"
           key={option.word.text}
           className="word-tile reading"
-          disabled={!settled}
           onClick={() => onChoose(option)}
         >
           {option.word.text}

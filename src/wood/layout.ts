@@ -14,8 +14,8 @@ export interface Point {
   y: number
 }
 
-/** `mix` is the tiles that open mixed questions, which stand beside the path. `long-words` is the eighth clearing. Its place is kept, and it joins `CLEARINGS` when its pictures are made. */
-export type Spot = ClearingId | 'long-words' | 'treehouse' | 'mix'
+/** `mix` is the tiles that open mixed questions, which stand beside the path. */
+export type Spot = ClearingId | 'treehouse' | 'mix'
 
 type Places = Partial<Record<Spot, Point>>
 
@@ -183,6 +183,7 @@ export const LANDS = {
   'long-vowels': 'blossom',
   'vowels-with-r': 'sand',
   'word-endings': 'fir',
+  'long-words': 'puff',
 } as const satisfies Record<ClearingId, string>
 
 /** A tree's height at size 1. Its place is the foot of its trunk. */

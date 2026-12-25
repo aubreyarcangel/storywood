@@ -1,9 +1,10 @@
-import { useState, type CSSProperties } from 'react'
+import { useState, type ComponentProps, type CSSProperties } from 'react'
 import { line, splittingLines } from '../../content/lines'
 import { halvesOf, placesToTry, type Half } from '../../content/split'
 import type { SplitWord } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { usePrompt } from '../../ui/usePrompt'
+import { useWobble } from '../../ui/useWobble'
 import { sayBeat, sayLine, saySound, sayWord, type Speech } from '../../voice/speech'
 import { canSay, say, type Heard } from '../../voice/voice'
 import type { QuestionProps } from './types'
@@ -80,13 +81,9 @@ export function SplitQuestion({ split: { word, hint }, shown = false, onAnswer, 
           >
             {letter}
             {!apart && places.includes(at) && (
-              <button
-                type="button"
-                className="split-place"
-                // A new key plays the wobble again when the same place is tried twice.
-                key={at === justMissed ? misses : 'place'}
+              <SplitPlace
+                bounced={at === justMissed ? misses : 0}
                 aria-label={`${word.text.slice(0, at)} ${word.text.slice(at)}`}
-                data-bounced={at === justMissed || undefined}
                 data-hinted={(at === apartAt && heard && (shown || misses > 0)) || undefined}
                 onClick={() => void choose(at)}
               />
@@ -96,6 +93,11 @@ export function SplitQuestion({ split: { word, hint }, shown = false, onAnswer, 
       </div>
     </div>
   )
+}
+
+/** Between two letters. `bounced` is the number of the miss, when it was the last one tried. */
+function SplitPlace({ bounced, ...button }: ComponentProps<'button'> & { bounced: number }) {
+  return <button {...button} ref={useWobble(bounced)} type="button" className="split-place" data-bounced={bounced > 0 || undefined} />
 }
 
 /** A side that is a word is said as that word. A beat with no recording is sounded out. */

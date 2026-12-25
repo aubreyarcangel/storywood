@@ -5,7 +5,7 @@
   "grade": "2",
   "label": "tiger",
   "spokenName": "Tiger and camel.",
-  "clearing": "word-endings",
+  "clearing": "long-words",
   "example": "tiger",
   "signPicture": "tiger",
   "graphemes": [],
@@ -213,12 +213,12 @@
     {
       "word": "paper",
       "tiles": [
-        "r",
-        "p",
         "e",
         "p",
+        "r",
         "a",
-        "m"
+        "m",
+        "p"
       ]
     },
     {
@@ -227,7 +227,7 @@
         "e",
         "r",
         "d",
-        "m",
+        "f",
         "i",
         "s",
         "p"
@@ -259,7 +259,7 @@
       "word": "open",
       "tiles": [
         "n",
-        "d",
+        "f",
         "e",
         "o",
         "p"
@@ -341,7 +341,7 @@
     {
       "word": "planet",
       "tiles": [
-        "v",
+        "g",
         "e",
         "p",
         "n",

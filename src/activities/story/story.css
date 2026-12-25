@@ -441,7 +441,8 @@
 /* Beside the picture the words have a narrow leaf, so on a short screen they are smaller, and Next stays in sight under the longest page. */
 @media (min-width: 46.01rem) and (orientation: landscape) {
   .shows-pictures .story-text {
-    font-size: clamp(1.5rem, min(3.9vw, 4.9vh), 2.75rem);
+    font-size: clamp(1.5rem, min(3.9vw, 4.7vh), 2.75rem);
+    line-height: 1.4;
   }
   .shows-pictures .story-leaf.is-words {
     gap: 1rem;

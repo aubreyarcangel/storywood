@@ -4,7 +4,7 @@
   "approval": "approved",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ch", "th", "ng", "start-blends", "end-blends", "ff", "all", "open", "oa", "igh", "old", "ar", "or"],
-  "trickyWords": ["a", "of", "to", "for", "the", "was", "in", "and", "no", "from", "on"],
+  "trickyWords": ["a", "of", "to", "the", "was", "and", "from"],
   "pages": [
     { "text": "Stork had a big cart of red yarn. He had a plan to make a scarf for Mouse.", "picture": "A stork stands in a farm yard beside a cart piled with balls of red yarn. A mouse watches" },
     { "text": "At the start, the scarf was short. It was just right for a mouse.", "picture": "The stork holds up a very short red scarf, the size of the mouse, who claps" },

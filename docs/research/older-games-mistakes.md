@@ -106,6 +106,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The start of a word, half spelled, was a bad word | `kind-words.test.ts` |
 | A word's own tiles spelled it another right way by ear: *nurse* | content 2 |
 | The starting check used spellings taught later | content 3 |
+| The starting check saved each find too soon, so a few lucky guesses skipped lessons a child still needed, and later misses could not correct it | "seldom skips a lesson" in `starting-check.test.ts`, "lucky answers" in `e2e/children.spec.ts` |
 | "That did not make a word" followed a real word: *head* read as *heed* | content 4 |
 | The plot made a wrong answer true too | content 2 |
 | Something seen late in a story was missing from the earlier pictures | content 5 |
@@ -137,6 +138,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Nothing noticed a word or line that had no recording: *fix* and *let* could not be sounded out in one stretch | `clips.test.ts`, and `fakeVoice.ts` for a line that is not on the list |
 | *Enjoy*, sounded out, stopped after "en", and its last letters lit in silence | `clips.test.ts` |
 | *Cook*, sounded out, sounded rude to one listener and right to another | voice, "Checking" |
+| *Biggest* and *bubble*, sounded out, sounded rude, and only the larger recognizer heard it | voice, "Checking" |
 | About 50 words in lessons 1 to 54, sounded out, came out as a neighbor: *cups* as "cops", *lights* as "light". Only the smaller recognizer had played them | voice, "Checking" |
 | *Cook* got the long oo of *moon* to keep it from sounding rude, and *age* sounded like a robot. Software heard both right | `pronounce.test.ts` for the oo; voice, "Checking" |
 
@@ -153,11 +155,17 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Words that read badly together stood one under the other | `made-words.test.ts`, `sheet.test.ts`, `word-book.spec.ts` |
 | Taking a word out everywhere also took it out of the lines for grown-ups: *ask your to read* | `sheet.test.ts` |
 | Rows on a printed sheet mocked how people speak, or suggested drugs | `sheet.test.ts` for listed pairs, `docs/content-review.md` 9 for the rest |
+| The sheets about *taller* and *happier* had no word with er, because *teacher*, taught later, is spelled with it too | `sheet.test.ts` |
+| *Under* and *dish* counted as words with un- and dis- added, so *under* was left off its printed sheet | `word.test.ts` |
 | Two long words on a printed sheet looked like one, and a long sentence ran off the paper | `sheets.spec.ts`, `sheet.test.ts` |
 | The lantern covered a nest, and then the tiles of Mix it up | `layout.test.ts` |
 | A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
 | A long lesson name ran off the screen of a phone, touched the next sign on an iPad, and broke in two in its lesson | `ipad.spec.ts` |
 | A double tap on Back or "To the treehouse" went through to the next screen, and one turned off kindergarten. The same could happen after choosing a name | `app.spec.ts` |
+| When the iPad stood still for half a second, the guard against double taps ran out before the second tap was handled. It could turn two pages of a story, open a nest or switch off kindergarten | `doubleTaps.ts` counts in short turns. "also when the iPad stands still" in `app.spec.ts`, `story.spec.ts` and `sentence.spec.ts` |
+| A double tap on the last word of a built sentence could hit the Next that came there, and skip the finished sentence | `sentence.spec.ts`, "a double tap on the last word" |
+| The second tap of a double tap could also reach "I read it!" in a lesson, the way out of a silly sentence and the buttons on a story's later screens | `pattern.spec.ts`, `sets.spec.ts`, `story.spec.ts` |
+| Each screen had to remember its own guard against double taps, and every new screen that forgot let one through | `doubleTaps.ts` holds back every button that has just appeared, on every screen. "taps everything twice" in `pattern.spec.ts`, `sets.spec.ts`, `story.spec.ts` and `check.spec.ts`. For a button that stays or moves, screen 12 |
 | The guard against double taps covered the screen again in the middle of a first lesson, because a child was added then | `pattern.spec.ts`, "a child drags the e" |
 | Sentences went on forever, though Word Magic stopped after ten | `sets.spec.ts`, screen 10 |
 | A child who had read everything got the same five sentences on every visit that day | `sets.spec.ts` |
@@ -187,6 +195,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Two story pictures had an arm with no body and a pig with three front legs | content 5, hands and feet, enlarged |
 | GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
 | The moose cook's antlers vanished into his white hat, and his dark, short face could read as a person. The pig is the cook now | "Pictures match the words" in `docs/content-review.md` |
+| Grass that two animals held out ran across a sheep's mouth, and looked like a tie over it. A pig slept in a car on a road, as if it were driving | "Pictures match the words" in `docs/content-review.md` |
 | A hatching magpie looked like a crow, and a hatching fawn was grayer than when grown | "Pictures match the words" in `docs/content-review.md` |
 | Safari's engine crashed in tests when a recording was loaded and dropped at once | `fakeVoice.ts` loads none |
 | A story paused before its words changed went on without teaching its new tricky word | `story/session.test.ts` |
@@ -195,11 +204,38 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A creature whose full picture could not be fetched would have gone blank, though its small copy was there | `speed.spec.ts` |
 | Eyes were lost and scraps were left inside rackets and fences when pictures were cut out | content 5 |
 | A test of double taps sent the second one over a second late on a busy machine, and failed now and then | `e2e/tapTwice.ts` counts the time inside the page |
+| A test left each page just after it opened, which now and then broke Safari's engine | `saved-progress.spec.ts` opens every place in a page of its own |
+| *Newness* sounded out could be heard as a rude word, and *rustle* as another word, with no better take to be had. Both words left their lessons | "Before new recordings are handed over", step 3, in `tools/voice/README.md` |
+| Rule breaker words shrank to a quarter of their size on an iPad on its side, because a size for long words was never told how many letters they had | `pattern.spec.ts` measures them |
+| A red whistle and a red drum were on a green box, which looks like Christmas, and the test for it did not know they were red | `sentence.test.ts` knows them now, and the red barn too. A new red or green piece goes on its lists |
+| The last page of a story said the straw hawk had a grin, and its picture showed none | content 6 |
+| A long green sock with a red patch looked like a Christmas stocking | content 5 |
+| A red truck, a red sleigh and a red knitted scarf stood among green pine trees, and looked like Christmas. They are blue now | content 5 |
+| A walking cane with stripes looked like a candy cane, and a string of lights had red and green bulbs | content 5 |
+| A sloth seen from behind had no face, ears or fur pattern, and looked like a person | content 5 |
+| A story was about reading a sign, and the sign was blank | content 6 |
+| The tiles for *the* and an *m* can be put in order as the name of a drug, and those for *ready* and a *t* as a slur | `builtWithSpare` in `kind-words.mjs`, for every tricky word |
+| An octopus had a ninth arm, a camel had a spike on its nose, and three animals pointed with a finger, in pictures that had already been looked at once | content 5, hands and feet, enlarged |
+| "Who had orange paint on his feet?" showed a green-footed frog beside a duck and an owl with orange feet | content 1 and 6, on every question: no wrong picture fits it better than the answer |
+| The last piece of a puzzle was plain green on one page and a turtle on the next, clouds stood in a cloudless sky, and a silver tractor was green in its question | content 5 and 6: each page beside the next, and each answer beside its story |
+| A red robe with cream trim looked like Santa's coat | content 5 |
 | Pages were nearly white and the bars around them pale blue, too bright to read from in the evening | `expectReadable` in `e2e/readable.ts`, on every screen the tests visit; `felt.test.ts` |
 | On the dark evening page, black animals and things nearly vanished | cut-out pictures sit on a middle color; `colors.test.ts` |
 | On the evening page, the green around a finished word and a right picture could not be told from the grass and the border | `colors.test.ts` |
 | A letter fading from dark to lit passed through its own color and was gone for a moment | `expectReadable` in `pattern.spec.ts` |
-| The last page of a story said the straw hawk had a grin, and its picture showed none | content 6 |
-| A long green sock with a red patch looked like a Christmas stocking | content 5 |
 | On an iPad held sideways, a long page pushed Next below the screen while the child looked at the pictures | `ipad.spec.ts`, under the longest page of every story |
+| A letter tried too early did nothing for half a second when it became the right one, and so did a wrong place to split a word | `check.spec.ts`; `pattern.spec.ts` |
+| *We'll* and *well* shared one recording | `speech.test.ts` |
+| The second tap on "Change" in a silly sentence read out a word that had moved there, and "Read it to me" could take the second tap of a double tap on Next | `sets.spec.ts`; `story.spec.ts` |
+| A wrong place to split a word wobbled once, and not when it was tried again a second later | `pattern.spec.ts`; `check.spec.ts` |
+| The new spare tile for *ship*, chosen to be safer, could build an everyday word that is also a slur. The spares of 44 more words could build a slur or a rude word | `plainlyBuilt` in `kind-words.mjs`, whose list now holds such words |
+| More than 150 spare tiles could build a name to call someone, a drug word or *nude*, because the first lists held only the worst words | `plainlyBuilt` and the lists *about drugs* and *a name to call someone* in `kind-words.mjs`; the rule in `docs/what-storywood-is.md` |
+| The spare d for *eating* sounded right, because Americans say that t like a quick d | `alsoRight` in `check.mjs`, for t and d between two vowels |
+| In 22 words the spare spelling tile could help build a bad word | `plainlyBuilt` in `kind-words.mjs`, for every spelling word |
+| Long words hid a slur, a rude word or a drug that the first check called far-fetched. A second reader found about 50 | `notEvenHidden` in `kind-words.mjs`, which counts any number of tiles left over |
+| The letters of *kid*, *kicked*, *picked* and *licked* could make a rude word by themselves, whatever the spare tile was | `never` in `kind-words.mjs` and `neverSpelled` in `check.mjs` |
+| A spare vowel sounded right in words such as *tape* (i), *note* (a), *skater* (y) and *sauce* (w) | `alsoRight` in `check.mjs` |
+| A rabbit was *she* in two stories and *he* in a third | content 10 |
+| A gray wrench nearly vanished on the gray-green card behind it | `colors.test.ts` measures every cut-out picture against the card |
 | When the part of Safari that loads files stopped while the app was opening, the screen stayed empty until it was opened again | `app.spec.ts`; `src/steadyReact.ts` |
+| A hare who was only sniffing a pie had a slanted eyebrow, and looked worried | content 5, faces, enlarged |

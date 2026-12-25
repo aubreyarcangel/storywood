@@ -197,7 +197,7 @@
       "word": "singing",
       "tiles": [
         "n",
-        "m",
+        "d",
         "i",
         "i",
         "n",
@@ -227,7 +227,7 @@
         "p",
         "e",
         "i",
-        "o",
+        "c",
         "l",
         "g"
       ]
@@ -248,14 +248,14 @@
     {
       "word": "picking",
       "tiles": [
-        "p",
-        "k",
-        "i",
-        "m",
+        "g",
         "c",
         "i",
-        "g",
-        "n"
+        "n",
+        "l",
+        "i",
+        "k",
+        "p"
       ]
     },
     {
@@ -265,7 +265,7 @@
         "g",
         "s",
         "n",
-        "m",
+        "v",
         "t",
         "i",
         "e"
@@ -302,7 +302,7 @@
       "tiles": [
         "g",
         "n",
-        "m",
+        "c",
         "e",
         "t",
         "a",
@@ -316,7 +316,7 @@
         "a",
         "y",
         "n",
-        "v",
+        "c",
         "g",
         "p",
         "i"
@@ -584,10 +584,10 @@
       "wrong": [
         {
           "from": "she",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "drawn",
-            "id": "we-kicking-ball"
+            "id": "they-are-kicking-ball"
           }
         },
         {
@@ -636,10 +636,10 @@
       "wrong": [
         {
           "from": "he",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "drawn",
-            "id": "we-throwing-ball"
+            "id": "they-are-throwing-ball"
           }
         },
         {

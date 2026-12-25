@@ -1,0 +1,25 @@
+{
+  "id": "the-turtle-puzzle",
+  "title": "The Turtle Puzzle",
+  "approval": "approved",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "th", "start-blends", "end-blends", "ff", "nk", "qu", "all", "s_end", "es_end", "open", "ee", "ing_end", "ed_end", "or", "er", "oobook", "ew", "ie", "soft_c", "rabbit", "tiger", "le", "dbl"],
+  "trickyWords": ["and", "the", "a", "of", "was", "to"],
+  "pages": [
+    { "text": "Beetle and Turtle sat down on the rug with a big puzzle. It had lots and lots of little pieces.", "picture": "A round plum beetle and a green turtle sit on a rug in a cozy room, with a half-made puzzle of big felt pieces between them. The corner of one last piece just peeks out from under the turtle, as in every picture up to page 8" },
+    { "text": "Tap, tap! In went a blue piece. Tap, tap! In went a green piece. Beetle was humming and clapping.", "picture": "The beetle taps a green piece into the puzzle with a happy face, and the turtle smiles. The turtle still sits in the same place" },
+    { "text": "Then Beetle stopped. The puzzle had a hole in the middle!", "picture": "The beetle and the turtle look at the puzzle, all done but for one hole in the middle. They look curious and are smiling" },
+    { "text": "Was the last piece under the rug? No, that was a pickle!", "picture": "The beetle lifts a corner of the rug and finds a plump green pickle, and looks at it with a grin" },
+    { "text": "Was it on the table? No, that was an apple. Was it on the shelf? No, that was a candle.", "picture": "The beetle stands on a chair and looks along a table with a red apple on it and a shelf with a candle that is not lit" },
+    { "text": "Rabbit came skipping in to help. She gave a bottle a wiggle. Out came bubbles! Pop, pop, pop!", "picture": "A rabbit wiggles an open blue bottle, and round shiny bubbles float out all around the beetle and the rabbit" },
+    { "text": "Turtle did not get up to look. She was sitting still to think.", "picture": "The turtle sits on the rug with one foot at her chin, thinking happily. The corner of the last piece peeks out from under her" },
+    { "text": "Then Turtle got up to help. The last piece was under Turtle! She was sitting on it!", "picture": "The turtle stands up, and the last puzzle piece is on the rug where she sat. The beetle and the rabbit point at it with delight" },
+    { "text": "Tap! In went the last piece. It was a little turtle, sitting in the middle of a puddle!", "picture": "The finished puzzle, seen from above: a blue puddle with a little smiling turtle in the middle. The beetle, the rabbit and the turtle look down at it" },
+    { "text": "All of them got the giggles. Then Turtle sat down for a snack. Squish! Now she was sitting on the pickle!", "picture": "The turtle sits on the squished green pickle with a surprised grin, and the beetle and the rabbit giggle with her over plates of snacks" }
+  ],
+  "questions": [
+    { "ask": "Who came skipping in to help?", "answer": "rabbit", "wrong": ["beetle", "turtle", "duck"] },
+    { "ask": "Who was sitting on the last piece of the puzzle?", "answer": "turtle", "wrong": ["beetle", "rabbit", "frog"] },
+    { "ask": "What did Turtle sit on at the end?", "answer": "pickle", "wrong": ["apple", "candle", "bottle"] }
+  ]
+}

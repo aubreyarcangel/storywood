@@ -162,8 +162,8 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The foxes are in the tent. | van |
 | The brushes are in the cup. | brush, shells, bag |
 | The duck has two brushes. | brush, rocks |
-| He has a kite. | we, cake, drum |
-| She is in the van. | we, truck, shop |
+| He has a kite. | cake, drum |
+| She is in the van. | truck, shop |
 | We had so much jam. | cake, milk |
 | The bee is in the tree. | tent, truck |
 | The sheep is in the shed. | ship, tent |
@@ -174,7 +174,6 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The bug is on the leaf. | cake |
 | The pig has a peach. | leaf, bell |
 | The seal has a drum. | plum, peach |
-| She is on the seat. | we |
 | The peach is in the dish. | leaf, shell, glass |
 | The bee is on the peach. | leaf, cake |
 | The shell is in the pail. | cup, bag |
@@ -251,7 +250,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The bird can turn the ship. | paint, car |
 | The bird has a shirt. | shell, sock |
 | The purse is in the car. | barn |
-| The fern is in the pot. | fork, corn, pail |
+| The fern is in the pail. | fork, corn, bowl |
 | The donkey has a key. | kite, cake |
 | The candy is in the jar. | corn, key, car |
 | The jelly is on the plate. | shell, key, plane |
@@ -345,3 +344,135 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The melon is on the stool. | moon, muffin, slide |
 | The dog ran around the tree. | up, tent |
 | The mouse ran across the bridge. | under, beach |
+| The apple is on the table. | corn, bed |
+| The turtle has a purple hat. | boot |
+| The candle is on the cake. | candy, coin, plate |
+| The duck is in the puddle. | pail, tub |
+| The bottle is on the table. | bell, book, rug |
+| The turtle is in the puddle. | bed |
+| The pickle is on the plate. | pie, peach, bench |
+| The turtle can juggle the balls. | bells |
+| The robot is mopping the kitchen. | painting, cabin |
+| The chimp is riding a bike. | hiding, kite |
+| The magpie is baking a pie. | cake |
+| The cub is biking to the lake. | hiking, cave |
+| The cook is making a cake. | kite |
+| The bird is making a nest. | painting |
+| The ball is smaller than the box. | bell, bag |
+| The kite is higher than the tree. | house |
+| The puppies are in the basket. | bathtub |
+| The ponies are in the barn. | boat |
+| The ponies are in the boat. | field |
+| The candies are in the jar. | candy, cookies, bag |
+| The ponies are in the field. | fort |
+| The bunnies are in the wagon. | van |
+| The doctor is in the tractor. | train |
+| The letter is in the box. | lemon, leaf, bag |
+| The sailor is in the boat. | bath |
+| The dollar is in the purse. | collar, dish, pail |
+| The ladder is on the truck. | lamp, leaf, train |
+| The hammer is on the desk. | jam, hat, bed |
+| The sailor has a silver ring. | bell |
+| The farmer is in the barn. | bus |
+| The baker has a pie. | pencil |
+| The farmer is in the truck. | train |
+| The painter has a blue hat. | horn |
+| The swimmer is in the pool. | hammer, letter, car |
+| The hare has a clock. | block |
+| The hat is on the chair. | jam, chest, box |
+| The hare is in the airplane. | train |
+| The horse can brush his hair. | dry, hat |
+| The deer is in the field. | fort |
+| The deer has a scarf. | star |
+| The owl has blue earmuffs. | yellow, socks |
+| The earmuffs are in the box. | bells, shells, bag |
+| The earmuffs are on the bed. | drums, hats, bench |
+| The pig has a beard. | board |
+| The deer can hear the bell. | paint |
+| The swan is in the lake. | boat |
+| The watch is in the box. | whisk, wheel, bag |
+| The fox has a wand. | wheel, watch |
+| The waffle is on the plate. | walnut, pie, napkin |
+| The wallet is on the desk. | walnut, watch, bed |
+| The rope has a knot. | scarf, ring, bell |
+| The sign is on the gate. | sock, bell, wall |
+| The cow can kneel by the pond. | jump, gate |
+| The sign is in the boat. | bath |
+| The cub can knit a mitten. | wash, hat |
+| The cook can knit a scarf. | wash, sock |
+| The wren is in the nest. | tree |
+| The wrench is on the desk. | whisk, wheel, rug |
+| The wreath is on the gate. | wheel, leaf, bed |
+| The wrench is in the truck. | whisk, fork, train |
+| The robot has a wrench. | whisk, wheel |
+| The wreath is in the box. | wheel, leaf, bag |
+| The teacher can wrap the gift. | find, bike |
+| The owl isn't asleep. | is |
+| The pig isn't awake. | is |
+| The dog didn't pick the rose. | did |
+| He's on the bike. | they're, slide, sled |
+| She's in the truck. | they're, van, shop |
+| They're on the sled. | he's, bench, slide |
+| It's on the slide. | they're, sled, bench |
+| We're in the boat. | he's, bus, tent |
+| He's saying hi to the duck. | they're |
+| The lamb is on the rug. | lamp |
+| The thistle is in the pot. | whistle, corn, pail |
+| The comb is on the desk. | coin, cake, bed |
+| The lamb has a whistle. | whisk, wheel |
+| The crumbs are on the plate. | cups, cakes, desk |
+| The whistle is in the box. | whisk, wheel, bowl |
+| The lamb is in the barn. | lamp, boat |
+| The moose has a blue comb. | kite |
+| The cub can climb the hill. | paint, slide |
+| The phone is on the desk. | bone, bowl, bed |
+| The elephant has a phone. | bone, flute |
+| The dolphin is in the lake. | tub |
+| The elephant is in the pool. | barn |
+| The trophy is on the box. | drum, bed |
+| The photo is in the box. | phone, football, bag |
+| The elephant has a gold trophy. | drum, bell |
+| The cat is in the school. | pool, shed |
+| The anchor is on the sand. | sled |
+| The orchid is on the desk. | orange, horn, bench |
+| The mechanic has a wrench. | wreath, whistle |
+| The anchor is on the ship. | cake, shed |
+| The teacher is in the school. | store, pool |
+| The mechanic is in the truck. | van, boat |
+| The moose is in the sleigh. | ship, train |
+| The hen has eight seeds. | two, shells |
+| Eight ducks are in the pond. | two, tub |
+| The horse is in the sleigh. | ship, car |
+| The cow has eight bells. | two, shells |
+| The blue sleigh is on the snow. | yellow, slide, grass |
+| The sleigh is on the road. | slide, sand |
+| The pig has eight cups. | two, cakes |
+| The horse can neigh at the moon. | wink, star |
+| The cook can weigh the melon. | hug, lemon |
+| The dog brought a ball. | painted, hat |
+| The cow bought a hat. | painted, cake |
+| The crab brought a drum. | plum, painted |
+| The goat thought about the moon. | sang, star |
+| The pig bought a lamp. | painted |
+| The dog thought about a bone. | sang, phone |
+| The unzipped bag is on the bench. | zipped, bed, desk |
+| The unlocked chest is in the cave. | locked, car, shed |
+| The unwrapped gift is on the bed. | wrapped, bench, desk |
+| The unfolded quilt is on the couch. | folded, coat, bed |
+| The unplugged lamp is on the desk. | plugged, fan, bed |
+| The unrolled map is on the rug. | rolled, desk, raft |
+| The unlocked box is in the van. | locked, barn, tent |
+| The rabbit can make the coin disappear. | corn, float |
+| The pig can repaint the train. | tree, ride |
+| The pig can replant the tree. | repaint, rose |
+| The frog can refold my coat. | dry, quilt |
+| The goat can rewrap the gift. | paint, bike |
+| The dog can reuse the box. | hug, boot |
+| The baker can reheat the pie. | peach |
+| The colorful kite is in the sky. | bike, box |
+| The sleeveless shirt is on the bed. | striped, skirt, bench |
+| The kite is in the cloudless sky. | bike, moon, cloudy |
+| The mouse has a fitness ball. | gold, bell |
+| The cat is full of happiness. | sleepiness |
+| The goose is full of silliness. | sleepiness, fluffiness |
+| The puppy is full of sleepiness. | silliness |

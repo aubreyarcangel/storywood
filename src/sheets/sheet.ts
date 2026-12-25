@@ -3,7 +3,7 @@ import { allPatterns, sentences } from '../content'
 import { isPairIn, keptApart } from '../content/apart'
 import { notBeside, notTogether, sheetOrder } from '../content/lines'
 import { patternsIn } from '../content/spellings'
-import type { Pattern, Sentence } from '../content/types'
+import type { Pattern, PatternId, Sentence } from '../content/types'
 
 export interface ReadingSheet {
   label: string
@@ -18,8 +18,12 @@ export interface ReadingSheet {
 }
 
 const COLUMNS = 4
-/** For words made of two, nearly all long. In four columns *snowball* and *lunchbox* look like one word. */
-const COLUMNS_FOR_JOINED = 3
+/** For patterns whose words are nearly all long, such as words made of two. In four columns *snowball* and *lunchbox* look like one word. */
+const COLUMNS_FOR_LONG = 3
+/** The others whose words are nearly all long, such as *swimming* and *kindness*. */
+const LONG_WORDS: readonly PatternId[] = ['dbl', 'ness']
+/** Patterns that teach the *er* of *taller* and *happier*, which is spelled like the one of *teacher*, taught later. */
+const TEACH_ER: readonly PatternId[] = ['er_est', 'y_to_i']
 /** A word with more letters, such as *stagecoach*, crowds the words beside it. A sentence can still have it. */
 const MOST_LETTERS = 8
 const MOST_ROWS = 4
@@ -30,10 +34,11 @@ const LINES = 8
 
 export function sheetFor(pattern: Pattern): ReadingSheet {
   const taught = new Set(allPatterns.slice(0, allPatterns.findIndex(({ id }) => id === pattern.id) + 1).map(({ id }) => id))
+  if (TEACH_ER.includes(pattern.id)) taught.add('er_who')
   const readable = (text: string) => patternsIn(text, pattern.id).every((id) => taught.has(id))
   const all = pattern.words.map(({ text }) => text).filter((text) => text.length <= MOST_LETTERS)
   const easy = all.filter(readable)
-  const columns = pattern.spellings.joinsWords ? COLUMNS_FOR_JOINED : COLUMNS
+  const columns = pattern.spellings.joinsWords || LONG_WORDS.includes(pattern.id) ? COLUMNS_FOR_LONG : COLUMNS
   const some = evenlyFrom(easy.length < FEWEST_WORDS ? all : easy, columns)
   const words = inWrittenOrder(some, pattern.id) ?? scattered(some, columns)
   const rows = Array.from({ length: Math.ceil(words.length / columns) }, (_, row) => words.slice(row * columns, (row + 1) * columns))

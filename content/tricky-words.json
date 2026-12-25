@@ -182,6 +182,22 @@
         "wo"
       ],
       "line": "The w and o together say oo."
+    },
+    {
+      "word": "they",
+      "parts": "th:dh ey:ay",
+      "odd": [
+        "ey"
+      ],
+      "line": "The e and y together say ay."
+    },
+    {
+      "word": "ready",
+      "parts": "r ea:e d y:ee",
+      "odd": [
+        "ea"
+      ],
+      "line": "The e and a together say eh."
     }
   ]
 }

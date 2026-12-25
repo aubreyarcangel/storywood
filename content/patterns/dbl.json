@@ -1,0 +1,847 @@
+{
+  "id": "dbl",
+  "approval": "approved",
+  "order": 56,
+  "grade": "2",
+  "label": "hopping",
+  "spokenName": "Double the last letter.",
+  "clearing": "word-endings",
+  "example": "hopping",
+  "graphemes": [
+    "pp",
+    "nn",
+    "tt",
+    "gg",
+    "mm"
+  ],
+  "source": "Spell Book, where the owner approved it, with a rule that also covers e, d. The word pairs hoping/hopping and taping/tapping wait for lesson 57, when hoping is taught. New here: mopping, tapping, napping, clapping, flapping, shopping, skipping, winning, grinning, spinning, hugging, humming, the word pairs, the chains, the starting check and the sentences",
+  "lesson": {
+    "lines": [
+      "One short vowel, then one letter at the end? Double that letter before you add i, n, g or e, d: hop, hopping, hopped."
+    ],
+    "words": [
+      "hopping",
+      "hopped",
+      "running"
+    ]
+  },
+  "ruleBreakers": [
+    "fixing",
+    "mixing"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "hop",
+        "word": "hopping",
+        "put": "Double the p, then add i, n, g.",
+        "away": "Take p, i, n, g away."
+      },
+      {
+        "from": "sit",
+        "word": "sitting",
+        "put": "Double the t, then add i, n, g."
+      }
+    ],
+    "hint": "One short vowel, then one letter? Double it.",
+    "why": {
+      "hopping": "The p is doubled, and i, n, g is added.",
+      "running": "The n is doubled, and i, n, g is added.",
+      "sitting": "The t is doubled, and i, n, g is added.",
+      "clapped": "The p is doubled, and e, d is added.",
+      "hop": "Nothing is added at the end.",
+      "run": "Nothing is added at the end.",
+      "sit": "Nothing is added at the end.",
+      "clap": "Nothing is added at the end."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! x is never doubled. Tap each word to hear it.",
+      "words": {
+        "fixing": [
+          "x"
+        ],
+        "mixing": [
+          "x"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "p",
+    "n",
+    "t",
+    "g",
+    "m"
+  ],
+  "words": [
+    "hopping",
+    "hopped",
+    "mopping",
+    "tapping",
+    "napping",
+    "clapping",
+    "clapped",
+    "flapping",
+    "shopping",
+    "stopped",
+    "skipping",
+    "running",
+    "winning",
+    "grinning",
+    "spinning",
+    "sitting",
+    "digging",
+    "hugging",
+    "swimming",
+    "humming"
+  ],
+  "pairs": [
+    {
+      "word": "hopping",
+      "other": "hop"
+    },
+    {
+      "word": "running",
+      "other": "run"
+    },
+    {
+      "word": "sitting",
+      "other": "sit"
+    },
+    {
+      "word": "clapped",
+      "other": "clap"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "hopping",
+        "others": [
+          "hop",
+          "mopping",
+          "helping"
+        ]
+      },
+      {
+        "word": "running",
+        "others": [
+          "run",
+          "rung",
+          "ringing"
+        ]
+      },
+      {
+        "word": "clapped",
+        "others": [
+          "clap",
+          "clapping",
+          "camp"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "hop",
+      "steps": [
+        {
+          "word": "hopping",
+          "decoy": "ing"
+        },
+        {
+          "word": "mopping",
+          "decoy": "v"
+        }
+      ]
+    },
+    {
+      "start": "run",
+      "steps": [
+        {
+          "word": "running",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "sit",
+      "steps": [
+        {
+          "word": "sitting",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "clap",
+      "steps": [
+        {
+          "word": "clapping",
+          "decoy": "ing"
+        },
+        {
+          "word": "flapping",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "hug",
+      "steps": [
+        {
+          "word": "hugging",
+          "decoy": "ing"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "hopping",
+      "tiles": [
+        "n",
+        "k",
+        "p",
+        "g",
+        "o",
+        "i",
+        "h",
+        "p"
+      ]
+    },
+    {
+      "word": "hopped",
+      "tiles": [
+        "g",
+        "e",
+        "p",
+        "h",
+        "d",
+        "p",
+        "o"
+      ]
+    },
+    {
+      "word": "mopping",
+      "tiles": [
+        "k",
+        "g",
+        "p",
+        "n",
+        "o",
+        "i",
+        "m",
+        "p"
+      ]
+    },
+    {
+      "word": "tapping",
+      "tiles": [
+        "t",
+        "n",
+        "p",
+        "l",
+        "i",
+        "g",
+        "a",
+        "p"
+      ]
+    },
+    {
+      "word": "napping",
+      "tiles": [
+        "a",
+        "p",
+        "i",
+        "p",
+        "b",
+        "g",
+        "n",
+        "n"
+      ]
+    },
+    {
+      "word": "clapped",
+      "tiles": [
+        "c",
+        "d",
+        "w",
+        "a",
+        "e",
+        "p",
+        "p",
+        "l"
+      ]
+    },
+    {
+      "word": "running",
+      "tiles": [
+        "i",
+        "n",
+        "r",
+        "g",
+        "b",
+        "n",
+        "u",
+        "n"
+      ]
+    },
+    {
+      "word": "winning",
+      "tiles": [
+        "g",
+        "n",
+        "w",
+        "n",
+        "n",
+        "m",
+        "i",
+        "i"
+      ]
+    },
+    {
+      "word": "sitting",
+      "tiles": [
+        "i",
+        "g",
+        "b",
+        "t",
+        "t",
+        "n",
+        "i",
+        "s"
+      ]
+    },
+    {
+      "word": "humming",
+      "tiles": [
+        "u",
+        "h",
+        "m",
+        "m",
+        "i",
+        "g",
+        "n",
+        "w"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "dbl-1",
+      "approval": "approved",
+      "text": "The frog and the crab are swimming.",
+      "pattern": "dbl",
+      "patternWords": [
+        "swimming"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ing_end",
+        "dbl"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "frog-and-crab-swim"
+      },
+      "wrong": [
+        {
+          "from": "crab",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-and-duck-swim"
+          }
+        },
+        {
+          "from": "swimming",
+          "to": "clapping",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-and-crab-clap"
+          }
+        },
+        {
+          "from": "frog",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-and-crab-swim"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dbl-2",
+      "approval": "approved",
+      "text": "The cat is clapping with the frog.",
+      "pattern": "dbl",
+      "patternWords": [
+        "clapping"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "start-blends",
+        "ing_end",
+        "dbl"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cat-can-clap-with-frog"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "crab",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-can-clap-with-frog"
+          }
+        },
+        {
+          "from": "clapping",
+          "to": "swimming",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-can-swim-with-frog"
+          }
+        },
+        {
+          "from": "frog",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-can-clap-with-dog"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dbl-3",
+      "approval": "approved",
+      "text": "The cat and the kid are napping on the couch.",
+      "pattern": "dbl",
+      "patternWords": [
+        "napping"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "ch",
+        "ing_end",
+        "dbl"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cat-and-kid-nap-on-couch"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-and-kid-nap-on-couch"
+          }
+        },
+        {
+          "from": "napping",
+          "to": "singing",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-and-kid-sing-on-couch"
+          }
+        },
+        {
+          "from": "couch",
+          "to": "raft",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-and-kid-nap-on-raft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dbl-4",
+      "approval": "approved",
+      "text": "The dog is digging in the sun.",
+      "pattern": "dbl",
+      "patternWords": [
+        "digging"
+      ],
+      "needs": [
+        "short-vowels",
+        "ing_end",
+        "dbl"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-can-dig-in-sun"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-dig-in-sun"
+          }
+        },
+        {
+          "from": "digging",
+          "to": "running",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-run-in-sun"
+          }
+        },
+        {
+          "from": "sun",
+          "to": "mud",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-dig-in-mud"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dbl-5",
+      "approval": "approved",
+      "text": "The goat and the cow are running in the field.",
+      "pattern": "dbl",
+      "patternWords": [
+        "running"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "oa",
+        "ing_end",
+        "ie",
+        "dbl"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-and-cow-run-in-field"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-and-crow-run-in-field"
+          }
+        },
+        {
+          "from": "running",
+          "to": "sleeping",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-and-cow-sleep-in-field"
+          }
+        },
+        {
+          "from": "field",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-and-cow-run-in-barn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dbl-6",
+      "approval": "approved",
+      "text": "She hopped and he clapped.",
+      "pattern": "dbl",
+      "patternWords": [
+        "hopped",
+        "clapped"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "open",
+        "ed_end",
+        "dbl"
+      ],
+      "trickyWords": [
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "she-can-hop-and-he-can-clap"
+      },
+      "wrong": [
+        {
+          "from": "she",
+          "to": "they",
+          "picture": {
+            "kind": "drawn",
+            "id": "they-can-hop-and-he-can-clap"
+          }
+        },
+        {
+          "from": "hopped",
+          "to": "napped",
+          "picture": {
+            "kind": "drawn",
+            "id": "she-can-nap-and-he-can-clap"
+          }
+        },
+        {
+          "from": "clapped",
+          "to": "sang",
+          "picture": {
+            "kind": "drawn",
+            "id": "she-can-hop-and-he-can-sing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dbl-7",
+      "approval": "approved",
+      "text": "The whale is swimming with the duck.",
+      "pattern": "dbl",
+      "patternWords": [
+        "swimming"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ck",
+        "th",
+        "start-blends",
+        "wh",
+        "ing_end",
+        "dbl"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "whale-can-swim-with-duck"
+      },
+      "wrong": [
+        {
+          "from": "whale",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-can-swim-with-duck"
+          }
+        },
+        {
+          "from": "swimming",
+          "to": "singing",
+          "picture": {
+            "kind": "drawn",
+            "id": "whale-can-sing-with-duck"
+          }
+        },
+        {
+          "from": "duck",
+          "to": "crab",
+          "picture": {
+            "kind": "drawn",
+            "id": "whale-can-swim-with-crab"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dbl-8",
+      "approval": "approved",
+      "text": "The ducks and the frogs are swimming in the lake.",
+      "pattern": "dbl",
+      "patternWords": [
+        "swimming"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ck",
+        "start-blends",
+        "s_end",
+        "ing_end",
+        "dbl"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "ducks-and-frogs-swim-in-lake"
+      },
+      "wrong": [
+        {
+          "from": "ducks",
+          "to": "dogs",
+          "picture": {
+            "kind": "drawn",
+            "id": "dogs-and-frogs-swim-in-lake"
+          }
+        },
+        {
+          "from": "frogs",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "ducks-and-frog-swim-in-lake"
+          }
+        },
+        {
+          "from": "swimming",
+          "to": "jumping",
+          "picture": {
+            "kind": "drawn",
+            "id": "ducks-and-frogs-jump-in-lake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dbl-9",
+      "approval": "approved",
+      "text": "The rabbit is hopping on the bed.",
+      "pattern": "dbl",
+      "patternWords": [
+        "hopping"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ing_end",
+        "rabbit",
+        "dbl"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "rabbit-is-hopping-on-bed"
+      },
+      "wrong": [
+        {
+          "from": "rabbit",
+          "to": "robot",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-is-hopping-on-bed"
+          }
+        },
+        {
+          "from": "hopping",
+          "to": "napping",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-is-napping-on-bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "box",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-is-hopping-on-box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dbl-10",
+      "approval": "approved",
+      "text": "The robot is mopping the kitchen.",
+      "pattern": "dbl",
+      "patternWords": [
+        "mopping"
+      ],
+      "needs": [
+        "short-vowels",
+        "ing_end",
+        "tch",
+        "tiger",
+        "dbl"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "robot-is-mopping-kitchen"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "rabbit",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-is-mopping-kitchen"
+          }
+        },
+        {
+          "from": "mopping",
+          "to": "painting",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-is-painting-kitchen"
+          }
+        },
+        {
+          "from": "kitchen",
+          "to": "cabin",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-is-mopping-cabin"
+          }
+        }
+      ]
+    }
+  ]
+}

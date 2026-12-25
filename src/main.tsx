@@ -7,9 +7,11 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './app/App'
 import { keepUpToDate } from './app/updates'
+import { guardDoubleTaps } from './ui/doubleTaps'
 import { readyChimeOnTap } from './voice/chime'
 import { stopWhenHidden, wakeOnFirstTap } from './voice/voice'
 
+guardDoubleTaps()
 wakeOnFirstTap()
 readyChimeOnTap()
 stopWhenHidden()
