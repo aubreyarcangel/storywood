@@ -234,3 +234,4 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A hare who was only sniffing a pie had a slanted eyebrow, and looked worried | content 5, faces, enlarged |
 | Tulips in the letter garden had three points and looked like small crowns, as did gold points on top of the seahorse's egg, and red ones on green leaves like Christmas | content 5, outlines alone |
 | The first seahorse had a thick, round-ended snout that looked rude | content 5, outlines alone |
+| The open arch to the letter garden looked like a closed door, and a striped oval on the seahorse's egg like an Easter egg | content 5, what a thing seems to be |
