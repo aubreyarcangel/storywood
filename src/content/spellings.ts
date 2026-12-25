@@ -51,6 +51,9 @@ export function oddPlaces(text: string, odds: readonly string[]): number[] {
   return places
 }
 
+/** Words that start like *unlock* or *dislike*, with nothing added in front. */
+const ONLY_LOOKS_LIKE_UN: ReadonlySet<string> = new Set(['under', 'dish', 'dishes', 'disk'])
+
 /**
  * The patterns a child uses to read this word. A word that is only ever tricky has none. *In* and *on* are tricky just
  * until short vowels are taught, so `words.json` lists them too. A pattern about choosing a spelling, such as c or k, is not
@@ -66,7 +69,7 @@ export function patternsIn(text: string, home?: PatternId): PatternId[] {
   if (!Object.hasOwn(plain, text)) return []
   const found = spelled(text)
   const whole = wholeOf(patternFiles.find(({ id }) => id === home))
-  const counts = (pattern: (typeof patternFiles)[number]) => (whole ? pattern.id !== whole : !wholeOf(pattern))
+  const counts = (pattern: (typeof patternFiles)[number]) => !(pattern.id === 'un' && ONLY_LOOKS_LIKE_UN.has(text)) && (whole ? pattern.id !== whole : !wholeOf(pattern))
   const all = patternFiles
     .filter((pattern) => !('choosesSpelling' in pattern) && counts(pattern))
     .map((pattern) => ({ pattern, at: partsTaught(found, { spellings: pattern as Spellings, sounds: pattern.sounds }) }))

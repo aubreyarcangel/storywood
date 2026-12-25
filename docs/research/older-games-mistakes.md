@@ -152,6 +152,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Words that read badly together stood one under the other | `made-words.test.ts`, `sheet.test.ts`, `word-book.spec.ts` |
 | Taking a word out everywhere also took it out of the lines for grown-ups: *ask your to read* | `sheet.test.ts` |
 | Rows on a printed sheet mocked how people speak, or suggested drugs | `sheet.test.ts` for listed pairs, `docs/content-review.md` 9 for the rest |
+| The sheets about *taller* and *happier* had no word with er, because *teacher*, taught later, is spelled with it too | `sheet.test.ts` |
+| *Under* and *dish* counted as words with un- and dis- added, so *under* was left off its printed sheet | `word.test.ts` |
 | Two long words on a printed sheet looked like one, and a long sentence ran off the paper | `sheets.spec.ts`, `sheet.test.ts` |
 | The lantern covered a nest, and then the tiles of Mix it up | `layout.test.ts` |
 | A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |

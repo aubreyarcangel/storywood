@@ -35,6 +35,12 @@ describe.each(patterns.map((pattern) => [pattern.id, pattern] as const))('the re
   })
 })
 
+it('has the words with er that a lesson before teacher teaches', () => {
+  const wordsOf = (id: string) => sheetFor(patterns.find((pattern) => pattern.id === id)!).rows.flat()
+  expect(wordsOf('er_est')).toEqual(expect.arrayContaining(['taller', 'tallest']))
+  expect(wordsOf('y_to_i')).toEqual(expect.arrayContaining(['happier', 'happiest']))
+})
+
 it('keeps apart only words that one pattern has', () => {
   for (const pair of notBeside) {
     expect(pair).toHaveLength(2)
