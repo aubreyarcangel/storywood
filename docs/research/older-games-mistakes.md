@@ -221,3 +221,4 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A letter fading from dark to lit passed through its own color and was gone for a moment | `expectReadable` in `pattern.spec.ts` |
 | On an iPad held sideways, a long page pushed Next below the screen while the child looked at the pictures | `ipad.spec.ts`, under the longest page of every story |
 | A hare who was only sniffing a pie had a slanted eyebrow, and looked worried | content 5, faces, enlarged |
+| A stack of pancakes grew and shrank between the pages of one story, and boxes and photos came and went | content-review.md, all ten pages side by side |
