@@ -1,7 +1,7 @@
 // Checks everything in this folder. Run: node content/check.mjs
 import { readFileSync, readdirSync } from 'node:fs';
 import { notAmerican, voiceNotAmerican } from './american.mjs';
-import { badInTiles, builtWithSpare, chainTry, keptStarts, spellingTries, wrongStart, wrongWithLine, wrongWithTry } from './kind-words.mjs';
+import { badInTiles, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWithLine, wrongWithTry } from './kind-words.mjs';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
@@ -276,6 +276,7 @@ for (const p of patterns) {
     if (spare) spellingTries(word, spare, partner).forEach((made) => tryOut(made, `the spare ${spare} for ${word}`));
     const read = spare && badInTiles(word, spare, tiles);
     expect(!read, `${p.id}: the tiles for ${word} can be read as a bad word`);
+    expect(!spare || !plainlyBuilt(spare, tiles), `${p.id}: the tiles for ${word} can be put in order as a bad word, with the spare ${spare}`);
   }
 }
 

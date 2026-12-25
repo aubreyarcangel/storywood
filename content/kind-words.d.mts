@@ -7,3 +7,4 @@ export function badInTiles(word: string, spare: string, tiles: string[]): string
 export const keptStarts: Readonly<Record<string, string>>
 export function wrongStart(word: string): string | undefined
 export function builtWithSpare(spare: string, tiles: string[]): string | undefined
+export function plainlyBuilt(spare: string, tiles: string[]): string | undefined

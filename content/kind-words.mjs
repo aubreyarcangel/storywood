@@ -212,3 +212,21 @@ export function builtWithSpare(spare, tiles) {
     return [...word].every((letter) => left.includes(letter) && left.splice(left.indexOf(letter), 1));
   });
 }
+
+/** The words above that nobody would call harmless in any order, moved along in the same way. */
+const worst = unscramble(`
+  arteb avttre avttn avt fcvp qntb tbbx cnxv puvax pbba xvxr wnc snt snttbg qlxr qvxr ubzb yrfob gneq ergneq genaal tlcfl
+  encr encvfg cravf nahf nany frzra fcrez phz pbpx phag qvpx pyvg cevpx chffl gjng gvg jnax cbea fyhg juber frk fuvg fung
+  cvff shpx nff penc qnza ovgpu onfgneq zrgu urebva pbpnvar`);
+
+/** Tiles a child would have to leave out before a bad word in a tray counts as far-fetched. */
+const TILES_LEFT = 2;
+
+/** One of the worst words, if the tiles for a spelling word plainly build it: with the spare one in it, and two tiles or fewer left over. */
+export function plainlyBuilt(spare, tiles) {
+  return worst.find((word) => {
+    if (!word.includes(spare) || tiles.length - word.length > TILES_LEFT) return false;
+    const left = [...tiles];
+    return [...word].every((letter) => left.includes(letter) && left.splice(left.indexOf(letter), 1));
+  });
+}

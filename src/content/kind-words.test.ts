@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
-import { badInTiles, builtWithSpare, chainTry, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from '../../content/kind-words.mjs'
+import { badInTiles, builtWithSpare, chainTry, plainlyBuilt, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from '../../content/kind-words.mjs'
 
 const real = (word: string) => word === 'as'
 
@@ -92,4 +92,11 @@ it('the tiles of a tricky word cannot be put in another order to build a rude wo
   expect(builtWithSpare('m', ['h', 'm', 'e', 't'])).toBe('meth')
   expect(builtWithSpare('d', ['s', 'd', 'h', 'a'])).toBeUndefined()
   expect(builtWithSpare('p', ['h', 'p', 'e', 't'])).toBeUndefined()
+})
+
+it('the tiles of a spelling word do not plainly build one of the worst words', () => {
+  expect(plainlyBuilt('m', ['h', 'e', 'c', 'f', 'm', 't'])).toBe('meth')
+  expect(plainlyBuilt('n', ['h', 'e', 'c', 'f', 'n', 't'])).toBeUndefined()
+  // Three tiles left over, so a child would have to look for it.
+  expect(plainlyBuilt('m', ['a', 'w', 'e', 'h', 't', 'm', 'r'])).toBeUndefined()
 })
