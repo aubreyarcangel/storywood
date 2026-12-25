@@ -29,6 +29,19 @@ const negative = {
     mess messy hiss trouble problem starve starving homeless poor`,
   'not for a child': `
     beer wine gin rum vodka whisky whiskey drunk booze drug cigar cigarette smoke vape sexy meth heroin cocaine`,
+  // The owner's rules (2026-12-25): "no drugs or drug paraphernalia related", "get rid of nude", and "I also don't want name-calling like dork".
+  'about drugs': `
+    addict beers bong boozer boozy cigars cigs dealer doobie doped dopes drugged drugs drunken drunks ecstasy
+    fent ganja hash hashish hemp hooch junkie junky ketamine kush liquor ludes narc nicotine opiate opium oxy
+    reefer rehab roach rums shrooms smoker snort snorted spliff stoned stoner syringe tobacco toke toked
+    toker vaped vaper vapes vaping xanax`,
+  'a name to call someone': `
+    asses berk bimbo boor brats bratty brutes bums cad chav cheater chub chump clod coward creeps cretin crooks
+    dimwit ditz dolts dopey dorks dorky dummy dunce dweeb fatso fink fools freaks geek geeky git goon grinch
+    grouch hags harlot hick hoes idiots jackass jerks jerky klutz kook kooky lamer liars loon losers lout meanie
+    morons nerds ninny nit nitwit noob numpty nutter nutty oaf patsy pests pillock plonker prat prig prude punk
+    putz runt schmo simp slacker slags slob snitch snob sod stooge sucker swine tart thug tramps twerp twits
+    weakling weirdo wimp wimpy wuss`,
   // The owner's rule (2026-12-24): "No royalty at all".
   royalty: `
     king queen prince princess crown throne castle sandcastle palace royal royalty`,
@@ -67,7 +80,9 @@ const rude = unscramble(`
   wrex wvmm xvxr xabo xenhg xhag yrfob yhfg anxrq arteb avt avttn avttre ahqr betl cnxv crr cravf cvff cbb cbbc
   cbbs cbea cevpx chor chff chffl dhrre encr ergneq fphz frzra frk funt fung fuvg fuvgr fxnax fynt fyhg fcnm
   fcrez fcvp encvfg fdhnj fhpx grng gneq gvg gvggl genzc gheq gjng gjvg intvan jnax juber jbt jbc
-  obaref avtf xyna arterff chgn chgb crqb crqbf fbqbz pyvgf phzf zvatr fzhg ubzbf encrf encre frzraf gheqf int anqf zvatvat`);
+  obaref avtf xyna arterff chgn chgb crqb crqbf fbqbz pyvgf phzf zvatr fzhg ubzbf encrf encre frzraf gheqf int anqf zvatvat
+  ones ovag pebgpu qrzbaf qrivyf snegf tbl tebva ahqrf cnagvrf cnagl crrq crrf cbbcf cbbf ehzc fynccre fgevccre
+  gnef grngf gvgf jnat zbsb`);
 
 /**
  * Words that are racist, sexist or unkind to any group of people, moved along in the same way. The owner's rule
@@ -222,12 +237,29 @@ export const worst = unscramble(`
   encr encvfg cravf nahf nany frzra fcrez phz pbpx phag qvpx pyvg cevpx chffl gjng gvg jnax cbea fyhg juber frk fuvg fung
   cvff shpx nff penc qnza ovgpu onfgneq zrgu urebva pbpnvar
   avc avcf jbt jbtf uror urro ulzvr tvzc nob nobf zbat yrm fuvgr nefr gubg
-  obare obaref avtf xyna arterff chgn chgb crqb crqbf fbqbz pyvgf phzf zvatr fzhg ubzbf encrf encre frzraf gheq gheqf int qnexvr qvyqb anqf zvatvat`);
+  obare obaref avtf xyna arterff chgn chgb crqb crqbf fbqbz pyvgf phzf zvatr fzhg ubzbf encrf encre frzraf gheq gheqf int qnexvr qvyqb anqf zvatvat ones ovag pebgpu qrzbaf qrivyf snegf tbl tebva ahqrf cnagvrf cnagl crrq crrf cbbcf cbbf ehzc fynccre fgevccre gnef grngf gvgf jnat zbsb`);
+
+/**
+ * Everyday words that are fine to read, and only a second meaning breaks the owner's rules of 2026-12-25: a child reads about a *pig*, but
+ * the spare tile must not build one, since the word on its own can be a name to call someone.
+ */
+const secondMeaning = `
+    ape apes bang bangs bender blunt blunts bra bras broad buck bucks bud buds butt butts cheat cheats cig coke
+    crack crank dab dabs darn darned devil fat gin goof goofs hog hogs hump humps junk lager molly mutt mutts
+    nag nags needle nut nuts pig pigs pot pots rag rags rascal rat rats rogue rum sap saps scamp smoke smoked
+    smokes smoking sneak sneaks snuff sow sows stash strip strips tar trip tripping trips troll trolls`.split(/\s+/).filter(Boolean);
 
 /** Tiles a child would have to leave out before a bad word in a tray counts as far-fetched. */
 const TILES_LEFT = 2;
 
-/** One of the worst words, if the tiles for a spelling word plainly build it: with the spare one in it, and two tiles or fewer left over. */
+const notInTiles = [
+  ...worst,
+  ...secondMeaning,
+  ...['about drugs', 'a name to call someone'].flatMap((reason) => negative[reason].split(/\s+/).filter(Boolean)).flatMap((word) => [word, `${word}s`]),
+  ...'dumb lame fat brat idiot moron dolt loser liar pest crook freak rum gin beer drunk drug vape smoke nude'.split(' ').flatMap((word) => [word, `${word}s`]),
+];
+
+/** A word nobody should find in a tray, if the tiles for a spelling word plainly build it: with the spare one in it, and two tiles or fewer left over. */
 export function plainlyBuilt(spare, tiles) {
-  return worst.find((word) => word.includes(spare) && tiles.length - word.length <= TILES_LEFT && canBuild(word, tiles));
+  return notInTiles.find((word) => word.length > 2 && word.includes(spare) && tiles.length - word.length <= TILES_LEFT && canBuild(word, tiles));
 }

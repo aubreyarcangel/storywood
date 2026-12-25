@@ -102,6 +102,8 @@ const addedLetter = {
 const afterS = { p: 'b', t: 'd', k: 'g', c: 'g', ck: 'g' };
 // And between two vowels, where Americans say t and d alike.
 const between = { t: 'd', tt: 'd', d: 't', dd: 't' };
+// In *c or k* the spare is always the other letter, so this one cannot change.
+const mayBuild = { cub: 'buck' };
 const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'ness', "n't", "'m", "'s", "'re", "'ll"];
 // Parts that go on the front as one move.
 const beginnings = ['un', 'dis', 're'];
@@ -281,7 +283,8 @@ for (const p of patterns) {
     if (spare) spellingTries(word, spare, partner).forEach((made) => tryOut(made, `the spare ${spare} for ${word}`));
     const read = spare && badInTiles(word, spare, tiles);
     expect(!read, `${p.id}: the tiles for ${word} can be read as a bad word`);
-    expect(!spare || !plainlyBuilt(spare, tiles), `${p.id}: the tiles for ${word} can be put in order as a bad word, with the spare ${spare}`);
+    const built = spare && plainlyBuilt(spare, tiles);
+    expect(!built || built === mayBuild[word], `${p.id}: the tiles for ${word} can be put in order as a bad word, with the spare ${spare}`);
   }
 }
 
