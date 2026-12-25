@@ -1,9 +1,9 @@
 # The pictures for lessons 67 to 78
 
-**Made and in the app:** the 12 creatures (the owner approved them), the 30 pieces, the counted and colored ones, and the long words clearing. The owner has not
-approved the pieces or the clearing's final pictures yet. **Still to draw:** the sentence cards. They wait for lessons 31 to 66, because they use their pictures.
+**Made and in the app:** the 12 creatures the 30 pieces, the counted and colored ones, and the long words clearing, all approved by the
+owner. The sentence cards are all drawn and checked, and wait for the owner to see them. The shared ones come with the branches for lessons 1 to 66.
 
-They are made with the free picture tool on our own machine: 12 creatures, 30 pieces, 172 sentence cards and three pictures for the long words clearing. Another 54 cards
+They are made with the free picture tool on our own machine: 12 creatures, 30 pieces, 175 sentence cards and three pictures for the long words clearing. Another 51 cards
 are shared under the same name with sentences that already have them, or with earlier lessons, so make those once. The rest of the sentences are put together by the app
 from pieces. `content/patterns/` holds every picture's name, in each sentence's `picture` and `wrong`. If a picture here already exists, skip it.
 
