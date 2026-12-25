@@ -1490,7 +1490,26 @@
     "The fawn is on the lawn.": "The [fawn](/fˈɔɔn/) is on the [lawn](/lˈɔɔn/).",
     "The fawn can yawn on the lawn.": "The [fawn](/fˈɔɔn/) can yawn on the [lawn](/lˈɔɔn/).",
     "Make knit.": "Make... [knit](/nˈɪt/).",
-    "Tap hair.": "Tap... hair."
+    "Tap hair.": "Tap... hair.",
+    "l and e at the end.": "[l](/ˈɛl/) and [e](/ˈi/) at the end.",
+    "e r, a r or o r at the end.": "[e](/ˈi/) [r](/ˈɑɹ/), [a](/ˈA/) [r](/ˈɑɹ/), or [o](/ˈO/) [r](/ˈɑɹ/) at the end.",
+    "e r at the end, someone who does it.": "[e](/ˈi/) [r](/ˈɑɹ/) at the end, someone who [does](/dˈʌz/) it.",
+    "a, i, r, and a, r, e.": "[a](/ˈA/), [i](/ˈI/), [r](/ˈɑɹ/)... and... [a](/ˈA/), [r](/ˈɑɹ/), [e](/ˈi/).",
+    "e, a, r, and e, e, r.": "[e](/ˈi/), [a](/ˈA/), [r](/ˈɑɹ/)... and... [e](/ˈi/), [e](/ˈi/), [r](/ˈɑɹ/).",
+    "w and a, and w, o, r.": "[w](/dˈʌbəlju/) and [a](/ˈA/)... and [w](/dˈʌbəlju/), [o](/ˈO/), [r](/ˈɑɹ/).",
+    "k, n, and g, n.": "[k](/kˈA/), [n](/ˈɛn/)... and [g](/ʤˈi/), [n](/ˈɛn/).",
+    "w and r together.": "[w](/dˈʌbəlju/) and [r](/ˈɑɹ/) together.",
+    "Quiet b and quiet t.": "Quiet [b](/bˈi/) and quiet [t](/tˈi/).",
+    "p, h and g, h.": "[p](/pˈi/), [h](/ˈAʧ/)... and [g](/ʤˈi/), [h](/ˈAʧ/).",
+    "c, h that says kuh.": "[c](/sˈi/), [h](/ˈAʧ/) that says kuh.",
+    "e, i, g, h.": "[e](/ˈi/), [i](/ˈI/), [g](/ʤˈi/), [h](/ˈAʧ/).",
+    "a, u, g, h and o, u, g, h.": "[a](/ˈA/), [u](/jˈu/), [g](/ʤˈi/), [h](/ˈAʧ/)... and [o](/ˈO/), [u](/jˈu/), [g](/ʤˈi/), [h](/ˈAʧ/).",
+    "l, y at the end.": "[l](/ˈɛl/), [y](/wˈI/) at the end.",
+    "n't, for not.": "[n't](/ˈʌnt/), for not.",
+    "re at the start.": "[re](/ɹˈi/) at the start.",
+    "un and dis at the start.": "[un](/ˈʌn/) and [dis](/dˈɪs/) at the start.",
+    "ness at the end.": "[ness](/nˈɛs/) at the end.",
+    "ful and less at the end.": "[ful](/fˈʊl/) and [less](/lˈɛs/), at the end."
   },
   "smooth": {
     "r-i-d": {
@@ -2214,6 +2233,14 @@
       "lower": 1.0,
       "vowel": "ɛ",
       "stress": 2
+    },
+    "s-i-l-ee-n-e-s": {
+      "speed": 1.0,
+      "held_vowel": 0.25
+    },
+    "s-l-ee-p-ee-n-e-s": {
+      "speed": 0.9,
+      "held_vowel": 0.35
     }
   }
 }
