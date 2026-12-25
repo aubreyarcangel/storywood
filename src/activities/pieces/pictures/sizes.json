@@ -1543,6 +1543,194 @@
     "width": 320,
     "height": 395
   },
+  "zipped-bag": {
+    "width": 317,
+    "height": 315
+  },
+  "unzipped-bag": {
+    "width": 317,
+    "height": 324
+  },
+  "folded-quilt": {
+    "width": 317,
+    "height": 248
+  },
+  "unfolded-quilt": {
+    "width": 317,
+    "height": 247
+  },
+  "locked-chest": {
+    "width": 342,
+    "height": 281
+  },
+  "unlocked-chest": {
+    "width": 342,
+    "height": 281
+  },
+  "locked-box": {
+    "width": 342,
+    "height": 279
+  },
+  "unlocked-box": {
+    "width": 342,
+    "height": 279
+  },
+  "unplugged-lamp": {
+    "width": 267,
+    "height": 416
+  },
+  "plugged-lamp": {
+    "width": 350,
+    "height": 337
+  },
+  "unplugged-fan": {
+    "width": 294,
+    "height": 415
+  },
+  "unwrapped-gift": {
+    "width": 317,
+    "height": 239
+  },
+  "rolled-map": {
+    "width": 441,
+    "height": 234
+  },
+  "unrolled-map": {
+    "width": 441,
+    "height": 329
+  },
+  "green-ball": {
+    "width": 405,
+    "height": 414
+  },
+  "white-kite": {
+    "width": 226,
+    "height": 416
+  },
+  "colorful-kite": {
+    "width": 222,
+    "height": 416
+  },
+  "colorful-bike": {
+    "width": 551,
+    "height": 409
+  },
+  "spotted-plate": {
+    "width": 439,
+    "height": 320
+  },
+  "spotted-car": {
+    "width": 440,
+    "height": 316
+  },
+  "red-slide": {
+    "width": 441,
+    "height": 367
+  },
+  "blue-comb": {
+    "width": 437,
+    "height": 292
+  },
+  "red-comb": {
+    "width": 437,
+    "height": 292
+  },
+  "gold-trophy": {
+    "width": 388,
+    "height": 416
+  },
+  "blue-sleigh": {
+    "width": 686,
+    "height": 416
+  },
+  "yellow-sleigh": {
+    "width": 686,
+    "height": 416
+  },
+  "lamb": {
+    "width": 317,
+    "height": 371
+  },
+  "playful-puppy": {
+    "width": 317,
+    "height": 275
+  },
+  "playful-pig": {
+    "width": 317,
+    "height": 265
+  },
+  "playful-fox": {
+    "width": 317,
+    "height": 280
+  },
+  "dolphin": {
+    "width": 371,
+    "height": 416
+  },
+  "chameleon": {
+    "width": 318,
+    "height": 290
+  },
+  "thistle": {
+    "width": 292,
+    "height": 416
+  },
+  "orchid": {
+    "width": 309,
+    "height": 416
+  },
+  "trophy": {
+    "width": 316,
+    "height": 340
+  },
+  "comb": {
+    "width": 316,
+    "height": 211
+  },
+  "whistle": {
+    "width": 317,
+    "height": 286
+  },
+  "crumbs": {
+    "width": 301,
+    "height": 100
+  },
+  "phone": {
+    "width": 211,
+    "height": 415
+  },
+  "photo": {
+    "width": 317,
+    "height": 354
+  },
+  "anchor": {
+    "width": 317,
+    "height": 348
+  },
+  "fitness-ball": {
+    "width": 317,
+    "height": 316
+  },
+  "sleeveless-shirt": {
+    "width": 269,
+    "height": 416
+  },
+  "striped-shirt": {
+    "width": 463,
+    "height": 416
+  },
+  "school": {
+    "width": 565,
+    "height": 417
+  },
+  "sleigh": {
+    "width": 686,
+    "height": 416
+  },
+  "peeled-orange": {
+    "width": 900,
+    "height": 913
+  },
   "yellow-light": {
     "width": 236,
     "height": 415
@@ -2007,6 +2195,42 @@
     "width": 597,
     "height": 359
   },
+  "two-cups": {
+    "width": 620,
+    "height": 265
+  },
+  "two-ducks": {
+    "width": 970,
+    "height": 651
+  },
+  "eight-bells": {
+    "width": 872,
+    "height": 626
+  },
+  "eight-cakes": {
+    "width": 872,
+    "height": 510
+  },
+  "eight-cups": {
+    "width": 872,
+    "height": 370
+  },
+  "eight-ducks": {
+    "width": 872,
+    "height": 580
+  },
+  "eight-dogs": {
+    "width": 872,
+    "height": 466
+  },
+  "eight-seeds": {
+    "width": 872,
+    "height": 567
+  },
+  "eight-shells": {
+    "width": 872,
+    "height": 399
+  },
   "deer": {
     "width": 280,
     "height": 393
@@ -2058,233 +2282,5 @@
   "cookies": {
     "width": 659,
     "height": 313
-  },
-  "zipped-bag": {
-    "width": 317,
-    "height": 315
-  },
-  "unzipped-bag": {
-    "width": 317,
-    "height": 324
-  },
-  "folded-quilt": {
-    "width": 317,
-    "height": 248
-  },
-  "unfolded-quilt": {
-    "width": 317,
-    "height": 247
-  },
-  "locked-chest": {
-    "width": 342,
-    "height": 281
-  },
-  "unlocked-chest": {
-    "width": 342,
-    "height": 281
-  },
-  "locked-box": {
-    "width": 342,
-    "height": 279
-  },
-  "unlocked-box": {
-    "width": 342,
-    "height": 279
-  },
-  "unplugged-lamp": {
-    "width": 267,
-    "height": 416
-  },
-  "plugged-lamp": {
-    "width": 350,
-    "height": 337
-  },
-  "unplugged-fan": {
-    "width": 294,
-    "height": 415
-  },
-  "unwrapped-gift": {
-    "width": 317,
-    "height": 239
-  },
-  "rolled-map": {
-    "width": 441,
-    "height": 234
-  },
-  "unrolled-map": {
-    "width": 441,
-    "height": 329
-  },
-  "green-ball": {
-    "width": 405,
-    "height": 414
-  },
-  "white-kite": {
-    "width": 226,
-    "height": 416
-  },
-  "colorful-kite": {
-    "width": 222,
-    "height": 416
-  },
-  "colorful-bike": {
-    "width": 551,
-    "height": 409
-  },
-  "spotted-plate": {
-    "width": 439,
-    "height": 320
-  },
-  "spotted-car": {
-    "width": 440,
-    "height": 316
-  },
-  "red-slide": {
-    "width": 441,
-    "height": 367
-  },
-  "blue-comb": {
-    "width": 437,
-    "height": 292
-  },
-  "red-comb": {
-    "width": 437,
-    "height": 292
-  },
-  "gold-trophy": {
-    "width": 388,
-    "height": 416
-  },
-  "blue-sleigh": {
-    "width": 686,
-    "height": 416
-  },
-  "yellow-sleigh": {
-    "width": 686,
-    "height": 416
-  },
-  "lamb": {
-    "width": 317,
-    "height": 371
-  },
-  "playful-puppy": {
-    "width": 317,
-    "height": 275
-  },
-  "playful-pig": {
-    "width": 317,
-    "height": 265
-  },
-  "playful-fox": {
-    "width": 317,
-    "height": 280
-  },
-  "dolphin": {
-    "width": 371,
-    "height": 416
-  },
-  "chameleon": {
-    "width": 318,
-    "height": 290
-  },
-  "thistle": {
-    "width": 292,
-    "height": 416
-  },
-  "orchid": {
-    "width": 309,
-    "height": 416
-  },
-  "trophy": {
-    "width": 316,
-    "height": 340
-  },
-  "comb": {
-    "width": 316,
-    "height": 211
-  },
-  "whistle": {
-    "width": 317,
-    "height": 286
-  },
-  "crumbs": {
-    "width": 301,
-    "height": 100
-  },
-  "phone": {
-    "width": 211,
-    "height": 415
-  },
-  "photo": {
-    "width": 317,
-    "height": 354
-  },
-  "anchor": {
-    "width": 317,
-    "height": 348
-  },
-  "fitness-ball": {
-    "width": 317,
-    "height": 316
-  },
-  "sleeveless-shirt": {
-    "width": 269,
-    "height": 416
-  },
-  "striped-shirt": {
-    "width": 463,
-    "height": 416
-  },
-  "school": {
-    "width": 565,
-    "height": 417
-  },
-  "sleigh": {
-    "width": 686,
-    "height": 416
-  },
-  "peeled-orange": {
-    "width": 900,
-    "height": 913
-  },
-  "red-earmuffs": {
-    "width": 318,
-    "height": 222
-  },
-  "two-cups": {
-    "width": 620,
-    "height": 265
-  },
-  "two-ducks": {
-    "width": 970,
-    "height": 651
-  },
-  "eight-bells": {
-    "width": 872,
-    "height": 626
-  },
-  "eight-cakes": {
-    "width": 872,
-    "height": 510
-  },
-  "eight-cups": {
-    "width": 872,
-    "height": 370
-  },
-  "eight-ducks": {
-    "width": 872,
-    "height": 580
-  },
-  "eight-dogs": {
-    "width": 872,
-    "height": 466
-  },
-  "eight-seeds": {
-    "width": 872,
-    "height": 567
-  },
-  "eight-shells": {
-    "width": 872,
-    "height": 399
   }
 }
