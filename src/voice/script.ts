@@ -56,7 +56,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
           ...(teaching.breakers ? [sayLine(teaching.breakers.line), ...teaching.breakers.words.map(sayWord)] : []),
         ]
       : []),
-    ...(squeezing ? [sayLine(squeezing.ask), sayLine(squeezing.hint)] : []),
+    ...(squeezing ? [...squeezing.words.map(({ ask }) => ask), squeezing.hint].map(sayLine) : []),
     ...(splitting
       ? [
           ...[...Object.values(splittingLines), ...splitting.words.map(({ hint }) => hint)].map(sayLine),

@@ -23,19 +23,19 @@ async function dragBy(page: Page, tile: Locator, y: number) {
 const offBoard = async (page: Page) => (await board(page).boundingBox())!.height + 40
 
 /** A child who has had the lesson. With `due`, it was long ago and a check waits. Without, they stopped after so many steps today. */
-async function hadLesson(page: Page, stepsDone: number | 'due') {
-  await page.addInitScript((stepsDone) => {
+async function hadLesson(page: Page, stepsDone: number | 'due', { id = 'nt', chains = [0, 5] } = {}) {
+  await page.addInitScript(({ stepsDone, id, chains }) => {
     if (localStorage.getItem('storywood')) return
     const now = new Date()
     const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
     const on = stepsDone === 'due' ? '2026-01-01' : today
-    const nt = {
+    const pattern = {
       metOn: on, metBy: 'lesson', practicedOn: on, steps: 0, gapFrom: on, passedCheck: false, wantsPractice: false, readings: [], misreadings: 0,
-      ...(stepsDone === 'due' ? { finishedOn: on } : { place: { on, stepsDone, chains: [0, 5] } }),
+      ...(stepsDone === 'due' ? { finishedOn: on } : { place: { on, stepsDone, chains } }),
     }
-    const record = { patterns: { nt }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
+    const record = { patterns: { [id]: pattern }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
     localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, current: 'x', children: [{ id: 'x', name: 'Ada', addedOn: on, record }] }))
-  }, stepsDone)
+  }, { stepsDone, id, chains })
 }
 
 const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record)
@@ -178,4 +178,45 @@ test('a later check asks for two words to be squeezed as well', async ({ page })
   await arrived(page)
   await letter(page, 'o').click()
   await expect(board(page)).toHaveAccessibleName('did not')
+})
+
+test('in lesson 68 the w and i of "will" come out together', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/pattern/mark')
+  await expect(board(page)).toHaveAccessibleName('we will')
+  // Without its w alone, *will* is an unkind word.
+  await expect(board(page).locator('.tile')).toHaveText(['wi', 'l', 'l'])
+  const both = button(page, 'wi')
+  await expect(both).toHaveAttribute('data-hinted')
+  await expectReadable(page, 'letters that share a tile')
+  await dragBy(page, both, await offBoard(page))
+  await expect(board(page)).toHaveAccessibleName('I am')
+  await dragBy(page, board(page).locator('.tile').first(), await offBoard(page))
+  await expect(page.locator('.pattern-letters')).toBeVisible()
+  await expect.poll(voice.spoken).toEqual([
+    'we', 'will', 'Drag w and i out of will.', "we'll", "Two words can join into one. The little mark shows where letters were taken out: we will, we'll.",
+    'I', 'am', 'Drag the a out of am.', "I'm", 'Tap each word to hear it.',
+  ])
+  expect(Object.keys((await saved(page)).wordsMade)).toEqual(["we'll", "I'm"])
+})
+
+test('the longest words of lesson 68 fit, and either l stays', async ({ page }) => {
+  const voice = await giveVoice(page)
+  // They will, they'll.
+  await hadLesson(page, 1, { id: 'mark', chains: [11, 0] })
+  await page.goto('/#/pattern/mark')
+  await expect(board(page)).toHaveAccessibleName('they will')
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe("Make they'll.")
+  await arrived(page)
+  const all = (await board(page).boundingBox())!
+  expect(all.x).toBeGreaterThanOrEqual(8)
+  expect(all.x + all.width).toBeLessThanOrEqual(page.viewportSize()!.width - 8)
+  for (const tile of await board(page).locator('.tile').all()) expect((await tile.boundingBox())!.width).toBeGreaterThan(28)
+  await board(page).locator('.tile').nth(1).click()
+  await board(page).locator('.tile').nth(2).click()
+  await expect(page.locator('[data-wrong]')).toHaveCount(2)
+  await expect(button(page, 'wi')).toHaveAttribute('data-hinted')
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Drag w and i out of will.')
+  await button(page, 'wi').click()
+  await expect.poll(voice.spoken).toContain("Yes! they'll.")
 })

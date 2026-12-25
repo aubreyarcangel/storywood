@@ -59,6 +59,8 @@ export interface Place {
   chains?: readonly number[]
   /** Questions missed so far in that sitting. Nothing in the record is worth less for them. */
   misses?: Misses
+  /** Which questions those were, so that one missed again after leaving counts once. */
+  missed?: readonly string[]
 }
 
 /** Questions a child missed at first in one sitting of a pattern: among its pairs, and in its chains. */
@@ -283,10 +285,10 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       })
 
     case 'pattern paused': {
-      const { stepsDone, chains, misses } = event
+      const { stepsDone, chains, misses, missed } = event
       const before = own(record.patterns, event.pattern)
       return before
-        ? withPattern(record, event.pattern, { ...before, place: { on: today, stepsDone, ...(chains && { chains }), ...(misses && { misses }) } })
+        ? withPattern(record, event.pattern, { ...before, place: { on: today, stepsDone, ...(chains && { chains }), ...(misses && { misses }), ...(missed && { missed }) } })
         : record
     }
 

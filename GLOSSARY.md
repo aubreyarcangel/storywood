@@ -78,7 +78,7 @@ A part of a long word with one vowel sound, such as the *rab* and the *bit* of *
 _Avoid_: Syllable, chunk
 
 **Squeeze**:
-Making one word out of two by taking a letter out, such as *isn't* from *is not*. The little mark takes the letter's place.
+Making one word out of two by taking letters out, such as *isn't* from *is not*. The little mark takes their place.
 _Avoid_: Contraction, short form
 
 **Split**:

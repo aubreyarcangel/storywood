@@ -31,8 +31,8 @@ interface WrittenPattern {
   teaching?: WrittenTeaching
   /** Words that come apart, with one hint for all in a group. */
   splitting?: { approval: string; groups: { hint: string; words: string[] }[] }
-  /** Each word with the two it is squeezed from. */
-  squeezing?: { approval: string; ask: string; hint: string; lesson: string[]; words: Record<string, string> }
+  /** `words` has each word with the two it is squeezed from, and `asks` what to drag out of each second word. */
+  squeezing?: { approval: string; asks: Record<string, string>; hint: string; lesson: string[]; words: Record<string, string> }
   chains: { start: string; steps: { word: string; decoy: string | null }[] }[]
   spelling: { word: string; tiles: string[] }[]
   sentences: { id: string; approval?: string; text: string; needs: string[]; trickyWords: string[]; patternWords: string[]; picture: WrittenPicture; wrong: WrittenWrong[] }[]
@@ -93,26 +93,29 @@ const teachingOf = ({ approval: own, makes, hint, why, breakers }: WrittenTeachi
     : undefined,
 })
 
-/** The little mark stands exactly where one letter was. */
-function squeezedFrom(text: string, twoWords: string): SqueezedWord {
+/** The little mark stands exactly where the letters were. */
+function squeezedFrom(text: string, twoWords: string, asks: Record<string, string>): SqueezedWord {
   const [first = '', second = '', ...more] = twoWords.split(' ')
   const together = first + second
   const outAt = text.indexOf("'")
-  if (more.length > 0 || outAt < first.length || together.slice(0, outAt) + "'" + together.slice(outAt + 1) !== text) {
-    throw new Error(`"${twoWords}" does not turn into "${text}" when one letter of its second word comes out`)
+  const out = together.slice(outAt, outAt + together.length - text.length + 1)
+  if (more.length > 0 || outAt < first.length || out === '' || together.slice(0, outAt) + "'" + together.slice(outAt + out.length) !== text) {
+    throw new Error(`"${twoWords}" does not turn into "${text}" when letters of its second word come out`)
   }
-  return { word: spelled(text), from: [spelled(first), spelled(second)], outAt }
+  const ask = asks[second]
+  if (!ask) throw new Error(`Nothing asks for the letters to be dragged out of "${second}"`)
+  return { word: spelled(text), from: [spelled(first), spelled(second)], out, outAt, ask }
 }
 
-function squeezingOf({ approval: own, ask, hint, lesson, words }: NonNullable<WrittenPattern['squeezing']>): Squeezing {
-  const all = Object.entries(words).map(([text, from]) => squeezedFrom(text, from))
+function squeezingOf({ approval: own, asks, hint, lesson, words }: NonNullable<WrittenPattern['squeezing']>): Squeezing {
+  const all = Object.entries(words).map(([text, from]) => squeezedFrom(text, from, asks))
   if (lesson.length === 0) throw new Error('Nothing is squeezed in the lesson')
   const inLesson = lesson.map((text) => {
     const found = all.find(({ word }) => word.text === text)
     if (!found) throw new Error(`"${text}" is squeezed in the lesson, but the two words behind it are missing`)
     return found
   })
-  return { approval: approval(own), ask, hint, lesson: inLesson, words: all }
+  return { approval: approval(own), hint, lesson: inLesson, words: all }
 }
 
 const approval = (value: string) => oneOf<Approval>(['draft', 'approved'], value)

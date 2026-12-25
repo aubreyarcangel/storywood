@@ -14,8 +14,8 @@ interface Props {
   onDone: () => void
 }
 
-/** The child squeezes two words into one, sees the little mark take the letter's place, and then hears the rule. Nothing is scored. */
-export function SqueezeStep({ pattern, squeezing: { ask, lesson }, onMade, onDone }: Props) {
+/** The child squeezes two words into one, sees the little mark take the place of the letters, and then hears the rule. Nothing is scored. */
+export function SqueezeStep({ pattern, squeezing: { lesson }, onMade, onDone }: Props) {
   const [at, setAt] = useState(0)
   const squeezed = lesson[at]
   if (!squeezed) return null
@@ -23,7 +23,6 @@ export function SqueezeStep({ pattern, squeezing: { ask, lesson }, onMade, onDon
     <SqueezeTurn
       key={at}
       squeezed={squeezed}
-      ask={ask}
       rule={at === 0 ? pattern.lesson.lines : []}
       onMade={() => onMade(squeezed.word)}
       onDone={() => (at + 1 < lesson.length ? setAt(at + 1) : onDone())}
@@ -33,15 +32,14 @@ export function SqueezeStep({ pattern, squeezing: { ask, lesson }, onMade, onDon
 
 interface TurnProps {
   squeezed: SqueezedWord
-  ask: string
   /** Said after the word is made. */
   rule: readonly string[]
   onMade: () => void
   onDone: () => void
 }
 
-function SqueezeTurn({ squeezed, ask, rule, onMade, onDone }: TurnProps) {
-  const { word, from, outAt } = squeezed
+function SqueezeTurn({ squeezed, rule, onMade, onDone }: TurnProps) {
+  const { word, from, outAt, ask } = squeezed
   const [heard, setHeard] = useState(false)
   const [made, setMade] = useState(false)
   const [wrong, setWrong] = useState<readonly number[]>([])

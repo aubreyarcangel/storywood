@@ -4,11 +4,11 @@ import { Tile } from '../../ui/Tile'
 
 interface Props {
   squeezed: SqueezedWord
-  /** The letter is out: the little mark stands in its place, and the two words have closed up. */
+  /** The letters are out: the little mark stands in their place, and the two words have closed up. */
   made: boolean
   /** The places of letters that were tried and stay in the word. */
   wrong: readonly number[]
-  /** Shows which letter comes out. */
+  /** Shows which letters come out. */
   hinted: boolean
   /** A letter was dragged off the board, or tapped. */
   onChoose: (place: number) => void
@@ -17,11 +17,14 @@ interface Props {
 
 /**
  * Two words side by side. The first is only read, and stays as it is. Every letter of the second can come off. If those of the first could
- * too, *is not* would show another word without its *i*.
+ * too, *is not* would show another word without its *i*. Letters that come out together share a tile, because *will* without its *w* is
+ * another word as well.
  */
-export function SqueezeBoard({ squeezed: { word, from, outAt }, made, wrong, hinted, onChoose, ref }: Props) {
+export function SqueezeBoard({ squeezed: { word, from, out, outAt }, made, wrong, hinted, onChoose, ref }: Props) {
   const [first, second] = from
   const start = first.text.length
+  // Each tile has the place in `word` of what is there afterwards.
+  const tiles = [...second.text.slice(0, outAt - start), out, ...second.text.slice(outAt - start + out.length)]
 
   return (
     <div
@@ -31,8 +34,8 @@ export function SqueezeBoard({ squeezed: { word, from, outAt }, made, wrong, hin
       data-made={made || undefined}
       role="group"
       aria-label={made ? word.text : `${first.text} ${second.text}`}
-      // The room between the words takes about as much as a letter.
-      style={{ '--count': word.text.length + 1 } as CSSProperties}
+      // The room between the words takes about as much as a letter, and letters that share a tile sit close together.
+      style={{ '--count': word.text.length + 1 + (out.length - 1) / 2 } as CSSProperties}
     >
       {[...first.text].map((letter, at) => (
         <span className="board-letter" key={at}>
@@ -40,9 +43,9 @@ export function SqueezeBoard({ squeezed: { word, from, outAt }, made, wrong, hin
         </span>
       ))}
       <span className="between-words" />
-      {[...second.text].map((letter, i) => {
+      {tiles.map((letters, i) => {
         const at = start + i
-        if (!made) return <Tile key={at} letters={letter} comesOff wrong={wrong.includes(at)} hinted={hinted && at === outAt} onChoose={() => onChoose(at)} />
+        if (!made) return <Tile key={at} letters={letters} comesOff wrong={wrong.includes(at)} hinted={hinted && at === outAt} onChoose={() => onChoose(at)} />
         return (
           <span className="board-letter" key={at} data-lit={at === outAt || undefined}>
             {word.text[at]}

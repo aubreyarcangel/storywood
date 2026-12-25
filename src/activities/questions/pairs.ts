@@ -5,6 +5,8 @@ import type { Shuffle } from '../shuffle'
 export interface PairItem {
   shown: readonly [Word, Word]
   asked: Word
+  /** The pattern's own word, whichever is asked. It names the pair. */
+  pair: Word
   /** What the letters of the other word do, for a child who taps it. */
   why?: string | undefined
 }
@@ -16,5 +18,5 @@ export const askPairs = ({ pairs, teaching }: Pick<Pattern, 'pairs' | 'teaching'
     .map(({ word, other }) => {
       const [first, second] = shuffle([word, other]) as [Word, Word]
       const [asked, unasked] = shuffle([word, other]) as [Word, Word]
-      return { shown: [first, second], asked, why: teaching?.why[unasked.text] }
+      return { shown: [first, second], asked, pair: word, why: teaching?.why[unasked.text] }
     })

@@ -14,7 +14,7 @@ interface Props extends QuestionProps {
   squeezing: Squeezing
 }
 
-/** Make one word out of two, by taking a letter out. */
+/** Make one word out of two, by taking letters out. */
 export function SqueezeQuestion({ squeezed, squeezing, onAnswer, onSolved, onDone }: Props) {
   const { word, from, outAt } = squeezed
   const [wrong, setWrong] = useState<readonly number[]>([])
@@ -33,8 +33,8 @@ export function SqueezeQuestion({ squeezed, squeezing, onAnswer, onSolved, onDon
       return
     }
     setWrong([...wrong, place])
-    // The rule first. A child who still needs help is told which letter, and it lights up.
-    await say(sayLine(lessonLines.stays), sayLine(wrong.length === 0 ? squeezing.hint : squeezing.ask))
+    // The rule first. A child who still needs help is told which letters, and they light up.
+    await say(sayLine(lessonLines.stays), sayLine(wrong.length === 0 ? squeezing.hint : squeezed.ask))
   }
 
   return (

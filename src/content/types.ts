@@ -143,9 +143,7 @@ export interface SplitWord {
 /** Approved apart from the pattern, because it was written after it. */
 export interface Squeezing {
   approval: Approval
-  /** Tells the child which letter comes out. */
-  ask: string
-  /** The rule, after a first miss. The letter is still there, so it says nothing about where the mark is. */
+  /** The rule, after a first miss. The letters are still there, so it says nothing about where the mark is now. */
   hint: string
   /** The words made in the lesson. The first one is what the lesson's rule is said about. */
   lesson: readonly SqueezedWord[]
@@ -153,12 +151,16 @@ export interface Squeezing {
   words: readonly SqueezedWord[]
 }
 
-/** *Isn't*, from *is* and *not*. One letter comes out, and the little mark takes its place. */
+/** *Isn't*, from *is* and *not*. Letters of the second word come out, and the little mark takes their place. */
 export interface SqueezedWord {
   word: Word
   from: readonly [Word, Word]
-  /** The place of that letter in the two words written together, which is also the place of the mark in `word`. */
+  /** The letters that come out, such as the o of *not* or the wi of *will*. They come out together. */
+  out: string
+  /** The place of the first of them in the two words written together, which is also the place of the mark in `word`. */
   outAt: number
+  /** Tells the child which letters come out. */
+  ask: string
 }
 
 /** Words that break the pattern's rule, such as *come* for magic e, or *ran* for -ed. The child taps each to hear it. */
