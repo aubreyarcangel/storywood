@@ -52,6 +52,12 @@ new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", 
 
 - stories/the-tallest-stack-7.png: the stack is far taller than the giraffe, so the mouse could never step onto it. Make the stack exactly as tall as in `stories/the-tallest-stack-6.png`, with its top only a little higher than the giraffe's head. The mouse still runs up the giraffe's neck with the grape.
 - stories/the-tallest-stack-9.png: the mouse's tail is cream and the grape has a leaf, like a plum. Give the mouse the gray tail it has in `stories/the-tallest-stack-8.png`, and the grape its plain short stem and no leaf.
+- stories/the-slow-tractor-6.png: the ponies hold hands with fingers over their mouths. Give their front legs the plain, round hoofs without fingers that they have in `stories/the-slow-tractor-9.png`, and make the wagon no taller than there.
+- stories/the-slow-tractor-7.png: the front of the wagon is broken into a second small box around the basket. Make it one long, plain red wagon as in `stories/the-slow-tractor-5.png`, with the basket at the front inside it. The ponies wave plain, round hoofs without fingers.
+- stories/the-slow-tractor-10.png: the three puppies have lost their noses. Turn each a little more to the side, with its brown nose showing, as in `stories/the-slow-tractor-5.png`, and put a slice of pie in front of the middle one too.
+- stories/the-big-trade-2.png: the hats were traded, so the fox's hat must be the very hat the pig wears in `stories/the-big-trade-1.png`: small, round, flat and white, with no tall top and no band.
+- stories/the-big-trade-3.png: the fox wears a tall, pleated hat. Give it the same small, round, flat white hat as in `stories/the-big-trade-1.png`. Some squares on the cake are half red and half blue: make every square plainly red or plainly blue, taking turns, four by four.
+- stories/no-knocking-1.png: the gnat has no face, because we see only its back. It has just hung up the sign and turns around to us, so that its whole face shows, with a proud, happy smile. The sign still shows no writing.
 
 **Attach the picture that exists, from the newest `claude/project-thread-hkrwsv` if it is there, because some were corrected there, and otherwise from your own branch.** Do the same for the pages of a story that is part made. Bring in that branch first: `git merge FETCH_HEAD`.
 
