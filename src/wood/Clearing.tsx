@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Route } from '../app/route'
 import type { ClearingId, Pattern, PatternId } from '../content/types'
-import { type Catalog, type Day, type PatternView, type ReadingRecord, hasMet, viewPattern } from '../record'
+import { type Day, type PatternView, type ReadingRecord, hasMet, viewPattern } from '../record'
 import { BackToWood } from '../ui/BackToWood'
 import { placeNames } from '../content/lines'
 import { SETTLE_MS } from '../ui/useSettled'
 import { sayLine, sayWord } from '../voice/speech'
 import { hush, say } from '../voice/voice'
 import { Lantern } from './Lantern'
-import { hasLily, type LanternSpot } from './lanternSpot'
+import type { LanternSpot } from './lanternSpot'
 import { HEIGHT, insideClearing, isCrowded, isTall, WAY_OUT_REACHES } from './layout'
 import { GoArt, InsideArt, NestArt, PondArt, TileArt } from './pictures'
 import { Tap } from './Tap'
@@ -19,7 +19,8 @@ interface ClearingProps {
   clearing: ClearingId
   /** This clearing's patterns, in the order they are taught. */
   patterns: readonly Pattern[]
-  catalog: Catalog
+  /** How many water lilies are on its pond. */
+  lilies: number
   /** Whose wood this is, so that one child's creatures are not mistaken for another's. */
   childId: string
   record: ReadingRecord
@@ -34,7 +35,7 @@ const lastSeen = new Map<string, PatternView['creature']>()
 
 /** Inside one clearing: a nest for each pattern, and the pond for sentences. The first tap on a nest says its name, for a child who cannot
  *  read its tile yet, and the next one opens it. */
-export function Clearing({ clearing, patterns, catalog, childId, record, today, lantern, onGo }: ClearingProps) {
+export function Clearing({ clearing, patterns, lilies, childId, record, today, lantern, onGo }: ClearingProps) {
   const width = useWidth()
   // The way out is sized in pixels.
   const pixel = HEIGHT / innerHeight
@@ -105,10 +106,10 @@ export function Clearing({ clearing, patterns, catalog, childId, record, today, 
           )
         })}
         <Tap name={placeNames.sentences} x={pond.x} y={pond.y} size={size} onTap={() => onGo({ place: 'sentences', ...(home && { id: home.id }) })}>
-          <PondArt lily={hasLily(record, catalog, patterns)} />
+          <PondArt lilies={lilies} />
         </Tap>
-        {lantern && <Lantern screen={clearing} at={lit} size={lanternSize} width={width} />}
       </svg>
+      {lantern && <Lantern screen={clearing} at={lit} size={lanternSize} width={width} />}
     </main>
   )
 }

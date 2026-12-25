@@ -61,6 +61,8 @@ Make the rest after the owner's yes.
 at iPad and phone size. Run both before pushing. `npm run ready` does all of it and plays in Safari's engine too, on your own
 machine, in about six minutes. Run it before asking for a merge.
 
+Commit on your own machine as often as you like, but push in batches: Vercel builds every push to every branch, and the owner pays for each build.
+
 GitHub's minutes will be limited once this repository is private, so its check runs once, just before a merge:
 
 - Open a pull request as a draft, which starts nothing. Mark it ready when the work is finished, reviewed, up to date with the default

@@ -30,6 +30,10 @@ _Avoid_: Level, year
 One of the three kinds of practice: working with a pattern, reading and building a sentence, or reading a story.
 _Avoid_: Game, mode
 
+**Set**:
+Five sentences, one after another, at one pond. It ends with a silly sentence and "You did it!".
+_Avoid_: Round, session, level
+
 **Reading record**:
 Everything the app knows about what one child has learned. There is one per child, and every activity reads and adds to it.
 _Avoid_: Save, profile, score
@@ -103,6 +107,10 @@ _Avoid_: Map, home, hub, world
 **Clearing**:
 The part of the wood that holds one family of patterns and the creatures hatched there.
 _Avoid_: Level, zone, group
+
+**Pond**:
+Where a clearing's sentences are. A **water lily** opens on it for the first sentence read right and for each set, until it is full.
+_Avoid_: Lake, reward, points
 
 **Lantern**:
 The light in the wood that marks the current suggestion.

@@ -19,7 +19,7 @@ long wood dragged sideways, where far places are off screen.
 | In the wood | Opens | What shows there |
 |---|---|---|
 | A **nest** in a clearing, with a wooden tile saying its pattern and, inside the clearing, showing its example word | the pattern, on the second tap. The first says its name and that word, and shows an arrow | An egg that hints at who is inside, then a creature that grows from baby to grown, as `viewPattern` says |
-| The **pond** in a clearing | sentences, starting from that clearing's patterns | A water lily once one of its sentences has been read right |
+| The **pond** in a clearing | sentences, starting from that clearing's patterns | A water lily once one of its sentences has been read right, and one more for each set of five read there, up to seven |
 | The **treehouse** | stories, and the word book | Books to read, and finished ones on the shelf. One that is not ready shows an owl and a chick |
 | Three jumbled **tiles**, *m i x* | mixed questions (`docs/reading-record.md`) | They lie beside the path once three hatched patterns show |
 | The **lantern** | nothing; it marks the suggestion | It stands beside the clearing, and once inside, beside the exact nest or pond. It also stands by the treehouse or the *mix* tiles. If the suggestion is elsewhere, it waits by the way out |
@@ -29,6 +29,15 @@ long wood dragged sideways, where far places are off screen.
 - Each clearing has its own trees and color, so a child who cannot read its tiles can still find it again.
 - Every egg is different, and so is every tile's picture within a clearing, so a child can tell the nests in a clearing apart before any egg hatches. See "Telling nests apart".
 - Everything a child can tap is big enough for a finger, and nothing overlaps. `layout.test.ts` checks this on five screens.
+
+## Water lilies
+
+A lily for each set gives a child a reason to come back to the sentences (the owner, 2026-12-24). It stays calm: no numbers, points or streaks.
+
+- All of a clearing's patterns share one pond, so their sets fill it together. It holds seven, about as many as stay apart and clear, and is then full.
+- A set counts however the answers went, and also when its sentences were read before.
+- A lily is never taken away, also not by turning a grade off.
+- The new one opens on the pond at the end of the set, and is there again in the clearing.
 
 ## Choosing grades
 
@@ -66,7 +75,7 @@ For lessons 31 to 54, which the owner approved the same day: *springbok*, *night
 
 ## Pictures
 
-`docs/art/wood/` holds the pictures as they were made, except the treehouse room, which is in `docs/art/stories/`. `npm run pictures` cuts them into `src/wood/pictures/`, as
+`docs/art/wood/` holds the pictures as they were made, except the treehouse room, which is in `docs/art/stories/`. `npm run pictures` cuts them into `src/wood/pictures/`, with a small copy (`-small`) of each creature for the whole wood, as
 `tools/pictures/sheets.ts` lists them, and `src/wood/pictures.tsx` says how big each piece is and what it stands on.
 
 Patterns, later checks and the starting check show a clearing's picture behind them, and their boards and tiles are the wood's own maple. The sentence screens
@@ -74,7 +83,7 @@ are on felt the blue of the pond. The felt and thread around the words are made 
 
 ## Judgement, not evidence
 
-All of this is design judgement, to be watched in use: the pond as the home of sentences, the lily, and hearing a nest's name before it opens (as Spell Book's page cards do).
+All of this is design judgement, to be watched in use: the pond as the home of sentences, the lilies and how many fit, and hearing a nest's name before it opens (as Spell Book's page cards do).
 
 ## Still to do
 

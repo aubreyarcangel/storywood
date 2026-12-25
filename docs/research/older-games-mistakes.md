@@ -156,11 +156,16 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A long lesson name ran off the screen of a phone, touched the next sign on an iPad, and broke in two in its lesson | `ipad.spec.ts` |
 | A double tap on Back or "To the treehouse" went through to the next screen, and one turned off kindergarten. The same could happen after choosing a name | `app.spec.ts` |
 | The guard against double taps covered the screen again in the middle of a first lesson, because a child was added then | `pattern.spec.ts`, "a child drags the e" |
+| Sentences went on forever, though Word Magic stopped after ten | `sets.spec.ts`, screen 10 |
+| A child who had read everything got the same five sentences on every visit that day | `sets.spec.ts` |
+| Leaving a screen crashed the app, because an effect returned what `scrollTo` gives back | `sets.spec.ts` |
 | Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
 | Trees hid the nests at the edges of a full clearing | `layout.test.ts` |
 | New lessons were not listed with the ones they look like, so a mix never asked about them side by side | `questions.test.ts` |
 | Hearing a question again in the middle of a word left its letters lit | `pattern.spec.ts` |
 | The thread around *jumping* crossed the tails of its letters at the end of a lesson | `pattern.spec.ts` |
+| The first screen fetched large pictures it showed small, and pictures for other screens at the same time, so it would have become slow with every lesson | `speed.spec.ts`, `small.test.ts` |
+| The lantern's glow was part of the wood's drawing, so all of it was painted again many times a second | `speed.spec.ts` |
 
 ### Building and saving
 
@@ -180,3 +185,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A hatching magpie looked like a crow, and a hatching fawn was grayer than when grown | "Pictures match the words" in `docs/content-review.md` |
 | Safari's engine crashed in tests when a recording was loaded and dropped at once | `fakeVoice.ts` loads none |
 | A story paused before its words changed went on without teaching its new tricky word | `story/session.test.ts` |
+| The way on after a finished silly sentence was below the edge of a small phone | `sets.spec.ts` |
+| Joining a backup forgot which sentences were read last that day, so the same ones came again | `merge.test.ts` |
+| A creature whose full picture could not be fetched would have gone blank, though its small copy was there | `speed.spec.ts` |
+| Eyes were lost and scraps were left inside rackets and fences when pictures were cut out | content 5 |
+| A test of double taps sent the second one over a second late on a busy machine, and failed now and then | `e2e/tapTwice.ts` counts the time inside the page |

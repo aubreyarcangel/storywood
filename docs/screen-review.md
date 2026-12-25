@@ -16,3 +16,4 @@ checked, what you found and what you could not check. What a child reads, sees o
 7. **A new test can fail.** Break the code once and see it fail. A test must not take its answer from the code it checks.
 8. **No test got weaker in silence.** Name in the pull request every test that was removed or loosened, and why.
 9. **Documents do not count.** Write the command that counts, not a number that goes out of date.
+10. **It ends.** Everything a child can start comes to a clear end, shows how much is left, and goes on only if they choose to.

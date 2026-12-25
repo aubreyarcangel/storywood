@@ -1,7 +1,6 @@
 import { expect, test } from 'vitest'
 import type { Catalog } from '../record'
-import { emptyRecord } from '../record'
-import { hasLily, lanternSpot } from './lanternSpot'
+import { lanternSpot } from './lanternSpot'
 
 const patterns = [
   { id: 'short-a', clearing: 'short-vowels' },
@@ -31,12 +30,4 @@ test('a suggested mix lights its tiles', () => {
 
 test('with nothing to suggest there is no lantern', () => {
   expect(lanternSpot(undefined, catalog, patterns)).toBeUndefined()
-})
-
-test('a lily opens only where a sentence was read right', () => {
-  const read = { ...emptyRecord(), sentences: { 'the-ship': { lastReadOn: '2027-01-02', rightOn: '2027-01-02' } } }
-  const missed = { ...emptyRecord(), sentences: { 'the-ship': { lastReadOn: '2027-01-02' } } }
-  expect(hasLily(read, catalog, [patterns[1]])).toBe(true)
-  expect(hasLily(read, catalog, [patterns[0]])).toBe(false)
-  expect(hasLily(missed, catalog, [patterns[1]])).toBe(false)
 })
