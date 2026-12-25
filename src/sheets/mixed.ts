@@ -23,11 +23,12 @@ function inTwo(labels: readonly string[]): string[] {
 }
 
 /** Those whose patterns are all here. On the live site, none until the owner has approved them. */
-export const mixedSheets: readonly MixedSheet[] = mixedSheetFile.sheets.flatMap(({ id, patterns: ids, words, sentences: chosen }) => {
+export const mixedSheets: readonly MixedSheet[] = mixedSheetFile.sheets.flatMap(({ id, patterns: ids, words, sentences: chosen, ...more }) => {
   const its = patterns.filter((pattern) => ids.includes(pattern.id))
   const shown = chosen.flatMap((one) => sentences.find((sentence) => sentence.id === one) ?? [])
   if (its.length < ids.length || shown.length < chosen.length) return []
-  const labels = its.map((pattern) => pattern.label)
+  const headings: Partial<Record<string, string>> = more.headings ?? {}
+  const labels = its.map((pattern) => headings[pattern.id] ?? pattern.label)
   const label = labels.join(' ')
   const rows = inRows(words.split(' '), COLUMNS)
   return [{ id, patterns: its, sheet: { label, labelLines: inTwo(labels), columns: COLUMNS, rows, tricky: trickyIn(shown), sentences: shown.map(({ text }) => text) } }]

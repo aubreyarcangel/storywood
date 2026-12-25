@@ -24,13 +24,14 @@ On a pattern's own sheet nearly every word has the same spelling, so a child can
 four to six patterns, so the child has to look at each one. It looks the same: 16 words, four sentences, their tricky words and four leaves. Its
 heading is its patterns' letters, in two lines where they are long.
 
-There are 16. Each clearing of the wood has two, its first lessons on one and its last on the other, and every lesson is on just one sheet. A sheet
+There are 16. Each clearing of the wood has two, its first lessons on one and its last on the other, and every lesson is on just one sheet, except lesson 2, whose four vowels have lessons of their own. A sheet
 shows once all of its lessons are live and the owner has approved it. A new lesson fails a test until it is on one.
 
-The sentences practise every lesson of a sheet where they can. On two sheets of six lessons they reach four or five, because none of their sentences has two of those spellings.
+The sentences practise every lesson of a sheet, except on two sheets of six lessons, where four sentences cannot reach them all: *teacher* and *-ly* on one,
+*my* and *old* on the other, have words only. A mixed sheet always has four columns, so choose at most a few long words and put short ones beside them.
 
 The words and sentences are chosen by hand, in the order they are printed, in `content/mixed-sheets.json`. `mixed.test.ts` holds the rules: only
-approved words and sentences of its patterns, an equal share for each, no word that two of them could claim (*think* has th and nk), unless one pattern adds to the other, as in *hopping*, no two words of one
+approved words and sentences of its patterns, an equal share for each, no word that two of them could claim (*think* has th and nk), unless one pattern adds to the other, as in *hopping*, or both are spelled the same, as in *taller* and *baker*, no two words of one
 pattern beside or under each other, and nothing taught after its last pattern. It keeps rhymes
 apart, and the pairs in `notBeside` there, such as *sink ship*. It cannot see meaning, so read each new sheet through too, and vary the vowels: a child
 who sees *i* in most words can guess it.
