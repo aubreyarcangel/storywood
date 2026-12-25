@@ -2,6 +2,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { notAmerican, voiceNotAmerican } from './american.mjs';
 import { badInTiles, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWithLine, wrongWithTry } from './kind-words.mjs';
+import { allTrays, isRead, spareTiles } from './trays.mjs';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
@@ -156,13 +157,6 @@ function alsoRight(word) {
 /** A letter still to come in the word that sounds right too soon, after an s: the d of *stood*, which a child may put in for the t. */
 function ownAfterS(word) {
   return [...word].map((letter, i) => (word[i - 1] === 's' ? afterS[letter] : undefined)).find((close, i) => close && word.includes(close, i + 1));
-}
-
-/** The tiles a word does not need. */
-function spareTiles(word, tiles) {
-  const left = [...tiles];
-  [...word].forEach((letter) => left.splice(left.indexOf(letter), left.includes(letter) ? 1 : 0));
-  return left;
 }
 
 const taught = new Set('b c d f g h j k l m n p r s t v w x y z ll'.split(' '));
@@ -359,6 +353,11 @@ for (const { word, parts } of trickyWords) {
   expect(!built || mayBuild[word] === built, `${word}: with the spare ${spare}, the tiles can build ${built}`);
 }
 for (const { word } of practice) expect(tricky.has(word.toLowerCase()), `${word}: is in tricky-word-practice.json but is not a tricky word`);
+
+// Somebody who did not choose the letters has read every word each tray can build. The lists above always miss some.
+const read = load('trays-read.json');
+const unreadTrays = allTrays(patterns, practice).filter((tray) => !isRead(read, tray)).map(({ word, spare }) => `${word} + ${spare}`);
+expect(unreadTrays.length === 0, `Nobody has read what these new or changed spelling tiles can build: ${unreadTrays.join(', ')}. See npm run trays, and docs/content-review.md.`);
 
 // Every word has the sounds an American dictionary gives it, as the lesson says it and as the voice is told to say it.
 for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) => [t.word, t.parts])]) problems.push(...notAmerican(word, parts));
