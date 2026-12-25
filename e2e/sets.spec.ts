@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
+import { tapTwice } from './tapTwice'
 
 interface PatternFile {
   id: string
@@ -81,7 +82,7 @@ test('sentences come five at a time, and playing again brings the other five', a
       read.push(await answer(page, set === 2))
       await expect(dots(page)).toHaveCount(i + 1)
       // A child who taps everything twice.
-      await next(page).dblclick()
+      await tapTwice(next(page))
     }
     // A silly sentence is the last thing. The double tap did not go through it.
     await expect(page.locator('.silly-sentence')).toBeVisible()
@@ -96,7 +97,7 @@ test('sentences come five at a time, and playing again brings the other five', a
       await expect(button(page, 'Make another')).toBeVisible()
       await expect(next(page)).toBeInViewport({ ratio: 1 })
     }
-    await next(page).dblclick()
+    await tapTwice(next(page))
     await expect(page.getByRole('heading', { name: 'You did it!' })).toBeVisible()
     await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('You did it!')
     // One for reading a sentence right, and one for each set.
@@ -105,7 +106,7 @@ test('sentences come five at a time, and playing again brings the other five', a
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && scrollY === 0)).toBe(true)
     await expect(button(page, 'Play again')).toBeInViewport({ ratio: 1 })
     await arrived(page)
-    if (set === 1) await button(page, 'Play again').dblclick()
+    if (set === 1) await tapTwice(button(page, 'Play again'))
   }
   expect([...read].sort()).toEqual(all.sentences.map(({ id }) => id).sort())
 
