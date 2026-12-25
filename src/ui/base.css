@@ -5,19 +5,19 @@
   --wood-deep: #1d4237;
   --wood-mid: #2f6350;
   /* The evening look. Words are read on dark paper everywhere: story pages, felt cards and plain screens. To change the look, change these
-     and run `npm run felt`, which dyes the felt to match. The last color in each line is oat, a light look that was built and works (ee0f32a3).
-     Going back to it also takes the water and the green thread in `felt.ts`, the faint stitches in `word-count.css` and the tests in `colors.test.ts`. */
-  --paper: #122b24; /* #e6d3ae */
-  --paper-button: #345c4e; /* #d9c08f */
-  --paper-line: #6f9485; /* #bfa270 */
-  --on-paper: #f0e2c4; /* #152c25 */
-  --on-paper-soft: #cdbf9f; /* #3b534c */
-  --pattern-on-paper: #f3a8cf; /* #7d1f52 */
-  --right-on-paper: #7fce98; /* #23683f */
+     and run `npm run felt`, which dyes the felt to match. An oat look, light and working, is in ee0f32a3.
+     Going to a light look also takes the water and the green thread in `felt.ts`, the faint stitches in `word-count.css` and the tests in `colors.test.ts`. */
+  --paper: #122b24;
+  --paper-button: #345c4e;
+  --paper-line: #6f9485;
+  --on-paper: #f0e2c4;
+  --on-paper-soft: #cdbf9f;
+  --pattern-on-paper: #f3a8cf;
+  --right-on-paper: #7fce98;
   /* Laid over the clearings and the treehouse, so that they are not brighter than what is read in front of them. */
-  --scene-shade: rgb(8 26 26 / 52%); /* transparent, and --water #8fc3e4 */
+  --scene-shade: rgb(8 26 26 / 52%);
   /* Behind cut-out pictures. Between the two, so that a crow and a sheep both show. */
-  --picture-card: #6b8c7e; /* #e6d3ae */
+  --picture-card: #6b8c7e;
   /* Letters on a dark color. Never a background. */
   --on-dark: #f6fafc;
   --ink: #152c25;
@@ -26,8 +26,8 @@
   --lantern-bright: #ffd34f;
   /* The lantern's color, see-through. Written out because Safari 15 cannot mix colors. */
   --lantern-glow: rgb(245 187 61 / 35%);
-  /* The lantern's color for a letter or word that lights up on paper. On oat it has to be deeper than the lantern. */
-  --lantern-on-paper: #f5bb3d; /* #f0a01c */
+  /* The lantern's color for a letter or word that lights up on paper. On a light paper it has to be deeper than the lantern. */
+  --lantern-on-paper: #f5bb3d;
   --tile: #e6bb82;
   --tile-edge: #a9743c;
 

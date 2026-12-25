@@ -17,14 +17,14 @@ jobs:
     # A run takes about two minutes, and this stops one that hangs.
     timeout-minutes: 6
     steps:
-      # First, because it costs nothing: the play-through on your own machine must have been on this very commit.
+      # First, so that forgetting it costs a minute at most: the play-through on your own machine must have been on this very commit.
       - name: The description gives the full run of this commit
         env:
           BODY: ${{ github.event.pull_request.body }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
-          grep -qE "Full run: ${HEAD:0:8}, [1-9][0-9]* passed, [0-9]+ skipped, 0 failed" <<< "$BODY" || {
-            echo "::error::The description needs the line 'Full run: ${HEAD:0:8}, <n> passed, <n> skipped, 0 failed', from npm run ready on that commit."
+          grep -qE "Full run: ${HEAD:0:8}, [1-9][0-9]* passed, [0-9]+ skipped, 0 failed[[:space:]]*$" <<< "$BODY" || {
+            echo "::error::The description needs the line 'Full run: ${HEAD:0:8}, <n> passed, <n> skipped, 0 failed', from npm run ready on that commit. Add it, then turn the pull request into a draft and mark it ready again: a re-run keeps the old description."
             exit 1
           }
       # Without the large sheets of made pictures, which nothing here opens.

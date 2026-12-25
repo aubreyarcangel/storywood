@@ -55,6 +55,7 @@ Make the rest after the owner's yes.
 - The `pr` skill wrote the description, with screenshots of anything a person will see change.
 - `npm run ready` passed on your own machine on the last commit, every device and Safari's engine included, and the description says so in this
   line: `Full run: 1a2b3c4d, 570 passed, 35 skipped, 0 failed`. No merge without it: GitHub no longer plays the app, so nothing else would notice.
+  Only a pull request that `check.yml` ignores, such as one under `docs/` alone, needs neither this nor `check`.
 - Then the run named `check` says `success` on that commit. See Code for when it runs.
 
 ## Code
