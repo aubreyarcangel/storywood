@@ -11,9 +11,9 @@ import { button } from './play'
 let site: PreviewServer | undefined
 let folder: string
 
-test.beforeAll(async ({}, info) => {
-  // One build is enough.
-  if (info.project.name !== 'ipad') return
+test.beforeAll(async ({ browserName }, info) => {
+  // One build is enough, in one engine.
+  if (info.project.name !== 'ipad' || browserName !== 'chromium') return
   test.setTimeout(90_000)
   folder = mkdtempSync(join(tmpdir(), 'storywood-live-'))
   process.env.VERCEL_ENV = 'production'

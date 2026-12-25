@@ -35,8 +35,9 @@
 
 /* Andika's letters sit low in their line. */
 .word-choices[data-big] .word-choice {
-  padding-bottom: 0.2em;
-  font-size: clamp(4.5rem, 14vh, 6.5rem);
+  min-height: clamp(8.5rem, 22vh, 11rem);
+  padding-bottom: 0.25em;
+  font-size: clamp(4.5rem, 13vh, 6.5rem);
   line-height: 1;
 }
 
@@ -47,7 +48,7 @@
   }
 
   .word-choices[data-big] .word-choice {
-    min-height: 5.5rem;
-    font-size: 3.5rem;
+    min-height: 6.5rem;
+    font-size: 3.25rem;
   }
 }

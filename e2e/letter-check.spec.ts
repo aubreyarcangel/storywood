@@ -51,6 +51,9 @@ test('"Not yet" and "Not sure" lead to a few letters, and then the letter garden
   await expect(page.locator('.word-choice').first()).toBeEnabled()
   await arrived(page)
   await look('letters')
+  // The tail of a g or p once touched the stitches at the edge.
+  const room = await page.locator('.word-choice').first().evaluate((card) => card.clientHeight / parseFloat(getComputedStyle(card).fontSize))
+  expect(room).toBeGreaterThan(1.6)
   await answer(page, voice.spoken, 'rrmrrmm')
   await expect(thanks(page)).toBeVisible()
   await arrived(page)
