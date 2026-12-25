@@ -66,7 +66,12 @@ new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", 
 - stories/shadows-on-the-tent-2.png: the dog and the duck point with fingers, like people. The dog holds out a whole, round paw, and the duck a whole, plain wing, with no fingers.
 - stories/shadows-on-the-tent-10.png: the duck is seen from behind, so its cream belly must not show. Its back is plain yellow, with a small yellow tail.
 - stories/the-slow-race-1.png: the sloth points with a finger, like a person. Let it hold out its whole paw, with its three short, soft claws together.
-- stories/eight-arms-to-look-1.png: make the sleigh blue, not red. Red beside the green trees looks like a holiday. Keep everything else.
+- stories/the-big-elephant-photo-2.png: the koala's right arm is much too long and grows out of its leg. Give it two short, equal arms from its shoulders, one paw at each side of the phone.
+- stories/the-big-elephant-photo-8.png: the words say "from his trunk to his tail", but no tail shows. Let the elephant's thin tail with its tuft curl out at its right side, on the real elephant and on the photo elephant. Put the dark gray bump in the bottom right corner of every photo: two have none.
+- stories/eight-arms-to-look-4.png: the octopus has nine arms. Give it exactly eight, four on each side. Leave the sleigh red here: its color is changed afterwards.
+- stories/eight-arms-to-look-7.png: the octopus has twelve arm ends. Give it exactly eight arms, four on each side, each with one end: the two upper ones meet in a clap, and the other six spread out. Leave the sleigh red here.
+- stories/eight-arms-to-look-8.png: the thin tree must be the very tree of `stories/eight-arms-to-look-9.png`, with a thin, light trunk and a few green leaves, not a round plum one. Leave the sleigh red here.
+- stories/unpack-robot-8.png: the kangaroo points with a finger, like a person. Let it hold out a whole, round paw toward the basket, with no finger.
 
 **Attach the picture that exists, from the newest `claude/project-thread-hkrwsv` if it is there, because some were corrected there, and otherwise from your own branch.** Do the same for the pages of a story that is part made. Bring in that branch first: `git merge FETCH_HEAD`.
 
