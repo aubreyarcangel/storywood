@@ -829,11 +829,7 @@
       "lower": 1.3,
       "held_vowel": 0.34
     },
-    "b-r-u-sh-i-z": {
-      "speed": 0.75,
-      "lower": 1.12,
-      "held_vowel": 0.5
-    },
+    "b-r-u-sh-i-z": {"slow": 0.55},
     "b-u-g-z": {
       "speed": 0.75,
       "lower": 1.12,
@@ -850,27 +846,14 @@
       "vowel": "ə",
       "held_vowel": 0.34
     },
-    "b-u-s-i-z": {
-      "speed": 0.6,
-      "vowel": "ʊ",
-      "lower": 0.95,
-      "held_vowel": 0.34
-    },
+    "b-u-s-i-z": {"slow": 0.6, "after": "ðə wˈɜɹd ɪz "},
     "b-u-z-i-ng": {
       "speed": 0.75,
       "lower": 1.12,
       "held_vowel": 0.5
     },
-    "d-e-k": {
-      "speed": 0.75,
-      "lower": 1.2,
-      "held_vowel": 0.36
-    },
-    "d-e-s-k": {
-      "speed": 0.75,
-      "vowel": "ᵻ",
-      "held_vowel": 0.45
-    },
+    "d-e-k": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.2, "vowel": "ɛ"},
+    "d-e-s-k": {"slow": 0.5},
     "d-i-m": {
       "speed": 0.75,
       "vowel": "ᵻ",
@@ -936,11 +919,7 @@
       "lower": 1.2,
       "held_vowel": 0.28
     },
-    "k-u-p-s": {
-      "speed": 0.75,
-      "lower": 1.12,
-      "held_vowel": 0.5
-    },
+    "k-u-p-s": {"slow": 0.5},
     "k-u-t-s": {
       "speed": 0.75,
       "lower": 1.12,
@@ -963,11 +942,7 @@
       "speed": 0.9,
       "held_vowel": 0.34
     },
-    "l-u-k": {
-      "speed": 0.75,
-      "lower": 1.12,
-      "held_vowel": 0.5
-    },
+    "l-u-k": {"slow": 0.55},
     "l-u-n-ch": {
       "speed": 0.6,
       "vowel": "ʊ",
@@ -1065,19 +1040,9 @@
       "speed": 0.6,
       "held_vowel": 0.34
     },
-    "p-a-n-t": {
-      "speed": 0.75,
-      "held_vowel": 0.28
-    },
-    "p-e-t": {
-      "speed": 0.75,
-      "lower": 1.2,
-      "held_vowel": 0.36
-    },
-    "p-l-a-n-t": {
-      "speed": 0.6,
-      "held_vowel": 0.34
-    },
+    "p-a-n-t": {"slow": 0.55},
+    "p-e-t": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.2, "vowel": "ɛ"},
+    "p-l-a-n-t": {"slow": 0.55},
     "p-l-u-m": {
       "speed": 0.75,
       "lower": 1.12,
@@ -1087,15 +1052,8 @@
       "speed": 0.6,
       "held_vowel": 0.48
     },
-    "p-u-f": {
-      "speed": 0.75,
-      "lower": 1.12,
-      "held_vowel": 0.5
-    },
-    "r-a-m-p": {
-      "speed": 1.0,
-      "held_vowel": 0.3
-    },
+    "p-u-f": {"slow": 0.55},
+    "r-a-m-p": {"slow": 0.55},
     "r-u-b": {
       "speed": 0.75,
       "lower": 1.12,
@@ -1190,16 +1148,8 @@
       "lower": 1.12,
       "held_vowel": 0.5
     },
-    "t-u-k": {
-      "speed": 0.75,
-      "vowel": "ʊ",
-      "lower": 0.88,
-      "held_vowel": 0.34
-    },
-    "th-a-ng-k": {
-      "speed": 0.6,
-      "held_vowel": 0.48
-    },
+    "t-u-k": {"slow": 0.6, "after": "ðə wˈɜɹd ɪz "},
+    "th-a-ng-k": {"slow": 0.6, "after": "ðə wˈɜɹd ɪz "},
     "th-r-ee-d": {
       "speed": 0.9,
       "held_vowel": 0.34
@@ -1208,12 +1158,7 @@
       "speed": 0.6,
       "held_vowel": 0.34
     },
-    "th-u-m-p": {
-      "speed": 0.9,
-      "vowel": "ʊ",
-      "lower": 0.95,
-      "held_vowel": 0.34
-    },
+    "th-u-m-p": {"slow": 0.55},
     "u-p": {
       "speed": 0.75,
       "lower": 1.12,
@@ -1262,13 +1207,9 @@
       "lower": 1.3,
       "held_vowel": 0.34
     },
-    "w-i-sh-i-z": {
-      "speed": 0.75,
-      "lower": 1.15,
-      "held_vowel": 0.45
-    },
+    "w-i-sh-i-z": {"slow": 0.55},
     "j-u-j": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʌ"},
-    "g-u-p-ee": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ə"},
+    "g-u-p-ee": {"speed": 0.75, "held_vowel": 0.14, "lower": 1.1, "vowel": "ʌ"},
     "w-uu-f": {"speed": 0.75, "held_vowel": 0.26, "vowel": "ʊ", "lower": 1.12},
     "f-ay-s": {"speed": 0.9, "held_vowel": 0.34},
     "k-u-p-k-ay-k": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʌ"},
@@ -1288,7 +1229,7 @@
     "m-igh-s": {"speed": 0.9, "held_vowel": 0.34},
     "m-u-f-i-n": {"speed": 0.75, "held_vowel": 0.34, "vowel": "ʌ"},
     "k-uu-k": {"speed": 0.75, "held_vowel": 0.12, "lower": 1.15, "vowel": "ʊ"},
-    "j-e-m": {"speed": 0.6, "held_vowel": 0.34, "vowel": "ɛ", "lower": 1.3},
+    "j-e-m": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.2, "vowel": "ɛ"},
     "j-e-l-ee": {"speed": 0.9, "held_vowel": 0.34, "vowel": "ɛ", "lower": 1.12},
     "p-u-p-ee": {"speed": 0.75, "held_vowel": 0.14, "lower": 0.9, "vowel": "ʊ"},
     "r-igh-s": {"speed": 0.75, "held_vowel": 0.34},
@@ -1316,6 +1257,43 @@
     "k-i-ch-uh-n": {"speed": 0.75, "held_vowel": 0.27, "lower": 1.0, "vowel": "ɪ"},
     "p-er-ch": {"speed": 0.95, "held_vowel": 0.2, "lower": 1.0},
     "f-e-n-s": {"speed": 0.67, "held_vowel": 0.2, "lower": 1.2, "vowel": "ɛ"},
-    "e-n-j-oy": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.0, "vowel": "ɛ", "stress": 2}
+    "e-n-j-oy": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.0, "vowel": "ɛ", "stress": 2},
+    "b-e-d": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.2, "vowel": "ɛ"},
+    "b-u-g": {"slow": 0.7, "after": "ðə wˈɜɹd ɪz "},
+    "b-u-n": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.0, "vowel": "ʌ"},
+    "b-u-n-ch-i-z": {"slow": 0.55},
+    "b-u-s": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.0, "vowel": "ʌ"},
+    "b-ow-n-s": {"slow": 0.6, "after": "ðə wˈɜɹd ɪz "},
+    "b-r-ee-f": {"slow": 0.55},
+    "ee-v-uh-n": {"speed": 0.75, "held_vowel": 0.24, "lower": 1.0, "uh": "ə"},
+    "f-u-n-ee": {"slow": 0.7, "after": "ðə wˈɜɹd ɪz "},
+    "h-ee": {"speed": 1.0, "held_vowel": 0.24, "lower": 1.0},
+    "h-o-ng-k": {"slow": 0.55},
+    "h-o-t": {"slow": 0.6, "after": "ðə wˈɜɹd ɪz "},
+    "j-e-m-z": {"slow": 0.55},
+    "j-u-m-p-i-ng": {"slow": 0.55},
+    "k-i-s-i-z": {"slow": 0.6, "after": "ðə wˈɜɹd ɪz "},
+    "kw-i-l": {"slow": 0.55},
+    "l-a-m-p": {"slow": 0.55},
+    "m-u-n-ch": {"slow": 0.55},
+    "p-a-l-z": {"slow": 0.55},
+    "p-e-n": {"slow": 0.55},
+    "r-ay-l": {"slow": 0.55},
+    "s-ay-f": {"slow": 0.7, "after": "ðə wˈɜɹd ɪz "},
+    "s-e-n-d": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.2, "vowel": "ɛ"},
+    "s-k-e-ch": {"slow": 0.55},
+    "t-u-b": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.0, "vowel": "ə"},
+    "uh-g-oh": {"slow": 0.55, "stress": 2},
+    "uh-l-igh-k": {"slow": 0.55, "stress": 2},
+    "uh-l-o-ng": {"slow": 0.55, "stress": 2},
+    "uh-l-ow-d": {"slow": 0.55, "stress": 2},
+    "uh-w-igh-l": {"slow": 0.55, "stress": 2},
+    "w-uh-z": {"slow": 0.55},
+    "l-igh-t-s": {"slow": 0.55},
+    "n-igh-t-s": {"slow": 0.6, "after": "ðə wˈɜɹd ɪz "},
+    "k-u-m": {"slow": 0.55},
+    "d-u-k-s": {"slow": 0.55, "vowel": "ə"},
+    "d-u-k": {"speed": 0.75, "held_vowel": 0.14, "lower": 1.1, "vowel": "ə"},
+    "b-u-n-ee": {"speed": 0.75, "held_vowel": 0.14, "lower": 1.1, "vowel": "ə"}
   }
 }
