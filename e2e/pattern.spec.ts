@@ -61,6 +61,7 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await voice.silence(true)
   await button(page, 'Next').click()
   await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
+  await arrived(page)
   // Forced, because Playwright will not tap a card marked as disabled, and a child will.
   await page.locator('.word-card').first().click({ force: true })
   await expect(page.locator('[data-found], [data-wrong]')).toHaveCount(0)
@@ -86,6 +87,7 @@ test('a child drags the e onto hop, takes it off, and puts it back', async ({ pa
     return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
   }
   const drag = async (to: { x: number; y: number }) => {
+    await arrived(page)
     const from = await middle(e)
     await page.mouse.move(from.x, from.y)
     await page.mouse.down()
@@ -93,7 +95,6 @@ test('a child drags the e onto hop, takes it off, and puts it back', async ({ pa
     await page.mouse.up()
   }
   await expect(e).toBeVisible()
-  await arrived(page)
   // Let go too soon, it goes back to its place.
   await drag({ x: (await middle(e)).x, y: (await middle(e)).y - 20 })
   await expect(board).toHaveAttribute('data-does', 'put')
