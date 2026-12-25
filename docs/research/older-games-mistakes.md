@@ -25,7 +25,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 
 ### Sound and voice
 
-| What went wrong | Guard |
 |---|---|
 | Speech that was muted, cut off or never played was scored as a miss | `record.test.ts`, `session.test.ts` |
 | Speech started on touch-down, which the iPad blocks (issue 50) | `ipad.spec.ts`, screen 2 |
@@ -41,7 +40,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 
 ### Lessons and words
 
-| What went wrong | Guard |
 |---|---|
 | Rules were taught without their conditions (issue 105) | American 1 |
 | Wrong answers were made while the child played, and came out rude, as names, or sounding right | the rule in `AGENTS.md` that a child sees only what the owner has read, `content/check.mjs` |
@@ -54,7 +52,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 
 ### Sentences, stories and pictures
 
-| What went wrong | Guard |
 |---|---|
 | Two answers were right, or a wrong picture also fitted | content 2 |
 | A frog was the wrong picture for *it's*, and children call a frog *it* | `sentence.test.ts` |
@@ -68,7 +65,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 
 ### Screens and saving
 
-| What went wrong | Guard |
 |---|---|
 | A whole page stopped working when it opened with saved progress | `saved-progress.spec.ts` |
 | Buttons went below a short screen, a card covered a button, and long words ran out of their boxes | `ipad.spec.ts`, `pattern.spec.ts` |
@@ -81,7 +77,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 
 ### How we work
 
-| What went wrong | Guard |
 |---|---|
 | Some tests could not fail, because they compared the code with itself | screen 7 |
 | Tests were loosened without anyone saying so | screen 8 |
@@ -92,7 +87,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 
 ### Content
 
-| What went wrong | Guard |
 |---|---|
 | A spare tile sounded right: z for *nose*, w for *cloud*, b after an s | `content/check.mjs` |
 | Negative or rude words, and wrong tiles that make them | `content/check.mjs`, `kind-words.test.ts` |
@@ -126,7 +120,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 
 ### Voice
 
-| What went wrong | Guard |
 |---|---|
 | Lines and words started with a hum | `record.py` listens for it in lines, voice |
 | A word came out as its neighbor, or a new take pleased one listener and was worse for the others | voice, "Checking" |
@@ -140,7 +133,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 
 ### iPad
 
-| What went wrong | Guard |
 |---|---|
 | Story pictures were blank, because the iPad pads a button that keeps Safari's look | `ipad.spec.ts` |
 | A question was not asked again after the iPad was locked | `ipad.spec.ts` |
@@ -156,6 +148,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
 | A long lesson name ran off the screen of a phone, touched the next sign on an iPad, and broke in two in its lesson | `ipad.spec.ts` |
 | A double tap on Back or "To the treehouse" went through to the next screen, and one turned off kindergarten. The same could happen after choosing a name | `app.spec.ts` |
+| When the iPad stood still for half a second, the guard against double taps ran out before the second tap was handled. It could turn two pages of a story, open a nest or switch off kindergarten | `useSettled.ts` counts in short turns. "also when the iPad stands still" in `app.spec.ts`, `story.spec.ts` and `sentence.spec.ts` |
+| A double tap on the last word of a built sentence could hit the Next that came there, and skip the finished sentence | Every Next waits out a double tap (`NextButton.tsx`). `sentence.spec.ts`, "a double tap on the last word" |
 | The guard against double taps covered the screen again in the middle of a first lesson, because a child was added then | `pattern.spec.ts`, "a child drags the e" |
 | Sentences went on forever, though Word Magic stopped after ten | `sets.spec.ts`, screen 10 |
 | A child who had read everything got the same five sentences on every visit that day | `sets.spec.ts` |
@@ -170,7 +164,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 
 ### Building and saving
 
-| What went wrong | Guard |
 |---|---|
 | Joining two copies of a child's progress dropped a miss, or a practice that misreading asked for | `tricky-words.test.ts` for words, `parts.test.ts` for patterns, checked or misread |
 | Reading first allowed four checks in a row | `offer.test.ts` |
@@ -193,4 +186,3 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A creature whose full picture could not be fetched would have gone blank, though its small copy was there | `speed.spec.ts` |
 | Eyes were lost and scraps were left inside rackets and fences when pictures were cut out | content 5 |
 | A test of double taps sent the second one over a second late on a busy machine, and failed now and then | `e2e/tapTwice.ts` counts the time inside the page |
-| When the iPad stood still for half a second, the guard against double taps ran out before the second tap was handled. It could turn two pages of a story, open a nest or switch off kindergarten | `useSettled.ts` counts in short turns. "also when the iPad stands still" in `app.spec.ts`, `story.spec.ts` and `sentence.spec.ts` |

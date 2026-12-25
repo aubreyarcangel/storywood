@@ -212,6 +212,22 @@ for (const standStill of [false, true]) {
   })
 }
 
+test('a double tap on the last word does not hit the Next that comes', async ({ page }) => {
+  await giveVoice(page)
+  await openBuilding(page)
+  for (const word of ['The', 'cat', 'has', 'a']) await tile(page, word).click()
+  // Where Next comes depends on the screen, so the second tap goes to Next itself.
+  await tile(page, 'hat').evaluate(async (last) => {
+    ;(last as HTMLElement).click()
+    await new Promise((done) => setTimeout(done, 150))
+    document.querySelector<HTMLElement>('.next-button')!.click()
+  })
+  await page.waitForTimeout(600)
+  await expect(page.locator('.build-sentence.is-done .sentence-line')).toBeVisible()
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.locator('.build-sentence.is-done')).toHaveCount(0)
+})
+
 test('the first answer stands when a child makes a silly sentence before trying again', async ({ page }) => {
   await giveVoice(page)
   await openBuilding(page)
