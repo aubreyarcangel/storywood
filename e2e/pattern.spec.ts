@@ -456,6 +456,8 @@ test('a wrong place to split a word takes the next tap at once, and wobbles each
     place.click()
     await wait(300)
     const held = document.querySelectorAll('.split-place[data-arriving]').length
+    // The first wobble has ended by the time it is tried again.
+    await wait(500)
     place.click()
     await wait(50)
     return { held, wobble: Number(place.getAnimations({ subtree: true })[0]?.currentTime) }

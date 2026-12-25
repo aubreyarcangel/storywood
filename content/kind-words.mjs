@@ -66,7 +66,7 @@ const rude = unscramble(`
   qntb qnza qvpx qvxr qvyqb qbat qbex qlxr snt sneg sbbx shpx tbbx tlc uryy ubr ubzb ubne uber ubeal uhzc wnc
   wrex wvmm xvxr xabo xenhg xhag yrfob yhfg anxrq arteb avt avttn avttre ahqr betl cnxv crr cravf cvff cbb cbbc
   cbbs cbea cevpx chor chff chffl dhrre encr ergneq fphz frzra frk funt fung fuvg fuvgr fxnax fynt fyhg fcnm
-  fcrez fcvp fdhnj fhpx grng gneq gvg gvggl genzc gheq gjng gjvg intvan jnax juber jbt jbc`);
+  fcrez fcvp encvfg fdhnj fhpx grng gneq gvg gvggl genzc gheq gjng gjvg intvan jnax juber jbt jbc`);
 
 /**
  * Words that are racist, sexist or unkind to any group of people, moved along in the same way. The owner's rule
@@ -75,7 +75,7 @@ const rude = unscramble(`
  */
 const group = unscramble(`
   puvax puvaxl puvaxf fcbbx fcbbxl tlc tlccrq tlcfl tlcfvrf tvc ubaxl ubaxvr ubaxvrf lvq tvzc tvzcl genaal vawha
-  erqfxva rfxvzb fnintr fynir fynirel zvqtrg fnzob znzzl qnexl qnexvr pbbyvr cvxrl jrgonpx uvyyovyyl erqarpx
+  erqfxva rfxvzb fnintr fynir fynirel zvqtrg fnzob snttbg znzzl qnexl qnexvr pbbyvr cvxrl jrgonpx uvyyovyyl erqarpx
   ubob orttne crnfnag urngura cntna bevragny wvtnobb wvttnobb cvpxnavaal unysoerrq fvffl fvffvrf cnafl unt pebar
   fcvafgre jrapu uhffl gbzobl tveyl obffl ubhfrjvsr areq areql ghool puhool fxvaal trrmre pevccyr pevccyrq
   cflpub ybbal fcnfgvp zbatbybvq ternfre tevatb`);
@@ -198,6 +198,12 @@ export function badInTiles(word, spare, tiles) {
   return seen.find((made) => made.length > 2 && (rudeInTray.has(made) || wrongWith(made)));
 }
 
+/** Whether there is a tile for every letter, in any order. */
+function canBuild(word, tiles) {
+  const left = [...tiles];
+  return [...word].every((letter) => left.includes(letter) && left.splice(left.indexOf(letter), 1));
+}
+
 /** Drugs, which count with the rude words and the slurs when letters are only loose tiles. */
 const drugs = ['meth', 'heroin', 'cocaine'];
 
@@ -206,15 +212,11 @@ const drugs = ['meth', 'heroin', 'cocaine'];
  * *meth*. An ordinary word such as *sad* may be made: a wrong tile never stays on the board, so nobody reads it.
  */
 export function builtWithSpare(spare, tiles) {
-  return [...rude, ...group, ...drugs].find((word) => {
-    if (word.length < 3 || !word.includes(spare)) return false;
-    const left = [...tiles];
-    return [...word].every((letter) => left.includes(letter) && left.splice(left.indexOf(letter), 1));
-  });
+  return [...rude, ...group, ...drugs].find((word) => word.length > 2 && word.includes(spare) && canBuild(word, tiles));
 }
 
 /** The words above that nobody would call harmless in any order, moved along in the same way. */
-const worst = unscramble(`
+export const worst = unscramble(`
   arteb avttre avttn avt fcvp qntb tbbx cnxv puvax pbba xvxr wnc snt snttbg qlxr qvxr ubzb yrfob gneq ergneq genaal tlcfl
   encr encvfg cravf nahf nany frzra fcrez phz pbpx phag qvpx pyvg cevpx chffl gjng gvg jnax cbea fyhg juber frk fuvg fung
   cvff shpx nff penc qnza ovgpu onfgneq zrgu urebva pbpnvar`);
@@ -224,9 +226,5 @@ const TILES_LEFT = 2;
 
 /** One of the worst words, if the tiles for a spelling word plainly build it: with the spare one in it, and two tiles or fewer left over. */
 export function plainlyBuilt(spare, tiles) {
-  return worst.find((word) => {
-    if (!word.includes(spare) || tiles.length - word.length > TILES_LEFT) return false;
-    const left = [...tiles];
-    return [...word].every((letter) => left.includes(letter) && left.splice(left.indexOf(letter), 1));
-  });
+  return worst.find((word) => word.includes(spare) && tiles.length - word.length <= TILES_LEFT && canBuild(word, tiles));
 }
