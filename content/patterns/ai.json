@@ -6,7 +6,8 @@
   "label": "ai ay",
   "spokenName": "a and i, a and y.",
   "clearing": "long-vowels",
-  "example": "rain",
+  "example": "train",
+  "signPicture": "train",
   "graphemes": [
     "ai",
     "ay"
@@ -894,7 +895,7 @@
     },
     {
       "id": "ai-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snail and the sheep wait for the train.",
       "pattern": "ai",
       "patternWords": [
@@ -928,10 +929,10 @@
         },
         {
           "from": "wait",
-          "to": "sing",
+          "to": "pack",
           "picture": {
             "kind": "drawn",
-            "id": "snail-and-sheep-sing-for-train"
+            "id": "snail-and-sheep-pack-for-train"
           }
         },
         {

@@ -30,6 +30,10 @@ _Avoid_: Level, year
 One of the three kinds of practice: working with a pattern, reading and building a sentence, or reading a story.
 _Avoid_: Game, mode
 
+**Set**:
+Five sentences, one after another, at one pond. It ends with a silly sentence and "You did it!".
+_Avoid_: Round, session, level
+
 **Reading record**:
 Everything the app knows about what one child has learned. There is one per child, and every activity reads and adds to it.
 _Avoid_: Save, profile, score
@@ -69,6 +73,19 @@ A common word the child cannot yet sound out, such as *said*. It is taught by it
 comes back on later days to be found or built.
 _Avoid_: Sight word, heart word
 
+**Beat**:
+A part of a long word with one vowel sound, such as the *rab* and the *bit* of *rabbit*. A child claps it.
+_Avoid_: Syllable, chunk
+
+**Split**:
+To find the one place where a long word comes apart: between its two short words (*sun, set*), or between its two beats (*rab, bit*).
+_Avoid_: Divide, break
+
+**Explained word**:
+A word a child can sound out but may know as something else, such as *kid*, which is always a baby goat here. It is shown once with its
+picture, on the screen that teaches a tricky word, before the first sentence that has it. It never comes back.
+_Avoid_: Vocabulary word
+
 **Rule breaker**:
 A word that breaks a pattern's rule: it has the letters but not the sound, such as *come* with magic e, or it does without the letters, such as *ran* with -ed. A lesson that went well shows a few, and asks nothing about them.
 _Avoid_: Exception, irregular word
@@ -90,6 +107,10 @@ _Avoid_: Map, home, hub, world
 **Clearing**:
 The part of the wood that holds one family of patterns and the creatures hatched there.
 _Avoid_: Level, zone, group
+
+**Pond**:
+Where a clearing's sentences are. A **water lily** opens on it for the first sentence read right and for each set, until it is full.
+_Avoid_: Lake, reward, points
 
 **Lantern**:
 The light in the wood that marks the current suggestion.

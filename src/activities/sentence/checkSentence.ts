@@ -20,6 +20,12 @@ export function checkSentence(sentence: Sentence, pieces: Pieces): string[] {
     if (count(from) !== 1) problems.push(`"${from}" must be in the sentence exactly once`)
     if (from === to) problems.push(`"${from}" becomes itself`)
   }
+  // Children call one animal *it* too, so a picture of one also fits.
+  if (/^it('s)?$/.test(words[0] ?? '')) {
+    for (const { to, picture } of sentence.wrong) {
+      if (/^s?he('s)?$/.test(to)) problems.push(`the picture for "${to}" also fits "${words[0]}": ${pictureKey(picture)}`)
+    }
+  }
   const changed = new Set(sentence.wrong.map(({ from }) => from))
   if (changed.size < 2) problems.push('only one word ever changes, so the rest need not be read')
   if (!sentence.patternWords.some((word) => changed.has(word))) problems.push('no wrong picture changes a pattern word')

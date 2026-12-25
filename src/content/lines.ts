@@ -1,5 +1,6 @@
 import written from '../../content/lines.json'
 import lessonFile from '../../content/lesson-lines.json'
+import splittingFile from '../../content/splitting-lines.json'
 import gradeFile from '../../content/grade-lines.json'
 import sentenceFile from '../../content/sentence-lines.json'
 import cheerFile from '../../content/cheers.json'
@@ -22,6 +23,10 @@ export function line(name: LineName, word?: Word): string {
 export const lessonLines = { putBack: lessonFile.putBack, putThemBack: lessonFile.putThemBack, thatSays: lessonFile.thatSays, comesLater: lessonFile.comesLater, stays: lessonFile.stays }
 export const lessonLinesApproved = lessonFile.approval === 'approved'
 
+/** What the voice says when a long word comes apart. Only a pattern's `splitting` uses them. */
+export const splittingLines = { first: splittingFile.first, ask: splittingFile.ask }
+export const splittingLinesApproved = splittingFile.approval === 'approved'
+
 /** The words on buttons. */
 export const buttons = written.buttons
 
@@ -38,7 +43,7 @@ export const wordsMadeLine = (made: number): string => (made === 1 ? wordBookFil
 export const mixLines: { name: string; tiles: string; begin: string } | undefined =
   __SHOW_DRAFTS__ || mixFile.approval === 'approved' ? { name: mixFile.name, tiles: mixFile.tiles, begin: mixFile.begin } : undefined
 
-/** What the starting check and the later checks say. A child hears each, and reads it too. */
+/** What the starting check and the later checks say. A child hears each, and reads it too, except `startingBegin`, which is only said. */
 export const checkLines = written.checks
 
 /** What the app says and shows about who is playing, and names for the places in the wood. */
@@ -59,6 +64,8 @@ export const sentenceLines = { ...sentenceFile.says, ...sentenceFile.both, ...se
 export const sheetLines = { ...sheetFile.sheet, ...sheetFile.screens }
 /** Words that are fine alone but read badly side by side. */
 export const notBeside: readonly (readonly string[])[] = sheetFile.notBeside
+/** The words of some printed sheets by pattern, in an order that keeps rhymes apart. */
+export const sheetOrder: Readonly<Record<string, string>> = sheetFile.order
 /** Sentences, by id, that are fine alone but read badly one after the other. */
 export const notTogether: readonly (readonly string[])[] = sheetFile.notTogether
 export const showSheets = __SHOW_DRAFTS__ || sheetFile.approval === 'approved'

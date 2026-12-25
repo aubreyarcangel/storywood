@@ -61,6 +61,8 @@ Make the rest after the owner's yes.
 at iPad and phone size. Run both before pushing. `npm run ready` does all of it and plays in Safari's engine too, on your own
 machine, in about six minutes. Run it before asking for a merge.
 
+Commit on your own machine as often as you like, but push in batches: Vercel builds every push to every branch, and the owner pays for each build.
+
 GitHub's minutes will be limited once this repository is private, so its check runs once, just before a merge:
 
 - Open a pull request as a draft, which starts nothing. Mark it ready when the work is finished, reviewed, up to date with the default
@@ -79,13 +81,13 @@ After changing `content/`, record what is new: `tools/voice/README.md`.
 | `src/record/` | The reading record's rules, with no screen code (`docs/reading-record.md`). `save.ts` is the only module that saves |
 | `src/voice/` | `say(sayWord(word))`, `saySound`, `sayLine`. `saySmoothly` sounds a word out in one stretch, and tells which sound has started. They answer whether the child heard it. `chime.ts` plays the note under it |
 | `src/activities/` | `pattern/`, `sentence/` and `story/`, `word-book/`, the `starting-check/`, `check/` for the later checks and `mix/` for mixed questions. `questions/` is shared. Each but the word book takes `ActivityProps`, and none knows of the others |
-| `src/activities/pieces/` | The cut-out pictures that stories and sentences share, by name |
+| `src/activities/pieces/` | The cut-out pictures that stories, sentences and the wood's nest signs share, by name |
 | `src/children/` | Choosing and adding a child, and the page for grown-ups: names, how each child is doing, removing, backup |
 | `src/sheets/` | The reading sheets a grown-up prints (`docs/reading-sheets.md`) |
 | `src/wood/` | The wood |
 | `src/ui/` | Shared pieces, such as `SoundedWord`, `celebrate(around)` for a right answer about a word, and the colors, felt and sizes in `base.css`. Patterns and later checks sit in the pattern's own clearing (`StepsScreen`). There and in sentences, words to read go on felt and letters and words to move on maple |
 | `src/app/` | Joins them together: addresses, the catalog the rules read, and what activities report going into the record |
-| `tools/pictures/` | `npm run pictures` cuts sheets of made pictures into pieces with see-through backgrounds, `npm run felt` makes the felt and thread behind the words, and `npm run icon` makes the home screen icon |
+| `tools/pictures/` | `npm run pictures` cuts sheets of made pictures into pieces with see-through backgrounds and dyes each creature's egg as `eggs.ts` says, `npm run felt` makes the felt and thread behind the words, and `npm run icon` makes the home screen icon |
 
 - Content marked `draft` is left out of the live site and shown everywhere else. A draft that cannot be left out, such as the
   words on buttons, stops the live site from building. Only the owner's yes makes it `approved`.

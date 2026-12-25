@@ -22,6 +22,10 @@ export interface WordPart {
 export interface Word {
   text: string
   parts: readonly WordPart[]
+  /** For two words in one, such as *sunset*: the place in `parts` where the second begins. */
+  secondWordAt?: number
+  /** The places in `parts` where a new beat begins, such as the second b of *rabbit*. A bar is not one of them. */
+  beatsAt?: readonly number[]
 }
 
 export type PatternId = string
@@ -51,6 +55,8 @@ export interface Pattern {
   spokenName: string
   /** The word that stands for the pattern, such as *cat*. */
   example: Word
+  /** The cut-out of the example on its nest's sign, for a child who cannot read the letters yet. Missing where no picture shows a word of it clearly. */
+  signPicture?: string
   /** The spellings and the sounds that belong to this pattern. Letters that are both light up. */
   spellings: Spellings
   sounds: readonly SoundId[]
@@ -66,6 +72,8 @@ export interface Pattern {
   otherSound: OtherSound | undefined
   /** What the child makes in the lesson, the reasons after a miss, and the words that break the rule. Missing where the owner has not approved it yet. */
   teaching?: Teaching | undefined
+  /** Long words to take apart. Missing in a pattern that has none, or where the owner has not approved it yet. */
+  splitting?: Splitting | undefined
   /** Words to spell, with their tiles in the order they are laid out. */
   spelling: readonly SpellingWord[]
   /** The sentence that ends the activity. */
@@ -115,6 +123,19 @@ export interface Make {
   put: string
   /** Asks for the letters to be taken off again, to hear the difference. Then they go back. */
   away?: string | undefined
+}
+
+/** Approved apart from the pattern, because it was written after it. */
+export interface Splitting {
+  approval: Approval
+  words: readonly SplitWord[]
+}
+
+/** A long word that comes apart in one place. The child finds the place. */
+export interface SplitWord {
+  word: Word
+  /** Where it comes apart, for a child who tapped another place. */
+  hint: string
 }
 
 /** Words that break the pattern's rule, such as *come* for magic e, or *ran* for -ed. The child taps each to hear it. */
@@ -202,7 +223,7 @@ export type Picture =
   | { kind: 'scene'; who: string; relation: Relation; place: string }
 
 /** What a piece is, which decides where it may be shown. */
-export type Kind = 'person' | 'animal' | 'thing'
+export type Kind = 'animal' | 'thing'
 
 /** Someone or something that can be put in a picture. */
 export interface Who {

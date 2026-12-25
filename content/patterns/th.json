@@ -7,6 +7,7 @@
   "spokenName": "t and h together.",
   "clearing": "two-letters-one-sound",
   "example": "moth",
+  "signPicture": "moth",
   "graphemes": [
     "th"
   ],
@@ -749,10 +750,10 @@
       "wrong": [
         {
           "from": "cow",
-          "to": "clown",
+          "to": "owl",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "owl",
             "relation": "on",
             "place": "path"
           }

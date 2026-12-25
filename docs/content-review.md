@@ -6,7 +6,8 @@ not check. `npm run check` catches part of this and proves none of it.
 1. **It fits Storywood.** Hold every word, wrong answer, tile, spoken line and picture to each line of `docs/what-storywood-is.md`. Then go
    through "Read it through" in `content/README.md` again, with fresh eyes. Print every word a wrong tile or spare letter can make, and read those too.
 2. **One right answer.** No wrong tile sounds right: after an *s*, *b* sounds like *p*. A word that its own tiles can spell another
-   way by ear, such as *nurse*, is read and not spelled. No wrong picture also fits the sentence: a moth is a bug too. No wrong
+   way by ear, such as *purse*, is read and not spelled. No wrong picture also fits the sentence: a moth is a bug too, friends who sing beside a train wait for it,
+   a goat always has a beard, and children call one animal *it*. No wrong
    answer also fits the story: whoever helped did it too. The right answer does not stand out by its length, its capital letter or its shape,
    and it is offered at other times too, when it is wrong. No question asks a child to
    hear *pen* from *pin* or *ten* from *tin*, which many Americans say the same.
@@ -14,8 +15,14 @@ not check. `npm run check` catches part of this and proves none of it.
    called a rule breaker when a later lesson teaches its rule.
 4. **True lines.** "That did not make a word" follows only a try that is not a word. *Head* read with a long *e* is *heed*.
 5. **Pictures match the words**: color, number, and who is where. Someone who has not seen the word can name the picture: a lamp was once
-   drawn as a light bulb. What a page shows late, such as boots, is in the earlier pictures too. The choices are easy to tell apart.
+   drawn as a light bulb. The picture on a nest's sign is small, so look at it at phone size. Colors can change what a thing seems to be: a straw
+   with red and white stripes looked like a candy cane. What a page shows late, such as boots, is in the earlier pictures too. The choices are easy to tell apart.
+   A creature is the same animal at every age: put hatching, baby and grown side by side, and match its colors, markings and stitching.
    Look at each one enlarged: hands, feet, clothes, faces, stray marks, and what it suggests about anyone. Read picture notes too: write *round*, not *fat*.
+   Count legs, ears and tails, because a made picture can have one too many. Then look at the finished scene, not only its parts: a sleeping cub's
+   closed eyes were once hidden by the boat. Look inside holes too: a racket, under a raised arm, between fence boards. A held thing
+   is in the paws, and footprints are that animal's own. Red and white stripes, or red beside green, look like Christmas.
+   Look at every face enlarged, too: no eyes a child could find creepy, such as stitched buttons, empty black circles, staring rings, or eyes with no face.
 6. **The story holds together.** Counts add up, a character is never *it*, and the child has just read the words that answer each question.
 7. **Easy to read.** The pages tell what happens. Quoted speech stays within the limit in `content/README.md`.
 8. **Fair across the whole set**, not only line by line. Count who leads, makes, fixes, explores and is brave, and who only helps, dresses up, waits or is
@@ -23,7 +30,10 @@ not check. `npm run check` catches part of this and proves none of it.
    gender, such as a purse for a *she*? A picture note says who a doctor, farmer or pilot is, so that it is not left to habit.
 9. **Second meanings.** Is a word, a wrong tile or a row of tiles also a slur? Is an accent, clothing, food or a body the joke? Is one
    religion or culture shown as everyone's?
-10. **Animals that a child can follow.** *He* and *she* are each one animal, and *we* is two or more. Nobody can see which animal is a *he*, so no wrong
+   Read printed words in a row, and down each column, aloud as one phrase. On a reading sheet *me so* mocked how some people speak, *ding song
+   thing* mocked a language, and *glass sniff puff* suggested drugs. Each word alone was fine.
+10. **Animals that a child can follow.** *He* and *she* are each one animal, and *we* is two or more.
+   One kind of animal is not *he* in one lesson and *she* in another: the painter is a fox, a *he*. Nobody can see which animal is a *he*, so no wrong
    picture asks a child to. A *kid* is never beside a goat. The worker is never beside the same plain animal as a wrong answer.
 
 ## As an American reading specialist

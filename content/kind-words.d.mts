@@ -5,5 +5,4 @@ export function chainTry(before: string, word: string, decoy: string): string
 export function spellingTries(word: string, spare: string, only?: string): string[]
 export function badInTiles(word: string, spare: string, tiles: string[]): string | undefined
 export const keptStarts: Readonly<Record<string, string>>
-export function peopleIn(text: string): string[]
 export function wrongStart(word: string): string | undefined

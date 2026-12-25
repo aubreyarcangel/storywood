@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
+import { tapTwice } from './tapTwice'
 
 const RIGHT = 'The cat is on the mat.'
 
@@ -124,7 +125,7 @@ test('a double tap on Next does not skip the reading', async ({ page }) => {
   await openSentence(page)
   await page.getByRole('button', { name: 'I read it!' }).click()
   await picture(page, RIGHT).click()
-  await page.getByRole('button', { name: 'Next' }).dblclick()
+  await tapTwice(page.getByRole('button', { name: 'Next' }))
   await expect(page.getByRole('button', { name: 'I read it!' }).or(page.getByRole('button', { name: 'Next' }))).toBeVisible()
   await expect(page.locator('.pictures')).toHaveCount(0)
 })
@@ -166,7 +167,7 @@ async function openBuilding(page: Page) {
 }
 
 const tile = (page: Page, word: string) => page.locator('.word-tray .tile:not([data-gone])').filter({ hasText: new RegExp(`^${word}$`) })
-const extraTile = (page: Page) => page.locator('.word-tray .tile').filter({ hasText: /^(ham|bag)$/ })
+const extraTile = (page: Page) => page.locator('.word-tray .tile').filter({ hasText: /^(map|bag)$/ })
 
 test('a child builds a sentence, puts in the wrong word twice, and is shown the right one', async ({ page }) => {
   const voice = await giveVoice(page)
@@ -202,7 +203,7 @@ test('a double tap on "Back to reading" does not open the silly sentence again',
   await giveVoice(page)
   await openBuilding(page)
   await page.getByRole('button', { name: 'Make a silly sentence' }).click()
-  await page.getByRole('button', { name: 'Back to reading' }).dblclick()
+  await tapTwice(page.getByRole('button', { name: 'Back to reading' }))
   await expect(page.locator('.word-tray')).toBeVisible()
   await page.waitForTimeout(600)
   await expect(page.getByText('Who?')).toHaveCount(0)

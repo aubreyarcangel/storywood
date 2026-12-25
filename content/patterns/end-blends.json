@@ -6,7 +6,8 @@
   "label": "st mp",
   "spokenName": "Two sounds at the end.",
   "clearing": "short-vowels",
-  "example": "nest",
+  "example": "lamp",
+  "signPicture": "tall-lamp",
   "graphemes": [
     "s t",
     "n d",

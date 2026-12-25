@@ -1,6 +1,7 @@
-import { expect, type Page, test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
+import { tapTwice } from './tapTwice'
 import starts from '../src/voice/smooth.json' with { type: 'json' }
 import { makeWords } from './play'
 
@@ -21,8 +22,8 @@ test('the wood shows only the grades that are on, and remembers them for each ch
   await grade('Kindergarten').click()
   await grade('First grade').click()
   await expect(grade('Kindergarten')).toHaveAttribute('aria-pressed', 'false')
-  await expect(page.getByRole('button', { name: 'Short vowels' })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Magic e, c and g' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Two letters, one sound' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Vowels with r' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Treehouse' })).toBeVisible()
   // The last one stays on.
   await grade('Second grade').click()
@@ -34,24 +35,14 @@ test('the wood shows only the grades that are on, and remembers them for each ch
   await page.getByRole('button', { name: 'Back to the wood' }).click()
 
   // The address of a hidden clearing leads to the wood, and turning its grade on does not open it.
-  await page.goto('/#/clearing/short-vowels')
+  await page.goto('/#/clearing/two-letters-one-sound')
   await expect(page).toHaveURL(/#\/$/)
   await grade('Kindergarten').click()
-  await expect(page.getByRole('button', { name: 'Short vowels' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Two letters, one sound' })).toBeVisible()
 
   await addChild(page, 'Ben')
-  await expect(page.getByRole('button', { name: 'Short vowels' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Two letters, one sound' })).toBeVisible()
 })
-
-/** Two taps in one place as a child makes them. `dblclick` is so fast that the next screen has not opened yet. */
-async function tapTwice(page: Page, name: string) {
-  const button = page.getByRole('button', { name })
-  await button.click({ trial: true })
-  const { x, y, width, height } = (await button.boundingBox())!
-  await page.mouse.click(x + width / 2, y + height / 2)
-  await page.waitForTimeout(150)
-  await page.mouse.click(x + width / 2, y + height / 2)
-}
 
 test('the second tap of a double tap does nothing on the screen that opens', async ({ page }) => {
   await giveVoice(page)
@@ -59,13 +50,13 @@ test('the second tap of a double tap does nothing on the screen that opens', asy
   const kindergarten = page.getByRole('button', { name: 'Kindergarten' })
   for (const place of ['Short vowels', 'Treehouse']) {
     await page.getByRole('button', { name: place }).click()
-    await tapTwice(page, 'Back to the wood')
+    await tapTwice(page.getByRole('button', { name: 'Back to the wood' }))
     await expect(kindergarten).toHaveAttribute('aria-pressed', 'true')
     await page.waitForTimeout(600)
     await expect(kindergarten).toHaveAttribute('aria-pressed', 'true')
   }
   // The clearing opens, and nothing in it is chosen.
-  await tapTwice(page, 'Short vowels')
+  await tapTwice(page.getByRole('button', { name: 'Short vowels' }))
   await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
   await page.waitForTimeout(600)
   await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
@@ -100,9 +91,9 @@ test('a child goes from the wood to a pattern, taps its word and comes back', as
   const other = page.getByRole('button', { name: 'Short e, i, o and u.' })
   // The first tap says its name and an example. Only a second tap on the same nest opens it.
   await nest.click()
-  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Short a.', 'cat'])
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Short a.', 'hat'])
   await other.click()
-  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Short e, i, o and u.', 'pig'])
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Short e, i, o and u.', 'bug'])
   await expect(other).toHaveAttribute('aria-pressed', 'true')
   await expect(nest).toHaveAttribute('aria-pressed', 'false')
   // A double tap only says the name.

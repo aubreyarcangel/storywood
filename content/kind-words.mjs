@@ -35,22 +35,25 @@ const negative = {
 };
 
 /**
- * Words for people. Storywood has only animals (the owner, 2026-12-24), so none of these may be used once the approved
- * replacements are in. Then add this list to `negative` above, and `check.mjs` holds everything to it.
- * *Kid* is a baby goat. Jobs, *he* and *she*, and family words such as *daughter* are for animals.
+ * What Storywood leaves out, though the words are not unkind. A line, a word or a picture note may not have them. A wrong tile
+ * may still make one: *man* from *can* is only a word that does not fit. *Kid* is a baby goat, and jobs, *he*, *she* and family
+ * words such as *daughter* are for animals.
  */
-const people = `
-  boy girl man men woman women mom dad lady gentleman child children clown cowboy cowgirl fairy gnome knight nurse
-  snowman policeman fireman mailman mermaid giant pirate elf santa church chief`.split(/\s+/).filter(Boolean);
-
-/** The words for people in a line. */
-export const peopleIn = (text) => (text.toLowerCase().match(/[a-z]+/g) ?? []).filter((word) => [...roots(word)].some((root) => people.includes(root)));
+const leftOut = {
+  // The owner's rule (2026-12-24): "I want to have just animals".
+  'a person, and only animals live here': `
+    boy girl man men woman women mom dad lady gentleman child children clown cowboy cowgirl fairy gnome knight nurse
+    snowman policeman fireman mailman mermaid pirate elf santa church chief`,
+  // Agreed the same day: no meat, and nobody eats or catches a fish.
+  meat: `
+    ham bacon beef pork steak meat meatball sausage hamburger burger hotdog salami pepperoni fishing fisherman`,
+};
 
 /** Two or more words that are only unkind or sad together. */
 const phrases = [
   'is stuck', 'are stuck', 'got stuck', 'stuck in', 'laughed at', 'laugh at', 'can not play', "can't play",
   'beat up', 'go away', 'shut up', 'not fair', 'all alone', 'left out', 'fall down', 'falls down', 'get out', 'no one likes',
-  'not nice', 'not like you', 'give up', 'run away', 'ran away', 'too late', 'in the trash', 'your fault', 'can not find', 'did not come',
+  'not nice', 'not like you', 'hot dog', 'give up', 'run away', 'ran away', 'too late', 'in the trash', 'your fault', 'can not find', 'did not come',
 ];
 
 /** Words that only look made from a negative one: *means* is not the unkind *mean*. */
@@ -86,7 +89,13 @@ const rudeInTray = new Set([...rude, ...unscramble(`
  * Lines the owner's rule allows although a word in them is on the list. `text` is the whole line, so another line with
  * the same word is still caught. `why` says what makes it kind.
  */
-const allowed = [];
+const allowed = [
+  { text: 'Add a child', why: 'It is for a grown-up, about their own child.' },
+  { text: 'Change child', why: 'It is for a grown-up, about their own child.' },
+  { text: 'For the grown-up: ask your child to read each word, then each sentence. There is no hurry.', why: 'It is for a grown-up, about their own child.' },
+  { text: 'If a word is hard, say its sounds together, then read the word. If a tricky word is hard, tell your child the word.', why: 'It is for a grown-up, about their own child.' },
+  { text: 'A page to print for each lesson, with some of its words and sentences. Print a sheet after your child has played its lesson.', why: 'It is for a grown-up, about their own child.' },
+];
 
 /**
  * Spelling words that show a word from the lists while they are half built: *made* shows *mad* until the e goes in.
@@ -98,6 +107,11 @@ export const keptStarts = {
   robe: 'rob',
   paint: 'pain',
   painted: 'pain',
+  scarf: 'scar',
+  pool: 'poo',
+  badge: 'bad',
+  badger: 'bad',
+  robot: 'rob',
 };
 
 function unscramble(text) {
@@ -108,6 +122,8 @@ const why = new Map();
 for (const [reason, list] of Object.entries(negative)) for (const word of list.split(/\s+/).filter(Boolean)) why.set(word, reason);
 for (const word of group) why.set(word, 'unkind to a group of people');
 for (const word of rude) why.set(word, 'rude');
+
+const whyLeftOut = new Map(Object.entries(leftOut).flatMap(([reason, list]) => list.split(/\s+/).filter(Boolean).map((word) => [word, reason])));
 
 /** The words this one may be made from: *hitting* is *hit*, *scared* is *scare*, *cries* is *cry*. */
 function roots(word) {
@@ -148,6 +164,7 @@ export function wrongWithLine(text) {
   const line = ` ${words.join(' ')} `;
   return [
     ...words.flatMap((word) => (wrongWith(word) ? [`${word} (${wrongWith(word)})`] : [])),
+    ...words.flatMap((word) => [...roots(word)].flatMap((root) => (whyLeftOut.has(root) ? [`${word} (${whyLeftOut.get(root)})`] : []))),
     ...phrases.filter((phrase) => line.includes(` ${phrase} `)).map((phrase) => `${phrase} (negative together)`),
   ];
 }

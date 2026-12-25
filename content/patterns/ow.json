@@ -6,7 +6,8 @@
   "label": "ow oe",
   "spokenName": "o and w, o and e.",
   "clearing": "long-vowels",
-  "example": "snow",
+  "example": "bowl",
+  "signPicture": "red-bowl",
   "graphemes": [
     "ow",
     "oe"
@@ -377,10 +378,10 @@
         },
         {
           "from": "crow",
-          "to": "clown",
+          "to": "cub",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "cub",
             "relation": "on",
             "place": "snow"
           }

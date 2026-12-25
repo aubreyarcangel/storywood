@@ -6,7 +6,8 @@
   "label": "a",
   "spokenName": "Short a.",
   "clearing": "short-vowels",
-  "example": "cat",
+  "example": "hat",
+  "signPicture": "hat",
   "graphemes": [
     "a"
   ],
@@ -63,16 +64,13 @@
     "van",
     "fan",
     "can",
-    "man",
     "pan",
     "ran",
     "jam",
-    "ham",
     "bag",
     "tag",
     "rag",
     "wag",
-    "dad",
     "had",
     "yam"
   ],
@@ -132,9 +130,14 @@
           "decoy": "n"
         },
         {
-          "word": "ham",
-          "decoy": "w"
-        },
+          "word": "had",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "yam",
+      "steps": [
         {
           "word": "jam",
           "decoy": "g"
@@ -191,11 +194,11 @@
           "decoy": "h"
         },
         {
-          "word": "man",
+          "word": "can",
           "decoy": "w"
         },
         {
-          "word": "mat",
+          "word": "cat",
           "decoy": "f"
         }
       ]
@@ -266,10 +269,10 @@
       ]
     },
     {
-      "word": "man",
+      "word": "pan",
       "tiles": [
         "n",
-        "m",
+        "p",
         "e",
         "a"
       ]
@@ -330,10 +333,10 @@
         },
         {
           "from": "cat",
-          "to": "man",
+          "to": "bat",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "bat",
             "relation": "on",
             "place": "mat"
           }
@@ -386,12 +389,12 @@
         },
         {
           "from": "hat",
-          "to": "ham",
+          "to": "map",
           "picture": {
             "kind": "scene",
             "who": "cat",
             "relation": "has",
-            "place": "ham"
+            "place": "map"
           }
         },
         {
@@ -465,10 +468,10 @@
     {
       "id": "short-a-4",
       "approval": "approved",
-      "text": "The man has a map.",
+      "text": "The bat has a map.",
       "pattern": "short-a",
       "patternWords": [
-        "man",
+        "bat",
         "map"
       ],
       "needs": [
@@ -481,13 +484,13 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "man",
+        "who": "bat",
         "relation": "has",
         "place": "map"
       },
       "wrong": [
         {
-          "from": "man",
+          "from": "bat",
           "to": "cat",
           "picture": {
             "kind": "scene",
@@ -501,7 +504,7 @@
           "to": "cap",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "bat",
             "relation": "has",
             "place": "cap"
           }
@@ -511,7 +514,7 @@
           "to": "can",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "bat",
             "relation": "has",
             "place": "can"
           }
@@ -577,10 +580,10 @@
     {
       "id": "short-a-6",
       "approval": "approved",
-      "text": "The ham is in the pan.",
+      "text": "The yam is in the pan.",
       "pattern": "short-a",
       "patternWords": [
-        "ham",
+        "yam",
         "pan"
       ],
       "needs": [
@@ -593,23 +596,23 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "ham",
+        "who": "yam",
         "relation": "in",
         "place": "pan"
       },
       "wrong": [
         {
-          "from": "ham",
-          "to": "yam",
+          "from": "yam",
+          "to": "jam",
           "picture": {
             "kind": "scene",
-            "who": "yam",
+            "who": "jam",
             "relation": "in",
             "place": "pan"
           }
         },
         {
-          "from": "ham",
+          "from": "yam",
           "to": "map",
           "picture": {
             "kind": "scene",
@@ -623,7 +626,7 @@
           "to": "van",
           "picture": {
             "kind": "scene",
-            "who": "ham",
+            "who": "yam",
             "relation": "in",
             "place": "van"
           }
@@ -745,11 +748,11 @@
     {
       "id": "short-a-9",
       "approval": "approved",
-      "text": "The cat has ham.",
+      "text": "The cat has jam.",
       "pattern": "short-a",
       "patternWords": [
         "cat",
-        "ham"
+        "jam"
       ],
       "needs": [
         "short-a"
@@ -762,7 +765,7 @@
         "kind": "scene",
         "who": "cat",
         "relation": "has",
-        "place": "ham"
+        "place": "jam"
       },
       "wrong": [
         {
@@ -772,7 +775,7 @@
             "kind": "scene",
             "who": "rat",
             "relation": "has",
-            "place": "ham"
+            "place": "jam"
           }
         },
         {
@@ -782,17 +785,17 @@
             "kind": "scene",
             "who": "bat",
             "relation": "has",
-            "place": "ham"
+            "place": "jam"
           }
         },
         {
-          "from": "ham",
-          "to": "jam",
+          "from": "jam",
+          "to": "yam",
           "picture": {
             "kind": "scene",
             "who": "cat",
             "relation": "has",
-            "place": "jam"
+            "place": "yam"
           }
         }
       ]
@@ -828,19 +831,19 @@
           }
         },
         {
-          "from": "rat",
-          "to": "man",
-          "picture": {
-            "kind": "drawn",
-            "id": "man-and-cat-nap"
-          }
-        },
-        {
           "from": "cat",
           "to": "bat",
           "picture": {
             "kind": "drawn",
             "id": "rat-and-bat-nap"
+          }
+        },
+        {
+          "from": "nap",
+          "to": "ran",
+          "picture": {
+            "kind": "drawn",
+            "id": "rat-and-cat-ran"
           }
         }
       ]

@@ -130,3 +130,30 @@ test('having no sound asks nothing, and does not keep a child from reading', asy
   await expect(page.getByRole('button', { name: 'I read it!' })).toBeVisible()
   expect(await saved(page, 'said')).toBeUndefined()
 })
+
+test('a kid is shown as a baby goat before the first sentence with one, and all of it fits', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/sentences/short-i')
+  const readIt = page.getByRole('button', { name: 'I read it!' })
+  // The sentence before it, with any picture until the right one.
+  await expect(async () => {
+    const next = page.getByRole('button', { name: 'Next' })
+    if (await next.isVisible()) await next.click({ timeout: 500 })
+    await expect(readIt).toBeVisible({ timeout: 100 })
+  }).toPass({ intervals: [50] })
+  await readIt.click()
+  const pictures = page.locator('.pictures button')
+  await expect(async () => {
+    for (let i = 0; i < 4; i++) if (await pictures.nth(i).isEnabled({ timeout: 100 })) await pictures.nth(i).click({ timeout: 300 }).catch(() => {})
+    await expect(page.getByRole('button', { name: 'Next' })).toBeVisible({ timeout: 300 })
+  }).toPass()
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect.poll(voice.spoken).toContain('A baby goat is called a kid, too.')
+  await expect(page.getByRole('button', { name: 'Next' })).toBeVisible()
+  for (const size of [{ width: 1024, height: 672 }, { width: 768, height: 928 }, { width: 390, height: 664 }]) {
+    await page.setViewportSize(size)
+    await expectAllInView(page, '.word-picture, .tricky-word, .next-place button')
+  }
+  await page.setViewportSize({ width: 1024, height: 672 })
+  if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/kid.png` })
+})

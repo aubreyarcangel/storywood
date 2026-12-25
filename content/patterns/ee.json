@@ -6,7 +6,8 @@
   "label": "ee",
   "spokenName": "e and e together.",
   "clearing": "long-vowels",
-  "example": "tree",
+  "example": "sheep",
+  "signPicture": "sheep",
   "graphemes": [
     "ee"
   ],
@@ -917,7 +918,7 @@
     },
     {
       "id": "ee-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "She can feed the sheep.",
       "pattern": "ee",
       "patternWords": [
@@ -940,10 +941,10 @@
       "wrong": [
         {
           "from": "she",
-          "to": "he",
+          "to": "we",
           "picture": {
             "kind": "drawn",
-            "id": "he-can-feed-sheep"
+            "id": "we-can-feed-sheep"
           }
         },
         {

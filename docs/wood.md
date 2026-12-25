@@ -18,16 +18,26 @@ long wood dragged sideways, where far places are off screen.
 
 | In the wood | Opens | What shows there |
 |---|---|---|
-| A **nest** in a clearing, with a wooden tile saying its pattern | the pattern, on the second tap. The first says its name and an example, and shows an arrow | An egg, then a creature that grows from baby to grown, as `viewPattern` says |
-| The **pond** in a clearing | sentences, starting from that clearing's patterns | A water lily once one of its sentences has been read right |
-| The **treehouse** | stories, and the word book | Books to read, and finished ones on the shelf. One that is not ready shows a big and a small person |
+| A **nest** in a clearing, with a wooden tile saying its pattern and, inside the clearing, showing its example word | the pattern, on the second tap. The first says its name and that word, and shows an arrow | An egg that hints at who is inside, then a creature that grows from baby to grown, as `viewPattern` says |
+| The **pond** in a clearing | sentences, starting from that clearing's patterns | A water lily once one of its sentences has been read right, and one more for each set of five read there, up to seven |
+| The **treehouse** | stories, and the word book | Books to read, and finished ones on the shelf. One that is not ready shows an owl and a chick |
 | Three jumbled **tiles**, *m i x* | mixed questions (`docs/reading-record.md`) | They lie beside the path once three hatched patterns show |
 | The **lantern** | nothing; it marks the suggestion | It stands beside the clearing, and once inside, beside the exact nest or pond. It also stands by the treehouse or the *mix* tiles. If the suggestion is elsewhere, it waits by the way out |
 
 - When the suggestion changes, the lantern travels to its new place. That is the only thing in the wood that moves by itself.
 - Nothing is grayed out, crossed out or locked. An egg looks as inviting as a creature.
 - Each clearing has its own trees and color, so a child who cannot read its tiles can still find it again.
+- Every egg is different, and so is every tile's picture within a clearing, so a child can tell the nests in a clearing apart before any egg hatches. See "Telling nests apart".
 - Everything a child can tap is big enough for a finger, and nothing overlaps. `layout.test.ts` checks this on five screens.
+
+## Water lilies
+
+A lily for each set gives a child a reason to come back to the sentences (the owner, 2026-12-24). It stays calm: no numbers, points or streaks.
+
+- All of a clearing's patterns share one pond, so their sets fill it together. It holds seven, about as many as stay apart and clear, and is then full.
+- A set counts however the answers went, and also when its sentences were read before.
+- A lily is never taken away, also not by turning a grade off.
+- The new one opens on the pond at the end of the set, and is there again in the clearing.
 
 ## Choosing grades
 
@@ -42,15 +52,30 @@ grade on or off, all are on to begin with, and the last one on wobbles and stays
 - Each pattern's grade is in its file in `content/patterns/`, from the approved list in `docs/pattern-order.md`. It says around when schools
   teach the pattern, not what a child in that grade should know.
 
+## Telling nests apart
+
+The owner asked how a child tells one nest from another without tapping, and chose both of these from mock-ups on 2026-12-24.
+
+- **Eggs.** Each has its creature's colors and marks, such as green with yellow spots for the snake. When it hatches, the broken shell matches. In Spell Book every
+  page's egg had its own color but the same spots. `tools/pictures/eggs.ts` holds them, and says how to add one.
+  `eggs.test.ts` fails when a lesson has none, or when two look alike, in color or in gray. A lesson after 54 that waits for its pictures may have none until it gets a creature.
+- **Pictures on the tiles inside a clearing.** The cut-out shows the word the voice says on the first tap, which is `example` in the pattern's file, so some
+  examples changed to a word with a clear picture. *go he*, *-ing*, *-ed*, *old ild ind*, *sunset*, *aw au*, *tch* and *away* have letters alone, because no picture we have shows one of their words clearly. Spell Book's tiles had only letters.
+- The whole wood shows no tiles once a clearing is crowded, so there the eggs do the work.
+
+This is design judgement, not evidence. Watch whether a child uses the picture and stops looking at the letters.
+
 ## Creatures
 
 Each creature's name uses its pattern: *cat*, *pig*, *sheep*, *snake*, *mole*, *owl*, *duck*, *chick*, *moth*, *Spike* the hedgehog, *kingfisher*, *mule*, *frog*, *elephant*, *puffin*, *camel*, *skunk*, *squirrel*, *whale*, *wallaby*, a pair of
 *ducks*, a pair of *foxes*, *hippo*, *bee*, *seal*, *snail*, *goat*, *crow*, *starling*, *red panda*. The owner has not
 approved these. For *short i, o, u* and *e* the owner approved a *chimp*, a *dog*, a bear *cub* and a *hen* on 2026-12-24.
+For lessons 31 to 54, which the owner approved the same day: *springbok*, *nightingale*, *butterfly*, *goldfish*, *shark*, *stork*, *boar*, *turtle*, *donkey*, *starfish*, *moose*, *woodpecker*, *koi*, *fawn*, *walrus*, *newt*,
+*magpie*, *nuthatch*, *badger*, a pair of *mice*, *giraffe*, *rabbit*, *tiger*, *agouti*.
 
 ## Pictures
 
-`docs/art/wood/` holds the pictures as they were made, except the treehouse room, which is in `docs/art/stories/`. `npm run pictures` cuts them into `src/wood/pictures/`, as
+`docs/art/wood/` holds the pictures as they were made, except the treehouse room, which is in `docs/art/stories/`. `npm run pictures` cuts them into `src/wood/pictures/`, with a small copy (`-small`) of each creature for the whole wood, as
 `tools/pictures/sheets.ts` lists them, and `src/wood/pictures.tsx` says how big each piece is and what it stands on.
 
 Patterns, later checks and the starting check show a clearing's picture behind them, and their boards and tiles are the wood's own maple. The sentence screens
@@ -58,14 +83,14 @@ are on felt the blue of the pond. The felt and thread around the words are made 
 
 ## Judgement, not evidence
 
-All of this is design judgement, to be watched in use: the pond as the home of sentences, the lily, and hearing a nest's name before it opens (as Spell Book's page cards do).
+All of this is design judgement, to be watched in use: the pond as the home of sentences, the lilies and how many fit, and hearing a nest's name before it opens (as Spell Book's page cards do).
 
 ## Still to do
 
 - The voice saying a clearing's name when a child walks in.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
-- The eighth clearing, *long words*: its three pictures, then its name in `content/new-clearing-names.json`, its place in `CLEARINGS` and its land in `src/wood/pictures.tsx`. Needed by pattern 40.
-- A creature for each pattern after the thirtieth. One without its own picture shows the owl.
+- The eighth clearing, *long words*: its three pictures, then its name in `content/new-clearing-names.json`, its place in `CLEARINGS` and its land in `src/wood/pictures.tsx`. Needed by pattern 40, which sits with the word endings until then.
+- A creature for each pattern after the fifty-fourth. One without its own picture shows the owl, and once it no longer waits for its pictures, `eggs.test.ts` fails until it has one, with its egg.
 
 ## How it grows to 82 patterns
 
@@ -77,7 +102,7 @@ Since then a nest's first tap says its name, which makes it three.
 - The first four clearings keep their places until a pattern opens a fifth. Then the wood is laid out once for all eight, each of the first four as near as it can be to where it was.
 - Once any clearing has more than four nests, the whole wood shows creatures without their tiles or ponds, which would be too small. A child sees them after walking in.
 - All of that goes by the patterns there are, not by the grades that are on, so no clearing jumps when a grade is turned off. The nests inside one do close up.
-- A tile has room for seven letters, counting spaces. `layout.test.ts` holds this, and the 12.
+- A tile grows with its letters up to a widest size. Longer signs, such as *old ild ind*, are drawn smaller to fit. `signs.test.ts` holds how small, and `layout.test.ts` holds the 12.
 
 ### Which pattern goes where
 
