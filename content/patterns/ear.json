@@ -490,7 +490,7 @@
     },
     {
       "id": "ear-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The polar bear has blue earmuffs.",
       "pattern": "ear",
       "patternWords": [
