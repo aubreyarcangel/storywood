@@ -1,0 +1,20 @@
+# Three things to try on a real iPad
+
+Safari's engine on a computer is not an iPad, so with each update that a child or grown-up will notice, the owner is asked to try three things, about five minutes in all.
+
+**Whoever writes the ask:** pick three. Start with anything the update changed that a computer cannot show, then take the ones never tried, from
+the top. Copy the words, with the lesson or story to open. When the owner answers, write the date and what happened in the last
+column. A problem becomes an issue.
+
+Open Storywood from the home screen, with the sound on. Use a child added for trying things, so that a real child's progress stays as it is.
+
+| Try this | It should | Last tried |
+|---|---|---|
+| Spell a word by dragging the letters, not tapping | Each letter follows the finger. The right one lands, and a wrong one goes back | Never |
+| Play Mix it up with the sound on | Say every word clearly, one at a time | Never |
+| Finish a lesson, close Storywood, and open it again | Show that lesson as done | Never |
+| On the grown-ups page, save a backup and restore it | Bring back the same children and progress | Never |
+| On the grown-ups page, print one reading sheet | Fit on the page, with nothing cut off | Never |
+| Open a lesson and tap everything twice, fast | Move on one step at a time, and never skip a question | Never |
+| Lock the iPad in the middle of a question, then unlock it | Ask the question again | 2026-12-23: works |
+| Read a story to the end | Show every picture, and a picture on every answer | 2026-12-23: pictures show |

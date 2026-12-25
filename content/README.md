@@ -13,12 +13,12 @@ Everything a child reads or hears about words and sentences. `node content/check
   A word added after the owner read the file is marked `draft` itself.
 - `tricky-word-practice.json`: how a tricky word comes back on a later day. `others` are three real words it is found beside, all of
   them readable by the first sentence or story that teaches it, and `tiles` are its
-  letters and one more. No tile may be right by ear: no `e` for *said*. *Two* has none, because *to* sounds the same, so it is only ever found. Every tricky word of two letters or more needs an entry.
+  letters and one more. No tile may be right by ear: no `e` for *said*. *Two* and *bear* have none, because *to* and *bare* sound the same, so they are only ever found. Every tricky word of two letters or more needs an entry.
   Until the file is `approved`, no word comes back on the live site.
 - `patterns/<id>.json`: a pattern's lesson, words, pairs, chains, spelling tiles and sentences. A chain step that takes a
   letter away has no decoy. A wrong tile never lands, so a tray never shows a word that is not in the list.
   Spelling tiles lie in the order they are written, so the check reads each tray from both ends for bad words. It also
-  looks for slurs, rude words, drugs, names to call someone, royalty and meat that the spare tile could build in any order, with two tiles or fewer left over, and for the worst of them with any number left over. Read it yourself too.
+  looks for slurs, rude words, drugs, names to call someone, royalty and meat that the spare tile could build in any order, with two tiles or fewer left over, and for the worst of them with any number left over. A list always misses some, so someone who did not choose the letters also reads what `npm run trays` prints. `scripts/trays-read.json` holds the spare letters that were read for each word. The script writes it.
 - `graphemes` in a pattern are the spellings it teaches. `f r` is two in a row. `where` keeps them to the `start` or `end` of a word.
   `choosesSpelling` marks a pattern about which letter to write, *c or k*. Only there may a spare tile make the right sound. A word is read but not spelled when a letter of its own would also sound right too soon, such as the d of *stood* after the s.
   Word building in *y to i* is the one other exception: a wrong tile such as `ys` for *puppies* sounds right, because changing the y is the
@@ -35,6 +35,7 @@ Everything a child reads or hears about words and sentences. `node content/check
   `reading-sheets.json`, or in `apart` here if the sheets need not change.
 - `reading-sheets.json`: the words a printed reading sheet adds to a pattern's own, the screens that open it, and `notBeside`, the words
   that read badly side by side, and `notTogether`, the same for sentences. After changing a pattern's `words` or sentences, read its sheet through: `docs/reading-sheets.md`.
+- `mixed-sheets.json`: the printed sheets that mix several patterns, word by word. While it is a draft, the live site has none.
 - `example` in a pattern is the word the voice says after its name, and `signPicture` is the cut-out of that word on its nest's sign. The cut-out
   is from `src/activities/pieces/pictures/`, and stands out from a wooden sign: nothing all wood or all white. Leave it out where no picture shows a word of the lesson clearly, and say so in
   `src/wood/signs.test.ts`.

@@ -44,15 +44,16 @@ async function open(changes: Changes, showDrafts = false) {
     'spelling-by-beats.json': index.patterns.some(({ id }) => byBeats.includes(id)) ? index.patterns.some((one) => one.spellsByBeats) : optional.isShown('spelling-by-beats.json'),
     'mix-lines.json': lines.mixLines !== undefined,
     'reading-sheets.json': lines.showSheets,
+    'mixed-sheets.json': lines.mixedSheetFile.sheets.length > 0,
     'word-book-lines.json': lines.showsWordBook,
     'word-meanings.json': meanings.explained.length > 0,
   }
-  return { index, stories, shows }
+  return { index, stories, shows, mixed: lines.mixedSheetFile.sheets.map(({ id }) => id) }
 }
 
 /** What a child cannot find on the live site, by the names the report uses. */
 async function hidden(changes: Changes): Promise<string[]> {
-  const { index, stories, shows } = await open(changes)
+  const { index, stories, shows, mixed } = await open(changes)
   const missing = (file: string, written: Written): string[] => {
     const { id, closeWords, teaching, splitting, twoMoves, squeezing, sentences = [] } = { ...written, ...changes[file] } as Written & { id: string; closeWords?: { sets: unknown[] } }
     const pattern = index.patterns.find((one) => one.id === id)
@@ -68,6 +69,7 @@ async function hidden(changes: Changes): Promise<string[]> {
   }
   return [
     ...OPTIONAL.filter((file) => !shows[file]),
+    ...(shows['mixed-sheets.json'] ? content.get('mixed-sheets.json')!.sheets! : []).flatMap(({ id }) => (mixed.includes(id) ? [] : [`mixed-sheets.json (${id})`])),
     ...patternFiles.flatMap(([file, written]) => missing(file, written)),
     ...storyFiles.map(([file]) => file).filter((file) => !stories.some(({ id }) => file === `stories/${id}.json`)),
   ].sort()

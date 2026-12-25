@@ -8,3 +8,11 @@ it.each(allStories.filter((story) => !story.waitsFor).map((story) => [story.titl
   const choices = story.questions.flatMap(({ answer, wrong }) => [answer, ...wrong]).filter((name) => !pictureOf(name))
   expect({ pages, choices }).toEqual({ pages: [], choices: [] })
 })
+
+// Two names can lead to one picture, as *small-hat* and *large-hat* do.
+it.each(allStories.map((story) => [story.title, story] as const))('%s never shows the same picture twice in a question', (_title, story) => {
+  for (const { answer, wrong } of story.questions) {
+    const shown = [answer, ...wrong].flatMap((name) => pictureOf(name) ?? [])
+    expect(new Set(shown).size, answer).toBe(shown.length)
+  }
+})

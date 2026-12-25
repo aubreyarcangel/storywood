@@ -2,6 +2,8 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { notAmerican, voiceNotAmerican } from './american.mjs';
 import { badInTiles, builtInBeat, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from './kind-words.mjs';
+import { allTrays, spareTiles, unreadTrays } from './trays.mjs';
+import { writtenUses } from './uses.mjs';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
@@ -41,40 +43,13 @@ for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) =>
 // Where a word comes apart: at its bar, or else at its slashes.
 const halvesOf = (word) => (words[word] ?? '').split(words[word]?.includes('|') ? ' | ' : ' / ').map((half) => spell(half.split(' ')));
 
-// Which pattern a slash belongs to: *rabbit* has a consonant on both sides, *tiger* and *camel* on one. A soft first beat, as in *away*, has its own.
-// The app does the same in src/content/uses.ts, so change both.
-function splitLike(word) {
-  const parts = words[word]?.split(' ') ?? [];
-  const at = parts.lastIndexOf('/');
-  if (at < 0 || parts[at - 1].endsWith(':uh')) return undefined;
-  const isVowel = (part) => /^\+?[aeiou]/.test(part) || part.startsWith('y:');
-  return isVowel(parts[at - 1]) || isVowel(parts[at + 1]) ? 'tiger' : 'rabbit';
-}
-
 // Whether two words share their first word, as *snow, snowman, snowball* do, so that one move puts the second word on.
 const joinedTo = (before, word) => {
   const [first, second] = words[word]?.split(' | ') ?? [];
   return second && words[before]?.split(' | ')[0] === first;
 };
 
-// Whether a word has one of a pattern's spellings, where the pattern wants it. A spelling such as `f r` is a run of two.
-// The app does the same in src/content/uses.ts, so change both.
-function uses(p, word) {
-  if (p.joinsWords) return Boolean(words[word]?.includes('|'));
-  if (p.splitsWords) return splitLike(word) === p.splitsWords;
-  return Boolean(words[word]?.split(' | ').some((half) => halfUses(p, half)));
-}
-
-function halfUses(p, half) {
-  const parts = half.split(' ').filter((part) => part !== '/').map((part) => part.split(':')[0]);
-  const added = parts.findIndex((part) => part.startsWith('+'));
-  return p.graphemes.some((grapheme) => {
-    const run = grapheme.split(' ');
-    const end = added < 0 || run[0].startsWith('+') ? parts.length : added;
-    return parts.some((_, i) => run.every((part, j) => parts[i + j] === part)
-      && (p.where !== 'start' || i === 0) && (p.where !== 'end' || i + run.length === end));
-  });
-}
+const uses = (p, word) => word in words && writtenUses(p, words[word]);
 
 // Letters added, removed or swapped between two words. A chain step or a pair must be one.
 function changes(a, b) {
@@ -142,6 +117,8 @@ function alsoRight(word) {
     if (spelling === 'au' && sound !== 'a') return ['w'];
     if (spelling === 'aw') return ['u'];
     if (spelling === 'o_e') return ['a'];
+    // The a of *alike* is a quick uh, which a child may write with a u.
+    if (spelling === 'a' && sound === 'uh') return ['u'];
     // Many people say *hall* with the o of *doll*.
     if (spelling === 'a' && sound !== 'aw') return [];
     if (spelling === 'ow' && sound === 'oh') return ['e', 'a', 'u'];
@@ -156,13 +133,6 @@ function alsoRight(word) {
 /** A letter still to come in the word that sounds right too soon, after an s: the d of *stood*, which a child may put in for the t. */
 function ownAfterS(word) {
   return [...word].map((letter, i) => (word[i - 1] === 's' ? afterS[letter] : undefined)).find((close, i) => close && word.includes(close, i + 1));
-}
-
-/** The tiles a word does not need. */
-function spareTiles(word, tiles) {
-  const left = [...tiles];
-  [...word].forEach((letter) => left.splice(left.indexOf(letter), left.includes(letter) ? 1 : 0));
-  return left;
 }
 
 /** Every order that a few tiles can lie in. */
@@ -435,6 +405,10 @@ for (const { word, parts } of trickyWords) {
   expect(!built || mayBuild[word] === built, `${word}: with the spare ${spare}, the tiles can build ${built}`);
 }
 for (const { word } of practice) expect(tricky.has(word.toLowerCase()), `${word}: is in tricky-word-practice.json but is not a tricky word`);
+
+// Somebody who did not choose the letters has read every word each tray can build. The lists above always miss some.
+const notRead = unreadTrays(allTrays(patterns, practice), load('../scripts/trays-read.json')).map(({ word, spare }) => `${word} + ${spare}`);
+expect(notRead.length === 0, `Nobody has read what these new or changed spelling tiles can build: ${notRead.join(', ')}. See npm run trays, and docs/content-review.md.`);
 
 // Every word has the sounds an American dictionary gives it, as the lesson says it and as the voice is told to say it.
 for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) => [t.word, t.parts])]) problems.push(...notAmerican(word, parts));

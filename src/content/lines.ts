@@ -8,8 +8,10 @@ import cheerFile from '../../content/cheers.json'
 import wordBookFile from '../../content/word-book-lines.json'
 import mixFile from '../../content/mix-lines.json'
 import sheetFile from '../../content/reading-sheets.json'
+import mixedFile from '../../content/mixed-sheets.json'
 import newClearings from '../../content/new-clearing-names.json'
 import { isShown } from './optional'
+import { canGoLive } from './ready'
 import type { ClearingId, Grade, Word } from './types'
 
 export type LineName = keyof typeof written.pattern
@@ -72,3 +74,5 @@ export const sheetOrder: Readonly<Record<string, string>> = sheetFile.order
 /** Sentences, by id, that are fine alone but read badly one after the other. */
 export const notTogether: readonly (readonly string[])[] = sheetFile.notTogether
 export const showSheets = isShown('reading-sheets.json')
+/** The sheets that mix several patterns. On the live site, only those the owner has approved. */
+export const mixedSheetFile = { about: mixedFile.about, notBeside: mixedFile.notBeside, sheets: isShown('mixed-sheets.json') ? mixedFile.sheets.filter((sheet) => __SHOW_DRAFTS__ || canGoLive(sheet)) : [] }

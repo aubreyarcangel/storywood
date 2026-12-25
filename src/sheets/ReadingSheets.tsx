@@ -1,23 +1,29 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Route } from '../app/route'
 import { patterns } from '../content'
-import { sheetLines } from '../content/lines'
-import type { Pattern } from '../content/types'
+import { mixedSheetFile, sheetLines } from '../content/lines'
 import { BackToWood } from '../ui/BackToWood'
 import { giveFile } from '../ui/giveFile'
 import { pdfOf } from './pdf'
+import { mixedSheets } from './mixed'
 import { SheetPage } from './SheetPage'
-import { sheetFor } from './sheet'
+import { sheetFor, type ReadingSheet } from './sheet'
 import './sheets.css'
 
 /** The list of reading sheets, or one of them with its Print button. For a grown-up. */
-export function ReadingSheets({ pattern, onGo }: { pattern: Pattern | undefined; onGo: (route: Route) => void }) {
+export function ReadingSheets({ id, onGo }: { id: string | undefined; onGo: (route: Route) => void }) {
+  const sheet = useMemo(() => sheetCalled(id), [id])
   return (
     <main className="screen sheets">
       <BackToWood onLeave={() => onGo({ place: 'wood' })} />
-      {pattern ? <OneSheet key={pattern.id} pattern={pattern} onGo={onGo} /> : <AllSheets onGo={onGo} />}
+      {id !== undefined && sheet ? <OneSheet key={id} id={id} sheet={sheet} onGo={onGo} /> : <AllSheets onGo={onGo} />}
     </main>
   )
+}
+
+function sheetCalled(id: string | undefined): ReadingSheet | undefined {
+  const pattern = patterns.find((one) => one.id === id)
+  return pattern ? sheetFor(pattern) : mixedSheets.find((one) => one.id === id)?.sheet
 }
 
 function AllSheets({ onGo }: { onGo: (route: Route) => void }) {
@@ -25,6 +31,7 @@ function AllSheets({ onGo }: { onGo: (route: Route) => void }) {
     <>
       <h1>{sheetLines.title}</h1>
       <p>{sheetLines.about}</p>
+      {mixedSheets.length > 0 && <p>{mixedSheetFile.about}</p>}
       <ul>
         {patterns.map(({ id, label, example }) => (
           <li key={id}>
@@ -32,6 +39,13 @@ function AllSheets({ onGo }: { onGo: (route: Route) => void }) {
               <span>
                 <b>{label}</b> {example.text !== label && example.text}
               </span>
+            </button>
+          </li>
+        ))}
+        {mixedSheets.map(({ id, sheet }) => (
+          <li key={id}>
+            <button type="button" className="quiet-button" onClick={() => onGo({ place: 'sheets', id })}>
+              <b>{sheet.label}</b>
             </button>
           </li>
         ))}
@@ -43,8 +57,7 @@ function AllSheets({ onGo }: { onGo: (route: Route) => void }) {
 /** Only an iPhone or iPad has `standalone`. Apps installed on other devices can print by themselves. */
 const inHomeScreenApp = () => (navigator as { standalone?: boolean }).standalone === true
 
-function OneSheet({ pattern, onGo }: { pattern: Pattern; onGo: (route: Route) => void }) {
-  const sheet = useMemo(() => sheetFor(pattern), [pattern])
+function OneSheet({ id, sheet, onGo }: { id: string; sheet: ReadingSheet; onGo: (route: Route) => void }) {
   const ready = useReadingFont()
   const shares = inHomeScreenApp()
   // A second share while the first is open is refused, and would become a download.
@@ -53,7 +66,7 @@ function OneSheet({ pattern, onGo }: { pattern: Pattern; onGo: (route: Route) =>
     if (!shares) return window.print()
     setSharing(true)
     try {
-      await giveFile(new File([pdfOf(sheet)], `storywood-${pattern.id}.pdf`, { type: 'application/pdf' }))
+      await giveFile(new File([pdfOf(sheet)], `storywood-${id}.pdf`, { type: 'application/pdf' }))
     } finally {
       setSharing(false)
     }
@@ -69,7 +82,7 @@ function OneSheet({ pattern, onGo }: { pattern: Pattern; onGo: (route: Route) =>
         </button>
       </div>
       {shares && <p>{sheetLines.shareThenPrint}</p>}
-      <SheetPage sheet={sheet} name={`${sheetLines.title}: ${pattern.label}, ${pattern.example.text}`} />
+      <SheetPage sheet={sheet} name={`${sheetLines.title}: ${[sheet.label, sheet.example].filter(Boolean).join(', ')}`} />
     </>
   )
 }
