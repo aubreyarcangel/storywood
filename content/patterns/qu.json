@@ -124,7 +124,7 @@
         },
         {
           "word": "quiz",
-          "decoy": "m"
+          "decoy": "p"
         }
       ]
     },
@@ -142,7 +142,7 @@
       "steps": [
         {
           "word": "quit",
-          "decoy": "m"
+          "decoy": "p"
         },
         {
           "word": "quite",
@@ -166,12 +166,12 @@
     {
       "word": "quick",
       "tiles": [
-        "i",
         "g",
-        "q",
-        "k",
         "u",
-        "c"
+        "c",
+        "i",
+        "k",
+        "q"
       ]
     },
     {
@@ -201,7 +201,7 @@
         "l",
         "q",
         "t",
-        "m",
+        "p",
         "u"
       ]
     },
@@ -276,7 +276,7 @@
       "word": "squint",
       "tiles": [
         "s",
-        "m",
+        "p",
         "i",
         "u",
         "n",

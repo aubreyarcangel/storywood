@@ -99,6 +99,13 @@ it('the tiles of a spelling word do not plainly build one of the worst words', (
   expect(plainlyBuilt('d', ['h', 'e', 'c', 'f', 'd', 't'])).toBeUndefined()
   // An everyday word that is also a slur counts.
   expect(plainlyBuilt('n', ['p', 'h', 'n', 's', 'i'])).toBe('nip')
+  // Drugs, a name to call someone, nudity, meat and royalty.
+  const tray = (word: string, rest: string) => [...word, ...rest]
+  for (const word of ['weed', 'dork', 'nerd', 'jerk', 'nude', 'beer', 'steak', 'crown', 'pig']) expect(plainlyBuilt(word[0]!, tray(word, 'v')), word).toBe(word)
+  // An apostrophe is not a tile left over.
+  expect(plainlyBuilt('p', ['r', 'e', "'", 'a', 'n', 't', 'p'])).toBeTruthy()
+  // Side by side, from either end, with any number left over.
+  expect(plainlyBuilt('z', [...'xyzkrodqwv'])).toBe('dork')
   // A line or a wrong try must not hold one of them either.
   expect([...worst].filter((word) => !wrongWith(word))).toEqual([])
   // Three tiles left over, so a child would have to look for it.

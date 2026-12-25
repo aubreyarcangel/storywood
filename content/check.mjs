@@ -124,9 +124,17 @@ function alsoRight(word) {
     const [, sound] = part.split(':');
     const spelling = letters(part);
     if (i && letters(parts[i - 1]) === 's' && afterS[spelling]) return [afterS[spelling], ...(soundsLike[spelling] ?? [])];
-    // Between two vowels an American t is a quick d: *eating*, *little*, *party*.
-    const before = i && letters(parts[i - 1]), after = parts[i + 1] && letters(parts[i + 1]);
-    if (between[spelling] && before && after && /[aeiouywr]$/.test(before) && /^([aeiouy]|le)/.test(after)) return [between[spelling], ...(soundsLike[spelling] ?? [])];
+    // Between two vowels an American t is a quick d: *eating*, *little*, *party*, *brighter*. A double letter may be two parts.
+    // The t of *kitten* is not said that way.
+    if (between[spelling]) {
+      const at = parts.slice(0, i).map(letters).join('').length;
+      const before = word.slice(0, at).replace(/(t|d)$/, spelling.length === 1 && word[at - 1] === spelling ? '' : '$1');
+      const after = word.slice(at + spelling.length).replace(/^(t|d)/, spelling.length === 1 && word[at + 1] === spelling ? '' : '$1');
+      if (/([aeiouywr]|gh)$/.test(before) && /^([aeiouy]|le)/.test(after) && after !== 'en') return [between[spelling], ...(soundsLike[spelling] ?? [])];
+    }
+    // *Tape* with an i is *taip*, and *note* with an a is *noat*. Both sound right.
+    if (spelling === 'a_e') return ['i'];
+    if (spelling === 'o_e') return ['a'];
     // Many people say *hall* with the o of *doll*.
     if (spelling === 'a' && sound !== 'aw') return [];
     if (spelling === 'ow' && sound === 'oh') return ['e', 'a', 'u'];

@@ -9,7 +9,7 @@
     {"word": "has", "others": ["had", "hat", "sat"], "tiles": ["s", "d", "h", "a"]},
     {"word": "to", "others": ["top", "it", "up"], "tiles": ["o", "m", "t"]},
     {"word": "was", "others": ["wag", "win", "wig"], "tiles": ["s", "w", "n", "a"]},
-    {"word": "said", "others": ["sit", "sip", "kid"], "tiles": ["d", "s", "l", "a", "i"]},
+    {"word": "said", "others": ["sit", "sip", "kid"], "tiles": ["d", "s", "t", "a", "i"]},
     {"word": "of", "others": ["on", "it", "fox"], "tiles": ["f", "n", "o"]},
     {"word": "you", "others": ["yes", "yam", "sun"], "tiles": ["o", "m", "y", "u"]},
     {"word": "no", "others": ["on", "not", "net"], "tiles": ["o", "t", "n"]},

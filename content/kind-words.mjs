@@ -31,7 +31,7 @@ const negative = {
     beer wine gin rum vodka whisky whiskey drunk booze drug cigar cigarette smoke vape sexy meth heroin cocaine`,
   // The owner's rules (2026-12-25): "no drugs or drug paraphernalia related", "get rid of nude", and "I also don't want name-calling like dork".
   'about drugs': `
-    addict beers bong boozer boozy cigars cigs dealer doobie doped dopes drugged drugs drunken drunks ecstasy
+    lsd scag scags chiba cig keg kegs mead roid roids addict beers bong boozer boozy cigars cigs dealer doobie doped dopes drugged drugs drunken drunks ecstasy
     fent ganja hash hashish hemp hooch junkie junky ketamine kush liquor ludes narc nicotine opiate opium oxy
     reefer rehab roach rums shrooms smoker snort snorted spliff stoned stoner syringe tobacco toke toked
     toker vaped vaper vapes vaping weed xanax`,
@@ -82,7 +82,9 @@ const rude = unscramble(`
   fcrez fcvp encvfg fdhnj fhpx grng gneq gvg gvggl genzc gheq gjng gjvg intvan jnax juber jbt jbc
   obaref avtf xyna arterff chgn chgb crqb crqbf fbqbz pyvgf phzf zvatr fzhg ubzbf encrf encre frzraf gheqf int anqf zvatvat
   ones ovag pebgpu qrzbaf qrivyf snegf tbl tebva ahqrf cnagvrf cnagl crrq crrf cbbcf cbbf ehzc fynccre fgevccre
-  gnef grngf gvgf jnat zbsb`);
+  gnef grngf gvgf jnat zbsb
+  oernfg oernfgf crei creif ivetva ivetvaf dhvz dhvzf zvysf snc snccrq shtyl shtyvrf qvxf ovpu phyb phybf
+  yrjq gjrex funtf cbhs cbhsf cbba cbbaf qvx qvp`);
 
 /**
  * Words that are racist, sexist or unkind to any group of people, moved along in the same way. The owner's rule
@@ -94,10 +96,12 @@ const group = unscramble(`
   erqfxva rfxvzb fnintr fynir fynirel zvqtrg fnzob snttbg znzzl qnexl qnexvr pbbyvr cvxrl jrgonpx uvyyovyyl erqarpx
   ubob orttne crnfnag urngura cntna bevragny wvtnobb wvttnobb cvpxnavaal unysoerrq fvffl fvffvrf cnafl unt pebar
   fcvafgre jrapu uhffl gbzobl tveyl obffl ubhfrjvsr areq areql ghool puhool fxvaal trrmre pevccyr pevccyrq
-  cflpub jbtf uror urro ulzvr nob nobf zbat yrm gubg ybbal fcnfgvp zbatbybvq ternfre tevatb avc avcf`);
+  cflpub jbtf uror urro ulzvr nob nobf zbat yrm gubg ybbal fcnfgvp zbatbybvq ternfre tevatb avc avcf
+  fcrq gnvt gnvtf pbbyl unbyr pnser avtre avten avture jvab jvabf yvzrl ubobf tbyyl crba crbaf cyro cyrof oyvpx`);
 
 /** Bits that only read as rude in a row of loose tiles, moved along in the same way. A kind word may hold them: *lucky* does. */
 const rudeInTray = new Set([...rude, ...unscramble(`
+  phx qvu
   nany nmm ones pbp pbx qvp qvx qbat szy shp shx tvg urpx ubr ubrf ube uber ubf wnc xhz xhag xlxr avc avcf abt
   bzt cnxv cvf cbbu chor chf fbq fhx gvgr ghfu hpx int jrr jbt jbc`)]);
 
@@ -244,6 +248,7 @@ export const worst = unscramble(`
  * the spare tile must not build one, since the word on its own can be a name to call someone.
  */
 const secondMeaning = `
+    ale ales stout glock lunk karen aids dwarf nog dam dram lard spam
     ape apes bang bangs bender blunt blunts bra bras broad buck bucks bud buds butt butts cheat cheats cig coke
     crack crank dab dabs darn darned devil fat gin goof goofs hog hogs hump humps junk lager molly mutt mutts
     nag nags needle nut nuts pig pigs pot pots rag rags rascal rat rats rogue rum sap saps scamp smoke smoked
@@ -252,14 +257,20 @@ const secondMeaning = `
 /** Tiles a child would have to leave out before a bad word in a tray counts as far-fetched. */
 const TILES_LEFT = 2;
 
+const plain = (text) => text.split(/\s+/).filter(Boolean);
+const nameToCall = plain('dumb lame fat fatty brat idiot moron dolt dope loser liar pest crook freak fool jerk creep bully brute stupid lazy thief cheat weak monster zombie witch');
 const notInTiles = [
-  ...worst,
-  ...secondMeaning,
-  ...['about drugs', 'a name to call someone'].flatMap((reason) => negative[reason].split(/\s+/).filter(Boolean)).flatMap((word) => [word, `${word}s`]),
-  ...'dumb lame fat brat idiot moron dolt loser liar pest crook freak rum gin beer drunk drug vape smoke nude'.split(' ').flatMap((word) => [word, `${word}s`]),
-];
+  ...worst, ...rude, ...group, ...drugs, ...secondMeaning,
+  ...[nameToCall, ...['about drugs', 'a name to call someone', 'not for a child', 'royalty'].map((reason) => plain(negative[reason])), plain(leftOut.meat)]
+    .flat().flatMap((word) => [word, `${word}s`]),
+].filter((word) => word.length > 2);
 
 /** A word nobody should find in a tray, if the tiles for a spelling word plainly build it: with the spare one in it, and two tiles or fewer left over. */
 export function plainlyBuilt(spare, tiles) {
-  return notInTiles.find((word) => word.length > 2 && word.includes(spare) && tiles.length - word.length <= TILES_LEFT && canBuild(word, tiles));
+  const letters = tiles.filter((tile) => tile !== "'");
+  return notInTiles.find((word) => {
+    if (word.includes(spare) && letters.length - word.length <= TILES_LEFT && canBuild(word, letters)) return true;
+    // Side by side it counts with any number of tiles left over.
+    return [letters.join(''), letters.toReversed().join('')].some((tray) => tray.includes(word));
+  });
 }

@@ -27,8 +27,9 @@ place they are written down, so other pages point here. The owner agreed to it o
 - **Holidays:** none, of any religion or country. A sleigh is a ride in the snow, and a wreath is leaves and flowers. Reindeer are fine, as animals (the owner, 2026-12-24).
 - **Spells and witches.** Magic tricks are fine, such as a hat with a surprise in it. *Magic e* keeps its name.
 
-**Spare spelling tiles** follow all of this too, whatever order they are put in. The owner lets whoever makes a lesson choose them, without asking,
-as long as `content/check.mjs` passes and someone has read the words each tray can build (2026-12-25).
+**Spare spelling tiles**, with the word's own letters and two or fewer left over, must not build a slur, a rude word, a drug, a name to call someone,
+royalty or meat in any order. The owner lets whoever makes a lesson choose them without asking, as long as `content/check.mjs` passes and someone
+has read the words each tray can build (2026-12-25). *Cub* keeps its k, though it can build *buck* (the owner, the same day). *Kid* is read and never spelled.
 
 ## When something is not on this page
 
