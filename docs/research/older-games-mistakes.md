@@ -205,4 +205,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The last page of a story said the straw hawk had a grin, and its picture showed none | content 6 |
 | A long green sock with a red patch looked like a Christmas stocking | content 5 |
 | A red truck, a red sleigh and a red knitted scarf stood among green pine trees, and looked like Christmas. They are blue now | content 5 |
+| A walking cane with stripes looked like a candy cane, and a string of lights had red and green bulbs | content 5 |
+| A sloth seen from behind had no face, ears or fur pattern, and looked like a person | content 5 |
+| A story was about reading a sign, and the sign was blank | content 6 |
+| The tiles for *the* and an *m* can be put in order as the name of a drug | `builtWithSpare` in `kind-words.mjs`, for every tricky word |
 | An octopus had a ninth arm, a camel had a spike on its nose, and three animals pointed with a finger, in pictures that had already been looked at once | content 5, hands and feet, enlarged |
