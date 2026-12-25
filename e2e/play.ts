@@ -101,7 +101,7 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
       await expect(button(page, 'Next')).toBeVisible()
       await lookOnce('sentence')
       await button(page, 'Next').click()
-    } else if (await screen.locator('.board .slot[data-next]').isVisible()) {
+    } else if (await screen.locator('.board:not([data-two-moves]) .slot[data-next]').isVisible()) {
       const word = await nextAsk(/^Spell ([\w']+)\.$/)
       for (const [i, letter] of [...word].entries()) {
         if (i === 1) await lookOnce('spelling')

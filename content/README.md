@@ -52,6 +52,10 @@ Everything a child reads or hears about words and sentences. `node content/check
   live site has the lesson without it. It lists the words a child takes apart, in `groups` that share a `hint`, which a child who tapped another place hears.
   Where a word comes apart is written in `words.json`: at its bar, or else at its one slash. A word with neither, or with two slashes and no bar, cannot be
   listed. Read each half by itself too, because a child sees and hears it: is it kind? The example is shown first, then three others are asked.
+- `twoMoves` in a pattern has its own `approval`. Until it is `approved`, the live site makes its words in one move. It lists the words that change before their
+  ending goes on, each with the word before it (`from`) and what stands on the board in between (`between`): *hop*, *hopp*, *hopping*. A child sees `between` and never
+  hears it, so read each one: is it kind? `endings` are the tiles beside the letter, and `first` is what the voice says to a child who tries an ending too soon. The change
+  may put a letter in or swap one. Taking a letter away, as in *hope* to *hoping*, is not built yet, and the check stops it. Each word needs a chain that goes to it from `from`.
 - `pieces.json`: who and where the pictures and silly sentences can use. A place lists who may be in it or on it. What is not
   listed is not allowed. `"silly": false` keeps a piece out of silly sentences. `every-silly-sentence.md` lists all of those.
 - `build-sentences.json`: what the voice says when a child builds a sentence from tiles, and the words that keep a sentence from being built.
