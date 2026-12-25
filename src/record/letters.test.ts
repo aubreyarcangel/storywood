@@ -37,6 +37,8 @@ it('joins two copies the same way around, and goes by what a grown-up said last'
   const joined = mergeRecords(here, there)
   expect(mergeRecords(there, here)).toEqual(joined)
   expect(joined.letters).toMatchObject({ chosen: { learning: false }, found: { a: here.letters!.found.a, m: there.letters!.found.m }, finished: here.letters!.finished })
+  const again = play([[1, chosen(true)], [5, chosen(true)]])
+  expect(mergeRecords(again, play([[3, chosen(false)]])).letters!.chosen!.learning).toBe(true)
   const sameDay = [play([[1, chosen(true)]]), play([[1, chosen(false)]])] as const
   expect(mergeRecords(...sameDay)).toEqual(mergeRecords(sameDay[1], sameDay[0]))
 })

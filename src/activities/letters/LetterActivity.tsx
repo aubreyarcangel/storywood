@@ -83,9 +83,10 @@ function StepScreen({ step, onDone }: { step: Step; onDone: () => void }) {
       )
     case 'read':
       return (
-        <EachQuestion items={step.items} onDone={onDone}>
-          {(item, question) => <PictureQuestion {...item} {...question} />}
-        </EachQuestion>
+        // A missed one does not come back: with one word it would come at once, right after its answer.
+        <EachInTurn items={step.items} onDone={onDone}>
+          {(item, next) => <PictureQuestion {...item} onDone={next} />}
+        </EachInTurn>
       )
   }
 }
