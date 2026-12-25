@@ -178,6 +178,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | "The bug is on the string" offered a bee, which is a bug, as a wrong picture | `sentence.test.ts` |
 | An animal was redrawn in another color after its egg was dyed, and the shell's dye covered its hoof | content 5, hatching, baby and grown side by side, enlarged |
 | A double tap on the last Next of a lesson opened the word book and skipped "You did it!" | `pattern.spec.ts` |
+| After two branches were joined, the wood kept small copies of a boar that had been redrawn in another color | `small.test.ts` |
 | Two finished stories would have gone live before the lessons that teach their words | `stories.test.ts`, `drafts.test.ts` |
 | Two story pictures had an arm with no body and a pig with three front legs | content 5, hands and feet, enlarged |
 | GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
