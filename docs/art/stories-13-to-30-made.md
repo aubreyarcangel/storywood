@@ -18,3 +18,4 @@ Image generation reached its usage limit on page 6 of The Pink Thing. Resume the
 - `stories/the-big-drawing-2.png` — Keep three standing legs as the fawn lays straw.
 - `stories/the-big-drawing-5.png` — Keep three standing legs as the cow thinks.
 - `stories/the-big-drawing-7.png` — Show the plain brown back of the hawk.
+- `stories/the-big-drawing-10.png` — Remove the extra foot and belly dots from the cow.
