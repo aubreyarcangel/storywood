@@ -2,12 +2,11 @@
   "id": "a-match-for-the-sock",
   "title": "A Match for the Sock",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "nk", "wh", "all", "s_end", "open", "ee", "oa", "start3", "old", "or", "oobook", "ew", "ie", "tch"],
   "trickyWords": ["a", "the", "to", "was", "and", "his", "from", "of"],
   "pages": [
-    { "text": "Dog found a long green sock in the field. It had a red patch on it.", "picture": "A dog in a grassy field holds up one very long green sock with a red patch" },
+    { "text": "Dog found a long green sock in the field. It had a gold patch on it.", "picture": "A dog in a grassy field holds up one very long green sock with a gold patch" },
     { "text": "Socks need a match! So Dog went to find a match for the green sock.", "picture": "The dog trots along a path with the long green sock over its shoulder" },
     { "text": "Pig was in the kitchen with a pie. Pig had pink socks. No match!", "picture": "A pig in pink socks takes a golden pie to a kitchen table, and the dog holds up the long green sock" },
     { "text": "Goat had a blue sock, a black sock, a white sock and a brown sock. No match!", "picture": "A goat proudly shows off four socks, one on each foot: blue, black, white and brown" },

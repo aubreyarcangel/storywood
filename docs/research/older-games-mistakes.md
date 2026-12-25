@@ -196,3 +196,5 @@ are used here. The notes were read in shortened form, and comments in the code w
 | On the dark evening page, black animals and things nearly vanished | cut-out pictures sit on a middle color; `colors.test.ts` |
 | On the evening page, the green around a finished word and a right picture could not be told from the grass and the border | `colors.test.ts` |
 | A letter fading from dark to lit passed through its own color and was gone for a moment | `expectReadable` in `pattern.spec.ts` |
+| The last page of a story said the straw hawk had a grin, and its picture showed none | content 6 |
+| A long green sock with a red patch looked like a Christmas stocking | content 5 |
