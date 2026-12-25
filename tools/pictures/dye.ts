@@ -175,7 +175,7 @@ function rimAt(rim: NonNullable<Egg['rim']>, x: number): number {
 }
 
 /** How many rows down the shell's broken edge is, in each column. Outside the shell it is the picture's height. */
-export function brokenEdge(raw: Raw, rim?: Egg['rim']): Int32Array {
+export function brokenEdge(raw: Raw, rim?: Egg['rim'], measured = false): Int32Array {
   const { data, width, height } = raw
   const count = width * height
   const strange = new Float32Array(count) // how unlike the shell a place is
@@ -205,7 +205,7 @@ export function brokenEdge(raw: Raw, rim?: Egg['rim']): Int32Array {
   const from: Int16Array[] = []
   const STEEP = 4
   /** How far the edge may be from where `rim` says, as a share of the picture's height. */
-  const NEAR = 0.022
+  const NEAR = measured ? 0.004 : 0.022
   for (let x = 0; x < width; x++) {
     const own = new Float32Array(rows)
     let under = 0
@@ -247,7 +247,7 @@ export function brokenEdge(raw: Raw, rim?: Egg['rim']): Int32Array {
 export async function dyeShell(hatching: Buffer, egg: Egg): Promise<Buffer> {
   const raw = await pixelsOf(hatching)
   const { data, width, height } = raw
-  const edge = brokenEdge(raw, egg.rim)
+  const edge = brokenEdge(raw, egg.rim, egg.measured)
   const shell = Uint8Array.from({ length: width * height }, (_, i) => (data[i * 4 + 3]! > 0 && Math.floor(i / width) >= edge[i % width]! ? 1 : 0))
   const across = shell.reduce((most, on, i) => (on ? { left: Math.min(most.left, i % width), right: Math.max(most.right, i % width) } : most), { left: width, right: 0 })
   const { light, thread } = feltOf(raw, shell, width * SHELL_SPOT)

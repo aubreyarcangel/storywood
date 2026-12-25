@@ -234,6 +234,9 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A hare who was only sniffing a pie had a slanted eyebrow, and looked worried | content 5, faces, enlarged |
 | Tulips in the letter garden had three points and looked like small crowns, as did gold points on top of the seahorse's egg, and red ones on green leaves like Christmas | content 5, outlines alone |
 | The first seahorse had a thick, round-ended snout that looked rude | content 5, outlines alone |
+| The top stripes on the letter garden's zebra sloped like angry eyebrows, the rhino's two horns made one rude shape, and the dinosaur's toes looked like teeth | content 5, faces, enlarged, and outlines alone |
+| The letter garden's ladybug had eight legs, counting its feet | content 5, count the legs |
+| First tries at eggs for the letter garden: two round cream cheeks with a pink dot each looked rude, a horn standing on a wide oval looked like a witch's hat, and two dark eyes over a nose looked like a skull | content 5, outlines alone, eggs too |
 | The open arch to the letter garden looked like a closed door, and a striped oval on the seahorse's egg like an Easter egg | content 5, what a thing seems to be |
 | The lantern of *Mix it up* stood in the arch to the letter garden on a wide iPad | `layout.test.ts`, "the arch stands on nothing" |
 | A double tap on the *abc* button turned the letters on and off again, and its test could not fail, because it began after the page had opened | `garden.spec.ts`, "taps everything twice" |

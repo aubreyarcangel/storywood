@@ -131,6 +131,17 @@ const woodSheets = {
   'creatures/creature-cub': ages('cub'),
   'creatures/creature-hen': ages('hen'),
   'creatures/creature-seahorse': ages('seahorse'),
+  'creatures/creature-meerkat': ages('meerkat'),
+  'creatures/creature-pelican': ages('pelican'),
+  'creatures/creature-narwhal': ages('narwhal'),
+  'creatures/creature-hamster': ages('hamster'),
+  'creatures/creature-dinosaur': ages('dinosaur'),
+  'creatures/creature-rhino': ages('rhino'),
+  'creatures/creature-ladybug': ages('ladybug'),
+  'creatures/creature-buffalo': ages('buffalo'),
+  'creatures/creature-jellyfish': ages('jellyfish'),
+  'creatures/creature-kiwi': ages('kiwi'),
+  'creatures/creature-zebra': ages('zebra'),
 }
 
 /** Every picture in one folder, for when each is kept whole. */
