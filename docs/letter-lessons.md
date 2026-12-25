@@ -3,9 +3,7 @@
 For a child who does not read yet: letters and their sounds, before the first pattern (issue 37). The owner approved this plan on 2026-12-25. The words of
 each lesson still need their own yes.
 
-**Where it stands.** All twelve are written. The owner approved the one on *s* and *t* and said to make the rest like it. The other eleven are drafts until
-the owner has read them. The live site has no letter lesson, garden or question for a grown-up until all twelve are approved: a child who finished the few there are
-would be sent on to words without the other letters.
+**Where it stands.** All twelve are written, and the owner approved them all with the garden on 2026-12-25.
 
 **The plan**
 - Twelve lessons of two letters: a m, s t, p i, n f, o h, d u, c r, g l, b e, j w, k v, y z. *Qu* and *x* come later, with their patterns.
