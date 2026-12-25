@@ -13,7 +13,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { isReady, withoutGaps } from '../src/content/ready.ts'
+import { canGoLive, withoutGaps } from '../src/content/ready.ts'
 
 export interface ContentFile {
   /** Its path inside `content/`, and which part of it, if not all. */
@@ -51,8 +51,8 @@ export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; st
   const drafts = files.filter(({ approval }) => approval !== 'approved').map(({ file }) => file)
   const inOrder = files.filter(({ order }) => order !== undefined).sort((a, b) => a.order! - b.order!)
   const reached = withoutGaps(inOrder)
-  const late = inOrder.filter((file) => isReady(file) && !reached.includes(file)).map(({ file }) => file)
-  const live = new Set(files.filter(isReady).map(({ file }) => file).filter((file) => !late.includes(file)))
+  const late = inOrder.filter((file) => canGoLive(file) && !reached.includes(file)).map(({ file }) => file)
+  const live = new Set(files.filter(canGoLive).map(({ file }) => file).filter((file) => !late.includes(file)))
   const early = files.flatMap(({ file, patterns = [] }) => {
     const missing = patterns.filter((id) => !live.has(`patterns/${id}.json`))
     return live.has(file) && missing.length > 0 ? [`${file} (waits for ${missing.join(', ')})`] : []

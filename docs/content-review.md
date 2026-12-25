@@ -6,7 +6,7 @@ not check. `npm run check` catches part of this and proves none of it.
 1. **It fits Storywood.** Hold every word, wrong answer, tile, spoken line and picture to each line of `docs/what-storywood-is.md`. Then go
    through "Read it through" in `content/README.md` again, with fresh eyes. Print every word a wrong tile or spare letter can make, and read those too.
 2. **One right answer.** No wrong tile sounds right: after an *s*, *b* sounds like *p*. A word that its own tiles can spell another
-   way by ear, such as *purse*, is read and not spelled. No wrong picture also fits the sentence: a cub singing with its arms wide looks like it is stretching, a moth is a bug too, friends who sing beside a train wait for it,
+   way by ear, such as *purse*, is read and not spelled. No wrong picture also fits the sentence: a dog that hugs a cat behind a tree has found it, a cub singing with its arms wide looks like it is stretching, a moth is a bug too, friends who sing beside a train wait for it,
    a goat always has a beard, and children call one animal *it*. No wrong
    answer also fits the story: whoever helped did it too. The right answer does not stand out by its length, its capital letter or its shape,
    and it is offered at other times too, when it is wrong. No question asks a child to
