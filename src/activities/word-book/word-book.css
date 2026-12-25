@@ -67,8 +67,10 @@
   gap: 1rem;
 }
 
+/* On the grass here, as in its clearing, so it needs no card. */
 .word-page-top .word-creature {
   width: clamp(6rem, 18vh, 9rem);
+  background: none;
 }
 
 /* One sheet of felt for all the words, sewn once around. A card for each would be a lot to look at. */
