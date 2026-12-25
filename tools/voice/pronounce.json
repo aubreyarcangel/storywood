@@ -567,7 +567,6 @@
     "phones": 0.97,
     "brought": 0.97,
     "unroll": "after yes",
-    "newness": "after yes",
     "Make aren't.": 0.85,
     "Spell unhook.": "after yes 0.65",
     "Spell retell.": "after yes 0.65",

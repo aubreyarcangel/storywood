@@ -89,7 +89,7 @@
     "fitness",
     "wetness",
     "redness",
-    "newness",
+    "loudness",
     "sweetness",
     "brightness",
     "neatness",
@@ -240,19 +240,6 @@
         "d",
         "g",
         "n",
-        "s",
-        "s"
-      ]
-    },
-    {
-      "word": "newness",
-      "tiles": [
-        "n",
-        "g",
-        "e",
-        "n",
-        "w",
-        "e",
         "s",
         "s"
       ]
