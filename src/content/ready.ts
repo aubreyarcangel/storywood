@@ -9,9 +9,8 @@ export const canGoLive = ({ approval, waitsFor }: Written) => approval === 'appr
 /** The files that the live site can do without while the owner has not approved them. `optional.ts` says whether each is shown. */
 export const OPTIONAL = [
   'pieces.json', 'cheers.json', 'build-sentences.json', 'tricky-word-practice.json', 'lesson-lines.json', 'splitting-lines.json',
-  'mix-lines.json', 'reading-sheets.json', 'word-book-lines.json', 'word-meanings.json', 'letter-lines.json',
-  'letter-start-lines.json',
-  'garden-lines.json',
+  'mix-lines.json', 'reading-sheets.json', 'mixed-sheets.json', 'word-book-lines.json', 'word-meanings.json',
+  'letter-lines.json', 'letter-start-lines.json', 'garden-lines.json',
 ] as const
 /**
  * Everything for a child who does not read yet: the letter lessons, the lines they all say, the garden and the question for a grown-up. The live

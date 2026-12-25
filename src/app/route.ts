@@ -24,7 +24,7 @@ export type Route =
   | { place: 'letter-check' }
   | { place: 'children' }
   | { place: 'grown-ups' }
-  /** The reading sheets to print, or one pattern's. */
+  /** The reading sheets to print, or one of them. */
   | { place: 'sheets'; id?: string }
 
 export function parseRoute(hash: string): Route {

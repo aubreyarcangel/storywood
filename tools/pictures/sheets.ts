@@ -228,6 +228,7 @@ export const sets: readonly PictureSet[] = [
       'stories/photos-67': [['photo-of-ear', 'photo-of-knee', 'photo-of-trunk'], ['photo-of-tail', 'photo-of-thumb', 'photo-of-nose']],
       'references/octopus': ['octopus'],
       'references/panda': ['panda'],
+      'references/polar-bear': ['polar-bear'],
       'references/sloth': ['sloth'],
       // The grown ones of the wood's creatures.
       'wood/creature-owl': ['~', '~', 'owl'],

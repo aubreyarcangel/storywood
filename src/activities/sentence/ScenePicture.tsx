@@ -1,25 +1,13 @@
 import { useId } from 'react'
 import { allPieces } from '../../content/pieces'
 import type { Picture } from '../../content/types'
-import { type Piece, pieceNamed } from '../pieces/pieces'
+import { type Piece, pieceFor, pieceNamed } from '../pieces/pieces'
 import { type Way, waysIn, waysOn } from './places'
 import { standInFor } from './standInPictures'
 
 const drawn = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 
-/** Names that share a picture. A ship someone has is a toy, not the one they sail in. *She* is the dog and *he* is the cat, and not the other way around, which is a stereotype. */
-const SAME_AS: Readonly<Record<string, string>> = {
-  ship: 'toy-ship', he: 'cat', she: 'dog', 'red-robe': 'robe', 'red-rose': 'rose',
-  ball: 'red-ball', belt: 'red-belt', boat: 'red-boat', bowl: 'red-bowl', coat: 'red-coat', dress: 'red-dress', flag: 'red-flag', lamp: 'tall-lamp', leaf: 'green-leaf', quilt: 'pink-quilt',
-  board: 'red-board', book: 'green-book', boot: 'red-boot', car: 'red-car', light: 'red-light', scarf: 'red-scarf', string: 'green-string',
-  'gold-bell': 'bell', 'gold-loaf': 'loaf', 'gold-ring': 'ring', 'green-lime': 'lime', 'red-bike': 'bike',
-  'small-ball': 'red-ball', 'small-bell': 'bell', 'small-drum': 'drum', 'small-hat': 'hat',
-  'large-hat': 'hat', 'large-horn': 'horn', 'tiny-hat': 'hat', 'tiny-horn': 'horn',
-  backpack: 'green-backpack', ice: 'ice-cubes', badge: 'gold-badge', bunny: 'rabbit', gem: 'red-gem', 'gold-coin': 'coin', mitten: 'red-mitten', skirt: 'red-skirt', suit: 'blue-suit', tie: 'red-tie',
-  'awake-cub': 'cub', 'awake-duck': 'duck', 'awake-fox': 'fox', 'awake-frog': 'frog', 'awake-kitten': 'kitten', 'awake-owl': 'owl', 'awake-pig': 'pig',
-  'awake-cook': 'cook', 'awake-tiger': 'tiger', 'awake-turkey': 'turkey',
-}
-const cutOut = (name: string) => pieceNamed(SAME_AS[name] ?? name)
+const cutOut = (name: string) => pieceFor(name, 'sentence')
 
 /** What a cloth thing has is sewn on it, at this point of it. In these its own color is one that every patch shows up on. */
 const CLOTH: Readonly<Record<string, { piece: string; x: number; y: number }>> = {

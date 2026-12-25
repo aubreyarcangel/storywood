@@ -4,11 +4,15 @@ import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
 
-const ids = readdirSync('content/patterns').map((name) => name.replace('.json', ''))
+const patternIds = readdirSync('content/patterns').map((name) => name.replace('.json', ''))
+const mixed: { id: string; patterns: string[]; headings?: Record<string, string> }[] = JSON.parse(readFileSync('content/mixed-sheets.json', 'utf8')).sheets
+const ids = [...patternIds, ...mixed.map(({ id }) => id)]
+const written = (id: string) => JSON.parse(readFileSync(`content/patterns/${id}.json`, 'utf8'))
 const openSheet = async (page: Page, id: string) => {
-  const { label, example } = JSON.parse(readFileSync(`content/patterns/${id}.json`, 'utf8'))
+  const mix = mixed.find((sheet) => sheet.id === id)
+  const name = mix ? mix.patterns.map((one) => mix.headings?.[one] ?? written(one).label).join(' ') : `${written(id).label}, ${written(id).example}`
   await page.goto(`/#/sheets/${id}`)
-  await expect(page.locator('.sheet')).toHaveAccessibleName(`Reading sheets: ${label}, ${example}`)
+  await expect(page.locator('.sheet')).toHaveAccessibleName(`Reading sheets: ${name}`)
   await expect(page.getByRole('button', { name: 'Print', exact: true })).toBeEnabled()
 }
 

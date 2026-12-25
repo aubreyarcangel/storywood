@@ -5,7 +5,8 @@ not check. `npm run check` catches part of this and proves none of it.
 
 1. **It fits Storywood.** Hold every word, wrong answer, tile, spoken line and picture to each line of `docs/what-storywood-is.md`. Then go
    through "Read it through" in `content/README.md` again, with fresh eyes. Print every word a wrong tile or spare letter can make, and read those too.
-2. **One right answer.** No wrong tile sounds right: after an *s*, *b* sounds like *p*. A word that its own tiles can spell another
+2. **One right answer.** Read each sentence aloud with its wrong word put in: it is still good English, because the child may build it. *Has blue scarf* is not.
+   No wrong tile sounds right: after an *s*, *b* sounds like *p*. A word that its own tiles can spell another
    way by ear, such as *purse*, is read and not spelled. No wrong picture also fits the sentence: a dog that hugs a cat behind a tree has found it, a cub singing with its arms wide looks like it is stretching, a moth is a bug too, friends who sing beside a train wait for it,
    a goat always has a beard, and children call one animal *it*. No wrong
    answer also fits the story: whoever helped did it too, and a plum drawn beside a purple grape looks like it. The right answer does not stand out by its length, its capital letter or its shape,
@@ -38,6 +39,7 @@ not check. `npm run check` catches part of this and proves none of it.
    Look at every face enlarged, too: no eyes a child could find creepy, such as stitched buttons, empty black circles, staring rings, or eyes with no face.
 6. **The story holds together.** Each picture shows what its words claim, above all the last line, where the joke is: a straw hawk had no grin on
    the page that says it has one. What is there at the end is there on every earlier page that shows the same thing.
+   Lay all ten pages side by side: count the stack, the boxes or the photos on each, and check that a rug keeps its color.
    Counts add up, a character is never *it*, and the child has just read the words that answer each question.
 7. **Easy to read.** The pages tell what happens. Quoted speech stays within the limit in `content/README.md`.
 8. **Fair across the whole set**, not only line by line. Count who leads, makes, fixes, explores and is brave, and who only helps, dresses up, waits or is

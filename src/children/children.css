@@ -171,7 +171,8 @@ div.another-child {
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  max-width: 50vw;
+  /* Clear of the grade buttons, on the smallest phone too. */
+  max-width: min(50vw, 100vw - 12.5rem);
   min-height: var(--tap);
   padding: 0 1.25rem 0 1.5rem;
   border: 0;
