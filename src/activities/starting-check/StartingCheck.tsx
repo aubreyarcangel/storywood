@@ -28,11 +28,11 @@ export function StartingCheck({ report, onLeave }: Omit<ActivityProps, 'record'>
 
   // Each certain find is kept at once, because an iPad can close the app without a word. The rest wait for the end, or for
   // the child to leave, because a later answer can still take them back.
-  const { length: certain } = step.certain
+  const { length: certainFinds } = step.certain
   useEffect(() => {
-    if (certain > 0) report({ type: 'starting check found', found: step.certain })
+    if (certainFinds > 0) report({ type: 'starting check found', found: step.certain })
     // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [certain])
+  }, [certainFinds])
 
   useEffect(() => {
     if (!step.done) return

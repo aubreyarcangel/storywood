@@ -185,7 +185,9 @@ It never asks more than sixteen questions, however many patterns there are. Patt
 the child's place in that order. It starts at the first pattern, jumps ahead after right answers, and closes in on the place
 where they stop. A beginner who does not guess is done after five questions, and never gets past the second pattern.
 
-It ends after five misses, unless the child has more right than missed. So the extra questions go to children who are doing well.
+It ends after five misses, unless the child has more right than missed. So a beginner is asked fewer questions than before.
+A child who knows five or ten lessons is asked one or two more, and misses about six, one more than before. We tried ending at six or seven misses whatever was right.
+It saved less than one question, so it was left out.
 
 - Patterns before the child's place are found **without being asked about**. Two right answers must be at a pattern or beyond it.
 - One missed pattern can be a gap, so the check looks past it once and leaves it out. It then has fewer
@@ -200,25 +202,25 @@ It ends after five misses, unless the child has more right than missed. So the e
 It asked twelve questions until there were 82 patterns. This is a simulation with the rules before and after, 5,000 children for each row. They know the
 first lessons up to a place, slip one time in twelve and guess blindly among the three or four words when they do not know:
 
-| Lessons the child knows | Questions asked | Marked as known by mistake | Three or more by mistake | Known, but not found |
+| Lessons the child knows | Questions asked | Found by mistake | Three or more by mistake | Has, but not found |
 |---|---|---|---|---|
-| 0 | 9.9, now 7.1 | 1.7, now 0.6 | 20%, now 7% | 0, now 0 |
-| 5 | 12.0, now 12.7 | 1.5, now 0.4 | 12%, now 3% | 0.3, now 1.0 |
-| 10 | 12.0, now 14.2 | 2.3, now 0.5 | 22%, now 7% | 0.6, now 1.7 |
-| 20 | 12.0, now 15.7 | 2.4, now 0.4 | 20%, now 3% | 1.9, now 2.4 |
-| 40 | 12.0, now 16.0 | 1.6, now 0.2 | 15%, now 2% | 4.6, now 5.6 |
-| 60 | 12.0, now 16.0 | 0.3, now 0.1 | 3%, now 1% | 6.9, now 5.4 |
-| 82 | 12.0, now 16.0 | 0 | 0% | 13.3, now 6.9 |
+| 0 | 9.9, now 7.1 | 1.7, now 0.7 | 19%, now 8% | 0, now 0 |
+| 5 | 12.0, now 12.7 | 1.6, now 0.4 | 12%, now 3% | 0.3, now 1.0 |
+| 10 | 12.0, now 14.2 | 2.6, now 0.5 | 22%, now 7% | 0.6, now 1.7 |
+| 20 | 12.0, now 15.7 | 2.5, now 0.4 | 20%, now 3% | 1.9, now 2.4 |
+| 40 | 12.0, now 16.0 | 1.6, now 0.3 | 15%, now 3% | 4.8, now 5.6 |
+| 60 | 12.0, now 16.0 | 0.3, now 0.1 | 3%, now 1% | 6.7, now 5.1 |
+| 82 | 12.0, now 16.0 | 0 | 0% | 13.4, now 7.2 |
 
 - **Most of the mistakes came from saving too soon.** A find was kept for good once it was 85% sure, so a few lucky guesses in a row
   could not be corrected by later misses. Now only finds that are 98% sure are saved partway. The rest are saved when the check ends or the child leaves.
   If the app closes first, they are lost, but the check was not finished and can be had again from the page for grown-ups.
 - A child who never guesses or slips starts at most one lesson early, against ten before.
-- **Guessing by ear is still the weak spot.** For a child who gets 45 in 100 right without knowing the pattern, about 5 or 6 too many are marked
-  when they know up to 20, against 8 to 11 before.
+- **Guessing by ear is still the weak spot.** For a child who gets 45 in 100 right without knowing the pattern, about 5 or 6 too many are found
+  when they know up to 20, against 8 to 10 before.
 - A lesson not found is only offered to a child who already knows it. That is the smaller mistake, so a few more of those were accepted.
 
-Counting a lucky right answer as more likely than 35% marks fewer by mistake, but strong readers then start several lessons earlier. So it stayed at 35%.
+Counting a lucky right answer as more likely than 35% finds fewer by mistake, but strong readers then start several lessons earlier. So it stayed at 35%.
 The next days' checks bring a pattern back for practice when it was not really known, at most four a day.
 
 Leaving early keeps what was found so far. A child who left before the first answer can still have it, from the page for grown-ups.

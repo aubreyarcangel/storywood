@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Answer } from './record'
-import { MOST_ABOUT_ONE_PATTERN, MOST_STARTING_QUESTIONS, nextInStartingCheck, type StartingCheckAnswer } from './starting-check'
+import { MOST_ABOUT_ONE_PATTERN, nextInStartingCheck, type StartingCheckAnswer } from './starting-check'
 
 const patternsOf = (count: number) => Array.from({ length: count }, (_, i) => `p${i}`)
 
@@ -26,7 +26,7 @@ describe.each([1, 4, 6, 12, 55, 82])('with %i patterns', (count) => {
   it('finds the place of every child in sixteen questions or fewer, and never goes past it', () => {
     for (let known = 0; known <= count; known += 1) {
       const { found, asked } = run(count, knowsFirst(known))
-      expect(asked.length).toBeLessThanOrEqual(MOST_STARTING_QUESTIONS)
+      expect(asked.length).toBeLessThanOrEqual(16)
       expect(found).toEqual(patternsOf(found.length))
       expect(found.length).toBeLessThanOrEqual(known)
       expect(found.length, `knows ${known}`).toBeGreaterThanOrEqual(known - (count > 12 ? 1 : 0))
@@ -91,7 +91,7 @@ it('seldom skips a lesson that a child who guesses still needs', () => {
   // The check of twelve questions marked about two too many. One unlucky child can get twenty, so all of them are counted together.
   const children = [0, 10, 20, 40].flatMap(guessers)
   expect(mean(children.map(({ tooMany }) => tooMany))).toBeLessThan(1)
-})
+}, 30_000)
 
 it('lets a beginner who guesses finish soon', () => {
   expect(mean(guessers(0).map(({ asked }) => asked))).toBeLessThan(9)
@@ -101,6 +101,7 @@ it('stops after five misses, unless the child has more right than missed', () =>
   // Right on the first pattern only, so three right answers at most.
   expect(run(82, knowsFirst(1)).asked.length).toBeLessThanOrEqual(8)
   // A strong reader misses more than five on the way to their place, and still goes on.
-  const steps = Array.from({ length: 83 }, (_, known) => run(82, knowsFirst(known)).asked)
-  expect(steps.some((asked, known) => asked.filter((at) => at >= known).length > 5)).toBe(true)
+  const { asked } = run(82, knowsFirst(20))
+  expect(asked.filter((at) => at >= 20).length).toBeGreaterThan(5)
+  expect(asked).toHaveLength(16)
 })

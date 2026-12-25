@@ -38,6 +38,26 @@ test('a new child answers the starting check by ear, and it finds what they have
   expect(found['short-a'].metBy).toBe('starting check')
 })
 
+test('a few lucky answers in the starting check are not saved before the misses that follow', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Start' }).click()
+  const thanks = page.getByRole('heading', { name: 'Now I know where we can start.' })
+  const choices = page.locator('.word-choice')
+  for (let asked = 1; asked <= MOST_STARTING_QUESTIONS && !(await thanks.isVisible()); asked++) {
+    await expect.poll(async () => (await voice.spoken()).length, { intervals: [50] }).toBe(asked + 1)
+    if (await thanks.isVisible()) break
+    const word = (await voice.spoken()).at(-1)!.replace(/^Tap (.*)\.$/, '$1')
+    const words = await choices.allTextContents()
+    await choices.nth(asked <= 6 ? words.indexOf(word) : words.findIndex((other) => other !== word)).click()
+  }
+  await expect(thanks).toBeVisible()
+  // After six right answers the check guessed that about thirty patterns were known. The misses then took half of them back.
+  const { patterns: found } = (await savedChildren(page))[0].record
+  expect(Object.keys(found).length).toBeGreaterThan(5)
+  expect(Object.keys(found).length).toBeLessThan(20)
+})
+
 test('the welcome is said once: hearing it again repeats only the question', async ({ page }) => {
   const voice = await giveVoice(page)
   await page.goto('/')
