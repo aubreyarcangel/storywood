@@ -1,6 +1,6 @@
 {
   "approval": "approved",
-  "note": "How a tricky word comes back on a later day. The voice asks for it, and the child finds it beside the three \"others\", which can be read by the time it is first taught, or builds it from \"tiles\", which are its letters and one more. A word of one letter does not come back. *Two* has no tiles, because by ear *to* is right as well.",
+  "note": "How a tricky word comes back on a later day. The voice asks for it, and the child finds it beside the three \"others\", which can be read by the time it is first taught, or builds it from \"tiles\", which are its letters and one more. A word of one letter does not come back. *Two* has no tiles, because by ear *to* is right as well, and *bear* has none, because its own letters make *bare*.",
   "words": [
     {"word": "the", "others": ["tan", "tap", "hat"], "tiles": ["h", "p", "e", "t"]},
     {"word": "and", "others": ["am", "can", "had"], "tiles": ["d", "a", "p", "n"]},
@@ -24,6 +24,7 @@
     {"word": "for", "others": ["fox", "fog", "fun"], "tiles": ["r", "m", "f", "o"]},
     {"word": "they", "others": ["yet", "hen", "ten"], "tiles": ["h", "e", "p", "t", "y"]},
     {"word": "ready", "others": ["red", "reach", "day"], "tiles": ["d", "a", "l", "r", "y", "e"]},
-    {"word": "two", "others": ["ten", "tub", "top"], "tiles": null}
+    {"word": "two", "others": ["ten", "tub", "top"], "tiles": null},
+    {"word": "bear", "others": ["bee", "bean", "beak"], "tiles": null}
   ]
 }

@@ -384,7 +384,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The horse can brush his hair. | dry, hat |
 | The deer is in the field. | fort |
 | The deer has a scarf. | star |
-| The owl has blue earmuffs. | yellow, socks |
+| The polar bear has blue earmuffs. | yellow, scarf |
 | The earmuffs are in the box. | bells, shells, bag |
 | The earmuffs are on the bed. | drums, hats, bench |
 | The pig has a beard. | board |
