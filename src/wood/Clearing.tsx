@@ -80,6 +80,7 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, l
       <BackToWood onLeave={() => onGo({ place: 'wood' })} />
       <svg viewBox={`0 0 ${width} ${HEIGHT}`} className="wood-inside">
         <InsideArt clearing={clearing} width={width} height={HEIGHT} />
+        <rect className="scene-shade" width={width} height={HEIGHT} />
         {patterns.map((pattern, i) => {
           const at = nests[i]
           if (!at) return null

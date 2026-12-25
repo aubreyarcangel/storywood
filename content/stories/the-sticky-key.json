@@ -2,7 +2,6 @@
   "id": "the-sticky-key",
   "title": "The Sticky Key",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "ch", "th", "i_e", "start-blends", "end-blends", "ff", "nk", "ee", "ed_end", "ar", "or", "er", "y_ee", "joined"],
   "trickyWords": ["the", "was", "a", "and", "for", "has", "no", "of", "to", "on", "in", "from"],

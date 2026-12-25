@@ -822,7 +822,7 @@
     },
     {
       "id": "old-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog can find the cat behind the tree.",
       "pattern": "old",
       "patternWords": [

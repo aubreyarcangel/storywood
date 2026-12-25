@@ -165,7 +165,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | When the iPad stood still for half a second, the guard against double taps ran out before the second tap was handled. It could turn two pages of a story, open a nest or switch off kindergarten | `doubleTaps.ts` counts in short turns. "also when the iPad stands still" in `app.spec.ts`, `story.spec.ts` and `sentence.spec.ts` |
 | A double tap on the last word of a built sentence could hit the Next that came there, and skip the finished sentence | `sentence.spec.ts`, "a double tap on the last word" |
 | The second tap of a double tap could also reach "I read it!" in a lesson, the way out of a silly sentence and the buttons on a story's later screens | `pattern.spec.ts`, `sets.spec.ts`, `story.spec.ts` |
-| Each screen had to remember its own guard against double taps, and every new screen that forgot let one through | `doubleTaps.ts` holds back every button that has just appeared, on every screen. "taps everything twice" in `pattern.spec.ts`, `sets.spec.ts`, `story.spec.ts` and `check.spec.ts`. For a button that stays or moves, screen 11 |
+| Each screen had to remember its own guard against double taps, and every new screen that forgot let one through | `doubleTaps.ts` holds back every button that has just appeared, on every screen. "taps everything twice" in `pattern.spec.ts`, `sets.spec.ts`, `story.spec.ts` and `check.spec.ts`. For a button that stays or moves, screen 12 |
 | The guard against double taps covered the screen again in the middle of a first lesson, because a child was added then | `pattern.spec.ts`, "a child drags the e" |
 | Sentences went on forever, though Word Magic stopped after ten | `sets.spec.ts`, screen 10 |
 | A child who had read everything got the same five sentences on every visit that day | `sets.spec.ts` |
@@ -208,3 +208,10 @@ are used here. The notes were read in shortened form, and comments in the code w
 | *Newness* sounded out could be heard as a rude word, and *rustle* as another word, with no better take to be had. Both words left their lessons | "Before new recordings are handed over", step 3, in `tools/voice/README.md` |
 | Rule breaker words shrank to a quarter of their size on an iPad on its side, because a size for long words was never told how many letters they had | `pattern.spec.ts` measures them |
 | A red whistle and a red drum were on a green box, which looks like Christmas, and the test for it did not know they were red | `sentence.test.ts` knows them now, and the red barn too. A new red or green piece goes on its lists |
+| Pages were nearly white and the bars around them pale blue, too bright to read from in the evening | `expectReadable` in `e2e/readable.ts`, on every screen the tests visit; `felt.test.ts` |
+| On the dark evening page, black animals and things nearly vanished | cut-out pictures sit on a middle color; `colors.test.ts` |
+| On the evening page, the green around a finished word and a right picture could not be told from the grass and the border | `colors.test.ts` |
+| A letter fading from dark to lit passed through its own color and was gone for a moment | `expectReadable` in `pattern.spec.ts` |
+| The last page of a story said the straw hawk had a grin, and its picture showed none | content 6 |
+| A long green sock with a red patch looked like a Christmas stocking | content 5 |
+| On an iPad held sideways, a long page pushed Next below the screen while the child looked at the pictures | `ipad.spec.ts`, under the longest page of every story |
