@@ -4,8 +4,13 @@
 :root {
   --wood-deep: #1d4237;
   --wood-mid: #2f6350;
-  --page: #cfe3f1;
-  --page-raised: #f6fafc;
+  /* What words are read on, everywhere: story pages, felt cards and plain screens. Oat, because white is too bright to read from in the
+     evening. To change it, change it here and run `npm run felt`, which dyes the felt to match. The two below go with it. */
+  --paper: #e6d3ae;
+  --paper-deep: #d9c08f;
+  --paper-line: #bfa270;
+  /* Letters on a dark color. Never a background. */
+  --on-dark: #f6fafc;
   --ink: #152c25;
   --ink-soft: #3b534c;
   --lantern: #f5bb3d;
@@ -13,13 +18,15 @@
   --lantern-bright: #ffd34f;
   /* The lantern's color, see-through. Written out because Safari 15 cannot mix colors. */
   --lantern-glow: rgb(245 187 61 / 35%);
+  /* The lantern's color for a letter or word that lights up on paper. The lantern itself is too close to the paper to see. */
+  --lantern-on-paper: #f0a01c;
   --pattern: #7d1f52;
   --right: #23683f;
   --tile: #e6bb82;
   --tile-edge: #a9743c;
 
   /* Felt and maple. Each color shows until its picture arrives. `npm run felt` makes the felt and the thread. */
-  --felt: #faf4e6 url('./pictures/felt-cream.webp') 0 0 / 200px;
+  --felt: var(--paper) url('./pictures/felt-paper.webp') 0 0 / 200px;
   --felt-dark: #1f4a3d url('./pictures/felt-spruce.webp') 0 0 / 200px;
   --water: #8fc3e4 url('./pictures/felt-water.webp') 0 0 / 200px;
   --maple: url('../wood/pictures/tile.webp');
@@ -57,7 +64,8 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--page);
+  /* Safari colors the bars around the page with this. Pale bars are bright in the evening. */
+  background: var(--wood-deep);
   color: var(--ink);
   font-family: var(--font-reading);
   touch-action: manipulation;
@@ -162,7 +170,7 @@ button {
 }
 
 .letters > [data-sounding] {
-  background: var(--lantern);
+  background: var(--lantern-on-paper);
 }
 
 .ask {
@@ -189,8 +197,13 @@ button {
   justify-content: center;
   gap: 2rem;
   min-height: 100dvh;
+  background: var(--paper);
   padding: var(--below-back) max(1.5rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom))
     max(1.5rem, env(safe-area-inset-left));
+}
+
+.screen.is-in-clearing {
+  background: none;
 }
 
 .screen h1,

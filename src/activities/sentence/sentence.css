@@ -96,7 +96,7 @@
 
 .sentence-line .is-glowing .sounded-word {
   border-radius: 0.15em;
-  background: var(--lantern);
+  background: var(--lantern-on-paper);
 }
 
 .pictures {
@@ -179,7 +179,7 @@
   border-radius: 2.25rem;
   background: var(--felt-dark);
   box-shadow: 0 0 0 3px var(--maple-rim), var(--lift);
-  color: var(--page-raised);
+  color: var(--on-dark);
   font-size: 1.75rem;
   font-weight: 700;
 }
@@ -191,7 +191,7 @@
 }
 
 .step-button:disabled {
-  color: var(--page-raised);
+  color: var(--on-dark);
 }
 
 .silly-picture {
@@ -284,7 +284,7 @@
 }
 
 .blank.is-asked {
-  background: var(--lantern);
+  background: var(--lantern-on-paper);
 }
 
 .change-button {
@@ -399,7 +399,7 @@
   top: calc(var(--side) * 0.4);
   padding: calc(var(--side) * 0.03);
   border-radius: 50%;
-  background: var(--page-raised);
+  background: var(--paper);
   font-size: calc(var(--side) * 0.3);
 }
 

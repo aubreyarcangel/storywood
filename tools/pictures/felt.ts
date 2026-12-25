@@ -3,7 +3,7 @@
  *
  *   npm run felt
  */
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
 
 const TO = 'src/ui/pictures'
@@ -11,9 +11,13 @@ const SIZE = 400
 /** How much more than one square is cut, to blend its edges so that they meet when it repeats. */
 const OVER = 100
 
-/** The colors are written again in `base.css`, to show until the pictures arrive. */
+/** The paper's color has one home, `base.css`. */
+const paper = /--paper: #(\w{2})(\w{2})(\w{2});/.exec(await readFile('src/ui/base.css', 'utf8'))
+if (!paper) throw new Error('base.css does not give --paper as six digits')
+
+/** The other colors are written again in `base.css`, to show until the pictures arrive. */
 const FELTS = {
-  cream: { color: [250, 244, 230], strength: 0.45 },
+  paper: { color: paper.slice(1).map((two) => parseInt(two, 16)), strength: 0.45 },
   spruce: { color: [31, 74, 61], strength: 0.8 },
   water: { color: [143, 195, 228], strength: 0.5 },
 }

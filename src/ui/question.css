@@ -29,7 +29,7 @@
   border-radius: 50%;
   background: var(--felt-dark);
   box-shadow: 0 0 0 3px var(--maple-rim), var(--lift);
-  color: var(--page-raised);
+  color: var(--on-dark);
 }
 
 .hear-button {
@@ -95,7 +95,7 @@
   opacity: 0.5;
 }
 
-/* Cream felt with thread around it, behind every word to read. The thread never comes near the letters. */
+/* Paper-colored felt with thread around it, behind every word to read. The thread never comes near the letters. */
 .word-card,
 .word-choice,
 .lesson-word,
@@ -256,7 +256,7 @@
   box-shadow: inset 0 3px 7px rgb(0 0 0 / 45%);
   outline: 3px dashed var(--hollow-edge);
   outline-offset: -7px;
-  color: var(--page-raised);
+  color: var(--on-dark);
 }
 
 /* A whole, thick line and a lighter hollow, and not only another color. */
@@ -278,7 +278,7 @@
 
 .board-letter[data-hinted],
 .board-letter[data-sounding] {
-  background: var(--lantern);
+  background: var(--lantern-on-paper);
 }
 
 /* A long word that comes apart. The place between two letters is narrow, so it can be tapped up to the middle of the letter on each side. */
