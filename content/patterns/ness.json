@@ -1,0 +1,795 @@
+{
+  "id": "ness",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 78,
+  "grade": "2",
+  "label": "-ness",
+  "spokenName": "ness at the end.",
+  "clearing": "word-endings",
+  "example": "kindness",
+  "graphemes": [
+    "+n +e +ss"
+  ],
+  "source": "Spell Book, where the owner approved it, without sadness.",
+  "lesson": {
+    "lines": [
+      "ness at the end makes a naming word: kind, kindness.",
+      "Kindness is being kind."
+    ],
+    "words": [
+      "kindness",
+      "softness",
+      "happiness"
+    ]
+  },
+  "ruleBreakers": [
+    "lioness"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "kind",
+        "word": "kindness",
+        "put": "Drag n, e, s, s to the end.",
+        "away": "Take n, e, s, s away."
+      }
+    ],
+    "hint": "Look for n, e, s, s at the end.",
+    "why": {
+      "kindness": "At the end, it has ness.",
+      "kindly": "It has ly at the end, not ness.",
+      "softness": "At the end, it has ness.",
+      "soft": "Nothing is added at the end.",
+      "goodness": "At the end, it has ness.",
+      "good": "Nothing is added at the end.",
+      "fitness": "At the end, it has ness.",
+      "fit": "Nothing is added at the end."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In lioness, the n belongs to lion, so ness is not a part you can take off. Tap it to hear it.",
+      "words": {
+        "lioness": [
+          "ness"
+        ]
+      }
+    }
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split before the part at the end.",
+        "words": [
+          "kindness",
+          "softness",
+          "goodness",
+          "fitness",
+          "sweetness",
+          "brightness",
+          "neatness",
+          "freshness",
+          "quickness",
+          "darkness"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "n",
+    "e",
+    "s"
+  ],
+  "words": [
+    "kindness",
+    "softness",
+    "goodness",
+    "fitness",
+    "wetness",
+    "redness",
+    "newness",
+    "sweetness",
+    "brightness",
+    "neatness",
+    "freshness",
+    "quickness",
+    "darkness",
+    "happiness",
+    "silliness",
+    "sleepiness",
+    "fluffiness"
+  ],
+  "pairs": [
+    {
+      "word": "kindness",
+      "other": "kindly"
+    },
+    {
+      "word": "softness",
+      "other": "soft"
+    },
+    {
+      "word": "goodness",
+      "other": "good"
+    },
+    {
+      "word": "fitness",
+      "other": "fit"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "kindness",
+        "others": [
+          "kind",
+          "kindly",
+          "kite"
+        ]
+      },
+      {
+        "word": "fitness",
+        "others": [
+          "fit",
+          "fish",
+          "fast"
+        ]
+      },
+      {
+        "word": "softness",
+        "others": [
+          "soft",
+          "softly",
+          "sort"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "kind",
+      "steps": [
+        {
+          "word": "kindness",
+          "decoy": "ly"
+        }
+      ]
+    },
+    {
+      "start": "soft",
+      "steps": [
+        {
+          "word": "softness",
+          "decoy": "ly"
+        }
+      ]
+    },
+    {
+      "start": "neat",
+      "steps": [
+        {
+          "word": "neatness",
+          "decoy": "ly"
+        }
+      ]
+    },
+    {
+      "start": "bright",
+      "steps": [
+        {
+          "word": "brightness",
+          "decoy": "ly"
+        }
+      ]
+    },
+    {
+      "start": "sweet",
+      "steps": [
+        {
+          "word": "sweetness",
+          "decoy": "ly"
+        }
+      ]
+    },
+    {
+      "start": "fit",
+      "steps": [
+        {
+          "word": "fitness",
+          "decoy": "s"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "fitness",
+      "tiles": [
+        "e",
+        "t",
+        "f",
+        "s",
+        "m",
+        "n",
+        "i",
+        "s"
+      ]
+    },
+    {
+      "word": "wetness",
+      "tiles": [
+        "e",
+        "w",
+        "t",
+        "s",
+        "p",
+        "s",
+        "n",
+        "e"
+      ]
+    },
+    {
+      "word": "redness",
+      "tiles": [
+        "e",
+        "e",
+        "r",
+        "d",
+        "g",
+        "n",
+        "s",
+        "s"
+      ]
+    },
+    {
+      "word": "newness",
+      "tiles": [
+        "n",
+        "g",
+        "e",
+        "n",
+        "w",
+        "e",
+        "s",
+        "s"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ness-1",
+      "approval": "approved",
+      "text": "The owl can play in the darkness.",
+      "pattern": "ness",
+      "patternWords": [
+        "darkness"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "ai",
+        "ar",
+        "rabbit",
+        "ness"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "owl-can-play-in-night"
+      },
+      "wrong": [
+        {
+          "from": "owl",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-play-in-night"
+          }
+        },
+        {
+          "from": "play",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-can-nap-in-night"
+          }
+        },
+        {
+          "from": "darkness",
+          "to": "rain",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-can-play-in-rain"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ness-2",
+      "approval": "approved",
+      "text": "She can ride a bike in the darkness.",
+      "pattern": "ness",
+      "patternWords": [
+        "darkness"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "i_e",
+        "open",
+        "ar",
+        "rabbit",
+        "ness"
+      ],
+      "trickyWords": [
+        "a",
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "she-can-ride-bike-at-night-with-light"
+      },
+      "wrong": [
+        {
+          "from": "she",
+          "to": "they",
+          "picture": {
+            "kind": "drawn",
+            "id": "they-can-ride-bike-at-night-with-light"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "she-can-ride-boat-at-night-with-light"
+          }
+        },
+        {
+          "from": "darkness",
+          "to": "snow",
+          "picture": {
+            "kind": "drawn",
+            "id": "she-can-ride-bike-in-snow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ness-3",
+      "approval": "approved",
+      "text": "The pig is on the fitness mat.",
+      "pattern": "ness",
+      "patternWords": [
+        "fitness"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "rabbit",
+        "ness"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-on-fitness-mat"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-on-fitness-mat"
+          }
+        },
+        {
+          "from": "fitness",
+          "to": "fish",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-on-fish-mat"
+          }
+        },
+        {
+          "from": "mat",
+          "to": "bike",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-on-fitness-bike"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ness-4",
+      "approval": "approved",
+      "text": "The elephant has a fitness ball.",
+      "pattern": "ness",
+      "patternWords": [
+        "fitness"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "ff",
+        "all",
+        "rabbit",
+        "ph",
+        "ness"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "elephant",
+        "relation": "has",
+        "place": "fitness-ball"
+      },
+      "wrong": [
+        {
+          "from": "elephant",
+          "to": "mouse",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "has",
+            "place": "fitness-ball"
+          }
+        },
+        {
+          "from": "fitness",
+          "to": "red",
+          "picture": {
+            "kind": "scene",
+            "who": "elephant",
+            "relation": "has",
+            "place": "red-ball"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "elephant",
+            "relation": "has",
+            "place": "bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ness-5",
+      "approval": "approved",
+      "text": "The cat is full of happiness.",
+      "pattern": "ness",
+      "patternWords": [
+        "happiness"
+      ],
+      "needs": [
+        "short-a",
+        "ff",
+        "open",
+        "tiger",
+        "ness"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cat-is-jumping"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-is-jumping"
+          }
+        },
+        {
+          "from": "happiness",
+          "to": "sleepiness",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-is-sleeping"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-is-jumping"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ness-6",
+      "approval": "approved",
+      "text": "The goose is full of silliness.",
+      "pattern": "ness",
+      "patternWords": [
+        "silliness"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff",
+        "open",
+        "oo",
+        "tiger",
+        "ness"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "silly-goose"
+      },
+      "wrong": [
+        {
+          "from": "goose",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "silly-cow"
+          }
+        },
+        {
+          "from": "silliness",
+          "to": "sleepiness",
+          "picture": {
+            "kind": "drawn",
+            "id": "sleepy-goose"
+          }
+        },
+        {
+          "from": "silliness",
+          "to": "fluffiness",
+          "picture": {
+            "kind": "drawn",
+            "id": "fluffy-goose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ness-7",
+      "approval": "approved",
+      "text": "The puppy is full of sleepiness.",
+      "pattern": "ness",
+      "patternWords": [
+        "sleepiness"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "open",
+        "ee",
+        "y_ee",
+        "rabbit",
+        "tiger",
+        "ness"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sleepy-puppy"
+      },
+      "wrong": [
+        {
+          "from": "puppy",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "sleepy-pig"
+          }
+        },
+        {
+          "from": "puppy",
+          "to": "bunny",
+          "picture": {
+            "kind": "drawn",
+            "id": "sleepy-bunny"
+          }
+        },
+        {
+          "from": "sleepiness",
+          "to": "silliness",
+          "picture": {
+            "kind": "drawn",
+            "id": "silly-puppy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ness-8",
+      "approval": "approved",
+      "text": "The cub can feel the softness of the quilt.",
+      "pattern": "ness",
+      "patternWords": [
+        "softness"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "qu",
+        "ee",
+        "rabbit",
+        "ness"
+      ],
+      "trickyWords": [
+        "the",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cub-can-feel-soft-quilt"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-feel-soft-quilt"
+          }
+        },
+        {
+          "from": "softness",
+          "to": "wetness",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-feel-wet-quilt"
+          }
+        },
+        {
+          "from": "quilt",
+          "to": "sheep",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-feel-soft-sheep"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ness-9",
+      "approval": "approved",
+      "text": "The goat showed kindness to the frog.",
+      "pattern": "ness",
+      "patternWords": [
+        "kindness"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "end-blends",
+        "oa",
+        "ow",
+        "ed_end",
+        "old",
+        "rabbit",
+        "ness"
+      ],
+      "trickyWords": [
+        "the",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-showed-kindness-to-frog"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-showed-kindness-to-frog"
+          }
+        },
+        {
+          "from": "kindness",
+          "to": "silliness",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-showed-silliness-to-frog"
+          }
+        },
+        {
+          "from": "frog",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-showed-kindness-to-fox"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ness-10",
+      "approval": "approved",
+      "text": "The mouse can see the redness of the rose.",
+      "pattern": "ness",
+      "patternWords": [
+        "redness"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "o_e",
+        "ou",
+        "ee",
+        "rabbit",
+        "ness"
+      ],
+      "trickyWords": [
+        "the",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-can-see-red-rose"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "moose",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-can-see-red-rose"
+          }
+        },
+        {
+          "from": "redness",
+          "to": "wetness",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-can-see-wet-rose"
+          }
+        },
+        {
+          "from": "rose",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-can-see-red-kite"
+          }
+        }
+      ]
+    }
+  ]
+}

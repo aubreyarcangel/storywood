@@ -11,6 +11,8 @@ const NOT_HAPPY = new Set(
 )
 /** Written before the patterns for blends, and still offered before them. Each has a word or two such as *frog* or *went*. */
 const OFFERED_BEFORE_BLENDS = new Set(['the-note', 'snake-at-the-shop', 'the-loud-cave'])
+/** *Under* starts with u and n, but it is not a word with un- added. */
+const ONLY_LOOKS_LIKE_UN = new Set(['under'])
 
 it('is left out until every pattern it uses is live', () => {
   const story = allStories.find(({ id }) => id === 'the-map-to-the-gold')!
@@ -23,7 +25,7 @@ describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_
   const plainWords = wordsIn(story).filter((word) => !story.trickyWords.includes(word))
 
   it('names every pattern its words use, and no other', () => {
-    const used = new Set(plainWords.flatMap((text) => patternsIn(text)))
+    const used = new Set(plainWords.flatMap((text) => patternsIn(text).filter((id) => id !== 'un' || !ONLY_LOOKS_LIKE_UN.has(text))))
     if (OFFERED_BEFORE_BLENDS.has(story.id)) for (const id of ['start-blends', 'end-blends']) used.delete(id)
     expect([...used].sort()).toEqual([...story.patterns].sort())
     expect(story.patterns).toEqual(patterns.map(({ id }) => id).filter((id) => story.patterns.includes(id)))

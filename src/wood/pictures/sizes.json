@@ -291,6 +291,54 @@
     "width": 180,
     "height": 237
   },
+  "beetle-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "otter-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "glider-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "ostrich-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "ponies-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "beaver-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "grasshopper-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "hare-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "reindeer-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "swan-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "gnu-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "wren-egg": {
+    "width": 180,
+    "height": 237
+  },
   "tile": {
     "width": 416,
     "height": 417
@@ -959,6 +1007,150 @@
     "width": 499,
     "height": 639
   },
+  "beetle-hatching": {
+    "width": 336,
+    "height": 438
+  },
+  "beetle-baby": {
+    "width": 264,
+    "height": 428
+  },
+  "beetle-grown": {
+    "width": 424,
+    "height": 557
+  },
+  "otter-hatching": {
+    "width": 359,
+    "height": 428
+  },
+  "otter-baby": {
+    "width": 368,
+    "height": 463
+  },
+  "otter-grown": {
+    "width": 520,
+    "height": 597
+  },
+  "glider-hatching": {
+    "width": 345,
+    "height": 438
+  },
+  "glider-baby": {
+    "width": 370,
+    "height": 428
+  },
+  "glider-grown": {
+    "width": 558,
+    "height": 536
+  },
+  "ostrich-hatching": {
+    "width": 357,
+    "height": 428
+  },
+  "ostrich-baby": {
+    "width": 258,
+    "height": 468
+  },
+  "ostrich-grown": {
+    "width": 342,
+    "height": 656
+  },
+  "ponies-hatching": {
+    "width": 344,
+    "height": 379
+  },
+  "ponies-baby": {
+    "width": 428,
+    "height": 379
+  },
+  "ponies-grown": {
+    "width": 635,
+    "height": 494
+  },
+  "beaver-hatching": {
+    "width": 356,
+    "height": 428
+  },
+  "beaver-baby": {
+    "width": 397,
+    "height": 463
+  },
+  "beaver-grown": {
+    "width": 576,
+    "height": 596
+  },
+  "grasshopper-hatching": {
+    "width": 332,
+    "height": 458
+  },
+  "grasshopper-baby": {
+    "width": 353,
+    "height": 398
+  },
+  "grasshopper-grown": {
+    "width": 512,
+    "height": 517
+  },
+  "hare-hatching": {
+    "width": 341,
+    "height": 478
+  },
+  "hare-baby": {
+    "width": 206,
+    "height": 478
+  },
+  "hare-grown": {
+    "width": 247,
+    "height": 636
+  },
+  "reindeer-hatching": {
+    "width": 334,
+    "height": 468
+  },
+  "reindeer-baby": {
+    "width": 375,
+    "height": 478
+  },
+  "reindeer-grown": {
+    "width": 516,
+    "height": 616
+  },
+  "swan-hatching": {
+    "width": 358,
+    "height": 428
+  },
+  "swan-baby": {
+    "width": 403,
+    "height": 398
+  },
+  "swan-grown": {
+    "width": 551,
+    "height": 556
+  },
+  "gnu-hatching": {
+    "width": 328,
+    "height": 448
+  },
+  "gnu-baby": {
+    "width": 335,
+    "height": 458
+  },
+  "gnu-grown": {
+    "width": 467,
+    "height": 586
+  },
+  "wren-hatching": {
+    "width": 358,
+    "height": 418
+  },
+  "wren-baby": {
+    "width": 301,
+    "height": 398
+  },
+  "wren-grown": {
+    "width": 444,
+    "height": 496
+  },
   "chimp-hatching": {
     "width": 323,
     "height": 423
@@ -1036,6 +1228,18 @@
     "height": 1024
   },
   "treehouse-room": {
+    "width": 1536,
+    "height": 1024
+  },
+  "tree-puff": {
+    "width": 266,
+    "height": 583
+  },
+  "clearing-puff": {
+    "width": 699,
+    "height": 406
+  },
+  "inside-puff": {
     "width": 1536,
     "height": 1024
   }

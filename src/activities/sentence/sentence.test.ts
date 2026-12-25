@@ -49,6 +49,14 @@ describe('sentence content', () => {
     expect(wrongToo.map(({ id }) => id)).toEqual([])
   })
 
+  it('never offers "we", or he against she, for one animal in lessons 67 to 78', () => {
+    const last = new Set(['nt', 'mark', 'mb', 'ph', 'ch_k', 'eigh', 'augh', 'un', 're', 'ful', 'ly', 'ness'])
+    const unfair = allSentences
+      .filter(({ pattern }) => last.has(pattern))
+      .flatMap(({ id, wrong }) => wrong.filter(({ from, to }) => /^(he|she)\b/i.test(from) && /^(he|she|we)\b/i.test(to)).map(({ to }) => `${id}: ${to}`))
+    expect(unfair).toEqual([])
+  })
+
   it('has a stand-in picture for every piece', () => {
     const missing = [...pieces.who, ...pieces.places].filter(({ id }) => standInFor(id).length !== 1)
     expect(missing.map(({ id }) => id)).toEqual([])
@@ -88,6 +96,11 @@ describe('sentence content', () => {
       'an animal in a bag',
       { picture: { kind: 'scene', who: 'wet-cat', relation: 'in', place: 'bag' } },
       '"wet-cat in bag" may not be shown',
+    ],
+    [
+      'a wrong picture that is also true after a not',
+      { words: catOnMat.words.map((word) => (word.text === 'is' ? { ...word, text: "isn't" } : word)) },
+      '"mat" becomes "hat" after a not, so its picture could be right too',
     ],
   ]
   it('catches one animal as the wrong picture for "it\'s", since children call it *it* too', () => {

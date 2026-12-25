@@ -1,0 +1,833 @@
+{
+  "id": "nt",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "order": 67,
+  "grade": "2",
+  "label": "n't",
+  "spokenName": "n't, for not.",
+  "clearing": "long-words",
+  "example": "isn't",
+  "graphemes": [
+    "n 't"
+  ],
+  "source": "Spell Book, where the owner approved it.",
+  "lesson": {
+    "lines": [
+      "n't is a short way to say not: is not, isn't.",
+      "The little mark is an apostrophe. It shows where the o was taken out."
+    ],
+    "words": [
+      "isn't",
+      "didn't",
+      "don't"
+    ]
+  },
+  "ruleBreakers": [
+    "won't"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "did",
+        "word": "didn't",
+        "put": "Drag n, the little mark and t to the end.",
+        "away": "Take them away."
+      }
+    ],
+    "hint": "n't is short for not. The little mark goes where the o was.",
+    "why": {
+      "isn't": "It ends with n't: is not.",
+      "is": "Nothing is added at the end.",
+      "didn't": "It ends with n't: did not.",
+      "did": "Nothing is added at the end.",
+      "hasn't": "It ends with n't: has not.",
+      "has": "Nothing is added at the end.",
+      "can't": "It ends with n't: cannot.",
+      "can": "Nothing is added at the end."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! Won't is a short way to say will not, but the will has changed. Tap it to hear it.",
+      "words": {
+        "won't": [
+          "wo"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "n",
+    "t"
+  ],
+  "words": [
+    "isn't",
+    "didn't",
+    "can't",
+    "hasn't",
+    "wasn't",
+    "don't",
+    "doesn't",
+    "aren't",
+    "haven't",
+    "couldn't",
+    "wouldn't"
+  ],
+  "pairs": [
+    {
+      "word": "isn't",
+      "other": "is"
+    },
+    {
+      "word": "didn't",
+      "other": "did"
+    },
+    {
+      "word": "hasn't",
+      "other": "has"
+    },
+    {
+      "word": "can't",
+      "other": "can"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "isn't",
+        "others": [
+          "is",
+          "in",
+          "it"
+        ]
+      },
+      {
+        "word": "didn't",
+        "others": [
+          "did",
+          "dig",
+          "dish"
+        ]
+      },
+      {
+        "word": "can't",
+        "others": [
+          "can",
+          "cat",
+          "cane"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "is",
+      "steps": [
+        {
+          "word": "isn't",
+          "decoy": "'s"
+        }
+      ]
+    },
+    {
+      "start": "did",
+      "steps": [
+        {
+          "word": "didn't",
+          "decoy": "'s"
+        }
+      ]
+    },
+    {
+      "start": "has",
+      "steps": [
+        {
+          "word": "hasn't",
+          "decoy": "'s"
+        }
+      ]
+    },
+    {
+      "start": "was",
+      "steps": [
+        {
+          "word": "wasn't",
+          "decoy": "'s"
+        }
+      ]
+    },
+    {
+      "start": "are",
+      "steps": [
+        {
+          "word": "aren't",
+          "decoy": "'s"
+        }
+      ]
+    },
+    {
+      "start": "have",
+      "steps": [
+        {
+          "word": "haven't",
+          "decoy": "'s"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "isn't",
+      "tiles": [
+        "i",
+        "n",
+        "s",
+        "'",
+        "t",
+        "p"
+      ]
+    },
+    {
+      "word": "didn't",
+      "tiles": [
+        "n",
+        "'",
+        "d",
+        "g",
+        "t",
+        "d",
+        "i"
+      ]
+    },
+    {
+      "word": "can't",
+      "tiles": [
+        "a",
+        "n",
+        "g",
+        "t",
+        "c",
+        "'"
+      ]
+    },
+    {
+      "word": "hasn't",
+      "tiles": [
+        "n",
+        "v",
+        "'",
+        "h",
+        "t",
+        "a",
+        "s"
+      ]
+    },
+    {
+      "word": "wasn't",
+      "tiles": [
+        "n",
+        "s",
+        "b",
+        "w",
+        "t",
+        "'",
+        "a"
+      ]
+    },
+    {
+      "word": "don't",
+      "tiles": [
+        "t",
+        "o",
+        "n",
+        "p",
+        "'",
+        "d"
+      ]
+    },
+    {
+      "word": "aren't",
+      "tiles": [
+        "t",
+        "a",
+        "'",
+        "e",
+        "n",
+        "p",
+        "r"
+      ]
+    },
+    {
+      "word": "haven't",
+      "tiles": [
+        "a",
+        "h",
+        "t",
+        "'",
+        "n",
+        "l",
+        "e",
+        "v"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "nt-1",
+      "approval": "approved",
+      "text": "The owl isn't asleep.",
+      "pattern": "nt",
+      "patternWords": [
+        "isn't"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "ee",
+        "a_start",
+        "nt"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "awake-owl",
+        "relation": "in",
+        "place": "tree"
+      },
+      "wrong": [
+        {
+          "from": "isn't",
+          "to": "is",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-owl",
+            "relation": "in",
+            "place": "tree"
+          }
+        },
+        {
+          "from": "owl",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-duck",
+            "relation": "in",
+            "place": "tree"
+          }
+        },
+        {
+          "from": "owl",
+          "to": "tiger",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-tiger",
+            "relation": "on",
+            "place": "couch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nt-2",
+      "approval": "approved",
+      "text": "The pig isn't awake.",
+      "pattern": "nt",
+      "patternWords": [
+        "isn't"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "a_start",
+        "nt"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "asleep-pig",
+        "relation": "on",
+        "place": "log"
+      },
+      "wrong": [
+        {
+          "from": "isn't",
+          "to": "is",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-pig",
+            "relation": "on",
+            "place": "log"
+          }
+        },
+        {
+          "from": "pig",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-fox",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "pig",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-frog",
+            "relation": "on",
+            "place": "rug"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nt-3",
+      "approval": "approved",
+      "text": "The cub in the boat isn't awake.",
+      "pattern": "nt",
+      "patternWords": [
+        "isn't"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "oa",
+        "a_start",
+        "nt"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "asleep-cub",
+        "relation": "in",
+        "place": "boat"
+      },
+      "wrong": [
+        {
+          "from": "isn't",
+          "to": "is",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-cub",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "cub",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-crab",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-cub",
+            "relation": "in",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nt-4",
+      "approval": "approved",
+      "text": "The cub in the train wasn't awake.",
+      "pattern": "nt",
+      "patternWords": [
+        "wasn't"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "ai",
+        "a_start",
+        "nt"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "asleep-cub",
+        "relation": "in",
+        "place": "train"
+      },
+      "wrong": [
+        {
+          "from": "wasn't",
+          "to": "was",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-cub",
+            "relation": "in",
+            "place": "train"
+          }
+        },
+        {
+          "from": "cub",
+          "to": "owl",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-owl",
+            "relation": "in",
+            "place": "train"
+          }
+        },
+        {
+          "from": "train",
+          "to": "car",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-cub",
+            "relation": "in",
+            "place": "car"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nt-5",
+      "approval": "approved",
+      "text": "The tiger on the couch isn't asleep.",
+      "pattern": "nt",
+      "patternWords": [
+        "isn't"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "ch",
+        "ee",
+        "er",
+        "tiger",
+        "a_start",
+        "nt"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "awake-tiger",
+        "relation": "on",
+        "place": "couch"
+      },
+      "wrong": [
+        {
+          "from": "isn't",
+          "to": "is",
+          "picture": {
+            "kind": "scene",
+            "who": "asleep-tiger",
+            "relation": "on",
+            "place": "couch"
+          }
+        },
+        {
+          "from": "tiger",
+          "to": "turkey",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-turkey",
+            "relation": "on",
+            "place": "couch"
+          }
+        },
+        {
+          "from": "couch",
+          "to": "log",
+          "picture": {
+            "kind": "scene",
+            "who": "awake-tiger",
+            "relation": "on",
+            "place": "log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nt-6",
+      "approval": "approved",
+      "text": "The bike isn't red.",
+      "pattern": "nt",
+      "patternWords": [
+        "isn't"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "nt"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "black-bike",
+        "relation": "on",
+        "place": "street"
+      },
+      "wrong": [
+        {
+          "from": "isn't",
+          "to": "is",
+          "picture": {
+            "kind": "scene",
+            "who": "red-bike",
+            "relation": "on",
+            "place": "street"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "kite",
+          "picture": {
+            "kind": "scene",
+            "who": "blue-kite",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "car",
+          "picture": {
+            "kind": "scene",
+            "who": "gray-car",
+            "relation": "on",
+            "place": "road"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nt-7",
+      "approval": "approved",
+      "text": "The cat didn't get wet.",
+      "pattern": "nt",
+      "patternWords": [
+        "didn't"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "nt"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "on",
+        "place": "rug"
+      },
+      "wrong": [
+        {
+          "from": "didn't",
+          "to": "did",
+          "picture": {
+            "kind": "scene",
+            "who": "wet-cat",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "cat",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "on",
+            "place": "rug"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nt-8",
+      "approval": "approved",
+      "text": "The hat isn't small.",
+      "pattern": "nt",
+      "patternWords": [
+        "isn't"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "all",
+        "nt"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "tall-hat",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "isn't",
+          "to": "is",
+          "picture": {
+            "kind": "scene",
+            "who": "small-hat",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "lamp",
+          "picture": {
+            "kind": "scene",
+            "who": "tall-lamp",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "pail",
+          "picture": {
+            "kind": "scene",
+            "who": "pail",
+            "relation": "on",
+            "place": "desk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nt-9",
+      "approval": "approved",
+      "text": "The dog didn't pick the rose.",
+      "pattern": "nt",
+      "patternWords": [
+        "didn't"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e",
+        "ck",
+        "nt"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-can-smell-rose"
+      },
+      "wrong": [
+        {
+          "from": "didn't",
+          "to": "did",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-pick-rose"
+          }
+        },
+        {
+          "from": "dog",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-can-smell-rose"
+          }
+        },
+        {
+          "from": "dog",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-smell-rose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nt-10",
+      "approval": "approved",
+      "text": "She didn't kick the ball.",
+      "pattern": "nt",
+      "patternWords": [
+        "didn't"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ck",
+        "ff",
+        "all",
+        "open",
+        "nt"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "she-is-throwing-ball"
+      },
+      "wrong": [
+        {
+          "from": "didn't",
+          "to": "did",
+          "picture": {
+            "kind": "drawn",
+            "id": "she-is-kicking-ball"
+          }
+        },
+        {
+          "from": "she",
+          "to": "they",
+          "picture": {
+            "kind": "drawn",
+            "id": "they-are-throwing-ball"
+          }
+        },
+        {
+          "from": "she",
+          "to": "it",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-is-throwing-ball"
+          }
+        }
+      ]
+    }
+  ]
+}

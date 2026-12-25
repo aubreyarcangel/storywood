@@ -82,18 +82,18 @@ The order only decides what the lantern suggests and which words a sentence may 
 | 64 | wa and wor | water, word | Second grade | 50, 58 |  |
 | 65 | kn, gn | knee, gnat | Second grade | 68, 71 |  |
 | 66 | wr | write, wrap | Second grade | 69 |  |
-| 67 | quiet b and t | lamb, whistle | Second grade | 70, 72 |  |
-| 68 | ph, gh | phone, laugh | Second grade | 10, 73 |  |
-| 69 | ch as in school | school | Second grade | 62 |  |
-| 70 | eigh | eight | Second grade | 51 | Rare, so near the end |
-| 71 | augh, ough | taught, thought | Second grade | 48 | Rare, so near the end |
-| 72 | un-, dis- | unlock, dislike | Second grade | 80, 82 |  |
-| 73 | re- | redo | Second grade | 81 |  |
-| 74 | -ful, -less | helpful, spotless | Second grade | 83, 84 |  |
-| 75 | -ly | slowly | Second grade | 85 |  |
-| 76 | -ness | kindness | Second grade | 86 |  |
-| 77 | n't | don't | Second grade | 88 |  |
-| 78 | 'll, 're, 's, 'm | we'll, I'm | Second grade | 89 |  |
+| 67 | n't | don't | Second grade | 88 |  |
+| 68 | 'll, 're, 's, 'm | we'll, I'm | Second grade | 89 |  |
+| 69 | quiet b and t | lamb, whistle | Second grade | 70, 72 |  |
+| 70 | ph, gh | phone, laugh | Second grade | 10, 73 |  |
+| 71 | ch as in school | school | Second grade | 62 |  |
+| 72 | eigh | eight | Second grade | 51 | Rare, so near the end |
+| 73 | augh, ough | taught, thought | Second grade | 48 | Rare, so near the end |
+| 74 | un-, dis- | unlock, dislike | Second grade | 80, 82 |  |
+| 75 | re- | refill | Second grade | 81 |  |
+| 76 | -ful, -less | helpful, spotless | Second grade | 83, 84 |  |
+| 77 | -ly | slowly | Second grade | 85 |  |
+| 78 | -ness | kindness | Second grade | 86 |  |
 
 "Around" is a rough guide to when schools teach it, not a rule. Every page in the Spell Book game is in the table once. Its plan also has a page 20, magic e with e (*these*), which was never built.
 It is left out here on purpose, because few short words use it. *These* can be a tricky word.
@@ -110,10 +110,12 @@ It is left out here on purpose, because few short words use it. *These* can be a
   the last two magic e patterns, sentences and stories can use *this, with, like, time, back* and *thing*.
 - **Blends wait until 13.** Many programs teach them sooner. They add no new sound, and children already read a few in the first six.
 - **The rest is design judgement**, mainly which spellings share a pattern.
+- **Shortened words come at 67 and 68**, before the other last ten. *Don't, can't, it's* and *I'm* are among the first words children meet in books, and
+  the two patterns use nothing taught after 66. They were 77 and 78 until the owner moved them on 2026-12-24.
 
 ## What the wood needs
 
-Eight clearings of up to 12 nests. Which pattern goes in which is in `docs/wood.md`. Patterns 13 to 39 fit in the seven clearings that have pictures. Pattern 40 needs the eighth.
+Eight clearings of up to 12 nests. Which pattern goes in which is in `docs/wood.md`. The eighth, long words, has mock-up pictures for now.
 
 ## Sources
 

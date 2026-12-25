@@ -29,9 +29,10 @@ interface Stand {
 }
 /**
  * `piece` is the picture to use, when it is not the one with the place's own name. `until` is how much of the place's width
- * is shown, when the rest runs off the card so that whoever is in it can be larger.
+ * is shown, when the rest runs off the card so that whoever is in it can be larger. `twoRows` is the rim's `y` for eight of
+ * something, when they need to be nearer the front.
  */
-export type Way = (Rim | Opening | Stand) & { piece?: string; until?: number }
+export type Way = (Rim | Opening | Stand) & { piece?: string; until?: number; twoRows?: number }
 
 const rim = (x: number, y: number, rx: number, ry: number, who: number): Rim => ({ how: 'rim', x, y, rx, ry, who })
 const door = (left: number, top: number, right: number, bottom: number): Opening => ({ how: 'door', left, top, right, bottom })
@@ -39,6 +40,7 @@ const window = (left: number, top: number, right: number, bottom: number): Openi
 const stand = (x: number, y: number, who: number): Stand => ({ how: 'stand', x, y, who })
 
 export const waysIn: Readonly<Record<string, Way>> = {
+  airplane: rim(0.51, 0.26, 0.15, 0.13, 44),
   backpack: { ...rim(0.5, 0.31, 0.32, 0.09, 55), piece: 'backpack-open' },
   bag: rim(0.5, 0.16, 0.24, 0.09, 55),
   barn: door(0.24, 0.42, 0.77, 0.96),
@@ -72,6 +74,7 @@ export const waysIn: Readonly<Record<string, Way>> = {
   jar: rim(0.5, 0.15, 0.4, 0.1, 62),
   kitchen: stand(0.75, 0.9, 42),
   lake: rim(0.5, 0.52, 0.3, 0.06, 55),
+  'light-nest': rim(0.5, 0.42, 0.31, 0.24, 62),
   lodge: door(0.29, 0.28, 0.72, 0.9),
   mud: rim(0.5, 0.52, 0.3, 0.06, 65),
   nest: rim(0.5, 0.42, 0.31, 0.24, 62),
@@ -79,24 +82,28 @@ export const waysIn: Readonly<Record<string, Way>> = {
   pail: rim(0.5, 0.36, 0.34, 0.07, 66),
   pan: stand(0.42, 0.8, 58),
   plane: rim(0.52, 0.28, 0.13, 0.13, 48),
-  pond: rim(0.5, 0.56, 0.34, 0.08, 52),
+  pond: { ...rim(0.5, 0.56, 0.34, 0.08, 52), twoRows: 0.69 },
   pool: rim(0.5, 0.62, 0.36, 0.14, 50),
   pot: rim(0.5, 0.2, 0.33, 0.17, 60),
+  puddle: rim(0.5, 0.56, 0.32, 0.08, 56),
   purse: { ...rim(0.5, 0.35, 0.36, 0.08, 55), piece: 'purse-open' },
   river: rim(0.55, 0.57, 0.26, 0.06, 46),
   robe: rim(0.5, 0.13, 0.16, 0.16, 72),
   sandbox: rim(0.5, 0.69, 0.41, 0, 58),
+  school: door(0.35, 0.53, 0.65, 0.96),
   shed: { ...door(0.21, 0.42, 0.62, 0.93), piece: 'shed-open' },
   ship: rim(0.5, 0.7, 0.42, 0.04, 62),
   shop: rim(0.5, 0.74, 0.34, 0, 56),
   sink: rim(0.5, 0.45, 0.34, 0, 60),
   sky: stand(0.5, 0.72, 40),
+  sleigh: rim(0.47, 0.36, 0.3, 0.13, 62),
   snow: rim(0.5, 0.42, 0.3, 0.12, 66),
   soil: { ...rim(0.5, 0.34, 0.34, 0.02, 46), piece: 'planter' },
   store: { ...rim(0.5, 0.74, 0.34, 0, 56), piece: 'shop' },
   stream: rim(0.5, 0.5, 0.3, 0.12, 48),
   tank: door(0.08, 0.22, 0.92, 0.84),
   tent: door(0.2, 0.36, 0.8, 0.9),
+  tractor: rim(0.67, 0.36, 0.13, 0.03, 54),
   // Its window is small, so they lean out over the sill.
   train: rim(0.24, 0.55, 0.12, 0, 40),
   tree: door(0.27, 0.24, 0.77, 0.64),
@@ -123,6 +130,7 @@ export const waysOn: Readonly<Record<string, Way>> = {
   bunk: stand(0.45, 0.22, 56),
   bus: stand(0.52, 0.06, 44),
   cake: stand(0.5, 0.4, 72),
+  chair: stand(0.5, 0.6, 84),
   camel: { ...stand(0.62, 0.27, 50), piece: 'camel-side' },
   car: { ...stand(0.48, 0.05, 50), piece: 'gray-car' },
   cart: stand(0.42, 0.42, 58),
@@ -140,6 +148,7 @@ export const waysOn: Readonly<Record<string, Way>> = {
   hill: stand(0.5, 0.2, 62),
   house: stand(0.5, 0.05, 55),
   hut: stand(0.5, 0.04, 58),
+  ladder: stand(0.5, 0.05, 62),
   hutch: stand(0.5, 0.06, 56),
   ice: stand(0.5, 0.72, 52),
   lawn: stand(0.5, 0.78, 54),
@@ -153,6 +162,7 @@ export const waysOn: Readonly<Record<string, Way>> = {
   peach: stand(0.4, 0.32, 60),
   // On the nose, clear of the seat.
   plane: stand(0.24, 0.27, 46),
+  'plain-cake': stand(0.5, 0.26, 60),
   plate: stand(0.5, 0.64, 60),
   pole: stand(0.5, 0.08, 130),
   porch: stand(0.5, 0.89, 46),
@@ -175,12 +185,14 @@ export const waysOn: Readonly<Record<string, Way>> = {
   sled: stand(0.62, 0.14, 66),
   slide: stand(0.36, 0.66, 58),
   snow: stand(0.5, 0.36, 66),
+  stairs: stand(0.5, 0.05, 50),
   stage: stand(0.5, 0.85, 54),
   stone: stand(0.5, 0.6, 76),
   stool: stand(0.5, 0.2, 62),
   street: stand(0.5, 0.85, 46),
   string: { ...stand(0.5, 0.28, 34), piece: 'string-line' },
   swing: stand(0.5, 0.75, 55),
+  table: stand(0.5, 0.24, 62),
   tent: stand(0.5, 0.03, 55),
   train: stand(0.24, 0.05, 48),
   tray: stand(0.5, 0.7, 64),

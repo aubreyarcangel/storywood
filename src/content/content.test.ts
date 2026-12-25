@@ -36,6 +36,21 @@ describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s'
     }
   })
 
+  // "That one says er" is no help in *bigger*, which does end in er. The lesson's rule has to say what is missing.
+  it('has a wrong tile that the reason after a miss can explain', () => {
+    const hint = pattern.teaching?.hint ?? ''
+    for (const { start, steps } of pattern.chains) {
+      let before = start
+      for (const { word, decoy } of steps) {
+        const { at, out, letters } = chainMove(before, word)
+        const taken = before.text.slice(at, at + out)
+        if (decoy && decoy.length > 1 && letters.endsWith(decoy)) expect(hint, `${decoy} is the end of ${word.text}`).toMatch(/double/i)
+        if (decoy && taken === 'y' && letters.startsWith('i')) expect(decoy, `${word.text}: a tile with i has changed the y already`).toMatch(/^y/)
+        before = word
+      }
+    }
+  })
+
   it('has tiles that hold the word and more, without giving it away', () => {
     for (const { word, tiles } of pattern.spelling) {
       const left = [...tiles]
@@ -105,4 +120,15 @@ it.each(allSentences.map((sentence) => [sentence.id, sentence] as const))('%s ne
   const used = new Set([pattern, ...plain.flatMap((text) => patternsIn(text, pattern))])
   expect(needs.filter((id) => !used.has(id)), 'listed, but not used').toEqual([])
   expect([...used].filter((id) => !needs.includes(id) && orderOf(id) <= orderOf(pattern)), 'used, but not listed').toEqual([])
+})
+
+// A child can't be asked to tell these pictures apart: the baker and the cook are the same pig, in an apron and a white hat.
+it('never offers a picture that could be the job in the sentence', () => {
+  const animals: Readonly<Record<string, string>> = {
+    teacher: 'owl', doctor: 'goose', pilot: 'crow', mechanic: 'badger', farmer: 'goat', painter: 'fox', baker: 'pig', cook: 'pig', sailor: 'walrus',
+  }
+  const waiting: string[] = []
+  const alike = (a: string, b: string) => animals[a] === b || animals[b] === a || (a === 'baker' && b === 'cook') || (a === 'cook' && b === 'baker')
+  const found = allSentences.filter(({ wrong }) => wrong.some(({ from, to }) => alike(from, to))).map(({ id }) => id)
+  expect(found).toEqual(waiting)
 })
