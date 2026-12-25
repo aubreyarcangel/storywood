@@ -25,6 +25,6 @@
     {"word": "they", "others": ["yet", "hen", "ten"], "tiles": ["h", "e", "p", "t", "y"]},
     {"word": "ready", "others": ["red", "reach", "day"], "tiles": ["d", "a", "l", "r", "y", "e"]},
     {"word": "two", "others": ["ten", "tub", "top"], "tiles": null},
-    {"word": "bear", "others": ["bee", "bean", "beak"], "tiles": null}
+    {"word": "bear", "others": ["barn", "bean", "beak"], "tiles": null}
   ]
 }
