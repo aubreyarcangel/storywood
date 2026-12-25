@@ -142,26 +142,41 @@ def stretch(audio, starts, sounds, lower=1.0, held_vowel=HELD_VOWEL):
     return said, [int(np.interp(start / STEP, np.arange(count), place[:-1]) * STEP) for start in starts]
 
 
-def phonemes_of(sounds, vowel=None, stress=1):
+def phonemes_of(sounds, vowel=None, stress=1, uh=None):
     """One string for each sound. `vowel` says the first vowel another way. `stress` counts the vowels up to the stressed one: with
-    the first one stressed, Kokoro said only the "en" of *enjoy*."""
+    the first one stressed, Kokoro said only the "en" of *enjoy*. `uh` says every later uh another way: *biggest* ended
+    in "ust", and sounded rude."""
     out, vowels = [], 0
     for sound in sounds:
         phonemes = VOWELS.get(sound) or CONSONANTS[sound]
         if sound in VOWELS:
             vowels += 1
-            phonemes = vowel if vowel and vowels == 1 else phonemes
+            phonemes = vowel if vowel and vowels == 1 else uh if uh and sound == 'uh' and vowels > 1 else phonemes
             if vowels == stress:
                 phonemes = phonemes.replace('j', 'jˈ') if phonemes.startswith('j') else 'ˈ' + phonemes
         out.append(phonemes)
     return out
 
 
+def say_slowly(kokoro, sounds, slow, after=LEAD, **said):
+    """The word said slowly by the voice itself, with nothing made longer, and where each of its sounds starts. `after` is what it says
+    first, in phonemes. The owner liked *can't* and *neighing* better this way."""
+    parts = phonemes_of(sounds, **said)
+    audio, places = kokoro.say(after + ''.join(parts) + '.', slow)
+    first = len(after)
+    starts = [int(places[first + sum(map(len, parts[:i]))]) - AHEAD for i in range(len(parts))]
+    begin = max(0, starts[0])
+    begin += max(0, int(np.flatnonzero(np.abs(audio[begin:]) > 0.006)[0]) - RATE // 50)
+    return audio[begin:].astype(np.float32), [max(0, start - begin) for start in starts]
+
+
 def sound_out(kokoro, sounds, **take):
     """The word sounded out, and where each of its sounds starts."""
+    if 'slow' in take:
+        return say_slowly(kokoro, sounds, **take)
     first_vowel = next(sound for sound in sounds if sound in VOWELS)
-    take = {'speed': 0.75, 'vowel': None, 'lower': 1.0, 'held_vowel': HELD_VOWEL, 'stress': 1} | (take or SAID.get(first_vowel, {}))
-    parts = phonemes_of(sounds, take['vowel'], take['stress'])
+    take = {'speed': 0.75, 'vowel': None, 'lower': 1.0, 'held_vowel': HELD_VOWEL, 'stress': 1, 'uh': None} | (take or SAID.get(first_vowel, {}))
+    parts = phonemes_of(sounds, take['vowel'], take['stress'], take['uh'])
     audio, places = kokoro.say(LEAD + ''.join(parts) + '.', take['speed'])
     first = len(LEAD)
     starts = [int(places[first + sum(map(len, parts[:i]))]) - AHEAD for i in range(len(parts) + 1)]

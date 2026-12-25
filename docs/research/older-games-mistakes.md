@@ -137,6 +137,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Nothing noticed a word or line that had no recording: *fix* and *let* could not be sounded out in one stretch | `clips.test.ts`, and `fakeVoice.ts` for a line that is not on the list |
 | *Enjoy*, sounded out, stopped after "en", and its last letters lit in silence | `clips.test.ts` |
 | *Cook*, sounded out, sounded rude to one listener and right to another | voice, "Checking" |
+| About 50 words in lessons 1 to 54, sounded out, came out as a neighbor: *cups* as "cops", *lights* as "light". Only the smaller recognizer had played them | voice, "Checking" |
 | *Cook* got the long oo of *moon* to keep it from sounding rude, and *age* sounded like a robot. Software heard both right | `pronounce.test.ts` for the oo; voice, "Checking" |
 
 ### iPad
