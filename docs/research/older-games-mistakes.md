@@ -157,6 +157,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
 | A long lesson name ran off the screen of a phone, touched the next sign on an iPad, and broke in two in its lesson | `ipad.spec.ts` |
 | A double tap on Back or "To the treehouse" went through to the next screen, and one turned off kindergarten. The same could happen after choosing a name | `app.spec.ts` |
+| When the iPad stood still for half a second, the guard against double taps ran out before the second tap was handled. It could turn two pages of a story, open a nest or switch off kindergarten | `useSettled.ts` counts in short turns. "also when the iPad stands still" in `app.spec.ts`, `story.spec.ts` and `sentence.spec.ts` |
+| A double tap on the last word of a built sentence could hit the Next that came there, and skip the finished sentence | Every Next waits out a double tap (`NextButton.tsx`). `sentence.spec.ts`, "a double tap on the last word" |
 | The guard against double taps covered the screen again in the middle of a first lesson, because a child was added then | `pattern.spec.ts`, "a child drags the e" |
 | Sentences went on forever, though Word Magic stopped after ten | `sets.spec.ts`, screen 10 |
 | A child who had read everything got the same five sentences on every visit that day | `sets.spec.ts` |
@@ -194,6 +196,5 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A creature whose full picture could not be fetched would have gone blank, though its small copy was there | `speed.spec.ts` |
 | Eyes were lost and scraps were left inside rackets and fences when pictures were cut out | content 5 |
 | A test of double taps sent the second one over a second late on a busy machine, and failed now and then | `e2e/tapTwice.ts` counts the time inside the page |
-| When the iPad stood still for half a second, the guard against double taps ran out before the second tap was handled. It could turn two pages of a story, open a nest or switch off kindergarten | `useSettled.ts` counts in short turns. "also when the iPad stands still" in `app.spec.ts`, `story.spec.ts` and `sentence.spec.ts` |
 | A test left each page just after it opened, which now and then broke Safari's engine | `saved-progress.spec.ts` opens every place in a page of its own |
 | *Newness* sounded out could be heard as a rude word, and *rustle* as another word, with no better take to be had. Both words left their lessons | "Before new recordings are handed over", step 3, in `tools/voice/README.md` |
