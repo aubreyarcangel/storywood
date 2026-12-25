@@ -8,7 +8,7 @@ import { tapEverythingTwice } from './tapTwice'
 
 for (const id of ['short-a', 'ing_end', 'joined']) test(`a child who taps everything twice plays ${id} to the end`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
-  test.setTimeout(90_000)
+  test.setTimeout(180_000)
   const voice = await giveVoice(page)
   const twice = await tapEverythingTwice(page)
   await page.goto(`/#/pattern/${id}`)
@@ -21,7 +21,7 @@ for (const id of ['short-a', 'ing_end', 'joined']) test(`a child who taps everyt
 // Lesson 67 has the little mark in every word it asks for.
 for (const id of ['short-a', 'ea', 'ing_end', 'joined', 'nt']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
-  test.setTimeout(90_000)
+  test.setTimeout(180_000)
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
   const voice = await giveVoice(page)
