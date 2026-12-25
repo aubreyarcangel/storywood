@@ -1,19 +1,19 @@
 import { catalog } from '../app/saving'
 import { findPattern } from '../content'
-import { letterLessons } from '../content/letters'
+import { letterCatalog } from '../content/letters'
 import type { PatternId } from '../content/types'
-import { progressOf, type Child } from '../record'
+import { hasFinishedLetters, progressOf, type Child } from '../record'
 
 /** What a child knows and what to practice, in words for a grown-up. A child may look too, so it only ever says kind things. */
 export function HowItIsGoing({ child }: { child: Child }) {
   const { practice, known, learning, notMet, storiesFinished, sentencesRead } = progressOf(child.record, catalog)
   const nothingYet = practice.length + known.length + learning.length === 0
-  const lettersDone = letterLessons.filter(({ id }) => child.record.letters?.finished[id]).length
+  const lettersDone = letterCatalog.filter((lesson) => hasFinishedLetters(child.record, lesson)).length
   return (
     <div className="going">
       {lettersDone > 0 && (
         <p>
-          Letter lessons done: {lettersDone} of {letterLessons.length}.
+          Letter lessons done: {lettersDone} of {letterCatalog.length}.
         </p>
       )}
       {nothingYet && lettersDone === 0 && <p>Lessons will show here once they begin.</p>}

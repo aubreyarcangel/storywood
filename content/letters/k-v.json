@@ -11,7 +11,7 @@
     { "letter": "w", "choices": ["t", "j", "w"] }
   ],
   "find": [
-    { "letter": "v", "choices": ["v", "j", "k"] },
+    { "letter": "v", "choices": ["v", "k", "j"] },
     { "letter": "k", "choices": ["a", "k", "v"] },
     { "letter": "v", "choices": ["s", "k", "v"] },
     { "letter": "k", "choices": ["k", "v", "j"] }
@@ -19,7 +19,7 @@
   "firsts": [
     { "word": "kite", "choices": ["k", "v", "s"] },
     { "word": "vase", "choices": ["k", "e", "v"] },
-    { "word": "jar", "choices": ["k", "j", "v"] },
+    { "word": "jar", "choices": ["k", "v", "j"] },
     { "word": "key", "choices": ["a", "v", "k"] },
     { "word": "wagon", "choices": ["i", "k", "w"] }
   ],

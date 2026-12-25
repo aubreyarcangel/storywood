@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { wrongWith } from '../../content/kind-words.mjs'
+import { NEVER_SPELLED, wrongWith } from '../../content/kind-words.mjs'
 import garden from '../../content/garden-lines.json'
 import { allLetterLessons, firstLetterLine, type LetterLesson, soundOfLetter } from './letters'
 
@@ -12,7 +12,7 @@ const ALIKE = new Set(
 )
 
 /** Slang, short forms and brands that no list of words has. Reviewers found the first of these in a draft. */
-const SHORT_FOR = /ho$|hos|fu|vd|ky|ju|mf|bs|bj|jb|fk|kf|kk|ipa|pcp|std|uds|gfe|foh|fro|lfg|bfe|smh/
+const SHORT_FOR = /ho$|hos|fu|vd|ky|ju|mf|bs|bj|jb|fk|kf|kk|ipa|pcp|std|uds|gfe|foh|fro|lfg|bfe|smh|kjv/
 
 it('teaches the lessons and letters of the letter garden, in its order', () => {
   expect(allLetterLessons.map((lesson) => lettersOf(lesson).join(' '))).toEqual(garden.nests)
@@ -87,9 +87,8 @@ describe.each(allLetterLessons)('the letter lesson $id', ({ id, letters, lookBac
     for (const { word, pictures } of read) expect(pictures.filter(({ text }) => text[0] === word.text[0]).length).toBeGreaterThan(1)
   })
 
-  // The owner: "kid" may be read, but never spelled, because its letters nearly spell a crude word.
   it('has no word to make that may only be read', () => {
-    expect(makes.filter(({ word }) => word.text === 'kid')).toEqual([])
+    expect(makes.filter(({ word }) => NEVER_SPELLED.includes(word.text))).toEqual([])
   })
 
   // A child who has just heard a word can say it from memory.

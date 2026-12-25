@@ -247,13 +247,14 @@ test('the button on the page for grown-ups and the abc button always agree', asy
 test('a child who has done letter lessons is not asked for letters again', async ({ page }) => {
   const voice = await giveVoice(page)
   await addChild(page, 'Ada')
-  const finish = (lessons: string[]) =>
-    page.evaluate((done) => {
+  const finish = (lessons: string[], found: string[] = []) =>
+    page.evaluate(([done, known]) => {
       const file = JSON.parse(localStorage.getItem('storywood')!)
-      file.children[0].record.letters = { chosen: { on: '2026-01-01', learning: false }, found: {}, finished: Object.fromEntries(done.map((id) => [id, '2026-01-01'])) }
+      file.children[0].record.letters = { chosen: { on: '2026-01-01', learning: false }, found: Object.fromEntries(known!.map((letter) => [letter, '2026-01-01'])), finished: Object.fromEntries(done!.map((id) => [id, '2026-01-01'])) }
       localStorage.setItem('storywood', JSON.stringify(file))
-    }, lessons)
-  await finish(['a-m', 's-t'])
+    }, [lessons, found])
+  // The letter check found the s and the t, so their lesson counts as done.
+  await finish(['a-m'], ['s', 't'])
   await page.goto('/#/grown-ups')
   await page.reload()
   await expect(page.getByText('Letter lessons done: 2 of 12.')).toBeVisible()
