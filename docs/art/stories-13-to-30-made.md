@@ -9,6 +9,8 @@ I used OpenAI ImageGen. The tool did not report a model version. I used temporar
 Image generation reached its usage limit on page 6 of The Pink Thing. Resume there. All references were available, including those on the lesson art branch. No changes to the story content were needed.
 
 ## Made again
+- `stories/the-slow-race-8.png` — Remove the arm from the snail.
+
 - `stories/unpack-robot-8.png` — Use a whole paw to indicate the basket.
 - `stories/eight-arms-to-look-8.png` — Match the thin sapling with green leaves.
 - `stories/eight-arms-to-look-7.png` — Bring the upper arms together to clap.
@@ -45,6 +47,6 @@ Image generation reached its usage limit on page 6 of The Pink Thing. Resume the
 
 ## Completion run
 
-OpenAI ImageGen made 132 missing pictures and the eight replacements above. The tool supplied no model version. All 306 listed PNGs measure 1536 × 1024. The Tiny Music was made last.
+OpenAI ImageGen made 132 missing pictures and 34 replacements across two updates to the brief. The tool supplied no model version. All 306 listed PNGs measure 1536 × 1024. The Tiny Music was made last.
 
 The lesson 67 sheets have a few shades of near-white in the white background after three attempts. In The Big Elephant Photo the gopher’s size and the arrangement of the prints vary. On page 10 the thumb touches the edge of the lens.
