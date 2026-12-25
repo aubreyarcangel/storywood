@@ -4,11 +4,11 @@
   "approval": "approved",
   "waitsFor": "pictures",
   "source": "New for Storywood.",
-  "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "th", "start-blends", "end-blends", "ff", "nk", "qu", "all", "s_end", "es_end", "open", "ee", "ing_end", "ed_end", "or", "er", "oobook", "ie", "soft_c", "rabbit", "tiger", "le", "dbl"],
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "th", "start-blends", "end-blends", "ff", "nk", "qu", "all", "s_end", "es_end", "open", "ee", "ing_end", "ed_end", "or", "er", "oobook", "ew", "ie", "soft_c", "rabbit", "tiger", "le", "dbl"],
   "trickyWords": ["and", "the", "a", "of", "was", "to"],
   "pages": [
     { "text": "Beetle and Turtle sat down on the rug with a big puzzle. It had lots and lots of little pieces.", "picture": "A round plum beetle and a green turtle sit on a rug in a cozy room, with a half-made puzzle of big felt pieces between them. The corner of one last piece just peeks out from under the turtle, as in every picture up to page 8" },
-    { "text": "Tap, tap! In went a red piece. Tap, tap! In went a green piece. Beetle was humming and clapping.", "picture": "The beetle taps a green piece into the puzzle with a happy face, and the turtle smiles. The turtle still sits in the same place" },
+    { "text": "Tap, tap! In went a blue piece. Tap, tap! In went a green piece. Beetle was humming and clapping.", "picture": "The beetle taps a green piece into the puzzle with a happy face, and the turtle smiles. The turtle still sits in the same place" },
     { "text": "Then Beetle stopped. The puzzle had a hole in the middle!", "picture": "The beetle and the turtle look at the puzzle, all done but for one hole in the middle. They look curious and are smiling" },
     { "text": "Was the last piece under the rug? No, that was a pickle!", "picture": "The beetle lifts a corner of the rug and finds a plump green pickle, and looks at it with a grin" },
     { "text": "Was it on the table? No, that was an apple. Was it on the shelf? No, that was a candle.", "picture": "The beetle stands on a chair and looks along a table with a red apple on it and a shelf with a candle that is not lit" },
