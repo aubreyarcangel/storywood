@@ -589,50 +589,51 @@
     {
       "id": "dbl-6",
       "approval": "approved",
-      "text": "The cat and the kid napped on the couch.",
+      "text": "She hopped and he clapped.",
       "pattern": "dbl",
       "patternWords": [
-        "napped"
+        "hopped",
+        "clapped"
       ],
       "needs": [
         "short-a",
         "short-vowels",
-        "ou",
-        "ch",
+        "sh",
+        "start-blends",
+        "open",
         "ed_end",
         "dbl"
       ],
       "trickyWords": [
-        "the",
         "and"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "cat-and-kid-nap-on-couch"
+        "id": "she-can-hop-and-he-can-clap"
       },
       "wrong": [
         {
-          "from": "cat",
-          "to": "cow",
+          "from": "she",
+          "to": "they",
           "picture": {
             "kind": "drawn",
-            "id": "cow-and-kid-nap-on-couch"
+            "id": "they-can-hop-and-he-can-clap"
           }
         },
         {
-          "from": "napped",
+          "from": "hopped",
+          "to": "napped",
+          "picture": {
+            "kind": "drawn",
+            "id": "she-can-nap-and-he-can-clap"
+          }
+        },
+        {
+          "from": "clapped",
           "to": "sang",
           "picture": {
             "kind": "drawn",
-            "id": "cat-and-kid-sing-on-couch"
-          }
-        },
-        {
-          "from": "couch",
-          "to": "raft",
-          "picture": {
-            "kind": "drawn",
-            "id": "cat-and-kid-nap-on-raft"
+            "id": "she-can-hop-and-he-can-sing"
           }
         }
       ]
