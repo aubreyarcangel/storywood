@@ -1,3 +1,4 @@
 - the-tallest-stack-8.png — OpenAI ImageGen. Raised the stack to 13 pancakes with the mouse and grape on top and the giraffe alongside.
 - the-tallest-stack-5.png — OpenAI ImageGen. Shortened the stack to 13 pancakes, leaving the grape below the top.
 - the-big-elephant-photo-9.png — OpenAI ImageGen. Replaced six prints with nine showing the elephant, tufted tail and nine dark corners.
+- the-big-elephant-photo-10.png — OpenAI ImageGen. Restored nine prints and the tufted tail. After three tries the top-center print lacks a distinct bump and the center bump is faint.
