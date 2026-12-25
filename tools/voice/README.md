@@ -29,6 +29,8 @@ The first run downloads the model (about 340 MB).
   are. `src/voice/smooth.json` holds when each sound starts, for the letters to light by. `smooth` in `pronounce.json` gives a word
   another take: `speed`, `vowel` (its phoneme), `lower` (how far to move the vowel's lowest tones down), `held_vowel` (seconds) and
   `stress` (which vowel is the strong one: 2 for *enjoy*) and `uh` (how every later uh is said: `ə` for the end of *biggest* and *playful*).
+  `{"slow": 0.55}` is another way: the voice says the whole word slowly itself, after "Yes." or what `after` holds, and nothing is made
+  longer. The owner likes it better. Try it first for a word that comes out wrong.
   Such an entry stands alone: it also replaces what `SAID` in `smooth.py` does for every short e, i and u. Listen for rude words
   after any change: a held *wink*, *deck* or *dim* can turn into one.
 - **Letters and sounds inside a line** ("The s says zzz.") are spelled out in `pronounce.json`, or it reads them wrongly.

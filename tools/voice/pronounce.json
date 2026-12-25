@@ -2597,9 +2597,11 @@
       "uh": "ə"
     },
     "n-ay-i-ng": {
-      "speed": 1.0,
-      "held_vowel": 0.14,
-      "lower": 1.0
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "k-a-n-t": {
+      "slow": 0.55
     }
   }
 }
