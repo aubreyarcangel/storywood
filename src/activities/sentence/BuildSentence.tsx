@@ -5,7 +5,6 @@ import type { Sentence } from '../../content/types'
 import { NextButton } from '../../ui/NextButton'
 import { Tile } from '../../ui/Tile'
 import { usePrompt } from '../../ui/usePrompt'
-import { useSettled } from '../../ui/useSettled'
 import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
@@ -31,8 +30,6 @@ export function BuildSentence({ sentence, extra, onAnswer, onNext, onSilly }: Pr
   const [build, setBuild] = useState(() => startBuild(sentence, extra, Math.random))
   const latest = useRef(build)
   const [failed, setFailed] = useState(false)
-  // The tiles appear where Next was, so its second tap must not pick one.
-  const settled = useSettled()
   const { phase, board, tiles } = build
   usePrompt([sayLine(buildLines.makeIt)], phase === 'done')
 
@@ -97,7 +94,7 @@ export function BuildSentence({ sentence, extra, onAnswer, onNext, onSilly }: Pr
                 letters={word}
                 gone={board.includes(tile)}
                 hinted={tile === hinted}
-                onChoose={() => settled && play({ type: 'place', tile })}
+                onChoose={() => play({ type: 'place', tile })}
               />
             ))}
           </div>

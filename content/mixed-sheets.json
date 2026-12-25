@@ -1,6 +1,6 @@
 {
-  "approval": "draft",
-  "note": "Reading sheets that mix several lessons (`docs/reading-sheets.md`). The live site leaves them out while this is a draft, and leaves out any with a lesson that is not live. `words` are printed four to a row, in this order. Each is a word of just one of the sheet's patterns. `notBeside` holds words of different patterns that read badly together, side by side or one under the other. The lesson sheets have a list of their own in `reading-sheets.json`, and it counts here too.",
+  "approval": "approved",
+  "note": "Reading sheets that mix several lessons (`docs/reading-sheets.md`). The live site leaves out each while it is a draft, or has a lesson that is not live. `words` are printed four to a row, in this order. Each is a word of just one of the sheet's patterns. `notBeside` holds words of different patterns that read badly together, side by side or one under the other. The lesson sheets have a list of their own in `reading-sheets.json`, and it counts here too.",
   "about": "The sheets at the end mix several lessons, named by their letters. Print one after your child has played all of those lessons.",
   "notBeside": [
     ["sink", "ship"], ["sink", "fish"], ["fish", "lunch"], ["fish", "chip"], ["moth", "lunch"], ["wing", "thin"], ["sing", "thin"], ["thin", "chin"], ["thin", "chest"], ["pink", "chest"], ["long", "chest"],
@@ -9,6 +9,7 @@
   "sheets": [
     {
       "id": "mixed-two-letters",
+      "approval": "approved",
       "patterns": ["sh", "ch", "th", "ng", "nk", "qu"],
       "words": "ship much wing quack bunk this quilt thin shell chip moth bench long sink dash sing",
       "sentences": ["sh-10", "th-7", "nk-2", "qu-6"]

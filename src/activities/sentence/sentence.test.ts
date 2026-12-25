@@ -42,6 +42,39 @@ describe('sentence content', () => {
     expect(new Set(pictures.map(standInKey)).size, 'the stand-in pictures all differ').toBe(4)
   })
 
+  it('never offers "we" in place of one animal', () => {
+    const unfair = allSentences.flatMap(({ id, wrong }) => wrong.filter(({ from, to }) => /^(he|she)\b/i.test(from) && /^we\b/i.test(to)).map(({ to }) => `${id}: ${to}`))
+    expect(unfair).toEqual([])
+  })
+
+  it('never sets he against she', () => {
+    const unfair = allSentences.flatMap(({ id, wrong }) => wrong.filter(({ from, to }) => /^(he|she)\b/i.test(from) && /^(he|she)\b/i.test(to)).map(({ to }) => `${id}: ${to}`))
+    expect(unfair).toEqual([])
+  })
+
+  // It looks like Christmas. The blue box, book, mat, pan and bowl in `places.ts` are for these.
+  it('never puts a red thing in or on a green one, or a green thing in the red bowl or barn', () => {
+    const isRed = (who: string) => who.startsWith('red-') || ['ball', 'jam', 'gem', 'toys', 'drum', 'whistle'].includes(who)
+    const isGreen = (who: string) => who.startsWith('green-') || ['string', 'leaf'].includes(who)
+    const greenPlaces = ['box', 'book', 'mat', 'pan']
+    const clashes = allSentences.flatMap(({ id, picture, wrong }) =>
+      [picture, ...wrong.map((one) => one.picture)].flatMap((one) =>
+        one.kind === 'scene' && one.relation !== 'has' && ((isRed(one.who) && greenPlaces.includes(one.place)) || (isGreen(one.who) && ['bowl', 'barn'].includes(one.place)))
+          ? [`${id}: ${one.who} ${one.relation} ${one.place}`]
+          : [],
+      ),
+    )
+    expect(clashes).toEqual([])
+  })
+
+  it('keeps one thing one color in all of a sentence\'s pictures, so its color never gives the answer away', () => {
+    const mixed = allSentences.filter(({ picture, wrong }) => {
+      const places = [picture, ...wrong.map((one) => one.picture)].flatMap((one) => (one.kind === 'scene' && one.relation !== 'has' ? [one.place] : []))
+      return places.some((place) => places.includes(`blue-${place}`))
+    })
+    expect(mixed.map(({ id }) => id)).toEqual([])
+  })
+
   // A child who picks one of these has read *bug* right.
   it('never offers another bug as a wrong picture for *bug*', () => {
     const bugs = ['ant', 'bee', 'beetle', 'butterfly', 'ladybug', 'moth']
@@ -54,9 +87,9 @@ describe('sentence content', () => {
     expect(missing.map(({ id }) => id)).toEqual([])
   })
 
-  // A draft, or a pattern marked `waitsFor`, shows emoji until its pictures are made. The live site leaves both out.
+  // A draft, or a pattern that waits for pictures, shows emoji until its pictures are made. The live site leaves both out.
   it('has a picture for every choice of every approved sentence', () => {
-    const waiting = new Set(allPatterns.filter(({ waitsFor }) => waitsFor).map(({ id }) => id))
+    const waiting = new Set(allPatterns.filter(({ waitsFor }) => waitsFor === 'pictures').map(({ id }) => id))
     const missing = allSentences.filter(({ approval, pattern }) => approval === 'approved' && !waiting.has(pattern)).filter(({ picture, wrong }) => ![picture, ...wrong.map((each) => each.picture)].every(isMade))
     expect(missing.map(({ id }) => id)).toEqual([])
   })
@@ -88,6 +121,11 @@ describe('sentence content', () => {
       'an animal in a bag',
       { picture: { kind: 'scene', who: 'wet-cat', relation: 'in', place: 'bag' } },
       '"wet-cat in bag" may not be shown',
+    ],
+    [
+      'a wrong picture that is also true after a not',
+      { words: catOnMat.words.map((word) => (word.text === 'is' ? { ...word, text: "isn't" } : word)) },
+      '"mat" becomes "hat" after a not, so its picture could be right too',
     ],
   ]
   it('catches one animal as the wrong picture for "it\'s", since children call it *it* too', () => {

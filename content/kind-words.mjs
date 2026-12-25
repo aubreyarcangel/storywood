@@ -28,7 +28,7 @@ const negative = {
     stink stank stinky smelly lost lose losing loss missing miss missed broke broken fail failed failure wrong
     mess messy hiss trouble problem starve starving homeless poor`,
   'not for a child': `
-    beer wine gin rum vodka whisky whiskey drunk booze drug cigar cigarette smoke vape sexy`,
+    beer wine gin rum vodka whisky whiskey drunk booze drug cigar cigarette smoke vape sexy meth heroin cocaine`,
   // The owner's rule (2026-12-24): "No royalty at all".
   royalty: `
     king queen prince princess crown throne castle sandcastle palace royal royalty`,
@@ -57,7 +57,7 @@ const phrases = [
 ];
 
 /** Words that only look made from a negative one: *means* is not the unkind *mean*. */
-const fine = new Set(['means', 'meaning', 'meant', 'slipper', 'slippers']);
+const fine = new Set(['hammer', 'means', 'meaning', 'meant', 'slipper', 'slippers']);
 
 /** Rude words and slurs, each letter moved 13 places along, so that nobody has to read them here. */
 const rude = unscramble(`
@@ -165,7 +165,7 @@ export function wrongWithLine(text) {
   const line = ` ${words.join(' ')} `;
   return [
     ...words.flatMap((word) => (wrongWith(word) ? [`${word} (${wrongWith(word)})`] : [])),
-    ...words.flatMap((word) => [...roots(word)].flatMap((root) => (whyLeftOut.has(root) ? [`${word} (${whyLeftOut.get(root)})`] : []))),
+    ...words.filter((word) => !fine.has(word)).flatMap((word) => [...roots(word)].flatMap((root) => (whyLeftOut.has(root) ? [`${word} (${whyLeftOut.get(root)})`] : []))),
     ...phrases.filter((phrase) => line.includes(` ${phrase} `)).map((phrase) => `${phrase} (negative together)`),
   ];
 }
@@ -197,4 +197,19 @@ export function badInTiles(word, spare, tiles) {
     for (let i = 0; i < tray.length; i++) for (let size = 3; i + size <= tray.length; size++) seen.push(tray.slice(i, i + size));
   }
   return seen.find((made) => made.length > 2 && (rudeInTray.has(made) || wrongWith(made)));
+}
+
+/** Drugs, which count with the rude words and the slurs when letters are only loose tiles. */
+const drugs = ['meth', 'heroin', 'cocaine'];
+
+/**
+ * A rude word, a slur or a drug that the tiles could build in any order, with the spare one in it: *the* and an *m* make
+ * *meth*. An ordinary word such as *sad* may be made: a wrong tile never stays on the board, so nobody reads it.
+ */
+export function builtWithSpare(spare, tiles) {
+  return [...rude, ...group, ...drugs].find((word) => {
+    if (word.length < 3 || !word.includes(spare)) return false;
+    const left = [...tiles];
+    return [...word].every((letter) => left.includes(letter) && left.splice(left.indexOf(letter), 1));
+  });
 }

@@ -16,6 +16,7 @@ finds what the voice would say wrongly before anything is recorded: *am* as "A.M
 letters. `record.py` records only what is new, deletes what is no longer said, and writes
 `src/voice/clips.json` and `src/voice/smooth.json`, which the app reads. Until then the device's own voice says a word or a line that has no
 recording, a letter sound is silent, and a word is sounded out one recorded sound at a time.
+`src/voice/script.ts` holds the one list of what the voice says. Add a new line there as well as on its screen.
 The first run downloads the model (about 340 MB).
 
 - **Letter sounds.** Kokoro cannot say one sound alone: asked for "sss" it adds a vowel in front, and a vowel swoops and
@@ -28,7 +29,9 @@ The first run downloads the model (about 340 MB).
   the word at its own length and only the steady middle of each sound is made longer. p, t, k and other quick sounds stay as they
   are. `src/voice/smooth.json` holds when each sound starts, for the letters to light by. `smooth` in `pronounce.json` gives a word
   another take: `speed`, `vowel` (its phoneme), `lower` (how far to move the vowel's lowest tones down), `held_vowel` (seconds) and
-  `stress` (which vowel is the strong one: 2 for *enjoy*).
+  `stress` (which vowel is the strong one: 2 for *enjoy*) and `uh` (how every later uh is said: `ə` for the end of *biggest* and *playful*).
+  `{"slow": 0.55}` is another way: the voice says the whole word slowly itself, after "Yes." or what `after` holds, and nothing is made
+  longer. The owner likes it better. Try it first for a word that comes out wrong.
   Such an entry stands alone: it also replaces what `SAID` in `smooth.py` does for every short e, i and u. Listen for rude words
   after any change: a held *wink*, *deck* or *dim* can turn into one.
 - **Letters and sounds inside a line** ("The s says zzz.") are spelled out in `pronounce.json`, or it reads them wrongly.
@@ -39,15 +42,20 @@ The first run downloads the model (about 340 MB).
   such a word another speed, or `"after yes"`: it is said after "Yes.", and only the word is kept. `"after yes 0.8"` is at that speed,
   for a word that loses its start the first way ("hook" as "k"), and keeps all of a word with a silence inside it, such as *quick*.
   `{"ends": "The word is age.", "speed": 0.8}` cuts the word from the end of that sentence, for one that sounds like a robot alone.
+  `"early": 0.04` cuts that many seconds sooner, for a word that loses its first sound (the k of *keys*).
 - **Beats** are the parts of a long word that are not words themselves, such as the "rab" of *rabbit*. Each is made from its sounds, so it
   needs no entry in `pronounce.json`. `takes` and `words` can still name one, as `beat/r-a-b`.
 - **Lines** can start with a hum too ("a-Spell nest."). `record.py` finds that and says the line after "Yes." instead, but only when
   it records: a line recorded before 2026-12-24 keeps its hum until its file is deleted. Lines take entries in `takes` as well.
   Where two words run together ("Make kit." as "Make it."), a comma after the first one in `lines` parts them, or `"after yes 0.75"`.
 - **Silly sentences** are recorded in two halves, "The cat is in" and "the van.", because whole there are 1,600.
-- **What fails by itself.** `npm run check`: a word with two ways to say it, such as *read*, that has none chosen in
+- **What fails by itself.** `npm run check`: anything the live site says that has no recording, a recording that nothing says any more, a word with two ways to say it, such as *read*, that has none chosen in
   `pronounce.json`, and an s that runs into "has". `record.py`: a sound written out in `pronounce.json` that would not be said, and a
   lone p, t or k with a vowel after it. `record.py list.tsv --check`: a recording that is not made the way the tables say now.
+  `npm run e2e`: a word or line that a play-through reaches and that has no recording, on the list or not.
+- **What may wait.** While a pattern, sentence or story is a draft, waits for its pictures, or comes after a pattern that is not
+  ready, what only it says may have no recording yet. `npm run check` fails as soon as the live
+  site would show it. Letter sounds, the lines on screens and a word that nothing uses yet cannot wait.
 - **Checking.** Use three listeners, and keep a new take only when more of them hear it right than heard the old one. Whisper
   (`small.en`) finds words that came out as another word, but writes the likelier spelling, "met" for "Matt". Two models that write
   down sounds, trained apart, check the sounds: `wav2vec2-lv-60-espeak-cv-ft` and `wav2vec2-xls-r-300m-timit-phoneme`. A take

@@ -1,0 +1,870 @@
+{
+  "id": "ear",
+  "approval": "approved",
+  "waitsFor": "owner",
+  "order": 63,
+  "grade": "2",
+  "label": "ear eer",
+  "spokenName": "e, a, r, and e, e, r.",
+  "clearing": "vowels-with-r",
+  "example": "deer",
+  "signPicture": "deer",
+  "graphemes": [
+    "ear",
+    "eer"
+  ],
+  "source": "Spell Book, where the owner approved it, without fear. New here: ears, hearing, nearby, nearest, years, clearest, dear, gear, beard, earmuffs, cheering, one word pair, the chains, the starting check and the sentences. Its rule breakers are only the three that say air, so heard and early are left out",
+  "lesson": {
+    "lines": [
+      "e, a, r and e, e, r can both say ear: near, deer."
+    ],
+    "words": [
+      "ear",
+      "near",
+      "deer"
+    ]
+  },
+  "ruleBreakers": [
+    "bear",
+    "pear",
+    "wear"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "near",
+        "letters": "ear",
+        "put": "Drag e, a, r into the gap."
+      },
+      {
+        "word": "deer",
+        "letters": "eer",
+        "put": "Drag e, e, r into the gap."
+      }
+    ],
+    "hint": "e, a, r says ear, and so does e, e, r.",
+    "why": {
+      "hear": "It has e, a, r together, and they say ear.",
+      "near": "It has e, a, r together, and they say ear.",
+      "ear": "It has e, a, r together, and they say ear.",
+      "deer": "It has e, e, r together, and they say ear.",
+      "heat": "It has e and a together, and they say ee.",
+      "neat": "It has e and a together, and they say ee.",
+      "eat": "It has e and a together, and they say ee.",
+      "deep": "It has e and e together, and they say ee."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have e, a, r, but they say air. Tap each word to hear it.",
+      "words": {
+        "bear": [
+          "ear"
+        ],
+        "pear": [
+          "ear"
+        ],
+        "wear": [
+          "ear"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "eer"
+  ],
+  "words": [
+    "ear",
+    "ears",
+    "hear",
+    "hearing",
+    "near",
+    "nearby",
+    "nearest",
+    "year",
+    "years",
+    "clear",
+    "clearest",
+    "dear",
+    "gear",
+    "beard",
+    "appear",
+    "earmuffs",
+    "deer",
+    "cheer",
+    "cheering",
+    "steer"
+  ],
+  "pairs": [
+    {
+      "word": "hear",
+      "other": "heat"
+    },
+    {
+      "word": "near",
+      "other": "neat"
+    },
+    {
+      "word": "ear",
+      "other": "eat"
+    },
+    {
+      "word": "deer",
+      "other": "deep"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "near",
+        "others": [
+          "neat",
+          "need",
+          "net"
+        ]
+      },
+      {
+        "word": "ear",
+        "others": [
+          "eat",
+          "air",
+          "each"
+        ]
+      },
+      {
+        "word": "cheer",
+        "others": [
+          "chair",
+          "cheek",
+          "chart"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "eat",
+      "steps": [
+        {
+          "word": "ear",
+          "decoy": "k"
+        },
+        {
+          "word": "hear",
+          "decoy": "m"
+        },
+        {
+          "word": "near",
+          "decoy": "v"
+        }
+      ]
+    },
+    {
+      "start": "near",
+      "steps": [
+        {
+          "word": "year",
+          "decoy": "v"
+        }
+      ]
+    },
+    {
+      "start": "clean",
+      "steps": [
+        {
+          "word": "clear",
+          "decoy": "k"
+        }
+      ]
+    },
+    {
+      "start": "cheek",
+      "steps": [
+        {
+          "word": "cheer",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "deep",
+      "steps": [
+        {
+          "word": "deer",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "ear",
+      "tiles": [
+        "e",
+        "r",
+        "a",
+        "m"
+      ]
+    },
+    {
+      "word": "ears",
+      "tiles": [
+        "a",
+        "e",
+        "g",
+        "s",
+        "r"
+      ]
+    },
+    {
+      "word": "hearing",
+      "tiles": [
+        "g",
+        "k",
+        "r",
+        "h",
+        "i",
+        "a",
+        "e",
+        "n"
+      ]
+    },
+    {
+      "word": "near",
+      "tiles": [
+        "n",
+        "a",
+        "k",
+        "r",
+        "e"
+      ]
+    },
+    {
+      "word": "nearby",
+      "tiles": [
+        "b",
+        "a",
+        "m",
+        "n",
+        "e",
+        "y",
+        "r"
+      ]
+    },
+    {
+      "word": "year",
+      "tiles": [
+        "e",
+        "r",
+        "y",
+        "m",
+        "a"
+      ]
+    },
+    {
+      "word": "years",
+      "tiles": [
+        "d",
+        "s",
+        "e",
+        "y",
+        "r",
+        "a"
+      ]
+    },
+    {
+      "word": "clear",
+      "tiles": [
+        "c",
+        "a",
+        "e",
+        "m",
+        "r",
+        "l"
+      ]
+    },
+    {
+      "word": "gear",
+      "tiles": [
+        "g",
+        "a",
+        "r",
+        "e",
+        "b"
+      ]
+    },
+    {
+      "word": "beard",
+      "tiles": [
+        "a",
+        "n",
+        "d",
+        "e",
+        "r",
+        "b"
+      ]
+    },
+    {
+      "word": "cheer",
+      "tiles": [
+        "r",
+        "e",
+        "n",
+        "c",
+        "e",
+        "h"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ear-1",
+      "approval": "approved",
+      "text": "The deer is in the field.",
+      "pattern": "ear",
+      "patternWords": [
+        "deer"
+      ],
+      "needs": [
+        "short-vowels",
+        "ie",
+        "ear"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "deer",
+        "relation": "in",
+        "place": "field"
+      },
+      "wrong": [
+        {
+          "from": "deer",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "field"
+          }
+        },
+        {
+          "from": "deer",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "in",
+            "place": "field"
+          }
+        },
+        {
+          "from": "field",
+          "to": "fort",
+          "picture": {
+            "kind": "scene",
+            "who": "deer",
+            "relation": "in",
+            "place": "fort"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear-2",
+      "approval": "approved",
+      "text": "The deer is on the bridge.",
+      "pattern": "ear",
+      "patternWords": [
+        "deer"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "dge",
+        "ear"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "deer",
+        "relation": "on",
+        "place": "bridge"
+      },
+      "wrong": [
+        {
+          "from": "deer",
+          "to": "dog",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "on",
+            "place": "bridge"
+          }
+        },
+        {
+          "from": "deer",
+          "to": "donkey",
+          "picture": {
+            "kind": "scene",
+            "who": "donkey",
+            "relation": "on",
+            "place": "bridge"
+          }
+        },
+        {
+          "from": "bridge",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "deer",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear-3",
+      "approval": "approved",
+      "text": "The deer has a scarf.",
+      "pattern": "ear",
+      "patternWords": [
+        "deer"
+      ],
+      "needs": [
+        "start-blends",
+        "ar",
+        "ear"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "deer",
+        "relation": "has",
+        "place": "scarf"
+      },
+      "wrong": [
+        {
+          "from": "deer",
+          "to": "duck",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "has",
+            "place": "scarf"
+          }
+        },
+        {
+          "from": "deer",
+          "to": "donkey",
+          "picture": {
+            "kind": "scene",
+            "who": "donkey",
+            "relation": "has",
+            "place": "scarf"
+          }
+        },
+        {
+          "from": "scarf",
+          "to": "star",
+          "picture": {
+            "kind": "scene",
+            "who": "deer",
+            "relation": "has",
+            "place": "star"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear-4",
+      "approval": "approved",
+      "text": "The owl has blue earmuffs.",
+      "pattern": "ear",
+      "patternWords": [
+        "earmuffs"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ou",
+        "ew",
+        "ff",
+        "s_end",
+        "joined",
+        "ear"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "owl",
+        "relation": "has",
+        "place": "blue-earmuffs"
+      },
+      "wrong": [
+        {
+          "from": "owl",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "blue-earmuffs"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "yellow",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "has",
+            "place": "yellow-earmuffs"
+          }
+        },
+        {
+          "from": "earmuffs",
+          "to": "socks",
+          "picture": {
+            "kind": "scene",
+            "who": "owl",
+            "relation": "has",
+            "place": "blue-socks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear-5",
+      "approval": "approved",
+      "text": "The earmuffs are in the box.",
+      "pattern": "ear",
+      "patternWords": [
+        "earmuffs"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff",
+        "s_end",
+        "joined",
+        "ear"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "earmuffs",
+        "relation": "in",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "earmuffs",
+          "to": "bells",
+          "picture": {
+            "kind": "scene",
+            "who": "bells",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "earmuffs",
+          "to": "shells",
+          "picture": {
+            "kind": "scene",
+            "who": "shells",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bag",
+          "picture": {
+            "kind": "scene",
+            "who": "earmuffs",
+            "relation": "in",
+            "place": "bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear-6",
+      "approval": "approved",
+      "text": "The dog has big ears.",
+      "pattern": "ear",
+      "patternWords": [
+        "ears"
+      ],
+      "needs": [
+        "short-vowels",
+        "s_end",
+        "ear"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-has-big-ears"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-has-big-ears"
+          }
+        },
+        {
+          "from": "big",
+          "to": "small",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-has-small-ears"
+          }
+        },
+        {
+          "from": "ears",
+          "to": "bones",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-has-big-bones"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear-7",
+      "approval": "approved",
+      "text": "The earmuffs are on the bed.",
+      "pattern": "ear",
+      "patternWords": [
+        "earmuffs"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff",
+        "s_end",
+        "joined",
+        "ear"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "earmuffs",
+        "relation": "on",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "earmuffs",
+          "to": "drums",
+          "picture": {
+            "kind": "scene",
+            "who": "drums",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "earmuffs",
+          "to": "hats",
+          "picture": {
+            "kind": "scene",
+            "who": "hats",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "earmuffs",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear-8",
+      "approval": "approved",
+      "text": "The pig has a beard.",
+      "pattern": "ear",
+      "patternWords": [
+        "beard"
+      ],
+      "needs": [
+        "short-vowels",
+        "ear"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-has-beard"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-has-beard"
+          }
+        },
+        {
+          "from": "beard",
+          "to": "bird",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-bird"
+          }
+        },
+        {
+          "from": "beard",
+          "to": "board",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-board"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear-9",
+      "approval": "approved",
+      "text": "The deer can hear the bell.",
+      "pattern": "ear",
+      "patternWords": [
+        "deer",
+        "hear"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ff",
+        "ear"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "deer-can-hear-bell"
+      },
+      "wrong": [
+        {
+          "from": "deer",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-hear-bell"
+          }
+        },
+        {
+          "from": "hear",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "deer-can-paint-bell"
+          }
+        },
+        {
+          "from": "bell",
+          "to": "bird",
+          "picture": {
+            "kind": "drawn",
+            "id": "deer-can-hear-bird"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ear-10",
+      "approval": "approved",
+      "text": "The doctor and the teacher cheer for the deer.",
+      "pattern": "ear",
+      "patternWords": [
+        "cheer",
+        "deer"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "ea",
+        "or",
+        "rabbit",
+        "tiger",
+        "er_est",
+        "er_end",
+        "er_who",
+        "ear"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "doctor-and-teacher-cheer-for-deer"
+      },
+      "wrong": [
+        {
+          "from": "doctor",
+          "to": "cook",
+          "picture": {
+            "kind": "drawn",
+            "id": "cook-and-teacher-cheer-for-deer"
+          }
+        },
+        {
+          "from": "cheer",
+          "to": "wait",
+          "picture": {
+            "kind": "drawn",
+            "id": "doctor-and-teacher-wait-for-deer"
+          }
+        },
+        {
+          "from": "deer",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "doctor-and-teacher-cheer-for-duck"
+          }
+        }
+      ]
+    }
+  ]
+}

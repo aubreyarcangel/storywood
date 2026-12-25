@@ -2,7 +2,6 @@
   "id": "judge-hedgehog",
   "title": "Judge Hedgehog",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ch", "th", "i_e", "start-blends", "end-blends", "ff", "nk", "wh", "all", "open", "ee", "ea", "ai", "oa", "ed_end", "old", "or", "er", "joined", "oobook", "dge", "soft_c"],
   "trickyWords": ["was", "the", "of", "a", "and", "to", "his", "has"],

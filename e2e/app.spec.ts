@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { arrived } from './arrived'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
 import { tapTwice } from './tapTwice'
@@ -19,48 +20,78 @@ test('the wood shows only the grades that are on, and remembers them for each ch
   await addChild(page, 'Ada')
   const grade = (name: string) => page.getByRole('button', { name })
   await expect(page.getByRole('group', { name: 'Grades to show' }).getByRole('button')).toHaveText(['K', '1st', '2nd'])
-  await grade('Kindergarten').click()
   await grade('First grade').click()
-  await expect(grade('Kindergarten')).toHaveAttribute('aria-pressed', 'false')
-  await expect(page.getByRole('button', { name: 'Two letters, one sound' })).toHaveCount(0)
+  await grade('Second grade').click()
+  await expect(grade('First grade')).toHaveAttribute('aria-pressed', 'false')
+  // These have nothing for kindergarten. Every clearing but the treehouse has something for second grade.
+  await expect(page.getByRole('button', { name: 'Other vowel sounds' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Vowels with r' })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Treehouse' })).toBeVisible()
   // The last one stays on.
-  await grade('Second grade').click()
-  await expect(grade('Second grade')).toHaveAttribute('aria-pressed', 'true')
+  await grade('Kindergarten').click()
+  await expect(grade('Kindergarten')).toHaveAttribute('aria-pressed', 'true')
 
   await page.reload()
-  await page.getByRole('button', { name: 'Other vowel sounds' }).click()
+  await page.getByRole('button', { name: 'Two letters, one sound' }).click()
   await expect(page.getByTestId('lantern')).toBeVisible()
   await page.getByRole('button', { name: 'Back to the wood' }).click()
 
   // The address of a hidden clearing leads to the wood, and turning its grade on does not open it.
-  await page.goto('/#/clearing/two-letters-one-sound')
+  await page.goto('/#/clearing/vowels-with-r')
   await expect(page).toHaveURL(/#\/$/)
-  await grade('Kindergarten').click()
-  await expect(page.getByRole('button', { name: 'Two letters, one sound' })).toBeVisible()
+  await grade('First grade').click()
+  await expect(page.getByRole('button', { name: 'Vowels with r' })).toBeVisible()
 
   await addChild(page, 'Ben')
-  await expect(page.getByRole('button', { name: 'Two letters, one sound' })).toBeVisible()
+  await expect(grade('Second grade')).toHaveAttribute('aria-pressed', 'true')
 })
 
-test('the second tap of a double tap does nothing on the screen that opens', async ({ page }) => {
+for (const standStill of [false, true]) {
+  test(`the second tap of a double tap does nothing on the screen that opens${standStill ? ', also when the iPad stands still' : ''}`, async ({ page }) => {
+    await giveVoice(page)
+    await addChild(page, 'Ada')
+    const kindergarten = page.getByRole('button', { name: 'Kindergarten' })
+    for (const place of ['Short vowels', 'Treehouse']) {
+      await page.getByRole('button', { name: place }).click()
+      await tapTwice(page.getByRole('button', { name: 'Back to the wood' }), { standStill })
+      await expect(kindergarten).toHaveAttribute('aria-pressed', 'true')
+      await page.waitForTimeout(600)
+      await expect(kindergarten).toHaveAttribute('aria-pressed', 'true')
+    }
+    // The clearing opens, and nothing in it is chosen.
+    await tapTwice(page.getByRole('button', { name: 'Short vowels' }), { standStill })
+    await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
+    await page.waitForTimeout(600)
+    await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
+    await expect(page.locator('[aria-pressed="true"]')).toHaveCount(0)
+    // A nest says its name, and does not open.
+    const nest = page.getByRole('button', { name: 'Short a.' })
+    await tapTwice(nest, { standStill })
+    await expect(nest).toHaveAttribute('aria-pressed', 'true')
+    await page.waitForTimeout(600)
+    await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
+    // The same when the child has just been to another nest and back.
+    await page.getByRole('button', { name: 'Short e, i, o and u.' }).click()
+    await tapTwice(nest, { standStill })
+    await page.waitForTimeout(600)
+    await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
+    await expect(nest).toHaveAttribute('aria-pressed', 'true')
+  })
+}
+
+test('Enter pressed twice on a nest says its name and does not open it', async ({ page }) => {
   await giveVoice(page)
   await addChild(page, 'Ada')
-  const kindergarten = page.getByRole('button', { name: 'Kindergarten' })
-  for (const place of ['Short vowels', 'Treehouse']) {
-    await page.getByRole('button', { name: place }).click()
-    await tapTwice(page.getByRole('button', { name: 'Back to the wood' }))
-    await expect(kindergarten).toHaveAttribute('aria-pressed', 'true')
-    await page.waitForTimeout(600)
-    await expect(kindergarten).toHaveAttribute('aria-pressed', 'true')
-  }
-  // The clearing opens, and nothing in it is chosen.
-  await tapTwice(page.getByRole('button', { name: 'Short vowels' }))
+  await page.goto('/#/clearing/short-vowels')
+  await arrived(page)
+  const nest = page.getByRole('button', { name: 'Short a.' })
+  await nest.press('Enter')
+  await nest.press('Enter')
+  await expect(nest).toHaveAttribute('aria-pressed', 'true')
+  await arrived(page)
   await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
-  await page.waitForTimeout(600)
-  await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
-  await expect(page.locator('[aria-pressed="true"]')).toHaveCount(0)
+  await nest.press('Enter')
+  await expect(page).toHaveURL(/#\/pattern\/short-a$/)
 })
 
 test('a double tap on a name does nothing in the wood, which can open without a new address', async ({ page }) => {
@@ -73,13 +104,14 @@ test('a double tap on a name does nothing in the wood, which can open without a 
   await page.getByLabel('Type “remove”').fill('remove')
   await page.getByRole('button', { name: 'Remove Ben' }).click()
   await page.goto('/#/')
-  const cover = page.locator('.arriving')
+  const waiting = page.locator('[data-arriving]')
   await expect(page.getByRole('button', { name: 'Ada' })).toBeVisible()
-  await expect(cover).toHaveCount(0)
+  await expect(waiting).toHaveCount(0)
   await page.getByRole('button', { name: 'Ada' }).click()
   await expect(page.getByRole('button', { name: 'Treehouse' })).toBeVisible()
-  await expect(cover).toHaveCount(1)
-  await expect(cover).toHaveCount(0)
+  // Every button of the wood waits, and then none does.
+  expect(await waiting.count()).toBe(await page.locator('button, [role="button"]').count())
+  await expect(waiting).toHaveCount(0)
 })
 
 test('a child goes from the wood to a pattern, taps its word and comes back', async ({ page }) => {
@@ -129,4 +161,17 @@ test('letters light as their sounds start, and stay lit', async ({ page }) => {
   await voice.stopAt(null)
   await expect.poll(lit).toBe('')
   expect((await voice.spoken()).slice(-2)).toEqual(['/k-ay-k/', 'cake'])
+})
+
+// Safari's engine sends these messages through the part that loads files. When that part stopped while the app was opening, the screen
+// stayed empty for good.
+test('the app opens and changes screens when the browser loses the messages a page sends itself', async ({ page }) => {
+  await giveVoice(page)
+  await page.addInitScript(() => (MessagePort.prototype.postMessage = () => {}))
+  await addChild(page, 'Ada')
+  await page.goto('/#/pattern/short-a')
+  await expect(page.getByRole('button').first()).toBeVisible()
+  await page.goto('/#/story/the-cake')
+  await page.getByRole('button', { name: 'Read by myself' }).click()
+  await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible()
 })

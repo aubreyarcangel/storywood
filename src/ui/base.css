@@ -4,24 +4,37 @@
 :root {
   --wood-deep: #1d4237;
   --wood-mid: #2f6350;
-  --page: #cfe3f1;
-  --page-raised: #f6fafc;
+  /* The evening look. Words are read on dark paper everywhere: story pages, felt cards and plain screens. To change the look, change these
+     and run `npm run felt`, which dyes the felt to match. An oat look, light and working, is in ee0f32a3.
+     Going to a light look also takes the water and the green thread in `felt.ts`, the faint stitches in `word-count.css` and the tests in `colors.test.ts`. */
+  --paper: #122b24;
+  --paper-button: #345c4e;
+  --paper-line: #6f9485;
+  --on-paper: #f0e2c4;
+  --on-paper-soft: #cdbf9f;
+  --pattern-on-paper: #f3a8cf;
+  --right-on-paper: #7fce98;
+  /* Laid over the clearings and the treehouse, so that they are not brighter than what is read in front of them. */
+  --scene-shade: rgb(8 26 26 / 52%);
+  /* Behind cut-out pictures. Between the two, so that a crow and a sheep both show. */
+  --picture-card: #6b8c7e;
+  /* Letters on a dark color. Never a background. */
+  --on-dark: #f6fafc;
   --ink: #152c25;
-  --ink-soft: #3b534c;
   --lantern: #f5bb3d;
   /* Brighter, to stand out on grass. */
   --lantern-bright: #ffd34f;
   /* The lantern's color, see-through. Written out because Safari 15 cannot mix colors. */
   --lantern-glow: rgb(245 187 61 / 35%);
-  --pattern: #7d1f52;
-  --right: #23683f;
+  /* The lantern's color for a letter or word that lights up on paper. On a light paper it has to be deeper than the lantern. */
+  --lantern-on-paper: #f5bb3d;
   --tile: #e6bb82;
   --tile-edge: #a9743c;
 
   /* Felt and maple. Each color shows until its picture arrives. `npm run felt` makes the felt and the thread. */
-  --felt: #faf4e6 url('./pictures/felt-cream.webp') 0 0 / 200px;
+  --felt: var(--paper) url('./pictures/felt-paper.webp') 0 0 / 200px;
   --felt-dark: #1f4a3d url('./pictures/felt-spruce.webp') 0 0 / 200px;
-  --water: #8fc3e4 url('./pictures/felt-water.webp') 0 0 / 200px;
+  --water: #2d5a72 url('./pictures/felt-water.webp') 0 0 / 200px;
   --maple: url('../wood/pictures/tile.webp');
   --maple-rim: #e9c98f;
   /* Where a letter goes on the board, and where the next one goes. */
@@ -57,7 +70,8 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--page);
+  /* Safari colors the bars around the page with this. Pale bars are bright in the evening. */
+  background: var(--wood-deep);
   color: var(--ink);
   font-family: var(--font-reading);
   touch-action: manipulation;
@@ -88,7 +102,7 @@ button {
 }
 
 :focus-visible {
-  outline: 4px solid var(--wood-deep);
+  outline: 4px solid var(--lantern-bright);
   outline-offset: 3px;
 }
 
@@ -129,7 +143,7 @@ button {
   border-radius: 1.25rem;
   background: var(--felt);
   box-shadow: var(--lift);
-  color: var(--ink);
+  color: var(--on-paper);
 }
 
 .sign[role='alert'] {
@@ -144,6 +158,13 @@ button {
   background: var(--wood-mid) center -7vh / max(100vw, 172vh) auto no-repeat;
 }
 
+.clearing-behind::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--scene-shade);
+}
+
 .sounded-word {
   min-height: var(--tap);
   padding: 0 0.15em;
@@ -153,21 +174,22 @@ button {
 }
 
 .letters > span {
+  /* Lit and unlit at once. A fade would pass through the color of the letter, and hide it. */
   border-radius: 0.12em;
-  transition: background-color 120ms;
 }
 
 .letters > [data-lit] {
-  color: var(--pattern);
+  color: var(--pattern-on-paper);
 }
 
 .letters > [data-sounding] {
-  background: var(--lantern);
+  background: var(--lantern-on-paper);
+  color: var(--ink);
 }
 
 .ask {
   margin: 0;
-  color: var(--ink-soft);
+  color: var(--on-paper-soft);
   font-size: clamp(1.5rem, 3vw, 2rem);
   text-align: center;
 }
@@ -189,8 +211,14 @@ button {
   justify-content: center;
   gap: 2rem;
   min-height: 100dvh;
+  background: var(--paper);
+  color: var(--on-paper);
   padding: var(--below-back) max(1.5rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom))
     max(1.5rem, env(safe-area-inset-left));
+}
+
+.screen.is-in-clearing {
+  background: none;
 }
 
 .screen h1,
@@ -203,7 +231,7 @@ button {
   place-items: center;
   min-height: 3.5rem;
   padding: 0 1.25rem;
-  border: 2px solid var(--wood-mid);
+  border: 2px solid var(--paper-line);
   border-radius: 1rem;
   background: none;
   font-size: 1.125rem;
@@ -213,12 +241,8 @@ button {
   opacity: 0.5;
 }
 
-/* Over everything, for the moment after a screen opens. */
-.arriving {
-  position: fixed;
-  z-index: 1000;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
+/* A button that has just appeared (`doubleTaps.ts`). */
+[data-arriving],
+[data-arriving] * {
+  pointer-events: none;
 }

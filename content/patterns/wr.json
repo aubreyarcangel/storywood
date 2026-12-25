@@ -1,0 +1,882 @@
+{
+  "id": "wr",
+  "approval": "approved",
+  "waitsFor": "owner",
+  "order": 66,
+  "grade": "2",
+  "label": "wr",
+  "spokenName": "w and r together.",
+  "clearing": "two-letters-one-sound",
+  "example": "write",
+  "graphemes": [
+    "wr"
+  ],
+  "source": "Spell Book, where the owner approved it, without wrong and wreck. New here: writes, writing, writer, written, wraps, wrapped, wrapping, wrapper, wren, wreath, wriggle, wrinkle, three word pairs, the chains, the starting check and the sentences. Write and wrap sound like right and rap, so they are read and not spelled",
+  "lesson": {
+    "lines": [
+      "At the start, w and r say rrr: write. The w is quiet."
+    ],
+    "words": [
+      "write",
+      "wrap",
+      "wrist"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "write",
+        "letters": "wr",
+        "put": "Drag w and r into the gap."
+      },
+      {
+        "word": "wrap",
+        "letters": "wr",
+        "put": "Drag w and r into the gap."
+      }
+    ],
+    "hint": "Remember the quiet w.",
+    "why": {
+      "write": "It has w and r at the start, and the w is quiet.",
+      "wrote": "It has w and r at the start, and the w is quiet.",
+      "wren": "It has w and r at the start, and the w is quiet.",
+      "wrench": "It has w and r at the start, and the w is quiet.",
+      "white": "It has w and h together, and they say wuh.",
+      "when": "It has w and h together, and they say wuh.",
+      "note": "It starts with n, and n says nnn.",
+      "bench": "It starts with b, and b says buh."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "r"
+  ],
+  "words": [
+    "write",
+    "writes",
+    "writing",
+    "writer",
+    "wrote",
+    "written",
+    "wrap",
+    "wraps",
+    "wrapped",
+    "wrapping",
+    "wrapper",
+    "wrist",
+    "wrench",
+    "wren",
+    "wreath",
+    "wriggle",
+    "wrinkle"
+  ],
+  "pairs": [
+    {
+      "word": "write",
+      "other": "white"
+    },
+    {
+      "word": "wrote",
+      "other": "note"
+    },
+    {
+      "word": "wren",
+      "other": "when"
+    },
+    {
+      "word": "wrench",
+      "other": "bench"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "write",
+        "others": [
+          "white",
+          "while",
+          "wide"
+        ]
+      },
+      {
+        "word": "wren",
+        "others": [
+          "when",
+          "went",
+          "ten"
+        ]
+      },
+      {
+        "word": "wrist",
+        "others": [
+          "rest",
+          "first"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "white",
+      "steps": [
+        {
+          "word": "write",
+          "decoy": "n"
+        },
+        {
+          "word": "wrote",
+          "decoy": "a"
+        }
+      ]
+    },
+    {
+      "start": "when",
+      "steps": [
+        {
+          "word": "wren",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "write",
+      "steps": [
+        {
+          "word": "writer",
+          "decoy": "k"
+        },
+        {
+          "word": "writes",
+          "decoy": "d"
+        }
+      ]
+    },
+    {
+      "start": "wrap",
+      "steps": [
+        {
+          "word": "wraps",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "writing",
+      "tiles": [
+        "i",
+        "n",
+        "g",
+        "r",
+        "t",
+        "v",
+        "i",
+        "w"
+      ]
+    },
+    {
+      "word": "writer",
+      "tiles": [
+        "k",
+        "w",
+        "r",
+        "t",
+        "e",
+        "i",
+        "r"
+      ]
+    },
+    {
+      "word": "wrote",
+      "tiles": [
+        "e",
+        "k",
+        "t",
+        "r",
+        "w",
+        "o"
+      ]
+    },
+    {
+      "word": "written",
+      "tiles": [
+        "e",
+        "t",
+        "r",
+        "t",
+        "p",
+        "i",
+        "w",
+        "n"
+      ]
+    },
+    {
+      "word": "wrapped",
+      "tiles": [
+        "d",
+        "f",
+        "w",
+        "e",
+        "p",
+        "p",
+        "a",
+        "r"
+      ]
+    },
+    {
+      "word": "wrapper",
+      "tiles": [
+        "p",
+        "a",
+        "p",
+        "w",
+        "r",
+        "r",
+        "v",
+        "e"
+      ]
+    },
+    {
+      "word": "wrist",
+      "tiles": [
+        "b",
+        "t",
+        "r",
+        "s",
+        "i",
+        "w"
+      ]
+    },
+    {
+      "word": "wrench",
+      "tiles": [
+        "h",
+        "n",
+        "p",
+        "r",
+        "c",
+        "w",
+        "e"
+      ]
+    },
+    {
+      "word": "wren",
+      "tiles": [
+        "b",
+        "n",
+        "r",
+        "w",
+        "e"
+      ]
+    },
+    {
+      "word": "wreath",
+      "tiles": [
+        "a",
+        "w",
+        "e",
+        "h",
+        "t",
+        "m",
+        "r"
+      ]
+    },
+    {
+      "word": "wriggle",
+      "tiles": [
+        "l",
+        "r",
+        "g",
+        "i",
+        "f",
+        "g",
+        "w",
+        "e"
+      ]
+    },
+    {
+      "word": "wrinkle",
+      "tiles": [
+        "r",
+        "k",
+        "i",
+        "v",
+        "e",
+        "l",
+        "w",
+        "n"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "wr-1",
+      "approval": "approved",
+      "text": "The wren is in the nest.",
+      "pattern": "wr",
+      "patternWords": [
+        "wren"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "wr"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "wren",
+        "relation": "in",
+        "place": "light-nest"
+      },
+      "wrong": [
+        {
+          "from": "wren",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "in",
+            "place": "light-nest"
+          }
+        },
+        {
+          "from": "wren",
+          "to": "crab",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "in",
+            "place": "light-nest"
+          }
+        },
+        {
+          "from": "nest",
+          "to": "tree",
+          "picture": {
+            "kind": "scene",
+            "who": "wren",
+            "relation": "in",
+            "place": "tree"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wr-2",
+      "approval": "approved",
+      "text": "The wrench is on the desk.",
+      "pattern": "wr",
+      "patternWords": [
+        "wrench"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "end-blends",
+        "wr"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "wrench",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "wrench",
+          "to": "whisk",
+          "picture": {
+            "kind": "scene",
+            "who": "whisk",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "wrench",
+          "to": "wheel",
+          "picture": {
+            "kind": "scene",
+            "who": "wheel",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "rug",
+          "picture": {
+            "kind": "scene",
+            "who": "wrench",
+            "relation": "on",
+            "place": "rug"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wr-3",
+      "approval": "approved",
+      "text": "The wreath is on the gate.",
+      "pattern": "wr",
+      "patternWords": [
+        "wreath"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "th",
+        "ea",
+        "wr"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "wreath",
+        "relation": "on",
+        "place": "gate"
+      },
+      "wrong": [
+        {
+          "from": "wreath",
+          "to": "wheel",
+          "picture": {
+            "kind": "scene",
+            "who": "wheel",
+            "relation": "on",
+            "place": "gate"
+          }
+        },
+        {
+          "from": "wreath",
+          "to": "leaf",
+          "picture": {
+            "kind": "scene",
+            "who": "leaf",
+            "relation": "on",
+            "place": "gate"
+          }
+        },
+        {
+          "from": "gate",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "wreath",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wr-4",
+      "approval": "approved",
+      "text": "The wren has a red ring.",
+      "pattern": "wr",
+      "patternWords": [
+        "wren"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "wr"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "wren",
+        "relation": "has",
+        "place": "red-ring"
+      },
+      "wrong": [
+        {
+          "from": "wren",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "red-ring"
+          }
+        },
+        {
+          "from": "red",
+          "to": "gold",
+          "picture": {
+            "kind": "scene",
+            "who": "wren",
+            "relation": "has",
+            "place": "gold-ring"
+          }
+        },
+        {
+          "from": "ring",
+          "to": "rose",
+          "picture": {
+            "kind": "scene",
+            "who": "wren",
+            "relation": "has",
+            "place": "red-rose"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wr-5",
+      "approval": "approved",
+      "text": "The wren is on the fence.",
+      "pattern": "wr",
+      "patternWords": [
+        "wren"
+      ],
+      "needs": [
+        "short-vowels",
+        "soft_c",
+        "wr"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "wren",
+        "relation": "on",
+        "place": "fence"
+      },
+      "wrong": [
+        {
+          "from": "wren",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "on",
+            "place": "fence"
+          }
+        },
+        {
+          "from": "wren",
+          "to": "worm",
+          "picture": {
+            "kind": "scene",
+            "who": "worm",
+            "relation": "on",
+            "place": "fence"
+          }
+        },
+        {
+          "from": "fence",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "wren",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wr-6",
+      "approval": "approved",
+      "text": "The wrench is in the truck.",
+      "pattern": "wr",
+      "patternWords": [
+        "wrench"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "ch",
+        "start-blends",
+        "wr"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "wrench",
+        "relation": "in",
+        "place": "truck"
+      },
+      "wrong": [
+        {
+          "from": "wrench",
+          "to": "whisk",
+          "picture": {
+            "kind": "scene",
+            "who": "whisk",
+            "relation": "in",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "wrench",
+          "to": "fork",
+          "picture": {
+            "kind": "scene",
+            "who": "fork",
+            "relation": "in",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "truck",
+          "to": "train",
+          "picture": {
+            "kind": "scene",
+            "who": "wrench",
+            "relation": "in",
+            "place": "train"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wr-7",
+      "approval": "approved",
+      "text": "The robot has a wrench.",
+      "pattern": "wr",
+      "patternWords": [
+        "wrench"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "tiger",
+        "wr"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "robot",
+        "relation": "has",
+        "place": "wrench"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "rabbit",
+          "picture": {
+            "kind": "scene",
+            "who": "rabbit",
+            "relation": "has",
+            "place": "wrench"
+          }
+        },
+        {
+          "from": "wrench",
+          "to": "whisk",
+          "picture": {
+            "kind": "scene",
+            "who": "robot",
+            "relation": "has",
+            "place": "whisk"
+          }
+        },
+        {
+          "from": "wrench",
+          "to": "wheel",
+          "picture": {
+            "kind": "scene",
+            "who": "robot",
+            "relation": "has",
+            "place": "wheel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wr-8",
+      "approval": "approved",
+      "text": "The wreath is in the box.",
+      "pattern": "wr",
+      "patternWords": [
+        "wreath"
+      ],
+      "needs": [
+        "short-vowels",
+        "th",
+        "ea",
+        "wr"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "wreath",
+        "relation": "in",
+        "place": "box"
+      },
+      "wrong": [
+        {
+          "from": "wreath",
+          "to": "wheel",
+          "picture": {
+            "kind": "scene",
+            "who": "wheel",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "wreath",
+          "to": "leaf",
+          "picture": {
+            "kind": "scene",
+            "who": "leaf",
+            "relation": "in",
+            "place": "box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "bag",
+          "picture": {
+            "kind": "scene",
+            "who": "wreath",
+            "relation": "in",
+            "place": "bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wr-9",
+      "approval": "approved",
+      "text": "The teacher can wrap the gift.",
+      "pattern": "wr",
+      "patternWords": [
+        "wrap"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch",
+        "end-blends",
+        "ea",
+        "tiger",
+        "er_est",
+        "er_who",
+        "wr"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "teacher-can-wrap-gift"
+      },
+      "wrong": [
+        {
+          "from": "teacher",
+          "to": "wren",
+          "picture": {
+            "kind": "drawn",
+            "id": "wren-can-wrap-gift"
+          }
+        },
+        {
+          "from": "wrap",
+          "to": "find",
+          "picture": {
+            "kind": "drawn",
+            "id": "teacher-can-find-gift"
+          }
+        },
+        {
+          "from": "gift",
+          "to": "bike",
+          "picture": {
+            "kind": "drawn",
+            "id": "teacher-can-wrap-bike"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wr-10",
+      "approval": "approved",
+      "text": "The wren can write a letter to the doctor.",
+      "pattern": "wr",
+      "patternWords": [
+        "wren",
+        "write"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "i_e",
+        "er",
+        "rabbit",
+        "er_end",
+        "wr"
+      ],
+      "trickyWords": [
+        "the",
+        "a",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "wren-can-write-letter-to-doctor"
+      },
+      "wrong": [
+        {
+          "from": "wren",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-write-letter-to-doctor"
+          }
+        },
+        {
+          "from": "write",
+          "to": "throw",
+          "picture": {
+            "kind": "drawn",
+            "id": "wren-can-throw-letter-to-doctor"
+          }
+        },
+        {
+          "from": "doctor",
+          "to": "cook",
+          "picture": {
+            "kind": "drawn",
+            "id": "wren-can-write-letter-to-cook"
+          }
+        }
+      ]
+    }
+  ]
+}

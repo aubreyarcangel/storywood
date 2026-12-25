@@ -122,6 +122,38 @@ for (const { name, ...size } of SCREENS) {
   })
 }
 
+/** A child who is partway through every story, looking at the pictures of its longest page. */
+async function atTheLongestPages(page: Page) {
+  const stories = readdirSync('content/stories')
+    .filter((file) => file !== 'lines.json')
+    .map((file) => JSON.parse(readFileSync(`content/stories/${file}`, 'utf8')) as { id: string; pages: { text: string }[]; trickyWords: string[]; questions: unknown[] })
+  const longest = ({ pages }: { pages: { text: string }[] }) => pages.reduce((best, { text }, i) => (text.length > pages[best]!.text.length ? i : best), 0)
+  const bookmarks = Object.fromEntries(stories.map((story) => {
+    const shape = JSON.stringify([story.pages.map(({ text }) => text), story.trickyWords, story.questions])
+    const session = { storyId: story.id, shape, stage: 'pictures', page: longest(story), readingTo: 'nobody', toTeach: [], helped: [], choices: [], question: 0, misses: [], answers: [], settled: false, heard: false, lookingBack: false, mark: null }
+    return [story.id, session]
+  }))
+  const record = { patterns: {}, sentences: {}, stories: {}, bookmarks, trickyWords: {}, wordsMade: {} }
+  const file = { app: 'storywood', version: 1, current: 'a', children: [{ id: 'a', name: 'Ada', addedOn: '2026-01-01', record }] }
+  await page.addInitScript((text) => localStorage.setItem('storywood', text), JSON.stringify(file))
+  return stories.map(({ id }) => id)
+}
+
+test('the way to the next page is in sight on an iPad, under the longest page of every story', async ({ page }, info) => {
+  test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own size, so once in each engine is enough')
+  // It opens the app once for each story, so each new story takes it a little longer.
+  test.slow()
+  await giveVoice(page)
+  await page.setViewportSize(SCREENS[0]!)
+  for (const id of await atTheLongestPages(page)) {
+    await page.goto(`/?${id}#/story/${id}`)
+    await expect(page.locator('.shows-pictures')).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    const end = await page.getByRole('button', { name: 'Next', exact: true }).evaluate((next) => next.getBoundingClientRect().bottom + scrollY)
+    expect.soft(end, id).toBeLessThanOrEqual(SCREENS[0]!.height)
+  }
+})
+
 test('every lesson name fits its sign, and the longest fits the lesson', async ({ page }, info) => {
   test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own sizes, so once in each engine is enough')
   await giveVoice(page)
@@ -308,6 +340,7 @@ test('after coming back in silence, a letter tile can be dragged again after one
     await page.mouse.up()
   }
   await expect.poll(async () => (await voice.spoken()).at(-1)).toMatch(/hat/)
+  await arrived(page)
   await setHidden(page, true)
   await voice.hang(true)
   await setHidden(page, false)

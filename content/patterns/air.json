@@ -1,0 +1,843 @@
+{
+  "id": "air",
+  "approval": "approved",
+  "waitsFor": "owner",
+  "order": 62,
+  "grade": "2",
+  "label": "air are",
+  "spokenName": "a, i, r, and a, r, e.",
+  "clearing": "vowels-with-r",
+  "example": "chair",
+  "signPicture": "blue-chair",
+  "graphemes": [
+    "air",
+    "are"
+  ],
+  "source": "Spell Book, where the owner approved it, without fairy, dare and scare. New here: airplane, airport, armchair, upstairs, repair, hare, spare, rare, two word pairs, the chains, the starting check and the sentences",
+  "lesson": {
+    "lines": [
+      "a, i, r and a, r, e can both say air: chair, care."
+    ],
+    "words": [
+      "chair",
+      "hair",
+      "care"
+    ]
+  },
+  "ruleBreakers": [
+    "are"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "chair",
+        "letters": "air",
+        "put": "Drag a, i, r into the gap."
+      },
+      {
+        "from": "car",
+        "word": "care",
+        "put": "Drag the e to the end.",
+        "away": "Take the e away."
+      }
+    ],
+    "hint": "a, i, r says air, and so does a, r, e.",
+    "why": {
+      "chair": "It has a, i, r together, and they say air.",
+      "hair": "It has a, i, r together, and they say air.",
+      "fair": "It has a, i, r together, and they say air.",
+      "care": "It has a, r, e together, and they say air.",
+      "chart": "It has a and r together, and they say ar.",
+      "hard": "It has a and r together, and they say ar.",
+      "far": "It has a and r together, and they say ar.",
+      "car": "It has a and r together, and they say ar."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! It has a, r, e, but they say ar. Tap it to hear it.",
+      "words": {
+        "are": [
+          "are"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "air"
+  ],
+  "words": [
+    "air",
+    "hair",
+    "fair",
+    "pair",
+    "chair",
+    "stairs",
+    "airport",
+    "airplane",
+    "armchair",
+    "upstairs",
+    "repair",
+    "care",
+    "share",
+    "square",
+    "hare",
+    "spare",
+    "rare",
+    "compare"
+  ],
+  "pairs": [
+    {
+      "word": "chair",
+      "other": "chart"
+    },
+    {
+      "word": "hair",
+      "other": "hard"
+    },
+    {
+      "word": "fair",
+      "other": "far"
+    },
+    {
+      "word": "care",
+      "other": "car"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "chair",
+        "others": [
+          "chart",
+          "chain",
+          "chat"
+        ]
+      },
+      {
+        "word": "hair",
+        "others": [
+          "hard",
+          "hat",
+          "hay"
+        ]
+      },
+      {
+        "word": "care",
+        "others": [
+          "car",
+          "cake",
+          "card"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "far",
+      "steps": [
+        {
+          "word": "fair",
+          "decoy": "u"
+        },
+        {
+          "word": "hair",
+          "decoy": "v"
+        },
+        {
+          "word": "pair",
+          "decoy": "g"
+        }
+      ]
+    },
+    {
+      "start": "car",
+      "steps": [
+        {
+          "word": "care",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "hare",
+      "steps": [
+        {
+          "word": "share",
+          "decoy": "p"
+        }
+      ]
+    },
+    {
+      "start": "care",
+      "steps": [
+        {
+          "word": "rare",
+          "decoy": "v"
+        },
+        {
+          "word": "hare",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "air",
+      "tiles": [
+        "m",
+        "r",
+        "a",
+        "i"
+      ]
+    },
+    {
+      "word": "chair",
+      "tiles": [
+        "h",
+        "p",
+        "c",
+        "r",
+        "a",
+        "i"
+      ]
+    },
+    {
+      "word": "stairs",
+      "tiles": [
+        "i",
+        "r",
+        "s",
+        "b",
+        "a",
+        "s",
+        "t"
+      ]
+    },
+    {
+      "word": "repair",
+      "tiles": [
+        "m",
+        "a",
+        "r",
+        "p",
+        "i",
+        "r",
+        "e"
+      ]
+    },
+    {
+      "word": "care",
+      "tiles": [
+        "e",
+        "r",
+        "d",
+        "a",
+        "c"
+      ]
+    },
+    {
+      "word": "share",
+      "tiles": [
+        "f",
+        "e",
+        "h",
+        "r",
+        "a",
+        "s"
+      ]
+    },
+    {
+      "word": "square",
+      "tiles": [
+        "r",
+        "s",
+        "a",
+        "e",
+        "u",
+        "q",
+        "p"
+      ]
+    },
+    {
+      "word": "compare",
+      "tiles": [
+        "c",
+        "b",
+        "o",
+        "m",
+        "p",
+        "r",
+        "a",
+        "e"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "air-1",
+      "approval": "approved",
+      "text": "The cat is on the chair.",
+      "pattern": "air",
+      "patternWords": [
+        "chair"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch",
+        "air"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "cat",
+        "relation": "on",
+        "place": "chair"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "cub",
+          "picture": {
+            "kind": "scene",
+            "who": "cub",
+            "relation": "on",
+            "place": "chair"
+          }
+        },
+        {
+          "from": "chair",
+          "to": "chest",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "chest"
+          }
+        },
+        {
+          "from": "chair",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "cat",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "air-2",
+      "approval": "approved",
+      "text": "The hare is on the stairs.",
+      "pattern": "air",
+      "patternWords": [
+        "hare",
+        "stairs"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "s_end",
+        "air"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hare",
+        "relation": "on",
+        "place": "stairs"
+      },
+      "wrong": [
+        {
+          "from": "hare",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "on",
+            "place": "stairs"
+          }
+        },
+        {
+          "from": "hare",
+          "to": "horse",
+          "picture": {
+            "kind": "scene",
+            "who": "horse",
+            "relation": "on",
+            "place": "stairs"
+          }
+        },
+        {
+          "from": "stairs",
+          "to": "stone",
+          "picture": {
+            "kind": "scene",
+            "who": "hare",
+            "relation": "on",
+            "place": "stone"
+          }
+        }
+      ]
+    },
+    {
+      "id": "air-3",
+      "approval": "approved",
+      "text": "The hare has a clock.",
+      "pattern": "air",
+      "patternWords": [
+        "hare"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "air"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hare",
+        "relation": "has",
+        "place": "clock"
+      },
+      "wrong": [
+        {
+          "from": "hare",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "clock"
+          }
+        },
+        {
+          "from": "hare",
+          "to": "frog",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "has",
+            "place": "clock"
+          }
+        },
+        {
+          "from": "clock",
+          "to": "block",
+          "picture": {
+            "kind": "scene",
+            "who": "hare",
+            "relation": "has",
+            "place": "block"
+          }
+        }
+      ]
+    },
+    {
+      "id": "air-4",
+      "approval": "approved",
+      "text": "The pig is on the stairs.",
+      "pattern": "air",
+      "patternWords": [
+        "stairs"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "s_end",
+        "air"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "on",
+        "place": "stairs"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "puppy",
+          "picture": {
+            "kind": "scene",
+            "who": "puppy",
+            "relation": "on",
+            "place": "stairs"
+          }
+        },
+        {
+          "from": "stairs",
+          "to": "stage",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "stage"
+          }
+        },
+        {
+          "from": "stairs",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "air-5",
+      "approval": "approved",
+      "text": "The hat is on the chair.",
+      "pattern": "air",
+      "patternWords": [
+        "chair"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch",
+        "air"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hat",
+        "relation": "on",
+        "place": "chair"
+      },
+      "wrong": [
+        {
+          "from": "hat",
+          "to": "jam",
+          "picture": {
+            "kind": "scene",
+            "who": "jam",
+            "relation": "on",
+            "place": "chair"
+          }
+        },
+        {
+          "from": "chair",
+          "to": "chest",
+          "picture": {
+            "kind": "scene",
+            "who": "hat",
+            "relation": "on",
+            "place": "chest"
+          }
+        },
+        {
+          "from": "chair",
+          "to": "box",
+          "picture": {
+            "kind": "scene",
+            "who": "hat",
+            "relation": "on",
+            "place": "box"
+          }
+        }
+      ]
+    },
+    {
+      "id": "air-6",
+      "approval": "approved",
+      "text": "The hare is in the airplane.",
+      "pattern": "air",
+      "patternWords": [
+        "hare",
+        "airplane"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "joined",
+        "air"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hare",
+        "relation": "in",
+        "place": "airplane"
+      },
+      "wrong": [
+        {
+          "from": "hare",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "in",
+            "place": "airplane"
+          }
+        },
+        {
+          "from": "hare",
+          "to": "fox",
+          "picture": {
+            "kind": "scene",
+            "who": "fox",
+            "relation": "in",
+            "place": "airplane"
+          }
+        },
+        {
+          "from": "airplane",
+          "to": "train",
+          "picture": {
+            "kind": "scene",
+            "who": "hare",
+            "relation": "in",
+            "place": "train"
+          }
+        }
+      ]
+    },
+    {
+      "id": "air-7",
+      "approval": "approved",
+      "text": "The hare has a red chair.",
+      "pattern": "air",
+      "patternWords": [
+        "hare",
+        "chair"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "air"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hare",
+        "relation": "has",
+        "place": "red-chair"
+      },
+      "wrong": [
+        {
+          "from": "hare",
+          "to": "hen",
+          "picture": {
+            "kind": "scene",
+            "who": "hen",
+            "relation": "has",
+            "place": "red-chair"
+          }
+        },
+        {
+          "from": "red",
+          "to": "blue",
+          "picture": {
+            "kind": "scene",
+            "who": "hare",
+            "relation": "has",
+            "place": "blue-chair"
+          }
+        },
+        {
+          "from": "chair",
+          "to": "cart",
+          "picture": {
+            "kind": "scene",
+            "who": "hare",
+            "relation": "has",
+            "place": "red-cart"
+          }
+        }
+      ]
+    },
+    {
+      "id": "air-8",
+      "approval": "approved",
+      "text": "The red square is on the book.",
+      "pattern": "air",
+      "patternWords": [
+        "square"
+      ],
+      "needs": [
+        "short-vowels",
+        "qu",
+        "oobook",
+        "air"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "red-square",
+        "relation": "on",
+        "place": "blue-book"
+      },
+      "wrong": [
+        {
+          "from": "red",
+          "to": "blue",
+          "picture": {
+            "kind": "scene",
+            "who": "blue-square",
+            "relation": "on",
+            "place": "blue-book"
+          }
+        },
+        {
+          "from": "square",
+          "to": "ball",
+          "picture": {
+            "kind": "scene",
+            "who": "red-ball",
+            "relation": "on",
+            "place": "blue-book"
+          }
+        },
+        {
+          "from": "square",
+          "to": "bell",
+          "picture": {
+            "kind": "scene",
+            "who": "red-bell",
+            "relation": "on",
+            "place": "blue-book"
+          }
+        }
+      ]
+    },
+    {
+      "id": "air-9",
+      "approval": "approved",
+      "text": "The hare and the fox share a cake.",
+      "pattern": "air",
+      "patternWords": [
+        "hare",
+        "share"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "a_e",
+        "air"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "hare-and-fox-share-cake"
+      },
+      "wrong": [
+        {
+          "from": "hare",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-and-fox-share-cake"
+          }
+        },
+        {
+          "from": "fox",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "hare-and-frog-share-cake"
+          }
+        },
+        {
+          "from": "cake",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "hare-and-fox-share-kite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "air-10",
+      "approval": "approved",
+      "text": "The horse can brush his hair.",
+      "pattern": "air",
+      "patternWords": [
+        "hair"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "or",
+        "air"
+      ],
+      "trickyWords": [
+        "the",
+        "his"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "horse-can-brush-his-hair"
+      },
+      "wrong": [
+        {
+          "from": "horse",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-brush-his-hair"
+          }
+        },
+        {
+          "from": "brush",
+          "to": "dry",
+          "picture": {
+            "kind": "drawn",
+            "id": "horse-can-dry-his-hair"
+          }
+        },
+        {
+          "from": "hair",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "horse-can-brush-his-hat"
+          }
+        }
+      ]
+    }
+  ]
+}

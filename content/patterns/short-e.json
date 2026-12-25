@@ -533,7 +533,7 @@
         "kind": "scene",
         "who": "wet-dog",
         "relation": "on",
-        "place": "mat"
+        "place": "blue-mat"
       },
       "wrong": [
         {
@@ -543,7 +543,7 @@
             "kind": "scene",
             "who": "red-dog",
             "relation": "on",
-            "place": "mat"
+            "place": "blue-mat"
           }
         },
         {
@@ -553,7 +553,7 @@
             "kind": "scene",
             "who": "wet-cat",
             "relation": "on",
-            "place": "mat"
+            "place": "blue-mat"
           }
         },
         {

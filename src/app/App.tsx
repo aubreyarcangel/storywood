@@ -16,14 +16,13 @@ import { findPattern, patterns } from '../content'
 import { mixLines, showSheets, showsWordBook } from '../content/lines'
 import { checkRound, dayOf, emptyRecord, hasMet, mixFor, opensCheck, suggest, viewPond } from '../record'
 import { ReadingSheets } from '../sheets/ReadingSheets'
-import { Arriving } from '../ui/Arriving'
 import { Clearing } from '../wood/Clearing'
 import { clearingsIn, isClearing } from '../wood/clearings'
 import { GradeButtons } from '../wood/GradeButtons'
 import { catalogShowing, gradesOn } from '../wood/grades'
 import { lanternSpot } from '../wood/lanternSpot'
 import { Wood } from '../wood/Wood'
-import { addressOf, go, goInstead, type Route, useRoute } from './route'
+import { go, goInstead, type Route, useRoute } from './route'
 import { catalog, saving, useSaving } from './saving'
 import { useToday } from './useToday'
 
@@ -31,17 +30,6 @@ const nothingYet = emptyRecord()
 
 export function App() {
   const route = useRoute()
-  const { current } = useSaving()
-  return (
-    <>
-      <Screen route={route} />
-      {/* Choosing a child can open the wood without a new address. Elsewhere a child can be added in the middle of a lesson. */}
-      <Arriving key={`${addressOf(route)} ${route.place === 'wood' ? current?.id : ''}`} />
-    </>
-  )
-}
-
-function Screen({ route }: { route: Route }) {
   const today = useToday()
   const { children, current: child } = useSaving()
   const record = child?.record ?? nothingYet

@@ -1,12 +1,13 @@
 import { useRef, useState, type PointerEvent } from 'react'
+import { useWobble } from './useWobble'
 
 interface Props {
   letters: string
   onChoose: () => void
   /** A wrong tile goes back to its place and stays there. */
   wrong?: boolean
-  /** Wrong for now, but it may be right later in the word. */
-  bounced?: boolean
+  /** Wrong for now, but it may be right later in the word. The number of the miss, so that it wobbles again when it is tried again. */
+  bounced?: number
   /** The right one, shown after a miss. */
   hinted?: boolean
   /** It has landed on the board, so its place is empty. */
@@ -19,10 +20,11 @@ interface Props {
 export const DRAG_STARTS_AT = 8
 
 /** A wooden letter. A child can tap it, or drag it onto the element marked `data-drop`, or off it. */
-export function Tile({ letters, onChoose, wrong = false, bounced = false, hinted = false, gone = false, comesOff = false }: Props) {
+export function Tile({ letters, onChoose, wrong = false, bounced = 0, hinted = false, gone = false, comesOff = false }: Props) {
   const from = useRef<{ x: number; y: number } | null>(null)
   const dragged = useRef(false)
   const [offset, setOffset] = useState<{ x: number; y: number } | null>(null)
+  const tile = useWobble(bounced)
 
   function press(event: PointerEvent<HTMLButtonElement>) {
     if (!event.isPrimary || event.button !== 0) return
@@ -53,10 +55,11 @@ export function Tile({ letters, onChoose, wrong = false, bounced = false, hinted
 
   return (
     <button
+      ref={tile}
       type="button"
       className="tile reading"
       data-wrong={wrong || undefined}
-      data-bounced={bounced || undefined}
+      data-bounced={bounced > 0 || undefined}
       data-hinted={hinted || undefined}
       data-gone={gone || undefined}
       data-dragging={offset !== null || undefined}

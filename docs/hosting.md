@@ -13,7 +13,7 @@ Storywood is hosted on Vercel. `vercel.json` holds every setting, so there is no
 - `npm run drafts` prints what the live site leaves out and what stops it. Draft patterns, sentences, stories, close
   words, picture pieces, building sentences, tricky words coming back, the mix, the word book, reading sheets, the cheers and the `teaching` in a pattern (with `lesson-lines.json`) are left out, and so is an approved pattern marked `waitsFor`, every pattern after one that is not ready, and a story that uses a pattern that is left out. Other buttons and spoken lines cannot be, so while one of those files is a draft, no
   pattern is ready, or a live pattern has no approved sentence or is in a clearing whose name is a draft (`content/new-clearing-names.json`), the live build stops with a message. Vercel then keeps
-  showing the version before it. `scripts/drafts.ts` holds the rule.
+  showing the version before it. `src/content/ready.ts` and `src/content/live.ts` hold the rule for the site, `scripts/drafts.ts` reports on it, and `live.test.ts` fails when the two differ. A new file that the live site can do without goes on the list in `ready.ts`, and into `optional.ts`.
 - The check knows only about words. Pictures and recordings have no `approval`, so ask the owner about those.
 
 ## The address is for keeps
@@ -30,6 +30,12 @@ Storywood is added again. Save a backup before removing it, because removing it 
 The browser and the home screen keep separate progress, so the first screen asks a grown-up to add Storywood to the home screen
 before play starts.
 
+## When someone shares the link
+
+The `og:` tags in `index.html` give the title, description and picture that a message or a post shows. The owner chose all three on 2026-12-24.
+`npm run link-preview` makes the picture. The tags hold the live address in full, so change them if the address ever changes. Apps keep their own copy
+for days, so give a changed picture a new file name.
+
 ## How an update reaches an iPad
 
 - The page is checked with the site every time it opens. Files in `assets/` have a new name in every version, so they are kept.
@@ -37,6 +43,8 @@ before play starts.
   and starts it once the child is in the wood. It never interrupts an activity, and it waits while progress cannot be saved.
 - An update does not touch saved progress. If its shape changes, raise `VERSION` in `src/record/saved-file.ts` and teach
   `readFile` the older shape in the same change. Never rename the `storywood` key.
+- `src/app/older-saves/` holds what the live app of an earlier day saved for made-up children. `older-saves.test.ts` opens each in the app as it is now, and fails
+  if anything is lost, reset or newly called known. Add a set after a big update, and never change an old one.
 - A part that is only added, such as how tricky words are going, does not raise `VERSION`. An older app opens the file and drops that part when it
   saves, which costs less than refusing the file and saving nothing.
 - Going back to an older version is safe only if `VERSION` did not change. An older app will not open a newer file, though it

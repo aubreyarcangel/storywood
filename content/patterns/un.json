@@ -1,0 +1,931 @@
+{
+  "id": "un",
+  "approval": "approved",
+  "waitsFor": "owner",
+  "order": 74,
+  "grade": "2",
+  "label": "un dis",
+  "spokenName": "un and dis at the start.",
+  "clearing": "long-words",
+  "example": "unlock",
+  "graphemes": [
+    "u n",
+    "d i s"
+  ],
+  "where": "start",
+  "source": "Spell Book, where the owner approved it, two of its pages in one, without unhappy, unlucky, unsafe, unwell, unfit, unclean, unkind, undo, disobey, distrust and disconnect.",
+  "lesson": {
+    "lines": [
+      "un at the start often makes the opposite: lock, unlock.",
+      "dis does too: agree, disagree."
+    ],
+    "words": [
+      "unlock",
+      "unzip",
+      "disagree"
+    ]
+  },
+  "ruleBreakers": [
+    "uncle",
+    "under",
+    "dish"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "lock",
+        "word": "unlock",
+        "put": "Drag u, n to the start.",
+        "away": "Take u, n away."
+      },
+      {
+        "from": "agree",
+        "word": "disagree",
+        "put": "Drag d, i, s to the start."
+      }
+    ],
+    "hint": "Look for a part at the start.",
+    "why": {
+      "unlock": "It has un at the start, then lock.",
+      "unload": "It has un at the start, then load.",
+      "unzip": "It has un at the start.",
+      "zip": "Nothing is added at the start.",
+      "untie": "It has un at the start.",
+      "tie": "Nothing is added at the start.",
+      "dislike": "It has dis at the start.",
+      "like": "Nothing is added at the start."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They start with the same letters, but there is no word part to take off. Tap each word to hear it.",
+      "words": {
+        "uncle": [
+          "un"
+        ],
+        "under": [
+          "un"
+        ],
+        "dish": [
+          "dis"
+        ]
+      }
+    }
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split after the part at the start.",
+        "words": [
+          "unlock",
+          "unpack",
+          "unzip",
+          "unhook",
+          "unwrap",
+          "unfold",
+          "unload",
+          "unplug",
+          "unroll",
+          "untie",
+          "dislike"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "u",
+    "n",
+    "d",
+    "i",
+    "s"
+  ],
+  "words": [
+    "unlock",
+    "unlocked",
+    "unpack",
+    "unzip",
+    "unhook",
+    "unwrap",
+    "unfold",
+    "unfolded",
+    "unload",
+    "unplug",
+    "unroll",
+    "untie",
+    "dislike",
+    "disagree",
+    "disappear"
+  ],
+  "pairs": [
+    {
+      "word": "unlock",
+      "other": "unload"
+    },
+    {
+      "word": "unzip",
+      "other": "zip"
+    },
+    {
+      "word": "untie",
+      "other": "tie"
+    },
+    {
+      "word": "dislike",
+      "other": "like"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "unlock",
+        "others": [
+          "lock",
+          "luck",
+          "lunch"
+        ]
+      },
+      {
+        "word": "untie",
+        "others": [
+          "tie",
+          "tiny",
+          "ten"
+        ]
+      },
+      {
+        "word": "dislike",
+        "others": [
+          "like",
+          "lake",
+          "dish"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "lock",
+      "steps": [
+        {
+          "word": "unlock",
+          "decoy": "dis"
+        }
+      ]
+    },
+    {
+      "start": "pack",
+      "steps": [
+        {
+          "word": "unpack",
+          "decoy": "dis"
+        }
+      ]
+    },
+    {
+      "start": "zip",
+      "steps": [
+        {
+          "word": "unzip",
+          "decoy": "dis"
+        }
+      ]
+    },
+    {
+      "start": "load",
+      "steps": [
+        {
+          "word": "unload",
+          "decoy": "dis"
+        }
+      ]
+    },
+    {
+      "start": "fold",
+      "steps": [
+        {
+          "word": "unfold",
+          "decoy": "dis"
+        }
+      ]
+    },
+    {
+      "start": "agree",
+      "steps": [
+        {
+          "word": "disagree",
+          "decoy": "un"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "unlock",
+      "tiles": [
+        "u",
+        "m",
+        "k",
+        "o",
+        "n",
+        "l",
+        "c"
+      ]
+    },
+    {
+      "word": "unpack",
+      "tiles": [
+        "a",
+        "c",
+        "u",
+        "d",
+        "k",
+        "p",
+        "n"
+      ]
+    },
+    {
+      "word": "unzip",
+      "tiles": [
+        "n",
+        "z",
+        "g",
+        "p",
+        "u",
+        "i"
+      ]
+    },
+    {
+      "word": "unhook",
+      "tiles": [
+        "o",
+        "g",
+        "o",
+        "u",
+        "k",
+        "n",
+        "h"
+      ]
+    },
+    {
+      "word": "unfold",
+      "tiles": [
+        "o",
+        "f",
+        "t",
+        "u",
+        "d",
+        "l",
+        "n"
+      ]
+    },
+    {
+      "word": "unload",
+      "tiles": [
+        "a",
+        "l",
+        "n",
+        "t",
+        "o",
+        "u",
+        "d"
+      ]
+    },
+    {
+      "word": "unplug",
+      "tiles": [
+        "g",
+        "u",
+        "u",
+        "p",
+        "l",
+        "d",
+        "n"
+      ]
+    },
+    {
+      "word": "unroll",
+      "tiles": [
+        "o",
+        "n",
+        "l",
+        "u",
+        "r",
+        "l",
+        "k"
+      ]
+    },
+    {
+      "word": "untie",
+      "tiles": [
+        "p",
+        "n",
+        "u",
+        "e",
+        "i",
+        "t"
+      ]
+    },
+    {
+      "word": "dislike",
+      "tiles": [
+        "s",
+        "g",
+        "l",
+        "e",
+        "d",
+        "k",
+        "i",
+        "i"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "un-1",
+      "approval": "approved",
+      "text": "The unzipped bag is on the bench.",
+      "pattern": "un",
+      "patternWords": [
+        "unzipped"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch",
+        "ed_end",
+        "rabbit",
+        "dbl",
+        "un"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "unzipped-bag",
+        "relation": "on",
+        "place": "bench"
+      },
+      "wrong": [
+        {
+          "from": "unzipped",
+          "to": "zipped",
+          "picture": {
+            "kind": "scene",
+            "who": "zipped-bag",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "bench",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "unzipped-bag",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bench",
+          "to": "desk",
+          "picture": {
+            "kind": "scene",
+            "who": "unzipped-bag",
+            "relation": "on",
+            "place": "desk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "un-2",
+      "approval": "approved",
+      "text": "The unlocked chest is in the cave.",
+      "pattern": "un",
+      "patternWords": [
+        "unlocked"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ck",
+        "ch",
+        "end-blends",
+        "ed_end",
+        "rabbit",
+        "un"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "unlocked-chest",
+        "relation": "in",
+        "place": "cave"
+      },
+      "wrong": [
+        {
+          "from": "unlocked",
+          "to": "locked",
+          "picture": {
+            "kind": "scene",
+            "who": "locked-chest",
+            "relation": "in",
+            "place": "cave"
+          }
+        },
+        {
+          "from": "cave",
+          "to": "car",
+          "picture": {
+            "kind": "scene",
+            "who": "unlocked-chest",
+            "relation": "in",
+            "place": "car"
+          }
+        },
+        {
+          "from": "cave",
+          "to": "shed",
+          "picture": {
+            "kind": "scene",
+            "who": "unlocked-chest",
+            "relation": "in",
+            "place": "shed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "un-3",
+      "approval": "approved",
+      "text": "The unwrapped gift is on the bed.",
+      "pattern": "un",
+      "patternWords": [
+        "unwrapped"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "ed_end",
+        "rabbit",
+        "dbl",
+        "wr",
+        "un"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "unwrapped-gift",
+        "relation": "on",
+        "place": "bed"
+      },
+      "wrong": [
+        {
+          "from": "unwrapped",
+          "to": "wrapped",
+          "picture": {
+            "kind": "scene",
+            "who": "gift",
+            "relation": "on",
+            "place": "bed"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "unwrapped-gift",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "bed",
+          "to": "desk",
+          "picture": {
+            "kind": "scene",
+            "who": "unwrapped-gift",
+            "relation": "on",
+            "place": "desk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "un-4",
+      "approval": "approved",
+      "text": "The unfolded quilt is on the couch.",
+      "pattern": "un",
+      "patternWords": [
+        "unfolded"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "ch",
+        "end-blends",
+        "qu",
+        "ed_end",
+        "old",
+        "rabbit",
+        "un"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "unfolded-quilt",
+        "relation": "on",
+        "place": "couch"
+      },
+      "wrong": [
+        {
+          "from": "unfolded",
+          "to": "folded",
+          "picture": {
+            "kind": "scene",
+            "who": "folded-quilt",
+            "relation": "on",
+            "place": "couch"
+          }
+        },
+        {
+          "from": "quilt",
+          "to": "coat",
+          "picture": {
+            "kind": "scene",
+            "who": "coat",
+            "relation": "on",
+            "place": "couch"
+          }
+        },
+        {
+          "from": "couch",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "unfolded-quilt",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "un-5",
+      "approval": "approved",
+      "text": "The unplugged lamp is on the desk.",
+      "pattern": "un",
+      "patternWords": [
+        "unplugged"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "ed_end",
+        "rabbit",
+        "dbl",
+        "un"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "unplugged-lamp",
+        "relation": "on",
+        "place": "desk"
+      },
+      "wrong": [
+        {
+          "from": "unplugged",
+          "to": "plugged",
+          "picture": {
+            "kind": "scene",
+            "who": "plugged-lamp",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "lamp",
+          "to": "fan",
+          "picture": {
+            "kind": "scene",
+            "who": "unplugged-fan",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "desk",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "unplugged-lamp",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "un-6",
+      "approval": "approved",
+      "text": "The unrolled map is on the rug.",
+      "pattern": "un",
+      "patternWords": [
+        "unrolled"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ff",
+        "ed_end",
+        "rabbit",
+        "un"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "unrolled-map",
+        "relation": "on",
+        "place": "rug"
+      },
+      "wrong": [
+        {
+          "from": "unrolled",
+          "to": "rolled",
+          "picture": {
+            "kind": "scene",
+            "who": "rolled-map",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "rug",
+          "to": "desk",
+          "picture": {
+            "kind": "scene",
+            "who": "unrolled-map",
+            "relation": "on",
+            "place": "desk"
+          }
+        },
+        {
+          "from": "rug",
+          "to": "raft",
+          "picture": {
+            "kind": "scene",
+            "who": "unrolled-map",
+            "relation": "on",
+            "place": "raft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "un-7",
+      "approval": "approved",
+      "text": "The pig has an unpeeled orange.",
+      "pattern": "un",
+      "patternWords": [
+        "unpeeled"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ee",
+        "ed_end",
+        "or",
+        "soft_g",
+        "rabbit",
+        "un"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pig",
+        "relation": "has",
+        "place": "orange"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "cow",
+          "picture": {
+            "kind": "scene",
+            "who": "cow",
+            "relation": "has",
+            "place": "orange"
+          }
+        },
+        {
+          "from": "unpeeled",
+          "to": "peeled",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "peeled-orange"
+          }
+        },
+        {
+          "from": "orange",
+          "to": "lemon",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "has",
+            "place": "lemon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "un-8",
+      "approval": "approved",
+      "text": "The unlocked box is in the van.",
+      "pattern": "un",
+      "patternWords": [
+        "unlocked"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "ed_end",
+        "rabbit",
+        "un"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "unlocked-box",
+        "relation": "in",
+        "place": "van"
+      },
+      "wrong": [
+        {
+          "from": "unlocked",
+          "to": "locked",
+          "picture": {
+            "kind": "scene",
+            "who": "locked-box",
+            "relation": "in",
+            "place": "van"
+          }
+        },
+        {
+          "from": "van",
+          "to": "barn",
+          "picture": {
+            "kind": "scene",
+            "who": "unlocked-box",
+            "relation": "in",
+            "place": "barn"
+          }
+        },
+        {
+          "from": "van",
+          "to": "tent",
+          "picture": {
+            "kind": "scene",
+            "who": "unlocked-box",
+            "relation": "in",
+            "place": "tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "un-9",
+      "approval": "approved",
+      "text": "The rabbit can make the coin disappear.",
+      "pattern": "un",
+      "patternWords": [
+        "disappear"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "oi",
+        "rabbit",
+        "ear",
+        "un"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "rabbit-can-make-coin-disappear"
+      },
+      "wrong": [
+        {
+          "from": "rabbit",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-make-coin-disappear"
+          }
+        },
+        {
+          "from": "coin",
+          "to": "corn",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-can-make-corn-disappear"
+          }
+        },
+        {
+          "from": "disappear",
+          "to": "float",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-can-make-coin-float"
+          }
+        }
+      ]
+    },
+    {
+      "id": "un-10",
+      "approval": "approved",
+      "text": "The frog and the cub unpack the bag.",
+      "pattern": "un",
+      "patternWords": [
+        "unpack"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "rabbit",
+        "un"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "frog-and-cub-unpack-bag"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-and-cub-unpack-bag"
+          }
+        },
+        {
+          "from": "unpack",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-and-cub-paint-bag"
+          }
+        },
+        {
+          "from": "bag",
+          "to": "box",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-and-cub-unpack-box"
+          }
+        }
+      ]
+    }
+  ]
+}

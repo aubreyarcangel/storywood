@@ -26,12 +26,13 @@ export function StartingCheck({ report, onLeave }: Omit<ActivityProps, 'record'>
     report({ type: 'starting check finished', found: step.found })
   }
 
-  // Each find is kept at once, because an iPad can close the app without a word.
-  const { length: finds } = step.found
+  // Each certain find is kept at once, because an iPad can close the app without a word. The rest wait for the end, or for
+  // the child to leave, because a later answer can still take them back.
+  const { length: certainFinds } = step.certain
   useEffect(() => {
-    if (finds > 0) report({ type: 'starting check found', found: step.found })
+    if (certainFinds > 0) report({ type: 'starting check found', found: step.certain })
     // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [finds])
+  }, [certainFinds])
 
   useEffect(() => {
     if (!step.done) return
@@ -42,7 +43,7 @@ export function StartingCheck({ report, onLeave }: Omit<ActivityProps, 'record'>
 
   const pattern = step.done ? undefined : findPattern(step.ask)
   return (
-    <main className="screen">
+    <main className="screen is-in-clearing">
       <ClearingBehind clearing="short-vowels" />
       <BackToWood
         onLeave={() => {

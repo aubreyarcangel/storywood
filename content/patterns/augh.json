@@ -1,0 +1,740 @@
+{
+  "id": "augh",
+  "approval": "approved",
+  "waitsFor": "owner",
+  "order": 73,
+  "grade": "2",
+  "label": "augh",
+  "spokenName": "a, u, g, h and o, u, g, h.",
+  "clearing": "gliding-vowels",
+  "example": "taught",
+  "graphemes": [
+    "augh",
+    "ough"
+  ],
+  "source": "Spell Book, where the owner approved it, without caught.",
+  "lesson": {
+    "lines": [
+      "a, u, g, h can say aw: taught.",
+      "o, u, g, h can say aw too: thought."
+    ],
+    "words": [
+      "taught",
+      "thought",
+      "daughter"
+    ]
+  },
+  "ruleBreakers": [
+    "though",
+    "through",
+    "laugh"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "taught",
+        "letters": "augh",
+        "put": "Drag a, u, g, h into the gap."
+      },
+      {
+        "word": "thought",
+        "letters": "ough",
+        "put": "Drag o, u, g, h into the gap."
+      }
+    ],
+    "hint": "a, u, g, h can say aw. So can o, u, g, h.",
+    "why": {
+      "taught": "It has a, u, g, h together, and they say aw.",
+      "tight": "It has i, g, h together, and they say I.",
+      "bought": "It has o, u, g, h together, and they say aw.",
+      "boat": "It has o and a together, and they say oh.",
+      "brought": "It has o, u, g, h together, and they say aw.",
+      "bright": "It has i, g, h together, and they say I.",
+      "thought": "It has o, u, g, h together, and they say aw.",
+      "throat": "It has o and a together, and they say oh."
+    },
+    "breakers": {
+      "line": "Surprise! Rule breakers! They have u, g, h, but they do not say aw. Tap each word to hear it.",
+      "words": {
+        "though": [
+          "ough"
+        ],
+        "through": [
+          "ough"
+        ],
+        "laugh": [
+          "augh"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "aw"
+  ],
+  "words": [
+    "taught",
+    "daughter",
+    "daughters",
+    "granddaughter",
+    "bought",
+    "brought",
+    "thought",
+    "thoughts",
+    "ought"
+  ],
+  "pairs": [
+    {
+      "word": "taught",
+      "other": "tight"
+    },
+    {
+      "word": "bought",
+      "other": "boat"
+    },
+    {
+      "word": "brought",
+      "other": "bright"
+    },
+    {
+      "word": "thought",
+      "other": "throat"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "taught",
+        "others": [
+          "tight",
+          "tent",
+          "toast"
+        ]
+      },
+      {
+        "word": "bought",
+        "others": [
+          "boat",
+          "boot",
+          "bat"
+        ]
+      },
+      {
+        "word": "brought",
+        "others": [
+          "bright",
+          "bring",
+          "broom"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "ought",
+      "steps": [
+        {
+          "word": "bought",
+          "decoy": "m"
+        },
+        {
+          "word": "brought",
+          "decoy": "l"
+        }
+      ]
+    },
+    {
+      "start": "thought",
+      "steps": [
+        {
+          "word": "thoughts",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "daughter",
+      "steps": [
+        {
+          "word": "daughters",
+          "decoy": "p"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "taught",
+      "tiles": [
+        "t",
+        "m",
+        "t",
+        "g",
+        "a",
+        "u",
+        "h"
+      ]
+    },
+    {
+      "word": "bought",
+      "tiles": [
+        "g",
+        "h",
+        "b",
+        "p",
+        "t",
+        "u",
+        "o"
+      ]
+    },
+    {
+      "word": "brought",
+      "tiles": [
+        "g",
+        "r",
+        "b",
+        "o",
+        "d",
+        "u",
+        "h",
+        "t"
+      ]
+    },
+    {
+      "word": "thought",
+      "tiles": [
+        "u",
+        "b",
+        "g",
+        "t",
+        "o",
+        "h",
+        "h",
+        "t"
+      ]
+    },
+    {
+      "word": "ought",
+      "tiles": [
+        "h",
+        "g",
+        "n",
+        "o",
+        "t",
+        "u"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "augh-1",
+      "approval": "approved",
+      "text": "The pig and his daughter have a kite.",
+      "pattern": "augh",
+      "patternWords": [
+        "daughter"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "er",
+        "tiger",
+        "augh"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "his",
+        "have",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-and-daughter-have-kite"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-and-daughter-have-kite"
+          }
+        },
+        {
+          "from": "daughter",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-and-duck-have-kite"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-and-daughter-have-cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-2",
+      "approval": "approved",
+      "text": "The dog brought a ball.",
+      "pattern": "augh",
+      "patternWords": [
+        "brought"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "all",
+        "augh"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-brought-ball"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-brought-ball"
+          }
+        },
+        {
+          "from": "brought",
+          "to": "painted",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-painted-ball"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-brought-hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-3",
+      "approval": "approved",
+      "text": "The cow bought a hat.",
+      "pattern": "augh",
+      "patternWords": [
+        "bought"
+      ],
+      "needs": [
+        "short-a",
+        "ou",
+        "augh"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cow-bought-hat"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-bought-hat"
+          }
+        },
+        {
+          "from": "bought",
+          "to": "painted",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-painted-hat"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-bought-cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-4",
+      "approval": "approved",
+      "text": "The crab brought a drum.",
+      "pattern": "augh",
+      "patternWords": [
+        "brought"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "augh"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "crab",
+        "relation": "has",
+        "place": "drum"
+      },
+      "wrong": [
+        {
+          "from": "crab",
+          "to": "crow",
+          "picture": {
+            "kind": "scene",
+            "who": "crow",
+            "relation": "has",
+            "place": "drum"
+          }
+        },
+        {
+          "from": "drum",
+          "to": "plum",
+          "picture": {
+            "kind": "scene",
+            "who": "crab",
+            "relation": "has",
+            "place": "plum"
+          }
+        },
+        {
+          "from": "brought",
+          "to": "painted",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-painted-drum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-5",
+      "approval": "approved",
+      "text": "The goat thought about the moon.",
+      "pattern": "augh",
+      "patternWords": [
+        "thought"
+      ],
+      "needs": [
+        "ou",
+        "th",
+        "oa",
+        "oo",
+        "a_start",
+        "augh"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-thought-about-moon"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-thought-about-moon"
+          }
+        },
+        {
+          "from": "thought",
+          "to": "sang",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-sang-about-moon"
+          }
+        },
+        {
+          "from": "moon",
+          "to": "star",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-thought-about-star"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-6",
+      "approval": "approved",
+      "text": "The sheep and her daughter sing.",
+      "pattern": "augh",
+      "patternWords": [
+        "daughter"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ng",
+        "ee",
+        "er",
+        "tiger",
+        "augh"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sheep-and-lamb-sing"
+      },
+      "wrong": [
+        {
+          "from": "daughter",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-and-dog-sing"
+          }
+        },
+        {
+          "from": "sheep",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-and-lamb-sing"
+          }
+        },
+        {
+          "from": "sing",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-and-lamb-nap"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-7",
+      "approval": "approved",
+      "text": "The pig bought a lamp.",
+      "pattern": "augh",
+      "patternWords": [
+        "bought"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "augh"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-bought-lamp"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "cub",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-bought-lamp"
+          }
+        },
+        {
+          "from": "bought",
+          "to": "painted",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-painted-lamp"
+          }
+        },
+        {
+          "from": "lamp",
+          "to": "lamb",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-bought-toy-lamb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-8",
+      "approval": "approved",
+      "text": "The owl taught the frogs.",
+      "pattern": "augh",
+      "patternWords": [
+        "taught"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "s_end",
+        "augh"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "owl-taught-frogs"
+      },
+      "wrong": [
+        {
+          "from": "owl",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-taught-frogs"
+          }
+        },
+        {
+          "from": "taught",
+          "to": "tickled",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-tickled-frogs"
+          }
+        },
+        {
+          "from": "frogs",
+          "to": "dogs",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-taught-dogs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-9",
+      "approval": "approved",
+      "text": "The dog brought the doctor a gift.",
+      "pattern": "augh",
+      "patternWords": [
+        "brought"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "rabbit",
+        "er_end",
+        "augh"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-brought-doctor-gift"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-brought-doctor-gift"
+          }
+        },
+        {
+          "from": "brought",
+          "to": "wrapped",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-wrapped-doctor-gift"
+          }
+        },
+        {
+          "from": "gift",
+          "to": "book",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-brought-doctor-book"
+          }
+        }
+      ]
+    },
+    {
+      "id": "augh-10",
+      "approval": "approved",
+      "text": "The dog thought about a bone.",
+      "pattern": "augh",
+      "patternWords": [
+        "thought"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e",
+        "ou",
+        "th",
+        "a_start",
+        "augh"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-thought-about-bone"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-thought-about-bone"
+          }
+        },
+        {
+          "from": "thought",
+          "to": "sang",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-sang-about-bone"
+          }
+        },
+        {
+          "from": "bone",
+          "to": "phone",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-thought-about-phone"
+          }
+        }
+      ]
+    }
+  ]
+}

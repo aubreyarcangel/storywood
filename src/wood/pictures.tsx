@@ -13,9 +13,11 @@ type Picture = keyof typeof sizes
 type Creature =
   | 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl' | 'duck' | 'chick' | 'moth' | 'hedgehog' | 'kingfisher' | 'mule'
   | 'frog' | 'elephant' | 'puffin' | 'camel' | 'skunk' | 'squirrel' | 'whale' | 'wallaby' | 'ducklings' | 'foxes' | 'hippo' | 'bee' | 'seal' | 'snail' | 'goat' | 'crow' | 'starling' | 'red-panda'
+  | 'penguin' | 'parrot' | 'koala' | 'dolphin' | 'chameleon' | 'octopus' | 'kangaroo' | 'armadillo' | 'retriever' | 'panda' | 'sloth' | 'alpaca'
   | 'springbok' | 'nightingale' | 'butterfly' | 'goldfish' | 'shark' | 'stork' | 'boar' | 'turtle' | 'donkey' | 'starfish' | 'moose' | 'woodpecker'
   | 'koi' | 'fawn' | 'walrus' | 'newt' | 'magpie' | 'nuthatch' | 'badger' | 'mice' | 'giraffe' | 'rabbit' | 'tiger' | 'agouti'
   | 'chimp' | 'dog' | 'cub' | 'hen'
+  | 'beetle' | 'otter' | 'glider' | 'ostrich' | 'ponies' | 'beaver' | 'grasshopper' | 'hare' | 'reindeer' | 'swan' | 'gnu' | 'wren'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 const fileOf = (picture: Picture): string => files[`./pictures/${picture}.webp`]!
@@ -138,6 +140,18 @@ export const CREATURES: Record<PatternId, Creature> = {
   ow: 'crow',
   ing_end: 'starling',
   ed_end: 'red-panda',
+  nt: 'penguin',
+  mark: 'parrot',
+  mb: 'koala',
+  ph: 'dolphin',
+  ch_k: 'chameleon',
+  eigh: 'octopus',
+  augh: 'kangaroo',
+  un: 'armadillo',
+  re: 'retriever',
+  ful: 'panda',
+  ly: 'sloth',
+  ness: 'alpaca',
   start3: 'springbok',
   igh: 'nightingale',
   y_eye: 'butterfly',
@@ -162,6 +176,18 @@ export const CREATURES: Record<PatternId, Creature> = {
   rabbit: 'rabbit',
   tiger: 'tiger',
   a_start: 'agouti',
+  le: 'beetle',
+  dbl: 'otter',
+  drop_e: 'glider',
+  er_est: 'ostrich',
+  y_to_i: 'ponies',
+  er_end: 'beaver',
+  er_who: 'grasshopper',
+  air: 'hare',
+  ear: 'reindeer',
+  wa: 'swan',
+  kn: 'gnu',
+  wr: 'wren',
 }
 
 /** A creature's three pictures are drawn to one scale, so its growing shows. */

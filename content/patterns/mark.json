@@ -1,0 +1,794 @@
+{
+  "id": "mark",
+  "approval": "approved",
+  "waitsFor": "owner",
+  "order": 68,
+  "grade": "2",
+  "label": "'ll 's",
+  "spokenName": "The little mark.",
+  "clearing": "long-words",
+  "example": "we'll",
+  "graphemes": [
+    "'m",
+    "'s",
+    "'re",
+    "'ll"
+  ],
+  "source": "Spell Book, where the owner approved it, without she'll.",
+  "lesson": {
+    "lines": [
+      "Two words can join into one. The little mark shows where letters were taken out: we will, we'll."
+    ],
+    "words": [
+      "we'll",
+      "I'm",
+      "he's"
+    ]
+  },
+  "ruleBreakers": [
+    "let's"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "we",
+        "word": "we'll",
+        "put": "Drag the little mark and l, l to the end.",
+        "away": "Take them away."
+      }
+    ],
+    "hint": "The little mark shows where letters were taken out.",
+    "why": {
+      "he's": "It has the little mark: he is.",
+      "he": "It has no little mark. Nothing is added.",
+      "she's": "It has the little mark: she is.",
+      "she": "It has no little mark. Nothing is added.",
+      "we'll": "It has the little mark: we will.",
+      "we": "It has no little mark. Nothing is added.",
+      "I'm": "It has the little mark: I am.",
+      "I": "It has no little mark. Nothing is added."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In let's, the little mark is for the u of us: let us. Tap it to hear it.",
+      "words": {
+        "let's": [
+          "'s"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "m",
+    "s",
+    "z",
+    "r",
+    "l"
+  ],
+  "words": [
+    "I'm",
+    "he's",
+    "she's",
+    "it's",
+    "that's",
+    "we're",
+    "you're",
+    "they're",
+    "I'll",
+    "we'll",
+    "you'll",
+    "they'll"
+  ],
+  "pairs": [
+    {
+      "word": "he's",
+      "other": "he"
+    },
+    {
+      "word": "she's",
+      "other": "she"
+    },
+    {
+      "word": "we'll",
+      "other": "we"
+    },
+    {
+      "word": "I'm",
+      "other": "I"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "he's",
+        "others": [
+          "he",
+          "hen",
+          "hot"
+        ]
+      },
+      {
+        "word": "she's",
+        "others": [
+          "she",
+          "sheep",
+          "shell"
+        ]
+      },
+      {
+        "word": "we'll",
+        "others": [
+          "we",
+          "well",
+          "wall"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "he",
+      "steps": [
+        {
+          "word": "he's",
+          "decoy": "'m"
+        }
+      ]
+    },
+    {
+      "start": "she",
+      "steps": [
+        {
+          "word": "she's",
+          "decoy": "'m"
+        }
+      ]
+    },
+    {
+      "start": "we",
+      "steps": [
+        {
+          "word": "we'll",
+          "decoy": "'m"
+        }
+      ]
+    },
+    {
+      "start": "it",
+      "steps": [
+        {
+          "word": "it's",
+          "decoy": "'m"
+        }
+      ]
+    },
+    {
+      "start": "that",
+      "steps": [
+        {
+          "word": "that's",
+          "decoy": "'m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "I'm",
+      "tiles": [
+        "p",
+        "m",
+        "'",
+        "I"
+      ]
+    },
+    {
+      "word": "he's",
+      "tiles": [
+        "p",
+        "h",
+        "s",
+        "'",
+        "e"
+      ]
+    },
+    {
+      "word": "she's",
+      "tiles": [
+        "h",
+        "e",
+        "d",
+        "s",
+        "s",
+        "'"
+      ]
+    },
+    {
+      "word": "that's",
+      "tiles": [
+        "t",
+        "g",
+        "'",
+        "t",
+        "s",
+        "h",
+        "a"
+      ]
+    },
+    {
+      "word": "I'll",
+      "tiles": [
+        "l",
+        "I",
+        "'",
+        "v",
+        "l"
+      ]
+    },
+    {
+      "word": "we'll",
+      "tiles": [
+        "l",
+        "e",
+        "'",
+        "b",
+        "l",
+        "w"
+      ]
+    },
+    {
+      "word": "you'll",
+      "tiles": [
+        "l",
+        "y",
+        "l",
+        "u",
+        "'",
+        "t",
+        "o"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "mark-1",
+      "approval": "approved",
+      "text": "He's on the bike.",
+      "pattern": "mark",
+      "patternWords": [
+        "he's"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "mark"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "frog",
+        "relation": "on",
+        "place": "bike"
+      },
+      "wrong": [
+        {
+          "from": "he's",
+          "to": "they're",
+          "picture": {
+            "kind": "scene",
+            "who": "ducks",
+            "relation": "on",
+            "place": "bike"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "slide"
+          }
+        },
+        {
+          "from": "bike",
+          "to": "sled",
+          "picture": {
+            "kind": "scene",
+            "who": "frog",
+            "relation": "on",
+            "place": "sled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mark-2",
+      "approval": "approved",
+      "text": "She's in the truck.",
+      "pattern": "mark",
+      "patternWords": [
+        "she's"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ck",
+        "start-blends",
+        "mark"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dog",
+        "relation": "in",
+        "place": "truck"
+      },
+      "wrong": [
+        {
+          "from": "she's",
+          "to": "they're",
+          "picture": {
+            "kind": "scene",
+            "who": "pigs",
+            "relation": "in",
+            "place": "truck"
+          }
+        },
+        {
+          "from": "truck",
+          "to": "van",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "van"
+          }
+        },
+        {
+          "from": "truck",
+          "to": "shop",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "in",
+            "place": "shop"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mark-3",
+      "approval": "approved",
+      "text": "They're on the sled.",
+      "pattern": "mark",
+      "patternWords": [
+        "they're"
+      ],
+      "needs": [
+        "short-vowels",
+        "th",
+        "start-blends",
+        "mark"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "dogs",
+        "relation": "on",
+        "place": "sled"
+      },
+      "wrong": [
+        {
+          "from": "they're",
+          "to": "he's",
+          "picture": {
+            "kind": "scene",
+            "who": "dog",
+            "relation": "on",
+            "place": "sled"
+          }
+        },
+        {
+          "from": "sled",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "dogs",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "sled",
+          "to": "slide",
+          "picture": {
+            "kind": "scene",
+            "who": "dogs",
+            "relation": "on",
+            "place": "slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mark-4",
+      "approval": "approved",
+      "text": "It's on the slide.",
+      "pattern": "mark",
+      "patternWords": [
+        "it's"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "start-blends",
+        "mark"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "kite",
+        "relation": "on",
+        "place": "slide"
+      },
+      "wrong": [
+        {
+          "from": "it's",
+          "to": "they're",
+          "picture": {
+            "kind": "scene",
+            "who": "frogs",
+            "relation": "on",
+            "place": "slide"
+          }
+        },
+        {
+          "from": "slide",
+          "to": "sled",
+          "picture": {
+            "kind": "scene",
+            "who": "kite",
+            "relation": "on",
+            "place": "sled"
+          }
+        },
+        {
+          "from": "slide",
+          "to": "bench",
+          "picture": {
+            "kind": "scene",
+            "who": "kite",
+            "relation": "on",
+            "place": "bench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mark-5",
+      "approval": "approved",
+      "text": "We're in the boat.",
+      "pattern": "mark",
+      "patternWords": [
+        "we're"
+      ],
+      "needs": [
+        "short-vowels",
+        "oa",
+        "mark"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "ducks",
+        "relation": "in",
+        "place": "boat"
+      },
+      "wrong": [
+        {
+          "from": "we're",
+          "to": "he's",
+          "picture": {
+            "kind": "scene",
+            "who": "duck",
+            "relation": "in",
+            "place": "boat"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "bus",
+          "picture": {
+            "kind": "scene",
+            "who": "ducks",
+            "relation": "in",
+            "place": "bus"
+          }
+        },
+        {
+          "from": "boat",
+          "to": "tent",
+          "picture": {
+            "kind": "scene",
+            "who": "ducks",
+            "relation": "in",
+            "place": "tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mark-6",
+      "approval": "approved",
+      "text": "We'll nap in the tent.",
+      "pattern": "mark",
+      "patternWords": [
+        "we'll"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "mark"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "we-nap-in-tent"
+      },
+      "wrong": [
+        {
+          "from": "we'll",
+          "to": "I'll",
+          "picture": {
+            "kind": "drawn",
+            "id": "he-nap-in-tent"
+          }
+        },
+        {
+          "from": "nap",
+          "to": "sing",
+          "picture": {
+            "kind": "drawn",
+            "id": "we-sing-in-tent"
+          }
+        },
+        {
+          "from": "tent",
+          "to": "bus",
+          "picture": {
+            "kind": "drawn",
+            "id": "we-nap-in-bus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mark-7",
+      "approval": "approved",
+      "text": "We'll go down the slide.",
+      "pattern": "mark",
+      "patternWords": [
+        "we'll"
+      ],
+      "needs": [
+        "ou",
+        "i_e",
+        "start-blends",
+        "open",
+        "mark"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "pigs",
+        "relation": "on",
+        "place": "slide"
+      },
+      "wrong": [
+        {
+          "from": "we'll",
+          "to": "I'll",
+          "picture": {
+            "kind": "scene",
+            "who": "pig",
+            "relation": "on",
+            "place": "slide"
+          }
+        },
+        {
+          "from": "slide",
+          "to": "hill",
+          "picture": {
+            "kind": "scene",
+            "who": "pigs",
+            "relation": "on",
+            "place": "hill"
+          }
+        },
+        {
+          "from": "slide",
+          "to": "path",
+          "picture": {
+            "kind": "scene",
+            "who": "pigs",
+            "relation": "on",
+            "place": "path"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mark-8",
+      "approval": "approved",
+      "text": "He's saying hi to the duck.",
+      "pattern": "mark",
+      "patternWords": [
+        "he's"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "open",
+        "ai",
+        "ing_end",
+        "mark"
+      ],
+      "trickyWords": [
+        "to",
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "he-said-hi-to-duck"
+      },
+      "wrong": [
+        {
+          "from": "he's",
+          "to": "they're",
+          "picture": {
+            "kind": "drawn",
+            "id": "they-said-hi-to-duck"
+          }
+        },
+        {
+          "from": "duck",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "he-said-hi-to-frog"
+          }
+        },
+        {
+          "from": "duck",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "he-said-hi-to-hen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mark-9",
+      "approval": "approved",
+      "text": "She's hopping and he's clapping.",
+      "pattern": "mark",
+      "patternWords": [
+        "she's",
+        "he's"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "ing_end",
+        "dbl",
+        "mark"
+      ],
+      "trickyWords": [
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "she-can-hop-and-he-can-clap"
+      },
+      "wrong": [
+        {
+          "from": "she's",
+          "to": "they're",
+          "picture": {
+            "kind": "drawn",
+            "id": "they-can-hop-and-he-can-clap"
+          }
+        },
+        {
+          "from": "hopping",
+          "to": "napping",
+          "picture": {
+            "kind": "drawn",
+            "id": "she-can-nap-and-he-can-clap"
+          }
+        },
+        {
+          "from": "clapping",
+          "to": "singing",
+          "picture": {
+            "kind": "drawn",
+            "id": "she-can-hop-and-he-can-sing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mark-10",
+      "approval": "approved",
+      "text": "She's kicking the ball.",
+      "pattern": "mark",
+      "patternWords": [
+        "she's"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ck",
+        "ff",
+        "all",
+        "ing_end",
+        "mark"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "she-is-kicking-ball"
+      },
+      "wrong": [
+        {
+          "from": "she's",
+          "to": "they're",
+          "picture": {
+            "kind": "drawn",
+            "id": "they-are-kicking-ball"
+          }
+        },
+        {
+          "from": "kicking",
+          "to": "throwing",
+          "picture": {
+            "kind": "drawn",
+            "id": "she-is-throwing-ball"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "she-is-kicking-bell"
+          }
+        }
+      ]
+    }
+  ]
+}
