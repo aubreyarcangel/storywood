@@ -312,14 +312,16 @@ for (const word of new Set(spelled)) {
 }
 // A word spelled one beat at a time has a gap between its beats, so the second is read by itself while it grows.
 const byBeats = load('spelling-by-beats.json');
+for (const word of byBeats.whole) expect(patterns.some((p) => byBeats.lessons.includes(p.id) && p.spelling.some((one) => one.word === word)), `spelling-by-beats.json: nobody spells ${word}`);
 for (const id of byBeats.lessons) {
   const p = patterns.find((one) => one.id === id);
   expect(p?.splitting, `spelling-by-beats.json: ${id} has no words that come apart`);
   const apart = p?.splitting?.groups.flatMap((group) => group.words) ?? [];
   for (const { word, tiles } of p?.spelling ?? []) {
-    if (!apart.includes(word)) continue;
+    if (!apart.includes(word) || byBeats.whole.includes(word)) continue;
     const halves = halvesOf(word);
-    const start = wrongStart(halves[1]);
+    // *Hive* shows the name of an illness before its e goes in.
+    const start = wrongStart(halves[1]) ?? (halves[1].startsWith('hiv') ? 'hiv' : undefined);
     expect(!start, `${id}: spelling ${word} by its beats shows ${start} after the gap`);
     // A beat is asked for alone, so a wrong tile is tried in it alone: a g for the h of *hook*.
     for (const spare of spareTiles(word, tiles)) {

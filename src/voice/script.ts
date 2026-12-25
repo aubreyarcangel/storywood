@@ -63,7 +63,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
       : []),
     ...spelled.flatMap((word) => {
       const halves = halvesToSpell(word, pattern)
-      return halves ? [sayLine(beatLines.first), sayLine(beatLines.next), ...halves.map(({ sounds }) => saySmooth(sounds))] : []
+      return halves ? [sayLine(beatLines.first), sayLine(beatLines.next), ...halves.filter(({ sounds }) => sounds.length > 1).map(({ sounds }) => saySmooth(sounds))] : []
     }),
     ...words.map(smoothly),
     ...(pattern.otherSound?.words.map(({ firstTry }) => saySmooth(firstTry)) ?? []),

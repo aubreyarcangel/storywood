@@ -9,8 +9,9 @@ export function sayHalf({ word, sounds }: Half): Speech[] {
   return canSay(beat) ? [beat] : sounds.map(saySound).filter(canSay)
 }
 
-/** One side of a long word sounded out, and then said. */
+/** One side of a long word sounded out, and then said. A side of one sound, such as the e of *even*, is only said. */
 export function soundsOfHalf(half: Half): Speech[] {
+  if (half.sounds.length === 1) return sayHalf(half)
   const smooth = saySmooth(half.sounds)
   return [...(canSay(smooth) ? [smooth] : half.sounds.map(saySound).filter(canSay)), ...sayHalf(half)]
 }
