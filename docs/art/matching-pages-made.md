@@ -5,3 +5,4 @@
 - the-big-elephant-photo-2.png — OpenAI ImageGen. Reduced the phone corner mark so the curve of the ear shows.
 - the-big-elephant-photo-4.png — OpenAI ImageGen. Darkened the small rounded mark at the lower right of the phone screen.
 - unpack-robot-5.png — OpenAI ImageGen. Placed four boxes and the bag beside the empty truck and unrolled the rug along the path.
+- unpack-robot-6.png — OpenAI ImageGen. Loaded all four boxes beside the blue bag as the robot sets down the rolled rug.
