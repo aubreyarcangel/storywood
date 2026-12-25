@@ -1,9 +1,14 @@
 import { useEffect, useState, type CSSProperties } from 'react'
+import { line } from '../../content/lines'
 import type { Make, Pattern, Word } from '../../content/types'
 import { partsTaught } from '../../content/uses'
 import { HearButton } from '../../ui/HearButton'
 import { Tile } from '../../ui/Tile'
 import { usePrompt } from '../../ui/usePrompt'
+import { sayLine } from '../../voice/speech'
+import { say } from '../../voice/voice'
+import { TwoMoves } from '../questions/TwoMoves'
+import { endingOf, letterOf, twoMovesTo, type TwoMovesFound } from '../questions/twoMoves'
 import { makeTurns, type Turn } from './makeTurns'
 
 interface Props {
@@ -20,11 +25,31 @@ export function MakeStep({ pattern, makes, onMade, onDone }: Props) {
   const turn = turns[at]
   if (!turn) return null
   function finishTurn({ does, make }: Turn) {
-    if (does === 'put') onMade(make.word)
+    if (does === 'put' || does === 'change') onMade(make.word)
     if (at + 1 < turns.length) setAt(at + 1)
     else onDone()
   }
+  const twoMoves = turn.does === 'change' ? twoMovesTo(pattern, turn.make.from, turn.make.word) : undefined
+  if (twoMoves) return <ChangeScreen key={at} says={turn.says} {...twoMoves} onDone={() => finishTurn(turn)} />
   return <TurnScreen key={at} turn={turn} lit={pattern} onDone={() => finishTurn(turn)} />
+}
+
+interface ChangeProps extends TwoMovesFound {
+  says: Turn['says']
+  onDone: () => void
+}
+
+/** The word changes, and then its ending goes on. Only the right two tiles are here, and the next one is lit. */
+function ChangeScreen({ says, move, content, onDone }: ChangeProps) {
+  const [changed, setChanged] = useState(false)
+  // Asked again after the change, it is only what is still to do.
+  const { heard, unheard, ask } = usePrompt(changed ? [sayLine(line('chainAsk', move.word))] : says, false)
+  return (
+    <div className="question">
+      <HearButton onHear={ask} unheard={unheard} />
+      <TwoMoves move={move} tiles={[letterOf(move), endingOf(move)]} heard={heard} shown onMiss={() => void say(sayLine(content.first))} onChanged={() => setChanged(true)} onMade={onDone} />
+    </div>
+  )
 }
 
 function TurnScreen({ turn: { make, does, says }, lit, onDone }: { turn: Turn; lit: Pattern; onDone: () => void }) {

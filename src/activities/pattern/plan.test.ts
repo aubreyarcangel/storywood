@@ -3,7 +3,8 @@ import { allPatterns, allSentences } from '../../content/patterns'
 import type { Word } from '../../content/types'
 import { wordsToMake } from '../../content/made-words'
 import { shuffle, type Shuffle } from '../shuffle'
-import { firstAsking, lastSentence, moveOn, planSteps, stepAfter } from './plan'
+import { makesIn } from './makeTurns'
+import { chosenIn, firstAsking, fittingPlace, lastSentence, moveOn, planSteps, stepAfter } from './plan'
 import { isSpelled, litTile, nextTile, startSpelling, tryTile } from '../questions/spelling'
 
 const [shortA, shortVowels] = allPatterns as [(typeof allPatterns)[0], (typeof allPatterns)[0]]
@@ -97,7 +98,7 @@ describe('one sitting', () => {
   it('goes on with the chains it began with, though their words are made by then', () => {
     const chains = (made: Partial<Parameters<typeof planSteps>[0]>) =>
       planSteps({ pattern: shortA, warmUpFrom: [], sentence, isTaught: () => true, shuffle: inOrder, ...made }).flatMap((step) => (step.kind === 'chain' ? [step.chain] : []))
-    expect(chains({ chosen: [2, 0], toMake: wordsToMake(shortA).map(({ text }) => text) })).toEqual([shortA.chains[2], shortA.chains[0]])
+    expect(chains({ place: { stepsDone: 1, chains: [2, 0] }, toMake: wordsToMake(shortA).map(({ text }) => text) })).toEqual([shortA.chains[2], shortA.chains[0]])
   })
 
   it.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('has asked for every word of %s after a few sittings', (_id, pattern) => {
@@ -105,13 +106,49 @@ describe('one sitting', () => {
     let sittings = 0
     for (; left.length > 0 && sittings < 10; sittings++) {
       const asked = planSteps({ pattern, warmUpFrom: [], sentence: undefined, isTaught: () => true, toMake: left, shuffle }).flatMap((step): readonly { word: Word }[] => {
-        if (step.kind === 'lesson') return pattern.teaching?.makes ?? []
+        if (step.kind === 'lesson') return pattern.squeezing?.lesson ?? makesIn(pattern)
         if (step.kind === 'chain') return step.chain.steps
+        if (step.kind === 'two-moves') return step.words
         return step.kind === 'spelling' ? step.words : []
       })
       left = left.filter((text) => !asked.some(({ word }) => word.text === text))
     }
     expect(left).toEqual([])
+  })
+
+  it('asks for two words that change and two that do not, new ones first, in place of the chains', () => {
+    const doubling = allPatterns.find(({ id }) => id === 'dbl')!
+    const plan = (made: Partial<Parameters<typeof planSteps>[0]>) => planSteps({ pattern: doubling, warmUpFrom: [], sentence, isTaught: () => true, shuffle, ...made })
+    const texts = (steps: ReturnType<typeof plan>) => steps.flatMap((step) => (step.kind === 'two-moves' ? step.words.map(({ word }) => word.text) : []))
+    const steps = plan({ toMake: ['clapping', 'hugging'] })
+    const stay = doubling.twoMoves!.words.filter(({ spare }) => spare).map(({ word }) => word.text)
+    expect(texts(steps)).toEqual(expect.arrayContaining(['clapping', 'hugging']))
+    expect(texts(steps).filter((text) => stay.includes(text))).toHaveLength(2)
+    expect(texts(steps)).toHaveLength(4)
+    expect(steps.map(({ kind }) => kind)).toEqual(['lesson', 'pair', 'two-moves', 'read', 'spelling', 'rule-breakers', 'sentence'])
+    // A child who comes back the same day goes on with the same words, though they are made by then.
+    expect(texts(plan({ place: { stepsDone: 1, twoMoves: [2, 1, 0, 3] }, toMake: ['clapping'] }))).toEqual(['running', 'jumping', 'hopping', 'helping'])
+  })
+
+  it('starts again after the lesson when a place was saved with chains and there are two moves now, or the reverse', () => {
+    const doubling = allPatterns.find(({ id }) => id === 'dbl')!
+    const { twoMoves: _, ...inOneMove } = doubling
+    const saved = (pattern: typeof doubling) => ({ stepsDone: 3, misses: { pair: 1, chain: 0 }, ...chosenIn(pattern, planSteps({ pattern, warmUpFrom: [], sentence, isTaught: () => true, shuffle })) })
+    for (const pattern of [doubling, inOneMove]) {
+      const place = saved(pattern)
+      expect(fittingPlace(pattern, place)).toBe(place)
+    }
+    expect(fittingPlace(doubling, saved(inOneMove))).toEqual({ stepsDone: 0 })
+    expect(fittingPlace(inOneMove, saved(doubling))).toEqual({ stepsDone: 0 })
+    // Saved before chains were kept: still good where there are chains.
+    expect(fittingPlace(inOneMove, { stepsDone: 3 })).toEqual({ stepsDone: 3 })
+    expect(fittingPlace(doubling, undefined)).toBeUndefined()
+  })
+
+  it('keeps the chains of a pattern whose two moves are left out', () => {
+    const { twoMoves: _, ...doubling } = allPatterns.find(({ id }) => id === 'dbl')!
+    expect(kinds({ pattern: doubling })).toEqual(expect.arrayContaining(['chain']))
+    expect(wordsToMake(doubling).map(({ text }) => text)).toContain('flapping')
   })
 
   it('starts with a warm-up once another pattern is met', () => {

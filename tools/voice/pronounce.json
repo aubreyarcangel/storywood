@@ -666,7 +666,8 @@
     "cheered": "after yes",
     "too": "after yes 0.75",
     "unloaded": "after yes",
-    "Her daughter thought and thought. Then she had a plan. She asked Robot to unload the truck.": 0.85
+    "Her daughter thought and thought. Then she had a plan. She asked Robot to unload the truck.": 0.85,
+    "Make they'll.": "after yes 0.85"
   },
   "lines": {
     "Moose looked at his boots. Moose looked at the book. The moose in the book was Moose!": "Moose looked at his boots. Moose looked at the [book](/bʊk/). The moose in the [book](/bʊk/) was Moose!",
@@ -1259,6 +1260,7 @@
     "It ends with n't: did not.": "It ends with [n't](/ˈʌnt/): did not.",
     "It ends with n't: has not.": "It ends with [n't](/ˈʌnt/): has not.",
     "It ends with n't: cannot.": "It ends with [n't](/ˈʌnt/): cannot.",
+    "Drag the o out of not.": "Drag the [o](/ˈO/) out of [not](/nˈɑt/).",
     "Drag n, the little mark and t to the end.": "Drag [n](/ˈɛn/), the little mark and [t](/tˈi/) to the end.",
     "Drag the little mark and l, l to the end.": "Drag the little mark and [l](/ˈɛl/), [l](/ˈɛl/) to the end.",
     "Surprise! A rule breaker! In let's, the little mark is for the u of us: let us. Tap it to hear it.": "Surprise! A rule breaker! In let's, the little mark is for the [u](/jˈu/) of us: let us. Tap it to hear it.",
@@ -1424,6 +1426,7 @@
     "Double the p, then add i, n, g.": "Double the [p](/pˈi/), then add [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/).",
     "Take p, i, n, g away.": "Take [p](/pˈi/), [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/) away.",
     "Double the t, then add i, n, g.": "Double the [t](/tˈi/), then add [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/).",
+    "Two letters after the short vowel, so don't double. Just add i, n, g.": "Two letters after the short vowel, so don't double. Just add [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/).",
     "Surprise! Rule breakers! x is never doubled. Tap each word to hear it.": "Surprise! Rule breakers! [x](/ˈɛks/) is never doubled. Tap each word to hear it.",
     "A word with magic e drops the e before i, n, g: hope, hoping.": "A word with magic [e](/ˈi/) drops the [e](/ˈi/) before [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/): hope, hoping.",
     "The magic e goes away before i, n, g.": "The magic [e](/ˈi/) goes away before [i](/ˈI/), [n](/ˈɛn/), [g](/ʤˈi/).",
@@ -1535,7 +1538,22 @@
     "ful and less at the end.": "[ful](/fˈʊl/) and [less](/lˈɛs/), at the end.",
     "The e and y together say ay.": "The [e](/ˈi/) and [y](/wˈI/) together say [ay](/ˈA/).",
     "The e and a together say eh.": "The [e](/ˈi/) and [a](/ˈA/) together say {eh}.",
-    "Then Octopus went to hide behind a thin tree, and Chameleon counted to eight.": "Then Octopus went [to](/tˈu/) hide behind a thin tree, and Chameleon counted to eight."
+    "Then Octopus went to hide behind a thin tree, and Chameleon counted to eight.": "Then Octopus went [to](/tˈu/) hide behind a thin tree, and Chameleon counted to eight.",
+    "Make I'm.": "Make [I'm](/ˈIm/).",
+    "Make I'll.": "Make [I'll](/ˈIl/).",
+    "Make we're.": "Make [we're](/wˈɪɹ/).",
+    "Make you're.": "Make [you're](/jˈʊɹ/).",
+    "Make they're.": "Make [they're](/ðˈɛɹ/).",
+    "Make you'll.": "Make [you'll](/jˈul/).",
+    "Make they'll.": "Make [they'll](/ðˈAl/).",
+    "Yes! we're.": "Yes! [we're](/wˈɪɹ/).",
+    "Yes! you're.": "Yes! [you're](/jˈʊɹ/).",
+    "Yes! they're.": "Yes! [they're](/ðˈɛɹ/).",
+    "Yes! they'll.": "Yes! [they'll](/ðˈAl/).",
+    "Drag the letters w and i out of will.": "Drag the letters [w](/dˈʌbəlju/) and [i](/ˈI/) out of [will](/wˈɪl/).",
+    "Drag the letter a out of am.": "Drag the letter [a](/ˈA/) out of [am](/ˈæm/).",
+    "Drag the letter i out of is.": "Drag the letter [i](/ˈI/) out of [is](/ˈɪz/).",
+    "Drag the letter a out of are.": "Drag the letter [a](/ˈA/) out of [are](/ˈɑɹ/)."
   },
   "smooth": {
     "u-n": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.0, "vowel": "ʌ"},

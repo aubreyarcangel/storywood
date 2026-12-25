@@ -76,6 +76,10 @@ export interface Pattern {
   splitting?: Splitting | undefined
   /** The words of `splitting` are spelled one beat at a time. */
   spellsByBeats?: boolean
+  /** Words made in two moves. Missing in a pattern that has none, or where the owner has not approved it yet. */
+  twoMoves?: TwoMoves | undefined
+  /** Words made by squeezing two into one. Missing in a pattern that has none, or where the owner has not approved it yet. */
+  squeezing?: Squeezing | undefined
   /** Words to spell, with their tiles in the order they are laid out. */
   spelling: readonly SpellingWord[]
   /** The sentence that ends the activity. */
@@ -138,6 +142,53 @@ export interface SplitWord {
   word: Word
   /** Where it comes apart, for a child who tapped another place. */
   hint: string
+}
+
+/** Approved apart from the pattern, because it was written after it. Until then each of its words is made in one move. */
+export interface TwoMoves {
+  approval: Approval
+  /** What to do first, for a child who reaches for an ending before the word is ready for it. */
+  first: string
+  /** Why nothing changes, for a child who puts the letter on a word that takes its ending as it is. */
+  stays?: string | undefined
+  /** A word that does not change, made in the lesson after the words that do. */
+  shown?: Make | undefined
+  /** The endings on offer. */
+  endings: readonly string[]
+  words: readonly TwoMoveWord[]
+}
+
+/** A word that changes before its ending goes on: *hop*, *hopp*, *hopping*. Or one that does not, so that the child has to decide: *jump*, *jumping*. */
+export interface TwoMoveWord {
+  from: Word
+  /** For a word that does not change: the letter offered beside the endings all the same. */
+  spare?: string | undefined
+  /** What stands on the board between the two moves: the same as `from` in a word that does not change. The voice never says it. */
+  between: string
+  word: Word
+}
+
+/** Approved apart from the pattern, because it was written after it. */
+export interface Squeezing {
+  approval: Approval
+  /** The rule, after a first miss. The letters are still there, so it says nothing about where the mark is now. */
+  hint: string
+  /** The words made in the lesson. The first one is what the lesson's rule is said about. */
+  lesson: readonly SqueezedWord[]
+  /** Every word that is squeezed wherever a chain asks for it, those of the lesson too. */
+  words: readonly SqueezedWord[]
+}
+
+/** *Isn't*, from *is* and *not*. Letters of the second word come out, and the little mark takes their place. */
+export interface SqueezedWord {
+  word: Word
+  from: readonly [Word, Word]
+  /** The letters that come out, such as the o of *not* or the wi of *will*. They come out together. */
+  out: string
+  /** The place of the first of them in the two words written together, which is also the place of the mark in `word`. */
+  outAt: number
+  /** Tells the child which letters come out. */
+  ask: string
 }
 
 /** Words that break the pattern's rule, such as *come* for magic e, or *ran* for -ed. The child taps each to hear it. */

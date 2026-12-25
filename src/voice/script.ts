@@ -20,12 +20,13 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
   const pairs = pattern.pairs.flatMap((pair) => [pair.word, pair.other])
   const made = pattern.chains.flatMap((chain) => chain.steps.map((step) => step.word))
   const spelled = pattern.spelling.map((spelling) => spelling.word)
-  const { teaching, splitting } = pattern
+  const { teaching, splitting, twoMoves, squeezing } = pattern
   const split = splitting?.words.map(({ word }) => word) ?? []
   const words = [
     pattern.example,
     ...pattern.lesson.words,
     ...(teaching?.makes.flatMap(({ word, from }) => (from ? [from, word] : [word])) ?? []),
+    ...(squeezing?.words.flatMap(({ word, from }) => [...from, word]) ?? []),
     ...pairs,
     ...pattern.chains.map((chain) => chain.start),
     ...made,
@@ -55,6 +56,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
           ...(teaching.breakers ? [sayLine(teaching.breakers.line), ...teaching.breakers.words.map(sayWord)] : []),
         ]
       : []),
+    ...(squeezing ? [...squeezing.words.map(({ ask }) => ask), squeezing.hint].map(sayLine) : []),
     ...(splitting
       ? [
           ...[...Object.values(splittingLines), ...splitting.words.map(({ hint }) => hint)].map(sayLine),
@@ -65,6 +67,13 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
       const halves = halvesToSpell(word, pattern)
       return halves ? [sayLine(beatLines.first), sayLine(beatLines.next), ...halves.filter(({ sounds }) => sounds.length > 1).map(({ sounds }) => saySmooth(sounds))] : []
     }),
+    ...(twoMoves
+      ? [
+          ...[twoMoves.first, ...(twoMoves.stays ? [twoMoves.stays] : []), ...(twoMoves.shown ? [twoMoves.shown.put] : [])].map(sayLine),
+          ...twoMoves.words.flatMap(({ word }) => [about('chainAsk')(word), about('yes')(word)]),
+          ...twoMoves.words.flatMap(({ from, word }) => [from, word]).flatMap(wordAndSounds),
+        ]
+      : []),
     ...words.map(smoothly),
     ...(pattern.otherSound?.words.map(({ firstTry }) => saySmooth(firstTry)) ?? []),
     ...words.flatMap((word) => word.parts.map((part) => saySound(part.sound))),

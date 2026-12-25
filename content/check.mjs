@@ -1,7 +1,7 @@
 // Checks everything in this folder. Run: node content/check.mjs
 import { readFileSync, readdirSync } from 'node:fs';
 import { notAmerican, voiceNotAmerican } from './american.mjs';
-import { badInTiles, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWithLine, wrongWithTry } from './kind-words.mjs';
+import { badInTiles, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from './kind-words.mjs';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
@@ -165,6 +165,9 @@ function spareTiles(word, tiles) {
   return left;
 }
 
+/** Every order that a few tiles can lie in. */
+const anyOrder = (tiles) => (tiles.length < 2 ? [tiles] : tiles.flatMap((one) => anyOrder(tiles.filter((other) => other !== one)).map((rest) => [one, ...rest])));
+
 const taught = new Set('b c d f g h j k l m n p r s t v w x y z ll'.split(' '));
 for (const p of patterns) {
   // A pattern may teach a spelling's other sound too, such as the th of *this* (`th:dh`).
@@ -229,6 +232,57 @@ for (const p of patterns) {
       for (const half of halves) {
         const wrong = wrongWithTry(half, (made) => made in words);
         expect(!wrong, `${p.id}: ${word} comes apart into ${half} (${wrong})`);
+      }
+    }
+  }
+
+  // The word changes, and then its ending goes on: hop, hopp, hopping. A word with a spare letter does not change: jump, jumping.
+  const twoMoveWords = Object.entries(p.twoMoves?.words ?? {});
+  if (p.twoMoves) {
+    const { shown, endings } = p.twoMoves;
+    const stay = twoMoveWords.filter(([, { spare }]) => spare).length;
+    expect(stay >= 2 && twoMoveWords.length - stay >= 2, `${p.id}: words made in two moves need two that change and two that do not, or the letter is always right`);
+    expect(shown && p.twoMoves.words[shown.word]?.spare && p.twoMoves.words[shown.word].from === shown.from && shown.put?.trim() && !shown.away && endings.includes(shown.word.slice(shown.from.length)), `${p.id}: the lesson needs to show one of its words that does not change`);
+  }
+  for (const [word, { from, between = from, spare }] of twoMoveWords) {
+    const { endings, first, stays } = p.twoMoves;
+    const letter = spare ?? [...between].find((one, at) => one !== from[at]);
+    expect(hasParts(word) && hasParts(from), `${p.id}: ${word} or ${from} has no parts`);
+    expect(known(word), `${p.id}: ${word} needs a spelling that is not taught yet`);
+    if (spare) expect(between === from && stays?.trim() && !p.words.includes(word), `${p.id}: ${word} does not change, so it needs a line that says why, nothing in between, and to be no word of the pattern`);
+    else {
+      expect(p.words.includes(word) && first?.trim(), `${p.id}: ${word} is not one of its words, or no line says what to do first`);
+      expect(letter && between.length >= from.length && changes(from, between) === 1, `${p.id}: ${from} to ${between} is not one letter put in or swapped`);
+    }
+    expect(word.startsWith(between) && endings.includes(word.slice(between.length)), `${p.id}: ${between} and an ending on offer do not make ${word}`);
+    expect(endings.length > 1 && !endings.includes(letter), `${p.id}: ${word} needs a wrong ending, and no ending that is its letter`);
+    expect(!wrongWith(between), `${p.id}: ${word} shows ${between} on the way (${wrongWith(between)})`);
+    // The tiles lie in any order. What stands in the finished word is there anyway, as the "gin" of *hugging*.
+    const read = anyOrder([letter, ...endings]).map((row) => badInTiles('', '', row)).find((made) => made && !word.includes(made));
+    expect(!read, `${p.id}: the tiles for ${word} can be read as ${read}`);
+  }
+
+  if (p.squeezing) {
+    const { asks, lesson, words: squeezed } = p.squeezing;
+    const seconds = new Set(Object.values(squeezed).map((from) => from.split(' ')[1]));
+    expect(Object.keys(asks).every((second) => seconds.has(second)), `${p.id}: a word nobody squeezes has a line that asks for its letters`);
+    for (const word of lesson) expect(squeezed[word], `${p.id}: ${word} is squeezed in the lesson, but the two words behind it are missing`);
+    for (const [word, from] of Object.entries(squeezed)) {
+      expect(p.words.includes(word), `${p.id}: ${word} is squeezed, but is not one of its words`);
+      expect(from.split(' ').length === 2 && from.split(' ').every(hasParts), `${p.id}: ${word} needs two words that have parts, not "${from}"`);
+      const [first, second = ''] = from.split(' ');
+      // While a finger holds a letter of the second word away, a child sees what is left, and may read past the space.
+      // Letters that come out together share a tile, as in src/activities/questions/SqueezeBoard.tsx. Those are read past the space too:
+      // *he will* would show a rude word. The owner has read I'll, whose letters without the mark are *ill*.
+      const at = word.indexOf("'") - first.length;
+      const past = at + from.length - word.length;
+      for (let i = 0; i < second.length; i++) {
+        if (i > at && i < past) continue;
+        const left = second.slice(0, i) + second.slice(i === at ? past : i + 1);
+        for (const seen of i === at && word === "I'll" ? [left] : [left, first + left]) {
+          const wrong = wrongWithTry(seen, (made) => made in words);
+          expect(!wrong, `${p.id}: ${from} shows ${seen} while a letter is held away (${wrong})`);
+        }
       }
     }
   }

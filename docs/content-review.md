@@ -13,7 +13,8 @@ not check. `npm run check` catches part of this and proves none of it.
    hear *pen* from *pin* or *ten* from *tin*, which many Americans say the same.
 3. **Taught by then.** Every spelling and tricky word comes earlier in `docs/pattern-order.md`, starting check choices included. No word is
    called a rule breaker when a later lesson teaches its rule.
-4. **True lines.** "That did not make a word" follows only a try that is not a word. *Head* read with a long *e* is *heed*.
+4. **True lines.** "That did not make a word" follows only a try that is not a word. *Head* read with a long *e* is *heed*. A line is true at the
+   moment it is said: "where the o was" waits until the o is gone.
 5. **Pictures match the words**: color, number, and who is where. Someone who has not seen the word can name the picture: a lamp was once
    drawn as a light bulb. *In* shows the thing itself inside: juice was once a carton standing in a glass. The picture on a nest's sign is small, so look at it at phone size. Colors can change what a thing seems to be: a straw
    with red and white stripes looked like a candy cane. What a page shows late, such as boots, is in the earlier pictures too. The choices are easy to tell apart.
@@ -51,7 +52,8 @@ Every new lesson and story also gets this read, by an agent that did not write i
 children in kindergarten to second grade. Read every line aloud in your head: a child hears most of them and never sees them.
 
 1. **The rule is true** for every word in the lesson, and says when it holds: *right after a short a*, *at the end*. Look it up in
-   an American source, such as Reading Universe or UFLI, and give the link.
+   an American source, such as Reading Universe or UFLI, and give the link. A reason for one word must not be true of a word it is
+   beside: "two letters at the end" says nothing about *jump*, because *hop* has two as well.
 2. **A child of five to eight can follow it by ear.** Look for words with a second meaning: "In other words they say ee" sounds like
    "that is to say".
 3. **A rule breaker really breaks the rule.** *Going* is go and ing, two things already taught, so it breaks nothing.

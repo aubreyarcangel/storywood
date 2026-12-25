@@ -1,5 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { MakeStep } from './MakeStep'
+import { makesIn } from './makeTurns'
+import { SqueezeStep } from './SqueezeStep'
 import { line } from '../../content/lines'
 import type { OtherSound, Pattern, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
@@ -17,12 +19,14 @@ interface Props {
 
 /** The child makes the pattern in a word and is told its rule, then hears it in every word before going on. */
 export function LessonStep({ pattern, onMade, onDone }: Props) {
-  const makes = pattern.teaching?.makes ?? []
-  const [made, setMade] = useState(makes.length === 0)
+  const { squeezing } = pattern
+  const makes = makesIn(pattern)
+  const [made, setMade] = useState(makes.length === 0 && !squeezing)
+  if (!made && squeezing) return <SqueezeStep pattern={pattern} squeezing={squeezing} onMade={onMade} onDone={() => setMade(true)} />
   if (!made) return <MakeStep pattern={pattern} makes={makes} onMade={onMade} onDone={() => setMade(true)} />
   const words = pattern.lesson.words.map((word) => ({ word }))
   return (
-    <HearEveryWord says={[...(makes.length === 0 ? pattern.lesson.lines : []), line('lessonTap')]} words={words} lit={pattern} onDone={onDone}>
+    <HearEveryWord says={[...(makes.length === 0 && !squeezing ? pattern.lesson.lines : []), line('lessonTap')]} words={words} lit={pattern} onDone={onDone}>
       <p className="pattern-letters reading" style={{ '--letters': pattern.label.length } as CSSProperties}>
         {pattern.label.replace('_', '\u2009_\u2009')}
       </p>

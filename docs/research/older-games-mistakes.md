@@ -110,11 +110,16 @@ are used here. The notes were read in shortened form, and comments in the code w
 | "That did not make a word" followed a real word: *head* read as *heed* | content 4 |
 | The plot made a wrong answer true too | content 2 |
 | Something seen late in a story was missing from the earlier pictures | content 5 |
+| Two words that become one showed a rude word while a letter of the first was held away: *is not* without its *i* | `content/check.mjs`, and only the second word's letters move, in `e2e/squeeze.spec.ts` |
+| A hint said where the little mark goes while the letter was still there | content 4 |
 | Too much quoted speech | `stories.test.ts` |
 | Children were asked to hear *pen* from *pin* | content 2 |
 | Kings, queens and crowns, which the owner does not want | `kind-words.test.ts` for words, content 1 for pictures |
 | Jobs and roles followed a gender stereotype | content 8 |
 | A pronunciation or a picture was not American | `content/american.mjs`, American 6 and 7 |
+| A question missed, left, and missed again the same day counted as two misses, and the rule breakers were then left out | "each pair once" in `e2e/pattern.spec.ts`, "two questions" in `e2e/squeeze.spec.ts` |
+| The check of what a child sees while squeezing two words skipped the letters that come out, so it could not find a rude word there | `content/check.mjs` reads those too, all but *I'll* |
+| Squeezing *I am*, a child whose first try left only the right letter was never told or shown which one | "help comes after one try" in `e2e/squeeze.spec.ts` |
 | Every nest had the same egg, so a child who could not read the signs could not tell them apart | `eggs.test.ts`, `signs.test.ts` |
 | The word on a nest's sign did not have the sign's letters, so "flag" stood beside "fr cl" | `signs.test.ts` |
 | Juice "in the glass" was a carton standing in a glass, a red bell sat on a green box, and a popcorn tub had red and white stripes | "never puts a red thing in or on a green one" in `src/activities/sentence/sentence.test.ts`, and "Pictures match the words" in `docs/content-review.md` |
@@ -242,3 +247,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A spare letter could make a slur in the second beat of a long word, once that beat was asked for by itself | `check.mjs` tries every spare letter in each beat alone |
 | Taps were ignored until both the word and its first beat had been said, so a child who started at once lost a letter, and the next one counted as a miss | `pattern.spec.ts`, starting before the first beat has been said |
 | Spelling by beats dropped the lesson's rule after a wrong letter everywhere, though in some lessons the rule is what helps, such as l and e saying "ul" | `whyNot.test.ts` says which lessons keep it |
+| Words made in two moves would have asked, in some later checks, only for words that double their letter, so the letter was always right | `check/questions.test.ts`, over 20 checks; `check.mjs` needs two words of each kind |
+| A place saved partway through a lesson would have gone on at the wrong step after an update changed the lesson's steps | `plan.test.ts` |
+| "Two letters at the end, so don't double" is true of *hop* as well, which does double | content review, the American reading specialist's part: is the rule false for a word in the same lesson? |
