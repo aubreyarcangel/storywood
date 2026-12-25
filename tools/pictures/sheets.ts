@@ -24,10 +24,14 @@ export interface PictureSet {
   several?: Readonly<Record<string, Several>>
   /** What the picture named `egg` is dyed into, one for each creature, and the shells of the `-hatching` pictures with it. */
   eggs?: Readonly<Record<string, Egg>>
+  /** Things lifted off the pond they were made on, by the name of the picture with both. That picture itself is not kept. */
+  offWater?: Readonly<Record<string, string>>
   /** Pictures that are kept whole. */
   scenes: readonly string[]
   /** Scenes and cards wider than this are made smaller. */
   sceneWidth: number
+  /** Pictures that also get a small copy, named `<name>-small`, for a screen that shows many at once: which ones, and how wide. */
+  small?: { of: RegExp; width: (full: number) => number }
 }
 
 const woodSheets = {
@@ -140,11 +144,14 @@ export const sets: readonly PictureSet[] = [
     to: 'src/wood/pictures',
     sheets: woodSheets,
     eggs,
+    offWater: { lily: 'pond-lily' },
     scenes: [
       ...['green', 'birch', 'plum', 'autumn', 'blossom', 'fir', 'sand', 'puff'].map((land) => `wood/inside-${land}`),
       'stories/treehouse-room',
     ],
     sceneWidth: 1536,
+    // In the whole wood, on the largest iPad, a creature is drawn at a little under this share of its size.
+    small: { of: /-(hatching|baby|grown)$/, width: (full) => Math.round(full * 0.4) },
   },
   {
     to: 'src/activities/story/pictures',
@@ -167,6 +174,8 @@ export const sets: readonly PictureSet[] = [
       ...pages('the-long-long-scarf', 10),
     ],
     sceneWidth: 1280,
+    // The cover on the shelf, at the sharpest a phone shows it.
+    small: { of: /-1$/, width: () => 540 },
   },
   {
     // The cut-outs that stories and sentences share.

@@ -4,7 +4,7 @@ import type { Story } from '../../content/story'
 import { BackToWood } from '../../ui/BackToWood'
 import { BookIcon } from '../../ui/icons'
 import { MadePicture } from './MadePicture'
-import { pictureOfPage, standIn, thingsOn } from './pictures'
+import { coverOf, standIn, thingsOn } from './pictures'
 import './story.css'
 
 interface Props {
@@ -64,7 +64,7 @@ export function Treehouse({ stories, finished, isReady, onOpen, wordsMade, onWor
           {onShelf.length === 0 && <p className="story-line">{lines.emptyShelf}</p>}
           {onShelf.map((story) => (
             <button key={story.id} type="button" className="shelf-book is-read" onClick={() => onOpen(story)}>
-              <MadePicture className="shelf-cover" src={pictureOfPage(story, 0)} alt="">
+              <MadePicture className="shelf-cover" src={coverOf(story)} alt="">
                 <span className="shelf-picture" aria-hidden="true">
                   {story.pages.flatMap(thingsOn).slice(0, 2).map(standIn).join('')}
                 </span>

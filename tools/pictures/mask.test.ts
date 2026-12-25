@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { backgroundOf, betweenRows, cardsOf, columnsOf, softEdge } from './mask'
+import { backgroundOf, betweenRows, cardsOf, columnsOf, softEdge, thingOnWater } from './mask'
 
 const WIDTH = 200
 const HEIGHT = 80
@@ -66,4 +66,20 @@ test('the edge fades, and nothing is left outside the thing', () => {
   expect(row[1]).toBe(0)
   expect(row.at(-1)).toBe(255)
   expect(row).toEqual([...row].sort((a, b) => a - b))
+})
+
+test('lifts one thing off the water, without the rim or the water', () => {
+  const size = 60
+  const rgba = new Uint8Array(size * size * 4)
+  const paint = (from: number, to: number, color: readonly number[]) => {
+    for (let y = from; y < to; y++) for (let x = from; x < to; x++) rgba.set([...color, 255], (y * size + x) * 4)
+  }
+  paint(4, 56, [120, 120, 120])
+  paint(10, 50, [80, 150, 200])
+  paint(20, 40, [90, 130, 30])
+  // A bit of blue that the leaf closes in is part of it.
+  paint(29, 31, [80, 150, 200])
+  const on = thingOnWater(rgba, size, size)
+  const inside = (x: number, y: number) => x >= 20 && x < 40 && y >= 20 && y < 40
+  expect([...on].every((value, i) => value === (inside(i % size, Math.floor(i / size)) ? 1 : 0))).toBe(true)
 })

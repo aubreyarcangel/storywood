@@ -21,6 +21,9 @@ for (const id of ['short-a', 'ea', 'ing_end', 'joined', 'nt']) test(`a child pla
     await expectReadable(page, name)
   })
   await expect(page.getByRole('heading', { name: 'You did it!' })).toBeVisible()
+  // The word book is where Next was, and the second tap of a double tap would open it.
+  await expect(page.locator('.arriving')).toHaveCount(1)
+  await expect(page.locator('.arriving')).toHaveCount(0)
   await expectReadable(page)
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-${id}-end.png` })
   expect(problems).toEqual([])

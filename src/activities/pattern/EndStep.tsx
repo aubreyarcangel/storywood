@@ -1,5 +1,6 @@
 import type { Pattern } from '../../content/types'
 import { buttons, line, showsWordBook, wordBookLines } from '../../content/lines'
+import { Arriving } from '../../ui/Arriving'
 import { Letters } from '../../ui/Letters'
 import type { ReadingRecord } from '../../record'
 import { WordCount } from '../../ui/WordCount'
@@ -20,6 +21,8 @@ export function EndStep({ pattern, record, onWords, onAgain, onLeave }: Props) {
   usePrompt([sayLine(line('done'))])
   return (
     <div className="question">
+      {/* The word book's button comes up where Next was. */}
+      <Arriving />
       <h1 className="sign done">{line('done')}</h1>
       <p className="end-word">
         <Letters word={pattern.example} lit={pattern} />

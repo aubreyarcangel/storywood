@@ -366,7 +366,10 @@
     "Make mitten.": "after yes 0.75",
     "suit": "after yes 1.0",
     "Yes! mitten.": "after yes 1.0",
-    "age": "after yes 0.75",
+    "age": {
+      "ends": "The word is age.",
+      "speed": 0.8
+    },
     "pitch": "after yes",
     "Make city.": "after yes 0.75",
     "beat/uh-n": "after yes",
@@ -2032,10 +2035,10 @@
       "vowel": "ɪ"
     },
     "t-uu-k": {
-      "speed": 1.05,
-      "held_vowel": 0.34,
-      "vowel": "u",
-      "lower": 1.0
+      "speed": 0.9,
+      "held_vowel": 0.12,
+      "lower": 1.0,
+      "vowel": "ʊ"
     },
     "w-i-n-d-ee": {
       "speed": 0.75,
@@ -2086,10 +2089,10 @@
       "vowel": "ʌ"
     },
     "k-uu-k": {
-      "speed": 1.05,
-      "held_vowel": 0.34,
-      "vowel": "u",
-      "lower": 1.0
+      "speed": 0.75,
+      "held_vowel": 0.12,
+      "lower": 1.15,
+      "vowel": "ʊ"
     },
     "j-e-m": {
       "speed": 0.6,
@@ -2152,8 +2155,9 @@
       "vowel": "ʌ"
     },
     "k-uu-k-ee-z": {
-      "speed": 0.6,
-      "held_vowel": 0.34,
+      "speed": 0.75,
+      "held_vowel": 0.12,
+      "lower": 1.15,
       "vowel": "ʊ"
     },
     "p-u-p-e-t": {
@@ -2181,9 +2185,7 @@
     },
     "w-uu-l": {
       "speed": 0.75,
-      "held_vowel": 0.34,
-      "lower": 1.0,
-      "vowel": "u"
+      "held_vowel": 0.2
     },
     "h-u-ch": {
       "speed": 0.75,
@@ -2240,6 +2242,18 @@
     "s-l-ee-p-ee-n-e-s": {
       "speed": 0.9,
       "held_vowel": 0.35
+    },
+    "k-uu-k-b-uu-k": {
+      "speed": 0.75,
+      "held_vowel": 0.12,
+      "lower": 1.15,
+      "vowel": "ʊ"
+    },
+    "b-uu-k-s": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.15,
+      "vowel": "ʊ"
     }
   }
 }

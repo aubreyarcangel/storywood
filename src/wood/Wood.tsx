@@ -1,11 +1,11 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import type { Route } from '../app/route'
-import type { Pattern } from '../content/types'
-import { type Catalog, type Day, type ReadingRecord, mixFor, viewPattern } from '../record'
+import type { ClearingId, Pattern } from '../content/types'
+import { type Catalog, type Day, type PondView, type ReadingRecord, mixFor, viewPattern } from '../record'
 import { mixLines, placeNames } from '../content/lines'
 import { clearingsIn } from './clearings'
 import { Lantern } from './Lantern'
-import { hasLily, type LanternSpot } from './lanternSpot'
+import type { LanternSpot } from './lanternSpot'
 import { HEIGHT, isCrowded, isTall, lanternSize, mixSize, needsFullWood, seatsFromAbove, standsBy, wholeWood } from './layout'
 import { fetchAhead, GroundArt, MatArt, MixArt, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from './pictures'
 import { Tap } from './Tap'
@@ -19,21 +19,26 @@ interface WoodProps {
   all: readonly Pattern[]
   catalog: Catalog
   record: ReadingRecord
+  pondIn: (clearing: ClearingId) => PondView
   today: Day
   lantern: LanternSpot | undefined
   onGo: (route: Route) => void
 }
 
 /** The whole wood on one screen. The treehouse is there when it has stories. */
-export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: WoodProps) {
+export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, onGo }: WoodProps) {
   const width = useWidth()
   const tall = isTall(width)
   const clearings = useMemo(() => clearingsIn(patterns), [patterns])
-  useEffect(() => fetchAhead(clearings.keys()), [clearings])
   const everyClearing = useMemo(() => clearingsIn(all), [all])
   const full = needsFullWood(everyClearing.keys())
   // Once one is crowded, the tiles would be too small to read from up here, so no clearing shows them, or its pond.
   const bare = [...everyClearing.values()].some((inside) => isCrowded(inside.length))
+  const drawing = useRef<SVGSVGElement>(null)
+  useEffect(() => {
+    const creatures = patterns.map(({ id }) => ({ pattern: id, stage: viewPattern(record, id, today).creature }))
+    return drawing.current ? fetchAhead(drawing.current, clearings.keys(), creatures) : undefined
+  }, [clearings, patterns, record, today])
   const hasStories = catalog.stories.length > 0
   // The same patterns as in the wood, so that a mix has only those whose grades are on.
   const mix = mixFor(record, { patterns, mixes: catalog.mixes }, today) && mixLines
@@ -65,7 +70,7 @@ export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: W
             <MatArt clearing={clearing} />
             {inside.map((pattern, i) => (
               <g key={pattern.id} transform={bare ? seated(i, inside.length) : nestInMiniature(i, inside.length)}>
-                <NestArt pattern={pattern.id} stage={viewPattern(record, pattern.id, today).creature} />
+                <NestArt pattern={pattern.id} stage={viewPattern(record, pattern.id, today).creature} fromAbove />
                 {!bare && (
                   <g transform="translate(0 28)">
                     <TileArt label={pattern.label} />
@@ -75,7 +80,7 @@ export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: W
             ))}
             {!bare && (
               <g transform={inside.length > 1 ? 'translate(14 68) scale(.34)' : 'translate(104 36) scale(.4)'}>
-                <PondArt lily={hasLily(record, catalog, inside)} />
+                <PondArt lilies={pondIn(clearing).lilies} />
               </g>
             )}
           </Tap>
@@ -111,13 +116,13 @@ export function Wood({ patterns, all, catalog, record, today, lantern, onGo }: W
   return (
     <main className="wood">
       <h1 className="visually-hidden">{placeNames.wood}</h1>
-      <svg viewBox={`0 0 ${width} ${HEIGHT}`} className="wood-deep">
+      <svg viewBox={`0 0 ${width} ${HEIGHT}`} className="wood-deep" ref={drawing}>
         <GroundArt width={width} height={HEIGHT} />
         <path d={path} className="wood-path" strokeWidth={tall ? 34 : 46} />
         <path d={path} className="wood-stitches" />
         {standing.map(({ art }) => art)}
-        {lanternAt && <Lantern screen="wood" at={lanternAt} size={lanternSize(radius, tall)} width={width} />}
       </svg>
+      {lanternAt && <Lantern screen="wood" at={lanternAt} size={lanternSize(radius, tall)} width={width} />}
     </main>
   )
 }

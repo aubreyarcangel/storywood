@@ -171,3 +171,44 @@ export function softEdge({ width, height, on }: Mask): Uint8Array {
   for (let i = 0; i < on.length; i++) soft[i] = Math.round(near(trimmed, i).reduce((sum, value, n) => sum + value * weights[n]!, 0) / 16)
   return soft
 }
+
+/** The one thing on blue water: the largest patch with little blue in it that does not reach the pond's rim, and any holes in it. */
+export function thingOnWater(rgba: Uint8Array, width: number, height: number): Uint8Array {
+  const isWater = new Uint8Array(width * height)
+  for (let i = 0; i < isWater.length; i++) {
+    const [red, green, blue] = [rgba[i * 4]!, rgba[i * 4 + 1]!, rgba[i * 4 + 2]!]
+    isWater[i] = blue - Math.max(red, green) > 4 ? 1 : 0
+  }
+  /** Every patch where `isWater` is `value`, each with whether it reaches the edge of the picture or, for the rim, anything see-through. */
+  const patches = (value: number, from: Uint8Array) => {
+    const seen = new Uint8Array(from.length)
+    const found: { at: number[]; reachesEdge: boolean }[] = []
+    for (let start = 0; start < from.length; start++) {
+      if (seen[start] || from[start] !== value) continue
+      const patch = { at: [start], reachesEdge: false }
+      seen[start] = 1
+      for (let next = 0; next < patch.at.length; next++) {
+        const at = patch.at[next]!
+        const x = at % width
+        for (const to of [x > 0 ? at - 1 : -1, x < width - 1 ? at + 1 : -1, at - width, at + width]) {
+          if (to < 0 || to >= from.length || rgba[to * 4 + 3] === 0) patch.reachesEdge = true
+          else if (!seen[to] && from[to] === value) {
+            seen[to] = 1
+            patch.at.push(to)
+          }
+        }
+      }
+      found.push(patch)
+    }
+    return found
+  }
+  const thing = patches(0, isWater)
+    .filter(({ reachesEdge }) => !reachesEdge)
+    .reduce<number[]>((largest, { at }) => (at.length > largest.length ? at : largest), [])
+  const on = new Uint8Array(isWater.length)
+  for (const at of thing) on[at] = 1
+  // What it closes in is part of it. The water around it is the largest patch that is not.
+  const around = patches(0, on).reduce((largest, patch) => (patch.at.length > largest.at.length ? patch : largest))
+  const outside = new Set(around.at)
+  return on.map((_, i) => (outside.has(i) || rgba[i * 4 + 3] === 0 ? 0 : 1))
+}

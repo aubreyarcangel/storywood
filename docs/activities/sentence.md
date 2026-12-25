@@ -56,7 +56,7 @@ word took its place. Words in the wrong order count against no pattern. *the* in
 
 ## Silly sentence
 
-A child can open this at any time, and it is offered after every fifth sentence. It can always be skipped.
+A child can open this at any time, and it is the last step of every set of five sentences, before "You did it!". It can always be skipped.
 
 - The sentence is *The ___ is ___ the ___.* **One blank is asked for at a time** (who, in or on, where), on screen and aloud.
   In Word Magic, showing every blank and every word at once left a child unsure what to do.

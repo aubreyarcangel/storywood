@@ -135,6 +135,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A recording in the list had no file | `clips.test.ts` |
 | *Enjoy*, sounded out, stopped after "en", and its last letters lit in silence | `clips.test.ts` |
 | *Cook*, sounded out, sounded rude to one listener and right to another | voice, "Checking" |
+| *Cook* got the long oo of *moon* to keep it from sounding rude, and *age* sounded like a robot. Software heard both right | `pronounce.test.ts` for the oo; voice, "Checking" |
 
 ### iPad
 
@@ -155,11 +156,16 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A long lesson name ran off the screen of a phone, touched the next sign on an iPad, and broke in two in its lesson | `ipad.spec.ts` |
 | A double tap on Back or "To the treehouse" went through to the next screen, and one turned off kindergarten. The same could happen after choosing a name | `app.spec.ts` |
 | The guard against double taps covered the screen again in the middle of a first lesson, because a child was added then | `pattern.spec.ts`, "a child drags the e" |
+| Sentences went on forever, though Word Magic stopped after ten | `sets.spec.ts`, screen 10 |
+| A child who had read everything got the same five sentences on every visit that day | `sets.spec.ts` |
+| Leaving a screen crashed the app, because an effect returned what `scrollTo` gives back | `sets.spec.ts` |
 | Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
 | Trees hid the nests at the edges of a full clearing | `layout.test.ts` |
 | New lessons were not listed with the ones they look like, so a mix never asked about them side by side | `questions.test.ts` |
 | Hearing a question again in the middle of a word left its letters lit | `pattern.spec.ts` |
 | The thread around *jumping* crossed the tails of its letters at the end of a lesson | `pattern.spec.ts` |
+| The first screen fetched large pictures it showed small, and pictures for other screens at the same time, so it would have become slow with every lesson | `speed.spec.ts`, `small.test.ts` |
+| The lantern's glow was part of the wood's drawing, so all of it was painted again many times a second | `speed.spec.ts` |
 
 ### Building and saving
 
@@ -168,6 +174,11 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Joining two copies of a child's progress dropped a miss, or a practice that misreading asked for | `tricky-words.test.ts` for words, `parts.test.ts` for patterns, checked or misread |
 | Reading first allowed four checks in a row | `offer.test.ts` |
 | Lessons 43 to 54 would have gone live while 31 to 42 still waited for pictures | `content.test.ts`, `drafts.test.ts` |
+| The check on what goes live and the site itself held the same rule twice, and could disagree | both use `ready.ts`; `content.test.ts`, `drafts.test.ts` |
+| "The bug is on the string" offered a bee, which is a bug, as a wrong picture | `sentence.test.ts` |
+| An animal was redrawn in another color after its egg was dyed, and the shell's dye covered its hoof | content 5, hatching, baby and grown side by side, enlarged |
+| A double tap on the last Next of a lesson opened the word book and skipped "You did it!" | `pattern.spec.ts` |
+| After two branches were joined, the wood kept small copies of a boar that had been redrawn in another color | `small.test.ts` |
 | Two finished stories would have gone live before the lessons that teach their words | `stories.test.ts`, `drafts.test.ts` |
 | Two story pictures had an arm with no body and a pig with three front legs | content 5, hands and feet, enlarged |
 | GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
@@ -175,3 +186,9 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Grass that two animals held out ran across a sheep's mouth, and looked like a tie over it. A pig slept in a car on a road, as if it were driving | "Pictures match the words" in `docs/content-review.md` |
 | A hatching magpie looked like a crow, and a hatching fawn was grayer than when grown | "Pictures match the words" in `docs/content-review.md` |
 | Safari's engine crashed in tests when a recording was loaded and dropped at once | `fakeVoice.ts` loads none |
+| A story paused before its words changed went on without teaching its new tricky word | `story/session.test.ts` |
+| The way on after a finished silly sentence was below the edge of a small phone | `sets.spec.ts` |
+| Joining a backup forgot which sentences were read last that day, so the same ones came again | `merge.test.ts` |
+| A creature whose full picture could not be fetched would have gone blank, though its small copy was there | `speed.spec.ts` |
+| Eyes were lost and scraps were left inside rackets and fences when pictures were cut out | content 5 |
+| A test of double taps sent the second one over a second late on a busy machine, and failed now and then | `e2e/tapTwice.ts` counts the time inside the page |

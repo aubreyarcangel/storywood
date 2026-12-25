@@ -14,6 +14,7 @@
     "done": "You did it!"
   },
   "checks": {
+    "startingBegin": "Let's find a good place to start. Some words may be new, and that's okay.",
     "startingDone": "Thank you! Now I know where we can start.",
     "begin": "Show me what you remember!",
     "passed": "You remembered!",

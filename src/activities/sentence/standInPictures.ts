@@ -41,7 +41,7 @@ const EMOJI: Readonly<Record<string, string>> = {
   car: '🚗', star: '⭐', jar: '🫙', barn: '🛖', cart: '🛒', shark: '🦈', scarf: '🧣', yarn: '🧵', bark: '💬', park: '🅿️', farm: '🚜', corn: '🌽', horn: '📯', fork: '🍽️', horse: '🐎', stork: '🦩', fort: '🏛️', porch: '🏡', sort: '🗂️',
   oar: '🛶', board: '🛹', store: '🏬', shore: '🐚', snore: '😴', roar: '📣', bird: '🐦', shirt: '👕', skirt: '🩳', purse: '👛', fern: '🌾', twirl: '🌀', surf: '🌊', turn: '🛞', paint: '🖌️', curl: '➰',
   candy: '🍬', jelly: '🍇', key: '🔑', donkey: '🫏', turkey: '🦃', hockey: '🏒', card: '🃏', silly: '🤪', party: '🎉', cupcake: '🧁', starfish: '🌟', pancake: '🥞', popcorn: '🍿', raincoat: '🧥', backpack: '🎒', sandbox: '⏳', bathtub: '🧼', snowball: '⚪', sunset: '🌇', rainbow: '🌈',
-  moon: '🌙', spoon: '🥄', boot: '👢', broom: '🧹', goose: '🪿', moose: '🫎', roof: '🏘️', pool: '💦', stool: '🪑', sweep: '🧽', room: '🚪', book: '📕', football: '🏈', wood: '🪵', wool: '🐑', cook: '🫎', look: '👀', took: '🫴', cookbook: '📖',
+  moon: '🌙', spoon: '🥄', boot: '👢', broom: '🧹', goose: '🪿', moose: '🫎', roof: '🏘️', pool: '💦', stool: '🪑', sweep: '🧽', room: '🚪', book: '📕', football: '🏈', wood: '🪵', wool: '🐑', cook: '🐷', look: '👀', took: '🫴', cookbook: '📖',
   coin: '🪙', toybox: '🗃️', toy: '🧸', soil: '🟫', point: '👉', join: '🤝',
   fawn: '🦌', hawk: '🦅', lawn: '🌱', straw: '🥤', shawl: '🧣', yawn: '🥱', draw: '✏️',
   salt: '🧂', walnut: '🌰', chalk: '🖍️', sidewalk: '◻️', beanstalk: '🌿', walk: '🐾', talk: '💬',
