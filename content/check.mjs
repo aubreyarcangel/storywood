@@ -100,6 +100,8 @@ const addedLetter = {
 };
 // After an s, p, t and k are said like b, d and g: *spell* sounds like "sbell".
 const afterS = { p: 'b', t: 'd', k: 'g', c: 'g', ck: 'g' };
+// And between two vowels, where Americans say t and d alike.
+const between = { t: 'd', tt: 'd', d: 't', dd: 't' };
 const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'ness', "n't", "'m", "'s", "'re", "'ll"];
 // Parts that go on the front as one move.
 const beginnings = ['un', 'dis', 're'];
@@ -120,6 +122,9 @@ function alsoRight(word) {
     const [, sound] = part.split(':');
     const spelling = letters(part);
     if (i && letters(parts[i - 1]) === 's' && afterS[spelling]) return [afterS[spelling], ...(soundsLike[spelling] ?? [])];
+    // Between two vowels an American t is a quick d: *eating*, *little*, *party*.
+    const before = i && letters(parts[i - 1]), after = parts[i + 1] && letters(parts[i + 1]);
+    if (between[spelling] && before && after && /[aeiouywr]$/.test(before) && /^([aeiouy]|le)/.test(after)) return [between[spelling], ...(soundsLike[spelling] ?? [])];
     // Many people say *hall* with the o of *doll*.
     if (spelling === 'a' && sound !== 'aw') return [];
     if (spelling === 'ow' && sound === 'oh') return ['e', 'a', 'u'];
@@ -168,7 +173,7 @@ for (const p of patterns) {
     steps.forEach(({ word, decoy }, i) => {
       const before = i ? steps[i - 1].word : start;
       const put = [...word].find((letter, at) => letter !== before[at]);
-      expect(p.choosesSpelling || !((soundsLike[put]?.includes(decoy) || afterS[put] === decoy) && alsoRight(word).includes(decoy)), `${p.id}: ${decoy} could be right by ear in ${word}`);
+      expect(p.choosesSpelling || !((soundsLike[put]?.includes(decoy) || afterS[put] === decoy || between[put] === decoy) && alsoRight(word).includes(decoy)), `${p.id}: ${decoy} could be right by ear in ${word}`);
     });
   }
   for (const { word, others } of p.closeWords?.sets ?? []) {

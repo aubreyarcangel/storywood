@@ -67,7 +67,7 @@ const rude = unscramble(`
   wrex wvmm xvxr xabo xenhg xhag yrfob yhfg anxrq arteb avt avttn avttre ahqr betl cnxv crr cravf cvff cbb cbbc
   cbbs cbea cevpx chor chff chffl dhrre encr ergneq fphz frzra frk funt fung fuvg fuvgr fxnax fynt fyhg fcnm
   fcrez fcvp encvfg fdhnj fhpx grng gneq gvg gvggl genzc gheq gjng gjvg intvan jnax juber jbt jbc
-  obaref avtf xyna arterff chgn chgb crqb crqbf fbqbz pyvgf phzf zvatr fzhg ubzbf encrf encre frzraf gheqf int`);
+  obaref avtf xyna arterff chgn chgb crqb crqbf fbqbz pyvgf phzf zvatr fzhg ubzbf encrf encre frzraf gheqf int anqf zvatvat`);
 
 /**
  * Words that are racist, sexist or unkind to any group of people, moved along in the same way. The owner's rule
@@ -216,13 +216,13 @@ export function builtWithSpare(spare, tiles) {
   return [...rude, ...group, ...drugs].find((word) => word.length > 2 && word.includes(spare) && canBuild(word, tiles));
 }
 
-/** The words above that nobody would call harmless in any order, moved along in the same way. */
+/** The words above that must not be there to find in any order, moved along in the same way. A few are everyday words that are also slurs. */
 export const worst = unscramble(`
   arteb avttre avttn avt fcvp qntb tbbx cnxv puvax pbba xvxr wnc snt snttbg qlxr qvxr ubzb yrfob gneq ergneq genaal tlcfl
   encr encvfg cravf nahf nany frzra fcrez phz pbpx phag qvpx pyvg cevpx chffl gjng gvg jnax cbea fyhg juber frk fuvg fung
   cvff shpx nff penc qnza ovgpu onfgneq zrgu urebva pbpnvar
   avc avcf jbt jbtf uror urro ulzvr tvzc nob nobf zbat yrm fuvgr nefr gubg
-  obare obaref avtf xyna arterff chgn chgb crqb crqbf fbqbz pyvgf phzf zvatr fzhg ubzbf encrf encre frzraf gheq gheqf int qnexvr qvyqb`);
+  obare obaref avtf xyna arterff chgn chgb crqb crqbf fbqbz pyvgf phzf zvatr fzhg ubzbf encrf encre frzraf gheq gheqf int qnexvr qvyqb anqf zvatvat`);
 
 /** Tiles a child would have to leave out before a bad word in a tray counts as far-fetched. */
 const TILES_LEFT = 2;
