@@ -90,7 +90,8 @@ export function SillySentence({ pieces, record, first = '', endsSet = false, onD
 
       <div className="sentence-line">
         {blanks.map(({ blank, word, before }) => (
-          <span key={blank} className="silly-part">
+          // The words move when "Change" comes and goes, so they wait like the way out.
+          <span key={`${blank} ${showing}`} className="silly-part">
             <SoundedWord word={spelledInSentence(before)} shown={before} />
             <span className={`blank ${asking === blank ? 'is-asked' : ''}`}>
               {word ? (
