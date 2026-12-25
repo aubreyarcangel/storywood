@@ -9,6 +9,7 @@ I used OpenAI ImageGen. The tool did not report a model version. I used temporar
 Image generation reached its usage limit on page 6 of The Pink Thing. Resume there. All references were available, including those on the lesson art branch. No changes to the story content were needed.
 
 ## Made again
+- `stories/the-tiny-music-5.png` — Keep four feet planted as the camel gestures with its nose.
 - `stories/the-tiny-music-3.png` — Seat the tiger with one paw at its ear.
 - `stories/the-slow-race-8.png` — Remove the arm from the snail.
 
