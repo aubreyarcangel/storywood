@@ -8,13 +8,13 @@ import { say } from '../../voice/voice'
 import { shuffle } from '../shuffle'
 import { sayYes } from './sayYes'
 import { TwoMoves } from './TwoMoves'
-import { letterOf, type TwoMovesFound } from './twoMoves'
+import { letterOf, type Miss, type TwoMovesFound } from './twoMoves'
 import type { QuestionProps } from './types'
 
 type Props = QuestionProps & TwoMovesFound
 
-/** Change a word, and then put its ending on: *hop*, *hopp*, *hopping*. The two moves are one question. */
-export function TwoMoveQuestion({ move, content: { first, endings }, onAnswer, onSolved, onDone }: Props) {
+/** Change a word, and then put its ending on: *hop*, *hopp*, *hopping*. Or only put its ending on, where it does not change. It is one question either way. */
+export function TwoMoveQuestion({ move, content: { first, stays, endings }, onAnswer, onSolved, onDone }: Props) {
   const { word } = move
   const [tiles] = useState(() => shuffle([letterOf(move), ...endings]))
   const [made, setMade] = useState(false)
@@ -22,10 +22,11 @@ export function TwoMoveQuestion({ move, content: { first, endings }, onAnswer, o
   const board = useRef<HTMLDivElement>(null)
   const { heard, unheard, ask } = usePrompt([sayLine(line('chainAsk', word))], made)
 
-  function miss(why: 'early' | 'wrong') {
+  function miss(why: Miss) {
     if (!missed.current) onAnswer?.('missed')
     missed.current = true
-    void say(...(why === 'early' ? [sayLine(first)] : [sayLine(line('listen')), ...soundsOf(word)]))
+    if (why === 'early') void say(sayLine(first))
+    else void say(...(why === 'extra' && stays ? [sayLine(stays)] : []), sayLine(line('listen')), ...soundsOf(word))
   }
 
   async function finish() {

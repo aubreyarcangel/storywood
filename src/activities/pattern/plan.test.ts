@@ -107,11 +107,29 @@ describe('one sitting', () => {
       const asked = planSteps({ pattern, warmUpFrom: [], sentence: undefined, isTaught: () => true, toMake: left, shuffle }).flatMap((step): readonly { word: Word }[] => {
         if (step.kind === 'lesson') return pattern.teaching?.makes ?? []
         if (step.kind === 'chain') return step.chain.steps
+        if (step.kind === 'two-moves') return step.words
         return step.kind === 'spelling' ? step.words : []
       })
       left = left.filter((text) => !asked.some(({ word }) => word.text === text))
     }
     expect(left).toEqual([])
+  })
+
+  it('asks for two words that change and two that do not, new ones first, in place of the chains', () => {
+    const doubling = allPatterns.find(({ id }) => id === 'dbl')!
+    const plan = (made: Partial<Parameters<typeof planSteps>[0]>) => planSteps({ pattern: doubling, warmUpFrom: [], sentence, isTaught: () => true, shuffle, ...made })
+    const texts = (steps: ReturnType<typeof plan>) => steps.flatMap((step) => (step.kind === 'two-moves' ? step.words.map(({ word }) => word.text) : []))
+    const steps = plan({ toMake: ['clapping', 'hugging'] })
+    expect(texts(steps).sort()).toEqual(['clapping', 'helping', 'hugging', 'jumping'])
+    expect(steps.map(({ kind }) => kind)).toEqual(['lesson', 'pair', 'two-moves', 'read', 'spelling', 'rule-breakers', 'sentence'])
+    // A child who comes back the same day goes on with the same words, though they are made by then.
+    expect(texts(plan({ chosen: [2, 1, 0, 3], toMake: ['clapping'] }))).toEqual(['running', 'jumping', 'hopping', 'helping'])
+  })
+
+  it('keeps the chains of a pattern whose two moves are left out', () => {
+    const { twoMoves: _, ...doubling } = allPatterns.find(({ id }) => id === 'dbl')!
+    expect(kinds({ pattern: doubling })).toEqual(expect.arrayContaining(['chain']))
+    expect(wordsToMake(doubling).map(({ text }) => text)).toContain('flapping')
   })
 
   it('starts with a warm-up once another pattern is met', () => {

@@ -8,6 +8,7 @@ import { pictureOf } from '../pieces/pieces'
 import { PairQuestion } from '../questions/PairQuestion'
 import { SpellingQuestion } from '../questions/SpellingQuestion'
 import { SplitQuestion } from '../questions/SplitQuestion'
+import { TwoMoveQuestion } from '../questions/TwoMoveQuestion'
 import type { ActivityProps } from '../types'
 import { EndStep } from './EndStep'
 import { ChainScreen, EachInTurn, EachQuestion } from './inTurn'
@@ -36,7 +37,10 @@ function Sitting({ pattern, record, report, onLeave, onWords, onAgain }: Props &
   // Planned once, so that what the child does along the way does not change the steps under them.
   const [steps] = useState(() => plan(pattern, record, place?.chains))
   const lessonAt = steps.findIndex(({ kind }) => kind === 'lesson')
-  const chains = steps.flatMap((step) => (step.kind === 'chain' ? pattern.chains.indexOf(step.chain) : []))
+  const chains = steps.flatMap((step) => {
+    if (step.kind === 'two-moves') return step.words.map((word) => pattern.twoMoves!.words.indexOf(word))
+    return step.kind === 'chain' ? pattern.chains.indexOf(step.chain) : []
+  })
   const [at, setAt] = useState(place ? Math.min(lessonAt + 1 + place.stepsDone, steps.length - 1) : 0)
   const misses = useRef<Misses>(place?.misses ?? { pair: 0, chain: 0 })
   const step = steps[at]
@@ -114,6 +118,20 @@ function StepScreen({ step, pattern, onTrickyTaught, onMiss, onMade, onDone }: S
       return <LessonStep pattern={pattern} onMade={onMade} onDone={onDone} />
     case 'chain':
       return <ChainScreen chain={step.chain} pattern={pattern} onMiss={() => onMiss('chain')} onMade={onMade} onDone={onDone} />
+    case 'two-moves':
+      return (
+        <EachInTurn items={step.words} onDone={onDone}>
+          {(move, next) => (
+            <TwoMoveQuestion
+              move={move}
+              content={pattern.twoMoves!}
+              onAnswer={(answer) => answer === 'missed' && onMiss('chain')}
+              onSolved={() => onMade(move.word)}
+              onDone={next}
+            />
+          )}
+        </EachInTurn>
+      )
     case 'read':
       return <ReadStep words={step.words} lit={pattern} onDone={onDone} />
     case 'split':

@@ -145,15 +145,19 @@ export interface TwoMoves {
   approval: Approval
   /** What to do first, for a child who reaches for an ending before the word is ready for it. */
   first: string
+  /** Why nothing changes, for a child who puts the letter on a word that takes its ending as it is. */
+  stays?: string | undefined
   /** The endings on offer. */
   endings: readonly string[]
   words: readonly TwoMoveWord[]
 }
 
-/** A word that changes before its ending goes on: *hop*, *hopp*, *hopping*. */
+/** A word that changes before its ending goes on: *hop*, *hopp*, *hopping*. Or one that does not, so that the child has to decide: *jump*, *jumping*. */
 export interface TwoMoveWord {
   from: Word
-  /** What stands on the board between the two moves. The voice never says it. */
+  /** For a word that does not change: the letter offered beside the endings all the same. */
+  spare?: string | undefined
+  /** What stands on the board between the two moves: the same as `from` in a word that does not change. The voice never says it. */
   between: string
   word: Word
 }

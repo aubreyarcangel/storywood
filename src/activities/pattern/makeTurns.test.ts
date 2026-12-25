@@ -22,7 +22,7 @@ it('makes a word in two moves, with nothing to take off again', () => {
   expect(turns('dbl').slice(0, 3)).toEqual([
     ['change', 'hop', 'Double the p, then add i, n, g.'],
     ['listen', 'hopping', 'One short vowel, then one letter at the end? Double that letter before you add i, n, g or e, d: hop, hopping, hopped.'],
-    ['put', 'sit', 'Double the t, then add i, n, g.'],
+    ['change', 'sit', 'Double the t, then add i, n, g.'],
   ])
 })
 

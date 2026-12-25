@@ -1,10 +1,12 @@
 import type { ChainStep, SpellingWord, Word } from '../../content/types'
 import type { Answer } from '../../record'
+import type { TwoMovesFound } from './twoMoves'
 
 /** What a question asks about. */
 export type Question =
   | { kind: 'pair'; shown: readonly [Word, Word]; asked: Word; why?: string | undefined }
   | { kind: 'chain'; from: Word; step: ChainStep }
+  | ({ kind: 'two moves' } & TwoMovesFound)
   | { kind: 'spelling'; spelling: SpellingWord }
 
 /**

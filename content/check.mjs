@@ -214,22 +214,25 @@ for (const p of patterns) {
     }
   }
 
-  // The word changes, and then its ending goes on: hop, hopp, hopping.
-  for (const [word, { from, between }] of Object.entries(p.twoMoves?.words ?? {})) {
-    const { endings, first } = p.twoMoves;
-    const letter = [...between].find((one, at) => one !== from[at]);
-    expect(first?.trim(), `${p.id}: ${word} needs a line that says what to do first`);
-    expect(p.words.includes(word) && hasParts(from), `${p.id}: ${from} to ${word} is not two words the lesson has`);
-    expect(letter && between.length >= from.length && changes(from, between) === 1, `${p.id}: ${from} to ${between} is not one letter put in or swapped`);
+  // The word changes, and then its ending goes on: hop, hopp, hopping. A word with a spare letter does not change: jump, jumping.
+  const twoMoveWords = Object.entries(p.twoMoves?.words ?? {});
+  if (p.twoMoves) expect(new Set(twoMoveWords.map(([, { spare }]) => Boolean(spare))).size === 2, `${p.id}: words made in two moves need some that do not change beside them, or the letter is always right`);
+  for (const [word, { from, between = from, spare }] of twoMoveWords) {
+    const { endings, first, stays } = p.twoMoves;
+    const letter = spare ?? [...between].find((one, at) => one !== from[at]);
+    expect(hasParts(word) && hasParts(from), `${p.id}: ${word} or ${from} has no parts`);
+    expect(known(word), `${p.id}: ${word} needs a spelling that is not taught yet`);
+    if (spare) expect(between === from && stays?.trim(), `${p.id}: ${word} does not change, so it needs a line that says why, and nothing in between`);
+    else {
+      expect(p.words.includes(word) && first?.trim(), `${p.id}: ${word} is not one of its words, or no line says what to do first`);
+      expect(letter && between.length >= from.length && changes(from, between) === 1, `${p.id}: ${from} to ${between} is not one letter put in or swapped`);
+    }
     expect(word.startsWith(between) && endings.includes(word.slice(between.length)), `${p.id}: ${between} and an ending on offer do not make ${word}`);
     expect(endings.length > 1 && !endings.includes(letter), `${p.id}: ${word} needs a wrong ending, and no ending that is its letter`);
     expect(!wrongWith(between), `${p.id}: ${word} shows ${between} on the way (${wrongWith(between)})`);
-    // The tiles lie in any order.
-    const tiles = [letter, ...endings];
-    const read = anyOrder(tiles).map((row) => badInTiles('', '', row)).find(Boolean);
+    // The tiles lie in any order. What stands in the finished word is there anyway, as the "gin" of *hugging*.
+    const read = anyOrder([letter, ...endings]).map((row) => badInTiles('', '', row)).find((made) => made && !word.includes(made));
     expect(!read, `${p.id}: the tiles for ${word} can be read as ${read}`);
-    const chained = p.chains.some(({ start, steps }) => steps.some((step, i) => step.word === word && (i ? steps[i - 1].word : start) === from));
-    expect(chained, `${p.id}: no chain goes from ${from} to ${word}`);
   }
 
   if (p.teaching) {

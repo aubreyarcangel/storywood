@@ -15,3 +15,12 @@ it.each(allPatterns.map((p) => [p.id, p] as const))('asks a full check on %s, wi
   const again = second!.filter((question) => first!.some((old) => JSON.stringify(old) === JSON.stringify(question)))
   expect(again.map(({ kind }) => kind)).toEqual(SPELLS_ONE_AGAIN.includes(id) ? ['spelling'] : [])
 })
+
+// With only words that double their letter, the letter would always be right.
+it('asks for one word that changes and one that does not, in each of the first checks', () => {
+  const doubling = allPatterns.find(({ id }) => id === 'dbl')!
+  for (const round of [0, 1]) {
+    const changes = checkQuestions(doubling, round).flatMap((question) => (question.kind === 'two moves' ? [!question.move.spare] : []))
+    expect(changes.sort()).toEqual([false, true])
+  }
+})

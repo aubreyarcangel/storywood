@@ -72,6 +72,7 @@
   "twoMoves": {
     "approval": "draft",
     "first": "First, double the last letter.",
+    "stays": "Two letters at the end, so don't double.",
     "endings": [
       "ing",
       "ed"
@@ -80,6 +81,30 @@
       "hopping": {
         "from": "hop",
         "between": "hopp"
+      },
+      "jumping": {
+        "from": "jump",
+        "spare": "p"
+      },
+      "running": {
+        "from": "run",
+        "between": "runn"
+      },
+      "helping": {
+        "from": "help",
+        "spare": "p"
+      },
+      "sitting": {
+        "from": "sit",
+        "between": "sitt"
+      },
+      "clapping": {
+        "from": "clap",
+        "between": "clapp"
+      },
+      "hugging": {
+        "from": "hug",
+        "between": "hugg"
       }
     }
   },

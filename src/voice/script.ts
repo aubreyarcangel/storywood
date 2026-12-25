@@ -61,7 +61,13 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
           ...split.flatMap(halvesOf).map(({ word, sounds }) => (word ? sayWord(word) : sayBeat(sounds))),
         ]
       : []),
-    ...(twoMoves ? [sayLine(twoMoves.first)] : []),
+    ...(twoMoves
+      ? [
+          ...[twoMoves.first, ...(twoMoves.stays ? [twoMoves.stays] : [])].map(sayLine),
+          ...twoMoves.words.flatMap(({ word }) => [about('chainAsk')(word), about('yes')(word)]),
+          ...twoMoves.words.flatMap(({ from, word }) => [from, word]).flatMap(wordAndSounds),
+        ]
+      : []),
     ...words.map(smoothly),
     ...(pattern.otherSound?.words.map(({ firstTry }) => saySmooth(firstTry)) ?? []),
     ...words.flatMap((word) => word.parts.map((part) => saySound(part.sound))),

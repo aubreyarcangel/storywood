@@ -3,7 +3,7 @@ import type { TwoMoveWord } from '../../content/types'
 import { Tile } from '../../ui/Tile'
 import { hush } from '../../voice/voice'
 import { textMove } from './chainMove'
-import { endingOf, letterOf, tryMove } from './twoMoves'
+import { endingOf, letterOf, tryMove, type Miss } from './twoMoves'
 
 interface Props {
   move: TwoMoveWord
@@ -13,7 +13,7 @@ interface Props {
   heard: boolean
   /** In the lesson, where the next tile is always lit. */
   shown?: boolean
-  onMiss: (why: 'early' | 'wrong') => void
+  onMiss: (why: Miss) => void
   onChanged?: () => void
   onMade: () => void
   board?: Ref<HTMLDivElement>
@@ -21,7 +21,8 @@ interface Props {
 
 /** A board where the word changes first, and then its ending goes on. */
 export function TwoMoves({ move, tiles, heard, shown = false, onMiss, onChanged, onMade, board }: Props) {
-  const [changed, setChanged] = useState(false)
+  // A word that does not change is ready for its ending from the start.
+  const [changed, setChanged] = useState(move.spare !== undefined)
   const [made, setMade] = useState(false)
   /** Counted again after the change, so that help with the first move does not go on into the second. */
   const [misses, setMisses] = useState(0)
@@ -88,7 +89,7 @@ export function TwoMoves({ move, tiles, heard, shown = false, onMiss, onChanged,
           <Tile
             key={tile}
             letters={tile}
-            gone={(changed && tile === letter) || (made && tile === ending)}
+            gone={(changed && !move.spare && tile === letter) || (made && tile === ending)}
             bounced={tile === early ? misses : 0}
             wrong={wrong.includes(tile)}
             hinted={heard && tile === next && (shown || misses > 0)}

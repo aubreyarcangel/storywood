@@ -31,8 +31,8 @@ interface WrittenPattern {
   teaching?: WrittenTeaching
   /** Words that come apart, with one hint for all in a group. */
   splitting?: { approval: string; groups: { hint: string; words: string[] }[] }
-  /** Words made in two moves, each with the word before it and what stands on the board in between. */
-  twoMoves?: { approval: string; first: string; endings: string[]; words: Record<string, { from: string; between: string }> }
+  /** Words made in two moves, each with the word before it and what stands on the board in between, or the letter it does not need. */
+  twoMoves?: { approval: string; first: string; stays?: string; endings: string[]; words: Record<string, { from: string; between?: string; spare?: string }> }
   chains: { start: string; steps: { word: string; decoy: string | null }[] }[]
   spelling: { word: string; tiles: string[] }[]
   sentences: { id: string; approval?: string; text: string; needs: string[]; trickyWords: string[]; patternWords: string[]; picture: WrittenPicture; wrong: WrittenWrong[] }[]
@@ -129,8 +129,9 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
     twoMoves: {
       approval: approval(pattern.twoMoves.approval),
       first: pattern.twoMoves.first,
+      stays: pattern.twoMoves.stays,
       endings: pattern.twoMoves.endings,
-      words: Object.entries(pattern.twoMoves.words).map(([text, { from, between }]) => ({ from: spelled(from), between, word: spelled(text) })),
+      words: Object.entries(pattern.twoMoves.words).map(([text, { from, between = from, spare }]) => ({ from: spelled(from), between, spare, word: spelled(text) })),
     },
   }),
   chains: pattern.chains.map(({ start, steps }) => ({

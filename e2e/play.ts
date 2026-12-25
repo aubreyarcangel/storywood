@@ -114,12 +114,14 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
       if (await twoMoves.isVisible()) {
         await lookOnce('two moves')
         const from = (await board.getAttribute('aria-label'))!
-        // Two moves always double the last letter so far.
-        const letter = from.at(-1)!
-        await button(page, letter).click()
-        await expect(twoMoves).toHaveAttribute('aria-label', from + letter)
-        await lookOnce('the second move')
-        await button(page, word.slice(from.length + 1)).click()
+        // *Hopping* has a letter more than *hop* and its ending. *Jumping* does not.
+        const letter = word[from.length] === from.at(-1) ? from.at(-1)! : ''
+        if (letter) {
+          await button(page, letter).click()
+          await expect(twoMoves).toHaveAttribute('aria-label', from + letter)
+          await lookOnce('the second move')
+        }
+        await button(page, word.slice(from.length + letter.length)).click()
       } else if (await board.locator('button').first().isVisible()) {
         await lookOnce('taking a letter away')
         const from = (await board.getAttribute('aria-label'))!

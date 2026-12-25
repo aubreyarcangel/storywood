@@ -579,10 +579,10 @@ for (const [id, words] of [['joined', ['sunset', 'starfish', 'cupcake']], ['dbl'
   await expect(button(page, 'Next')).toBeInViewport({ ratio: 1 })
 })
 
-/** The two moves of lesson 56, with the chain that starts from *hop* first. */
+/** Word building in lesson 56, which always has *hop* first here, then *jump*, *clap* and *help*. */
 async function openTwoMoves(page: Page) {
   const voice = await giveVoice(page)
-  await openAfter(page, 'dbl', 1, undefined, [0, 1])
+  await openAfter(page, 'dbl', 1, undefined, [0, 1, 5, 3])
   await expect(page.locator('[data-two-moves]')).toHaveAttribute('aria-label', 'hop')
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make hopping.')
   await arrived(page)
@@ -602,7 +602,7 @@ test('a child doubles the p, and then puts the ending on', async ({ page }) => {
   await expect(page.locator('.tile:not([data-gone])')).toHaveCount(2)
   await button(page, 'ing').click()
   await expect.poll(voice.spoken).toContain('Yes! hopping.')
-  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make mopping.')
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make jumping.')
   expect(await madeHopping(page)).toBe(true)
   expect(await chainMisses(page)).toBe(0)
 })
@@ -623,7 +623,7 @@ test('an ending tried before the p is doubled goes back, and the voice says what
   await expect(page.locator('.tile[data-hinted]')).toHaveText('ing')
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('hopping')
   await button(page, 'ing').click()
-  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make mopping.')
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make jumping.')
   // Three misses, and one question.
   expect(await chainMisses(page)).toBe(1)
   expect((await voice.spoken()).join(' ')).not.toMatch(/hoping|hopped|hopp\b/)
@@ -646,6 +646,24 @@ test('the line that says what to do first stops once it is done', async ({ page 
   await expect(page.locator('html')).toHaveAttribute('data-paused', /first-double/)
 })
 
+test('a word that does not change goes back to its letter, with the reason, and takes its ending as it is', async ({ page }) => {
+  const voice = await openTwoMoves(page)
+  await button(page, 'p').click()
+  await button(page, 'ing').click()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make jumping.')
+  const board = page.locator('[data-two-moves]')
+  await expect(board).toHaveAttribute('aria-label', 'jump')
+  await arrived(page)
+  await tapTwice(button(page, 'p'))
+  await expect(board).toHaveAttribute('aria-label', 'jump')
+  await expect(button(page, 'p')).toBeDisabled()
+  await expect(page.locator('.tile[data-hinted]')).toHaveText('ing')
+  await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual(["Two letters at the end, so don't double.", 'Listen.', '/j-u-m-p-i-ng/', 'jumping'])
+  expect(await chainMisses(page)).toBe(1)
+  await button(page, 'ing').click()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make clapping.')
+})
+
 test('both moves can be dragged, and a tile let go too soon goes back', async ({ page }) => {
   const voice = await openTwoMoves(page)
   const board = page.locator('[data-two-moves]')
@@ -662,7 +680,7 @@ test('both moves can be dragged, and a tile let go too soon goes back', async ({
   await drag('p', true)
   await expect(board).toHaveAttribute('aria-label', 'hopp')
   await drag('ing', true)
-  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make mopping.')
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make jumping.')
   expect(await chainMisses(page)).toBe(0)
 })
 
@@ -687,9 +705,16 @@ test('the lesson makes hopping in two moves, and says what to do first to a chil
 })
 
 test('the board and its tiles fit the screen in both moves', async ({ page }) => {
-  await openTwoMoves(page)
-  for (const shows of ['hop', 'hopp']) {
-    if (shows === 'hopp') await button(page, 'p').click()
+  const voice = await openTwoMoves(page)
+  // On to *clapping*, the longest.
+  for (const [letter, next] of [['p', 'jumping'], [null, 'clapping']] as const) {
+    if (letter) await button(page, letter).click()
+    await button(page, 'ing').click()
+    await expect.poll(async () => (await voice.spoken()).at(-1)).toBe(`Make ${next}.`)
+    await arrived(page)
+  }
+  for (const shows of ['clap', 'clapp']) {
+    if (shows === 'clapp') await button(page, 'p').click()
     await expect(page.locator('[data-two-moves]')).toHaveAttribute('aria-label', shows)
     for (const size of SMALL_SCREENS) {
       await page.setViewportSize(size)

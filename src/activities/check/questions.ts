@@ -9,6 +9,7 @@ const OF_EACH = 2
  * starts further along the lists, so a child does not get the same words every time.
  */
 export function checkQuestions(pattern: Pattern, round: number): Question[] {
+  const { twoMoves } = pattern
   const steps = pattern.chains
     .flatMap(({ start, steps }) => steps.map((step, i) => ({ from: i === 0 ? start : steps[i - 1]!.word, step })))
     // Taking a letter away has no wrong choice, so it shows nothing about what a child remembers.
@@ -21,7 +22,9 @@ export function checkQuestions(pattern: Pattern, round: number): Question[] {
       const shown: [Word, Word] = (i + round) % 2 === 0 ? [asked, unasked] : [unasked, asked]
       return { kind: 'pair' as const, shown, asked, why: pattern.teaching?.why[unasked.text] }
     }),
-    ...take(steps, round).map((one) => ({ kind: 'chain' as const, ...one })),
+    ...(twoMoves
+      ? take(twoMoves.words, round).map((move) => ({ kind: 'two moves' as const, move, content: twoMoves }))
+      : take(steps, round).map((one) => ({ kind: 'chain' as const, ...one }))),
     ...take(pattern.spelling, round).map((spelling) => ({ kind: 'spelling' as const, spelling })),
   ]
 }
