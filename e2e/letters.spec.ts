@@ -53,8 +53,11 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
     } else {
       // Waits for a question that has not been answered yet, and works out its answer from what was said.
       let right = ''
+      const other = screen.locator('.done, .meet-letter, .board, .naming').first()
       await expect
         .poll(async () => {
+          // The screen may have changed while the lines above looked at it, so this may be no question at all.
+          if (await other.isVisible()) return (right = 'not a question')
           const all = await spoken()
           const asks = all.flatMap((said, i) => {
             const word = /^What sound does (\w+) start with\? Tap the letter\.$/.exec(said)?.[1]
@@ -67,6 +70,7 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
           return right
         })
         .not.toBe('')
+      if (right === 'not a question') continue
       const cards = screen.locator('.word-card')
       // The sound of c is written as a k.
       if (right === 'k' && (await cards.filter({ hasText: 'k' }).count()) === 0) right = 'c'
