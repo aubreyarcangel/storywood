@@ -21,7 +21,7 @@ place they are written down, so other pages point here. The owner agreed to it o
   family or money. An animal never stands in for a group of people.
 - **Royalty:** no king, queen, prince, princess, crown, throne or castle, sandcastles included.
 - **Meat:** no ham or any other. A fish can be a character, and nobody eats one.
-- **Holidays:** none, of any religion or country. A sleigh is a ride in the snow, and a wreath is leaves and flowers.
+- **Holidays:** none, of any religion or country. A sleigh is a ride in the snow, and a wreath is leaves and flowers. Reindeer are fine, as animals (the owner, 2026-12-24).
 - **Spells and witches.** Magic tricks are fine, such as a hat with a surprise in it. *Magic e* keeps its name.
 
 ## When something is not on this page
