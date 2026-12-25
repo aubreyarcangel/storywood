@@ -488,10 +488,12 @@ test('the light that helps with one half of a long word goes out for the next', 
   await openAfter(page, 'joined', 6)
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Spell sunset.')
   const [lit, tile] = [page.locator('.tile[data-hinted]'), (letter: string) => page.locator('.tile:not([data-gone])', { hasText: letter }).first()]
+  // Read from the tray, because a spare tile changes when a safer one is found.
+  const spare = (await page.locator('.tile').allTextContents()).find((letter) => !'sunset'.includes(letter))!
   const missTwice = async () => {
-    await tile('m').click()
+    await tile(spare).click()
     await expect(lit).toHaveCount(0)
-    await tile('m').click()
+    await tile(spare).click()
   }
   await missTwice()
   for (const letter of 'sun') {
