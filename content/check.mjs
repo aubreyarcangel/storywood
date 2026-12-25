@@ -103,7 +103,10 @@ const afterS = { p: 'b', t: 'd', k: 'g', c: 'g', ck: 'g' };
 // And between two vowels, where Americans say t and d alike.
 const between = { t: 'd', tt: 'd', d: 't', dd: 't' };
 // In *c or k* the spare is always the other letter, so this one cannot change.
-const mayBuild = { cub: 'buck' };
+// The owner chose the l for *ready*.
+const mayBuild = { cub: 'buck', ready: 'lard' };
+// Its letters sound like a rude word with a k or a d put in twice, so it is read and never spelled.
+const neverSpelled = ['kid'];
 const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'ness', "n't", "'m", "'s", "'re", "'ll"];
 // Parts that go on the front as one move.
 const beginnings = ['un', 'dis', 're'];
@@ -126,14 +129,18 @@ function alsoRight(word) {
     if (i && letters(parts[i - 1]) === 's' && afterS[spelling]) return [afterS[spelling], ...(soundsLike[spelling] ?? [])];
     // Between two vowels an American t is a quick d: *eating*, *little*, *party*, *brighter*. A double letter may be two parts.
     // The t of *kitten* is not said that way.
-    if (between[spelling]) {
-      const at = parts.slice(0, i).map(letters).join('').length;
+    // The e of a split vowel is silent, as in *gate*.
+    if (between[spelling] && !(i && letters(parts[i - 1]).includes('_'))) {
+      // The e of a split vowel comes after the next part, and the line between two beats is no letter.
+      const at = parts.slice(0, i).reduce((sum, one, n) => sum + (one === '|' ? 0 : letters(one).includes('_') ? (n < i - 1 ? 2 : 1) : letters(one).length), 0);
       const before = word.slice(0, at).replace(/(t|d)$/, spelling.length === 1 && word[at - 1] === spelling ? '' : '$1');
       const after = word.slice(at + spelling.length).replace(/^(t|d)/, spelling.length === 1 && word[at + 1] === spelling ? '' : '$1');
       if (/([aeiouywr]|gh)$/.test(before) && /^([aeiouy]|le)/.test(after) && after !== 'en') return [between[spelling], ...(soundsLike[spelling] ?? [])];
     }
     // *Tape* with an i is *taip*, and *note* with an a is *noat*. Both sound right.
-    if (spelling === 'a_e') return ['i'];
+    if (spelling === 'a_e' || (spelling === 'a' && sound === 'ay')) return ['i', 'y'];
+    if (spelling === 'au' && sound !== 'a') return ['w'];
+    if (spelling === 'aw') return ['u'];
     if (spelling === 'o_e') return ['a'];
     // Many people say *hall* with the o of *doll*.
     if (spelling === 'a' && sound !== 'aw') return [];
@@ -291,6 +298,7 @@ for (const p of patterns) {
     if (spare) spellingTries(word, spare, partner).forEach((made) => tryOut(made, `the spare ${spare} for ${word}`));
     const read = spare && badInTiles(word, spare, tiles);
     expect(!read, `${p.id}: the tiles for ${word} can be read as a bad word`);
+    expect(!neverSpelled.includes(word), `${p.id}: ${word} is for reading and not for spelling`);
     const built = spare && plainlyBuilt(spare, tiles);
     expect(!built || built === mayBuild[word], `${p.id}: the tiles for ${word} can be put in order as a bad word, with the spare ${spare}`);
   }
@@ -347,8 +355,8 @@ for (const { word, parts } of trickyWords) {
     expect(!wrong, `${word}: the spare ${spare} makes ${made} (${wrong})`);
   }
   expect(!badInTiles(word, spare, tiles), `${word}: the tiles can be read as a bad word`);
-  const built = builtWithSpare(spare, tiles);
-  expect(!built, `${word}: with the spare ${spare}, the tiles can build ${built}`);
+  const built = builtWithSpare(spare, tiles) ?? plainlyBuilt(spare, tiles);
+  expect(!built || mayBuild[word] === built, `${word}: with the spare ${spare}, the tiles can build ${built}`);
 }
 for (const { word } of practice) expect(tricky.has(word.toLowerCase()), `${word}: is in tricky-word-practice.json but is not a tricky word`);
 

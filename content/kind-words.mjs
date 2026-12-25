@@ -261,6 +261,7 @@ const plain = (text) => text.split(/\s+/).filter(Boolean);
 const nameToCall = plain('dumb lame fat fatty brat idiot moron dolt dope loser liar pest crook freak fool jerk creep bully brute stupid lazy thief cheat weak monster zombie witch');
 /** The ones that count with any number of tiles left over: a child can find them inside a long word. */
 const notEvenHidden = unscramble(`
+  jrrq jrrqf ubr ubrf xhag yfq
   tbbx cnxv jbc fcvp snt xvxr puvax pbba jrgonpx fyhg fynt pyvg jnax gjng fuvg cvff cravf phag pbpx cevpx gvgf fzhg juber encr
   encrq encvfg phz phzf cbea obare qvyqb gubat ahqr ahqrf areq qbex qjrro gjrec qbcr zrgu incr urebva penpx fgno fgnof nohfr gjrex inqtr
   fughc`);
