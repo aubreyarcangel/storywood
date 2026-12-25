@@ -1,12 +1,11 @@
 import type { ReactNode } from 'react'
-import type { ClearingId } from '../content/types'
 import { BackToWood } from './BackToWood'
-import { ClearingBehind } from './ClearingBehind'
+import { ClearingBehind, type Place } from './ClearingBehind'
 import './steps.css'
 import { Trail } from './Trail'
 
 interface Props {
-  clearing: ClearingId
+  clearing: Place
   done: number
   of: number
   /** What the trail counts. */

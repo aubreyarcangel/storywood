@@ -26,8 +26,8 @@ async function open(changes: Changes, showDrafts = false) {
   vi.resetModules()
   vi.stubGlobal('__SHOW_DRAFTS__', showDrafts)
   for (const [file, change] of Object.entries(changes)) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), ...change } }))
-  const [index, { stories }, lines, building, meanings, practice] = await Promise.all([
-    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'),
+  const [index, { stories }, lines, building, meanings, practice, letters] = await Promise.all([
+    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'), import('./letters'),
   ])
   for (const file of Object.keys(changes)) vi.doUnmock(join(folder, file))
   // Whether the patterns shown still have this part, where any of them was written with it.
@@ -43,6 +43,8 @@ async function open(changes: Changes, showDrafts = false) {
     'reading-sheets.json': lines.showSheets,
     'word-book-lines.json': lines.showsWordBook,
     'word-meanings.json': meanings.explained.length > 0,
+    'letter-lines.json': letters.showsLetterLines,
+    'letters/s-t.json': letters.letterLessons.length > 0,
   }
   return { index, stories, shows }
 }
@@ -116,4 +118,19 @@ it('shows every draft away from the live site', async () => {
 it('has an approval in every file of content', () => {
   // Only spellings. What uses a word has an approval of its own.
   expect([...content].filter(([file, written]) => readFile(file, written).length === 0).map(([file]) => file)).toEqual(['words.json'])
+})
+
+it('opens no letter lesson on the live site while its words or the lines of all of them are drafts', async () => {
+  const find = async (changes: Changes) => {
+    vi.resetModules()
+    vi.stubGlobal('__SHOW_DRAFTS__', false)
+    for (const [file, change] of Object.entries(changes)) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), ...change } }))
+    const { findLetterLesson } = await import('./letters')
+    for (const file of Object.keys(changes)) vi.doUnmock(join(folder, file))
+    return findLetterLesson('s-t')?.id
+  }
+  const yes = { approval: 'approved' }
+  expect(await find({ 'letter-lines.json': yes, 'letters/s-t.json': yes })).toBe('s-t')
+  expect(await find({ 'letter-lines.json': draft, 'letters/s-t.json': yes })).toBeUndefined()
+  expect(await find({ 'letter-lines.json': yes, 'letters/s-t.json': draft })).toBeUndefined()
 })

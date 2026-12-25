@@ -3,7 +3,7 @@ import { allPatterns, allSentences } from '../../content/patterns'
 import type { Word } from '../../content/types'
 import { wordsToMake } from '../../content/made-words'
 import { shuffle, type Shuffle } from '../shuffle'
-import { firstAsking, lastSentence, moveOn, planSteps, stepAfter } from './plan'
+import { lastSentence, planSteps, stepAfter } from './plan'
 import { isSpelled, litTile, nextTile, startSpelling, tryTile } from '../questions/spelling'
 
 const [shortA, shortVowels] = allPatterns as [(typeof allPatterns)[0], (typeof allPatterns)[0]]
@@ -131,16 +131,6 @@ describe('one sitting', () => {
     expect(kinds({ isTaught: () => true })).not.toContain('tricky')
     expect(kinds({ sentence: undefined }).at(-1)).toBe('spelling')
   })
-})
-
-it('brings a missed question back once, after the others', () => {
-  const start = firstAsking(['cat', 'hat'])
-  const afterMiss = moveOn(start, true)
-  expect(afterMiss).toEqual([
-    { question: 'hat', again: false },
-    { question: 'cat', again: true },
-  ])
-  expect(moveOn(moveOn(afterMiss, false), true)).toEqual([])
 })
 
 describe('spelling', () => {
