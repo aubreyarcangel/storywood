@@ -20,3 +20,9 @@ Image generation reached its usage limit on page 6 of The Pink Thing. Resume the
 - `stories/the-big-drawing-7.png` — Show the plain brown back of the hawk.
 - `stories/the-big-drawing-10.png` — Remove the extra foot and belly dots from the cow.
 - `stories/the-tall-blue-suit-2.png` — Seat the frog upright inside the open pant leg.
+
+## Completion run
+
+OpenAI ImageGen made 132 missing pictures and the eight replacements above. The tool supplied no model version. All 306 listed PNGs measure 1536 × 1024. The Tiny Music was made last.
+
+The lesson 67 sheets have a few shades of near-white in the white background after three attempts. In The Big Elephant Photo the gopher’s size and the arrangement of the prints vary. On page 10 the thumb touches the edge of the lens.
