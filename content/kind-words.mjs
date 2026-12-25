@@ -257,7 +257,10 @@ const secondMeaning = `
 /** Tiles a child would have to leave out before a bad word in a tray counts as far-fetched. */
 const TILES_LEFT = 2;
 
-/** A spelling that sounds the same to a child who writes k for a hard c. */
+/**
+ * A spelling that sounds the same to a child who writes k for a hard c. Only for the worst words. The milder ones count as they are spelled,
+ * and so does a mix of c and k, which *c or k* cannot avoid. A person reads for both.
+ */
 const withK = (words) => words.flatMap((word) => [word, word.replace(/c(?![eiyh])/g, 'k').replace(/kk/g, 'k')]);
 
 const plain = (text) => text.split(/\s+/).filter(Boolean);

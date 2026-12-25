@@ -6,7 +6,7 @@
 //   npm run trays -- --read ship stop  marks only these
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dictionary } from 'cmu-pronouncing-dictionary'
-import { allTrays, isRead, markRead, toRead, unreadTrays } from '../content/trays.mjs'
+import { allTrays, chosenTrays, isRead, markRead, toRead } from '../content/trays.mjs'
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const patterns = readdirSync(new URL('../content/patterns/', import.meta.url)).filter((name) => name.endsWith('.json'))
@@ -23,10 +23,9 @@ if (unknown.length || (all && asked.length > 1)) {
   process.exit(1)
 }
 
-const unread = unreadTrays(trays, read)
-const shown = all ? trays : names.length ? trays.filter(({ word }) => names.includes(word)) : unread
+const shown = all ? trays : chosenTrays(trays, read, names)
 if (mark) {
-  const marked = shown.filter((tray) => unread.includes(tray))
+  const marked = shown.filter((tray) => !isRead(read, tray))
   writeFileSync(new URL('trays-read.json', import.meta.url), `${JSON.stringify(markRead(trays, read, marked), null, 2)}\n`)
   console.log(`Marked as read: ${marked.map(({ word, spare }) => `${word} + ${spare}`).join(', ') || 'nothing new'}`)
 } else {

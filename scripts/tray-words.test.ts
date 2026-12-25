@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { expect, it } from 'vitest'
-import { allTrays, isRead, leftOver, markRead, toRead, unreadTrays } from '../content/trays.mjs'
+import { allTrays, chosenTrays, isRead, leftOver, markRead, toRead, unreadTrays } from '../content/trays.mjs'
 
 const tray = (word: string, spare: string) => ({ word, spare, letters: [...word, spare].sort() })
 
@@ -26,6 +26,8 @@ it('asks for a changed tray to be read, and again when an old letter comes back'
   expect(markRead([cat, map], { map: 'i' }, [cat])).toEqual({ cat: 'm', map: 'i' })
   // Only what was read is marked.
   expect(markRead([cat, map], {}, [cat])).toEqual({ cat: 'm' })
+  expect(chosenTrays([cat, map], {}, ['map'])).toEqual([map])
+  expect(chosenTrays([cat, map], { map: 'i' }, [])).toEqual([cat])
   const changed = tray('cat', 'p')
   const now = markRead([changed, map], { cat: 'm', map: 'i' }, [changed])
   expect(now).toEqual({ cat: 'p', map: 'i' })
@@ -50,4 +52,5 @@ it('prints every word for a tray that is asked for, and stops at one that does n
   expect(print('map')).toMatch(/^map \+ \w: .*\bamp\b/)
   expect(() => print('no-such-word')).toThrow()
   expect(() => print('--raed')).toThrow()
+  expect(() => print('--all', 'map')).toThrow()
 })

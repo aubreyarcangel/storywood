@@ -143,6 +143,8 @@ function alsoRight(word) {
     if (spelling === 'au' && sound !== 'a') return ['w'];
     if (spelling === 'aw') return ['u'];
     if (spelling === 'o_e') return ['a'];
+    // The a of *alike* is a quick uh, which a child may write with a u.
+    if (spelling === 'a' && sound === 'uh') return ['u'];
     // Many people say *hall* with the o of *doll*.
     if (spelling === 'a' && sound !== 'aw') return [];
     if (spelling === 'ow' && sound === 'oh') return ['e', 'a', 'u'];

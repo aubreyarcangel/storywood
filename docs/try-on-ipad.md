@@ -1,6 +1,6 @@
 # Three things to try on a real iPad
 
-Safari's engine on a computer is not an iPad, so with each update the owner is asked to try three things, about five minutes in all.
+Safari's engine on a computer is not an iPad, so with each update that a child or grown-up will notice, the owner is asked to try three things, about five minutes in all.
 
 **Whoever writes the ask:** pick three. Start with anything the update changed that a computer cannot show, then take the ones never tried, from
 the top. Copy the words, with the lesson or story to open. When the owner answers, write the date and what happened in the last

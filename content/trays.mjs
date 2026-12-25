@@ -1,5 +1,5 @@
 // The trays of spelling tiles, and what they can build. check.mjs stops a tray that builds a word on its list, but a list always misses
-// some. So someone who did not choose the letters also reads every word a new or changed tray can build: `npm run trays`.
+// some. So someone who did not choose the letters also reads what a new or changed tray can build: `npm run trays`.
 
 /** The tiles a word does not need. */
 export function spareTiles(word, tiles) {
@@ -22,6 +22,9 @@ export function allTrays(patterns, practice) {
 export const isRead = (read, { word, spare }) => Boolean(read[word]?.includes(spare));
 
 export const unreadTrays = (trays, read) => trays.filter((tray) => !isRead(read, tray));
+
+/** The trays to show or mark: the ones asked for by name, or else the ones nobody has read. */
+export const chosenTrays = (trays, read, names) => (names.length ? trays.filter(({ word }) => names.includes(word)) : unreadTrays(trays, read));
 
 /** The record once `marked` are read too. It holds only trays that are there now, so a letter that was changed is read again if it comes back. */
 export function markRead(trays, read, marked) {
