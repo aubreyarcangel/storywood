@@ -18,8 +18,10 @@ const chromium = { browserName: 'chromium', defaultBrowserType: 'chromium' } as 
 export default defineConfig({
   testDir: 'e2e',
   // Only to stop a test that hangs, and the one limit for all of them. The longest take over a minute and a half in Safari's engine on a
-  // machine without a graphics card, and more when it is busy. How fast the app is has tests of its own (e2e/speed.spec.ts).
+  // machine without a graphics card, and more when it is busy. Nothing here times the app: e2e/speed.spec.ts holds what makes it slow.
   timeout: 300_000,
+  // A run takes about 35 minutes. One in which many tests hang stops here.
+  globalTimeout: 90 * 60_000,
   forbidOnly: !!process.env.CI,
   use: { baseURL: 'http://localhost:4173', trace: 'off' },
   webServer: { command: 'npm run build && npm run preview -- --port 4173 --strictPort', port: 4173, reuseExistingServer: !process.env.CI },
