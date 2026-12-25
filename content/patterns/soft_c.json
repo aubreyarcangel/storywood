@@ -1,7 +1,6 @@
 {
   "id": "soft_c",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 50,
   "grade": "2",
   "label": "ce ci",

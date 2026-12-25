@@ -19,7 +19,7 @@ it('does not build while wording every screen needs is a draft', () => {
 })
 
 it('does not build with no pattern to learn', () => {
-  expect(liveSite([draft('patterns/sh.json'), approved('stories/a-story.json')]).stops).toEqual(['no pattern is approved'])
+  expect(liveSite([draft('patterns/sh.json'), approved('stories/a-story.json')]).stops).toEqual(['no pattern is ready'])
 })
 
 it('does not build when an approved pattern has no approved sentence', () => {
@@ -41,7 +41,7 @@ it('leaves out an approved pattern that waits for its pictures, whatever its cle
   const ee = { file: 'patterns/ee.json', approval: 'approved', waitsFor: 'pictures', clearing: 'long-vowels' }
   const names = { file: 'new-clearing-names.json', approval: 'draft', names: ['long-vowels'] }
   expect(liveSite([approved('patterns/sh.json'), ee, names])).toEqual({ leftOut: ['new-clearing-names.json', 'patterns/ee.json (waits for pictures)'], stops: [] })
-  expect(liveSite([ee]).stops).toEqual(['no pattern is approved'])
+  expect(liveSite([ee]).stops).toEqual(['no pattern is ready'])
   const unread = { ...ee, sentences: [{ id: 'ee-1', approval: 'draft' }] }
   expect(liveSite([approved('patterns/sh.json'), unread, names]).stops).toEqual([])
 })
@@ -51,6 +51,25 @@ it('leaves out a story until every pattern it uses is live', () => {
   const ee = approved('patterns/ee.json')
   expect(liveSite([approved('patterns/sh.json'), { ...ee, waitsFor: 'pictures' }, story]).leftOut).toEqual(['patterns/ee.json (waits for pictures)', 'stories/a-story.json (waits for ee)'])
   expect(liveSite([approved('patterns/sh.json'), ee, story]).leftOut).toEqual([])
+})
+
+it('stops at the first pattern that is not ready, and leaves out the stories after it', () => {
+  const files = [
+    { ...approved('patterns/sh.json'), order: 1 },
+    { ...approved('patterns/ee.json'), order: 2, waitsFor: 'pictures' },
+    { ...approved('patterns/ou.json'), order: 3 },
+    { ...approved('stories/a-story.json'), patterns: ['sh', 'ou'] },
+  ]
+  expect(liveSite(files)).toEqual({ leftOut: ['patterns/ee.json (waits for pictures)', 'patterns/ou.json (waits for the patterns before it)', 'stories/a-story.json (waits for ou)'], stops: [] })
+})
+
+it('judges only the patterns that go live', () => {
+  const sh = { ...approved('patterns/sh.json'), order: 1 }
+  const ee = { ...approved('patterns/ee.json'), order: 2, clearing: 'long-vowels', sentences: [{ id: 'ee-1', approval: 'draft' }] }
+  const names = { ...draft('new-clearing-names.json'), names: ['long-vowels'] }
+  expect(liveSite([{ ...sh, waitsFor: 'pictures' }, ee, names]).stops).toEqual(['no pattern is ready'])
+  const between = { ...approved('patterns/ou.json'), order: 1.5, waitsFor: 'pictures' }
+  expect(liveSite([sh, between, ee, names]).stops).toEqual([])
 })
 
 it('names the draft parts of an approved pattern', () => {

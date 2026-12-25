@@ -1,7 +1,6 @@
 {
   "id": "oobook",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 42,
   "grade": "2",
   "label": "book",

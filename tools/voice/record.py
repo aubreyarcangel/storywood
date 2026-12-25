@@ -283,12 +283,22 @@ class Speaker:
         if isinstance(take, str):
             # "after yes 0.8": at that speed. The longest silence can be inside a word, before the k of "hook".
             return self.after_yes(phonemes, float(take.removeprefix('after yes ')), after_first_pause)
+        if isinstance(take, dict):
+            return self.out_of_sentence(phonemes, take['ends'], take['speed'])
         for speed in [take] if take else WORD_SPEEDS:
             audio = np.asarray(self.kokoro.create(phonemes, voice=VOICE, speed=speed, is_phonemes=True)[0], dtype=np.float32)
             if take or not STARTS_WITHOUT_VOICE.match(phonemes) or clean_start(audio):
                 return audio
         print('No clean start:', phonemes)
         return audio
+
+    def out_of_sentence(self, phonemes, sentence, speed):
+        """A word cut from the end of a sentence, for one that sounds like a robot on its own, as *age* did."""
+        whole = self.sentences(sentence)
+        if not whole.endswith(phonemes):
+            raise SystemExit(f'"{sentence}" does not end in {phonemes}: {whole}')
+        audio, places = self.timed.say(whole, speed)
+        return audio[int(places[len(whole) - len(phonemes)]):].astype(np.float32)
 
     def line(self, phonemes):
         """A line with a consonant in it, such as "The s says {z}.", is said in parts, with the recorded sound between."""

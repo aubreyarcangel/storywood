@@ -27,7 +27,8 @@ The first run downloads the model (about 340 MB).
   separate sounds on 2026-12-24. `smooth.py` makes it. Kokoro cannot hold a sound: it fades, or drifts to another vowel. So it says
   the word at its own length and only the steady middle of each sound is made longer. p, t, k and other quick sounds stay as they
   are. `src/voice/smooth.json` holds when each sound starts, for the letters to light by. `smooth` in `pronounce.json` gives a word
-  another take: `speed`, `vowel` (its phoneme), `lower` (how far to move the vowel's lowest tones down) and `held_vowel` (seconds).
+  another take: `speed`, `vowel` (its phoneme), `lower` (how far to move the vowel's lowest tones down), `held_vowel` (seconds) and
+  `stress` (which vowel is the strong one: 2 for *enjoy*).
   Such an entry stands alone: it also replaces what `SAID` in `smooth.py` does for every short e, i and u. Listen for rude words
   after any change: a held *wink*, *deck* or *dim* can turn into one.
 - **Letters and sounds inside a line** ("The s says zzz.") are spelled out in `pronounce.json`, or it reads them wrongly.
@@ -37,6 +38,7 @@ The first run downloads the model (about 340 MB).
 - **Words on their own** can start with a hum or come out as a neighbour ("cane" as "tan"). `takes` in `pronounce.json` gives
   such a word another speed, or `"after yes"`: it is said after "Yes.", and only the word is kept. `"after yes 0.8"` is at that speed,
   for a word that loses its start the first way ("hook" as "k"), and keeps all of a word with a silence inside it, such as *quick*.
+  `{"ends": "The word is age.", "speed": 0.8}` cuts the word from the end of that sentence, for one that sounds like a robot alone.
 - **Beats** are the parts of a long word that are not words themselves, such as the "rab" of *rabbit*. Each is made from its sounds, so it
   needs no entry in `pronounce.json`. `takes` and `words` can still name one, as `beat/r-a-b`.
 - **Lines** can start with a hum too ("a-Spell nest."). `record.py` finds that and says the line after "Yes." instead, but only when
@@ -56,5 +58,9 @@ The first run downloads the model (about 340 MB).
   1. `listen.py list.tsv` plays every new word and line to Whisper, once and twice in a row, and prints what it hears as something
      else. Read all of it. Look for words that run together, an added ending ("copy" for *cup*), a hum in front, and anything rude.
   2. Listen to a whole line, not only its new word: letters named in a row ("s and h") have turned rude.
-  3. A lone sound that changed: check it as above, and look at where it was cut. An f and a th once came from the s of "Yes."
-  4. Record again by hand what no table holds: after a change to the code that cuts or evens a sound, delete its files first.
+  3. A stretch that changed: `listen.py` does not play these. Play each to Whisper `small.en` and `medium.en`, once and twice in a row.
+     *Cook* was right to the first and rude to the second.
+     Being heard right is not enough: keep the word's own vowel (the oo of *book* is `ʊ`, never `u`), and play a take that was hard
+     to get to a person.
+  4. A lone sound that changed: check it as above, and look at where it was cut. An f and a th once came from the s of "Yes."
+  5. Record again by hand what no table holds: after a change to the code that cuts or evens a sound, delete its files first.

@@ -1,7 +1,6 @@
 {
   "id": "a_start",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 54,
   "grade": "2",
   "label": "away",

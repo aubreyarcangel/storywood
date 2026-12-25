@@ -1,7 +1,6 @@
 {
   "id": "aw",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 44,
   "grade": "2",
   "label": "aw au",

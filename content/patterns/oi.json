@@ -1,7 +1,6 @@
 {
   "id": "oi",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 43,
   "grade": "2",
   "label": "oi oy",

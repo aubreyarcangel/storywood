@@ -1,7 +1,6 @@
 {
   "id": "old",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 34,
   "grade": "1",
   "label": "old ild ind",
