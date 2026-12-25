@@ -8,7 +8,7 @@ not check. `npm run check` catches part of this and proves none of it.
 2. **One right answer.** No wrong tile sounds right: after an *s*, *b* sounds like *p*. A word that its own tiles can spell another
    way by ear, such as *purse*, is read and not spelled. No wrong picture also fits the sentence: a dog that hugs a cat behind a tree has found it, a cub singing with its arms wide looks like it is stretching, a moth is a bug too, friends who sing beside a train wait for it,
    a goat always has a beard, and children call one animal *it*. No wrong
-   answer also fits the story: whoever helped did it too. The right answer does not stand out by its length, its capital letter or its shape,
+   answer also fits the story: whoever helped did it too, and a plum drawn beside a purple grape looks like it. The right answer does not stand out by its length, its capital letter or its shape,
    and it is offered at other times too, when it is wrong. No question asks a child to
    hear *pen* from *pin* or *ten* from *tin*, which many Americans say the same.
 3. **Taught by then.** Every spelling and tricky word comes earlier in `docs/pattern-order.md`, starting check choices included. No word is
@@ -60,7 +60,7 @@ children in kindergarten to second grade. Read every line aloud in your head: a 
 6. **American sounds.** `node content/check.mjs` holds every word to CMUdict. Look up in Merriam-Webster each word it does not know, and each
    where Americans differ. A line must be true for both ways, or use another word: *aunt* is said "ant" and "ahnt". We say *o* as "ah",
    so *dog* and *log* stay with short o. *Tube* and *new* have oo, *been* rhymes with *tin*, and *when* starts like *wet*.
-7. **American words and pictures.** Jelly is a spread and not a wobbly dessert, a football is brown and pointed, chips come in a bag, and hockey is on ice.
+7. **American words and pictures.** Puzzle pieces, not bits, and *giggled*, not *had a giggle*. Jelly is a spread and not a wobbly dessert, a football is brown and pointed, chips come in a bag, and hockey is on ice.
    Read the prompts for pictures as well.
 8. **The recordings.** Run `tools/voice/american.py`, then follow "Checking" in `tools/voice/README.md`. Read what it finds, and
    do not add a word to a list of exceptions only to make it pass.

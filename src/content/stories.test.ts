@@ -4,6 +4,7 @@ import { patternFiles as patterns } from './pattern-files'
 import { patternsIn, spelled, trickyWord } from './spellings'
 import { allStories } from './stories'
 import { storiesFor, tokens, wordsIn } from './story'
+import { partsTaught, type Spellings } from './uses'
 
 /** A reminder, not a filter: the rule is in content/README.md, and a person has to read for it. */
 const NOT_HAPPY = new Set(
@@ -19,12 +20,26 @@ it('is left out until every pattern it uses is live', () => {
   for (const missing of story.patterns) expect(storiesFor([story], taught.filter(({ id }) => id !== missing)), missing).toEqual([])
 })
 
+/** The places in a word that one pattern teaches. */
+const taughtBy = (id: string, word: string) => {
+  const pattern = patterns.find((one) => one.id === id)!
+  return partsTaught(spelled(word), { spellings: pattern as Spellings, sounds: pattern.sounds })
+}
+
 describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_title, story) => {
   const plainWords = wordsIn(story).filter((word) => !story.trickyWords.includes(word))
 
   it('names every pattern its words use, and no other', () => {
     const used = new Set(plainWords.flatMap((text) => patternsIn(text)))
     if (OFFERED_BEFORE_BLENDS.has(story.id)) for (const id of ['start-blends', 'end-blends']) used.delete(id)
+    // *River* could be read before the lesson on er at the end, because *bird* and *her* had taught er. A later lesson that only
+    // teaches again what the story's own lessons did is not one the story has to wait for.
+    const known = (word: string) => new Set(story.patterns.flatMap((id) => taughtBy(id, word)))
+    for (const id of used) {
+      if (story.patterns.includes(id)) continue
+      const words = plainWords.filter((word) => patternsIn(word).includes(id))
+      if (words.every((word) => taughtBy(id, word).every((place) => known(word).has(place)))) used.delete(id)
+    }
     expect([...used].sort()).toEqual([...story.patterns].sort())
     expect(story.patterns).toEqual(patterns.map(({ id }) => id).filter((id) => story.patterns.includes(id)))
   })
