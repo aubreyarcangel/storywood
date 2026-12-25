@@ -1,8 +1,8 @@
 import { execFileSync } from 'node:child_process'
 import { expect, it } from 'vitest'
-import { allTrays, isRead, leftOver, toRead } from '../content/trays.mjs'
+import { allTrays, isRead, leftOver, markRead, toRead, unreadTrays } from '../content/trays.mjs'
 
-const tray = (word: string, spare: string) => ({ word, spare, letters: [...word, spare].toSorted() })
+const tray = (word: string, spare: string) => ({ word, spare, letters: [...word, spare].sort() })
 
 it('collects the trays of lessons and tricky words, each once', () => {
   const lesson = { spelling: [{ word: 'map', tiles: ['p', 'i', 'a', 'm'] }, { word: "can't", tiles: ['t', 'n', "'", 'r', 'a', 'c'] }] }
@@ -18,6 +18,18 @@ it('knows a tray that was read from one that is new or has another spare letter'
   expect(isRead(read, tray('cat', 'm'))).toBe(true)
   expect(isRead(read, tray('cat', 'p'))).toBe(false)
   expect(isRead(read, tray('hat', 'm'))).toBe(false)
+})
+
+it('asks for a changed tray to be read, and again when an old letter comes back', () => {
+  const [cat, map] = [tray('cat', 'm'), tray('map', 'i')]
+  expect(unreadTrays([cat, map], { map: 'i' })).toEqual([cat])
+  expect(markRead([cat, map], { map: 'i' }, [cat])).toEqual({ cat: 'm', map: 'i' })
+  // Only what was read is marked.
+  expect(markRead([cat, map], {}, [cat])).toEqual({ cat: 'm' })
+  const changed = tray('cat', 'p')
+  const now = markRead([changed, map], { cat: 'm', map: 'i' }, [changed])
+  expect(now).toEqual({ cat: 'p', map: 'i' })
+  expect(unreadTrays([cat, map], now)).toEqual([cat])
 })
 
 it('builds a word in any order, with no letter used twice', () => {

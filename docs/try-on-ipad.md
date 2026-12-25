@@ -10,11 +10,11 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 
 | Try this | It should | Last tried |
 |---|---|---|
-| Open a lesson and tap everything twice, fast | Move on one step at a time, and never skip a question | Never |
 | Spell a word by dragging the letters, not tapping | Each letter follows the finger. The right one lands, and a wrong one goes back | Never |
 | Play Mix it up with the sound on | Say every word clearly, one at a time | Never |
 | Finish a lesson, close Storywood, and open it again | Show that lesson as done | Never |
 | On the grown-ups page, save a backup and restore it | Bring back the same children and progress | Never |
 | On the grown-ups page, print one reading sheet | Fit on the page, with nothing cut off | Never |
+| Open a lesson and tap everything twice, fast | Move on one step at a time, and never skip a question | Never |
 | Lock the iPad in the middle of a question, then unlock it | Ask the question again | 2026-12-23: works |
 | Read a story to the end | Show every picture, and a picture on every answer | 2026-12-23: pictures show |

@@ -11,9 +11,10 @@ checked, what you found and what you could not check. What a child reads, sees o
 4. **Choosing what is already chosen changes nothing**, such as the same grade or the same child.
 5. **Labels cannot be misread.** "Level 1 · 10 books" was read as one number. Show the label to someone who has not seen it.
    Letters a child reads are all in the reading font, so *a* and *g* keep one shape.
-6. **On a real iPad**, ask the owner to try only what Safari's engine here cannot show: sound from the home screen, dragging, and
-   coming back after a lock. Say what to do and what should happen. `docs/try-on-ipad.md` has the list: add what this change needs.
+6. **On a real iPad**, ask the owner to try what Safari's engine here cannot show for sure, such as sound from the home screen, dragging, and
+   coming back after a lock. `docs/try-on-ipad.md` has the list: add what this change needs.
 7. **A new test can fail.** Break the code once and see it fail. A test must not take its answer from the code it checks.
+   It reads a wrong tile from the screen and never names it, because spare letters change.
 8. **No test got weaker in silence.** Name in the pull request every test that was removed or loosened, and why.
 9. **Documents do not count.** Write the command that counts, not a number that goes out of date.
 10. **It ends.** Everything a child can start comes to a clear end, shows how much is left, and goes on only if they choose to.

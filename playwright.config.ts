@@ -2,6 +2,7 @@ import { defineConfig, devices } from '@playwright/test'
 
 // `npm run e2e` plays in Chrome's engine. SAFARI=1 plays in Safari's as well, which needs
 // `npx playwright install --with-deps webkit`. `npm run ready` does both, and needs Chrome's engine installed already.
+
 // On some processors the software that draws for Safari's engine crashes the page ("Page crashed"). Keeping it to older instructions
 // stops that. Browsers take this from the test run.
 process.env.GALLIUM_OVERRIDE_CPU_CAPS ??= 'sse4.1'

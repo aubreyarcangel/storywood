@@ -18,8 +18,19 @@ export function allTrays(patterns, practice) {
   return [...trays.values()];
 }
 
-/** Whether somebody has read what a tray can build. `read` is trays-read.json: the spare letters read for each word. */
+/** Whether somebody has read what a tray can build. `read` is scripts/trays-read.json: the spare letters read for each word. */
 export const isRead = (read, { word, spare }) => Boolean(read[word]?.includes(spare));
+
+export const unreadTrays = (trays, read) => trays.filter((tray) => !isRead(read, tray));
+
+/** The record once `marked` are read too. It holds only trays that are there now, so a letter that was changed is read again if it comes back. */
+export function markRead(trays, read, marked) {
+  const now = {};
+  for (const tray of [...trays].sort((a, b) => a.word.localeCompare(b.word) || a.spare.localeCompare(b.spare))) {
+    if (isRead(read, tray) || marked.includes(tray)) now[tray.word] = (now[tray.word] ?? '') + tray.spare;
+  }
+  return now;
+}
 
 /** How many tiles are left over when they build a word, in any order, or undefined when they cannot. */
 export function leftOver(word, letters) {

@@ -235,7 +235,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Long words hid a slur, a rude word or a drug that the first check called far-fetched. A second reader found about 50 | `notEvenHidden` in `kind-words.mjs`, which counts any number of tiles left over |
 | The letters of *kid*, *kicked*, *picked* and *licked* could make a rude word by themselves, whatever the spare tile was | `never` in `kind-words.mjs` and `neverSpelled` in `check.mjs` |
 | A spare vowel sounded right in words such as *tape* (i), *note* (a), *skater* (y) and *sauce* (w) | `alsoRight` in `check.mjs` |
-| The list of bad words kept missing some, and the new letters chosen in a hurry were bad too | `npm run trays` prints every word new or changed tiles can build, and `check.mjs` stops until someone who did not choose the letters has read them (`trays-read.json`) |
+| The list of bad words kept missing some, and the new letters chosen in a hurry were bad too | `npm run trays` prints every word new or changed tiles can build, and `check.mjs` stops until someone who did not choose the letters has read them (`scripts/trays-read.json`) |
 | Runs of every browser test were lost to a crash in Safari's engine, a time limit two seconds too short, and content that was still changing | `playwright.config.ts` sets what Safari's engine needs and one long limit; *Before a merge* in `AGENTS.md` |
 | A rabbit was *she* in two stories and *he* in a third | content 10 |
 | A gray wrench nearly vanished on the gray-green card behind it | `colors.test.ts` measures every cut-out picture against the card |

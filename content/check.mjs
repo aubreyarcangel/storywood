@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { notAmerican, voiceNotAmerican } from './american.mjs';
 import { badInTiles, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWithLine, wrongWithTry } from './kind-words.mjs';
-import { allTrays, isRead, spareTiles } from './trays.mjs';
+import { allTrays, spareTiles, unreadTrays } from './trays.mjs';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
@@ -355,9 +355,8 @@ for (const { word, parts } of trickyWords) {
 for (const { word } of practice) expect(tricky.has(word.toLowerCase()), `${word}: is in tricky-word-practice.json but is not a tricky word`);
 
 // Somebody who did not choose the letters has read every word each tray can build. The lists above always miss some.
-const read = load('trays-read.json');
-const unreadTrays = allTrays(patterns, practice).filter((tray) => !isRead(read, tray)).map(({ word, spare }) => `${word} + ${spare}`);
-expect(unreadTrays.length === 0, `Nobody has read what these new or changed spelling tiles can build: ${unreadTrays.join(', ')}. See npm run trays, and docs/content-review.md.`);
+const notRead = unreadTrays(allTrays(patterns, practice), load('../scripts/trays-read.json')).map(({ word, spare }) => `${word} + ${spare}`);
+expect(notRead.length === 0, `Nobody has read what these new or changed spelling tiles can build: ${notRead.join(', ')}. See npm run trays, and docs/content-review.md.`);
 
 // Every word has the sounds an American dictionary gives it, as the lesson says it and as the voice is told to say it.
 for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) => [t.word, t.parts])]) problems.push(...notAmerican(word, parts));
