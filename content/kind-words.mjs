@@ -32,7 +32,7 @@ const negative = {
   // The owner's rules (2026-12-25): "no drugs or drug paraphernalia related", "get rid of nude", and "I also don't want name-calling like dork".
   'about drugs': `
     lsd khat qat scag scags chiba cig keg kegs mead roid roids addict beers bong boozer boozy cigars cigs dealer doobie doped dopes drugged drugs drunken drunks ecstasy
-    fent ganja hash hashish hemp hooch junkie junky ketamine kush liquor ludes narc nicotine opiate opium oxy
+    fent ganja hash hashish hemp kief kif hooch junkie junky ketamine kush liquor ludes narc nicotine opiate opium oxy
     reefer rehab roach rums shrooms smoker snort snorted spliff stoned stoner syringe tobacco toke toked
     toker vaped vaper vapes vaping weed xanax`,
   'a name to call someone': `
@@ -258,16 +258,22 @@ const secondMeaning = `
 /** Tiles a child would have to leave out before a bad word in a tray counts as far-fetched. */
 const TILES_LEFT = 2;
 
+/**
+ * A spelling that sounds the same to a child who writes k for a hard c. Only for the worst words. The milder ones count as they are spelled,
+ * and so does a mix of c and k, which *c or k* cannot avoid. A person reads for both.
+ */
+const withK = (words) => words.flatMap((word) => [word, word.replace(/c(?![eiyh])/g, 'k').replace(/kk/g, 'k')]);
+
 const plain = (text) => text.split(/\s+/).filter(Boolean);
 const nameToCall = plain('dumb lame fat fatty brat idiot moron dolt dope loser liar pest crook freak fool jerk creep bully brute stupid lazy thief cheat weak monster zombie witch');
 /** The ones that count with any number of tiles left over: a child can find them inside a long word. */
-const notEvenHidden = unscramble(`
+const notEvenHidden = withK(unscramble(`
   jrrq jrrqf ubr ubrf xhag yfq
   tbbx cnxv jbc fcvp snt xvxr puvax pbba jrgonpx fyhg fynt pyvg jnax gjng fuvg cvff cravf phag pbpx cevpx gvgf fzhg juber encr
   encrq encvfg phz phzf cbea obare qvyqb gubat ahqr ahqrf areq qbex qjrro gjrec qbcr zrgu incr urebva penpx fgno fgnof nohfr gjrex inqtr
-  fughc`);
+  fughc`));
 const notInTiles = [
-  ...notEvenHidden, ...worst, ...rude, ...group, ...drugs, ...secondMeaning,
+  ...notEvenHidden, ...withK([...worst, ...rude, ...group]), ...drugs, ...secondMeaning,
   ...[nameToCall, ...['about drugs', 'a name to call someone', 'not for a child', 'royalty'].map((reason) => plain(negative[reason])), plain(leftOut.meat)]
     .flat().flatMap((word) => [word, `${word}s`]),
 ].filter((word) => word.length > 2);
