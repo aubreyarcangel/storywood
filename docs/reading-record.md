@@ -181,9 +181,11 @@ toward the limits. Nothing in the record changes, and any child can turn the gra
 It opens with one spoken line, so that a child who meets words they cannot read knows that is fine. The line is said once, and
 "Hear it again" repeats only the question.
 
-It never asks more than twelve questions, however many patterns there are. Patterns are taught in order, so the check looks for
+It never asks more than sixteen questions, however many patterns there are. Patterns are taught in order, so the check looks for
 the child's place in that order. It starts at the first pattern, jumps ahead after right answers, and closes in on the place
-where they stop. A beginner is done after a few questions, and never gets past the second pattern.
+where they stop. A beginner who does not guess is done after five questions, and never gets past the second pattern.
+
+It ends after five misses, unless the child has more right than missed. So the extra questions go to children who are doing well.
 
 - Patterns before the child's place are found **without being asked about**. Two right answers must be at a pattern or beyond it.
 - One missed pattern can be a gap, so the check looks past it once and leaves it out. It then has fewer
@@ -195,21 +197,31 @@ where they stop. A beginner is done after a few questions, and never gets past t
   choosing between two words, however many are shown. The rules count a right answer without the pattern as 35% likely and a
   slip as 8%, and call a pattern found when they are 85% sure. These are guesses of ours, to check against real use.
 
-In a simulation, a child who never guesses or slips is placed exactly with up to twelve patterns, and at most ten too early with
-eighty-two. This is how many beginners in 100 are placed three or more patterns too far ahead, with twelve patterns:
+It asked twelve questions until there were 82 patterns. This is a simulation with the rules before and after, 5,000 children for each row. They know the
+first lessons up to a place, slip one time in twelve and guess blindly among the three or four words when they do not know:
 
-| How the beginner guesses | Words from the pairs | Close-sounding words |
-|---|---|---|
-| Blindly | 8 | 7 |
-| By the first sound | 48 | 14 |
-| By the first and last sounds | 87 | 16 |
+| Lessons the child knows | Questions asked | Marked as known by mistake | Three or more by mistake | Known, but not found |
+|---|---|---|---|---|
+| 0 | 9.9, now 7.1 | 1.7, now 0.6 | 20%, now 7% | 0, now 0 |
+| 5 | 12.0, now 12.7 | 1.5, now 0.4 | 12%, now 3% | 0.3, now 1.0 |
+| 10 | 12.0, now 14.2 | 2.3, now 0.5 | 22%, now 7% | 0.6, now 1.7 |
+| 20 | 12.0, now 15.7 | 2.4, now 0.4 | 20%, now 3% | 1.9, now 2.4 |
+| 40 | 12.0, now 16.0 | 1.6, now 0.2 | 15%, now 2% | 4.6, now 5.6 |
+| 60 | 12.0, now 16.0 | 0.3, now 0.1 | 3%, now 1% | 6.9, now 5.4 |
+| 82 | 12.0, now 16.0 | 0 | 0% | 13.3, now 6.9 |
 
-About 12 strong readers in 100 start three or more patterns too early, with either kind of word. We tried counting a lucky right
-answer as anything from 25% to 45% likely. Below 35% more beginners were placed too far ahead, and strong readers gained almost
-nothing until 28%. Above it more strong readers started too early. So it stayed at 35%.
+- **Most of the mistakes came from saving too soon.** A find was kept for good once it was 85% sure, so a few lucky guesses in a row
+  could not be corrected by later misses. Now only finds that are 98% sure are saved partway. The rest are saved when the check ends or the child leaves.
+  If the app closes first, they are lost, but the check was not finished and can be had again from the page for grown-ups.
+- A child who never guesses or slips starts at most one lesson early, against ten before.
+- **Guessing by ear is still the weak spot.** For a child who gets 45 in 100 right without knowing the pattern, about 5 or 6 too many are marked
+  when they know up to 20, against 8 to 11 before.
+- A lesson not found is only offered to a child who already knows it. That is the smaller mistake, so a few more of those were accepted.
+
+Counting a lucky right answer as more likely than 35% marks fewer by mistake, but strong readers then start several lessons earlier. So it stayed at 35%.
 The next days' checks bring a pattern back for practice when it was not really known, at most four a day.
 
-Each find is saved at once, so leaving early keeps it. A child who left before the first answer can still have it, from the page for grown-ups.
+Leaving early keeps what was found so far. A child who left before the first answer can still have it, from the page for grown-ups.
 
 A pattern found this way is met, not known. Its first check comes the next day, and passing it hatches the creature.
 

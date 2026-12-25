@@ -33,7 +33,7 @@ test('a new child answers the starting check by ear, and it finds what they have
   await page.locator('.big-button').click()
   await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
   const { patterns: found } = (await savedChildren(page))[0].record
-  // Twelve questions can stop a little short of the last of many patterns.
+  // The questions can stop a little short of the last of many patterns.
   expect(Object.keys(found).length).toBeGreaterThan(patterns * 0.9)
   expect(found['short-a'].metBy).toBe('starting check')
 })
