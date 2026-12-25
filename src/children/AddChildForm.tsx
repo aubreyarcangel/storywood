@@ -4,7 +4,7 @@ import { childrenLines } from '../content/lines'
 import './children.css'
 
 /** A name and Start. The new child is then the one who is reading. */
-export function AddChild({ onAdded }: { onAdded: () => void }) {
+export function AddChildForm({ onAdded }: { onAdded: () => void }) {
   const [name, setName] = useState('')
   return (
     <form

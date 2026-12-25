@@ -172,7 +172,17 @@ test('no button takes the place of "Add a child" or "Go back" in time for the se
   await back.click()
   await expect(add).toHaveAttribute('data-arriving', waiting)
   await page.getByRole('button', { name: 'For grown-ups' }).click()
-  await expect(page.locator('label').filter({ hasText: 'Restore a backup' })).toHaveAttribute('data-arriving', waiting)
+  const restore = page.locator('label').filter({ hasText: 'Restore a backup' })
+  await expect(restore).toHaveAttribute('data-arriving', waiting)
+  await expect(restore).not.toHaveAttribute('data-arriving', waiting)
+  // Closing the form there moves these up under the finger.
+  await add.click()
+  await page.getByRole('button', { name: 'Cancel' }).click()
+  await Promise.all([
+    expect(page.getByRole('button', { name: 'See the sheets' })).toHaveAttribute('data-arriving', waiting),
+    expect(page.getByRole('button', { name: 'Save a backup' })).toHaveAttribute('data-arriving', waiting),
+    expect(restore).toHaveAttribute('data-arriving', waiting),
+  ])
 })
 
 test('a grown-up adds a child from the page for grown-ups, and nobody else changes', async ({ page }) => {
@@ -182,7 +192,10 @@ test('a grown-up adds a child from the page for grown-ups, and nobody else chang
   const before = await savedChildren(page)
   const add = page.getByRole('button', { name: 'Add a child' })
   await tapTwice(add)
-  await page.getByRole('button', { name: 'Cancel' }).click()
+  // The form closes, and what is below it moves up under the finger.
+  await tapTwice(page.getByRole('button', { name: 'Cancel' }))
+  await expect(add).toBeVisible()
+  await expect(page).toHaveURL(/grown-ups/)
   await tapTwice(add)
   await page.getByLabel('Name').fill('Ben')
   await expectReadable(page)
