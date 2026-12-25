@@ -738,7 +738,7 @@
           "to": "bell",
           "picture": {
             "kind": "scene",
-            "who": "red-bell",
+            "who": "blue-bell",
             "relation": "on",
             "place": "book"
           }
