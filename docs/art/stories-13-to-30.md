@@ -52,8 +52,14 @@ new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", 
 
 - stories/the-sticky-key-5.png: the donkey has five legs: four on or near the path, and one more that holds the key. Take away the lifted front leg under the key, so that three legs are for walking and the fourth holds the key.
 - stories/the-sticky-key-7.png: the cake house is as big as a real house and stands on the ground. Put it on the round maple table, exactly as in `stories/the-sticky-key-6.png` and no bigger next to the donkey. The donkey still puts the red key into the red lock, and the bee and the turkey watch.
+- stories/goose-on-the-roof-9.png: the moose points with a hand that has fingers. Give both of its front legs the plain, round, stitched ends without fingers that they have in `stories/goose-on-the-roof-8.png`. It still points at the book and at itself.
+- stories/the-big-drawing-2.png: the fawn has five legs. Leave three to stand on, and the fourth, a front leg, lays the straw.
+- stories/the-big-drawing-5.png: the cow has five legs. Leave three to stand on, and the fourth, a front leg, is at its chin.
+- stories/the-big-drawing-7.png: we see the hawk from behind and above, so its back is plain brown felt. Take away the cream patch with spots, which is its belly.
+- stories/the-big-drawing-10.png: the cow has a third foot between its two back feet, and a row of dots down its belly. Take away both. It has two front legs in the air and two back feet.
+- stories/the-tall-blue-suit-2.png: the frog's legs seem to come out of its cheek. The frog sits up at the open end of the left pant leg, with both of its back legs inside and its two arms outside, laughing. The newt holds the pant leg open.
 
-**Attach the picture from the newest `claude/project-thread-hkrwsv`**, not the one on your own branch, for these and for every page of a story that is part made: some were corrected there. Bring in that branch first: `git merge FETCH_HEAD`.
+**Attach the picture that exists, from the newest `claude/project-thread-hkrwsv` if it is there, because some were corrected there, and otherwise from your own branch.** Do the same for the pages of a story that is part made. Bring in that branch first: `git merge FETCH_HEAD`.
 
 ## Look
 
