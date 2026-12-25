@@ -132,11 +132,18 @@ for (const sound of [true, false]) test(`a child who taps everything twice goes 
     await answer(page, i === 2)
     await next(page).click()
   }
-  while ((await page.locator('.word-tile').count()) > 0) {
-    await expect(page.locator('.silly-sentence')).toBeVisible()
-    await page.locator('.word-tile').first().click()
-    await page.waitForTimeout(200)
+  const choose = async () => {
+    while ((await page.locator('.word-tile').count()) > 0) {
+      await expect(page.locator('.silly-sentence')).toBeVisible()
+      await page.locator('.word-tile').first().click()
+      await page.waitForTimeout(200)
+    }
   }
+  await choose()
+  // The words close up where "Change" was.
+  await page.locator('.change-button').first().click()
+  await page.waitForTimeout(200)
+  await choose()
   await next(page).click()
   await expect(page.getByRole('heading', { name: 'You did it!' })).toBeVisible()
   await button(page, 'Play again').click()
