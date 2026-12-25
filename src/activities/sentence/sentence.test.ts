@@ -42,6 +42,13 @@ describe('sentence content', () => {
     expect(new Set(pictures.map(standInKey)).size, 'the stand-in pictures all differ').toBe(4)
   })
 
+  // A child who picks one of these has read *bug* right.
+  it('never offers another bug as a wrong picture for *bug*', () => {
+    const bugs = ['ant', 'bee', 'beetle', 'butterfly', 'ladybug', 'moth']
+    const wrongToo = allSentences.filter(({ text, wrong }) => /\bbugs?\b/i.test(text) && wrong.some(({ from, to }) => /^bugs?$/i.test(from) && bugs.includes(to)))
+    expect(wrongToo.map(({ id }) => id)).toEqual([])
+  })
+
   it('has a stand-in picture for every piece', () => {
     const missing = [...pieces.who, ...pieces.places].filter(({ id }) => standInFor(id).length !== 1)
     expect(missing.map(({ id }) => id)).toEqual([])
