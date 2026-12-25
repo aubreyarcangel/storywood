@@ -21,8 +21,10 @@
     ["me", "so"], ["me", "no"], ["she", "no"], ["he", "no"], ["ding", "song"], ["ding", "thing"], ["wing", "song"], ["ding", "sang"], ["woof", "cook"], ["woof", "good"], ["rode", "poke"], ["sold", "behind"], ["told", "behind"], ["glass", "sniff"], ["glass", "puff"], ["sniff", "puff"], ["itch", "catching"], ["kick", "rock"], ["down", "out"], ["talking", "salty"], ["talked", "salty"], ["soil", "joy"], ["ice", "race"], ["race", "nice"]
   ],
   "order": {
-    "eigh": "eight weigh neighbor sleighs freight eighty weighing neigh weights neighing eighteen weighs neighs sleigh weight",
-    "augh": "thought taught daughter brought ought bought thoughts",
+    "eigh": "eight weigh neighbor sleighs freight eighty weighing neigh weights neighing sleigh weighs neighs eighteen weight",
+    "augh": "thought ought daughter taught brought bought thoughts",
+    "er_est": "tallest sweetest fastest kindest highest softest smallest biggest",
+    "ph": "phone graphs gopher tough dolphins trophy rough photos alphabet photo laughing graph laughs phones dolphin laugh",
     "open": "go no we she be so he me",
     "al": "salt always talked also talking walnut almost walk chalk sidewalk walking salty walked talk",
     "ou": "house town now our owl mouse gown wow down how loud howl cow out",
