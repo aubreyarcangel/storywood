@@ -135,6 +135,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A recording in the list had no file | `clips.test.ts` |
 | *Enjoy*, sounded out, stopped after "en", and its last letters lit in silence | `clips.test.ts` |
 | *Cook*, sounded out, sounded rude to one listener and right to another | voice, "Checking" |
+| *Biggest* and *bubble*, sounded out, sounded rude, and only the larger recognizer heard it | voice, "Checking" |
 | *Cook* got the long oo of *moon* to keep it from sounding rude, and *age* sounded like a robot. Software heard both right | `pronounce.test.ts` for the oo; voice, "Checking" |
 
 ### iPad

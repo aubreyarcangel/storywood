@@ -28,7 +28,7 @@ The first run downloads the model (about 340 MB).
   the word at its own length and only the steady middle of each sound is made longer. p, t, k and other quick sounds stay as they
   are. `src/voice/smooth.json` holds when each sound starts, for the letters to light by. `smooth` in `pronounce.json` gives a word
   another take: `speed`, `vowel` (its phoneme), `lower` (how far to move the vowel's lowest tones down), `held_vowel` (seconds) and
-  `stress` (which vowel is the strong one: 2 for *enjoy*).
+  `stress` (which vowel is the strong one: 2 for *enjoy*) and `uh` (how every later uh is said: `ə` for the end of *biggest* and *playful*).
   Such an entry stands alone: it also replaces what `SAID` in `smooth.py` does for every short e, i and u. Listen for rude words
   after any change: a held *wink*, *deck* or *dim* can turn into one.
 - **Letters and sounds inside a line** ("The s says zzz.") are spelled out in `pronounce.json`, or it reads them wrongly.
@@ -39,6 +39,7 @@ The first run downloads the model (about 340 MB).
   such a word another speed, or `"after yes"`: it is said after "Yes.", and only the word is kept. `"after yes 0.8"` is at that speed,
   for a word that loses its start the first way ("hook" as "k"), and keeps all of a word with a silence inside it, such as *quick*.
   `{"ends": "The word is age.", "speed": 0.8}` cuts the word from the end of that sentence, for one that sounds like a robot alone.
+  `"early": 0.04` cuts that many seconds sooner, for a word that loses its first sound (the k of *keys*).
 - **Beats** are the parts of a long word that are not words themselves, such as the "rab" of *rabbit*. Each is made from its sounds, so it
   needs no entry in `pronounce.json`. `takes` and `words` can still name one, as `beat/r-a-b`.
 - **Lines** can start with a hum too ("a-Spell nest."). `record.py` finds that and says the line after "Yes." instead, but only when

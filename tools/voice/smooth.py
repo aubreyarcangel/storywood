@@ -147,7 +147,8 @@ def stretch(audio, starts, sounds, lower=1.0, held_vowel=HELD_VOWEL):
 
 def phonemes_of(sounds, vowel=None, stress=1, uh=None):
     """One string for each sound. `vowel` says the first vowel another way. `stress` counts the vowels up to the stressed one: with
-    the first one stressed, Kokoro said only the "en" of *enjoy*. `uh` says every later uh another way: *biggest* came out with "ust" at the end, and sounded rude."""
+    the first one stressed, Kokoro said only the "en" of *enjoy*. `uh` says every later uh another way: *biggest* ended
+    in "ust", and sounded rude."""
     out, vowels = [], 0
     for sound in sounds:
         phonemes = VOWELS.get(sound) or CONSONANTS[sound]

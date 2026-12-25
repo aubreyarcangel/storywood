@@ -642,11 +642,16 @@
     "If that is not a word, split after it, and say it short: cam, el.": "after yes 0.75",
     "e r, i r and u r.": "after yes",
     "fair": "after yes 0.75",
-    "keys": "after yes",
+    "keys": {
+      "ends": "These are my keys.",
+      "speed": 0.8,
+      "early": 0.0375
+    },
     "rough": "after yes",
     "Tap hair.": "after yes 0.75",
     "Drag u, n to the start.": "after yes",
-    "Take u, n away.": "after yes"
+    "Take u, n away.": "after yes",
+    "n't, for not.": "after yes 0.75"
   },
   "lines": {
     "Moose looked at his boots. Moose looked at the book. The moose in the book was Moose!": "Moose looked at his boots. Moose looked at the [book](/bʊk/). The moose in the [book](/bʊk/) was Moose!",
@@ -2254,6 +2259,349 @@
       "held_vowel": 0.24,
       "lower": 1.15,
       "vowel": "ʊ"
+    },
+    "b-i-g-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "vowel": "ɪ",
+      "uh": "ə"
+    },
+    "f-a-s-t-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "k-igh-n-d-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "k-l-eer-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "oh-l-d-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "s-o-f-t-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "h-a-p-ee-er": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "s-i-l-ee-er": {
+      "speed": 0.9,
+      "held_vowel": 0.2,
+      "lower": 1.1,
+      "vowel": "ɪ"
+    },
+    "s-i-l-ee-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "vowel": "ɪ",
+      "uh": "ə"
+    },
+    "l-u-k-ee-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "vowel": "ə",
+      "uh": "ə"
+    },
+    "f-u-n-ee-er": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "f-u-n-ee-uh-s-t": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "vowel": "ə",
+      "uh": "ə"
+    },
+    "s-u-n-ee-er": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "b-u-b-ul": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.15,
+      "vowel": "ɐ"
+    },
+    "b-u-n-ee-z": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "p-u-d-ul": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ʌ"
+    },
+    "p-u-z-ul": {
+      "speed": 0.9,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "p-u-p-ee-z": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "r-u-n-er": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.0,
+      "vowel": "ʊ"
+    },
+    "r-u-n-i-ng": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "h-u-g-i-ng": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "h-u-m-i-ng": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "s-u-m-er": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ʌ"
+    },
+    "d-r-u-m-er": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ʌ"
+    },
+    "k-r-u-m": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ʌ"
+    },
+    "k-u-l-er-f-uh-l": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "vowel": "ə",
+      "uh": "ə"
+    },
+    "t-u-f": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "u-n-h-uu-k": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ʌ"
+    },
+    "u-n-t-igh": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.0,
+      "vowel": "ʌ",
+      "stress": 2
+    },
+    "u-n-p-ee-l-d": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "u-p-s-t-air-z": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ə"
+    },
+    "g-r-ay-s-f-uh-l": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "h-oh-p-f-uh-l": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "p-l-ay-f-uh-l": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "l-igh-t-l-ee": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "w-e-t-n-e-s": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.2,
+      "vowel": "ɛ"
+    },
+    "r-i-p-air": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.0,
+      "vowel": "ɪ",
+      "stress": 2
+    },
+    "d-i-s-uh-p-eer": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "vowel": "ɪ",
+      "uh": "ᵻ"
+    },
+    "k-oh-m": {
+      "speed": 0.65,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "k-oh-m-z": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "r-ee-m-i-ks": {
+      "speed": 0.9,
+      "held_vowel": 0.3,
+      "lower": 1.0
+    },
+    "w-i-s-ul-z": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.2,
+      "vowel": "ɪ"
+    },
+    "th-i-s-ul": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.2,
+      "vowel": "ɪ"
+    },
+    "w-ay-i-ng": {
+      "speed": 0.65,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "s-ay-i-ng": {
+      "speed": 1.0,
+      "held_vowel": 0.24,
+      "lower": 1.0
+    },
+    "f-a-s-uh-n": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "uh": "ə"
+    },
+    "e-l-uh-f-uh-n-t-s": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "vowel": "ɛ",
+      "uh": "ə"
+    },
+    "r-ee-th": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "uh-p-eer": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.0,
+      "vowel": "ə",
+      "stress": 2
+    },
+    "k-uh-m-p-air": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.0,
+      "vowel": "ə",
+      "stress": 2
+    },
+    "i-n-u-f": {
+      "speed": 0.75,
+      "held_vowel": 0.14,
+      "lower": 1.0,
+      "vowel": "ɪ",
+      "stress": 2
+    },
+    "r-igh-t-s": {
+      "speed": 0.6,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "u-n-z-i-p-t": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0,
+      "vowel": "ʌ"
+    },
+    "s-k-oo-l-h-ow-s": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "w-o-n-t": {
+      "speed": 0.75,
+      "held_vowel": 0.2,
+      "lower": 1.0
+    },
+    "r-i-t-uh-n": {
+      "speed": 0.75,
+      "held_vowel": 0.24,
+      "lower": 1.0,
+      "vowel": "ɪ",
+      "uh": "ə"
+    },
+    "n-ay-i-ng": {
+      "speed": 1.0,
+      "held_vowel": 0.14,
+      "lower": 1.0
     }
   }
 }
