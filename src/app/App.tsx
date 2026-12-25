@@ -90,7 +90,7 @@ export function App() {
   }
   if (route.place === 'starting-check') return <StartingCheck key={child?.id} {...activity} />
   if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />
-  if (route.place === 'sheets' && showSheets) return <ReadingSheets pattern={route.id === undefined ? undefined : findPattern(route.id)} onGo={go} />
+  if (route.place === 'sheets' && showSheets) return <ReadingSheets id={route.id} onGo={go} />
   // A new device asks who is reading before it shows a wood.
   if (route.place === 'children' || children.length === 0 || !child) return <Children onGo={go} />
 

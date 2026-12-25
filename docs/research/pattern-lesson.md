@@ -22,8 +22,8 @@ classes. [1, 2] That study tested a whole taught programme with a teacher, not t
 
 ## What the evidence does not settle
 
-- **Mixing patterns or teaching one at a time.** With 417 first graders and six vowel patterns, neither was reliably
-  better, and the small early edge for mixing was gone within two weeks. [5]
+- **Mixing patterns or practicing a few at a time.** With 417 first graders and six vowel patterns, mixing all six had a small early
+  edge over practicing two at a time, only where those two looked unlike each other, and it was gone at the later test. [5]
 - **How much text should be fully decodable.** Children need some, but a meta-analysis of about 100 studies found
   decodable-only and other-only text did about equally well, with hints that using both is best. [6] This supports letting a
   child open a story that is not ready, with a grown-up.

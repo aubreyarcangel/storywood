@@ -93,6 +93,21 @@
   font-size: 1.5rem;
 }
 
+.another-child {
+  margin-top: 2.5rem;
+}
+
+div.another-child {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 1rem;
+}
+
+.another-child .add-child {
+  align-items: start;
+}
+
 .going {
   display: grid;
   gap: 1.5rem;
@@ -153,17 +168,30 @@
   top: max(1rem, env(safe-area-inset-top));
   right: max(1rem, env(safe-area-inset-right));
   z-index: 1;
-  max-width: 50vw;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  /* Clear of the grade buttons, on the smallest phone too. */
+  max-width: min(50vw, 100vw - 12.5rem);
   min-height: var(--tap);
-  padding: 0 1.5rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  padding: 0 1.25rem 0 1.5rem;
   border: 0;
   border-radius: 2rem;
   background: var(--wood-deep);
   color: var(--on-dark);
   font-size: 1.25rem;
+}
+
+.who-is-reading .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.who-is-reading .icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .notice-over-wood {

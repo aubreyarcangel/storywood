@@ -4,6 +4,7 @@ import { addChild } from './children'
 import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
+import { tapTwice } from './tapTwice'
 import written from '../content/lines.json' with { type: 'json' }
 import { MOST_STARTING_QUESTIONS } from '../src/record/starting-check'
 
@@ -173,7 +174,64 @@ test('no button takes the place of "Add a child" or "Go back" in time for the se
   // It moves when the screen changes, so it waits too.
   await expect(page.getByRole('button', { name: 'For grown-ups' })).toHaveAttribute('data-arriving', waiting)
   await page.getByRole('button', { name: 'For grown-ups' }).click()
-  await expect(page.locator('label').filter({ hasText: 'Restore a backup' })).toHaveAttribute('data-arriving', waiting)
+  const restore = page.locator('label').filter({ hasText: 'Restore a backup' })
+  await expect(restore).toHaveAttribute('data-arriving', waiting)
+  await expect(restore).not.toHaveAttribute('data-arriving', waiting)
+  // Closing a child's form there moves everything under it, and so does closing the form that adds a child.
+  await page.getByRole('button', { name: 'Rename' }).click()
+  await expect(restore).not.toHaveAttribute('data-arriving', waiting)
+  await page.getByRole('button', { name: 'Cancel' }).click()
+  await Promise.all([
+    expect(add).toHaveAttribute('data-arriving', waiting),
+    expect(page.getByRole('button', { name: 'See the sheets' })).toHaveAttribute('data-arriving', waiting),
+    expect(restore).toHaveAttribute('data-arriving', waiting),
+  ])
+  await expect(add).not.toHaveAttribute('data-arriving', waiting)
+  await add.click()
+  await page.getByRole('button', { name: 'Cancel' }).click()
+  await Promise.all([
+    expect(page.getByRole('button', { name: 'See the sheets' })).toHaveAttribute('data-arriving', waiting),
+    expect(page.getByRole('button', { name: 'Save a backup' })).toHaveAttribute('data-arriving', waiting),
+    expect(restore).toHaveAttribute('data-arriving', waiting),
+  ])
+})
+
+test('a grown-up adds a child from the page for grown-ups, and nobody else changes', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.goto('/#/grown-ups')
+  const before = await savedChildren(page)
+  const add = page.getByRole('button', { name: 'Add a child' })
+  await tapTwice(add)
+  // The form closes, and what is below it moves up under the finger.
+  await tapTwice(page.getByRole('button', { name: 'Cancel' }))
+  await expect(add).toBeVisible()
+  await expect(page).toHaveURL(/grown-ups/)
+  await tapTwice(add)
+  await page.getByLabel('Name').fill('Ben')
+  await expectReadable(page)
+  await tapTwice(page.getByRole('button', { name: 'Start', exact: true }))
+  await expect(page).toHaveURL(/starting-check/)
+  await page.getByRole('button', { name: 'Back to the wood' }).click()
+  await expect(page.getByRole('button', { name: 'Change child: Ben' })).toBeVisible()
+  const after = await savedChildren(page)
+  expect(after.map((c: { name: string }) => c.name)).toEqual(['Ada', 'Ben'])
+  expect(after[0]).toEqual(before[0])
+})
+
+test('the button that changes child shows its sign, however long the name', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'A very long name for one child')
+  const button = page.getByRole('button', { name: /^Change child/ })
+  const sign = await button.locator('svg').boundingBox()
+  const edge = await button.boundingBox()
+  expect(sign!.width).toBeGreaterThanOrEqual(20)
+  expect(sign!.x + sign!.width).toBeLessThan(edge!.x + edge!.width)
+  expect(edge!.x + edge!.width).toBeLessThanOrEqual(page.viewportSize()!.width)
+  // The smallest phone.
+  await page.setViewportSize({ width: 320, height: 568 })
+  const grade = await page.getByText('2nd', { exact: true }).boundingBox()
+  expect((await button.boundingBox())!.x).toBeGreaterThan(grade!.x + grade!.width)
 })
 
 test('a backup brings a child back, and a wrong file changes nothing', async ({ page }) => {

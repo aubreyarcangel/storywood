@@ -119,6 +119,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The word on a nest's sign did not have the sign's letters, so "flag" stood beside "fr cl" | `signs.test.ts` |
 | Juice "in the glass" was a carton standing in a glass, a red bell sat on a green box, and a popcorn tub had red and white stripes | "never puts a red thing in or on a green one" in `src/activities/sentence/sentence.test.ts`, and "Pictures match the words" in `docs/content-review.md` |
 | A red bulb on a sign looked like a warning light, and red and white candy and a striped straw looked like Christmas | "Pictures match the words" in `docs/content-review.md` |
+| A long name on the button that changes child covered the "2nd" button on the smallest phones | "however long the name" in `children.spec.ts` |
 | Letters could run off a sign, because the test worked from guessed letter widths | "every lesson name fits its sign" in `e2e/ipad.spec.ts` measures them |
 | A new lesson was left out of the recordings and checks, because it was not on the list of patterns | `content.test.ts` |
 | An animal was drawn with the wrong hands or tail: a donkey with fists, and one with two tails | **content** 5 |
@@ -157,6 +158,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Rows on a printed sheet mocked how people speak, or suggested drugs | `sheet.test.ts` for listed pairs, `docs/content-review.md` 9 for the rest |
 | The sheets about *taller* and *happier* had no word with er, because *teacher*, taught later, is spelled with it too | `sheet.test.ts` |
 | *Under* and *dish* counted as words with un- and dis- added, so *under* was left off its printed sheet | `word.test.ts` |
+| *Water* was a wa word on a mixed sheet whose *letter* and *winter* end the same way | `mixed.test.ts` |
 | Two long words on a printed sheet looked like one, and a long sentence ran off the paper | `sheets.spec.ts`, `sheet.test.ts` |
 | The lantern covered a nest, and then the tiles of Mix it up | `layout.test.ts` |
 | A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
@@ -188,6 +190,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The check on what goes live and the site itself held the same rule twice, and could disagree | both use `ready.ts`; `live.test.ts` runs both over the real content and compares them |
 | "The bug is on the string" offered a bee, which is a bug, as a wrong picture | `sentence.test.ts` |
 | An animal was redrawn in another color after its egg was dyed, and the shell's dye covered its hoof | content 5, hatching, baby and grown side by side, enlarged |
+| A double tap on Cancel under "Add a child" opened the reading sheets, which had moved up under the finger. Found before it was live. Cancel under a child's own form could do the same | `children.spec.ts`, "no button takes the place" |
 | A double tap on the last Next of a lesson opened the word book and skipped "You did it!" | `pattern.spec.ts` |
 | After two branches were joined, the wood kept small copies of a boar that had been redrawn in another color | `small.test.ts` |
 | A story left off the list of stories would never have appeared, and nothing would have said so. Found before it happened | `stories.test.ts` |
@@ -239,3 +242,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A gray wrench nearly vanished on the gray-green card behind it | `colors.test.ts` measures every cut-out picture against the card |
 | When the part of Safari that loads files stopped while the app was opening, the screen stayed empty until it was opened again | `app.spec.ts`; `src/steadyReact.ts` |
 | A hare who was only sniffing a pie had a slanted eyebrow, and looked worried | content 5, faces, enlarged |
+| The app and the content check each worked out which words use a pattern, and disagreed about *whistle* and *thistle* | `src/content/uses.test.ts` compares them on every word |
+| Stories and sentences each had their own list of names for the same pictures, so one could miss a picture that the other found | `src/activities/pieces/pieces.test.ts` |
+| *Scarf* in place of *earmuffs* made "has blue scarf", which a child could have built. It is *socks* now | "One right answer" in `docs/content-review.md` |
+| A stack of pancakes grew and shrank between the pages of one story, and boxes and photos came and went | content-review.md, all ten pages side by side |

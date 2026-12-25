@@ -412,7 +412,7 @@
       "needs": [
         "short-vowels",
         "th",
-        "tiger",
+        "rabbit",
         "le",
         "mb"
       ],
@@ -528,7 +528,7 @@
         "short-a",
         "short-vowels",
         "wh",
-        "tiger",
+        "rabbit",
         "le",
         "mb"
       ],
@@ -645,7 +645,7 @@
       "needs": [
         "short-vowels",
         "wh",
-        "tiger",
+        "rabbit",
         "le",
         "mb"
       ],
@@ -870,7 +870,7 @@
         "short-vowels",
         "wh",
         "soft_c",
-        "tiger",
+        "rabbit",
         "le",
         "er_est",
         "er_who",

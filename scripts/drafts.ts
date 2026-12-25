@@ -5,7 +5,7 @@
  *
  * The live site stops before the first pattern that is a draft or waits for something, and a story waits until every pattern it uses is live.
  * A draft pattern, sentence, story, picture piece, or `teaching` or `splitting` part of a pattern is left out of the live site, and so are
- * building sentences, tricky words coming back, the mix, the reading sheets to print, the cheers after a right answer, the word book, the
+ * building sentences, tricky words coming back, the mix, the reading sheets to print, those that mix lessons, the cheers after a right answer, the word book, the
  * words whose meaning is explained, and the lines that only those parts use, `lesson-lines.json` and `splitting-lines.json`. Other buttons and spoken lines cannot be left out,
  * because the screens need them. So while any of those is a draft, no pattern is ready, a live pattern has no
  * approved sentence, or it is in a clearing whose name is a draft, the live site will not build, and Vercel keeps showing the version
@@ -40,7 +40,7 @@ interface WrittenSentence {
 
 const isPattern = (file: string) => file.startsWith('patterns/')
 /** What the live site can go without: the optional files, and the names of clearings, which `stops` looks at by themselves. */
-const canBeLeftOut = (file: string) => isPattern(file) || file === 'new-clearing-names.json' || OPTIONAL.some((one) => one === file) || (file.startsWith('stories/') && file !== 'stories/lines.json')
+const canBeLeftOut = (file: string) => isPattern(file) || file === 'new-clearing-names.json' || OPTIONAL.some((one) => file.startsWith(one)) || (file.startsWith('stories/') && file !== 'stories/lines.json')
 
 export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; stops: string[] } {
   const waiting = files.filter(({ file, approval, waitsFor }) => approval === 'approved' && waitsFor && canBeLeftOut(file)).map(({ file, waitsFor }) => `${file} (waits for ${waitsFor})`)
@@ -74,14 +74,16 @@ export interface Written {
   closeWords?: { approval: string }
   teaching?: { approval: string }
   splitting?: { approval: string }
+  /** The mixed reading sheets. */
+  sheets?: WrittenSentence[]
   clearing?: string
   names?: Record<string, string>
 }
 
-/** What an approved pattern goes live without. A draft pattern takes all of its own with it. */
-export function draftParts(file: string, { approval, sentences = [], closeWords, teaching, splitting }: Written): ContentFile[] {
+/** What an approved pattern goes live without, or the file of mixed sheets. A draft takes all of its own with it. */
+export function draftParts(file: string, { approval, sentences = [], sheets = [], closeWords, teaching, splitting }: Written): ContentFile[] {
   if (approval !== 'approved') return []
-  const drafts = sentences.filter((sentence) => sentence.approval !== 'approved').map(({ id }) => id)
+  const drafts = [...sentences, ...sheets].filter((part) => part.approval !== 'approved').map(({ id }) => id)
   if (closeWords && closeWords.approval !== 'approved') drafts.push('close words')
   if (teaching && teaching.approval !== 'approved') drafts.push('teaching')
   if (splitting && splitting.approval !== 'approved') drafts.push('splitting')
