@@ -35,7 +35,10 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 
 ## Git, and how to carry on
 
-- Work on the branch `art/stories-13-to-30`. If it exists on GitHub, carry on from it. If not, start it from `claude/project-thread-hkrwsv`.
+- **Before the first commit of every run**, in this repository's folder: `git config user.email aubreyarcangel@users.noreply.github.com`. If `git var GIT_AUTHOR_IDENT` or `git var GIT_COMMITTER_IDENT` then shows another address, unset
+  `GIT_AUTHOR_EMAIL` and `GIT_COMMITTER_EMAIL`. Never commit with any other address: GitHub cannot tell whose it is, and then the site does not build.
+  Leave commits that are already pushed as they are.
+- Work on the branch `art/stories-13-to-30`. If it exists on GitHub, carry on from it. **Start every run from the copy on GitHub, not from one that is already on your machine:** `git fetch origin`, then `git checkout -B art/stories-13-to-30 origin/art/stories-13-to-30`. Never force-push, and never merge an older copy of this branch into it. If not, start it from `claude/project-thread-hkrwsv`.
 - Every path below is inside `docs/art/`. First make everything under "Make these again", even though those files exist. After that, an image is finished when its file is there and pushed, so make only what is missing.
 - These instructions and lists can change between runs, and lists are added. Always follow the newest copies: `git fetch origin claude/project-thread-hkrwsv`, then `git show FETCH_HEAD:docs/art/stories-13-to-30.md`, and the same for each list.
 - **Take reference pictures from the newest `claude/project-thread-hkrwsv`** (`git show FETCH_HEAD:docs/art/<path>`), whatever branch a list names, or from your own branch if you made them. Do not add someone else's to yours. **If the sheet for an animal is in neither place yet, leave out the pages that show it, make the others, and say so at the end.** A later run makes them.
@@ -47,12 +50,8 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 
 ## Make these again
 
-Make these again even though their files exist. Attach the picture that exists as a reference, keep everything that is not mentioned, and save the
-new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", and leave out what is already listed there.
-
-Nothing right now. Go straight on to the new pictures.
-
-**Attach the picture that exists, from the newest `claude/project-thread-hkrwsv` if it is there, because some were corrected there, and otherwise from your own branch.** Do the same for the pages of a story that is part made. Bring in that branch first: `git merge FETCH_HEAD`.
+Nothing. All 306 pictures are made and mended, so there is nothing left to draw. Later changes were made by hand in this repository:
+do not copy older pictures from `art/stories-13-to-30` over the ones in `docs/art/stories/`.
 
 ## Look
 
@@ -172,5 +171,5 @@ request what is still wrong with it.
 
 - Save every image as PNG with the names above, moving them from wherever your image tool puts them.
 - Add `docs/art/stories-13-to-30-made.md` with the image model you used and anything you changed from these instructions.
-- Check the pull request's title and whether it is still a draft, as "Git, and how to carry on" says. Its description starts with how many images of each list are made and which are missing. Then it shows them in story order, so they can be seen on a phone without opening files. Embed each as a Markdown image whose address is `https://raw.githubusercontent.com/aubreyarcangel/storywood/art/stories-13-to-30/docs/art/` followed by its path above. List anything that is still wrong.
+- Check the pull request's title and whether it is still a draft, as "Git, and how to carry on" says. Its description starts with how many images of each list are made and which are missing. Then it shows them in story order, each as a plain link to its file, `https://github.com/aubreyarcangel/storywood/blob/art/stories-13-to-30/docs/art/` followed by its path above. Do not use raw.githubusercontent.com addresses: they stop working in a private repository. List anything that is still wrong.
 - Last, reply with the pull request link, how many images are made, and whether to run this again.

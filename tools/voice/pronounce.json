@@ -649,7 +649,24 @@
     "Tap hair.": "after yes 0.75",
     "Drag u, n to the start.": "after yes",
     "Take u, n away.": "after yes",
-    "n't, for not.": "after yes 0.75"
+    "n't, for not.": "after yes 0.75",
+    "What did Otter knit?": "after yes 0.75",
+    "hung": "after yes",
+    "crack": "after yes 1.0",
+    "giggle": "after yes 1.0",
+    "giggled": "after yes 1.0",
+    "wiggle": "after yes 1.0",
+    "widest": "after yes 1.0",
+    "pop": "after yes",
+    "seek": "after yes 0.75",
+    "shadow": "after yes 1.0",
+    "bump": "after yes",
+    "steps": "after yes",
+    "hee": "after yes",
+    "cheered": "after yes",
+    "too": "after yes 0.75",
+    "unloaded": "after yes",
+    "Her daughter thought and thought. Then she had a plan. She asked Robot to unload the truck.": 0.85
   },
   "lines": {
     "Moose looked at his boots. Moose looked at the book. The moose in the book was Moose!": "Moose looked at his boots. Moose looked at the [book](/bʊk/). The moose in the [book](/bʊk/) was Moose!",
@@ -660,6 +677,7 @@
     "The o says oo.": "The [o](/ˈO/) says [oo](/ˈu/).",
     "The a says uh and the s says zzz.": "The [a](/ˈA/) says [uh](/ˈʌ/), and the [s](/ˈɛss/) says {z}.",
     "The a and i together say eh.": "The [a](/ˈA/) and [i](/ˈI/) together say {eh}.",
+    "The e and a together say eh.": "The [e](/ˈi/) and [a](/ˈA/) together say {eh}.",
     "The o says uh and the f says vvv.": "The [o](/ˈO/) says [uh](/ˈʌ/), and the [f](/ˈɛf/) says {v}.",
     "It sounds like the letter u.": "It sounds like the letter [u](/jˈu/).",
     "The o says its name.": "The [o](/ˈO/) says its name.",
@@ -1514,7 +1532,10 @@
     "re at the start.": "[re](/ɹˈi/) at the start.",
     "un and dis at the start.": "[un](/ˈʌn/) and [dis](/dˈɪs/) at the start.",
     "ness at the end.": "[ness](/nˈɛs/) [at](/ˈæt/) the end.",
-    "ful and less at the end.": "[ful](/fˈʊl/) and [less](/lˈɛs/), at the end."
+    "ful and less at the end.": "[ful](/fˈʊl/) and [less](/lˈɛs/), at the end.",
+    "The e and y together say ay.": "The [e](/ˈi/) and [y](/wˈI/) together say [ay](/ˈA/).",
+    "The e and a together say eh.": "The [e](/ˈi/) and [a](/ˈA/) together say {eh}.",
+    "Then Octopus went to hide behind a thin tree, and Chameleon counted to eight.": "Then Octopus went [to](/tˈu/) hide behind a thin tree, and Chameleon counted to eight."
   },
   "smooth": {
     "r-i-d": {
@@ -1570,7 +1591,10 @@
       "lower": 0.88,
       "held_vowel": 0.34
     },
-    "b-u-ng-k": {"slow": 0.6, "after": "ðə wˈɜɹd ɪz "},
+    "b-u-ng-k": {
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    },
     "b-u-s-i-z": {
       "slow": 0.6,
       "after": "ðə wˈɜɹd ɪz "
@@ -1627,7 +1651,10 @@
       "vowel": "ᵻ",
       "held_vowel": 0.45
     },
-    "h-u-t": {"slow": 0.6, "after": "ðə wˈɜɹd ɪz "},
+    "h-u-t": {
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    },
     "k-e-l-p": {
       "speed": 0.75,
       "vowel": "ᵻ",
@@ -1760,7 +1787,10 @@
       "speed": 0.9,
       "held_vowel": 0.34
     },
-    "n-u-t": {"slow": 0.6, "after": "ðə wˈɜɹd ɪz "},
+    "n-u-t": {
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    },
     "oh-k": {
       "speed": 0.9,
       "held_vowel": 0.34
@@ -1811,7 +1841,10 @@
       "lower": 1.2,
       "held_vowel": 0.34
     },
-    "s-e-n-t": {"slow": 0.6, "after": "ðə wˈɜɹd ɪz "},
+    "s-e-n-t": {
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    },
     "s-ee-l": {
       "speed": 0.6,
       "held_vowel": 0.34
@@ -2715,8 +2748,32 @@
       "lower": 1.1,
       "vowel": "ə"
     },
-    "d-u-g": {"slow": 0.6, "after": "ðə wˈɜɹd ɪz "},
-    "r-u-ng": {"slow": 0.6, "after": "ðə wˈɜɹd ɪz "},
-    "s-t-r-u-ng": {"slow": 0.6, "after": "ðə wˈɜɹd ɪz "}
+    "d-u-g": {
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "r-u-ng": {
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "s-t-r-u-ng": {
+      "slow": 0.6,
+      "after": "ðə wˈɜɹd ɪz "
+    },
+    "b-u-b-ul-z": {"slow": 0.55},
+    "b-u-m-p": {"slow": 0.6, "after": "ðə wˈɜɹd ɪz "},
+    "h-u-g-d": {"slow": 0.55},
+    "h-u-ng": {"slow": 0.55},
+    "k-a-ng-g-uh-r-oo": {"slow": 0.55},
+    "k-r-a-k": {"slow": 0.55},
+    "k-u-l-er": {"slow": 0.55},
+    "l-igh-k-s": {"slow": 0.55},
+    "m-u-f-i-n-z": {"slow": 0.55},
+    "p-l-ay-t-s": {"slow": 0.55},
+    "r-e-n-z": {"speed": 0.9, "held_vowel": 0.2, "lower": 1.1, "vowel": "ɛ"},
+    "s-l-ee-p-uh-l-ee": {"speed": 0.75, "held_vowel": 0.24, "lower": 1.0, "uh": "ᵻ"},
+    "s-t-e-p-s": {"speed": 0.9, "held_vowel": 0.2, "lower": 1.1, "vowel": "ɛ"},
+    "w-igh-d-uh-s-t": {"speed": 0.75, "held_vowel": 0.24, "lower": 1.0, "uh": "ə"},
+    "y-e-t": {"slow": 0.55}
   }
 }

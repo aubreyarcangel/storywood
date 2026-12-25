@@ -3,8 +3,8 @@
   "title": "Chirp! Roar!",
   "approval": "approved",
   "source": "New for Storywood.",
-  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ch", "th", "i_e", "ng", "start-blends", "end-blends", "open", "ee", "ed_end", "ore", "er"],
-  "trickyWords": ["and", "on", "the", "a", "was", "for", "his", "to", "in", "from", "no"],
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ch", "th", "i_e", "ng", "start-blends", "end-blends", "open", "ee", "ed_end", "or", "ore", "er"],
+  "trickyWords": ["and", "the", "a", "was", "his", "to", "from"],
   "pages": [
     { "text": "Cub and Bird sat on the shore. Cub had a plan. It was time for his first big roar!", "picture": "A honey-brown bear cub and a small sky-blue bird sit on a sandy shore, and the cub looks excited" },
     { "text": "Cub got up on a board. He got set to roar. But out came a chirp!", "picture": "The cub stands on a red board on the sand with his mouth open in a tiny round shape, and his eyes are wide and merry" },

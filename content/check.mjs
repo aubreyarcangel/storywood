@@ -1,7 +1,7 @@
 // Checks everything in this folder. Run: node content/check.mjs
 import { readFileSync, readdirSync } from 'node:fs';
 import { notAmerican, voiceNotAmerican } from './american.mjs';
-import { badInTiles, chainTry, keptStarts, spellingTries, wrongStart, wrongWithLine, wrongWithTry } from './kind-words.mjs';
+import { badInTiles, builtWithSpare, chainTry, keptStarts, spellingTries, wrongStart, wrongWithLine, wrongWithTry } from './kind-words.mjs';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
@@ -330,6 +330,8 @@ for (const { word, parts } of trickyWords) {
     expect(!wrong, `${word}: the spare ${spare} makes ${made} (${wrong})`);
   }
   expect(!badInTiles(word, spare, tiles), `${word}: the tiles can be read as a bad word`);
+  const built = builtWithSpare(spare, tiles);
+  expect(!built, `${word}: with the spare ${spare}, the tiles can build ${built}`);
 }
 for (const { word } of practice) expect(tricky.has(word.toLowerCase()), `${word}: is in tricky-word-practice.json but is not a tricky word`);
 

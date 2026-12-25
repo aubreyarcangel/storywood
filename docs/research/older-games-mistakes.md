@@ -208,11 +208,20 @@ are used here. The notes were read in shortened form, and comments in the code w
 | *Newness* sounded out could be heard as a rude word, and *rustle* as another word, with no better take to be had. Both words left their lessons | "Before new recordings are handed over", step 3, in `tools/voice/README.md` |
 | Rule breaker words shrank to a quarter of their size on an iPad on its side, because a size for long words was never told how many letters they had | `pattern.spec.ts` measures them |
 | A red whistle and a red drum were on a green box, which looks like Christmas, and the test for it did not know they were red | `sentence.test.ts` knows them now, and the red barn too. A new red or green piece goes on its lists |
+| The last page of a story said the straw hawk had a grin, and its picture showed none | content 6 |
+| A long green sock with a red patch looked like a Christmas stocking | content 5 |
+| A red truck, a red sleigh and a red knitted scarf stood among green pine trees, and looked like Christmas. They are blue now | content 5 |
+| A walking cane with stripes looked like a candy cane, and a string of lights had red and green bulbs | content 5 |
+| A sloth seen from behind had no face, ears or fur pattern, and looked like a person | content 5 |
+| A story was about reading a sign, and the sign was blank | content 6 |
+| The tiles for *the* and an *m* can be put in order as the name of a drug, and those for *ready* and a *t* as a slur | `builtWithSpare` in `kind-words.mjs`, for every tricky word |
+| An octopus had a ninth arm, a camel had a spike on its nose, and three animals pointed with a finger, in pictures that had already been looked at once | content 5, hands and feet, enlarged |
+| "Who had orange paint on his feet?" showed a green-footed frog beside a duck and an owl with orange feet | content 1 and 6, on every question: no wrong picture fits it better than the answer |
+| The last piece of a puzzle was plain green on one page and a turtle on the next, clouds stood in a cloudless sky, and a silver tractor was green in its question | content 5 and 6: each page beside the next, and each answer beside its story |
+| A red robe with cream trim looked like Santa's coat | content 5 |
 | Pages were nearly white and the bars around them pale blue, too bright to read from in the evening | `expectReadable` in `e2e/readable.ts`, on every screen the tests visit; `felt.test.ts` |
 | On the dark evening page, black animals and things nearly vanished | cut-out pictures sit on a middle color; `colors.test.ts` |
 | On the evening page, the green around a finished word and a right picture could not be told from the grass and the border | `colors.test.ts` |
 | A letter fading from dark to lit passed through its own color and was gone for a moment | `expectReadable` in `pattern.spec.ts` |
-| The last page of a story said the straw hawk had a grin, and its picture showed none | content 6 |
-| A long green sock with a red patch looked like a Christmas stocking | content 5 |
 | On an iPad held sideways, a long page pushed Next below the screen while the child looked at the pictures | `ipad.spec.ts`, under the longest page of every story |
 | A gray wrench nearly vanished on the gray-green card behind it | `colors.test.ts` measures every cut-out picture against the card |

@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
-import { badInTiles, chainTry, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from '../../content/kind-words.mjs'
+import { badInTiles, builtWithSpare, chainTry, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from '../../content/kind-words.mjs'
 
 const real = (word: string) => word === 'as'
 
@@ -86,4 +86,10 @@ it('has no picture of a person, a doll or royalty', () => {
   const pictures = ['pieces', 'sentence'].flatMap((of) => readdirSync(`src/activities/${of}/pictures`).filter((file) => file.endsWith('.webp')))
   expect(pictures.length).toBeGreaterThan(0)
   expect(pictures.filter((file) => /\bdolls?\b/.test(file) || wrongWithLine(file.replace('.webp', '').replaceAll('-', ' ')).length > 0)).toEqual([])
+})
+
+it('the tiles of a tricky word cannot be put in another order to build a rude word or a drug', () => {
+  expect(builtWithSpare('m', ['h', 'm', 'e', 't'])).toBe('meth')
+  expect(builtWithSpare('d', ['s', 'd', 'h', 'a'])).toBeUndefined()
+  expect(builtWithSpare('p', ['h', 'p', 'e', 't'])).toBeUndefined()
 })

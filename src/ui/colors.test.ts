@@ -19,8 +19,8 @@ test('the card behind cut-out pictures is between their darkest felt and their p
   for (const felt of [crow, sheep]) expect(contrast('--picture-card', felt)).toBeGreaterThan(2.5)
 })
 
-/** These have to be gray, because it is the word a child reads. */
-const GRAY = ['gray-book', 'gray-string']
+/** These have to be gray: it is the word a child reads, or the color of the anchor in the story. Each is shown large. */
+const GRAY = ['gray-book', 'gray-string', 'gray-anchor']
 
 test('no cut-out picture is so close to the color of its card that it cannot be told from it', async () => {
   const card = new RegExp('--picture-card: #(\\w{6})').exec(base)![1]!
