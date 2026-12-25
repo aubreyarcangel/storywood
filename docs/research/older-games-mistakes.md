@@ -202,3 +202,4 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The last page of a story said the straw hawk had a grin, and its picture showed none | content 6 |
 | A long green sock with a red patch looked like a Christmas stocking | content 5 |
 | On an iPad held sideways, a long page pushed Next below the screen while the child looked at the pictures | `ipad.spec.ts`, under the longest page of every story |
+| When the part of Safari that loads files stopped while the app was opening, the screen stayed empty until it was opened again | `app.spec.ts`; `src/steadyReact.ts` |
