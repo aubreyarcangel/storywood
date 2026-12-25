@@ -16,6 +16,7 @@ finds what the voice would say wrongly before anything is recorded: *am* as "A.M
 letters. `record.py` records only what is new, deletes what is no longer said, and writes
 `src/voice/clips.json` and `src/voice/smooth.json`, which the app reads. Until then the device's own voice says a word or a line that has no
 recording, a letter sound is silent, and a word is sounded out one recorded sound at a time.
+`src/voice/script.ts` holds the one list of what the voice says. Add a new line there as well as on its screen.
 The first run downloads the model (about 340 MB).
 
 - **Letter sounds.** Kokoro cannot say one sound alone: asked for "sss" it adds a vowel in front, and a vowel swoops and
@@ -45,9 +46,13 @@ The first run downloads the model (about 340 MB).
   it records: a line recorded before 2026-12-24 keeps its hum until its file is deleted. Lines take entries in `takes` as well.
   Where two words run together ("Make kit." as "Make it."), a comma after the first one in `lines` parts them, or `"after yes 0.75"`.
 - **Silly sentences** are recorded in two halves, "The cat is in" and "the van.", because whole there are 1,600.
-- **What fails by itself.** `npm run check`: a word with two ways to say it, such as *read*, that has none chosen in
+- **What fails by itself.** `npm run check`: anything the live site says that has no recording, a recording that nothing says any more, a word with two ways to say it, such as *read*, that has none chosen in
   `pronounce.json`, and an s that runs into "has". `record.py`: a sound written out in `pronounce.json` that would not be said, and a
   lone p, t or k with a vowel after it. `record.py list.tsv --check`: a recording that is not made the way the tables say now.
+  `npm run e2e`: a word or line that a play-through reaches and that has no recording, on the list or not.
+- **What may wait.** While a pattern, sentence or story is a draft, waits for its pictures, or comes after a pattern that is not
+  ready, what only it says may have no recording yet. `npm run check` fails as soon as the live
+  site would show it. Letter sounds, the lines on screens and a word that nothing uses yet cannot wait.
 - **Checking.** Use three listeners, and keep a new take only when more of them hear it right than heard the old one. Whisper
   (`small.en`) finds words that came out as another word, but writes the likelier spelling, "met" for "Matt". Two models that write
   down sounds, trained apart, check the sounds: `wav2vec2-lv-60-espeak-cv-ft` and `wav2vec2-xls-r-300m-timit-phoneme`. A take

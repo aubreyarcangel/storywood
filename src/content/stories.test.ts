@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { pictureNames } from '../activities/story/pictures'
 import { patternFiles as patterns } from './pattern-files'
@@ -11,6 +12,11 @@ const NOT_HAPPY = new Set(
 )
 /** Written before the patterns for blends, and still offered before them. Each has a word or two such as *frog* or *went*. */
 const OFFERED_BEFORE_BLENDS = new Set(['the-note', 'snake-at-the-shop', 'the-loud-cave'])
+
+// One that is not on the list never appears in the treehouse, and no report says so.
+it('lists every story file', () => {
+  expect(allStories.map(({ id }) => `${id}.json`).sort()).toEqual(readdirSync('content/stories').filter((file) => file !== 'lines.json').sort())
+})
 
 it('is left out until every pattern it uses is live', () => {
   const story = allStories.find(({ id }) => id === 'the-map-to-the-gold')!
