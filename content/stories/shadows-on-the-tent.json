@@ -2,7 +2,6 @@
   "id": "shadows-on-the-tent",
   "title": "Shadows on the Tent",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "all", "s_end", "open", "ee", "ea", "ai", "ow", "ing_end", "ed_end", "igh", "y_eye", "ar", "or", "joined", "oo", "oobook", "aw", "ew", "soft_g", "rabbit", "tiger", "dbl", "drop_e", "ear", "wa", "nt", "mark"],
   "trickyWords": ["was", "a", "the", "and", "to", "two", "they", "his", "have", "said", "of"],

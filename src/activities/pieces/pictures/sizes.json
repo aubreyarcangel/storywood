@@ -115,6 +115,46 @@
     "width": 231,
     "height": 440
   },
+  "gopher": {
+    "width": 615,
+    "height": 867
+  },
+  "photo-of-ear": {
+    "width": 452,
+    "height": 471
+  },
+  "photo-of-knee": {
+    "width": 448,
+    "height": 471
+  },
+  "photo-of-trunk": {
+    "width": 457,
+    "height": 471
+  },
+  "photo-of-tail": {
+    "width": 451,
+    "height": 473
+  },
+  "photo-of-thumb": {
+    "width": 449,
+    "height": 473
+  },
+  "photo-of-nose": {
+    "width": 456,
+    "height": 473
+  },
+  "octopus": {
+    "width": 522,
+    "height": 499
+  },
+  "panda": {
+    "width": 407,
+    "height": 494
+  },
+  "sloth": {
+    "width": 421,
+    "height": 517
+  },
   "owl": {
     "width": 507,
     "height": 581
@@ -434,6 +474,10 @@
   "nest": {
     "width": 475,
     "height": 394
+  },
+  "one-egg": {
+    "width": 322,
+    "height": 424
   },
   "pond": {
     "width": 633,
@@ -2310,6 +2354,14 @@
   "puppies": {
     "width": 618,
     "height": 383
+  },
+  "flies": {
+    "width": 523,
+    "height": 400
+  },
+  "three-eggs": {
+    "width": 1004,
+    "height": 424
   },
   "candies": {
     "width": 651,

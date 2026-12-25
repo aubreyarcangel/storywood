@@ -68,8 +68,8 @@ Eight Arms to Look. A sunny green school yard with a small red schoolhouse with 
 - stories/eight-arms-to-look-9.png: the octopus stands behind the thin tree, smiling, much too wide for it. One arm goes straight up, one goes straight down, and six wave out at both sides of the trunk: eight in all.
 - stories/eight-arms-to-look-10.png: beside the tree, the octopus wraps all eight arms around the chameleon in a big, soft hug. The chameleon has spots of every color, and both beam.
 
-Unpack, Robot! Pages 1 to 6: a sunny yard in front of a small maple house, with a path and a small red truck with an open back. Pages 7 to 10: green grass beside a calm blue lake. The rug is striped cream and spruce, the bag is blue and the tent is orange. The kangaroo's daughter is half her size and stands by herself, not in the pouch. The robot is proud and happy on every page, and nobody minds what it does.
-- stories/unpack-robot-1.png: the kangaroo and her daughter stand by the red truck with the bag, the rug and a few boxes. The robot rolls up and waves.
+Unpack, Robot! Pages 1 to 6: a sunny yard in front of a small maple house, with a path and a small blue truck with an open back. Pages 7 to 10: green grass beside a calm blue lake. The rug is striped cream and spruce, the bag is blue and the tent is orange. The kangaroo's daughter is half her size and stands by herself, not in the pouch. The robot is proud and happy on every page, and nobody minds what it does.
+- stories/unpack-robot-1.png: the kangaroo and her daughter stand by the blue truck with the bag, the rug and a few boxes. The robot rolls up and waves.
 - stories/unpack-robot-2.png: the robot tosses socks and hats up out of the blue bag. The daughter has a sock on one ear and laughs.
 - stories/unpack-robot-3.png: the robot gives the rug a push, and it unrolls all the way down the path. The kangaroo watches, surprised and smiling.
 - stories/unpack-robot-4.png: the robot lifts the last box out of the back of the truck. Boxes and the bag stand all around on the grass. The kangaroo laughs with a paw on her belly.

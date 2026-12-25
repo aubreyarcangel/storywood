@@ -204,3 +204,5 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A red whistle and a red drum were on a green box, which looks like Christmas, and the test for it did not know they were red | `sentence.test.ts` knows them now, and the red barn too. A new red or green piece goes on its lists |
 | The last page of a story said the straw hawk had a grin, and its picture showed none | content 6 |
 | A long green sock with a red patch looked like a Christmas stocking | content 5 |
+| A red truck, a red sleigh and a red knitted scarf stood among green pine trees, and looked like Christmas. They are blue now | content 5 |
+| An octopus had a ninth arm, a camel had a spike on its nose, and three animals pointed with a finger, in pictures that had already been looked at once | content 5, hands and feet, enlarged |

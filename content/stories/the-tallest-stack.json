@@ -2,7 +2,6 @@
   "id": "the-tallest-stack",
   "title": "The Tallest Stack",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "ch", "th", "start-blends", "end-blends", "ff", "qu", "all", "s_end", "open", "ee", "oa", "ing_end", "ed_end", "igh", "or", "er", "joined", "oo", "oobook", "soft_g", "rabbit", "tiger", "le", "dbl", "drop_e", "er_est"],
   "trickyWords": ["was", "to", "the", "and", "a", "of", "are"],

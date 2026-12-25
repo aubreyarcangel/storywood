@@ -2,7 +2,6 @@
   "id": "the-slow-race",
   "title": "The Slow Race",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "ch", "th", "ng", "start-blends", "end-blends", "ff", "qu", "s_end", "open", "ee", "ea", "ai", "ow", "ed_end", "igh", "old", "ar", "or", "er", "oobook", "al", "soft_c", "rabbit", "tiger", "a_start", "dbl", "er_est", "er_who", "ear", "ly", "ness"],
   "trickyWords": ["a", "was", "the", "to", "is", "and", "ready", "of", "they"],

@@ -2,7 +2,6 @@
   "id": "the-big-trade",
   "title": "The Big Trade",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ck", "ch", "th", "i_e", "start-blends", "end-blends", "ff", "qu", "all", "s_end", "open", "ai", "ing_end", "ed_end", "igh", "ar", "or", "er", "y_ee", "oobook", "aw", "ew", "ie", "rabbit", "tiger", "le", "dbl", "er_est", "er_who", "air"],
   "trickyWords": ["was", "the", "of", "and", "his", "a", "to"],

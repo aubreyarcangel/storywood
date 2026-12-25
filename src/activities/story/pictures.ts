@@ -12,12 +12,22 @@ const CUT_OUTS: Record<string, string> = {
   boot: 'red-boot',
   candy: 'purple-candy',
   coat: 'red-coat',
+  ear: 'photo-of-ear',
+  egg: 'one-egg',
+  eggs: 'three-eggs',
   flags: 'flag',
   key: 'red-key',
+  knee: 'photo-of-knee',
   leaf: 'green-leaf',
   mitten: 'red-mitten',
+  nose: 'photo-of-nose',
+  scarf: 'blue-scarf',
+  sleigh: 'blue-sleigh',
   socks: 'sock',
   suit: 'blue-suit',
+  tail: 'photo-of-tail',
+  thumb: 'photo-of-thumb',
+  trunk: 'photo-of-trunk',
 }
 
 /** The picture of a thing by name. Undefined until it has been made and cut (`npm run pictures`), as for a page. */
