@@ -4,7 +4,7 @@ import type { LetterChoice } from '../../content/letters'
 export const MISSES_TO_STOP = 3
 /**
  * Nothing counts as known until this many are right. One tap in four is right by luck, and what is found is never taken back. With
- * this, about one child in sixty who knows no letters skips a lesson, and without it one in sixteen.
+ * this, about one child in 27 who knows no letters skips a lesson, and without it one in eight.
  */
 export const RIGHT_TO_COUNT = 4
 /** One slip is forgiven. A child who knows all eight letters gets every one right only about half the time. */

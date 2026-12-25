@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Route } from '../app/route'
 import { saving, useSaving } from '../app/saving'
+import { homeOf } from '../app/home'
 import { childrenLines } from '../content/lines'
 import { AddChildForm } from './AddChildForm'
 import { nameOf } from './nameOf'
@@ -45,7 +46,7 @@ export function Children({ onGo }: { onGo: (route: Route) => void }) {
             aria-current={child.id === current?.id}
             onClick={() => {
               saving.chooseChild(child.id)
-              onGo({ place: 'wood' })
+              onGo({ place: homeOf(child) })
             }}
           >
             {nameOf(child)}

@@ -13,6 +13,8 @@ it('reads back every address it writes', () => {
     { place: 'story', id: 'the-fox' },
     { place: 'check', id: 'short-a' },
     { place: 'mix' },
+    { place: 'letter-garden' },
+    { place: 'letters', id: 's-t' },
     { place: 'starting-check' },
     { place: 'children' },
     { place: 'grown-ups' },

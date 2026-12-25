@@ -26,8 +26,8 @@ async function open(changes: Changes, showDrafts = false) {
   vi.resetModules()
   vi.stubGlobal('__SHOW_DRAFTS__', showDrafts)
   for (const [file, change] of Object.entries(changes)) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), ...change } }))
-  const [index, { stories }, lines, building, meanings, practice, letters, letterStart] = await Promise.all([
-    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'), import('./letters'), import('./letter-start'),
+  const [index, { stories }, lines, building, meanings, practice, letters, letterStart, garden] = await Promise.all([
+    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'), import('./letters'), import('./letter-start'), import('./garden'),
   ])
   for (const file of Object.keys(changes)) vi.doUnmock(join(folder, file))
   // Whether the patterns shown still have this part, where any of them was written with it.
@@ -46,6 +46,7 @@ async function open(changes: Changes, showDrafts = false) {
     'letter-lines.json': letters.showsLetterLines,
     'letters/s-t.json': letters.letterLessons.length > 0,
     'letter-start-lines.json': letterStart.showsLetterStartLines,
+    'garden-lines.json': garden.showsGardenLines,
   }
   return { index, stories, shows }
 }
@@ -145,7 +146,7 @@ it('asks no grown-up about reading on the live site until everything the answer 
     for (const file of Object.keys(changes)) vi.doUnmock(join(folder, file))
     return showsLetterStart
   }
-  const all = ['letter-start-lines.json', 'letter-lines.json', 'letters/s-t.json']
+  const all = ['letter-start-lines.json', 'garden-lines.json', 'letter-lines.json', 'letters/s-t.json']
   const but = (one?: string) => Object.fromEntries(all.map((file) => [file, { approval: file === one ? 'draft' : 'approved' }]))
   expect(await asks(but())).toBe(true)
   for (const file of all) expect(await asks(but(file)), file).toBe(false)

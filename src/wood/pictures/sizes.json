@@ -395,6 +395,14 @@
     "width": 180,
     "height": 237
   },
+  "seahorse-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "plain-egg": {
+    "width": 180,
+    "height": 237
+  },
   "tile": {
     "width": 416,
     "height": 417
@@ -410,6 +418,10 @@
   "treehouse": {
     "width": 1306,
     "height": 963
+  },
+  "arch": {
+    "width": 508,
+    "height": 654
   },
   "cat-hatching": {
     "width": 287,
@@ -1395,6 +1407,18 @@
     "width": 410,
     "height": 600
   },
+  "seahorse-hatching": {
+    "width": 456,
+    "height": 515
+  },
+  "seahorse-baby": {
+    "width": 361,
+    "height": 476
+  },
+  "seahorse-grown": {
+    "width": 449,
+    "height": 637
+  },
   "inside-green": {
     "width": 1536,
     "height": 1024
@@ -1424,6 +1448,10 @@
     "height": 1024
   },
   "inside-puff": {
+    "width": 1536,
+    "height": 1024
+  },
+  "inside-garden": {
     "width": 1536,
     "height": 1024
   },

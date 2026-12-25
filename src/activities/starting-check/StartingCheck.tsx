@@ -16,12 +16,12 @@ const catalog = { patterns, sentences: [], stories: [] }
 interface Props extends Omit<ActivityProps, 'record'> {
   /** Goes to letters in place of more words. Only for a child who may turn out not to read yet. */
   onTooSoon?: (() => void) | undefined
-  /** The check came to its end, and the child stays with words. */
-  onFinished?: (() => void) | undefined
+  /** The child has a pattern, or came to the end, so words are where they belong. It is told at once, as they may leave early. */
+  onReads?: (() => void) | undefined
 }
 
 /** Finds where a new child begins. Leaving early keeps what it has found. */
-export function StartingCheck({ report, onLeave, onTooSoon, onFinished }: Props) {
+export function StartingCheck({ report, onLeave, onTooSoon, onReads }: Props) {
   const [answers, setAnswers] = useState<readonly StartingCheckAnswer[]>([])
   const step = useMemo(() => nextInStartingCheck(catalog, answers), [answers])
   const reported = useRef(false)
@@ -31,20 +31,23 @@ export function StartingCheck({ report, onLeave, onTooSoon, onFinished }: Props)
     if (reported.current || answers.length === 0) return
     reported.current = true
     report({ type: 'starting check finished', found: step.found })
+    if (step.done || step.found.length > 0) onReads?.()
   }
 
   // Each certain find is kept at once, because an iPad can close the app without a word. The rest wait for the end, or for
   // the child to leave, because a later answer can still take them back.
   const { length: certainFinds } = step.certain
   useEffect(() => {
-    if (certainFinds > 0) report({ type: 'starting check found', found: step.certain })
+    if (certainFinds > 0) {
+      report({ type: 'starting check found', found: step.certain })
+      onReads?.()
+    }
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [certainFinds])
 
   useEffect(() => {
     if (!step.done) return
     finish()
-    onFinished?.()
     void say(sayLine(checkLines.startingDone))
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [step.done])

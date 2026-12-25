@@ -97,6 +97,39 @@ test('a child who knows the letters and reads a first word leaves the letters be
   await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
 })
 
+for (const how of ['leaves', 'closes the app']) {
+  test(`a reader who ${how} partway through the words is not kept among the letters`, async ({ page }) => {
+    const voice = await giveVoice(page)
+    await begin(page, 'Not sure')
+    // Misses s, so the garden still has a lesson for them.
+    await answer(page, voice.spoken, 'rrmrrrrr')
+    await answer(page, voice.spoken, 'rrrrrr', 8)
+    await expect.poll(async () => (await asked(voice.spoken)).length).toBe(15)
+    if (how === 'leaves') await button(page, 'Back to the wood').click()
+    else await page.goto('about:blank').then(() => page.goto('/'))
+    await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
+    await expect(page).not.toHaveURL(/letter-garden/)
+    const { letters, patterns } = await record(page)
+    expect(letters.chosen.learning).toBe(false)
+    expect(Object.keys(patterns).length).toBeGreaterThan(0)
+  })
+}
+
+test('choosing a name opens the garden for a child who learns letters, and the wood for others', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ben')
+  await page.goto('/#/children')
+  await button(page, 'Add a child').click()
+  await page.getByLabel('Name').fill('Ada')
+  await button(page, 'Not yet').click()
+  await page.goto('/#/children')
+  await button(page, 'Ada').click()
+  await expect(page).toHaveURL(/#\/letter-garden$/)
+  await page.goto('/#/children')
+  await button(page, 'Ben').click()
+  await expect(page).toHaveURL(/#\/$/)
+})
+
 test('"Yes" starts with words, and turns to letters when the first are missed', async ({ page }) => {
   const voice = await giveVoice(page)
   await begin(page, 'Yes')

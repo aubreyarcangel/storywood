@@ -15,9 +15,9 @@ export type Route =
   | { place: 'check'; id: string }
   /** Questions from several finished patterns. */
   | { place: 'mix' }
-  /** Where a child who does not read yet learns the letters. */
+  /** Where a child learns letters, before the first pattern. */
   | { place: 'letter-garden' }
-  /** A lesson on two letters, before the first pattern. Nothing in the app leads here yet. */
+  /** A lesson on two letters, in the letter garden. */
   | { place: 'letters'; id: string }
   | { place: 'starting-check' }
   /** A few letters, for a child who does not read yet. */
@@ -55,5 +55,8 @@ function subscribe(onChange: () => void) {
   addEventListener('hashchange', onChange)
   return () => removeEventListener('hashchange', onChange)
 }
+
+/** Whether the app was opened with no address, as from the home screen, so that it can choose where the child begins. */
+export const hasNoAddress = (): boolean => location.hash === ''
 
 export const useRoute = (): Route => parseRoute(useSyncExternalStore(subscribe, () => location.hash))
