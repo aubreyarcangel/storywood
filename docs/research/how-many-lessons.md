@@ -80,7 +80,7 @@ They split some things more finely than we do and others less, so none of them g
   | 82 | 4 | 110 days | 14 |
 
   Even 55 falls behind at two. Reading sentences and stories also stands in for checks, which the run left out, so real waits are shorter. Four a day looks right, to be watched in use.
-- **The starting check gets rougher.** It asks at most twelve questions. With 82 lessons a child who never slips starts at most 10 lessons early and 2 on average, against 6 and 1 with 55. It never starts them too far ahead.
+- **The starting check gets rougher.** (Changed since: it asks up to sixteen, `docs/reading-record.md`.) It asks at most twelve questions. With 82 lessons a child who never slips starts at most 10 lessons early and 2 on average, against 6 and 1 with 55. It never starts them too far ahead.
   A few more questions for a child who is doing well would narrow this.
 - **Checks should ask about each spelling** in the lessons that still hold two or three.
 - **The wood fits with one more clearing.** The chosen design has seven clearings of up to 12 nests, so 84 places. Endings, long words and word parts alone are 22 lessons, so they need two clearings.
