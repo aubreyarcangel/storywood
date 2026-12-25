@@ -108,6 +108,11 @@ it('the tiles of a spelling word do not plainly build one of the worst words', (
   expect(plainlyBuilt('p', ['r', 'e', "'", 'a', 'n', 't', 'p'])).toBeTruthy()
   // Side by side, from either end, with any number left over.
   expect(plainlyBuilt('z', [...'xyzkrodqwv'])).toBe('dork')
+  // A k for a hard c sounds the same.
+  expect(plainlyBuilt('k', [...'kwolxy'])).toBeUndefined()
+  expect(plainlyBuilt('k', [...'kparxy'])).toBeTruthy()
+  // The worst of those count with any number left over too.
+  expect(plainlyBuilt('k', [...'kxrypiz'])).toBeTruthy()
   // A line or a wrong try must not hold one of them either.
   expect([...worst].filter((word) => !wrongWith(word))).toEqual([])
   // The worst ones count however many tiles are left over. A milder one does not with three, because a child would have to look for it.

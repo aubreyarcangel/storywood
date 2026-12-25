@@ -18,7 +18,7 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `patterns/<id>.json`: a pattern's lesson, words, pairs, chains, spelling tiles and sentences. A chain step that takes a
   letter away has no decoy. A wrong tile never lands, so a tray never shows a word that is not in the list.
   Spelling tiles lie in the order they are written, so the check reads each tray from both ends for bad words. It also
-  looks for slurs, rude words, drugs, names to call someone, royalty and meat that the spare tile could build in any order, with two tiles or fewer left over, and for the worst of them with any number left over. Read it yourself too.
+  looks for slurs, rude words, drugs, names to call someone, royalty and meat that the spare tile could build in any order, with two tiles or fewer left over, and for the worst of them with any number left over. A list always misses some, so someone who did not choose the letters also reads what `npm run trays` prints. `scripts/trays-read.json` holds the spare letters that were read for each word. The script writes it.
 - `graphemes` in a pattern are the spellings it teaches. `f r` is two in a row. `where` keeps them to the `start` or `end` of a word.
   `choosesSpelling` marks a pattern about which letter to write, *c or k*. Only there may a spare tile make the right sound. A word is read but not spelled when a letter of its own would also sound right too soon, such as the d of *stood* after the s.
   Word building in *y to i* is the one other exception: a wrong tile such as `ys` for *puppies* sounds right, because changing the y is the

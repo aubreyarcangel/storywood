@@ -87,9 +87,6 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
   throw new Error('The lesson never ended')
 }
 
-// The lesson has twelve questions, and each waits for its screen to hold still.
-test.setTimeout(90_000)
-
 test('a child plays the lesson on s and t to the end', async ({ page }, info) => {
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
