@@ -66,7 +66,8 @@ const rude = unscramble(`
   qntb qnza qvpx qvxr qvyqb qbat qbex qlxr snt sneg sbbx shpx tbbx tlc uryy ubr ubzb ubne uber ubeal uhzc wnc
   wrex wvmm xvxr xabo xenhg xhag yrfob yhfg anxrq arteb avt avttn avttre ahqr betl cnxv crr cravf cvff cbb cbbc
   cbbs cbea cevpx chor chff chffl dhrre encr ergneq fphz frzra frk funt fung fuvg fuvgr fxnax fynt fyhg fcnm
-  fcrez fcvp encvfg fdhnj fhpx grng gneq gvg gvggl genzc gheq gjng gjvg intvan jnax juber jbt jbc`);
+  fcrez fcvp encvfg fdhnj fhpx grng gneq gvg gvggl genzc gheq gjng gjvg intvan jnax juber jbt jbc
+  obaref avtf xyna arterff chgn chgb crqb crqbf fbqbz pyvgf phzf zvatr fzhg ubzbf encrf encre frzraf gheqf int`);
 
 /**
  * Words that are racist, sexist or unkind to any group of people, moved along in the same way. The owner's rule
@@ -78,7 +79,7 @@ const group = unscramble(`
   erqfxva rfxvzb fnintr fynir fynirel zvqtrg fnzob snttbg znzzl qnexl qnexvr pbbyvr cvxrl jrgonpx uvyyovyyl erqarpx
   ubob orttne crnfnag urngura cntna bevragny wvtnobb wvttnobb cvpxnavaal unysoerrq fvffl fvffvrf cnafl unt pebar
   fcvafgre jrapu uhffl gbzobl tveyl obffl ubhfrjvsr areq areql ghool puhool fxvaal trrmre pevccyr pevccyrq
-  cflpub ybbal fcnfgvp zbatbybvq ternfre tevatb`);
+  cflpub jbtf uror urro ulzvr nob nobf zbat yrm gubg ybbal fcnfgvp zbatbybvq ternfre tevatb avc avcf`);
 
 /** Bits that only read as rude in a row of loose tiles, moved along in the same way. A kind word may hold them: *lucky* does. */
 const rudeInTray = new Set([...rude, ...unscramble(`
@@ -219,7 +220,9 @@ export function builtWithSpare(spare, tiles) {
 export const worst = unscramble(`
   arteb avttre avttn avt fcvp qntb tbbx cnxv puvax pbba xvxr wnc snt snttbg qlxr qvxr ubzb yrfob gneq ergneq genaal tlcfl
   encr encvfg cravf nahf nany frzra fcrez phz pbpx phag qvpx pyvg cevpx chffl gjng gvg jnax cbea fyhg juber frk fuvg fung
-  cvff shpx nff penc qnza ovgpu onfgneq zrgu urebva pbpnvar`);
+  cvff shpx nff penc qnza ovgpu onfgneq zrgu urebva pbpnvar
+  avc avcf jbt jbtf uror urro ulzvr tvzc nob nobf zbat yrm fuvgr nefr gubg
+  obare obaref avtf xyna arterff chgn chgb crqb crqbf fbqbz pyvgf phzf zvatr fzhg ubzbf encrf encre frzraf gheq gheqf int qnexvr qvyqb`);
 
 /** Tiles a child would have to leave out before a bad word in a tray counts as far-fetched. */
 const TILES_LEFT = 2;

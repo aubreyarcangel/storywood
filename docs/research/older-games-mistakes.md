@@ -228,6 +228,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | *We'll* and *well* shared one recording | `speech.test.ts` |
 | The second tap on "Change" in a silly sentence read out a word that had moved there, and "Read it to me" could take the second tap of a double tap on Next | `sets.spec.ts`; `story.spec.ts` |
 | A wrong place to split a word wobbled once, and not when it was tried again a second later | `pattern.spec.ts`; `check.spec.ts` |
+| The new spare tile for *ship*, chosen to be safer, could build an everyday word that is also a slur. The spares of 44 more words could build a slur or a rude word | `plainlyBuilt` in `kind-words.mjs`, whose list now holds such words |
 | In 22 words the spare spelling tile could help build a bad word | `plainlyBuilt` in `kind-words.mjs`, for every spelling word |
 | A rabbit was *she* in two stories and *he* in a third | content 10 |
 | A gray wrench nearly vanished on the gray-green card behind it | `colors.test.ts` measures every cut-out picture against the card |

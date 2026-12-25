@@ -17,7 +17,7 @@
     {"word": "are", "others": ["ran", "rat", "red"], "tiles": ["e", "m", "a", "r"]},
     {"word": "have", "others": ["gave", "cave", "hat"], "tiles": ["v", "h", "n", "a", "e"]},
     {"word": "some", "others": ["same", "safe", "game"], "tiles": ["m", "l", "s", "o", "e"]},
-    {"word": "in", "others": ["fan", "am", "at"], "tiles": ["n", "p", "i"]},
+    {"word": "in", "others": ["fan", "am", "at"], "tiles": ["n", "t", "i"]},
     {"word": "on", "others": ["an", "am", "at"], "tiles": ["n", "t", "o"]},
     {"word": "my", "others": ["map", "mud", "yam"], "tiles": ["y", "t", "m"]},
     {"word": "go", "others": ["got", "dog", "get"], "tiles": ["o", "l", "g"]},

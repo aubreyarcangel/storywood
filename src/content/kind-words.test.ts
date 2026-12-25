@@ -97,6 +97,8 @@ it('the tiles of a tricky word cannot be put in another order to build a rude wo
 it('the tiles of a spelling word do not plainly build one of the worst words', () => {
   expect(plainlyBuilt('m', ['h', 'e', 'c', 'f', 'm', 't'])).toBe('meth')
   expect(plainlyBuilt('n', ['h', 'e', 'c', 'f', 'n', 't'])).toBeUndefined()
+  // An everyday word that is also a slur counts.
+  expect(plainlyBuilt('n', ['p', 'h', 'n', 's', 'i'])).toBe('nip')
   // A line or a wrong try must not hold one of them either.
   expect([...worst].filter((word) => !wrongWith(word))).toEqual([])
   // Three tiles left over, so a child would have to look for it.
