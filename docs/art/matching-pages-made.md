@@ -3,3 +3,4 @@
 - the-big-elephant-photo-9.png — OpenAI ImageGen. Replaced six prints with nine showing the elephant, tufted tail and nine dark corners.
 - the-big-elephant-photo-10.png — OpenAI ImageGen. Restored nine prints and the tufted tail. After three tries the top-center print lacks a distinct bump and the center bump is faint.
 - the-big-elephant-photo-2.png — OpenAI ImageGen. Reduced the phone corner mark so the curve of the ear shows.
+- the-big-elephant-photo-4.png — OpenAI ImageGen. Darkened the small rounded mark at the lower right of the phone screen.
