@@ -1,5 +1,5 @@
 {
-  "approval": "draft",
+  "approval": "approved",
   "note": "How a child who does not read yet gets to the letters. \"ask\" and its three answers take the place of Start when a grown-up adds a child, and {name} is the child's name. The words between stars are bold. The voice says \"begin\", and \"tap\" from letter-lines.json before each letter's sound. \"questions\" are the letters of the first four letter lessons. The choices show in the order they are written, in a row or two by two, so read each row, column and corner to corner, both ways. \"start\" and \"stop\" are buttons on the page for grown-ups.",
   "ask": "Can {name} read short words, like *cat* and *sun*?",
   "askWithoutName": "Can they read short words, like *cat* and *sun*?",
