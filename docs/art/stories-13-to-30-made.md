@@ -9,6 +9,7 @@ I used OpenAI ImageGen. The tool did not report a model version. I used temporar
 Image generation reached its usage limit on page 6 of The Pink Thing. Resume there. All references were available, including those on the lesson art branch. No changes to the story content were needed.
 
 ## Made again
+- `stories/eight-arms-to-look-4.png` — Give the octopus four arms per side at the anchor.
 - `stories/the-big-elephant-photo-8.png` — Show both tails and the corner marks.
 - `stories/the-big-elephant-photo-2.png` — Place both koala paws at the sides of the phone.
 - `stories/the-slow-race-1.png` — Keep the three sloth claws together.
