@@ -10,6 +10,7 @@ const CUT_OUTS: Record<string, string> = {
   boat: 'red-boat',
   book: 'green-book',
   boot: 'red-boot',
+  candy: 'purple-candy',
   coat: 'red-coat',
   flags: 'flag',
   key: 'red-key',
