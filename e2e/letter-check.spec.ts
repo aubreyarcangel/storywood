@@ -217,10 +217,12 @@ test('the button on the page for grown-ups and the abc button always agree', asy
   await giveVoice(page)
   await addChild(page, 'Ada')
   const letters = page.getByRole('group', { name: 'Grades to show' }).getByRole('button').first()
+  // By the address alone: loading a page while another has only just opened now and then breaks Safari's engine here.
+  const go = (hash: string) => page.evaluate((to) => void (location.hash = to), hash)
   const agree = async (on: boolean) => {
-    await page.goto('/#/')
+    await go('#/')
     await expect(letters).toHaveAttribute('aria-pressed', String(on))
-    await page.goto('/#/grown-ups')
+    await go('#/grown-ups')
     await expect(button(page, on ? written.stop : written.start)).toBeVisible()
   }
   await agree(false)
@@ -229,7 +231,7 @@ test('the button on the page for grown-ups and the abc button always agree', asy
   await agree(true)
   await button(page, written.stop).click()
   await agree(false)
-  await page.goto('/#/')
+  await go('#/')
   await letters.click()
   await agree(true)
   // Finishing every lesson does not change what a grown-up chose.
