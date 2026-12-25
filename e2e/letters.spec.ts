@@ -85,6 +85,8 @@ test('a child plays the lesson on s and t to the end', async ({ page }, info) =>
   await expectReadable(page)
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-end.png` })
   expect(problems).toEqual([])
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.letters)
+  expect(Object.keys(saved.finished)).toEqual(['s-t'])
   await button(page, 'Play again').click()
   await expect(page.getByRole('img', { name: '0 of 7 steps done' })).toBeVisible()
 })

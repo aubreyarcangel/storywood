@@ -1,5 +1,5 @@
 import { earlier, later, type Day } from './day'
-import { own, type ChecksInARow, type PatternRecord, type ReadingRecord, type TrickyWordRecord } from './record'
+import { own, type ChecksInARow, type LettersRecord, type PatternRecord, type ReadingRecord, type TrickyWordRecord } from './record'
 
 /**
  * Joins two copies of one child's record, such as this device's and a backup's. Everything earned in either is kept.
@@ -23,6 +23,7 @@ export function mergeRecords(a: ReadingRecord, b: ReadingRecord): ReadingRecord 
     ...((a.wordsMade || b.wordsMade) && { wordsMade: mergeEach(a.wordsMade ?? {}, b.wordsMade ?? {}, earlier) }),
     ...((a.readAtPond || b.readAtPond) && { readAtPond: mergeEach(a.readAtPond ?? {}, b.readAtPond ?? {}, Math.max) }),
     ...((a.checksInARow || b.checksInARow) && { checksInARow: latestChecks(a.checksInARow, b.checksInARow) }),
+    ...((a.letters || b.letters) && { letters: mergeLetters(a.letters, b.letters) }),
   }
 }
 
@@ -42,6 +43,21 @@ function mergeSentences(a: ReadingRecord['sentences'], b: ReadingRecord['sentenc
   return Object.fromEntries(
     Object.entries(merged).sort(([p, x], [q, y]) => (x.lastReadOn < y.lastReadOn ? -1 : x.lastReadOn > y.lastReadOn ? 1 : place(p) - place(q))),
   )
+}
+
+function mergeLetters(a?: LettersRecord, b?: LettersRecord): LettersRecord {
+  const chosen = latestChoice(a?.chosen, b?.chosen)
+  return {
+    ...(chosen && { chosen }),
+    found: mergeEach(a?.found ?? {}, b?.found ?? {}, earlier),
+    finished: mergeEach(a?.finished ?? {}, b?.finished ?? {}, earlier),
+  }
+}
+
+/** What a grown-up said last. Of two on one day, that the child is done with letters, so that a reader is not sent back. */
+function latestChoice(a: LettersRecord['chosen'], b: LettersRecord['chosen']): LettersRecord['chosen'] {
+  if (!a || !b) return a ?? b
+  return b.on > a.on || (b.on === a.on && a.learning) ? b : a
 }
 
 /** The later day's, and the longer of two on the same day. */
