@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { Route } from '../app/route'
 import type { ClearingId, Pattern, PatternId } from '../content/types'
-import { type Day, type PatternView, type ReadingRecord, hasMet, viewPattern } from '../record'
+import { type Day, type ReadingRecord, hasMet, viewPattern } from '../record'
 import { BackToWood } from '../ui/BackToWood'
 import { placeNames } from '../content/lines'
 import { sayLine, sayWord } from '../voice/speech'
@@ -11,6 +11,7 @@ import type { LanternSpot } from './lanternSpot'
 import { HEIGHT, insideClearing, isCrowded, isTall, WAY_OUT_REACHES } from './layout'
 import { GoArt, InsideArt, NestArt, PondArt, TileArt } from './pictures'
 import { Tap } from './Tap'
+import { useHatching } from './useHatching'
 import { useWidth } from './useWidth'
 import './wood.css'
 
@@ -29,9 +30,6 @@ interface ClearingProps {
   onGo: (route: Route) => void
 }
 
-/** How each creature looked when the child last saw it, so that a new one can be seen to hatch or grow. */
-const lastSeen = new Map<string, PatternView['creature']>()
-
 /** Inside one clearing: a nest for each pattern, and the pond for sentences. The first tap on a nest says its name, for a child who cannot
  *  read its tile yet, and the next one opens it. */
 export function Clearing({ clearing, patterns, lilies, childId, record, today, lantern, onGo }: ClearingProps) {
@@ -39,10 +37,8 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, l
   // The way out is sized in pixels.
   const pixel = HEIGHT / innerHeight
   const { size, nests, pond } = insideClearing(width, patterns.length, WAY_OUT_REACHES * pixel)
-  const [before] = useState(() => new Map(lastSeen))
-  useEffect(() => {
-    for (const { id } of patterns) lastSeen.set(`${childId}/${id}`, viewPattern(record, id, today).creature)
-  }, [childId, patterns, record, today])
+  const stages = useMemo(() => new Map(patterns.map(({ id }) => [id, viewPattern(record, id, today).creature])), [patterns, record, today])
+  const isNew = useHatching(childId, stages)
 
   const [chosen, setChosen] = useState<PatternId>()
   useEffect(() => hush, [])
@@ -84,13 +80,10 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, l
         {patterns.map((pattern, i) => {
           const at = nests[i]
           if (!at) return null
-          const stage = viewPattern(record, pattern.id, today).creature
-          const seen = before.get(`${childId}/${pattern.id}`)
-          const changed = seen !== undefined && seen !== stage
           return (
             <Tap key={pattern.id} name={pattern.spokenName} x={at.x} y={at.y} size={size} chosen={chosen === pattern.id} onTap={() => tapNest(pattern)}>
               <rect x="-100" y="-145" width="200" height="270" fill="transparent" />
-              <NestArt pattern={pattern.id} stage={stage} changed={changed} />
+              <NestArt pattern={pattern.id} stage={stages.get(pattern.id)!} changed={isNew(pattern.id)} />
               <g transform="translate(0 44)">
                 <TileArt label={pattern.label} picture={pattern.signPicture} />
               </g>

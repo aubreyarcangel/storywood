@@ -155,4 +155,8 @@ export const eggs: Readonly<Record<string, Egg>> = {
   panda: { felt: '#fbf6ea', sewn: [[BLACK, spots([20, 22, 17, 15], [80, 22, 17, 15]) + band(flat(56, 6), 26)], ['#5f9a3c', line(5, 'M50 132V96') + shape('M50 112Q62 94 78 98Q70 114 50 112ZM50 118Q38 100 22 104Q30 120 50 118Z')]] },
   sloth: { felt: '#c4a68a', sewn: [[CREAM, spots([50, 62, 37, 30])], [BROWN, shape('M46 54Q28 44 16 68Q30 74 46 62ZM54 54Q72 44 84 68Q70 74 54 62Z') + spots([50, 74, 7, 5])]] },
   alpaca: { felt: '#f3e4c6', sewn: [['#c9a477', above(cups(42, 7, 2.5))], [PINK, spots([50, 74, 9, 6])], ['#c9a477', [100, 118].map((y, i) => band(cups(y, 5, i ? 3 : 2.5), 4)).join('')]] },
+  // The letter garden.
+  seahorse: { felt: '#36b0a4', sewn: [[GOLD, above(cups(30, 8, 2.5))], [CREAM, spots([50, 92, 25, 32])], [GOLD, [76, 92, 108].map((y) => line(3.6, `M30 ${y}Q50 ${y + 7} 70 ${y}`)).join('')]] },
+  /** For a letter lesson whose creature is not made yet. */
+  plain: { felt: CREAM, sewn: [] },
 }

@@ -10,21 +10,24 @@ import type { ActivityProps } from '../activities/types'
 import { wordsInBook } from '../activities/word-book/pages'
 import { WordBook } from '../activities/word-book/WordBook'
 import type { ClearingId } from '../content/types'
+import { gardenLines, showsGarden } from '../content/garden'
 import { Children } from '../children/Children'
 import { GrownUps } from '../children/GrownUps'
 import { WhoIsReading } from '../children/WhoIsReading'
 import { findPattern, patterns } from '../content'
-import { findLetterLesson } from '../content/letters'
+import { findLetterLesson, letterCatalog } from '../content/letters'
 import { mixLines, showSheets, showsWordBook } from '../content/lines'
-import { checkRound, dayOf, emptyRecord, hasMet, mixFor, opensCheck, suggest, viewPond } from '../record'
+import { Garden } from '../garden/Garden'
+import { gardenLantern } from '../garden/garden'
+import { checkRound, dayOf, emptyRecord, hasMet, inLetterGarden, mixFor, opensCheck, suggest, viewPond } from '../record'
 import { ReadingSheets } from '../sheets/ReadingSheets'
 import { Clearing } from '../wood/Clearing'
 import { clearingsIn, isClearing } from '../wood/clearings'
 import { GradeButtons } from '../wood/GradeButtons'
 import { catalogShowing, gradesOn } from '../wood/grades'
-import { lanternSpot } from '../wood/lanternSpot'
+import { lanternSpot, type LanternSpot } from '../wood/lanternSpot'
 import { Wood } from '../wood/Wood'
-import { go, goInstead, type Route, useRoute } from './route'
+import { go, goInstead, hasNoAddress, type Route, useRoute } from './route'
 import { catalog, saving, useSaving } from './saving'
 import { useToday } from './useToday'
 
@@ -91,15 +94,34 @@ export function App() {
     return <MixActivity key={child?.id} patterns={toMix.flatMap((id) => findPattern(id) ?? [])} opening={mixLines.begin} report={saving.record} onLeave={activity.onLeave} />
   }
   const letters = route.place === 'letters' ? findLetterLesson(route.id) : undefined
-  if (letters) return <LetterActivity key={letters.id} lesson={letters} report={saving.record} onLeave={activity.onLeave} />
+  if (letters) return <LetterActivity key={letters.id} lesson={letters} report={saving.record} onLeave={() => go({ place: showsGarden ? 'letter-garden' : 'wood' })} />
   if (route.place === 'starting-check') return <StartingCheck key={child?.id} {...activity} />
   if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />
   if (route.place === 'sheets' && showSheets) return <ReadingSheets pattern={route.id === undefined ? undefined : findPattern(route.id)} onGo={go} />
   // A new device asks who is reading before it shows a wood.
   if (route.place === 'children' || children.length === 0 || !child) return <Children onGo={go} />
 
+  const learnsLetters = showsGarden && inLetterGarden(record, letterCatalog)
+  // The app opens in the garden for a child who belongs there. The arch goes to the wood by its address, so it does not end up here again.
+  if (showsGarden && (route.place === 'letter-garden' || (route.place === 'wood' && learnsLetters && hasNoAddress()))) {
+    return (
+      <>
+        <Garden key={child.id} childId={child.id} record={record} today={today} onGo={go} />
+        <WhoIsReading onGo={go} />
+      </>
+    )
+  }
+
   const offered = suggest(record, catalogShowing(catalog, shown), today)
-  const lantern = lanternSpot(offered, catalog, shown)
+  // For a child who learns letters, the lantern only shows the way back to the garden, on a day with a lesson left.
+  const lantern: LanternSpot | undefined = learnsLetters ? gardenLantern(record, letterCatalog, today) && { in: 'letter-garden' } : lanternSpot(offered, catalog, shown)
+  // It stays when the last lesson is done, so that a child can look back.
+  const hasGarden = record.letters?.chosen?.learning === true
+  const tapLetters = () => {
+    // With no address, the app would go straight to the garden.
+    go({ place: 'wood' })
+    saving.record({ type: 'letters chosen', learning: !hasGarden })
+  }
   const goFromClearing = (to: Route) => {
     go(to.place === 'pattern' && opensCheck(record, to.id, offered, dayOf(new Date())) ? { place: 'check', id: to.id } : to)
   }
@@ -108,8 +130,14 @@ export function App() {
   }
   return (
     <>
-      <Wood pondIn={pondIn} patterns={shown} all={patterns} catalog={catalog} record={record} today={today} lantern={lantern} onGo={go} />
-      <GradeButtons key={child.id} patterns={patterns} chosen={child.grades} onChoose={saving.showGrades} />
+      <Wood pondIn={pondIn} patterns={shown} all={patterns} catalog={catalog} record={record} today={today} lantern={lantern} arch={showsGarden && hasGarden ? gardenLines : undefined} onGo={go} />
+      <GradeButtons
+        key={child.id}
+        patterns={patterns}
+        chosen={child.grades}
+        onChoose={saving.showGrades}
+        letters={showsGarden ? { button: gardenLines.button, name: gardenLines.letters, on: hasGarden, onTap: tapLetters } : undefined}
+      />
       <WhoIsReading onGo={go} />
     </>
   )

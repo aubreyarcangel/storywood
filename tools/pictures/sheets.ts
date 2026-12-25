@@ -47,6 +47,7 @@ const woodSheets = {
   'wood/ponds': ['pond', 'pond-lily'],
   'wood/lantern': ['lantern'],
   'wood/treehouse': ['treehouse'],
+  'wood/arch': ['arch'],
   'wood/creature-cat': ages('cat'),
   'wood/creature-pig': ages('pig'),
   'wood/creature-sheep': ages('sheep'),
@@ -129,6 +130,7 @@ const woodSheets = {
   'creatures/creature-dog': ages('dog'),
   'creatures/creature-cub': ages('cub'),
   'creatures/creature-hen': ages('hen'),
+  'creatures/creature-seahorse': ages('seahorse'),
 }
 
 /** Every picture in one folder, for when each is kept whole. */
@@ -147,6 +149,7 @@ export const sets: readonly PictureSet[] = [
     offWater: { lily: 'pond-lily' },
     scenes: [
       ...['green', 'birch', 'plum', 'autumn', 'blossom', 'fir', 'sand', 'puff'].map((land) => `wood/inside-${land}`),
+      'wood/inside-garden',
       'stories/treehouse-room',
     ],
     sceneWidth: 1536,

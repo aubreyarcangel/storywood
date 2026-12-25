@@ -174,6 +174,40 @@ export function standsBy(spot: Spot, { radius, spots, width, full }: Pick<WholeW
   return places.find(isClear) ?? places[0]
 }
 
+/** The arch between the wood and the letter garden, at size 1. Its place is between its middle and its foot, `foot` above the ground. The lantern
+ *  stands in its opening, at this share of the arch's size. */
+export const ARCH = { width: 184, height: 236, top: 146, foot: 82, lantern: 1 }
+
+export interface Arch extends Point {
+  size: number
+}
+
+/** The smallest arch that a finger can tap on a phone. */
+const SMALLEST_ARCH = 0.285
+
+/**
+ * Where the arch stands in the wood, once the wood has room for all eight clearings: low, in the gap to the right of the first clearing.
+ * Nothing else moves for it, so it is as big as that gap. On a phone it is small and stands lower, past the widest part of the clearing.
+ */
+export function archIn({ radius, spots, width }: Pick<WholeWood, 'radius' | 'spots' | 'width'>): Arch {
+  const tall = isTall(width)
+  const places = tall ? TALL_FULL : WIDE_FULL
+  const left = places['short-vowels'].x * width + radius * NESTS_REACH
+  const mix = spots.get('mix')
+  // Beside the tiles of the mix on a tall screen, and above them on a wide one.
+  const right = tall ? (mix ? mix.x - (MIX.width / 2) * mixSize(radius, tall) : width) : places['magic-e'].x * width - radius * NESTS_REACH
+  const size = Math.max(SMALLEST_ARCH, Math.min(tall ? 0.5 : 0.62, ((right - left) * 0.94) / ARCH.width))
+  const x = Math.min((left + right) / 2, left + ARCH.width * size, right - (ARCH.width / 2) * size)
+  return { x, y: tall ? HEIGHT - 96 * size : 815, size }
+}
+
+/** The trees that leave the arch in full view, and the way through it. */
+export const treesBeside = (trees: readonly Tree[], { x, y, size }: Arch): Tree[] =>
+  trees.filter((tree) => {
+    const beside = Math.abs(tree.x - x) >= (ARCH.width / 2) * size + (treeWidth(tree.near) / 2) * tree.size
+    return beside || tree.y < y - 40 * size || tree.y - TREE_HEIGHT * tree.size > y + ARCH.foot * size
+  })
+
 /** Each clearing's colors and trees. */
 export const LANDS = {
   'short-vowels': 'green',
