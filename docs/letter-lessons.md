@@ -25,7 +25,8 @@ A miss says the sound of the letter the child chose and then the right one. The 
 only as its sound comes. The question comes back once, after the others, but not the word to read, which is one question by itself.
 
 **The letter garden** (`src/garden/`)
-- Twelve nests, one for each pair of letters. The first tap says the two sounds, and the next one opens the lesson. A nest whose creature is not made yet has a plain egg. A creature that is not made yet stays an egg when its lesson is done.
+- Twelve nests, one for each pair of letters. The first tap says the two sounds, and the next one opens the lesson. Every nest has its own animal, named for
+  one of its letters (`GARDEN_CREATURES`).
 - An egg hatches when its lesson is done, or when the letter check found both its letters. The creature grows with each of the next two lessons, which ask for its letters
   again, and all are grown once the last egg hatches.
 - The lantern stands by the next lesson, and by the arch when all are done. After one lesson it is nowhere until tomorrow, though every nest still opens. In the wood
@@ -35,7 +36,7 @@ only as its sound comes. The question comes back once, after the others, but not
 - Nothing in the wood moves for the arch. A few trees that would stand in its way are left out while it shows, and on a phone it is small when the *mix* tiles are there. A finger still has 44
   pixels to tap, some of them beside its picture.
 
-The growing, one lesson a day and the plain egg are judgement.
+The growing, and one lesson a day, are judgement.
 
 **In the reading record**, `letters` holds what a grown-up last said, the letters the letter check found, and the lessons finished. `inLetterGarden` says
 whether the garden is where the child belongs, and `nextLetterLesson` which lesson is next. A lesson whose letters were all found counts as done.

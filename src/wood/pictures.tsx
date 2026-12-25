@@ -16,8 +16,9 @@ type Creature =
   | 'penguin' | 'parrot' | 'koala' | 'dolphin' | 'chameleon' | 'octopus' | 'kangaroo' | 'armadillo' | 'retriever' | 'panda' | 'sloth' | 'alpaca'
   | 'springbok' | 'nightingale' | 'butterfly' | 'goldfish' | 'shark' | 'stork' | 'boar' | 'turtle' | 'donkey' | 'starfish' | 'moose' | 'woodpecker'
   | 'koi' | 'fawn' | 'walrus' | 'newt' | 'magpie' | 'nuthatch' | 'badger' | 'mice' | 'giraffe' | 'rabbit' | 'tiger' | 'agouti'
-  | 'chimp' | 'dog' | 'cub' | 'hen' | 'seahorse'
+  | 'chimp' | 'dog' | 'cub' | 'hen'
   | 'beetle' | 'otter' | 'glider' | 'ostrich' | 'ponies' | 'beaver' | 'grasshopper' | 'hare' | 'reindeer' | 'swan' | 'gnu' | 'wren'
+  | 'meerkat' | 'seahorse' | 'pelican' | 'narwhal' | 'hamster' | 'dinosaur' | 'rhino' | 'ladybug' | 'buffalo' | 'jellyfish' | 'kiwi' | 'zebra'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 const fileOf = (picture: Picture): string => files[`./pictures/${picture}.webp`]!
@@ -201,7 +202,18 @@ export const CREATURES: Record<PatternId, Creature> = {
 /** Who is in each nest of the letter garden, by its lesson. Each one's name starts with the sound of one of its letters. A lesson whose creature is not
  *  made yet has a plain egg. */
 export const GARDEN_CREATURES: Record<string, Creature> = {
+  'a-m': 'meerkat',
   's-t': 'seahorse',
+  'p-i': 'pelican',
+  'n-f': 'narwhal',
+  'o-h': 'hamster',
+  'd-u': 'dinosaur',
+  'c-r': 'rhino',
+  'g-l': 'ladybug',
+  'b-e': 'buffalo',
+  'j-w': 'jellyfish',
+  'k-v': 'kiwi',
+  'y-z': 'zebra',
 }
 
 /** A creature's three pictures are drawn to one scale, so its growing shows. */
