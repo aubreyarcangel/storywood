@@ -250,6 +250,9 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Four letters to choose from ended in slang when read across or down, though no word check knew it | `src/activities/letter-check/rules.test.ts` reads them every way, on both layouts |
 | A child who read well but left the starting check early was kept among the letters | `e2e/letter-check.spec.ts` |
 | Every browser test took the new way in, and none pressed the Start button that the live site still had | `e2e/live-site.spec.ts` plays the live build |
+| Three letters to choose from read as slang or a short form, from one end or side by side, though no word check knew it | `src/content/letters.test.ts`, "spells nothing unkind in a row of choices" |
+| The first iguana and newt in the shape of a letter looked like frogs, and the zebra like a donkey | `docs/letter-lessons.md`, rules for writing one; content 5 |
+| Tall letter pictures hung out of their cards, and the tail of a *g* or *j* was cut off | `e2e/letters.spec.ts`, "fits, and plays to the end" |
 | On a small phone, the arch to the letter garden was narrower than a finger needs | `layout.test.ts`, "a finger can tap the arch" |
 | Tulips in the letter garden had three points and looked like small crowns, as did gold points on top of the seahorse's egg, and red ones on green leaves like Christmas | content 5, outlines alone |
 | The first seahorse had a thick, round-ended snout that looked rude | content 5, outlines alone |

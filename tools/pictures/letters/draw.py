@@ -212,13 +212,30 @@ def cut(piece, box, keep, high, folder=PIECES):
     return art.resize((round(art.width * high * S / art.height), round(high * S)), Image.LANCZOS)
 
 
-def recolor(art, color):
-    """The same felt in another color. Only the orange parts change, so eyes, cheeks and stitches stay."""
+def side_face(picture, x, y, color, snout=62):
+    """A lizard's head from the side, looking left, with its eye at this point."""
+    patch(picture, blob([(x - 52, y - 46, x + 66, y + 58), (x - 52 - snout, y - 6, x + 30, y + 58), [(x - 24, y - 30), (x - 24 - snout, y), (x - 20, y + 40)]]), color)
+    draw = ImageDraw.Draw(picture)
+    draw.ellipse([(x - 15) * S, (y - 15) * S, (x + 13) * S, (y + 13) * S], fill=(28, 20, 24, 255))
+    draw.ellipse([(x - 9) * S, (y - 11) * S, (x - 1) * S, (y - 3) * S], fill=(255, 255, 255, 255))
+    draw.ellipse([(x - 44 - snout) * S, (y + 8) * S, (x - 37 - snout) * S, (y + 15) * S], fill=(60, 40, 30, 255))
+    draw.arc([(x - 42 - snout) * S, (y - 14) * S, (x + 8) * S, (y + 42) * S], 22, 140, fill=(50, 32, 28, 255), width=5 * S)
+    patch(picture, blob([(x + 12, y + 14, x + 42, y + 44)]), (246, 150, 160))
+
+
+def whiten(art):
+    """Brown felt made white, so that a horse can be a zebra."""
     a = np.asarray(art).astype(float)
     r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    orange = np.clip((r - b - 70) / 50, 0, 1)[..., None]
-    shade = (r / 235)[..., None]
-    a[..., :3] = a[..., :3] * (1 - orange) + np.clip(np.array(color, float) * shade, 0, 255) * orange
+    # The cheeks are pink: as much blue in them as green.
+    brown = np.clip((g - b - 12) / 16, 0, 1) * np.clip((r - b - 40) / 30, 0, 1)
+    brown = np.asarray(Image.fromarray((brown * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(1)), float)[..., None] / 255
+    shade = np.clip(0.66 + 0.34 * (r / 170), 0, 1)[..., None]
+    a[..., :3] = a[..., :3] * (1 - brown) + np.array((244, 240, 232)) * shade * brown
+    # The dark brown left at the seams and in the mane goes gray.
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    rest = (np.clip((r - b - 8) / 12, 0, 1) * np.clip((205 - r) / 30, 0, 1))[..., None]
+    a[..., :3] = a[..., :3] * (1 - rest) + a[..., :3].mean(2, keepdims=True) * rest
     return Image.fromarray(a.astype('uint8'), 'RGBA')
 
 
@@ -308,28 +325,31 @@ def pig():
 
 
 def iguana():
-    green = (96, 150, 62)
-    stem = line((240, 235), (240, 510))
+    green, dark = (96, 150, 62), (52, 104, 50)
+    stem = line((250, 225), (250, 510))
     picture = Image.new('RGBA', SIZE)
-    patch(picture, blob([[(274, y), (312, y + 20), (274, y + 40)] for y in range(300, 500, 40)]), GOLD)
+    patch(picture, blob([[(284, y), (322, y + 22), (284, y + 42)] for y in range(196, 500, 38)]), dark)
+    patch(picture, blob([[(172, 262), (238, 250), (250, 360), (206, 330)]]), (150, 180, 84))
     picture.alpha_composite(body([stem], 84, green, None, lambda whole: bands(stem, 84, 34, 9, whole, 3), (66, 112, 48)))
-    # The flap under an iguana's chin, and the points along its head.
-    patch(picture, blob([(158, 270, 236, 352)]), (150, 180, 84))
-    patch(picture, blob([[(x, 214), (x + 17, 176 + lower), (x + 34, 214)] for x, lower in ((206, 8), (234, 0), (262, 8), (290, 24))]), GOLD)
-    place(picture, recolor(cut('newt', (35, 0, 265, 178), [80, (8, 4, 222, 168)], 140), (120, 180, 78)), 240, 258)
+    side_face(picture, 246, 220, green)
     # The dot is a leaf, which an iguana eats.
-    patch(picture, blob([(198, 62, 282, 142)]), (140, 170, 50))
-    stitches(picture, line((240, 80), (240, 126)), 0, GOLD, gap=16, sides=(0,))
+    patch(picture, blob([(208, 52, 292, 136)]), (190, 200, 70))
+    stitches(picture, line((250, 70), (250, 120)), 0, GOLD, gap=16, sides=(0,))
     save(picture, 'i')
 
 
 def newt():
-    wide = 80
-    strokes = [line((105, 160), (105, 505)), path(line((105, 505), (105, 300)), arc(225, 270, 120, 108, 180, 360), line((345, 270), (345, 505)))]
-    picture = body(strokes, wide, (226, 138, 40))
-    dots = blob([(x - 7, y - 7, x + 7, y + 7) for one in (line((105, 280), (105, 490)), path(arc(225, 270, 120, 108, 250, 360), line((345, 270), (345, 490)))) for x, y in evenly(one, 52)[0]])
+    wide, orange = 80, (226, 138, 40)
+    strokes = [line((125, 170), (125, 505)), path(line((125, 505), (125, 300)), arc(235, 270, 110, 108, 180, 360), line((345, 270), (345, 505)))]
+    picture = Image.new('RGBA', SIZE)
+    # A tail that curls up behind, and a small foot.
+    patch(picture, stroke(path(line((345, 480), (400, 500)), arc(400, 460, 42, 40, 90, -80)), 26), orange)
+    for y in (330, 440):
+        patch(picture, stroke(path(line((125, y), (78, y + 6)), line((78, y + 6), (70, y + 26))), 26), orange)
+    picture.alpha_composite(body(strokes, wide, orange))
+    dots = blob([(x - 7, y - 7, x + 7, y + 7) for one in (line((125, 280), (125, 490)), path(arc(235, 270, 110, 108, 250, 360), line((345, 270), (345, 490)))) for x, y in evenly(one, 52)[0]])
     patch(picture, dots, (80, 48, 44))
-    place(picture, cut('newt', (35, 0, 265, 178), [80, (8, 4, 222, 168)], 150), 112, 150)
+    side_face(picture, 128, 165, orange, 40)
     save(picture, 'n')
 
 
@@ -345,10 +365,17 @@ def fox():
 
 
 def octopus():
-    ring = arc(240, 300, 175, 185, 0, 360)
-    picture = body([ring], 84, (128, 38, 118))
-    patch(picture, blob([(x - 13, y - 13, x + 13, y + 13) for x, y in evenly(arc(240, 300, 175, 185, 0, 344), 58)[0]]), (226, 130, 170))
-    place(picture, cut('octopus', (100, 0, 425, 340), [(2, 0, 323, 339)], 232), 240, 300)
+    purple, pink = (128, 38, 118), (226, 130, 170)
+    ring = arc(240, 260, 150, 160, 0, 360)
+    picture = Image.new('RGBA', SIZE)
+    # Eight arms that curl up at their ends, out from under the ring.
+    for side in (-1, 1):
+        for x, y, reach, down in ((128, 330, 66, 34), (100, 380, 62, 58), (62, 410, 50, 82), (20, 420, 34, 96)):
+            foot = path(line((240 + side * x, y), (240 + side * (x + reach * 0.5), y + down)), arc(240 + side * (x + reach * 0.5), y + down - 22, 26 * side, 22, 90, 10))
+            patch(picture, stroke(foot, 26), purple)
+    picture.alpha_composite(body([ring], 80, purple))
+    patch(picture, blob([(x - 12, y - 12, x + 12, y + 12) for x, y in evenly(arc(240, 260, 150, 160, 20, 160), 46)[0]]), pink)
+    place(picture, cut('octopus', (100, 0, 425, 340), [(2, 0, 323, 339)], 196), 240, 260)
     save(picture, 'o')
 
 
@@ -356,7 +383,7 @@ def horse():
     stem = line((112, 110), (112, 520))
     arch = path(line((112, 520), (112, 380)), arc(225, 352, 113, 100, 180, 360), line((338, 352), (338, 520)))
     picture = Image.new('RGBA', SIZE)
-    patch(picture, blob([(48, y, 106, y + 58) for y in range(170, 330, 34)]), (74, 50, 46))
+    patch(picture, blob([(48, y, 106, y + 58) for y in range(170, 330, 34)]), (116, 80, 70))
     picture.alpha_composite(body([stem, arch], 76, (150, 82, 40)))
     for x in (112, 338):
         patch(picture, tip(line((x, 400), (x, 520)), 76, (x - 60, 478, x + 60, 640)), (246, 234, 212))
@@ -369,13 +396,13 @@ def dog():
     picture = body([stem, ring], 76, (238, 214, 174), (120, 72, 44))
     # The stem is its tail.
     patch(picture, tip(stem, 76, (270, 0, 410, 190)), (150, 88, 48))
-    place(picture, cut('dog', (0, 0, 360, 200), [186, (90, 20, 265, 200)], 158), 200, 382)
+    place(picture, cut('dog', (0, 0, 360, 202), [140, (0, 0, 118, 192), (244, 0, 360, 192), (70, -10, 290, 201)], 160), 200, 382)
     save(picture, 'd')
 
 
 def umbrella():
     """The handle is the letter, and the cover is on top of its right side."""
-    handle = path(line((90, 290), (90, 400)), arc(200, 400, 110, 112, 180, 0), line((310, 400), (310, 200)))
+    handle = path(line((90, 266), (90, 400)), arc(200, 400, 110, 112, 180, 0), line((310, 400), (310, 200)))
     foot = line((310, 200), (310, 515))
     picture = body([handle, foot], 66, (214, 166, 104), (150, 98, 50))
     cover = blob([(150, 60, 470, 370)])
@@ -413,7 +440,7 @@ def goat():
 
 
 def lamb():
-    stem = path(line((190, 100), (190, 430)), arc(275, 430, 85, 72, 180, 80))
+    stem = path(line((190, 100), (190, 430)), arc(265, 430, 75, 70, 180, 100))
     picture = Image.new('RGBA', SIZE)
     wool = Image.new('L', SIZE)
     draw = ImageDraw.Draw(wool)
@@ -440,8 +467,8 @@ def bear():
 
 def elephant():
     wide = 78
-    picture = body([line((80, 295), (400, 295)), arc(240, 295, 160, 175, 0, -312)], wide, (112, 136, 162))
-    place(picture, cut('elephant', (0, 0, 573, 292), [(0, 0, 215, 292), (358, 0, 573, 292), (120, 10, 455, 292)], 128), 352, 452)
+    picture = body([line((80, 295), (400, 295)), arc(240, 295, 160, 175, 0, -300)], wide, (112, 136, 162))
+    place(picture, cut('elephant', (0, 0, 573, 304), [262, (0, 0, 230, 296), (343, 0, 573, 296), (110, 0, 465, 303)], 134), 345, 442)
     save(picture, 'e')
 
 
@@ -469,13 +496,13 @@ def jellyfish():
 
 
 def worm():
-    wide = 74
+    wide = 84
     zigzag = path(line((60, 130), (150, 480), (240, 220), (330, 480), (420, 130)))
     picture = Image.new('RGBA', SIZE)
     # Rings, each lying a little over the one before.
-    for x, y in evenly(zigzag, 25)[0]:
-        patch(picture, blob([(x - wide / 2, y - wide / 2, x + wide / 2, y + wide / 2)]), (232, 150, 156))
-    place(picture, cut('worm', (0, 0, 165, 158), [(0, -6, 162, 158)], 150), 402, 140)
+    for i, (x, y) in enumerate(evenly(zigzag, 25)[0]):
+        patch(picture, blob([(x - wide / 2, y - wide / 2, x + wide / 2, y + wide / 2)]), (208, 104, 92) if i % 6 in (2, 3) else (236, 160, 150))
+    place(picture, cut('worm', (0, 0, 165, 158), [(0, -6, 162, 158)], 112), 414, 128)
     save(picture, 'w')
 
 
@@ -516,21 +543,26 @@ def yarn():
     mask = Image.new('L', art.size)
     ImageDraw.Draw(mask).ellipse([0, 0, 258, 260], fill=255)
     art.putalpha(ImageChops.multiply(art.getchannel('A'), mask))
-    place(picture, art.resize((160 * S, 160 * S), Image.LANCZOS), 165, 500)
+    place(picture, art.resize((130 * S, 130 * S), Image.LANCZOS), 160, 505)
     save(picture, 'y')
 
 
-def face_stripes(art, left, k):
-    """Makes the donkey's head a zebra's. `left` is where the head's part of the picture begins, and `k` how much larger it is drawn."""
+def zebra_marks(art, k):
+    """A zebra's stripes, for the whole horse. `k` is how much larger it is drawn."""
     marks = Image.new('L', art.size)
     draw = ImageDraw.Draw(marks)
-    middle = left + 146
-    for y, reach in ((172, 26), (196, 20)):
-        draw.line([((middle - reach) * k, y * k), (middle * k, (y + 16) * k), ((middle + reach) * k, y * k)], fill=255, width=round(8 * k), joint='curve')
+
+    def dash(*points, wide=8):
+        draw.line([(x * k, y * k) for x, y in points], fill=255, width=round(wide * k), joint='curve')
+
+    for y, reach in ((44, 13), (60, 17), (77, 19), (95, 15)):
+        dash((158 - reach, y), (158, y + 9), (158 + reach, y))
     for side in (-1, 1):
-        for y, near, far in ((176, 82, 104), (196, 92, 112), (290, 88, 106), (310, 78, 96)):
-            draw.line([((middle + side * far) * k, (y - 6) * k), ((middle + side * near) * k, (y + 4) * k)], fill=255, width=round(9 * k))
-    ink(art, marks)
+        for y, near, far in ((70, 74, 104), (90, 82, 110), (176, 84, 112), (194, 78, 108), (212, 66, 98)):
+            dash((158 + side * far, y - 5), (158 + side * near, y + 3))
+        for y in range(254, 395, 21):
+            dash((158 + side * 14, y + 7), (158 + side * 60, y), (158 + side * 116, y + 9), wide=9)
+    return marks
 
 
 def ink(art, marks):
@@ -549,27 +581,28 @@ def zebra():
         return ImageChops.lighter(bands(parts[0][:-14], wide, 40, 17, whole, 1), ImageChops.lighter(bands(slant, wide, 40, 17, whole, 1), bands(foot, wide, 40, 17, whole)))
 
     picture = body(parts, wide, (240, 236, 228), None, stripes, (44, 40, 44))
-    art = cut('donkey', (60, 0, 370, 360), [172, (22, 120, 272, 359)], 230)
-    face_stripes(art, 0, 230 * S / 360)
-    place(picture, art, 125, 165)
+    art = plain_zebra().crop((40 * 3, 0, 275 * 3, 238 * 3))
+    keep = Image.new('L', art.size)
+    ImageDraw.Draw(keep).rectangle([0, 0, art.width, 140 * 3], fill=255)
+    ImageDraw.Draw(keep).ellipse([5 * 3, 25 * 3, 225 * 3, 238 * 3], fill=255)
+    art.putalpha(ImageChops.multiply(art.getchannel('A'), keep))
+    place(picture, art.resize((round(art.width * 205 * S / art.height), 205 * S), Image.LANCZOS), 118, 160)
     save(picture, 'z')
 
 
 def plain_zebra():
-    """The whole donkey, with stripes on its gray felt only."""
-    k = 2
-    art = Image.open(PIECES / 'donkey.webp').convert('RGBA')
-    a = np.asarray(art).astype(float)
-    gray = ((a[..., :3].max(2) - a[..., :3].min(2) < 42) & (a[..., 2] >= a[..., 0]) & (a[..., :3].mean(2) > 135)).astype('uint8') * 255
-    art = art.resize((art.width * k, art.height * k), Image.LANCZOS)
-    gray = Image.fromarray(gray).filter(ImageFilter.MedianFilter(9)).resize(art.size, Image.BILINEAR).point(lambda v: 255 if v > 127 else 0)
-    bars = Image.new('L', art.size)
-    draw = ImageDraw.Draw(bars)
-    for y in range(385, 575, 25):
-        for middle, reach in ((128, 62), (300, 72)):
-            draw.arc([(middle - reach) * k, (y - 10) * k, (middle + reach) * k, (y + 12) * k], 0, 180, fill=255, width=9 * k)
-    ink(art, ImageChops.multiply(bars, gray).filter(ImageFilter.GaussianBlur(1)))
-    face_stripes(art, 60, k)
+    """The horse in white felt, with stripes where it was brown."""
+    k = 3
+    horse = Image.open(PIECES / 'horse.webp').convert('RGBA')
+    a = np.asarray(horse).astype(float)
+    brown = ((a[..., 1] - a[..., 2] > 16) & (a[..., 0] - a[..., 2] > 45) & (a[..., 0] < 205)).astype('uint8') * 255
+    brown = Image.fromarray(brown).filter(ImageFilter.MedianFilter(9))
+    size = (horse.width * k, horse.height * k)
+    art = whiten(horse).resize(size, Image.LANCZOS)
+    mask = brown.resize(size, Image.BILINEAR).point(lambda v: 255 if v > 127 else 0)
+    # The white blaze between its eyes takes stripes too.
+    ImageDraw.Draw(mask).polygon([(x * k, y * k) for x, y in ((140, 40), (176, 40), (182, 112), (134, 112))], fill=255)
+    ink(art, ImageChops.multiply(zebra_marks(art, k), mask).filter(ImageFilter.GaussianBlur(1)))
     return art
 
 

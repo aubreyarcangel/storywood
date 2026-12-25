@@ -3,9 +3,9 @@
 For a child who does not read yet: letters and their sounds, before the first pattern (issue 37). The owner approved this plan on 2026-12-25. The words of
 each lesson still need their own yes.
 
-**Order of work.** The owner hears every letter's sound by itself, then tries the lesson on *s* and *t*. The other eleven
-come after that. The letter garden leads to that one lesson, wherever drafts show and the *abc* button is on. The live site has neither until the owner approves
-their words.
+**Where it stands.** All twelve are written. The owner approved the one on *s* and *t* and said to make the rest like it. The other eleven are drafts until
+the owner has read them. The live site has no letter lesson, garden or question for a grown-up until all twelve are approved: a child who finished the few there are
+would be sent on to words without the other letters.
 
 **The plan**
 - Twelve lessons of two letters: a m, s t, p i, n f, o h, d u, c r, g l, b e, j w, k v, y z. *Qu* and *x* come later, with their patterns.
@@ -15,11 +15,11 @@ their words.
 - `prototypes/letter-garden/` shows the garden and the way in, with what other programs do.
 
 **One lesson**, two to five minutes
-1. Find the two letters of the lesson before, by sound.
+1. Find the two letters of the lesson before, by sound, and in every other lesson from the fourth an older vowel too. The first lesson has nothing to look back at.
 2. Meet each new letter: an animal in its shape, its name once, and its sound.
 3. Hear a sound and find its letter. Then hear a word and find the letter it starts with.
 4. Put the new letter into a word, and hear it sounded out.
-5. Hear the names of three pictures. Then read a word that the voice does not say and that was not made a moment ago, and tap its picture. One wrong picture starts with the same letter, so the first letter is not enough.
+5. Hear the names of three pictures. Then read a word that the voice does not say and that was not made a moment ago, and tap its picture. One wrong picture starts with the same letter, so the first letter is not enough. The first lesson has only *am* to put together, and nothing to read.
 
 A miss says the sound of the letter the child chose and then the right one. The right letter lights up
 only as its sound comes. The question comes back once, after the others, but not the word to read, which is one question by itself.
@@ -59,7 +59,10 @@ whether the garden is where the child belongs, and `nextLetterLesson` which less
 - A letter is asked for by its one usual sound. A first word starts with that sound by itself: *sock*, never *ship* or *stop*.
 - The two letters of a lesson look and sound unlike each other.
 - A word to read has only letters the child has met.
-- The animal is in the shape of the small letter, and its face is never above a crossbar, where it looks like an animal with its arms held out.
+- The picture is an animal where we have one that starts with the sound and fits the shape. *A* is an apple, *u* an umbrella, *v* a vase and *y* yarn. Someone who has not seen
+  the name can say what it is: the first iguana and newt looked like frogs.
+- No right answer stands beside a letter that looks or sounds like it, and no word asked about ends in the sound of a wrong choice, such as *lamb* with a *b*.
+- An animal is in the shape of the small letter, and its face is never above a crossbar, where it looks like an animal with its arms held out.
 - `src/content/letters.test.ts` holds what a machine can check.
 
 **Evidence.** Why letters with sounds, why two at a time and why an animal in the letter's shape is in `docs/research/letter-sounds.md`. That there are twelve lessons,

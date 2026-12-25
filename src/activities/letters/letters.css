@@ -55,6 +55,11 @@
   padding: 0;
 }
 
+/* Without this the row grows to the picture's own size, and a tall one hangs out of its card. */
+.meet-letter .word-card:has(img) {
+  grid-template-rows: 100%;
+}
+
 /* A small s stays smaller than a t, and both stand on the line that the plain letter stands on. */
 .meet-letter img {
   max-width: 88%;
@@ -67,12 +72,25 @@
   height: 80%;
 }
 
+/* The tail of a g, j, p or y hangs below that line. */
+.meet-letter img[data-low] {
+  height: 80%;
+  margin-bottom: 4%;
+}
+
 .meet-letter .letter-card {
   place-items: center;
   padding-bottom: 0.3em;
   color: var(--pattern-on-paper);
   font-size: min(46vh, 52vw, 23rem);
   font-weight: 700;
+}
+
+/* Lifted, so that its tail stays on the card. */
+.meet-letter .letter-card[data-low] {
+  place-content: start center;
+  padding: 0;
+  line-height: 0.78;
 }
 
 /* A phone on its side is short. Everything must show at once. */
@@ -87,10 +105,16 @@
 
   .meet-letter img {
     height: calc(var(--high) * 0.62);
+    /* Not a percentage, which goes by the card's width. */
+    margin-bottom: calc(var(--high) * 0.1);
   }
 
-  .meet-letter img[data-tall] {
+  .meet-letter img:is([data-tall], [data-low]) {
     height: calc(var(--high) * 0.8);
+  }
+
+  .meet-letter img[data-low] {
+    margin-bottom: calc(var(--high) * 0.05);
   }
 
   .meet-letter .letter-card {

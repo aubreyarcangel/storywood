@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
@@ -5,11 +6,13 @@ import { button } from './play'
 import { expectReadable } from './readable'
 import { tapEverythingTwice } from './tapTwice'
 
-const STARTS: Record<string, string> = { sock: 's', tent: 't', moon: 'm', seal: 's', turtle: 't' }
+const LESSONS = readdirSync('content/letters').map((file) => JSON.parse(readFileSync(`content/letters/${file}`, 'utf8')) as { id: string; letters: { letter: string }[]; read: { word: string }[] })
+const WORDS: Record<string, string> = Object.fromEntries(LESSONS.map(({ id, read }) => [id, read[0]?.word ?? '']))
 
-/** Plays the lesson on s and t by listening, and misses each question first if told to. */
+/** Plays the letter lesson that is open by listening, and misses each question first if told to. */
 async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss = false, until, look }: { miss?: boolean; until?: string; look?: (name: string) => Promise<void> } = {}) {
   const screen = page.locator('.question')
+  const toRead = WORDS[page.url().split('/').at(-1)!]!
   const praised = async () => (await spoken()).filter((said) => said.startsWith('Yes!')).length
   let answered = 0
   for (let turn = 0; turn < 60; turn++) {
@@ -18,6 +21,11 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
     await arrived(page)
     if (await screen.locator('.meet-letter').isVisible()) {
       const letter = (await screen.locator('.letter-card').textContent())!
+      const inside = await screen.locator('.meet-letter img').evaluate((picture) => {
+        const [one, card] = [picture.getBoundingClientRect(), picture.parentElement!.getBoundingClientRect()]
+        return one.top >= card.top && one.bottom <= card.bottom && one.left >= card.left && one.right <= card.right
+      })
+      expect(inside, `the picture of ${letter} hangs out of its card`).toBe(true)
       await look?.(`meet ${letter}`)
       await button(page, 'Next').click()
       await expect(screen.locator('.letter-card').filter({ hasText: letter }).and(screen.locator('.meet-letter > button'))).toHaveCount(0)
@@ -38,8 +46,8 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
           const all = await spoken()
           const asks = all.flatMap((said, i) => {
             const word = /^What sound does (\w+) start with\? Tap the letter\.$/.exec(said)?.[1]
-            if (word) return STARTS[word]!
-            if (said === 'Read the word. Then tap its picture.') return 'mat'
+            if (word) return word[0]!
+            if (said === 'Read the word. Then tap its picture.') return toRead
             return said === 'Tap the letter that says' && all[i + 1] ? all[i + 1]!.replaceAll('/', '') : []
           })
           right = asks.length > answered ? asks.at(-1)! : ''
@@ -48,6 +56,8 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
         })
         .not.toBe('')
       const cards = screen.locator('.word-card')
+      // The sound of c is written as a k.
+      if (right === 'k' && (await cards.filter({ hasText: 'k' }).count()) === 0) right = 'c'
       await expect(cards.first()).toHaveAttribute('aria-disabled', 'false')
       const kind = (await screen.locator('.picture-card').count()) > 0 ? 'read' : (await screen.locator('.word-picture').count()) > 0 ? 'first letter' : 'find'
       await look?.(kind)
@@ -91,6 +101,24 @@ test('a child plays the lesson on s and t to the end', async ({ page }, info) =>
   await button(page, 'Play again').click()
   await expect(page.getByRole('img', { name: '0 of 7 steps done' })).toBeVisible()
 })
+
+for (const { id, letters } of LESSONS.filter((one) => one.id !== 's-t')) {
+  test(`the lesson on ${letters.map(({ letter }) => letter).join(' and ')} fits, and plays to the end`, async ({ page }, info) => {
+    const problems: string[] = []
+    page.on('pageerror', (error) => problems.push(error.message))
+    const voice = await giveVoice(page)
+    await page.goto(`/#/letters/${id}`)
+    await playLetters(page, voice.spoken, {
+      look: async (name) => {
+        if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-${id}-${name}.png` })
+        const over = await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight])
+        expect(Math.max(...over), `${name} does not fit`).toBeLessThanOrEqual(0)
+      },
+    })
+    expect(problems).toEqual([])
+    expect(await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('storywood')!).children[0].record.letters.finished))).toEqual([id])
+  })
+}
 
 test('a letter that is missed is shown, said, and asked once more', async ({ page }, info) => {
   const voice = await giveVoice(page)
