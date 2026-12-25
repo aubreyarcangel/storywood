@@ -767,13 +767,14 @@
     {
       "id": "er-8",
       "approval": "approved",
-      "text": "The fern is in the pot.",
+      "text": "The fern is in the pail.",
       "pattern": "er",
       "patternWords": [
         "fern"
       ],
       "needs": [
         "short-vowels",
+        "ai",
         "er"
       ],
       "trickyWords": [
@@ -784,7 +785,7 @@
         "kind": "scene",
         "who": "fern",
         "relation": "in",
-        "place": "pot"
+        "place": "pail"
       },
       "wrong": [
         {
@@ -794,7 +795,7 @@
             "kind": "scene",
             "who": "fork",
             "relation": "in",
-            "place": "pot"
+            "place": "pail"
           }
         },
         {
@@ -804,17 +805,17 @@
             "kind": "scene",
             "who": "corn",
             "relation": "in",
-            "place": "pot"
+            "place": "pail"
           }
         },
         {
-          "from": "pot",
-          "to": "pail",
+          "from": "pail",
+          "to": "bowl",
           "picture": {
             "kind": "scene",
             "who": "fern",
             "relation": "in",
-            "place": "pail"
+            "place": "bowl"
           }
         }
       ]

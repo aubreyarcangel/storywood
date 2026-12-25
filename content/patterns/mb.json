@@ -439,10 +439,10 @@
         },
         {
           "from": "thistle",
-          "to": "fern",
+          "to": "corn",
           "picture": {
             "kind": "scene",
-            "who": "fern",
+            "who": "corn",
             "relation": "in",
             "place": "pot"
           }

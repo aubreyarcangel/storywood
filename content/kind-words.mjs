@@ -34,7 +34,7 @@ const negative = {
     addict beers bong boozer boozy cigars cigs dealer doobie doped dopes drugged drugs drunken drunks ecstasy
     fent ganja hash hashish hemp hooch junkie junky ketamine kush liquor ludes narc nicotine opiate opium oxy
     reefer rehab roach rums shrooms smoker snort snorted spliff stoned stoner syringe tobacco toke toked
-    toker vaped vaper vapes vaping xanax`,
+    toker vaped vaper vapes vaping weed xanax`,
   'a name to call someone': `
     asses berk bimbo boor brats bratty brutes bums cad chav cheater chub chump clod coward creeps cretin crooks
     dimwit ditz dolts dopey dorks dorky dummy dunce dweeb fatso fink fools freaks geek geeky git goon grinch
