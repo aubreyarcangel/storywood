@@ -47,7 +47,7 @@ async function answer(page: Page, spoken: () => Promise<string[]>, done: number,
   return word!
 }
 
-test('the lantern offers a mix, six questions go back and forth, and it ends without a prize', async ({ page }, info) => {
+test('the pointer offers a mix, six questions go back and forth, and it ends without a prize', async ({ page }, info) => {
   const voice = await giveVoice(page)
   await seedFinished(page, ['short-a', 'short-vowels', 'sh'], ['ck', 'ch'])
   await page.goto('/')
@@ -58,7 +58,7 @@ test('the lantern offers a mix, six questions go back and forth, and it ends wit
     return [x + width / 2, y + height / 2] as const
   }
   const fromTiles = async () => {
-    const [[x, y], [atX, atY]] = await Promise.all([middle(tiles), middle(page.getByTestId('lantern'))])
+    const [[x, y], [atX, atY]] = await Promise.all([middle(tiles), middle(page.getByTestId('pointer'))])
     return Math.hypot(x - atX, y - atY)
   }
   const lit = await fromTiles()
@@ -86,7 +86,7 @@ test('the lantern offers a mix, six questions go back and forth, and it ends wit
   expect(after['short-a']).toMatchObject({ steps: 1, misreadings: 1, wantsPractice: false })
   expect(after.sh).toMatchObject({ steps: 1, misreadings: 0, readings: [`mix:${after.sh.mixedOn}`] })
 
-  // It is still there to play again, and the lantern has moved on.
+  // It is still there to play again, and the pointer has moved on.
   await button(page, 'Back to the wood').last().click()
   await expect(tiles).toBeVisible()
   await expect.poll(async () => Math.abs((await fromTiles()) - lit)).toBeGreaterThan(10)

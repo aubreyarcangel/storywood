@@ -452,7 +452,7 @@ const withLetters = (record: ReadingRecord, change: Partial<LettersRecord>): Rea
 })
 
 /**
- * A child who has finished a pattern that mixes others, or was found to know it, has met those others too, so the lantern does not
+ * A child who has finished a pattern that mixes others, or was found to know it, has met those others too, so the pointer does not
  * send them back. Each counts as found, not taught: its first check comes the next day, and practice only after a miss.
  * Returns the same object when there is nothing to add.
  */

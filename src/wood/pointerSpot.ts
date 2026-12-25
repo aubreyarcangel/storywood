@@ -1,8 +1,8 @@
 import type { ClearingId, Pattern, PatternId } from '../content/types'
 import type { Catalog, Suggestion } from '../record'
 
-/** Where the lantern stands: by a nest, by a clearing's pond, by the treehouse, or by the tiles of the mix. */
-export type LanternSpot =
+/** What the pointer points at: a nest, a clearing's pond, the treehouse, or the tiles of the mix. */
+export type PointerSpot =
   | { in: ClearingId; by: PatternId }
   /** `pattern` is the one the suggested sentence belongs to. */
   | { in: ClearingId; by: 'pond'; pattern: PatternId }
@@ -11,11 +11,11 @@ export type LanternSpot =
   /** By the arch, for a child whose next lesson is in the letter garden. */
   | { in: 'letter-garden' }
 
-export function lanternSpot(
+export function pointerSpot(
   suggestion: Suggestion | undefined,
   catalog: Catalog,
   patterns: readonly Pick<Pattern, 'id' | 'clearing'>[],
-): LanternSpot | undefined {
+): PointerSpot | undefined {
   if (!suggestion) return undefined
   if (suggestion.activity === 'story') return { in: 'treehouse' }
   if (suggestion.activity === 'mix') return { in: 'mix' }

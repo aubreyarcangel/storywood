@@ -6,7 +6,8 @@ import { type ReactNode, useEffect, useState } from 'react'
 import type { ClearingId, PatternId } from '../content/types'
 import type { PatternView } from '../record'
 import { type Piece as Cutout, pieceNamed } from '../activities/pieces/pieces'
-import { ARCH, LANDS, LIGHT, MIX, signFor, TREE_SCALE } from './layout'
+import { ARCH, LANDS, MIX, signFor, TREE_SCALE } from './layout'
+import { POINTER } from './pointing'
 import sizes from './pictures/sizes.json'
 
 type Picture = keyof typeof sizes
@@ -102,10 +103,11 @@ export function TreeArt({ near }: { near: ClearingId }) {
   return <Piece picture={tree} width={sizes[tree].width * TREE_SCALE} />
 }
 
-/** The felt mat of a clearing. What grows on its far edge stands above the mat. */
-export function MatArt({ clearing }: { clearing: ClearingId }) {
+/** The felt mat of a clearing. What grows on its far edge stands above the mat. The suggested one has a gold ring, which lies behind it. */
+export function MatArt({ clearing, suggested = false }: { clearing: ClearingId; suggested?: boolean }) {
   return (
     <>
+      {suggested && <ellipse className="gold-ring" rx="214" ry="110" cy="3" />}
       <Piece picture={`clearing-${LANDS[clearing]}`} width={410} foot={104} />
       <ellipse className="ring" rx="203" ry="101" cy="3" fill="transparent" />
     </>
@@ -218,12 +220,20 @@ export const GARDEN_CREATURES: Record<string, Creature> = {
 
 /** A creature's three pictures are drawn to one scale, so its growing shows. */
 const CREATURE_SCALE = 0.29
+const CREATURE_FOOT = 30
+const EGG = { width: 74, foot: 24 }
 
 function creatureAt(pattern: PatternId, stage: PatternView['creature']): Picture {
   const creature = CREATURES[pattern] ?? GARDEN_CREATURES[pattern]
   // One that is not made yet stays an egg.
   if (!creature) return 'plain-egg'
   return `${creature}-${({ egg: 'egg', baby: 'hatching', growing: 'baby', grown: 'grown' } as const)[stage]}`
+}
+
+/** How high the creature in a nest reaches above the nest's place. */
+export function creatureTop(pattern: PatternId, stage: PatternView['creature']): number {
+  const { width, height } = sizes[creatureAt(pattern, stage)]
+  return stage === 'egg' ? (EGG.width * height) / width - EGG.foot : height * CREATURE_SCALE - CREATURE_FOOT
 }
 
 /** The full picture once it is here, and its small copy until then. */
@@ -241,8 +251,8 @@ function CreatureArt({ pattern, stage, fromAbove }: Pick<NestProps, 'pattern' | 
   // An egg has no small copy. It is small already.
   const small = files[`./pictures/${picture}-small.webp`] ?? fileOf(picture)
   const file = useSharpest(small, fromAbove ? small : fileOf(picture))
-  if (picture.endsWith('-egg')) return <Piece picture={picture} width={74} foot={24} />
-  return <Piece picture={picture} file={file} width={sizes[picture].width * CREATURE_SCALE} foot={30} />
+  if (picture.endsWith('-egg')) return <Piece picture={picture} width={EGG.width} foot={EGG.foot} />
+  return <Piece picture={picture} file={file} width={sizes[picture].width * CREATURE_SCALE} foot={CREATURE_FOOT} />
 }
 
 interface NestProps {
@@ -404,21 +414,15 @@ export function TreehouseArt() {
   )
 }
 
-export const lanternPicture = fileOf('lantern')
+const ARROW = 'M0 0 L-50 -52 L-23 -52 L-23 -112 Q-23 -120 -15 -120 L15 -120 Q23 -120 23 -112 L23 -52 L50 -52 Z'
 
-/** The light around the lantern. It has a drawing of its own because it never stops glowing: inside the wood's drawing, the whole wood would be
- *  painted again for every step. */
-export function LanternLight() {
+/** The gold felt arrow that marks the suggestion, pointing down. */
+export function ArrowArt() {
   return (
-    <svg className="lantern-light" viewBox={`${-LIGHT.radius} ${-LIGHT.radius} ${LIGHT.radius * 2} ${LIGHT.radius * 2}`} aria-hidden="true">
-      <defs>
-        <radialGradient id="lantern-light">
-          <stop offset="0" stopColor="#ffe98f" stopOpacity=".95" />
-          <stop offset=".4" stopColor="#ffd65c" stopOpacity=".4" />
-          <stop offset="1" stopColor="#ffd65c" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <circle r={LIGHT.radius} fill="url(#lantern-light)" />
+    <svg className="arrow" viewBox={`${-POINTER.width / 2} ${6 - POINTER.length} ${POINTER.width} ${POINTER.length}`} aria-hidden="true">
+      <path className="arrow-shadow" d={ARROW} transform="translate(3 7)" />
+      <path className="arrow-felt" d={ARROW} />
+      <path className="arrow-thread" d={ARROW} transform="translate(0 -9) scale(.86)" />
     </svg>
   )
 }

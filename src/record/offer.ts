@@ -16,21 +16,21 @@ import {
   type ReadingRecord,
 } from './record'
 
-/** The lantern offers no more checks than this in a day. The rest wait, and a child can still choose them. */
+/** The pointer offers no more checks than this in a day. The rest wait, and a child can still choose them. */
 export const CHECKS_SUGGESTED_A_DAY = 4
-/** After this many checks in a row, the child reads, learns or practices something before the lantern offers another. */
+/** After this many checks in a row, the child reads, learns or practices something before the pointer offers another. */
 export const CHECKS_IN_A_ROW = 2
 /** A mix asks about this many patterns, and there is none before a child has finished as many. An odd number, as `mixQuestions` needs. */
 export const PATTERNS_IN_A_MIX = 3
-/** The lantern waits this many days after a mix before it offers another. */
+/** The pointer waits this many days after a mix before it offers another. */
 export const DAYS_BETWEEN_MIXES = 7
 /** This many of the day's checks come before a mix, because a check tells more about one pattern. Tricky words count as one. */
 export const CHECKS_BEFORE_A_MIX = 2
 /** All the tricky words that come back in a day are together one of its checks, so there are no more than a check has questions. */
 export const TRICKY_WORDS_A_DAY = CHECK_QUESTIONS
-/** After this many new patterns in a day, the lantern prefers reading. */
+/** After this many new patterns in a day, the pointer prefers reading. */
 export const NEW_PATTERNS_SUGGESTED_A_DAY = 2
-/** How many of a pattern's sentences the lantern offers before moving on. */
+/** How many of a pattern's sentences the pointer offers before moving on. */
 export const SENTENCES_BEFORE_MOVING_ON = 3
 
 export interface PatternView {
@@ -92,7 +92,7 @@ export type Suggestion =
   | { activity: 'story'; story: StoryId; why: 'read' | 'read again' }
 
 /**
- * The one next thing the lantern lights. Undefined only when the catalog has no patterns. The catalog may hold only what is
+ * The one next thing the pointer marks. Undefined only when the catalog has no patterns. The catalog may hold only what is
  * showing, so what was done today is counted from the whole record.
  */
 export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Suggestion | undefined {
@@ -201,7 +201,7 @@ const trickyWordsToday = (record: ReadingRecord, today: Day): number =>
   Object.values(record.trickyWordChecks ?? {}).filter((word) => word.checkedOn === today || word.practicedOn === today).length
 
 /**
- * Whether a tap on a pattern opens its check. Not when the child was asked to practice first, or when the lantern offers it as
+ * Whether a tap on a pattern opens its check. Not when the child was asked to practice first, or when the pointer offers it as
  * practice, which may be because there have been enough checks for now.
  */
 export function opensCheck(record: ReadingRecord, id: PatternId, offered: Suggestion | undefined, today: Day): boolean {

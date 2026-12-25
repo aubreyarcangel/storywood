@@ -6,10 +6,11 @@ import { BackToWood } from '../ui/BackToWood'
 import { placeNames } from '../content/lines'
 import { sayLine, sayWord } from '../voice/speech'
 import { hush, say } from '../voice/voice'
-import { Lantern } from './Lantern'
-import type { LanternSpot } from './lanternSpot'
-import { HEIGHT, insideClearing, isCrowded, isTall, WAY_OUT_REACHES } from './layout'
-import { GoArt, InsideArt, NestArt, PondArt, TileArt } from './pictures'
+import { Pointer } from './Pointer'
+import { pointAtNest, pointAtPond, pointAtWayOut } from './pointing'
+import type { PointerSpot } from './pointerSpot'
+import { HEIGHT, insideClearing, WAY_OUT_REACHES } from './layout'
+import { creatureTop, GoArt, InsideArt, NestArt, PondArt, TileArt } from './pictures'
 import { Tap } from './Tap'
 import { useHatching } from './useHatching'
 import { useWidth } from './useWidth'
@@ -25,14 +26,14 @@ interface ClearingProps {
   childId: string
   record: ReadingRecord
   today: Day
-  /** Where the lantern belongs, here or elsewhere in the wood. */
-  lantern: LanternSpot | undefined
+  /** What the pointer points at, here or elsewhere in the wood. */
+  pointer: PointerSpot | undefined
   onGo: (route: Route) => void
 }
 
 /** Inside one clearing: a nest for each pattern, and the pond for sentences. The first tap on a nest says its name, for a child who cannot
  *  read its tile yet, and the next one opens it. */
-export function Clearing({ clearing, patterns, lilies, childId, record, today, lantern, onGo }: ClearingProps) {
+export function Clearing({ clearing, patterns, lilies, childId, record, today, pointer, onGo }: ClearingProps) {
   const width = useWidth()
   // The way out is sized in pixels.
   const pixel = HEIGHT / innerHeight
@@ -51,24 +52,17 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, l
     void say(sayLine(pattern.spokenName), sayWord(pattern.example))
   }
 
-  // The pond opens on the pattern whose sentence the lantern suggests, or the newest one here that the child has met.
-  const suggested = lantern && 'pattern' in lantern ? patterns.find(({ id }) => id === lantern.pattern) : undefined
+  // The pond opens on the pattern whose sentence the pointer suggests, or the newest one here that the child has met.
+  const suggested = pointer && 'pattern' in pointer ? patterns.find(({ id }) => id === pointer.pattern) : undefined
   const home = suggested ?? patterns.filter(({ id }) => hasMet(record, id)).at(-1) ?? patterns[0]
-  const tall = isTall(width)
-  // When the suggestion is somewhere else, the lantern waits by the way out.
-  const crowded = isCrowded(patterns.length)
-  let lit = { x: 128 * pixel, y: crowded ? 84 * pixel : Math.max(170, 80 * pixel) }
-  let lanternSize = tall ? 0.8 : 1.05
-  // A crowded clearing's first nests start just below the way out, so there the lantern is no taller than its button.
-  if (crowded) lanternSize = Math.min(lanternSize, 0.44 * pixel)
-  if (lantern?.in === clearing) {
-    const nest = nests[patterns.findIndex(({ id }) => id === lantern.by)]
-    lit = nest ? { x: nest.x - 120 * size, y: nest.y + 66 * size } : { x: pond.x - 165 * size, y: pond.y + 26 * size }
-    if (crowded) {
-      lanternSize = size * 0.8
-      lit.x = Math.max(lit.x, 40 * size)
-    }
-  }
+  const nestAt = pointer?.in === clearing ? patterns.findIndex(({ id }) => id === pointer.by) : -1
+  const nest = patterns[nestAt]
+  const top = WAY_OUT_REACHES * pixel
+  // When the suggestion is somewhere else, it points at the way out.
+  const at =
+    pointer?.in !== clearing ? pointAtWayOut(pixel) : nest ? pointAtNest(nests, nestAt, size, creatureTop(nest.id, stages.get(nest.id)!), top) : pointAtPond(pond, size)
+  // A nest that is chosen has an arrow of its own.
+  const found = nest !== undefined && nest.id === chosen
 
   return (
     <main className="wood">
@@ -99,7 +93,7 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, l
           <PondArt lilies={lilies} />
         </Tap>
       </svg>
-      {lantern && <Lantern screen={clearing} at={lit} size={lanternSize} width={width} />}
+      {pointer && !found && <Pointer screen={clearing} at={at} width={width} byWayOut={pointer.in !== clearing} />}
     </main>
   )
 }

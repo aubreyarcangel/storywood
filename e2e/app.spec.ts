@@ -33,7 +33,7 @@ test('the wood shows only the grades that are on, and remembers them for each ch
 
   await page.reload()
   await page.getByRole('button', { name: 'Two letters, one sound' }).click()
-  await expect(page.getByTestId('lantern')).toBeVisible()
+  await expect(page.getByTestId('pointer')).toBeVisible()
   await page.getByRole('button', { name: 'Back to the wood' }).click()
 
   // The address of a hidden clearing leads to the wood, and turning its grade on does not open it.
@@ -118,13 +118,16 @@ test('a child goes from the wood to a pattern, taps its word and comes back', as
   const voice = await giveVoice(page)
   await addChild(page, 'Ada')
   await page.getByRole('button', { name: 'Short vowels' }).click()
-  await expect(page.getByTestId('lantern')).toBeVisible()
+  await expect(page.getByTestId('pointer')).toBeVisible()
   const nest = page.getByRole('button', { name: 'Short a.' })
   const other = page.getByRole('button', { name: 'Short e, i, o and u.' })
   // The first tap says its name and an example. Only a second tap on the same nest opens it.
   await nest.click()
   await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Short a.', 'hat'])
+  // The arrow that marks it goes, because a chosen nest has its own. It is back when another is chosen.
+  await expect(page.getByTestId('pointer')).toHaveCount(0)
   await other.click()
+  await expect(page.getByTestId('pointer')).toBeVisible()
   await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Short e, i, o and u.', 'bug'])
   await expect(other).toHaveAttribute('aria-pressed', 'true')
   await expect(nest).toHaveAttribute('aria-pressed', 'false')

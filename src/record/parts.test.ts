@@ -64,7 +64,7 @@ describe('patterns that are part of one the child has', () => {
   })
 })
 
-describe('what the lantern offers then', () => {
+describe('what the pointer offers then', () => {
   it('is never the lesson again, and a missed check asks for practice of that one only', () => {
     const now = play([[3, check('short-a')], [3, check('short-vowels')]], withParts(learnedBefore, catalog, jan(3)))
     expect(suggest(now, catalog, jan(3))).toEqual({ activity: 'sentence', sentence: 'sh-1', why: 'read' })

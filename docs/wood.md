@@ -22,10 +22,12 @@ long wood dragged sideways, where far places are off screen.
 | The **pond** in a clearing | sentences, starting from that clearing's patterns | A water lily once one of its sentences has been read right, and one more for each set of five read there, up to seven |
 | The **treehouse** | stories, and the word book | Books to read, and finished ones on the shelf. One that is not ready shows an owl and a chick |
 | Three jumbled **tiles**, *m i x* | mixed questions (`docs/reading-record.md`) | They lie beside the path once three hatched patterns show |
-| The **lantern** | nothing; it marks the suggestion | It stands beside the clearing, and once inside, beside the exact nest or pond. It also stands by the treehouse or the *mix* tiles. If the suggestion is elsewhere, it waits by the way out |
+| The **pointer** | nothing; it marks the suggestion | A gold felt arrow. In the whole wood it points at the clearing, which has a gold ring, and once inside, at the exact nest or pond. It also points at the treehouse, the arch or the *mix* tiles. If the suggestion is elsewhere, it points at the way out. It goes away once its nest is chosen, which then shows its own arrow |
 
 - For a child who learns letters, an arch to the letter garden stands to the right of the first clearing (`docs/letter-lessons.md`).
-- When the suggestion changes, the lantern travels to its new place. That is the only thing in the wood that moves by itself.
+- When the wood or a clearing opens, the pointer dips twice and is then still. When the suggestion has changed, it travels to its new place first. That is the only thing in the wood that moves by itself, and it stays still for a child whose device asks for less motion.
+- The pointer was a small lantern until the owner found it too subtle, and chose the arrow and ring from four mock-ups (2026-12-25). The others were dimming everything else, a card with
+  the next lesson, and an animal holding the lantern. `src/wood/pointing.ts` decides where it points and how big it is, and it never covers the face of a creature.
 - Nothing is grayed out, crossed out or locked. An egg looks as inviting as a creature.
 - Each clearing has its own trees and color, so a child who cannot read its tiles can still find it again.
 - Every egg is different, and so is every tile's picture within a clearing, so a child can tell the nests in a clearing apart before any egg hatches. See "Telling nests apart".
@@ -46,7 +48,7 @@ Buttons at the top left of the whole wood, one for each grade: K, 1st and 2nd. T
 grade on or off, all are on to begin with, and the last one on wobbles and stays. The choice is kept for each child.
 
 - Only nests of the chosen grades show. A clearing with none left gives way to trees, and comes back with its creatures as they were.
-- The lantern suggests only patterns and sentences that show. A check on a hidden pattern waits until its grade is on again.
+- The pointer suggests only patterns and sentences that show. A check on a hidden pattern waits until its grade is on again.
 - When a pattern's own sentences are read, its pond goes on to any the child is ready for, also from a hidden grade. They have met those patterns, so it is practice.
 - Restoring a backup keeps the choice a child already has on this device.
 - The treehouse always shows, because a story mixes patterns from several grades.

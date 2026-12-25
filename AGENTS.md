@@ -97,7 +97,7 @@ After changing `content/`, record what is new: `tools/voice/README.md`.
 | `src/activities/pieces/` | The cut-out pictures that stories, sentences and the wood's nest signs share, by name |
 | `src/children/` | Choosing and adding a child, and the page for grown-ups: names, how each child is doing, removing, backup |
 | `src/sheets/` | The reading sheets a grown-up prints (`docs/reading-sheets.md`) |
-| `src/garden/` | The letter garden (`docs/letter-lessons.md`). It shares the wood's nests, arch and lantern |
+| `src/garden/` | The letter garden (`docs/letter-lessons.md`). It shares the wood's nests, arch and pointer |
 | `src/wood/` | The wood |
 | `src/ui/` | Shared pieces, such as `SoundedWord`, `celebrate(around)` for a right answer about a word, and the colors, felt and sizes in `base.css`. Patterns and later checks sit in the pattern's own clearing (`StepsScreen`). There and in sentences, words to read go on felt and letters and words to move on maple. `doubleTaps.ts` holds back every button that has just appeared, so no screen guards against a double tap by itself |
 | `src/app/` | Joins them together: addresses, the catalog the rules read, and what activities report going into the record |

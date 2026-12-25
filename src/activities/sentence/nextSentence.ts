@@ -7,7 +7,7 @@ export interface NextSentenceInput {
   met: ReadonlySet<PatternId>
   /** When each sentence was last read, by id. Any number that grows with time. */
   lastRead: ReadonlyMap<string, number>
-  /** Never read right, and not tried today. The lantern may be asking for one of these. */
+  /** Never read right, and not tried today. The pointer may be asking for one of these. */
   toRetry?: ReadonlySet<string>
 }
 

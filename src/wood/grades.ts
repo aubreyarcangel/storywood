@@ -23,7 +23,7 @@ export function tapGrade(patterns: readonly Graded[], chosen: readonly Grade[] |
   return after.length === all.length ? undefined : after
 }
 
-/** What the lantern may suggest: only patterns that show, and their sentences. Stories always show. */
+/** What the pointer may suggest: only patterns that show, and their sentences. Stories always show. */
 export const catalogShowing = (catalog: Catalog, shown: readonly Graded[]): Catalog => {
   const ids = new Set(shown.map(({ id }) => id))
   return { ...catalog, patterns: catalog.patterns.filter(({ id }) => ids.has(id)), sentences: catalog.sentences.filter(({ home }) => ids.has(home)) }

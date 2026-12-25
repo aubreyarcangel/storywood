@@ -163,7 +163,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | *Under* and *dish* counted as words with un- and dis- added, so *under* was left off its printed sheet | `word.test.ts` |
 | *Water* was a wa word on a mixed sheet whose *letter* and *winter* end the same way | `mixed.test.ts` |
 | Two long words on a printed sheet looked like one, and a long sentence ran off the paper | `sheets.spec.ts`, `sheet.test.ts` |
-| The lantern covered a nest, and then the tiles of Mix it up | `layout.test.ts` |
+| The lantern covered a nest, and then the tiles of Mix it up | `pointing.test.ts`, for the arrow that took its place |
 | A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
 | A long lesson name ran off the screen of a phone, touched the next sign on an iPad, and broke in two in its lesson | `ipad.spec.ts` |
 | A double tap on Back or "To the treehouse" went through to the next screen, and one turned off kindergarten. The same could happen after choosing a name | `app.spec.ts` |
@@ -259,7 +259,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The letter garden's ladybug had eight legs, counting its feet | content 5, count the legs |
 | First tries at eggs for the letter garden: two round cream cheeks with a pink dot each looked rude, a horn standing on a wide oval looked like a witch's hat, and two dark eyes over a nose looked like a skull | content 5, outlines alone, eggs too |
 | The open arch to the letter garden looked like a closed door, and a striped oval on the seahorse's egg like an Easter egg | content 5, what a thing seems to be |
-| The lantern of *Mix it up* stood in the arch to the letter garden on a wide iPad | `layout.test.ts`, "the arch stands on nothing" |
+| The lantern of *Mix it up* stood in the arch to the letter garden on a wide iPad | `pointing.test.ts`, "points at the mix" |
+| The lantern that marked where to start was small, and on a phone it stood in the corner, partly cut off, so the owner found it too subtle | `pointing.test.ts` holds the arrow's size and that all of it is on the screen |
 | A double tap on the *abc* button turned the letters on and off again, and its test could not fail, because it began after the page had opened | `garden.spec.ts`, "taps everything twice" |
 | A new version never started for a child who opens the app in the letter garden | `updates.spec.ts` |
 | Going back in the browser opened the letter garden for a child who does not learn letters | `garden.spec.ts` |

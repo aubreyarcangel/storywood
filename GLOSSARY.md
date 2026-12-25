@@ -129,9 +129,9 @@ _Avoid_: Level, zone, group
 Where a clearing's sentences are. A **water lily** opens on it for the first sentence read right and for each set, until it is full.
 _Avoid_: Lake, reward, points
 
-**Lantern**:
-The light in the wood that marks the current suggestion.
-_Avoid_: Arrow, hint, next button
+**Pointer**:
+The gold felt arrow that marks the current suggestion, with a gold ring around its clearing in the whole wood.
+_Avoid_: Lantern (what it was until December 2026), hint, next button
 
 **Treehouse**:
 The part of the wood where stories are read and the shelf stands.
