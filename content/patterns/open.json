@@ -776,10 +776,10 @@
       "wrong": [
         {
           "from": "he",
-          "to": "we",
+          "to": "they",
           "picture": {
             "kind": "drawn",
-            "id": "we-have-kite-and-she-has-ball"
+            "id": "they-have-kite-and-she-has-ball"
           }
         },
         {

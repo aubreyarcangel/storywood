@@ -43,11 +43,7 @@ describe('sentence content', () => {
   })
 
   it('never offers "we" in place of one animal', () => {
-    // These three wait for new cards.
-    const waiting = new Set(['open-10', 'ee-10', 'igh-10'])
-    const unfair = allSentences
-      .filter(({ id }) => !waiting.has(id))
-      .flatMap(({ id, wrong }) => wrong.filter(({ from, to }) => /^(he|she)\b/i.test(from) && /^we\b/i.test(to)).map(({ to }) => `${id}: ${to}`))
+    const unfair = allSentences.flatMap(({ id, wrong }) => wrong.filter(({ from, to }) => /^(he|she)\b/i.test(from) && /^we\b/i.test(to)).map(({ to }) => `${id}: ${to}`))
     expect(unfair).toEqual([])
   })
 
