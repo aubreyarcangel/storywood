@@ -13,14 +13,15 @@ way in come after that. Until then `#/letters/s-t` opens the lesson wherever dra
   first, and *Yes* to the starting check, which turns to letters if the child misses its first two words.
 - `prototypes/letter-garden/` shows the garden and the way in, with what other programs do.
 
-**One lesson**, about five minutes
+**One lesson**, two to five minutes
 1. Find the two letters of the lesson before, by sound.
 2. Meet each new letter: an animal in its shape, its name once, and its sound.
 3. Hear a sound and find its letter. Then hear a word and find the letter it starts with.
 4. Put the new letter into a word, and hear it sounded out.
 5. Hear the names of three pictures. Then read a word that the voice does not say and that was not made a moment ago, and tap its picture. One wrong picture starts with the same letter, so the first letter is not enough.
 
-A miss says the sound of the letter the child chose and then the right one. The question comes back once, after the others.
+A miss says the sound of the letter the child chose and then the right one. The right letter lights up
+only as its sound comes. The question comes back once, after the others, but not the word to read, which is one question by itself.
 
 **In the reading record**, `letters` holds what a grown-up last said, the letters the letter check found, and the lessons finished. `inLetterGarden` says
 whether the garden is where the child belongs, and `nextLetterLesson` which lesson is next. A lesson whose letters were all found counts as done.

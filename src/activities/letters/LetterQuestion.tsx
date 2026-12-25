@@ -25,15 +25,18 @@ export function LetterQuestion({ letter, choices, ask, yes, after = [], picture,
   const [wrong, setWrong] = useState<readonly string[]>([])
   const [found, setFound] = useState(false)
   const { heard, unheard, ask: askAgain } = usePrompt(ask, found)
-  const missed = wrong.length > 0
+  // The right letter lights up only when its own sound comes, or a child could take the sound of the wrong one for it.
+  const [shown, setShown] = useState(false)
 
   async function choose(choice: string, card: Element) {
     if (!heard || found) return
     const right = choice === letter
-    if (!missed) onAnswer?.(right ? 'right' : 'missed')
+    if (wrong.length === 0) onAnswer?.(right ? 'right' : 'missed')
     if (!right) {
       setWrong([...wrong, choice])
-      await say(sayLine(lessonLines.thatSays), saySound(soundOfLetter(choice)), sayLine(line('listen')), saySound(soundOfLetter(letter)), ...after)
+      if ((await say(sayLine(lessonLines.thatSays), saySound(soundOfLetter(choice)))) === 'cut') return
+      setShown(true)
+      await say(sayLine(line('listen')), saySound(soundOfLetter(letter)), ...after)
       return
     }
     setFound(true)
@@ -44,9 +47,15 @@ export function LetterQuestion({ letter, choices, ask, yes, after = [], picture,
     if (said !== 'cut') onDone()
   }
 
+  function hearAgain() {
+    // The question names the right letter's sound too.
+    setShown(wrong.length > 0)
+    askAgain()
+  }
+
   return (
     <div className="question">
-      <HearButton onHear={askAgain} unheard={unheard} disabled={found} />
+      <HearButton onHear={hearAgain} unheard={unheard} disabled={found} />
       {picture && <img className="word-picture" src={picture} alt="" />}
       <div className="letter-choices" data-count={choices.length}>
         {choices.map((choice) => (
@@ -56,7 +65,7 @@ export function LetterQuestion({ letter, choices, ask, yes, after = [], picture,
             className="word-card letter-card reading"
             data-found={(found && choice === letter) || undefined}
             data-wrong={wrong.includes(choice) || undefined}
-            data-hinted={(missed && !found && choice === letter) || undefined}
+            data-hinted={(shown && !found && choice === letter) || undefined}
             aria-disabled={!heard}
             onClick={({ currentTarget }) => void choose(choice, currentTarget)}
           >
