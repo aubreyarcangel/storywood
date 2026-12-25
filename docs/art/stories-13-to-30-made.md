@@ -17,3 +17,4 @@ Image generation reached its usage limit on page 6 of The Pink Thing. Resume the
 - `stories/goose-on-the-roof-9.png` — Give the moose two rounded stitched hooves.
 - `stories/the-big-drawing-2.png` — Keep three standing legs as the fawn lays straw.
 - `stories/the-big-drawing-5.png` — Keep three standing legs as the cow thinks.
+- `stories/the-big-drawing-7.png` — Show the plain brown back of the hawk.
