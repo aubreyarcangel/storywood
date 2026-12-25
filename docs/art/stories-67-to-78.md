@@ -30,7 +30,7 @@ Each is 1536 x 1024 on a plain pure white background, no scenery and no shadow o
 
 ## The pages
 
-Each is 1536 x 1024 and fills the whole picture. Count the animals, and count their arms, legs and tails. No writing and no numbers anywhere, on the school, the truck or the robot too.
+Each is 1536 x 1024 and fills the whole picture. Count the animals, and count their arms, legs and tails. Animals point with a whole paw or wing, never with a finger. From behind, no belly shows. No writing and no numbers anywhere, on the school, the truck or the robot too.
 
 Shadows on the Tent. A mild, cozy blue evening on green grass, with a big, bright, round moon. The tent is mustard yellow and glows softly from a small lamp inside it, with a door flap that is closed until page 6. The shadows are soft, friendly and warm brown. Until page 6 nobody can see that the fox is in the tent, and the giraffe shows on no page before page 10.
 - stories/shadows-on-the-tent-1.png: the dog and the duck sit on the grass before the glowing tent, seen from behind and to one side. No shadow on the tent.
@@ -56,12 +56,12 @@ The Big Elephant Photo. A sunny green field with one sturdy tree with a low limb
 - stories/the-big-elephant-photo-9.png: the gopher and the elephant bend down and look closely at the photos, puzzled and smiling. The bump in the corner of each photo is easy to see.
 - stories/the-big-elephant-photo-10.png: the koala holds the phone, looks at its own round, dark gray thumb, which covers the corner of the lens, and laughs. The gopher and the elephant laugh with it beside the photo elephant.
 
-Eight Arms to Look. A sunny green school yard with a small red schoolhouse with two steps, a bed of pink orchids, a big gray anchor standing on the grass, a red sleigh and a green bench. The octopus is plum, with exactly eight arms: count them on every page. The chameleon hides in plain sight on pages 3 to 6: the octopus does not see it, but a child who looks can find it. It is whole, happy and easy to find once seen.
+Eight Arms to Look. A sunny green school yard with a small red schoolhouse with two steps, a bed of pink orchids, a big gray anchor standing on the grass, a blue sleigh and a green bench. The octopus is plum, with exactly eight arms: count them on every page. The chameleon hides in plain sight on pages 3 to 6: the octopus does not see it, but a child who looks can find it. It is whole, happy and easy to find once seen.
 - stories/eight-arms-to-look-1.png: the octopus and the green chameleon, each with a small school backpack, smile at each other in front of the schoolhouse.
 - stories/eight-arms-to-look-2.png: the octopus sits on the steps with its face to the wall and holds up all eight arms to count. The chameleon tiptoes off behind it, grinning.
 - stories/eight-arms-to-look-3.png: the octopus looks to the left side of the bed of pink orchids. On the right side of it the chameleon, pink all over, stands among the flowers with one eye shut in a wink.
 - stories/eight-arms-to-look-4.png: the octopus looks past one side of the big gray anchor. The chameleon, gray all over, hugs the other side of it, and its curly tail sticks out.
-- stories/eight-arms-to-look-5.png: the octopus feels in, on and behind the red sleigh with its eight arms and looks up at the sky. The chameleon, red all over, stretches along the sleigh's near side and grins.
+- stories/eight-arms-to-look-5.png: the octopus feels in, on and behind the blue sleigh with its eight arms and looks up at the sky. The chameleon, blue all over, stretches along the sleigh's near side and grins.
 - stories/eight-arms-to-look-6.png: the octopus sits on the green bench and looks down in surprise. The chameleon, green all over, stretches along the top of the bench's back and giggles. The tip of one arm tickles its side.
 - stories/eight-arms-to-look-7.png: the chameleon stands on the bench and laughs, with big pink, red, yellow and blue patches. The octopus claps with all its arms.
 - stories/eight-arms-to-look-8.png: the chameleon, green again, counts on the steps with its face to the wall. Behind it the octopus hurries over the grass to one small, thin tree.

@@ -53,6 +53,13 @@ describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_
     expect(story.trickyWords.filter((word) => !wordsIn(story).includes(word))).toEqual([])
   })
 
+  it('lists no tricky word that its lessons have made easy to sound out', () => {
+    const last = Math.max(...patterns.filter(({ id }) => story.patterns.includes(id)).map(({ order }) => order))
+    const met = new Set<string>(patterns.filter(({ order }) => order <= last).map(({ id }) => id))
+    const easy = (word: string) => patternsIn(word).length > 0 && patternsIn(word).every((id) => met.has(id))
+    expect(story.trickyWords.filter(easy)).toEqual([])
+  })
+
   it('stays happy', () => {
     const asked = story.questions.map((question) => question.ask)
     const words = [story.title, ...story.pages.map((page) => page.text), ...asked].join(' ').toLowerCase().match(/[a-z]+/g) ?? []
@@ -81,4 +88,9 @@ describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_
       expect([answer, ...wrong].filter((name) => !pictureNames.includes(name))).toEqual([])
     }
   })
+})
+
+it('keeps a shortened word in one piece, so a tap says all of it', () => {
+  const tapped = (text: string) => tokens(text).flatMap(({ word }) => word ?? [])
+  expect(tapped(`"It's a shadow. I'm Giraffe!" It wasn't.`)).toEqual(["it's", 'a', 'shadow', "I'm", 'giraffe', 'it', "wasn't"])
 })

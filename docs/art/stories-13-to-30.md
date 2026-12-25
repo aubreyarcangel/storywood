@@ -35,7 +35,10 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 
 ## Git, and how to carry on
 
-- Work on the branch `art/stories-13-to-30`. If it exists on GitHub, carry on from it. If not, start it from `claude/project-thread-hkrwsv`.
+- **Before the first commit of every run**, in this repository's folder: `git config user.email aubreyarcangel@users.noreply.github.com`. If `git var GIT_AUTHOR_IDENT` or `git var GIT_COMMITTER_IDENT` then shows another address, unset
+  `GIT_AUTHOR_EMAIL` and `GIT_COMMITTER_EMAIL`. Never commit with any other address: GitHub cannot tell whose it is, and then the site does not build.
+  Leave commits that are already pushed as they are.
+- Work on the branch `art/stories-13-to-30`. If it exists on GitHub, carry on from it. **Start every run from the copy on GitHub, not from one that is already on your machine:** `git fetch origin`, then `git checkout -B art/stories-13-to-30 origin/art/stories-13-to-30`. Never force-push, and never merge an older copy of this branch into it. If not, start it from `claude/project-thread-hkrwsv`.
 - Every path below is inside `docs/art/`. First make everything under "Make these again", even though those files exist. After that, an image is finished when its file is there and pushed, so make only what is missing.
 - These instructions and lists can change between runs, and lists are added. Always follow the newest copies: `git fetch origin claude/project-thread-hkrwsv`, then `git show FETCH_HEAD:docs/art/stories-13-to-30.md`, and the same for each list.
 - **Take reference pictures from the newest `claude/project-thread-hkrwsv`** (`git show FETCH_HEAD:docs/art/<path>`), whatever branch a list names, or from your own branch if you made them. Do not add someone else's to yours. **If the sheet for an animal is in neither place yet, leave out the pages that show it, make the others, and say so at the end.** A later run makes them.
@@ -50,7 +53,32 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 Make these again even though their files exist. Attach the picture that exists as a reference, keep everything that is not mentioned, and save the
 new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", and leave out what is already listed there.
 
-Nothing right now. Go straight on to the new pictures.
+- stories/the-tallest-stack-7.png: the stack is far taller than the giraffe, so the mouse could never step onto it. Make the stack exactly as tall as in `stories/the-tallest-stack-6.png`, with its top only a little higher than the giraffe's head. The mouse still runs up the giraffe's neck with the grape.
+- stories/the-tallest-stack-9.png: the mouse's tail is cream and the grape has a leaf, like a plum. Give the mouse the gray tail it has in `stories/the-tallest-stack-8.png`, and the grape its plain short stem and no leaf.
+- stories/the-slow-tractor-6.png: the ponies hold hands with fingers over their mouths. Give their front legs the plain, round hoofs without fingers that they have in `stories/the-slow-tractor-9.png`, and make the wagon no taller than there.
+- stories/the-slow-tractor-7.png: the front of the wagon is broken into a second small box around the basket. Make it one long, plain red wagon as in `stories/the-slow-tractor-5.png`, with the basket at the front inside it. The ponies wave plain, round hoofs without fingers.
+- stories/the-slow-tractor-10.png: the three puppies have lost their noses. Turn each a little more to the side, with its brown nose showing, as in `stories/the-slow-tractor-5.png`, and put a slice of pie in front of the middle one too.
+- stories/the-big-trade-2.png: the hats were traded, so the fox's hat must be the very hat the pig wears in `stories/the-big-trade-1.png`: small, round, flat and white, with no tall top and no band.
+- stories/the-big-trade-3.png: the fox wears a tall, pleated hat. Give it the same small, round, flat white hat as in `stories/the-big-trade-1.png`. Some squares on the cake are half red and half blue: make every square plainly red or plainly blue, taking turns, four by four.
+- stories/no-knocking-1.png: the gnat has no face, because we see only its back. It has just hung up the sign and turns around to us, so that its whole face shows, with a proud, happy smile. The sign still shows no writing.
+- stories/the-big-trade-4.png: a white bump, left over from a second hat, sticks out behind the purple beret. Take it away. The pig wears only the beret.
+- stories/the-big-trade-9.png: give the fox the same small, round, flat white hat as in `stories/the-big-trade-1.png`, with no tall, puffy top. The top of the cake is four squares by four, plainly red or light blue, as in `stories/the-big-trade-7.png`.
+- stories/the-big-trade-10.png: give the fox the same small, round, flat white hat as in `stories/the-big-trade-1.png`, with no tall, puffy top. The blue on the cake is the light blue of `stories/the-big-trade-7.png`.
+- stories/no-knocking-4.png: the otter points with a finger, like a person. Let it hold out a whole, round paw toward the sign, with no finger.
+- stories/shadows-on-the-tent-1.png: the duck is seen from behind, so its cream belly must not show. Its back is plain yellow, with a small yellow tail, and its feet point away from us.
+- stories/shadows-on-the-tent-2.png: the dog and the duck point with fingers, like people. The dog holds out a whole, round paw, and the duck a whole, plain wing, with no fingers.
+- stories/shadows-on-the-tent-10.png: the duck is seen from behind, so its cream belly must not show. Its back is plain yellow, with a small yellow tail.
+- stories/the-slow-race-1.png: the sloth points with a finger, like a person. Let it hold out its whole paw, with its three short, soft claws together.
+- stories/the-big-elephant-photo-2.png: the koala's right arm is much too long and grows out of its leg. Give it two short, equal arms from its shoulders, one paw at each side of the phone.
+- stories/the-big-elephant-photo-8.png: the words say "from his trunk to his tail", but no tail shows. Let the elephant's thin tail with its tuft curl out at its right side, on the real elephant and on the photo elephant. Put the dark gray bump in the bottom right corner of every photo: two have none.
+- stories/eight-arms-to-look-4.png: the octopus has nine arms. Give it exactly eight, four on each side. Leave the sleigh red here: its color is changed afterwards.
+- stories/eight-arms-to-look-7.png: the octopus has twelve arm ends. Give it exactly eight arms, four on each side, each with one end: the two upper ones meet in a clap, and the other six spread out. Leave the sleigh red here.
+- stories/eight-arms-to-look-8.png: the thin tree must be the very tree of `stories/eight-arms-to-look-9.png`, with a thin, light trunk and a few green leaves, not a round plum one. Leave the sleigh red here.
+- stories/unpack-robot-8.png: the kangaroo points with a finger, like a person. Let it hold out a whole, round paw toward the basket, with no finger.
+- stories/the-slow-race-8.png: the snail has an arm. A snail has none: take it away. It lifts its head and smiles at the sloth.
+- stories/the-tiny-music-3.png: the tiger stands on four legs and holds a fifth paw at its ear. Give it four in all: it sits on its back legs, leans on one front paw, and holds the other at its ear.
+- stories/the-tiny-music-5.png: the camel stands on four legs and points with a fifth, which has fingers. Give it four legs in all, all on the ground. It points at the bridge with its nose.
+- stories/the-tiny-music-9.png: the camel stands on four legs and holds the lid with a fifth. Give it four legs in all, all on the ground. It holds up the lid by its edge in its mouth, with a smile in its eyes.
 
 **Attach the picture that exists, from the newest `claude/project-thread-hkrwsv` if it is there, because some were corrected there, and otherwise from your own branch.** Do the same for the pages of a story that is part made. Bring in that branch first: `git merge FETCH_HEAD`.
 
@@ -172,5 +200,5 @@ request what is still wrong with it.
 
 - Save every image as PNG with the names above, moving them from wherever your image tool puts them.
 - Add `docs/art/stories-13-to-30-made.md` with the image model you used and anything you changed from these instructions.
-- Check the pull request's title and whether it is still a draft, as "Git, and how to carry on" says. Its description starts with how many images of each list are made and which are missing. Then it shows them in story order, so they can be seen on a phone without opening files. Embed each as a Markdown image whose address is `https://raw.githubusercontent.com/aubreyarcangel/storywood/art/stories-13-to-30/docs/art/` followed by its path above. List anything that is still wrong.
+- Check the pull request's title and whether it is still a draft, as "Git, and how to carry on" says. Its description starts with how many images of each list are made and which are missing. Then it shows them in story order, each as a plain link to its file, `https://github.com/aubreyarcangel/storywood/blob/art/stories-13-to-30/docs/art/` followed by its path above. Do not use raw.githubusercontent.com addresses: they stop working in a private repository. List anything that is still wrong.
 - Last, reply with the pull request link, how many images are made, and whether to run this again.

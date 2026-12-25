@@ -36,16 +36,16 @@ export interface StoryQuestion {
 
 export interface Token {
   text: string
-  /** The bare word, lower case except for *I*, when a child can tap it. */
+  /** The bare word, lower case except for *I* and *I'm*, when a child can tap it. */
   word?: string
 }
 
-/** Splits a page into words to tap and the spaces and marks between them. Joining the texts gives the page back. */
+/** Splits a page into words to tap, such as *wasn't*, and the spaces and marks between them. Joining the texts gives the page back. */
 export function tokens(text: string): Token[] {
   return text
-    .split(/([A-Za-z]+)/)
+    .split(/([A-Za-z]+(?:'[A-Za-z]+)*)/)
     .filter((part) => part !== '')
-    .map((part) => (/^[A-Za-z]/.test(part) ? { text: part, word: part === 'I' ? 'I' : part.toLowerCase() } : { text: part }))
+    .map((part) => (/^[A-Za-z]/.test(part) ? { text: part, word: /^I\b/.test(part) ? part : part.toLowerCase() } : { text: part }))
 }
 
 /** Every different word in the story's pages. */

@@ -22,6 +22,8 @@
     {"word": "my", "others": ["map", "mud", "yam"], "tiles": ["y", "t", "m"]},
     {"word": "go", "others": ["got", "dog", "get"], "tiles": ["o", "l", "g"]},
     {"word": "for", "others": ["fox", "fog", "fun"], "tiles": ["r", "m", "f", "o"]},
+    {"word": "they", "others": ["yet", "hen", "ten"], "tiles": ["h", "e", "m", "t", "y"]},
+    {"word": "ready", "others": ["red", "reach", "day"], "tiles": ["d", "a", "t", "r", "y", "e"]},
     {"word": "two", "others": ["ten", "tub", "top"], "tiles": null}
   ]
 }

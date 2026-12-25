@@ -32,6 +32,10 @@ const LOOKED_UP = {
   thirty: 'TH ER1 T IY0',
   sunnier: 'S AH1 N IY0 ER0', // Merriam-Webster, under sunny
   reuse: 'R IY0 Y UW1 Z', // Merriam-Webster, to do it. The noun ends in S
+  sloth: 'S L AA1 TH', // Merriam-Webster gives the vowel of *cloth* first, and *both* last
+  kangaroo: 'K AE2 NG G AH0 R UW1', // Merriam-Webster
+  octopus: 'AA1 K T AH0 P AH0 S', // Merriam-Webster gives this one first
+  wiggling: 'W IH1 G L IH0 NG', // Merriam-Webster has it with and without a soft vowel after the g
   "wasn't": 'W AH1 Z AH0 N T', // Merriam-Webster gives this one first
 };
 /** Said near the vowel of its word and not in it, because this voice then sounds right. Three listeners heard the first three as their words. */

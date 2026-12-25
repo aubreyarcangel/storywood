@@ -657,7 +657,16 @@
     "giggled": "after yes 1.0",
     "wiggle": "after yes 1.0",
     "widest": "after yes 1.0",
-    "pop": "after yes"
+    "pop": "after yes",
+    "seek": "after yes 0.75",
+    "shadow": "after yes 1.0",
+    "bump": "after yes",
+    "steps": "after yes",
+    "hee": "after yes",
+    "cheered": "after yes",
+    "too": "after yes 0.75",
+    "unloaded": "after yes",
+    "Her daughter thought and thought. Then she had a plan. She asked Robot to unload the truck.": 0.85
   },
   "lines": {
     "Moose looked at his boots. Moose looked at the book. The moose in the book was Moose!": "Moose looked at his boots. Moose looked at the [book](/bʊk/). The moose in the [book](/bʊk/) was Moose!",
@@ -1522,7 +1531,10 @@
     "re at the start.": "[re](/ɹˈi/) at the start.",
     "un and dis at the start.": "[un](/ˈʌn/) and [dis](/dˈɪs/) at the start.",
     "ness at the end.": "[ness](/nˈɛs/) [at](/ˈæt/) the end.",
-    "ful and less at the end.": "[ful](/fˈʊl/) and [less](/lˈɛs/), at the end."
+    "ful and less at the end.": "[ful](/fˈʊl/) and [less](/lˈɛs/), at the end.",
+    "The e and y together say ay.": "The [e](/ˈi/) and [y](/wˈI/) together say [ay](/ˈA/).",
+    "The e and a together say eh.": "The [e](/ˈi/) and [a](/ˈA/) together say {eh}.",
+    "Then Octopus went to hide behind a thin tree, and Chameleon counted to eight.": "Then Octopus went [to](/tˈu/) hide behind a thin tree, and Chameleon counted to eight."
   },
   "smooth": {
     "r-i-d": {
