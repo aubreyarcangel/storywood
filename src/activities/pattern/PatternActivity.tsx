@@ -43,8 +43,8 @@ function Sitting({ pattern, record, report, onLeave, onWords, onAgain }: Props &
   const step = steps[at]
 
   /** Reported at once, because a child who leaves before the step is done would otherwise start again with none. */
-  function miss(part: keyof Misses, word: Word) {
-    const question = `${part} ${word.text}`
+  function miss(part: keyof Misses, asked: string) {
+    const question = `${part} ${asked}`
     // Asked again because the child left and came back.
     if (missed.current.includes(question)) return
     missed.current = [...missed.current, question]
@@ -98,7 +98,8 @@ interface StepProps {
   step: Step
   pattern: Pattern
   onTrickyTaught: (word: string) => void
-  onMiss: (part: keyof Misses, word: Word) => void
+  /** `asked` tells the question from the others of its part. */
+  onMiss: (part: keyof Misses, asked: string) => void
   onMade: (word: Word) => void
   onDone: () => void
 }
@@ -108,7 +109,7 @@ function StepScreen({ step, pattern, onTrickyTaught, onMiss, onMade, onDone }: S
     case 'warm-up':
     case 'pair':
       return (
-        <EachQuestion items={step.items} onMiss={step.kind === 'pair' ? ({ pair }) => onMiss('pair', pair) : undefined} onDone={onDone}>
+        <EachQuestion items={step.items} onMiss={step.kind === 'pair' ? ({ pair }) => onMiss('pair', pair.text) : undefined} onDone={onDone}>
           {(item, question) => (
             // Spell Book has no warm-up from earlier patterns, so celebrating here would make it more frequent than there.
             <PairQuestion {...item} {...question} lit={step.kind === 'pair' ? pattern : undefined} quiet={step.kind === 'warm-up'} />
@@ -118,7 +119,7 @@ function StepScreen({ step, pattern, onTrickyTaught, onMiss, onMade, onDone }: S
     case 'lesson':
       return <LessonStep pattern={pattern} onMade={onMade} onDone={onDone} />
     case 'chain':
-      return <ChainScreen chain={step.chain} pattern={pattern} onMiss={(word) => onMiss('chain', word)} onMade={onMade} onDone={onDone} />
+      return <ChainScreen chain={step.chain} pattern={pattern} onMiss={({ from, step }) => onMiss('chain', `${from.text} ${step.word.text}`)} onMade={onMade} onDone={onDone} />
     case 'read':
       return <ReadStep words={step.words} lit={pattern} onDone={onDone} />
     case 'split':

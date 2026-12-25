@@ -221,13 +221,14 @@ for (const p of patterns) {
       expect(from.split(' ').length === 2 && from.split(' ').every(hasParts), `${p.id}: ${word} needs two words that have parts, not "${from}"`);
       const [first, second = ''] = from.split(' ');
       // While a finger holds a letter of the second word away, a child sees what is left, and may read past the space.
-      // Letters that come out together share a tile, as in src/activities/questions/SqueezeBoard.tsx. Without them it is the word itself.
+      // Letters that come out together share a tile, as in src/activities/questions/SqueezeBoard.tsx. Those are read past the space too:
+      // *he will* would show a rude word. The owner has read I'll, whose letters without the mark are *ill*.
       const at = word.indexOf("'") - first.length;
       const past = at + from.length - word.length;
       for (let i = 0; i < second.length; i++) {
         if (i > at && i < past) continue;
         const left = second.slice(0, i) + second.slice(i === at ? past : i + 1);
-        for (const seen of i === at ? [left] : [left, first + left]) {
+        for (const seen of i === at && word === "I'll" ? [left] : [left, first + left]) {
           const wrong = wrongWithTry(seen, (made) => made in words);
           expect(!wrong, `${p.id}: ${from} shows ${seen} while a letter is held away (${wrong})`);
         }

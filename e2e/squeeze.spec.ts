@@ -194,8 +194,8 @@ test('in lesson 68 the w and i of "will" come out together', async ({ page }) =>
   await dragBy(page, board(page).locator('.tile').first(), await offBoard(page))
   await expect(page.locator('.pattern-letters')).toBeVisible()
   await expect.poll(voice.spoken).toEqual([
-    'we', 'will', 'Drag w and i out of will.', "we'll", "Two words can join into one. The little mark shows where letters were taken out: we will, we'll.",
-    'I', 'am', 'Drag the a out of am.', "I'm", 'Tap each word to hear it.',
+    'we', 'will', 'Drag the letters w and i out of will.', "we'll", "Two words can join into one. The little mark shows where letters were taken out: we will, we'll.",
+    'I', 'am', 'Drag the letter a out of am.', "I'm", 'Tap each word to hear it.',
   ])
   expect(Object.keys((await saved(page)).wordsMade)).toEqual(["we'll", "I'm"])
 })
@@ -216,7 +216,50 @@ test('the longest words of lesson 68 fit, and either l stays', async ({ page }) 
   await board(page).locator('.tile').nth(2).click()
   await expect(page.locator('[data-wrong]')).toHaveCount(2)
   await expect(button(page, 'wi')).toHaveAttribute('data-hinted')
-  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Drag w and i out of will.')
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Drag the letters w and i out of will.')
   await button(page, 'wi').click()
   await expect.poll(voice.spoken).toContain("Yes! they'll.")
+})
+
+test('help comes after one try when only the right letter is left', async ({ page }) => {
+  const voice = await giveVoice(page)
+  // It is, it's.
+  await hadLesson(page, 1, { id: 'mark', chains: [3, 0] })
+  await page.goto('/#/pattern/mark')
+  await expect(board(page)).toHaveAccessibleName('it is')
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe("Make it's.")
+  await arrived(page)
+  await button(page, 's').click()
+  await expect(button(page, 'i')).toHaveAttribute('data-hinted')
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['That one stays in the word.', 'Drag the letter i out of is.'])
+})
+
+test('the same word made from two others is two questions, and one asked again after leaving counts once', async ({ page }) => {
+  const voice = await giveVoice(page)
+  // Hill to will, and fill to will.
+  await hadLesson(page, 1, { id: 'ff', chains: [0, 2] })
+  const misses = async () => (await saved(page)).patterns.ff.place.misses.chain
+  const missWill = async () => {
+    await page.evaluate(() => (location.hash = '#/pattern/ff'))
+    await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make will.')
+    await arrived(page)
+    await button(page, 'n').click()
+    await expect(page.locator('[data-wrong]')).toBeVisible()
+  }
+  await page.goto('/')
+  for (let time = 0; time < 2; time++) {
+    await missWill()
+    expect(await misses()).toBe(1)
+    await page.evaluate(() => (location.hash = '#/'))
+    await expect(page.locator('.board')).toHaveCount(0)
+  }
+  // On to the second chain.
+  await page.evaluate(() => {
+    const all = JSON.parse(localStorage.getItem('storywood')!)
+    all.children[0].record.patterns.ff.place.stepsDone = 3
+    localStorage.setItem('storywood', JSON.stringify(all))
+  })
+  await page.reload()
+  await missWill()
+  expect(await misses()).toBe(2)
 })

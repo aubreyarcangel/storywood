@@ -62,10 +62,10 @@
   "squeezing": {
     "approval": "draft",
     "asks": {
-      "will": "Drag w and i out of will.",
-      "am": "Drag the a out of am.",
-      "is": "Drag the i out of is.",
-      "are": "Drag the a out of are."
+      "will": "Drag the letters w and i out of will.",
+      "am": "Drag the letter a out of am.",
+      "is": "Drag the letter i out of is.",
+      "are": "Drag the letter a out of are."
     },
     "hint": "Two words can join into one. The little mark shows where letters were taken out: we will, we'll.",
     "lesson": [
@@ -206,7 +206,7 @@
       "steps": [
         {
           "word": "I'm",
-          "decoy": "'s"
+          "decoy": "'re"
         }
       ]
     },
@@ -224,7 +224,7 @@
       "steps": [
         {
           "word": "I'll",
-          "decoy": "'s"
+          "decoy": "'re"
         }
       ]
     },
