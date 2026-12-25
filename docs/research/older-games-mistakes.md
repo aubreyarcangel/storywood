@@ -234,3 +234,4 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The app and the content check each worked out which words use a pattern, and disagreed about *whistle* and *thistle* | `src/content/uses.test.ts` compares them on every word |
 | Stories and sentences each had their own list of names for the same pictures, so one could miss a picture that the other found | `src/activities/pieces/pieces.test.ts` |
 | *Scarf* in place of *earmuffs* made "has blue scarf", which a child could have built. It is *socks* now | "One right answer" in `docs/content-review.md` |
+| A stack of pancakes grew and shrank between the pages of one story, and boxes and photos came and went | content-review.md, all ten pages side by side |
