@@ -48,12 +48,12 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
         await hinted.click()
       }
       await page.waitForTimeout(40)
-    } else if (await screen.locator('.naming').isVisible()) {
+    } else if (await page.locator('.question.naming').isVisible()) {
       await page.waitForTimeout(20)
     } else {
       // Waits for a question that has not been answered yet, and works out its answer from what was said.
       let right = ''
-      const other = screen.locator('.done, .meet-letter, .board, .naming').first()
+      const other = page.locator('.question.naming, .question :is(.done, .meet-letter, .board)').first()
       await expect
         .poll(async () => {
           // The screen may have changed while the lines above looked at it, so this may be no question at all.

@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import garden from '../content/garden-lines.json' with { type: 'json' }
 import written from '../content/letter-start-lines.json' with { type: 'json' }
 import { arrived } from './arrived'
-import { addChild } from './children'
+import { addChild, reopen } from './children'
 import { giveVoice } from './fakeVoice'
 import { button } from './play'
 import { expectReadable } from './readable'
@@ -213,15 +213,16 @@ test('the keyboard’s Go button answers nothing for the grown-up', async ({ pag
   expect(await saved(page)).toHaveLength(1)
 })
 
-test('the button on the page for grown-ups and the abc button always agree', async ({ page }) => {
+test('the button on the page for grown-ups and the abc button always agree', async ({ page: first }) => {
+  let page = first
   await giveVoice(page)
   await addChild(page, 'Ada')
-  const letters = page.getByRole('group', { name: 'Grades to show' }).getByRole('button').first()
+  const letters = () => page.getByRole('group', { name: 'Grades to show' }).getByRole('button').first()
   // By the address alone: loading a page while another has only just opened now and then breaks Safari's engine here.
   const go = (hash: string) => page.evaluate((to) => void (location.hash = to), hash)
   const agree = async (on: boolean) => {
     await go('#/')
-    await expect(letters).toHaveAttribute('aria-pressed', String(on))
+    await expect(letters()).toHaveAttribute('aria-pressed', String(on))
     await go('#/grown-ups')
     await expect(button(page, on ? written.stop : written.start)).toBeVisible()
   }
@@ -232,7 +233,7 @@ test('the button on the page for grown-ups and the abc button always agree', asy
   await button(page, written.stop).click()
   await agree(false)
   await go('#/')
-  await letters.click()
+  await letters().click()
   await agree(true)
   // Finishing every lesson does not change what a grown-up chose.
   await page.evaluate((all) => {
@@ -240,12 +241,13 @@ test('the button on the page for grown-ups and the abc button always agree', asy
     file.children[0].record.letters.finished = Object.fromEntries(all.map((id) => [id, '2026-01-01']))
     localStorage.setItem('storywood', JSON.stringify(file))
   }, ALL_LESSONS)
-  await page.reload()
+  page = (await reopen(page, '/#/')).page
   await agree(true)
 })
 
-test('a child who has done letter lessons is not asked for letters again', async ({ page }) => {
-  const voice = await giveVoice(page)
+test('a child who has done letter lessons is not asked for letters again', async ({ page: first }) => {
+  let page = first
+  await giveVoice(page)
   await addChild(page, 'Ada')
   const finish = (lessons: string[], found: string[] = []) =>
     page.evaluate(([done, known]) => {
@@ -255,15 +257,14 @@ test('a child who has done letter lessons is not asked for letters again', async
     }, [lessons, found])
   // The letter check found the s and the t, so their lesson counts as done.
   await finish(['a-m'], ['s', 't'])
-  await page.goto('/#/grown-ups')
-  await page.reload()
+  page = (await reopen(page, '/#/grown-ups')).page
   await expect(page.getByText('Letter lessons done: 2 of 12.')).toBeVisible()
   await button(page, written.start).click()
   await expect(page).toHaveURL(/#\/letter-garden$/)
   // With every lesson done there are no letters to turn to, however many words are missed.
   await finish(ALL_LESSONS)
-  await page.goto('/#/starting-check')
-  await page.reload()
+  const { page: last, voice } = await reopen(page, '/#/starting-check')
+  page = last
   await answer(page, voice.spoken, 'mmm')
   await expect(page).toHaveURL(/#\/starting-check$/)
 })
