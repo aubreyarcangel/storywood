@@ -50,7 +50,8 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 Make these again even though their files exist. Attach the picture that exists as a reference, keep everything that is not mentioned, and save the
 new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", and leave out what is already listed there.
 
-Nothing right now. Go straight on to the new pictures.
+- stories/the-sticky-key-5.png: the donkey has five legs: four on or near the path, and one more that holds the key. Take away the lifted front leg under the key, so that three legs are for walking and the fourth holds the key.
+- stories/the-sticky-key-7.png: the cake house is as big as a real house and stands on the ground. Put it on the round maple table, exactly as in `stories/the-sticky-key-6.png` and no bigger next to the donkey. The donkey still puts the red key into the red lock, and the bee and the turkey watch.
 
 **Attach the picture from the newest `claude/project-thread-hkrwsv`**, not the one on your own branch, for these and for every page of a story that is part made: some were corrected there. Bring in that branch first: `git merge FETCH_HEAD`.
 
@@ -163,7 +164,7 @@ Pig and the Wind. A round green hill with a sunny farmyard at its foot, the same
 
 ## Check each picture
 
-Open every image and look at it before you keep it. Follow every hand, paw and foot back to its body, and count each animal's. Make it again, up to three tries, if it has any lettering, a missing or
+Open every image and look at it before you keep it. Follow every hand, paw and foot back to its body, and count each animal's. An animal on four legs that holds something with one leg has three left to stand on. Make it again, up to three tries, if it has any lettering, a missing or
 extra animal or thing, a wrong count of anything a line counts, an extra or missing arm, leg, wing or tail, things touching or cropped on the cut-out sheet, a background that is not plain white there,
 an animal that does not match its sheet, or anyone who looks sad, scared or cross. Keep the best try, and say in the pull
 request what is still wrong with it.
