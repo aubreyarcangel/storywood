@@ -18,9 +18,27 @@ alone can be rude or unkind side by side, as *kiss off* was on a sheet of Spell 
 `notTogether` for two sentences, and read that pattern's sheet again, because its words move. Rhymes that touch let a child guess the second word from
 the first. Where many do, write that sheet's words in a better order in `order`. Read across, from the end of a row to the start of the next, and down.
 
+## A sheet that mixes lessons
+
+On a pattern's own sheet nearly every word has the same spelling, so a child can read it without looking closely. A mixed sheet has words from
+four to six patterns, so the child has to look at each one. It looks the same: 16 words, four sentences, their tricky words and four leaves. Its
+heading is its patterns' letters.
+
+The words and sentences are chosen by hand, in the order they are printed, in `content/mixed-sheets.json`. `mixed.test.ts` holds the rules: only
+approved words and sentences of its patterns, an equal share for each, no word that two of them could claim (*think* has th and nk), no two words of one
+pattern beside or under each other, and nothing taught after its last pattern. It keeps rhymes
+apart, and the pairs in `notBeside` there, such as *sink ship*. It cannot see meaning, so read each new sheet through too, and vary the vowels: a child
+who sees *i* in most words can guess it.
+
+It is for after the child has played all of its lessons, and the list of sheets says so.
+
+**The evidence for mixing is thin.** Among 417 first graders, mixing six vowel spellings had a small early lead over some practice with
+two at a time, and it did not last (`docs/research/pattern-lesson.md`). Spell Book's notes rest on a study of seventh grade math. It is here because
+it worked well in Spell Book, whose 18 mixed sheets have 40 words each, a one-minute timer and no sentences.
+
 ## Why it differs from Spell Book's
 
-Spell Book has 88 sheets and 17 mixed ones. Each has 40 words of one page, repeated where there are fewer, read against a one-minute timer
+Spell Book has 88 sheets and 18 mixed ones. Each has 40 words of one page, repeated where there are fewer, read against a one-minute timer
 in four tries, and no sentences. Here there is no timer and no count, words are fewer and larger, and there are sentences.
 
 Reading the same thing aloud again on later days, with a grown-up helping, has good evidence: the National Reading Panel (2000)

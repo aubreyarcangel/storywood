@@ -30,6 +30,7 @@ Everything a child reads or hears about words and sentences. `node content/check
   `reading-sheets.json`, or in `apart` here if the sheets need not change.
 - `reading-sheets.json`: the words a printed reading sheet adds to a pattern's own, the screens that open it, and `notBeside`, the words
   that read badly side by side, and `notTogether`, the same for sentences. After changing a pattern's `words` or sentences, read its sheet through: `docs/reading-sheets.md`.
+- `mixed-sheets.json`: the printed sheets that mix several patterns, word by word. While it is a draft, the live site has none.
 - `example` in a pattern is the word the voice says after its name, and `signPicture` is the cut-out of that word on its nest's sign. The cut-out
   is from `src/activities/pieces/pictures/`, and stands out from a wooden sign: nothing all wood or all white. Leave it out where no picture shows a word of the lesson clearly, and say so in
   `src/wood/signs.test.ts`.

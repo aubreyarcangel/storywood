@@ -1,0 +1,65 @@
+import { describe, expect, it } from 'vitest'
+import { allPatterns, patterns, sentences } from '../content'
+import { pairsMeeting } from '../content/apart'
+import { mixedSheetFile, notBeside, notTogether } from '../content/lines'
+import { patternsIn } from '../content/spellings'
+import { mixedSheets } from './mixed'
+
+it('has every sheet that is written', () => {
+  expect(mixedSheets.map(({ id }) => id)).toEqual(mixedSheetFile.sheets.map(({ id }) => id))
+  for (const { id } of mixedSheets) expect(patterns.map((pattern) => pattern.id)).not.toContain(id)
+})
+
+describe.each(mixedSheets.map((mixed) => [mixed.id, mixed] as const))('the mixed sheet %s', (_id, { patterns: its, sheet }) => {
+  const words = sheet.rows.flat()
+  const patternsOf = (word: string) => its.filter((pattern) => pattern.words.some(({ text }) => text === word)).map(({ id }) => id)
+  const shown = sheet.sentences.map((text) => sentences.find((sentence) => sentence.text === text)!)
+  const last = Math.max(...its.map(({ id }) => allPatterns.findIndex((pattern) => pattern.id === id)))
+  const taught = allPatterns.slice(0, last + 1).map(({ id }) => id)
+
+  it('has 16 different words, each of just one of its lessons', () => {
+    expect(new Set(words).size).toBe(16)
+    for (const word of words) {
+      expect(patternsOf(word), word).toHaveLength(1)
+      expect(patternsIn(word).filter((id) => its.some((pattern) => pattern.id === id)), word).toHaveLength(1)
+    }
+  })
+
+  // Tests show drafts, so only the approval itself can say.
+  it('has only what the owner has approved', () => {
+    for (const { id, approval } of [...its, ...shown]) expect(approval, id).toBe('approved')
+  })
+
+  it('gives each lesson an equal share', () => {
+    const shares = its.map(({ id }) => words.filter((word) => patternsOf(word)[0] === id).length)
+    expect(Math.max(...shares) - Math.min(...shares), shares.join()).toBeLessThanOrEqual(1)
+  })
+
+  it('never sets two words of one lesson together, across, down or from row to row', () => {
+    const sameLesson = words.flatMap((one) => words.filter((other) => other !== one && patternsOf(one)[0] === patternsOf(other)[0]).map((other) => [one, other]))
+    expect(pairsMeeting(words, sameLesson, [1, sheet.columns])).toEqual([])
+  })
+
+  it('keeps rhymes apart', () => {
+    const end = (word: string) => word.slice(word.replace(/qu/, 'qq').search(/[aeiou]/))
+    const rhymes = words.flatMap((one) => words.filter((other) => other !== one && end(one) === end(other)).map((other) => [one, other]))
+    expect(pairsMeeting(words, rhymes, [1, sheet.columns])).toEqual([])
+  })
+
+  it('sets nothing together that reads badly', () => {
+    expect(pairsMeeting(words, [...notBeside, ...mixedSheetFile.notBeside], [1, sheet.columns])).toEqual([])
+    for (const pair of notTogether) expect(shown.filter(({ id }) => pair.includes(id)).length).toBeLessThan(2)
+  })
+
+  it('has four sentences of its lessons, and between them every lesson', () => {
+    expect(shown).toHaveLength(4)
+    for (const { pattern } of shown) expect(its.map(({ id }) => id)).toContain(pattern)
+    const used = shown.flatMap(({ words: all }) => all.flatMap(({ text }) => patternsIn(text)))
+    expect(used).toEqual(expect.arrayContaining(its.map(({ id }) => id)))
+  })
+
+  it('needs no lesson later than its last', () => {
+    const plain = shown.flatMap(({ words: all, trickyWords }) => all.map(({ text }) => text).filter((text) => !trickyWords.some(({ word }) => word.text === text)))
+    for (const text of [...words, ...plain]) for (const id of patternsIn(text)) expect(taught, text).toContain(id)
+  })
+})
