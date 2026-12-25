@@ -1,7 +1,6 @@
 {
   "id": "joined",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 40,
   "grade": "1",
   "label": "sunset",

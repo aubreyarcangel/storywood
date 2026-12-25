@@ -1,7 +1,6 @@
 {
   "id": "old",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 34,
   "grade": "1",
   "label": "old ild ind",
@@ -823,7 +822,7 @@
     },
     {
       "id": "old-10",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The dog can find the cat behind the tree.",
       "pattern": "old",
       "patternWords": [

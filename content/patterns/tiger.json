@@ -1,7 +1,6 @@
 {
   "id": "tiger",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 53,
   "grade": "2",
   "label": "tiger",

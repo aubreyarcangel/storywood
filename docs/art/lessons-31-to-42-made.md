@@ -12,6 +12,10 @@ Made with FLUX.2 klein 4B (Apache 2.0), run on our own machine, in place of the 
 
 ## Changed from the instructions
 
-- The girl wears a T-shirt, shorts and sneakers, and the cook is a woman in pants and an apron.
-- There is no nurse, king, queen, crown or castle in any picture. The sentences changed with them.
-- `pieces/people-3.png` holds three things in its upper row, and `pieces/colors-12.png` three in its lower row.
+- There are only animals, and no people, royalty or snowman in any picture. The sentences changed with them.
+- The cook is the baker pig, with a flat white hat and a blue and white apron. A moose in a cook's hat could look like a caricature of a person.
+- `pieces/people-3.png` holds two things in its upper row, and `pieces/colors-12.png` three in its lower row.
+- `cart` is a small blue cart with a flat top, so that a red board or a red boat on it can be seen. The stool has a yellow felt seat.
+- The candy is purple and yellow, not red and white, which looks like Christmas. The pancakes are a stack of three.
+- The bed in `docs/art/stories/things-2.png` lost the gold leaf on its headboard: above the bird's head it looked like a crown.
+- In a sentence with *she* and no other name the animal is the dog, and with *he* it is the cat, as in the lessons before 31.

@@ -6,7 +6,7 @@ not check. `npm run check` catches part of this and proves none of it.
 1. **It fits Storywood.** Hold every word, wrong answer, tile, spoken line and picture to each line of `docs/what-storywood-is.md`. Then go
    through "Read it through" in `content/README.md` again, with fresh eyes. Print every word a wrong tile or spare letter can make, and read those too.
 2. **One right answer.** No wrong tile sounds right: after an *s*, *b* sounds like *p*. A word that its own tiles can spell another
-   way by ear, such as *purse*, is read and not spelled. No wrong picture also fits the sentence: a moth is a bug too, friends who sing beside a train wait for it,
+   way by ear, such as *purse*, is read and not spelled. No wrong picture also fits the sentence: a dog that hugs a cat behind a tree has found it, a cub singing with its arms wide looks like it is stretching, a moth is a bug too, friends who sing beside a train wait for it,
    a goat always has a beard, and children call one animal *it*. No wrong
    answer also fits the story: whoever helped did it too. The right answer does not stand out by its length, its capital letter or its shape,
    and it is offered at other times too, when it is wrong. No question asks a child to
@@ -17,11 +17,16 @@ not check. `npm run check` catches part of this and proves none of it.
 5. **Pictures match the words**: color, number, and who is where. Someone who has not seen the word can name the picture: a lamp was once
    drawn as a light bulb. The picture on a nest's sign is small, so look at it at phone size. Colors can change what a thing seems to be: a straw
    with red and white stripes looked like a candy cane. What a page shows late, such as boots, is in the earlier pictures too. The choices are easy to tell apart.
-   A creature is the same animal at every age: put hatching, baby and grown side by side, and match its colors, markings and stitching.
-   Look at each one enlarged: hands, feet, clothes, faces, stray marks, and what it suggests about anyone. Read picture notes too: write *round*, not *fat*.
-   Count legs, ears and tails, because a made picture can have one too many. Then look at the finished scene, not only its parts: a sleeping cub's
-   closed eyes were once hidden by the boat. Look inside holes too: a racket, under a raised arm, between fence boards. A held thing
-   is in the paws, and footprints are that animal's own. Red and white stripes, or red beside green, look like Christmas.
+   A creature is the same animal at every age and in every card of a set, with no white ring round its eyes: put hatching, baby and grown side by side, and match its colors, markings and stitching.
+   Look at each one at four times its size: hands, feet, clothes, faces, stray marks, and what it suggests about anyone. A dark, short face under a hat
+   or hair can read as a person, so what makes it that animal, such as its antlers or its long muzzle, shows clearly at a child's size. An
+   animal doing a chore stands up: a dark brown moose was once drawn on its knees, scrubbing a floor. Read picture notes too: write *round*, not *fat*.
+   Look at every hand, paw, hoof and tail: a donkey was once drawn with fists in place of hooves, and with two tails. Count legs, ears and tails, because a made picture can have one too many. Feet touch the ground, nothing covers a face, no mouth turns down, and a belly
+   patch does not look like a diaper. Look inside holes too: a racket, under a raised arm, between fence boards. A held thing
+   is in the paws, a paw has no pointing finger, and footprints are that animal's own. Red and white stripes, or red beside green, look like Christmas.
+   Look at what they hold and at the picture's edges too: a hockey stick once ended in a stump with bits floating by it, and an edge cut off a dog's ear.
+   Then look at the finished scene, not only its parts: a sleeping cub's closed eyes were once hidden by the boat, and a gold leaf on the bed sat above the
+   bird's head like a crown.
    Look at every face enlarged, too: no eyes a child could find creepy, such as stitched buttons, empty black circles, staring rings, or eyes with no face.
 6. **The story holds together.** Counts add up, a character is never *it*, and the child has just read the words that answer each question.
 7. **Easy to read.** The pages tell what happens. Quoted speech stays within the limit in `content/README.md`.

@@ -3,12 +3,22 @@ import { describe, expect, it } from 'vitest'
 import trickyFile from '../../content/tricky-words.json'
 import { patternFiles } from './pattern-files'
 import { allPatterns, allSentences } from './patterns'
+import { patternsShown } from './ready'
 import type { Word } from './types'
 import { chainMove } from '../activities/questions/chainMove'
 import { patternsIn } from './spellings'
 import { partsTaught } from './uses'
 
 const trickyWordNames = new Set(trickyFile.words.map(({ word }) => word.toLowerCase()))
+
+it('goes live pattern by pattern, and stops at the first that is not ready', () => {
+  const at = allPatterns.findIndex(({ id }) => id === 'start3')
+  const waiting = allPatterns.map((pattern, i) => (i === at ? { ...pattern, waitsFor: 'pictures' as const } : pattern))
+  expect(patternsShown(waiting, false)).toEqual(allPatterns.slice(0, at))
+  const draft = allPatterns.map((pattern, i) => (i === at ? { ...pattern, approval: 'draft' as const } : pattern))
+  expect(patternsShown(draft, false)).toEqual(allPatterns.slice(0, at))
+  expect(patternsShown(waiting, true)).toEqual(waiting)
+})
 
 describe.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('%s', (_id, pattern) => {
   const hasPattern = (word: Word) => partsTaught(word, pattern).length > 0

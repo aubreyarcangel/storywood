@@ -1,7 +1,6 @@
 {
   "id": "soft_c",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 50,
   "grade": "2",
   "label": "ce ci",
@@ -630,7 +629,7 @@
     },
     {
       "id": "soft_c-5",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The juice is in the glass.",
       "pattern": "soft_c",
       "patternWords": [
