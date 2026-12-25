@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
-import { tapTwice } from './tapTwice'
+import { tapEverythingTwice, tapTwice } from './tapTwice'
 
 interface PatternFile {
   id: string
@@ -120,6 +120,29 @@ test('sentences come five at a time, and playing again brings the other five', a
   await expect(page.locator('.wood-inside .lily')).toHaveCount(3)
   await page.reload()
   await expect(page.locator('.wood-inside .lily')).toHaveCount(3)
+})
+
+for (const sound of [true, false]) test(`a child who taps everything twice goes through a set${sound ? '' : ', without sound'}`, async ({ page }) => {
+  test.setTimeout(60_000)
+  const voice = await giveVoice(page)
+  const twice = await tapEverythingTwice(page)
+  await openPond(page)
+  if (!sound) await voice.silence(true)
+  for (let i = 0; i < 5; i++) {
+    await expect(dots(page)).toHaveCount(i)
+    await answer(page, i === 2)
+    await next(page).click()
+  }
+  while ((await page.locator('.word-tile').count()) > 0) {
+    await expect(page.locator('.silly-sentence')).toBeVisible()
+    await page.locator('.word-tile').first().click()
+    await page.waitForTimeout(200)
+  }
+  await next(page).click()
+  await expect(page.getByRole('heading', { name: 'You did it!' })).toBeVisible()
+  await button(page, 'Play again').click()
+  await expect(dots(page)).toHaveCount(0)
+  await twice.hitNothingNew()
 })
 
 test('a child who leaves partway through a set goes on from there', async ({ page }) => {

@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { buttons, line } from '../../content/lines'
-import { Arriving } from '../../ui/Arriving'
 import { AgainIcon } from '../../ui/icons'
 import { usePrompt } from '../../ui/usePrompt'
 import { sayLine } from '../../voice/speech'
@@ -21,8 +20,6 @@ export function SetEnd({ lilies, before, onAgain, onLeave }: Props) {
   useEffect(() => void scrollTo(0, 0), [])
   return (
     <div className="question">
-      {/* It takes the place of the silly sentence without a new address, so it waits out a double tap by itself. */}
-      <Arriving />
       <h1 className="sign done">{line('done')}</h1>
       <svg viewBox="-160 -98 320 198" className="end-pond" aria-hidden="true" data-lilies={lilies}>
         <PondArt lilies={lilies} opening={lilies > before} />

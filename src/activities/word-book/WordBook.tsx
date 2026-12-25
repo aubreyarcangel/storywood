@@ -96,7 +96,7 @@ function Page({ pattern, record, today, children }: PageProps) {
 
 function TurnButton({ turns, to, onTurn }: { turns: 'back' | 'next'; to: Pattern | undefined; onTurn: (pattern: Pattern) => void }) {
   return (
-    <button type="button" className="round-button" data-turns={turns} aria-label={wordBookLines[turns]} disabled={!to} onClick={() => to && onTurn(to)}>
+    <button type="button" className="round-button" data-turns={turns} data-showing={to?.id} aria-label={wordBookLines[turns]} disabled={!to} onClick={() => to && onTurn(to)}>
       <NextIcon />
     </button>
   )

@@ -3,12 +3,10 @@ import { trickyWord } from '../../content/spellings'
 import { lines } from '../../content/stories'
 import type { Story, StoryPage } from '../../content/story'
 import type { ReadingMark, RecordEvent, TrickyWordBack } from '../../record'
-import { Arriving } from '../../ui/Arriving'
 import { BackToWood } from '../../ui/BackToWood'
 import { HearIcon } from '../../ui/icons'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { usePrompt } from '../../ui/usePrompt'
-import { useSettled } from '../../ui/useSettled'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
 import { ComeBack } from '../questions/ComeBack'
@@ -74,8 +72,6 @@ export function StoryActivity(props: Props) {
   return (
     <main className="story" data-stage={session.stage}>
       <BackToWood onLeave={onLeave} />
-      {/* For each screen of the story, and for the Next that comes with a right answer. Turning a page is guarded in the book. */}
-      <Arriving key={`${session.stage} ${session.question} ${session.settled} ${session.lookingBack}`} />
       {session.stage === 'invitation' && <Invitation story={story} ready={ready} send={send} />}
       {session.stage === 'tricky-words' && teaching && (
         <TrickyWordCard
@@ -149,8 +145,7 @@ function Book({
     if (upNext) new Image().src = upNext
   }, [upNext])
   // Both buttons stay where they are, so the second tap of a double tap must not turn another page.
-  const settled = useSettled(`${session.stage} ${session.page}`)
-  const turn = (by: 1 | -1) => settled && send({ type: 'turn', by })
+  const showing = `${session.stage} ${session.page}`
   if (!page) return null
   const withPictures = session.stage === 'pictures'
   const last = session.page === story.pages.length - 1
@@ -174,13 +169,13 @@ function Book({
         )}
       </div>
       <nav className="story-turn">
-        <button type="button" className="story-button" disabled={session.page === 0} aria-disabled={!settled} onClick={() => turn(-1)}>
+        <button type="button" className="story-button" disabled={session.page === 0} data-showing={showing} onClick={() => send({ type: 'turn', by: -1 })}>
           {lines.back}
         </button>
         <span className="story-place">
           {lines.pageOf.replace('{page}', String(session.page + 1)).replace('{pages}', String(story.pages.length))}
         </span>
-        <button type="button" className="story-button is-main" aria-disabled={!settled} onClick={() => turn(1)}>
+        <button type="button" className="story-button is-main" data-showing={showing} onClick={() => send({ type: 'turn', by: 1 })}>
           {last && !withPictures ? lines.finishedReading : lines.next}
         </button>
       </nav>

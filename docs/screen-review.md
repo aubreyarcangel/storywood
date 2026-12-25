@@ -17,3 +17,6 @@ checked, what you found and what you could not check. What a child reads, sees o
 8. **No test got weaker in silence.** Name in the pull request every test that was removed or loosened, and why.
 9. **Documents do not count.** Write the command that counts, not a number that goes out of date.
 10. **It ends.** Everything a child can start comes to a clear end, shows how much is left, and goes on only if they choose to.
+11. **A button that stays may be about something new.** `src/ui/doubleTaps.ts` holds back every button that has just appeared, so that the second
+    tap of a double tap does nothing there. It cannot see a button that stays while its meaning changes, such as Next in a story, or one
+    that moves under the finger. Those need `data-showing`, with what they are about.

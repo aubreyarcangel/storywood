@@ -5,7 +5,6 @@ import { HearButton } from '../../ui/HearButton'
 import { NextButton } from '../../ui/NextButton'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { usePrompt } from '../../ui/usePrompt'
-import { useSettled } from '../../ui/useSettled'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
 
@@ -24,8 +23,6 @@ export function SentenceStep({ sentence, together, lit, onDone }: Props) {
     [...(together ? [sayLine(sentenceLines.readTogether)] : []), sayLine(line('sentenceAsk'))],
     state === 'checked',
   )
-  // It comes where the Next of the step before was, and its second tap would read the sentence out before the child has tried.
-  const settled = useSettled()
   const written = sentence.text.split(' ')
 
   async function check() {
@@ -48,13 +45,7 @@ export function SentenceStep({ sentence, together, lit, onDone }: Props) {
         {state === 'checked' ? (
           <NextButton onNext={onDone} />
         ) : (
-          <button
-            type="button"
-            className="big-button"
-            disabled={state === 'checking'}
-            aria-disabled={!settled}
-            onClick={() => settled && void check()}
-          >
+          <button type="button" className="big-button" disabled={state === 'checking'} onClick={() => void check()}>
             {buttons.readIt}
           </button>
         )}

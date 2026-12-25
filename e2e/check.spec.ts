@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { watchCelebrations } from './celebrations'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
+import { tapEverythingTwice } from './tapTwice'
 
 /** A child who finished short a long ago, so its first check is due. */
 async function seedDueCheck(page: Page) {
@@ -80,6 +81,19 @@ test('a nest whose check is due opens it, and passing helps the creature grow', 
   await page.locator('.big-button').click()
   await openNest(page)
   await expect(page).toHaveURL(/#\/pattern\/short-a/)
+})
+
+test('a child who taps everything twice goes through a check', async ({ page }) => {
+  const voice = await giveVoice(page)
+  const twice = await tapEverythingTwice(page)
+  await seedDueCheck(page)
+  await page.goto('/#/clearing/short-vowels')
+  await openNest(page)
+  await answerAll(page, voice.spoken)
+  await expect(page.getByRole('heading', { name: 'You remembered!' })).toBeVisible()
+  await page.locator('.big-button').click()
+  await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
+  await twice.hitNothingNew()
 })
 
 test('two misses offer practice and take nothing away', async ({ page }) => {

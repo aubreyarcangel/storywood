@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
 import { tapTwice } from './tapTwice'
@@ -53,13 +54,13 @@ test('a double tap on "I read it!" picks nothing', async ({ page }) => {
   await giveVoice(page)
   await openSentence(page)
   const readIt = page.getByRole('button', { name: 'I read it!' })
-  await expect(readIt).toBeEnabled()
+  await arrived(page)
   const box = (await readIt.boundingBox())!
   const tap = () => page.mouse.click(box.x + 20, box.y + box.height / 2)
   await tap()
   await expect(page.locator('.pictures')).toBeVisible()
   await tap()
-  await expect(page.locator('.picture').first()).toBeEnabled()
+  await arrived(page)
   await expect(page.locator('.picture.is-faded, .picture.is-right')).toHaveCount(0)
 })
 

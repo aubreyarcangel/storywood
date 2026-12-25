@@ -1,4 +1,4 @@
-import type { Locator } from '@playwright/test'
+import { expect, type Locator, type Page } from '@playwright/test'
 
 /**
  * Two taps in one place as a child makes them, the second on whatever has come there. It counts the time between them inside the page.
@@ -25,4 +25,39 @@ export async function tapTwice(button: Locator, { standStill = false } = {}): Pr
     if (standStill) await wait(20)
     tap()
   }, standStill)
+}
+
+/**
+ * From here on every tap is a double tap. The second may do again what the first did, but it must not reach a button that has come, or that
+ * has become about something else, in between. Call it before the page opens.
+ */
+export async function tapEverythingTwice(page: Page) {
+  const hits: string[] = []
+  await page.exposeFunction('hitSomethingNew', (what: string) => hits.push(what))
+  await page.addInitScript(() => {
+    const touched = (x: number, y: number) => {
+      const element = document.elementFromPoint(x, y)
+      const button = element?.closest<HTMLElement>('button, [role="button"]')
+      return { element, button, about: button && `${button.getAttribute('aria-label') ?? button.textContent} ${button.dataset.showing ?? ''}` }
+    }
+    addEventListener(
+      'click',
+      ({ isTrusted, clientX, clientY }) => {
+        if (!isTrusted) return
+        const first = touched(clientX, clientY)
+        setTimeout(() => {
+          const second = touched(clientX, clientY)
+          if (second.button && (second.button !== first.button || second.about !== first.about)) {
+            void (window as unknown as { hitSomethingNew(what: string): void }).hitSomethingNew(`${second.about} after ${first.about ?? 'nothing'}`)
+          }
+          second.element?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX, clientY }))
+        }, 150)
+      },
+      { capture: true },
+    )
+  })
+  return { hitNothingNew: async () => {
+    await page.waitForTimeout(200)
+    expect(hits).toEqual([])
+  } }
 }

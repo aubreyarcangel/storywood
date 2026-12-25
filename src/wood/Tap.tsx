@@ -19,6 +19,8 @@ export function Tap({ name, x, y, size = 1, chosen, onTap, children }: TapProps)
       tabIndex={0}
       aria-label={name}
       aria-pressed={chosen}
+      // The second tap of a double tap would open it, and cut its name off.
+      data-showing={chosen}
       className="tap"
       transform={`translate(${x} ${y}) scale(${size})`}
       onClick={onTap}
