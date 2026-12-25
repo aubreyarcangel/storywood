@@ -1,7 +1,6 @@
 {
   "id": "dbl",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 56,
   "grade": "2",
   "label": "hopping",

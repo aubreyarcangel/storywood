@@ -1,7 +1,6 @@
 {
   "id": "kn",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 65,
   "grade": "2",
   "label": "kn gn",

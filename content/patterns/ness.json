@@ -1,7 +1,6 @@
 {
   "id": "ness",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 78,
   "grade": "2",
   "label": "-ness",

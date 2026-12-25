@@ -1,7 +1,6 @@
 {
   "id": "wr",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 66,
   "grade": "2",
   "label": "wr",

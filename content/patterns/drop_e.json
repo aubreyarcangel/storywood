@@ -1,7 +1,6 @@
 {
   "id": "drop_e",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 57,
   "grade": "2",
   "label": "hoping",

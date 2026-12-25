@@ -1,7 +1,6 @@
 {
   "id": "ear",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 63,
   "grade": "2",
   "label": "ear eer",

@@ -1,7 +1,6 @@
 {
   "id": "mark",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 68,
   "grade": "2",
   "label": "'ll 's",

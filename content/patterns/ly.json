@@ -1,7 +1,6 @@
 {
   "id": "ly",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 77,
   "grade": "2",
   "label": "-ly",

@@ -1,7 +1,6 @@
 {
   "id": "mb",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 69,
   "grade": "2",
   "label": "mb st",

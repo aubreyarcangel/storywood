@@ -1,7 +1,6 @@
 {
   "id": "un",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 74,
   "grade": "2",
   "label": "un dis",

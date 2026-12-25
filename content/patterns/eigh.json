@@ -1,7 +1,6 @@
 {
   "id": "eigh",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 72,
   "grade": "2",
   "label": "eigh",

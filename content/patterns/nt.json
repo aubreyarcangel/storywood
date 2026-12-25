@@ -1,7 +1,6 @@
 {
   "id": "nt",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 67,
   "grade": "2",
   "label": "n't",

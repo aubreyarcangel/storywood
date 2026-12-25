@@ -1,7 +1,6 @@
 {
   "id": "er_est",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 58,
   "grade": "2",
   "label": "-est",

@@ -1,7 +1,6 @@
 {
   "id": "er_who",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 61,
   "grade": "2",
   "label": "teacher",

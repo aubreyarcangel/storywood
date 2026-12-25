@@ -1,7 +1,6 @@
 {
   "id": "augh",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 73,
   "grade": "2",
   "label": "augh",
