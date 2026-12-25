@@ -162,3 +162,16 @@ test('letters light as their sounds start, and stay lit', async ({ page }) => {
   await expect.poll(lit).toBe('')
   expect((await voice.spoken()).slice(-2)).toEqual(['/k-ay-k/', 'cake'])
 })
+
+// Safari's engine sends these messages through the part that loads files. When that part stopped while the app was opening, the screen
+// stayed empty for good.
+test('the app opens and changes screens when the browser loses the messages a page sends itself', async ({ page }) => {
+  await giveVoice(page)
+  await page.addInitScript(() => (MessagePort.prototype.postMessage = () => {}))
+  await addChild(page, 'Ada')
+  await page.goto('/#/pattern/short-a')
+  await expect(page.getByRole('button').first()).toBeVisible()
+  await page.goto('/#/story/the-cake')
+  await page.getByRole('button', { name: 'Read by myself' }).click()
+  await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible()
+})
