@@ -1,5 +1,4 @@
-import { lessonLinesApproved, splittingLinesApproved } from './lines'
-import { piecesApproved } from './pieces'
+import { isLive } from './optional'
 import { canGoLive, patternsShown } from './ready'
 import { storiesFor, type Story } from './story'
 import type { Approval, Pattern, Pieces, Sentence } from './types'
@@ -20,7 +19,7 @@ export function onLiveSite({ patterns, sentences, stories, pieces }: Content): C
     // A sentence is approved by itself, and shown only with its pattern.
     sentences: sentences.filter((sentence) => isApproved(sentence) && shown.some(({ id }) => id === sentence.pattern)),
     stories: storiesFor(stories.filter(canGoLive), shown),
-    pieces: piecesApproved ? pieces : { who: [], places: [] },
+    pieces: isLive('pieces.json') ? pieces : { who: [], places: [] },
   }
 }
 
@@ -31,7 +30,7 @@ function withoutDraftParts(pattern: Pattern): Pattern {
   return {
     ...pattern,
     closeWords: isApproved(closeWords) ? closeWords : { ...closeWords, sets: [] },
-    teaching: teaching && isApproved(teaching) && lessonLinesApproved ? teaching : undefined,
-    splitting: splitting && isApproved(splitting) && splittingLinesApproved ? splitting : undefined,
+    teaching: teaching && isApproved(teaching) && isLive('lesson-lines.json') ? teaching : undefined,
+    splitting: splitting && isApproved(splitting) && isLive('splitting-lines.json') ? splitting : undefined,
   }
 }

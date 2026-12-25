@@ -16,5 +16,3 @@ export const allPieces: Pieces = {
     silly: isSilly(place),
   })),
 }
-
-export const piecesApproved = written.approval === 'approved'

@@ -1,0 +1,30 @@
+import building from '../../content/build-sentences.json'
+import cheers from '../../content/cheers.json'
+import lessonLines from '../../content/lesson-lines.json'
+import mixLines from '../../content/mix-lines.json'
+import pieces from '../../content/pieces.json'
+import sheets from '../../content/reading-sheets.json'
+import splittingLines from '../../content/splitting-lines.json'
+import practice from '../../content/tricky-word-practice.json'
+import wordBook from '../../content/word-book-lines.json'
+import meanings from '../../content/word-meanings.json'
+import type { OptionalFile } from './ready'
+
+const files: Readonly<Record<OptionalFile, { approval: string }>> = {
+  'pieces.json': pieces,
+  'cheers.json': cheers,
+  'build-sentences.json': building,
+  'tricky-word-practice.json': practice,
+  'lesson-lines.json': lessonLines,
+  'splitting-lines.json': splittingLines,
+  'mix-lines.json': mixLines,
+  'reading-sheets.json': sheets,
+  'word-book-lines.json': wordBook,
+  'word-meanings.json': meanings,
+}
+
+/** Whether the live site has what is in this file. */
+export const isLive = (file: OptionalFile): boolean => files[file].approval === 'approved'
+
+/** Whether a child can see here what is in this file. Everything that uses one of these files asks this first. */
+export const isShown = (file: OptionalFile): boolean => __SHOW_DRAFTS__ || isLive(file)

@@ -13,7 +13,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { canGoLive, withoutGaps } from '../src/content/ready.ts'
+import { canGoLive, OPTIONAL, withoutGaps } from '../src/content/ready.ts'
 
 export interface ContentFile {
   /** Its path inside `content/`, and which part of it, if not all. */
@@ -39,12 +39,8 @@ interface WrittenSentence {
 }
 
 const isPattern = (file: string) => file.startsWith('patterns/')
-/** What the live site can go without. `src/content/` hides it, or for the names of clearings, nothing uses them yet. */
-const OPTIONAL = [
-  'pieces.json', 'cheers.json', 'build-sentences.json', 'tricky-word-practice.json', 'new-clearing-names.json', 'lesson-lines.json',
-  'splitting-lines.json', 'mix-lines.json', 'reading-sheets.json', 'word-book-lines.json', 'word-meanings.json',
-]
-const canBeLeftOut = (file: string) => isPattern(file) || OPTIONAL.includes(file) || (file.startsWith('stories/') && file !== 'stories/lines.json')
+/** What the live site can go without: the optional files, and the names of clearings, which `stops` looks at by themselves. */
+const canBeLeftOut = (file: string) => isPattern(file) || file === 'new-clearing-names.json' || OPTIONAL.some((one) => one === file) || (file.startsWith('stories/') && file !== 'stories/lines.json')
 
 export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; stops: string[] } {
   const waiting = files.filter(({ approval, waitsFor }) => approval === 'approved' && waitsFor).map(({ file, waitsFor }) => `${file} (waits for ${waitsFor})`)
@@ -92,7 +88,7 @@ export function draftParts(file: string, { approval, sentences = [], closeWords,
   return drafts.map((part) => ({ file: `${file} (${part})`, approval: 'draft' }))
 }
 
-function contentFiles(): ContentFile[] {
+export function contentFiles(): ContentFile[] {
   const folder = join(import.meta.dirname, '../content')
   return readdirSync(folder, { recursive: true, encoding: 'utf8' })
     .filter((file) => file.endsWith('.json'))

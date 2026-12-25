@@ -1,8 +1,9 @@
 import { existsSync, statSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import type { Content } from '../content/live'
+import { isLive } from '../content/optional'
 import { allPatterns, allSentences } from '../content/patterns'
-import { allPieces, piecesApproved } from '../content/pieces'
+import { allPieces } from '../content/pieces'
 import { SOUNDS } from '../content/sounds'
 import { allStories } from '../content/stories'
 import type { Word } from '../content/types'
@@ -49,7 +50,7 @@ test('a recording may wait only while the live site leaves out everything that n
   const some = waiting({ patterns: patterns.map((one) => (one === last ? { ...one, ...draft, words: [...one.words, zat] } : one)), stories: [{ ...story, ...draft }] })
   expect(said.filter((key) => !some.has(key))).toEqual([])
   // What live content says too, and every letter sound.
-  for (const key of ['word/cat', 'smooth/k-a-t', ...(piecesApproved ? ['word/zat', 'smooth/z-a-t'] : []), 'word/the', ...Object.keys(SOUNDS).map((sound) => `sound/${sound}`)]) expect(some, key).not.toContain(key)
+  for (const key of ['word/cat', 'smooth/k-a-t', ...(isLive('pieces.json') ? ['word/zat', 'smooth/z-a-t'] : []), 'word/the', ...Object.keys(SOUNDS).map((sound) => `sound/${sound}`)]) expect(some, key).not.toContain(key)
 })
 
 test('every word sounded out says when each of its sounds starts, in order', () => {
