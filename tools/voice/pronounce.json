@@ -111,6 +111,7 @@
     "ought": "ˈɔɔtt"
   },
   "takes": {
+    "dog": {"ends": "This is a dog.", "speed": 0.8, "early": 0.0625},
     "spoons": "after yes",
     "Who had the map?": "after yes",
     "And Goose had a book for Moose. She had made it!": "after yes",
