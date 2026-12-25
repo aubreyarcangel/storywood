@@ -9,6 +9,7 @@ I used OpenAI ImageGen. The tool did not report a model version. I used temporar
 Image generation reached its usage limit on page 6 of The Pink Thing. Resume there. All references were available, including those on the lesson art branch. No changes to the story content were needed.
 
 ## Made again
+- `stories/the-slow-race-1.png` — Keep the three sloth claws together.
 - `stories/shadows-on-the-tent-10.png` — Show the yellow back of the cheering duck.
 - `stories/shadows-on-the-tent-2.png` — Point with a rounded paw and a wing.
 - `stories/shadows-on-the-tent-1.png` — Show yellow back and tail on the seated duck.
