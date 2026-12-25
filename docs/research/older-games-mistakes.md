@@ -194,3 +194,5 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A creature whose full picture could not be fetched would have gone blank, though its small copy was there | `speed.spec.ts` |
 | Eyes were lost and scraps were left inside rackets and fences when pictures were cut out | content 5 |
 | A test of double taps sent the second one over a second late on a busy machine, and failed now and then | `e2e/tapTwice.ts` counts the time inside the page |
+| A test left each page just after it opened, which now and then broke Safari's engine | `saved-progress.spec.ts` opens every place in a page of its own |
+| *Newness* sounded out could be heard as a rude word, and *rustle* as another word, with no better take to be had. Both words left their lessons | "Before new recordings are handed over", step 3, in `tools/voice/README.md` |

@@ -80,7 +80,6 @@
     "climbs",
     "climbing",
     "thistle",
-    "rustle",
     "whistle",
     "whistles",
     "whistling",
@@ -318,18 +317,6 @@
         "t",
         "i",
         "e"
-      ]
-    },
-    {
-      "word": "rustle",
-      "tiles": [
-        "l",
-        "r",
-        "m",
-        "u",
-        "e",
-        "t",
-        "s"
       ]
     },
     {

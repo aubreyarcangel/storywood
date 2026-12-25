@@ -619,8 +619,6 @@
     "a, u, g, h can say aw: taught.": 0.8,
     "ful at the end means full of: joy, joyful. It has just one l.": "after yes 0.9",
     "ought": "after yes",
-    "rustle": "after yes 0.65",
-    "Spell rustle.": "after yes 0.65",
     "whistles": "after yes 1.0",
     "e, i, g, h together can say ay: eight.": "after yes 0.75",
     "e, i, g, h can say ay. The g and h are quiet.": "after yes 0.75",
