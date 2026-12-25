@@ -163,8 +163,8 @@ async function openBuilding(page: Page) {
     await page.getByRole('button', { name: 'Next' }).click()
   }
   await expect(page.locator('.word-tray .tile')).toHaveCount(6)
-  // They wait out a double tap first.
-  await page.waitForTimeout(600)
+  // They wait out a double tap first, and longer on a busy machine.
+  await arrived(page)
 }
 
 const tile = (page: Page, word: string) => page.locator('.word-tray .tile:not([data-gone])').filter({ hasText: new RegExp(`^${word}$`) })
