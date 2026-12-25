@@ -1,7 +1,7 @@
 import { everySillyHalf } from '../activities/sentence/silly'
 import { buildLines } from '../content/building'
-import { letterCheckQuestions, letterStartLines, letterStartLive } from '../content/letter-start'
-import { allLetterLessons, firstLetterLine, letterLessonsLive, letterLines, type LetterLesson, soundOfLetter } from '../content/letters'
+import { letterCheckQuestions, letterStartLines } from '../content/letter-start'
+import { allLetterLessons, firstLetterLine, letterLines, type LetterLesson, lettersLive, soundOfLetter } from '../content/letters'
 import { checkLines, lessonLines, line, mixLines, sentenceLines, splittingLines } from '../content/lines'
 import { type Content, onLiveSite } from '../content/live'
 import { explained, wordsToShow } from '../content/meanings'
@@ -85,7 +85,7 @@ export function fullScript(content = everything): Script {
   const letters = allLetterLessons.flatMap(saidInLetters)
   const start = saidInLetterCheck()
   const byContent = [...saidIn(content), ...letters, ...start]
-  const mustHave = new Set([...saidIn(onLiveSite(content)), ...(letterLessonsLive ? letters : []), ...(letterStartLive ? start : []), ...shared()].map(clipKey))
+  const mustHave = new Set([...saidIn(onLiveSite(content)), ...(lettersLive ? [...letters, ...start] : []), ...shared()].map(clipKey))
   return {
     all: onceEach([...byContent, ...shared(), ...writtenOut()]),
     mayWait: new Set(byContent.map(clipKey).filter((key) => !mustHave.has(key))),

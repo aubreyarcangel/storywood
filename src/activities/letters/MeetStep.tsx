@@ -9,6 +9,8 @@ const pictures = import.meta.glob<string>('./pictures/*.webp', { eager: true, qu
 
 /** A new letter, beside a picture in its shape. The child can tap the letter to hear its sound as often as they like. */
 export function MeetStep({ letter: { letter, picture, line }, onDone }: { letter: LetterLesson['letters'][number]; onDone: () => void }) {
+  // By the picture and not the letter: the i has a dot, and the umbrella stands above its u.
+  const tall = /[bdfhikltu]/.test(letter) || undefined
   const low = /[gjpy]/.test(letter) || undefined
   const { heard, unheard, ask } = usePrompt([sayLine(line)])
   return (
@@ -16,7 +18,7 @@ export function MeetStep({ letter: { letter, picture, line }, onDone }: { letter
       <HearButton onHear={ask} unheard={unheard} />
       <div className="meet-letter">
         <div className="word-card">
-          <img src={pictures[`./pictures/${picture}.webp`]} alt="" data-tall={/[bdfhikltu]/.test(letter) || undefined} data-low={low} />
+          <img src={pictures[`./pictures/${picture}.webp`]} alt="" data-tall={tall} data-low={low} />
         </div>
         <button type="button" className="word-card letter-card reading" data-low={low} aria-disabled={!heard} onClick={() => heard && void say(saySound(soundOfLetter(letter)))}>
           {letter}

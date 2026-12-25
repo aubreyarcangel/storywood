@@ -207,6 +207,9 @@ export const hasFinishedLetters = ({ letters }: ReadingRecord, { id, letters: ta
 export const nextLetterLesson = <T extends LetterLessonEntry>(record: ReadingRecord, lessons: readonly T[]): T | undefined =>
   lessons.find((lesson) => !hasFinishedLetters(record, lesson))
 
+/** Whether there is anything to go by, so that a child need not be asked for letters again. */
+export const knowsLetters = ({ letters }: ReadingRecord): boolean => letters !== undefined && Object.keys(letters.found).length + Object.keys(letters.finished).length > 0
+
 /** Whether the letter garden is where this child belongs: a grown-up said so, and there is a lesson left. */
 export const inLetterGarden = (record: ReadingRecord, lessons: readonly LetterLessonEntry[]): boolean =>
   record.letters?.chosen?.learning === true && nextLetterLesson(record, lessons) !== undefined

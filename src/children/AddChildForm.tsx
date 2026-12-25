@@ -1,7 +1,8 @@
 import { Fragment, useRef, useState } from 'react'
 import type { Route } from '../app/route'
 import { saving } from '../app/saving'
-import { canTheyRead, letterStartLines, showsLetterStart } from '../content/letter-start'
+import { canTheyRead, letterStartLines } from '../content/letter-start'
+import { showsLetters } from '../content/letters'
 import { childrenLines } from '../content/lines'
 import './children.css'
 
@@ -25,7 +26,7 @@ export function AddChildForm({ onGo }: { onGo: (route: Route) => void }) {
       onSubmit={(event) => {
         event.preventDefault()
         // The keyboard's own Go cannot answer the question. It puts the keyboard away, so that the answers show.
-        if (showsLetterStart) field.current?.blur()
+        if (showsLetters) field.current?.blur()
         else begin(true)
       }}
     >
@@ -33,7 +34,7 @@ export function AddChildForm({ onGo }: { onGo: (route: Route) => void }) {
         {childrenLines.name}
         <input ref={field} value={name} maxLength={30} autoComplete="off" onChange={(event) => setName(event.target.value)} />
       </label>
-      {showsLetterStart ? (
+      {showsLetters ? (
         <div className="can-they-read" role="group" aria-labelledby="can-they-read">
           <p id="can-they-read">{canTheyRead(name.trim()).map((piece, i) => (i % 2 ? <b key={i}>{piece}</b> : <Fragment key={i}>{piece}</Fragment>))}</p>
           <div className="row">

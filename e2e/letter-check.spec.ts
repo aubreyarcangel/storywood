@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import garden from '../content/garden-lines.json' with { type: 'json' }
 import written from '../content/letter-start-lines.json' with { type: 'json' }
 import { arrived } from './arrived'
 import { addChild } from './children'
@@ -11,6 +12,7 @@ const thanks = (page: Page) => page.getByRole('heading', { name: 'Now I know whe
 const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('storywood') ?? '{"children":[]}').children)
 const record = async (page: Page) => (await saved(page)).at(-1).record
 
+const ALL_LESSONS = garden.nests.map((pair) => pair.replace(' ', '-'))
 const ASKS = /^(?:Tap ([\w']+)\.|\/(\w+)\/)$/
 const asked = async (spoken: () => Promise<string[]>) => (await spoken()).flatMap((said) => ASKS.exec(said)?.slice(1).find(Boolean) ?? [])
 
@@ -230,12 +232,35 @@ test('the button on the page for grown-ups and the abc button always agree', asy
   await page.goto('/#/')
   await letters.click()
   await agree(true)
-  // Letters that finish every lesson there is do not change what a grown-up chose.
-  await page.evaluate(() => {
+  // Finishing every lesson does not change what a grown-up chose.
+  await page.evaluate((all) => {
     const file = JSON.parse(localStorage.getItem('storywood')!)
-    file.children[0].record.letters.finished = { 's-t': '2026-01-01' }
+    file.children[0].record.letters.finished = Object.fromEntries(all.map((id) => [id, '2026-01-01']))
     localStorage.setItem('storywood', JSON.stringify(file))
-  })
+  }, ALL_LESSONS)
   await page.reload()
   await agree(true)
+})
+
+test('a child who has done letter lessons is not asked for letters again', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await addChild(page, 'Ada')
+  const finish = (lessons: string[]) =>
+    page.evaluate((done) => {
+      const file = JSON.parse(localStorage.getItem('storywood')!)
+      file.children[0].record.letters = { chosen: { on: '2026-01-01', learning: false }, found: {}, finished: Object.fromEntries(done.map((id) => [id, '2026-01-01'])) }
+      localStorage.setItem('storywood', JSON.stringify(file))
+    }, lessons)
+  await finish(['a-m', 's-t'])
+  await page.goto('/#/grown-ups')
+  await page.reload()
+  await button(page, written.start).click()
+  await expect(page).toHaveURL(/#\/letter-garden$/)
+  // With every lesson done there are no letters to turn to, however many words are missed.
+  await finish(ALL_LESSONS)
+  await page.goto('/#/starting-check')
+  await page.reload()
+  const before = (await asked(voice.spoken)).length
+  await answer(page, voice.spoken, 'mmm', before)
+  await expect(page).toHaveURL(/#\/starting-check$/)
 })

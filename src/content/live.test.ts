@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { liveSite, readFile, type Written } from '../../scripts/drafts'
-import { OPTIONAL, type OptionalFile } from './ready'
+import { LETTER_LINES, OPTIONAL, type OptionalFile } from './ready'
 
 const folder = join(import.meta.dirname, '../../content')
 const content = new Map(
@@ -27,8 +27,8 @@ async function open(changes: Changes, showDrafts = false) {
   vi.resetModules()
   vi.stubGlobal('__SHOW_DRAFTS__', showDrafts)
   for (const [file, change] of Object.entries(changes)) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), ...change } }))
-  const [index, { stories }, lines, building, meanings, practice, letters, letterStart, garden] = await Promise.all([
-    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'), import('./letters'), import('./letter-start'), import('./garden'),
+  const [index, { stories }, lines, building, meanings, practice, letters] = await Promise.all([
+    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'), import('./letters'),
   ])
   for (const file of Object.keys(changes)) vi.doUnmock(join(folder, file))
   // Whether the patterns shown still have this part, where any of them was written with it.
@@ -44,9 +44,9 @@ async function open(changes: Changes, showDrafts = false) {
     'reading-sheets.json': lines.showSheets,
     'word-book-lines.json': lines.showsWordBook,
     'word-meanings.json': meanings.explained.length > 0,
-    'letter-lines.json': letters.showsLetterLines,
-    'letter-start-lines.json': letterStart.showsLetterStartLines,
-    'garden-lines.json': garden.showsGardenLines,
+    'letter-lines.json': letters.showsLetters,
+    'letter-start-lines.json': letters.showsLetters,
+    'garden-lines.json': letters.showsLetters,
   }
   return { index, stories, shows, letterLessons: letters.letterLessons }
 }
@@ -89,6 +89,7 @@ const [story] = storyFiles.find(([, { approval, waitsFor }]) => approval === 'ap
 const draft = { approval: 'draft' }
 
 /** Every letter lesson approved, to change one of. */
+const linesYes: Changes = Object.fromEntries(LETTER_LINES.map((file) => [file, { approval: 'approved' }]))
 const letterYes: Changes = Object.fromEntries(letterFiles.map(([file]) => [file, { approval: 'approved' }]))
 
 describe('the live site and the report on drafts', () => {
@@ -97,13 +98,14 @@ describe('the live site and the report on drafts', () => {
     ['with an early pattern waiting', { [early]: { waitsFor: 'pictures' } }, patternFiles.slice(20).map(([file]) => file)],
     ['with an early pattern a draft', { [early]: draft }, patternFiles.slice(20).map(([file]) => file)],
     ['with the last pattern a draft', { [last]: draft }, [last]],
-    ['with a letter lesson a draft', { ...letterYes, 'letter-lines.json': { approval: 'approved' }, [letterFiles[4]![0]]: draft }, letterFiles.map(([file]) => file)],
+    ['with a letter lesson a draft', { ...letterYes, ...linesYes, [letterFiles[4]![0]]: draft }, letterFiles.map(([file]) => file)],
     ['with a story a draft', { [story]: draft }, [story]],
     ['with a story waiting', { [story]: { waitsFor: 'pictures' } }, [story]],
     ['with a sentence a draft', { [first]: { sentences: firstPattern.sentences!.map((one, i) => (i === 1 ? { ...one, ...draft } : one)) } }, [`${first} (${firstPattern.sentences![1]!.id})`]],
     ['with close words a draft', { [first]: { closeWords: { ...firstPattern.closeWords, ...draft } } }, [`${first} (close words)`]],
     ['with teaching a draft', { [taught]: { teaching: { ...teaching, ...draft } } }, [`${taught} (teaching)`]],
     ['with splitting a draft', { [split]: { splitting: { ...splitting, ...draft } } }, [`${split} (splitting)`]],
+    ['with everything for learning letters approved', { ...letterYes, ...linesYes }, []],
     ...OPTIONAL.map((file): [string, Changes, string[]] => [`with ${file} a draft`, { [file]: draft }, [file]]),
     ...OPTIONAL.map((file): [string, Changes, string[]] => [`with ${file} waiting`, { [file]: { waitsFor: 'pictures' } }, [file]]),
   ])('agree %s', async (_, changes, leftOut) => {
@@ -127,46 +129,17 @@ it('has an approval in every file of content', () => {
   expect([...content].filter(([file, written]) => readFile(file, written).length === 0).map(([file]) => file)).toEqual(['words.json'])
 })
 
-it('has no letter garden on the live site while any of what it needs is a draft', async () => {
-  const files = ['garden-lines.json', 'letter-lines.json', ...letterFiles.map(([file]) => file)]
-  const shows = async (drafts: readonly string[]) => {
-    vi.resetModules()
-    vi.stubGlobal('__SHOW_DRAFTS__', false)
-    for (const file of files) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), ...(drafts.includes(file) ? draft : { approval: 'approved' }) } }))
-    const { showsGarden } = await import('./garden')
-    for (const file of files) vi.doUnmock(join(folder, file))
-    return showsGarden
-  }
-  expect(await shows([])).toBe(true)
-  for (const file of files) expect(await shows([file]), file).toBe(false)
-})
-
-it('has every letter lesson on the live site or none', async () => {
-  const has = async (changes: Changes) => {
-    vi.resetModules()
-    vi.stubGlobal('__SHOW_DRAFTS__', false)
-    for (const [file, change] of Object.entries(changes)) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), ...change } }))
-    const { findLetterLesson, letterLessons } = await import('./letters')
-    for (const file of Object.keys(changes)) vi.doUnmock(join(folder, file))
-    return letterLessons.filter(({ id }) => findLetterLesson(id)).map(({ id }) => id)
-  }
-  const yes = { approval: 'approved' }
-  expect(await has({ ...letterYes, 'letter-lines.json': yes })).toHaveLength(12)
-  expect(await has({ ...letterYes, 'letter-lines.json': draft })).toEqual([])
-  expect(await has({ ...letterYes, 'letter-lines.json': yes, 'letters/p-i.json': draft })).toEqual([])
-})
-
-it('asks no grown-up about reading on the live site until everything the answer leads to is approved', async () => {
-  const asks = async (changes: Changes) => {
-    vi.resetModules()
-    vi.stubGlobal('__SHOW_DRAFTS__', false)
-    for (const [file, change] of Object.entries(changes)) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), ...change } }))
-    const { showsLetterStart } = await import('./letter-start')
-    for (const file of Object.keys(changes)) vi.doUnmock(join(folder, file))
-    return showsLetterStart
-  }
+it('has everything for learning letters on the live site, or none of it', async () => {
   const all = ['letter-start-lines.json', 'garden-lines.json', 'letter-lines.json', ...letterFiles.map(([file]) => file)]
-  const but = (one?: string) => Object.fromEntries(all.map((file) => [file, { approval: file === one ? 'draft' : 'approved' }]))
-  expect(await asks(but())).toBe(true)
-  for (const file of all) expect(await asks(but(file)), file).toBe(false)
+  const has = async (missing?: string) => {
+    vi.resetModules()
+    vi.stubGlobal('__SHOW_DRAFTS__', false)
+    for (const file of all) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), approval: file === missing ? 'draft' : 'approved' } }))
+    const { findLetterLesson, letterLessons, lettersLive, showsLetters } = await import('./letters')
+    for (const file of all) vi.doUnmock(join(folder, file))
+    expect([lettersLive, findLetterLesson('s-t') !== undefined], missing).toEqual([showsLetters, showsLetters])
+    return letterLessons.length
+  }
+  expect(await has()).toBe(12)
+  for (const file of all) expect(await has(file), file).toBe(0)
 })

@@ -16,7 +16,7 @@ would be sent on to words without the other letters.
 
 **One lesson**, two to five minutes
 1. Find the two letters of the lesson before, by sound, and in every other lesson from the fourth an older vowel too. The first lesson has nothing to look back at.
-2. Meet each new letter: an animal in its shape, its name once, and its sound.
+2. Meet each new letter: an animal or a thing in its shape, its name once, and its sound.
 3. Hear a sound and find its letter. Then hear a word and find the letter it starts with.
 4. Put the new letter into a word, and hear it sounded out.
 5. Hear the names of three pictures. Then read a word that the voice does not say and that was not made a moment ago, and tap its picture. One wrong picture starts with the same letter, so the first letter is not enough. The first lesson has only *am* to put together, and nothing to read.
@@ -24,9 +24,8 @@ would be sent on to words without the other letters.
 A miss says the sound of the letter the child chose and then the right one. The right letter lights up
 only as its sound comes. The question comes back once, after the others, but not the word to read, which is one question by itself.
 
-**The letter garden** (`src/garden/`), a draft: `garden-lines.json` keeps it off the live site.
-- Twelve nests, one for each pair of letters. The first tap says the two sounds, and the next one opens the lesson. A nest whose lesson is not made yet has a plain
-  egg and only says its sounds. A creature that is not made yet stays an egg when its lesson is done.
+**The letter garden** (`src/garden/`)
+- Twelve nests, one for each pair of letters. The first tap says the two sounds, and the next one opens the lesson. A nest whose creature is not made yet has a plain egg. A creature that is not made yet stays an egg when its lesson is done.
 - An egg hatches when its lesson is done, or when the letter check found both its letters. The creature grows with each of the next two lessons, which ask for its letters
   again, and all are grown once the last egg hatches.
 - The lantern stands by the next lesson, and by the arch when all are done. After one lesson it is nowhere until tomorrow, though every nest still opens. In the wood
@@ -53,7 +52,7 @@ whether the garden is where the child belongs, and `nextLetterLesson` which less
 - A child who knows the letters and then misses the words goes to the garden, not to the letters again. The starting check turns learning letters off as soon as it finds a pattern, or when it ends.
 - On the page for grown-ups, *Start with letters* and *Move on to words* change it later. Neither takes anything away.
 - These rates come from a simulation of made-up children who tap at random among the choices and slip one time in twelve. No study was found that compares ways to start.
-- All of it is a draft in `content/letter-start-lines.json`. Until that, the letter lines, the garden and the lessons are approved, the live site has its Start button.
+- The words are in `content/letter-start-lines.json`. A new child on the live site has the Start button until everything for letters is approved.
 
 **Rules for writing one**
 - A letter is asked for by its one usual sound. A first word starts with that sound by itself: *sock*, never *ship* or *stop*.

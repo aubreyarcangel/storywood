@@ -10,6 +10,7 @@ export {
   hasMet,
   hasPassed,
   inLetterGarden,
+  knowsLetters,
   nextLetterLesson,
   placeIn,
   SENTENCES_IN_A_SET,

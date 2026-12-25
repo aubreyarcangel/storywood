@@ -1,8 +1,4 @@
-import garden from '../content/garden-lines.json' with { type: 'json' }
-import lines from '../content/letter-lines.json' with { type: 'json' }
-import start from '../content/letter-start-lines.json' with { type: 'json' }
-import lesson from '../content/letters/s-t.json' with { type: 'json' }
-import { canGoLive } from '../src/content/ready'
+import { contentFiles, liveSite } from '../scripts/drafts'
 
-/** Whether the live site now asks if a new child reads. */
-export const showsNow = [garden, lines, start, lesson].every(canGoLive)
+/** Whether the live site now asks if a new child reads, by the report that `live.test.ts` holds to the site itself. */
+export const showsNow = !liveSite(contentFiles()).leftOut.some((file) => file.startsWith('letter-start-lines.json'))

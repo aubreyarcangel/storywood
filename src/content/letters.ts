@@ -11,8 +11,8 @@ import be from '../../content/letters/b-e.json'
 import jw from '../../content/letters/j-w.json'
 import kv from '../../content/letters/k-v.json'
 import yz from '../../content/letters/y-z.json'
-import { isLive, isShown } from './optional'
-import { canGoLive } from './ready'
+import { isLive } from './optional'
+import { canGoLive, LETTER_LINES } from './ready'
 import { USUAL_SOUND, type SoundId } from './sounds'
 import { spelled } from './spellings'
 import type { Word } from './types'
@@ -26,7 +26,7 @@ export interface LetterChoice {
 /** A lesson on two letters, for a child who does not read yet. The files are in `content/letters/`. */
 export interface LetterLesson {
   id: string
-  /** The two letters. `picture` is an animal in the shape of the letter. */
+  /** The two letters. `picture` is an animal or a thing in the shape of the letter. */
   letters: readonly { letter: string; picture: string; line: string }[]
   /** Letters from the lesson before. */
   lookBack: readonly LetterChoice[]
@@ -55,17 +55,18 @@ const lesson = ({ id, letters, lookBack, find, firsts, makes, read }: (typeof fi
 /** Every letter lesson, drafts too. */
 export const allLetterLessons: readonly LetterLesson[] = files.map(lesson)
 
-/** The live site has all of them or none, or a child who finished the few there are would be sent on to words without the other letters. */
-export const letterLessonsLive = isLive('letter-lines.json') && files.every(canGoLive)
+/** Whether the live site has the letters, by the rule in `ready.ts`. */
+export const lettersLive = LETTER_LINES.every(isLive) && files.every(canGoLive)
+/** Whether a child can learn letters here. Every screen and button for it asks this. */
+export const showsLetters = __SHOW_DRAFTS__ || lettersLive
 
-/** The lessons this site has. It shows them only if it has the lines they all say. */
-export const letterLessons: readonly LetterLesson[] = __SHOW_DRAFTS__ || files.every(canGoLive) ? allLetterLessons : []
+/** The lessons this site has. */
+export const letterLessons: readonly LetterLesson[] = showsLetters ? allLetterLessons : []
 /** The same lessons, as the reading record's rules know them. */
 export const letterCatalog = letterLessons.map(({ id, letters }) => ({ id, letters: letters.map(({ letter }) => letter) }))
-export const showsLetterLines = isShown('letter-lines.json')
 
 /** The lesson with this id, unless this site leaves it out. */
-export const findLetterLesson = (id: string): LetterLesson | undefined => (showsLetterLines ? letterLessons.find((one) => one.id === id) : undefined)
+export const findLetterLesson = (id: string): LetterLesson | undefined => letterLessons.find((one) => one.id === id)
 
 export const letterLines = { tap: lines.tap, yes: lines.yes, read: lines.read }
 export const firstLetterLine = (word: Word): string => lines.first.replace('{word}', word.text)

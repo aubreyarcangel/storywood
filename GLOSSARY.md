@@ -26,10 +26,6 @@ _Avoid_: Pre-K, phonemes, ABCs
 Where the letter lessons are, joined to the wood by an open arch.
 _Avoid_: Level, ninth clearing
 
-**Letter check**:
-A few letters to find by sound, that show where in the letter lessons a new child begins.
-_Avoid_: Placement test
-
 **Sounding out**:
 Saying a word's sounds in one smooth stretch, "hhooop", with each letter lit as its sound starts, and then the whole word.
 _Avoid_: Blending, segmenting
@@ -67,7 +63,7 @@ _Avoid_: Placement test, assessment
 **Letter check**:
 A few letters to find by sound, for a child who does not read yet. It says which letter lesson comes first, or that the child is ready for
 the starting check.
-_Avoid_: Letter test, ABC quiz
+_Avoid_: Letter test, ABC quiz, Placement test
 
 **Check**:
 A few questions on a met pattern, on a later day than it was last practiced.

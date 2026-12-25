@@ -13,6 +13,13 @@ export const OPTIONAL = [
   'letter-start-lines.json',
   'garden-lines.json',
 ] as const
+/**
+ * Everything for a child who does not read yet: the letter lessons, the lines they all say, the garden and the question for a grown-up. The live
+ * site has all of it or none, or a child who finished the few lessons there are would be sent on to words without the other letters.
+ */
+export const LETTER_LINES = ['letter-lines.json', 'letter-start-lines.json', 'garden-lines.json'] as const
+export const isForLetters = (file: string): boolean => file.startsWith('letters/') || LETTER_LINES.some((one) => one === file)
+
 export type OptionalFile = (typeof OPTIONAL)[number]
 
 /** Every pattern before the first one that is not ready, so that a child never skips a pattern that later ones build on. */

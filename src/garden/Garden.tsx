@@ -32,8 +32,8 @@ export function Garden({ childId, record, today, onGo }: GardenProps) {
   const [chosen, setChosen] = useState<string>()
   useEffect(() => hush, [])
 
-  function tapNest({ id, letters, hasLesson }: LetterNest) {
-    if (chosen === id && hasLesson) {
+  function tapNest({ id, letters }: LetterNest) {
+    if (chosen === id) {
       onGo({ place: 'letters', id })
       return
     }
@@ -62,7 +62,7 @@ export function Garden({ childId, record, today, onGo }: GardenProps) {
               <g transform="translate(0 44)">
                 <TileArt label={nest.label} />
               </g>
-              {chosen === nest.id && nest.hasLesson && (
+              {chosen === nest.id && (
                 <g transform="translate(66 -84)">
                   <GoArt />
                 </g>

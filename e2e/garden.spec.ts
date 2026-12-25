@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import lines from '../content/garden-lines.json' with { type: 'json' }
 import { arrived } from './arrived'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
@@ -62,12 +63,12 @@ test('a child who learns letters opens the app in the garden, and the arch goes 
   const boxes = await page.locator('.wood-inside .tap').evaluateAll((all) => all.map((one) => (({ x, y, right, bottom }) => ({ x, y, right, bottom }))(one.getBoundingClientRect())))
   const [wayOut, nests] = [boxes.at(-1)!, boxes.slice(0, -1)]
   expect(nests.filter((one) => one.x < wayOut.right && one.right > wayOut.x && one.bottom > wayOut.y + 1), 'nests under the arch').toEqual([])
-  // The first tap says the letters' sounds, and only a nest with a lesson opens.
+  // The first tap says the letters' sounds, and the next one opens the lesson.
   await arrived(page)
   await nest(page, 'p and i').click()
   await expect.poll(voice.spoken).toEqual(['/p/', '/i/'])
-  await expect(page.locator('.go')).toHaveCount(0)
-  await nest(page, 'p and i').click()
+  await expect(page.locator('.go')).toHaveCount(1)
+  await arrived(page)
   await nest(page, 's and t').click()
   await expect(page.locator('.go')).toBeVisible()
   await look(page, info.project.name, 'chosen')
@@ -87,7 +88,7 @@ test('a child who learns letters opens the app in the garden, and the arch goes 
 test('after the last lesson the app opens in the wood, and the garden is still there', async ({ page }, info) => {
   await giveVoice(page)
   await addChild(page, 'Ada')
-  await openWith(page, { chosen: learning, found: {}, finished: { 's-t': '2026-01-01' } })
+  await openWith(page, { chosen: learning, found: {}, finished: Object.fromEntries(lines.nests.map((pair) => [pair.replace(' ', '-'), '2026-01-01'])) })
   await expect(arch(page)).toBeVisible()
   await arrived(page)
   await arch(page).click()
