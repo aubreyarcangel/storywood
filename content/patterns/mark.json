@@ -1,7 +1,6 @@
 {
   "id": "mark",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 68,
   "grade": "2",
   "label": "'ll 's",
@@ -209,7 +208,7 @@
       "word": "that's",
       "tiles": [
         "t",
-        "g",
+        "l",
         "'",
         "t",
         "s",
@@ -246,7 +245,7 @@
         "l",
         "u",
         "'",
-        "t",
+        "d",
         "o"
       ]
     }

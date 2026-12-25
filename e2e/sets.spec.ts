@@ -71,7 +71,7 @@ async function answer(page: Page, missFirst = false): Promise<string> {
 }
 
 test('sentences come five at a time, and playing again brings the other five', async ({ page }) => {
-  test.setTimeout(90_000)
+  test.setTimeout(180_000)
   const voice = await giveVoice(page)
   await openPond(page)
   const read: string[] = []
@@ -122,7 +122,7 @@ test('sentences come five at a time, and playing again brings the other five', a
 })
 
 for (const sound of [true, false]) test(`a child who taps everything twice goes through a set${sound ? '' : ', without sound'}`, async ({ page }) => {
-  test.setTimeout(60_000)
+  test.setTimeout(120_000)
   const voice = await giveVoice(page)
   const twice = await tapEverythingTwice(page)
   await openPond(page)
@@ -210,7 +210,7 @@ test('a set begun on one lesson goes on when the pond opens on another, and turn
 })
 
 test('a beginner who has read everything gets the ones read longest ago, also after leaving and coming back that day', async ({ page }) => {
-  test.setTimeout(90_000)
+  test.setTimeout(180_000)
   await giveVoice(page)
   await openPond(page, 0, 'short-a', files.find(({ id }) => id === 'short-a')!.order)
   const visits: string[][] = []

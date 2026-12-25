@@ -1,7 +1,6 @@
 {
   "id": "kn",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 65,
   "grade": "2",
   "label": "kn gn",
@@ -253,7 +252,7 @@
         "g",
         "t",
         "a",
-        "w",
+        "d",
         "n"
       ]
     },
@@ -261,7 +260,7 @@
       "word": "gnaw",
       "tiles": [
         "g",
-        "b",
+        "d",
         "a",
         "n",
         "w"
@@ -270,7 +269,7 @@
     {
       "word": "sign",
       "tiles": [
-        "t",
+        "b",
         "n",
         "s",
         "i",

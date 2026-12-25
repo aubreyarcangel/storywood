@@ -226,8 +226,18 @@ are used here. The notes were read in shortened form, and comments in the code w
 | On an iPad held sideways, a long page pushed Next below the screen while the child looked at the pictures | `ipad.spec.ts`, under the longest page of every story |
 | A letter tried too early did nothing for half a second when it became the right one, and so did a wrong place to split a word | `check.spec.ts`; `pattern.spec.ts` |
 | *We'll* and *well* shared one recording | `speech.test.ts` |
+| The second tap on "Change" in a silly sentence read out a word that had moved there, and "Read it to me" could take the second tap of a double tap on Next | `sets.spec.ts`; `story.spec.ts` |
+| A wrong place to split a word wobbled once, and not when it was tried again a second later | `pattern.spec.ts`; `check.spec.ts` |
+| The new spare tile for *ship*, chosen to be safer, could build an everyday word that is also a slur. The spares of 44 more words could build a slur or a rude word | `plainlyBuilt` in `kind-words.mjs`, whose list now holds such words |
+| More than 150 spare tiles could build a name to call someone, a drug word or *nude*, because the first lists held only the worst words | `plainlyBuilt` and the lists *about drugs* and *a name to call someone* in `kind-words.mjs`; the rule in `docs/what-storywood-is.md` |
+| The spare d for *eating* sounded right, because Americans say that t like a quick d | `alsoRight` in `check.mjs`, for t and d between two vowels |
+| In 22 words the spare spelling tile could help build a bad word | `plainlyBuilt` in `kind-words.mjs`, for every spelling word |
+| Long words hid a slur, a rude word or a drug that the first check called far-fetched. A second reader found about 50 | `notEvenHidden` in `kind-words.mjs`, which counts any number of tiles left over |
+| The letters of *kid*, *kicked*, *picked* and *licked* could make a rude word by themselves, whatever the spare tile was | `never` in `kind-words.mjs` and `neverSpelled` in `check.mjs` |
+| A spare vowel sounded right in words such as *tape* (i), *note* (a), *skater* (y) and *sauce* (w) | `alsoRight` in `check.mjs` |
+| A rabbit was *she* in two stories and *he* in a third | content 10 |
 | A gray wrench nearly vanished on the gray-green card behind it | `colors.test.ts` measures every cut-out picture against the card |
 | When the part of Safari that loads files stopped while the app was opening, the screen stayed empty until it was opened again | `app.spec.ts`; `src/steadyReact.ts` |
 | A hare who was only sniffing a pie had a slanted eyebrow, and looked worried | content 5, faces, enlarged |
-| A spare letter made a slur once the second beat of a long word was spelled by itself, and the tiles could build it too. The spare letters of three words were changed | `check.mjs` tries every spare letter in each beat alone, and `builtWithSpare` on those trays |
+| A spare letter could make a slur in the second beat of a long word, once that beat was asked for by itself | `check.mjs` tries every spare letter in each beat alone |
 | Taps were ignored until both the word and its first beat had been said, so a child who started at once lost a letter, and the next one counted as a miss | `pattern.spec.ts`, starting before the first beat has been said |

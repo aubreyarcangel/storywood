@@ -1,7 +1,6 @@
 {
   "id": "mb",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 69,
   "grade": "2",
   "label": "mb st",
@@ -209,7 +208,7 @@
       "word": "lambs",
       "tiles": [
         "s",
-        "d",
+        "k",
         "m",
         "b",
         "l",
@@ -254,7 +253,7 @@
         "b",
         "u",
         "h",
-        "p",
+        "r",
         "m",
         "t",
         "s"
@@ -268,7 +267,7 @@
         "m",
         "r",
         "u",
-        "d"
+        "n"
       ]
     },
     {
@@ -302,7 +301,7 @@
         "s",
         "m",
         "c",
-        "p",
+        "n",
         "l"
       ]
     },
@@ -338,7 +337,7 @@
         "l",
         "t",
         "n",
-        "p",
+        "r",
         "e",
         "s",
         "i"
@@ -440,10 +439,10 @@
         },
         {
           "from": "thistle",
-          "to": "fern",
+          "to": "corn",
           "picture": {
             "kind": "scene",
-            "who": "fern",
+            "who": "corn",
             "relation": "in",
             "place": "pot"
           }

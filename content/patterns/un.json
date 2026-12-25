@@ -1,7 +1,6 @@
 {
   "id": "un",
   "approval": "approved",
-  "waitsFor": "owner",
   "order": 74,
   "grade": "2",
   "label": "un dis",
@@ -225,7 +224,7 @@
       "word": "unlock",
       "tiles": [
         "u",
-        "d",
+        "r",
         "k",
         "o",
         "n",
@@ -260,7 +259,7 @@
       "word": "unhook",
       "tiles": [
         "o",
-        "l",
+        "d",
         "o",
         "u",
         "k",
