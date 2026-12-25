@@ -32,3 +32,10 @@
 .word-choice:disabled {
   color: var(--on-paper-soft);
 }
+
+/* Andika's letters sit low in their line. */
+.word-choices[data-big] .word-choice {
+  padding-bottom: 0.2em;
+  font-size: clamp(4.5rem, 14vh, 6.5rem);
+  line-height: 1;
+}

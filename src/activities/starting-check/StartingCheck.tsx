@@ -1,20 +1,27 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { findPattern, patterns } from '../../content'
-import { buttons, checkLines } from '../../content/lines'
+import { buttons, checkLines, line } from '../../content/lines'
 import { nextInStartingCheck, type StartingCheckAnswer } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
 import { ClearingBehind } from '../../ui/ClearingBehind'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import type { ActivityProps } from '../types'
-import { HearAndPick } from './HearAndPick'
+import { HearAndPick } from '../questions/HearAndPick'
 import { startingQuestion } from './questions'
-import './starting-check.css'
+import { wordsAreTooSoon } from './tooSoon'
 
 const catalog = { patterns, sentences: [], stories: [] }
 
+interface Props extends Omit<ActivityProps, 'record'> {
+  /** Goes to letters in place of more words. Only for a child who may turn out not to read yet. */
+  onTooSoon?: (() => void) | undefined
+  /** The check came to its end, and the child stays with words. */
+  onFinished?: (() => void) | undefined
+}
+
 /** Finds where a new child begins. Leaving early keeps what it has found. */
-export function StartingCheck({ report, onLeave }: Omit<ActivityProps, 'record'>) {
+export function StartingCheck({ report, onLeave, onTooSoon, onFinished }: Props) {
   const [answers, setAnswers] = useState<readonly StartingCheckAnswer[]>([])
   const step = useMemo(() => nextInStartingCheck(catalog, answers), [answers])
   const reported = useRef(false)
@@ -37,11 +44,20 @@ export function StartingCheck({ report, onLeave }: Omit<ActivityProps, 'record'>
   useEffect(() => {
     if (!step.done) return
     finish()
+    onFinished?.()
     void say(sayLine(checkLines.startingDone))
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [step.done])
 
+  function onAnswer(given: StartingCheckAnswer) {
+    const now = [...answers, given]
+    // Nothing is reported, so the check can still be had later.
+    if (onTooSoon && wordsAreTooSoon(now)) return onTooSoon()
+    setAnswers(now)
+  }
+
   const pattern = step.done ? undefined : findPattern(step.ask)
+  const question = step.done || !pattern ? undefined : startingQuestion(pattern, step.question)
   return (
     <main className="screen is-in-clearing">
       <ClearingBehind clearing="short-vowels" />
@@ -51,12 +67,14 @@ export function StartingCheck({ report, onLeave }: Omit<ActivityProps, 'record'>
           onLeave()
         }}
       />
-      {!step.done && pattern ? (
+      {pattern && question ? (
         <HearAndPick
           key={answers.length}
-          {...startingQuestion(pattern, step.question)}
+          ask={[sayLine(line('pairAsk', question.word))]}
+          answer={question.word.text}
+          choices={question.choices.map(({ text }) => text)}
           opening={answers.length === 0 ? checkLines.startingBegin : undefined}
-          onAnswer={(answer) => setAnswers((before) => [...before, { pattern: pattern.id, answer }])}
+          onAnswer={(answer) => onAnswer({ pattern: pattern.id, answer })}
         />
       ) : (
         <>

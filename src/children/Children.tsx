@@ -16,7 +16,7 @@ export function Children({ onGo }: { onGo: (route: Route) => void }) {
     return (
       <main className="screen">
         <h1>{childrenLines.whoIsReading}</h1>
-        <AddChildForm onAdded={() => onGo({ place: 'starting-check' })} />
+        <AddChildForm onGo={onGo} />
         <div className="row">
           {children.length > 0 && (
             // The keys keep "Add a child" and this from being one button to React, which the second tap of a double tap would press.

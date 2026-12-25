@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import type { Route } from '../app/route'
 import { saving, useSaving } from '../app/saving'
+import { letterStartLines, showsLetterStart } from '../content/letter-start'
 import { childrenLines, sheetLines, showSheets } from '../content/lines'
-import type { Child } from '../record'
+import { letterCatalog } from '../content/letters'
+import { inLetterGarden, type Child } from '../record'
 import { BackToWood } from '../ui/BackToWood'
 import { giveFile } from '../ui/giveFile'
 import { AddChildForm } from './AddChildForm'
@@ -32,7 +34,7 @@ export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route:
         </ul>
         {adding ? (
           <div className="another-child">
-            <AddChildForm onAdded={() => onGo({ place: 'starting-check' })} />
+            <AddChildForm onGo={onGo} />
             <button type="button" className="quiet-button" onClick={() => setAdding(false)}>
               Cancel
             </button>
@@ -83,10 +85,30 @@ function ChildRow({ child, onGo }: { child: Child; onGo: (route: Route) => void 
             Find where to start
           </button>
         )}
+        {showsLetterStart && <Letters child={child} onGo={onGo} />}
       </div>
       {doing === 'renaming' && <Rename child={child} onClose={close} />}
       {doing === 'removing' && <Remove child={child} onClose={close} />}
     </li>
+  )
+}
+
+/** Turns learning letters on or off later. Nothing the child has done is lost either way. */
+function Letters({ child, onGo }: { child: Child; onGo: (route: Route) => void }) {
+  const learning = inLetterGarden(child.record, letterCatalog)
+  const known = Object.keys(child.record.letters?.found ?? {}).length > 0
+  return (
+    <button
+      type="button"
+      className="quiet-button"
+      onClick={() => {
+        saving.chooseChild(child.id)
+        saving.record({ type: 'letters chosen', learning: !learning })
+        onGo(learning ? { place: 'wood' } : { place: known ? 'letter-garden' : 'letter-check' })
+      }}
+    >
+      {learning ? letterStartLines.stop : letterStartLines.start}
+    </button>
   )
 }
 

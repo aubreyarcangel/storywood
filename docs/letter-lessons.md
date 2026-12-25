@@ -10,7 +10,7 @@ way in come after that. Until then `#/letters/s-t` opens the lesson wherever dra
 - Twelve lessons of two letters: a m, s t, p i, n f, o h, d u, c r, g l, b e, j w, k v, y z. *Qu* and *x* come later, with their patterns.
 - They live in a letter garden of their own, joined to the wood by an open arch, so no clearing moves. A child who reads never sees it.
 - On the name screen, "Can [name] read short words, like cat and sun?" takes the place of the Start button. *Not yet* and *Not sure* lead to a few letters
-  first, and *Yes* to the starting check, which turns to letters if the child misses its first two words.
+  first, and *Yes* to the starting check, which turns to letters if the child misses two of its first three words.
 - `prototypes/letter-garden/` shows the garden and the way in, with what other programs do.
 
 **One lesson**, about five minutes
@@ -24,6 +24,19 @@ A miss says the sound of the letter the child chose and then the right one. The 
 
 **In the reading record**, `letters` holds what a grown-up last said, the letters the letter check found, and the lessons finished. `inLetterGarden` says
 whether the garden is where the child belongs, and `nextLetterLesson` which lesson is next. A lesson whose letters were all found counts as done.
+
+**The way in**, in `src/children/AddChildForm.tsx`, `src/activities/letter-check/` and `src/activities/starting-check/tooSoon.ts`
+- *Not yet* and *Not sure* turn learning letters on and open the letter check. *Yes* opens the starting check and records nothing.
+- The letter check asks for the eight letters of the first four lessons by sound, among four, and like the starting check never says whether a tap was right.
+  It ends after three misses. Letters count once four are right, so luck seldom skips a lesson: about one child in sixty who knows no letters skips one they need, and without
+  the rule one in sixteen. Among children who know half of the letters it is about one in six, and the nest they skipped stays open to them.
+- Seven of the eight right leads to words. Asking for all eight would keep about half of the children who know every letter in the garden, because each slips now and then.
+- The starting check turns to letters after two misses in the first three words, for a child with no pattern yet. The plan said the first two words, but a child who only
+  guesses misses both only about half the time, and two of three about eight times in ten. A child who reads is sent to letters by mistake about twice in a hundred.
+- A child who knows the letters and then misses the words goes to the garden, not to the letters again. Finishing the starting check turns learning letters off.
+- On the page for grown-ups, *Start with letters* and *Move on to words* change it later. Neither takes anything away.
+- These rates come from a simulation of made-up children who tap at random among the choices and slip one time in twelve. No study was found that compares ways to start.
+- All of it is a draft in `content/letter-start-lines.json`. Until that, the letter lines and the lessons are approved, the live site has its Start button.
 
 **Rules for writing one**
 - A letter is asked for by its one usual sound. A first word starts with that sound by itself: *sock*, never *ship* or *stop*.

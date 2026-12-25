@@ -15,9 +15,13 @@ export type Route =
   | { place: 'check'; id: string }
   /** Questions from several finished patterns. */
   | { place: 'mix' }
+  /** Where a child who does not read yet learns the letters. */
+  | { place: 'letter-garden' }
   /** A lesson on two letters, before the first pattern. Nothing in the app leads here yet. */
   | { place: 'letters'; id: string }
   | { place: 'starting-check' }
+  /** A few letters, for a child who does not read yet. */
+  | { place: 'letter-check' }
   | { place: 'children' }
   | { place: 'grown-ups' }
   /** The reading sheets to print, or one pattern's. */
@@ -31,7 +35,7 @@ export function parseRoute(hash: string): Route {
   if (place === 'letters' && id) return { place, id }
   if (place === 'sentences' || place === 'words' || place === 'sheets') return id ? { place, id } : { place }
   if (place === 'check' && id) return { place, id }
-  if (place === 'treehouse' || place === 'mix' || place === 'starting-check' || place === 'children' || place === 'grown-ups') return { place }
+  if (place === 'treehouse' || place === 'mix' || place === 'starting-check' || place === 'letter-check' || place === 'letter-garden' || place === 'children' || place === 'grown-ups') return { place }
   return { place: 'wood' }
 }
 
