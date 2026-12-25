@@ -105,6 +105,11 @@
 .shows-pictures .story-leaf.is-picture {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
+/* The words share their leaf's height with a button, and Next stays on the screen under the longest page. */
+.shows-pictures .story-text {
+  font-size: clamp(1.75rem, min(3.9vw, 4.7vh), 2.75rem);
+  line-height: 1.4;
+}
 .story-scene {
   display: block;
   place-self: center;

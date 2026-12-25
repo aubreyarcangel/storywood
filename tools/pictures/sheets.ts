@@ -325,6 +325,8 @@ export const sets: readonly PictureSet[] = [
       'pieces/again-67': ['peeled-orange'],
       // The red bulb and the red candy in other colors, for signs.
       'pieces/colors-21': ['yellow-light', 'purple-candy', 'straw'],
+      // As the stories draw them, for their questions.
+      'pieces/colors-22': ['silver-tractor', 'gray-anchor'],
       'places/more-8': [['planter', 'lawn', 'sidewalk'], ['beanstalk', 'field', 'hutch']],
       'places/more-9': [['kitchen', 'bridge', 'fridge'], ['lodge', 'fence', 'ice']],
       'places/more-10': [['stage', 'basket', 'napkin'], ['wagon', 'cabin', 'river']],

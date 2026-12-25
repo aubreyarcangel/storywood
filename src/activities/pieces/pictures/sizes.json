@@ -88,7 +88,7 @@
     "height": 425
   },
   "robe": {
-    "width": 349,
+    "width": 353,
     "height": 398
   },
   "rug": {
@@ -1822,6 +1822,14 @@
   "straw": {
     "width": 183,
     "height": 432
+  },
+  "silver-tractor": {
+    "width": 556,
+    "height": 394
+  },
+  "gray-anchor": {
+    "width": 504,
+    "height": 552
   },
   "planter": {
     "width": 444,

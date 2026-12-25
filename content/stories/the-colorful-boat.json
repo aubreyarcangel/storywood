@@ -20,6 +20,6 @@
   "questions": [
     { "ask": "Who painted the boat yellow?", "answer": "owl", "wrong": ["panda", "frog", "duck"] },
     { "ask": "Where did Panda hide?", "answer": "rock", "wrong": ["shed", "tree", "bed"] },
-    { "ask": "Who had orange paint on his feet?", "answer": "frog", "wrong": ["owl", "panda", "duck"] }
+    { "ask": "Who had orange paint on his feet?", "answer": "frog", "wrong": ["panda", "rabbit", "snail"] }
   ]
 }

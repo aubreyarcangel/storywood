@@ -208,5 +208,9 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A walking cane with stripes looked like a candy cane, and a string of lights had red and green bulbs | content 5 |
 | A sloth seen from behind had no face, ears or fur pattern, and looked like a person | content 5 |
 | A story was about reading a sign, and the sign was blank | content 6 |
-| The tiles for *the* and an *m* can be put in order as the name of a drug | `builtWithSpare` in `kind-words.mjs`, for every tricky word |
+| The tiles for *the* and an *m* can be put in order as the name of a drug, and those for *ready* and a *t* as a slur | `builtWithSpare` in `kind-words.mjs`, for every tricky word |
 | An octopus had a ninth arm, a camel had a spike on its nose, and three animals pointed with a finger, in pictures that had already been looked at once | content 5, hands and feet, enlarged |
+| Next was partly below the edge of an iPad under a story page with many words | `story.spec.ts`, on the page with the most |
+| "Who had orange paint on his feet?" showed a green-footed frog beside a duck and an owl with orange feet | content 1 and 6, on every question: no wrong picture fits it better than the answer |
+| The last piece of a puzzle was plain green on one page and a turtle on the next, clouds stood in a cloudless sky, and a silver tractor was green in its question | content 5 and 6: each page beside the next, and each answer beside its story |
+| A red robe with cream trim looked like Santa's coat | content 5 |

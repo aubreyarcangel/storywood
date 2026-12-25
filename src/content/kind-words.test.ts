@@ -88,8 +88,8 @@ it('has no picture of a person, a doll or royalty', () => {
   expect(pictures.filter((file) => /\bdolls?\b/.test(file) || wrongWithLine(file.replace('.webp', '').replaceAll('-', ' ')).length > 0)).toEqual([])
 })
 
-it('the tiles of a tricky word cannot be put in another order to build a bad word', () => {
+it('the tiles of a tricky word cannot be put in another order to build a rude word or a drug', () => {
   expect(builtWithSpare('m', ['h', 'm', 'e', 't'])).toBe('meth')
-  expect(builtWithSpare('d', ['s', 'd', 'h', 'a'])).toBe('sad')
+  expect(builtWithSpare('d', ['s', 'd', 'h', 'a'])).toBeUndefined()
   expect(builtWithSpare('p', ['h', 'p', 'e', 't'])).toBeUndefined()
 })

@@ -198,9 +198,15 @@ export function badInTiles(word, spare, tiles) {
   return seen.find((made) => made.length > 2 && (rudeInTray.has(made) || wrongWith(made)));
 }
 
-/** A bad word of three or more letters that a child could build in any order, with the spare tile in it: *the* and an *m* make *meth*. */
+/** Drugs, which count with the rude words and the slurs when letters are only loose tiles. */
+const drugs = ['meth', 'heroin', 'cocaine'];
+
+/**
+ * A rude word, a slur or a drug that the tiles could build in any order, with the spare one in it: *the* and an *m* make
+ * *meth*. An ordinary word such as *sad* may be made: a wrong tile never stays on the board, so nobody reads it.
+ */
 export function builtWithSpare(spare, tiles) {
-  return [...why.keys()].find((word) => {
+  return [...rude, ...group, ...drugs].find((word) => {
     if (word.length < 3 || !word.includes(spare)) return false;
     const left = [...tiles];
     return [...word].every((letter) => left.includes(letter) && left.splice(left.indexOf(letter), 1));

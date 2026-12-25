@@ -121,3 +121,21 @@ test('having no sound does not keep a child from reading, and teaches no tricky 
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('storywood') ?? '{}'))
   expect(saved.children[0].record.trickyWords).toEqual({})
 })
+
+test('Next stays on the screen under the page with the most words', async ({ page }, info) => {
+  test.skip(info.project.name.includes('phone'), 'On a phone the words are under the picture, and the child scrolls')
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.goto('/#/story/the-colorful-boat')
+  await tap(page, 'I found someone')
+  // Straight to the pictures, as if the reading and the questions were done.
+  await page.evaluate(() => {
+    const file = JSON.parse(localStorage.getItem('storywood')!)
+    Object.assign(file.children[0].record.bookmarks['the-colorful-boat'], { stage: 'pictures', page: 6 })
+    localStorage.setItem('storywood', JSON.stringify(file))
+  })
+  await page.reload()
+  await expect(page.getByText('7 of 10')).toBeVisible()
+  await expect(page.getByRole('img')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeInViewport({ ratio: 1 })
+})
