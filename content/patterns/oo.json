@@ -8,6 +8,7 @@
   "spokenName": "o and o together.",
   "clearing": "gliding-vowels",
   "example": "moon",
+  "signPicture": "moon",
   "graphemes": [
     "oo"
   ],
@@ -42,10 +43,10 @@
       "boat": "It has o and a together, and they say oh.",
       "food": "It has o and o together, and they say oo.",
       "feed": "It has e and e together, and they say ee.",
-      "moon": "It has o and o together, and they say oo.",
-      "man": "It has an a, and the a says aaa.",
       "cool": "It has o and o together, and they say oo.",
-      "call": "It has a, l, l, and they say all."
+      "call": "It has a, l, l, and they say all.",
+      "soon": "It has o and o together, and they say oo.",
+      "sun": "It has a u, and the u says uh."
     },
     "breakers": {
       "line": "Surprise! Rule breakers! They have o and o, but they say or. Tap each word to hear it.",
@@ -94,8 +95,8 @@
       "other": "feed"
     },
     {
-      "word": "moon",
-      "other": "man"
+      "word": "soon",
+      "other": "sun"
     },
     {
       "word": "cool",
@@ -108,9 +109,9 @@
       {
         "word": "moon",
         "others": [
-          "man",
-          "men",
-          "mine"
+          "main",
+          "mine",
+          "noon"
         ]
       },
       {
@@ -818,10 +819,10 @@
       "wrong": [
         {
           "from": "moon",
-          "to": "man",
+          "to": "spoon",
           "picture": {
             "kind": "scene",
-            "who": "man",
+            "who": "spoon",
             "relation": "in",
             "place": "sky"
           }
@@ -942,10 +943,10 @@
         },
         {
           "from": "moon",
-          "to": "man",
+          "to": "kite",
           "picture": {
             "kind": "drawn",
-            "id": "goose-can-hop-up-to-man"
+            "id": "goose-can-hop-up-to-kite"
           }
         }
       ]

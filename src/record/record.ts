@@ -11,6 +11,10 @@ export const CHECK_QUESTIONS = 6
 const FEWEST_CHECK_QUESTIONS = 3
 /** How many different sentences, stories or mixes, right once a check is due, stand in for that check. */
 export const READINGS_FOR_A_CHECK = 3
+/** How many sentences make a set. The child then comes to an end, and may choose another set. */
+export const SENTENCES_IN_A_SET = 5
+/** The most water lilies a pond has room for. It is then full, and stays so. */
+export const MOST_LILIES = 7
 /** How many misreadings in a row bring a pattern back for practice. */
 const MISREADINGS_FOR_PRACTICE = 2
 
@@ -30,8 +34,8 @@ export interface PatternRecord {
   checkedOn?: Day
   /** The last day a mix asked about it. */
   mixedOn?: Day
-  /** The last day it was misread. Only joining two copies needs it. */
-  misreadOn?: Day
+  /** The last day that misreading brought it back for practice. Only joining two copies needs it. */
+  broughtBackOn?: Day
   /** How many times the child has remembered it after a gap. Never goes down. */
   steps: number
   /** The day the wait for the next check is counted from. */
@@ -79,6 +83,7 @@ export interface StoryRecord {
 export interface ReadingRecord {
   startingCheckOn?: Day
   patterns: Record<PatternId, PatternRecord>
+  /** In the order they were last read. */
   sentences: Record<SentenceId, SentenceRecord>
   /** Finished stories: the shelf. */
   stories: Record<StoryId, StoryRecord>
@@ -90,6 +95,8 @@ export interface ReadingRecord {
   trickyWordChecks?: Record<string, TrickyWordRecord>
   /** The day each word was first made from letters. It is the child's word book, and decides nothing else. */
   wordsMade?: Record<string, Day>
+  /** How many sentences have been read at a pond while it was open on this pattern, again or not. Never goes down. `viewPond` adds them up. */
+  readAtPond?: Record<PatternId, number>
   /** Checks and mixes done one after another, with no reading, lesson or practice since. It counts only on that day. */
   checksInARow?: ChecksInARow
 }
@@ -142,6 +149,8 @@ export type RecordEvent =
       type: 'sentence answered'
       sentence: SentenceId
       answer: Answer
+      /** The pattern the pond is open on. Its own sentences come first there, and then others. */
+      pond?: PatternId
       /** After a miss: the patterns in the word that the chosen picture got wrong. */
       misread?: readonly PatternId[]
       /** Patterns in the words the child tapped to hear before answering. They earn nothing and cost nothing. */
@@ -174,6 +183,23 @@ export function trickyWordRecord(record: ReadingRecord, word: string): TrickyWor
 }
 
 export const hasMet = (record: ReadingRecord, pattern: PatternId): boolean => Object.hasOwn(record.patterns, pattern)
+
+/** What a child sees of a pond that several patterns share. */
+export interface PondView {
+  lilies: number
+  /** How many sentences of the set the child is in are already read. */
+  readInSet: number
+}
+
+/**
+ * One pond, by the patterns that share it. A set is five sentences read there, whichever patterns they were for and whatever the answers were.
+ * The first lily is for a sentence of theirs read right, and each set finished adds one.
+ */
+export function viewPond(record: ReadingRecord, catalog: Pick<Catalog, 'sentences'>, patterns: readonly PatternId[]): PondView {
+  const first = catalog.sentences.some(({ id, home }) => patterns.includes(home) && own(record.sentences, id)?.rightOn) ? 1 : 0
+  const read = patterns.reduce((sum, id) => sum + (own(record.readAtPond ?? {}, id) ?? 0), 0)
+  return { lilies: Math.min(MOST_LILIES, first + Math.floor(read / SENTENCES_IN_A_SET)), readInSet: read % SENTENCES_IN_A_SET }
+}
 
 export const hasMade = (record: ReadingRecord, word: string): boolean => Object.hasOwn(record.wordsMade ?? {}, word)
 
@@ -331,7 +357,13 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       const right = event.answer === 'right'
       const rightOn = own(record.sentences, sentence.id)?.rightOn ?? (right ? today : undefined)
       const sentenceRecord = { lastReadOn: today, ...(rightOn && { rightOn }) }
-      const read = { ...record, sentences: { ...record.sentences, [sentence.id]: sentenceRecord } }
+      const { [sentence.id]: _before, ...others } = record.sentences
+      const read = {
+        ...record,
+        // Moved to the end, so that the order says which was read last on the same day.
+        sentences: { ...others, [sentence.id]: sentenceRecord },
+        ...(event.pond && { readAtPond: { ...record.readAtPond, [event.pond]: (own(record.readAtPond ?? {}, event.pond) ?? 0) + 1 } }),
+      }
       if (event.withGrownUp) return read
       if (!right) return withMisreading(read, without(event.misread ?? [], event.helped), today)
       return withReading(read, without(sentence.asks, event.helped), `sentence:${sentence.id}`, 1, today)
@@ -488,8 +520,14 @@ function withMisreading(record: ReadingRecord, ids: readonly PatternId[], today:
     const before = own(patterns, id)
     if (!before) continue
     const misreadings = before.misreadings + 1
-    const wantsPractice = before.wantsPractice || misreadings >= MISREADINGS_FOR_PRACTICE
-    patterns[id] = { ...before, misreadings, misreadOn: today, wantsPractice, readings: [] }
+    const bringsBack = misreadings >= MISREADINGS_FOR_PRACTICE
+    patterns[id] = {
+      ...before,
+      misreadings,
+      ...(bringsBack && { broughtBackOn: today }),
+      wantsPractice: before.wantsPractice || bringsBack,
+      readings: [],
+    }
   }
   return { ...record, patterns }
 }

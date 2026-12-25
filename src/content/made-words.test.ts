@@ -14,7 +14,7 @@ it('collects every word a pattern asks for once, also one that another pattern a
   }
 })
 
-it('keeps words in the order they were made, and moves only one that would read badly', () => {
+it('keeps words in the order they were made, and moves one only when it would read badly', () => {
   expect(inKindOrder(['cat', 'hat', 'map'])).toEqual(['cat', 'hat', 'map'])
   expect(inKindOrder(['ten', 'wet', 'bed', 'pen'])).toEqual(['wet', 'ten', 'pen', 'bed'])
   expect(inKindOrder(['wet', 'bed', 'pen'])).toEqual(['wet', 'pen', 'bed'])
@@ -29,9 +29,9 @@ it('never lets a listed pair meet, side by side or one under the other', () => {
       if (!texts.includes(first) || !texts.includes(second)) continue
       const rest = texts.filter((text) => text !== first && text !== second)
       for (const at of [0, 3, rest.length]) {
-        const order = [...rest.slice(0, at), first, second, ...rest.slice(at)]
-        expect(new Set(inKindOrder(order))).toEqual(new Set(texts))
-        expect(pairsMeeting(inKindOrder(order), notNeighbors, [1, ...WORDS_IN_A_ROW]), `${id}: ${first} ${second}`).toEqual([])
+        const order = inKindOrder([...rest.slice(0, at), first, second, ...rest.slice(at)])
+        expect(new Set(order)).toEqual(new Set(texts))
+        expect(pairsMeeting(order, notNeighbors, [1, ...WORDS_IN_A_ROW]), `${id}: ${first} ${second}`).toEqual([])
       }
     }
   }

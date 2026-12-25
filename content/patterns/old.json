@@ -4,8 +4,8 @@
   "waitsFor": "pictures",
   "order": 34,
   "grade": "1",
-  "label": "old ind",
-  "spokenName": "o, l, d, and i, n, d, and i, l, d.",
+  "label": "old ild ind",
+  "spokenName": "o, l, d, and i, l, d, and i, n, d.",
   "clearing": "long-vowels",
   "example": "gold",
   "graphemes": [
@@ -17,12 +17,12 @@
   "source": "Spell Book, where the owner approved it, two of its pages in one, without blind. New here: one word pair, two chains and the sentences",
   "lesson": {
     "lines": [
-      "Before l, d, the o says its name: gold. Before n, d or l, d, the i can too: kind, child."
+      "Before l, d, the o says its name: gold. Before n, d or l, d, the i can too: kind, wild."
     ],
     "words": [
       "gold",
       "kind",
-      "child"
+      "wild"
     ]
   },
   "ruleBreakers": [
@@ -52,8 +52,8 @@
       "hole": "It has the magic e, so the o says its name.",
       "find": "It has n and d after the i, so the i says its name.",
       "fin": "It has an i, and the i says ih.",
-      "child": "It has l and d after the i, so the i says its name.",
-      "chill": "It has an i, and the i says ih."
+      "wild": "It has l and d after the i, so the i says its name.",
+      "will": "It has an i, and the i says ih."
     },
     "breakers": {
       "line": "Surprise! A rule breaker! It has i, n, d, but the i does not say its name. Tap it to hear it.",
@@ -84,7 +84,6 @@
     "find",
     "mind",
     "behind",
-    "child",
     "wild",
     "mild"
   ],
@@ -102,8 +101,8 @@
       "other": "fin"
     },
     {
-      "word": "child",
-      "other": "chill"
+      "word": "wild",
+      "other": "will"
     }
   ],
   "closeWords": {
@@ -126,11 +125,11 @@
         ]
       },
       {
-        "word": "child",
+        "word": "wild",
         "others": [
-          "chill",
-          "chin",
-          "chip"
+          "will",
+          "wide",
+          "mild"
         ]
       }
     ]
@@ -179,15 +178,6 @@
         {
           "word": "wild",
           "decoy": "n"
-        }
-      ]
-    },
-    {
-      "start": "chill",
-      "steps": [
-        {
-          "word": "child",
-          "decoy": "m"
         }
       ]
     }
@@ -315,17 +305,6 @@
       ]
     },
     {
-      "word": "child",
-      "tiles": [
-        "d",
-        "h",
-        "c",
-        "b",
-        "i",
-        "l"
-      ]
-    },
-    {
       "word": "wild",
       "tiles": [
         "l",
@@ -350,15 +329,15 @@
     {
       "id": "old-1",
       "approval": "approved",
-      "text": "The child is on the sled.",
+      "text": "The cat is behind the box.",
       "pattern": "old",
       "patternWords": [
-        "child"
+        "behind"
       ],
       "needs": [
+        "short-a",
         "short-vowels",
-        "ch",
-        "start-blends",
+        "end-blends",
         "old"
       ],
       "trickyWords": [
@@ -366,40 +345,34 @@
         "is"
       ],
       "picture": {
-        "kind": "scene",
-        "who": "child",
-        "relation": "on",
-        "place": "sled"
+        "kind": "drawn",
+        "id": "cat-behind-box"
       },
       "wrong": [
         {
-          "from": "child",
-          "to": "chick",
+          "from": "cat",
+          "to": "cow",
           "picture": {
-            "kind": "scene",
-            "who": "chick",
-            "relation": "on",
-            "place": "sled"
+            "kind": "drawn",
+            "id": "cow-behind-box"
           }
         },
         {
-          "from": "child",
-          "to": "cub",
+          "from": "behind",
+          "to": "on",
           "picture": {
             "kind": "scene",
-            "who": "cub",
+            "who": "cat",
             "relation": "on",
-            "place": "sled"
+            "place": "box"
           }
         },
         {
-          "from": "sled",
-          "to": "slide",
+          "from": "box",
+          "to": "bed",
           "picture": {
-            "kind": "scene",
-            "who": "child",
-            "relation": "on",
-            "place": "slide"
+            "kind": "drawn",
+            "id": "cat-behind-bed"
           }
         }
       ]
@@ -407,13 +380,14 @@
     {
       "id": "old-2",
       "approval": "approved",
-      "text": "The king has a gold ring.",
+      "text": "The owl has a gold ring.",
       "pattern": "old",
       "patternWords": [
         "gold"
       ],
       "needs": [
         "short-vowels",
+        "ou",
         "ng",
         "old"
       ],
@@ -424,17 +398,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "owl",
         "relation": "has",
         "place": "gold-ring"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "queen",
+          "from": "owl",
+          "to": "cow",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "cow",
             "relation": "has",
             "place": "gold-ring"
           }
@@ -444,7 +418,7 @@
           "to": "green",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "owl",
             "relation": "has",
             "place": "green-ring"
           }
@@ -454,7 +428,7 @@
           "to": "bell",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "owl",
             "relation": "has",
             "place": "gold-bell"
           }
@@ -464,14 +438,15 @@
     {
       "id": "old-3",
       "approval": "approved",
-      "text": "The child has a kite.",
+      "text": "The goat has a gold drum.",
       "pattern": "old",
       "patternWords": [
-        "child"
+        "gold"
       ],
       "needs": [
-        "ch",
-        "i_e",
+        "short-vowels",
+        "start-blends",
+        "oa",
         "old"
       ],
       "trickyWords": [
@@ -481,39 +456,39 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "child",
+        "who": "goat",
         "relation": "has",
-        "place": "kite"
+        "place": "gold-drum"
       },
       "wrong": [
         {
-          "from": "child",
-          "to": "chick",
+          "from": "goat",
+          "to": "toad",
           "picture": {
             "kind": "scene",
-            "who": "chick",
+            "who": "toad",
             "relation": "has",
-            "place": "kite"
+            "place": "gold-drum"
           }
         },
         {
-          "from": "child",
-          "to": "cub",
+          "from": "gold",
+          "to": "red",
           "picture": {
             "kind": "scene",
-            "who": "cub",
+            "who": "goat",
             "relation": "has",
-            "place": "kite"
+            "place": "red-drum"
           }
         },
         {
-          "from": "kite",
-          "to": "cake",
+          "from": "drum",
+          "to": "ring",
           "picture": {
             "kind": "scene",
-            "who": "child",
+            "who": "goat",
             "relation": "has",
-            "place": "cake"
+            "place": "gold-ring"
           }
         }
       ]
@@ -577,17 +552,14 @@
     {
       "id": "old-5",
       "approval": "approved",
-      "text": "The queen has a gold dress.",
+      "text": "The fox has a gold bell.",
       "pattern": "old",
       "patternWords": [
         "gold"
       ],
       "needs": [
         "short-vowels",
-        "start-blends",
         "ff",
-        "qu",
-        "ee",
         "old"
       ],
       "trickyWords": [
@@ -597,19 +569,19 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "queen",
+        "who": "fox",
         "relation": "has",
-        "place": "gold-dress"
+        "place": "gold-bell"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "king",
+          "from": "fox",
+          "to": "frog",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "frog",
             "relation": "has",
-            "place": "gold-dress"
+            "place": "gold-bell"
           }
         },
         {
@@ -617,17 +589,17 @@
           "to": "green",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "fox",
             "relation": "has",
-            "place": "green-dress"
+            "place": "green-bell"
           }
         },
         {
-          "from": "dress",
+          "from": "bell",
           "to": "drum",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "fox",
             "relation": "has",
             "place": "gold-drum"
           }
@@ -637,14 +609,15 @@
     {
       "id": "old-6",
       "approval": "approved",
-      "text": "The child is in the boat.",
+      "text": "The goat is behind the tree.",
       "pattern": "old",
       "patternWords": [
-        "child"
+        "behind"
       ],
       "needs": [
-        "short-vowels",
-        "ch",
+        "start-blends",
+        "end-blends",
+        "ee",
         "oa",
         "old"
       ],
@@ -653,40 +626,32 @@
         "is"
       ],
       "picture": {
-        "kind": "scene",
-        "who": "child",
-        "relation": "in",
-        "place": "boat"
+        "kind": "drawn",
+        "id": "goat-behind-tree"
       },
       "wrong": [
         {
-          "from": "child",
-          "to": "chick",
+          "from": "goat",
+          "to": "toad",
           "picture": {
-            "kind": "scene",
-            "who": "chick",
-            "relation": "in",
-            "place": "boat"
+            "kind": "drawn",
+            "id": "toad-behind-tree"
           }
         },
         {
-          "from": "child",
-          "to": "cub",
+          "from": "behind",
+          "to": "in",
           "picture": {
-            "kind": "scene",
-            "who": "cub",
-            "relation": "in",
-            "place": "boat"
+            "kind": "drawn",
+            "id": "goat-in-tree"
           }
         },
         {
-          "from": "boat",
-          "to": "bus",
+          "from": "tree",
+          "to": "tent",
           "picture": {
-            "kind": "scene",
-            "who": "child",
-            "relation": "in",
-            "place": "bus"
+            "kind": "drawn",
+            "id": "goat-behind-tent"
           }
         }
       ]
@@ -694,13 +659,13 @@
     {
       "id": "old-7",
       "approval": "approved",
-      "text": "The crow has a gold crown.",
+      "text": "The crow has a gold cup.",
       "pattern": "old",
       "patternWords": [
         "gold"
       ],
       "needs": [
-        "ou",
+        "short-vowels",
         "start-blends",
         "ow",
         "old"
@@ -714,7 +679,7 @@
         "kind": "scene",
         "who": "crow",
         "relation": "has",
-        "place": "gold-crown"
+        "place": "gold-cup"
       },
       "wrong": [
         {
@@ -724,27 +689,27 @@
             "kind": "scene",
             "who": "cow",
             "relation": "has",
-            "place": "gold-crown"
+            "place": "gold-cup"
           }
         },
         {
           "from": "gold",
-          "to": "black",
+          "to": "green",
           "picture": {
             "kind": "scene",
             "who": "crow",
             "relation": "has",
-            "place": "black-crown"
+            "place": "green-cup"
           }
         },
         {
-          "from": "crown",
-          "to": "cup",
+          "from": "cup",
+          "to": "ring",
           "picture": {
             "kind": "scene",
             "who": "crow",
             "relation": "has",
-            "place": "gold-cup"
+            "place": "gold-ring"
           }
         }
       ]
@@ -810,10 +775,9 @@
     {
       "id": "old-9",
       "approval": "approved",
-      "text": "The child can hold the chick.",
+      "text": "The cub can hold the chick.",
       "pattern": "old",
       "patternWords": [
-        "child",
         "hold"
       ],
       "needs": [
@@ -828,15 +792,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "child-can-hold-chick"
+        "id": "cub-can-hold-chick"
       },
       "wrong": [
         {
-          "from": "child",
-          "to": "king",
+          "from": "cub",
+          "to": "owl",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-hold-chick"
+            "id": "owl-can-hold-chick"
           }
         },
         {
@@ -844,7 +808,7 @@
           "to": "feed",
           "picture": {
             "kind": "drawn",
-            "id": "child-can-feed-chick"
+            "id": "cub-can-feed-chick"
           }
         },
         {
@@ -852,7 +816,7 @@
           "to": "duck",
           "picture": {
             "kind": "drawn",
-            "id": "child-can-hold-duck"
+            "id": "cub-can-hold-duck"
           }
         }
       ]
@@ -860,16 +824,15 @@
     {
       "id": "old-10",
       "approval": "approved",
-      "text": "The child can find the cat behind the tree.",
+      "text": "The dog can find the cat behind the tree.",
       "pattern": "old",
       "patternWords": [
-        "child",
         "find",
         "behind"
       ],
       "needs": [
         "short-a",
-        "ch",
+        "short-vowels",
         "start-blends",
         "end-blends",
         "ee",
@@ -880,11 +843,11 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "child-can-find-cat-behind-tree"
+        "id": "dog-can-find-cat-behind-tree"
       },
       "wrong": [
         {
-          "from": "child",
+          "from": "dog",
           "to": "chick",
           "picture": {
             "kind": "drawn",
@@ -892,11 +855,11 @@
           }
         },
         {
-          "from": "cat",
-          "to": "coat",
+          "from": "find",
+          "to": "hold",
           "picture": {
             "kind": "drawn",
-            "id": "child-can-find-coat-behind-tree"
+            "id": "dog-can-hold-cat-behind-tree"
           }
         },
         {
@@ -904,7 +867,7 @@
           "to": "tent",
           "picture": {
             "kind": "drawn",
-            "id": "child-can-find-cat-behind-tent"
+            "id": "dog-can-find-cat-behind-tent"
           }
         }
       ]

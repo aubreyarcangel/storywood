@@ -54,7 +54,6 @@
     "jumping",
     "singing",
     "ringing",
-    "fishing",
     "helping",
     "kicking",
     "picking",
@@ -218,19 +217,6 @@
         "g",
         "r",
         "n"
-      ]
-    },
-    {
-      "word": "fishing",
-      "tiles": [
-        "n",
-        "f",
-        "s",
-        "i",
-        "h",
-        "g",
-        "i",
-        "o"
       ]
     },
     {
@@ -477,14 +463,15 @@
     {
       "id": "ing_end-3",
       "approval": "approved",
-      "text": "The pig is fishing.",
+      "text": "The pig is drinking.",
       "pattern": "ing_end",
       "patternWords": [
-        "fishing"
+        "drinking"
       ],
       "needs": [
         "short-vowels",
-        "sh",
+        "start-blends",
+        "nk",
         "ing_end"
       ],
       "trickyWords": [
@@ -493,7 +480,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "pig-is-fishing"
+        "id": "pig-is-drinking"
       },
       "wrong": [
         {
@@ -501,11 +488,11 @@
           "to": "seal",
           "picture": {
             "kind": "drawn",
-            "id": "seal-is-fishing"
+            "id": "seal-is-drinking"
           }
         },
         {
-          "from": "fishing",
+          "from": "drinking",
           "to": "eating",
           "picture": {
             "kind": "drawn",
@@ -513,11 +500,11 @@
           }
         },
         {
-          "from": "fishing",
-          "to": "drinking",
+          "from": "drinking",
+          "to": "singing",
           "picture": {
             "kind": "drawn",
-            "id": "pig-is-drinking"
+            "id": "pig-is-singing"
           }
         }
       ]
@@ -553,18 +540,18 @@
         },
         {
           "from": "eating",
-          "to": "fishing",
-          "picture": {
-            "kind": "drawn",
-            "id": "seal-is-fishing"
-          }
-        },
-        {
-          "from": "eating",
           "to": "drinking",
           "picture": {
             "kind": "drawn",
             "id": "seal-is-drinking"
+          }
+        },
+        {
+          "from": "eating",
+          "to": "singing",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-is-singing"
           }
         }
       ]
@@ -572,35 +559,35 @@
     {
       "id": "ing_end-5",
       "approval": "approved",
-      "text": "The queen is kicking the ball.",
+      "text": "She is kicking the ball.",
       "pattern": "ing_end",
       "patternWords": [
         "kicking"
       ],
       "needs": [
         "short-vowels",
+        "sh",
         "ck",
         "ff",
-        "qu",
         "all",
-        "ee",
+        "open",
         "ing_end"
       ],
       "trickyWords": [
-        "the",
-        "is"
+        "is",
+        "the"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "queen-is-kicking-ball"
+        "id": "she-is-kicking-ball"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "king",
+          "from": "she",
+          "to": "we",
           "picture": {
             "kind": "drawn",
-            "id": "king-is-kicking-ball"
+            "id": "we-kicking-ball"
           }
         },
         {
@@ -608,7 +595,7 @@
           "to": "throwing",
           "picture": {
             "kind": "drawn",
-            "id": "queen-is-throwing-ball"
+            "id": "she-is-throwing-ball"
           }
         },
         {
@@ -616,7 +603,7 @@
           "to": "bell",
           "picture": {
             "kind": "drawn",
-            "id": "queen-is-kicking-bell"
+            "id": "she-is-kicking-bell"
           }
         }
       ]
@@ -624,36 +611,35 @@
     {
       "id": "ing_end-6",
       "approval": "approved",
-      "text": "The king is throwing the ball.",
+      "text": "He is throwing the ball.",
       "pattern": "ing_end",
       "patternWords": [
         "throwing"
       ],
       "needs": [
-        "short-vowels",
         "th",
-        "ng",
         "start-blends",
         "ff",
         "all",
+        "open",
         "ow",
         "ing_end"
       ],
       "trickyWords": [
-        "the",
-        "is"
+        "is",
+        "the"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "king-is-throwing-ball"
+        "id": "he-is-throwing-ball"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "queen",
+          "from": "he",
+          "to": "we",
           "picture": {
             "kind": "drawn",
-            "id": "queen-is-throwing-ball"
+            "id": "we-throwing-ball"
           }
         },
         {
@@ -661,7 +647,7 @@
           "to": "kicking",
           "picture": {
             "kind": "drawn",
-            "id": "king-is-kicking-ball"
+            "id": "he-is-kicking-ball"
           }
         },
         {
@@ -669,7 +655,7 @@
           "to": "bell",
           "picture": {
             "kind": "drawn",
-            "id": "king-is-throwing-bell"
+            "id": "he-is-throwing-bell"
           }
         }
       ]

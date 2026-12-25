@@ -6,7 +6,8 @@
   "label": "ck",
   "spokenName": "c and k together.",
   "clearing": "short-vowels",
-  "example": "duck",
+  "example": "sock",
+  "signPicture": "sock",
   "graphemes": [
     "ck"
   ],

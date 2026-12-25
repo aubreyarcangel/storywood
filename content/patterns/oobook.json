@@ -8,6 +8,7 @@
   "spokenName": "o and o, as in book.",
   "clearing": "gliding-vowels",
   "example": "book",
+  "signPicture": "green-book",
   "graphemes": [
     "oo"
   ],
@@ -563,10 +564,10 @@
         },
         {
           "from": "cook",
-          "to": "clown",
+          "to": "crow",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "crow",
             "relation": "has",
             "place": "spoon"
           }
@@ -784,10 +785,10 @@
       "wrong": [
         {
           "from": "cook",
-          "to": "king",
+          "to": "cow",
           "picture": {
             "kind": "drawn",
-            "id": "king-and-cub-look-at-book"
+            "id": "cow-and-cub-look-at-book"
           }
         },
         {

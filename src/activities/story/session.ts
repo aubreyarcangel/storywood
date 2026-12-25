@@ -130,8 +130,8 @@ export function resumed(story: Story, saved: unknown): StorySession | null {
   return session as StorySession
 }
 
-/** Changes whenever the story's pages or questions do. */
-const shapeOf = (story: Story): string => JSON.stringify([story.pages.length, story.questions])
+/** Changes whenever the story's words, tricky words or questions do, so a child never meets a new tricky word untaught. */
+const shapeOf = (story: Story): string => JSON.stringify([story.pages.map(({ text }) => text), story.trickyWords, story.questions])
 
 function turn(story: Story, session: StorySession, by: 1 | -1): StorySession {
   if (session.stage !== 'reading' && session.stage !== 'pictures') return session

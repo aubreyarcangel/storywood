@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { patterns, sentences } from '../content'
 import { pairsMeeting } from '../content/apart'
-import { notBeside, notTogether } from '../content/lines'
+import { notBeside, notTogether, sheetLines } from '../content/lines'
 import { onePage } from './pdf'
-import { COLUMNS, sheetFor } from './sheet'
+import { inLines } from './layout'
+import { sheetFor } from './sheet'
 
 describe.each(patterns.map((pattern) => [pattern.id, pattern] as const))('the reading sheet for %s', (id, pattern) => {
-  const { rows, sentences: shown, tricky } = sheetFor(pattern)
+  const { columns, rows, sentences: shown, tricky } = sheetFor(pattern)
   const words = rows.flat()
 
   it("has only the pattern's own words, each once, and enough of them", () => {
@@ -24,8 +25,13 @@ describe.each(patterns.map((pattern) => [pattern.id, pattern] as const))('the re
     expect([...tricky].sort()).toEqual([...new Set(own.flatMap((sentence) => sentence!.trickyWords.map(({ word }) => word.text)))].sort())
   })
 
+  it('never sets a word beside the same word with an ending', () => {
+    const endings = ['s', 'es', 'ed', 'ing'].flatMap((ending) => words.map((word) => [word, word + ending]))
+    expect(pairsMeeting(words, endings, [1, columns])).toEqual([])
+  })
+
   it('sets no two words together that read badly', () => {
-    expect(pairsMeeting(words, notBeside, [1, COLUMNS])).toEqual([])
+    expect(pairsMeeting(words, notBeside, [1, columns])).toEqual([])
   })
 })
 
@@ -42,6 +48,18 @@ it('never has two sentences together that read badly', () => {
     const shown = sheetFor(patterns.find(({ id }) => id === first!.pattern)!).sentences
     expect(shown.includes(first!.text) && shown.includes(second!.text), pair.join(' and ')).toBe(false)
   }
+})
+
+// Taking the words for people out of the lessons once took *child* out of these too.
+it('still says "your child" to a grown-up', () => {
+  const lines = Object.values(sheetLines).flat()
+  expect(lines.filter((line) => line.includes('your child'))).toHaveLength(3)
+  expect(lines.filter((line) => /\byour\b(?! child)/.test(line))).toEqual([])
+})
+
+it('breaks a sentence too long for a line before its last part', () => {
+  expect(inLines('The badger can nudge the ball to the hedgehog.')).toEqual(['The badger can nudge the ball', 'to the hedgehog.'])
+  expect(inLines('The pig and the goat park the car at the farm.')).toHaveLength(1)
 })
 
 it('writes a PDF whose table points at each of its parts', () => {

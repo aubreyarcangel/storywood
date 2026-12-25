@@ -6,7 +6,8 @@
   "label": "st mp",
   "spokenName": "Two sounds at the end.",
   "clearing": "short-vowels",
-  "example": "nest",
+  "example": "lamp",
+  "signPicture": "tall-lamp",
   "graphemes": [
     "s t",
     "n d",
@@ -874,14 +875,13 @@
     {
       "id": "end-blends-8",
       "approval": "approved",
-      "text": "The king has a red belt.",
+      "text": "The fox has a red belt.",
       "pattern": "end-blends",
       "patternWords": [
         "belt"
       ],
       "needs": [
         "short-vowels",
-        "ng",
         "end-blends"
       ],
       "trickyWords": [
@@ -891,17 +891,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "king",
+        "who": "fox",
         "relation": "has",
         "place": "red-belt"
       },
       "wrong": [
         {
-          "from": "king",
-          "to": "clown",
+          "from": "fox",
+          "to": "frog",
           "picture": {
             "kind": "scene",
-            "who": "clown",
+            "who": "frog",
             "relation": "has",
             "place": "red-belt"
           }
@@ -911,7 +911,7 @@
           "to": "black",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "fox",
             "relation": "has",
             "place": "black-belt"
           }
@@ -921,7 +921,7 @@
           "to": "cup",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "fox",
             "relation": "has",
             "place": "red-cup"
           }

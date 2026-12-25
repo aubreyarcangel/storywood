@@ -6,7 +6,8 @@
   "label": "fr cl",
   "spokenName": "Two sounds at the start.",
   "clearing": "short-vowels",
-  "example": "frog",
+  "example": "clock",
+  "signPicture": "clock",
   "graphemes": [
     "b l",
     "b r",

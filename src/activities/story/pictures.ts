@@ -20,6 +20,9 @@ export const pictureOf = (name: string): string | undefined =>
 /** The picture of a story's page, counting pages from 0. */
 export const pictureOfPage = (story: Story, page: number): string | undefined => pictureOf(`${story.id}-${page + 1}`)
 
+/** The small copy of a story's first page, for the shelf, where every finished story shows at once. */
+export const coverOf = (story: Story): string | undefined => files[`./pictures/${story.id}-1-small.webp`] ?? pictureOfPage(story, 0)
+
 /* Stand-ins for things whose picture is not made yet. They exist so the activity can be played, and are never final. */
 const STAND_INS: Record<string, string> = {
   badge: '📛',
@@ -31,7 +34,7 @@ const STAND_INS: Record<string, string> = {
   bell: '🔔',
   bells: '🔔',
   bird: '🐦',
-  boat: '🚣',
+  boat: '⛵',
   bone: '🦴',
   book: '📗',
   boot: '🥾',
@@ -95,7 +98,7 @@ const STAND_INS: Record<string, string> = {
   pig: '🐷',
   plum: '🟣',
   pond: '💧',
-  pool: '🏊',
+  pool: '💦',
   rabbit: '🐰',
   robe: '👘',
   robot: '🤖',
@@ -119,7 +122,7 @@ const STAND_INS: Record<string, string> = {
   socks: '🧦',
   spoon: '🥄',
   stork: '🕊️',
-  suit: '🤵',
+  suit: '🥼',
   sun: '☀️',
   tent: '⛺',
   tiger: '🐯',

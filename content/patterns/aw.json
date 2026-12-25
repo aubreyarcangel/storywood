@@ -546,15 +546,14 @@
     {
       "id": "aw-4",
       "approval": "approved",
-      "text": "The queen has a shawl.",
+      "text": "The goat has a shawl.",
       "pattern": "aw",
       "patternWords": [
         "shawl"
       ],
       "needs": [
         "sh",
-        "qu",
-        "ee",
+        "oa",
         "aw"
       ],
       "trickyWords": [
@@ -564,17 +563,17 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "queen",
+        "who": "goat",
         "relation": "has",
         "place": "shawl"
       },
       "wrong": [
         {
-          "from": "queen",
-          "to": "king",
+          "from": "goat",
+          "to": "hawk",
           "picture": {
             "kind": "scene",
-            "who": "king",
+            "who": "hawk",
             "relation": "has",
             "place": "shawl"
           }
@@ -584,7 +583,7 @@
           "to": "shell",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "goat",
             "relation": "has",
             "place": "shell"
           }
@@ -594,7 +593,7 @@
           "to": "shirt",
           "picture": {
             "kind": "scene",
-            "who": "queen",
+            "who": "goat",
             "relation": "has",
             "place": "shirt"
           }
@@ -882,15 +881,15 @@
     {
       "id": "aw-10",
       "approval": "approved",
-      "text": "The kid can draw a hawk.",
+      "text": "The fawn can draw a hawk.",
       "pattern": "aw",
       "patternWords": [
+        "fawn",
         "draw",
         "hawk"
       ],
       "needs": [
         "short-a",
-        "short-vowels",
         "start-blends",
         "aw"
       ],
@@ -900,15 +899,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "kid-can-draw-hawk"
+        "id": "fawn-can-draw-hawk"
       },
       "wrong": [
         {
-          "from": "kid",
-          "to": "king",
+          "from": "fawn",
+          "to": "fox",
           "picture": {
             "kind": "drawn",
-            "id": "king-can-draw-hawk"
+            "id": "fox-can-draw-hawk"
           }
         },
         {
@@ -916,7 +915,7 @@
           "to": "feed",
           "picture": {
             "kind": "drawn",
-            "id": "kid-can-feed-hawk"
+            "id": "fawn-can-feed-hawk"
           }
         },
         {
@@ -924,7 +923,7 @@
           "to": "house",
           "picture": {
             "kind": "drawn",
-            "id": "kid-can-draw-house"
+            "id": "fawn-can-draw-house"
           }
         }
       ]

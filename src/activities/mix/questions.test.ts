@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { patterns } from '../../content'
-import { alikeTo, LOOK_ALIKES } from '../../content/alike'
+import { alikeTo, LIKE_NO_OTHER, LOOK_ALIKES } from '../../content/alike'
 import { PATTERNS_IN_A_MIX } from '../../record'
 import { mixQuestions } from './questions'
 
@@ -22,6 +22,7 @@ test('six questions, one to find and one to spell from each pattern, never the s
 test('look-alikes are patterns there are, and go both ways', () => {
   const ids = patterns.map(({ id }) => id)
   for (const id of LOOK_ALIKES.flat()) expect(ids).toContain(id)
+  expect([...new Set(LOOK_ALIKES.flat()), ...LIKE_NO_OTHER].sort()).toEqual([...ids].sort())
   expect(alikeTo('ow')).toEqual(['o_e', 'oa', 'ou'])
   expect(alikeTo('ou')).toEqual(['ow'])
   expect(alikeTo('qu')).toEqual([])

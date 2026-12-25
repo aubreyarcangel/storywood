@@ -6,7 +6,8 @@
   "label": "e i o u",
   "spokenName": "Short e, i, o and u.",
   "clearing": "short-vowels",
-  "example": "pig",
+  "example": "bug",
+  "signPicture": "bug",
   "graphemes": [
     "e",
     "i",
@@ -117,7 +118,6 @@
     "hen",
     "pen",
     "ten",
-    "men",
     "net",
     "wet",
     "jet",
@@ -273,10 +273,10 @@
     {
       "word": "pig",
       "tiles": [
-        "g",
         "i",
-        "p",
-        "e"
+        "g",
+        "e",
+        "p"
       ]
     },
     {
