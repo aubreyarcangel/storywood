@@ -163,12 +163,12 @@ async function openBuilding(page: Page) {
     await page.getByRole('button', { name: 'Next' }).click()
   }
   await expect(page.locator('.word-tray .tile')).toHaveCount(6)
-  // They wait out a double tap first.
-  await page.waitForTimeout(600)
+  // They wait out a double tap first, and longer on a busy machine.
+  await arrived(page)
 }
 
 const tile = (page: Page, word: string) => page.locator('.word-tray .tile:not([data-gone])').filter({ hasText: new RegExp(`^${word}$`) })
-const extraTile = (page: Page) => page.locator('.word-tray .tile').filter({ hasText: /^(map|bag)$/ })
+const extraTile = (page: Page) => page.locator('.word-tray .tile').filter({ hasNotText: /^(The|cat|has|a|hat)$/ })
 
 test('a child builds a sentence, puts in the wrong word twice, and is shown the right one', async ({ page }) => {
   const voice = await giveVoice(page)
