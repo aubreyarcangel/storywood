@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react'
+import { line } from '../../content/lines'
 import type { Make, Pattern, Word } from '../../content/types'
 import { partsTaught } from '../../content/uses'
 import { HearButton } from '../../ui/HearButton'
@@ -40,11 +41,13 @@ interface ChangeProps extends TwoMovesFound {
 
 /** The word changes, and then its ending goes on. Only the right two tiles are here, and the next one is lit. */
 function ChangeScreen({ says, move, content, onDone }: ChangeProps) {
-  const { heard, unheard, ask } = usePrompt(says, false)
+  const [changed, setChanged] = useState(false)
+  // Asked again after the change, it is only what is still to do.
+  const { heard, unheard, ask } = usePrompt(changed ? [sayLine(line('chainAsk', move.word))] : says, false)
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} />
-      <TwoMoves move={move} tiles={[letterOf(move), endingOf(move)]} heard={heard} shown onMiss={() => void say(sayLine(content.first))} onMade={onDone} />
+      <TwoMoves move={move} tiles={[letterOf(move), endingOf(move)]} heard={heard} shown onMiss={() => void say(sayLine(content.first))} onChanged={() => setChanged(true)} onMade={onDone} />
     </div>
   )
 }

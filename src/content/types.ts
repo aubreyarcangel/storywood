@@ -153,7 +153,7 @@ export interface TwoMoves {
 /** A word that changes before its ending goes on: *hop*, *hopp*, *hopping*. */
 export interface TwoMoveWord {
   from: Word
-  /** What stands on the board between the two moves. It is never said. */
+  /** What stands on the board between the two moves. The voice never says it. */
   between: string
   word: Word
 }

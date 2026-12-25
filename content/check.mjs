@@ -143,6 +143,9 @@ function spareTiles(word, tiles) {
   return left;
 }
 
+/** Every order that a few tiles can lie in. */
+const anyOrder = (tiles) => (tiles.length < 2 ? [tiles] : tiles.flatMap((one) => anyOrder(tiles.filter((other) => other !== one)).map((rest) => [one, ...rest])));
+
 const taught = new Set('b c d f g h j k l m n p r s t v w x y z ll'.split(' '));
 for (const p of patterns) {
   // A pattern may teach a spelling's other sound too, such as the th of *this* (`th:dh`).
@@ -217,13 +220,13 @@ for (const p of patterns) {
     const letter = [...between].find((one, at) => one !== from[at]);
     expect(first?.trim(), `${p.id}: ${word} needs a line that says what to do first`);
     expect(p.words.includes(word) && hasParts(from), `${p.id}: ${from} to ${word} is not two words the lesson has`);
-    expect(letter && between.length >= from.length && changes(from, between) === 1, `${p.id}: ${from} to ${between} is not one letter put in`);
+    expect(letter && between.length >= from.length && changes(from, between) === 1, `${p.id}: ${from} to ${between} is not one letter put in or swapped`);
     expect(word.startsWith(between) && endings.includes(word.slice(between.length)), `${p.id}: ${between} and an ending on offer do not make ${word}`);
     expect(endings.length > 1 && !endings.includes(letter), `${p.id}: ${word} needs a wrong ending, and no ending that is its letter`);
     expect(!wrongWith(between), `${p.id}: ${word} shows ${between} on the way (${wrongWith(between)})`);
     // The tiles lie in any order.
     const tiles = [letter, ...endings];
-    const read = tiles.map((one) => [one, ...tiles.filter((other) => other !== one)]).map((row) => badInTiles('', '', row)).find(Boolean);
+    const read = anyOrder(tiles).map((row) => badInTiles('', '', row)).find(Boolean);
     expect(!read, `${p.id}: the tiles for ${word} can be read as ${read}`);
     const chained = p.chains.some(({ start, steps }) => steps.some((step, i) => step.word === word && (i ? steps[i - 1].word : start) === from));
     expect(chained, `${p.id}: no chain goes from ${from} to ${word}`);

@@ -629,6 +629,23 @@ test('an ending tried before the p is doubled goes back, and the voice says what
   expect((await voice.spoken()).join(' ')).not.toMatch(/hoping|hopped|hopp\b/)
 })
 
+test('the line that says what to do first stops once it is done', async ({ page }) => {
+  await page.addInitScript(() => {
+    const pause = HTMLMediaElement.prototype.pause
+    HTMLMediaElement.prototype.pause = function () {
+      document.documentElement.dataset.paused = this.src
+      pause.call(this)
+    }
+  })
+  const voice = await openTwoMoves(page)
+  await voice.hold(true)
+  await button(page, 'ing').click()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('First, double the last letter.')
+  await expect(page.locator('html')).not.toHaveAttribute('data-paused', /first-double/)
+  await button(page, 'p').click()
+  await expect(page.locator('html')).toHaveAttribute('data-paused', /first-double/)
+})
+
 test('both moves can be dragged, and a tile let go too soon goes back', async ({ page }) => {
   const voice = await openTwoMoves(page)
   const board = page.locator('[data-two-moves]')
@@ -659,10 +676,13 @@ test('the lesson makes hopping in two moves, and says what to do first to a chil
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('First, double the last letter.')
   await lit.click()
   await expect(lit).toHaveText('ing')
+  // Asked again now, it no longer asks for the p.
+  await button(page, 'Hear it again').click()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make hopping.')
   await lit.click()
   await expect.poll(voice.spoken).toContain('sit')
   expect(await voice.spoken()).toEqual([
-    'hop', 'Double the p, then add i, n, g.', 'First, double the last letter.', 'hopping', expect.stringMatching(/^One short vowel/), 'sit', ...((await voice.spoken()).slice(6)),
+    'hop', 'Double the p, then add i, n, g.', 'First, double the last letter.', 'Make hopping.', 'hopping', expect.stringMatching(/^One short vowel/), 'sit', ...((await voice.spoken()).slice(7)),
   ])
 })
 

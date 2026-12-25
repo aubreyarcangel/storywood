@@ -26,6 +26,11 @@ it('makes a word in two moves, with nothing to take off again', () => {
   ])
 })
 
+it('makes the same word in one move where the two are left out, as on the live site before a yes', () => {
+  const { twoMoves: _, ...pattern } = allPatterns.find(({ id }) => id === 'dbl')!
+  expect(makeTurns(pattern.teaching!.makes, pattern).map(({ does }) => does)).toEqual(['put', 'listen', 'take', 'put', 'listen', 'put', 'listen'])
+})
+
 it('fills a gap, and says the rule once when there are two words', () => {
   expect(turns('ou')).toEqual([
     ['put', 'Make cloud.', 'Drag the o and u into the gap.'],

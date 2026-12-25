@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type Ref } from 'react'
 import type { TwoMoveWord } from '../../content/types'
 import { Tile } from '../../ui/Tile'
+import { hush } from '../../voice/voice'
 import { textMove } from './chainMove'
 import { endingOf, letterOf, tryMove } from './twoMoves'
 
@@ -13,12 +14,13 @@ interface Props {
   /** In the lesson, where the next tile is always lit. */
   shown?: boolean
   onMiss: (why: 'early' | 'wrong') => void
+  onChanged?: () => void
   onMade: () => void
   board?: Ref<HTMLDivElement>
 }
 
 /** A board where the word changes first, and then its ending goes on. */
-export function TwoMoves({ move, tiles, heard, shown = false, onMiss, onMade, board }: Props) {
+export function TwoMoves({ move, tiles, heard, shown = false, onMiss, onChanged, onMade, board }: Props) {
   const [changed, setChanged] = useState(false)
   const [made, setMade] = useState(false)
   /** Counted again after the change, so that help with the first move does not go on into the second. */
@@ -30,6 +32,9 @@ export function TwoMoves({ move, tiles, heard, shown = false, onMiss, onMade, bo
     if (!heard || made || wrong.includes(tile)) return
     const does = tryMove(move, changed, tile)
     if (does === 'changes') {
+      // What to do first is done, and would now ask for one more p.
+      hush()
+      onChanged?.()
       setChanged(true)
       setMisses(0)
       setEarly(null)
