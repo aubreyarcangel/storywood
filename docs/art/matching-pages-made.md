@@ -1,0 +1,10 @@
+- the-tallest-stack-8.png — OpenAI ImageGen. Raised the stack to 13 pancakes with the mouse and grape on top and the giraffe alongside.
+- the-tallest-stack-5.png — OpenAI ImageGen. Shortened the stack to 13 pancakes, leaving the grape below the top.
+- the-big-elephant-photo-9.png — OpenAI ImageGen. Replaced six prints with nine showing the elephant, tufted tail and nine dark corners.
+- the-big-elephant-photo-10.png — OpenAI ImageGen. Restored nine prints and the tufted tail. After three tries the top-center print lacks a distinct bump and the center bump is faint.
+- the-big-elephant-photo-2.png — OpenAI ImageGen. Reduced the phone corner mark so the curve of the ear shows.
+- the-big-elephant-photo-4.png — OpenAI ImageGen. Darkened the small rounded mark at the lower right of the phone screen.
+- unpack-robot-5.png — OpenAI ImageGen. Placed four boxes and the bag beside the empty truck and unrolled the rug along the path.
+- unpack-robot-6.png — OpenAI ImageGen. Loaded all four boxes beside the blue bag as the robot sets down the rolled rug.
+- the-big-trade-7.png — OpenAI ImageGen. Moved the farmer and seated hare onto the wooden platform above the three stair treads facing the square cake.
+- shadows-on-the-tent-8.png — OpenAI ImageGen. Matched the cream rug and mustard stitching to adjacent pages while keeping the giraffe shadow.
