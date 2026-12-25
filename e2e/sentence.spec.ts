@@ -199,16 +199,18 @@ test('a child builds a sentence, puts in the wrong word twice, and is shown the 
   await expect(page.locator('.word-tray')).toHaveCount(0)
 })
 
-test('a double tap on "Back to reading" does not open the silly sentence again', async ({ page }) => {
-  await giveVoice(page)
-  await openBuilding(page)
-  await page.getByRole('button', { name: 'Make a silly sentence' }).click()
-  await tapTwice(page.getByRole('button', { name: 'Back to reading' }))
-  await expect(page.locator('.word-tray')).toBeVisible()
-  await page.waitForTimeout(600)
-  await expect(page.getByText('Who?')).toHaveCount(0)
-  await expect(page.locator('.word-tray')).toBeVisible()
-})
+for (const standStill of [false, true]) {
+  test(`a double tap on "Back to reading" does not open the silly sentence again${standStill ? ', also when the iPad stands still' : ''}`, async ({ page }) => {
+    await giveVoice(page)
+    await openBuilding(page)
+    await page.getByRole('button', { name: 'Make a silly sentence' }).click()
+    await tapTwice(page.getByRole('button', { name: 'Back to reading' }), { standStill })
+    await expect(page.locator('.word-tray')).toBeVisible()
+    await page.waitForTimeout(600)
+    await expect(page.getByText('Who?')).toHaveCount(0)
+    await expect(page.locator('.word-tray')).toBeVisible()
+  })
+}
 
 test('the first answer stands when a child makes a silly sentence before trying again', async ({ page }) => {
   await giveVoice(page)
