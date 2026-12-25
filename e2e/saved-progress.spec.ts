@@ -34,7 +34,7 @@ function busyRecord() {
 }
 
 const PLACES = [
-  '', 'children', 'grown-ups', 'treehouse', 'starting-check', 'sentences', 'sentences/sh', 'clearing/short-vowels',
+  '', 'children', 'grown-ups', 'treehouse', 'starting-check', 'letter-check', 'sentences', 'sentences/sh', 'clearing/short-vowels',
   'pattern/short-a', 'pattern/short-vowels', 'pattern/sh', 'pattern/a_e', 'check/short-a', 'check/ck', 'mix', 'words', 'words/sh', 'sheets', 'sheets/sh', 'story/the-cake', 'story/the-note',
 ]
 

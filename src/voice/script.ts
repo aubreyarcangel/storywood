@@ -1,5 +1,6 @@
 import { everySillyHalf } from '../activities/sentence/silly'
 import { buildLines } from '../content/building'
+import { letterCheckQuestions, letterStartLines, letterStartLive } from '../content/letter-start'
 import { allLetterLessons, firstLetterLine, letterLessonsLive, letterLines, type LetterLesson, soundOfLetter } from '../content/letters'
 import { checkLines, lessonLines, line, mixLines, sentenceLines, splittingLines } from '../content/lines'
 import { type Content, onLiveSite } from '../content/live'
@@ -82,8 +83,9 @@ const everything: Content = { patterns: allPatterns, sentences: allSentences, st
 /** The one list of what the voice says. The recorder, the test browsers' voice and the check that nothing is missing all use it. */
 export function fullScript(content = everything): Script {
   const letters = allLetterLessons.flatMap(saidInLetters)
-  const byContent = [...saidIn(content), ...letters]
-  const mustHave = new Set([...saidIn(onLiveSite(content)), ...(letterLessonsLive ? letters : []), ...shared()].map(clipKey))
+  const start = saidInLetterCheck()
+  const byContent = [...saidIn(content), ...letters, ...start]
+  const mustHave = new Set([...saidIn(onLiveSite(content)), ...(letterLessonsLive ? letters : []), ...(letterStartLive ? start : []), ...shared()].map(clipKey))
   return {
     all: onceEach([...byContent, ...shared(), ...writtenOut()]),
     mayWait: new Set(byContent.map(clipKey).filter((key) => !mustHave.has(key))),
@@ -127,6 +129,9 @@ function saidInLetters({ letters, lookBack, find, firsts, makes, read }: LetterL
     ...readings.flatMap((word) => [sayLine(line('yes', word)), sayLine(line('pairMiss', word))]),
   ]
 }
+
+/** Everything a child can hear in the letter check, besides the lines that every check has. */
+const saidInLetterCheck = (): Speech[] => [sayLine(letterStartLines.begin), sayLine(letterLines.tap), ...letterCheckQuestions.map(({ letter }) => saySound(soundOfLetter(letter)))]
 
 /** What is said when a tricky word comes back on a later day. */
 function trickyAgain(text: string): Speech[] {

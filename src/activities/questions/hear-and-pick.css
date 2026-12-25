@@ -32,3 +32,23 @@
 .word-choice:disabled {
   color: var(--on-paper-soft);
 }
+
+/* Andika's letters sit low in their line. */
+.word-choices[data-big] .word-choice {
+  min-height: clamp(8.5rem, 22vh, 11rem);
+  padding-bottom: 0.25em;
+  font-size: clamp(4.5rem, 13vh, 6.5rem);
+  line-height: 1;
+}
+
+/* A phone on its side has room for one row only. */
+@media (orientation: landscape) and (max-height: 30rem) {
+  .word-choices[data-big] {
+    grid-template-columns: repeat(4, minmax(0, 9rem));
+  }
+
+  .word-choices[data-big] .word-choice {
+    min-height: 6.5rem;
+    font-size: 3.25rem;
+  }
+}

@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { CheckActivity } from '../activities/check/CheckActivity'
+import { LetterCheck } from '../activities/letter-check/LetterCheck'
 import { LetterActivity } from '../activities/letters/LetterActivity'
 import { MixActivity } from '../activities/mix/MixActivity'
 import { PatternActivity } from '../activities/pattern/PatternActivity'
@@ -15,6 +16,7 @@ import { Children } from '../children/Children'
 import { GrownUps } from '../children/GrownUps'
 import { WhoIsReading } from '../children/WhoIsReading'
 import { findPattern, patterns } from '../content'
+import { showsLetterStart } from '../content/letter-start'
 import { findLetterLesson, letterCatalog } from '../content/letters'
 import { mixLines, showSheets, showsWordBook } from '../content/lines'
 import { Garden } from '../garden/Garden'
@@ -28,6 +30,7 @@ import { catalogShowing, gradesOn } from '../wood/grades'
 import { lanternSpot, type LanternSpot } from '../wood/lanternSpot'
 import { Wood } from '../wood/Wood'
 import { go, goInstead, hasNoAddress, type Route, useRoute } from './route'
+import { homeOf } from './home'
 import { catalog, saving, useSaving } from './saving'
 import { useToday } from './useToday'
 
@@ -97,7 +100,29 @@ export function App() {
   }
   const letters = route.place === 'letters' ? findLetterLesson(route.id) : undefined
   if (letters) return <LetterActivity key={letters.id} lesson={letters} report={saving.record} onLeave={() => go({ place: showsGarden ? 'letter-garden' : 'wood' })} />
-  if (route.place === 'starting-check') return <StartingCheck key={child?.id} {...activity} />
+  // Read again as they leave, because what the check has just saved can change where they belong.
+  const leaveCheck = () => go({ place: homeOf(saving.getState().current) })
+  if (route.place === 'letter-check' && showsLetterStart && child) {
+    return <LetterCheck key={child.id} report={saving.record} onLeave={leaveCheck} onWords={() => goInstead({ place: 'starting-check' })} />
+  }
+  if (route.place === 'starting-check') {
+    // Only a child with no pattern yet may turn out not to read. Whoever has begun stays with words.
+    const mayTurnToLetters = showsLetterStart && Object.keys(record.patterns).length === 0
+    const turnToLetters = () => {
+      saving.record({ type: 'letters chosen', learning: true })
+      goInstead({ place: Object.keys(record.letters?.found ?? {}).length > 0 ? 'letter-garden' : 'letter-check' })
+    }
+    const leaveLetters = () => saving.record({ type: 'letters chosen', learning: false })
+    return (
+      <StartingCheck
+        key={child?.id}
+        {...activity}
+        onLeave={leaveCheck}
+        onTooSoon={mayTurnToLetters ? turnToLetters : undefined}
+        onReads={record.letters?.chosen?.learning ? leaveLetters : undefined}
+      />
+    )
+  }
   if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />
   if (route.place === 'sheets' && showSheets) return <ReadingSheets pattern={route.id === undefined ? undefined : findPattern(route.id)} onGo={go} />
   // A new device asks who is reading before it shows a wood.

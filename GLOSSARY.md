@@ -64,6 +64,11 @@ A few questions, answered once by tapping, that find where a new child begins. T
 known.
 _Avoid_: Placement test, assessment
 
+**Letter check**:
+A few letters to find by sound, for a child who does not read yet. It says which letter lesson comes first, or that the child is ready for
+the starting check.
+_Avoid_: Letter test, ABC quiz
+
 **Check**:
 A few questions on a met pattern, on a later day than it was last practiced.
 _Avoid_: Quiz, test, review
