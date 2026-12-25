@@ -3,7 +3,7 @@
 **82 patterns, and each is one lesson. The owner approved this list on 2026-12-24**, in place of an earlier one of 55. It goes from short
 words to the end of second grade. Why 82, and what it asks of the app, is in `docs/research/how-many-lessons.md`.
 
-Patterns 1 to 12 are live and in `content/patterns/`. They keep their numbers. 2a to 2d come before 2, which mixes them, and are 1.2 to 1.8 in their files' `order`. The rest have no words yet.
+Patterns 1 to 54 are in `content/patterns/`, and `npm run drafts` says which are live. They keep their numbers. 2a to 2d come before 2, which mixes them, and are 1.2 to 1.8 in their files' `order`. The rest are not in the app yet.
 
 **The rule for a new one:** a lesson teaches one new thing, and has enough words to practice it. Spellings share a lesson only when the
 place in the word says which to use, when the move is the same, or when one is rare and has a partner with the same sound.
