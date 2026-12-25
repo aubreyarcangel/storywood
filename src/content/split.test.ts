@@ -1,7 +1,8 @@
-import { expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { allPatterns } from './patterns'
 import { VOWEL_SOUNDS } from './sounds'
-import { beatStarts, halvesOf, partsSaid, placesToTry } from './split'
+import { beatStarts, halvesOf, halvesToSpell, partsSaid, placesToTry } from './split'
+import { spelled } from './spellings'
 import { word } from './word'
 
 const textOf = (written: string) => halvesOf(word(written)).map(({ from, to }) => word(written).text.slice(from, to))
@@ -42,4 +43,23 @@ it.each(allPatterns.flatMap(({ splitting }) => splitting?.words ?? []).map(({ wo
   for (const [i, from] of starts.entries()) {
     expect(long.parts.slice(from, starts[i + 1]).filter(({ sound }) => VOWEL_SOUNDS.has(sound))).toHaveLength(1)
   }
+})
+
+describe('spelling a long word one beat at a time', () => {
+  const pattern = allPatterns.find(({ id }) => id === 'un')!
+  const sides = (text: string, one = pattern) => halvesToSpell(spelled(text), one)?.map(({ from, to }) => text.slice(from, to))
+
+  it('uses the two sides that the child takes the word apart into', () => {
+    expect(sides('unlock')).toEqual(['un', 'lock'])
+    expect(sides('dislike')).toEqual(['dis', 'like'])
+    // Every word this lesson asks for.
+    expect(pattern.spelling.filter(({ word }) => !halvesToSpell(word, pattern))).toEqual([])
+  })
+
+  it('leaves alone a word that the lesson does not take apart, and other lessons', () => {
+    expect(sides('lock')).toBeUndefined()
+    expect(sides('unlocked')).toBeUndefined()
+    expect(sides('unlock', { ...pattern, spellsByBeats: false })).toBeUndefined()
+    expect(sides('unlock', { ...pattern, splitting: undefined })).toBeUndefined()
+  })
 })

@@ -74,6 +74,8 @@ export interface Pattern {
   teaching?: Teaching | undefined
   /** Long words to take apart. Missing in a pattern that has none, or where the owner has not approved it yet. */
   splitting?: Splitting | undefined
+  /** The words of `splitting` are spelled one beat at a time. */
+  spellsByBeats?: boolean
   /** Words to spell, with their tiles in the order they are laid out. */
   spelling: readonly SpellingWord[]
   /** The sentence that ends the activity. */

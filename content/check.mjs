@@ -285,6 +285,19 @@ for (const word of new Set(spelled)) {
   const start = wrongStart(word);
   expect(start === keptStarts[word], start ? `spelling ${word} shows ${start} on the way` : `${word} no longer needs its place in keptStarts`);
 }
+// A word spelled one beat at a time has a gap between its beats, so the second is read by itself while it grows.
+const byBeats = load('spelling-by-beats.json');
+for (const id of byBeats.lessons) {
+  const p = patterns.find((one) => one.id === id);
+  expect(p?.splitting, `spelling-by-beats.json: ${id} has no words that come apart`);
+  const apart = p?.splitting?.groups.flatMap((group) => group.words) ?? [];
+  for (const { word } of p?.spelling ?? []) {
+    if (!apart.includes(word)) continue;
+    const [, second] = halvesOf(word);
+    const start = wrongStart(second);
+    expect(!start, `${id}: spelling ${word} by its beats shows ${start} after the gap`);
+  }
+}
 for (const word of Object.keys(keptStarts)) expect(spelled.includes(word), `${word} is in keptStarts, but nobody spells it`);
 
 // A tricky word that comes back. Its odd letters are the point, so the letter that would spell one by ear is not a fair wrong tile.

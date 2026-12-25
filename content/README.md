@@ -52,6 +52,9 @@ Everything a child reads or hears about words and sentences. `node content/check
   live site has the lesson without it. It lists the words a child takes apart, in `groups` that share a `hint`, which a child who tapped another place hears.
   Where a word comes apart is written in `words.json`: at its bar, or else at its one slash. A word with neither, or with two slashes and no bar, cannot be
   listed. Read each half by itself too, because a child sees and hears it: is it kind? The example is shown first, then three others are asked.
+- `spelling-by-beats.json` lists the `lessons` where a long word is spelled one beat at a time, and holds what the voice says before each beat. Only words
+  listed under `splitting` are, and the beats are the same two sides. The second beat stands after a gap, so the check reads it by itself too as it grows.
+  Until the file is `approved`, the live site asks for the whole word.
 - `pieces.json`: who and where the pictures and silly sentences can use. A place lists who may be in it or on it. What is not
   listed is not allowed. `"silly": false` keeps a piece out of silly sentences. `every-silly-sentence.md` lists all of those.
 - `build-sentences.json`: what the voice says when a child builds a sentence from tiles, and the words that keep a sentence from being built.

@@ -32,5 +32,6 @@ function withoutDraftParts(pattern: Pattern): Pattern {
     closeWords: isApproved(closeWords) ? closeWords : { ...closeWords, sets: [] },
     teaching: teaching && isApproved(teaching) && isLive('lesson-lines.json') ? teaching : undefined,
     splitting: splitting && isApproved(splitting) && isLive('splitting-lines.json') ? splitting : undefined,
+    spellsByBeats: pattern.spellsByBeats && isLive('spelling-by-beats.json'),
   }
 }

@@ -1,13 +1,13 @@
 import { everySillyHalf } from '../activities/sentence/silly'
 import { buildLines } from '../content/building'
-import { checkLines, lessonLines, line, mixLines, sentenceLines, splittingLines } from '../content/lines'
+import { beatLines, checkLines, lessonLines, line, mixLines, sentenceLines, splittingLines } from '../content/lines'
 import { type Content, onLiveSite } from '../content/live'
 import { explained, wordsToShow } from '../content/meanings'
 import { allPatterns, allSentences } from '../content/patterns'
 import { allPieces } from '../content/pieces'
 import { SOUNDS, type SoundId } from '../content/sounds'
 import { allTrickyWords, everyWord, spelled, trickyWord } from '../content/spellings'
-import { halvesOf, partsSaid } from '../content/split'
+import { halvesOf, halvesToSpell, partsSaid } from '../content/split'
 import { allStories, lines as storyLines } from '../content/stories'
 import { wordsIn } from '../content/story'
 import { allTrickyWordPractice } from '../content/tricky-word-practice'
@@ -61,6 +61,10 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
           ...split.flatMap(halvesOf).map(({ word, sounds }) => (word ? sayWord(word) : sayBeat(sounds))),
         ]
       : []),
+    ...spelled.flatMap((word) => {
+      const halves = halvesToSpell(word, pattern)
+      return halves ? [sayLine(beatLines.first), sayLine(beatLines.next), ...halves.map(({ sounds }) => saySmooth(sounds))] : []
+    }),
     ...words.map(smoothly),
     ...(pattern.otherSound?.words.map(({ firstTry }) => saySmooth(firstTry)) ?? []),
     ...words.flatMap((word) => word.parts.map((part) => saySound(part.sound))),

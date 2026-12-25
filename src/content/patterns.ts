@@ -1,4 +1,5 @@
 /** Reads `content/patterns/*.json`, and refuses to start the app on a word or sound that does not exist. */
+import byBeats from '../../content/spelling-by-beats.json'
 import { patternFiles } from './pattern-files'
 import { SOUNDS, VOWEL_SOUNDS, type SoundId } from './sounds'
 import { CLEARINGS, GRADES, type Approval, type Pattern, type Picture, type Make, type Sentence, type Teaching, type TwoTries, type Word } from './types'
@@ -123,6 +124,7 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
       words: pattern.splitting.groups.flatMap(({ hint, words }) => words.map((text) => ({ word: spelled(text), hint }))),
     },
   }),
+  ...(byBeats.lessons.includes(pattern.id) && { spellsByBeats: true }),
   chains: pattern.chains.map(({ start, steps }) => ({
     start: spelled(start),
     steps: steps.map(({ word, decoy }) => ({ word: spelled(word), decoy })),

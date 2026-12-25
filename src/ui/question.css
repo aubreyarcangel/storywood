@@ -206,11 +206,12 @@
 }
 
 /* A long word gets smaller letters, so that the board stays on the screen: jumping, training. */
-/* `MakeStep` and `ChainQuestion` count for themselves, because one tile can hold more than one letter. So does `SplitQuestion`, to leave
-   room to come apart. */
+/* `MakeStep` and `ChainQuestion` count for themselves, because one tile can hold more than one letter. So do `SplitQuestion` and
+   `SpellingQuestion`, to leave room between two beats. */
 .board:has(> :nth-child(6)),
 .board[data-does='take'],
 .board[data-counted],
+.board[data-beats],
 .board.comes-apart {
   --count: 6;
   font-size: min(var(--size), (100vw - 3.5rem - var(--count) * var(--gap)) / (var(--count) * 1.2));
@@ -293,7 +294,8 @@
   transition: margin 320ms ease-out;
 }
 
-.comes-apart[data-made] .board-letter[data-second] {
+.comes-apart[data-made] .board-letter[data-second],
+.board[data-beats] .board-letter[data-second] {
   margin-left: 0.6em;
 }
 

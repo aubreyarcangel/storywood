@@ -10,6 +10,7 @@ const content = new Map(
     .filter((file) => file.endsWith('.json'))
     .map((file) => [file.replaceAll('\\', '/'), JSON.parse(readFileSync(join(folder, file), 'utf8')) as Written]),
 )
+const byBeats = (content.get('spelling-by-beats.json') as { lessons: string[] }).lessons
 const inside = (part: string) => [...content].filter(([file]) => file.startsWith(part) && file !== 'stories/lines.json')
 const patternFiles = inside('patterns/').sort(([, a], [, b]) => a.order! - b.order!)
 const storyFiles = inside('stories/')
@@ -26,8 +27,8 @@ async function open(changes: Changes, showDrafts = false) {
   vi.resetModules()
   vi.stubGlobal('__SHOW_DRAFTS__', showDrafts)
   for (const [file, change] of Object.entries(changes)) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), ...change } }))
-  const [index, { stories }, lines, building, meanings, practice] = await Promise.all([
-    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'),
+  const [index, { stories }, lines, building, meanings, practice, optional] = await Promise.all([
+    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'), import('./optional'),
   ])
   for (const file of Object.keys(changes)) vi.doUnmock(join(folder, file))
   // Whether the patterns shown still have this part, where any of them was written with it.
@@ -39,6 +40,8 @@ async function open(changes: Changes, showDrafts = false) {
     'tricky-word-practice.json': practice.allTrickyWordPractice.some(({ tricky }) => practice.practiceFor(tricky.word.text)),
     'lesson-lines.json': keeps('teaching'),
     'splitting-lines.json': keeps('splitting'),
+    // While none of its lessons is live, nothing on the live site can tell.
+    'spelling-by-beats.json': index.patterns.some(({ id }) => byBeats.includes(id)) ? index.patterns.some((one) => one.spellsByBeats) : optional.isShown('spelling-by-beats.json'),
     'mix-lines.json': lines.mixLines !== undefined,
     'reading-sheets.json': lines.showSheets,
     'word-book-lines.json': lines.showsWordBook,
@@ -102,6 +105,12 @@ describe('the live site and the report on drafts', () => {
     expect(site).toEqual(expect.arrayContaining(leftOut))
     expect(site).toEqual(reported(changes))
   })
+})
+
+it.each(['draft', 'approved'])('spells a long word by its beats on the live site only once that is approved (%s)', async (approval) => {
+  const ready = Object.fromEntries(patternFiles.map(([file]) => [file, { approval: 'approved', waitsFor: undefined }]))
+  const { index } = await open({ ...ready, 'spelling-by-beats.json': { approval } })
+  expect(index.patterns.filter(({ spellsByBeats }) => spellsByBeats).map(({ id }) => id)).toEqual(approval === 'approved' ? byBeats : [])
 })
 
 it('shows every draft away from the live site', async () => {

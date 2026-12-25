@@ -1,0 +1,9 @@
+{
+  "approval": "draft",
+  "note": "What the voice says when a child spells a long word one beat at a time: \"Spell unlock.\" \"First,\" \"un\", and then \"Now,\" \"lock\". The beats are the ones the child takes the word apart into. \"lessons\" holds the patterns that spell this way, and in them only the words listed under \"splitting\" do. The live site asks for the whole word until this is approved.",
+  "first": "First,",
+  "next": "Now,",
+  "lessons": [
+    "un"
+  ]
+}

@@ -5,8 +5,9 @@ import type { SplitWord } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { usePrompt } from '../../ui/usePrompt'
 import { useWobble } from '../../ui/useWobble'
-import { sayBeat, sayLine, saySound, sayWord, type Speech } from '../../voice/speech'
-import { canSay, say, type Heard } from '../../voice/voice'
+import { sayLine, sayWord } from '../../voice/speech'
+import { say, type Heard } from '../../voice/voice'
+import { sayHalf } from './half'
 import type { QuestionProps } from './types'
 
 interface Props extends QuestionProps {
@@ -29,7 +30,7 @@ export function SplitQuestion({ split: { word, hint }, shown = false, onAnswer, 
   async function sayHalves(): Promise<Heard> {
     for (const half of halves) {
       setSounding(half)
-      const result = await say(...speechOf(half))
+      const result = await say(...sayHalf(half))
       if (result === 'cut') return result
     }
     setSounding(null)
@@ -98,11 +99,4 @@ export function SplitQuestion({ split: { word, hint }, shown = false, onAnswer, 
 /** Between two letters. `bounced` is the number of the miss, when it was the last one tried. */
 function Place({ bounced, ...button }: ComponentProps<'button'> & { bounced: number }) {
   return <button {...button} ref={useWobble(bounced)} type="button" className="split-place" data-bounced={bounced > 0 || undefined} />
-}
-
-/** A side that is a word is said as that word. A beat with no recording is sounded out. */
-function speechOf({ word, sounds }: Half): Speech[] {
-  if (word) return [sayWord(word)]
-  const beat = sayBeat(sounds)
-  return canSay(beat) ? [beat] : sounds.map(saySound).filter(canSay)
 }
