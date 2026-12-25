@@ -4,7 +4,9 @@ For an agent that did not write the content. Go through every item, and report w
 not check. `npm run check` catches part of this and proves none of it.
 
 1. **It fits Storywood.** Hold every word, wrong answer, tile, spoken line and picture to each line of `docs/what-storywood-is.md`. Then go
-   through "Read it through" in `content/README.md` again, with fresh eyes. Print every word a wrong tile or spare letter can make, and read those too.
+   through "Read it through" in `content/README.md` again, with fresh eyes. Run `npm run trays`, which prints every word that new or changed spelling tiles
+   can build, and read them all, long trays included. Whoever chose the letters does not do this read. A letter that replaces a bad one gets it too.
+   When nothing is left to change, `npm run trays -- --read` records it, and `npm run check` stops until then.
 2. **One right answer.** No wrong tile sounds right: after an *s*, *b* sounds like *p*. A word that its own tiles can spell another
    way by ear, such as *purse*, is read and not spelled. No wrong picture also fits the sentence: a dog that hugs a cat behind a tree has found it, a cub singing with its arms wide looks like it is stretching, a moth is a bug too, friends who sing beside a train wait for it,
    a goat always has a beard, and children call one animal *it*. No wrong

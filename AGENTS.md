@@ -34,7 +34,9 @@ A batch is a set of lessons, stories or pictures. Finish one example first, and 
 Make the rest after the owner's yes.
 
 - **Finish a set before starting the next.** A set is finished when its words, voice and pictures are joined into the shared branch. Until then, help finish it.
-- **When a rule changes, pause the work it touches.** Write the change in the repository once, then start again from there.
+- **When a rule changes or a check gets wider, pause the work it touches.** Write the change in the repository once, run it over everything, live
+  lessons included, and fix what it finds. Then ask the owner once, with the finished list.
+- **Start from the newest version.** Before your first change, merge the version that is being tested for the next update, or the default branch if there is none.
 - **Give counts and lists from finished, pushed work.** A pull request whose pictures are still being made is a draft, with "x of y made" in its title.
 
 ## Before the owner reads new content
@@ -48,11 +50,14 @@ Make the rest after the owner's yes.
 ## Before a merge
 
 - The owner said yes to this pull request.
+- The content is finished before the full run starts: every question to the owner is answered, and every review is done with its fixes in. Until then, run
+  `npm run check` and only the browser tests your change touches.
 - The `code-review` skill has covered the whole branch. Each finding is fixed, or listed in the pull request with the reason.
 - An agent that did not write it went through `docs/screen-review.md`, if a screen, a sound or a test changed.
 - If anything a child uses changed, an agent played the finished update from start to finish as a child would: a careful one, one who often misses, one who taps
   everything twice, and one who comes back the next day with saved progress. Every serious bug is fixed and played again.
 - The `pr` skill wrote the description, with screenshots of anything a person will see change.
+- The ask gives the owner three things to try on an iPad, from `docs/try-on-ipad.md`.
 - `npm run ready` passed on your own machine on the last commit, every device and Safari's engine included, and the description says so in this
   line: `Full run: 1a2b3c4d, 570 passed, 35 skipped, 0 failed`. No merge without it: GitHub no longer plays the app, so nothing else would notice.
   Only a pull request that `check.yml` ignores, such as one under `docs/` alone, needs neither this nor `check`.
