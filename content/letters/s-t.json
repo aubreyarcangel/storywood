@@ -20,10 +20,11 @@
     { "word": "sock", "choices": ["s", "m", "t"] },
     { "word": "tent", "choices": ["m", "t", "s"] },
     { "word": "moon", "choices": ["t", "s", "m"] },
-    { "word": "seal", "choices": ["m", "s", "t"] }
+    { "word": "seal", "choices": ["m", "s", "t"] },
+    { "word": "turtle", "choices": ["t", "m", "s"] }
   ],
   "makes": [
-    { "word": "mat", "at": 2, "line": "Drag the t to the end." },
+    { "word": "at", "at": 1, "line": "Drag the t to the end." },
     { "word": "sat", "at": 0, "line": "Drag the s to the start." }
   ],
   "read": [{ "word": "mat", "pictures": ["map", "mat", "hat"] }]

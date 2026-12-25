@@ -18,7 +18,7 @@ way in come after that. Until then `#/letters/s-t` opens the lesson wherever dra
 2. Meet each new letter: an animal in its shape, its name once, and its sound.
 3. Hear a sound and find its letter. Then hear a word and find the letter it starts with.
 4. Put the new letter into a word, and hear it sounded out.
-5. Read a word that the voice does not say, and tap its picture. One wrong picture starts with the same letter, so the first letter is not enough.
+5. Hear the names of three pictures. Then read a word that the voice does not say and that was not made a moment ago, and tap its picture. One wrong picture starts with the same letter, so the first letter is not enough.
 
 A miss says the sound of the letter the child chose and then the right one. The question comes back once, after the others.
 
@@ -30,4 +30,4 @@ A miss says the sound of the letter the child chose and then the right one. The 
 - `src/content/letters.test.ts` holds what a machine can check.
 
 **Evidence.** Why letters with sounds, why two at a time and why an animal in the letter's shape is in `docs/research/letter-sounds.md`. That there are twelve lessons,
-seven steps and four questions in each is judgement.
+the number of steps and questions is judgement.

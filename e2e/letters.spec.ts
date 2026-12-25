@@ -5,7 +5,7 @@ import { button } from './play'
 import { expectReadable } from './readable'
 import { tapEverythingTwice } from './tapTwice'
 
-const STARTS: Record<string, string> = { sock: 's', tent: 't', moon: 'm', seal: 's' }
+const STARTS: Record<string, string> = { sock: 's', tent: 't', moon: 'm', seal: 's', turtle: 't' }
 
 /** Plays the lesson on s and t by listening, and misses each question first if told to. */
 async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss = false, look }: { miss?: boolean; look?: (name: string) => Promise<void> } = {}) {
@@ -27,6 +27,8 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
         await hinted.click()
       }
       await page.waitForTimeout(40)
+    } else if (await screen.locator('.naming').isVisible()) {
+      await page.waitForTimeout(20)
     } else {
       // Waits for a question that has not been answered yet, and works out its answer from what was said.
       let right = ''
@@ -34,7 +36,7 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
         .poll(async () => {
           const all = await spoken()
           const asks = all.flatMap((said, i) => {
-            const word = /^Which letter does (\w+) start with\?$/.exec(said)?.[1]
+            const word = /^What sound does (\w+) start with\? Tap the letter\.$/.exec(said)?.[1]
             if (word) return STARTS[word]!
             if (said === 'Read the word. Then tap its picture.') return 'mat'
             return said === 'Tap the letter that says' && all[i + 1] ? all[i + 1]!.replaceAll('/', '') : []
@@ -62,7 +64,7 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
   throw new Error('The lesson never ended')
 }
 
-// The lesson has fourteen questions, and each waits for its screen to hold still.
+// The lesson has twelve questions, and each waits for its screen to hold still.
 test.setTimeout(90_000)
 
 test('a child plays the lesson on s and t to the end', async ({ page }, info) => {
@@ -99,9 +101,11 @@ test('a letter that is missed is shown, said, and asked once more', async ({ pag
   const said = await voice.spoken()
   expect(said.join(' ')).toContain('That one says /a/ Listen. /m/')
   expect(said).toContain('That one is map. Listen.')
-  // Two, four and four questions, and each twice.
+  // Every picture has its name before there is a word to read.
+  expect(said.join(' ')).toContain('map mat hat Read the word.')
+  // Two, four and five questions, and each twice.
   expect(said.filter((one) => one === 'Tap the letter that says')).toHaveLength(12)
-  expect(said.filter((one) => one.startsWith('Which letter'))).toHaveLength(8)
+  expect(said.filter((one) => one.startsWith('What sound'))).toHaveLength(10)
 })
 
 test('a child who taps everything twice gets through the lesson on s and t', async ({ page }) => {

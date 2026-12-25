@@ -3,6 +3,6 @@
   "note": "What the voice says in every letter lesson. A letter's sound follows \"tap\" and \"yes\".",
   "tap": "Tap the letter that says",
   "yes": "Yes!",
-  "first": "Which letter does {word} start with?",
+  "first": "What sound does {word} start with? Tap the letter.",
   "read": "Read the word. Then tap its picture."
 }

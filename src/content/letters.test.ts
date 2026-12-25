@@ -28,7 +28,7 @@ describe.each(allLetterLessons)('the letter lesson $id', ({ letters, lookBack, f
   it('names the letter it teaches or asks for', () => {
     for (const { letter, line } of letters) expect(line).toMatch(new RegExp(`^This is ${letter}\\. It says `))
     for (const { word, at, line } of makes) expect(line).toMatch(new RegExp(`^Drag the ${word.text[at]} to the ${at === 0 ? 'start' : 'end'}\\.$`))
-    for (const { word } of firsts) expect(firstLetterLine(word)).toBe(`Which letter does ${word.text} start with?`)
+    for (const { word } of firsts) expect(firstLetterLine(word)).toBe(`What sound does ${word.text} start with? Tap the letter.`)
   })
 
   // "ship" starts with s and not with its sound, and "ice" starts with a sound that i is not taught with.
@@ -43,6 +43,12 @@ describe.each(allLetterLessons)('the letter lesson $id', ({ letters, lookBack, f
     }
     // A picture that starts like the word cannot be ruled out by its first letter alone.
     for (const { word, pictures } of read) expect(pictures.filter(({ text }) => text[0] === word.text[0]).length).toBeGreaterThan(1)
+  })
+
+  // A child who has just heard a word can say it from memory.
+  it('has the child read a word they did not make a moment ago', () => {
+    const made = makes.map(({ word }) => word.text)
+    expect(read.filter(({ word }) => made.includes(word.text))).toEqual([])
   })
 
   it('has every picture', () => {
