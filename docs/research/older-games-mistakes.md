@@ -265,3 +265,4 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A miss in the first beat of a long word used up the lesson's rule, so a miss on the l and e of *puzzle* got none | `pattern.spec.ts`, with a miss in each beat |
 | Help with a wrong letter went on after the right one was there, and asked for a letter already doubled | `pattern.spec.ts` |
 | The letters of one beat and a spare one built a slur (*pad* and a *j*), though the tray of the whole word passed | `builtInBeat` in `kind-words.mjs` |
+| A child who missed the first letter of a beat and corrected it fast never heard which beat to spell | `pattern.spec.ts` |

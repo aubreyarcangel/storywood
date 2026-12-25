@@ -15,7 +15,7 @@ interface Miss {
   tried: string
   /** Its turn comes later in the word. Only in spelling, where a tile can be tried again. */
   comesLater?: boolean
-  /** The first miss on this question, or in this beat. The rule is said only then. */
+  /** The rule has not been said yet for this question. It is said once. */
   first: boolean
   /** The word is being spelled one beat at a time. A rule that only tells a child to look for a beat is not said then: the voice has just named it. */
   byBeats?: boolean

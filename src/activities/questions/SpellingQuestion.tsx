@@ -30,7 +30,9 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
   const secondAt = halves?.[1].from
   const [spelling, setSpelling] = useState(() => startSpelling(word.text, tiles, secondAt === undefined ? beatStarts(word) : [secondAt]))
   const [justMissed, setJustMissed] = useState<number | null>(null)
-  const helping = useRef(false)
+  /** The help being said, by its number, or 0 when there is none. */
+  const helping = useRef(0)
+  const ruleSaid = useRef(false)
   const board = useRef<HTMLDivElement>(null)
   const spelled = isSpelled(spelling)
   const onSecond = secondAt !== undefined && spelling.landed.length >= secondAt
@@ -48,16 +50,23 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
       if (after.misses === 1) onAnswer?.('missed')
       const at = spelling.landed.length
       const tried = tiles[tile]!
-      const why = pattern ? whyNot({ pattern, word, at, tried, comesLater: word.text.includes(tried, at + 1), first: after.missesInBeat === 1, byBeats: !!halves }) : []
-      helping.current = true
-      // Cut short means that something else speaks now, which may be help with the next miss.
-      if ((await say(...why, sayLine(line('listen')), ...(half ? soundsOfHalf(half) : soundsOf(word)))) !== 'cut') helping.current = false
+      const why = pattern ? whyNot({ pattern, word, at, tried, comesLater: word.text.includes(tried, at + 1), first: !ruleSaid.current, byBeats: !!halves }) : []
+      if (why.some((one) => 'text' in one && one.text === pattern?.teaching?.hint)) ruleSaid.current = true
+      const mine = after.misses
+      helping.current = mine
+      await say(...why, sayLine(line('listen')), ...(half ? soundsOfHalf(half) : soundsOf(word)))
+      // Help with the next miss may have cut it short.
+      if (helping.current === mine) helping.current = 0
       return
     }
     setJustMissed(null)
     // Help for a letter that is there now would send the child looking for another.
-    if (helping.current) hush()
-    helping.current = false
+    if (helping.current) {
+      hush()
+      // The miss may have cut the beat's own name short, so it is said again.
+      if (half) sayLater(sayHalf(half), PAUSE_MS)
+    }
+    helping.current = 0
     if (halves && after.landed.length === secondAt) {
       sayLater([sayLine(beatLines.next), ...sayHalf(halves[1])], PAUSE_MS)
     }
@@ -68,14 +77,9 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
     if ((await sayYes(word, board.current, 'cheer')) !== 'cut') onDone()
   }
 
-  function askAgain() {
-    helping.current = false
-    ask()
-  }
-
   return (
     <div className="question">
-      <HearButton onHear={askAgain} unheard={unheard} disabled={spelled} />
+      <HearButton onHear={ask} unheard={unheard} disabled={spelled} />
       <div
         ref={board}
         className="board reading"

@@ -562,11 +562,21 @@ test("a wrong letter among the pattern's own brings its rule into a word spelled
   await arrived(page)
   const word = /^Spell (\w+)le\.$/.exec((await voice.spoken()).find((one) => one.startsWith('Spell '))!)![1]!
   const tile = (letter: string) => page.locator('.tile:not([data-gone])', { hasText: letter }).first()
-  // A miss in the first beat, too. It must not use up the rule for the second.
+  // Misses that the rule does not explain, one in each beat. They must not use it up.
   await tile('e').click()
-  for (const letter of word) await tile(letter).click()
+  for (const letter of word.slice(0, -1)) await tile(letter).click()
   await tile('e').click()
-  await expect.poll(voice.spoken).toContain('At the end of a longer word, l and e can say ul.')
+  await tile(word.at(-1)!).click()
+  const rule = 'At the end of a longer word, l and e can say ul.'
+  expect(await voice.spoken()).not.toContain(rule)
+  await tile('e').click()
+  await expect.poll(voice.spoken).toContain(rule)
+  // And once is enough.
+  await expect.poll(async () => (await voice.spoken()).at(-2)).toMatch(/^\//)
+  await tile('l').click()
+  await page.locator('.tile:not([data-gone])').filter({ hasNotText: 'e' }).first().click()
+  await expect.poll(async () => (await voice.spoken()).slice(-6)).toContain('That one says')
+  expect((await voice.spoken()).filter((one) => one === rule)).toHaveLength(1)
 })
 
 test('help with a letter stops once that letter is there', async ({ page }) => {
@@ -574,13 +584,13 @@ test('help with a letter stops once that letter is there', async ({ page }) => {
   await voice.hold(true)
   await tile('l').click()
   await expect.poll(() => said(1)).toEqual(['That one says'])
-  const before = (await voice.spoken()).length
   await tile('u').click()
   await expect(board('u')).toBeVisible()
   await voice.hold(false)
-  await page.waitForTimeout(500)
-  // Nothing more of it: no "Listen.", and no sounding out.
-  expect(await voice.spoken()).toHaveLength(before)
+  // Nothing more of it: no "Listen.", and no sounding out. Only the beat, which the miss may have cut short.
+  await expect.poll(() => said(2)).toEqual(['That one says', 'the beat u n'])
+  await page.waitForTimeout(300)
+  expect(await said(2)).toEqual(['That one says', 'the beat u n'])
 })
 
 test('a fast child is not held up between two beats, and a wrong letter there is not talked over', async ({ page }) => {
