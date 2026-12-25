@@ -1,7 +1,6 @@
 {
   "id": "start3",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 31,
   "grade": "1",
   "label": "str spl",
@@ -634,10 +633,10 @@
       "wrong": [
         {
           "from": "bug",
-          "to": "bee",
+          "to": "snail",
           "picture": {
             "kind": "scene",
-            "who": "bee",
+            "who": "snail",
             "relation": "on",
             "place": "string"
           }

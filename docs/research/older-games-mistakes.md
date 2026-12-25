@@ -119,6 +119,10 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A red bulb on a sign looked like a warning light, and red and white candy and a striped straw looked like Christmas | "Pictures match the words" in `docs/content-review.md` |
 | Letters could run off a sign, because the test worked from guessed letter widths | "every lesson name fits its sign" in `e2e/ipad.spec.ts` measures them |
 | A new lesson was left out of the recordings and checks, because it was not on the list of patterns | `content.test.ts` |
+| An animal was drawn with the wrong hands or tail: a donkey with fists, and one with two tails | **content** 5 |
+| A thing an animal held was broken, with bits floating by it, and a picture's edge cut off an ear | **content** 5 |
+| The brown moose was drawn on its knees, scrubbing the floor, which could be read as a person made to serve. It stands and brushes a chair now | **content** 5 |
+| The gold leaf on the bed sat above the bird's head like a crown, once the two were put together | **content** 5 |
 
 ### Voice
 
@@ -129,6 +133,9 @@ are used here. The notes were read in shortened form, and comments in the code w
 | "a and i together say eh" was heard as "say ah", the wrong sound | `pronounce.test.ts` |
 | "s and h together" sounded rude | `pronounce.test.ts`, `tools/voice/listen.py` run by hand |
 | A recording in the list had no file | `clips.test.ts` |
+| *Enjoy*, sounded out, stopped after "en", and its last letters lit in silence | `clips.test.ts` |
+| *Cook*, sounded out, sounded rude to one listener and right to another | voice, "Checking" |
+| *Cook* got the long oo of *moon* to keep it from sounding rude, and *age* sounded like a robot. Software heard both right | `pronounce.test.ts` for the oo; voice, "Checking" |
 
 ### iPad
 
@@ -166,9 +173,16 @@ are used here. The notes were read in shortened form, and comments in the code w
 |---|---|
 | Joining two copies of a child's progress dropped a miss, or a practice that misreading asked for | `tricky-words.test.ts` for words, `parts.test.ts` for patterns, checked or misread |
 | Reading first allowed four checks in a row | `offer.test.ts` |
+| Lessons 43 to 54 would have gone live while 31 to 42 still waited for pictures | `content.test.ts`, `drafts.test.ts` |
+| The check on what goes live and the site itself held the same rule twice, and could disagree | both use `ready.ts`; `content.test.ts`, `drafts.test.ts` |
+| "The bug is on the string" offered a bee, which is a bug, as a wrong picture | `sentence.test.ts` |
+| An animal was redrawn in another color after its egg was dyed, and the shell's dye covered its hoof | content 5, hatching, baby and grown side by side, enlarged |
+| A double tap on the last Next of a lesson opened the word book and skipped "You did it!" | `pattern.spec.ts` |
+| After two branches were joined, the wood kept small copies of a boar that had been redrawn in another color | `small.test.ts` |
 | Two finished stories would have gone live before the lessons that teach their words | `stories.test.ts`, `drafts.test.ts` |
 | Two story pictures had an arm with no body and a pig with three front legs | content 5, hands and feet, enlarged |
 | GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
+| The moose cook's antlers vanished into his white hat, and his dark, short face could read as a person. The pig is the cook now | "Pictures match the words" in `docs/content-review.md` |
 | A hatching magpie looked like a crow, and a hatching fawn was grayer than when grown | "Pictures match the words" in `docs/content-review.md` |
 | Safari's engine crashed in tests when a recording was loaded and dropped at once | `fakeVoice.ts` loads none |
 | A story paused before its words changed went on without teaching its new tricky word | `story/session.test.ts` |
