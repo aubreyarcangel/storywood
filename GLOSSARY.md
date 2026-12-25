@@ -94,6 +94,10 @@ _Avoid_: Exception, irregular word
 A printed page of one pattern's words and sentences, for a child to read to a grown-up away from the screen. The reading record knows nothing of it.
 _Avoid_: Worksheet, test
 
+**Mixed sheet**:
+A reading sheet with words and sentences from several patterns of one clearing, for after a child has played all of them. It is not a *mix*, which is six questions in the app.
+_Avoid_: Mix, review, mixed page
+
 **Read-to-me**:
 An optional moment before a story when the child fetches someone to read aloud to, who can mark how it went.
 _Avoid_: Test, assessment

@@ -2,6 +2,7 @@ import building from '../../content/build-sentences.json'
 import cheers from '../../content/cheers.json'
 import lessonLines from '../../content/lesson-lines.json'
 import mixLines from '../../content/mix-lines.json'
+import mixedSheets from '../../content/mixed-sheets.json'
 import pieces from '../../content/pieces.json'
 import sheets from '../../content/reading-sheets.json'
 import splittingLines from '../../content/splitting-lines.json'
@@ -19,6 +20,7 @@ const files: Readonly<Record<OptionalFile, { approval: string; waitsFor?: string
   'splitting-lines.json': splittingLines,
   'mix-lines.json': mixLines,
   'reading-sheets.json': sheets,
+  'mixed-sheets.json': mixedSheets,
   'word-book-lines.json': wordBook,
   'word-meanings.json': meanings,
 }

@@ -7,7 +7,10 @@ import type { Pattern, PatternId, Sentence } from '../content/types'
 
 export interface ReadingSheet {
   label: string
-  example: string
+  /** The label in two lines, where it is too long for one. */
+  labelLines?: readonly string[]
+  /** A mixed sheet has none. */
+  example?: string
   /** How many words are in a full row. */
   columns: number
   /** Rows of words, read across. */
@@ -17,7 +20,7 @@ export interface ReadingSheet {
   sentences: readonly string[]
 }
 
-const COLUMNS = 4
+export const COLUMNS = 4
 /** For patterns whose words are nearly all long, such as words made of two. In four columns *snowball* and *lunchbox* look like one word. */
 const COLUMNS_FOR_LONG = 3
 /** The others whose words are nearly all long, such as *swimming* and *kindness*. */
@@ -41,7 +44,7 @@ export function sheetFor(pattern: Pattern): ReadingSheet {
   const columns = pattern.spellings.joinsWords || LONG_WORDS.includes(pattern.id) ? COLUMNS_FOR_LONG : COLUMNS
   const some = evenlyFrom(easy.length < FEWEST_WORDS ? all : easy, columns)
   const words = inWrittenOrder(some, pattern.id) ?? scattered(some, columns)
-  const rows = Array.from({ length: Math.ceil(words.length / columns) }, (_, row) => words.slice(row * columns, (row + 1) * columns))
+  const rows = inRows(words, columns)
 
   const own = sentences.filter((sentence) => sentence.pattern === pattern.id)
   const chosen = chooseSentences(own, LINES - rows.length, readable)
@@ -50,10 +53,16 @@ export function sheetFor(pattern: Pattern): ReadingSheet {
     example: pattern.example.text,
     columns,
     rows,
-    tricky: [...new Set(chosen.flatMap(({ trickyWords }) => trickyWords.map(({ word }) => word.text)))],
+    tricky: trickyIn(chosen),
     sentences: chosen.map(({ text }) => text),
   }
 }
+
+export const inRows = (words: readonly string[], columns: number): string[][] =>
+  Array.from({ length: Math.ceil(words.length / columns) }, (_, row) => words.slice(row * columns, (row + 1) * columns))
+
+/** The tricky words of some sentences, each once. */
+export const trickyIn = (chosen: readonly Sentence[]): string[] => [...new Set(chosen.flatMap(({ trickyWords }) => trickyWords.map(({ word }) => word.text)))]
 
 /** Some of a list, evenly from all of it, because words that are alike are written side by side. No row has only one word. */
 function evenlyFrom(all: readonly string[], columns: number): string[] {
