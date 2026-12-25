@@ -1,9 +1,10 @@
 name: Check
-# Minutes on GitHub's machines are limited once this repository is private, so this is meant to run once, just before a
-# merge: AGENTS.md says how. A draft, or a change to these paths alone, does not start it. Going back to a draft stops a run.
+# Only the quick part: types, lint, unit tests and the build. Minutes on GitHub's machines are limited once this repository is
+# private, so playing through the app, in Safari's engine too, happens on your own machine (AGENTS.md, Before a merge).
+# It runs once, when a pull request is marked ready. A push does not start it: turn the pull request into a draft and back.
 on:
   pull_request:
-    types: [opened, reopened, synchronize, ready_for_review, converted_to_draft]
+    types: [ready_for_review]
     paths-ignore: ['docs/**', 'prototypes/**', 'third_party/**', '.agents/**', '.claude/**', '*.md']
 permissions:
   contents: read
@@ -12,11 +13,20 @@ concurrency:
   cancel-in-progress: true
 jobs:
   check:
-    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
-    # A run takes 13 to 20 minutes, longer with more lessons, and this stops one that hangs.
-    timeout-minutes: 30
+    # A run takes about two minutes, and this stops one that hangs.
+    timeout-minutes: 6
     steps:
+      # First, because it costs nothing: the play-through on your own machine must have been on this very commit.
+      - name: The description gives the full run of this commit
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          grep -qE "Full run: ${HEAD:0:8}, [1-9][0-9]* passed, [0-9]+ skipped, 0 failed" <<< "$BODY" || {
+            echo "::error::The description needs the line 'Full run: ${HEAD:0:8}, <n> passed, <n> skipped, 0 failed', from npm run ready on that commit."
+            exit 1
+          }
       # Without the large sheets of made pictures, which nothing here opens.
       - uses: actions/checkout@v5
         with:
@@ -30,17 +40,3 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
-      - run: npx playwright install --with-deps webkit
-      # Safari's engine only, because the children play on iPads. Two at a time: a private repository's machine has two processors, and
-      # Playwright would otherwise use one.
-      - run: npm run e2e -- --project='*-safari' --workers=2
-        env:
-          SAFARI: '1'
-      # What was on the page when a test failed. Some failures in Safari's engine cannot be made to happen again.
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: test-results
-          path: test-results
-          retention-days: 7
-          if-no-files-found: ignore
