@@ -26,11 +26,12 @@ export function onLiveSite({ patterns, sentences, stories, pieces }: Content): C
 const isApproved = ({ approval }: { approval: Approval }) => approval === 'approved'
 
 function withoutDraftParts(pattern: Pattern): Pattern {
-  const { closeWords, teaching, splitting } = pattern
+  const { closeWords, teaching, splitting, twoMoves } = pattern
   return {
     ...pattern,
     closeWords: isApproved(closeWords) ? closeWords : { ...closeWords, sets: [] },
     teaching: teaching && isApproved(teaching) && isLive('lesson-lines.json') ? teaching : undefined,
     splitting: splitting && isApproved(splitting) && isLive('splitting-lines.json') ? splitting : undefined,
+    twoMoves: twoMoves && isApproved(twoMoves) ? twoMoves : undefined,
   }
 }

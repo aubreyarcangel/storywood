@@ -20,7 +20,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
   const pairs = pattern.pairs.flatMap((pair) => [pair.word, pair.other])
   const made = pattern.chains.flatMap((chain) => chain.steps.map((step) => step.word))
   const spelled = pattern.spelling.map((spelling) => spelling.word)
-  const { teaching, splitting } = pattern
+  const { teaching, splitting, twoMoves } = pattern
   const split = splitting?.words.map(({ word }) => word) ?? []
   const words = [
     pattern.example,
@@ -61,6 +61,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
           ...split.flatMap(halvesOf).map(({ word, sounds }) => (word ? sayWord(word) : sayBeat(sounds))),
         ]
       : []),
+    ...(twoMoves ? [sayLine(twoMoves.first)] : []),
     ...words.map(smoothly),
     ...(pattern.otherSound?.words.map(({ firstTry }) => saySmooth(firstTry)) ?? []),
     ...words.flatMap((word) => word.parts.map((part) => saySound(part.sound))),

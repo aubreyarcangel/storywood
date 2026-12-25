@@ -1,0 +1,44 @@
+import { useRef, useState } from 'react'
+import { line } from '../../content/lines'
+import { HearButton } from '../../ui/HearButton'
+import { usePrompt } from '../../ui/usePrompt'
+import { soundsOf } from '../../ui/useSoundOut'
+import { sayLine } from '../../voice/speech'
+import { say } from '../../voice/voice'
+import { shuffle } from '../shuffle'
+import { sayYes } from './sayYes'
+import { TwoMoves } from './TwoMoves'
+import { letterOf, type TwoMovesFound } from './twoMoves'
+import type { QuestionProps } from './types'
+
+type Props = QuestionProps & TwoMovesFound
+
+/** Change a word, and then put its ending on: *hop*, *hopp*, *hopping*. The two moves are one question. */
+export function TwoMoveQuestion({ move, content: { first, endings }, onAnswer, onSolved, onDone }: Props) {
+  const { word } = move
+  const [tiles] = useState(() => shuffle([letterOf(move), ...endings]))
+  const [made, setMade] = useState(false)
+  const missed = useRef(false)
+  const board = useRef<HTMLDivElement>(null)
+  const { heard, unheard, ask } = usePrompt([sayLine(line('chainAsk', word))], made)
+
+  function miss(why: 'early' | 'wrong') {
+    if (!missed.current) onAnswer?.('missed')
+    missed.current = true
+    void say(...(why === 'early' ? [sayLine(first)] : [sayLine(line('listen')), ...soundsOf(word)]))
+  }
+
+  async function finish() {
+    setMade(true)
+    if (!missed.current) onAnswer?.('right')
+    onSolved?.()
+    if ((await sayYes(word, board.current, 'sparkles')) !== 'cut') onDone()
+  }
+
+  return (
+    <div className="question">
+      <HearButton onHear={ask} unheard={unheard} disabled={made} />
+      <TwoMoves move={move} tiles={tiles} heard={heard} onMiss={miss} onMade={() => void finish()} board={board} />
+    </div>
+  )
+}

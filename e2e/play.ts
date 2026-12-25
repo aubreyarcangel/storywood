@@ -110,7 +110,17 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
     } else if (await screen.locator('.board').isVisible()) {
       const word = await nextAsk(/^Make ([\w']+)\.$/)
       const board = screen.locator('.board')
-      if (await board.locator('button').first().isVisible()) {
+      const twoMoves = board.and(page.locator('[data-two-moves]'))
+      if (await twoMoves.isVisible()) {
+        await lookOnce('two moves')
+        const from = (await board.getAttribute('aria-label'))!
+        // Two moves always double the last letter so far.
+        const letter = from.at(-1)!
+        await button(page, letter).click()
+        await expect(twoMoves).toHaveAttribute('aria-label', from + letter)
+        await lookOnce('the second move')
+        await button(page, word.slice(from.length + 1)).click()
+      } else if (await board.locator('button').first().isVisible()) {
         await lookOnce('taking a letter away')
         const from = (await board.getAttribute('aria-label'))!
         const without = (place: number) => from.slice(0, place) + from.slice(place + 1)

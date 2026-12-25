@@ -1,7 +1,7 @@
 // Checks everything in this folder. Run: node content/check.mjs
 import { readFileSync, readdirSync } from 'node:fs';
 import { notAmerican, voiceNotAmerican } from './american.mjs';
-import { badInTiles, builtWithSpare, chainTry, keptStarts, spellingTries, wrongStart, wrongWithLine, wrongWithTry } from './kind-words.mjs';
+import { badInTiles, builtWithSpare, chainTry, keptStarts, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from './kind-words.mjs';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
@@ -209,6 +209,24 @@ for (const p of patterns) {
         expect(!wrong, `${p.id}: ${word} comes apart into ${half} (${wrong})`);
       }
     }
+  }
+
+  // The word changes, and then its ending goes on: hop, hopp, hopping.
+  for (const [word, { from, between }] of Object.entries(p.twoMoves?.words ?? {})) {
+    const { endings, first } = p.twoMoves;
+    const letter = [...between].find((one, at) => one !== from[at]);
+    expect(first?.trim(), `${p.id}: ${word} needs a line that says what to do first`);
+    expect(p.words.includes(word) && hasParts(from), `${p.id}: ${from} to ${word} is not two words the lesson has`);
+    expect(letter && between.length >= from.length && changes(from, between) === 1, `${p.id}: ${from} to ${between} is not one letter put in`);
+    expect(word.startsWith(between) && endings.includes(word.slice(between.length)), `${p.id}: ${between} and an ending on offer do not make ${word}`);
+    expect(endings.length > 1 && !endings.includes(letter), `${p.id}: ${word} needs a wrong ending, and no ending that is its letter`);
+    expect(!wrongWith(between), `${p.id}: ${word} shows ${between} on the way (${wrongWith(between)})`);
+    // The tiles lie in any order.
+    const tiles = [letter, ...endings];
+    const read = tiles.map((one) => [one, ...tiles.filter((other) => other !== one)]).map((row) => badInTiles('', '', row)).find(Boolean);
+    expect(!read, `${p.id}: the tiles for ${word} can be read as ${read}`);
+    const chained = p.chains.some(({ start, steps }) => steps.some((step, i) => step.word === word && (i ? steps[i - 1].word : start) === from));
+    expect(chained, `${p.id}: no chain goes from ${from} to ${word}`);
   }
 
   if (p.teaching) {

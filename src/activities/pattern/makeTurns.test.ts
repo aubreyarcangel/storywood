@@ -18,6 +18,14 @@ it('makes the word, says the rule, takes the letters off and puts them back', ()
   ])
 })
 
+it('makes a word in two moves, with nothing to take off again', () => {
+  expect(turns('dbl').slice(0, 3)).toEqual([
+    ['change', 'hop', 'Double the p, then add i, n, g.'],
+    ['listen', 'hopping', 'One short vowel, then one letter at the end? Double that letter before you add i, n, g or e, d: hop, hopping, hopped.'],
+    ['put', 'sit', 'Double the t, then add i, n, g.'],
+  ])
+})
+
 it('fills a gap, and says the rule once when there are two words', () => {
   expect(turns('ou')).toEqual([
     ['put', 'Make cloud.', 'Drag the o and u into the gap.'],

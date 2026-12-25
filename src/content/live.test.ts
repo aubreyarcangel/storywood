@@ -51,13 +51,14 @@ async function open(changes: Changes, showDrafts = false) {
 async function hidden(changes: Changes): Promise<string[]> {
   const { index, stories, shows } = await open(changes)
   const missing = (file: string, written: Written): string[] => {
-    const { id, closeWords, teaching, splitting, sentences = [] } = { ...written, ...changes[file] } as Written & { id: string; closeWords?: { sets: unknown[] } }
+    const { id, closeWords, teaching, splitting, twoMoves, sentences = [] } = { ...written, ...changes[file] } as Written & { id: string; closeWords?: { sets: unknown[] } }
     const pattern = index.patterns.find((one) => one.id === id)
     if (!pattern) return [file]
     const parts = sentences.map((sentence) => sentence.id).filter((sentence) => !index.sentences.some((one) => one.id === sentence))
     if (closeWords?.sets.length && pattern.closeWords.sets.length === 0) parts.push('close words')
     if (teaching && !pattern.teaching && shows['lesson-lines.json']) parts.push('teaching')
     if (splitting && !pattern.splitting && shows['splitting-lines.json']) parts.push('splitting')
+    if (twoMoves && !pattern.twoMoves) parts.push('two moves')
     return parts.map((part) => `${file} (${part})`)
   }
   return [
@@ -74,14 +75,17 @@ function reported(changes: Changes): string[] {
   return names.filter((name) => !names.some((other) => name.startsWith(`${other} (`))).sort()
 }
 
-const has = (part: 'teaching' | 'splitting') => patternFiles.find(([, written]) => written[part])!
+const has = (part: 'teaching' | 'splitting' | 'twoMoves') => patternFiles.find(([, written]) => written[part])!
 const [early] = patternFiles[20]!
 const [last] = patternFiles.at(-1)!
 const [first, firstPattern] = patternFiles[0]!
 const [taught, { teaching }] = has('teaching')
 const [split, { splitting }] = has('splitting')
+const [doubled, { twoMoves }] = has('twoMoves')
 const [story] = storyFiles.find(([, { approval, waitsFor }]) => approval === 'approved' && !waitsFor)!
 const draft = { approval: 'draft' }
+/** For a part of a pattern that comes late: it can only be missed where its pattern is live. */
+const nothingWaits: Changes = Object.fromEntries(patternFiles.map(([file]) => [file, { waitsFor: undefined }]))
 
 describe('the live site and the report on drafts', () => {
   it.each<[string, Changes, string[]]>([
@@ -95,6 +99,7 @@ describe('the live site and the report on drafts', () => {
     ['with close words a draft', { [first]: { closeWords: { ...firstPattern.closeWords, ...draft } } }, [`${first} (close words)`]],
     ['with teaching a draft', { [taught]: { teaching: { ...teaching, ...draft } } }, [`${taught} (teaching)`]],
     ['with splitting a draft', { [split]: { splitting: { ...splitting, ...draft } } }, [`${split} (splitting)`]],
+    ['with two moves a draft', { ...nothingWaits, [doubled]: { waitsFor: undefined, twoMoves: { ...twoMoves, ...draft } } }, [`${doubled} (two moves)`]],
     ...OPTIONAL.map((file): [string, Changes, string[]] => [`with ${file} a draft`, { [file]: draft }, [file]]),
     ...OPTIONAL.map((file): [string, Changes, string[]] => [`with ${file} waiting`, { [file]: { waitsFor: 'pictures' } }, [file]]),
   ])('agree %s', async (_, changes, leftOut) => {

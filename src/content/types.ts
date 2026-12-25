@@ -74,6 +74,8 @@ export interface Pattern {
   teaching?: Teaching | undefined
   /** Long words to take apart. Missing in a pattern that has none, or where the owner has not approved it yet. */
   splitting?: Splitting | undefined
+  /** Words made in two moves. Missing in a pattern that has none, or where the owner has not approved it yet. */
+  twoMoves?: TwoMoves | undefined
   /** Words to spell, with their tiles in the order they are laid out. */
   spelling: readonly SpellingWord[]
   /** The sentence that ends the activity. */
@@ -136,6 +138,24 @@ export interface SplitWord {
   word: Word
   /** Where it comes apart, for a child who tapped another place. */
   hint: string
+}
+
+/** Approved apart from the pattern, because it was written after it. Until then each of its words is made in one move. */
+export interface TwoMoves {
+  approval: Approval
+  /** What to do first, for a child who reaches for an ending before the word is ready for it. */
+  first: string
+  /** The endings on offer. */
+  endings: readonly string[]
+  words: readonly TwoMoveWord[]
+}
+
+/** A word that changes before its ending goes on: *hop*, *hopp*, *hopping*. */
+export interface TwoMoveWord {
+  from: Word
+  /** What stands on the board between the two moves. It is never said. */
+  between: string
+  word: Word
 }
 
 /** Words that break the pattern's rule, such as *come* for magic e, or *ran* for -ed. The child taps each to hear it. */
