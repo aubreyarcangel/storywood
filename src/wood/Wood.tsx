@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import type { Route } from '../app/route'
 import type { ClearingId, Pattern } from '../content/types'
 import { type Catalog, type Day, type PondView, type ReadingRecord, mixFor, viewPattern } from '../record'
@@ -30,11 +30,15 @@ export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, o
   const width = useWidth()
   const tall = isTall(width)
   const clearings = useMemo(() => clearingsIn(patterns), [patterns])
-  useEffect(() => fetchAhead(clearings.keys()), [clearings])
   const everyClearing = useMemo(() => clearingsIn(all), [all])
   const full = needsFullWood(everyClearing.keys())
   // Once one is crowded, the tiles would be too small to read from up here, so no clearing shows them, or its pond.
   const bare = [...everyClearing.values()].some((inside) => isCrowded(inside.length))
+  const drawing = useRef<SVGSVGElement>(null)
+  useEffect(() => {
+    const creatures = patterns.map(({ id }) => ({ pattern: id, stage: viewPattern(record, id, today).creature }))
+    return drawing.current ? fetchAhead(drawing.current, clearings.keys(), creatures) : undefined
+  }, [clearings, patterns, record, today])
   const hasStories = catalog.stories.length > 0
   // The same patterns as in the wood, so that a mix has only those whose grades are on.
   const mix = mixFor(record, { patterns, mixes: catalog.mixes }, today) && mixLines
@@ -66,7 +70,7 @@ export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, o
             <MatArt clearing={clearing} />
             {inside.map((pattern, i) => (
               <g key={pattern.id} transform={bare ? seated(i, inside.length) : nestInMiniature(i, inside.length)}>
-                <NestArt pattern={pattern.id} stage={viewPattern(record, pattern.id, today).creature} />
+                <NestArt pattern={pattern.id} stage={viewPattern(record, pattern.id, today).creature} fromAbove />
                 {!bare && (
                   <g transform="translate(0 28)">
                     <TileArt label={pattern.label} />
@@ -112,13 +116,13 @@ export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, o
   return (
     <main className="wood">
       <h1 className="visually-hidden">{placeNames.wood}</h1>
-      <svg viewBox={`0 0 ${width} ${HEIGHT}`} className="wood-deep">
+      <svg viewBox={`0 0 ${width} ${HEIGHT}`} className="wood-deep" ref={drawing}>
         <GroundArt width={width} height={HEIGHT} />
         <path d={path} className="wood-path" strokeWidth={tall ? 34 : 46} />
         <path d={path} className="wood-stitches" />
         {standing.map(({ art }) => art)}
-        {lanternAt && <Lantern screen="wood" at={lanternAt} size={lanternSize(radius, tall)} width={width} />}
       </svg>
+      {lanternAt && <Lantern screen="wood" at={lanternAt} size={lanternSize(radius, tall)} width={width} />}
     </main>
   )
 }

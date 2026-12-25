@@ -30,6 +30,8 @@ export interface PictureSet {
   scenes: readonly string[]
   /** Scenes and cards wider than this are made smaller. */
   sceneWidth: number
+  /** Pictures that also get a small copy, named `<name>-small`, for a screen that shows many at once: which ones, and how wide. */
+  small?: { of: RegExp; width: (full: number) => number }
 }
 
 const woodSheets = {
@@ -122,6 +124,8 @@ export const sets: readonly PictureSet[] = [
       'stories/treehouse-room',
     ],
     sceneWidth: 1536,
+    // In the whole wood, on the largest iPad, a creature is drawn at a little under this share of its size.
+    small: { of: /-(hatching|baby|grown)$/, width: (full) => Math.round(full * 0.4) },
   },
   {
     to: 'src/activities/story/pictures',
@@ -144,6 +148,8 @@ export const sets: readonly PictureSet[] = [
       ...pages('the-long-long-scarf', 10),
     ],
     sceneWidth: 1280,
+    // The cover on the shelf, at the sharpest a phone shows it.
+    small: { of: /-1$/, width: () => 540 },
   },
   {
     // The cut-outs that stories and sentences share.
