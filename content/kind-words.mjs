@@ -296,3 +296,5 @@ export function plainlyBuilt(spare, tiles) {
 export function builtInBeat(spare, beat) {
   return [...rude, ...group, ...drugs, ...worst].find((word) => word.length > 2 && word.includes(spare) && canBuild(word, [...beat, spare]));
 }
+/** Its letters sound like a rude word with a k or a d put in twice, so it is read and never spelled. */
+export const NEVER_SPELLED = ['kid']

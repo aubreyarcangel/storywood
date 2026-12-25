@@ -93,14 +93,15 @@ After changing `content/`, record what is new: `tools/voice/README.md`.
 | `src/content/` | The shape of the content (`types.ts`), how a word is written (`word.ts`) and the loaders. Nothing outside this folder opens a file in `content/` |
 | `src/record/` | The reading record's rules, with no screen code (`docs/reading-record.md`). `save.ts` is the only module that saves |
 | `src/voice/` | `say(sayWord(word))`, `saySound`, `sayLine`. `saySmoothly` sounds a word out in one stretch, and tells which sound has started. They answer whether the child heard it. `chime.ts` plays the note under it |
-| `src/activities/` | `pattern/`, `sentence/` and `story/`, `word-book/`, the `starting-check/`, `check/` for the later checks and `mix/` for mixed questions. `questions/` is shared. Each but the word book takes `ActivityProps`, and none knows of the others |
+| `src/activities/` | `pattern/`, `sentence/` and `story/`, `word-book/`, the `starting-check/`, `letter-check/` for a child who does not read yet, `check/` for the later checks and `mix/` for mixed questions, `letters/` for lessons on two letters before the first pattern. `questions/` is shared. Each but the word book takes `ActivityProps`, and none knows of the others |
 | `src/activities/pieces/` | The cut-out pictures that stories, sentences and the wood's nest signs share, by name |
 | `src/children/` | Choosing and adding a child, and the page for grown-ups: names, how each child is doing, removing, backup |
 | `src/sheets/` | The reading sheets a grown-up prints (`docs/reading-sheets.md`) |
+| `src/garden/` | The letter garden (`docs/letter-lessons.md`). It shares the wood's nests, arch and lantern |
 | `src/wood/` | The wood |
 | `src/ui/` | Shared pieces, such as `SoundedWord`, `celebrate(around)` for a right answer about a word, and the colors, felt and sizes in `base.css`. Patterns and later checks sit in the pattern's own clearing (`StepsScreen`). There and in sentences, words to read go on felt and letters and words to move on maple. `doubleTaps.ts` holds back every button that has just appeared, so no screen guards against a double tap by itself |
 | `src/app/` | Joins them together: addresses, the catalog the rules read, and what activities report going into the record |
-| `tools/pictures/` | `npm run pictures` cuts sheets of made pictures into pieces with see-through backgrounds and dyes each creature's egg as `eggs.ts` says, `npm run felt` makes the felt and thread behind the words, `npm run icon` makes the home screen icon, and `npm run link-preview` makes the picture a shared link shows |
+| `tools/pictures/` | `npm run pictures` cuts sheets of made pictures into pieces with see-through backgrounds and dyes each creature's egg as `eggs.ts` says, `npm run felt` makes the felt and thread behind the words, `npm run icon` makes the home screen icon, `letters/draw.py` draws the pictures in the shape of letters, and `npm run link-preview` makes the picture a shared link shows |
 
 - Content marked `draft` is left out of the live site and shown everywhere else. A draft that cannot be left out, such as the
   words on buttons, stops the live site from building. Only the owner's yes makes it `approved`.

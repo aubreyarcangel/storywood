@@ -1,0 +1,32 @@
+{
+  "approval": "draft",
+  "note": "A lesson on two letters, for a child who does not read yet. The choices show in the order they are written, so read each row from both ends.",
+  "id": "d-u",
+  "letters": [
+    { "letter": "d", "picture": "d", "line": "This is the letter d. It says d, as in dog." },
+    { "letter": "u", "picture": "u", "line": "This is the letter u. It says uh, as in umbrella." }
+  ],
+  "lookBack": [
+    { "letter": "o", "choices": ["h", "m", "o"] },
+    { "letter": "h", "choices": ["h", "i", "o"] },
+    { "letter": "i", "choices": ["i", "t", "o"] }
+  ],
+  "find": [
+    { "letter": "d", "choices": ["u", "i", "d"] },
+    { "letter": "u", "choices": ["d", "u", "s"] },
+    { "letter": "u", "choices": ["m", "d", "u"] },
+    { "letter": "d", "choices": ["d", "i", "u"] }
+  ],
+  "firsts": [
+    { "word": "duck", "choices": ["f", "d", "u"] },
+    { "word": "umbrella", "choices": ["d", "s", "u"] },
+    { "word": "hat", "choices": ["h", "o", "d"] },
+    { "word": "desk", "choices": ["d", "m", "u"] },
+    { "word": "nest", "choices": ["o", "n", "d"] }
+  ],
+  "makes": [
+    { "word": "up", "at": 0, "line": "Drag the u to the start." },
+    { "word": "dot", "at": 0, "line": "Drag the d to the start." }
+  ],
+  "read": [{ "word": "hut", "pictures": ["hat", "duck", "hut"] }]
+}

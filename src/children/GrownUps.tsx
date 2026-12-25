@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import type { Route } from '../app/route'
 import { saving, useSaving } from '../app/saving'
+import { letterStartLines } from '../content/letter-start'
+import { showsLetters } from '../content/letters'
 import { childrenLines, sheetLines, showSheets } from '../content/lines'
-import type { Child } from '../record'
+import { type Child, knowsLetters } from '../record'
 import { BackToWood } from '../ui/BackToWood'
 import { giveFile } from '../ui/giveFile'
 import { AddChildForm } from './AddChildForm'
@@ -33,7 +35,7 @@ export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route:
         </ul>
         {adding ? (
           <div className="another-child">
-            <AddChildForm onAdded={() => onGo({ place: 'starting-check' })} />
+            <AddChildForm onGo={onGo} />
             <button type="button" className="quiet-button" onClick={() => setAdding(false)}>
               Cancel
             </button>
@@ -89,10 +91,31 @@ function ChildRow({ child, moved, onFormTurned, onGo }: { child: Child; moved: s
             Find where to start
           </button>
         )}
+        {showsLetters && <Letters child={child} onGo={onGo} />}
       </div>
       {doing === 'renaming' && <Rename child={child} onClose={close} />}
       {doing === 'removing' && <Remove child={child} onClose={close} />}
     </li>
+  )
+}
+
+/** Turns learning letters on or off later. Nothing the child has done is lost either way. */
+function Letters({ child, onGo }: { child: Child; onGo: (route: Route) => void }) {
+  // The same as the abc button in the wood goes by, so that the two always agree.
+  const learning = child.record.letters?.chosen?.learning === true
+  const known = knowsLetters(child.record)
+  return (
+    <button
+      type="button"
+      className="quiet-button"
+      onClick={() => {
+        saving.chooseChild(child.id)
+        saving.record({ type: 'letters chosen', learning: !learning })
+        onGo(learning ? { place: 'wood' } : { place: known ? 'letter-garden' : 'letter-check' })
+      }}
+    >
+      {learning ? letterStartLines.stop : letterStartLines.start}
+    </button>
   )
 }
 

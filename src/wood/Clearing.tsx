@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { Route } from '../app/route'
 import type { ClearingId, Pattern, PatternId } from '../content/types'
-import { type Day, type PatternView, type ReadingRecord, hasMet, viewPattern } from '../record'
+import { type Day, type ReadingRecord, hasMet, type PatternView, viewPattern } from '../record'
 import { BackToWood } from '../ui/BackToWood'
 import { placeNames } from '../content/lines'
 import { sayLine, sayWord } from '../voice/speech'
@@ -11,6 +11,7 @@ import type { LanternSpot } from './lanternSpot'
 import { HEIGHT, insideClearing, isCrowded, isTall, WAY_OUT_REACHES } from './layout'
 import { GoArt, InsideArt, NestArt, PondArt, TileArt } from './pictures'
 import { Tap } from './Tap'
+import { type LastSeen, useLastSeen } from './useLastSeen'
 import { useWidth } from './useWidth'
 import './wood.css'
 
@@ -29,8 +30,10 @@ interface ClearingProps {
   onGo: (route: Route) => void
 }
 
-/** How each nest looked when the child last saw it, so that a creature can be seen to hatch or grow, and a flower to open. */
-const lastSeen = new Map<string, Pick<PatternView, 'creature' | 'flowers'>>()
+/** How each nest looked when a child last saw it. */
+const lastSeen: LastSeen<Nest> = new Map()
+
+type Nest = Pick<PatternView, 'creature' | 'flowers'>
 
 /** Inside one clearing: a nest for each pattern, and the pond for sentences. The first tap on a nest says its name, for a child who cannot
  *  read its tile yet, and the next one opens it. */
@@ -39,10 +42,8 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, l
   // The way out is sized in pixels.
   const pixel = HEIGHT / innerHeight
   const { size, nests, pond } = insideClearing(width, patterns.length, WAY_OUT_REACHES * pixel)
-  const [before] = useState(() => new Map(lastSeen))
-  useEffect(() => {
-    for (const { id } of patterns) lastSeen.set(`${childId}/${id}`, viewPattern(record, id, today))
-  }, [childId, patterns, record, today])
+  const looks = useMemo(() => new Map(patterns.map(({ id }): [string, Nest] => [id, viewPattern(record, id, today)])), [patterns, record, today])
+  const before = useLastSeen(lastSeen, childId, looks)
 
   const [chosen, setChosen] = useState<PatternId>()
   useEffect(() => hush, [])
@@ -84,8 +85,8 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, l
         {patterns.map((pattern, i) => {
           const at = nests[i]
           if (!at) return null
-          const { creature, flowers } = viewPattern(record, pattern.id, today)
-          const seen = before.get(`${childId}/${pattern.id}`)
+          const { creature, flowers } = looks.get(pattern.id)!
+          const seen = before(pattern.id)
           const changed = seen !== undefined && seen.creature !== creature
           const newFlowers = seen ? Math.max(0, flowers - seen.flowers) : 0
           return (

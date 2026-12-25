@@ -38,6 +38,7 @@ const full: Full<ReadingRecord> = {
   wordsMade: { ship: jan(19) },
   readAtPond: { sh: 5 },
   checksInARow: { on: jan(20), count: 2 },
+  letters: { chosen: { on: jan(21), learning: true }, found: { m: jan(22) }, finished: { 's-t': jan(23) } },
 }
 const child: Full<Child> = { id: 'one', name: 'One', addedOn: jan(1), grades: ['K', '1'], record: full }
 

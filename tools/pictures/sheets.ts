@@ -48,6 +48,7 @@ const woodSheets = {
   'wood/ponds': ['pond', 'pond-lily'],
   'wood/lantern': ['lantern'],
   'wood/treehouse': ['treehouse'],
+  'wood/arch': ['arch'],
   'wood/creature-cat': ages('cat'),
   'wood/creature-pig': ages('pig'),
   'wood/creature-sheep': ages('sheep'),
@@ -130,6 +131,18 @@ const woodSheets = {
   'creatures/creature-dog': ages('dog'),
   'creatures/creature-cub': ages('cub'),
   'creatures/creature-hen': ages('hen'),
+  'creatures/creature-seahorse': ages('seahorse'),
+  'creatures/creature-meerkat': ages('meerkat'),
+  'creatures/creature-pelican': ages('pelican'),
+  'creatures/creature-narwhal': ages('narwhal'),
+  'creatures/creature-hamster': ages('hamster'),
+  'creatures/creature-dinosaur': ages('dinosaur'),
+  'creatures/creature-rhino': ages('rhino'),
+  'creatures/creature-ladybug': ages('ladybug'),
+  'creatures/creature-buffalo': ages('buffalo'),
+  'creatures/creature-jellyfish': ages('jellyfish'),
+  'creatures/creature-kiwi': ages('kiwi'),
+  'creatures/creature-zebra': ages('zebra'),
 }
 
 /** Every picture in one folder, for when each is kept whole. */
@@ -148,6 +161,7 @@ export const sets: readonly PictureSet[] = [
     offWater: { lily: 'pond-lily' },
     scenes: [
       ...['green', 'birch', 'plum', 'autumn', 'blossom', 'fir', 'sand', 'puff'].map((land) => `wood/inside-${land}`),
+      'wood/inside-garden',
       'stories/treehouse-room',
     ],
     sceneWidth: 1536,
@@ -347,6 +361,8 @@ export const sets: readonly PictureSet[] = [
       'pieces/jobs-55-1': [['doctor', 'teacher', 'farmer', 'painter'], ['baker', 'sailor', 'swimmer']],
       'pieces/colors-55-1': [['~', 'purple-hat', 'purple-boot', 'red-ring', 'silver-ring'], ['silver-bell', 'red-book', '~', 'pony']],
       'pieces/again-55': [['wand', 'blue-earmuffs', 'yellow-earmuffs'], ['blue-sock', 'knitting-sock']],
+      // Drawn by `letters/draw.py`.
+      'pieces/letters-1': ['umbrella', 'vase', 'zebra'],
       'pieces/plain-55-1': ['plain-cake', 'plain-teacher'],
       'pieces/colors-55-2': ['blue-collar', 'blue-square', '~', 'red-chair', 'blue-chair'],
       'places/places-55-1': [['table', 'puddle', 'tractor'], ['ladder', 'stairs', 'half-bike']],

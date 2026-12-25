@@ -1,0 +1,31 @@
+{
+  "approval": "draft",
+  "note": "A lesson on two letters, for a child who does not read yet. The choices show in the order they are written, so read each row from both ends.",
+  "id": "b-e",
+  "letters": [
+    { "letter": "b", "picture": "b", "line": "This is the letter b. It says b, as in bear." },
+    { "letter": "e", "picture": "e", "line": "This is the letter e. It says eh, as in elephant." }
+  ],
+  "lookBack": [
+    { "letter": "g", "choices": ["g", "l", "m"] },
+    { "letter": "l", "choices": ["g", "m", "l"] }
+  ],
+  "find": [
+    { "letter": "e", "choices": ["b", "l", "e"] },
+    { "letter": "b", "choices": ["e", "b", "r"] },
+    { "letter": "e", "choices": ["m", "b", "e"] },
+    { "letter": "b", "choices": ["b", "e", "m"] }
+  ],
+  "firsts": [
+    { "word": "bell", "choices": ["r", "b", "e"] },
+    { "word": "elephant", "choices": ["f", "b", "e"] },
+    { "word": "lemon", "choices": ["l", "b", "m"] },
+    { "word": "bus", "choices": ["e", "b", "f"] },
+    { "word": "goat", "choices": ["h", "e", "g"] }
+  ],
+  "makes": [
+    { "word": "red", "at": 1, "line": "Drag the e to the middle." },
+    { "word": "big", "at": 0, "line": "Drag the b to the start." }
+  ],
+  "read": [{ "word": "bed", "pictures": ["bus", "hen", "bed"] }]
+}

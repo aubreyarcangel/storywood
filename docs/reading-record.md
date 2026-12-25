@@ -242,3 +242,8 @@ A pattern found this way is met, not known. Its first check comes the next day, 
   counts its own days, so it is not expected to happen there
   ([WebKit, 2020](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)). Ask grown-ups to add
   Storywood to the home screen, and to do it before play starts, because the browser and the home screen keep separate progress.
+
+## Letters
+
+`letters` is for a child who does not read yet, and holds what a grown-up last said, the letters found and the lessons finished. `docs/letter-lessons.md`
+says how it is used. It never changes what the record holds about patterns.

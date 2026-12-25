@@ -1,7 +1,7 @@
 // Checks everything in this folder. Run: node content/check.mjs
 import { readFileSync, readdirSync } from 'node:fs';
 import { notAmerican, voiceNotAmerican } from './american.mjs';
-import { badInTiles, builtInBeat, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from './kind-words.mjs';
+import { NEVER_SPELLED, badInTiles, builtInBeat, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from './kind-words.mjs';
 import { allTrays, spareTiles, unreadTrays } from './trays.mjs';
 import { writtenUses } from './uses.mjs';
 
@@ -80,8 +80,6 @@ const between = { t: 'd', tt: 'd', d: 't', dd: 't' };
 // In *c or k* the spare is always the other letter, so this one cannot change.
 // The owner chose the l for *ready*.
 const mayBuild = { cub: 'buck', ready: 'lard' };
-// Its letters sound like a rude word with a k or a d put in twice, so it is read and never spelled.
-const neverSpelled = ['kid'];
 const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'ness', "n't", "'m", "'s", "'re", "'ll"];
 // Parts that go on the front as one move.
 const beginnings = ['un', 'dis', 're'];
@@ -322,7 +320,7 @@ for (const p of patterns) {
     if (spare) spellingTries(word, spare, partner).forEach((made) => tryOut(made, `the spare ${spare} for ${word}`));
     const read = spare && badInTiles(word, spare, tiles);
     expect(!read, `${p.id}: the tiles for ${word} can be read as a bad word`);
-    expect(!neverSpelled.includes(word), `${p.id}: ${word} is for reading and not for spelling`);
+    expect(!NEVER_SPELLED.includes(word), `${p.id}: ${word} is for reading and not for spelling`);
     const built = spare && plainlyBuilt(spare, tiles);
     expect(!built || built === mayBuild[word], `${p.id}: the tiles for ${word} can be put in order as a bad word, with the spare ${spare}`);
   }

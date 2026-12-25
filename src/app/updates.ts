@@ -22,7 +22,7 @@ export function nothingToLose({ children, current, problem }: SavingState): bool
 
 /**
  * An app on the home screen can stay open for weeks and never load a new version by itself. So each time someone comes
- * back to it, this looks for one, and starts it when the child is in the wood, where nothing is half done.
+ * back to it, this looks for one, and starts it when the child is in the wood or the letter garden, where nothing is half done.
  */
 export function keepUpToDate(): void {
   const running = SCRIPT.exec(import.meta.url)?.[0]
@@ -31,7 +31,7 @@ export function keepUpToDate(): void {
   let waiting = false
 
   const startIfSafe = () => {
-    if (!waiting || parseRoute(location.hash).place !== 'wood' || !nothingToLose(saving.getState())) return
+    if (!waiting || !['wood', 'letter-garden'].includes(parseRoute(location.hash).place) || !nothingToLose(saving.getState())) return
     waiting = false
     location.reload()
   }

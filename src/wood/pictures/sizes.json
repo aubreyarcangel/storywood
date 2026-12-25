@@ -395,6 +395,58 @@
     "width": 180,
     "height": 237
   },
+  "seahorse-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "meerkat-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "pelican-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "narwhal-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "hamster-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "dinosaur-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "rhino-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "ladybug-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "buffalo-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "jellyfish-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "kiwi-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "zebra-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "plain-egg": {
+    "width": 180,
+    "height": 237
+  },
   "tile": {
     "width": 416,
     "height": 417
@@ -414,6 +466,10 @@
   "treehouse": {
     "width": 1306,
     "height": 963
+  },
+  "arch": {
+    "width": 508,
+    "height": 654
   },
   "cat-hatching": {
     "width": 287,
@@ -1399,6 +1455,150 @@
     "width": 410,
     "height": 600
   },
+  "seahorse-hatching": {
+    "width": 357,
+    "height": 405
+  },
+  "seahorse-baby": {
+    "width": 326,
+    "height": 476
+  },
+  "seahorse-grown": {
+    "width": 410,
+    "height": 637
+  },
+  "meerkat-hatching": {
+    "width": 338,
+    "height": 375
+  },
+  "meerkat-baby": {
+    "width": 317,
+    "height": 459
+  },
+  "meerkat-grown": {
+    "width": 404,
+    "height": 617
+  },
+  "pelican-hatching": {
+    "width": 338,
+    "height": 338
+  },
+  "pelican-baby": {
+    "width": 428,
+    "height": 361
+  },
+  "pelican-grown": {
+    "width": 575,
+    "height": 617
+  },
+  "narwhal-hatching": {
+    "width": 338,
+    "height": 354
+  },
+  "narwhal-baby": {
+    "width": 429,
+    "height": 338
+  },
+  "narwhal-grown": {
+    "width": 598,
+    "height": 553
+  },
+  "hamster-hatching": {
+    "width": 338,
+    "height": 371
+  },
+  "hamster-baby": {
+    "width": 419,
+    "height": 458
+  },
+  "hamster-grown": {
+    "width": 463,
+    "height": 618
+  },
+  "dinosaur-hatching": {
+    "width": 338,
+    "height": 392
+  },
+  "dinosaur-baby": {
+    "width": 428,
+    "height": 431
+  },
+  "dinosaur-grown": {
+    "width": 597,
+    "height": 617
+  },
+  "rhino-hatching": {
+    "width": 338,
+    "height": 415
+  },
+  "rhino-baby": {
+    "width": 336,
+    "height": 459
+  },
+  "rhino-grown": {
+    "width": 388,
+    "height": 619
+  },
+  "ladybug-hatching": {
+    "width": 338,
+    "height": 439
+  },
+  "ladybug-baby": {
+    "width": 329,
+    "height": 460
+  },
+  "ladybug-grown": {
+    "width": 493,
+    "height": 620
+  },
+  "buffalo-hatching": {
+    "width": 338,
+    "height": 459
+  },
+  "buffalo-baby": {
+    "width": 371,
+    "height": 460
+  },
+  "buffalo-grown": {
+    "width": 467,
+    "height": 618
+  },
+  "jellyfish-hatching": {
+    "width": 338,
+    "height": 366
+  },
+  "jellyfish-baby": {
+    "width": 429,
+    "height": 423
+  },
+  "jellyfish-grown": {
+    "width": 525,
+    "height": 619
+  },
+  "kiwi-hatching": {
+    "width": 338,
+    "height": 367
+  },
+  "kiwi-baby": {
+    "width": 428,
+    "height": 394
+  },
+  "kiwi-grown": {
+    "width": 596,
+    "height": 615
+  },
+  "zebra-hatching": {
+    "width": 338,
+    "height": 426
+  },
+  "zebra-baby": {
+    "width": 341,
+    "height": 459
+  },
+  "zebra-grown": {
+    "width": 455,
+    "height": 619
+  },
   "inside-green": {
     "width": 1536,
     "height": 1024
@@ -1428,6 +1628,10 @@
     "height": 1024
   },
   "inside-puff": {
+    "width": 1536,
+    "height": 1024
+  },
+  "inside-garden": {
     "width": 1536,
     "height": 1024
   },

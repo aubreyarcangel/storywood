@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Route } from '../app/route'
 import { saving, useSaving } from '../app/saving'
+import { homeOf } from '../app/home'
 import { childrenLines } from '../content/lines'
 import { AddChildForm } from './AddChildForm'
 import { nameOf } from './nameOf'
@@ -16,7 +17,7 @@ export function Children({ onGo }: { onGo: (route: Route) => void }) {
     return (
       <main className="screen">
         <h1>{childrenLines.whoIsReading}</h1>
-        <AddChildForm onAdded={() => onGo({ place: 'starting-check' })} />
+        <AddChildForm onGo={onGo} />
         <div className="row">
           {children.length > 0 && (
             // The keys keep "Add a child" and this from being one button to React, which the second tap of a double tap would press.
@@ -45,7 +46,7 @@ export function Children({ onGo }: { onGo: (route: Route) => void }) {
             aria-current={child.id === current?.id}
             onClick={() => {
               saving.chooseChild(child.id)
-              onGo({ place: 'wood' })
+              onGo({ place: homeOf(child) })
             }}
           >
             {nameOf(child)}

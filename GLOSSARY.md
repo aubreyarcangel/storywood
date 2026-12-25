@@ -18,6 +18,14 @@ _Avoid_: Parent, teacher, admin
 One spelling-to-sound rule taught as a unit, such as magic e with o (*hope*) or *sh* (*ship*).
 _Avoid_: Page, lesson, skill, level
 
+**Letter lesson**:
+Two letters and their sounds, for a child who does not read yet. It comes before the first pattern and is not one.
+_Avoid_: Pre-K, phonemes, ABCs
+
+**Letter garden**:
+Where the letter lessons are, joined to the wood by an open arch.
+_Avoid_: Level, ninth clearing
+
 **Sounding out**:
 Saying a word's sounds in one smooth stretch, "hhooop", with each letter lit as its sound starts, and then the whole word.
 _Avoid_: Blending, segmenting
@@ -51,6 +59,11 @@ _Avoid_: Mastered, passed, complete
 A few questions, answered once by tapping, that find where a new child begins. The patterns it finds count as met, not
 known.
 _Avoid_: Placement test, assessment
+
+**Letter check**:
+A few letters to find by sound, for a child who does not read yet. It says which letter lesson comes first, or that the child is ready for
+the starting check.
+_Avoid_: Letter test, ABC quiz, Placement test
 
 **Check**:
 A few questions on a met pattern, on a later day than it was last practiced.

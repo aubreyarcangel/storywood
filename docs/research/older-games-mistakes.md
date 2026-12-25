@@ -147,6 +147,9 @@ are used here. The notes were read in shortened form, and comments in the code w
 | *Biggest* and *bubble*, sounded out, sounded rude, and only the larger recognizer heard it | voice, "Checking" |
 | About 50 words in lessons 1 to 54, sounded out, came out as a neighbor: *cups* as "cops", *lights* as "light". Only the smaller recognizer had played them | voice, "Checking" |
 | *Cook* got the long oo of *moon* to keep it from sounding rude, and *age* sounded like a robot. Software heard both right | `pronounce.test.ts` for the oo; voice, "Checking" |
+| "This is s." was heard as a rude word | `pronounce.test.ts` |
+| g and d alone were heard as other letters, and b, d and g had too much "uh" after them | voice, "Checking" 4 |
+| r, l and z alone sounded like a robot, though they were measured as clear | the voice holds them itself now (`HELD_BY_VOICE`); voice, "Checking" 4: play a lone sound to a person |
 
 ### iPad
 
@@ -266,3 +269,24 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Help with a wrong letter went on after the right one was there, and asked for a letter already doubled | `pattern.spec.ts` |
 | The letters of one beat and a spare one built a slur (*pad* and a *j*), though the tray of the whole word passed | `builtInBeat` in `kind-words.mjs` |
 | A child who missed the first letter of a beat and corrected it fast never heard which beat to spell | `pattern.spec.ts` |
+| Tulips in the letter garden had three points and looked like small crowns, as did gold points on top of the seahorse's egg, and red ones on green leaves like Christmas | content 5, outlines alone |
+| The first seahorse had a thick, round-ended snout that looked rude | content 5, outlines alone |
+| The top stripes on the letter garden's zebra sloped like angry eyebrows, the rhino's two horns made one rude shape, and the dinosaur's toes looked like teeth | content 5, faces, enlarged, and outlines alone |
+| The letter garden's ladybug had eight legs, counting its feet | content 5, count the legs |
+| First tries at eggs for the letter garden: two round cream cheeks with a pink dot each looked rude, a horn standing on a wide oval looked like a witch's hat, and two dark eyes over a nose looked like a skull | content 5, outlines alone, eggs too |
+| The open arch to the letter garden looked like a closed door, and a striped oval on the seahorse's egg like an Easter egg | content 5, what a thing seems to be |
+| The lantern of *Mix it up* stood in the arch to the letter garden on a wide iPad | `layout.test.ts`, "the arch stands on nothing" |
+| A double tap on the *abc* button turned the letters on and off again, and its test could not fail, because it began after the page had opened | `garden.spec.ts`, "taps everything twice" |
+| A new version never started for a child who opens the app in the letter garden | `updates.spec.ts` |
+| Going back in the browser opened the letter garden for a child who does not learn letters | `garden.spec.ts` |
+| Four letters to choose from ended in slang when read across or down, though no word check knew it | `src/activities/letter-check/rules.test.ts` reads them every way, on both layouts |
+| A child who read well but left the starting check early was kept among the letters | `e2e/letter-check.spec.ts` |
+| Every browser test took the new way in, and none pressed the Start button that the live site still had | `e2e/live-site.spec.ts` plays the live build |
+| Three letters to choose from read as slang or a short form, from one end or side by side, though no word check knew it | `src/content/letters.test.ts`, "spells nothing unkind in a row of choices" |
+| The first iguana and newt in the shape of a letter looked like frogs, and the zebra like a donkey | `docs/letter-lessons.md`, rules for writing one; content 5 |
+| Tall letter pictures hung out of their cards, and the tail of a *g* or *j* was cut off | `e2e/letters.spec.ts`, "fits, and plays to the end" |
+| On a small phone, the arch to the letter garden was narrower than a finger needs | `layout.test.ts`, "a finger can tap the arch" |
+| A child who finished the letters could be asked them again, and the live site could have opened the garden with only one lesson | `e2e/letter-check.spec.ts`; `live.test.ts`, "everything for learning letters on the live site, or none of it" |
+| The end of a letter lesson had to be scrolled on a phone on its side: the test stopped one screen too soon | `e2e/letters.spec.ts`, "the lesson fits" |
+| "What sound does mop start with?" offered *p*, the sound that ends it | `src/content/letters.test.ts`, "offers no letter for the sound that ends the word" |
+| A letter lesson had the child make *kid*, which the owner had said is only read | `src/content/letters.test.ts`, "has no word to make that may only be read" |
