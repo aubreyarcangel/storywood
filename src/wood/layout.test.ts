@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { patterns } from '../content'
-import { ARCH, archIn, HEIGHT, insideClearing, isCrowded, lanternSize, MIX, mixSize, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, standsBy, treesBeside, treeWidth, WAY_OUT_REACHES, wholeWood } from './layout'
+import { ARCH, archFinger, archIn, HEIGHT, insideClearing, isCrowded, lanternSize, MIX, mixSize, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, standsBy, treesBeside, treeWidth, WAY_OUT_REACHES, wholeWood } from './layout'
 
 const SPOTS = spotsOf(false)
 
@@ -183,6 +183,28 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
       }),
     )
   })
+})
+
+test.each([[320, 568], [375, 667], [568, 320], [667, 375]])('a finger can tap the arch on a small phone, %i by %i, and still every nest and the mix', (across, down) => {
+  const [width, pixels] = [(HEIGHT * across) / down, down / HEIGHT]
+  const wood = wholeWood(width, spotsOf(true), true)
+  const arch = archIn(wood)
+  const finger = archFinger(arch, pixels)
+  expect(Math.min(finger.width, finger.height) * arch.size * pixels).toBeGreaterThanOrEqual(44 - 1e-6)
+  const [left, top] = [arch.x + finger.x * arch.size, arch.y + finger.y * arch.size]
+  const [right, bottom] = [left + finger.width * arch.size, top + finger.height * arch.size]
+  expect(left).toBeGreaterThanOrEqual(0)
+  expect(bottom).toBeLessThanOrEqual(HEIGHT)
+  const mix = wood.spots.get('mix')!
+  const size = mixSize(wood.radius, width < 800)
+  expect(right <= mix.x - (MIX.width / 2) * size + 1 || bottom <= mix.y - (MIX.height / 2) * size, 'beside or above the mix').toBe(true)
+  for (const [spot, at] of wood.spots) {
+    if (spot === 'mix' || spot === 'treehouse') continue
+    for (const seat of seatsFromAbove(MOST_NESTS)) {
+      const [x, y] = [at.x + (seat.x * wood.radius) / 190, at.y + (seat.y * wood.radius) / 190]
+      expect(x > left && x < right && y > top && y < bottom, `a nest of ${spot}`).toBe(false)
+    }
+  }
 })
 
 test('the wood is full only once a clearing opens that the first wood has no place for', () => {

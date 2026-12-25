@@ -206,6 +206,17 @@ export function archIn({ radius, spots, width }: Pick<WholeWood, 'radius' | 'spo
   return { x, y: tall ? HEIGHT - 96 * size : 700, size }
 }
 
+/** The least a finger needs, in the screen's own pixels. */
+const FINGER = 44
+
+/** Where a finger can tap the arch, from its place and at its size. On a small phone the arch is narrower than a finger needs, so this reaches further to
+ *  the left, over the bare ground beside the first clearing, and up. The tiles of the mix are close on its right. `pixels` is how many there are to a unit. */
+export function archFinger({ size }: Arch, pixels: number): Point & { width: number; height: number } {
+  const least = FINGER / (size * pixels)
+  const [width, height] = [Math.max(ARCH.width, least), Math.max(ARCH.height, least)]
+  return { x: ARCH.width / 2 - width, y: ARCH.height - ARCH.top - height, width, height }
+}
+
 /** The trees that leave the arch in full view, and the way through it. */
 export const treesBeside = (trees: readonly Tree[], { x, y, size }: Arch): Tree[] =>
   trees.filter((tree) => {

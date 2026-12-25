@@ -33,7 +33,8 @@ only as its sound comes. The question comes back once, after the others, but not
   it stands in the arch while there is a lesson left today, and by *short a* or a later pattern once all are done.
 - The *abc* button beside the grades is the same mark as the grown-up's answer: on for a child who learns letters. The arch shows only while it is on. The app opens
   in the garden for as long as a lesson is left.
-- Nothing in the wood moves for the arch. A few trees that would stand in its way are left out while it shows, and on a phone it is small when the *mix* tiles are there.
+- Nothing in the wood moves for the arch. A few trees that would stand in its way are left out while it shows, and on a phone it is small when the *mix* tiles are there. A finger still has 44
+  pixels to tap, some of them beside its picture.
 
 The growing, one lesson a day and the plain egg are judgement.
 

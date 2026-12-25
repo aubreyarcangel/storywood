@@ -74,7 +74,7 @@ test('a child who learns letters opens the app in the garden, and the arch goes 
   await arrived(page)
   await nest(page, 's and t').click()
   await expect(page.getByRole('img', { name: '0 of 7 steps done' })).toBeVisible()
-  await button(page, 'Back to the wood').click()
+  await button(page, 'Back to the garden').click()
   await expect(nest(page, 's and t')).toBeVisible()
   await arrived(page)
   await button(page, 'Back to the wood').click()

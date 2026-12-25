@@ -18,10 +18,10 @@ import { WhoIsReading } from '../children/WhoIsReading'
 import { findPattern, patterns } from '../content'
 import { showsLetterStart } from '../content/letter-start'
 import { findLetterLesson, letterCatalog } from '../content/letters'
-import { mixLines, showSheets, showsWordBook } from '../content/lines'
+import { buttons, mixLines, showSheets, showsWordBook } from '../content/lines'
 import { Garden } from '../garden/Garden'
 import { gardenLantern } from '../garden/garden'
-import { checkRound, dayOf, emptyRecord, hasMet, inLetterGarden, mixFor, opensCheck, suggest, viewPond } from '../record'
+import { checkRound, dayOf, emptyRecord, hasMet, mixFor, opensCheck, suggest, viewPond } from '../record'
 import { ReadingSheets } from '../sheets/ReadingSheets'
 import { Clearing } from '../wood/Clearing'
 import { clearingsIn, isClearing } from '../wood/clearings'
@@ -99,7 +99,11 @@ export function App() {
     return <MixActivity key={child?.id} patterns={toMix.flatMap((id) => findPattern(id) ?? [])} opening={mixLines.begin} report={saving.record} onLeave={activity.onLeave} />
   }
   const letters = route.place === 'letters' ? findLetterLesson(route.id) : undefined
-  if (letters) return <LetterActivity key={letters.id} lesson={letters} report={saving.record} onLeave={() => go({ place: showsGarden ? 'letter-garden' : 'wood' })} />
+  if (letters) {
+    // Only a child who learns letters has a garden to go back to.
+    const [back, home]: [string, Route] = hasGarden ? [gardenLines.back, { place: 'letter-garden' }] : [buttons.wood, { place: 'wood' }]
+    return <LetterActivity key={letters.id} lesson={letters} report={saving.record} back={back} onLeave={() => go(home)} />
+  }
   // Read again as they leave, because what the check has just saved can change where they belong.
   const leaveCheck = () => go({ place: homeOf(saving.getState().current) })
   if (route.place === 'letter-check' && showsLetterStart && child) {
@@ -128,7 +132,7 @@ export function App() {
   // A new device asks who is reading before it shows a wood.
   if (route.place === 'children' || children.length === 0 || !child) return <Children onGo={go} />
 
-  const learnsLetters = showsGarden && inLetterGarden(record, letterCatalog)
+  const learnsLetters = homeOf(child) === 'letter-garden'
   // The app opens in the garden for a child who belongs there. The arch goes to the wood by its address, so it does not end up here again.
   if (hasGarden && (route.place === 'letter-garden' || (route.place === 'wood' && learnsLetters && hasNoAddress()))) {
     return (

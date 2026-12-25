@@ -15,6 +15,8 @@ import { PictureQuestion } from './PictureQuestion'
 
 interface Props extends Pick<ActivityProps, 'report' | 'onLeave'> {
   lesson: LetterLesson
+  /** What the way out is called. */
+  back: string
 }
 
 /** Two letters, from meeting them to reading a word with them. The reading record keeps only that it was finished. */
@@ -23,7 +25,7 @@ export function LetterActivity(props: Props) {
   return <Sitting key={sitting} {...props} onAgain={() => setSitting(sitting + 1)} />
 }
 
-function Sitting({ lesson, report, onLeave, onAgain }: Props & { onAgain: () => void }) {
+function Sitting({ lesson, report, back, onLeave, onAgain }: Props & { onAgain: () => void }) {
   const steps = stepsOf(lesson)
   const [at, setAt] = useState(0)
   const step = steps[at]
@@ -34,8 +36,8 @@ function Sitting({ lesson, report, onLeave, onAgain }: Props & { onAgain: () => 
   }
 
   return (
-    <StepsScreen clearing="letter-garden" done={at} of={steps.length} name="steps" onLeave={onLeave}>
-      {step ? <StepScreen key={at} step={step} onDone={finishStep} /> : <End lesson={lesson} onAgain={onAgain} onLeave={onLeave} />}
+    <StepsScreen clearing="letter-garden" done={at} of={steps.length} name="steps" onLeave={onLeave} back={back}>
+      {step ? <StepScreen key={at} step={step} onDone={finishStep} /> : <End lesson={lesson} back={back} onAgain={onAgain} onLeave={onLeave} />}
     </StepsScreen>
   )
 }
@@ -91,7 +93,7 @@ function StepScreen({ step, onDone }: { step: Step; onDone: () => void }) {
   }
 }
 
-function End({ lesson, onAgain, onLeave }: Omit<Props, 'report'> & { onAgain: () => void }) {
+function End({ lesson, back, onAgain, onLeave }: Omit<Props, 'report'> & { onAgain: () => void }) {
   usePrompt([sayLine(line('done'))])
   return (
     <div className="question">
@@ -105,7 +107,7 @@ function End({ lesson, onAgain, onLeave }: Omit<Props, 'report'> & { onAgain: ()
       </div>
       <div className="end-choices">
         <button type="button" className="big-button" onClick={onLeave}>
-          {buttons.wood}
+          {back}
         </button>
         <button type="button" className="big-button quiet" onClick={onAgain}>
           <AgainIcon />
