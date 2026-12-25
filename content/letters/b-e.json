@@ -8,21 +8,21 @@
     { "letter": "e", "picture": "e", "line": "This is the letter e. It says eh, as in elephant." }
   ],
   "lookBack": [
-    { "letter": "g", "choices": ["a", "l", "g"] },
-    { "letter": "l", "choices": ["g", "l", "s"] }
+    { "letter": "g", "choices": ["g", "l", "m"] },
+    { "letter": "l", "choices": ["g", "m", "l"] }
   ],
   "find": [
-    { "letter": "e", "choices": ["b", "f", "e"] },
-    { "letter": "b", "choices": ["e", "b", "n"] },
+    { "letter": "e", "choices": ["b", "l", "e"] },
+    { "letter": "b", "choices": ["e", "b", "r"] },
     { "letter": "e", "choices": ["m", "b", "e"] },
-    { "letter": "b", "choices": ["b", "n", "e"] }
+    { "letter": "b", "choices": ["b", "e", "m"] }
   ],
   "firsts": [
-    { "word": "bell", "choices": ["e", "b", "f"] },
-    { "word": "elephant", "choices": ["b", "e", "m"] },
-    { "word": "lemon", "choices": ["o", "b", "l"] },
-    { "word": "bus", "choices": ["b", "e", "f"] },
-    { "word": "goat", "choices": ["m", "g", "e"] }
+    { "word": "bell", "choices": ["r", "b", "e"] },
+    { "word": "elephant", "choices": ["f", "b", "e"] },
+    { "word": "lemon", "choices": ["l", "b", "n"] },
+    { "word": "bus", "choices": ["e", "b", "f"] },
+    { "word": "goat", "choices": ["h", "e", "g"] }
   ],
   "makes": [
     { "word": "red", "at": 1, "line": "Drag the e to the middle." },

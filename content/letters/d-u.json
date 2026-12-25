@@ -8,22 +8,22 @@
     { "letter": "u", "picture": "u", "line": "This is the letter u. It says uh, as in umbrella." }
   ],
   "lookBack": [
-    { "letter": "o", "choices": ["o", "m", "h"] },
-    { "letter": "h", "choices": ["o", "i", "h"] },
-    { "letter": "i", "choices": ["o", "t", "i"] }
+    { "letter": "o", "choices": ["h", "m", "o"] },
+    { "letter": "h", "choices": ["h", "i", "o"] },
+    { "letter": "i", "choices": ["i", "t", "o"] }
   ],
   "find": [
-    { "letter": "d", "choices": ["i", "d", "u"] },
-    { "letter": "u", "choices": ["f", "d", "u"] },
-    { "letter": "u", "choices": ["s", "u", "d"] },
-    { "letter": "d", "choices": ["d", "u", "s"] }
+    { "letter": "d", "choices": ["u", "i", "d"] },
+    { "letter": "u", "choices": ["d", "u", "s"] },
+    { "letter": "u", "choices": ["m", "d", "u"] },
+    { "letter": "d", "choices": ["d", "i", "u"] }
   ],
   "firsts": [
-    { "word": "duck", "choices": ["u", "s", "d"] },
-    { "word": "umbrella", "choices": ["t", "u", "d"] },
-    { "word": "hat", "choices": ["d", "h", "s"] },
-    { "word": "desk", "choices": ["d", "s", "u"] },
-    { "word": "nest", "choices": ["d", "f", "n"] }
+    { "word": "duck", "choices": ["f", "d", "u"] },
+    { "word": "umbrella", "choices": ["d", "s", "u"] },
+    { "word": "hat", "choices": ["h", "o", "d"] },
+    { "word": "desk", "choices": ["d", "m", "u"] },
+    { "word": "nest", "choices": ["o", "n", "d"] }
   ],
   "makes": [
     { "word": "up", "at": 0, "line": "Drag the u to the start." },

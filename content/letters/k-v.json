@@ -8,21 +8,21 @@
     { "letter": "v", "picture": "v", "line": "This is the letter v. It says vvv, as in vase." }
   ],
   "lookBack": [
-    { "letter": "j", "choices": ["h", "w", "j"] },
-    { "letter": "w", "choices": ["j", "w", "o"] }
+    { "letter": "j", "choices": ["j", "w", "t"] },
+    { "letter": "w", "choices": ["t", "j", "w"] }
   ],
   "find": [
-    { "letter": "v", "choices": ["i", "k", "v"] },
-    { "letter": "k", "choices": ["r", "k", "v"] },
-    { "letter": "v", "choices": ["v", "a", "k"] },
-    { "letter": "k", "choices": ["a", "v", "k"] }
+    { "letter": "v", "choices": ["v", "j", "k"] },
+    { "letter": "k", "choices": ["a", "k", "v"] },
+    { "letter": "v", "choices": ["s", "k", "v"] },
+    { "letter": "k", "choices": ["k", "v", "j"] }
   ],
   "firsts": [
-    { "word": "kite", "choices": ["l", "k", "v"] },
-    { "word": "vase", "choices": ["k", "v", "a"] },
-    { "word": "jar", "choices": ["j", "k", "r"] },
-    { "word": "key", "choices": ["n", "v", "k"] },
-    { "word": "wagon", "choices": ["k", "w", "o"] }
+    { "word": "kite", "choices": ["k", "v", "s"] },
+    { "word": "vase", "choices": ["k", "e", "v"] },
+    { "word": "jar", "choices": ["k", "j", "v"] },
+    { "word": "key", "choices": ["a", "v", "k"] },
+    { "word": "wagon", "choices": ["i", "k", "w"] }
   ],
   "makes": [
     { "word": "kid", "at": 0, "line": "Drag the k to the start." },
