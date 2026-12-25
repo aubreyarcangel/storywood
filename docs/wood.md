@@ -58,9 +58,9 @@ The owner asked how a child tells one nest from another without tapping, and cho
 
 - **Eggs.** Each has its creature's colors and marks, such as green with yellow spots for the snake. When it hatches, the broken shell matches. In Spell Book every
   page's egg had its own color but the same spots. `tools/pictures/eggs.ts` holds them, and says how to add one.
-  `eggs.test.ts` fails when a lesson has none, or when two look alike, in color or in gray. A lesson after 54 that waits for its pictures may have none until it gets a creature.
+  `eggs.test.ts` fails when a lesson has none, or when two look alike, in color or in gray.
 - **Pictures on the tiles inside a clearing.** The cut-out shows the word the voice says on the first tap, which is `example` in the pattern's file, so some
-  examples changed to a word with a clear picture. *go he*, *-ing*, *-ed*, *old ild ind*, *sunset*, *aw au*, *tch* and *away* have letters alone, because no picture we have shows one of their words clearly. Spell Book's tiles had only letters.
+  examples changed to a word with a clear picture. *go he*, *-ing*, *-ed*, *old ild ind*, *sunset*, *aw au*, *tch*, *away* and 17 lessons after 54, such as *-le* and *n't*, have letters alone (`signs.test.ts` lists them), because no picture we have shows one of their words clearly. Spell Book's tiles had only letters.
 - The whole wood shows no tiles once a clearing is crowded, so there the eggs do the work.
 
 This is design judgement, not evidence. Watch whether a child uses the picture and stops looking at the letters.
@@ -72,6 +72,8 @@ Each creature's name uses its pattern: *cat*, *pig*, *sheep*, *snake*, *mole*, *
 approved these. For *short i, o, u* and *e* the owner approved a *chimp*, a *dog*, a bear *cub* and a *hen* on 2026-12-24.
 For lessons 31 to 54, which the owner approved the same day: *springbok*, *nightingale*, *butterfly*, *goldfish*, *shark*, *stork*, *boar*, *turtle*, *donkey*, *starfish*, *moose*, *woodpecker*, *koi*, *fawn*, *walrus*, *newt*,
 *magpie*, *nuthatch*, *badger*, a pair of *mice*, *giraffe*, *rabbit*, *tiger*, *agouti*.
+For lessons 55 to 78, which the owner approved that day too: *beetle*, *otter*, *glider*, *ostrich*, *ponies*, *beaver*, *grasshopper*, *hare*, *reindeer*, *swan*, *gnu*, *wren*, *penguin*, *parrot*, *koala*, *dolphin*,
+*chameleon*, *octopus*, *kangaroo*, *armadillo*, *retriever*, *panda*, *sloth*, *alpaca*.
 
 ## Pictures
 
@@ -89,7 +91,6 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 
 - The voice saying a clearing's name when a child walks in.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
-- A creature for each pattern after the thirtieth. One without its own picture shows the owl.
 
 ## How it grows to 82 patterns
 

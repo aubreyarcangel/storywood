@@ -456,8 +456,8 @@ button.board-letter::after {
   font-size: clamp(2.25rem, 8vw, 4.5rem);
 }
 
-/* Three long words stay in one row on an iPad, so that Next shows without scrolling: kindness, softness, happiness. `LessonStep` counts
-   their letters. */
+/* Three long words stay in one row on an iPad, so that Next shows without scrolling: kindness, softness, happiness. `LessonStep` and
+   `RuleBreakersStep` count their letters. */
 @media (min-width: 60rem) {
   .lesson-word {
     font-size: min(4.5rem, (100vw - 7rem) / (var(--letters) * 0.57 + 2.4));

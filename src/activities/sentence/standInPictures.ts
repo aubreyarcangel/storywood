@@ -72,7 +72,7 @@ const EMOJI: Readonly<Record<string, string>> = {
   teacher: '🦉', farmer: '🐐', painter: '🦊', baker: '🐖', swimmer: '🦦',
   hare: '🐇', square: '🟧', chair: '🪑', stairs: '🪜', airplane: '✈️', share: '🤝', hair: '🪮',
   deer: '🦌', earmuffs: '🎧', beard: '🐐', ears: '👂', hear: '👂', cheer: '🎉', swan: '🦢', worm: '🪱', watch: '⌚', wand: '🪄', waffle: '🧇', wallet: '👝', wash: '🧼',
-  gnat: '🦟', sign: '🪧', knit: '🧶', knock: '✊', wren: '🐦', wrench: '🔧', wreath: '🎄', wrap: '🎀', write: '✍️',
+  gnat: '🦟', sign: '🪧', knit: '🧶', knock: '✊', wren: '🐦', wrench: '🔧', wreath: '💐', wrap: '🎀', write: '✍️',
 }
 
 /** More than one of something is shown twice. */

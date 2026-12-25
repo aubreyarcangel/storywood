@@ -49,7 +49,7 @@ const canBeLeftOut = (file: string) => isPattern(file) || OPTIONAL.includes(file
 export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; stops: string[] } {
   const waiting = files.filter(({ approval, waitsFor }) => approval === 'approved' && waitsFor).map(({ file, waitsFor }) => `${file} (waits for ${waitsFor})`)
   const drafts = files.filter(({ approval }) => approval !== 'approved').map(({ file }) => file)
-  const inOrder = files.filter(({ order }) => order !== undefined).sort((a, b) => a.order! - b.order!)
+  const inOrder = files.filter(({ file, order }) => isPattern(file) && order !== undefined).sort((a, b) => a.order! - b.order!)
   const reached = withoutGaps(inOrder)
   const late = inOrder.filter((file) => canGoLive(file) && !reached.includes(file)).map(({ file }) => file)
   const live = new Set(files.filter(canGoLive).map(({ file }) => file).filter((file) => !late.includes(file)))

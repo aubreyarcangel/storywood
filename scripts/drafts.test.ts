@@ -78,3 +78,9 @@ it('names the draft parts of an approved pattern', () => {
   expect(names('approved')).toEqual(['patterns/sh.json (sh-2)', 'patterns/sh.json (sh-3)', 'patterns/sh.json (close words)', 'patterns/sh.json (teaching)'])
   expect(names('draft')).toEqual([])
 })
+
+it('does not take the order of the words on the reading sheets for a place among the patterns', () => {
+  const sheets = { ...approved('reading-sheets.json'), order: { sh: ['ship'] } as unknown as number }
+  const files = [{ ...approved('patterns/sh.json'), order: 1 }, { ...approved('patterns/ee.json'), order: 2, waitsFor: 'pictures' }, sheets]
+  expect(liveSite(files).leftOut).toEqual(['patterns/ee.json (waits for pictures)'])
+})

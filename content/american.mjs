@@ -34,7 +34,7 @@ const LOOKED_UP = {
   reuse: 'R IY0 Y UW1 Z', // Merriam-Webster, to do it. The noun ends in S
   "wasn't": 'W AH1 Z AH0 N T', // Merriam-Webster gives this one first
 };
-/** Said near the vowel of its word and not in it, because this voice then sounds right. Three listeners heard each one as its word. */
+/** Said near the vowel of its word and not in it, because this voice then sounds right. Three listeners heard the first three as their words. */
 const TUNED = new Set(['met', 'step', 'send', 'to']); // A quick *to* inside a line is *tuh*.
 
 const bare = (sounds) => sounds.replace(/\d/g, '').split(' ');

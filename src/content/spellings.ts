@@ -62,8 +62,8 @@ const ONLY_LOOKS_LIKE_UN: ReadonlySet<string> = new Set(['under', 'dish', 'dishe
  * A pattern such as *short-i* is part of a later one, *short-vowels*. Only its own sentences count its words for it, so pass the
  * pattern a sentence belongs to as `home`. Everywhere else the later pattern stands for all its parts.
  *
- * A child who knows er from *her* can read the er of *tiger* before the lesson about er, ar and or at the end of a word. So a
- * pattern does not count when an earlier one taught the same letters and sound.
+ * A child who knows er from *her* can read the er of *tiger* before the lesson about er, ar and or at the end of a word. So
+ * that later lesson does not count where *er* already taught the letters.
  */
 export function patternsIn(text: string, home?: PatternId): PatternId[] {
   if (!Object.hasOwn(plain, text)) return []

@@ -615,7 +615,7 @@
         "kind": "scene",
         "who": "trophy",
         "relation": "on",
-        "place": "box"
+        "place": "blue-box"
       },
       "wrong": [
         {
@@ -625,7 +625,7 @@
             "kind": "scene",
             "who": "turkey",
             "relation": "on",
-            "place": "box"
+            "place": "blue-box"
           }
         },
         {
@@ -635,7 +635,7 @@
             "kind": "scene",
             "who": "drum",
             "relation": "on",
-            "place": "box"
+            "place": "blue-box"
           }
         },
         {

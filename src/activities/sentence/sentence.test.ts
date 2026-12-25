@@ -53,13 +53,13 @@ describe('sentence content', () => {
   })
 
   // It looks like Christmas. The blue box, book, mat, pan and bowl in `places.ts` are for these.
-  it('never puts a red thing in or on a green one, or a green thing in the red bowl', () => {
-    const isRed = (who: string) => who.startsWith('red-') || ['ball', 'jam', 'gem', 'toys'].includes(who)
+  it('never puts a red thing in or on a green one, or a green thing in the red bowl or barn', () => {
+    const isRed = (who: string) => who.startsWith('red-') || ['ball', 'jam', 'gem', 'toys', 'drum', 'whistle'].includes(who)
     const isGreen = (who: string) => who.startsWith('green-') || ['string', 'leaf'].includes(who)
     const greenPlaces = ['box', 'book', 'mat', 'pan']
     const clashes = allSentences.flatMap(({ id, picture, wrong }) =>
       [picture, ...wrong.map((one) => one.picture)].flatMap((one) =>
-        one.kind === 'scene' && one.relation !== 'has' && ((isRed(one.who) && greenPlaces.includes(one.place)) || (isGreen(one.who) && one.place === 'bowl'))
+        one.kind === 'scene' && one.relation !== 'has' && ((isRed(one.who) && greenPlaces.includes(one.place)) || (isGreen(one.who) && ['bowl', 'barn'].includes(one.place)))
           ? [`${id}: ${one.who} ${one.relation} ${one.place}`]
           : [],
       ),
