@@ -6,30 +6,36 @@ import { StepsScreen } from '../../ui/StepsScreen'
 import { usePrompt } from '../../ui/usePrompt'
 import { sayLine, saySound } from '../../voice/speech'
 import { EachInTurn, EachQuestion } from '../questions/inTurn'
+import type { ActivityProps } from '../types'
 import { FillStep } from './FillStep'
 import { FirstLetterQuestion, LetterQuestion } from './LetterQuestion'
 import './letters.css'
 import { MeetStep } from './MeetStep'
 import { PictureQuestion } from './PictureQuestion'
 
-interface Props {
+interface Props extends Pick<ActivityProps, 'report' | 'onLeave'> {
   lesson: LetterLesson
-  onLeave: () => void
 }
 
-/** Two letters, from meeting them to reading a word with them. Nothing goes in the reading record yet. */
+/** Two letters, from meeting them to reading a word with them. The reading record keeps only that it was finished. */
 export function LetterActivity(props: Props) {
   const [sitting, setSitting] = useState(1)
   return <Sitting key={sitting} {...props} onAgain={() => setSitting(sitting + 1)} />
 }
 
-function Sitting({ lesson, onLeave, onAgain }: Props & { onAgain: () => void }) {
+function Sitting({ lesson, report, onLeave, onAgain }: Props & { onAgain: () => void }) {
   const steps = stepsOf(lesson)
   const [at, setAt] = useState(0)
   const step = steps[at]
+
+  function finishStep() {
+    if (at + 1 === steps.length) report({ type: 'letters finished', lesson: lesson.id })
+    setAt(at + 1)
+  }
+
   return (
     <StepsScreen clearing="letter-garden" done={at} of={steps.length} name="steps" onLeave={onLeave}>
-      {step ? <StepScreen key={at} step={step} onDone={() => setAt(at + 1)} /> : <End lesson={lesson} onAgain={onAgain} onLeave={onLeave} />}
+      {step ? <StepScreen key={at} step={step} onDone={finishStep} /> : <End lesson={lesson} onAgain={onAgain} onLeave={onLeave} />}
     </StepsScreen>
   )
 }
@@ -84,7 +90,7 @@ function StepScreen({ step, onDone }: { step: Step; onDone: () => void }) {
   }
 }
 
-function End({ lesson, onAgain, onLeave }: Props & { onAgain: () => void }) {
+function End({ lesson, onAgain, onLeave }: Omit<Props, 'report'> & { onAgain: () => void }) {
   usePrompt([sayLine(line('done'))])
   return (
     <div className="question">

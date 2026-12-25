@@ -91,7 +91,7 @@ export function App() {
     return <MixActivity key={child?.id} patterns={toMix.flatMap((id) => findPattern(id) ?? [])} opening={mixLines.begin} report={saving.record} onLeave={activity.onLeave} />
   }
   const letters = route.place === 'letters' ? findLetterLesson(route.id) : undefined
-  if (letters) return <LetterActivity key={letters.id} lesson={letters} onLeave={activity.onLeave} />
+  if (letters) return <LetterActivity key={letters.id} lesson={letters} report={saving.record} onLeave={activity.onLeave} />
   if (route.place === 'starting-check') return <StartingCheck key={child?.id} {...activity} />
   if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />
   if (route.place === 'sheets' && showSheets) return <ReadingSheets pattern={route.id === undefined ? undefined : findPattern(route.id)} onGo={go} />

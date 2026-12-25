@@ -4,7 +4,7 @@ For a child who does not read yet: letters and their sounds, before the first pa
 each lesson still need their own yes.
 
 **Order of work.** The owner hears every letter's sound by itself, then tries the lesson on *s* and *t*. The other eleven, the letter garden and the
-way in come after that. Until then `#/letters/s-t` opens the lesson wherever drafts show, nothing in the app leads to it, and nothing goes in the reading record.
+way in come after that. Until then `#/letters/s-t` opens the lesson wherever drafts show, nothing in the app leads to it, and only the day it was finished goes in the reading record.
 
 **The plan**
 - Twelve lessons of two letters: a m, s t, p i, n f, o h, d u, c r, g l, b e, j w, k v, y z. *Qu* and *x* come later, with their patterns.
@@ -21,6 +21,9 @@ way in come after that. Until then `#/letters/s-t` opens the lesson wherever dra
 5. Hear the names of three pictures. Then read a word that the voice does not say and that was not made a moment ago, and tap its picture. One wrong picture starts with the same letter, so the first letter is not enough.
 
 A miss says the sound of the letter the child chose and then the right one. The question comes back once, after the others.
+
+**In the reading record**, `letters` holds what a grown-up last said, the letters the letter check found, and the lessons finished. `inLetterGarden` says
+whether the garden is where the child belongs, and `nextLetterLesson` which lesson is next. A lesson whose letters were all found counts as done.
 
 **Rules for writing one**
 - A letter is asked for by its one usual sound. A first word starts with that sound by itself: *sock*, never *ship* or *stop*.

@@ -44,6 +44,8 @@ export const letterLessonsLive = isLive('letter-lines.json') && isLive('letters/
 
 /** The lessons this site has. It shows them only if it has the lines they all say. */
 export const letterLessons = isShown('letters/s-t.json') ? allLetterLessons : []
+/** The same lessons, as the reading record's rules know them. */
+export const letterCatalog = letterLessons.map(({ id, letters }) => ({ id, letters: letters.map(({ letter }) => letter) }))
 export const showsLetterLines = isShown('letter-lines.json')
 
 /** The lesson with this id, unless this site leaves it out. */
