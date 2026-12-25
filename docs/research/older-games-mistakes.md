@@ -202,3 +202,5 @@ are used here. The notes were read in shortened form, and comments in the code w
 | *Newness* sounded out could be heard as a rude word, and *rustle* as another word, with no better take to be had. Both words left their lessons | "Before new recordings are handed over", step 3, in `tools/voice/README.md` |
 | Rule breaker words shrank to a quarter of their size on an iPad on its side, because a size for long words was never told how many letters they had | `pattern.spec.ts` measures them |
 | A red whistle and a red drum were on a green box, which looks like Christmas, and the test for it did not know they were red | `sentence.test.ts` knows them now, and the red barn too. A new red or green piece goes on its lists |
+| The last page of a story said the straw hawk had a grin, and its picture showed none | content 6 |
+| A long green sock with a red patch looked like a Christmas stocking | content 5 |
