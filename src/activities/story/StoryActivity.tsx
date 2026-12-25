@@ -3,6 +3,7 @@ import { trickyWord } from '../../content/spellings'
 import { lines } from '../../content/stories'
 import type { Story, StoryPage } from '../../content/story'
 import type { ReadingMark, RecordEvent, TrickyWordBack } from '../../record'
+import { Arriving } from '../../ui/Arriving'
 import { BackToWood } from '../../ui/BackToWood'
 import { HearIcon } from '../../ui/icons'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
@@ -73,6 +74,8 @@ export function StoryActivity(props: Props) {
   return (
     <main className="story" data-stage={session.stage}>
       <BackToWood onLeave={onLeave} />
+      {/* For each screen of the story, and for the Next that comes with a right answer. Turning a page is guarded in the book. */}
+      <Arriving key={`${session.stage} ${session.question} ${session.settled} ${session.lookingBack}`} />
       {session.stage === 'invitation' && <Invitation story={story} ready={ready} send={send} />}
       {session.stage === 'tricky-words' && teaching && (
         <TrickyWordCard

@@ -52,6 +52,9 @@ export function SillySentence({ pieces, record, first = '', endsSet = false, onD
   const [silly, setSilly] = useState<Silly>({})
   const [asking, setAsking] = useState<Blank | undefined>('who')
   const [options, setOptions] = useState(() => optionsFor(readable, {}, 'who'))
+  // The way out moves when the words to choose from change, and can come under the finger that chose one.
+  const showing = asking ?? 'finished'
+  const settled = useSettled(showing)
   useEffect(() => void say(sayLine(lines.who)), [])
   useAskAgain(() => say(sayLine(questionFor(asking ?? 'who', silly))), asking === undefined)
 
@@ -125,9 +128,9 @@ export function SillySentence({ pieces, record, first = '', endsSet = false, onD
         </StepButton>
       )}
       {endsSet ? (
-        <NextButton onNext={onDone} />
+        <NextButton key={showing} onNext={onDone} />
       ) : (
-        <button type="button" className="quiet-button" data-way-out onClick={onDone}>
+        <button type="button" className="quiet-button" data-way-out aria-disabled={!settled} onClick={() => settled && onDone()}>
           {lines.backToReading}
         </button>
       )}

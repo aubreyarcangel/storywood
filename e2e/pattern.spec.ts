@@ -125,6 +125,28 @@ test('hearing the question again puts out the letters of a word that was being s
   await expect(page.locator('[data-sounding]')).toHaveCount(0)
 })
 
+test('a double tap on the Next before a sentence does not read the sentence out', async ({ page }) => {
+  await giveVoice(page)
+  // The second tap comes just after the sentence, on the button that has taken the place of Next.
+  await page.addInitScript(() => {
+    const seen = new MutationObserver(() => {
+      if (!document.querySelector('.sentence')) return
+      seen.disconnect()
+      setTimeout(() => {
+        document.querySelector<HTMLElement>('.big-button')!.click()
+        document.documentElement.dataset.tapped = 'yes'
+      }, 150)
+    })
+    seen.observe(document, { childList: true, subtree: true })
+  })
+  await openAfter(page, 'ing_end', 99)
+  await expect(page.locator('html')).toHaveAttribute('data-tapped', 'yes')
+  await page.waitForTimeout(600)
+  await expect(button(page, 'Next')).toHaveCount(0)
+  await button(page, 'I read it').click()
+  await expect(button(page, 'Next')).toBeVisible()
+})
+
 test('the thread around the last word does not cross the tails of its letters', async ({ page }) => {
   await giveVoice(page)
   // From the last step, which is the sentence, to the end.
