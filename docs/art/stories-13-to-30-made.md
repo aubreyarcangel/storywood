@@ -9,6 +9,7 @@ I used OpenAI ImageGen. The tool did not report a model version. I used temporar
 Image generation reached its usage limit on page 6 of The Pink Thing. Resume there. All references were available, including those on the lesson art branch. No changes to the story content were needed.
 
 ## Made again
+- `stories/unpack-robot-8.png` — Use a whole paw to indicate the basket.
 - `stories/eight-arms-to-look-8.png` — Match the thin sapling with green leaves.
 - `stories/eight-arms-to-look-7.png` — Bring the upper arms together to clap.
 - `stories/eight-arms-to-look-4.png` — Give the octopus four arms per side at the anchor.
