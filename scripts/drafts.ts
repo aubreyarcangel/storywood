@@ -43,9 +43,9 @@ const isPattern = (file: string) => file.startsWith('patterns/')
 const canBeLeftOut = (file: string) => isPattern(file) || file === 'new-clearing-names.json' || OPTIONAL.some((one) => one === file) || (file.startsWith('stories/') && file !== 'stories/lines.json')
 
 export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; stops: string[] } {
-  const waiting = files.filter(({ approval, waitsFor }) => approval === 'approved' && waitsFor).map(({ file, waitsFor }) => `${file} (waits for ${waitsFor})`)
+  const waiting = files.filter(({ file, approval, waitsFor }) => approval === 'approved' && waitsFor && canBeLeftOut(file)).map(({ file, waitsFor }) => `${file} (waits for ${waitsFor})`)
   const drafts = files.filter(({ approval }) => approval !== 'approved').map(({ file }) => file)
-  const inOrder = files.filter(({ order }) => order !== undefined).sort((a, b) => a.order! - b.order!)
+  const inOrder = files.filter(({ file, order }) => isPattern(file) && order !== undefined).sort((a, b) => a.order! - b.order!)
   const reached = withoutGaps(inOrder)
   const late = inOrder.filter((file) => canGoLive(file) && !reached.includes(file)).map(({ file }) => file)
   const live = new Set(files.filter(canGoLive).map(({ file }) => file).filter((file) => !late.includes(file)))
@@ -53,7 +53,7 @@ export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; st
     const missing = patterns.filter((id) => !live.has(`patterns/${id}.json`))
     return live.has(file) && missing.length > 0 ? [`${file} (waits for ${missing.join(', ')})`] : []
   })
-  const stops = drafts.filter((file) => !canBeLeftOut(file)).map((file) => `${file} is a draft`)
+  const stops = files.filter((file) => !canGoLive(file) && !canBeLeftOut(file.file)).map(({ file, approval, waitsFor }) => (approval === 'approved' ? `${file} waits for ${waitsFor}` : `${file} is a draft`))
   if (!files.some(({ file }) => isPattern(file) && live.has(file))) stops.push('no pattern is ready')
   for (const { file, sentences } of files) {
     if (live.has(file) && sentences && !sentences.some((sentence) => sentence.approval === 'approved')) stops.push(`${file} has no approved sentence`)
@@ -65,7 +65,7 @@ export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; st
   return { leftOut: [...drafts.filter(canBeLeftOut), ...waiting, ...late.map((file) => `${file} (waits for the patterns before it)`), ...early], stops }
 }
 
-interface Written {
+export interface Written {
   approval?: string
   waitsFor?: string
   sentences?: WrittenSentence[]
@@ -88,15 +88,18 @@ export function draftParts(file: string, { approval, sentences = [], closeWords,
   return drafts.map((part) => ({ file: `${file} (${part})`, approval: 'draft' }))
 }
 
+/** What the report knows of one file in `content/`: nothing, when the file does not say whether it is approved. */
+export function readFile(file: string, written: Written): ContentFile[] {
+  const { approval, waitsFor, sentences, patterns, order, clearing, names } = written
+  return approval === undefined ? [] : [{ file, approval, waitsFor, sentences, patterns, order, clearing, names: names && Object.keys(names) }, ...draftParts(file, written)]
+}
+
 export function contentFiles(): ContentFile[] {
   const folder = join(import.meta.dirname, '../content')
   return readdirSync(folder, { recursive: true, encoding: 'utf8' })
     .filter((file) => file.endsWith('.json'))
     .sort()
-    .flatMap((file) => {
-      const written = JSON.parse(readFileSync(join(folder, file), 'utf8')) as Written
-      return written.approval === undefined ? [] : [{ file: file.replaceAll('\\', '/'), approval: written.approval, waitsFor: written.waitsFor, sentences: written.sentences, patterns: written.patterns, order: written.order, clearing: written.clearing, names: written.names && Object.keys(written.names) }, ...draftParts(file, written)]
-    })
+    .flatMap((file) => readFile(file.replaceAll('\\', '/'), JSON.parse(readFileSync(join(folder, file), 'utf8')) as Written))
 }
 
 export function stopIfNotReady(): void {

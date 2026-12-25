@@ -1,63 +1,119 @@
 import { readdirSync, readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
-import { type ContentFile, contentFiles, liveSite } from '../../scripts/drafts'
-import { type Content, onLiveSite } from './live'
-import { allPatterns, allSentences } from './patterns'
-import { allPieces } from './pieces'
-import { OPTIONAL } from './ready'
-import { allStories } from './stories'
+import { join } from 'node:path'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { liveSite, readFile, type Written } from '../../scripts/drafts'
+import { OPTIONAL, type OptionalFile } from './ready'
 
-const files = contentFiles()
-const everything: Content = { patterns: allPatterns, sentences: allSentences, stories: allStories, pieces: allPieces }
+const folder = join(import.meta.dirname, '../../content')
+const content = new Map(
+  readdirSync(folder, { recursive: true, encoding: 'utf8' })
+    .filter((file) => file.endsWith('.json'))
+    .map((file) => [file.replaceAll('\\', '/'), JSON.parse(readFileSync(join(folder, file), 'utf8')) as Written]),
+)
+const inside = (part: string) => [...content].filter(([file]) => file.startsWith(part) && file !== 'stories/lines.json')
+const patternFiles = inside('patterns/').sort(([, a], [, b]) => a.order! - b.order!)
+const storyFiles = inside('stories/')
 
-type State = Partial<Pick<ContentFile, 'approval' | 'waitsFor'>>
-/** The real content with some patterns and stories in another state, by id, once as the site reads it and once as the report does. */
-function both(changes: Readonly<Record<string, State>>) {
-  const change = <T extends { id: string }>(one: T) => ({ ...one, ...changes[one.id] }) as T
-  const site = onLiveSite({ ...everything, patterns: allPatterns.map(change), stories: allStories.map(change) })
-  const { leftOut } = liveSite(files.map((file) => ({ ...file, ...changes[/^(?:patterns|stories)\/(.*)\.json$/.exec(file.file)?.[1] ?? ''] })))
-  const isIn = (file: string) => !leftOut.some((line) => line === file || line.startsWith(`${file} (waits`))
-  return {
-    site: { patterns: site.patterns.map(({ id }) => id), stories: site.stories.map(({ id }) => id) },
-    report: {
-      patterns: allPatterns.map(({ id }) => id).filter((id) => isIn(`patterns/${id}.json`)),
-      stories: allStories.map(({ id }) => id).filter((id) => isIn(`stories/${id}.json`)),
-    },
+type Changes = Readonly<Record<string, Partial<Written>>>
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.resetModules()
+})
+
+/** The app's own content modules, as the live site or a preview has them, with some files changed. */
+async function open(changes: Changes, showDrafts = false) {
+  vi.resetModules()
+  vi.stubGlobal('__SHOW_DRAFTS__', showDrafts)
+  for (const [file, change] of Object.entries(changes)) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), ...change } }))
+  const [index, { stories }, lines, building, meanings, practice] = await Promise.all([
+    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'),
+  ])
+  for (const file of Object.keys(changes)) vi.doUnmock(join(folder, file))
+  // Whether the patterns shown still have this part, where any of them was written with it.
+  const keeps = (part: 'teaching' | 'splitting') => index.patterns.some((one) => one[part]) || !index.patterns.some(({ id }) => content.get(`patterns/${id}.json`)?.[part])
+  const shows: Record<OptionalFile, boolean> = {
+    'pieces.json': index.pieces.who.length + index.pieces.places.length > 0,
+    'cheers.json': lines.cheers.length > 0,
+    'build-sentences.json': building.canBuild,
+    'tricky-word-practice.json': practice.allTrickyWordPractice.some(({ tricky }) => practice.practiceFor(tricky.word.text)),
+    'lesson-lines.json': keeps('teaching'),
+    'splitting-lines.json': keeps('splitting'),
+    'mix-lines.json': lines.mixLines !== undefined,
+    'reading-sheets.json': lines.showSheets,
+    'word-book-lines.json': lines.showsWordBook,
+    'word-meanings.json': meanings.explained.length > 0,
   }
+  return { index, stories, shows }
 }
 
-describe('the live site and the report on drafts', () => {
-  const [early, late] = [allPatterns[20]!.id, allPatterns.at(-1)!.id]
-  const story = allStories[0]!.id
-  it.each<[string, Record<string, State>]>([
-    ['as the content is now', {}],
-    ['with nothing waiting', Object.fromEntries(allStories.map(({ id }) => [id, { waitsFor: undefined }]))],
-    ['with an early pattern waiting', { [early]: { waitsFor: 'pictures' } }],
-    ['with an early pattern a draft', { [early]: { approval: 'draft' } }],
-    ['with the last pattern a draft', { [late]: { approval: 'draft' } }],
-    ['with a story a draft', { [story]: { approval: 'draft' } }],
-  ])('agree %s', (_, changes) => {
-    const { site, report } = both(changes)
-    expect(site).toEqual(report)
-  })
+/** What a child cannot find on the live site, by the names the report uses. */
+async function hidden(changes: Changes): Promise<string[]> {
+  const { index, stories, shows } = await open(changes)
+  const missing = (file: string, written: Written): string[] => {
+    const { id, closeWords, teaching, splitting, sentences = [] } = { ...written, ...changes[file] } as Written & { id: string; closeWords?: { sets: unknown[] } }
+    const pattern = index.patterns.find((one) => one.id === id)
+    if (!pattern) return [file]
+    const parts = sentences.map((sentence) => sentence.id).filter((sentence) => !index.sentences.some((one) => one.id === sentence))
+    if (closeWords?.sets.length && pattern.closeWords.sets.length === 0) parts.push('close words')
+    if (teaching && !pattern.teaching && shows['lesson-lines.json']) parts.push('teaching')
+    if (splitting && !pattern.splitting && shows['splitting-lines.json']) parts.push('splitting')
+    return parts.map((part) => `${file} (${part})`)
+  }
+  return [
+    ...OPTIONAL.filter((file) => !shows[file]),
+    ...patternFiles.flatMap(([file, written]) => missing(file, written)),
+    ...storyFiles.map(([file]) => file).filter((file) => !stories.some(({ id }) => file === `stories/${id}.json`)),
+  ].sort()
+}
 
-  it('leaves out what is a draft and everything after a pattern that waits', () => {
-    expect(both({ [early]: { waitsFor: 'pictures' } }).site.patterns).toEqual(allPatterns.slice(0, 20).map(({ id }) => id))
-    expect(both({ [story]: { approval: 'draft' } }).site.stories).not.toContain(story)
+/** What the report says is left out, without its reasons, and without the parts of a pattern that is left out itself. */
+function reported(changes: Changes): string[] {
+  const { leftOut } = liveSite([...content].flatMap(([file, written]) => readFile(file, { ...written, ...changes[file] })))
+  const names = leftOut.map((line) => line.replace(/ \(waits for .*\)$/, ''))
+  return names.filter((name) => !names.some((other) => name.startsWith(`${other} (`))).sort()
+}
+
+const has = (part: 'teaching' | 'splitting') => patternFiles.find(([, written]) => written[part])!
+const [early] = patternFiles[20]!
+const [last] = patternFiles.at(-1)!
+const [first, firstPattern] = patternFiles[0]!
+const [taught, { teaching }] = has('teaching')
+const [split, { splitting }] = has('splitting')
+const [story] = storyFiles.find(([, { approval, waitsFor }]) => approval === 'approved' && !waitsFor)!
+const draft = { approval: 'draft' }
+
+describe('the live site and the report on drafts', () => {
+  it.each<[string, Changes, string[]]>([
+    ['as the content is now', {}, []],
+    ['with an early pattern waiting', { [early]: { waitsFor: 'pictures' } }, patternFiles.slice(20).map(([file]) => file)],
+    ['with an early pattern a draft', { [early]: draft }, patternFiles.slice(20).map(([file]) => file)],
+    ['with the last pattern a draft', { [last]: draft }, [last]],
+    ['with a story a draft', { [story]: draft }, [story]],
+    ['with a story waiting', { [story]: { waitsFor: 'pictures' } }, [story]],
+    ['with a sentence a draft', { [first]: { sentences: firstPattern.sentences!.map((one, i) => (i === 1 ? { ...one, ...draft } : one)) } }, [`${first} (${firstPattern.sentences![1]!.id})`]],
+    ['with close words a draft', { [first]: { closeWords: { ...firstPattern.closeWords, ...draft } } }, [`${first} (close words)`]],
+    ['with teaching a draft', { [taught]: { teaching: { ...teaching, ...draft } } }, [`${taught} (teaching)`]],
+    ['with splitting a draft', { [split]: { splitting: { ...splitting, ...draft } } }, [`${split} (splitting)`]],
+    ...OPTIONAL.map((file): [string, Changes, string[]] => [`with ${file} a draft`, { [file]: draft }, [file]]),
+    ...OPTIONAL.map((file): [string, Changes, string[]] => [`with ${file} waiting`, { [file]: { waitsFor: 'pictures' } }, [file]]),
+  ])('agree %s', async (_, changes, leftOut) => {
+    const site = await hidden(changes)
+    expect(site).toEqual(expect.arrayContaining(leftOut))
+    expect(site).toEqual(reported(changes))
   })
 })
 
-// The report says such a draft is left out, so it must be hidden by the code that uses it.
-it.each(OPTIONAL)('asks whether %s is shown', (file) => {
-  const code = readdirSync('src/content').filter((name) => name.endsWith('.ts') && !name.endsWith('.test.ts') && name !== 'optional.ts' && name !== 'ready.ts')
-  const asks = new RegExp(`is(Shown|Live)\\('${file.replace('.', '\\.')}'\\)`)
-  expect(code.some((name) => asks.test(readFileSync(`src/content/${name}`, 'utf8')))).toBe(true)
+it('shows every draft away from the live site', async () => {
+  const { index, stories, shows } = await open({ [early]: draft, [story]: draft, ...Object.fromEntries(OPTIONAL.map((file) => [file, draft])) }, true)
+  expect(index.patterns).toHaveLength(patternFiles.length)
+  expect(index.sentences).toHaveLength(patternFiles.flatMap(([, { sentences = [] }]) => sentences).length)
+  expect(stories).toHaveLength(storyFiles.length)
+  expect(OPTIONAL.filter((file) => !shows[file])).toEqual([])
 })
 
 // The report passes over a file that does not say, so what is in it would go live unread.
 it('has an approval in every file of content', () => {
-  const written = readdirSync('content', { recursive: true, encoding: 'utf8' }).filter((name) => name.endsWith('.json')).map((name) => name.replaceAll('\\', '/'))
-  const known = new Set(files.map(({ file }) => file))
   // Only spellings. What uses a word has an approval of its own.
-  expect(written.filter((name) => !known.has(name))).toEqual(['words.json'])
+  expect([...content].filter(([file, written]) => readFile(file, written).length === 0).map(([file]) => file)).toEqual(['words.json'])
 })

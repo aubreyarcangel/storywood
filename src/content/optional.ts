@@ -8,9 +8,9 @@ import splittingLines from '../../content/splitting-lines.json'
 import practice from '../../content/tricky-word-practice.json'
 import wordBook from '../../content/word-book-lines.json'
 import meanings from '../../content/word-meanings.json'
-import type { OptionalFile } from './ready'
+import { canGoLive, type OptionalFile } from './ready'
 
-const files: Readonly<Record<OptionalFile, { approval: string }>> = {
+const files: Readonly<Record<OptionalFile, { approval: string; waitsFor?: string }>> = {
   'pieces.json': pieces,
   'cheers.json': cheers,
   'build-sentences.json': building,
@@ -24,7 +24,7 @@ const files: Readonly<Record<OptionalFile, { approval: string }>> = {
 }
 
 /** Whether the live site has what is in this file. */
-export const isLive = (file: OptionalFile): boolean => files[file].approval === 'approved'
+export const isLive = (file: OptionalFile): boolean => canGoLive(files[file])
 
 /** Whether a child can see here what is in this file. Everything that uses one of these files asks this first. */
 export const isShown = (file: OptionalFile): boolean => __SHOW_DRAFTS__ || isLive(file)

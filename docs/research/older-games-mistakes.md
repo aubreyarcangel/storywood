@@ -175,7 +175,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Joining two copies of a child's progress dropped a miss, or a practice that misreading asked for | `tricky-words.test.ts` for words, `parts.test.ts` for patterns, checked or misread |
 | Reading first allowed four checks in a row | `offer.test.ts` |
 | Lessons 43 to 54 would have gone live while 31 to 42 still waited for pictures | `content.test.ts`, `drafts.test.ts` |
-| The check on what goes live and the site itself held the same rule twice, and could disagree | both use `ready.ts`; `content.test.ts`, `drafts.test.ts` |
+| The check on what goes live and the site itself held the same rule twice, and could disagree | both use `ready.ts`; `live.test.ts` runs both over the real content and compares them |
 | "The bug is on the string" offered a bee, which is a bug, as a wrong picture | `sentence.test.ts` |
 | An animal was redrawn in another color after its egg was dyed, and the shell's dye covered its hoof | content 5, hatching, baby and grown side by side, enlarged |
 | A double tap on the last Next of a lesson opened the word book and skipped "You did it!" | `pattern.spec.ts` |
