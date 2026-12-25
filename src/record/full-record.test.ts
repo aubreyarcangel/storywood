@@ -24,7 +24,7 @@ const full: Full<ReadingRecord> = {
       passedCheck: true,
       knownOn: jan(9),
       checks: 4,
-      place: { on: jan(10), stepsDone: 2, chains: [1, 0], misses: { pair: 1, chain: 2 } },
+      place: { on: jan(10), stepsDone: 2, chains: [1, 0], twoMoves: [3, 0], misses: { pair: 1, chain: 2 } },
       wantsPractice: true,
       readings: ['sh-1', 'sh-2'],
       misreadings: 1,

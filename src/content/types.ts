@@ -147,6 +147,8 @@ export interface TwoMoves {
   first: string
   /** Why nothing changes, for a child who puts the letter on a word that takes its ending as it is. */
   stays?: string | undefined
+  /** A word that does not change, made in the lesson after the words that do. */
+  shown?: Make | undefined
   /** The endings on offer. */
   endings: readonly string[]
   words: readonly TwoMoveWord[]

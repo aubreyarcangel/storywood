@@ -1,4 +1,4 @@
-import type { Pattern, Word } from '../../content/types'
+import type { Pattern, TwoMoveWord, Word } from '../../content/types'
 import type { Question } from '../questions/types'
 
 /** Two of each kind, which is `CHECK_QUESTIONS` in all. */
@@ -23,10 +23,17 @@ export function checkQuestions(pattern: Pattern, round: number): Question[] {
       return { kind: 'pair' as const, shown, asked, why: pattern.teaching?.why[unasked.text] }
     }),
     ...(twoMoves
-      ? take(twoMoves.words, round).map((move) => ({ kind: 'two moves' as const, move, content: twoMoves }))
+      ? oneOfEach(twoMoves.words, round).map((move) => ({ kind: 'two moves' as const, move, content: twoMoves }))
       : take(steps, round).map((one) => ({ kind: 'chain' as const, ...one }))),
     ...take(pattern.spelling, round).map((spelling) => ({ kind: 'spelling' as const, spelling })),
   ]
+}
+
+/** A word that changes and one that does not, taking turns to come first. With only words that change, the letter would always be right. */
+function oneOfEach(words: readonly TwoMoveWord[], round: number): TwoMoveWord[] {
+  const next = (kind: readonly TwoMoveWord[]) => kind.slice(round % Math.max(kind.length, 1)).slice(0, 1)
+  const both = [...next(words.filter(({ spare }) => !spare)), ...next(words.filter(({ spare }) => spare))]
+  return round % 2 === 0 ? both : both.reverse()
 }
 
 function take<T>(list: readonly T[], round: number): T[] {

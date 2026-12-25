@@ -1,7 +1,7 @@
 import { askPairs, type PairItem } from '../questions/pairs'
 import type { Shuffle } from '../shuffle'
 import { wordsToShow, type WordToShow } from '../../content/meanings'
-import type { Misses } from '../../record'
+import type { Misses, Place } from '../../record'
 import type { Chain, OtherSound, Pattern, PatternId, RuleBreakers, Sentence, SpellingWord, SplitWord, TwoMoves, TwoMoveWord, Word } from '../../content/types'
 
 export type Step =
@@ -39,8 +39,8 @@ interface Input {
   isTaught: (trickyWord: string) => boolean
   /** Words of this pattern the child has not made yet. A sitting asks for these first. */
   toMake?: readonly string[]
-  /** The chains of a sitting that goes on, by their place in the pattern's list, or its words made in two moves by theirs. */
-  chosen?: readonly number[] | undefined
+  /** Where a sitting that goes on stopped, with the chains or the words made in two moves that it has. */
+  place?: Place | undefined
   shuffle: Shuffle
 }
 
@@ -71,8 +71,20 @@ function chooseTwoMoves({ words }: TwoMoves, toMake: readonly string[], shuffle:
   return shuffle([...some(words.filter(({ spare }) => !spare)), ...some(words.filter(({ spare }) => spare))])
 }
 
+/** A place counts steps, so one saved while the pattern had chains does not fit once it has two moves, or the reverse. Then only the lesson is done. */
+export function fittingPlace({ twoMoves }: Pattern, place: Place | undefined): Place | undefined {
+  if (!place || place.stepsDone === 0) return place
+  return Boolean(twoMoves) === Boolean(place.twoMoves) ? place : { stepsDone: 0 }
+}
+
+/** Which chains or words made in two moves these steps have, to save with the place. */
+export function chosenIn({ chains, twoMoves }: Pattern, steps: readonly Step[]): Pick<Place, 'chains' | 'twoMoves'> {
+  if (twoMoves) return { twoMoves: steps.flatMap((step) => (step.kind === 'two-moves' ? step.words.map((word) => twoMoves.words.indexOf(word)) : [])) }
+  return { chains: steps.flatMap((step) => (step.kind === 'chain' ? chains.indexOf(step.chain) : [])) }
+}
+
 /** Works out one sitting of the pattern activity. */
-export function planSteps({ pattern, warmUpFrom, sentence, together = false, isTaught, toMake = [], chosen, shuffle }: Input): Step[] {
+export function planSteps({ pattern, warmUpFrom, sentence, together = false, isTaught, toMake = [], place, shuffle }: Input): Step[] {
   const warmUps = warmUpFrom.flatMap((one) => askPairs(one, shuffle, WARM_UPS_EACH))
   const newTricky = (sentence ? wordsToShow(sentence) : []).filter(({ word }) => !isTaught(word.text))
 
@@ -80,8 +92,8 @@ export function planSteps({ pattern, warmUpFrom, sentence, together = false, isT
   const makesOf = ({ steps }: Chain) => steps.map(({ word }) => word.text)
   const newIn = (chain: Chain) => new Set(makesOf(chain).filter((text) => toMake.includes(text))).size
   const { twoMoves } = pattern
-  const changing = twoMoves && (chosen?.flatMap((at) => twoMoves.words[at] ?? []) ?? chooseTwoMoves(twoMoves, toMake, shuffle))
-  const chains = twoMoves ? [] : chosen?.flatMap((at) => pattern.chains[at] ?? []) ?? shuffle(pattern.chains).sort((a, b) => newIn(b) - newIn(a)).slice(0, CHAINS)
+  const changing = twoMoves && (place?.twoMoves?.flatMap((at) => twoMoves.words[at] ?? []) ?? chooseTwoMoves(twoMoves, toMake, shuffle))
+  const chains = twoMoves ? [] : place?.chains?.flatMap((at) => pattern.chains[at] ?? []) ?? shuffle(pattern.chains).sort((a, b) => newIn(b) - newIn(a)).slice(0, CHAINS)
   const inChains = new Set([...chains.flatMap(makesOf), ...(changing ?? []).map(({ word }) => word.text)])
   const isNew = ({ word }: SpellingWord) => Number(toMake.includes(word.text) && !inChains.has(word.text))
   const spelling = shuffle(pattern.spelling).sort((a, b) => isNew(b) - isNew(a)).slice(0, SPELLINGS)

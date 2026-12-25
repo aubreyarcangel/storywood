@@ -8,7 +8,7 @@ export interface TwoMovesFound {
 
 /** The two moves that turn `from` into `word`, and what goes with them, or nothing where one move does it. */
 export function twoMovesTo({ twoMoves }: Pick<Pattern, 'twoMoves'>, from: Word | undefined, word: Word): TwoMovesFound | undefined {
-  const move = twoMoves?.words.find((one) => one.word.text === word.text && one.from.text === from?.text)
+  const move = twoMoves?.words.find((one) => !one.spare && one.word.text === word.text && one.from.text === from?.text)
   return twoMoves && move && { move, content: twoMoves }
 }
 

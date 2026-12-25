@@ -55,7 +55,7 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `twoMoves` in a pattern has its own `approval`. While it is `approved`, it takes the place of the chains in word building and in the later checks, and until then the
   live site has the chains. Each word has the word before it (`from`). One that changes before its ending goes on has what stands on the board in
   between (`between`): *hop*, *hopp*, *hopping*. A child sees `between` and never hears it, so read each one: is it kind? One that does not change, such as *jump* to *jumping*,
-  has the letter it does not need (`spare`) instead, so that a child has to decide. Each sitting has two of each kind. `endings` are the tiles beside the letter.
+  has the letter it does not need (`spare`) instead, so that a child has to decide. Each sitting has two of each kind, and each later check one, so there must be two or more of each. `shown` is one that does not change, made in the lesson after the others. `endings` are the tiles beside the letter.
   `first` is said to a child who tries an ending too soon, and `stays` to one who puts the letter on a word that does not change. The change may put a letter in or swap one.
   Taking a letter away, as in *hope* to *hoping*, is not built yet, and the check stops it.
 - `pieces.json`: who and where the pictures and silly sentences can use. A place lists who may be in it or on it. What is not

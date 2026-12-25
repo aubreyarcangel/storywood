@@ -57,11 +57,13 @@ export interface Place {
   stepsDone: number
   /** Which of the pattern's chains that sitting has, by their place in its list, so that going on does not bring others. */
   chains?: readonly number[]
+  /** The same for the words made in two moves, which take the place of the chains in some patterns. */
+  twoMoves?: readonly number[]
   /** Questions missed so far in that sitting. Nothing in the record is worth less for them. */
   misses?: Misses
 }
 
-/** Questions a child missed at first in one sitting of a pattern: among its pairs, and in its chains. */
+/** Questions a child missed at first in one sitting of a pattern: among its pairs, and in its chains or the words made in two moves. */
 export interface Misses {
   pair: number
   chain: number
@@ -283,10 +285,10 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       })
 
     case 'pattern paused': {
-      const { stepsDone, chains, misses } = event
+      const { stepsDone, chains, twoMoves, misses } = event
       const before = own(record.patterns, event.pattern)
       return before
-        ? withPattern(record, event.pattern, { ...before, place: { on: today, stepsDone, ...(chains && { chains }), ...(misses && { misses }) } })
+        ? withPattern(record, event.pattern, { ...before, place: { on: today, stepsDone, ...(chains && { chains }), ...(twoMoves && { twoMoves }), ...(misses && { misses }) } })
         : record
     }
 

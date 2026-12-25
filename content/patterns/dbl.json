@@ -72,7 +72,8 @@
   "twoMoves": {
     "approval": "draft",
     "first": "First, double the last letter.",
-    "stays": "Two letters at the end, so don't double.",
+    "stays": "Two letters after the short vowel, so don't double.",
+    "shown": { "from": "jump", "word": "jumping", "put": "Two letters after the short vowel, so don't double. Just add i, n, g." },
     "endings": [
       "ing",
       "ed"
@@ -105,6 +106,14 @@
       "hugging": {
         "from": "hug",
         "between": "hugg"
+      },
+      "camping": {
+        "from": "camp",
+        "spare": "p"
+      },
+      "resting": {
+        "from": "rest",
+        "spare": "t"
       }
     }
   },

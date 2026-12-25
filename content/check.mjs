@@ -216,13 +216,18 @@ for (const p of patterns) {
 
   // The word changes, and then its ending goes on: hop, hopp, hopping. A word with a spare letter does not change: jump, jumping.
   const twoMoveWords = Object.entries(p.twoMoves?.words ?? {});
-  if (p.twoMoves) expect(new Set(twoMoveWords.map(([, { spare }]) => Boolean(spare))).size === 2, `${p.id}: words made in two moves need some that do not change beside them, or the letter is always right`);
+  if (p.twoMoves) {
+    const { shown, endings } = p.twoMoves;
+    const stay = twoMoveWords.filter(([, { spare }]) => spare).length;
+    expect(stay >= 2 && twoMoveWords.length - stay >= 2, `${p.id}: words made in two moves need two that change and two that do not, or the letter is always right`);
+    expect(shown && p.twoMoves.words[shown.word]?.spare && p.twoMoves.words[shown.word].from === shown.from && shown.put?.trim() && !shown.away && endings.includes(shown.word.slice(shown.from.length)), `${p.id}: the lesson needs to show one of its words that does not change`);
+  }
   for (const [word, { from, between = from, spare }] of twoMoveWords) {
     const { endings, first, stays } = p.twoMoves;
     const letter = spare ?? [...between].find((one, at) => one !== from[at]);
     expect(hasParts(word) && hasParts(from), `${p.id}: ${word} or ${from} has no parts`);
     expect(known(word), `${p.id}: ${word} needs a spelling that is not taught yet`);
-    if (spare) expect(between === from && stays?.trim(), `${p.id}: ${word} does not change, so it needs a line that says why, and nothing in between`);
+    if (spare) expect(between === from && stays?.trim() && !p.words.includes(word), `${p.id}: ${word} does not change, so it needs a line that says why, nothing in between, and to be no word of the pattern`);
     else {
       expect(p.words.includes(word) && first?.trim(), `${p.id}: ${word} is not one of its words, or no line says what to do first`);
       expect(letter && between.length >= from.length && changes(from, between) === 1, `${p.id}: ${from} to ${between} is not one letter put in or swapped`);

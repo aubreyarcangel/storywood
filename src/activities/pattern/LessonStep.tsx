@@ -1,5 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { MakeStep } from './MakeStep'
+import { makesIn } from './makeTurns'
 import { line } from '../../content/lines'
 import type { OtherSound, Pattern, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
@@ -17,7 +18,7 @@ interface Props {
 
 /** The child makes the pattern in a word and is told its rule, then hears it in every word before going on. */
 export function LessonStep({ pattern, onMade, onDone }: Props) {
-  const makes = pattern.teaching?.makes ?? []
+  const makes = makesIn(pattern)
   const [made, setMade] = useState(makes.length === 0)
   if (!made) return <MakeStep pattern={pattern} makes={makes} onMade={onMade} onDone={() => setMade(true)} />
   const words = pattern.lesson.words.map((word) => ({ word }))

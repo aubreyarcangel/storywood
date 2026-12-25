@@ -229,3 +229,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A gray wrench nearly vanished on the gray-green card behind it | `colors.test.ts` measures every cut-out picture against the card |
 | When the part of Safari that loads files stopped while the app was opening, the screen stayed empty until it was opened again | `app.spec.ts`; `src/steadyReact.ts` |
 | A hare who was only sniffing a pie had a slanted eyebrow, and looked worried | content 5, faces, enlarged |
+| Words made in two moves would have asked, in some later checks, only for words that double their letter, so the letter was always right | `check/questions.test.ts`, over 20 checks; `check.mjs` needs two words of each kind |
+| A place saved partway through a lesson would have gone on at the wrong step after an update changed the lesson's steps | `plan.test.ts` |
+| "Two letters at the end, so don't double" is true of *hop* as well, which does double | content review, the American reading specialist's part: is the rule false for a word in the same lesson? |

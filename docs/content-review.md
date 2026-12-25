@@ -51,7 +51,8 @@ Every new lesson and story also gets this read, by an agent that did not write i
 children in kindergarten to second grade. Read every line aloud in your head: a child hears most of them and never sees them.
 
 1. **The rule is true** for every word in the lesson, and says when it holds: *right after a short a*, *at the end*. Look it up in
-   an American source, such as Reading Universe or UFLI, and give the link.
+   an American source, such as Reading Universe or UFLI, and give the link. A reason for one word must not be true of a word it is
+   beside: "two letters at the end" says nothing about *jump*, because *hop* has two as well.
 2. **A child of five to eight can follow it by ear.** Look for words with a second meaning: "In other words they say ee" sounds like
    "that is to say".
 3. **A rule breaker really breaks the rule.** *Going* is go and ing, two things already taught, so it breaks nothing.

@@ -359,18 +359,18 @@ test('a wrong tile never lands, and the right one can be dragged', async ({ page
 })
 
 /** Opens a pattern after so many steps past its lesson, as if the child had stopped there earlier today. */
-async function openAfter(page: Page, id: string, stepsDone: number, misses?: { pair: number; chain: number }, chains?: number[]) {
-  await page.addInitScript(({ id, stepsDone, misses, chains }) => {
+async function openAfter(page: Page, id: string, stepsDone: number, misses?: { pair: number; chain: number }, twoMoves?: number[]) {
+  await page.addInitScript(({ id, stepsDone, misses, twoMoves }) => {
     const now = new Date()
     const on = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
     const pattern = {
       metOn: on, metBy: 'lesson', practicedOn: on, steps: 0, gapFrom: on, passedCheck: false, wantsPractice: false,
-      readings: [], misreadings: 0, place: { on, stepsDone, misses, chains },
+      readings: [], misreadings: 0, place: { on, stepsDone, misses, twoMoves },
     }
     const record = { patterns: { [id]: pattern }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
     const children = [{ id: 'x', name: 'Ada', addedOn: on, record }]
     localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
-  }, { id, stepsDone, misses, chains })
+  }, { id, stepsDone, misses, twoMoves })
   await page.goto(`/#/pattern/${id}`)
 }
 
@@ -658,7 +658,7 @@ test('a word that does not change goes back to its letter, with the reason, and 
   await expect(board).toHaveAttribute('aria-label', 'jump')
   await expect(button(page, 'p')).toBeDisabled()
   await expect(page.locator('.tile[data-hinted]')).toHaveText('ing')
-  await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual(["Two letters at the end, so don't double.", 'Listen.', '/j-u-m-p-i-ng/', 'jumping'])
+  await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual(["Two letters after the short vowel, so don't double.", 'Listen.', '/j-u-m-p-i-ng/', 'jumping'])
   expect(await chainMisses(page)).toBe(1)
   await button(page, 'ing').click()
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make clapping.')
