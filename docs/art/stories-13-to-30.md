@@ -50,7 +50,8 @@ Everything is warm, kind and funny: nothing scary, sad, angry or mean, and nobod
 Make these again even though their files exist. Attach the picture that exists as a reference, keep everything that is not mentioned, and save the
 new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", and leave out what is already listed there.
 
-Nothing right now. Go straight on to the new pictures.
+- stories/the-tallest-stack-7.png: the stack is far taller than the giraffe, so the mouse could never step onto it. Make the stack exactly as tall as in `stories/the-tallest-stack-6.png`, with its top only a little higher than the giraffe's head. The mouse still runs up the giraffe's neck with the grape.
+- stories/the-tallest-stack-9.png: the mouse's tail is cream and the grape has a leaf, like a plum. Give the mouse the gray tail it has in `stories/the-tallest-stack-8.png`, and the grape its plain short stem and no leaf.
 
 **Attach the picture that exists, from the newest `claude/project-thread-hkrwsv` if it is there, because some were corrected there, and otherwise from your own branch.** Do the same for the pages of a story that is part made. Bring in that branch first: `git merge FETCH_HEAD`.
 
