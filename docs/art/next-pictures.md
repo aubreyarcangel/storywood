@@ -292,5 +292,5 @@ request what is still wrong with it.
 
 - Save every picture as PNG with the names above, moving them from wherever your image tool puts them.
 - Add `docs/art/next-pictures-made.md` with the image model you used and anything you changed from these instructions.
-- Pull request title: "Add the next pictures". Its description starts with how many of the 131 pictures are made and which are missing. Then it shows them by part, so they can be seen on a phone without opening files. Embed each as a Markdown image whose address is `https://raw.githubusercontent.com/aubreyarcangel/storywood/art/next-pictures/docs/art/` followed by its path above.
+- Pull request title: "Add the next pictures". Its description starts with how many of the 131 pictures are made and which are missing. Then it shows them by part, each as a plain link to its file, `https://github.com/aubreyarcangel/storywood/blob/art/next-pictures/docs/art/` followed by its path above. Do not use raw.githubusercontent.com addresses: they stop working in a private repository.
 - Last, reply with the pull request link, how many pictures are made, and whether to run this again.

@@ -66,8 +66,8 @@ Save the finished pictures as PNG in docs/art/wood/ with the names above, moving
 
 PULL REQUEST
 Title: Add the wood's pictures
-In the description, show all 18 pictures so they can be seen on a phone without opening files. Embed each one as a Markdown image whose address is this, followed by the file's path in the repository:
-https://raw.githubusercontent.com/aubreyarcangel/storywood/art/wood-set/
+In the description, link all 18 pictures. Give each one a plain link whose address is this, followed by the file's path in the repository:
+https://github.com/aubreyarcangel/storywood/blob/art/wood-set/
 List anything that is still wrong.
 
 When you are done, give me the pull request link and list anything you could not do.
