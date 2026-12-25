@@ -58,6 +58,15 @@ new one over it. Then list it in `stories-13-to-30-made.md` under "Made again", 
 - stories/the-big-trade-2.png: the hats were traded, so the fox's hat must be the very hat the pig wears in `stories/the-big-trade-1.png`: small, round, flat and white, with no tall top and no band.
 - stories/the-big-trade-3.png: the fox wears a tall, pleated hat. Give it the same small, round, flat white hat as in `stories/the-big-trade-1.png`. Some squares on the cake are half red and half blue: make every square plainly red or plainly blue, taking turns, four by four.
 - stories/no-knocking-1.png: the gnat has no face, because we see only its back. It has just hung up the sign and turns around to us, so that its whole face shows, with a proud, happy smile. The sign still shows no writing.
+- stories/the-big-trade-4.png: a white bump, left over from a second hat, sticks out behind the purple beret. Take it away. The pig wears only the beret.
+- stories/the-big-trade-9.png: give the fox the same small, round, flat white hat as in `stories/the-big-trade-1.png`, with no tall, puffy top. The top of the cake is four squares by four, plainly red or light blue, as in `stories/the-big-trade-7.png`.
+- stories/the-big-trade-10.png: give the fox the same small, round, flat white hat as in `stories/the-big-trade-1.png`, with no tall, puffy top. The blue on the cake is the light blue of `stories/the-big-trade-7.png`.
+- stories/no-knocking-4.png: the otter points with a finger, like a person. Let it hold out a whole, round paw toward the sign, with no finger.
+- stories/shadows-on-the-tent-1.png: the duck is seen from behind, so its cream belly must not show. Its back is plain yellow, with a small yellow tail, and its feet point away from us.
+- stories/shadows-on-the-tent-2.png: the dog and the duck point with fingers, like people. The dog holds out a whole, round paw, and the duck a whole, plain wing, with no fingers.
+- stories/shadows-on-the-tent-10.png: the duck is seen from behind, so its cream belly must not show. Its back is plain yellow, with a small yellow tail.
+- stories/the-slow-race-1.png: the sloth points with a finger, like a person. Let it hold out its whole paw, with its three short, soft claws together.
+- stories/eight-arms-to-look-1.png: make the sleigh blue, not red. Red beside the green trees looks like a holiday. Keep everything else.
 
 **Attach the picture that exists, from the newest `claude/project-thread-hkrwsv` if it is there, because some were corrected there, and otherwise from your own branch.** Do the same for the pages of a story that is part made. Bring in that branch first: `git merge FETCH_HEAD`.
 
