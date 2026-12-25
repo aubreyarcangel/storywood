@@ -10,7 +10,7 @@ The step comes before spelling, with the lesson's example and three more words.
 
 In a lesson listed in `content/spelling-by-beats.json`, a word the child takes apart is also spelled one beat at a time: "Spell unlock. First, un." and,
 after a short pause, "Now, lock." There is a gap between the beats from the start. After a wrong letter, only the beat being spelled is sounded
-out, and help starts afresh with the second beat. The reading record still counts one answer for each word. Two things differ from Spell Book. A child
+out, after the lesson's rule where that says more than to look for a beat, and help starts afresh with the second beat. The reading record still counts one answer for each word. Two things differ from Spell Book. A child
 may go on during "First, un." and "Now, lock.", where Spell Book waits until each has been said. And every wrong letter gets the same help, where Spell Book says the
 whole word after the second in a beat and nothing after the third.
 
@@ -19,9 +19,9 @@ whole word after the second in a beat and nothing after the third.
 | | Spell Book | Storywood |
 |---|---|---|
 | Words to split in a sitting | 6 (a later check asks 3, or 5 for rabbit words) | 4, the first one shown (later checks do not ask) |
-| Pages with it | 15 | 3: *two words in one*, rabbit words and tiger words |
+| Pages with it | 15 | 11 |
 | The first word is shown | In the lesson, before any other step | At the start of the step |
-| Spelling a long word one beat at a time | 13 pages, 127 words | *un-* and *dis-* only, 10 words, as an example for the owner |
+| Spelling a long word one beat at a time | 13 pages, 127 words | 11 lessons, 114 words |
 | In spelling, the light that shows the next letter goes out when a new beat begins | Help is counted for each beat | Yes |
 | Sorting words by how they split | Yes, on *tiger* and *beats* | No |
 

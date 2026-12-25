@@ -241,3 +241,4 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A hare who was only sniffing a pie had a slanted eyebrow, and looked worried | content 5, faces, enlarged |
 | A spare letter could make a slur in the second beat of a long word, once that beat was asked for by itself | `check.mjs` tries every spare letter in each beat alone |
 | Taps were ignored until both the word and its first beat had been said, so a child who started at once lost a letter, and the next one counted as a miss | `pattern.spec.ts`, starting before the first beat has been said |
+| Spelling by beats dropped the lesson's rule after a wrong letter everywhere, though in some lessons the rule is what helps, such as l and e saying "ul" | `whyNot.test.ts` says which lessons keep it |

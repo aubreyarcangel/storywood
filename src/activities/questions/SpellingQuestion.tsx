@@ -47,8 +47,7 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
       if (after.misses === 1) onAnswer?.('missed')
       const at = spelling.landed.length
       const tried = tiles[tile]!
-      // The voice has just named the beat, so the rule, which tells a child to look for it, is not said.
-      const why = pattern ? whyNot({ pattern, word, at, tried, comesLater: word.text.includes(tried, at + 1), first: !halves && after.misses === 1 }) : []
+      const why = pattern ? whyNot({ pattern, word, at, tried, comesLater: word.text.includes(tried, at + 1), first: after.misses === 1, byBeats: !!halves }) : []
       await say(...why, sayLine(line('listen')), ...(half ? soundsOfHalf(half) : soundsOf(word)))
       return
     }

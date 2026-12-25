@@ -1,4 +1,5 @@
 import { lessonLines } from '../../content/lines'
+import byBeatsFile from '../../../content/spelling-by-beats.json'
 import { USUAL_SOUND } from '../../content/sounds'
 import type { Pattern, Word } from '../../content/types'
 import { partsTaught } from '../../content/uses'
@@ -17,19 +18,22 @@ interface Miss {
   comesLater?: boolean
   /** The first miss on this question. The rule is said only then. */
   first: boolean
+  /** The word is being spelled one beat at a time. A rule that only tells a child to look for a beat is not said then: the voice has just named it. */
+  byBeats?: boolean
 }
 
 /**
  * Why a letter did not go there, in kind words: that it comes later, or the sound it makes. Then the pattern's rule, if its own letters
  * were wanted. Says nothing for a pattern whose `teaching` is missing.
  */
-export function whyNot({ pattern, word, at, count = 1, tried, comesLater = false, first }: Miss): Speech[] {
+export function whyNot({ pattern, word, at, count = 1, tried, comesLater = false, first, byBeats = false }: Miss): Speech[] {
   const { teaching } = pattern
   if (!teaching) return []
   const wanted = word.parts.findIndex((part) => part.at.includes(at))
   const about = comesLater ? [sayLine(lessonLines.comesLater)] : aboutSound(tried, word.parts[wanted]?.sound)
   const ruled = partsTaught(word, pattern).some((part) => word.parts[part]!.at.some((place) => place >= at && place < at + count))
-  return first && ruled ? [...about, sayLine(teaching.hint)] : about
+  const helps = !byBeats || !byBeatsFile.ruleUnsaid.includes(pattern.id)
+  return first && ruled && helps ? [...about, sayLine(teaching.hint)] : about
 }
 
 function aboutSound(tried: string, wantedSound: string | undefined): Speech[] {

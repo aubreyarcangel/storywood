@@ -486,7 +486,7 @@ test('the light that helps with one half of a long word goes out for the next', 
   const voice = await giveVoice(page)
   await page.addInitScript(() => (Math.random = () => 0.999))
   await openAfter(page, 'joined', 6)
-  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Spell sunset.')
+  await expect.poll(async () => (await voice.spoken()).slice(-3)).toEqual(['Spell sunset.', 'First,', 'sun'])
   const [lit, tile] = [page.locator('.tile[data-hinted]'), (letter: string) => page.locator('.tile:not([data-gone])', { hasText: letter }).first()]
   // Read from the tray, because a spare tile changes when a safer one is found.
   const spare = (await page.locator('.tile').allTextContents()).find((letter) => !'sunset'.includes(letter))!
@@ -546,6 +546,19 @@ test('a wrong letter in a long word gets help with its own beat only', async ({ 
   await expect(lit).toHaveText('z')
   for (const letter of 'zip') await tile(letter).click()
   await expect.poll(voice.spoken).toContain('Yes! unzip.')
+})
+
+test("a wrong letter among the pattern's own brings its rule into a word spelled by beats", async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.addInitScript(() => (Math.random = () => 0.999))
+  await openAfter(page, 'le', 6)
+  await expect.poll(voice.spoken).toContain('First,')
+  await arrived(page)
+  const word = /^Spell (\w+)le\.$/.exec((await voice.spoken()).find((one) => one.startsWith('Spell '))!)![1]!
+  const tile = (letter: string) => page.locator('.tile:not([data-gone])', { hasText: letter }).first()
+  for (const letter of word) await tile(letter).click()
+  await tile('e').click()
+  await expect.poll(voice.spoken).toContain('At the end of a longer word, l and e can say ul.')
 })
 
 test('a fast child is not held up between two beats, and a wrong letter there is not talked over', async ({ page }) => {
