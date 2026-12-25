@@ -2507,19 +2507,19 @@
     "width": 560,
     "height": 560
   },
-  "pig-on-fitness-mat": {
-    "width": 560,
-    "height": 560
-  },
   "hen-on-fitness-mat": {
     "width": 560,
     "height": 560
   },
-  "pig-on-fish-mat": {
+  "pig-on-fitness-mat": {
     "width": 560,
     "height": 560
   },
-  "pig-on-fitness-bike": {
+  "hen-on-fish-mat": {
+    "width": 560,
+    "height": 560
+  },
+  "hen-on-fitness-bike": {
     "width": 560,
     "height": 560
   },

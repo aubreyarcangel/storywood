@@ -110,7 +110,8 @@ test('a letter tried too early can be put in the moment it is right, and wobbles
     const tile = (letter: string) => [...document.querySelectorAll<HTMLElement>('.tile:not([data-gone])')].find(({ textContent }) => textContent === letter)!
     const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
     tile(word[1]!).click()
-    await wait(300)
+    // The first wobble has ended by the time it is tried again.
+    await wait(700)
     tile(word[1]!).click()
     await wait(50)
     const time = Number(tile(word[1]!).getAnimations()[0]?.currentTime)
