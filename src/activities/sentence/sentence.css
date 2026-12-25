@@ -43,13 +43,13 @@
 }
 
 .sentence-activity .ask {
-  color: var(--ink);
+  color: var(--on-dark);
 }
 
 .sentence-activity .quiet-button {
   background: var(--felt);
   box-shadow: var(--lift);
-  color: var(--ink);
+  color: var(--on-paper);
 }
 
 .read-and-choose,
@@ -96,7 +96,8 @@
 
 .sentence-line .is-glowing .sounded-word {
   border-radius: 0.15em;
-  background: var(--lantern);
+  background: var(--lantern-on-paper);
+  color: var(--ink);
 }
 
 .pictures {
@@ -130,9 +131,9 @@
   aspect-ratio: 1;
   container-type: size;
   border-radius: 1.25rem;
-  background: var(--felt);
+  background: var(--picture-card);
   box-shadow: var(--lift);
-  color: var(--ink);
+  color: var(--on-paper);
 }
 
 .picture {
@@ -158,7 +159,7 @@
 
 .picture.is-right {
   z-index: 1;
-  border-color: var(--right);
+  border-color: var(--right-on-paper);
   transform: scale(1.08);
 }
 
@@ -179,7 +180,7 @@
   border-radius: 2.25rem;
   background: var(--felt-dark);
   box-shadow: 0 0 0 3px var(--maple-rim), var(--lift);
-  color: var(--page-raised);
+  color: var(--on-dark);
   font-size: 1.75rem;
   font-weight: 700;
 }
@@ -191,7 +192,7 @@
 }
 
 .step-button:disabled {
-  color: var(--page-raised);
+  color: var(--on-dark);
 }
 
 .silly-picture {
@@ -284,7 +285,8 @@
 }
 
 .blank.is-asked {
-  background: var(--lantern);
+  background: var(--lantern-on-paper);
+  color: var(--ink);
 }
 
 .change-button {
@@ -293,7 +295,7 @@
   border: 0;
   border-radius: 1.375rem;
   background: var(--water);
-  color: var(--ink);
+  color: var(--on-dark);
   font-size: 1.125rem;
 }
 
@@ -399,7 +401,7 @@
   top: calc(var(--side) * 0.4);
   padding: calc(var(--side) * 0.03);
   border-radius: 50%;
-  background: var(--page-raised);
+  background: var(--picture-card);
   font-size: calc(var(--side) * 0.3);
 }
 
@@ -502,7 +504,7 @@
 .placed-word {
   background: var(--felt);
   box-shadow: 0 1px 1px rgb(20 30 20 / 30%), 0 3px 5px rgb(20 30 20 / 25%);
-  color: var(--ink);
+  color: var(--on-paper);
 }
 
 .placed-word[data-wrong] {
@@ -543,7 +545,7 @@
 }
 
 .build-sentence.is-done .build-picture {
-  border-color: var(--right);
+  border-color: var(--right-on-paper);
 }
 
 /* On a phone on its side, the picture sits beside the words. */

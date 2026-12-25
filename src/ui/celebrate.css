@@ -38,7 +38,7 @@
   }
 }
 
-/* A small tag of cream felt over the top edge. The hear-again button is under it, and has nothing left to say by then. */
+/* A small tag of paper-colored felt over the top edge. The hear-again button is under it, and has nothing left to say by then. */
 .cheer {
   position: absolute;
   margin: 0;
@@ -46,7 +46,7 @@
   border-radius: 0.5em;
   background: var(--felt);
   box-shadow: var(--lift);
-  color: var(--ink);
+  color: var(--on-paper);
   font-size: clamp(1.5rem, 3.5vw, 2.25rem);
   line-height: 1.4;
   white-space: nowrap;
