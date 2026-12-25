@@ -59,7 +59,7 @@
     }
   },
   "squeezing": {
-    "approval": "draft",
+    "approval": "approved",
     "asks": {
       "will": "Drag the letters w and i out of will.",
       "am": "Drag the letter a out of am.",
