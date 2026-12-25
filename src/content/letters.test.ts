@@ -87,6 +87,11 @@ describe.each(allLetterLessons)('the letter lesson $id', ({ id, letters, lookBac
     for (const { word, pictures } of read) expect(pictures.filter(({ text }) => text[0] === word.text[0]).length).toBeGreaterThan(1)
   })
 
+  // The owner: "kid" may be read, but never spelled, because its letters nearly spell a crude word.
+  it('has no word to make that may only be read', () => {
+    expect(makes.filter(({ word }) => word.text === 'kid')).toEqual([])
+  })
+
   // A child who has just heard a word can say it from memory.
   it('has the child read a word they did not make a moment ago', () => {
     const made = makes.map(({ word }) => word.text)

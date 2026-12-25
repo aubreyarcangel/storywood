@@ -24,8 +24,8 @@
     { "word": "wagon", "choices": ["i", "k", "w"] }
   ],
   "makes": [
-    { "word": "kid", "at": 0, "line": "Drag the k to the start." },
-    { "word": "vet", "at": 0, "line": "Drag the v to the start." }
+    { "word": "kit", "at": 0, "line": "Drag the k to the start." },
+    { "word": "van", "at": 0, "line": "Drag the v to the start." }
   ],
-  "read": [{ "word": "van", "pictures": ["pan", "vase", "van"] }]
+  "read": [{ "word": "bug", "pictures": ["bus", "bug", "rug"] }]
 }

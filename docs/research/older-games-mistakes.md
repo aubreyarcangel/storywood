@@ -269,3 +269,4 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A child who finished the letters could be asked them again, and the live site could have opened the garden with only one lesson | `e2e/letter-check.spec.ts`; `live.test.ts`, "everything for learning letters on the live site, or none of it" |
 | The end of a letter lesson had to be scrolled on a phone on its side: the test stopped one screen too soon | `e2e/letters.spec.ts`, "the lesson fits" |
 | "What sound does mop start with?" offered *p*, the sound that ends it | `src/content/letters.test.ts`, "offers no letter for the sound that ends the word" |
+| A letter lesson had the child make *kid*, which the owner had said is only read | `src/content/letters.test.ts`, "has no word to make that may only be read" |
