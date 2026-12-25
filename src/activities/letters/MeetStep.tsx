@@ -7,7 +7,7 @@ import { say } from '../../voice/voice'
 
 const pictures = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 
-/** A new letter, beside an animal in its shape. The child can tap the letter to hear its sound as often as they like. */
+/** A new letter, beside a picture in its shape. The child can tap the letter to hear its sound as often as they like. */
 export function MeetStep({ letter: { letter, picture, line }, onDone }: { letter: LetterLesson['letters'][number]; onDone: () => void }) {
   const { heard, unheard, ask } = usePrompt([sayLine(line)])
   return (
@@ -15,7 +15,7 @@ export function MeetStep({ letter: { letter, picture, line }, onDone }: { letter
       <HearButton onHear={ask} unheard={unheard} />
       <div className="meet-letter">
         <div className="word-card">
-          <img src={pictures[`./pictures/${picture}.webp`]} alt="" data-tall={/[bdfhklt]/.test(letter) || undefined} />
+          <img src={pictures[`./pictures/${picture}.webp`]} alt="" data-tall={/[bdfhklt]/.test(letter) || undefined} data-low={/[gjpy]/.test(letter) || undefined} />
         </div>
         <button type="button" className="word-card letter-card reading" aria-disabled={!heard} onClick={() => heard && void say(saySound(soundOfLetter(letter)))}>
           {letter}

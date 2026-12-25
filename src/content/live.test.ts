@@ -12,7 +12,7 @@ const content = new Map(
 )
 const inside = (part: string) => [...content].filter(([file]) => file.startsWith(part) && file !== 'stories/lines.json')
 const patternFiles = inside('patterns/').sort(([, a], [, b]) => a.order! - b.order!)
-const letterFiles = inside('letters/').sort(([, a], [, b]) => a.order! - b.order!)
+const letterFiles = inside('letters/')
 const storyFiles = inside('stories/')
 
 type Changes = Readonly<Record<string, Partial<Written>>>
@@ -88,8 +88,6 @@ const [split, { splitting }] = has('splitting')
 const [story] = storyFiles.find(([, { approval, waitsFor }]) => approval === 'approved' && !waitsFor)!
 const draft = { approval: 'draft' }
 
-/** The first letter lesson. The live site has none while it is a draft. */
-const [FIRST_LETTERS] = letterFiles[0]!
 /** Every letter lesson approved, to change one of. */
 const letterYes: Changes = Object.fromEntries(letterFiles.map(([file]) => [file, { approval: 'approved' }]))
 
@@ -99,7 +97,7 @@ describe('the live site and the report on drafts', () => {
     ['with an early pattern waiting', { [early]: { waitsFor: 'pictures' } }, patternFiles.slice(20).map(([file]) => file)],
     ['with an early pattern a draft', { [early]: draft }, patternFiles.slice(20).map(([file]) => file)],
     ['with the last pattern a draft', { [last]: draft }, [last]],
-    ['with a letter lesson a draft', { ...letterYes, 'letter-lines.json': { approval: 'approved' }, [letterFiles[4]![0]]: draft }, letterFiles.slice(4).map(([file]) => file)],
+    ['with a letter lesson a draft', { ...letterYes, 'letter-lines.json': { approval: 'approved' }, [letterFiles[4]![0]]: draft }, letterFiles.map(([file]) => file)],
     ['with a story a draft', { [story]: draft }, [story]],
     ['with a story waiting', { [story]: { waitsFor: 'pictures' } }, [story]],
     ['with a sentence a draft', { [first]: { sentences: firstPattern.sentences!.map((one, i) => (i === 1 ? { ...one, ...draft } : one)) } }, [`${first} (${firstPattern.sentences![1]!.id})`]],
@@ -130,7 +128,7 @@ it('has an approval in every file of content', () => {
 })
 
 it('has no letter garden on the live site while any of what it needs is a draft', async () => {
-  const files = ['garden-lines.json', 'letter-lines.json', FIRST_LETTERS]
+  const files = ['garden-lines.json', 'letter-lines.json', ...letterFiles.map(([file]) => file)]
   const shows = async (drafts: readonly string[]) => {
     vi.resetModules()
     vi.stubGlobal('__SHOW_DRAFTS__', false)
@@ -143,7 +141,7 @@ it('has no letter garden on the live site while any of what it needs is a draft'
   for (const file of files) expect(await shows([file]), file).toBe(false)
 })
 
-it('has the letter lessons before the first draft on the live site, and none while the lines of all of them are a draft', async () => {
+it('has every letter lesson on the live site or none', async () => {
   const has = async (changes: Changes) => {
     vi.resetModules()
     vi.stubGlobal('__SHOW_DRAFTS__', false)
@@ -155,8 +153,7 @@ it('has the letter lessons before the first draft on the live site, and none whi
   const yes = { approval: 'approved' }
   expect(await has({ ...letterYes, 'letter-lines.json': yes })).toHaveLength(12)
   expect(await has({ ...letterYes, 'letter-lines.json': draft })).toEqual([])
-  expect(await has({ ...letterYes, 'letter-lines.json': yes, 'letters/p-i.json': draft })).toEqual(['a-m', 's-t'])
-  expect(await has({ ...letterYes, 'letter-lines.json': yes, [FIRST_LETTERS]: draft })).toEqual([])
+  expect(await has({ ...letterYes, 'letter-lines.json': yes, 'letters/p-i.json': draft })).toEqual([])
 })
 
 it('asks no grown-up about reading on the live site until everything the answer leads to is approved', async () => {
@@ -168,7 +165,7 @@ it('asks no grown-up about reading on the live site until everything the answer 
     for (const file of Object.keys(changes)) vi.doUnmock(join(folder, file))
     return showsLetterStart
   }
-  const all = ['letter-start-lines.json', 'garden-lines.json', 'letter-lines.json', FIRST_LETTERS]
+  const all = ['letter-start-lines.json', 'garden-lines.json', 'letter-lines.json', ...letterFiles.map(([file]) => file)]
   const but = (one?: string) => Object.fromEntries(all.map((file) => [file, { approval: file === one ? 'draft' : 'approved' }]))
   expect(await asks(but())).toBe(true)
   for (const file of all) expect(await asks(but(file)), file).toBe(false)

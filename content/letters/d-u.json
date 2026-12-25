@@ -2,7 +2,6 @@
   "approval": "draft",
   "note": "A lesson on two letters, for a child who does not read yet. The choices show in the order they are written, so read each row from both ends.",
   "id": "d-u",
-  "order": 6,
   "letters": [
     { "letter": "d", "picture": "d", "line": "This is the letter d. It says d, as in dog." },
     { "letter": "u", "picture": "u", "line": "This is the letter u. It says uh, as in umbrella." }

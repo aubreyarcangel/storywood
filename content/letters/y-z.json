@@ -2,7 +2,6 @@
   "approval": "draft",
   "note": "A lesson on two letters, for a child who does not read yet. The choices show in the order they are written, so read each row from both ends.",
   "id": "y-z",
-  "order": 12,
   "letters": [
     { "letter": "y", "picture": "y", "line": "This is the letter y. It says y, as in yarn." },
     { "letter": "z", "picture": "z", "line": "This is the letter z. It says zzz, as in zebra." }

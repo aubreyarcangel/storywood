@@ -348,6 +348,8 @@ export const sets: readonly PictureSet[] = [
       'pieces/jobs-55-1': [['doctor', 'teacher', 'farmer', 'painter'], ['baker', 'sailor', 'swimmer']],
       'pieces/colors-55-1': [['~', 'purple-hat', 'purple-boot', 'red-ring', 'silver-ring'], ['silver-bell', 'red-book', '~', 'pony']],
       'pieces/again-55': [['wand', 'blue-earmuffs', 'yellow-earmuffs'], ['blue-sock', 'knitting-sock']],
+      // Drawn by `letters/draw.py`.
+      'pieces/letters-1': ['umbrella', 'vase', 'zebra'],
       'pieces/plain-55-1': ['plain-cake', 'plain-teacher'],
       'pieces/colors-55-2': ['blue-collar', 'blue-square', '~', 'red-chair', 'blue-chair'],
       'places/places-55-1': [['table', 'puddle', 'tractor'], ['ladder', 'stairs', 'half-bike']],

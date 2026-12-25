@@ -2,7 +2,6 @@
   "approval": "draft",
   "note": "A lesson on two letters, for a child who does not read yet. The choices show in the order they are written, so read each row from both ends.",
   "id": "n-f",
-  "order": 4,
   "letters": [
     { "letter": "n", "picture": "n", "line": "This is the letter n. It says nnn, as in newt." },
     { "letter": "f", "picture": "f", "line": "This is the letter f. It says fff, as in fox." }

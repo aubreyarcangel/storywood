@@ -2,7 +2,6 @@
   "approval": "draft",
   "note": "A lesson on two letters, for a child who does not read yet. The choices show in the order they are written, so read each row from both ends.",
   "id": "j-w",
-  "order": 10,
   "letters": [
     { "letter": "j", "picture": "j", "line": "This is the letter j. It says j, as in jellyfish." },
     { "letter": "w", "picture": "w", "line": "This is the letter w. It says w, as in worm." }

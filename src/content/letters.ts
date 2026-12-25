@@ -12,7 +12,7 @@ import jw from '../../content/letters/j-w.json'
 import kv from '../../content/letters/k-v.json'
 import yz from '../../content/letters/y-z.json'
 import { isLive, isShown } from './optional'
-import { patternsShown, withoutGaps } from './ready'
+import { canGoLive } from './ready'
 import { USUAL_SOUND, type SoundId } from './sounds'
 import { spelled } from './spellings'
 import type { Word } from './types'
@@ -55,11 +55,11 @@ const lesson = ({ id, letters, lookBack, find, firsts, makes, read }: (typeof fi
 /** Every letter lesson, drafts too. */
 export const allLetterLessons: readonly LetterLesson[] = files.map(lesson)
 
-/** What the live site has: every lesson before the first draft, because each asks for the letters of the ones before it. */
-export const letterLessonsLive: readonly LetterLesson[] = isLive('letter-lines.json') ? withoutGaps(files).map(lesson) : []
+/** The live site has all of them or none, or a child who finished the few there are would be sent on to words without the other letters. */
+export const letterLessonsLive = isLive('letter-lines.json') && files.every(canGoLive)
 
 /** The lessons this site has. It shows them only if it has the lines they all say. */
-export const letterLessons: readonly LetterLesson[] = patternsShown(files, __SHOW_DRAFTS__).map(lesson)
+export const letterLessons: readonly LetterLesson[] = __SHOW_DRAFTS__ || files.every(canGoLive) ? allLetterLessons : []
 /** The same lessons, as the reading record's rules know them. */
 export const letterCatalog = letterLessons.map(({ id, letters }) => ({ id, letters: letters.map(({ letter }) => letter) }))
 export const showsLetterLines = isShown('letter-lines.json')
