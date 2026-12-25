@@ -137,7 +137,7 @@ Slowly is a relaxed step. Quickly is a wide stride with three wind lines behind.
 **78.** Dark is a deep blue evening with stars, never black.
 - 1: shared.
 - 2. The dog rides a bike in the evening, with a light on the front. *Changes:* the pig and the fox on the bike ("they"); a boat with a light for the bike; the bike in the snow by day.
-- 3. The pig stretches on a long blue exercise mat, arms up. *Changes:* the hen; a mat shaped like a fish; an exercise bike.
+- 3. The hen stretches on a long blue exercise mat, wings up. *Changes:* the pig; a mat shaped like a fish; an exercise bike.
 - 5: shared, but for the frog leaping.
 - 6. The goose balances a cup on its head and holds out its wings, laughing. *Changes:* the cow; the goose naps; the goose in a very fluffy suit, standing still.
 - 7. The puppy yawns, eyes half shut, head on its paws. *Changes:* the pig; the bunny; the puppy wears a cup as a hat and laughs.
@@ -165,5 +165,5 @@ Made in the final felt style and in the app, with their lines in `tools/pictures
 
 - The right number: eight means eight. Arms and legs too.
 - A face that is cross, sad or worried, above all on the singers, the sleepers and whoever is in the rain.
-- Whether a wrong card could also fit the sentence. The wet rose is white, so it isn't red. The red ball in lesson 78 is small and plainly a toy, so it isn't a fitness ball.
+- Whether a wrong card could also fit the sentence. The wet rose is white, so it isn't red. The gold ball in lesson 78 is stitched like a toy, so it isn't a fitness ball.
 - Kites fly free: none in a tree.

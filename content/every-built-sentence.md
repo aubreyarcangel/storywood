@@ -472,7 +472,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The colorful kite is in the sky. | bike, box |
 | The sleeveless shirt is on the bed. | striped, skirt, bench |
 | The kite is in the cloudless sky. | bike, moon, cloudy |
-| The elephant has a fitness ball. | bell |
+| The mouse has a fitness ball. | gold, bell |
 | The cat is full of happiness. | sleepiness |
 | The goose is full of silliness. | sleepiness, fluffiness |
 | The puppy is full of sleepiness. | silliness |

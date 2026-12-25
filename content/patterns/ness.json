@@ -354,7 +354,7 @@
     {
       "id": "ness-3",
       "approval": "approved",
-      "text": "The pig is on the fitness mat.",
+      "text": "The hen is on the fitness mat.",
       "pattern": "ness",
       "patternWords": [
         "fitness"
@@ -371,15 +371,15 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "pig-on-fitness-mat"
+        "id": "hen-on-fitness-mat"
       },
       "wrong": [
         {
-          "from": "pig",
-          "to": "hen",
+          "from": "hen",
+          "to": "pig",
           "picture": {
             "kind": "drawn",
-            "id": "hen-on-fitness-mat"
+            "id": "pig-on-fitness-mat"
           }
         },
         {
@@ -387,7 +387,7 @@
           "to": "fish",
           "picture": {
             "kind": "drawn",
-            "id": "pig-on-fish-mat"
+            "id": "hen-on-fish-mat"
           }
         },
         {
@@ -395,7 +395,7 @@
           "to": "bike",
           "picture": {
             "kind": "drawn",
-            "id": "pig-on-fitness-bike"
+            "id": "hen-on-fitness-bike"
           }
         }
       ]
@@ -403,18 +403,17 @@
     {
       "id": "ness-4",
       "approval": "approved",
-      "text": "The elephant has a fitness ball.",
+      "text": "The mouse has a fitness ball.",
       "pattern": "ness",
       "patternWords": [
         "fitness"
       ],
       "needs": [
         "short-vowels",
-        "end-blends",
+        "ou",
         "ff",
         "all",
         "rabbit",
-        "ph",
         "ness"
       ],
       "trickyWords": [
@@ -424,29 +423,29 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "elephant",
+        "who": "mouse",
         "relation": "has",
         "place": "fitness-ball"
       },
       "wrong": [
         {
-          "from": "elephant",
-          "to": "mouse",
+          "from": "mouse",
+          "to": "elephant",
           "picture": {
             "kind": "scene",
-            "who": "mouse",
+            "who": "elephant",
             "relation": "has",
             "place": "fitness-ball"
           }
         },
         {
           "from": "fitness",
-          "to": "red",
+          "to": "gold",
           "picture": {
             "kind": "scene",
-            "who": "elephant",
+            "who": "mouse",
             "relation": "has",
-            "place": "red-ball"
+            "place": "gold-ball"
           }
         },
         {
@@ -454,7 +453,7 @@
           "to": "bell",
           "picture": {
             "kind": "scene",
-            "who": "elephant",
+            "who": "mouse",
             "relation": "has",
             "place": "bell"
           }
