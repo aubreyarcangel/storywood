@@ -47,18 +47,20 @@ checks were already there, so now a flower shows for them (the owner chose this 
 - **One flower** opens on a grown creature's nest the next time its pattern is remembered, two weeks after the lesson at the soonest. **Two more** open the time after that, at
   four weeks. Then it is full.
 - They ask for nothing extra: the same checks come on the same days, and reading can stand in for a check as it always could.
-- A flower opens once, in the clearing, where the child goes next. Nothing says it is coming, and nobody is told to come back for it.
+- After a check the child is back in the clearing, and sees the flower open there. After a story or a mix it opens the next time they walk in. If the app was closed in
+  between, it is simply there. Nothing says it is coming, and nobody is told to come back for it.
+- The first is on the right of the nest, because the lantern stands on the left, and would hide it on the very day its check is due.
 - A flower is never taken away. Nothing counts them.
 - They show in the whole wood and in the word book too.
 
 The evidence is thin. No study of rewards like these was found. In a review of experiments, prizes promised for doing a task lowered interest afterwards, more in children than
 in students, and unexpected ones did not ([Deci, Koestner and Ryan, 2001](https://www.selfdeterminationtheory.org/SDT/documents/2001_DeciKoestnerRyan.pdf), read through a tool
-that summarises pages). That is why nothing announces them.
+that summarizes pages). That is why nothing announces them.
 
 | | Spell Book | Storywood |
 |---|---|---|
 | Grown, days after the lesson at the soonest | 1 | 7 |
-| What comes later | five stars, on days 1, 3, 7, 14 and 28, then a golden page | flowers on days 14 and 28 |
+| What comes later | four more stars, on days 3, 7, 14 and 28, and the last makes the page golden | flowers on days 14 and 28 |
 | Told that more is coming | yes, "Come back another day for the next star" | no |
 
 ## Choosing grades
@@ -107,7 +109,7 @@ are on felt the blue of the pond. The felt and thread around the words are made 
 
 ## Judgement, not evidence
 
-All of this is design judgement, to be watched in use: the pond as the home of sentences, the lilies and how many fit, and hearing a nest's name before it opens (as Spell Book's page cards do).
+All of this is design judgement, to be watched in use: the pond as the home of sentences, the lilies and how many fit, one flower and then two, and hearing a nest's name before it opens (as Spell Book's page cards do).
 
 ## Still to do
 

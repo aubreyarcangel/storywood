@@ -145,6 +145,9 @@ describe('what the wood shows', () => {
     expect(flowers(9, [9, check('sh')])).toBe(0)
     expect(flowers(15, [15, check('sh', 0, 6)])).toBe(0)
     expect(flowers(15, [15, check('sh')])).toBe(1)
+    // Three different sentences stand in for the check, once it is due.
+    expect(flowers(15, ...read(15, 'sh').slice(0, 2))).toBe(0)
+    expect(flowers(15, ...read(15, 'sh'))).toBe(1)
     expect(flowers(29, [15, check('sh')], [29, check('sh', 0, 6)])).toBe(1)
     expect(flowers(29, [15, check('sh')], [29, check('sh')])).toBe(3)
     expect(flowers(59, [15, check('sh')], [29, check('sh')], [59, check('sh', 0, 6)])).toBe(3)

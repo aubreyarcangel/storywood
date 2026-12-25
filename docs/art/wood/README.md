@@ -1,6 +1,6 @@
 # Wood pictures
 
-Generated with OpenAI ImageGen (`image_gen.imagegen`). All images are 1536 × 1024 PNGs.
+Generated with OpenAI ImageGen (`image_gen.imagegen`). All images are 1536 × 1024 PNGs, but for `flower.png`, which has no prompt: it is the middle daisy of `clearings-3.png`, cut out and put on white.
 
 Attach `../looks/felt/a-wood.png` and `../looks/felt/b-creature.png` in that order for every prompt. For the cat, also attach `../looks/felt/c-pieces.png`. For the decorated clearings, also attach the transparent generation of `clearings-1.png` before its white export.
 
@@ -31,10 +31,6 @@ Landscape 1536 x 1024, 3:2. Photograph of a kind, inviting handmade miniature to
 ### 4. nest.png
 
 Landscape 1536 x 1024, 3:2. Photograph of a kind, inviting handmade miniature toy set matching attached wood and owl in materials, colors, scale of stitching and soft daylight from left. Thick wool felt, visible neat stitches, smooth chunky carved maple wood trunks, paths and buildings. Spruce green, plum, sky blue, mustard and natural maple. No people, words, letters, numbers, logos, watermarks or borders. Only depict the requested subjects. Isolated product cutouts on transparent background for export onto pure white. No scenery, shadows on background, loose fibers or internal see-through holes. Complete crisp solid silhouettes, slightly darker stitched edges on pale felt. Slightly raised camera angle. One centered horizontal row with generous clear gaps and margins, no touching, nothing cropped. Three items: empty round braided brown nest with solid woven bottom, one whole cream felt egg with plum speckles, blank chunky square maple tile with rounded corners facing straight at us completely unmarked.
-
-### flower.png
-
-Not made by itself: the middle daisy of clearings-3.png, cut out and put on white.
 
 ### 5. ponds.png
 

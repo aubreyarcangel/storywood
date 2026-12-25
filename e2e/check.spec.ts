@@ -92,6 +92,11 @@ for (const { steps, had, has } of [{ steps: 3, had: 0, has: 1 }, { steps: 4, had
     const flowers = page.locator('.flower')
     await expect(page.getByRole('button', { name: 'Short a.' })).toBeVisible()
     await expect(flowers).toHaveCount(had)
+    if (had > 0) {
+      // The lantern stands beside this nest, because its check is due. It leaves the first flower in sight.
+      const lantern = page.getByTestId('lantern').locator('img')
+      await expect.poll(async () => (await lantern.boundingBox())!.x + (await lantern.boundingBox())!.width).toBeLessThan((await flowers.first().boundingBox())!.x)
+    }
     await openNest(page)
     await answerAll(page, voice.spoken)
     await expect(page.getByRole('heading', { name: 'You remembered!' })).toBeVisible()

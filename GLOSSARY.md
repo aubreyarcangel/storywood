@@ -126,7 +126,7 @@ _Avoid_: Library
 
 **Creature**:
 An animal that hatches when a child first finishes a pattern, or first passes a check on one they were not taught here, and
-grows as the pattern becomes known. It is never sad and
+grows as the pattern becomes known. When the pattern is remembered again after that, **flowers** open on its nest. It is never sad and
 never leaves.
 _Avoid_: Pet, character, prize
 

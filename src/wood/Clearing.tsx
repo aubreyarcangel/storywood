@@ -87,11 +87,11 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, l
           const { creature, flowers } = viewPattern(record, pattern.id, today)
           const seen = before.get(`${childId}/${pattern.id}`)
           const changed = seen !== undefined && seen.creature !== creature
-          const opening = seen ? Math.max(0, flowers - seen.flowers) : 0
+          const newFlowers = seen ? Math.max(0, flowers - seen.flowers) : 0
           return (
             <Tap key={pattern.id} name={pattern.spokenName} x={at.x} y={at.y} size={size} chosen={chosen === pattern.id} onTap={() => tapNest(pattern)}>
               <rect x="-100" y="-145" width="200" height="270" fill="transparent" />
-              <NestArt pattern={pattern.id} stage={creature} flowers={flowers} changed={changed} opening={opening} />
+              <NestArt pattern={pattern.id} stage={creature} flowers={flowers} changed={changed} newFlowers={newFlowers} />
               <g transform="translate(0 44)">
                 <TileArt label={pattern.label} picture={pattern.signPicture} />
               </g>
