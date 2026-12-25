@@ -109,7 +109,7 @@
 }
 /* The words have a narrow leaf here, so on a short screen they are smaller, and Next stays in sight under the longest page. */
 .shows-pictures .story-text {
-  font-size: clamp(1.5rem, min(3.9vw, 4.4vh), 2.75rem);
+  font-size: clamp(1.5rem, min(3.9vw, 4.9vh), 2.75rem);
 }
 .shows-pictures .story-leaf.is-words {
   gap: 1rem;
