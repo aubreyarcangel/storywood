@@ -74,6 +74,8 @@ export interface Pattern {
   teaching?: Teaching | undefined
   /** Long words to take apart. Missing in a pattern that has none, or where the owner has not approved it yet. */
   splitting?: Splitting | undefined
+  /** Words made by squeezing two into one. Missing in a pattern that has none, or where the owner has not approved it yet. */
+  squeezing?: Squeezing | undefined
   /** Words to spell, with their tiles in the order they are laid out. */
   spelling: readonly SpellingWord[]
   /** The sentence that ends the activity. */
@@ -136,6 +138,25 @@ export interface SplitWord {
   word: Word
   /** Where it comes apart, for a child who tapped another place. */
   hint: string
+}
+
+/** Approved apart from the pattern, because it was written after it. */
+export interface Squeezing {
+  approval: Approval
+  /** Tells the child which letter comes out. */
+  ask: string
+  /** The words made in the lesson. The first one is what the lesson's rule is said about. */
+  lesson: readonly SqueezedWord[]
+  /** Every word that is squeezed wherever a chain asks for it, those of the lesson too. */
+  words: readonly SqueezedWord[]
+}
+
+/** *Isn't*, from *is* and *not*. One letter comes out, and the little mark takes its place. */
+export interface SqueezedWord {
+  word: Word
+  from: readonly [Word, Word]
+  /** The place of that letter in the two words written together, which is also the place of the mark in `word`. */
+  outAt: number
 }
 
 /** Words that break the pattern's rule, such as *come* for magic e, or *ran* for -ed. The child taps each to hear it. */

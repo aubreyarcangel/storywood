@@ -57,6 +57,23 @@
       }
     }
   },
+  "squeezing": {
+    "approval": "draft",
+    "ask": "Drag the o out of not.",
+    "lesson": [
+      "isn't",
+      "don't"
+    ],
+    "words": {
+      "isn't": "is not",
+      "don't": "do not",
+      "didn't": "did not",
+      "hasn't": "has not",
+      "wasn't": "was not",
+      "aren't": "are not",
+      "haven't": "have not"
+    }
+  },
   "sounds": [
     "n",
     "t"

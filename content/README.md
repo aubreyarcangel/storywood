@@ -52,6 +52,10 @@ Everything a child reads or hears about words and sentences. `node content/check
   live site has the lesson without it. It lists the words a child takes apart, in `groups` that share a `hint`, which a child who tapped another place hears.
   Where a word comes apart is written in `words.json`: at its bar, or else at its one slash. A word with neither, or with two slashes and no bar, cannot be
   listed. Read each half by itself too, because a child sees and hears it: is it kind? The example is shown first, then three others are asked.
+- `squeezing` in a pattern has its own `approval`. Until it is `approved`, the live site makes these words with tiles, as `chains` and `makes` say.
+  `words` gives each word with the two it is made from (*isn't*, `is not`). Exactly one letter of the second word comes out, where the little mark is. *Can't* loses two,
+  and the lessons do not teach *does*, *could* or *would*, so those stay out. `lesson` names the ones made in the lesson, in place of `makes`, and `ask` says which letter to drag.
+  Every chain that asks for one of `words` becomes this step, in later checks too. Say each pair without the space as well: *is not* has to keep a wide one.
 - `pieces.json`: who and where the pictures and silly sentences can use. A place lists who may be in it or on it. What is not
   listed is not allowed. `"silly": false` keeps a piece out of silly sentences. `every-silly-sentence.md` lists all of those.
 - `build-sentences.json`: what the voice says when a child builds a sentence from tiles, and the words that keep a sentence from being built.

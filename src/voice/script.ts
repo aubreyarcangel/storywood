@@ -20,12 +20,13 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
   const pairs = pattern.pairs.flatMap((pair) => [pair.word, pair.other])
   const made = pattern.chains.flatMap((chain) => chain.steps.map((step) => step.word))
   const spelled = pattern.spelling.map((spelling) => spelling.word)
-  const { teaching, splitting } = pattern
+  const { teaching, splitting, squeezing } = pattern
   const split = splitting?.words.map(({ word }) => word) ?? []
   const words = [
     pattern.example,
     ...pattern.lesson.words,
     ...(teaching?.makes.flatMap(({ word, from }) => (from ? [from, word] : [word])) ?? []),
+    ...(squeezing?.words.flatMap(({ word, from }) => [...from, word]) ?? []),
     ...pairs,
     ...pattern.chains.map((chain) => chain.start),
     ...made,
@@ -55,6 +56,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
           ...(teaching.breakers ? [sayLine(teaching.breakers.line), ...teaching.breakers.words.map(sayWord)] : []),
         ]
       : []),
+    ...(squeezing ? [sayLine(squeezing.ask)] : []),
     ...(splitting
       ? [
           ...[...Object.values(splittingLines), ...splitting.words.map(({ hint }) => hint)].map(sayLine),

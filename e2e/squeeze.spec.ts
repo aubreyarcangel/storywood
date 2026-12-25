@@ -1,0 +1,176 @@
+import { expect, test, type Locator, type Page } from '@playwright/test'
+import { arrived } from './arrived'
+import { giveVoice } from './fakeVoice'
+import { button } from './play'
+import { expectReadable } from './readable'
+import { tapTwice } from './tapTwice'
+
+const board = (page: Page) => page.locator('.squeezes')
+const letter = (page: Page, place: number) => board(page).locator('.tile').nth(place)
+
+async function dragBy(page: Page, tile: Locator, y: number) {
+  await arrived(page)
+  const box = (await tile.boundingBox())!
+  const [x, from] = [box.x + box.width / 2, box.y + box.height / 2]
+  await page.mouse.move(x, from)
+  await page.mouse.down()
+  await page.mouse.move(x, from + y, { steps: 5 })
+  await page.mouse.up()
+}
+
+/** How far off the board is. */
+const offBoard = async (page: Page) => (await board(page).boundingBox())!.height + 40
+
+/** A child who has had the lesson. With `due`, it was long ago and a check waits. Without, they stopped after so many steps today. */
+async function hadLesson(page: Page, stepsDone: number | 'due') {
+  await page.addInitScript((stepsDone) => {
+    if (localStorage.getItem('storywood')) return
+    const now = new Date()
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+    const on = stepsDone === 'due' ? '2026-01-01' : today
+    const nt = {
+      metOn: on, metBy: 'lesson', practicedOn: on, steps: 0, gapFrom: on, passedCheck: false, wantsPractice: false, readings: [], misreadings: 0,
+      ...(stepsDone === 'due' ? { finishedOn: on } : { place: { on, stepsDone, chains: [0, 5] } }),
+    }
+    const record = { patterns: { nt }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
+    localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, current: 'x', children: [{ id: 'x', name: 'Ada', addedOn: on, record }] }))
+  }, stepsDone)
+}
+
+const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record)
+
+test('in the lesson a child drags the o out of "is not", and then out of "do not"', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/pattern/nt')
+  await expect(board(page)).toHaveAccessibleName('is not')
+  await expect(letter(page, 3)).toHaveAttribute('data-hinted')
+  await expectReadable(page, 'two words')
+
+  // Let go on the board, the o goes back. So does another letter, wherever it is let go.
+  await dragBy(page, letter(page, 3), 15)
+  await expect(board(page)).toHaveAccessibleName('is not')
+  await dragBy(page, letter(page, 1), await offBoard(page))
+  await expect(letter(page, 1)).toHaveAttribute('data-wrong')
+  await expect(board(page)).toHaveAccessibleName('is not')
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['That one stays in the word.', 'Drag the o out of not.'])
+
+  await dragBy(page, letter(page, 3), await offBoard(page))
+  await expect(board(page)).toHaveAccessibleName('do not')
+  await expect(letter(page, 3)).toHaveAttribute('data-hinted')
+  await dragBy(page, letter(page, 3), await offBoard(page))
+  await expect(page.locator('.pattern-letters')).toBeVisible()
+  expect(await voice.spoken()).toEqual([
+    'is', 'not', 'Drag the o out of not.', 'That one stays in the word.', 'Drag the o out of not.',
+    "isn't", "n't is a short way to say not: is not, isn't.", 'The little mark is an apostrophe. It shows where the o was taken out.',
+    'do', 'not', 'Drag the o out of not.', "don't", 'Tap each word to hear it.',
+  ])
+  expect(Object.keys((await saved(page)).wordsMade)).toEqual(["isn't", "don't"])
+})
+
+test('a wrong letter goes back with a reason, help comes after two, and only the first try counts', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await hadLesson(page, 1)
+  await page.goto('/#/pattern/nt')
+  await expect(board(page)).toHaveAccessibleName('is not')
+  await expect.poll(voice.spoken).toEqual(['is', 'not', "Make isn't."])
+  await expect(page.locator('[data-hinted]')).toHaveCount(0)
+  const misses = async () => (await saved(page)).patterns.nt.place.misses
+
+  await arrived(page)
+  await letter(page, 4).click()
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['That one stays in the word.', 'n\'t is short for not. The little mark goes where the o was.'])
+  await expect(page.locator('[data-hinted]')).toHaveCount(0)
+  expect(await misses()).toEqual({ pair: 0, chain: 1 })
+
+  await dragBy(page, letter(page, 0), await offBoard(page))
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['That one stays in the word.', 'Drag the o out of not.'])
+  await expect(letter(page, 3)).toHaveAttribute('data-hinted')
+  await letter(page, 3).click()
+  await expect.poll(voice.spoken).toContain("Yes! isn't.")
+  expect(await misses()).toEqual({ pair: 0, chain: 1 })
+  await expect(page.locator('.read-words')).toBeVisible()
+})
+
+test('the two words stay apart until the o is out, and then close up around the mark', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await hadLesson(page, 3)
+  await page.goto('/#/pattern/nt')
+  await expect(board(page)).toHaveAccessibleName('have not')
+  await arrived(page)
+  const between = async (left: Locator, right: Locator) => {
+    const [a, b] = [(await left.boundingBox())!, (await right.boundingBox())!]
+    return b.x - a.x - a.width
+  }
+  const beside = await between(letter(page, 0), letter(page, 1))
+  // "is not" with no room in it reads as another word.
+  expect(await between(letter(page, 3), letter(page, 4))).toBeGreaterThan(beside + 18)
+  // A finger can take hold of every letter of the longest one, on a phone too.
+  for (const tile of await board(page).locator('.tile').all()) expect((await tile.boundingBox())!.width).toBeGreaterThan(30)
+  const all = (await board(page).boundingBox())!
+  expect(all.x).toBeGreaterThanOrEqual(8)
+  expect(all.x + all.width).toBeLessThanOrEqual(page.viewportSize()!.width - 8)
+
+  await expect(button(page, 'Hear it again')).toBeEnabled()
+  const inOrder = page.evaluate(() => new Promise<string>((done) => {
+    const squeezes = document.querySelector('.squeezes')!
+    new MutationObserver(() => {
+      const width = squeezes.querySelector('.between-words')!.getBoundingClientRect().width
+      done(`${squeezes.textContent} ${width > 5 ? 'still apart' : 'closed'}`)
+    }).observe(squeezes, { childList: true, subtree: true })
+  }))
+  // The word stays while the voice says it.
+  await voice.hold(true)
+  await letter(page, 5).click()
+  // The mark is there before the words move.
+  expect(await inOrder).toBe("haven't still apart")
+  await expect(board(page).locator('[data-lit]')).toHaveText("'")
+  await expect.poll(() => between(board(page).locator('.board-letter').nth(3), board(page).locator('.board-letter').nth(4))).toBeCloseTo(beside, 0)
+})
+
+for (const place of [3, 0]) test(`a double tap on letter ${place} is one try`, async ({ page }) => {
+  const voice = await giveVoice(page)
+  await hadLesson(page, 1)
+  await page.goto('/#/pattern/nt')
+  await expect.poll(voice.spoken).toContain("Make isn't.")
+  await arrived(page)
+  await tapTwice(letter(page, place))
+  if (place === 3) {
+    await expect(page.locator('.read-words')).toBeVisible()
+    expect((await saved(page)).patterns.nt.place.misses).toEqual({ pair: 0, chain: 0 })
+  } else {
+    await expect(page.locator('[data-wrong]')).toHaveCount(1)
+    expect((await saved(page)).patterns.nt.place.misses).toEqual({ pair: 0, chain: 1 })
+  }
+})
+
+test('nothing can be taken out until the child has heard the question', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await hadLesson(page, 1)
+  await page.addInitScript(() => Object.assign((window as unknown as { fakeVoice: object }).fakeVoice, { silent: true }))
+  await page.goto('/#/pattern/nt')
+  await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
+  await arrived(page)
+  await letter(page, 0).click()
+  await expect(page.locator('[data-wrong]')).toHaveCount(0)
+  await voice.silence(false)
+  await button(page, 'Hear it again').click({ force: true })
+  await expect.poll(voice.spoken).toContain("Make isn't.")
+  await letter(page, 3).click()
+  await expect(page.locator('.read-words')).toBeVisible()
+})
+
+test('a later check asks for two words to be squeezed as well', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await hadLesson(page, 'due')
+  await page.goto('/#/check/nt')
+  for (let i = 0; i < 2; i++) {
+    await expect(page.getByRole('img', { name: `${i} of 6 questions done` })).toBeVisible()
+    await expect.poll(async () => (await voice.spoken()).filter((said) => said.startsWith('Tap ')).length).toBe(i + 1)
+    await button(page, /^Tap (.+)\.$/.exec((await voice.spoken()).at(-1)!)![1]!).click()
+  }
+  await expect(board(page)).toHaveAccessibleName('is not')
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe("Make isn't.")
+  await arrived(page)
+  await letter(page, 3).click()
+  await expect(board(page)).toHaveAccessibleName('did not')
+})

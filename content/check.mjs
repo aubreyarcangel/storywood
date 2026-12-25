@@ -211,6 +211,23 @@ for (const p of patterns) {
     }
   }
 
+  if (p.squeezing) {
+    const { lesson, words: squeezed } = p.squeezing;
+    for (const word of lesson) expect(squeezed[word], `${p.id}: ${word} is squeezed in the lesson, but the two words behind it are missing`);
+    for (const [word, from] of Object.entries(squeezed)) {
+      expect(p.words.includes(word), `${p.id}: ${word} is squeezed, but is not one of its words`);
+      expect(from.split(' ').length === 2 && from.split(' ').every(hasParts), `${p.id}: ${word} needs two words that have parts, not "${from}"`);
+      // While a finger holds a letter away, a child sees what is left.
+      for (const half of from.split(' ')) {
+        for (let i = 0; i < half.length; i++) {
+          const left = half.slice(0, i) + half.slice(i + 1);
+          const wrong = wrongWithTry(left, (made) => made in words);
+          expect(!wrong, `${p.id}: ${from} shows ${left} while a letter is held away (${wrong})`);
+        }
+      }
+    }
+  }
+
   if (p.teaching) {
     const { makes, why, breakers } = p.teaching;
     for (const { word, from } of makes) expect(words[word] && uses(p, word) && (!from || hasParts(from)), `${p.id}: ${from ?? 'the gap'} to ${word} does not make the pattern`);

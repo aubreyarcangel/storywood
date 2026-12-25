@@ -6,9 +6,10 @@ import type { Pattern, Word } from './types'
  * Every word a pattern asks a child to make from letters: in the lesson, in the chains and in the spelling. Two patterns can ask for the
  * same word, and it is then in both, so that a pattern has the same words whatever other patterns there are.
  */
-export function wordsToMake({ teaching, chains, spelling }: Pattern): Word[] {
+export function wordsToMake({ teaching, squeezing, chains, spelling }: Pattern): Word[] {
   const asked = [
     ...(teaching?.makes ?? []).map(({ word }) => word),
+    ...(squeezing?.lesson ?? []).map(({ word }) => word),
     ...chains.flatMap(({ steps }) => steps.map(({ word }) => word)),
     ...spelling.map(({ word }) => word),
   ]

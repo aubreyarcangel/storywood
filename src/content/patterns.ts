@@ -1,7 +1,7 @@
 /** Reads `content/patterns/*.json`, and refuses to start the app on a word or sound that does not exist. */
 import { patternFiles } from './pattern-files'
 import { SOUNDS, VOWEL_SOUNDS, type SoundId } from './sounds'
-import { CLEARINGS, GRADES, type Approval, type Pattern, type Picture, type Make, type Sentence, type Teaching, type TwoTries, type Word } from './types'
+import { CLEARINGS, GRADES, type Approval, type Pattern, type Picture, type Make, type Sentence, type SqueezedWord, type Squeezing, type Teaching, type TwoTries, type Word } from './types'
 import { oddPlaces, spelled, spelledInSentence, trickyWord } from './spellings'
 
 interface WrittenPattern {
@@ -31,6 +31,8 @@ interface WrittenPattern {
   teaching?: WrittenTeaching
   /** Words that come apart, with one hint for all in a group. */
   splitting?: { approval: string; groups: { hint: string; words: string[] }[] }
+  /** Each word with the two it is squeezed from. */
+  squeezing?: { approval: string; ask: string; lesson: string[]; words: Record<string, string> }
   chains: { start: string; steps: { word: string; decoy: string | null }[] }[]
   spelling: { word: string; tiles: string[] }[]
   sentences: { id: string; approval?: string; text: string; needs: string[]; trickyWords: string[]; patternWords: string[]; picture: WrittenPicture; wrong: WrittenWrong[] }[]
@@ -91,6 +93,27 @@ const teachingOf = ({ approval: own, makes, hint, why, breakers }: WrittenTeachi
     : undefined,
 })
 
+/** The little mark stands exactly where one letter was. */
+function squeezedFrom(text: string, twoWords: string): SqueezedWord {
+  const [first = '', second = '', ...more] = twoWords.split(' ')
+  const together = first + second
+  const outAt = text.indexOf("'")
+  if (more.length > 0 || outAt < first.length || together.slice(0, outAt) + "'" + together.slice(outAt + 1) !== text) {
+    throw new Error(`"${twoWords}" does not turn into "${text}" when one letter of its second word comes out`)
+  }
+  return { word: spelled(text), from: [spelled(first), spelled(second)], outAt }
+}
+
+function squeezingOf({ approval: own, ask, lesson, words }: NonNullable<WrittenPattern['squeezing']>): Squeezing {
+  const all = Object.entries(words).map(([text, from]) => squeezedFrom(text, from))
+  const inLesson = lesson.map((text) => {
+    const found = all.find(({ word }) => word.text === text)
+    if (!found) throw new Error(`"${text}" is squeezed in the lesson, but the two words behind it are missing`)
+    return found
+  })
+  return { approval: approval(own), ask, lesson: inLesson, words: all }
+}
+
 const approval = (value: string) => oneOf<Approval>(['draft', 'approved'], value)
 
 export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
@@ -123,6 +146,7 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
       words: pattern.splitting.groups.flatMap(({ hint, words }) => words.map((text) => ({ word: spelled(text), hint }))),
     },
   }),
+  ...(pattern.squeezing && { squeezing: squeezingOf(pattern.squeezing) }),
   chains: pattern.chains.map(({ start, steps }) => ({
     start: spelled(start),
     steps: steps.map(({ word, decoy }) => ({ word: spelled(word), decoy })),

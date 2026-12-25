@@ -77,6 +77,10 @@ _Avoid_: Sight word, heart word
 A part of a long word with one vowel sound, such as the *rab* and the *bit* of *rabbit*. A child claps it.
 _Avoid_: Syllable, chunk
 
+**Squeeze**:
+Making one word out of two by taking a letter out, such as *isn't* from *is not*. The little mark takes the letter's place.
+_Avoid_: Contraction, short form
+
 **Split**:
 To find the one place where a long word comes apart: between its two short words (*sun, set*), or between its two beats (*rab, bit*).
 _Avoid_: Divide, break
