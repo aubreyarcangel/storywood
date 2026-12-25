@@ -15,8 +15,9 @@ import './children.css'
 export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route: Route) => void }) {
   const { children } = useSaving()
   const [adding, setAdding] = useState(false)
-  // The buttons below move when the form opens or closes, so they wait as new ones do, or a double tap on Cancel would press one.
-  const moved = adding ? 'adding' : 'not adding'
+  const [formsTurned, setFormsTurned] = useState(0)
+  // The buttons below move when a form opens or closes or a child goes, so they wait as new ones do, or a double tap on Cancel would press one.
+  const moved = `${adding} ${formsTurned} ${children.length}`
   return (
     <main className="screen grown-ups">
       <BackToWood onLeave={onLeave} />
@@ -27,7 +28,7 @@ export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route:
         {children.length === 0 && <p>No children yet.</p>}
         <ul className="children">
           {children.map((child) => (
-            <ChildRow key={child.id} child={child} onGo={onGo} />
+            <ChildRow key={child.id} child={child} moved={moved} onFormTurned={() => setFormsTurned((turned) => turned + 1)} onGo={onGo} />
           ))}
         </ul>
         {adding ? (
@@ -38,7 +39,7 @@ export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route:
             </button>
           </div>
         ) : (
-          <button type="button" className="quiet-button another-child" onClick={() => setAdding(true)}>
+          <button type="button" data-showing={moved} className="quiet-button another-child" onClick={() => setAdding(true)}>
             {childrenLines.add}
           </button>
         )}
@@ -57,23 +58,28 @@ export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route:
   )
 }
 
-function ChildRow({ child, onGo }: { child: Child; onGo: (route: Route) => void }) {
+function ChildRow({ child, moved, onFormTurned, onGo }: { child: Child; moved: string; onFormTurned: () => void; onGo: (route: Route) => void }) {
   const [doing, setDoing] = useState<'nothing' | 'renaming' | 'removing'>('nothing')
-  const close = () => setDoing('nothing')
+  const turnTo = (next: typeof doing) => {
+    setDoing(next)
+    onFormTurned()
+  }
+  const close = () => turnTo('nothing')
   return (
     <li>
       <h3>{nameOf(child)}</h3>
       <HowItIsGoing child={child} />
       <div className="row">
-        <button type="button" className="quiet-button" onClick={() => setDoing('renaming')}>
+        <button type="button" data-showing={moved} className="quiet-button" onClick={() => turnTo('renaming')}>
           Rename
         </button>
-        <button type="button" className="quiet-button" onClick={() => setDoing('removing')}>
+        <button type="button" data-showing={moved} className="quiet-button" onClick={() => turnTo('removing')}>
           Remove
         </button>
         {!child.record.startingCheckOn && (
           <button
             type="button"
+            data-showing={moved}
             className="quiet-button"
             onClick={() => {
               saving.chooseChild(child.id)

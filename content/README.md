@@ -13,7 +13,7 @@ Everything a child reads or hears about words and sentences. `node content/check
   A word added after the owner read the file is marked `draft` itself.
 - `tricky-word-practice.json`: how a tricky word comes back on a later day. `others` are three real words it is found beside, all of
   them readable by the first sentence or story that teaches it, and `tiles` are its
-  letters and one more. No tile may be right by ear: no `e` for *said*. *Two* has none, because *to* sounds the same, so it is only ever found. Every tricky word of two letters or more needs an entry.
+  letters and one more. No tile may be right by ear: no `e` for *said*. *Two* and *bear* have none, because *to* and *bare* sound the same, so they are only ever found. Every tricky word of two letters or more needs an entry.
   Until the file is `approved`, no word comes back on the live site.
 - `patterns/<id>.json`: a pattern's lesson, words, pairs, chains, spelling tiles and sentences. A chain step that takes a
   letter away has no decoy. A wrong tile never lands, so a tray never shows a word that is not in the list.

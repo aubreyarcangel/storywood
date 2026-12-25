@@ -177,7 +177,16 @@ test('no button takes the place of "Add a child" or "Go back" in time for the se
   const restore = page.locator('label').filter({ hasText: 'Restore a backup' })
   await expect(restore).toHaveAttribute('data-arriving', waiting)
   await expect(restore).not.toHaveAttribute('data-arriving', waiting)
-  // Closing the form there moves these up under the finger.
+  // Closing a child's form there moves everything under it, and so does closing the form that adds a child.
+  await page.getByRole('button', { name: 'Rename' }).click()
+  await expect(restore).not.toHaveAttribute('data-arriving', waiting)
+  await page.getByRole('button', { name: 'Cancel' }).click()
+  await Promise.all([
+    expect(add).toHaveAttribute('data-arriving', waiting),
+    expect(page.getByRole('button', { name: 'See the sheets' })).toHaveAttribute('data-arriving', waiting),
+    expect(restore).toHaveAttribute('data-arriving', waiting),
+  ])
+  await expect(add).not.toHaveAttribute('data-arriving', waiting)
   await add.click()
   await page.getByRole('button', { name: 'Cancel' }).click()
   await Promise.all([
@@ -219,6 +228,10 @@ test('the button that changes child shows its sign, however long the name', asyn
   expect(sign!.width).toBeGreaterThanOrEqual(20)
   expect(sign!.x + sign!.width).toBeLessThan(edge!.x + edge!.width)
   expect(edge!.x + edge!.width).toBeLessThanOrEqual(page.viewportSize()!.width)
+  // The smallest phone.
+  await page.setViewportSize({ width: 320, height: 568 })
+  const grade = await page.getByText('2nd', { exact: true }).boundingBox()
+  expect((await button.boundingBox())!.x).toBeGreaterThan(grade!.x + grade!.width)
 })
 
 test('a backup brings a child back, and a wrong file changes nothing', async ({ page }) => {
