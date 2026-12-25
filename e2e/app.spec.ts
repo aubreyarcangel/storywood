@@ -64,9 +64,17 @@ for (const standStill of [false, true]) {
     await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
     await expect(page.locator('[aria-pressed="true"]')).toHaveCount(0)
     // A nest says its name, and does not open.
-    await tapTwice(page.getByRole('button', { name: 'Short a.' }), { standStill })
+    const nest = page.getByRole('button', { name: 'Short a.' })
+    await tapTwice(nest, { standStill })
+    await expect(nest).toHaveAttribute('aria-pressed', 'true')
     await page.waitForTimeout(600)
     await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
+    // The same when the child has just been to another nest and back.
+    await page.getByRole('button', { name: 'Short e, i, o and u.' }).click()
+    await tapTwice(nest, { standStill })
+    await page.waitForTimeout(600)
+    await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
+    await expect(nest).toHaveAttribute('aria-pressed', 'true')
   })
 }
 

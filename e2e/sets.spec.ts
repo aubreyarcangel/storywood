@@ -91,7 +91,13 @@ test('sentences come five at a time, and playing again brings the other five', a
     await page.waitForTimeout(600)
     if (set === 1) {
       while ((await page.locator('.word-tile').count()) > 0) {
-        await page.locator('.word-tile:enabled').first().click()
+        // The words change and Next moves, so the second tap of a double tap could come to it.
+        await page.locator('.word-tile:enabled').first().evaluate(async (word) => {
+          ;(word as HTMLElement).click()
+          await new Promise((done) => setTimeout(done, 150))
+          document.querySelector<HTMLElement>('.next-button')!.click()
+        })
+        await expect(page.locator('.silly-sentence')).toBeVisible()
         await page.waitForTimeout(600)
       }
       await expect(button(page, 'Make another')).toBeVisible()

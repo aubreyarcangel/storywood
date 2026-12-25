@@ -97,6 +97,33 @@ for (const standStill of [false, true]) {
   })
 }
 
+test('no button in a story takes the second tap of a double tap on the screen before', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.goto('/#/story/the-cake')
+  await tap(page, 'Read by myself')
+  await readTo(page, 10)
+  // What a finger would touch on each button, just after a tap has brought it.
+  const touchedAfter = (name: string) =>
+    page.getByRole('button', { name, exact: true }).evaluate(async (first) => {
+      ;(first as HTMLElement).click()
+      await new Promise((done) => setTimeout(done, 150))
+      const buttons = [...document.querySelectorAll('.story button:not(:disabled)')]
+      return [...new Set(buttons.map((button) => {
+        button.scrollIntoView({ block: 'center' })
+        const { x, y, width, height } = button.getBoundingClientRect()
+        return document.elementFromPoint(x + width / 2, y + height / 2)?.className
+      }))]
+    })
+  for (const name of ['I read it!', 'hen', 'Look back', 'Close the story', 'pig', 'Next', 'dish', 'Next', 'hen', 'Next']) {
+    await page.getByRole('button', { name, exact: true }).click({ trial: true })
+    const wrong = name === 'hen' && (await page.getByText('Who made the cake?').isVisible())
+    // A wrong answer opens no new screen, and the child may try again at once.
+    expect(await touchedAfter(name), name).toEqual(wrong ? expect.not.arrayContaining(['arriving']) : ['arriving'])
+  }
+  await expect(page.getByText('1 of 5')).toBeVisible()
+})
+
 test('leaving a story partway loses nothing', async ({ page }) => {
   await giveVoice(page)
   await addChild(page, 'Ada')
