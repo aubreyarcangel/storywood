@@ -1,0 +1,32 @@
+{
+  "approval": "draft",
+  "note": "A lesson on two letters, for a child who does not read yet. The choices show in the order they are written, so read each row from both ends.",
+  "id": "k-v",
+  "order": 11,
+  "letters": [
+    { "letter": "k", "picture": "k", "line": "This is the letter k. It says k, as in kangaroo." },
+    { "letter": "v", "picture": "v", "line": "This is the letter v. It says vvv, as in vase." }
+  ],
+  "lookBack": [
+    { "letter": "j", "choices": ["n", "w", "j"] },
+    { "letter": "w", "choices": ["w", "j", "c"] }
+  ],
+  "find": [
+    { "letter": "k", "choices": ["v", "k", "l"] },
+    { "letter": "v", "choices": ["v", "j", "k"] },
+    { "letter": "v", "choices": ["l", "k", "v"] },
+    { "letter": "k", "choices": ["v", "k", "m"] }
+  ],
+  "firsts": [
+    { "word": "kite", "choices": ["k", "d", "v"] },
+    { "word": "van", "choices": ["r", "k", "v"] },
+    { "word": "jar", "choices": ["w", "j", "k"] },
+    { "word": "key", "choices": ["v", "d", "k"] },
+    { "word": "wagon", "choices": ["w", "k", "f"] }
+  ],
+  "makes": [
+    { "word": "kit", "at": 0, "line": "Drag the k to the start." },
+    { "word": "vet", "at": 0, "line": "Drag the v to the start." }
+  ],
+  "read": [{ "word": "van", "pictures": ["fan", "vase", "van"] }]
+}

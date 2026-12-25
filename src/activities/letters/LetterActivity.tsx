@@ -49,13 +49,14 @@ type Step =
   | { kind: 'makes'; items: LetterLesson['makes'] }
   | { kind: 'read'; items: LetterLesson['read'] }
 
+/** The first lesson has nothing to look back at, and nothing to read yet. */
 const stepsOf = ({ letters, lookBack, find, firsts, makes, read }: LetterLesson): Step[] => [
-  { kind: 'find', items: lookBack },
+  ...(lookBack.length > 0 ? [{ kind: 'find', items: lookBack } as const] : []),
   ...letters.map((letter): Step => ({ kind: 'meet', letter })),
   { kind: 'find', items: find },
   { kind: 'firsts', items: firsts },
   { kind: 'makes', items: makes },
-  { kind: 'read', items: read },
+  ...(read.length > 0 ? [{ kind: 'read', items: read } as const] : []),
 ]
 
 function StepScreen({ step, onDone }: { step: Step; onDone: () => void }) {

@@ -1,0 +1,32 @@
+{
+  "approval": "draft",
+  "note": "A lesson on two letters, for a child who does not read yet. The choices show in the order they are written, so read each row from both ends.",
+  "id": "g-l",
+  "order": 8,
+  "letters": [
+    { "letter": "g", "picture": "g", "line": "This is the letter g. It says g, as in goat." },
+    { "letter": "l", "picture": "l", "line": "This is the letter l. It says lll, as in lamb." }
+  ],
+  "lookBack": [
+    { "letter": "c", "choices": ["u", "r", "c"] },
+    { "letter": "r", "choices": ["r", "c", "i"] }
+  ],
+  "find": [
+    { "letter": "g", "choices": ["l", "g", "m"] },
+    { "letter": "l", "choices": ["l", "h", "g"] },
+    { "letter": "l", "choices": ["f", "g", "l"] },
+    { "letter": "g", "choices": ["l", "g", "s"] }
+  ],
+  "firsts": [
+    { "word": "goat", "choices": ["g", "f", "l"] },
+    { "word": "lemon", "choices": ["g", "h", "l"] },
+    { "word": "cat", "choices": ["a", "c", "l"] },
+    { "word": "lamb", "choices": ["h", "g", "l"] },
+    { "word": "gift", "choices": ["g", "m", "l"] }
+  ],
+  "makes": [
+    { "word": "hug", "at": 2, "line": "Drag the g to the end." },
+    { "word": "lot", "at": 0, "line": "Drag the l to the start." }
+  ],
+  "read": [{ "word": "log", "pictures": ["log", "dog", "lemon"] }]
+}

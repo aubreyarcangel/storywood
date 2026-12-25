@@ -4,7 +4,7 @@
  *   npm run drafts
  *
  * The live site stops before the first pattern that is a draft or waits for something, and a story waits until every pattern it uses is live.
- * A draft pattern, sentence, story, picture piece, or `teaching` or `splitting` part of a pattern is left out of the live site, and so are
+ * Letter lessons stop before their first draft in the same way. A draft pattern, sentence, story, picture piece, or `teaching` or `splitting` part of a pattern is left out of the live site, and so are
  * building sentences, tricky words coming back, the mix, the reading sheets to print, the cheers after a right answer, the word book, the
  * words whose meaning is explained, and the lines that only those parts use, `lesson-lines.json` and `splitting-lines.json`. Other buttons and spoken lines cannot be left out,
  * because the screens need them. So while any of those is a draft, no pattern is ready, a live pattern has no
@@ -25,7 +25,7 @@ export interface ContentFile {
   waitsFor?: string
   /** The patterns a story uses. It is left out of the live site until they are all in it. */
   patterns?: readonly string[]
-  /** A pattern's place in the order they are taught. The live site stops before the first that is not ready. */
+  /** The place of a pattern among the patterns, or of a letter lesson among those. The live site stops before the first that is not ready. */
   order?: number
   /** The clearing a pattern is in. */
   clearing?: string
@@ -39,15 +39,18 @@ interface WrittenSentence {
 }
 
 const isPattern = (file: string) => file.startsWith('patterns/')
-/** What the live site can go without: the optional files, and the names of clearings, which `stops` looks at by themselves. */
-const canBeLeftOut = (file: string) => isPattern(file) || file === 'new-clearing-names.json' || OPTIONAL.some((one) => one === file) || (file.startsWith('stories/') && file !== 'stories/lines.json')
+const isLetterLesson = (file: string) => file.startsWith('letters/')
+/** What the live site can go without: the optional files, letter lessons, and the names of clearings, which `stops` looks at by themselves. */
+const canBeLeftOut = (file: string) => isPattern(file) || isLetterLesson(file) || file === 'new-clearing-names.json' || OPTIONAL.some((one) => one === file) || (file.startsWith('stories/') && file !== 'stories/lines.json')
 
 export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; stops: string[] } {
   const waiting = files.filter(({ file, approval, waitsFor }) => approval === 'approved' && waitsFor && canBeLeftOut(file)).map(({ file, waitsFor }) => `${file} (waits for ${waitsFor})`)
   const drafts = files.filter(({ approval }) => approval !== 'approved').map(({ file }) => file)
-  const inOrder = files.filter(({ file, order }) => isPattern(file) && order !== undefined).sort((a, b) => a.order! - b.order!)
-  const reached = withoutGaps(inOrder)
-  const late = inOrder.filter((file) => canGoLive(file) && !reached.includes(file)).map(({ file }) => file)
+  const late = [isPattern, isLetterLesson].flatMap((isOne) => {
+    const inOrder = files.filter(({ file, order }) => isOne(file) && order !== undefined).sort((a, b) => a.order! - b.order!)
+    const reached = withoutGaps(inOrder)
+    return inOrder.filter((file) => canGoLive(file) && !reached.includes(file)).map(({ file }) => file)
+  })
   const live = new Set(files.filter(canGoLive).map(({ file }) => file).filter((file) => !late.includes(file)))
   const early = files.flatMap(({ file, patterns = [] }) => {
     const missing = patterns.filter((id) => !live.has(`patterns/${id}.json`))
@@ -62,7 +65,7 @@ export function liveSite(files: readonly ContentFile[]): { leftOut: string[]; st
   for (const { file, clearing } of files) {
     if (live.has(file) && clearing && unnamed.includes(clearing)) stops.push(`${file} is in a clearing whose name is a draft`)
   }
-  return { leftOut: [...drafts.filter(canBeLeftOut), ...waiting, ...late.map((file) => `${file} (waits for the patterns before it)`), ...early], stops }
+  return { leftOut: [...drafts.filter(canBeLeftOut), ...waiting, ...late.map((file) => `${file} (waits for the ones before it)`), ...early], stops }
 }
 
 export interface Written {

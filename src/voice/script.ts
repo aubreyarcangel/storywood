@@ -85,7 +85,7 @@ export function fullScript(content = everything): Script {
   const letters = allLetterLessons.flatMap(saidInLetters)
   const start = saidInLetterCheck()
   const byContent = [...saidIn(content), ...letters, ...start]
-  const mustHave = new Set([...saidIn(onLiveSite(content)), ...(letterLessonsLive ? letters : []), ...(letterStartLive ? start : []), ...shared()].map(clipKey))
+  const mustHave = new Set([...saidIn(onLiveSite(content)), ...letterLessonsLive.flatMap(saidInLetters), ...(letterStartLive ? start : []), ...shared()].map(clipKey))
   return {
     all: onceEach([...byContent, ...shared(), ...writtenOut()]),
     mayWait: new Set(byContent.map(clipKey).filter((key) => !mustHave.has(key))),

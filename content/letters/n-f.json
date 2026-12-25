@@ -1,0 +1,32 @@
+{
+  "approval": "draft",
+  "note": "A lesson on two letters, for a child who does not read yet. The choices show in the order they are written, so read each row from both ends.",
+  "id": "n-f",
+  "order": 4,
+  "letters": [
+    { "letter": "n", "picture": "n", "line": "This is the letter n. It says nnn, as in newt." },
+    { "letter": "f", "picture": "f", "line": "This is the letter f. It says fff, as in fox." }
+  ],
+  "lookBack": [
+    { "letter": "p", "choices": ["m", "i", "p"] },
+    { "letter": "i", "choices": ["i", "p", "m"] }
+  ],
+  "find": [
+    { "letter": "n", "choices": ["f", "n", "p"] },
+    { "letter": "f", "choices": ["f", "n", "i"] },
+    { "letter": "f", "choices": ["a", "n", "f"] },
+    { "letter": "n", "choices": ["i", "n", "f"] }
+  ],
+  "firsts": [
+    { "word": "nest", "choices": ["n", "f", "a"] },
+    { "word": "fish", "choices": ["n", "p", "f"] },
+    { "word": "pig", "choices": ["s", "p", "n"] },
+    { "word": "net", "choices": ["f", "p", "n"] },
+    { "word": "fox", "choices": ["f", "n", "a"] }
+  ],
+  "makes": [
+    { "word": "fit", "at": 0, "line": "Drag the f to the start." },
+    { "word": "tan", "at": 2, "line": "Drag the n to the end." }
+  ],
+  "read": [{ "word": "pin", "pictures": ["pin", "fan", "pan"] }]
+}

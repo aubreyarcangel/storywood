@@ -1,0 +1,28 @@
+{
+  "approval": "draft",
+  "note": "A lesson on two letters, for a child who does not read yet. The choices show in the order they are written, so read each row from both ends.",
+  "id": "a-m",
+  "order": 1,
+  "letters": [
+    { "letter": "a", "picture": "a", "line": "This is the letter a. It says aaa, as in apple." },
+    { "letter": "m", "picture": "m", "line": "This is the letter m. It says mmm, as in mouse." }
+  ],
+  "lookBack": [],
+  "find": [
+    { "letter": "a", "choices": ["a", "m"] },
+    { "letter": "m", "choices": ["a", "m"] },
+    { "letter": "m", "choices": ["m", "a"] },
+    { "letter": "a", "choices": ["m", "a"] }
+  ],
+  "firsts": [
+    { "word": "mouse", "choices": ["a", "m"] },
+    { "word": "apple", "choices": ["a", "m"] },
+    { "word": "map", "choices": ["m", "a"] },
+    { "word": "ant", "choices": ["m", "a"] },
+    { "word": "muffin", "choices": ["a", "m"] }
+  ],
+  "makes": [
+    { "word": "am", "at": 1, "line": "Drag the m to the end." }
+  ],
+  "read": []
+}

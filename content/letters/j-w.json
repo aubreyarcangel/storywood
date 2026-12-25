@@ -1,0 +1,32 @@
+{
+  "approval": "draft",
+  "note": "A lesson on two letters, for a child who does not read yet. The choices show in the order they are written, so read each row from both ends.",
+  "id": "j-w",
+  "order": 10,
+  "letters": [
+    { "letter": "j", "picture": "j", "line": "This is the letter j. It says j, as in jellyfish." },
+    { "letter": "w", "picture": "w", "line": "This is the letter w. It says w, as in worm." }
+  ],
+  "lookBack": [
+    { "letter": "b", "choices": ["e", "f", "b"] },
+    { "letter": "e", "choices": ["e", "b", "l"] }
+  ],
+  "find": [
+    { "letter": "j", "choices": ["w", "j", "n"] },
+    { "letter": "w", "choices": ["w", "t", "j"] },
+    { "letter": "w", "choices": ["n", "j", "w"] },
+    { "letter": "j", "choices": ["w", "j", "u"] }
+  ],
+  "firsts": [
+    { "word": "jar", "choices": ["j", "w", "b"] },
+    { "word": "worm", "choices": ["a", "j", "w"] },
+    { "word": "hen", "choices": ["a", "h", "j"] },
+    { "word": "jelly", "choices": ["t", "w", "j"] },
+    { "word": "wagon", "choices": ["w", "j", "d"] }
+  ],
+  "makes": [
+    { "word": "jet", "at": 0, "line": "Drag the j to the start." },
+    { "word": "wet", "at": 0, "line": "Drag the w to the start." }
+  ],
+  "read": [{ "word": "jam", "pictures": ["jar", "jam", "map"] }]
+}

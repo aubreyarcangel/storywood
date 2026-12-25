@@ -1,11 +1,24 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { wrongWith } from '../../content/kind-words.mjs'
-import { allLetterLessons, firstLetterLine, soundOfLetter } from './letters'
+import garden from '../../content/garden-lines.json'
+import { allLetterLessons, firstLetterLine, type LetterLesson, soundOfLetter } from './letters'
 
-describe.each(allLetterLessons)('the letter lesson $id', ({ letters, lookBack, find, firsts, makes, read }) => {
+const lettersOf = ({ letters }: LetterLesson | { letters: [] }) => letters.map(({ letter }) => letter)
+
+/** Letters that look alike, or whose sounds a child mixes up by ear. */
+const ALIKE = new Set(
+  'mn nu hn nr un il ij jl ij hb hu db dp dq pb pq gq gy uv vw wm vy wy ft ce co oa oe ae ai ei eu ou au fs fv fh vb vz sz pt pk pc dt dg gk gc gj kt ct td hk hp ck rw rl wl'.split(' ').flatMap((two) => [two, two[1]! + two[0]!]),
+)
+
+it('teaches the lessons and letters of the letter garden, in its order', () => {
+  expect(allLetterLessons.map((lesson) => lettersOf(lesson).join(' '))).toEqual(garden.nests)
+})
+
+describe.each(allLetterLessons)('the letter lesson $id', ({ id, letters, lookBack, find, firsts, makes, read }) => {
+  const place = allLetterLessons.findIndex((one) => one.id === id)
   const taught = letters.map(({ letter }) => letter)
-  const known = [...lookBack.map(({ letter }) => letter), ...taught]
+  const known = allLetterLessons.slice(0, place + 1).flatMap(lettersOf)
   const questions = [...lookBack, ...find, ...firsts]
 
   it('has one right answer to every question, and every choice is a letter the child has met', () => {
@@ -13,6 +26,21 @@ describe.each(allLetterLessons)('the letter lesson $id', ({ letters, lookBack, f
       expect(choices).toContain(letter)
       expect(new Set(choices.map(soundOfLetter)).size).toBe(choices.length)
       expect(choices.filter((choice) => !known.includes(choice))).toEqual([])
+    }
+  })
+
+  it('looks back at the letters of the lesson before', () => {
+    expect(lookBack.map(({ letter }) => letter).sort()).toEqual(lettersOf(allLetterLessons[place - 1] ?? { letters: [] }).sort())
+  })
+
+  it('has no choice that looks or sounds like the right one', () => {
+    expect(questions.flatMap(({ letter, choices }) => choices.map((choice) => letter + choice)).filter((two) => ALIKE.has(two))).toEqual([])
+  })
+
+  it('asks for both new letters, and offers them when they are wrong too', () => {
+    for (const letter of taught) {
+      expect(find.filter((one) => one.letter === letter)).toHaveLength(2)
+      expect([...find, ...firsts].some((one) => one.letter !== letter && one.choices.includes(letter)), letter).toBe(true)
     }
   })
 
@@ -27,7 +55,7 @@ describe.each(allLetterLessons)('the letter lesson $id', ({ letters, lookBack, f
 
   it('names the letter it teaches or asks for', () => {
     for (const { letter, line } of letters) expect(line).toMatch(new RegExp(`^This is the letter ${letter}\\. It says `))
-    for (const { word, at, line } of makes) expect(line).toMatch(new RegExp(`^Drag the ${word.text[at]} to the ${at === 0 ? 'start' : 'end'}\\.$`))
+    for (const { word, at, line } of makes) expect(line).toMatch(new RegExp(`^Drag the ${word.text[at]} to the ${at === 0 ? 'start' : at === word.text.length - 1 ? 'end' : 'middle'}\\.$`))
     for (const { word } of firsts) expect(firstLetterLine(word)).toBe(`What sound does ${word.text} start with? Tap the letter.`)
   })
 

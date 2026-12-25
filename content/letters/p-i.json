@@ -1,0 +1,32 @@
+{
+  "approval": "draft",
+  "note": "A lesson on two letters, for a child who does not read yet. The choices show in the order they are written, so read each row from both ends.",
+  "id": "p-i",
+  "order": 3,
+  "letters": [
+    { "letter": "p", "picture": "p", "line": "This is the letter p. It says p, as in pig." },
+    { "letter": "i", "picture": "i", "line": "This is the letter i. It says ih, as in iguana." }
+  ],
+  "lookBack": [
+    { "letter": "s", "choices": ["t", "m", "s"] },
+    { "letter": "t", "choices": ["t", "s", "m"] }
+  ],
+  "find": [
+    { "letter": "p", "choices": ["i", "p", "m"] },
+    { "letter": "i", "choices": ["i", "p", "t"] },
+    { "letter": "i", "choices": ["m", "p", "i"] },
+    { "letter": "p", "choices": ["a", "p", "i"] }
+  ],
+  "firsts": [
+    { "word": "pig", "choices": ["p", "i", "m"] },
+    { "word": "tent", "choices": ["i", "s", "t"] },
+    { "word": "panda", "choices": ["i", "p", "a"] },
+    { "word": "sock", "choices": ["m", "p", "s"] },
+    { "word": "pie", "choices": ["p", "i", "a"] }
+  ],
+  "makes": [
+    { "word": "sit", "at": 1, "line": "Drag the i to the middle." },
+    { "word": "tap", "at": 2, "line": "Drag the p to the end." }
+  ],
+  "read": [{ "word": "map", "pictures": ["mat", "cap", "map"] }]
+}
