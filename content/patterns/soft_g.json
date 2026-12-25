@@ -375,7 +375,7 @@
         "kind": "scene",
         "who": "gem",
         "relation": "in",
-        "place": "box"
+        "place": "blue-box"
       },
       "wrong": [
         {
@@ -385,7 +385,7 @@
             "kind": "scene",
             "who": "jam",
             "relation": "in",
-            "place": "box"
+            "place": "blue-box"
           }
         },
         {
@@ -395,7 +395,7 @@
             "kind": "scene",
             "who": "yam",
             "relation": "in",
-            "place": "box"
+            "place": "blue-box"
           }
         },
         {
@@ -720,7 +720,7 @@
         "kind": "scene",
         "who": "red-gem",
         "relation": "on",
-        "place": "book"
+        "place": "blue-book"
       },
       "wrong": [
         {
@@ -730,7 +730,7 @@
             "kind": "scene",
             "who": "green-gem",
             "relation": "on",
-            "place": "book"
+            "place": "blue-book"
           }
         },
         {
@@ -738,9 +738,9 @@
           "to": "bell",
           "picture": {
             "kind": "scene",
-            "who": "blue-bell",
+            "who": "red-bell",
             "relation": "on",
-            "place": "book"
+            "place": "blue-book"
           }
         },
         {

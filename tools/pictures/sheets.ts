@@ -206,6 +206,7 @@ export const sets: readonly PictureSet[] = [
       'places/flat-1': ['mat', 'plate', 'stone', 'rock'],
       'places/flat-2': ['couch', 'bench', 'cloud'],
       'places/flat-3': ['gate', 'pole', 'path'],
+      'places/blue-1': [['blue-box-shut', 'blue-box-open', 'blue-book-flat'], ['blue-bowl', 'blue-mat', 'blue-pan']],
       'places/shut-1': ['box-shut', 'chest-shut', 'bag-shut'],
       'pieces/animals-4': [['crab', 'ant', 'squid', 'cub'], ['toad', 'doe', 'white-cat', 'white-mouse']],
       'pieces/kid': ['kid'],
