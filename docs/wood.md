@@ -78,6 +78,10 @@ For lessons 55 to 78, which the owner approved that day too: *beetle*, *otter*, 
 
 ## Pictures
 
+**The letter garden** has a creature of its own in each nest, and its name starts with one of the nest's two sounds, by itself: *seahorse* for *s t*. A name that
+starts with another sound for its letter, or with two consonants, is left out: *emu*, *flamingo*, *dragonfly*. The other eleven wait for the owner's yes, and
+until then their eggs are plain. `docs/art/wood/inside-garden.png` is the garden and `arch.png` the arch between it and the wood.
+
 `docs/art/wood/` holds the pictures as they were made, except the treehouse room, which is in `docs/art/stories/`. `npm run pictures` cuts them into `src/wood/pictures/`, with a small copy (`-small`) of each creature for the whole wood, as
 `tools/pictures/sheets.ts` lists them, and `src/wood/pictures.tsx` says how big each piece is and what it stands on.
 

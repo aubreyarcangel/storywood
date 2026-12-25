@@ -369,9 +369,9 @@ export function ArchArt({ sign }: { sign?: string }) {
   return (
     <>
       <ellipse cy={ARCH.foot} rx="98" ry="14" fill="var(--wood-deep)" opacity=".35" />
-      {/* It reaches a little under the wood all around. */}
-      <path d={`M-63 ${ARCH.foot}V-60A63 61 0 0 1 63-60V${ARCH.foot}z`} fill="#e9d9a8" />
-      <path d="M0 76V-104" className="wood-stitches" />
+      {/* It reaches a little under the wood all around, and runs out in front, or the arch looks like a closed door. */}
+      <path d={`M-63 ${ARCH.foot}V-60A63 61 0 0 1 63-60V${ARCH.foot}Q70 ${ARCH.foot + 20} 90 ${ARCH.foot + 34}H-90Q-70 ${ARCH.foot + 20}-63 ${ARCH.foot}z`} fill="#e9d9a8" />
+      <path d="M0 112V-104" className="wood-stitches" />
       <Piece picture="arch" width={ARCH.width} foot={ARCH.foot + 4} />
       {sign && (
         <g transform="translate(0 -84) scale(.8)">
