@@ -240,3 +240,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Four letters to choose from ended in slang when read across or down, though no word check knew it | `src/activities/letter-check/rules.test.ts` reads them every way, on both layouts |
 | A child who read well but left the starting check early was kept among the letters | `e2e/letter-check.spec.ts` |
 | Every browser test took the new way in, and none pressed the Start button that the live site still had | `e2e/live-site.spec.ts` plays the live build |
+| On a small phone, the arch to the letter garden was narrower than a finger needs | `layout.test.ts`, "a finger can tap the arch" |
+| Tulips in the letter garden had three points and looked like small crowns, as did gold points on top of the seahorse's egg, and red ones on green leaves like Christmas | content 5, outlines alone |
+| The first seahorse had a thick, round-ended snout that looked rude | content 5, outlines alone |
+| The open arch to the letter garden looked like a closed door, and a striped oval on the seahorse's egg like an Easter egg | content 5, what a thing seems to be |

@@ -21,7 +21,7 @@ import { findLetterLesson, letterCatalog } from '../content/letters'
 import { buttons, mixLines, showSheets, showsWordBook } from '../content/lines'
 import { Garden } from '../garden/Garden'
 import { gardenLantern } from '../garden/garden'
-import { checkRound, dayOf, emptyRecord, hasMet, inLetterGarden, mixFor, opensCheck, suggest, viewPond } from '../record'
+import { checkRound, dayOf, emptyRecord, hasMet, mixFor, opensCheck, suggest, viewPond } from '../record'
 import { ReadingSheets } from '../sheets/ReadingSheets'
 import { Clearing } from '../wood/Clearing'
 import { clearingsIn, isClearing } from '../wood/clearings'
@@ -132,7 +132,7 @@ export function App() {
   // A new device asks who is reading before it shows a wood.
   if (route.place === 'children' || children.length === 0 || !child) return <Children onGo={go} />
 
-  const learnsLetters = showsGarden && inLetterGarden(record, letterCatalog)
+  const learnsLetters = homeOf(child) === 'letter-garden'
   // The app opens in the garden for a child who belongs there. The arch goes to the wood by its address, so it does not end up here again.
   if (hasGarden && (route.place === 'letter-garden' || (route.place === 'wood' && learnsLetters && hasNoAddress()))) {
     return (

@@ -6,7 +6,7 @@ import { mixLines, placeNames } from '../content/lines'
 import { clearingsIn } from './clearings'
 import { Lantern } from './Lantern'
 import type { LanternSpot } from './lanternSpot'
-import { ARCH, archIn, HEIGHT, isCrowded, isTall, lanternSize, mixSize, needsFullWood, seatsFromAbove, standsBy, treesBeside, wholeWood } from './layout'
+import { ARCH, archFinger, archIn, HEIGHT, isCrowded, isTall, lanternSize, mixSize, needsFullWood, seatsFromAbove, standsBy, treesBeside, wholeWood } from './layout'
 import { ArchArt, fetchAhead, GroundArt, MatArt, MixArt, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from './pictures'
 import { Tap } from './Tap'
 import { useWidth } from './useWidth'
@@ -109,6 +109,7 @@ export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, a
             y: archAt.y + ARCH.foot * archAt.size,
             art: (
               <Tap key="arch" name={arch.name} x={archAt.x} y={archAt.y} size={archAt.size} onTap={() => onGo({ place: 'letter-garden' })}>
+                <rect {...archFinger(archAt, innerHeight / HEIGHT)} fill="transparent" />
                 <ArchArt sign={arch.sign} />
               </Tap>
             ),
