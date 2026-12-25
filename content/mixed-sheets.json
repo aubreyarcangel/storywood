@@ -1,0 +1,141 @@
+{
+  "approval": "approved",
+  "note": "Reading sheets that mix several lessons (`docs/reading-sheets.md`). The live site leaves out each while it is a draft, or has a lesson that is not live. `words` are printed four to a row, in this order. Each is a word of just one of the sheet's patterns. `headings` is for a lesson whose own name leaves out a spelling that is on the sheet. `notBeside` holds words of different patterns that read badly together, side by side or one under the other. The lesson sheets have a list of their own in `reading-sheets.json`, and it counts here too.",
+  "about": "The sheets at the end mix several lessons, and each one names its lessons. Print one after your child has played all of those lessons.",
+  "notBeside": [
+    ["sink", "ship"], ["sink", "fish"], ["fish", "lunch"], ["fish", "chip"], ["moth", "lunch"], ["wing", "thin"], ["sing", "thin"], ["thin", "chin"], ["thin", "chest"],
+    ["pink", "chest"], ["long", "chest"], ["long", "pink"], ["much", "long"], ["this", "ship"], ["long", "thing"], ["knot", "laugh"], ["knot", "write"], ["knot", "when"],
+    ["knot", "school"], ["knot", "wrap"], ["knot", "knee"], ["lamb", "knee"], ["lamb", "whisk"], ["lamb", "wrap"], ["school", "whale"], ["gnat", "wrap"], ["wrap", "wren"],
+    ["cow", "fudge"], ["cow", "juice"], ["cow", "cup"], ["badge", "fudge"], ["small", "foot"], ["small", "toy"], ["small", "moon"], ["fruit", "daughter"], ["fruit", "bought"],
+    ["daughter", "bought"], ["daughter", "launch"], ["daughter", "thought"], ["daughter", "walnut"], ["daughter", "paw"], ["horse", "board"], ["worm", "doctor"], ["worm", "letter"], ["worm", "chair"],
+    ["swan", "square"], ["hopping", "hoping"], ["baking", "hens"], ["baking", "cats"], ["baking", "foxes"], ["foxes", "hens"], ["helped", "foxes"], ["baking", "landed"], ["baking", "played"],
+    ["cats", "kites"], ["teacher", "slowly"], ["teacher", "smallest"], ["teacher", "taller"], ["baker", "puppies"], ["baker", "taller"], ["painter", "slowly"], ["puppies", "smallest"], ["kindness", "softness"],
+    ["playful", "puppies"], ["hi", "go"], ["hi", "rain"], ["go", "rain"], ["eight", "neigh"], ["eight", "fly"], ["eight", "pie"], ["eight", "candy"], ["eight", "field"],
+    ["eight", "wild"], ["night", "candy"], ["sky", "light"], ["sky", "night"], ["candy", "pie"], ["wild", "night"], ["find", "why"], ["tiger", "kitten"], ["muffin", "kitten"],
+    ["asleep", "purple"], ["little", "purple"], ["little", "tiger"], ["van", "bed"], ["pig", "fox"], ["six", "hop"], ["moss", "sock"], ["pack", "sock"], ["kitchen", "lamp"],
+    ["horse", "shirt"], ["bird", "shirt"], ["baker", "softness"], ["hi", "so"], ["so", "go"], ["so", "beach"], ["so", "goat"], ["so", "team"], ["so", "rain"],
+    ["so", "play"], ["it's", "unplug"], ["catch", "buzz"], ["cup", "fudge"], ["stage", "badge"], ["wood", "point"], ["wood", "small"], ["foot", "boot"], ["we'll", "disagree"], ["they're", "disagree"],
+    ["it's", "disagree"], ["disagree", "don't"], ["eight", "light"], ["eight", "bright"], ["eight", "night"], ["light", "bright"], ["hi", "snow"], ["hi", "tree"], ["hi", "toes"],
+    ["hi", "seal"], ["soap", "sheep"], ["bird", "board"], ["bird", "porch"], ["horse", "porch"], ["farm", "porch"], ["tune", "time"], ["wrap", "knee"], ["don't", "it's"],
+    ["snow", "so"], ["care", "worm"], ["watch", "swan"], ["watch", "wash"], ["swan", "wash"], ["toes", "feet"], ["toes", "soap"], ["goat", "seal"], ["seal", "team"],
+    ["page", "space"], ["happiest", "smallest"], ["boot", "wall"], ["knot", "listen"], ["wren", "knot"], ["knot", "lamb"], ["book", "boot"], ["moon", "point"], ["goose", "ball"],
+    ["knot", "whale"], ["knot", "phone"], ["knot", "climb"], ["bowl", "hi"], ["ice", "badge"], ["high", "find"], ["high", "key"], ["hare", "years"], ["fork", "farm"]
+  ],
+  "sheets": [
+    {
+      "id": "mixed-short-vowels",
+      "approval": "approved",
+      "patterns": ["short-a", "short-i", "short-o", "short-u", "short-e"],
+      "words": "cat web pig van cup lid log net fox sun six jam bed map rug hop",
+      "sentences": ["short-i-10", "short-o-6", "short-u-3", "short-e-5"]
+    },
+    {
+      "id": "mixed-blends",
+      "approval": "approved",
+      "patterns": ["ck", "start-blends", "end-blends", "ff", "start3", "tch"],
+      "words": "duck catch flag lamp string nest bell swim moss splash jump buzz kitchen sock frog pack",
+      "sentences": ["start-blends-7", "ff-4", "start3-9", "tch-10"]
+    },
+    {
+      "id": "mixed-two-letters",
+      "approval": "approved",
+      "patterns": ["sh", "ch", "th", "ng", "nk", "qu"],
+      "words": "ship much wing quack bunk this quilt thin shell chip moth bench long sink dash sing",
+      "sentences": ["sh-10", "th-7", "nk-2", "qu-6"]
+    },
+    {
+      "id": "mixed-quiet-letters",
+      "approval": "approved",
+      "patterns": ["wh", "kn", "wr", "mb", "ph", "ch_k"],
+      "words": "knot echo laugh wrap whisk gnat when listen wren whale lamb school phone knee write climb",
+      "sentences": ["kn-10", "mb-4", "ph-9", "ch_k-4"]
+    },
+    {
+      "id": "mixed-magic-e",
+      "approval": "approved",
+      "patterns": ["a_e", "o_e", "i_e", "u_e"],
+      "words": "mule bike home kite rose cute gate rope wave five tune game cube note cake time",
+      "sentences": ["a_e-6", "o_e-5", "i_e-6", "u_e-10"]
+    },
+    {
+      "id": "mixed-soft-c-and-g",
+      "approval": "approved",
+      "patterns": ["c_or_k", "dge", "soft_c", "soft_g"],
+      "words": "cow gem fence cup badge juice giraffe bridge kid page kite stage space fudge city lodge",
+      "sentences": ["c_or_k-1", "dge-2", "soft_c-9", "soft_g-10"]
+    },
+    {
+      "id": "mixed-moon-and-cow",
+      "approval": "approved",
+      "patterns": ["ou", "all", "oo", "oobook", "oi"],
+      "words": "moon ball zoo cloud look boot coin goose small owl book point house foot toy wall",
+      "sentences": ["ou-10", "all-9", "oobook-10", "oi-8"]
+    },
+    {
+      "id": "mixed-saw-and-new",
+      "approval": "approved",
+      "patterns": ["aw", "al", "ew", "augh"],
+      "headings": {"augh": "augh ough"},
+      "words": "bought paw thought launch flew chalk blue walnut draw new also lawn daughter salt taught fruit",
+      "sentences": ["aw-10", "al-10", "ew-10", "augh-5"]
+    },
+    {
+      "id": "mixed-vowels-with-r",
+      "approval": "approved",
+      "patterns": ["ar", "or", "ore", "er"],
+      "words": "north fern roar horse before yard shirt store bird corn shark curl farm board porch car",
+      "sentences": ["ar-9", "or-9", "ore-10", "er-10"]
+    },
+    {
+      "id": "mixed-chair-and-deer",
+      "approval": "approved",
+      "patterns": ["er_end", "air", "ear", "wa"],
+      "words": "swan beard doctor years letter stairs wash care deer worm dollar watch chair winter square nearby",
+      "sentences": ["er_end-9", "air-9", "ear-9", "wa-9"]
+    },
+    {
+      "id": "mixed-endings",
+      "approval": "approved",
+      "patterns": ["s_end", "es_end", "ing_end", "ed_end", "dbl", "drop_e"],
+      "words": "snowing dishes singing boxes played jumping hens hopping cats landed hoping kites foxes running helped baking",
+      "sentences": ["es_end-10", "ed_end-5", "dbl-10", "drop_e-7"]
+    },
+    {
+      "id": "mixed-long-endings",
+      "approval": "approved",
+      "patterns": ["er_est", "y_to_i", "er_who", "ful", "ly", "ness"],
+      "headings": {"er_est": "-er -est", "ful": "-ful -less"},
+      "words": "helpful happiest painter spotless teacher quickly smallest cities faster baker neatly softness playful kindness taller puppies",
+      "sentences": ["er_est-10", "y_to_i-9", "ful-9", "ness-9"]
+    },
+    {
+      "id": "mixed-long-vowels",
+      "approval": "approved",
+      "patterns": ["open", "ee", "ea", "ai", "oa", "ow"],
+      "words": "snail feet rain tree seal go toes so sheep play beach road hi goat snow team",
+      "sentences": ["ee-10", "ai-7", "oa-10", "ow-9"]
+    },
+    {
+      "id": "mixed-night-and-sky",
+      "approval": "approved",
+      "patterns": ["igh", "y_eye", "old", "y_ee", "ie", "eigh"],
+      "words": "pie light field valley wild neigh night fly bright key gold candy why eight sky find",
+      "sentences": ["igh-10", "y_ee-10", "ie-9", "eigh-3"]
+    },
+    {
+      "id": "mixed-long-words",
+      "approval": "approved",
+      "patterns": ["joined", "rabbit", "tiger", "a_start", "le"],
+      "words": "sunset basket asleep tiger muffin backpack lemon purple away little popcorn around puzzle kitten robot rainbow",
+      "sentences": ["joined-9", "tiger-9", "a_start-4", "le-10"]
+    },
+    {
+      "id": "mixed-shortened-words",
+      "approval": "approved",
+      "patterns": ["nt", "mark", "un", "re"],
+      "headings": {"mark": "'ll 're 's"},
+      "words": "we'll refill didn't disagree can't that's unfold isn't it's remix they're unlock redraw don't unplug replay",
+      "sentences": ["nt-7", "mark-9", "un-10", "re-2"]
+    }
+  ]
+}

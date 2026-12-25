@@ -80,6 +80,20 @@
       "pattern": "ou"
     },
     {
+      "id": "panda",
+      "word": "panda",
+      "kind": "animal",
+      "pattern": "rabbit",
+      "silly": false
+    },
+    {
+      "id": "bear",
+      "word": "bear",
+      "kind": "animal",
+      "pattern": "ear",
+      "silly": false
+    },
+    {
       "id": "kid",
       "word": "kid",
       "kind": "animal",

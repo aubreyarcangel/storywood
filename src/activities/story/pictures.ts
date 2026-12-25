@@ -1,40 +1,11 @@
-import { pieceNamed } from '../pieces/pieces'
+import { pieceFor } from '../pieces/pieces'
 import { type Story, type StoryPage, tokens } from '../../content/story'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
 
-/* Things a question names whose cut-out is called something else: sentences need it in more than one color, or one stands for several. */
-const CUT_OUTS: Record<string, string> = {
-  anchor: 'gray-anchor',
-  badge: 'gold-badge',
-  ball: 'red-ball',
-  boat: 'red-boat',
-  book: 'green-book',
-  boot: 'red-boot',
-  candy: 'purple-candy',
-  coat: 'red-coat',
-  ear: 'photo-of-ear',
-  egg: 'one-egg',
-  eggs: 'three-eggs',
-  flags: 'flag',
-  key: 'red-key',
-  knee: 'photo-of-knee',
-  leaf: 'green-leaf',
-  mitten: 'red-mitten',
-  nose: 'photo-of-nose',
-  scarf: 'blue-scarf',
-  sleigh: 'blue-sleigh',
-  socks: 'sock',
-  suit: 'blue-suit',
-  tail: 'photo-of-tail',
-  thumb: 'photo-of-thumb',
-  tractor: 'silver-tractor',
-  trunk: 'photo-of-trunk',
-}
-
 /** The picture of a thing by name. Undefined until it has been made and cut (`npm run pictures`), as for a page. */
 export const pictureOf = (name: string): string | undefined =>
-  files[`./pictures/${name}.webp`] ?? pieceNamed(CUT_OUTS[name] ?? name)?.file
+  files[`./pictures/${name}.webp`] ?? pieceFor(name, 'story')?.file
 
 /** The picture of a story's page, counting pages from 0. */
 export const pictureOfPage = (story: Story, page: number): string | undefined => pictureOf(`${story.id}-${page + 1}`)

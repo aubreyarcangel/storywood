@@ -46,7 +46,7 @@ describe('which sentences can be built', () => {
   // "The spotless plate is on the desk" and "The plate is on the spotless desk" can both be true of one picture. The words listed
   // here do not move to the other thing in their picture. Before adding one, move it to the other word and read that too.
   it('has no describing word that would fit somewhere else', () => {
-    const staysPut = new Set(['blue', 'gold', 'purple', 'silver', 'unzipped', 'unlocked', 'unwrapped', 'unfolded', 'unplugged', 'unrolled', 'sleeveless', 'colorful', 'fitness', 'two', 'three', 'eight', 'this', 'that', 'my', 'daughter', "isn't", "wasn't", 'asleep', 'awake', "we'll", 'go', 'down', 'brought'])
+    const staysPut = new Set(['blue', 'gold', 'purple', 'silver', 'unzipped', 'unlocked', 'unwrapped', 'unfolded', 'unplugged', 'unrolled', 'sleeveless', 'colorful', 'fitness', 'two', 'three', 'eight', 'this', 'that', 'my', 'daughter', 'polar', "isn't", "wasn't", 'asleep', 'awake', "we'll", 'go', 'down', 'brought'])
     const describing = allSentences.filter((sentence) => extraWords(sentence).length > 0).flatMap(({ id, text, picture }) => {
       if (picture.kind !== 'scene') return []
       const little = new Set(['the', 'a', 'an', 'is', 'are', 'in', 'on', 'has', 'have'])

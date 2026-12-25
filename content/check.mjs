@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { notAmerican, voiceNotAmerican } from './american.mjs';
 import { badInTiles, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWithLine, wrongWithTry } from './kind-words.mjs';
 import { allTrays, spareTiles, unreadTrays } from './trays.mjs';
+import { writtenUses } from './uses.mjs';
 
 const load = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const words = load('words.json');
@@ -42,40 +43,13 @@ for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) =>
 // Where a word comes apart: at its bar, or else at its slashes.
 const halvesOf = (word) => (words[word] ?? '').split(words[word]?.includes('|') ? ' | ' : ' / ').map((half) => spell(half.split(' ')));
 
-// Which pattern a slash belongs to: *rabbit* has a consonant on both sides, *tiger* and *camel* on one. A soft first beat, as in *away*, has its own.
-// The app does the same in src/content/uses.ts, so change both.
-function splitLike(word) {
-  const parts = words[word]?.split(' ') ?? [];
-  const at = parts.lastIndexOf('/');
-  if (at < 0 || parts[at - 1].endsWith(':uh')) return undefined;
-  const isVowel = (part) => /^\+?[aeiou]/.test(part) || part.startsWith('y:');
-  return isVowel(parts[at - 1]) || isVowel(parts[at + 1]) ? 'tiger' : 'rabbit';
-}
-
 // Whether two words share their first word, as *snow, snowman, snowball* do, so that one move puts the second word on.
 const joinedTo = (before, word) => {
   const [first, second] = words[word]?.split(' | ') ?? [];
   return second && words[before]?.split(' | ')[0] === first;
 };
 
-// Whether a word has one of a pattern's spellings, where the pattern wants it. A spelling such as `f r` is a run of two.
-// The app does the same in src/content/uses.ts, so change both.
-function uses(p, word) {
-  if (p.joinsWords) return Boolean(words[word]?.includes('|'));
-  if (p.splitsWords) return splitLike(word) === p.splitsWords;
-  return Boolean(words[word]?.split(' | ').some((half) => halfUses(p, half)));
-}
-
-function halfUses(p, half) {
-  const parts = half.split(' ').filter((part) => part !== '/').map((part) => part.split(':')[0]);
-  const added = parts.findIndex((part) => part.startsWith('+'));
-  return p.graphemes.some((grapheme) => {
-    const run = grapheme.split(' ');
-    const end = added < 0 || run[0].startsWith('+') ? parts.length : added;
-    return parts.some((_, i) => run.every((part, j) => parts[i + j] === part)
-      && (p.where !== 'start' || i === 0) && (p.where !== 'end' || i + run.length === end));
-  });
-}
+const uses = (p, word) => word in words && writtenUses(p, words[word]);
 
 // Letters added, removed or swapped between two words. A chain step or a pair must be one.
 function changes(a, b) {

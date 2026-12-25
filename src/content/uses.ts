@@ -38,10 +38,12 @@ export function partsSpelled(word: Word, { graphemes, where, joinsWords, splitsW
 }
 
 /** The parts of the last beat. A soft first beat, as in *away*, has its own pattern. */
-function partsAfterSplit({ parts, beatsAt = [] }: Word, kind: 'rabbit' | 'tiger'): number[] {
+function partsAfterSplit(word: Word, kind: 'rabbit' | 'tiger'): number[] {
+  const { parts, beatsAt = [] } = word
   const at = beatsAt.at(-1)
   if (at === undefined || parts[at - 1]!.sound === 'uh') return []
-  const isBetweenTwo = [parts[at - 1]!, parts[at]!].every(({ sound }) => !VOWEL_SOUNDS.has(sound))
+  // The le of *whistle* starts with a consonant, though its one sound has a vowel in it.
+  const isBetweenTwo = !VOWEL_SOUNDS.has(parts[at - 1]!.sound) && (graphemesOf(word)[at] === 'le' || !VOWEL_SOUNDS.has(parts[at]!.sound))
   return isBetweenTwo === (kind === 'rabbit') ? parts.flatMap((_, i) => (i >= at ? [i] : [])) : []
 }
 

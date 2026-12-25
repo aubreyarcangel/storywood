@@ -1,18 +1,23 @@
 import { useState } from 'react'
 import type { Route } from '../app/route'
 import { saving, useSaving } from '../app/saving'
-import { sheetLines, showSheets } from '../content/lines'
+import { childrenLines, sheetLines, showSheets } from '../content/lines'
 import type { Child } from '../record'
 import { BackToWood } from '../ui/BackToWood'
 import { giveFile } from '../ui/giveFile'
+import { AddChildForm } from './AddChildForm'
 import { HowItIsGoing } from './HowItIsGoing'
 import { nameOf } from './nameOf'
 import { SavingNotice } from './SavingNotice'
 import './children.css'
 
-/** How each child is doing, names, removing a child, and the backup file. */
+/** How each child is doing, names, adding and removing a child, and the backup file. */
 export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route: Route) => void }) {
   const { children } = useSaving()
+  const [adding, setAdding] = useState(false)
+  const [formsTurned, setFormsTurned] = useState(0)
+  // The buttons below move when a form opens or closes or a child goes, so they wait as new ones do, or a double tap on Cancel would press one.
+  const moved = `${adding} ${formsTurned} ${children.length}`
   return (
     <main className="screen grown-ups">
       <BackToWood onLeave={onLeave} />
@@ -23,41 +28,58 @@ export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route:
         {children.length === 0 && <p>No children yet.</p>}
         <ul className="children">
           {children.map((child) => (
-            <ChildRow key={child.id} child={child} onGo={onGo} />
+            <ChildRow key={child.id} child={child} moved={moved} onFormTurned={() => setFormsTurned((turned) => turned + 1)} onGo={onGo} />
           ))}
         </ul>
+        {adding ? (
+          <div className="another-child">
+            <AddChildForm onAdded={() => onGo({ place: 'starting-check' })} />
+            <button type="button" className="quiet-button" onClick={() => setAdding(false)}>
+              Cancel
+            </button>
+          </div>
+        ) : (
+          <button type="button" data-showing={moved} className="quiet-button another-child" onClick={() => setAdding(true)}>
+            {childrenLines.add}
+          </button>
+        )}
       </section>
       {showSheets && (
         <section>
           <h2>{sheetLines.title}</h2>
           <p>{sheetLines.about}</p>
-          <button type="button" className="quiet-button" onClick={() => onGo({ place: 'sheets' })}>
+          <button type="button" data-showing={moved} className="quiet-button" onClick={() => onGo({ place: 'sheets' })}>
             {sheetLines.open}
           </button>
         </section>
       )}
-      <Backup hasChildren={children.length > 0} />
+      <Backup hasChildren={children.length > 0} moved={moved} />
     </main>
   )
 }
 
-function ChildRow({ child, onGo }: { child: Child; onGo: (route: Route) => void }) {
+function ChildRow({ child, moved, onFormTurned, onGo }: { child: Child; moved: string; onFormTurned: () => void; onGo: (route: Route) => void }) {
   const [doing, setDoing] = useState<'nothing' | 'renaming' | 'removing'>('nothing')
-  const close = () => setDoing('nothing')
+  const turnTo = (next: typeof doing) => {
+    setDoing(next)
+    onFormTurned()
+  }
+  const close = () => turnTo('nothing')
   return (
     <li>
       <h3>{nameOf(child)}</h3>
       <HowItIsGoing child={child} />
       <div className="row">
-        <button type="button" className="quiet-button" onClick={() => setDoing('renaming')}>
+        <button type="button" data-showing={moved} className="quiet-button" onClick={() => turnTo('renaming')}>
           Rename
         </button>
-        <button type="button" className="quiet-button" onClick={() => setDoing('removing')}>
+        <button type="button" data-showing={moved} className="quiet-button" onClick={() => turnTo('removing')}>
           Remove
         </button>
         {!child.record.startingCheckOn && (
           <button
             type="button"
+            data-showing={moved}
             className="quiet-button"
             onClick={() => {
               saving.chooseChild(child.id)
@@ -135,7 +157,7 @@ const REFUSED = {
     'That backup was made by a newer version of Storywood. Close Storywood, open it again, and try once more. Nothing was changed.',
 }
 
-function Backup({ hasChildren }: { hasChildren: boolean }) {
+function Backup({ hasChildren, moved }: { hasChildren: boolean; moved: string }) {
   const [message, setMessage] = useState('')
 
   async function restore(file: File) {
@@ -154,6 +176,7 @@ function Backup({ hasChildren }: { hasChildren: boolean }) {
       <div className="row">
         <button
           type="button"
+          data-showing={moved}
           className="quiet-button"
           disabled={!hasChildren}
           onClick={async () => {
@@ -164,7 +187,7 @@ function Backup({ hasChildren }: { hasChildren: boolean }) {
         >
           Save a backup
         </button>
-        <label className="quiet-button file-button">
+        <label data-showing={moved} className="quiet-button file-button">
           Restore a backup
           <input
             type="file"
