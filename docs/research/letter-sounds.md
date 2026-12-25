@@ -1,6 +1,6 @@
 # How should Storywood teach what comes before lesson 1?
 
-Looked into on 2026-12-25 for issue #37. **This is research and a recommendation. Nothing is approved or built.**
+Looked into on 2026-12-25 for issue #37. This is the research from before anything was built. What was made of it is in `docs/letter-lessons.md`.
 
 Lesson 1 is short *a* words such as *cat*. This page is about a child who cannot read *cat* yet, because the letter sounds are new.
 

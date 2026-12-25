@@ -7,7 +7,7 @@ each lesson still need their own yes.
 
 **The plan**
 - Twelve lessons of two letters: a m, s t, p i, n f, o h, d u, c r, g l, b e, j w, k v, y z. *Qu* and *x* come later, with their patterns.
-- They live in a letter garden of their own, joined to the wood by an open arch, so no clearing moves. A child who reads never sees it.
+- They live in a letter garden of their own, joined to the wood by an open arch, so no clearing moves. A child who reads never sees it, unless someone taps the *abc* button beside the grades.
 - On the name screen, "Can [name] read short words, like cat and sun?" takes the place of the Start button. *Not yet* and *Not sure* lead to a few letters
   first, and *Yes* to the starting check, which turns to letters if the child misses two of its first three words.
 - `prototypes/letter-garden/` shows the garden and the way in, with what other programs do.
