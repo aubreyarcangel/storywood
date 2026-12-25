@@ -6,7 +6,7 @@ import { type ReactNode, useEffect, useState } from 'react'
 import type { ClearingId, PatternId } from '../content/types'
 import type { PatternView } from '../record'
 import { type Piece as Cutout, pieceNamed } from '../activities/pieces/pieces'
-import { LANDS, LIGHT, MIX, signFor, TREE_SCALE } from './layout'
+import { ARCH, LANDS, LIGHT, MIX, signFor, TREE_SCALE } from './layout'
 import sizes from './pictures/sizes.json'
 
 type Picture = keyof typeof sizes
@@ -16,7 +16,7 @@ type Creature =
   | 'penguin' | 'parrot' | 'koala' | 'dolphin' | 'chameleon' | 'octopus' | 'kangaroo' | 'armadillo' | 'retriever' | 'panda' | 'sloth' | 'alpaca'
   | 'springbok' | 'nightingale' | 'butterfly' | 'goldfish' | 'shark' | 'stork' | 'boar' | 'turtle' | 'donkey' | 'starfish' | 'moose' | 'woodpecker'
   | 'koi' | 'fawn' | 'walrus' | 'newt' | 'magpie' | 'nuthatch' | 'badger' | 'mice' | 'giraffe' | 'rabbit' | 'tiger' | 'agouti'
-  | 'chimp' | 'dog' | 'cub' | 'hen'
+  | 'chimp' | 'dog' | 'cub' | 'hen' | 'seahorse'
   | 'beetle' | 'otter' | 'glider' | 'ostrich' | 'ponies' | 'beaver' | 'grasshopper' | 'hare' | 'reindeer' | 'swan' | 'gnu' | 'wren'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
@@ -24,6 +24,9 @@ const fileOf = (picture: Picture): string => files[`./pictures/${picture}.webp`]
 
 /** A clearing seen from inside, for a screen that sets its own size. */
 export const clearingPicture = (clearing: ClearingId): string => fileOf(`inside-${LANDS[clearing]}`)
+
+/** The letter garden, the same way. */
+export const gardenPicture = fileOf('inside-garden')
 
 /** Pictures that have been fetched. */
 const arrived = new Set<string>()
@@ -86,6 +89,11 @@ export function GroundArt({ width, height }: { width: number; height: number }) 
 /** A clearing seen from inside, filling the screen, with its trees along the top. */
 export function InsideArt({ clearing, width, height }: { clearing: ClearingId; width: number; height: number }) {
   return <image href={clearingPicture(clearing)} width={width} height={height} preserveAspectRatio="xMidYMin slice" />
+}
+
+/** The letter garden, filling the screen, with its fence and flowers along the top. */
+export function GardenArt({ width, height }: { width: number; height: number }) {
+  return <image href={gardenPicture} width={width} height={height} preserveAspectRatio="xMidYMin slice" />
 }
 
 export function TreeArt({ near }: { near: ClearingId }) {
@@ -190,11 +198,19 @@ export const CREATURES: Record<PatternId, Creature> = {
   wr: 'wren',
 }
 
+/** Who is in each nest of the letter garden, by its lesson. Each one's name starts with the sound of one of its letters. A lesson whose creature is not
+ *  made yet has a plain egg. */
+export const GARDEN_CREATURES: Record<string, Creature> = {
+  's-t': 'seahorse',
+}
+
 /** A creature's three pictures are drawn to one scale, so its growing shows. */
 const CREATURE_SCALE = 0.29
 
 function creatureAt(pattern: PatternId, stage: PatternView['creature']): Picture {
-  return `${CREATURES[pattern] ?? 'owl'}-${({ egg: 'egg', baby: 'hatching', growing: 'baby', grown: 'grown' } as const)[stage]}`
+  const creature = CREATURES[pattern] ?? GARDEN_CREATURES[pattern]
+  if (!creature && stage === 'egg') return 'plain-egg'
+  return `${creature ?? 'owl'}-${({ egg: 'egg', baby: 'hatching', growing: 'baby', grown: 'grown' } as const)[stage]}`
 }
 
 /** The full picture once it is here, and its small copy until then. */
@@ -217,6 +233,7 @@ function CreatureArt({ pattern, stage, fromAbove }: Pick<NestProps, 'pattern' | 
 }
 
 interface NestProps {
+  /** The pattern it is the nest of, or the lesson on two letters. */
   pattern: PatternId
   stage: PatternView['creature']
   /** The creature is not as the child last saw it. */
@@ -342,6 +359,25 @@ export function PondArt({ lilies, opening = false }: PondProps) {
         </g>
       ))}
       <ellipse className="ring" rx="155" ry="93" fill="transparent" />
+    </>
+  )
+}
+
+/** The open arch between the wood and the letter garden, with the path through it. */
+export function ArchArt({ sign }: { sign?: string }) {
+  return (
+    <>
+      <ellipse cy={ARCH.foot} rx="98" ry="14" fill="var(--wood-deep)" opacity=".35" />
+      {/* It reaches a little under the wood all around. */}
+      <path d={`M-63 ${ARCH.foot}V-60A63 61 0 0 1 63-60V${ARCH.foot}z`} fill="#e9d9a8" />
+      <path d="M0 76V-104" className="wood-stitches" />
+      <Piece picture="arch" width={ARCH.width} foot={ARCH.foot + 4} />
+      {sign && (
+        <g transform="translate(0 -84) scale(.8)">
+          <TileArt label={sign} />
+        </g>
+      )}
+      <rect className="ring" x={-ARCH.width / 2} y={-ARCH.top} width={ARCH.width} height={ARCH.height} rx="30" fill="transparent" />
     </>
   )
 }

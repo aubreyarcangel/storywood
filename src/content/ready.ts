@@ -10,6 +10,7 @@ export const canGoLive = ({ approval, waitsFor }: Written) => approval === 'appr
 export const OPTIONAL = [
   'pieces.json', 'cheers.json', 'build-sentences.json', 'tricky-word-practice.json', 'lesson-lines.json', 'splitting-lines.json',
   'mix-lines.json', 'reading-sheets.json', 'word-book-lines.json', 'word-meanings.json', 'letter-lines.json', 'letters/s-t.json',
+  'garden-lines.json',
 ] as const
 export type OptionalFile = (typeof OPTIONAL)[number]
 

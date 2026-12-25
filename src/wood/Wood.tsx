@@ -6,8 +6,8 @@ import { mixLines, placeNames } from '../content/lines'
 import { clearingsIn } from './clearings'
 import { Lantern } from './Lantern'
 import type { LanternSpot } from './lanternSpot'
-import { HEIGHT, isCrowded, isTall, lanternSize, mixSize, needsFullWood, seatsFromAbove, standsBy, wholeWood } from './layout'
-import { fetchAhead, GroundArt, MatArt, MixArt, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from './pictures'
+import { ARCH, archIn, HEIGHT, isCrowded, isTall, lanternSize, mixSize, needsFullWood, seatsFromAbove, standsBy, treesBeside, wholeWood } from './layout'
+import { ArchArt, fetchAhead, GroundArt, MatArt, MixArt, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from './pictures'
 import { Tap } from './Tap'
 import { useWidth } from './useWidth'
 import './wood.css'
@@ -22,11 +22,13 @@ interface WoodProps {
   pondIn: (clearing: ClearingId) => PondView
   today: Day
   lantern: LanternSpot | undefined
+  /** What is on the arch to the letter garden, for a child who learns letters. There is no arch without it. */
+  arch?: { sign: string; name: string } | undefined
   onGo: (route: Route) => void
 }
 
 /** The whole wood on one screen. The treehouse is there when it has stories. */
-export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, onGo }: WoodProps) {
+export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, arch, onGo }: WoodProps) {
   const width = useWidth()
   const tall = isTall(width)
   const clearings = useMemo(() => clearingsIn(patterns), [patterns])
@@ -49,11 +51,12 @@ export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, o
   )
   const mixAt = spots.get('mix')
   const treehouse = spots.get('treehouse')
-  const lanternAt = lantern && standsBy(lantern.in, { radius, spots, width, full }, tall)
+  const archAt = arch && archIn({ radius, spots, width })
+  const lanternAt = lantern && lantern.in !== 'letter-garden' ? standsBy(lantern.in, { radius, spots, width, full }, tall) : undefined
 
   // What stands lower on the screen is nearer, so it is drawn later.
   const standing = [
-    ...trees.map((tree) => ({
+    ...(archAt ? treesBeside(trees, archAt) : trees).map((tree) => ({
       y: tree.y,
       art: (
         <g key={`${tree.x},${tree.y}`} transform={`translate(${tree.x} ${tree.y}) scale(${tree.size})`}>
@@ -99,6 +102,18 @@ export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, o
           },
         ]
       : []),
+    ...(arch && archAt
+      ? [
+          {
+            y: archAt.y + ARCH.foot * archAt.size,
+            art: (
+              <Tap key="arch" name={arch.name} x={archAt.x} y={archAt.y} size={archAt.size} onTap={() => onGo({ place: 'letter-garden' })}>
+                <ArchArt sign={arch.sign} />
+              </Tap>
+            ),
+          },
+        ]
+      : []),
     ...(mixAt && mix
       ? [
           {
@@ -123,6 +138,7 @@ export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, o
         {standing.map(({ art }) => art)}
       </svg>
       {lanternAt && <Lantern screen="wood" at={lanternAt} size={lanternSize(radius, tall)} width={width} />}
+      {archAt && lantern?.in === 'letter-garden' && <Lantern screen="wood" at={{ x: archAt.x, y: archAt.y + ARCH.foot * archAt.size }} size={archAt.size * ARCH.lantern} width={width} />}
     </main>
   )
 }

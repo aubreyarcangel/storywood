@@ -1,0 +1,10 @@
+{
+  "approval": "draft",
+  "note": "The letter garden, where a child learns letters before the first pattern. \"nests\" are its lessons in order, two letters each. A child sees the letters, and a tap says their sounds. \"button\" joins the grade buttons, and \"sign\" is on the arch in the wood. A screen reader says the rest.",
+  "nests": ["a m", "s t", "p i", "n f", "o h", "d u", "c r", "g l", "b e", "j w", "k v", "y z"],
+  "button": "abc",
+  "sign": "a b c",
+  "name": "Letter garden",
+  "letters": "Letters",
+  "nest": "Letters {first} and {second}"
+}

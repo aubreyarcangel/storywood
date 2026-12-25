@@ -172,6 +172,11 @@
   font-size: 1.25rem;
 }
 
+/* With a button for letters too, a long name must leave room for them on a phone. */
+.grade-buttons:has(> :nth-child(4)) ~ .who-is-reading {
+  max-width: min(50vw, 100vw - 4 * clamp(3rem, 7vw, var(--tap)) - 3.625rem);
+}
+
 .grade-buttons button[aria-pressed='true'] {
   border-color: var(--tile-edge);
   background: var(--tile);

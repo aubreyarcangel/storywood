@@ -26,8 +26,8 @@ async function open(changes: Changes, showDrafts = false) {
   vi.resetModules()
   vi.stubGlobal('__SHOW_DRAFTS__', showDrafts)
   for (const [file, change] of Object.entries(changes)) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), ...change } }))
-  const [index, { stories }, lines, building, meanings, practice, letters] = await Promise.all([
-    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'), import('./letters'),
+  const [index, { stories }, lines, building, meanings, practice, letters, garden] = await Promise.all([
+    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'), import('./letters'), import('./garden'),
   ])
   for (const file of Object.keys(changes)) vi.doUnmock(join(folder, file))
   // Whether the patterns shown still have this part, where any of them was written with it.
@@ -45,6 +45,7 @@ async function open(changes: Changes, showDrafts = false) {
     'word-meanings.json': meanings.explained.length > 0,
     'letter-lines.json': letters.showsLetterLines,
     'letters/s-t.json': letters.letterLessons.length > 0,
+    'garden-lines.json': garden.showsGardenLines,
   }
   return { index, stories, shows }
 }

@@ -1,5 +1,6 @@
 import building from '../../content/build-sentences.json'
 import cheers from '../../content/cheers.json'
+import gardenLines from '../../content/garden-lines.json'
 import lessonLines from '../../content/lesson-lines.json'
 import letterLines from '../../content/letter-lines.json'
 import lettersST from '../../content/letters/s-t.json'
@@ -25,6 +26,7 @@ const files: Readonly<Record<OptionalFile, { approval: string; waitsFor?: string
   'word-meanings.json': meanings,
   'letter-lines.json': letterLines,
   'letters/s-t.json': lettersST,
+  'garden-lines.json': gardenLines,
 }
 
 /** Whether the live site has what is in this file. */
