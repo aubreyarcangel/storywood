@@ -23,7 +23,7 @@ jobs:
           BODY: ${{ github.event.pull_request.body }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
-          grep -qE "Full run: ${HEAD:0:8}, [1-9][0-9]* passed, [0-9]+ skipped, 0 failed[[:space:]]*$" <<< "$BODY" || {
+          grep -qE "Full run: ${HEAD:0:8}, [1-9][0-9]* passed, [0-9]+ skipped, 0 failed[^0-9a-zA-Z,]*$" <<< "$BODY" || {
             echo "::error::The description needs the line 'Full run: ${HEAD:0:8}, <n> passed, <n> skipped, 0 failed', from npm run ready on that commit. Add it, then turn the pull request into a draft and mark it ready again: a re-run keeps the old description."
             exit 1
           }

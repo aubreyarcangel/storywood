@@ -107,13 +107,6 @@
 .shows-pictures .story-leaf.is-picture {
   grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
-/* The words have a narrow leaf here, so on a short screen they are smaller, and Next stays in sight under the longest page. */
-.shows-pictures .story-text {
-  font-size: clamp(1.5rem, min(3.9vw, 4.9vh), 2.75rem);
-}
-.shows-pictures .story-leaf.is-words {
-  gap: 1rem;
-}
 .story-scene {
   display: block;
   place-self: center;
@@ -443,4 +436,14 @@
   font-size: 1.4rem;
   font-weight: 700;
   line-height: 1.2;
+}
+
+/* Beside the picture the words have a narrow leaf, so on a short screen they are smaller, and Next stays in sight under the longest page. */
+@media (min-width: 46.01rem) and (orientation: landscape) {
+  .shows-pictures .story-text {
+    font-size: clamp(1.5rem, min(3.9vw, 4.9vh), 2.75rem);
+  }
+  .shows-pictures .story-leaf.is-words {
+    gap: 1rem;
+  }
 }
