@@ -21,12 +21,13 @@ it.each(signs.map(({ label, example }) => [label, example]))('the word for "%s" 
   expect(spellings.some((spelling) => spelling.test(example))).toBe(true)
 })
 
-const LETTERS_ALONE = ['a_start', 'aw', 'ed_end', 'ing_end', 'joined', 'old', 'open', 'tch']
-/** Not live yet, and the owner has not seen their signs. */
-const NOT_ASKED_YET = ['le', 'dbl', 'drop_e', 'er_est', 'y_to_i', 'er_end', 'er_who', 'kn', 'wr', 'nt', 'mark', 'augh', 'un', 're', 'ful', 'ly', 'ness']
+const LETTERS_ALONE = [
+  'a_start', 'aw', 'ed_end', 'ing_end', 'joined', 'old', 'open', 'tch', 'le', 'dbl', 'drop_e', 'er_est', 'y_to_i', 'er_end', 'er_who', 'kn', 'wr',
+  'nt', 'mark', 'augh', 'un', 're', 'ful', 'ly', 'ness',
+]
 
 it('shows letters alone only where the owner knows that no picture fits', () => {
-  expect(allPatterns.filter(({ signPicture }) => signPicture === undefined).map(({ id }) => id).sort()).toEqual([...LETTERS_ALONE, ...NOT_ASKED_YET].sort())
+  expect(allPatterns.filter(({ signPicture }) => signPicture === undefined).map(({ id }) => id).sort()).toEqual([...LETTERS_ALONE].sort())
 })
 
 // A kid is a baby goat, so its sign would look like the goat's.
