@@ -308,6 +308,7 @@ test('after coming back in silence, a letter tile can be dragged again after one
     await page.mouse.up()
   }
   await expect.poll(async () => (await voice.spoken()).at(-1)).toMatch(/hat/)
+  await arrived(page)
   await setHidden(page, true)
   await voice.hang(true)
   await setHidden(page, false)

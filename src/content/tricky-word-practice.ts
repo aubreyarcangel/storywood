@@ -1,4 +1,5 @@
 import written from '../../content/tricky-word-practice.json'
+import { isShown } from './optional'
 import { spelled, trickyWord, type TrickyWord } from './spellings'
 import type { SpellingWord, Word } from './types'
 
@@ -18,7 +19,7 @@ export const allTrickyWordPractice: readonly TrickyWordPractice[] = written.word
   spelling: tiles ? { word: spelled(word), tiles } : undefined,
 }))
 
-const shown = __SHOW_DRAFTS__ || written.approval === 'approved' ? allTrickyWordPractice : []
+const shown = isShown('tricky-word-practice.json') ? allTrickyWordPractice : []
 
 /** What a child can see here. A word without one does not come back. */
 export const practiceFor = (word: string): TrickyWordPractice | undefined => shown.find(({ tricky }) => tricky.word.text === word)

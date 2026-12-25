@@ -18,6 +18,9 @@ const allWords: Readonly<Record<string, Word>> = {
   ...Object.fromEntries(trickyFile.words.map((tricky) => [tricky.word, word(tricky.parts)])),
 }
 
+/** Every word written out with its spellings, tricky ones too. */
+export const everyWord: readonly Word[] = Object.values(allWords)
+
 /** The word with its spellings, so it can be sounded out. Throws for a word nobody has written the spellings of. */
 export function spelled(text: string): Word {
   const found = Object.hasOwn(allWords, text) ? allWords[text] : undefined
@@ -39,6 +42,9 @@ export function trickyWord(text: string): TrickyWord {
   if (!entry) throw new Error(`"${text}" is not in content/tricky-words.json`)
   return { word: spelled(text), line: entry.line, oddAt: oddPlaces(text, entry.odd) }
 }
+
+/** Every tricky word written so far. */
+export const allTrickyWords: readonly TrickyWord[] = trickyFile.words.map(({ word }) => trickyWord(word))
 
 /** Where the letters that do not say what they usually say are in the word. */
 export function oddPlaces(text: string, odds: readonly string[]): number[] {

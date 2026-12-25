@@ -1,11 +1,12 @@
 import written from '../../content/build-sentences.json'
+import { isShown } from './optional'
 import { allPieces } from './pieces'
 
 /** What the voice says while a child builds a sentence. */
 export const buildLines = written.says
 
 /** Until the owner has approved it, the live site only has sentences to read. */
-export const canBuild = __SHOW_DRAFTS__ || written.approval === 'approved'
+export const canBuild = isShown('build-sentences.json')
 
 /** Words that could go somewhere else in a sentence and still fit, or make it unkind. */
 export const notBuiltWith: ReadonlySet<string> = new Set(written.notWith)

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { arrived } from './arrived'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
 import { tapTwice } from './tapTwice'
@@ -78,6 +79,21 @@ for (const standStill of [false, true]) {
   })
 }
 
+test('Enter pressed twice on a nest says its name and does not open it', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.goto('/#/clearing/short-vowels')
+  await arrived(page)
+  const nest = page.getByRole('button', { name: 'Short a.' })
+  await nest.press('Enter')
+  await nest.press('Enter')
+  await expect(nest).toHaveAttribute('aria-pressed', 'true')
+  await arrived(page)
+  await expect(page).toHaveURL(/#\/clearing\/short-vowels$/)
+  await nest.press('Enter')
+  await expect(page).toHaveURL(/#\/pattern\/short-a$/)
+})
+
 test('a double tap on a name does nothing in the wood, which can open without a new address', async ({ page }) => {
   await giveVoice(page)
   await addChild(page, 'Ada')
@@ -88,13 +104,14 @@ test('a double tap on a name does nothing in the wood, which can open without a 
   await page.getByLabel('Type “remove”').fill('remove')
   await page.getByRole('button', { name: 'Remove Ben' }).click()
   await page.goto('/#/')
-  const cover = page.locator('.arriving')
+  const waiting = page.locator('[data-arriving]')
   await expect(page.getByRole('button', { name: 'Ada' })).toBeVisible()
-  await expect(cover).toHaveCount(0)
+  await expect(waiting).toHaveCount(0)
   await page.getByRole('button', { name: 'Ada' }).click()
   await expect(page.getByRole('button', { name: 'Treehouse' })).toBeVisible()
-  await expect(cover).toHaveCount(1)
-  await expect(cover).toHaveCount(0)
+  // Every button of the wood waits, and then none does.
+  expect(await waiting.count()).toBe(await page.locator('button, [role="button"]').count())
+  await expect(waiting).toHaveCount(0)
 })
 
 test('a child goes from the wood to a pattern, taps its word and comes back', async ({ page }) => {

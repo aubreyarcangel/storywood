@@ -6,6 +6,6 @@ import { expect, type Page } from '@playwright/test'
  * and questions about what is under a finger do not.
  */
 export const arrived = async (page: Page) => {
-  await expect(page.locator('.arriving')).toHaveCount(0)
+  await expect(page.locator('[data-arriving]')).toHaveCount(0)
   await expect.poll(() => page.evaluate(() => document.querySelector('.wood')?.getAnimations().length ?? 0)).toBe(0)
 }

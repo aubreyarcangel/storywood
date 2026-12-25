@@ -6,7 +6,6 @@ import { hasMet, type ReadingRecord } from '../../record'
 import { NextButton } from '../../ui/NextButton'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { useAskAgain } from '../../ui/useAskAgain'
-import { useSettled } from '../../ui/useSettled'
 import { sayLine, sayWord, type Speech } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { sentenceLines as lines } from '../../content/lines'
@@ -54,7 +53,6 @@ export function SillySentence({ pieces, record, first = '', endsSet = false, onD
   const [options, setOptions] = useState(() => optionsFor(readable, {}, 'who'))
   // The way out moves when the words to choose from change, and can come under the finger that chose one.
   const showing = asking ?? 'finished'
-  const settled = useSettled(showing)
   useEffect(() => void say(sayLine(lines.who)), [])
   useAskAgain(() => say(sayLine(questionFor(asking ?? 'who', silly))), asking === undefined)
 
@@ -130,7 +128,7 @@ export function SillySentence({ pieces, record, first = '', endsSet = false, onD
       {endsSet ? (
         <NextButton key={showing} onNext={onDone} />
       ) : (
-        <button type="button" className="quiet-button" data-way-out aria-disabled={!settled} onClick={() => settled && onDone()}>
+        <button type="button" key={showing} className="quiet-button" data-way-out onClick={onDone}>
           {lines.backToReading}
         </button>
       )}
@@ -139,7 +137,6 @@ export function SillySentence({ pieces, record, first = '', endsSet = false, onD
 }
 
 function WordTiles({ options, onChoose }: { options: readonly Option[]; onChoose: (option: Option) => void }) {
-  const settled = useSettled()
   return (
     <div className="word-tiles">
       {options.map((option) => (
@@ -147,7 +144,6 @@ function WordTiles({ options, onChoose }: { options: readonly Option[]; onChoose
           type="button"
           key={option.word.text}
           className="word-tile reading"
-          disabled={!settled}
           onClick={() => onChoose(option)}
         >
           {option.word.text}

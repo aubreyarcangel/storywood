@@ -4,6 +4,18 @@ import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
 import { button, madeEveryShortA, makeWords, playToTheEnd } from './play'
 import { expectReadable } from './readable'
+import { tapEverythingTwice } from './tapTwice'
+
+for (const id of ['short-a', 'ing_end', 'joined']) test(`a child who taps everything twice plays ${id} to the end`, async ({ page }, info) => {
+  test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
+  test.setTimeout(90_000)
+  const voice = await giveVoice(page)
+  const twice = await tapEverythingTwice(page)
+  await page.goto(`/#/pattern/${id}`)
+  await playToTheEnd(page, voice.spoken, async () => {})
+  await expect(page.getByRole('heading', { name: 'You did it!' })).toBeVisible()
+  await twice.hitNothingNew()
+})
 
 // Between them these have every kind of step: a second sound to try, endings that go on and come off, long words, and words to take apart.
 // Lesson 67 has the little mark in every word it asks for.
@@ -22,8 +34,8 @@ for (const id of ['short-a', 'ea', 'ing_end', 'joined', 'nt']) test(`a child pla
   })
   await expect(page.getByRole('heading', { name: 'You did it!' })).toBeVisible()
   // The word book is where Next was, and the second tap of a double tap would open it.
-  await expect(page.locator('.arriving')).toHaveCount(1)
-  await expect(page.locator('.arriving')).toHaveCount(0)
+  await expect(page.locator('.end-words[data-arriving]')).toHaveCount(1)
+  await arrived(page)
   await expectReadable(page)
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-${id}-end.png` })
   expect(problems).toEqual([])
@@ -50,6 +62,7 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await voice.silence(true)
   await button(page, 'Next').click()
   await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
+  await arrived(page)
   // Forced, because Playwright will not tap a card marked as disabled, and a child will.
   await page.locator('.word-card').first().click({ force: true })
   await expect(page.locator('[data-found], [data-wrong]')).toHaveCount(0)
@@ -75,6 +88,7 @@ test('a child drags the e onto hop, takes it off, and puts it back', async ({ pa
     return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
   }
   const drag = async (to: { x: number; y: number }) => {
+    await arrived(page)
     const from = await middle(e)
     await page.mouse.move(from.x, from.y)
     await page.mouse.down()
@@ -82,7 +96,6 @@ test('a child drags the e onto hop, takes it off, and puts it back', async ({ pa
     await page.mouse.up()
   }
   await expect(e).toBeVisible()
-  await arrived(page)
   // Let go too soon, it goes back to its place.
   await drag({ x: (await middle(e)).x, y: (await middle(e)).y - 20 })
   await expect(board).toHaveAttribute('data-does', 'put')

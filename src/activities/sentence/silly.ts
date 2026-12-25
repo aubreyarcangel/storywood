@@ -78,6 +78,15 @@ export const sillyHalves = ({ who, relation, place }: Required<Silly>): [string,
   `the ${place.word.text}.`,
 ]
 
+/** Every half of every silly sentence there can be. */
+export function everySillyHalf(pieces: Pieces): string[] {
+  const usable = { who: pieces.who.filter(({ silly }) => silly), places: pieces.places.filter(({ silly }) => silly) }
+  const halves = whoChoices(usable).flatMap((who) =>
+    relationChoices(usable, who).flatMap((relation) => placeChoices(usable, { who, relation }).flatMap((place) => sillyHalves({ who, relation, place }))),
+  )
+  return [...new Set(halves)]
+}
+
 /** The picture of a finished sentence. */
 export const sillyPicture = ({ who, relation, place }: Required<Silly>): Picture => ({
   kind: 'scene',

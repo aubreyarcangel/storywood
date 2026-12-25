@@ -5,6 +5,7 @@ import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
 import { button, playToTheEnd } from './play'
 import { expectReadable } from './readable'
+import { tapTwice } from './tapTwice'
 
 const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record)
 
@@ -76,7 +77,9 @@ test('a child turns the pages, and progress saved before there was a book is kep
   await expect(page.locator('.word-page-card')).toHaveCount(3)
   await page.locator('.word-page-card').first().click()
   await expect(button(page, 'Back')).toBeHidden()
-  await button(page, 'Next').click()
+  // A double tap turns one page.
+  await tapTwice(button(page, 'Next'))
+  await page.waitForTimeout(600)
   await expect(button(page, 'ship')).toBeVisible()
   await button(page, 'Next').click()
   await expect(button(page, 'glasses')).toBeVisible()

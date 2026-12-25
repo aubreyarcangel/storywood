@@ -159,6 +159,21 @@ test('two children share a device, and a grown-up renames and removes one', asyn
   expect((await savedChildren(page)).map((c: { name: string }) => c.name)).toEqual(['Ada B'])
 })
 
+test('no button takes the place of "Add a child" or "Go back" in time for the second tap, and nor does the backup to restore', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.goto('/#/children')
+  const back = page.getByRole('button', { name: 'Go back' })
+  const add = page.getByRole('button', { name: 'Add a child' })
+  const waiting = /.*/
+  await add.click()
+  await expect(back).toHaveAttribute('data-arriving', waiting)
+  await back.click()
+  await expect(add).toHaveAttribute('data-arriving', waiting)
+  await page.getByRole('button', { name: 'For grown-ups' }).click()
+  await expect(page.locator('label').filter({ hasText: 'Restore a backup' })).toHaveAttribute('data-arriving', waiting)
+})
+
 test('a backup brings a child back, and a wrong file changes nothing', async ({ page }) => {
   await giveVoice(page)
   await addChild(page, 'Ada')

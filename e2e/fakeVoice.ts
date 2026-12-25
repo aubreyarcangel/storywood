@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
-import type { Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 
 /** What each recording says, by the end of its address. A letter sound is written "/k/", and a word sounded out "/k-a-t/". */
 const recorded = new Map<string, string>()
@@ -23,8 +23,13 @@ interface FakeVoice {
   holdOn: (word: string) => Promise<void>
 }
 
-/** Test browsers have no voice, so this one speaks at once. `spoken` lists what the child was told. */
+/**
+ * Test browsers have no voice, so this one speaks at once. `spoken` lists what the child was told.
+ * A test fails if the app says a word or a line that has no recording, because the device's own voice would read it. Either it is
+ * not in `src/voice/script.ts`, or it is there and nobody has recorded it yet.
+ */
 export async function giveVoice(page: Page): Promise<FakeVoice> {
+  await page.exposeFunction('saidWithoutRecording', (text: string) => expect.soft(text, 'said by the device, because it has no recording').toBe(''))
   await page.addInitScript(() => {
     let waiting: ReturnType<typeof setTimeout> | undefined
     const state = { spoken: [] as string[], silent: false as boolean | string, hanging: false, holding: false, plays: 0, stopAt: null as number | null, holdOn: '' }
@@ -36,6 +41,7 @@ export async function giveVoice(page: Page): Promise<FakeVoice> {
         },
         speak(utterance: SpeechSynthesisUtterance) {
           if (utterance.text === '') return
+          void (window as unknown as { saidWithoutRecording: (text: string) => Promise<void> }).saidWithoutRecording(utterance.text)
           waiting = setTimeout(() => {
             if (state.silent === true) return utterance.onerror?.(new Event('error') as SpeechSynthesisErrorEvent)
             state.spoken.push(utterance.text)

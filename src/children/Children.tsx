@@ -18,7 +18,8 @@ export function Children({ onGo }: { onGo: (route: Route) => void }) {
         <AddChild onAdded={() => onGo({ place: 'starting-check' })} />
         <div className="row">
           {children.length > 0 && (
-            <button type="button" className="quiet-button" onClick={() => setAdding(false)}>
+            // The keys keep "Add a child" and this from being one button to React, which the second tap of a double tap would press.
+            <button type="button" key="back" className="quiet-button" onClick={() => setAdding(false)}>
               {childrenLines.goBack}
             </button>
           )}
@@ -51,7 +52,7 @@ export function Children({ onGo }: { onGo: (route: Route) => void }) {
         ))}
       </div>
       <div className="row">
-        <button type="button" className="quiet-button" onClick={() => setAdding(true)}>
+        <button type="button" key="add" className="quiet-button" onClick={() => setAdding(true)}>
           {childrenLines.add}
         </button>
         <GrownUps onGo={onGo} />
