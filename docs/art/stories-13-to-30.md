@@ -170,7 +170,7 @@ Pig and the Wind. A round green hill with a sunny farmyard at its foot, the same
 
 ## Check each picture
 
-Open every image and look at it before you keep it. Follow every hand, paw and foot back to its body, and count each animal's. An animal on four legs that holds something with one leg has three left to stand on. Make it again, up to three tries, if it has any lettering, a missing or
+Open every image and look at it before you keep it. Follow every hand, paw and foot back to its body, and count each animal's. An animal on four legs that holds something with one leg has three left to stand on. A hoof never has fingers: an animal with hoofs points with its whole front leg. Make it again, up to three tries, if it has any lettering, a missing or
 extra animal or thing, a wrong count of anything a line counts, an extra or missing arm, leg, wing or tail, things touching or cropped on the cut-out sheet, a background that is not plain white there,
 an animal that does not match its sheet, or anyone who looks sad, scared or cross. Keep the best try, and say in the pull
 request what is still wrong with it.
