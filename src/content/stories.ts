@@ -35,9 +35,10 @@ import theTinyMusic from '../../content/stories/the-tiny-music.json'
 import theTurtlePuzzle from '../../content/stories/the-turtle-puzzle.json'
 import threeSheep from '../../content/stories/three-sheep.json'
 import unpackRobot from '../../content/stories/unpack-robot.json'
-import { patterns } from '.'
-import { type Story, storiesFor } from './story'
-import { canGoLive } from './ready'
+import { onLiveSite } from './live'
+import { allPatterns, allSentences } from './patterns'
+import { allPieces } from './pieces'
+import type { Story } from './story'
 
 /** Every story written so far, drafts too, with the easiest first. */
 export const allStories = [
@@ -80,7 +81,9 @@ export const allStories = [
 ] as readonly Story[]
 
 /** What a child can see here: a story is shown only where every pattern it uses is. */
-export const stories = storiesFor(allStories.filter((story) => __SHOW_DRAFTS__ || canGoLive(story)), patterns)
+export const stories: readonly Story[] = __SHOW_DRAFTS__
+  ? allStories
+  : onLiveSite({ patterns: allPatterns, sentences: allSentences, stories: allStories, pieces: allPieces }).stories
 
 /** Everything the story activity says or shows a child besides the stories. */
 export const lines = storyLines

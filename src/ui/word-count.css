@@ -14,7 +14,7 @@
   position: relative;
   height: 0.4rem;
   min-width: 8rem;
-  background: rgb(59 83 76 / 28%);
+  background: rgb(240 226 196 / 28%);
   -webkit-mask: var(--stitches);
   mask: var(--stitches);
 }
@@ -24,9 +24,9 @@
   position: absolute;
   inset: 0;
   width: calc(var(--share) * 100%);
-  background: #b97a12;
+  background: var(--lantern);
 }
 
 .word-count[data-full] .word-count-thread::before {
-  background: var(--right);
+  background: var(--right-on-paper);
 }

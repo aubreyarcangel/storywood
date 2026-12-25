@@ -43,7 +43,7 @@ export function StartingCheck({ report, onLeave }: Omit<ActivityProps, 'record'>
 
   const pattern = step.done ? undefined : findPattern(step.ask)
   return (
-    <main className="screen">
+    <main className="screen is-in-clearing">
       <ClearingBehind clearing="short-vowels" />
       <BackToWood
         onLeave={() => {

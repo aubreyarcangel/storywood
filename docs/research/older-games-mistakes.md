@@ -135,6 +135,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | "a and i together say eh" was heard as "say ah", the wrong sound | `pronounce.test.ts` |
 | "s and h together" sounded rude | `pronounce.test.ts`, `tools/voice/listen.py` run by hand |
 | A recording in the list had no file | `clips.test.ts` |
+| Nothing noticed a word or line that had no recording: *fix* and *let* could not be sounded out in one stretch | `clips.test.ts`, and `fakeVoice.ts` for a line that is not on the list |
 | *Enjoy*, sounded out, stopped after "en", and its last letters lit in silence | `clips.test.ts` |
 | *Cook*, sounded out, sounded rude to one listener and right to another | voice, "Checking" |
 | *Biggest* and *bubble*, sounded out, sounded rude, and only the larger recognizer heard it | voice, "Checking" |
@@ -180,11 +181,12 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Joining two copies of a child's progress dropped a miss, or a practice that misreading asked for | `tricky-words.test.ts` for words, `parts.test.ts` for patterns, checked or misread |
 | Reading first allowed four checks in a row | `offer.test.ts` |
 | Lessons 43 to 54 would have gone live while 31 to 42 still waited for pictures | `content.test.ts`, `drafts.test.ts` |
-| The check on what goes live and the site itself held the same rule twice, and could disagree | both use `ready.ts`; `content.test.ts`, `drafts.test.ts` |
+| The check on what goes live and the site itself held the same rule twice, and could disagree | both use `ready.ts`; `live.test.ts` runs both over the real content and compares them |
 | "The bug is on the string" offered a bee, which is a bug, as a wrong picture | `sentence.test.ts` |
 | An animal was redrawn in another color after its egg was dyed, and the shell's dye covered its hoof | content 5, hatching, baby and grown side by side, enlarged |
 | A double tap on the last Next of a lesson opened the word book and skipped "You did it!" | `pattern.spec.ts` |
 | After two branches were joined, the wood kept small copies of a boar that had been redrawn in another color | `small.test.ts` |
+| A story left off the list of stories would never have appeared, and nothing would have said so. Found before it happened | `stories.test.ts` |
 | Two finished stories would have gone live before the lessons that teach their words | `stories.test.ts`, `drafts.test.ts` |
 | Two story pictures had an arm with no body and a pig with three front legs | content 5, hands and feet, enlarged |
 | GitHub's check was skipped, which looks like a pass | "Before a merge" in `AGENTS.md` |
@@ -210,7 +212,11 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A story was about reading a sign, and the sign was blank | content 6 |
 | The tiles for *the* and an *m* can be put in order as the name of a drug, and those for *ready* and a *t* as a slur | `builtWithSpare` in `kind-words.mjs`, for every tricky word |
 | An octopus had a ninth arm, a camel had a spike on its nose, and three animals pointed with a finger, in pictures that had already been looked at once | content 5, hands and feet, enlarged |
-| Next was partly below the edge of an iPad under a story page with many words | `story.spec.ts`, on the page with the most |
 | "Who had orange paint on his feet?" showed a green-footed frog beside a duck and an owl with orange feet | content 1 and 6, on every question: no wrong picture fits it better than the answer |
 | The last piece of a puzzle was plain green on one page and a turtle on the next, clouds stood in a cloudless sky, and a silver tractor was green in its question | content 5 and 6: each page beside the next, and each answer beside its story |
 | A red robe with cream trim looked like Santa's coat | content 5 |
+| Pages were nearly white and the bars around them pale blue, too bright to read from in the evening | `expectReadable` in `e2e/readable.ts`, on every screen the tests visit; `felt.test.ts` |
+| On the dark evening page, black animals and things nearly vanished | cut-out pictures sit on a middle color; `colors.test.ts` |
+| On the evening page, the green around a finished word and a right picture could not be told from the grass and the border | `colors.test.ts` |
+| A letter fading from dark to lit passed through its own color and was gone for a moment | `expectReadable` in `pattern.spec.ts` |
+| On an iPad held sideways, a long page pushed Next below the screen while the child looked at the pictures | `ipad.spec.ts`, under the longest page of every story |
