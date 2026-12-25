@@ -31,9 +31,9 @@ export function checkSentence(sentence: Sentence, pieces: Pieces): string[] {
   if (!sentence.patternWords.some((word) => changed.has(word))) problems.push('no wrong picture changes a pattern word')
 
   // A dog smelling a cake didn't pick the rose either. Only another animal, or the word with n't, makes such a picture wrong.
-  const no = words.findIndex((word) => word === 'not' || word.endsWith("n't"))
+  const notAt = words.findIndex((word) => word === 'not' || word.endsWith("n't"))
   for (const { from, to } of sentence.wrong) {
-    if (no >= 0 && words.indexOf(from) > no) problems.push(`"${from}" becomes "${to}" after a not, so its picture could be right too`)
+    if (notAt >= 0 && words.indexOf(from) > notAt) problems.push(`"${from}" becomes "${to}" after a not, so its picture could be right too`)
   }
 
   const pictures = [sentence.picture, ...sentence.wrong.map(({ picture }) => picture)]

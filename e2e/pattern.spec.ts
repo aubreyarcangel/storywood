@@ -105,6 +105,11 @@ test('a child hears the words that break the rule', async ({ page }) => {
   const voice = await giveVoice(page)
   await openAfter(page, 'o_e', 7)
   await expect.poll(async () => (await voice.spoken()).at(-1)).toMatch(/^Surprise! Rule breakers!/)
+  // They were once a quarter of this size on an iPad on its side, and right on a phone.
+  await page.setViewportSize({ width: 1180, height: 820 })
+  for (const word of await page.locator('.rule-breakers .lesson-word').all()) {
+    expect(await word.evaluate((one) => parseFloat(getComputedStyle(one).fontSize))).toBeGreaterThan(60)
+  }
   for (const word of ['come', 'love', 'one']) {
     await expect(button(page, 'Next')).toHaveCount(0)
     await button(page, word).click()

@@ -106,6 +106,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The start of a word, half spelled, was a bad word | `kind-words.test.ts` |
 | A word's own tiles spelled it another right way by ear: *nurse* | content 2 |
 | The starting check used spellings taught later | content 3 |
+| The starting check saved each find too soon, so a few lucky guesses skipped lessons a child still needed, and later misses could not correct it | "seldom skips a lesson" in `starting-check.test.ts`, "lucky answers" in `e2e/children.spec.ts` |
 | "That did not make a word" followed a real word: *head* read as *heed* | content 4 |
 | The plot made a wrong answer true too | content 2 |
 | Something seen late in a story was missing from the earlier pictures | content 5 |
@@ -153,6 +154,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Words that read badly together stood one under the other | `made-words.test.ts`, `sheet.test.ts`, `word-book.spec.ts` |
 | Taking a word out everywhere also took it out of the lines for grown-ups: *ask your to read* | `sheet.test.ts` |
 | Rows on a printed sheet mocked how people speak, or suggested drugs | `sheet.test.ts` for listed pairs, `docs/content-review.md` 9 for the rest |
+| The sheets about *taller* and *happier* had no word with er, because *teacher*, taught later, is spelled with it too | `sheet.test.ts` |
+| *Under* and *dish* counted as words with un- and dis- added, so *under* was left off its printed sheet | `word.test.ts` |
 | Two long words on a printed sheet looked like one, and a long sentence ran off the paper | `sheets.spec.ts`, `sheet.test.ts` |
 | The lantern covered a nest, and then the tiles of Mix it up | `layout.test.ts` |
 | A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
@@ -197,3 +200,5 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A test of double taps sent the second one over a second late on a busy machine, and failed now and then | `e2e/tapTwice.ts` counts the time inside the page |
 | A test left each page just after it opened, which now and then broke Safari's engine | `saved-progress.spec.ts` opens every place in a page of its own |
 | *Newness* sounded out could be heard as a rude word, and *rustle* as another word, with no better take to be had. Both words left their lessons | "Before new recordings are handed over", step 3, in `tools/voice/README.md` |
+| Rule breaker words shrank to a quarter of their size on an iPad on its side, because a size for long words was never told how many letters they had | `pattern.spec.ts` measures them |
+| A red whistle and a red drum were on a green box, which looks like Christmas, and the test for it did not know they were red | `sentence.test.ts` knows them now, and the red barn too. A new red or green piece goes on its lists |

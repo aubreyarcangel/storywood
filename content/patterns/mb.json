@@ -658,7 +658,7 @@
         "kind": "scene",
         "who": "whistle",
         "relation": "in",
-        "place": "box"
+        "place": "blue-box"
       },
       "wrong": [
         {
@@ -668,7 +668,7 @@
             "kind": "scene",
             "who": "whisk",
             "relation": "in",
-            "place": "box"
+            "place": "blue-box"
           }
         },
         {
@@ -678,7 +678,7 @@
             "kind": "scene",
             "who": "wheel",
             "relation": "in",
-            "place": "box"
+            "place": "blue-box"
           }
         },
         {

@@ -22,6 +22,8 @@ const COLUMNS = 4
 const COLUMNS_FOR_LONG = 3
 /** Patterns whose words are nearly all long too, such as *swimming* and *kindness*. */
 const LONG_WORDS: readonly PatternId[] = ['dbl', 'ness']
+/** Patterns that teach the *er* of *taller* and *happier*, which is spelled like the one of *teacher*, taught later. */
+const TEACH_ER: readonly PatternId[] = ['er_est', 'y_to_i']
 /** A word with more letters, such as *stagecoach*, crowds the words beside it. A sentence can still have it. */
 const MOST_LETTERS = 8
 const MOST_ROWS = 4
@@ -32,6 +34,7 @@ const LINES = 8
 
 export function sheetFor(pattern: Pattern): ReadingSheet {
   const taught = new Set(allPatterns.slice(0, allPatterns.findIndex(({ id }) => id === pattern.id) + 1).map(({ id }) => id))
+  if (TEACH_ER.includes(pattern.id)) taught.add('er_who')
   const readable = (text: string) => patternsIn(text, pattern.id).every((id) => taught.has(id))
   const all = pattern.words.map(({ text }) => text).filter((text) => text.length <= MOST_LETTERS)
   const easy = all.filter(readable)

@@ -17,7 +17,8 @@ VOWELS = {
     'a': 'æ', 'e': 'ɛ', 'i': 'ɪ', 'o': 'ɑ', 'u': 'ʌ', 'uh': 'ʌ', 'ay': 'A', 'ee': 'i', 'igh': 'I', 'oh': 'O', 'you': 'ju', 'oo': 'u',
     'uu': 'ʊ', 'ow': 'W', 'oy': 'Y', 'aw': 'ɔ', 'ar': 'ɑɹ', 'or': 'ɔɹ', 'er': 'ɜɹ',
 }
-# Added later. They are not in SETTINGS, so that the words recorded before them are not made again.
+# Added later. They are not in SETTINGS, so that the words recorded before them are not made again. So after changing one here, record its
+# words again by hand.
 MORE_VOWELS = {'air': 'ɛɹ', 'eer': 'ɪɹ', 'ul': 'ᵊl'}
 CONSONANTS = {
     'b': 'b', 'd': 'd', 'f': 'f', 'g': 'ɡ', 'h': 'h', 'j': 'ʤ', 'k': 'k', 'l': 'l', 'm': 'm', 'n': 'n', 'ng': 'ŋ', 'p': 'p', 'r': 'ɹ',

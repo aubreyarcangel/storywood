@@ -68,6 +68,12 @@ describe('patternsIn', () => {
     expect(patternsIn('kind')).toContain('old')
     expect(patternsIn('wind')).not.toContain('old')
   })
+
+  it('does not take *under* or *dish* for a word with un- or dis- added', () => {
+    expect(patternsIn('unlock')).toContain('un')
+    expect(patternsIn('dislike')).toContain('un')
+    for (const word of ['under', 'dish', 'dishes', 'disk']) expect(patternsIn(word)).not.toContain('un')
+  })
 })
 
 describe('partsSpelled in a word of two beats', () => {

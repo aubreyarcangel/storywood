@@ -19,7 +19,7 @@ by the owner.
 | teacher | owl (she) | round red glasses, purple bow tie, green book |
 | doctor | goose (she) | light blue coat, stethoscope |
 | pilot | crow (she) | brown cap with goggles, red scarf |
-| mechanic | badger (she) | orange cap, navy overalls, wrench |
+| mechanic | badger (she) | orange cap, navy overalls, nothing in her hand |
 | farmer | goat (she) | yellow straw hat, green overalls |
 | painter | fox (he) | purple beret, paintbrush, apron with spots of paint |
 | baker | pig (he) | flat cream cap, blue and white striped apron |
