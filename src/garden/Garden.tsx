@@ -49,6 +49,7 @@ export function Garden({ childId, record, today, onGo }: GardenProps) {
   const pointer = gardenPointer(record, letterCatalog, today)
   const nestAt = pointer?.by === 'nest' ? letterNests.findIndex(({ id }) => id === pointer.id) : -1
   const next = letterNests[nestAt]
+  const target = next?.id ?? 'arch'
   const at = next ? pointAtNest(places, nestAt, size, creatureTop(next.id, stages.get(next.id)!), top) : pointer && pointAtWayToWood({ ...archAt, size: archSize })
 
   return (
@@ -79,7 +80,7 @@ export function Garden({ childId, record, today, onGo }: GardenProps) {
         </Tap>
       </svg>
       {/* A nest that is chosen has an arrow of its own. */}
-      {at && !(next && chosen === next.id) && <Pointer screen="letter-garden" at={at} width={width} />}
+      {at && <Pointer key={target} screen={`${childId}/letter-garden`} target={target} at={at} width={width} hidden={next !== undefined && chosen === next.id} />}
     </main>
   )
 }

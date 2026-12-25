@@ -104,6 +104,11 @@
   pointer-events: none;
 }
 
+.pointer[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
 /* It turns around its tip. */
 .pointer-turned {
   width: 100%;

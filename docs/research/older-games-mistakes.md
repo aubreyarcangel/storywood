@@ -259,7 +259,9 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The letter garden's ladybug had eight legs, counting its feet | content 5, count the legs |
 | First tries at eggs for the letter garden: two round cream cheeks with a pink dot each looked rude, a horn standing on a wide oval looked like a witch's hat, and two dark eyes over a nose looked like a skull | content 5, outlines alone, eggs too |
 | The open arch to the letter garden looked like a closed door, and a striped oval on the seahorse's egg like an Easter egg | content 5, what a thing seems to be |
-| The lantern of *Mix it up* stood in the arch to the letter garden on a wide iPad | `pointing.test.ts`, "points at the mix" |
+| The lantern of *Mix it up* stood in the arch to the letter garden on a wide iPad | `pointing.test.ts`, which holds the arrow off the arch |
+| Turning the iPad made the arrow travel and dip again, though nothing new was suggested | `e2e/app.spec.ts`, "the arrow dips when a screen opens, and not when the device is turned" |
+| On a phone, the arrows at the arch and at *Mix it up* covered a nest of the clearing above | `pointing.test.ts`, "off every nest" |
 | The lantern that marked where to start was small, and on a phone it stood in the corner, partly cut off, so the owner found it too subtle | `pointing.test.ts` holds the arrow's size and that all of it is on the screen |
 | A double tap on the *abc* button turned the letters on and off again, and its test could not fail, because it began after the page had opened | `garden.spec.ts`, "taps everything twice" |
 | A new version never started for a child who opens the app in the letter garden | `updates.spec.ts` |

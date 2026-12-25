@@ -125,7 +125,7 @@ test('a child goes from the wood to a pattern, taps its word and comes back', as
   await nest.click()
   await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Short a.', 'hat'])
   // The arrow that marks it goes, because a chosen nest has its own. It is back when another is chosen.
-  await expect(page.getByTestId('pointer')).toHaveCount(0)
+  await expect(page.getByTestId('pointer')).toBeHidden()
   await other.click()
   await expect(page.getByTestId('pointer')).toBeVisible()
   await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Short e, i, o and u.', 'bug'])
@@ -177,4 +177,18 @@ test('the app opens and changes screens when the browser loses the messages a pa
   await page.goto('/#/story/the-cake')
   await page.getByRole('button', { name: 'Read by myself' }).click()
   await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible()
+})
+
+test('the arrow dips when a screen opens, and not when the device is turned', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  const moving = () => page.evaluate(() => document.getAnimations().filter(({ effect }) => (effect as KeyframeEffect).target?.closest('.pointer')).length)
+  await expect.poll(moving).toBeGreaterThan(0)
+  await expect.poll(moving).toBe(0)
+  const pointer = page.getByTestId('pointer')
+  const before = await pointer.boundingBox()
+  const { width, height } = page.viewportSize()!
+  await page.setViewportSize({ width: height, height: width })
+  await expect.poll(() => pointer.boundingBox()).not.toEqual(before)
+  expect(await moving()).toBe(0)
 })

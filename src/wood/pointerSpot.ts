@@ -1,15 +1,18 @@
 import type { ClearingId, Pattern, PatternId } from '../content/types'
 import type { Catalog, Suggestion } from '../record'
 
-/** What the pointer points at: a nest, a clearing's pond, the treehouse, or the tiles of the mix. */
+/** What the pointer points at: a nest, a clearing's pond, the treehouse, the tiles of the mix, or the arch to the letter garden. */
 export type PointerSpot =
   | { in: ClearingId; by: PatternId }
   /** `pattern` is the one the suggested sentence belongs to. */
   | { in: ClearingId; by: 'pond'; pattern: PatternId }
   | { in: 'treehouse' }
   | { in: 'mix' }
-  /** By the arch, for a child whose next lesson is in the letter garden. */
+  /** The arch, for a child whose next lesson is in the letter garden. */
   | { in: 'letter-garden' }
+
+/** One name for each target, so that the arrow can tell a new one from the same one. */
+export const nameOfSpot = (spot: PointerSpot): string => ('by' in spot ? `${spot.in}/${spot.by}` : spot.in)
 
 export function pointerSpot(
   suggestion: Suggestion | undefined,

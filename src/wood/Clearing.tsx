@@ -8,7 +8,7 @@ import { sayLine, sayWord } from '../voice/speech'
 import { hush, say } from '../voice/voice'
 import { Pointer } from './Pointer'
 import { pointAtNest, pointAtPond, pointAtWayOut } from './pointing'
-import type { PointerSpot } from './pointerSpot'
+import { nameOfSpot, type PointerSpot } from './pointerSpot'
 import { HEIGHT, insideClearing, WAY_OUT_REACHES } from './layout'
 import { creatureTop, GoArt, InsideArt, NestArt, PondArt, TileArt } from './pictures'
 import { Tap } from './Tap'
@@ -61,6 +61,7 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, p
   // When the suggestion is somewhere else, it points at the way out.
   const at =
     pointer?.in !== clearing ? pointAtWayOut(pixel) : nest ? pointAtNest(nests, nestAt, size, creatureTop(nest.id, stages.get(nest.id)!), top) : pointAtPond(pond, size)
+  const target = pointer?.in === clearing ? nameOfSpot(pointer) : 'way out'
   // A nest that is chosen has an arrow of its own.
   const found = nest !== undefined && nest.id === chosen
 
@@ -93,7 +94,9 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, p
           <PondArt lilies={lilies} />
         </Tap>
       </svg>
-      {pointer && !found && <Pointer screen={clearing} at={at} width={width} byWayOut={pointer.in !== clearing} />}
+      {pointer && (
+        <Pointer key={target} screen={`${childId}/${clearing}`} target={target} at={at} width={width} byWayOut={pointer.in !== clearing} hidden={found} />
+      )}
     </main>
   )
 }

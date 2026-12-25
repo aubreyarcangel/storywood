@@ -8,6 +8,8 @@ export interface Pointer extends Point {
   turn: number
 }
 
+type Wood = Pick<WholeWood, 'radius' | 'spots' | 'width'>
+
 /** The arrow's own shape at size 1, pointing down. Its tip is in the middle of the bottom. */
 export const POINTER = { width: 112, length: 132 }
 
@@ -34,14 +36,23 @@ export interface SeatedNest {
 }
 
 /** How far a clearing's nests reach below its middle, for a clearing half as wide as 1. */
-const NESTS_BELOW = 0.32
+const NESTS_BELOW = 0.3
+
+/** Where the nests of the clearings above end that an arrow of this size over this place could reach. One whose middle is lower than `under` is beside it. */
+const nestsOver = (over: number, under: number, size: number, { radius, spots }: Wood): number =>
+  Math.max(
+    0,
+    ...[...spots].flatMap(([spot, { x, y }]) =>
+      spot !== 'mix' && spot !== 'treehouse' && y < under && Math.abs(x - over) < radius * 0.98 + (POINTER.width / 2) * size ? [y + radius * NESTS_BELOW] : [],
+    ),
+  )
 
 /**
  * Points at a clearing from above, over the suggested nest and at the top of the creatures there. `nests` are all of the clearing's, and `at` is
  * the one. Where there is too little room above, it points at the clearing's side, or on a tall screen, where another clearing is there, a
- * little lower. `top` is how far down the buttons at the top reach.
+ * little lower. It moves aside for the `arch`. `top` is how far down the buttons at the top reach.
  */
-export function pointAtClearing(spot: Spot, at: number, nests: readonly SeatedNest[], { radius, spots, width }: Pick<WholeWood, 'radius' | 'spots' | 'width'>, top: number): Pointer {
+export function pointAtClearing(spot: Spot, at: number, nests: readonly SeatedNest[], { radius, spots, width }: Wood, top: number, arch?: Arch): Pointer {
   const { x, y } = spots.get(spot)!
   const scale = radius / 190
   const usual = isTall(width) ? 0.72 : 0.95
@@ -49,33 +60,54 @@ export function pointAtClearing(spot: Spot, at: number, nests: readonly SeatedNe
   // The arrow's head is this wide, so a creature this near would be under it.
   const near = nests.filter((nest) => Math.abs(nest.x - at) * scale < (POINTER.width * usual) / 2)
   const tip = y + Math.min(-70, ...near.map((nest) => nest.top)) * scale
-  const above = [...spots].filter(([, other]) => other.y < y && Math.abs(other.x - over) < radius).map(([, other]) => other.y + radius * NESTS_BELOW)
-  const roof = Math.max(top, ...above)
+  const roof = Math.max(top, nestsOver(over, y - radius * 0.7, usual, { radius, spots, width }))
   const size = Math.min(usual, (tip - roof) / POINTER.length)
-  // A clearing's first nests are close to the edge of a phone.
-  const onScreen = (half: number) => Math.min(width - half, Math.max(half, over))
-  if (size >= SMALLEST) return { x: onScreen((POINTER.width / 2) * size), y: tip, size, turn: 0 }
-  if (isTall(width)) return { x: onScreen((POINTER.width / 2) * SMALLEST), y: roof + SMALLEST * POINTER.length, size: SMALLEST, turn: 0 }
+  const low = isTall(width) && size < SMALLEST
+  if (size >= SMALLEST || low) {
+    const pointer = low ? { y: roof + SMALLEST * POINTER.length, size: SMALLEST, turn: 0 } : { y: tip, size, turn: 0 }
+    const half = (POINTER.width / 2) * pointer.size
+    // A clearing's first nests are close to the edge of a phone.
+    let [least, most] = [half, width - half]
+    if (arch && pointer.y > arch.y - ARCH.top * arch.size && pointer.y - POINTER.length * pointer.size < arch.y + ARCH.foot * arch.size) {
+      if (x < arch.x) most = arch.x - (ARCH.width / 2) * arch.size - half
+      else least = arch.x + (ARCH.width / 2) * arch.size + half
+    }
+    return { ...pointer, x: Math.min(most, Math.max(least, over)) }
+  }
   // On the side with more room, which is where the middle of the wood is.
   const side = x < width / 2 ? 1 : -1
   return { x: x + side * radius * 1.12, y, size: usual, turn: side * 90 }
 }
 
 /** Points at the treehouse, from above, or from the side on a tall screen, where the buttons are close above it. */
-export function pointAtTreehouse({ radius, spots, width }: Pick<WholeWood, 'radius' | 'spots' | 'width'>): Pointer {
+export function pointAtTreehouse(wood: Wood): Pointer {
+  const { radius, spots, width } = wood
   const { x, y } = spots.get('treehouse')!
-  return isTall(width) ? { x: x + radius * 0.5, y: y - radius * 0.12, size: 0.62, turn: 90 } : { x, y: y - radius * 0.95, size: 0.9, turn: 0 }
+  if (isTall(width)) return { x: x + radius * 0.5, y: y - radius * 0.12, size: 0.62, turn: 90 }
+  const tip = y - radius * 0.95
+  return { x, y: tip, size: Math.min(0.9, (tip - nestsOver(x, y - radius * 0.7, 0.9, wood)) / POINTER.length), turn: 0 }
 }
 
-/** Points at the tiles of the mix, from above. On a tall screen a clearing is close above them. */
-export function pointAtMix({ radius, spots, width }: Pick<WholeWood, 'radius' | 'spots' | 'width'>): Pointer {
-  const { x, y } = spots.get('mix')!
-  const tall = isTall(width)
-  return { x, y: y - (MIX.height / 2 - 14) * mixSize(radius, tall), size: tall ? SMALLEST : 0.8, turn: 0 }
+/** Points at the tiles of the mix, from above. On a tall screen a clearing is close above them, so there its tip may reach over the middle tile. */
+export function pointAtMix(wood: Wood): Pointer {
+  const { x, y } = wood.spots.get('mix')!
+  const tall = isTall(wood.width)
+  const size = tall ? SMALLEST : 0.8
+  const above = y - (MIX.height / 2 - 14) * mixSize(wood.radius, tall)
+  return { x, y: Math.max(above, nestsOver(x, y - wood.radius * 0.7, size, wood) + POINTER.length * size), size, turn: 0 }
 }
 
-/** Points at the arch to the letter garden, from above. */
-export const pointAtArch = ({ x, y, size }: Arch, tall: boolean): Pointer => ({ x, y: y - ARCH.top * size - 4, size: tall ? SMALLEST : 0.8, turn: 0 })
+/**
+ * Points at the arch to the letter garden from above. On a tall screen a clearing may be close above it. Then it points from the side, or, where
+ * the tiles of the mix are there, its tip reaches over the arch's flowers.
+ */
+export function pointAtArch({ x, y, size }: Arch, wood: Wood): Pointer {
+  const above = { x, y: y - ARCH.top * size - 10, size: isTall(wood.width) ? SMALLEST : 0.8, turn: 0 }
+  const lowest = nestsOver(x, above.y - wood.radius * 0.35, above.size, wood) + POINTER.length * above.size
+  if (above.y >= lowest) return above
+  if (wood.spots.has('mix')) return { ...above, y: lowest }
+  return { x: x + (ARCH.width / 2) * size + 6, y, size: 0.62, turn: 90 }
+}
 
 /** How far a nest's sign reaches below the nest's place, at size 1. */
 const SIGN_FOOT = 124

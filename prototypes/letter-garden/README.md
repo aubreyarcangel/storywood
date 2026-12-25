@@ -4,7 +4,7 @@ Shows where lessons on letter sounds (issue 37) could live. Throwaway: nothing h
 Run `npm run dev` and open `/prototypes/letter-garden/`. The screens are listed at the top of `main.tsx`.
 
 **The idea.** Twelve nests, two letters each, in a garden of their own. An open arch joins it to the wood. A child who is only learning letters opens the app in
-the garden. When its last egg hatches, the lantern goes through the arch and stands by *short a*. A child who reads never sees the garden or the arch.
+the garden. When its last egg hatches, the arrow goes through the arch and points at *short a*. A child who reads never sees the garden or the arch.
 
 **Getting there.** The name screen asks the grown-up whether the child reads short words, in place of the Start button, so nobody taps more than today.
 

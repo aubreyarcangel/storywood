@@ -5,7 +5,7 @@ import { type Catalog, type Day, type PondView, type ReadingRecord, mixFor, view
 import { mixLines, placeNames } from '../content/lines'
 import { clearingsIn } from './clearings'
 import { Pointer } from './Pointer'
-import type { PointerSpot } from './pointerSpot'
+import { nameOfSpot, type PointerSpot } from './pointerSpot'
 import { buttonsEnd, pointAtArch, pointAtClearing, pointAtMix, pointAtTreehouse } from './pointing'
 import { ARCH, archFinger, archIn, HEIGHT, isCrowded, isTall, mixSize, needsFullWood, type Point, seatsFromAbove, treesBeside, wholeWood } from './layout'
 import { ArchArt, creatureTop, fetchAhead, GroundArt, MatArt, MixArt, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from './pictures'
@@ -14,6 +14,7 @@ import { useWidth } from './useWidth'
 import './wood.css'
 
 interface WoodProps {
+  childId: string
   /** The patterns whose grades are on. */
   patterns: readonly Pattern[]
   /** Every pattern there is. They decide the wood's shape, so that nothing moves when a grade is turned off. */
@@ -29,7 +30,7 @@ interface WoodProps {
 }
 
 /** The whole wood on one screen. The treehouse is there when it has stories. */
-export function Wood({ patterns, all, catalog, record, pondIn, today, pointer, arch, onGo }: WoodProps) {
+export function Wood({ childId, patterns, all, catalog, record, pondIn, today, pointer, arch, onGo }: WoodProps) {
   const width = useWidth()
   const tall = isTall(width)
   const clearings = useMemo(() => clearingsIn(patterns), [patterns])
@@ -59,7 +60,7 @@ export function Wood({ patterns, all, catalog, record, pondIn, today, pointer, a
   function pointsAt() {
     const wood = { radius, spots, width }
     if (!pointer) return undefined
-    if (pointer.in === 'letter-garden') return archAt && pointAtArch(archAt, tall)
+    if (pointer.in === 'letter-garden') return archAt && pointAtArch(archAt, wood)
     if (!spots.has(pointer.in)) return undefined
     if (pointer.in === 'treehouse') return pointAtTreehouse(wood)
     if (pointer.in === 'mix') return pointAtMix(wood)
@@ -69,7 +70,7 @@ export function Wood({ patterns, all, catalog, record, pondIn, today, pointer, a
     })
     // Over the nest, or over the middle when it is the pond that is suggested.
     const over = nests.find(({ id }) => id === pointer.by)?.x ?? 0
-    return pointAtClearing(pointer.in, over, nests, wood, buttonsEnd(innerHeight))
+    return pointAtClearing(pointer.in, over, nests, wood, buttonsEnd(innerHeight), archAt)
   }
   const at = pointsAt()
 
@@ -157,7 +158,7 @@ export function Wood({ patterns, all, catalog, record, pondIn, today, pointer, a
         <path d={path} className="wood-stitches" />
         {standing.map(({ art }) => art)}
       </svg>
-      {at && <Pointer screen="wood" at={at} width={width} />}
+      {at && pointer && <Pointer key={nameOfSpot(pointer)} screen={`${childId}/wood`} target={nameOfSpot(pointer)} at={at} width={width} />}
     </main>
   )
 }

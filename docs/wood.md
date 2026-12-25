@@ -27,7 +27,7 @@ long wood dragged sideways, where far places are off screen.
 - For a child who learns letters, an arch to the letter garden stands to the right of the first clearing (`docs/letter-lessons.md`).
 - When the wood or a clearing opens, the pointer dips twice and is then still. When the suggestion has changed, it travels to its new place first. That is the only thing in the wood that moves by itself, and it stays still for a child whose device asks for less motion.
 - The pointer was a small lantern until the owner found it too subtle, and chose the arrow and ring from four mock-ups (2026-12-25). The others were dimming everything else, a card with
-  the next lesson, and an animal holding the lantern. `src/wood/pointing.ts` decides where it points and how big it is, and it never covers the face of a creature.
+  the next lesson, and an animal holding the lantern. `src/wood/pointing.ts` decides where it points and how big it is, and inside a clearing it never covers the face of a creature.
 - Nothing is grayed out, crossed out or locked. An egg looks as inviting as a creature.
 - Each clearing has its own trees and color, so a child who cannot read its tiles can still find it again.
 - Every egg is different, and so is every tile's picture within a clearing, so a child can tell the nests in a clearing apart before any egg hatches. See "Telling nests apart".

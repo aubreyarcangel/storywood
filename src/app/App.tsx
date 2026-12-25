@@ -158,7 +158,7 @@ export function App() {
   }
   return (
     <>
-      <Wood pondIn={pondIn} patterns={shown} all={patterns} catalog={catalog} record={record} today={today} pointer={pointer} arch={hasGarden ? gardenLines : undefined} onGo={go} />
+      <Wood childId={child.id} pondIn={pondIn} patterns={shown} all={patterns} catalog={catalog} record={record} today={today} pointer={pointer} arch={hasGarden ? gardenLines : undefined} onGo={go} />
       <GradeButtons
         key={child.id}
         patterns={patterns}
