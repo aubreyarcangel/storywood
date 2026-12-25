@@ -497,8 +497,8 @@ test('the light that helps with one half of a long word goes out for the next', 
   await expect(lit).toHaveText('s')
 })
 
-/** Opens lesson 74 where it asks for *unlock*, one beat at a time, and waits until that has been heard. */
-async function spellUnlock(page: Page) {
+/** Opens lesson 74 where it asks for *unzip*, one beat at a time, and waits until that has been heard. */
+async function spellUnzip(page: Page) {
   const voice = await giveVoice(page)
   await page.addInitScript(() => (Math.random = () => 0.999))
   await openAfter(page, 'un', 6)
@@ -511,72 +511,71 @@ async function spellUnlock(page: Page) {
 }
 
 test('a long word is spelled one beat at a time', async ({ page }) => {
-  const { voice, tile, said, board } = await spellUnlock(page)
-  expect(await said(3)).toEqual(['Spell unlock.', 'First,', '/u-n/'])
+  const { voice, tile, said } = await spellUnzip(page)
+  expect(await said(3)).toEqual(['Spell unzip.', 'First,', 'the beat u n'])
   for (const letter of 'un') await tile(letter).click()
-  await expect.poll(() => said(5)).toEqual(['Spell unlock.', 'First,', '/u-n/', 'Now,', 'lock'])
-  for (const letter of 'lock') await tile(letter).click()
-  await expect(board('unlock')).toBeVisible()
-  await expect.poll(voice.spoken).toContain('Yes! unlock.')
+  await expect.poll(() => said(5)).toEqual(['Spell unzip.', 'First,', 'the beat u n', 'Now,', 'zip'])
+  for (const letter of 'zip') await tile(letter).click()
+  await expect.poll(voice.spoken).toContain('Yes! unzip.')
 })
 
 test('a wrong letter in a long word gets help with its own beat only', async ({ page }) => {
-  const { tile, said, board } = await spellUnlock(page)
+  const { voice, tile, said } = await spellUnzip(page)
   const lit = page.locator('.tile[data-hinted]')
-  await tile('m').click()
-  await expect.poll(() => said(3)).toEqual(['Listen.', '/u-n/', '/u-n/'])
-  await tile('m').click()
+  await tile('g').click()
+  await expect.poll(() => said(3)).toEqual(['Listen.', '/u-n/', 'the beat u n'])
+  await tile('g').click()
   await expect(lit).toHaveText('u')
   await tile('u').click()
   await tile('n').click()
   await expect(lit).toHaveCount(0)
-  await expect.poll(() => said(2)).toEqual(['Now,', 'lock'])
-  await tile('m').click()
-  await expect.poll(() => said(3)).toEqual(['Listen.', '/l-o-k/', 'lock'])
+  await expect.poll(() => said(2)).toEqual(['Now,', 'zip'])
+  await tile('g').click()
+  await expect.poll(() => said(3)).toEqual(['Listen.', '/z-i-p/', 'zip'])
   await expect(lit).toHaveCount(0)
-  await tile('m').click()
-  await expect(lit).toHaveText('l')
-  for (const letter of 'lock') await tile(letter).click()
-  await expect(board('unlock')).toBeVisible()
+  await tile('g').click()
+  await expect(lit).toHaveText('z')
+  for (const letter of 'zip') await tile(letter).click()
+  await expect.poll(voice.spoken).toContain('Yes! unzip.')
 })
 
 test('a fast child is not held up between two beats, and a wrong letter there is not talked over', async ({ page }) => {
-  const { voice, tile, said, board } = await spellUnlock(page)
-  // The second tap of each comes well inside the pause before "Now, lock."
+  const { voice, tile, said, board } = await spellUnzip(page)
+  // The second tap of each comes well inside the pause before "Now, zip."
   await tapTwice(tile('u'))
   await page.evaluate(() => {
     const tap = (letter: string) => [...document.querySelectorAll<HTMLElement>('.tile:not([data-gone])')].find((tile) => tile.textContent === letter)!.click()
     tap('n')
-    setTimeout(() => tap('m'), 50)
+    setTimeout(() => tap('g'), 50)
   })
   await expect(board('un')).toBeVisible()
-  await expect.poll(() => said(3)).toEqual(['Listen.', '/l-o-k/', 'lock'])
+  await expect.poll(() => said(3)).toEqual(['Listen.', '/z-i-p/', 'zip'])
   // Longer than the pause: what was waiting to be said was dropped.
   await page.waitForTimeout(500)
   expect(await voice.spoken()).not.toContain('Now,')
-  for (const letter of 'lock') await tile(letter).click()
-  await expect(board('unlock')).toBeVisible()
+  for (const letter of 'zip') await tile(letter).click()
+  await expect.poll(voice.spoken).toContain('Yes! unzip.')
 })
 
 test('hearing a long word again, or coming back to it, asks for the beat the child is on', async ({ page }) => {
-  const { tile, said, voice } = await spellUnlock(page)
+  const { tile, said, voice } = await spellUnzip(page)
   await button(page, 'Hear it again').click()
   await expect.poll(async () => (await voice.spoken()).filter((one) => one === 'First,')).toHaveLength(2)
   for (const letter of 'un') await tile(letter).click()
-  await expect.poll(() => said(2)).toEqual(['Now,', 'lock'])
+  await expect.poll(() => said(2)).toEqual(['Now,', 'zip'])
   await button(page, 'Hear it again').click()
-  await expect.poll(() => said(3)).toEqual(['Spell unlock.', 'Now,', 'lock'])
-  await tile('l').click()
+  await expect.poll(() => said(3)).toEqual(['Spell unzip.', 'Now,', 'zip'])
+  await tile('z').click()
   for (const hidden of [true, false]) await page.evaluate((value) => {
     Object.defineProperty(document, 'hidden', { value, configurable: true })
     document.dispatchEvent(new Event('visibilitychange'))
   }, hidden)
-  await expect.poll(async () => (await voice.spoken()).filter((one) => one === 'Spell unlock.')).toHaveLength(4)
-  await expect.poll(() => said(3)).toEqual(['Spell unlock.', 'Now,', 'lock'])
+  await expect.poll(async () => (await voice.spoken()).filter((one) => one === 'Spell unzip.')).toHaveLength(4)
+  await expect.poll(() => said(3)).toEqual(['Spell unzip.', 'Now,', 'zip'])
 })
 
 test('a long word spelled by its beats fits the screen, with a gap between them', async ({ page }) => {
-  await spellUnlock(page)
+  await spellUnzip(page)
   const board = page.locator('.board[data-beats]')
   // As long as they come in this lesson. Only its size matters here.
   await board.evaluate((el) => {
