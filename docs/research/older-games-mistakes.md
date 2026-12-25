@@ -143,7 +143,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | *Cook* got the long oo of *moon* to keep it from sounding rude, and *age* sounded like a robot. Software heard both right | `pronounce.test.ts` for the oo; voice, "Checking" |
 | "This is s." was heard as a rude word | `pronounce.test.ts` |
 | g and d alone were heard as other letters, and b, d and g had too much "uh" after them | voice, "Checking" 4 |
-| r, l and z alone sounded like a robot, though they were measured as clear | voice, "Checking" 4: play a lone sound to a person |
+| r, l and z alone sounded like a robot, though they were measured as clear | the voice holds them itself now (`HELD_BY_VOICE`); voice, "Checking" 4: play a lone sound to a person |
 
 ### iPad
 

@@ -7,6 +7,7 @@ import { Letters } from '../../ui/Letters'
 import { usePrompt } from '../../ui/usePrompt'
 import { useSoundOut } from '../../ui/useSoundOut'
 import { sayLine, sayWord } from '../../voice/speech'
+import { say } from '../../voice/voice'
 import { pieceNamed } from '../pieces/pieces'
 import { sayYes } from '../questions/sayYes'
 import type { QuestionProps } from '../questions/types'
@@ -22,16 +23,15 @@ export function PictureQuestion(props: Props) {
 }
 
 function NamePicture({ pictures, at, onNamed }: { pictures: readonly Word[]; at: number; onNamed: () => void }) {
-  const { heard, unheard } = usePrompt([sayWord(pictures[at]!)])
-  // With no sound it still goes on, and the question then waits to be heard.
-  const done = heard || unheard
+  const { heard, unheard, ask } = usePrompt([sayWord(pictures[at]!)])
   useEffect(() => {
-    if (done) onNamed()
+    if (heard) onNamed()
     // Once, when it has been said. `onNamed` is new each time this renders.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [done])
+  }, [heard])
   return (
     <div className="question naming">
+      <HearButton onHear={ask} unheard={unheard} />
       <div className="letter-choices" data-count={pictures.length}>
         {pictures.map(({ text }, i) => (
           <div key={text} className="word-card picture-card" data-hinted={i === at || undefined}>
@@ -49,15 +49,19 @@ function ReadAndChoose({ word, pictures, onAnswer, onSolved, onDone }: Props) {
   const [found, setFound] = useState(false)
   const { sounding, soundOut, settle } = useSoundOut()
   const { heard, unheard, ask } = usePrompt([sayLine(letterLines.read)], found)
-  const missed = wrong.length > 0
+  // The right picture lights up only when its word comes, and not while the wrong one is named.
+  const [shown, setShown] = useState(false)
 
   async function choose(choice: Word, card: Element) {
     if (!heard || found) return
     const right = choice.text === word.text
-    if (!missed) onAnswer?.(right ? 'right' : 'missed')
+    if (wrong.length === 0) onAnswer?.(right ? 'right' : 'missed')
     if (!right) {
       setWrong([...wrong, choice.text])
-      await soundOut(word, [sayLine(line('pairMiss', choice))])
+      settle()
+      if ((await say(sayLine(line('pairMiss', choice)))) === 'cut') return
+      setShown(true)
+      await soundOut(word)
       return
     }
     setFound(true)
@@ -86,7 +90,7 @@ function ReadAndChoose({ word, pictures, onAnswer, onSolved, onDone }: Props) {
             aria-label={choice.text}
             data-found={(found && choice.text === word.text) || undefined}
             data-wrong={wrong.includes(choice.text) || undefined}
-            data-hinted={(missed && !found && choice.text === word.text) || undefined}
+            data-hinted={(shown && !found && choice.text === word.text) || undefined}
             aria-disabled={!heard}
             onClick={({ currentTarget }) => void choose(choice, currentTarget)}
           >

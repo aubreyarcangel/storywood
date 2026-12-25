@@ -8,12 +8,13 @@ import { tapEverythingTwice } from './tapTwice'
 const STARTS: Record<string, string> = { sock: 's', tent: 't', moon: 'm', seal: 's', turtle: 't' }
 
 /** Plays the lesson on s and t by listening, and misses each question first if told to. */
-async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss = false, look }: { miss?: boolean; look?: (name: string) => Promise<void> } = {}) {
+async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss = false, until, look }: { miss?: boolean; until?: string; look?: (name: string) => Promise<void> } = {}) {
   const screen = page.locator('.question')
   const praised = async () => (await spoken()).filter((said) => said.startsWith('Yes!')).length
   let answered = 0
   for (let turn = 0; turn < 60; turn++) {
     if (await screen.locator('.done').isVisible()) return
+    if (until && (await page.locator(until).isVisible())) return
     await arrived(page)
     if (await screen.locator('.meet-letter').isVisible()) {
       const letter = (await screen.locator('.letter-card').textContent())!
@@ -108,6 +109,56 @@ test('a letter that is missed is shown, said, and asked once more', async ({ pag
   // Two, four and five questions, and each twice.
   expect(said.filter((one) => one === 'Tap the letter that says')).toHaveLength(12)
   expect(said.filter((one) => one.startsWith('What sound'))).toHaveLength(10)
+  // The word to read is one question by itself, so it would come back right after its answer.
+  expect(said.filter((one) => one === 'Read the word. Then tap its picture.')).toHaveLength(1)
+})
+
+test('the right letter lights up only when its own sound comes', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/letters/s-t')
+  await expect(page.locator('.letter-card').first()).toHaveAttribute('aria-disabled', 'false')
+  await arrived(page)
+  await voice.hold(true)
+  await button(page, 'a').click()
+  await expect(page.locator('[data-wrong]')).toHaveCount(1)
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('That one says')
+  await expect(page.locator('[data-hinted]')).toHaveCount(0)
+  await voice.hold(false)
+  await expect(page.locator('[data-hinted]')).toHaveText('m')
+})
+
+test('every picture is named, even if the iPad is locked partway', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.addInitScript(() => {
+    let hidden = false
+    Object.defineProperty(document, 'hidden', { get: () => hidden })
+    Object.assign(window, { lock: (on: boolean) => { hidden = on; document.dispatchEvent(new Event('visibilitychange')) } })
+  })
+  const lock = (on: boolean) => page.evaluate((on) => (window as unknown as { lock(on: boolean): void }).lock(on), on)
+  await page.addInitScript(() => Object.assign((window as unknown as { fakeVoice: object }).fakeVoice, { holdOn: 'mat' }))
+  await page.goto('/#/letters/s-t')
+  await playLetters(page, voice.spoken, { until: '.naming' })
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('mat')
+  await lock(true)
+  await page.waitForTimeout(100)
+  await expect(page.locator('.naming')).toBeVisible()
+  await voice.holdOn('')
+  await lock(false)
+  await expect.poll(async () => (await voice.spoken()).join(' ')).toContain('mat mat hat Read the word.')
+})
+
+for (const [name, size] of [['a phone on its side', { width: 844, height: 390 }], ['a small phone', { width: 375, height: 553 }]] as const) test(`the lesson fits ${name}`, async ({ page }, info) => {
+  test.skip(!info.project.name.startsWith('phone'), 'The size is set here, so once in each engine is enough')
+  await page.setViewportSize(size)
+  const voice = await giveVoice(page)
+  await page.goto('/#/letters/s-t')
+  await playLetters(page, voice.spoken, {
+    look: async (name) => {
+      if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${size.width}-${name}.png` })
+      const high = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
+      expect(high, `${name} has to be scrolled`).toBeLessThanOrEqual(0)
+    },
+  })
 })
 
 test('a child who taps everything twice gets through the lesson on s and t', async ({ page }) => {
