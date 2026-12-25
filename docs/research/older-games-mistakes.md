@@ -192,3 +192,5 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Eyes were lost and scraps were left inside rackets and fences when pictures were cut out | content 5 |
 | A test of double taps sent the second one over a second late on a busy machine, and failed now and then | `e2e/tapTwice.ts` counts the time inside the page |
 | Pages were nearly white and the bars around them pale blue, too bright to read from in the evening | `expectReadable` in `e2e/readable.ts`, on every screen the tests visit; `felt.test.ts` |
+| On the dark evening page, black animals and things nearly vanished | cut-out pictures sit on a middle color; `felt.test.ts` |
+| A letter fading from dark to lit passed through its own color and was gone for a moment | `expectReadable` in `pattern.spec.ts` |

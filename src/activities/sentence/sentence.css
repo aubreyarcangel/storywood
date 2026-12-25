@@ -43,13 +43,13 @@
 }
 
 .sentence-activity .ask {
-  color: var(--ink);
+  color: var(--on-dark);
 }
 
 .sentence-activity .quiet-button {
   background: var(--felt);
   box-shadow: var(--lift);
-  color: var(--ink);
+  color: var(--on-paper);
 }
 
 .read-and-choose,
@@ -97,6 +97,7 @@
 .sentence-line .is-glowing .sounded-word {
   border-radius: 0.15em;
   background: var(--lantern-on-paper);
+  color: var(--ink);
 }
 
 .pictures {
@@ -130,9 +131,9 @@
   aspect-ratio: 1;
   container-type: size;
   border-radius: 1.25rem;
-  background: var(--felt);
+  background: var(--picture-card);
   box-shadow: var(--lift);
-  color: var(--ink);
+  color: var(--on-paper);
 }
 
 .picture {
@@ -285,6 +286,7 @@
 
 .blank.is-asked {
   background: var(--lantern-on-paper);
+  color: var(--ink);
 }
 
 .change-button {
@@ -293,7 +295,7 @@
   border: 0;
   border-radius: 1.375rem;
   background: var(--water);
-  color: var(--ink);
+  color: var(--on-dark);
   font-size: 1.125rem;
 }
 
@@ -399,7 +401,7 @@
   top: calc(var(--side) * 0.4);
   padding: calc(var(--side) * 0.03);
   border-radius: 50%;
-  background: var(--paper);
+  background: var(--picture-card);
   font-size: calc(var(--side) * 0.3);
 }
 
@@ -502,7 +504,7 @@
 .placed-word {
   background: var(--felt);
   box-shadow: 0 1px 1px rgb(20 30 20 / 30%), 0 3px 5px rgb(20 30 20 / 25%);
-  color: var(--ink);
+  color: var(--on-paper);
 }
 
 .placed-word[data-wrong] {

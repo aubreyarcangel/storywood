@@ -40,7 +40,7 @@
   width: min(18rem, 80vw);
   min-height: 3.5rem;
   padding: 0 1rem;
-  border: 2px solid var(--ink-soft);
+  border: 2px solid var(--paper-line);
   border-radius: 0.75rem;
   background: var(--paper);
   color: inherit;
@@ -56,7 +56,7 @@
 }
 
 .file-button:focus-within {
-  outline: 4px solid var(--wood-deep);
+  outline: 4px solid var(--lantern);
   outline-offset: 3px;
 }
 
@@ -133,6 +133,7 @@
   border-bottom: 3px solid var(--tile-edge);
   border-radius: 0.625rem;
   background: var(--tile);
+  color: var(--ink);
   text-align: center;
   white-space: nowrap;
 }
@@ -141,10 +142,10 @@
   max-width: 42rem;
   margin: 0;
   padding: 1rem 1.25rem;
-  border: 2px solid var(--pattern);
+  border: 2px solid var(--pattern-on-paper);
   border-radius: 1rem;
   background: var(--paper);
-  color: var(--ink);
+  color: var(--on-paper);
 }
 
 .who-is-reading {

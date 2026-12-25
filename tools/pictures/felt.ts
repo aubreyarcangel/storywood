@@ -19,7 +19,7 @@ if (!paper) throw new Error('base.css does not give --paper as six digits')
 const FELTS = {
   paper: { color: paper.slice(1).map((two) => parseInt(two, 16)), strength: 0.45 },
   spruce: { color: [31, 74, 61], strength: 0.8 },
-  water: { color: [143, 195, 228], strength: 0.5 },
+  water: { color: [45, 90, 114], strength: 0.5 },
 }
 
 /** How much lighter or darker the fibers are than the felt around them. */
@@ -56,4 +56,4 @@ for (const [name, { color, strength }] of Object.entries(FELTS)) {
   await sharp(pixels, { raw: { width: SIZE, height: SIZE, channels: 3 } }).webp({ quality: 82 }).toFile(`${TO}/felt-${name}.webp`)
 }
 await writeFile(`${TO}/thread-gold.svg`, thread('#e8b03a', '#a97418'))
-await writeFile(`${TO}/thread-green.svg`, thread('#23683f', '#123d24'))
+await writeFile(`${TO}/thread-green.svg`, thread('#7fce98', '#2f7a4a'))

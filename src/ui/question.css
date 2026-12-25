@@ -88,7 +88,8 @@
 
 .big-button.quiet {
   background: var(--felt);
-  border: 3px solid var(--wood-mid);
+  border: 3px solid var(--paper-line);
+  color: var(--on-paper);
 }
 
 .big-button:disabled {
@@ -111,7 +112,7 @@
   border-radius: var(--card-corner);
   background: var(--felt);
   box-shadow: var(--lift);
-  color: var(--ink);
+  color: var(--on-paper);
 }
 
 .word-card::after,
@@ -136,7 +137,7 @@
 .lesson-word[data-tapped],
 .read-word[data-read] {
   --thread: url('./pictures/thread-green.svg');
-  box-shadow: inset 0 0 0 5px var(--right), var(--lift);
+  box-shadow: inset 0 0 0 5px var(--right-on-paper), var(--lift);
 }
 
 .word-card[data-hinted],
@@ -248,7 +249,7 @@
   border-radius: 0.16em;
   background: var(--felt);
   box-shadow: 0 1px 1px rgb(20 30 20 / 30%), 0 3px 5px rgb(20 30 20 / 25%);
-  color: var(--ink);
+  color: var(--on-paper);
 }
 
 .board-letter.slot:not([data-filled]) {
@@ -279,14 +280,13 @@
 .board-letter[data-hinted],
 .board-letter[data-sounding] {
   background: var(--lantern-on-paper);
+  color: var(--ink);
 }
 
 /* A long word that comes apart. The place between two letters is narrow, so it can be tapped up to the middle of the letter on each side. */
 .comes-apart .board-letter {
   position: relative;
-  transition:
-    margin 320ms ease-out,
-    background-color 120ms;
+  transition: margin 320ms ease-out;
 }
 
 .comes-apart[data-made] .board-letter[data-second] {
@@ -327,7 +327,7 @@
 }
 
 .board-letter[data-lit] {
-  color: var(--pattern);
+  color: var(--pattern-on-paper);
 }
 
 /* A tile on the board, to be taken off, is as big as the letters beside it. */
@@ -433,7 +433,7 @@ button.board-letter::after {
 .pattern-letters {
   margin: 0;
   padding: 0.12em 0.45em 0.28em;
-  color: var(--pattern);
+  color: var(--pattern-on-paper);
   /* A long name, such as old ild ind, is smaller so that it stays on one line. */
   font-size: min(clamp(3.5rem, min(17vw, 20vh), 8rem), 88vw / (var(--letters) * 0.5 + 0.9));
   font-weight: 700;
@@ -579,7 +579,7 @@ button.board-letter::after {
 
 .tricky-word [data-odd],
 .rule-breakers [data-odd] {
-  color: var(--pattern);
+  color: var(--pattern-on-paper);
 }
 
 .sentence {
@@ -623,7 +623,7 @@ button.board-letter::after {
   border-radius: 1.25rem;
   background: var(--felt);
   box-shadow: var(--lift);
-  color: var(--ink);
+  color: var(--on-paper);
 }
 
 .end-words .icon {

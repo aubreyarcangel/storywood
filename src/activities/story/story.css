@@ -41,12 +41,13 @@
   padding: 0.5rem 1.75rem;
   border: 0;
   border-radius: 1.25rem;
-  background: var(--paper-deep);
-  color: var(--ink);
+  background: var(--paper-button);
+  color: var(--on-paper);
   font-size: 1.4rem;
 }
 .story .story-button.is-main {
   background: var(--lantern);
+  color: var(--ink);
 }
 .story .story-button.is-small {
   min-height: 3rem;
@@ -55,6 +56,7 @@
 }
 .story .story-button[aria-pressed='true'] {
   background: var(--lantern);
+  color: var(--ink);
 }
 .story .story-button:disabled {
   visibility: hidden;
@@ -83,7 +85,7 @@
   padding: clamp(1rem, 3vw, 2.5rem);
   display: grid;
   background: var(--paper);
-  color: var(--ink);
+  color: var(--on-paper);
 }
 .story-leaf.is-picture {
   border-radius: 0.5rem 0 0 0.5rem;
@@ -121,8 +123,8 @@
   justify-content: center;
   gap: 0.75rem;
   border-radius: 0.25rem;
-  background: var(--paper-deep);
-  color: var(--ink);
+  background: var(--paper-button);
+  color: var(--on-paper);
   animation: story-arrive 500ms ease-out;
 }
 .story-frame.is-empty {
@@ -130,7 +132,7 @@
   background: none;
   border: 3px dashed var(--paper-line);
   text-align: center;
-  color: var(--ink-soft);
+  color: var(--on-paper-soft);
   animation: none;
 }
 .story-thing {
@@ -183,8 +185,8 @@
   width: 4rem;
   height: 4rem;
   border-radius: 50%;
-  background: var(--paper-deep);
-  color: var(--ink);
+  background: var(--paper-button);
+  color: var(--on-paper);
 }
 .story-hear .icon {
   display: block;
@@ -203,8 +205,8 @@
   border: 0;
   aspect-ratio: 1;
   border-radius: 1rem;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--picture-card);
+  color: var(--on-paper);
   font-size: clamp(3.5rem, 10vw, 6.5rem);
   line-height: 1;
 }
@@ -220,7 +222,7 @@
   cursor: default;
 }
 .story .story-choice.is-miss {
-  box-shadow: inset 0 0 0 5px var(--pattern);
+  box-shadow: inset 0 0 0 5px var(--pattern-on-paper);
 }
 .story .story-choice.is-answer {
   box-shadow: 0 0 0 7px var(--lantern);
@@ -242,7 +244,7 @@
   gap: 1rem;
   border-radius: 0.5rem;
   background: var(--paper);
-  color: var(--ink);
+  color: var(--on-paper);
 }
 .story-look-back .story-text {
   font-size: 1.6rem;
@@ -273,7 +275,9 @@
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: var(--tile) url('../../wood/pictures/treehouse-room.webp') center top / cover;
+  background:
+    linear-gradient(var(--scene-shade), var(--scene-shade)),
+    var(--tile) url('../../wood/pictures/treehouse-room.webp') center top / cover;
 }
 .story.treehouse button:focus-visible {
   outline-color: var(--wood-deep);
@@ -313,7 +317,7 @@
   justify-content: space-between;
   border-radius: 0.25rem 0.75rem 0.75rem 0.25rem;
   background: var(--paper);
-  color: var(--ink);
+  color: var(--on-paper);
   text-align: left;
   box-shadow: inset 0.6rem 0 0 var(--lantern);
   padding-left: 1.5rem;
@@ -331,7 +335,7 @@
   }
 }
 .story .shelf-book.is-read {
-  box-shadow: inset 0.6rem 0 0 var(--wood-mid);
+  box-shadow: inset 0.6rem 0 0 var(--right-on-paper);
 }
 .shelf-title {
   font-size: 1.6rem;
