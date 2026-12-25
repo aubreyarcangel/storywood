@@ -15,3 +15,4 @@ Image generation reached its usage limit on page 6 of The Pink Thing. Resume the
 - `stories/the-sticky-key-5.png` — Remove the extra front leg below the key.
 - `stories/the-sticky-key-7.png` — Set the cake house on its maple table.
 - `stories/goose-on-the-roof-9.png` — Give the moose two rounded stitched hooves.
+- `stories/the-big-drawing-2.png` — Keep three standing legs as the fawn lays straw.
