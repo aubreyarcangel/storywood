@@ -24,6 +24,7 @@ long wood dragged sideways, where far places are off screen.
 | Three jumbled **tiles**, *m i x* | mixed questions (`docs/reading-record.md`) | They lie beside the path once three hatched patterns show |
 | The **lantern** | nothing; it marks the suggestion | It stands beside the clearing, and once inside, beside the exact nest or pond. It also stands by the treehouse or the *mix* tiles. If the suggestion is elsewhere, it waits by the way out |
 
+- For a child who learns letters, an arch to the letter garden stands to the right of the first clearing (`docs/letter-lessons.md`).
 - When the suggestion changes, the lantern travels to its new place. That is the only thing in the wood that moves by itself.
 - Nothing is grayed out, crossed out or locked. An egg looks as inviting as a creature.
 - Each clearing has its own trees and color, so a child who cannot read its tiles can still find it again.

@@ -24,4 +24,4 @@ export const letterNests: readonly LetterNest[] = lines.nests.map((label) => {
   return { id, letters: [first, second], label, name: lines.nest.replace('{first}', first).replace('{second}', second), hasLesson: findLetterLesson(id) !== undefined }
 })
 
-export const gardenLines = { button: lines.button, sign: lines.sign, name: lines.name, letters: lines.letters }
+export const gardenLines = { button: lines.button, sign: lines.sign, name: lines.name, letters: lines.letters, back: lines.back }

@@ -425,7 +425,7 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
     }
 
     case 'letters chosen':
-      if (record.letters?.chosen?.learning === event.learning) return record
+      if (record.letters?.chosen?.learning === event.learning && record.letters.chosen.on === today) return record
       return withLetters(record, { chosen: { on: today, learning: event.learning } })
 
     case 'letters found': {

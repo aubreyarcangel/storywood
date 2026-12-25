@@ -3,16 +3,14 @@ import sharp from 'sharp'
 import { expect, it } from 'vitest'
 import { eggs } from './eggs.ts'
 
-/** Every creature. The plain egg stands in for one that is not drawn yet, so nothing hatches from it. */
-const drawn = Object.keys(eggs).filter((creature) => creature !== 'plain')
-
 const bytes = (file: string) => (existsSync(file) ? statSync(file).size : Infinity)
+/** Every creature's pictures. The plain egg has none: it is for a creature that is not made yet. */
+const creatures = Object.keys(eggs).filter((egg) => egg !== 'plain').flatMap((creature) => ['hatching', 'baby', 'grown'].map((age) => `src/wood/pictures/${creature}-${age}.webp`))
 /** Full pictures with no small copy, or one that is hardly smaller. */
 const withoutSmall = (full: readonly string[]) => full.filter((file) => bytes(file.replace('.webp', '-small.webp')) > bytes(file) / 2)
 
 // A picture without one still shows, at its full size, so nothing else would tell that the first screen got slow again.
 it('has a small copy of every creature for the wood', () => {
-  const creatures = drawn.flatMap((creature) => ['hatching', 'baby', 'grown'].map((age) => `src/wood/pictures/${creature}-${age}.webp`))
   expect(creatures.length).toBeGreaterThan(0)
   expect(withoutSmall(creatures), 'run npm run pictures').toEqual([])
 })
@@ -22,7 +20,6 @@ const glance = (file: string) => sharp(file).flatten({ background: '#6b4a32' }).
 
 // Joining two branches can bring a redrawn animal in with the small copies of the old one.
 it('has small copies of the creatures as they are drawn now', async () => {
-  const creatures = drawn.flatMap((creature) => ['hatching', 'baby', 'grown'].map((age) => `src/wood/pictures/${creature}-${age}.webp`))
   const old = await Promise.all(
     creatures.map(async (file) => {
       const [full, small] = await Promise.all([glance(file), glance(file.replace('.webp', '-small.webp'))])

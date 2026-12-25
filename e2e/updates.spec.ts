@@ -43,6 +43,17 @@ test('a new version waits for the wood, and the child and their progress stay', 
   expect(await page.evaluate(() => localStorage.getItem('storywood'))).toBe(saved)
 })
 
+test('a new version starts in the letter garden too, where a child who learns letters opens the app', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.getByRole('button', { name: 'Letters', exact: true }).click()
+  await page.getByRole('button', { name: 'Letter garden', exact: true }).click()
+  await expect(page.locator('.wood-inside')).toBeVisible()
+  await publishNewVersion(page)
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+  await expect.poll(() => isOldPage(page).catch(() => true)).toBe(false)
+})
+
 test('a new version does not start while progress cannot be saved', async ({ page }) => {
   await giveVoice(page)
   await page.addInitScript(() => {

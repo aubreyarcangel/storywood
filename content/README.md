@@ -30,6 +30,7 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `letters/<letters>.json`: a lesson on two letters, before the first pattern. The choices show in the order they are written, so read each row from both
   ends. `letter-lines.json` holds what every one of them says. A letter's sound is played right after `tap` and `yes`.
   While either is a draft, the live site has no such lesson.
+- `garden-lines.json`: the letter garden's nests in order, the sign on its arch and the *abc* button. While it is a draft, the live site has no garden.
 - `mix-lines.json` holds what a mix says, and the letters on its tiles in the wood. While it is a draft, the live site has no mix.
 - `cheers.json` holds the word shown for a moment when a child finds or spells a word. While it is a draft, the live site shows the sparkles without one.
 - `word-book-lines.json` holds what the book of words a child has made says. While it is a draft, the live site has no book and no count, but words are kept.

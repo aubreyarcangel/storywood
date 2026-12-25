@@ -3,8 +3,9 @@
 For a child who does not read yet: letters and their sounds, before the first pattern (issue 37). The owner approved this plan on 2026-12-25. The words of
 each lesson still need their own yes.
 
-**Order of work.** The owner hears every letter's sound by itself, then tries the lesson on *s* and *t*. The other eleven, the letter garden and the
-way in come after that. Until then `#/letters/s-t` opens the lesson wherever drafts show, nothing in the app leads to it, and only the day it was finished goes in the reading record.
+**Order of work.** The owner hears every letter's sound by itself, then tries the lesson on *s* and *t*. The other eleven
+come after that. The letter garden leads to that one lesson, wherever drafts show and the *abc* button is on. The live site has neither until the owner approves
+their words.
 
 **The plan**
 - Twelve lessons of two letters: a m, s t, p i, n f, o h, d u, c r, g l, b e, j w, k v, y z. *Qu* and *x* come later, with their patterns.
@@ -13,14 +14,28 @@ way in come after that. Until then `#/letters/s-t` opens the lesson wherever dra
   first, and *Yes* to the starting check, which turns to letters if the child misses its first two words.
 - `prototypes/letter-garden/` shows the garden and the way in, with what other programs do.
 
-**One lesson**, about five minutes
+**One lesson**, two to five minutes
 1. Find the two letters of the lesson before, by sound.
 2. Meet each new letter: an animal in its shape, its name once, and its sound.
 3. Hear a sound and find its letter. Then hear a word and find the letter it starts with.
 4. Put the new letter into a word, and hear it sounded out.
 5. Hear the names of three pictures. Then read a word that the voice does not say and that was not made a moment ago, and tap its picture. One wrong picture starts with the same letter, so the first letter is not enough.
 
-A miss says the sound of the letter the child chose and then the right one. The question comes back once, after the others.
+A miss says the sound of the letter the child chose and then the right one. The right letter lights up
+only as its sound comes. The question comes back once, after the others, but not the word to read, which is one question by itself.
+
+**The letter garden** (`src/garden/`), a draft: `garden-lines.json` keeps it off the live site.
+- Twelve nests, one for each pair of letters. The first tap says the two sounds, and the next one opens the lesson. A nest whose lesson is not made yet has a plain
+  egg and only says its sounds. A creature that is not made yet stays an egg when its lesson is done.
+- An egg hatches when its lesson is done, or when the letter check found both its letters. The creature grows with each of the next two lessons, which ask for its letters
+  again, and all are grown once the last egg hatches.
+- The lantern stands by the next lesson, and by the arch when all are done. After one lesson it is nowhere until tomorrow, though every nest still opens. In the wood
+  it stands in the arch while there is a lesson left today, and by *short a* or a later pattern once all are done.
+- The *abc* button beside the grades is the same mark as the grown-up's answer: on for a child who learns letters. The arch shows only while it is on. The app opens
+  in the garden for as long as a lesson is left.
+- Nothing in the wood moves for the arch. A few trees that would stand in its way are left out while it shows, and on a phone it is small when the *mix* tiles are there.
+
+The growing, one lesson a day and the plain egg are judgement.
 
 **In the reading record**, `letters` holds what a grown-up last said, the letters the letter check found, and the lessons finished. `inLetterGarden` says
 whether the garden is where the child belongs, and `nextLetterLesson` which lesson is next. A lesson whose letters were all found counts as done.

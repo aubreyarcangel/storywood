@@ -143,7 +143,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | *Cook* got the long oo of *moon* to keep it from sounding rude, and *age* sounded like a robot. Software heard both right | `pronounce.test.ts` for the oo; voice, "Checking" |
 | "This is s." was heard as a rude word | `pronounce.test.ts` |
 | g and d alone were heard as other letters, and b, d and g had too much "uh" after them | voice, "Checking" 4 |
-| r, l and z alone sounded like a robot, though they were measured as clear | voice, "Checking" 4: play a lone sound to a person |
+| r, l and z alone sounded like a robot, though they were measured as clear | the voice holds them itself now (`HELD_BY_VOICE`); voice, "Checking" 4: play a lone sound to a person |
 
 ### iPad
 
@@ -235,3 +235,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Tulips in the letter garden had three points and looked like small crowns, as did gold points on top of the seahorse's egg, and red ones on green leaves like Christmas | content 5, outlines alone |
 | The first seahorse had a thick, round-ended snout that looked rude | content 5, outlines alone |
 | The open arch to the letter garden looked like a closed door, and a striped oval on the seahorse's egg like an Easter egg | content 5, what a thing seems to be |
+| The lantern of *Mix it up* stood in the arch to the letter garden on a wide iPad | `layout.test.ts`, "the arch stands on nothing" |
+| A double tap on the *abc* button turned the letters on and off again, and its test could not fail, because it began after the page had opened | `garden.spec.ts`, "taps everything twice" |
+| A new version never started for a child who opens the app in the letter garden | `updates.spec.ts` |
+| Going back in the browser opened the letter garden for a child who does not learn letters | `garden.spec.ts` |

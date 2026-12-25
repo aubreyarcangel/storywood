@@ -22,7 +22,9 @@ The first run downloads the model (about 340 MB).
 - **Letter sounds.** Kokoro cannot say one sound alone: asked for "sss" it adds a vowel in front, and a vowel swoops and
   drifts. So each is cut out of a word, and some are made longer. The tables in `record.py` say where. The owner heard
   them on 2026-12-25, each twice and with a word, and chose longer ones for a, o, u (`HELD_LONGER`) and h, a louder f, and a y and a j
-  with less "uh" after them. Keep those. d, r, l and z are still to be redone. f, v and both th sounds are too weak to hold, so they are as
+  with less "uh" after them. Later that day the owner
+  went with our picks for d, r, l, z and the word *dog*, "for now". Made longer by laying pieces end to end, r, l and z sounded like a robot, so
+  now the voice holds them itself (`HELD_BY_VOICE`: "lllif"). Try that first for any other sound that has to be long. Keep those. f, v and both th sounds are too weak to hold, so they are as
   short as in the word they are cut from (`WEAK`): held, f and v are no longer heard as themselves. b, d and g keep a trace of the vowel after
   them, or nobody would hear them. p, t and k have none.
 - **Sounding a word out** ("hhooop") is one stretch for each word, named by its sounds: `smooth/h-oh-p`. The owner chose it over

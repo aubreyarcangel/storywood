@@ -26,7 +26,7 @@ interface GardenProps {
 export function Garden({ childId, record, today, onGo }: GardenProps) {
   const width = useWidth()
   // What stands over the garden at the top is sized in pixels. The arch has the place that a pond has in a clearing.
-  const { size, nests: places, pond: archAt } = insideClearing(width, letterNests.length, (WAY_OUT_REACHES * HEIGHT) / innerHeight)
+  const { size, nests: places, pond } = insideClearing(width, letterNests.length, (WAY_OUT_REACHES * HEIGHT) / innerHeight)
   const stages = useMemo(() => new Map(letterNests.map((nest) => [nest.id, creatureIn(nest, letterNests, record)])), [record])
   const isNew = useHatching(childId, stages)
   const [chosen, setChosen] = useState<string>()
@@ -41,7 +41,9 @@ export function Garden({ childId, record, today, onGo }: GardenProps) {
     void say(...letters.map((letter) => saySound(soundOfLetter(letter))))
   }
 
-  const archSize = size * 0.84
+  // As tall as the pond's room, and in the middle of it. The arch reaches further above its place than below.
+  const archSize = size * 0.8
+  const archAt = { x: pond.x, y: pond.y + (ARCH.top - ARCH.height / 2) * archSize }
   const lantern = gardenLantern(record, letterCatalog, today)
   const lit = lantern?.by === 'nest' ? places[letterNests.findIndex(({ id }) => id === lantern.id)] : undefined
 
@@ -72,7 +74,7 @@ export function Garden({ childId, record, today, onGo }: GardenProps) {
           <ArchArt />
         </Tap>
       </svg>
-      {lit && <Lantern screen="letter-garden" at={{ x: Math.max(lit.x - 120 * size, 40 * size), y: lit.y + 66 * size }} size={size * 0.8} width={width} />}
+      {lit && <Lantern screen="letter-garden" at={{ x: Math.max(lit.x - 100 * size, 40 * size), y: lit.y + 66 * size }} size={size * 0.8} width={width} />}
       {lantern?.by === 'arch' && <Lantern screen="letter-garden" at={{ x: archAt.x, y: archAt.y + ARCH.foot * archSize }} size={archSize * ARCH.lantern} width={width} />}
     </main>
   )
