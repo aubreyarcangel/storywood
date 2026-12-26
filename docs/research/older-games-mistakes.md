@@ -267,6 +267,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The lantern that marked where to start was small, and on a phone it stood in the corner, partly cut off, so the owner found it too subtle | `pointing.test.ts` holds the arrow's size and that all of it is on the screen |
 | On a very narrow screen, such as an iPad app beside another, most of the arrow at the arch was past the edge | `pointing.test.ts`, on "narrow beside another app" and "narrow phone" |
 | The test that turns the device looked for movement before the app had handled the turn, so it could pass with the mistake there | `e2e/app.spec.ts` counts every movement the arrow is given, and waits for the wood to be drawn again |
+| A test closed the page and opened another before Safari's engine had kept what was saved, so the child was gone now and then | `reopen` in `e2e/children.ts` carries it over |
 | A double tap on the *abc* button turned the letters on and off again, and its test could not fail, because it began after the page had opened | `garden.spec.ts`, "taps everything twice" |
 | A new version never started for a child who opens the app in the letter garden | `updates.spec.ts` |
 | Going back in the browser opened the letter garden for a child who does not learn letters | `garden.spec.ts` |
