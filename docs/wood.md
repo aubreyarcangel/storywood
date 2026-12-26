@@ -47,6 +47,9 @@ A lily for each set gives a child a reason to come back to the sentences (the ow
 Buttons at the top left of the whole wood, one for each grade: K, 1st and 2nd. The idea is Spell Book's, and the owner asked for it. Each turns its
 grade on or off, all are on to begin with, and the last one on wobbles and stays. The choice is kept for each child.
 
+- A green check mark means a grade shows. A dark button with an empty circle means it is hidden. Hidden grades used to have a bright gold edge, and the
+  owner could not tell which were on, so they have none now. The owner chose check marks over words, switches and one grade at a time on 2026-12-25.
+  This is design judgement, not evidence. The *abc* button has the same mark, because it shows or hides the letter garden, and on an iPad it stands a little apart.
 - Only nests of the chosen grades show. A clearing with none left gives way to trees, and comes back with its creatures as they were.
 - The pointer suggests only patterns and sentences that show. A check on a hidden pattern waits until its grade is on again.
 - When a pattern's own sentences are read, its pond goes on to any the child is ready for, also from a hidden grade. They have met those patterns, so it is practice.

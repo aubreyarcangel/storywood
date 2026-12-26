@@ -14,6 +14,8 @@
   --on-paper-soft: #cdbf9f;
   --pattern-on-paper: #f3a8cf;
   --right-on-paper: #7fce98;
+  /* Behind the check mark of a grade that shows. */
+  --showing: #2c7a4b;
   /* Laid over the clearings and the treehouse, so that they are not brighter than what is read in front of them. */
   --scene-shade: rgb(8 26 26 / 52%);
   /* Behind cut-out pictures. Between the two, so that a crow and a sheep both show. */

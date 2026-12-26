@@ -46,6 +46,36 @@ test('the wood shows only the grades that are on, and remembers them for each ch
   await expect(grade('Second grade')).toHaveAttribute('aria-pressed', 'true')
 })
 
+test('a check mark says which grades show, and a hidden one has no bright edge that makes it look chosen', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.getByRole('button', { name: 'Second grade' }).click()
+  const looks = await page
+    .getByRole('group', { name: 'Grades to show' })
+    .getByRole('button')
+    .evaluateAll((all) =>
+      all.map((one) => {
+        const mark = getComputedStyle(one, '::after')
+        const words = document.createRange()
+        words.selectNodeContents(one)
+        const inside = one.getBoundingClientRect().bottom - parseFloat(getComputedStyle(one).borderBottomWidth)
+        return {
+          text: one.textContent,
+          checked: mark.backgroundImage.includes('svg'),
+          edge: getComputedStyle(one).borderBottomColor !== 'rgba(0, 0, 0, 0)',
+          // Text sits in a line with room above and below it, and the letters end about a quarter from its foot.
+          clearOfLetters: inside - parseFloat(mark.bottom) - parseFloat(mark.height) >= words.getBoundingClientRect().bottom - words.getBoundingClientRect().height / 4,
+        }
+      }),
+    )
+  expect(looks).toEqual([
+    { text: 'abc', checked: false, edge: false, clearOfLetters: true },
+    { text: 'K', checked: true, edge: true, clearOfLetters: true },
+    { text: '1st', checked: true, edge: true, clearOfLetters: true },
+    { text: '2nd', checked: false, edge: false, clearOfLetters: true },
+  ])
+})
+
 for (const standStill of [false, true]) {
   test(`the second tap of a double tap does nothing on the screen that opens${standStill ? ', also when the iPad stands still' : ''}`, async ({ page }) => {
     await giveVoice(page)
