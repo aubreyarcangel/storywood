@@ -111,6 +111,7 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
           <Tile
             key={tile}
             letters={letter}
+            ready={heard}
             gone={spelling.landed.includes(tile)}
             bounced={tile === justMissed ? spelling.misses : 0}
             hinted={tile === litTile(spelling)}

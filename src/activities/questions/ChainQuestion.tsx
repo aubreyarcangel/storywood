@@ -110,6 +110,7 @@ function OneMove({ from, step, pattern, onAnswer, onSolved, onDone }: Props) {
           <Tile
             key={tile}
             letters={tile}
+            ready={heard}
             gone={made && tile === letters}
             wrong={wrong.includes(tile)}
             hinted={wrong.length > 0 && !made && tile === letters}

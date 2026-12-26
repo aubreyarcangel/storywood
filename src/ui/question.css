@@ -435,7 +435,8 @@ button.board-letter::after {
   }
 }
 
-.tile[data-dragging] {
+.tile[data-dragging],
+.tile[data-waiting] {
   z-index: 2;
 }
 
