@@ -20,6 +20,8 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | Finish a lesson, close Storywood, and open it again | Show that lesson as done | Never |
 | On the grown-ups page, save a backup and restore it | Bring back the same children and progress | Never |
 | On the grown-ups page, print one reading sheet | Fit on the page, with nothing cut off | Never |
+| Play two of the later checks where the arrow points, then go where it points next | On every other day the arrow leads to the treehouse once a story is ready, and moves on after it is read | Never |
+| Open the lesson on short vowels, go to its pond, and listen to the card for *there* | Say *there*, and light *e, r, e* as the voice talks about them | Never |
 | Open a lesson and tap everything twice, fast | Move on one step at a time, and never skip a question | Never |
 | Finish the lesson on sh, tap Read to someone twice, fast, and then tap *shop* and *shell* | Show three words and stay there. Each word starts at once, with its letters lighting | Never |
 | In a private tab in Safari, open the link and tap *Find their first lesson* | Show the homepage first, then how to add the icon, with *Start in Safari anyway* under it | Never |
