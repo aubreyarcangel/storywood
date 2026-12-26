@@ -78,14 +78,6 @@
   right: max(1rem, env(safe-area-inset-right));
 }
 
-/* Clear of the way out on the smallest phones. */
-@media (max-width: 23rem) {
-  .story .story-button.story-without-pictures {
-    padding-inline: 0.75rem;
-    font-size: 1rem;
-  }
-}
-
 /* The book lies open: pictures on the left leaf, words on the right. */
 .story-book {
   width: 100%;
@@ -372,9 +364,6 @@
 
 @media (max-width: 46rem) {
   /* "To the treehouse" fits on one line beside Back. */
-  .story-turn {
-    gap: 0.5rem;
-  }
   .story .story-turn .story-button {
     padding: 0.5rem 1rem;
     font-size: 1.2rem;
@@ -409,6 +398,18 @@
   }
   .story-choices {
     grid-template-columns: repeat(2, minmax(0, 10rem));
+  }
+}
+
+/* On the smallest phones, the way to read without pictures keeps clear of the way out, and the last page's buttons fit beside each other. */
+@media (max-width: 23rem) {
+  .story .story-button.story-without-pictures,
+  .story .story-turn .story-button {
+    padding-inline: 0.75rem;
+    font-size: 1rem;
+  }
+  .story-turn {
+    gap: 0.5rem;
   }
 }
 

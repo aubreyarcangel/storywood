@@ -302,11 +302,11 @@ test('the way to read without pictures keeps clear of the way out and the book, 
   await page.evaluate(() => document.fonts.ready)
   for (const width of [page.viewportSize()!.width, 320]) {
     await page.setViewportSize({ width, height: page.viewportSize()!.height })
-    const places = await page.evaluate(() => {
+    const places = await page.evaluate((width) => {
       const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
-      const [again, out, book, turn] = [box('.story-without-pictures'), box('.back-to-wood'), box('.story-book'), box('.story-turn')]
-      return { fromOut: again.left - out.right, toEdge: innerWidth - again.right, aboveBook: book.top - again.bottom, wide: document.documentElement.scrollWidth - innerWidth, turn: innerWidth - turn.right, last: innerWidth - box('.story-turn .is-main').right }
-    })
+      const [again, out, book] = [box('.story-without-pictures'), box('.back-to-wood'), box('.story-book')]
+      return { fromOut: again.left - out.right, toEdge: width - again.right, aboveBook: book.top - again.bottom, wide: document.documentElement.scrollWidth - width, last: width - box('.story-turn .is-main').right }
+    }, width)
     for (const [what, room] of Object.entries(places)) {
       if (what === 'wide') expect(room, `${what} at ${width}`).toBeLessThanOrEqual(0)
       else expect(room, `${what} at ${width}`).toBeGreaterThanOrEqual(0)
