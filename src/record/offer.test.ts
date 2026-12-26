@@ -65,7 +65,8 @@ describe('the suggestion', () => {
   it('offers two checks, then something else, then two more at most', () => {
     const six = { ...catalog, patterns: [...catalog.patterns, { id: 'ck' }, { id: 'ch' }] }
     const lit = (record: ReadingRecord, day: number) => suggest(record, six, jan(day))
-    const two = play([[1, found(...six.patterns.map(({ id }) => id))], [2, check('short-a')], [2, check('short-vowels')]])
+    // A story the day before, so that none comes in place of checks.
+    const two = play([[1, found(...six.patterns.map(({ id }) => id))], [1, story('early')], [2, check('short-a')], [2, check('short-vowels')]])
     expect(lit(two, 2)?.activity).toMatch(/sentence|story/)
     const afterReading = play([[2, sentence('short-a-1')]], two)
     expect(lit(afterReading, 2)).toMatchObject({ pattern: 'sh', why: 'check' })
@@ -74,11 +75,32 @@ describe('the suggestion', () => {
     expect(lit(four, 3)).toMatchObject({ pattern: 'ck', why: 'check' })
 
     // Reading first does not count. It has to come after the two checks.
-    const readFirst = play([[1, found(...six.patterns.map(({ id }) => id))], [2, sentence('short-a-1')], [2, check('short-a')]])
+    const readFirst = play([[1, found(...six.patterns.map(({ id }) => id))], [1, story('early')], [2, sentence('short-a-1')], [2, check('short-a')]])
     expect(lit(readFirst, 2)).toMatchObject({ pattern: 'short-vowels', why: 'check' })
     const thenTwo = play([[2, check('short-vowels')]], readFirst)
     expect(lit(thenTwo, 2)?.activity).toMatch(/sentence|story/)
     expect(lit(play([[2, sentence('short-a-2')]], thenTwo), 2)).toMatchObject({ pattern: 'sh', why: 'check' })
+  })
+
+  it('puts a story in place of two checks, when there was none the day before', () => {
+    const six = { ...catalog, patterns: [...catalog.patterns, { id: 'ck' }, { id: 'ch' }] }
+    const lit = (record: ReadingRecord, day: number) => suggest(record, six, jan(day))
+    const twoChecks = (day: number, ...ids: string[]): [number, RecordEvent][] => ids.map((id) => [day, check(id)])
+    const oneStory = { ...six, stories: six.stories.slice(0, 1) }
+    const two = play([[1, found(...six.patterns.map(({ id }) => id))], ...twoChecks(2, 'short-a', 'short-vowels')])
+    expect(lit(two, 2)).toEqual({ activity: 'story', story: 'early', why: 'read' })
+    // Four checks are still due, but the story took the place of two.
+    const thenRead = play([[2, story('early')]], two)
+    expect(suggest(thenRead, oneStory, jan(2))).toMatchObject({ activity: 'sentence' })
+    // None the day after, so there are four checks again.
+    const nextDay = play([...twoChecks(3, 'sh', 'a_e'), [3, sentence('short-a-1')]], thenRead)
+    expect(suggest(nextDay, oneStory, jan(3))).toMatchObject({ why: 'check' })
+    // A story the child chose that day also takes the place of two.
+    const chosen = play([...twoChecks(3, 'sh', 'a_e'), [3, story('late')]], thenRead)
+    expect(suggest(chosen, oneStory, jan(3))).toMatchObject({ activity: 'sentence' })
+    // With every story read, the one read longest ago comes back.
+    const allRead = play([[1, found(...six.patterns.map(({ id }) => id))], [1, story('late')], [2, story('early')], ...twoChecks(4, 'short-a', 'short-vowels')])
+    expect(lit(allRead, 4)).toEqual({ activity: 'story', story: 'late', why: 'read again' })
   })
 
   it('practices a pattern when nothing else is left, and does not slip in a third check that way', () => {

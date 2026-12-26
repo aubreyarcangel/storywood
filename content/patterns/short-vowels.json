@@ -382,8 +382,8 @@
   "sentences": [
     {
       "id": "short-vowels-1",
-      "approval": "approved",
-      "text": "The pig is in the mud.",
+      "approval": "draft",
+      "text": "There is a pig in the mud.",
       "pattern": "short-vowels",
       "patternWords": [
         "pig",
@@ -394,8 +394,10 @@
         "short-vowels"
       ],
       "trickyWords": [
+        "there",
         "the",
-        "is"
+        "is",
+        "a"
       ],
       "picture": {
         "kind": "scene",
@@ -776,8 +778,8 @@
     },
     {
       "id": "short-vowels-8",
-      "approval": "approved",
-      "text": "The pen is in the cup.",
+      "approval": "draft",
+      "text": "There is a pen in the cup.",
       "pattern": "short-vowels",
       "patternWords": [
         "pen",
@@ -788,8 +790,10 @@
         "short-vowels"
       ],
       "trickyWords": [
+        "there",
         "the",
-        "is"
+        "is",
+        "a"
       ],
       "picture": {
         "kind": "scene",

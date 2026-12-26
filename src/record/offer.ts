@@ -28,6 +28,10 @@ export const DAYS_BETWEEN_MIXES = 7
 export const CHECKS_BEFORE_A_MIX = 2
 /** All the tricky words that come back in a day are together one of its checks, so there are no more than a check has questions. */
 export const TRICKY_WORDS_A_DAY = CHECK_QUESTIONS
+/** The pointer puts a story among the day's checks once it is this many days since the last one. */
+export const DAYS_BETWEEN_STORIES = 2
+/** How many of the day's checks a story takes the place of. */
+export const CHECKS_A_STORY_REPLACES = 2
 /** After this many new patterns in a day, the pointer prefers reading. */
 export const NEW_PATTERNS_SUGGESTED_A_DAY = 2
 /** How many of a pattern's sentences the pointer offers before moving on. */
@@ -114,11 +118,18 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   const everMet = Object.values(record.patterns)
   const mixDue = isMixDue(record, catalog, today)
   const checkedToday = checksToday(record, today) + (trickyWordsToday(record, today) > 0 ? 1 : 0)
-  if (checkedToday < CHECKS_SUGGESTED_A_DAY && checksInARow(record, today) < CHECKS_IN_A_ROW) {
+  const lastStoryOn = lastStoryDay(record)
+  // Without this, a child with many checks waiting hardly reads.
+  if (checkedToday >= CHECKS_SUGGESTED_A_DAY - CHECKS_A_STORY_REPLACES && !(lastStoryOn && addDays(lastStoryOn, DAYS_BETWEEN_STORIES) > today)) {
+    const story = storyToRead(record, catalog) ?? storyToReadAgain(record, catalog, today)
+    if (story) return story
+  }
+  const mostToday = mostChecks(record, today)
+  if (checkedToday < mostToday && checksInARow(record, today) < CHECKS_IN_A_ROW) {
     // One that a mix asked about today would still be fresh, so its check waits for another day.
     const due = met.filter((p) => isCheckDue(p, today) && p.mixedOn !== today).sort((a, b) => compare(checkDueOn(a)!, checkDueOn(b)!))
     // Only on a day that would be full of checks anyway, so that a mix takes the place of one and is never extra.
-    const isFull = checkedToday + due.length >= CHECKS_SUGGESTED_A_DAY
+    const isFull = checkedToday + due.length >= mostToday
     if (mixDue && isFull && checkedToday >= CHECKS_BEFORE_A_MIX) return { activity: 'mix', why: 'practice' }
     if (due[0]) return { activity: 'pattern', pattern: due[0].id, why: 'check' }
   }
@@ -130,8 +141,8 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   const toRead = itsSentences.find((s) => isNextToRead(record, s, today))
   if (toRead && read < SENTENCES_BEFORE_MOVING_ON) return { activity: 'sentence', sentence: toRead.id, why: 'read' }
 
-  const story = catalog.stories.find((s) => !own(record.stories, s.id) && readinessOf(record, s).ready)
-  if (story) return { activity: 'story', story: story.id, why: 'read' }
+  const story = storyToRead(record, catalog)
+  if (story) return story
 
   const nextNew = catalog.patterns.find((p) => !own(record.patterns, p.id))
   const learnedToday = everMet.filter((p) => p.metBy === 'lesson' && p.metOn === today).length
@@ -146,16 +157,11 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
 
   if (nextNew) return learn(nextNew)
 
-  const reread = catalog.stories
-    .flatMap((s) => {
-      const read = own(record.stories, s.id)
-      return read && read.lastReadOn < today ? [{ id: s.id, lastReadOn: read.lastReadOn }] : []
-    })
-    .sort((a, b) => compare(a.lastReadOn, b.lastReadOn))[0]
-  if (reread) return { activity: 'story', story: reread.id, why: 'read again' }
+  const reread = storyToReadAgain(record, catalog, today)
+  if (reread) return reread
 
   // Shorter than a whole lesson again.
-  if (mixDue && checkedToday < CHECKS_SUGGESTED_A_DAY && checksInARow(record, today) < CHECKS_IN_A_ROW) return { activity: 'mix', why: 'practice' }
+  if (mixDue && checkedToday < mostToday && checksInARow(record, today) < CHECKS_IN_A_ROW) return { activity: 'mix', why: 'practice' }
 
   // One whose check is due only when they all are, because practicing it puts the check off.
   const left = longestLeft(met)
@@ -186,7 +192,7 @@ export interface TrickyWordBack {
  * then the one that has waited longest. Building and finding take turns.
  */
 export function trickyWordBack(record: ReadingRecord, canComeBack: (word: string) => boolean, today: Day): TrickyWordBack | undefined {
-  if (checksInARow(record, today) >= CHECKS_IN_A_ROW || checksToday(record, today) >= CHECKS_SUGGESTED_A_DAY) return undefined
+  if (checksInARow(record, today) >= CHECKS_IN_A_ROW || checksToday(record, today) >= mostChecks(record, today)) return undefined
   if (trickyWordsToday(record, today) >= TRICKY_WORDS_A_DAY) return undefined
   const due = Object.keys(record.trickyWords)
     .filter(canComeBack)
@@ -196,6 +202,11 @@ export function trickyWordBack(record: ReadingRecord, canComeBack: (word: string
   if (!due) return undefined
   return { word: due.word, how: due.wantsPractice ? 'practice' : due.steps % 2 === 0 ? 'build' : 'find' }
 }
+
+const lastStoryDay = (record: ReadingRecord): Day | undefined => Object.values(record.stories).map(({ lastReadOn }) => lastReadOn).sort().at(-1)
+
+/** Fewer on any day with a story, also one the child chose. */
+const mostChecks = (record: ReadingRecord, today: Day): number => CHECKS_SUGGESTED_A_DAY - (lastStoryDay(record) === today ? CHECKS_A_STORY_REPLACES : 0)
 
 /** Patterns checked, and one more for a mix. */
 const checksToday = (record: ReadingRecord, today: Day): number =>
@@ -247,6 +258,23 @@ function isMixDue(record: ReadingRecord, catalog: Catalog, today: Day): boolean 
   const last = lastMixOn(record)
   if (last && addDays(last, DAYS_BETWEEN_MIXES) > today) return false
   return mixFor(record, catalog, today)?.every((id) => lastTouched(record.patterns[id]!) < today) ?? false
+}
+
+/** The first story that is ready and not read yet. */
+function storyToRead(record: ReadingRecord, catalog: Catalog): Suggestion | undefined {
+  const story = catalog.stories.find((s) => !own(record.stories, s.id) && readinessOf(record, s).ready)
+  return story && { activity: 'story', story: story.id, why: 'read' }
+}
+
+/** The story read longest ago, but not one read today. */
+function storyToReadAgain(record: ReadingRecord, catalog: Catalog, today: Day): Suggestion | undefined {
+  const story = catalog.stories
+    .flatMap((s) => {
+      const read = own(record.stories, s.id)
+      return read && read.lastReadOn < today ? [{ id: s.id, lastReadOn: read.lastReadOn }] : []
+    })
+    .sort((a, b) => compare(a.lastReadOn, b.lastReadOn))[0]
+  return story && { activity: 'story', story: story.id, why: 'read again' }
 }
 
 const learn = (pattern: PatternEntry): Suggestion => ({ activity: 'pattern', pattern: pattern.id, why: 'learn' })

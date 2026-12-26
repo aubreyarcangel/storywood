@@ -200,6 +200,15 @@
       "line": "The e and a together say eh."
     },
     {
+      "approval": "draft",
+      "word": "there",
+      "parts": "th:dh ere:air",
+      "odd": [
+        "ere"
+      ],
+      "line": "In this word, e, r and e together say air."
+    },
+    {
       "word": "bear",
       "parts": "b ear:air",
       "odd": [

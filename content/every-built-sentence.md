@@ -39,12 +39,9 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The pen is in the box. | pan, can, cup |
 | The hen is in the hut. | van |
 | The kid is in bed. | tub |
-| The pig is in the mud. | tub |
 | The kid is in the hut. | tub, bus |
 | The dog has a pot. | pen |
-| The pen is in the cup. | pin, box, pot |
 | The pig is in the bus. | bed |
-| The fish is in the tub. | shell, dish, bus |
 | The hen is in the shed. | hut, ship |
 | The yam is in the dish. | jam, shell, pan |
 | The dog has a ship. | shell |

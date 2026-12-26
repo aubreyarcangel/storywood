@@ -17,7 +17,10 @@ async function seedFinished(page: Page, due: string[], checked: string[] = []) {
         passedCheck: true, wantsPractice: false, readings: [], misreadings: 0,
       }
       const patterns = Object.fromEntries([...due.map((id) => [id, finished]), ...checked.map((id) => [id, { ...finished, gapFrom: today, checkedOn: today }])])
-      const record = { patterns, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
+      // A story today would leave no room for a mix, and none lately would come before it.
+      const before = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)
+      const yesterday = `${before.getFullYear()}-${String(before.getMonth() + 1).padStart(2, '0')}-${String(before.getDate()).padStart(2, '0')}`
+      const record = { patterns, sentences: {}, stories: { 'got-you': { finishedOn: day, lastReadOn: yesterday } }, bookmarks: {}, trickyWords: {} }
       const children = [{ id: 'x', name: 'Ada', addedOn: day, record }]
       localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
     },

@@ -439,7 +439,7 @@ function readableBy(word, order) {
   const blends = patterns.filter((p) => p.graphemes.some((grapheme) => grapheme.includes(' ')));
   return parts.length > 0 && parts.every((part) => spellings.has(part)) && (!blend || blends.every((p) => p.order <= order));
 }
-const sameSound = [['to', 'two'], ['for', 'four'], ['no', 'know'], ['our', 'are'], ['in', 'inn']];
+const sameSound = [['to', 'two'], ['for', 'four'], ['no', 'know'], ['our', 'are'], ['in', 'inn'], ['there', 'their'], ['there', "they're"], ['their', "they're"], ['one', 'won'], ['would', 'wood'], ['where', 'wear']];
 for (const { word, parts } of trickyWords) {
   const [entry, again] = practice.filter((one) => one.word === word);
   expect(word.length === 1 ? !entry : entry && !again, `${word}: needs one entry in tricky-word-practice.json, or none if it is one letter`);

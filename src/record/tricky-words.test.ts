@@ -66,11 +66,19 @@ describe('tricky words and the four checks a day', () => {
   it('counts them together as one check', () => {
     const lessons = catalog.patterns.map(({ id }): [number, RecordEvent] => [1, finished(id)])
     const read: [number, RecordEvent][] = [[9, sentence('sh-1')]]
-    const three = play([...lessons, [9, check('short-a')], [9, check('short-vowels')], [9, check('sh')], ...read], taught)
+    const story: [number, RecordEvent] = [8, { type: 'story finished', story: 'early', answers: ['right', 'right', 'right'] }]
+    const three = play([...lessons, story, [9, check('short-a')], [9, check('short-vowels')], [9, check('sh')], ...read], taught)
     expect(suggest(three, catalog, jan(9))).toMatchObject({ why: 'check' })
     expect(suggest(play([[9, asked('the')], [9, asked('is')]], three), catalog, jan(9))).not.toMatchObject({ why: 'check' })
     expect(back(three, 9)).toBeDefined()
     expect(back(play([[9, check('a_e')], ...read], three), 9)).toBeUndefined()
+  })
+
+  it('brings none back after two checks and a story, which took the place of the other two', () => {
+    const lessons = catalog.patterns.map(({ id }): [number, RecordEvent] => [1, finished(id)])
+    const two = play([...lessons, [9, check('short-a')], [9, check('sh')], [9, sentence('sh-1')]], taught)
+    expect(back(two, 9)).toBeDefined()
+    expect(back(play([[9, { type: 'story finished', story: 'early', answers: ['right', 'right', 'right'] }]], two), 9)).toBeUndefined()
   })
 
   it('brings none back straight after two checks, and is no break between checks', () => {

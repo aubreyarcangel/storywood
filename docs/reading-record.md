@@ -152,6 +152,8 @@ The first of these that applies:
 1. A lesson left unfinished.
 2. A pattern that wants practice.
 3. A check that is due, up to four a day, or three when tricky words have come back. Once a week, on a day that would have all four, a mix takes the place of one. After two in a row, the child reads, learns or practices something before the next.
+   Every other day a story comes after two checks and takes the place of the other two: the first one that is ready and not read, or else the one read longest ago.
+   Any story read that day takes the place of two, also one the child chose, and the day's tricky words keep to the same limit.
 4. A sentence for the newest pattern, until three have been read right.
 5. A ready story not read yet.
 6. The next new pattern, up to two a day.
@@ -174,6 +176,19 @@ Two teaches quickly and then leaves most patterns unchecked. Three does as well 
 waiting, which is why it was chosen. More than four slows new lessons and hardly makes them known sooner.
 Four would put about three checks in a row at the start of a day, which can feel like a test, so no more than two come together. A child who
 plays only 10 minutes, five days a week, would spend about half of it in checks at four, against 44% at three. Watch for that.
+
+**A story in place of two checks** came from an audit in December 2026: sentences and stories were a small part of a child's time. This is a simulation of the real rules
+and content, 12 minutes every day, 10 children for each row. How fast each learns and forgets, and how long each thing takes, are guesses:
+
+| Child | Time reading sentences and stories | Time in checks | Every pattern met |
+|---|---|---|---|
+| Learns quickly | 19%, now 25% | 42%, now 35% | day 108, now 113 |
+| Typical | 15%, now 23% | 47%, now 37% | day 169, now 174 |
+| Forgets quickly | 9%, now 18% | 45%, now 36% | day 327, now 336 |
+| Struggles | 7%, now 18% | 43%, now 36% | 56 patterns in a year, now 52 |
+
+A story every day gave a typical child more reading, 34%, but moved the last lesson to day 203. Reading connected text every day has moderate evidence
+([federal guide](https://ies.ed.gov/ncee/wwc/PracticeGuide/21)). Every other day, and two checks for a story, are design judgement.
 
 A pattern stopped partway goes on from the same step for the rest of that day. On a later day it starts from the warm-up and the
 lesson again, because by then they are worth hearing again. What was learned is kept either way.
