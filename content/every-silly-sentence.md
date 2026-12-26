@@ -2,8 +2,8 @@
 
 The tests write this file from `pieces.json`. Each sentence is *The ___ is in the ___.* or *The ___ is on the ___.* Nothing goes in or on itself.
 
-- **Animals:** cat, rat, bat, pig, dog, hen, fox, bug, fish, snake, cow, mouse, owl, kid
-- **Things:** jam, yam, map, can, fan, pan, cap, pen, shell, dish, ship, cake, grape, tape, rake, cape, cane, rope, robe, bone, note, rose, gown
+- **Animals:** cat, rat, bat, pig, dog, hen, fox, bug, fish, snake, cow, mouse, owl
+- **Things:** jam, yam, map, can, fan, pan, cap, pen, shell, dish, ship, cake, grape, tape, rake, cape, cane, rope, robe, note, rose, gown
 
 | Place | In it | On it |
 |---|---|---|
@@ -23,7 +23,6 @@ The tests write this file from `pieces.json`. Each sentence is *The ___ is in th
 | box | things | animals, things |
 | pot | things | nothing |
 | shed | animals, things | animals, things |
-| shop | animals, things | nothing |
 | ship | animals, things | animals, things |
 | dish | things | nothing |
 | cave | animals, things | nothing |
@@ -34,7 +33,6 @@ The tests write this file from `pieces.json`. Each sentence is *The ___ is in th
 | cake | nothing | animals, things |
 | robe | animals, things | animals, things |
 | stone | nothing | animals, things |
-| pole | nothing | animals, things |
 | rope | nothing | animals |
 | rose | nothing | animals |
 | house | animals, things | animals, things |

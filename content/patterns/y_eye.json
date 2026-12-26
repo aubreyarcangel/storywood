@@ -18,8 +18,8 @@
     ],
     "words": [
       "my",
-      "fly",
-      "sky"
+      "sky",
+      "fly"
     ]
   },
   "ruleBreakers": [],
@@ -33,7 +33,7 @@
         "put": "Drag the y into the gap."
       },
       {
-        "word": "fly",
+        "word": "sky",
         "letters": "y",
         "put": "Drag the y into the gap."
       }

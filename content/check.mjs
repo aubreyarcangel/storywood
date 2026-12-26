@@ -293,13 +293,56 @@ for (const p of patterns) {
   console.log(`${p.id}: ${p.words.length} words, ${p.chains.length} chains, ${p.sentences.length} sentences (${p.approval})`);
 }
 
+// Words that read badly side by side do not meet on a lesson's screens either. The printed sheets and the word book keep the same pairs apart by themselves.
+// The last ones are words that no lesson has both of among its own, so they can only meet where a lesson borrows one.
+const readBadly = [...load('reading-sheets.json').notBeside, ...load('word-book-lines.json').apart, ...[
+  ['thick', 'chick'], ['candy', 'cane'], ['we', 'wet'], ['limb', 'lamb'], ['lamb', 'jam'], ['cat', 'cuts'], ['bite', 'but'], ['ride', 'rod'], ['rod', 'rode'], ['white', 'write'], ['chop', 'shop'], ['cute', 'chick'], ['wet', 'chick'], ['brown', 'chick'],
+]];
+const badlyIn = (together) => readBadly.filter((pair) => pair.every((word) => together.includes(word)));
+const neighborsIn = (row) => row.slice(1).flatMap((word, i) => badlyIn([row[i], word]));
+// These rows were live before this check. Take one out when it is changed, or when the owner says it may stay.
+const liveBefore = new Set([
+  'zip and lip, in short-i: sat sit sip lip zip',
+  'lick and pick, in ck: back pack pick lick',
+  'more and wore, in ore: wore more core score',
+  'tool and stool, in oo: pool cool tool stool',
+  'want and wand, in wa: wand want',
+]);
+const found = new Set();
+for (const p of patterns) {
+  const text = (word) => word.word ?? word;
+  // In a row, in this order. After a chain, the child reads all its words.
+  const rows = [
+    p.lesson.words.map(text),
+    // Made in the lesson, one after the other.
+    (p.teaching?.makes ?? []).map(text),
+    Object.keys(p.teaching?.breakers?.words ?? {}),
+    (p.otherSound?.words ?? []).map(text),
+    ...p.chains.map(({ start, steps }) => [start, ...steps.map(text)]),
+  ];
+  // On one screen, in any order.
+  const mixed = [
+    Object.keys(p.twoMoves?.words ?? {}),
+    ...p.pairs.map(({ word, other }) => [word, other]),
+    ...(p.closeWords?.sets ?? []).map(({ word, others }) => [word, ...others]),
+    // The starting check asks about four words from two pairs, the last pair with the first. A word with close words has those instead.
+    ...p.pairs.flatMap(({ word, other }, i) => (p.closeWords?.sets.some((set) => [word, other].includes(set.word)) ? []
+      : [[word, other, ...Object.values(p.pairs[(i + 1) % p.pairs.length])]])),
+  ];
+  const note = (words) => (pair) => found.add(`${pair.join(' and ')}, in ${p.id}: ${words.join(' ')}`);
+  for (const row of rows) neighborsIn(row).forEach(note(row));
+  for (const words of mixed) badlyIn(words).forEach(note(words));
+}
+for (const one of found) expect(liveBefore.has(one), `read badly side by side: ${one}`);
+for (const one of liveBefore) expect(found.has(one), `check.mjs: no longer there, so take it out of liveBefore: ${one}`);
+
 // Words to read to someone at the end of a lesson are the lesson's own, and not the one the end already shows.
 for (const [id, three] of Object.entries(load('read-to-someone.json').lessons)) {
   const p = patterns.find((one) => one.id === id);
   expect(p, `read-to-someone.json: there is no lesson ${id}`);
   expect(three.length === 3 && new Set(three).size === 3, `read-to-someone.json: ${id} needs three different words`);
   for (const word of three) expect(p?.words.includes(word) && word !== p.example, `read-to-someone.json: ${word} is not a word of ${id}, or already shows at its end`);
-  const badly = [...load('reading-sheets.json').notBeside, ...load('word-book-lines.json').apart].filter((pair) => pair.every((word) => three.includes(word)));
+  const badly = badlyIn(three);
   expect(badly.length === 0, `read-to-someone.json: ${badly.map((pair) => pair.join(' and ')).join(', ')} read badly side by side`);
   // A child could guess the second of two rhymes from the first.
   const rhyme = (word) => words[word]?.split(' ').slice(-2).join(' ');
@@ -315,6 +358,13 @@ function readThrough(file, value, key) {
 }
 for (const file of readdirSync(new URL('.', import.meta.url), { recursive: true }).filter((name) => name.endsWith('.json'))) readThrough(file, load(file));
 readThrough('words.json', Object.keys(words));
+// Nor is a sentence with a wrong answer put in, which a child reads against its picture.
+for (const s of patterns.flatMap(({ sentences }) => sentences)) {
+  for (const { from, to } of s.wrong) {
+    const read = s.text.replace(new RegExp(`\\b${from}\\b`, 'i'), to);
+    wrongWithLine(read).forEach((wrong) => problems.push(`${s.id}: with its wrong answer, "${read}" has ${wrong}`));
+  }
+}
 
 // Nor is a word that a wrong tile makes, or seems to make.
 const real = (word) => word in words || tricky.has(word);

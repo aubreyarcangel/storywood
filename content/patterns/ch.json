@@ -18,8 +18,8 @@
     ],
     "words": [
       "chick",
-      "chop",
-      "lunch"
+      "bench",
+      "chip"
     ]
   },
   "ruleBreakers": [
@@ -39,8 +39,6 @@
     "why": {
       "chip": "It has c and h together, and they say ch.",
       "ship": "It has s and h together, and they say shhh.",
-      "chop": "It has c and h together, and they say ch.",
-      "shop": "It has s and h together, and they say shhh.",
       "chin": "It has c and h together, and they say ch.",
       "shin": "It has s and h together, and they say shhh.",
       "chat": "It has c and h together, and they say ch.",
@@ -82,10 +80,6 @@
       "other": "ship"
     },
     {
-      "word": "chop",
-      "other": "shop"
-    },
-    {
       "word": "chin",
       "other": "shin"
     },
@@ -125,19 +119,19 @@
   },
   "chains": [
     {
-      "start": "shop",
+      "start": "shin",
       "steps": [
         {
-          "word": "chop",
-          "decoy": "th"
+          "word": "chin",
+          "decoy": "wh"
         },
         {
           "word": "chip",
-          "decoy": "e"
+          "decoy": "g"
         },
         {
-          "word": "chin",
-          "decoy": "g"
+          "word": "chop",
+          "decoy": "e"
         }
       ]
     },
@@ -581,7 +575,7 @@
     },
     {
       "id": "ch-5",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The chick is in the shed.",
       "pattern": "ch",
       "patternWords": [
@@ -626,12 +620,12 @@
         },
         {
           "from": "shed",
-          "to": "shop",
+          "to": "ship",
           "picture": {
             "kind": "scene",
             "who": "chick",
             "relation": "in",
-            "place": "shop"
+            "place": "ship"
           }
         }
       ]
@@ -751,16 +745,14 @@
     },
     {
       "id": "ch-8",
-      "approval": "approved",
-      "text": "The chick is on the chest.",
+      "approval": "draft",
+      "text": "The chest is on the rug.",
       "pattern": "ch",
       "patternWords": [
-        "chick",
         "chest"
       ],
       "needs": [
         "short-vowels",
-        "ck",
         "ch"
       ],
       "trickyWords": [
@@ -769,47 +761,47 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "chick",
+        "who": "chest",
         "relation": "on",
-        "place": "chest"
+        "place": "rug"
       },
       "wrong": [
         {
-          "from": "chick",
+          "from": "chest",
+          "to": "chick",
+          "picture": {
+            "kind": "scene",
+            "who": "chick",
+            "relation": "on",
+            "place": "rug"
+          }
+        },
+        {
+          "from": "chest",
           "to": "chimp",
           "picture": {
             "kind": "scene",
             "who": "chimp",
             "relation": "on",
-            "place": "chest"
+            "place": "rug"
           }
         },
         {
-          "from": "chest",
-          "to": "bench",
+          "from": "rug",
+          "to": "rock",
           "picture": {
             "kind": "scene",
-            "who": "chick",
+            "who": "chest",
             "relation": "on",
-            "place": "bench"
-          }
-        },
-        {
-          "from": "chest",
-          "to": "bed",
-          "picture": {
-            "kind": "scene",
-            "who": "chick",
-            "relation": "on",
-            "place": "bed"
+            "place": "rock"
           }
         }
       ]
     },
     {
       "id": "ch-9",
-      "approval": "approved",
-      "text": "The brown chick has a cake.",
+      "approval": "draft",
+      "text": "The chick has a cake.",
       "pattern": "ch",
       "patternWords": [
         "chick"
@@ -817,7 +809,6 @@
       "needs": [
         "short-vowels",
         "a_e",
-        "ou",
         "ck",
         "ch"
       ],
@@ -828,27 +819,27 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "brown-chick",
+        "who": "chick",
         "relation": "has",
         "place": "cake"
       },
       "wrong": [
         {
-          "from": "brown",
-          "to": "wet",
+          "from": "chick",
+          "to": "chimp",
           "picture": {
             "kind": "scene",
-            "who": "wet-chick",
+            "who": "chimp",
             "relation": "has",
             "place": "cake"
           }
         },
         {
           "from": "chick",
-          "to": "chimp",
+          "to": "cub",
           "picture": {
             "kind": "scene",
-            "who": "brown-chimp",
+            "who": "cub",
             "relation": "has",
             "place": "cake"
           }
@@ -858,7 +849,7 @@
           "to": "cape",
           "picture": {
             "kind": "scene",
-            "who": "brown-chick",
+            "who": "chick",
             "relation": "has",
             "place": "cape"
           }

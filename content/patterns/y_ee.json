@@ -115,11 +115,10 @@
     "approval": "approved",
     "sets": [
       {
-        "word": "candy",
+        "word": "sandy",
         "others": [
-          "can",
-          "sandy",
-          "cane"
+          "sand",
+          "send"
         ]
       },
       {
