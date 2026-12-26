@@ -16,6 +16,8 @@ export interface SavingState {
   children: readonly Child[]
   /** The child playing in this tab, or who played last on this device. */
   current?: Child
+  /** Which grades the list of reading sheets shows, whoever is playing. Without it, every grade. */
+  sheetGrades?: readonly Grade[]
   /**
    * Why a grown-up should be told something. Play goes on in every case.
    * - `not saving`: the device refused, so progress is lost when the app closes.
@@ -37,6 +39,8 @@ export interface Saving {
   chooseChild(id: string): void
   /** Which grades the current child's wood shows. Undefined shows every grade. */
   showGrades(grades: readonly Grade[] | undefined): void
+  /** Which grades the list of reading sheets shows. It leaves every child's wood as it is. */
+  showSheetGrades(grades: readonly Grade[] | undefined): void
   /**
    * Adds what happened to the current child's record and saves it. With no child yet it adds one with no name, so play
    * can start before a grown-up has set anything up.
@@ -125,7 +129,7 @@ export function openSaving({
 
   function publish() {
     const current = file.children.find((c) => c.id === currentId)
-    state = { children: file.children, ...(current && { current }), ...(problem && { problem }) }
+    state = { children: file.children, ...(current && { current }), ...(file.sheetGrades && { sheetGrades: file.sheetGrades }), ...(problem && { problem }) }
     for (const listener of listeners) listener()
   }
 
@@ -173,14 +177,15 @@ export function openSaving({
     addChild(name) {
       const child: Child = { id: newId(), name, addedOn: today(), record: emptyRecord() }
       currentId = child.id
-      change((f) => ({ children: [...f.children, child], current: child.id }))
+      change((f) => ({ ...f, children: [...f.children, child], current: child.id }))
       return child
     },
     renameChild: (id, name) => editChild(id, (c) => (c.name === name ? c : { ...c, name })),
     removeChild: (id) =>
-      change((f) => ({
+      change(({ current, ...f }) => ({
+        ...f,
         children: f.children.filter((c) => c.id !== id),
-        ...(f.current && f.current !== id && { current: f.current }),
+        ...(current && current !== id && { current }),
       })),
     chooseChild(id) {
       if (!file.children.some((c) => c.id === id)) return
@@ -191,6 +196,7 @@ export function openSaving({
       if (!state.current) return
       editChild(state.current.id, ({ grades: _before, ...child }) => (grades ? { ...child, grades } : child))
     },
+    showSheetGrades: (grades) => change(({ sheetGrades: _before, ...f }) => (grades ? { ...f, sheetGrades: grades } : f)),
     record(event) {
       const { id } = state.current ?? saving.addChild('')
       editChild(id, (c) => {
@@ -215,7 +221,7 @@ export function openSaving({
         const added = backup.children.filter((c) => !f.children.some((mine) => mine.id === c.id))
         const current = f.current ?? backup.current
         // Only after joining, so that what a child really did comes before what is taken as met.
-        return countParts({ children: [...restored, ...added], ...(current && { current }) })
+        return countParts({ ...f, children: [...restored, ...added], ...(current && { current }) })
       })
       return { restored: backup.children.length }
     },

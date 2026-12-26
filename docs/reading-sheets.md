@@ -3,6 +3,13 @@
 One US Letter page for each pattern, opened from the page for grown-ups. The words on it that are not a pattern's own are in
 `content/reading-sheets.json`. The rules are in `src/sheets/`.
 
+## Finding one
+
+The list has the wood's grade buttons above it (K, 1st, 2nd), because the owner found all the sheets at once too much to look at. They work as they do in
+the wood (`docs/wood.md`, "Choosing grades"): all are on to begin with, and the last one stays on. The choice is a grown-up's, so it is kept once for the
+device and changes no child's wood. A mixed sheet goes with the latest grade of its patterns, because it is for a child who has played them all.
+This is design judgement, not evidence.
+
 ## What is on one
 
 - **Up to 16 of the pattern's words**, at 30 points. Words made of two, such as *snowball*, and the words of *hopping* and *-ness* stand in three columns, so there are 12. A word of more than

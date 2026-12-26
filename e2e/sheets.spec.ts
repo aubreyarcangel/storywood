@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
-import { addChild } from './children'
+import { addChild, reopen } from './children'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
 
@@ -31,6 +31,38 @@ test('a grown-up finds a sheet and prints it', async ({ page }) => {
   await page.getByRole('button', { name: 'Print', exact: true }).click()
   await expect(page.locator('body')).toHaveAttribute('data-printed', 'yes')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})
+
+test('the list shows only the sheets of the grades that are on, and remembers them', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.goto('/#/sheets')
+  const grades = page.getByRole('group', { name: 'Grades to show' })
+  const sheet = (name: string) => page.getByRole('listitem').getByRole('button', { name, exact: true })
+  await expect(grades.getByRole('button')).toHaveText(['K', '1st', '2nd'])
+  await expect(page.getByRole('listitem')).toHaveCount(ids.length)
+
+  await grades.getByRole('button', { name: 'First grade' }).click()
+  await grades.getByRole('button', { name: 'Second grade' }).click()
+  const kindergarten = patternIds.filter((id) => written(id).grade === 'K')
+  // Its own sheets, and the one mixed sheet that has nothing from a later grade.
+  await expect(page.getByRole('listitem')).toHaveCount(kindergarten.length + 1)
+  await expect(sheet('sh ship')).toBeVisible()
+  await expect(sheet('sh ch th ng nk qu')).toHaveCount(0)
+  await expectReadable(page)
+  // The last one stays on.
+  await grades.getByRole('button', { name: 'Kindergarten' }).click()
+  await expect(grades.getByRole('button', { name: 'Kindergarten' })).toHaveAttribute('aria-pressed', 'true')
+
+  // The choice is still there after looking at a sheet, and after opening the app again.
+  await sheet('sh ship').click()
+  await page.getByRole('button', { name: 'All sheets' }).click()
+  await expect(page.getByRole('listitem')).toHaveCount(kindergarten.length + 1)
+  await page.goto('/#/')
+  // It leaves the child's wood as it was.
+  await expect(page.getByRole('button', { name: 'Second grade' })).toHaveAttribute('aria-pressed', 'true')
+  const { page: again } = await reopen(page, '/#/sheets')
+  await expect(again.getByRole('listitem')).toHaveCount(kindergarten.length + 1)
 })
 
 test('every sheet keeps its words apart and inside the page', async ({ page }) => {

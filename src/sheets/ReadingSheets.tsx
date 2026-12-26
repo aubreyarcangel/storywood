@@ -2,21 +2,32 @@ import { useEffect, useMemo, useState } from 'react'
 import type { Route } from '../app/route'
 import { patterns } from '../content'
 import { mixedSheetFile, sheetLines } from '../content/lines'
+import type { Grade } from '../content/types'
 import { BackToWood } from '../ui/BackToWood'
 import { giveFile } from '../ui/giveFile'
+import { GradeButtons } from '../wood/GradeButtons'
+import { gradesOn } from '../wood/grades'
 import { pdfOf } from './pdf'
 import { mixedSheets } from './mixed'
 import { SheetPage } from './SheetPage'
 import { sheetFor, type ReadingSheet } from './sheet'
 import './sheets.css'
 
+interface ReadingSheetsProps {
+  id: string | undefined
+  /** The grades the list shows. Undefined shows every grade. */
+  grades: readonly Grade[] | undefined
+  onGrades: (grades: readonly Grade[] | undefined) => void
+  onGo: (route: Route) => void
+}
+
 /** The list of reading sheets, or one of them with its Print button. For a grown-up. */
-export function ReadingSheets({ id, onGo }: { id: string | undefined; onGo: (route: Route) => void }) {
+export function ReadingSheets({ id, grades, onGrades, onGo }: ReadingSheetsProps) {
   const sheet = useMemo(() => sheetCalled(id), [id])
   return (
     <main className="screen sheets">
       <BackToWood onLeave={() => onGo({ place: 'wood' })} />
-      {id !== undefined && sheet ? <OneSheet key={id} id={id} sheet={sheet} onGo={onGo} /> : <AllSheets onGo={onGo} />}
+      {id !== undefined && sheet ? <OneSheet key={id} id={id} sheet={sheet} onGo={onGo} /> : <AllSheets grades={grades} onGrades={onGrades} onGo={onGo} />}
     </main>
   )
 }
@@ -26,14 +37,18 @@ function sheetCalled(id: string | undefined): ReadingSheet | undefined {
   return pattern ? sheetFor(pattern) : mixedSheets.find((one) => one.id === id)?.sheet
 }
 
-function AllSheets({ onGo }: { onGo: (route: Route) => void }) {
+function AllSheets({ grades, onGrades, onGo }: Omit<ReadingSheetsProps, 'id'>) {
+  const on = gradesOn(patterns, grades)
+  const shows = ({ grade }: { grade: Grade }) => on.includes(grade)
+  const mixed = mixedSheets.filter(shows)
   return (
     <>
       <h1>{sheetLines.title}</h1>
       <p>{sheetLines.about}</p>
-      {mixedSheets.length > 0 && <p>{mixedSheetFile.about}</p>}
+      {mixed.length > 0 && <p>{mixedSheetFile.about}</p>}
+      <GradeButtons patterns={patterns} chosen={grades} onChoose={onGrades} />
       <ul>
-        {patterns.map(({ id, label, example }) => (
+        {patterns.filter(shows).map(({ id, label, example }) => (
           <li key={id}>
             <button type="button" className="quiet-button" onClick={() => onGo({ place: 'sheets', id })}>
               <span>
@@ -42,7 +57,7 @@ function AllSheets({ onGo }: { onGo: (route: Route) => void }) {
             </button>
           </li>
         ))}
-        {mixedSheets.map(({ id, sheet }) => (
+        {mixed.map(({ id, sheet }) => (
           <li key={id}>
             <button type="button" className="quiet-button" onClick={() => onGo({ place: 'sheets', id })}>
               <b>{sheet.label}</b>
