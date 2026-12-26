@@ -11,7 +11,8 @@ interview, so read it first. `docs/pattern-order.md` is the approved list of pat
 ## Rules
 
 - **This repository is public.** Never commit a real name, a school, a teacher, or anything about a particular child:
-  not in code, docs, commits, issues or pull requests. Write "the child".
+  not in code, docs, commits, issues or pull requests. Write "the child". The one exception is the owner's
+  quote on the homepage, in its exact words (`docs/homepage.md`).
 
 - **A child sees only what the owner has read.** Words, sentences and stories live in `content/` as data. Each file says
   whether the owner has approved it. Do not write child-facing text anywhere else.

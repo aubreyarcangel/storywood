@@ -77,7 +77,7 @@
 }
 
 .home-opening :focus-visible,
-.home-problem :focus-visible {
+.home-read :focus-visible {
   outline-color: var(--ink);
 }
 
@@ -90,6 +90,7 @@
 }
 
 .home-go,
+.home-i-read-it,
 .home-try button {
   display: inline-grid;
   place-items: center;
@@ -103,7 +104,8 @@
   -webkit-user-select: none;
 }
 
-.home-go {
+.home-go,
+.home-i-read-it {
   min-height: var(--tap);
   padding: 0 2.25rem 0.15rem;
   border-radius: 2rem;
@@ -112,50 +114,160 @@
 }
 
 .home-go:hover,
+.home-i-read-it:hover,
 .home-try button:hover {
   background: var(--lantern-bright);
 }
 
 .home-go:active,
+.home-i-read-it:active,
 .home-try button:active {
   transform: translateY(2px);
 }
 
 .home-more {
+  display: inline-flex;
+  align-items: center;
   min-height: 3rem;
   border: 0;
   background: none;
+  color: inherit;
   text-decoration: underline 2px;
   text-underline-offset: 0.3em;
+}
+
+/* A sentence to read, and its pictures */
+.home-read-it {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+}
+
+.home-sentence {
+  padding: 1rem 1.9rem 1.2rem;
+  border-radius: 1.4rem;
+  outline: 3px dashed var(--lantern);
+  outline-offset: -9px;
+  background: var(--felt);
+  box-shadow: var(--under-button);
+  color: var(--on-paper);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.home-read-it > :last-child {
+  font-weight: 700;
+  text-align: center;
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  width: min(100%, 23rem);
+}
+
+/* Until the sentence has been read, the cards are blank and the button lies over them. So the page does not move under a finger. */
+.home-cards > .home-i-read-it {
+  grid-area: 1 / 1 / 3 / 3;
+  place-self: center;
+  z-index: 1;
+}
+
+.home-cards > :nth-child(1) {
+  grid-area: 1 / 1;
+}
+
+.home-cards > :nth-child(2) {
+  grid-area: 1 / 2;
+}
+
+.home-cards > :nth-child(3) {
+  grid-area: 2 / 1;
+}
+
+.home-cards > :nth-child(4) {
+  grid-area: 2 / 2;
+}
+
+.home-cards > :not(.home-i-read-it) {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 5px solid var(--wood-mid);
+  border-radius: 1.25rem;
+  background: var(--picture-card);
+  opacity: 1;
+}
+
+/* The card's own size, on every Safari. */
+.home-cards .scene {
+  width: 100%;
+  height: 100%;
+}
+
+.home-cards .is-faded {
+  opacity: 0.4;
+}
+
+.home-cards .is-match {
+  border-color: var(--lantern-bright);
+}
+
+/* In a parent's own words */
+.home-quote {
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  background: var(--felt);
+  color: var(--on-paper);
+}
+
+.home-quote figure {
+  margin-block: 0;
+}
+
+.home-quote blockquote {
+  max-width: 60rem;
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.home-quote figcaption {
+  margin-top: 1rem;
+  color: var(--on-paper-soft);
+  font-weight: 700;
 }
 
 /* Morning */
 .home-opening {
   position: relative;
   isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: min(100vh, 52rem);
+  min-height: min(100svh, 52rem);
   overflow: hidden;
   background: var(--sky) url('../ui/pictures/felt-cream.webp') 0 0 / 300px;
   background-blend-mode: multiply;
 }
 
-.home-opening > .home-wide {
+.home-first {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: 1.5rem;
-  align-items: end;
-  min-height: min(100vh, 50rem);
-  min-height: min(100svh, 50rem);
+  align-items: center;
 }
 
 .home-intro {
-  align-self: center;
-  padding: max(2rem, env(safe-area-inset-top)) 0 7rem;
+  padding: 1.5rem 0 6rem;
 }
 
 .home-name {
-  display: grid;
-  gap: 0.3rem;
-  font-size: clamp(3.3rem, 5.4vw, 4.9rem);
+  display: flex;
+  gap: 0.28em;
+  padding-top: max(1.5rem, env(safe-area-inset-top));
+  font-size: 1.9rem;
 }
 
 .home-name span {
@@ -183,19 +295,24 @@
 }
 
 .home-intro h1 {
-  margin-top: 1.9rem;
-  font-size: clamp(2.1rem, 3.7vw, 3.25rem);
+  font-size: clamp(2.5rem, 4.7vw, 4.1rem);
+  line-height: 1.08;
+}
+
+.home-intro h1 span {
+  display: block;
 }
 
 .home-intro .home-lead {
-  margin-top: 0.8rem;
+  max-width: 31rem;
+  margin-top: 1.2rem;
 }
 
 .home-intro .home-actions {
   margin-top: 1.6rem;
 }
 
-.home-early {
+.home-small {
   margin-top: 0.9rem;
   font-size: 1rem;
 }
@@ -271,8 +388,8 @@
   height: 20%;
 }
 
-/* The meadow, and a word to try */
-.home-problem {
+/* The meadow, and a sentence to try */
+.home-read {
   position: relative;
   overflow: hidden;
   padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(11rem, 19vw, 17rem);
@@ -280,7 +397,8 @@
   background-blend-mode: multiply;
 }
 
-.home-problem > .home-wide {
+.home-read > .home-wide,
+.home-pattern > .home-wide {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(2.5rem, 6vw, 5rem);
@@ -360,6 +478,7 @@
 
 .home-try p {
   font-weight: 700;
+  text-align: center;
 }
 
 .home-trees {
@@ -389,6 +508,7 @@
 }
 
 /* Into the wood */
+.home-pattern,
 .home-steps,
 .home-where {
   padding: var(--between) 0;
@@ -396,10 +516,24 @@
   color: var(--on-paper);
 }
 
+.home-pattern {
+  padding-bottom: 0;
+}
+
+.home-pattern .home-try {
+  order: -1;
+}
+
+.home-steps .home-lead,
+.home-where .home-lead {
+  max-width: 40rem;
+  margin-top: 1rem;
+}
+
 .home-steps ol {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
   margin-top: 2.75rem;
 }
 
@@ -415,21 +549,7 @@
   margin-top: 1rem;
 }
 
-.home-steps li p {
-  max-width: 32rem;
-  color: var(--on-paper-soft);
-}
-
-/* A place to begin */
-.home-where {
-  padding-top: 0;
-}
-
-.home-where .home-lead {
-  max-width: 40rem;
-  margin-top: 1rem;
-}
-
+/* Who it is for */
 .home-where ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -470,7 +590,7 @@ li:first-child > .home-spot img {
   color: var(--on-paper-soft);
 }
 
-.home-count {
+.home-not-for {
   margin-top: 2.5rem;
   font-size: 1.25rem;
 }
@@ -491,7 +611,7 @@ li:first-child > .home-spot img {
 .home-grown-ups dl {
   display: grid;
   gap: 1rem;
-  margin-block: 1.6rem;
+  margin-top: 1.6rem;
 }
 
 .home-sheet {
@@ -569,6 +689,16 @@ li:first-child > .home-spot img {
   filter: brightness(0.82) var(--shade);
 }
 
+.home-icon {
+  padding: 1.3rem 1.6rem 1.5rem;
+  border-radius: 1.4rem;
+  background: var(--felt-dark);
+}
+
+.home-icon > * + * {
+  margin-top: 0.7rem;
+}
+
 .home-ending ol {
   display: grid;
   gap: 0.5rem;
@@ -618,26 +748,48 @@ li:first-child > .home-spot img {
 /* An iPad on its side: the words stay on the wall, between the window and the floor. */
 @media (max-width: 72rem) {
   .home-grown-ups {
-    padding: 15rem 0 calc(var(--between) + 8rem);
+    padding: 17rem 0 calc(var(--between) + 8rem);
   }
 }
 
 /* An iPad held upright, and a phone */
 @media (max-width: 56rem) {
-  .home-opening > .home-wide,
-  .home-problem > .home-wide,
+  .home-first,
+  .home-read > .home-wide,
+  .home-pattern > .home-wide,
   .home-grown-ups .home-wide,
   .home-ending .home-wide {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .home-opening > .home-wide {
+  .home-opening {
+    display: block;
+  }
+
+  .home-first {
     gap: 0;
-    min-height: 0;
   }
 
   .home-intro {
-    padding: max(2.25rem, env(safe-area-inset-top)) 0 1rem;
+    padding: 2rem 0 0.5rem;
+  }
+
+  .home-pattern > .home-wide {
+    gap: 1rem;
+  }
+
+  .home-pattern .home-try {
+    order: 0;
+  }
+
+  /* The ship waits out of sight, so its space is small where the words sit above it. */
+  .home-try img {
+    height: 8rem;
+  }
+
+  .home-steps ol {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 34rem;
   }
 
   .home-scene {
@@ -668,14 +820,22 @@ li:first-child > .home-spot img {
 
 @media (max-width: 40rem) {
   .home-name {
-    font-size: min(3.4rem, 14.2vw);
+    font-size: min(1.75rem, 7.4vw);
   }
 
   .home-intro h1 {
-    margin-top: 1.4rem;
+    font-size: clamp(2.1rem, 10.4vw, 2.75rem);
   }
 
-  .home-steps ol,
+  .home-go {
+    padding-inline: 1.5rem;
+    font-size: 1.2rem;
+  }
+
+  .home-icon {
+    padding: 1.1rem 1.2rem 1.3rem;
+  }
+
   .home-where ul,
   .home-answers dl {
     grid-template-columns: minmax(0, 1fr);
@@ -704,10 +864,6 @@ li:first-child > .home-spot img {
 
   .home-trees img:nth-child(n + 6) {
     display: none;
-  }
-
-  .home-try img {
-    height: 8.5rem;
   }
 
   .home-sheet {

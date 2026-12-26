@@ -40,6 +40,9 @@ const nothingYet = emptyRecord()
 /** Whether this is the app on a home screen, and not a page in a browser. */
 const onHomeScreen = () => matchMedia('(display-mode: standalone)').matches
 
+/** An iPad says that it is a Mac, but no Mac has a touch screen. */
+const isOniPadOrPhone = () => /iPad|iPhone/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+
 export function App() {
   const route = useRoute()
   const today = useToday()
@@ -137,7 +140,9 @@ export function App() {
   // Where progress could not be opened or cannot be saved, somebody may read here already, and the next screen tells a grown-up about it.
   const isNew = children.length === 0 && !problem
   if (homepage && (route.place === 'about' || (isNew && hasNoAddress() && !onHomeScreen()))) {
-    return <Homepage words={homepage} begin={{ place: child ? homeOf(child) : 'children' }} />
+    const place = child ? homeOf(child) : 'children'
+    const goBack = child && (place === 'letter-garden' ? gardenLines.back : buttons.wood)
+    return <Homepage words={homepage} begin={{ place }} goBack={goBack} iconFirst={isNew && isOniPadOrPhone() && !onHomeScreen()} />
   }
   // A new device asks who is reading before it shows a wood.
   if (route.place === 'children' || children.length === 0 || !child) return <Children onGo={go} />

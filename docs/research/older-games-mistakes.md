@@ -329,4 +329,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A fast double tap on the homepage's *h* put it in and took it out again, and cut off the voice, because the button stayed while its meaning changed | `e2e/homepage.spec.ts`, "leaves it in" |
 | A page used `overflow: clip`, which Safari 15 does not know, with `hidden` before it for that. The build drops the first of the two, so an old iPad could have slid sideways | `src/ui/colors.test.ts`, "Safari 15" |
 | The homepage would have hidden the message that progress could not be opened or saved | `e2e/homepage.spec.ts`, "told to a grown-up" and "cannot save" |
+| The homepage opened with what Storywood lacks: no results yet, not finished, an early version. The owner found it weak | `docs/homepage.md`, "What it may say" |
+| Start on the homepage led past how to add the icon, so a family on an iPad could begin in Safari, where progress can be lost | `e2e/homepage.spec.ts`, "nobody starts in Safari without passing it" |
 | A change to the order of the *sh* words left the homepage with a picture of the old reading sheet | `src/sheets/sheet.test.ts`, "is shown on the homepage as it prints" |

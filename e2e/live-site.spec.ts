@@ -33,7 +33,7 @@ test('the live site has Start until the way to the letters is approved, and a ne
   const address = site!.resolvedUrls!.local[0]!
   await page.goto(address)
   // The homepage comes first once it is approved.
-  if (homepage.approval === 'approved') await page.getByRole('link', { name: homepage.start }).first().click()
+  if (homepage.approval === 'approved') await page.getByRole('link', { name: homepage.ending.anyway }).click()
   await page.getByLabel('Name').fill('Ada')
   if (showsNow) {
     await expect(button(page, 'Start')).toHaveCount(0)
