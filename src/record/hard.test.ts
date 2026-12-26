@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Catalog } from './catalog'
 import { mergeRecords } from './merge'
-import { suggest } from './offer'
+import { mixFor, needsLetters, suggest, warmUpFor } from './offer'
 import { progressOf } from './progress'
 import type { ReadingRecord, RecordEvent } from './record'
 import { catalog, check, finished, jan, play, sentence } from './test-catalog'
@@ -34,6 +34,16 @@ describe('a pattern whose checks are missed three times in a row', () => {
     expect(next(after, 6)).not.toMatchObject({ sentence: 'short-vowels-1' })
   })
 
+  it('is in no warm-up, and in no mix while it rests', () => {
+    expect(warmUpFor(stuck, catalog, 'short-a')).toEqual([])
+    const more = play([[2, finished('sh')], [2, finished('a_e')]], stuck)
+    expect(mixFor(more, { ...catalog, mixes: true }, jan(6))).not.toContain('short-vowels')
+  })
+
+  it('counts one miss a day', () => {
+    expect(play([[5, check('short-vowels', 0, 6)]], stuck).patterns['short-vowels']!.missedChecks).toBe(3)
+  })
+
   it('counts until a check is passed, whatever lesson is finished between', () => {
     expect(stuck.patterns['short-vowels']!.missedChecks).toBe(3)
     expect(play([[8, finished('short-vowels')]], stuck).patterns['short-vowels']!.missedChecks).toBe(3)
@@ -47,6 +57,10 @@ describe('a pattern whose checks are missed three times in a row', () => {
   it('keeps the count of the copy that was checked last', () => {
     const passed = play([[9, check('short-vowels')]], stuck)
     for (const joined of [mergeRecords(stuck, passed), mergeRecords(passed, stuck)]) expect(joined.patterns['short-vowels']!.missedChecks).toBeUndefined()
+    // Reading stood in for the check, on a day with no check.
+    const read = play([[12, sentence('short-vowels-1')], [12, sentence('short-vowels-2')], [12, sentence('short-vowels-3')]], stuck)
+    expect(read.patterns['short-vowels']!.steps).toBe(1)
+    for (const joined of [mergeRecords(stuck, read), mergeRecords(read, stuck)]) expect(joined.patterns['short-vowels']!.missedChecks).toBeUndefined()
     const before = play([[1, finished('short-a')], [2, finished('short-vowels')]])
     for (const joined of [mergeRecords(stuck, before), mergeRecords(before, stuck)]) expect(joined.patterns['short-vowels']!.missedChecks).toBe(3)
   })
@@ -60,10 +74,17 @@ describe('the first pattern, missed three times with nothing remembered yet', ()
     expect(next(play([[5, { type: 'letters finished', lesson: 'a-m' }]], stuck), 5)).toBeUndefined()
   })
 
-  it('comes back after three days, and is all there is when no letters are left', () => {
+  it('comes back after three days, and still brings no new pattern after its practice', () => {
     expect(next(stuck, 7)).toMatchObject({ pattern: 'short-a', why: 'practice' })
-    expect(suggest(stuck, catalog, jan(5))).toMatchObject({ pattern: 'short-a', why: 'practice' })
-    expect(suggest(play([[5, finished('short-a')]], stuck), catalog, jan(5))).toBeUndefined()
+    expect(next(play([[7, finished('short-a')]], stuck), 7)).toEqual({ activity: 'letters', why: 'practice' })
+    // An app without the letter lessons offers nothing for these days.
+    expect(suggest(stuck, catalog, jan(5))).toBeUndefined()
+  })
+
+  it('leaves the letters alone once a grown-up says so', () => {
+    const chosen: RecordEvent = { type: 'letters chosen', learning: false }
+    expect(needsLetters(play([[1, chosen], ...missedThree('short-a', 2)], play([[1, finished('short-a')]])))).toBe(true)
+    expect(needsLetters(play([[5, chosen]], stuck))).toBe(false)
   })
 })
 

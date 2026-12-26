@@ -10,7 +10,9 @@ export function HowItIsGoing({ child }: { child: Child }) {
   const nothingYet = hard.length + practice.length + known.length + learning.length === 0
   const lettersDone = letterCatalog.filter((lesson) => hasFinishedLetters(child.record, lesson)).length
   const { asked = {}, reading } = child.record.letters ?? {}
-  const hardLetters = Object.keys(asked).filter((letter) => isHard(asked[letter]))
+  // The letter lessons say nothing new about a child who has moved on to words and remembers some.
+  const readsWords = Object.values(child.record.patterns).some(({ steps }) => steps > 0)
+  const hardLetters = readsWords ? [] : Object.keys(asked).filter((letter) => isHard(asked[letter]))
   return (
     <div className="going">
       {lettersDone > 0 && (
@@ -20,18 +22,18 @@ export function HowItIsGoing({ child }: { child: Child }) {
       )}
       {hardLetters.length > 0 && (
         <p>
-          Still learning the {hardLetters.length === 1 ? 'sound' : 'sounds'} of {hardLetters.join(', ')}. The letter garden will ask again. To help, look for {hardLetters.length === 1 ? 'that letter' : 'those letters'} on signs and boxes, and say the sound together.
+          The {hardLetters.length === 1 ? 'sound' : 'sounds'} of {listed(hardLetters)} {hardLetters.length === 1 ? 'is' : 'are'} still new. To help, look for {hardLetters.length === 1 ? 'that letter' : 'those letters'} on signs and boxes, and say the sound together.
         </p>
       )}
-      {isHard(reading) && (
+      {!readsWords && isHard(reading) && (
         <p>
           Joining sounds into words is still new. It often comes later than knowing the letters, and that is normal. To help, say a short word slowly, like “sss, uh, nnn,” and see if they can tell you the word.
         </p>
       )}
       {nothingYet && lettersDone === 0 && <p>Lessons will show here once they begin.</p>}
       <Lessons
-        title="Taking a short rest"
-        about="These have been hard a few times, and that is okay. Storywood plays something easier first and brings them back in a few days. To help, say one of the words slowly, sound by sound, and let them put it together."
+        title="Taking our time with"
+        about="These have been hard a few times, and that is okay. Storywood plays easier things in between. To help, say one of the words slowly, part by part, and let them put it together."
         ids={hard}
       />
       <Lessons title="Good to practice" about="A little more practice will help here. Tap the lesson in the wood to play it again." ids={practice} />
@@ -68,5 +70,7 @@ function Lessons({ title, about, ids }: { title: string; about: string; ids: rea
     </section>
   )
 }
+
+const listed = (letters: readonly string[]) => new Intl.ListFormat('en-US').format(letters.map((letter) => `“${letter}”`))
 
 const count = (n: number, one: string, many = `${one}s`): string => `${n} ${n === 1 ? one : many}`

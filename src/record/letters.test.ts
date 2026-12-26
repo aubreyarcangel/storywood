@@ -61,8 +61,11 @@ it('repeats the lesson of a letter that keeps being missed, and then leaves it a
   const hard = play([[4, answered('a')]], twice)
   expect(letterLessonToRepeat(hard, lessons, jan(5))).toBe(am)
   const again = play([[5, finished('a-m')], [5, answered('a')]], hard)
-  expect(letterLessonToRepeat(again, lessons, jan(7))).toBeUndefined()
-  expect(letterLessonToRepeat(again, lessons, jan(8))).toBe(am)
+  // The next one is new, and only then may the hard one come again.
+  expect(letterLessonToRepeat(again, lessons, jan(8))).toBeUndefined()
+  const moved = play([[6, finished('s-t')]], again)
+  expect(letterLessonToRepeat(moved, lessons, jan(7))).toBeUndefined()
+  expect(letterLessonToRepeat(moved, lessons, jan(8))).toBe(am)
 })
 
 it('counts reading a word alone the same way', () => {

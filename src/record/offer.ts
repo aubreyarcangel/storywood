@@ -12,7 +12,6 @@ import {
   isResting,
   isTrickyWordDue,
   lastMixOn,
-  nextLetterLesson,
   own,
   STEPS_TO_KNOWN,
   trickyWordRecord,
@@ -104,7 +103,7 @@ export type Suggestion =
   | { activity: 'story'; story: StoryId; why: 'read' | 'read again' }
 
 /**
- * The one next thing the pointer marks. Undefined when the catalog has no patterns, and once a child who keeps missing the first patterns has done one easier thing that day. The catalog may hold only what is
+ * The one next thing the pointer marks. Undefined when the catalog has no patterns, and once a child who keeps missing the first patterns has done a letter lesson that day. The catalog may hold only what is
  * showing, so what was done today is counted from the whole record.
  */
 export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Suggestion | undefined {
@@ -141,11 +140,9 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
     if (easier) return { activity: 'pattern', pattern: easier.id, why: 'practice' }
   }
   // With nothing remembered yet, the letters come before any new pattern, one lesson a day.
-  const tooSoon = resting.length > 0 && needsLetters(record)
-  if (tooSoon) {
-    // Enough for today: nothing left to do would be easier.
-    if (hasPlayedLetters(record, today) || resting.some((p) => p.practicedOn === today)) return undefined
-    if (catalog.letters && nextLetterLesson(record, catalog.letters)) return { activity: 'letters', why: 'practice' }
+  // After that it is enough for today, because nothing left to do would be easier.
+  if (met.some(isPatternHard) && needsLetters(record)) {
+    return catalog.letters?.length && !hasPlayedLetters(record, today) ? { activity: 'letters', why: 'practice' } : undefined
   }
 
   const canRead = (item: SentenceEntry | StoryEntry) => !resting.some(({ id }) => item.patterns.includes(id))
@@ -160,7 +157,7 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   const story = catalog.stories.find((s) => !own(record.stories, s.id) && canRead(s) && readinessOf(record, s).ready)
   if (story) return { activity: 'story', story: story.id, why: 'read' }
 
-  const nextNew = tooSoon || resting.length >= RESTING_BEFORE_NO_MORE ? undefined : catalog.patterns.find((p) => !own(record.patterns, p.id))
+  const nextNew = resting.length >= RESTING_BEFORE_NO_MORE ? undefined : catalog.patterns.find((p) => !own(record.patterns, p.id))
   const learnedToday = everMet.filter((p) => p.metBy === 'lesson' && p.metOn === today).length
   if (nextNew && learnedToday < NEW_PATTERNS_SUGGESTED_A_DAY) return learn(nextNew)
 
@@ -176,7 +173,7 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   const reread = catalog.stories
     .flatMap((s) => {
       const read = own(record.stories, s.id)
-      return read && read.lastReadOn < today ? [{ id: s.id, lastReadOn: read.lastReadOn }] : []
+      return read && read.lastReadOn < today && canRead(s) ? [{ id: s.id, lastReadOn: read.lastReadOn }] : []
     })
     .sort((a, b) => compare(a.lastReadOn, b.lastReadOn))[0]
   if (reread) return { activity: 'story', story: reread.id, why: 'read again' }
@@ -185,14 +182,21 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   if (mixDue && checkedToday < CHECKS_SUGGESTED_A_DAY && checksInARow(record, today) < CHECKS_IN_A_ROW) return { activity: 'mix', why: 'practice' }
 
   // One whose check is due only when they all are, because practicing it puts the check off.
-  const left = longestLeft(ready.length > 0 ? ready : met)
+  const left = longestLeft(ready)
   const stalest = left.find((p) => !isCheckDue(p, today)) ?? left[0]
   return stalest && { activity: 'pattern', pattern: stalest.id, why: 'practice' }
 }
 
-/** Whether a child keeps missing a pattern and has not remembered any yet. Letters may then help more than another pattern. */
-export const needsLetters = ({ patterns }: ReadingRecord): boolean =>
-  Object.values(patterns).some(isPatternHard) && !Object.values(patterns).some(({ steps }) => steps > 0)
+/**
+ * Whether a child keeps missing a pattern and has not remembered any yet. Letters may then help more than another pattern, unless a grown-up has
+ * said since the last miss that the child is done with them.
+ */
+export function needsLetters({ patterns, letters }: ReadingRecord): boolean {
+  const all = Object.values(patterns)
+  const hard = all.filter(isPatternHard)
+  const saidNo = letters?.chosen?.learning === false && hard.every(({ checkedOn = '' }) => letters.chosen!.on >= checkedOn)
+  return hard.length > 0 && !all.some(({ steps }) => steps > 0) && !saidNo
+}
 
 export interface TrickyWordView {
   state: 'new' | 'met' | 'known'
@@ -249,7 +253,8 @@ export function opensCheck(record: ReadingRecord, id: PatternId, offered: Sugges
 export function warmUpFor(record: ReadingRecord, catalog: Catalog, before: PatternId, count = 2): PatternId[] {
   const others = catalog.patterns.flatMap(({ id }) => {
     const pattern = own(record.patterns, id)
-    return pattern && id !== before ? [{ id, ...pattern }] : []
+    // One that keeps being missed would make a poor start to a lesson that should be easier.
+    return pattern && id !== before && !isPatternHard(pattern) ? [{ id, ...pattern }] : []
   })
   return longestLeft(others)
     .sort((a, b) => Number(b.wantsPractice) - Number(a.wantsPractice))
@@ -265,7 +270,7 @@ export function mixFor(record: ReadingRecord, catalog: Pick<Catalog, 'patterns' 
   if (!catalog.mixes) return undefined
   const hatched = catalog.patterns.flatMap(({ id, alike = [] }) => {
     const pattern = own(record.patterns, id)
-    return pattern && hasHatched(pattern) ? [{ id, alike, ...pattern }] : []
+    return pattern && hasHatched(pattern) && !isResting(pattern, today) ? [{ id, alike, ...pattern }] : []
   })
   if (hatched.length < PATTERNS_IN_A_MIX) return undefined
   const [first, ...others] = longestLeft(hatched)

@@ -245,12 +245,21 @@ export const missesInARow = (asked: AskedRecord | undefined): number => (asked &
 /** Missed often enough in a row that something easier should come first. */
 export const isHard = (asked: AskedRecord | undefined): boolean => missesInARow(asked) >= MISSES_FOR_A_REST
 
-/** The first lesson with a letter that keeps being missed, unless it was played in the last few days. */
+/**
+ * The first lesson with a letter that keeps being missed, unless it was played in the last few days. Repeats and new lessons take turns, or a
+ * child who misses much would go around the same three for ever.
+ */
 export const letterLessonToRepeat = <T extends LetterLessonEntry>({ letters }: ReadingRecord, lessons: readonly T[], today: Day): T | undefined =>
-  lessons.find(({ id, letters: taught }) => {
+  !lastWasNew(letters) ? undefined : lessons.find(({ id, letters: taught }) => {
     const played = own(letters?.playedOn ?? {}, id)
     return taught.some((letter) => isHard(own(letters?.asked ?? {}, letter))) && !(played && addDays(played, DAYS_OF_REST) > today)
   })
+
+/** Whether the last letter lesson was finished for the first time that day. */
+function lastWasNew(letters: LettersRecord | undefined): boolean {
+  const last = Object.values(letters?.playedOn ?? {}).sort().at(-1)
+  return last === undefined || Object.values(letters?.finished ?? {}).includes(last)
+}
 
 /** One letter lesson is enough for a day. */
 export const hasPlayedLetters = ({ letters }: ReadingRecord, today: Day): boolean =>
@@ -405,7 +414,7 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       if (!pattern || result === 'undecided') return record
       const before = { ...pattern, checks: (pattern.checks ?? 0) + 1 }
       if (result === 'missed') {
-        return withPattern(record, event.pattern, { ...before, checkedOn: today, missedChecks: (before.missedChecks ?? 0) + 1, wantsPractice: true, readings: [] })
+        return withPattern(record, event.pattern, { ...before, checkedOn: today, missedChecks: missedOnceMore(before, today), wantsPractice: true, readings: [] })
       }
       // Too soon to be worth a step, but the child did pass.
       if (!isCheckDue(before, today)) {
@@ -584,6 +593,9 @@ function remembered({ missedChecks: _over, ...pattern }: PatternRecord, today: D
   const known = steps >= STEPS_TO_KNOWN ? { knownOn: pattern.knownOn ?? today } : {}
   return { ...pattern, ...known, steps, gapFrom: today, wantsPractice: false, readings: [], misreadings: 0 }
 }
+
+/** A check missed again on the same day is not another miss. */
+const missedOnceMore = ({ missedChecks = 0, checkedOn }: PatternRecord, today: Day): number => (missedChecks > 0 && checkedOn === today ? missedChecks : missedChecks + 1)
 
 /** One miss is allowed in a check of five or more, and none in a shorter one. */
 function checkResult(answers: readonly Answer[]): 'passed' | 'missed' | 'undecided' {

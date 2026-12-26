@@ -7,7 +7,7 @@ each lesson still need their own yes.
 
 **The plan**
 - Twelve lessons of two letters: a m, s t, p i, n f, o h, d u, c r, g l, b e, j w, k v, y z. *Qu* and *x* come later, with their patterns.
-- They live in a letter garden of their own, joined to the wood by an open arch, so no clearing moves. A child who reads never sees it, unless someone taps the *abc* button beside the grades.
+- They live in a letter garden of their own, joined to the wood by an open arch, so no clearing moves. A child who reads never sees it, unless someone taps the *abc* button beside the grades. A child whose first pattern keeps being missed does too.
 - On the name screen, "Can [name] read short words, like cat and sun?" takes the place of the Start button. *Not yet* and *Not sure* lead to a few letters
   first, and *Yes* to the starting check, which turns to letters if the child misses two of its first three words.
 - `prototypes/letter-garden/` shows the garden and the way in, with what other programs do.
@@ -30,7 +30,7 @@ only as its sound comes. The question comes back once, after the others, but not
   again, and all are grown once the last egg hatches.
 - The pointer marks the next lesson, and the arch when all are done. A letter missed on three days in a row brings its lesson back first (`docs/reading-record.md`). After one lesson it is gone until tomorrow, though every nest still opens. In the wood
   it points at the arch while there is a lesson left today, and at *short a* or a later pattern once all are done.
-- The *abc* button beside the grades is the same mark as the grown-up's answer: on for a child who learns letters. The arch shows only while it is on. The app opens
+- The *abc* button beside the grades is the same mark as the grown-up's answer: on for a child who learns letters. The arch shows only while it is on, or for a child who keeps missing the first pattern (`needsLetters`). The app opens
   in the garden for as long as a lesson is left.
 - Nothing in the wood moves for the arch. A few trees that would stand in its way are left out while it shows, and on a phone it is small when the *mix* tiles are there. A finger still has 44
   pixels to tap, some of them beside its picture.

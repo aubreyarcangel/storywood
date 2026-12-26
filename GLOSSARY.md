@@ -69,6 +69,10 @@ _Avoid_: Letter test, ABC quiz, Placement test
 A few questions on a met pattern, on a later day than it was last practiced.
 _Avoid_: Quiz, test, review
 
+**Rest**:
+The three days a pattern is left alone after its checks were missed three times in a row. Something easier comes first.
+_Avoid_: Failed, locked, paused
+
 **Mix**:
 Six questions that go back and forth between three hatched patterns. Like a check, it is a way of working with patterns and not another activity, but it decides nothing by itself.
 _Avoid_: Quiz, review, round

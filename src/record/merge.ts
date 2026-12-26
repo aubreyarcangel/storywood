@@ -113,9 +113,9 @@ function mergePatterns(a: PatternRecord, b: PatternRecord): PatternRecord {
   const checkedOn = pick(later, a.checkedOn, b.checkedOn)
   const mixedOn = pick(later, a.mixedOn, b.mixedOn)
   const broughtBackOn = pick(later, a.broughtBackOn, b.broughtBackOn)
-  // The last check says how many were missed in a row. A pass in it leaves none.
+  // The last check says how many were missed in a row. A pass in it leaves none, and so does reading that stood in for one since.
   const [x, y] = [a.checkedOn ?? '', b.checkedOn ?? '']
-  const missedChecks = x === y ? Math.max(a.missedChecks ?? 0, b.missedChecks ?? 0) : (x > y ? a : b).missedChecks
+  const missedChecks = a.steps !== b.steps && x === y ? furthest.missedChecks : x === y ? Math.max(a.missedChecks ?? 0, b.missedChecks ?? 0) : (x > y ? a : b).missedChecks
   const { missedChecks: _count, missedInLesson: _lesson, ...rest } = furthest
   const missedInLesson = (a.practicedOn ?? '') > (b.practicedOn ?? '') ? a.missedInLesson : (b.practicedOn ?? '') > (a.practicedOn ?? '') ? b.missedInLesson : (a.missedInLesson ?? b.missedInLesson)
   return {

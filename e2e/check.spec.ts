@@ -201,7 +201,7 @@ test('the third miss in a row rests the pattern, leads to the letters, and tells
   await expect(page.getByRole('button', { name: 'Letters a and m' })).toBeVisible()
   await look('garden')
   await page.goto('/#/grown-ups')
-  await expect(page.getByRole('heading', { name: 'Taking a short rest' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Taking our time with' })).toBeVisible()
   await look('grown-ups')
 })
 

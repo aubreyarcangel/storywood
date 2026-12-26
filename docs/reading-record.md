@@ -124,7 +124,7 @@ between *a_e* and *ai* in one word. Spell Book's mix has the same limit. Changin
 
 The page for grown-ups puts every pattern a child has met in one of four places (`progress.ts`), in the order they are taught:
 
-- **Taking a short rest:** three checks missed in a row, until one is passed.
+- **Taking our time with:** three checks missed in a row, until one is passed.
 - **Good to practice:** it wants practice now, whether or not it was known before.
 - **Knows well:** known, so remembered on three later days or more.
 - **Still learning:** met, and not known yet. What the starting check found is here until later checks show it.
@@ -151,17 +151,18 @@ ten make two sets. "Play again" brings the pattern's other sentences before any 
 After **three misses in a row, each on its own day**, something easier comes first and a grown-up is told (the owner, 2026-12-26). Before this, a child who missed every check was sent to one lesson for ever.
 
 - **A pattern** counts its missed checks in a row (`missedChecks`). Finishing its lesson again does not clear the count, and a passed check does. After the third it rests for three days: no
-  practice, no check, and no sentence or story that uses it. Then its lesson comes back, and one more miss is another rest.
+  practice, check or mix, and no sentence or story that uses it. Then its lesson comes back, and one more miss is another rest.
 - **While it rests**, the pointer offers an earlier pattern the child has remembered, once a day, and then goes on as usual. While two rest, it offers no new pattern.
-- **With nothing remembered yet**, it offers the letter garden, one lesson a day, and no new pattern. The arch is there until a first check is passed. A grown-up's own choice about letters stays as it was.
-- **A letter** counts the days in a row on which a first answer about it was missed (`letters.asked`). After three, the garden's pointer goes back to the lesson that taught it, and leaves it alone for three days after that.
+- **With nothing remembered yet**, it offers the letter garden, one lesson a day, and no new pattern. The arch is there until a first check is passed. A child who has done all of them gets the one from longest ago. It ends if a grown-up turns letters off after the last miss.
+- **A letter** counts the days in a row on which a first answer about it was missed (`letters.asked`). After three, the garden's pointer goes back to the lesson that taught it, and leaves it alone for three days after that. Repeats and new lessons take turns, so a child who misses much still gets to the end.
 - **Reading a word alone** in the letter lessons is counted the same way (`letters.reading`). It changes nothing for the child. A grown-up reads that joining sounds often comes later.
 - Nothing is locked, and nothing earned is taken away. The child hears only "Nearly! Let's play something else, and try this one again another day."
 - Each letter lesson from the third on also asks for two letters from before the last lesson: a missed one first, then the one left alone the longest (`olderLetters`).
 - The questions missed in a lesson, spelling too, are kept with the pattern (`missedInLesson`). They decide nothing yet. Misses in the warm-up are about other patterns and are not kept.
 
-In a simulation of a year, a child who misses everything went from 364 checks on one pattern to 122, with all 12 letter lessons between. For children who learn quickly, typically or slowly, the
-day every pattern was known moved by about a day at most. Three misses, three days and two patterns are design judgement.
+In a simulation of a year, a child who misses everything went from 364 checks on one pattern to 93, with a letter lesson on almost every day.
+A child who only guesses is no longer led on by a lucky check: 4 patterns met in the year. For children who learn quickly, typically or slowly, the
+number of patterns met in a year and the day every one was known stayed about the same. Three misses, three days and two patterns are design judgement.
 
 ## The suggestion
 

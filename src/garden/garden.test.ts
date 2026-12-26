@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { type Day, emptyRecord, type ReadingRecord } from '../record'
+import { addToRecord, type Day, emptyRecord, type ReadingRecord } from '../record'
 import { creatureIn, gardenPointer } from './garden'
 
 const lessons = ['a m', 's t', 'p i', 'n f'].map((letters) => ({ id: letters.replace(' ', '-'), letters: letters.split(' ') }))
@@ -36,4 +36,27 @@ test('a lesson whose letter keeps being missed comes before the next one', () =>
   const record = having({ 'a-m': '2027-01-01', 's-t': '2027-01-02' })
   const missed = { ...record, letters: { ...record.letters!, asked: { a: { on: '2027-01-04' as Day, misses: 3, missedOn: '2027-01-04' as Day } } } }
   expect(gardenPointer(missed, lessons, '2027-01-05' as Day)).toEqual({ by: 'nest', id: 'a-m' })
+})
+
+test('a child who misses every letter still gets to the last lesson', () => {
+  let record = emptyRecord()
+  const day = (n: number) => `2027-0${1 + Math.floor(n / 28)}-${String(1 + (n % 28)).padStart(2, '0')}` as Day
+  const nothing = { patterns: [], sentences: [], stories: [] }
+  let days = 0
+  for (; days < 40; days++) {
+    const pointer = gardenPointer(record, lessons, day(days))
+    if (pointer?.by !== 'nest') break
+    for (const letter of lessons.flatMap((lesson) => (lesson.id === pointer.id || record.letters?.finished[lesson.id] ? lesson.letters : [])))
+      record = addToRecord(record, { type: 'letter answered', letter, answer: 'missed' }, nothing, day(days))
+    record = addToRecord(record, { type: 'letters finished', lesson: pointer.id }, nothing, day(days))
+  }
+  expect(Object.keys(record.letters!.finished)).toHaveLength(lessons.length)
+  expect(days).toBeLessThan(12)
+})
+
+test('a child who has done every lesson and comes back gets the one from longest ago', () => {
+  const done = having({ 'a-m': '2027-01-02', 's-t': '2027-01-01', 'p-i': '2027-01-03', 'n-f': '2027-01-04' })
+  const pattern = { metOn: '2027-01-05', metBy: 'lesson', steps: 0, gapFrom: '2027-01-05', passedCheck: false, checkedOn: '2027-01-08', missedChecks: 3, wantsPractice: true, readings: [], misreadings: 0 } as const
+  const back = { ...done, letters: { ...done.letters!, chosen: undefined! }, patterns: { 'short-a': pattern as unknown as ReadingRecord['patterns'][string] } }
+  expect(gardenPointer(back, lessons, '2027-01-09' as Day)).toEqual({ by: 'nest', id: 's-t' })
 })
