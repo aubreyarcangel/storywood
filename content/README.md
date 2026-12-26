@@ -42,6 +42,7 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `read-to-someone.json`: the button at the end of a lesson that shows three of its words, large, to read to someone, and which words those are. Only the lessons
   in it have the button. While it is a draft, the live site has none.
 - `helping.json`: how a grown-up can help, on the page for grown-ups. While it is a draft, the live site leaves it out.
+- `homepage.json`: the homepage, for a grown-up who was sent the link (`docs/homepage.md`). While it is a draft, the live site opens at the question of who is reading.
 - `reading-sheets.json`: the words a printed reading sheet adds to a pattern's own, the screens that open it, and `notBeside`, the words
   that read badly side by side, and `notTogether`, the same for sentences. After changing a pattern's `words` or sentences, read its sheet through: `docs/reading-sheets.md`.
 - `mixed-sheets.json`: the printed sheets that mix several patterns, word by word. While it is a draft, the live site has none.

@@ -13,11 +13,15 @@ const html = readFileSync(page, 'utf8')
     /<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/g,
     (_, path) => `<script type="module">${read(path).replaceAll('</script', '<\\/script')}</script>`,
   )
+  // The privacy policy is a page of the live site only, so its links go there.
+  .replace(/(["'`])\/privacy\1/g, '"https://storywood-nine.vercel.app/privacy"')
   // The script, like the styles above, looked for pictures next to itself, in assets/.
   .replace(/new URL\((["'`])(?=[\w-]+\.\w+\1, ?import\.meta\.url)/g, '$&assets/')
 if (/(src|href)="\.\/assets/.test(html)) throw new Error('Something in assets/ is still outside the page')
 writeFileSync(page, html)
 
+// The privacy policy is a page of the live site only.
+rmSync(join(folder, 'privacy.html'), { force: true })
 for (const name of readdirSync(join(folder, 'assets'))) if (/\.(js|css)$/.test(name)) rmSync(join(folder, 'assets', name))
 
 // Some of those hosts take only a few hundred files, so the recordings go in a few big ones. The app starts once it has them.

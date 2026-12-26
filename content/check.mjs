@@ -308,9 +308,11 @@ for (const [id, three] of Object.entries(load('read-to-someone.json').lessons)) 
 
 // Nothing a child sees or hears is negative or rude. Notes and sources are for whoever works on the content.
 const forUs = new Set(['note', 'source', 'approval']);
+// The homepage is for a grown-up, so it may say "your child" and "Privacy policy". Everything else on it is read like the rest.
+const spokenOf = (file, line) => (file === 'homepage.json' ? line.replace(/\b(child|children)\b|^Privacy policy$/g, '') : line);
 function readThrough(file, value, key) {
   if (forUs.has(key)) return;
-  if (typeof value === 'string') wrongWithLine(value).forEach((wrong) => problems.push(`${file}: "${value}" has ${wrong}`));
+  if (typeof value === 'string') wrongWithLine(spokenOf(file, value)).forEach((wrong) => problems.push(`${file}: "${value}" has ${wrong}`));
   else if (value && typeof value === 'object') Object.entries(value).forEach(([name, inside]) => readThrough(file, inside, name));
 }
 for (const file of readdirSync(new URL('.', import.meta.url), { recursive: true }).filter((name) => name.endsWith('.json'))) readThrough(file, load(file));
