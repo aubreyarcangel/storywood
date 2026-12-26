@@ -12,7 +12,7 @@ sign-up and no payment for now. It covers short words like *cat* to the end of s
 One wood that a child wanders through, three activities, and one reading record (`docs/adr/0001`).
 
 - Each family of patterns is a **clearing**. Creatures live where they hatched. Stories are in the **treehouse**.
-- A **lantern** lights the one suggested next thing. Nothing is locked, and a child can go anywhere.
+- A **pointer** marks the one suggested next thing. Nothing is locked, and a child can go anywhere.
 - Everything a child does comes to an end, and going on is their choice. Stopping at any moment loses nothing. This changes an early decision,
   "no stopping point: kids stop when they're done" (the owner, 2026-12-23). Tried with a child, the sentences had no end in sight, so the owner
   asked for one (2026-12-24). A set is now five sentences, and then "You did it!".
@@ -106,6 +106,6 @@ patterns in checks a week later.
 
 1. For the owner to choose or approve: three looks, voice samples, and the words, sentences and stories.
 2. One pattern, short *a*, working from start to finish with a sentence.
-3. The wood, creatures, the lantern and saving.
+3. The wood, creatures, the pointer and saving.
 4. The other five patterns, then the two stories.
 5. Two weeks of use, then decide what comes next.

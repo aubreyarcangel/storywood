@@ -5,6 +5,7 @@ import type { Word } from '../../content/types'
 import { celebrate } from '../../ui/celebrate'
 import { HearButton } from '../../ui/HearButton'
 import { usePrompt } from '../../ui/usePrompt'
+import { useReady } from '../../ui/useReady'
 import { sayLine, saySound, sayWord, type Speech } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { pieceNamed } from '../pieces/pieces'
@@ -25,6 +26,7 @@ export function LetterQuestion({ letter, choices, ask, yes, after = [], picture,
   const [wrong, setWrong] = useState<readonly string[]>([])
   const [found, setFound] = useState(false)
   const { heard, unheard, ask: askAgain } = usePrompt(ask, found)
+  useReady([...yes, ...choices.map((choice) => saySound(soundOfLetter(choice))), sayLine(lessonLines.thatSays), sayLine(line('listen')), ...after])
   // The right letter lights up only when its own sound comes, or a child could take the sound of the wrong one for it.
   const [shown, setShown] = useState(false)
 

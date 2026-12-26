@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { line } from '../../content/lines'
 import { HearButton } from '../../ui/HearButton'
 import { usePrompt } from '../../ui/usePrompt'
+import { useReady } from '../../ui/useReady'
 import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
@@ -21,6 +22,7 @@ export function TwoMoveQuestion({ move, content: { first, stays, endings }, onAn
   const missed = useRef(false)
   const board = useRef<HTMLDivElement>(null)
   const { heard, unheard, ask } = usePrompt([sayLine(line('chainAsk', word))], made)
+  useReady([sayLine(line('yes', word)), sayLine(first), ...(stays ? [sayLine(stays)] : []), sayLine(line('listen')), ...soundsOf(word)])
 
   function miss(why: Miss) {
     if (!missed.current) onAnswer?.('missed')

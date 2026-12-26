@@ -168,7 +168,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | *Under* and *dish* counted as words with un- and dis- added, so *under* was left off its printed sheet | `word.test.ts` |
 | *Water* was a wa word on a mixed sheet whose *letter* and *winter* end the same way | `mixed.test.ts` |
 | Two long words on a printed sheet looked like one, and a long sentence ran off the paper | `sheets.spec.ts`, `sheet.test.ts` |
-| The lantern covered a nest, and then the tiles of Mix it up | `layout.test.ts` |
+| The lantern covered a nest, and then the tiles of Mix it up | `pointing.test.ts`, for the arrow that took its place |
 | A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
 | A long lesson name ran off the screen of a phone, touched the next sign on an iPad, and broke in two in its lesson | `ipad.spec.ts` |
 | A double tap on Back or "To the treehouse" went through to the next screen, and one turned off kindergarten. The same could happen after choosing a name | `app.spec.ts` |
@@ -254,7 +254,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The spare tile for *lift* built a rude word spelled with a k in place of a c, and so did nine live ones | `withK` in `kind-words.mjs` |
 | The spare u for *alike* sounded right, because its a is a quick uh | `alsoRight` in `check.mjs` |
 | Runs of every browser test were lost to a crash in Safari's engine, a time limit two seconds too short, and content that was still changing | `playwright.config.ts` sets what Safari's engine needs and one long limit; *Before a merge* in `AGENTS.md` |
-| The lantern stood in front of the first flower on a nest, on the day its check was due, so the flower seemed to be gone | `check.spec.ts`, which measures the flower against the lantern |
+| The lantern stood in front of the first flower on a nest, on the day its check was due, so the flower seemed to be gone | `check.spec.ts`, which measures the flower against the arrow that took its place |
 | A rabbit was *she* in two stories and *he* in a third | content 10 |
 | A gray wrench nearly vanished on the gray-green card behind it | `colors.test.ts` measures every cut-out picture against the card |
 | When the part of Safari that loads files stopped while the app was opening, the screen stayed empty until it was opened again | `app.spec.ts`; `src/steadyReact.ts` |
@@ -279,7 +279,13 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The letter garden's ladybug had eight legs, counting its feet | content 5, count the legs |
 | First tries at eggs for the letter garden: two round cream cheeks with a pink dot each looked rude, a horn standing on a wide oval looked like a witch's hat, and two dark eyes over a nose looked like a skull | content 5, outlines alone, eggs too |
 | The open arch to the letter garden looked like a closed door, and a striped oval on the seahorse's egg like an Easter egg | content 5, what a thing seems to be |
-| The lantern of *Mix it up* stood in the arch to the letter garden on a wide iPad | `layout.test.ts`, "the arch stands on nothing" |
+| The lantern of *Mix it up* stood in the arch to the letter garden on a wide iPad | `pointing.test.ts`, which holds the arrow off the arch |
+| Turning the iPad made the arrow travel and dip again, though nothing new was suggested | `e2e/app.spec.ts`, "the arrow dips when a screen opens, and not when the device is turned" |
+| On a phone, the arrows at the arch and at *Mix it up* covered a nest of the clearing above | `pointing.test.ts`, "off every nest" |
+| The lantern that marked where to start was small, and on a phone it stood in the corner, partly cut off, so the owner found it too subtle | `pointing.test.ts` holds the arrow's size and that all of it is on the screen |
+| On a very narrow screen, such as an iPad app beside another, most of the arrow at the arch was past the edge | `pointing.test.ts`, on "narrow beside another app" and "narrow phone" |
+| The test that turns the device looked for movement before the app had handled the turn, so it could pass with the mistake there | `e2e/app.spec.ts` counts every movement the arrow is given, and waits for the wood to be drawn again |
+| A test closed the page and opened another before Safari's engine had kept what was saved, so the child was gone now and then | `reopen` in `e2e/children.ts` carries it over |
 | A double tap on the *abc* button turned the letters on and off again, and its test could not fail, because it began after the page had opened | `garden.spec.ts`, "taps everything twice" |
 | A new version never started for a child who opens the app in the letter garden | `updates.spec.ts` |
 | Going back in the browser opened the letter garden for a child who does not learn letters | `garden.spec.ts` |
@@ -298,6 +304,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A finished book started over with a practice word, blank pages and questions before it showed its pictures, so a child could not simply look at it again | `story.spec.ts`, "a finished book opens at its pictures" |
 | On a small phone, "To the treehouse" ran past the edge on the last page of a ten-page story, and the first test looked only at a five-page one | `story.spec.ts`, "the last page fits" |
 | On a phone on its side, a book from the shelf opened as far down as the shelf was, with its top out of sight | `story.spec.ts`, "opens at the top" |
+| The buttons for hidden grades had a bright gold edge, so the owner could not tell which grades were on | `e2e/app.spec.ts`, "a check mark says which grades show" |
 | A letter put right on its space jumped back, because the voice was still talking. It looked as if the child had missed the space | `e2e/drop.spec.ts`, "waits in the space"; every `Tile` must say when it is `ready`, or the types fail |
 | Where a letter landed was judged by the finger alone, so one held by its edge went back though it covered the space | `src/ui/drop.test.ts`; `e2e/drop.spec.ts`, "dropped near the space" and "held by its edge" |
 | A finger resting on a waiting letter when the voice stopped would have counted it twice | `e2e/drop.spec.ts`, "counts once" |

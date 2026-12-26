@@ -5,7 +5,8 @@ import { HearButton } from '../../ui/HearButton'
 import { Letters } from '../../ui/Letters'
 import { NextButton } from '../../ui/NextButton'
 import { usePrompt } from '../../ui/usePrompt'
-import { useSoundOut } from '../../ui/useSoundOut'
+import { useReady } from '../../ui/useReady'
+import { soundsOf, useSoundOut } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { sayYes } from './sayYes'
 import type { QuestionProps } from './types'
@@ -29,6 +30,7 @@ export function PairQuestion({ shown, asked, lit, why, quiet = false, onAnswer, 
   const missed = wrong.length > 0
   const [found, setFound] = useState(false)
   const { heard, unheard, ask } = usePrompt([sayLine(line('pairAsk', asked))], found)
+  useReady([sayLine(line('yes', asked)), ...shown.filter(({ text }) => text !== asked.text).map((word) => sayLine(line('pairMiss', word))), ...soundsOf(asked)])
 
   async function choose(word: Word, card: Element) {
     if (!heard || found) return

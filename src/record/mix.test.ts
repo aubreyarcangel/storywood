@@ -39,14 +39,14 @@ describe('which patterns a mix asks about', () => {
   })
 })
 
-describe('when the lantern offers a mix', () => {
+describe('when the pointer offers a mix', () => {
   // Eight patterns, all finished on the first day, so all are due on the second.
   const ids = Array.from({ length: 8 }, (_, i) => `p${i}`)
   const eight = { ...catalog, patterns: ids.map((id) => ({ id })) }
   const allDue = play(ids.map((id) => [1, finished(id)]))
   const offered = (record: ReadingRecord, day: number, from = eight) => suggest(record, from, jan(day))
   const isMix = (record: ReadingRecord, day: number, from = eight) => offered(record, day, from)?.activity === 'mix'
-  /** Follows the lantern for a day, up to its last resorts. What it offered, in order. */
+  /** Follows the pointer for a day, up to its last resorts. What it offered, in order. */
   function day(record: ReadingRecord, on: number, from = eight) {
     const offers: string[] = []
     let after = record

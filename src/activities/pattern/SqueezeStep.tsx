@@ -3,6 +3,7 @@ import { lessonLines } from '../../content/lines'
 import type { Pattern, SqueezedWord, Squeezing, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { usePrompt } from '../../ui/usePrompt'
+import { useReady } from '../../ui/useReady'
 import { sayLine, sayWord, type Speech } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { SqueezeBoard } from '../questions/SqueezeBoard'
@@ -43,6 +44,7 @@ function SqueezeTurn({ squeezed, rule, onMade, onDone }: TurnProps) {
   const [heard, setHeard] = useState(false)
   const [made, setMade] = useState(false)
   const [wrong, setWrong] = useState<readonly number[]>([])
+  useReady([sayWord(word), sayLine(lessonLines.stays), ...rule.map(sayLine)])
 
   function choose(place: number) {
     if (!heard || made || wrong.includes(place)) return

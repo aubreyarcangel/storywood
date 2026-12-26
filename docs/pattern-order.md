@@ -8,7 +8,7 @@ Patterns 1 to 78 are in `content/patterns/`, and `npm run drafts` says which are
 **The rule for a new one:** a lesson teaches one new thing, and has enough words to practice it. Spellings share a lesson only when the
 place in the word says which to use, when the move is the same, or when one is rare and has a partner with the same sound.
 
-The order only decides what the lantern suggests and which words a sentence may use. A child can open any pattern.
+The order only decides what the pointer suggests and which words a sentence may use. A child can open any pattern.
 
 | | Pattern | Such as | Around | Spell Book pages | Note |
 |---|---|---|---|---|---|

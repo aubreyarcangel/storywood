@@ -101,21 +101,20 @@ test('nothing inside the drawing of the wood or a clearing moves without end', a
   await seedEverything(page)
   for (const place of ['/', '/#/clearing/short-vowels']) {
     await page.goto(place)
-    await expect(page.getByTestId('lantern')).toBeVisible()
-    // The lantern lies over the drawing, and a tap goes through it.
-    const caught = await page.getByTestId('lantern').evaluate((lantern) => {
-      const { x, y, width, height } = lantern.getBoundingClientRect()
-      return lantern.contains(document.elementFromPoint(x + width / 2, y + height / 2))
+    await expect(page.getByTestId('pointer')).toBeVisible()
+    // The arrow lies over the drawing, and a tap goes through it.
+    const caught = await page.getByTestId('pointer').evaluate((pointer) => {
+      const { x, y, width, height } = pointer.getBoundingClientRect()
+      return pointer.contains(document.elementFromPoint(x + width / 2, y + height / 2))
     })
     expect(caught).toBe(false)
     // Each step of something moving in there paints the whole drawing again.
     const endless = await page.evaluate(() =>
       document.getAnimations().flatMap(({ effect }) => {
         const target = (effect as KeyframeEffect).target
-        return effect?.getTiming().iterations === Infinity && target ? [{ name: target.getAttribute('class'), inside: target.parentElement?.closest('svg') !== null }] : []
+        return effect?.getTiming().iterations === Infinity && target ? [target.getAttribute('class')] : []
       }),
     )
-    // The lantern's light, which has a drawing of its own.
-    expect(endless).toEqual([{ name: 'lantern-light', inside: false }])
+    expect(endless).toEqual([])
   }
 })

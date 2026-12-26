@@ -5,6 +5,7 @@ import { HearButton } from '../../ui/HearButton'
 import { Letters } from '../../ui/Letters'
 import { NextButton } from '../../ui/NextButton'
 import { usePrompt } from '../../ui/usePrompt'
+import { useReady } from '../../ui/useReady'
 import { sayLine, sayWord } from '../../voice/speech'
 import { say } from '../../voice/voice'
 
@@ -22,6 +23,7 @@ interface Props {
 export function ReadStep({ words, lit, onDone }: Props) {
   const [read, setRead] = useState(0)
   const { heard, unheard, ask } = usePrompt([sayLine(line('readAsk'))], read === words.length)
+  useReady(words.map(sayWord))
   // Which word may be checked, so that the next one never starts out ready.
   const [readyAt, setReadyAt] = useState<number>()
   const ready = readyAt === read

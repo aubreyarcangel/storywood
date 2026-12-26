@@ -4,15 +4,17 @@ import type { ClearingId, Pattern } from '../content/types'
 import { type Catalog, type Day, type PondView, type ReadingRecord, mixFor, viewPattern } from '../record'
 import { mixLines, placeNames } from '../content/lines'
 import { clearingsIn } from './clearings'
-import { Lantern } from './Lantern'
-import type { LanternSpot } from './lanternSpot'
-import { ARCH, archFinger, archIn, HEIGHT, isCrowded, isTall, lanternSize, mixSize, needsFullWood, seatsFromAbove, standsBy, treesBeside, wholeWood } from './layout'
-import { ArchArt, fetchAhead, GroundArt, MatArt, MixArt, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from './pictures'
+import { Pointer } from './Pointer'
+import { nameOfSpot, type PointerSpot } from './pointerSpot'
+import { buttonsEnd, pointAtArch, pointAtClearing, pointAtMix, pointAtTreehouse } from './pointing'
+import { ARCH, archFinger, archIn, HEIGHT, isCrowded, isTall, mixSize, needsFullWood, type Point, seatsFromAbove, treesBeside, wholeWood } from './layout'
+import { ArchArt, creatureTop, fetchAhead, GroundArt, MatArt, MixArt, NestArt, PondArt, TileArt, TreeArt, TreehouseArt } from './pictures'
 import { Tap } from './Tap'
 import { useWidth } from './useWidth'
 import './wood.css'
 
 interface WoodProps {
+  childId: string
   /** The patterns whose grades are on. */
   patterns: readonly Pattern[]
   /** Every pattern there is. They decide the wood's shape, so that nothing moves when a grade is turned off. */
@@ -21,14 +23,14 @@ interface WoodProps {
   record: ReadingRecord
   pondIn: (clearing: ClearingId) => PondView
   today: Day
-  lantern: LanternSpot | undefined
+  pointer: PointerSpot | undefined
   /** What is on the arch to the letter garden, for a child who learns letters. There is no arch without it. */
   arch?: { sign: string; name: string } | undefined
   onGo: (route: Route) => void
 }
 
 /** The whole wood on one screen. The treehouse is there when it has stories. */
-export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, arch, onGo }: WoodProps) {
+export function Wood({ childId, patterns, all, catalog, record, pondIn, today, pointer, arch, onGo }: WoodProps) {
   const width = useWidth()
   const tall = isTall(width)
   const clearings = useMemo(() => clearingsIn(patterns), [patterns])
@@ -53,7 +55,24 @@ export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, a
   const mixAt = spots.get('mix')
   const treehouse = spots.get('treehouse')
   const archAt = arch && archIn({ radius, spots, width })
-  const lanternAt = lantern && lantern.in !== 'letter-garden' ? standsBy(lantern.in, { radius, spots, width, full }, tall, archAt) : undefined
+  const suggested = pointer && 'by' in pointer ? clearings.get(pointer.in) : undefined
+
+  function pointsAt() {
+    const wood = { radius, spots, width }
+    if (!pointer) return undefined
+    if (pointer.in === 'letter-garden') return archAt && pointAtArch(archAt, wood)
+    if (!spots.has(pointer.in)) return undefined
+    if (pointer.in === 'treehouse') return pointAtTreehouse(wood)
+    if (pointer.in === 'mix') return pointAtMix(wood)
+    const nests = (suggested ?? []).map(({ id }, i, { length }) => {
+      const { x, y, size } = bare ? seatsFromAbove(length)[i]! : miniature(i, length)
+      return { id, x, top: y - creatureTop(id, viewPattern(record, id, today).creature) * size }
+    })
+    // Over the nest, or over the middle when it is the pond that is suggested.
+    const over = nests.find(({ id }) => id === pointer.by)?.x ?? 0
+    return pointAtClearing(pointer.in, over, nests, wood, buttonsEnd(innerHeight), archAt)
+  }
+  const at = pointsAt()
 
   // What stands lower on the screen is nearer, so it is drawn later.
   const standing = [
@@ -71,11 +90,11 @@ export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, a
         y: at.y,
         art: (
           <Tap key={clearing} name={placeNames[clearing]} x={at.x} y={at.y} size={radius / 190} onTap={() => onGo({ place: 'clearing', id: clearing })}>
-            <MatArt clearing={clearing} />
+            <MatArt clearing={clearing} suggested={inside === suggested} />
             {inside.map((pattern, i) => {
               const { creature, flowers } = viewPattern(record, pattern.id, today)
               return (
-                <g key={pattern.id} transform={bare ? seated(i, inside.length) : nestInMiniature(i, inside.length)}>
+                <g key={pattern.id} transform={placed(bare ? seatsFromAbove(inside.length)[i]! : miniature(i, inside.length))}>
                   <NestArt pattern={pattern.id} stage={creature} flowers={flowers} fromAbove />
                   {!bare && (
                     <g transform="translate(0 28)">
@@ -142,19 +161,16 @@ export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, a
         <path d={path} className="wood-stitches" />
         {standing.map(({ art }) => art)}
       </svg>
-      {lanternAt && <Lantern screen="wood" at={lanternAt} size={lanternSize(radius, tall)} width={width} />}
-      {archAt && lantern?.in === 'letter-garden' && <Lantern screen="wood" at={{ x: archAt.x, y: archAt.y + ARCH.foot * archAt.size }} size={archAt.size * ARCH.lantern} width={width} />}
+      {at && pointer && <Pointer key={nameOfSpot(pointer)} screen={`${childId}/wood`} target={nameOfSpot(pointer)} at={at} width={width} />}
     </main>
   )
 }
 
-function seated(index: number, count: number): string {
-  const { x, y, size } = seatsFromAbove(count)[index]!
-  return `translate(${x} ${y}) scale(${size})`
-}
+const placed = ({ x, y, size }: Point & { size: number }): string => `translate(${x} ${y}) scale(${size})`
 
-function nestInMiniature(index: number, count: number): string {
-  if (count === 1) return 'translate(-46 -24) scale(.72)'
-  if (count === 2) return index === 0 ? 'translate(-78 -58) scale(.72)' : 'translate(62 -46) scale(.72)'
-  return `translate(${(index - (count - 1) / 2) * (360 / count)} -32) scale(${1.85 / count})`
+/** Where a nest is on a clearing that shows its tiles from above. */
+function miniature(index: number, count: number): Point & { size: number } {
+  if (count === 1) return { x: -46, y: -24, size: 0.72 }
+  if (count === 2) return index === 0 ? { x: -78, y: -58, size: 0.72 } : { x: 62, y: -46, size: 0.72 }
+  return { x: (index - (count - 1) / 2) * (360 / count), y: -32, size: 1.85 / count }
 }

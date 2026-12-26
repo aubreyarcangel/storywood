@@ -12,10 +12,10 @@ export function creatureIn(nest: LetterLessonEntry, nests: readonly LetterLesson
 }
 
 /**
- * Where the lantern stands in the garden: by the nest of the next lesson, or by the arch to the wood when all are done. One lesson is enough
- * for a day, so after that it is nowhere until tomorrow. The nests open all the same.
+ * What the pointer points at in the garden: the nest of the next lesson, or the arch to the wood when all are done. One lesson is enough
+ * for a day, so after that it is gone until tomorrow. The nests open all the same.
  */
-export function gardenLantern(record: ReadingRecord, lessons: readonly LetterLessonEntry[], today: Day): { by: 'arch' } | { by: 'nest'; id: string } | undefined {
+export function gardenPointer(record: ReadingRecord, lessons: readonly LetterLessonEntry[], today: Day): { by: 'arch' } | { by: 'nest'; id: string } | undefined {
   const next = nextLetterLesson(record, lessons)
   if (!next) return { by: 'arch' }
   return Object.values(record.letters?.finished ?? {}).includes(today) ? undefined : { by: 'nest', id: next.id }

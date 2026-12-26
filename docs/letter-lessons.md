@@ -27,8 +27,8 @@ only as its sound comes. The question comes back once, after the others, but not
   one of its letters (`GARDEN_CREATURES`).
 - An egg hatches when its lesson is done, or when the letter check found both its letters. The creature grows with each of the next two lessons, which ask for its letters
   again, and all are grown once the last egg hatches.
-- The lantern stands by the next lesson, and by the arch when all are done. After one lesson it is nowhere until tomorrow, though every nest still opens. In the wood
-  it stands in the arch while there is a lesson left today, and by *short a* or a later pattern once all are done.
+- The pointer marks the next lesson, and the arch when all are done. After one lesson it is gone until tomorrow, though every nest still opens. In the wood
+  it points at the arch while there is a lesson left today, and at *short a* or a later pattern once all are done.
 - The *abc* button beside the grades is the same mark as the grown-up's answer: on for a child who learns letters. The arch shows only while it is on. The app opens
   in the garden for as long as a lesson is left.
 - Nothing in the wood moves for the arch. A few trees that would stand in its way are left out while it shows, and on a phone it is small when the *mix* tiles are there. A finger still has 44

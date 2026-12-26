@@ -55,7 +55,7 @@ it('finds nothing from one lucky guess', () => {
 
 it('looks past one gap and leaves it out', () => {
   const { found } = run(12, (at) => (at === 2 ? 'missed' : 'right'))
-  // The questions run out before the end, and what is left is for the lantern to offer.
+  // The questions run out before the end, and what is left is for the pointer to offer.
   expect(found).toEqual(['p0', 'p1', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9'])
 })
 
