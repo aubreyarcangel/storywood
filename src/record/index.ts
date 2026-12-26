@@ -35,6 +35,7 @@ export { openSaving, type Saving, type SavingState } from './save'
 export type { Child } from './saved-file'
 export {
   checkRound,
+  isRereadingDue,
   mixFor,
   PATTERNS_IN_A_MIX,
   opensCheck,

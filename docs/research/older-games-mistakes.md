@@ -329,4 +329,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A fast double tap on the homepage's *h* put it in and took it out again, and cut off the voice, because the button stayed while its meaning changed | `e2e/homepage.spec.ts`, "leaves it in" |
 | A page used `overflow: clip`, which Safari 15 does not know, with `hidden` before it for that. The build drops the first of the two, so an old iPad could have slid sideways | `src/ui/colors.test.ts`, "Safari 15" |
 | The homepage would have hidden the message that progress could not be opened or saved | `e2e/homepage.spec.ts`, "told to a grown-up" and "cannot save" |
+| New tricky words ran off the printed sheet for *ou*, and a sentence with many r's off the one for *ar* | `e2e/sheets.spec.ts`, "keeps its words apart and inside the page", and `src/sheets/sheet.test.ts` |
+| The arrow asked for a finished book to be read again, but the book opened at its pictures, so looking through it never moved the arrow on | `e2e/story.spec.ts`, "when the arrow asks for a story again" |
+| *Other* sounded out was heard as "ah, there" | "Checking" in `tools/voice/README.md`: a word that starts with a held short *u* |
+| The homepage kept a picture of a sentence that had changed | `src/content/homepage.test.ts`, "shows a sentence the lesson still has" |
 | A change to the order of the *sh* words left the homepage with a picture of the old reading sheet | `src/sheets/sheet.test.ts`, "is shown on the homepage as it prints" |

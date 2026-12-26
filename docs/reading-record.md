@@ -18,7 +18,8 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
 - A story is one reading when two of its three questions are right. The questions test understanding, so that shows only
   that it was really read. If someone listened and marked it, the mark decides: smooth is worth a whole check, and help
   is worth nothing. A step the story had already completed stays, because nothing earned is taken away.
-- Looking at a book from the shelf is not a reading, so nothing is saved and the pointer does not move on. **Read without pictures** starts one, or goes on
+- Looking at a book from the shelf is not a reading, so nothing is saved and the pointer does not move on. When the pointer asks for a story to be read again, and none has been
+  read that day, a book from the shelf opens to be read first, with its pictures at the end. Without that the pointer would wait there all day. **Read without pictures** starts one, or goes on
   with one left partway. One that has come to its pictures goes on there when the book is opened.
 - Words the child tapped to hear, and anything read with a grown-up, earn nothing and cost nothing.
 - Two misreadings in a row bring a pattern back for practice.
@@ -44,10 +45,10 @@ used.
 - A tricky word is taught on a card, just before the first sentence or story that uses it. It then comes back on later days, one word
   just before a sentence, or before a story's invitation, and never as a check of its own. A book opened from the shelf only to look at brings none back.
 - It waits the same days as a pattern: 1 after it was taught, then 2, 4, 7, 14 and 30 after the last time it was remembered. It is known at the third step.
-- The child **builds** it from its letters and one more, and the next time **finds** it beside three other words. The two take turns. *Two* is only ever found, because by ear *to* is right as well.
-- A miss takes nothing away. On a later day the child looks at the word's card and builds it (*two* is found instead), and it is asked again the day after that at the soonest.
+- The child **builds** it from its letters and one more, and the next time **finds** it beside three other words. The two take turns. Some, such as *two*, are only ever found: `content/tricky-word-practice.json` says why.
+- A miss takes nothing away. On a later day the child looks at the word's card and builds it (or finds it, if it is only ever found), and it is asked again the day after that at the soonest.
 - **It fits inside the four checks a day.** At most six words come back in a day, as many as a check has questions, and together they count as one of the
-  four. No word comes back after four checks, or straight after two in a row. A word by itself does not count as something else between two checks,
+  four. No word comes back after four checks (two on a story day, below), or straight after two in a row. A word by itself does not count as something else between two checks,
   and it is not counted as one of the two in a row, because it is a single question.
 - No word comes back before a sentence or story that has new tricky words to teach, or before a sentence to read with a grown-up, who may help.
 - With no sound, nothing is asked or counted, and the child can go on to read.
@@ -85,7 +86,7 @@ tiles beside the path, once three patterns that show have hatched. That is a fin
 - **It starts from the pattern left alone the longest,** then one that is easy to mix up with it (`src/content/alike.ts`), if one has hatched and was not
   worked on today, then the next longest. Each is asked once to find and once to spell, and never twice in a row.
 - **It is never extra.** The pointer offers one a week, in place of something else: of a check, on a day that would have all four, or of a whole lesson again
-  when nothing else is left. It comes after two of the day's checks (tricky words count as one), and itself counts as one of the four and of two in a row.
+  when nothing else is left. A story that has taken the place of two checks leaves no room for it that day. It comes after two of the day's checks (tricky words count as one), and itself counts as one of the four and of two in a row.
 - **The pointer never offers a mix and a check on the same pattern on one day,** or a mix on the day of one of its lessons. A child can still choose either.
 - **Both questions right** on a pattern is one right reading, which helps only when that pattern's check is due. Two words are too few to be a check.
 - **A miss** on a pattern is one misreading, just as in a sentence. It takes nothing earned away, but it starts the count of right readings again,
@@ -153,7 +154,8 @@ The first of these that applies:
 2. A pattern that wants practice.
 3. A check that is due, up to four a day, or three when tricky words have come back. Once a week, on a day that would have all four, a mix takes the place of one. After two in a row, the child reads, learns or practices something before the next.
    Every other day a story comes after two checks and takes the place of the other two: the first one that is ready and not read, or else the one read longest ago.
-   Any story read that day takes the place of two, also one the child chose, and the day's tricky words keep to the same limit.
+   A story the child chose takes their place too. When there was also a story the day before, none is taken away, so a child who reads every day keeps
+   the checks and the mix. The day's tricky words keep to the same limit.
 4. A sentence for the newest pattern, until three have been read right.
 5. A ready story not read yet.
 6. The next new pattern, up to two a day.

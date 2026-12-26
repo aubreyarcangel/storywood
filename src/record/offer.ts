@@ -28,10 +28,10 @@ export const DAYS_BETWEEN_MIXES = 7
 export const CHECKS_BEFORE_A_MIX = 2
 /** All the tricky words that come back in a day are together one of its checks, so there are no more than a check has questions. */
 export const TRICKY_WORDS_A_DAY = CHECK_QUESTIONS
-/** The pointer puts a story among the day's checks once it is this many days since the last one. */
+/** The pointer puts a story after the day's first checks once it is this many days since the last one. */
 export const DAYS_BETWEEN_STORIES = 2
-/** How many of the day's checks a story takes the place of. */
-export const CHECKS_A_STORY_REPLACES = 2
+/** On such a day the story takes the place of the other checks. */
+export const CHECKS_ON_A_STORY_DAY = 2
 /** After this many new patterns in a day, the pointer prefers reading. */
 export const NEW_PATTERNS_SUGGESTED_A_DAY = 2
 /** How many of a pattern's sentences the pointer offers before moving on. */
@@ -118,9 +118,8 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   const everMet = Object.values(record.patterns)
   const mixDue = isMixDue(record, catalog, today)
   const checkedToday = checksToday(record, today) + (trickyWordsToday(record, today) > 0 ? 1 : 0)
-  const lastStoryOn = lastStoryDay(record)
   // Without this, a child with many checks waiting hardly reads.
-  if (checkedToday >= CHECKS_SUGGESTED_A_DAY - CHECKS_A_STORY_REPLACES && !(lastStoryOn && addDays(lastStoryOn, DAYS_BETWEEN_STORIES) > today)) {
+  if (checkedToday >= CHECKS_ON_A_STORY_DAY && !readStoryOn(record, today) && !readStoryLately(record, today)) {
     const story = storyToRead(record, catalog) ?? storyToReadAgain(record, catalog, today)
     if (story) return story
   }
@@ -203,10 +202,15 @@ export function trickyWordBack(record: ReadingRecord, canComeBack: (word: string
   return { word: due.word, how: due.wantsPractice ? 'practice' : due.steps % 2 === 0 ? 'build' : 'find' }
 }
 
-const lastStoryDay = (record: ReadingRecord): Day | undefined => Object.values(record.stories).map(({ lastReadOn }) => lastReadOn).sort().at(-1)
+const readStoryOn = (record: ReadingRecord, day: Day): boolean => Object.values(record.stories).some(({ lastReadOn }) => lastReadOn === day)
 
-/** Fewer on any day with a story, also one the child chose. */
-const mostChecks = (record: ReadingRecord, today: Day): number => CHECKS_SUGGESTED_A_DAY - (lastStoryDay(record) === today ? CHECKS_A_STORY_REPLACES : 0)
+/** Whether a story was read in the days before this one that keep the next story day away. */
+const readStoryLately = (record: ReadingRecord, today: Day): boolean =>
+  Object.values(record.stories).some(({ lastReadOn }) => lastReadOn < today && addDays(lastReadOn, DAYS_BETWEEN_STORIES) > today)
+
+/** Fewer on a day with a story, also one the child chose. A child who reads one every day keeps the checks on the days after the first. */
+const mostChecks = (record: ReadingRecord, today: Day): number =>
+  readStoryOn(record, today) && !readStoryLately(record, today) ? CHECKS_ON_A_STORY_DAY : CHECKS_SUGGESTED_A_DAY
 
 /** Patterns checked, and one more for a mix. */
 const checksToday = (record: ReadingRecord, today: Day): number =>
@@ -275,6 +279,15 @@ function storyToReadAgain(record: ReadingRecord, catalog: Catalog, today: Day): 
     })
     .sort((a, b) => compare(a.lastReadOn, b.lastReadOn))[0]
   return story && { activity: 'story', story: story.id, why: 'read again' }
+}
+
+/**
+ * Whether the pointer asks for a finished story to be read again, and none has been read today. Then a book from the shelf opens to be read.
+ * Otherwise it opens at its pictures, and looking at them is no reading, so the pointer would wait there.
+ */
+export function isRereadingDue(record: ReadingRecord, catalog: Catalog, today: Day): boolean {
+  const offered = suggest(record, catalog, today)
+  return offered?.activity === 'story' && offered.why === 'read again' && !readStoryOn(record, today)
 }
 
 const learn = (pattern: PatternEntry): Suggestion => ({ activity: 'pattern', pattern: pattern.id, why: 'learn' })

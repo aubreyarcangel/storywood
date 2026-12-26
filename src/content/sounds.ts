@@ -51,6 +51,7 @@ export const SOUNDS = {
   ks: 'fox',
   kw: 'quick',
   uh: 'the',
+  /** Two sounds for one letter: the o of *one*. */
   wu: 'one',
 } as const
 

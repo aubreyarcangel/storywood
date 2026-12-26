@@ -27,7 +27,7 @@
     "all": [
       { "picture": "lesson", "shows": "A lesson on sh, with the words fish, ship and shop.", "title": "Learn a pattern", "says": "Hear what sh says, then tap three words that have it." },
       { "picture": "spelling", "shows": "Spelling the word shell with wooden letter tiles.", "title": "Build words with it", "says": "Move wooden letters to make and spell words." },
-      { "picture": "sentence", "shows": "The sentence The fish is in the tub, above four pictures.", "title": "Read a sentence", "says": "The words come first. Then four pictures appear, and your child finds the one that matches." },
+      { "picture": "sentence", "shows": "The sentence There is a fish in the tub, above four pictures.", "title": "Read a sentence", "says": "The words come first. Then four pictures appear, and your child finds the one that matches." },
       { "picture": "story", "shows": "A story page. A pig puts a cake on a dish.", "title": "Read a story", "says": "Your child reads it through first. The pictures come at the end, and here’s sh again, in dish." }
     ]
   },

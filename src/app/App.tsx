@@ -22,7 +22,7 @@ import { buttons, mixLines, showSheets, showsWordBook } from '../content/lines'
 import { Garden } from '../garden/Garden'
 import { gardenPointer } from '../garden/garden'
 import { Homepage } from '../homepage/Homepage'
-import { checkRound, dayOf, emptyRecord, hasMet, knowsLetters, mixFor, nextLetterLesson, opensCheck, suggest, viewPond } from '../record'
+import { checkRound, dayOf, emptyRecord, hasMet, isRereadingDue, knowsLetters, mixFor, nextLetterLesson, opensCheck, suggest, viewPond } from '../record'
 import { ReadingSheets } from '../sheets/ReadingSheets'
 import { Clearing } from '../wood/Clearing'
 import { clearingsIn, isClearing } from '../wood/clearings'
@@ -77,7 +77,8 @@ export function App() {
     return <SentenceActivity key={route.id} {...activity} onLeave={leave} pattern={route.id} pondIn={pondIn} />
   }
   if (route.place === 'treehouse' || route.place === 'story') {
-    return <Stories {...activity} wordsMade={wordsInBook(record)} storyId={route.place === 'story' ? route.id : null} go={go} />
+    const readAgain = isRereadingDue(record, catalogShowing(catalog, shown), today)
+    return <Stories {...activity} readAgain={readAgain} wordsMade={wordsInBook(record)} storyId={route.place === 'story' ? route.id : null} go={go} />
   }
   if (route.place === 'words' && showsWordBook) return <WordBook record={record} today={today} id={route.id} go={go} />
   if (route.place === 'pattern' || route.place === 'check') {
