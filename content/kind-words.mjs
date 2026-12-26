@@ -67,6 +67,12 @@ const phrases = [
   'is stuck', 'are stuck', 'got stuck', 'stuck in', 'laughed at', 'laugh at', 'can not play', "can't play",
   'beat up', 'go away', 'shut up', 'not fair', 'all alone', 'left out', 'fall down', 'falls down', 'get out', 'no one likes',
   'not nice', 'not like you', 'hot dog', 'give up', 'run away', 'ran away', 'too late', 'in the trash', 'your fault', 'can not find', 'did not come',
+  // Slang about a woman, a rude double meaning, and an animal bought (the owner, 2026-12-26).
+  'cute chick', 'wet chick', 'hot chick', 'brown chick', 'black chick', 'red chick', 'thick chick', 'kick the balls', 'hold the balls', 'lick the balls',
+  'bought a lamb', 'bought a pig', 'bought a hen', 'bought a chick', 'bought a fish', 'bought a kid', 'bought a cub',
+  // Food for sale, or being cooked. Other animals may go shopping.
+  ...['fish', 'squid', 'crab', 'chick', 'hen', 'duck', 'goose', 'turkey', 'lamb', 'sheep', 'goat', 'cow', 'snail']
+    .flatMap((animal) => ['in the shop', 'in the store', 'in the sink', 'in the pan', 'in the pot', 'on the tray', 'on the plate'].map((place) => `${animal} is ${place}`)),
 ];
 
 /** Words that only look made from a negative one: *means* is not the unkind *mean*. */

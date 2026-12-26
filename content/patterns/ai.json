@@ -172,8 +172,12 @@
           "decoy": "g"
         },
         {
+          "word": "sail",
+          "decoy": "v"
+        },
+        {
           "word": "snail",
-          "decoy": "t"
+          "decoy": "m"
         }
       ]
     },
@@ -389,7 +393,7 @@
   "sentences": [
     {
       "id": "ai-1",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The snail is on the train.",
       "pattern": "ai",
       "patternWords": [
@@ -434,12 +438,12 @@
         },
         {
           "from": "train",
-          "to": "tray",
+          "to": "leaf",
           "picture": {
             "kind": "scene",
             "who": "snail",
             "relation": "on",
-            "place": "tray"
+            "place": "leaf"
           }
         }
       ]
@@ -560,7 +564,7 @@
     },
     {
       "id": "ai-4",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The cake is on the tray.",
       "pattern": "ai",
       "patternWords": [
@@ -585,10 +589,10 @@
       "wrong": [
         {
           "from": "cake",
-          "to": "snail",
+          "to": "pail",
           "picture": {
             "kind": "scene",
-            "who": "snail",
+            "who": "pail",
             "relation": "on",
             "place": "tray"
           }
@@ -731,7 +735,7 @@
     },
     {
       "id": "ai-7",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The snail is on the leaf.",
       "pattern": "ai",
       "patternWords": [
@@ -776,12 +780,12 @@
         },
         {
           "from": "leaf",
-          "to": "tray",
+          "to": "raft",
           "picture": {
             "kind": "scene",
             "who": "snail",
             "relation": "on",
-            "place": "tray"
+            "place": "raft"
           }
         }
       ]

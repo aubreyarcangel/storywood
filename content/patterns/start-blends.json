@@ -40,8 +40,8 @@
     ],
     "words": [
       "frog",
-      "flag",
-      "drum"
+      "drum",
+      "flag"
     ]
   },
   "ruleBreakers": [],
@@ -138,7 +138,6 @@
         "word": "frog",
         "others": [
           "fog",
-          "flag",
           "fig"
         ]
       },

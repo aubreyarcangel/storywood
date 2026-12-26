@@ -226,7 +226,7 @@
     "Make toe.": "after yes",
     "That one is ten. Listen.": 0.96,
     "Tap hen.": "after yes",
-    "Make she.": 0.96,
+    "Make sing.": "after yes 0.75",
     "Spell seat.": "after yes",
     "Make cot.": 1.0,
     "Make pot.": 1.0,

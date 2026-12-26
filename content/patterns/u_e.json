@@ -100,8 +100,7 @@
         "word": "cute",
         "others": [
           "cut",
-          "cot",
-          "cat"
+          "cot"
         ]
       }
     ]
@@ -494,8 +493,8 @@
     },
     {
       "id": "u_e-6",
-      "approval": "approved",
-      "text": "The cute chick has a cap.",
+      "approval": "draft",
+      "text": "The cute pig has a cap.",
       "pattern": "u_e",
       "patternWords": [
         "cute"
@@ -503,8 +502,6 @@
       "needs": [
         "short-a",
         "short-vowels",
-        "ck",
-        "ch",
         "u_e"
       ],
       "trickyWords": [
@@ -514,7 +511,7 @@
       ],
       "picture": {
         "kind": "scene",
-        "who": "cute-chick",
+        "who": "cute-pig",
         "relation": "has",
         "place": "cap"
       },
@@ -524,17 +521,7 @@
           "to": "wet",
           "picture": {
             "kind": "scene",
-            "who": "wet-chick",
-            "relation": "has",
-            "place": "cap"
-          }
-        },
-        {
-          "from": "chick",
-          "to": "pig",
-          "picture": {
-            "kind": "scene",
-            "who": "cute-pig",
+            "who": "wet-pig",
             "relation": "has",
             "place": "cap"
           }
@@ -544,9 +531,19 @@
           "to": "cape",
           "picture": {
             "kind": "scene",
-            "who": "cute-chick",
+            "who": "cute-pig",
             "relation": "has",
             "place": "cape"
+          }
+        },
+        {
+          "from": "cap",
+          "to": "cup",
+          "picture": {
+            "kind": "scene",
+            "who": "cute-pig",
+            "relation": "has",
+            "place": "cup"
           }
         }
       ]

@@ -25,7 +25,8 @@
     ["comb", "crumbs"], ["combs", "crumbs"], ["combs", "crumb"], ["thumb", "fasten"], ["thumbs", "fasten"], ["rough", "photo"], ["rough", "photos"], ["dolphin", "trophy"], ["dolphins", "trophy"], ["gopher", "trophy"],
     ["elephant", "trophy"], ["rough", "dolphins"], ["tough", "dolphins"], ["hare", "hair"], ["fair", "hair"], ["spare", "pair"], ["pair", "upstairs"], ["deer", "dear"], ["pennies", "happier"], ["pennies", "happiest"],
     ["pennies", "spies"], ["teacher", "player"], ["wrap", "wrist"], ["wraps", "wrist"], ["want", "wand"], ["waffle", "worm"], ["waffle", "worms"], ["waffle", "swan"], ["swan", "wanted"],
-    ["rough", "dolphin"], ["tough", "dolphin"], ["untie", "unhook"], ["wrapper", "wrist"], ["wrapped", "wrist"], ["wrapping", "wrist"], ["sleigh", "neighbor"], ["sleighs", "neighbor"]
+    ["rough", "dolphin"], ["tough", "dolphin"], ["untie", "unhook"], ["wrapper", "wrist"], ["wrapped", "wrist"], ["wrapping", "wrist"], ["sleigh", "neighbor"], ["sleighs", "neighbor"],
+    ["fork", "horse"], ["pickle", "tickle"], ["pig", "pot"], ["frog", "flag"], ["black", "lock"], ["black", "block"], ["my", "fly"], ["chop", "lunch"], ["ding", "wing"]
   ],
   "order": {
     "augh": "ought daughter taught thoughts bought thought brought",
@@ -35,7 +36,7 @@
     "ck": "duck back rock lick pack tuck pick luck sock kick lock",
     "ff": "off shell less well doll moss puff dress tell kiss bell buzz glass smell fill sniff",
     "o_e": "bone note pole home nose rode hope poke rose rope hole robe",
-    "ng": "ding ring rang thing wing sing sang song",
+    "ng": "ring ding rang thing wing sing sang song",
     "oa": "goat soap oak foam toad soak toast road float load coat goal coast boat loaf coach",
     "ing_end": "jumping picking sleeping smelling kicking eating helping drinking snowing ringing camping raining singing throwing resting playing",
     "igh": "light nights sight right bright tight high night might lights flight",

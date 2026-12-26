@@ -619,7 +619,7 @@
     },
     {
       "id": "ness-8",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The cub can feel the softness of the quilt.",
       "pattern": "ness",
       "patternWords": [
@@ -653,10 +653,10 @@
         },
         {
           "from": "softness",
-          "to": "wetness",
+          "to": "flatness",
           "picture": {
             "kind": "drawn",
-            "id": "cub-can-feel-wet-quilt"
+            "id": "cub-can-feel-flat-quilt"
           }
         },
         {

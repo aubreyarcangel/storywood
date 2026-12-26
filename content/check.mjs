@@ -294,36 +294,19 @@ for (const p of patterns) {
 }
 
 // Words that read badly side by side do not meet on a lesson's screens either. The printed sheets and the word book keep the same pairs apart by themselves.
-const readBadly = [...load('reading-sheets.json').notBeside, ...load('word-book-lines.json').apart];
+// The last ones are words that no lesson has both of among its own, so they can only meet where a lesson borrows one.
+const readBadly = [...load('reading-sheets.json').notBeside, ...load('word-book-lines.json').apart, ...[
+  ['thick', 'chick'], ['candy', 'cane'], ['we', 'wet'], ['limb', 'lamb'], ['lamb', 'jam'], ['cat', 'cuts'], ['bite', 'but'], ['ride', 'rod'], ['rod', 'rode'], ['white', 'write'], ['chop', 'shop'], ['cute', 'chick'], ['wet', 'chick'], ['brown', 'chick'],
+]];
 const badlyIn = (together) => readBadly.filter((pair) => pair.every((word) => together.includes(word)));
 const neighborsIn = (row) => row.slice(1).flatMap((word, i) => badlyIn([row[i], word]));
 // These rows were live before this check. Take one out when it is changed, or when the owner says it may stay.
 const liveBefore = new Set([
-  'cut and cat, in short-a: cat cut',
-  'cut and cat, in short-a: cat cut cot cute',
   'zip and lip, in short-i: sat sit sip lip zip',
-  'cut and cat, in short-o: cot cat cut',
-  'fish and dish, in sh: cash dash dish fish wish',
-  'pole and hole, in o_e: hole pole poke joke',
-  'pole and poke, in o_e: hole pole poke joke',
   'lick and pick, in ck: back pack pick lick',
-  'chop and chick, in ch: chick chop lunch',
-  'wing and song, in ng: ring wing song',
-  'cut and cat, in u_e: cute cut cot cat',
-  'cut and cub, in c_or_k: hut cut cub cup',
-  'cut and cat, in c_or_k: kit cat cot cut',
-  'she and he, in open: me we he she',
-  'nail and snail, in ai: pail mail nail snail',
-  'cut and cat, in oa: coat cot cat cut',
   'more and wore, in ore: wore more core score',
   'tool and stool, in oo: pool cool tool stool',
-  'boil and oil, in oi: oil boil soil foil',
-  'paw and saw, in aw: saw paw jaw',
-  'mice and rice, in soft_c: rice mice nice',
-  'fair and hair, in air: far fair hair pair',
   'want and wand, in wa: wand want',
-  'wrap and wrist, in wr: write wrap wrist',
-  'sleigh and neighbor, in eigh: eight sleigh neighbor',
 ]);
 const found = new Set();
 for (const p of patterns) {
@@ -340,6 +323,9 @@ for (const p of patterns) {
     Object.keys(p.twoMoves?.words ?? {}),
     ...p.pairs.map(({ word, other }) => [word, other]),
     ...(p.closeWords?.sets ?? []).map(({ word, others }) => [word, ...others]),
+    // The starting check asks about four words from two pairs, the last pair with the first. A word with close words has those instead.
+    ...p.pairs.flatMap(({ word, other }, i) => (p.closeWords?.sets.some((set) => [word, other].includes(set.word)) ? []
+      : [[word, other, ...Object.values(p.pairs[(i + 1) % p.pairs.length])]])),
   ];
   const note = (words) => (pair) => found.add(`${pair.join(' and ')}, in ${p.id}: ${words.join(' ')}`);
   for (const row of rows) neighborsIn(row).forEach(note(row));
@@ -370,6 +356,13 @@ function readThrough(file, value, key) {
 }
 for (const file of readdirSync(new URL('.', import.meta.url), { recursive: true }).filter((name) => name.endsWith('.json'))) readThrough(file, load(file));
 readThrough('words.json', Object.keys(words));
+// Nor is a sentence with a wrong answer put in, which a child reads against its picture.
+for (const s of patterns.flatMap(({ sentences }) => sentences)) {
+  for (const { from, to } of s.wrong) {
+    const read = s.text.replace(new RegExp(`\\b${from}\\b`, 'i'), to);
+    wrongWithLine(read).forEach((wrong) => problems.push(`${s.id}: with its wrong answer, "${read}" has ${wrong}`));
+  }
+}
 
 // Nor is a word that a wrong tile makes, or seems to make.
 const real = (word) => word in words || tricky.has(word);

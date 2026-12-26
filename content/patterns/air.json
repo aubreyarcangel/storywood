@@ -141,12 +141,12 @@
           "decoy": "u"
         },
         {
-          "word": "hair",
-          "decoy": "v"
-        },
-        {
           "word": "pair",
           "decoy": "g"
+        },
+        {
+          "word": "hair",
+          "decoy": "v"
         }
       ]
     },

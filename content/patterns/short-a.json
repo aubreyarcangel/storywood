@@ -35,8 +35,6 @@
     ],
     "hint": "a says aaa, as in cat.",
     "why": {
-      "cat": "It has a in the middle, and a says aaa.",
-      "cut": "It has u in the middle, and u says uh.",
       "hat": "It has a in the middle, and a says aaa.",
       "hot": "It has o in the middle, and o says ah.",
       "pan": "It has a in the middle, and a says aaa.",
@@ -76,10 +74,6 @@
   ],
   "pairs": [
     {
-      "word": "cat",
-      "other": "cut"
-    },
-    {
       "word": "hat",
       "other": "hot"
     },
@@ -98,7 +92,6 @@
       {
         "word": "cat",
         "others": [
-          "cut",
           "cot",
           "cute"
         ]

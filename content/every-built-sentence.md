@@ -45,12 +45,12 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The pen is in the cup. | pin, box, pot |
 | The pig is in the bus. | bed |
 | The fish is in the tub. | shell, dish, bus |
-| The hen is in the shed. | shop, ship |
+| The hen is in the shed. | hut, ship |
 | The yam is in the dish. | jam, shell, pan |
 | The dog has a ship. | shell |
 | The shell is on the bed. | ship, dish, rug |
 | The fish has a hat. | bag |
-| The fish is in the ship. | shop |
+| The fish is in the ship. | tub |
 | The dog can dash to the shed. | shop, ship |
 | The snake is in the cave. | lake, van |
 | The cat has a cape. | cap, cake |
@@ -81,8 +81,10 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The duck can pick a rose. | lick, rock |
 | The chimp has a chip. | ship, cap |
 | The map is in the chest. | cap, shell, box |
-| The chick is in the shed. | shop |
+| The chick is in the shed. | ship |
 | The chimp is in the truck. | tub |
+| The chest is on the rug. | rock |
+| The chick has a cake. | cape |
 | The duck is in the bath. | bed, truck |
 | The moth is on the hat. | rug, cake |
 | The moth is on the rose. | rope |
@@ -133,7 +135,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The cap is on the bed. | cup, couch |
 | The skunk is in the bunk. | bus, tent |
 | The ring is in the trunk. | bell, tank, truck |
-| The fish is in the tank. | tub, sink |
+| The fish is in the tank. | tub, bunk |
 | The cup is in the sink. | dish, shell, box |
 | The skunk has a plum. | drum, gift |
 | The skunk can drink the milk. | hug |
@@ -141,7 +143,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The squid is in the tank. | tub |
 | The owl has a quill. | quilt, bell |
 | The squid has a gift. | bell |
-| The squid is in the ship. | shop |
+| The squid is in the ship. | tub |
 | The quilt is on the rock. | quill, belt, bed |
 | The whale is in the lake. | ship, tub |
 | The cat has a whisk. | wheel, drum |
@@ -178,9 +180,8 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The bee is on the peach. | leaf, cake |
 | The shell is in the pail. | cup, bag |
 | The snail has a pail. | peach, bell |
-| The cake is on the tray. | peach, train |
+| The cake is on the tray. | pail, peach, train |
 | The pig is in the train. | van |
-| The snail is on the leaf. | tray |
 | The pail is on the sand. | peach, desk |
 | The goat is in the boat. | bus, bed |
 | The toad is on the road. | raft |
@@ -351,7 +352,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The bottle is on the table. | bell, book, rug |
 | The turtle is in the puddle. | bed |
 | The pickle is on the plate. | pie, peach, bench |
-| The turtle can juggle the balls. | bells |
+| The turtle can juggle the balls. | paint, bells |
 | The robot is mopping the kitchen. | painting, cabin |
 | The chimp is riding a bike. | hiding, kite |
 | The magpie is baking a pie. | cake |
@@ -453,7 +454,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The cow bought a hat. | painted, cake |
 | The crab brought a drum. | plum, painted |
 | The goat thought about the moon. | sang, star |
-| The pig bought a lamp. | painted |
+| The pig bought a lamp. | painted, cake |
 | The dog thought about a bone. | sang, phone |
 | The unzipped bag is on the bench. | zipped, bed, desk |
 | The unlocked chest is in the cave. | locked, car, shed |

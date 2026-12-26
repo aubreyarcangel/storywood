@@ -17,8 +17,8 @@
       "n and g together say ng, at the back of your mouth: ring."
     ],
     "words": [
-      "ring",
       "wing",
+      "ring",
       "song"
     ]
   },
@@ -72,12 +72,12 @@
       "other": "thin"
     },
     {
-      "word": "long",
-      "other": "log"
-    },
-    {
       "word": "rang",
       "other": "ran"
+    },
+    {
+      "word": "long",
+      "other": "log"
     }
   ],
   "closeWords": {
@@ -128,10 +128,10 @@
       ]
     },
     {
-      "start": "sing",
+      "start": "ding",
       "steps": [
         {
-          "word": "ding",
+          "word": "sing",
           "decoy": "h"
         },
         {

@@ -391,21 +391,9 @@
     "width": 360,
     "height": 478
   },
-  "brown-chick": {
-    "width": 346,
-    "height": 490
-  },
-  "wet-chick": {
-    "width": 358,
-    "height": 489
-  },
   "cute-pig": {
     "width": 372,
     "height": 448
-  },
-  "cute-chick": {
-    "width": 292,
-    "height": 466
   },
   "red-fish": {
     "width": 385,
@@ -414,6 +402,10 @@
   "red-dish": {
     "width": 353,
     "height": 251
+  },
+  "wet-pig": {
+    "width": 365,
+    "height": 429
   },
   "red-cube": {
     "width": 254,
