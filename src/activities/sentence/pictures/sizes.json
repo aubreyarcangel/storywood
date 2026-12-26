@@ -1331,10 +1331,6 @@
     "width": 560,
     "height": 560
   },
-  "turtle-can-kick-balls": {
-    "width": 560,
-    "height": 560
-  },
   "turtle-can-juggle-bells": {
     "width": 560,
     "height": 560
@@ -2215,10 +2211,6 @@
     "width": 560,
     "height": 560
   },
-  "pig-bought-toy-lamb": {
-    "width": 560,
-    "height": 560
-  },
   "owl-taught-frogs": {
     "width": 560,
     "height": 560
@@ -2552,22 +2544,6 @@
     "height": 560
   },
   "silly-puppy": {
-    "width": 560,
-    "height": 560
-  },
-  "cub-can-feel-soft-quilt": {
-    "width": 560,
-    "height": 560
-  },
-  "cow-can-feel-soft-quilt": {
-    "width": 560,
-    "height": 560
-  },
-  "cub-can-feel-wet-quilt": {
-    "width": 560,
-    "height": 560
-  },
-  "cub-can-feel-soft-sheep": {
     "width": 560,
     "height": 560
   },
@@ -3043,6 +3019,10 @@
     "width": 560,
     "height": 560
   },
+  "pig-bought-cake": {
+    "width": 560,
+    "height": 560
+  },
   "pig-can-dash-to-shed": {
     "width": 560,
     "height": 560
@@ -3184,6 +3164,10 @@
     "height": 560
   },
   "they-have-kite-and-she-has-ball": {
+    "width": 560,
+    "height": 560
+  },
+  "turtle-can-paint-balls": {
     "width": 560,
     "height": 560
   },

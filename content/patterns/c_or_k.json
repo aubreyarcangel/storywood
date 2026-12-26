@@ -107,8 +107,7 @@
         "word": "kit",
         "others": [
           "cat",
-          "cot",
-          "cut"
+          "cot"
         ]
       },
       {
@@ -172,12 +171,12 @@
           "decoy": "k"
         },
         {
-          "word": "cub",
-          "decoy": "g"
-        },
-        {
           "word": "cup",
           "decoy": "d"
+        },
+        {
+          "word": "cub",
+          "decoy": "g"
         }
       ]
     },

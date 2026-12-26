@@ -537,7 +537,7 @@
     },
     {
       "id": "augh-7",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The pig bought a lamp.",
       "pattern": "augh",
       "patternWords": [
@@ -576,10 +576,10 @@
         },
         {
           "from": "lamp",
-          "to": "lamb",
+          "to": "cake",
           "picture": {
             "kind": "drawn",
-            "id": "pig-bought-toy-lamb"
+            "id": "pig-bought-cake"
           }
         }
       ]

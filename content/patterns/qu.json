@@ -634,7 +634,7 @@
     },
     {
       "id": "qu-7",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The squid is in the ship.",
       "pattern": "qu",
       "patternWords": [
@@ -678,12 +678,12 @@
         },
         {
           "from": "ship",
-          "to": "shop",
+          "to": "tub",
           "picture": {
             "kind": "scene",
             "who": "squid",
             "relation": "in",
-            "place": "shop"
+            "place": "tub"
           }
         }
       ]

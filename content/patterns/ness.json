@@ -619,52 +619,53 @@
     },
     {
       "id": "ness-8",
-      "approval": "approved",
-      "text": "The cub can feel the softness of the quilt.",
+      "approval": "draft",
+      "text": "The puppy is full of silliness.",
       "pattern": "ness",
       "patternWords": [
-        "softness"
+        "silliness"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
-        "end-blends",
-        "qu",
-        "ee",
+        "ff",
+        "open",
+        "y_ee",
         "rabbit",
+        "tiger",
         "ness"
       ],
       "trickyWords": [
         "the",
+        "is",
         "of"
       ],
       "picture": {
         "kind": "drawn",
-        "id": "cub-can-feel-soft-quilt"
+        "id": "silly-puppy"
       },
       "wrong": [
         {
-          "from": "cub",
+          "from": "puppy",
           "to": "cow",
           "picture": {
             "kind": "drawn",
-            "id": "cow-can-feel-soft-quilt"
+            "id": "silly-cow"
           }
         },
         {
-          "from": "softness",
-          "to": "wetness",
+          "from": "puppy",
+          "to": "goose",
           "picture": {
             "kind": "drawn",
-            "id": "cub-can-feel-wet-quilt"
+            "id": "silly-goose"
           }
         },
         {
-          "from": "quilt",
-          "to": "sheep",
+          "from": "silliness",
+          "to": "sleepiness",
           "picture": {
             "kind": "drawn",
-            "id": "cub-can-feel-soft-sheep"
+            "id": "sleepy-puppy"
           }
         }
       ]

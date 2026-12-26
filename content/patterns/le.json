@@ -32,8 +32,8 @@
         "put": "Drag l and e to the end."
       },
       {
-        "from": "pick",
-        "word": "pickle",
+        "from": "hand",
+        "word": "handle",
         "put": "Drag l and e to the end.",
         "away": "Take l and e away."
       }
@@ -104,16 +104,16 @@
   ],
   "pairs": [
     {
+      "word": "pickle",
+      "other": "pick"
+    },
+    {
       "word": "candle",
       "other": "candy"
     },
     {
       "word": "handle",
       "other": "hand"
-    },
-    {
-      "word": "pickle",
-      "other": "pick"
     },
     {
       "word": "little",
@@ -156,10 +156,6 @@
         {
           "word": "pickle",
           "decoy": "ing"
-        },
-        {
-          "word": "tickle",
-          "decoy": "v"
         }
       ]
     },
@@ -914,7 +910,7 @@
     },
     {
       "id": "le-10",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The turtle can juggle the balls.",
       "pattern": "le",
       "patternWords": [
@@ -950,10 +946,10 @@
         },
         {
           "from": "juggle",
-          "to": "kick",
+          "to": "paint",
           "picture": {
             "kind": "drawn",
-            "id": "turtle-can-kick-balls"
+            "id": "turtle-can-paint-balls"
           }
         },
         {

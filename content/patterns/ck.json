@@ -165,11 +165,12 @@
         {
           "word": "black",
           "decoy": "r"
-        },
-        {
-          "word": "block",
-          "decoy": "e"
-        },
+        }
+      ]
+    },
+    {
+      "start": "block",
+      "steps": [
         {
           "word": "lock",
           "decoy": null

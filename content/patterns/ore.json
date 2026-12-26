@@ -260,7 +260,7 @@
   "sentences": [
     {
       "id": "ore-1",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The shark is in the store.",
       "pattern": "ore",
       "patternWords": [
@@ -296,10 +296,10 @@
         },
         {
           "from": "shark",
-          "to": "sheep",
+          "to": "snake",
           "picture": {
             "kind": "scene",
-            "who": "sheep",
+            "who": "snake",
             "relation": "in",
             "place": "store"
           }
@@ -490,7 +490,7 @@
     },
     {
       "id": "ore-5",
-      "approval": "approved",
+      "approval": "draft",
       "text": "The horse is in the store.",
       "pattern": "ore",
       "patternWords": [
@@ -515,10 +515,10 @@
       "wrong": [
         {
           "from": "horse",
-          "to": "goat",
+          "to": "mouse",
           "picture": {
             "kind": "scene",
-            "who": "goat",
+            "who": "mouse",
             "relation": "in",
             "place": "store"
           }
