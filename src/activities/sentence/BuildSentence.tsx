@@ -92,6 +92,8 @@ export function BuildSentence({ sentence, extra, onAnswer, onNext, onSilly }: Pr
               <Tile
                 key={tile}
                 letters={word}
+                // Its words are read, not heard, so the child need not wait for the voice.
+                ready
                 gone={board.includes(tile)}
                 hinted={tile === hinted}
                 onChoose={() => play({ type: 'place', tile })}

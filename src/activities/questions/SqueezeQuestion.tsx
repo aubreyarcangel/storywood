@@ -42,7 +42,7 @@ export function SqueezeQuestion({ squeezed, squeezing, onAnswer, onSolved, onDon
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} disabled={made} />
-      <SqueezeBoard ref={board} squeezed={squeezed} made={made} wrong={wrong} hinted={wrong.length >= helpAfter} onChoose={(place) => void choose(place)} />
+      <SqueezeBoard ref={board} squeezed={squeezed} made={made} wrong={wrong} heard={heard} hinted={wrong.length >= helpAfter} onChoose={(place) => void choose(place)} />
       <div className="tray" />
     </div>
   )

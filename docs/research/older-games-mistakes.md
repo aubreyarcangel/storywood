@@ -292,3 +292,5 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The end of a letter lesson had to be scrolled on a phone on its side: the test stopped one screen too soon | `e2e/letters.spec.ts`, "the lesson fits" |
 | "What sound does mop start with?" offered *p*, the sound that ends it | `src/content/letters.test.ts`, "offers no letter for the sound that ends the word" |
 | A letter lesson had the child make *kid*, which the owner had said is only read | `src/content/letters.test.ts`, "has no word to make that may only be read" |
+| A letter put right on its space jumped back, because the voice was still talking. It looked as if the child had missed the space | `e2e/drop.spec.ts`, "waits in the space"; every `Tile` must say when it is `ready`, or the types fail |
+| Where a letter landed was judged by the finger alone, so one held by its edge went back though it covered the space | `src/ui/drop.test.ts`; `e2e/drop.spec.ts`, "dropped near the space" and "held by its edge" |

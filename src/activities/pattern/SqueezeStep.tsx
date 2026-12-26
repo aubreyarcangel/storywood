@@ -62,7 +62,7 @@ function SqueezeTurn({ squeezed, rule, onMade, onDone }: TurnProps) {
       ) : (
         <Says key="ask" speech={[...from.map(sayWord), sayLine(ask)]} answered={false} onHeard={() => setHeard(true)} />
       )}
-      <SqueezeBoard squeezed={squeezed} made={made} wrong={wrong} hinted={heard} onChoose={choose} />
+      <SqueezeBoard squeezed={squeezed} made={made} wrong={wrong} heard={heard} hinted={heard} onChoose={choose} />
       <div className="tray" />
     </div>
   )

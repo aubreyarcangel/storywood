@@ -89,6 +89,7 @@ export function TwoMoves({ move, tiles, heard, shown = false, onMiss, onChanged,
           <Tile
             key={tile}
             letters={tile}
+            ready={heard}
             gone={(changed && !move.spare && tile === letter) || (made && tile === ending)}
             bounced={tile === early ? misses : 0}
             wrong={wrong.includes(tile)}

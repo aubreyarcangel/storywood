@@ -65,7 +65,7 @@ function TurnScreen({ turn: { make, does, says }, lit, onDone }: { turn: Turn; l
   const { word, letters, at } = make
   const end = at + letters.length
   const litAt = new Set(partsTaught(word, lit).flatMap((part) => word.parts[part]!.at))
-  const tile = <Tile letters={letters} hinted={heard} comesOff={does === 'take'} onChoose={() => heard && onDone()} />
+  const tile = <Tile letters={letters} ready={heard} hinted={heard} comesOff={does === 'take'} onChoose={() => heard && onDone()} />
   const letterAt = (place: number) => (
     <span className="board-letter" key={place} data-lit={(onlyListens && litAt.has(place)) || undefined}>
       {word.text[place]}
