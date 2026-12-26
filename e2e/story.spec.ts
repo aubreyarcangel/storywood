@@ -342,6 +342,14 @@ test('when the arrow asks for a story again, a finished book opens to be read, o
     }
     localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children: [{ id: 'x', name: 'Ada', addedOn: day, record }], current: 'x' }))
   }, { patterns: ['short-a', 'short-vowels', 'sh', 'a_e', 'o_e', 'ou'], stories: readdirSync('content/stories').filter((file) => file !== 'lines.json').map((file) => file.replace('.json', '')) })
+  // Its tip is a short way above what it points at.
+  const besideTreehouse = async () => {
+    await page.goto('/#/')
+    const [arrow, treehouse] = await Promise.all([page.getByTestId('pointer').boundingBox(), page.getByRole('button', { name: 'Treehouse' }).boundingBox()])
+    return Math.abs(arrow!.x + arrow!.width / 2 - treehouse!.x - treehouse!.width / 2) < treehouse!.width / 2 + arrow!.width
+  }
+  await page.goto('/#/')
+  await expect.poll(besideTreehouse).toBe(true)
   await page.goto('/#/treehouse')
   const book = page.getByRole('button', { name: /The Cake/ })
   await book.click()
@@ -354,4 +362,5 @@ test('when the arrow asks for a story again, a finished book opens to be read, o
   await tap(page, 'To the treehouse')
   await book.click()
   await expect(page.getByRole('button', { name: withoutPictures })).toBeVisible()
+  await expect.poll(besideTreehouse).toBe(false)
 })

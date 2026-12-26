@@ -332,6 +332,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | New tricky words ran off the printed sheet for *ou*, and a sentence with many r's off the one for *ar* | `e2e/sheets.spec.ts`, "keeps its words apart and inside the page", and `src/sheets/sheet.test.ts` |
 | The arrow asked for a finished book to be read again, but the book opened at its pictures, so looking through it never moved the arrow on | `e2e/story.spec.ts`, "when the arrow asks for a story again", and `src/record/offer.test.ts`, "one story again a day" |
 | *Other* sounded out was heard as "ah, there" | "Checking" in `tools/voice/README.md`: a word that starts with a held short *u* |
-| The homepage kept a picture of a sentence that had changed | `src/content/homepage.test.ts`, "shows a sentence the lesson still has" |
+| The homepage opened with what Storywood lacks: no results yet, not finished, an early version. The owner found it weak | `docs/homepage.md`, "What it may say" |
+| Start on the homepage led past how to add the icon, so a family on an iPad could begin in Safari, where progress can be lost | `e2e/homepage.spec.ts`, "nobody starts in Safari without passing it" |
 | A change to the order of the *sh* words left the homepage with a picture of the old reading sheet | `src/sheets/sheet.test.ts`, "is shown on the homepage as it prints" |
 | A child who missed every check was sent to the same lesson every day for a year, and a letter lesson kept no misses at all | `src/record/hard.test.ts` and `src/record/letters.test.ts` |
