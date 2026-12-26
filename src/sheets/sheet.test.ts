@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { patterns, sentences } from '../content'
 import { pairsMeeting } from '../content/apart'
+import { homepage } from '../content/homepage'
 import { notBeside, notTogether, sheetLines } from '../content/lines'
 import { onePage } from './pdf'
 import { inLines } from './layout'
@@ -54,6 +55,13 @@ it('never has two sentences together that read badly', () => {
     const shown = sheetFor(patterns.find(({ id }) => id === first!.pattern)!).sentences
     expect(shown.includes(first!.text) && shown.includes(second!.text), pair.join(' and ')).toBe(false)
   }
+})
+
+it('is shown on the homepage as it prints', () => {
+  const { words, sentences: shown } = homepage!.grownUps.sheet
+  const sheet = sheetFor(patterns.find(({ id }) => id === homepage!.try.pattern)!)
+  expect(words).toEqual(sheet.rows.flat())
+  expect(sheet.sentences).toEqual(expect.arrayContaining(shown))
 })
 
 // Taking the words for people out of the lessons once took *child* out of these too.

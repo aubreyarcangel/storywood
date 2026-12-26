@@ -18,10 +18,10 @@
     { "letter": "n", "choices": ["a", "n", "f"] }
   ],
   "firsts": [
-    { "word": "nest", "choices": ["n", "f", "p"] },
+    { "word": "nest", "choices": ["n", "f", "a"] },
     { "word": "fish", "choices": ["i", "n", "f"] },
-    { "word": "pot", "choices": ["a", "n", "p"] },
-    { "word": "newt", "choices": ["p", "n", "f"] },
+    { "word": "sock", "choices": ["a", "n", "s"] },
+    { "word": "newt", "choices": ["s", "n", "a"] },
     { "word": "football", "choices": ["f", "n", "a"] }
   ],
   "makes": [

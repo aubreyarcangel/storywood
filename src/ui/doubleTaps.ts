@@ -9,8 +9,8 @@ const SETTLE_MS = 500
 const TURN_MS = 100
 const LONGEST_TURN_MS = 150
 
-/** The label is "Restore a backup", which a browser will not let a button do. */
-const BUTTONS = 'button, [role="button"], label.file-button'
+/** The label is "Restore a backup", which a browser will not let a button do. A link leaves the screen, so it waits too. */
+const BUTTONS = 'button, a[href], [role="button"], label.file-button'
 
 /**
  * Every button that has just appeared does nothing for a moment, on every screen, so that the second tap of a double tap is not taken by

@@ -19,7 +19,7 @@
   "firsts": [
     { "word": "hat", "choices": ["o", "i", "h"] },
     { "word": "octopus", "choices": ["n", "o", "h"] },
-    { "word": "moon", "choices": ["m", "p", "o"] },
+    { "word": "moon", "choices": ["m", "s", "o"] },
     { "word": "house", "choices": ["o", "m", "h"] },
     { "word": "fish", "choices": ["o", "n", "f"] }
   ],

@@ -49,21 +49,39 @@ async function saveFor(page: Page, record: unknown) {
 }
 
 // In an older game a whole page stopped working, but only for a child who already had progress saved.
-test('every screen opens for a child who has done a little of everything', async ({ context }) => {
-  for (const place of PLACES) {
+test('every screen opens for a child who has done a little of everything', async ({ context, browserName }) => {
+  const errors: string[] = []
+  const open = async (place: string) => {
+    const page = await context.newPage()
+    page.on('pageerror', (error) => errors.push(error.message))
+    await giveVoice(page)
+    await saveFor(page, busyRecord())
+    await page.goto(`/#/${place}`)
+    return page
+  }
+  let page = await open(PLACES[0]!)
+  for (const [at, place] of PLACES.entries()) {
     await test.step(place || 'the wood', async () => {
-      // Each in a page of its own. Leaving a page that has only just opened now and then breaks Safari's engine here.
-      const page = await context.newPage()
-      const errors: string[] = []
-      page.on('pageerror', (error) => errors.push(error.message))
-      await giveVoice(page)
-      await saveFor(page, busyRecord())
-      await page.goto(`/#/${place}`)
+      if (at > 0 && browserName === 'webkit') {
+        // By the address alone. Safari's engine on Linux now and then crashes in its network library as a page loads, whatever is on the
+        // page, and 24 loads in one test gave it 24 chances. (https://bugs.webkit.org/show_bug.cgi?id=276819 is a crash much like it.)
+        // The app hears of the new address before this does, and has drawn its screen when the timer runs.
+        await page.evaluate(
+          (to) =>
+            new Promise((drawn) => {
+              addEventListener('hashchange', () => setTimeout(drawn), { once: true })
+              location.hash = to
+            }),
+          `#/${place}`,
+        )
+      } else if (at > 0) {
+        await page.close()
+        page = await open(place)
+      }
       await expect(page.getByRole('button').first(), place).toBeVisible()
       expect(await page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].name), place).toBe('Ada')
       expect(errors, place).toEqual([])
       expect(await page.evaluate(() => localStorage.getItem('storywood-damaged')), 'the made-up progress can be read').toBeNull()
-      await page.close()
     })
   }
 })

@@ -1,6 +1,6 @@
 # Storywood
 
-A phonics and reading app for early elementary children (kindergarten to about second grade). It is a new codebase,
+A phonics and reading app for early elementary children (pre-K to about second grade). It is a new codebase,
 inspired by three earlier web games: Spell Book, Story Time and Word Magic. What each one does, and what is worth
 carrying over, is in `docs/research/source-games.md`. Take ideas from them, not code.
 Before building something they had, read `docs/research/older-games-mistakes.md`: what went wrong there and here, and what guards against it now.
@@ -101,6 +101,8 @@ After changing `content/`, record what is new: `tools/voice/README.md`.
 | `src/activities/` | `pattern/`, `sentence/` and `story/`, `word-book/`, the `starting-check/`, `letter-check/` for a child who does not read yet, `check/` for the later checks and `mix/` for mixed questions, `letters/` for lessons on two letters before the first pattern. `questions/` is shared. Each but the word book takes `ActivityProps`, and none knows of the others |
 | `src/activities/pieces/` | The cut-out pictures that stories, sentences and the wood's nest signs share, by name |
 | `src/children/` | Choosing and adding a child, and the page for grown-ups: names, how each child is doing, how to help, removing, backup |
+| `src/homepage/` | The homepage, for a grown-up who was sent the link (`docs/homepage.md`) |
+| `privacy.html`, `src/privacy/` | The privacy policy, a page with no script (`docs/hosting.md`) |
 | `src/sheets/` | The reading sheets a grown-up prints (`docs/reading-sheets.md`) |
 | `src/garden/` | The letter garden (`docs/letter-lessons.md`). It shares the wood's nests, arch and pointer |
 | `src/wood/` | The wood |

@@ -139,7 +139,7 @@ function saidInLetters({ letters, lookBack, find, firsts, makes, read }: LetterL
     ...[...Object.values(letterLines), ...letters.map(({ line }) => line), ...makes.map(({ line }) => line), ...firsts.map(({ word }) => firstLetterLine(word))].map(sayLine),
     ...[lessonLines.thatSays, line('listen'), line('done')].map(sayLine),
     ...[...lookBack, ...find, ...firsts].flatMap(({ choices }) => choices).map((letter) => saySound(soundOfLetter(letter))),
-    ...firsts.flatMap(({ word }) => [sayWord(word), sayLine(line('yes', word))]),
+    ...firsts.map(({ word }) => sayWord(word)),
     ...[...makes.map(({ word }) => word), ...readings].flatMap(wordAndSounds),
     ...readings.flatMap((word) => [sayLine(line('yes', word)), sayLine(line('pairMiss', word))]),
   ]

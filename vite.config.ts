@@ -13,6 +13,10 @@ export default defineConfig({
     __SHOW_DRAFTS__: JSON.stringify(!live),
   },
   // iPads that no longer get updates stop at older versions of Safari.
-  build: { target: 'safari15' },
+  build: {
+    target: 'safari15',
+    // The app, and the privacy policy, a page of its own at /privacy.
+    rolldownOptions: { input: ['index.html', 'privacy.html'] },
+  },
   test: { include: ['{src,tools,scripts}/**/*.test.ts'] },
 })

@@ -16,10 +16,12 @@ import { Children } from '../children/Children'
 import { GrownUps } from '../children/GrownUps'
 import { WhoIsReading } from '../children/WhoIsReading'
 import { findPattern, patterns } from '../content'
+import { homepage } from '../content/homepage'
 import { findLetterLesson, letterCatalog, showsLetters } from '../content/letters'
 import { buttons, mixLines, showSheets, showsWordBook } from '../content/lines'
 import { Garden } from '../garden/Garden'
 import { gardenPointer } from '../garden/garden'
+import { Homepage } from '../homepage/Homepage'
 import { checkRound, dayOf, emptyRecord, hasMet, knowsLetters, mixFor, nextLetterLesson, opensCheck, suggest, viewPond } from '../record'
 import { ReadingSheets } from '../sheets/ReadingSheets'
 import { Clearing } from '../wood/Clearing'
@@ -35,10 +37,13 @@ import { useToday } from './useToday'
 
 const nothingYet = emptyRecord()
 
+/** Whether this is the app on a home screen, and not a page in a browser. */
+const onHomeScreen = () => matchMedia('(display-mode: standalone)').matches
+
 export function App() {
   const route = useRoute()
   const today = useToday()
-  const { children, current: child, sheetGrades } = useSaving()
+  const { children, current: child, sheetGrades, problem } = useSaving()
   const record = child?.record ?? nothingYet
   const shown = useMemo(() => {
     const grades = gradesOn(patterns, child?.grades)
@@ -128,6 +133,12 @@ export function App() {
   }
   if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />
   if (route.place === 'sheets' && showSheets) return <ReadingSheets id={route.id} grades={sheetGrades} onGrades={saving.showSheetGrades} onGo={go} />
+  // Someone sent the link first sees what Storywood is. A device with a child on it opens where the child reads, and so does the home screen's app.
+  // Where progress could not be opened or cannot be saved, somebody may read here already, and the next screen tells a grown-up about it.
+  const isNew = children.length === 0 && !problem
+  if (homepage && (route.place === 'about' || (isNew && hasNoAddress() && !onHomeScreen()))) {
+    return <Homepage words={homepage} begin={{ place: child ? homeOf(child) : 'children' }} />
+  }
   // A new device asks who is reading before it shows a wood.
   if (route.place === 'children' || children.length === 0 || !child) return <Children onGo={go} />
 
