@@ -144,7 +144,9 @@ describe('the suggestion', () => {
               ? mixed(...mixFor(record, { ...catalog, mixes: true }, jan(day))!)
               : s!.why === 'check'
                 ? check(s!.pattern)
-                : finished(s!.pattern)
+                : s!.activity === 'letters'
+                  ? ({ type: 'letters finished', lesson: 'none' } as const)
+                  : finished(s!.pattern)
       record = play([[day, event]], record)
     }
     expect(catalog.patterns.every((p) => record.patterns[p.id]?.knownOn)).toBe(true)

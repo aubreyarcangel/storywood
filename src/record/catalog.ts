@@ -3,6 +3,7 @@
  * whose richer types can extend these.
  */
 import type { PatternId, SentenceId, StoryId } from '../content/types'
+import type { LetterLessonEntry } from './record'
 
 export type { PatternId, SentenceId, StoryId }
 
@@ -42,4 +43,6 @@ export interface Catalog {
   stories: readonly StoryEntry[]
   /** Whether there is a mix to offer. The live site has none until the owner has approved its words. */
   mixes?: boolean
+  /** The letter lessons, in teaching order, for a child who needs something before the first pattern. */
+  letters?: readonly LetterLessonEntry[]
 }

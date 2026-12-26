@@ -19,6 +19,7 @@
     "begin": "Show me what you remember!",
     "passed": "You remembered!",
     "missed": "Nearly! Let's practice, and try again another day.",
+    "rest": "Nearly! Let's play something else, and try this one again another day.",
     "noSound": "No sound is playing. Ask a grown-up to check the sound."
   },
   "buttons": {

@@ -334,3 +334,4 @@ are used here. The notes were read in shortened form, and comments in the code w
 | *Other* sounded out was heard as "ah, there" | "Checking" in `tools/voice/README.md`: a word that starts with a held short *u* |
 | The homepage kept a picture of a sentence that had changed | `src/content/homepage.test.ts`, "shows a sentence the lesson still has" |
 | A change to the order of the *sh* words left the homepage with a picture of the old reading sheet | `src/sheets/sheet.test.ts`, "is shown on the homepage as it prints" |
+| A child who missed every check was sent to the same lesson every day for a year, and a letter lesson kept no misses at all | `src/record/hard.test.ts` and `src/record/letters.test.ts` |

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { arrived } from './arrived'
+import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
 import { button } from './play'
 import { expectReadable } from './readable'
@@ -159,6 +160,19 @@ test('a right first letter says its sound and then the word', async ({ page }) =
   await page.goto('/#/letters/a-m')
   await playLetters(page, voice.spoken, { until: '.board' })
   expect((await voice.spoken()).join(' ')).toContain('What sound does moon start with? Tap the letter. Yes! /m/ moon')
+})
+
+test('the answers are kept, and a lesson asks for two letters from further back', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.goto('/#/letters/p-i')
+  await playLetters(page, voice.spoken, { miss: true })
+  const said = (await voice.spoken()).join(' ')
+  for (const sound of ['a', 'm']) expect(said).toContain(`Tap the letter that says /${sound}/`)
+  const { asked, reading } = await page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.letters)
+  expect(Object.keys(asked).sort()).toEqual(['a', 'i', 'm', 'p', 's', 't'])
+  expect(asked.p.misses).toBe(1)
+  expect(reading.misses).toBe(1)
 })
 
 test('the right letter lights up only when its own sound comes', async ({ page }) => {

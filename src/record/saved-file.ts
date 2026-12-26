@@ -1,6 +1,6 @@
 import { GRADES, type Grade } from '../content/types'
 import { earlier, isDay, type Day } from './day'
-import type { ChecksInARow, LettersRecord, Misses, PatternRecord, ReadingRecord, SentenceRecord, StoryRecord, TrickyWordRecord } from './record'
+import type { AskedRecord, ChecksInARow, LettersRecord, Misses, PatternRecord, ReadingRecord, SentenceRecord, StoryRecord, TrickyWordRecord } from './record'
 
 /** Raise this when an older app could not read what a newer one writes, and teach `readFile` the older shape. */
 const VERSION = 1
@@ -54,6 +54,7 @@ export function settleDays(record: ReadingRecord, today: Day): ReadingRecord {
   const settle = (day: Day) => earlier(day, today)
   const settleOptional = <K extends string>(key: K, day: Day | undefined) =>
     (day === undefined ? {} : { [key]: settle(day) }) as { [P in K]?: Day }
+  const settleAsked = (asked: AskedRecord): AskedRecord => ({ ...asked, on: settle(asked.on), ...settleOptional('missedOn', asked.missedOn) })
   return {
     ...record,
     ...settleOptional('startingCheckOn', record.startingCheckOn),
@@ -89,6 +90,9 @@ export function settleDays(record: ReadingRecord, today: Day): ReadingRecord {
         ...(record.letters.chosen && { chosen: { ...record.letters.chosen, on: settle(record.letters.chosen.on) } }),
         found: mapValues(record.letters.found, settle),
         finished: mapValues(record.letters.finished, settle),
+        ...(record.letters.playedOn && { playedOn: mapValues(record.letters.playedOn, settle) }),
+        ...(record.letters.asked && { asked: mapValues(record.letters.asked, settleAsked) }),
+        ...(record.letters.reading && { reading: settleAsked(record.letters.reading) }),
       },
     }),
   }
@@ -135,7 +139,15 @@ function lettersRecord(value: unknown): LettersRecord {
     ...(raw.chosen !== undefined && { chosen: choice(raw.chosen) }),
     found: mapValues(object(raw.found), day),
     finished: mapValues(object(raw.finished), day),
+    ...(raw.playedOn !== undefined && { playedOn: mapValues(object(raw.playedOn), day) }),
+    ...(raw.asked !== undefined && { asked: mapValues(object(raw.asked), askedRecord) }),
+    ...(raw.reading !== undefined && { reading: askedRecord(raw.reading) }),
   }
+}
+
+function askedRecord(value: unknown): AskedRecord {
+  const raw = object(value)
+  return { on: day(raw.on), misses: count(raw.misses), ...optionalDay(raw, 'missedOn') }
 }
 
 function choice(value: unknown): LettersRecord['chosen'] {
@@ -175,6 +187,8 @@ function patternRecord(value: unknown): PatternRecord {
     passedCheck: yesOrNo(raw.passedCheck),
     ...optionalDay(raw, 'knownOn'),
     ...(raw.checks !== undefined && { checks: count(raw.checks) }),
+    ...(raw.missedChecks !== undefined && { missedChecks: count(raw.missedChecks) }),
+    ...(raw.missedInLesson !== undefined && { missedInLesson: list(raw.missedInLesson).map(text) }),
     ...(raw.place !== undefined && { place: place(raw.place) }),
     wantsPractice: yesOrNo(raw.wantsPractice),
     readings: list(raw.readings).map(text),

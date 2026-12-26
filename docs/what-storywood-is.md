@@ -25,6 +25,7 @@ place they are written down, so other pages point here. The owner agreed to it o
 - **Royalty:** no king, queen, prince, princess, crown, throne or castle, sandcastles included.
 - **Meat:** no ham or any other. A fish can be a character, and nobody eats one.
 - **Holidays:** none, of any religion or country. A sleigh is a ride in the snow, and a wreath is leaves and flowers. Reindeer are fine, as animals (the owner, 2026-12-24).
+- **Words side by side:** two words that are each fine must not suggest meat, hurting an animal, something rude or a slur when read together. No animal is for sale or in a cooking pot (the owner, 2026-12-26).
 - **Spells and witches.** Magic tricks are fine, such as a hat with a surprise in it. *Magic e* keeps its name.
 
 **Spare spelling tiles**, with the word's own letters and two or fewer left over (any number for the worst words), must not build a slur, a rude word, a drug, a name to call someone,

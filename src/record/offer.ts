@@ -6,7 +6,10 @@ import {
   checksInARow,
   endOfGap,
   hasHatched,
+  hasPlayedLetters,
   isCheckDue,
+  isPatternHard,
+  isResting,
   isTrickyWordDue,
   lastMixOn,
   own,
@@ -34,6 +37,8 @@ export const DAYS_BETWEEN_STORIES = 2
 export const CHECKS_ON_A_STORY_DAY = 2
 /** After this many new patterns in a day, the pointer prefers reading. */
 export const NEW_PATTERNS_SUGGESTED_A_DAY = 2
+/** While this many patterns rest because their checks keep being missed, the pointer offers no new one. A child who guesses would otherwise be led through them all. */
+export const RESTING_BEFORE_NO_MORE = 2
 /** How many of a pattern's sentences the pointer offers before moving on. */
 export const SENTENCES_BEFORE_MOVING_ON = 3
 
@@ -96,11 +101,13 @@ export function shelfOf(record: ReadingRecord): StoryId[] {
 export type Suggestion =
   | { activity: 'pattern'; pattern: PatternId; why: 'learn' | 'finish' | 'practice' | 'check' }
   | { activity: 'mix'; why: 'practice' }
+  /** The letter garden, for a child who keeps missing the first patterns. */
+  | { activity: 'letters'; why: 'practice' }
   | { activity: 'sentence'; sentence: SentenceId; why: 'read' }
   | { activity: 'story'; story: StoryId; why: 'read' | 'read again' }
 
 /**
- * The one next thing the pointer marks. Undefined only when the catalog has no patterns. The catalog may hold only what is
+ * The one next thing the pointer marks. Undefined when the catalog has no patterns, and once a child who keeps missing the first patterns has done a letter lesson that day. The catalog may hold only what is
  * showing, so what was done today is counted from the whole record.
  */
 export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Suggestion | undefined {
@@ -108,65 +115,89 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
     const pattern = own(record.patterns, entry.id)
     return pattern ? [{ id: entry.id, ...pattern }] : []
   })
+  const resting = met.filter((p) => isResting(p, today))
+  const ready = met.filter((p) => !resting.includes(p))
+  const canRead = (item: SentenceEntry | StoryEntry) => !resting.some(({ id }) => item.patterns.includes(id))
+  const stories = catalog.stories.filter(canRead)
 
   const unfinished = met.find((p) => p.metBy === 'lesson' && !p.finishedOn)
   if (unfinished) return { activity: 'pattern', pattern: unfinished.id, why: 'finish' }
 
-  const wanted = met.find((p) => p.wantsPractice)
+  const wanted = ready.find((p) => p.wantsPractice)
   if (wanted) return { activity: 'pattern', pattern: wanted.id, why: 'practice' }
 
   const everMet = Object.values(record.patterns)
   const mixDue = isMixDue(record, catalog, today)
   const checkedToday = checksToday(record, today) + (trickyWordsToday(record, today) > 0 ? 1 : 0)
-  // Without this, a child with many checks waiting hardly reads.
-  if (checkedToday >= CHECKS_ON_A_STORY_DAY && !readStoryOn(record, today) && !readStoryLately(record, today)) {
-    const story = storyToRead(record, catalog) ?? storyToReadAgain(record, catalog, today)
+  // Without this, a child with many checks waiting hardly reads. One who has remembered nothing yet is led to something easier instead.
+  if (!needsLetters(record) && checkedToday >= CHECKS_ON_A_STORY_DAY && !readStoryOn(record, today) && !readStoryLately(record, today)) {
+    const story = storyToRead(record, stories) ?? storyToReadAgain(record, stories, today)
     if (story) return story
   }
   const mostToday = mostChecks(record, today)
   if (checkedToday < mostToday && checksInARow(record, today) < CHECKS_IN_A_ROW) {
     // One that a mix asked about today would still be fresh, so its check waits for another day.
-    const due = met.filter((p) => isCheckDue(p, today) && p.mixedOn !== today).sort((a, b) => compare(checkDueOn(a)!, checkDueOn(b)!))
+    const due = ready.filter((p) => isCheckDue(p, today) && p.mixedOn !== today).sort((a, b) => compare(checkDueOn(a)!, checkDueOn(b)!))
     // Only on a day that would be full of checks anyway, so that a mix takes the place of one and is never extra.
     const isFull = checkedToday + due.length >= mostToday
     if (mixDue && isFull && checkedToday >= CHECKS_BEFORE_A_MIX) return { activity: 'mix', why: 'practice' }
     if (due[0]) return { activity: 'pattern', pattern: due[0].id, why: 'check' }
   }
 
+  // Something easier in place of what keeps being missed: once a day, a pattern before it that the child has remembered.
+  const passed = ready.filter((p) => p.steps > 0)
+  if (resting.length > 0 && !everMet.some((p) => p.practicedOn === today)) {
+    const last = met.indexOf(resting.at(-1)!)
+    const easier = longestLeft(passed.filter((p) => met.indexOf(p) < last && !isCheckDue(p, today)))[0]
+    if (easier) return { activity: 'pattern', pattern: easier.id, why: 'practice' }
+  }
+  // With nothing remembered yet, the letters come before any new pattern, one lesson a day.
+  // After that it is enough for today, because nothing left to do would be easier.
+  if (met.some(isPatternHard) && needsLetters(record)) {
+    return catalog.letters?.length && !hasPlayedLetters(record, today) ? { activity: 'letters', why: 'practice' } : undefined
+  }
+
   // Reading follows the newest pattern. What is left of older ones comes after a story and new patterns.
   const newest = [...met].reverse().sort((a, b) => compare(b.metOn, a.metOn))[0]
   const itsSentences = catalog.sentences.filter((s) => s.home === newest?.id)
   const read = itsSentences.filter((s) => own(record.sentences, s.id)?.rightOn).length
-  const toRead = itsSentences.find((s) => isNextToRead(record, s, today))
+  const toRead = itsSentences.find((s) => canRead(s) && isNextToRead(record, s, today))
   if (toRead && read < SENTENCES_BEFORE_MOVING_ON) return { activity: 'sentence', sentence: toRead.id, why: 'read' }
 
-  const story = storyToRead(record, catalog)
+  const story = storyToRead(record, stories)
   if (story) return story
 
-  const nextNew = catalog.patterns.find((p) => !own(record.patterns, p.id))
+  const nextNew = resting.length >= RESTING_BEFORE_NO_MORE ? undefined : catalog.patterns.find((p) => !own(record.patterns, p.id))
   const learnedToday = everMet.filter((p) => p.metBy === 'lesson' && p.metOn === today).length
   if (nextNew && learnedToday < NEW_PATTERNS_SUGGESTED_A_DAY) return learn(nextNew)
 
   // Those of a pattern that was only taken as met with a later one are easy for this child, so they come last.
   const isEasy = ({ home }: SentenceEntry) =>
     catalog.patterns.some(({ id, partOf }) => id === home && partOf && own(record.patterns, partOf)) && !own(record.patterns, home)?.finishedOn
-  const next = catalog.sentences.filter((s) => isNextToRead(record, s, today))
+  const next = catalog.sentences.filter((s) => canRead(s) && isNextToRead(record, s, today))
   const sentence = next.find((s) => !isEasy(s)) ?? next[0]
   if (sentence) return { activity: 'sentence', sentence: sentence.id, why: 'read' }
 
   if (nextNew) return learn(nextNew)
 
-  const reread = storyToReadAgain(record, catalog, today)
+  const reread = storyToReadAgain(record, stories, today)
   if (reread) return reread
 
   // Shorter than a whole lesson again.
   if (mixDue && checkedToday < mostToday && checksInARow(record, today) < CHECKS_IN_A_ROW) return { activity: 'mix', why: 'practice' }
 
   // One whose check is due only when they all are, because practicing it puts the check off.
-  const left = longestLeft(met)
+  const left = longestLeft(ready)
   const stalest = left.find((p) => !isCheckDue(p, today)) ?? left[0]
   return stalest && { activity: 'pattern', pattern: stalest.id, why: 'practice' }
 }
+
+/**
+ * Whether a child keeps missing a pattern and has not remembered any yet. Letters may then help more than another pattern. It does not go by
+ * whether letters are turned off, because the *abc* button is in the wood, where a child who taps it twice would lose the easier way.
+ */
+export const needsLetters = ({ patterns }: ReadingRecord): boolean =>
+  Object.values(patterns).some(isPatternHard) && !Object.values(patterns).some(({ steps }) => steps > 0)
 
 export interface TrickyWordView {
   state: 'new' | 'met' | 'known'
@@ -233,7 +264,8 @@ export function opensCheck(record: ReadingRecord, id: PatternId, offered: Sugges
 export function warmUpFor(record: ReadingRecord, catalog: Catalog, before: PatternId, count = 2): PatternId[] {
   const others = catalog.patterns.flatMap(({ id }) => {
     const pattern = own(record.patterns, id)
-    return pattern && id !== before ? [{ id, ...pattern }] : []
+    // One that keeps being missed would make a poor start to a lesson that should be easier.
+    return pattern && id !== before && !isPatternHard(pattern) ? [{ id, ...pattern }] : []
   })
   return longestLeft(others)
     .sort((a, b) => Number(b.wantsPractice) - Number(a.wantsPractice))
@@ -249,7 +281,7 @@ export function mixFor(record: ReadingRecord, catalog: Pick<Catalog, 'patterns' 
   if (!catalog.mixes) return undefined
   const hatched = catalog.patterns.flatMap(({ id, alike = [] }) => {
     const pattern = own(record.patterns, id)
-    return pattern && hasHatched(pattern) ? [{ id, alike, ...pattern }] : []
+    return pattern && hasHatched(pattern) && !isResting(pattern, today) ? [{ id, alike, ...pattern }] : []
   })
   if (hatched.length < PATTERNS_IN_A_MIX) return undefined
   const [first, ...others] = longestLeft(hatched)
@@ -265,14 +297,14 @@ function isMixDue(record: ReadingRecord, catalog: Catalog, today: Day): boolean 
 }
 
 /** The first story that is ready and not read yet. */
-function storyToRead(record: ReadingRecord, catalog: Catalog): Suggestion | undefined {
-  const story = catalog.stories.find((s) => !own(record.stories, s.id) && readinessOf(record, s).ready)
+function storyToRead(record: ReadingRecord, stories: StoryEntry[]): Suggestion | undefined {
+  const story = stories.find((s) => !own(record.stories, s.id) && readinessOf(record, s).ready)
   return story && { activity: 'story', story: story.id, why: 'read' }
 }
 
 /** The story read longest ago, but not one read today. */
-function storyToReadAgain(record: ReadingRecord, catalog: Catalog, today: Day): Suggestion | undefined {
-  const story = catalog.stories
+function storyToReadAgain(record: ReadingRecord, stories: StoryEntry[], today: Day): Suggestion | undefined {
+  const story = stories
     .flatMap((s) => {
       const read = own(record.stories, s.id)
       return read && read.lastReadOn < today ? [{ id: s.id, lastReadOn: read.lastReadOn }] : []

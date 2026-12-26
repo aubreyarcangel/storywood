@@ -123,8 +123,9 @@ between *a_e* and *ai* in one word. Spell Book's mix has the same limit. Changin
 
 ## What a grown-up sees
 
-The page for grown-ups puts every pattern a child has met in one of three places (`progress.ts`), in the order they are taught:
+The page for grown-ups puts every pattern a child has met in one of four places (`progress.ts`), in the order they are taught:
 
+- **Taking our time with:** three checks missed in a row, until one is passed.
 - **Good to practice:** it wants practice now, whether or not it was known before.
 - **Knows well:** known, so remembered on three later days or more.
 - **Still learning:** met, and not known yet. What the starting check found is here until later checks show it.
@@ -146,16 +147,36 @@ A pond adds up its patterns' numbers, so a set begun on one can end on another. 
 Word Magic rested after ten. Five is design judgement: these sentences have pictures to choose from or words to put in order, and a pattern's
 ten make two sets. "Play again" brings the pattern's other sentences before any comes back.
 
+## When something keeps being missed
+
+After **three misses in a row, each on its own day**, something easier comes first and a grown-up is told (the owner, 2026-12-26). Before this, a child who missed every check was sent to one lesson for ever.
+
+- **A pattern** counts its missed checks in a row (`missedChecks`). Finishing its lesson again does not clear the count, and a passed check does. After the third it rests for three days: no
+  practice, check or mix, and no sentence or story that uses it. Then its lesson comes back, and one more miss is another rest.
+- **While it rests**, the pointer offers an earlier pattern the child has remembered, once a day, and then goes on as usual. While two rest, it offers no new pattern.
+- **With nothing remembered yet**, it offers the letter garden, one lesson a day, and no new pattern. The arch is there until a first check is passed. A child who has done all of them gets the one from longest ago. Turning the *abc* button off does not end it, because a child can tap that too.
+- **A letter** counts the days in a row on which a first answer about it was missed (`letters.asked`). After three, the garden's pointer goes back to the lesson that taught it, and leaves it alone for three days after that. Repeats and new lessons take turns, so a child who misses much still gets to the end.
+- **Reading a word alone** in the letter lessons is counted the same way (`letters.reading`). It changes nothing for the child. A grown-up reads that joining sounds often comes later.
+- Nothing is locked, and nothing earned is taken away. The child hears only "Nearly! Let's play something else, and try this one again another day."
+- Each letter lesson from the third on also asks for two letters from before the last lesson: a missed one first, then the one left alone the longest (`olderLetters`).
+- The questions missed in a lesson, spelling too, are kept with the pattern (`missedInLesson`). They decide nothing yet. Misses in the warm-up are about other patterns and are not kept.
+
+In a simulation of a year, a child who misses everything went from 364 checks on one pattern to 93, with a letter lesson on almost every day.
+A child who only guesses is no longer led on by a lucky check: 4 patterns met in the year. For children who learn quickly, typically or slowly, the
+number of patterns met in a year and the day every one was known stayed about the same. Three misses, three days and two patterns are design judgement.
+
 ## The suggestion
 
 The first of these that applies:
 
 1. A lesson left unfinished.
-2. A pattern that wants practice.
+2. A pattern that wants practice, unless it is resting (above).
 3. A check that is due, up to four a day, or three when tricky words have come back. Once a week, on a day that would have all four, a mix takes the place of one. After two in a row, the child reads, learns or practices something before the next.
    Every other day a story comes after two checks and takes the place of the other two: the first one that is ready and not read, or else the one read longest ago.
    A story the child chose takes their place too. When there was also a story the day before, none is taken away, so a child who reads every day keeps
-   the checks and the mix. The day's tricky words keep to the same limit.
+   the checks and the mix. The day's tricky words keep to the same limit. None of these stories uses a pattern that is resting, and a child who has
+   remembered nothing yet gets none.
+   While a pattern rests, something easier comes here.
 4. A sentence for the newest pattern, until three have been read right.
 5. A ready story not read yet.
 6. The next new pattern, up to two a day.
@@ -178,6 +199,9 @@ Two teaches quickly and then leaves most patterns unchecked. Three does as well 
 waiting, which is why it was chosen. More than four slows new lessons and hardly makes them known sooner.
 Four would put about three checks in a row at the start of a day, which can feel like a test, so no more than two come together. A child who
 plays only 10 minutes, five days a week, would spend about half of it in checks at four, against 44% at three. Watch for that.
+
+The table is from before the story every other day (the owner, 2026-12-26). Another simulation, of 12 minutes a day with other guesses, compared the two:
+a typical child's share of time on sentences and stories went from 15% to 23%, and every pattern was met by day 174 instead of 169.
 
 **A story in place of two checks** came from an audit in December 2026: sentences and stories were a small part of a child's time. This is a simulation of the real rules
 and content, 12 minutes every day, 10 children for each row. How fast each learns and forgets, and how long each thing takes, are guesses:
