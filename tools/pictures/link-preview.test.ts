@@ -9,7 +9,7 @@ describe('a shared link', () => {
   it('shows the title and description the owner chose', () => {
     expect(tag('og:title')).toBe('Storywood: a phonics and reading app for children')
     expect(tag('og:description')).toBe(
-      'Short lessons teach one letter pattern at a time. Then children read sentences and stories about the animals of the wood. For kindergarten to 2nd grade.',
+      'Short lessons teach one letter pattern at a time. Then children read sentences and stories about the animals of the wood. For pre-K to 2nd grade.',
     )
   })
 

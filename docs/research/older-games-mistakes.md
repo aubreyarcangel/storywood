@@ -255,6 +255,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The list of bad words kept missing some, and the new letters chosen in a hurry were bad too | `npm run trays` prints the words new or changed tiles can build, and `check.mjs` stops until someone who did not choose the letters has read them (`scripts/trays-read.json`) |
 | The spare tile for *lift* built a rude word spelled with a k in place of a c, and so did nine live ones | `withK` in `kind-words.mjs` |
 | The spare u for *alike* sounded right, because its a is a quick uh | `alsoRight` in `check.mjs` |
+| Safari's test browser crashed more than once in the test that opens every screen, because its Linux version now and then crashes as a page loads, and that test loaded 24 | `saved-progress.spec.ts` loads one page in that engine, and goes on by the address |
 | Runs of every browser test were lost to a crash in Safari's engine, a time limit two seconds too short, and content that was still changing | `playwright.config.ts` sets what Safari's engine needs and one long limit; *Before a merge* in `AGENTS.md` |
 | The lantern stood in front of the first flower on a nest, on the day its check was due, so the flower seemed to be gone | `check.spec.ts`, which measures the flower against the arrow that took its place |
 | A rabbit was *she* in two stories and *he* in a third | content 10 |
@@ -317,6 +318,9 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The page of reading sheets opened as far down as the page before it was scrolled, so its grade buttons were out of sight | `e2e/sheets.spec.ts`, "open at the top" |
 | On a busy machine two lesson tests failed though the app was right: one looked for each miss from outside the page and overlooked one, and one tapped "too soon" when the outline was already all the way around | `e2e/pattern.spec.ts`, "kept with the place" and "a golden outline": the page itself now notes the misses, and taps |
 | The lesson on sh showed *fish* right beside *shop*, though the sheets and the word book kept them apart | `content/check.mjs`, "read badly side by side". It names the pairs that were live before it, in `liveBefore` |
+| Dozens more pairs in lessons read badly together: *cat* and *cut*, *hole* and *poke*, *thick* and *chick* | `content/check.mjs`, "read badly side by side", for rows, chains, choices and the starting check's two pairs |
+| Sentences, or their wrong answers, meant something else: *the wet chick*, a pig that bought a lamb, a fish in a shop | `phrases` in `content/kind-words.mjs`. `check.mjs` reads each sentence with every wrong answer put in |
+| Silly sentences could put a bone on a pole, a kid in a van or a cow in a shop | `content/pieces.json` leaves *bone*, *kid*, *pole* and *shop* out of them, and `every-silly-sentence.md` lists the rest |
 | *Duck* offered the letter *f*, which makes a swear word on the front. The check read only the row of letters | `src/content/letters.test.ts`, "with a wrong letter on the front of a word" |
 | *Umbrella* offered *d* ("dumb-rella"), *lemon* offered *s* and *yarn* offered *p*. The check put a wrong letter in place of the first and never before it | `src/content/letters.test.ts`, "with a wrong letter on the front of a word" and `SOUNDS_LIKE` |
 | Gold leaves around the rim of the pot looked like a crown | `docs/content-review.md`, crowns in pictures |
@@ -324,7 +328,13 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The word for short *i* was *iguana*, whose first sound is weak and which some Americans start with "eye" | `docs/letter-lessons.md`, rules for writing one |
 | A right first letter was praised without its sound ("Yes! moon."), so a miss taught more than a right answer | `e2e/letters.spec.ts`, "a right first letter says its sound" |
 | *Hut* sounded out was heard as *hot*, and *jet* as *jat*. A child reads *hut* beside a picture of a hat | "Checking" in `tools/voice/README.md`: the vowel of a sounded-out short *e* or *u* |
+| A fast double tap on the homepage's *h* put it in and took it out again, and cut off the voice, because the button stayed while its meaning changed | `e2e/homepage.spec.ts`, "leaves it in" |
+| A page used `overflow: clip`, which Safari 15 does not know, with `hidden` before it for that. The build drops the first of the two, so an old iPad could have slid sideways | `src/ui/colors.test.ts`, "Safari 15" |
+| The homepage would have hidden the message that progress could not be opened or saved | `e2e/homepage.spec.ts`, "told to a grown-up" and "cannot save" |
+| New tricky words ran off the printed sheet for *ou*, and a sentence with many r's off the one for *ar* | `e2e/sheets.spec.ts`, "keeps its words apart and inside the page", and `src/sheets/sheet.test.ts` |
+| The arrow asked for a finished book to be read again, but the book opened at its pictures, so looking through it never moved the arrow on | `e2e/story.spec.ts`, "when the arrow asks for a story again", and `src/record/offer.test.ts`, "one story again a day" |
+| *Other* sounded out was heard as "ah, there" | "Checking" in `tools/voice/README.md`: a word that starts with a held short *u* |
+| The homepage opened with what Storywood lacks: no results yet, not finished, an early version. The owner found it weak | `docs/homepage.md`, "What it may say" |
+| Start on the homepage led past how to add the icon, so a family on an iPad could begin in Safari, where progress can be lost | `e2e/homepage.spec.ts`, "nobody starts in Safari without passing it" |
+| A change to the order of the *sh* words left the homepage with a picture of the old reading sheet | `src/sheets/sheet.test.ts`, "is shown on the homepage as it prints" |
 | A child who missed every check was sent to the same lesson every day for a year, and a letter lesson kept no misses at all | `src/record/hard.test.ts` and `src/record/letters.test.ts` |
-| Dozens more pairs in lessons read badly together: *cat* and *cut*, *hole* and *poke*, *thick* and *chick* | `content/check.mjs`, "read badly side by side", for rows, chains, choices and the starting check's two pairs |
-| Sentences, or their wrong answers, meant something else: *the wet chick*, a pig that bought a lamb, a fish in a shop | `phrases` in `content/kind-words.mjs`. `check.mjs` reads each sentence with every wrong answer put in |
-| Silly sentences could put a bone on a pole, a kid in a van or a cow in a shop | `content/pieces.json` leaves *bone*, *kid*, *pole* and *shop* out of them, and `every-silly-sentence.md` lists the rest |

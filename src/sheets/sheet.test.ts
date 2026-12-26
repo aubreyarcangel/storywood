@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { patterns, sentences } from '../content'
 import { pairsMeeting } from '../content/apart'
+import { homepage } from '../content/homepage'
 import { notBeside, notTogether, sheetLines } from '../content/lines'
 import { onePage } from './pdf'
 import { inLines } from './layout'
@@ -56,6 +57,13 @@ it('never has two sentences together that read badly', () => {
   }
 })
 
+it('is shown on the homepage as it prints', () => {
+  const { words, sentences: shown } = homepage!.grownUps.sheet
+  const sheet = sheetFor(patterns.find(({ id }) => id === homepage!.try.pattern)!)
+  expect(words).toEqual(sheet.rows.flat())
+  expect(sheet.sentences).toEqual(expect.arrayContaining(shown))
+})
+
 // Taking the words for people out of the lessons once took *child* out of these too.
 it('still says "your child" to a grown-up', () => {
   const lines = Object.values(sheetLines).flat()
@@ -66,6 +74,7 @@ it('still says "your child" to a grown-up', () => {
 it('breaks a sentence too long for a line before its last part', () => {
   expect(inLines('The badger can nudge the ball to the hedgehog.')).toEqual(['The badger can nudge the ball', 'to the hedgehog.'])
   expect(inLines('The pig and the goat park the car at the farm.')).toHaveLength(1)
+  expect(inLines('The pig and the goat park their car at the farm.')).toEqual(['The pig and the goat park their car', 'at the farm.'])
 })
 
 it('writes a PDF whose table points at each of its parts', () => {

@@ -306,7 +306,7 @@
     {
       "id": "sh-1",
       "approval": "approved",
-      "text": "The fish is in the tub.",
+      "text": "There is a fish in the tub.",
       "pattern": "sh",
       "patternWords": [
         "fish"
@@ -316,8 +316,10 @@
         "sh"
       ],
       "trickyWords": [
+        "there",
         "the",
-        "is"
+        "is",
+        "a"
       ],
       "picture": {
         "kind": "scene",
@@ -360,7 +362,7 @@
     },
     {
       "id": "sh-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hen is in the shed.",
       "pattern": "sh",
       "patternWords": [
@@ -751,7 +753,7 @@
     },
     {
       "id": "sh-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fish is in the ship.",
       "pattern": "sh",
       "patternWords": [

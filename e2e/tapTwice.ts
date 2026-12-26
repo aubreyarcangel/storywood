@@ -5,13 +5,13 @@ import { expect, type Locator, type Page } from '@playwright/test'
  * With `dblclick` the second is so fast that the next screen has not opened yet, or, on a busy machine, over a second late.
  *
  * With `standStill` the page is busy for longer than a new screen waits before it takes taps, as an old iPad can be, and the second tap,
- * made meanwhile, is handled after that.
+ * made meanwhile, is handled after that. `at` is how far across and down the button to tap, for one whose middle lies between two others.
  */
-export async function tapTwice(button: Locator, { standStill = false } = {}): Promise<void> {
+export async function tapTwice(button: Locator, { standStill = false, at = 0.5 } = {}): Promise<void> {
   await button.click({ trial: true })
-  await button.evaluate(async (first, standStill) => {
+  await button.evaluate(async (first, { standStill, at }) => {
     const { x, y, width, height } = first.getBoundingClientRect()
-    const tap = () => document.elementFromPoint(x + width / 2, y + height / 2)?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+    const tap = () => document.elementFromPoint(x + width * at, y + height * at)?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
     tap()
     if (standStill) {
       setTimeout(() => {
@@ -24,7 +24,7 @@ export async function tapTwice(button: Locator, { standStill = false } = {}): Pr
     await wait(standStill ? 700 : 150)
     if (standStill) await wait(20)
     tap()
-  }, standStill)
+  }, { standStill, at })
 }
 
 /**

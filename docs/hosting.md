@@ -11,7 +11,7 @@ Storywood is hosted on Vercel. `vercel.json` holds every setting, so there is no
 - Every other branch gets a preview, which shows drafts. A new project's previews ask for a Vercel sign-in
   ([Vercel](https://vercel.com/docs/deployment-protection)). Leave that on.
 - `npm run drafts` prints what the live site leaves out and what stops it. Draft patterns, sentences, stories, close
-  words, picture pieces, building sentences, tricky words coming back, the mix, the word book, reading sheets, the cheers, spelling by beats, words to read to someone, the tips for grown-ups, and the `teaching`, `splitting`, `twoMoves` and `squeezing` in a pattern (`teaching` and `squeezing` with `lesson-lines.json`, `splitting` with `splitting-lines.json`) are left out, and so is an approved pattern marked `waitsFor`, every pattern after one that is not ready, and a story that uses a pattern that is left out. Everything for learning letters (the letter lessons, their lines, the garden and the question for a grown-up) is left out while any of it is a draft. Other buttons and spoken lines cannot be, so while one of those files is a draft, no
+  words, picture pieces, building sentences, tricky words coming back, the mix, the word book, reading sheets, the cheers, spelling by beats, words to read to someone, the tips for grown-ups, the homepage, and the `teaching`, `splitting`, `twoMoves` and `squeezing` in a pattern (`teaching` and `squeezing` with `lesson-lines.json`, `splitting` with `splitting-lines.json`) are left out, and so is an approved pattern marked `waitsFor`, every pattern after one that is not ready, and a story that uses a pattern that is left out. Everything for learning letters (the letter lessons, their lines, the garden and the question for a grown-up) is left out while any of it is a draft. Other buttons and spoken lines cannot be, so while one of those files is a draft, no
   pattern is ready, or a live pattern has no approved sentence or is in a clearing whose name is a draft (`content/new-clearing-names.json`), the live build stops with a message. Vercel then keeps
   showing the version before it. `src/content/ready.ts` and `src/content/live.ts` hold the rule for the site, `scripts/drafts.ts` reports on it, and `live.test.ts` fails when the two differ. A new file that the live site can do without goes on the list in `ready.ts`, and into `optional.ts`.
 - The check knows only about words. Pictures and recordings have no `approval`, so ask the owner about those.
@@ -21,18 +21,26 @@ Storywood is hosted on Vercel. `vercel.json` holds every setting, so there is no
 Progress is saved on the device for one address. A new address, even for the same app, starts empty. Choose the address before
 children play. To move later, save a backup at the old address and restore it at the new one.
 
+## The privacy policy
+
+`privacy.html` is a page of its own at `/privacy`, with no script. `cleanUrls` in `vercel.json` gives it that address. It says what is saved on the device,
+what the host receives and what Storywood does not do, so it has to change **before** anything that makes a line untrue goes live: analytics, accounts,
+payments, a waiting list, saving anywhere but the device, or a file from another site. `e2e/privacy.spec.ts` fails for the ones a test can see. Change
+the date with the wording. It says that Storywood is shared with friends and family, and it has no contact details, so ask the owner about both before it is shared more widely.
+
 ## The home screen
 
 `public/manifest.webmanifest` and the tags in `index.html` give the name and the icon. `npm run icon` makes the icon. It is a
 stand-in, cut from the approved look, until the final art is here. An icon already on a home screen may not change until
 Storywood is added again. Save a backup before removing it, because removing it can delete its progress.
 
-The browser and the home screen keep separate progress, so the first screen asks a grown-up to add Storywood to the home screen
+The browser and the home screen keep separate progress, so the homepage and the screen after it ask a grown-up to add Storywood to the home screen
 before play starts.
 
 ## When someone shares the link
 
 The `og:` tags in `index.html` give the title, description and picture that a message or a post shows. The owner chose all three on 2026-12-24.
+The description said kindergarten until the homepage was made, and now says pre-K. People who open the link see the homepage first (`docs/homepage.md`).
 `npm run link-preview` makes the picture. The tags hold the live address in full, so change them if the address ever changes. Apps keep their own copy
 for days, so give a changed picture a new file name.
 

@@ -78,6 +78,16 @@
   list-style: none;
 }
 
+.quiet-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-size: 1.125rem;
+  text-decoration-color: var(--lantern);
+  text-underline-offset: 0.2em;
+}
+
 .children {
   display: grid;
   gap: 3rem;

@@ -325,7 +325,8 @@ for (const p of patterns) {
     Object.keys(p.twoMoves?.words ?? {}),
     ...p.pairs.map(({ word, other }) => [word, other]),
     ...(p.closeWords?.sets ?? []).map(({ word, others }) => [word, ...others]),
-    // The starting check asks about four words from two pairs, the last pair with the first. A word with close words has those instead.
+    // The starting check asks about four words from two pairs, the last pair with the first. A word with close words has those instead. The same rule is in
+    // `src/activities/starting-check/questions.ts`: change both.
     ...p.pairs.flatMap(({ word, other }, i) => (p.closeWords?.sets.some((set) => [word, other].includes(set.word)) ? []
       : [[word, other, ...Object.values(p.pairs[(i + 1) % p.pairs.length])]])),
   ];
@@ -351,9 +352,11 @@ for (const [id, three] of Object.entries(load('read-to-someone.json').lessons)) 
 
 // Nothing a child sees or hears is negative or rude. Notes and sources are for whoever works on the content.
 const forUs = new Set(['note', 'source', 'approval']);
+// The homepage is for a grown-up, so it may say "your child" and "Privacy policy". Everything else on it is read like the rest.
+const spokenOf = (file, line) => (file === 'homepage.json' ? line.replace(/\b(child|children)\b|^Privacy policy$/g, '') : line);
 function readThrough(file, value, key) {
   if (forUs.has(key)) return;
-  if (typeof value === 'string') wrongWithLine(value).forEach((wrong) => problems.push(`${file}: "${value}" has ${wrong}`));
+  if (typeof value === 'string') wrongWithLine(spokenOf(file, value)).forEach((wrong) => problems.push(`${file}: "${value}" has ${wrong}`));
   else if (value && typeof value === 'object') Object.entries(value).forEach(([name, inside]) => readThrough(file, inside, name));
 }
 for (const file of readdirSync(new URL('.', import.meta.url), { recursive: true }).filter((name) => name.endsWith('.json'))) readThrough(file, load(file));
@@ -439,7 +442,7 @@ function readableBy(word, order) {
   const blends = patterns.filter((p) => p.graphemes.some((grapheme) => grapheme.includes(' ')));
   return parts.length > 0 && parts.every((part) => spellings.has(part)) && (!blend || blends.every((p) => p.order <= order));
 }
-const sameSound = [['to', 'two'], ['for', 'four'], ['no', 'know'], ['our', 'are'], ['in', 'inn']];
+const sameSound = [['to', 'two'], ['for', 'four'], ['no', 'know'], ['our', 'are'], ['in', 'inn'], ['there', 'their'], ['there', "they're"], ['their', "they're"], ['one', 'won'], ['would', 'wood'], ['where', 'wear'], ['your', "you're"], ['do', 'due'], ['do', 'dew']];
 for (const { word, parts } of trickyWords) {
   const [entry, again] = practice.filter((one) => one.word === word);
   expect(word.length === 1 ? !entry : entry && !again, `${word}: needs one entry in tricky-word-practice.json, or none if it is one letter`);

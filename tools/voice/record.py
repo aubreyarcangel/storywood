@@ -33,7 +33,7 @@ VOWELS = {
     'uh': ('ˈʌ', 0.75), 'uu': ('ˈʊt', 0.75), 'ay': ('ˈA', 0.75), 'ee': ('ˈi', 0.75), 'igh': ('ˈI', 0.75), 'oh': ('ˈO', 0.75),
     'you': ('jˈu', 0.88), 'oo': ('ˈu', 0.88), 'ow': ('ˈW', 0.75), 'oy': ('ˈYt', 0.75), 'aw': ('ˈɔ', 0.75), 'ar': ('ˈɑɹ', 0.75),
     'or': ('ˈɔɹ', 0.88), 'er': ('ˈɜɹ', 0.88),
-    'air': ('ˈɛɹ', 0.88), 'eer': ('ˈɪɹ', 0.88),
+    'air': ('ˈɛɹ', 0.88), 'eer': ('ˈɪɹ', 0.88), 'wu': ('wˈʌ', 0.75),
 }
 # These are held longer instead, as in a word sounded out, for this many seconds. The owner chose them by ear.
 HELD_LONGER = {'a': 0.4, 'o': 0.4, 'u': 0.4}

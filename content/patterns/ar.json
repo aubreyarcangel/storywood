@@ -923,7 +923,7 @@
     {
       "id": "ar-10",
       "approval": "approved",
-      "text": "The pig and the goat park the car at the farm.",
+      "text": "The pig and the goat park their car at the farm.",
       "pattern": "ar",
       "patternWords": [
         "park",
@@ -938,7 +938,8 @@
       ],
       "trickyWords": [
         "the",
-        "and"
+        "and",
+        "their"
       ],
       "picture": {
         "kind": "drawn",

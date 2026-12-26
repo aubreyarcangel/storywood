@@ -52,3 +52,8 @@ test('every color a screen asks for has a value, so one that is taken away is no
   const asked = new Set([...css.matchAll(/var\((--[a-z-]+)\)/g)].map(([, name]) => name))
   expect([...asked].filter((name) => !given.has(name))).toEqual([])
 })
+
+// The build keeps only the last of two values for one thing, so a value for old iPads cannot be written before a new one.
+test('no style sheet clips with `clip`, which Safari 15 does not know', () => {
+  expect(globSync('src/**/*.css').filter((file) => /overflow(-[xy])?:\s*clip/.test(readFileSync(file, 'utf8')))).toEqual([])
+})

@@ -2,6 +2,7 @@ import building from '../../content/build-sentences.json'
 import cheers from '../../content/cheers.json'
 import gardenLines from '../../content/garden-lines.json'
 import helping from '../../content/helping.json'
+import homepage from '../../content/homepage.json'
 import lessonLines from '../../content/lesson-lines.json'
 import letterAloud from '../../content/letter-aloud.json'
 import letterLines from '../../content/letter-lines.json'
@@ -37,6 +38,7 @@ const files: Readonly<Record<OptionalFile, { approval: string; waitsFor?: string
   'read-to-someone.json': readTo,
   'helping.json': helping,
   'letter-aloud.json': letterAloud,
+  'homepage.json': homepage,
 }
 
 /** Whether the live site has what is in this file. */

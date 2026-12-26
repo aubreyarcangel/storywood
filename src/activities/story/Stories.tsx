@@ -13,11 +13,13 @@ interface Props extends ActivityProps {
   storyId: string | null
   /** How many words are in the word book. */
   wordsMade: number
+  /** True when a finished book opens to be read, and not at its pictures. */
+  readAgain: boolean
   go: (route: Route) => void
 }
 
 /** The treehouse, and whichever story the child has open. */
-export function Stories({ record, report, onLeave, storyId, wordsMade, go }: Props) {
+export function Stories({ record, report, onLeave, storyId, wordsMade, readAgain, go }: Props) {
   const story = stories.find(({ id }) => id === storyId)
 
   if (!story) {
@@ -41,7 +43,7 @@ export function Stories({ record, report, onLeave, storyId, wordsMade, go }: Pro
     <StoryActivity
       key={story.id}
       story={story}
-      finished={shelfOf(record).includes(story.id)}
+      opensAtPictures={shelfOf(record).includes(story.id) && !readAgain}
       ready={ready}
       taught={story.trickyWords.filter((word) => !trickyWordsToTeach.includes(word))}
       saved={record.bookmarks[story.id]}

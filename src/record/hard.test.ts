@@ -4,7 +4,7 @@ import { mergeRecords } from './merge'
 import { mixFor, needsLetters, suggest, warmUpFor } from './offer'
 import { progressOf } from './progress'
 import type { ReadingRecord, RecordEvent } from './record'
-import { catalog, check, finished, jan, play, sentence } from './test-catalog'
+import { catalog, check, finished, found, jan, play, sentence } from './test-catalog'
 
 const withLetters: Catalog = { ...catalog, letters: [{ id: 'a-m', letters: ['a', 'm'] }] }
 const next = (record: ReadingRecord, day: number) => suggest(record, withLetters, jan(day))
@@ -32,6 +32,11 @@ describe('a pattern whose checks are missed three times in a row', () => {
     expect(next(after, 6)).not.toMatchObject({ pattern: 'short-vowels' })
     expect(next(after, 6)).not.toMatchObject({ story: 'early' })
     expect(next(after, 6)).not.toMatchObject({ sentence: 'short-vowels-1' })
+  })
+
+  it('keeps the story of a story day from using it', () => {
+    const others = play([[1, found('short-a', 'short-vowels', 'sh', 'a_e')], ...missedThree('short-vowels', 2), [6, check('short-a')], [6, check('sh')]])
+    expect(next(others, 6)).toEqual({ activity: 'story', story: 'late', why: 'read' })
   })
 
   it('is in no warm-up, and in no mix while it rests', () => {
@@ -72,6 +77,12 @@ describe('the first pattern, missed three times with nothing remembered yet', ()
   it('leads to one letter lesson a day, and to no new pattern', () => {
     expect(next(stuck, 5)).toEqual({ activity: 'letters', why: 'practice' })
     expect(next(play([[5, { type: 'letters finished', lesson: 'a-m' }]], stuck), 5)).toBeUndefined()
+  })
+
+  it('leads there after two checks too, and not to a story', () => {
+    const missed = (id: string): [number, RecordEvent][] => [[8, check(id, 0, 6)], [8, finished(id)]]
+    const more = play([[4, finished('short-vowels')], [4, finished('sh')], ...missed('short-vowels'), ...missed('sh'), [8, finished('short-a')]], stuck)
+    expect(next(more, 8)).toEqual({ activity: 'letters', why: 'practice' })
   })
 
   it('comes back after three days, and still brings no new pattern after its practice', () => {

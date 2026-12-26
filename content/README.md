@@ -13,7 +13,7 @@ Everything a child reads or hears about words and sentences. `node content/check
   A word added after the owner read the file is marked `draft` itself.
 - `tricky-word-practice.json`: how a tricky word comes back on a later day. `others` are three real words it is found beside, all of
   them readable by the first sentence or story that teaches it, and `tiles` are its
-  letters and one more. No tile may be right by ear: no `e` for *said*. *Two* and *bear* have none, because *to* and *bare* sound the same, so they are only ever found. Every tricky word of two letters or more needs an entry.
+  letters and one more. No tile may be right by ear: no `e` for *said*. A word has none when another word sounds the same (*two*, *there*), or when its letters make a word we leave out (*other*). It is then only ever found, and the file's note says which. Every tricky word of two letters or more needs an entry.
   Until the file is `approved`, no word comes back on the live site.
 - `patterns/<id>.json`: a pattern's lesson, words, pairs, chains, spelling tiles and sentences. A chain step that takes a
   letter away has no decoy. A wrong tile never lands, so a tray never shows a word that is not in the list.
@@ -46,6 +46,7 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `read-to-someone.json`: the button at the end of a lesson that shows three of its words, large, to read to someone, and which words those are. Only the lessons
   in it have the button. While it is a draft, the live site has none.
 - `helping.json`: how a grown-up can help, on the page for grown-ups. While it is a draft, the live site leaves it out.
+- `homepage.json`: the homepage, for a grown-up who was sent the link (`docs/homepage.md`). While it is a draft, the live site opens at the question of who is reading.
 - `reading-sheets.json`: the words a printed reading sheet adds to a pattern's own, the screens that open it, and `notBeside`, the words
   that read badly side by side, and `notTogether`, the same for sentences. After changing a pattern's `words` or sentences, read its sheet through: `docs/reading-sheets.md`.
 - `mixed-sheets.json`: the printed sheets that mix several patterns, word by word. While it is a draft, the live site has none.

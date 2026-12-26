@@ -15,7 +15,7 @@ const savedChildren = (page: Page) =>
 
 test('a new child answers the starting check by ear, and it finds what they have', async ({ page }) => {
   const voice = await giveVoice(page)
-  await page.goto('/')
+  await page.goto('/#/children')
   await page.getByLabel('Name').fill('Ada')
   await page.getByRole('button', { name: 'Yes' }).click()
   const patterns = readdirSync('content/patterns').length
@@ -41,7 +41,7 @@ test('a new child answers the starting check by ear, and it finds what they have
 
 test('a few lucky answers in the starting check are not saved before the misses that follow', async ({ page }) => {
   const voice = await giveVoice(page)
-  await page.goto('/')
+  await page.goto('/#/children')
   await page.getByRole('button', { name: 'Yes' }).click()
   const thanks = page.getByRole('heading', { name: 'Now I know where we can start.' })
   const choices = page.locator('.word-choice')
@@ -61,7 +61,7 @@ test('a few lucky answers in the starting check are not saved before the misses 
 
 test('the welcome is said once: hearing it again repeats only the question', async ({ page }) => {
   const voice = await giveVoice(page)
-  await page.goto('/')
+  await page.goto('/#/children')
   await voice.hold(true)
   await page.getByRole('button', { name: 'Yes' }).dblclick()
   await expect.poll(voice.spoken).toEqual([WELCOME])
@@ -82,7 +82,7 @@ test('the welcome is said once: hearing it again repeats only the question', asy
 
 test('leaving during the welcome says nothing more, and the check can be had later', async ({ page }) => {
   const voice = await giveVoice(page)
-  await page.goto('/')
+  await page.goto('/#/children')
   await voice.hold(true)
   await page.getByRole('button', { name: 'Yes' }).click()
   await expect.poll(voice.spoken).toEqual([WELCOME])
@@ -103,7 +103,7 @@ test('after the iPad is locked during the welcome, only the question is asked', 
       Object.defineProperty(document, 'hidden', { value: hidden, configurable: true })
       document.dispatchEvent(new Event('visibilitychange'))
     }, hidden)
-  await page.goto('/')
+  await page.goto('/#/children')
   await voice.hold(true)
   await page.getByRole('button', { name: 'Yes' }).click()
   await expect.poll(voice.spoken).toEqual([WELCOME])
@@ -116,7 +116,7 @@ test('after the iPad is locked during the welcome, only the question is asked', 
 
 test('a welcome that cannot be played does not hold up the question', async ({ page }) => {
   const voice = await giveVoice(page)
-  await page.goto('/')
+  await page.goto('/#/children')
   await voice.silence('lets-find-a-good-place')
   await page.getByRole('button', { name: 'Yes' }).click()
   await expect(page.locator('.word-choice').first()).toBeEnabled()
@@ -125,7 +125,7 @@ test('a welcome that cannot be played does not hold up the question', async ({ p
 
 test('the starting check waits when there is no sound', async ({ page }) => {
   const voice = await giveVoice(page)
-  await page.goto('/')
+  await page.goto('/#/children')
   await voice.silence(true)
   await page.getByRole('button', { name: 'Yes' }).click()
   await expect(page.getByRole('alert')).toContainText('No sound')

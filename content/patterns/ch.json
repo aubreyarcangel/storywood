@@ -575,7 +575,7 @@
     },
     {
       "id": "ch-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The chick is in the shed.",
       "pattern": "ch",
       "patternWords": [
@@ -745,7 +745,7 @@
     },
     {
       "id": "ch-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The chest is on the rug.",
       "pattern": "ch",
       "patternWords": [
@@ -800,7 +800,7 @@
     },
     {
       "id": "ch-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The chick has a cake.",
       "pattern": "ch",
       "patternWords": [

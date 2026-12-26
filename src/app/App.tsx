@@ -16,11 +16,13 @@ import { Children } from '../children/Children'
 import { GrownUps } from '../children/GrownUps'
 import { WhoIsReading } from '../children/WhoIsReading'
 import { findPattern, patterns } from '../content'
+import { homepage } from '../content/homepage'
 import { findLetterLesson, letterCatalog, showsLetters } from '../content/letters'
-import { buttons, mixLines, showSheets, showsWordBook } from '../content/lines'
+import { buttons, childrenLines, mixLines, showSheets, showsWordBook } from '../content/lines'
 import { Garden } from '../garden/Garden'
 import { gardenPointer } from '../garden/garden'
-import { checkRound, dayOf, emptyRecord, hasMet, isPatternHard, knowsLetters, mixFor, needsLetters, nextLetterLesson, opensCheck, suggest, viewPond } from '../record'
+import { Homepage } from '../homepage/Homepage'
+import { checkRound, dayOf, emptyRecord, hasMet, isPatternHard, isRereadingDue, knowsLetters, mixFor, needsLetters, nextLetterLesson, opensCheck, suggest, viewPond } from '../record'
 import { ReadingSheets } from '../sheets/ReadingSheets'
 import { Clearing } from '../wood/Clearing'
 import { clearingsIn, isClearing } from '../wood/clearings'
@@ -35,10 +37,16 @@ import { useToday } from './useToday'
 
 const nothingYet = emptyRecord()
 
+/** Whether this is the app on a home screen, and not a page in a browser. */
+const onHomeScreen = () => matchMedia('(display-mode: standalone)').matches
+
+/** An iPad says that it is a Mac, but no Mac has a touch screen. */
+const isOniPadOrPhone = () => /iPad|iPhone/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+
 export function App() {
   const route = useRoute()
   const today = useToday()
-  const { children, current: child, sheetGrades } = useSaving()
+  const { children, current: child, sheetGrades, problem } = useSaving()
   const record = child?.record ?? nothingYet
   const shown = useMemo(() => {
     const grades = gradesOn(patterns, child?.grades)
@@ -74,7 +82,9 @@ export function App() {
     return <SentenceActivity key={route.id} {...activity} onLeave={leave} pattern={route.id} pondIn={pondIn} />
   }
   if (route.place === 'treehouse' || route.place === 'story') {
-    return <Stories {...activity} wordsMade={wordsInBook(record)} storyId={route.place === 'story' ? route.id : null} go={go} />
+    // The letter garden has a pointer of its own, which never asks for a story.
+    const readAgain = homeOf(child) !== 'letter-garden' && isRereadingDue(record, catalogShowing(catalog, shown), today)
+    return <Stories {...activity} readAgain={readAgain} wordsMade={wordsInBook(record)} storyId={route.place === 'story' ? route.id : null} go={go} />
   }
   if (route.place === 'words' && showsWordBook) return <WordBook record={record} today={today} id={route.id} go={go} />
   if (route.place === 'pattern' || route.place === 'check') {
@@ -131,6 +141,14 @@ export function App() {
   }
   if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />
   if (route.place === 'sheets' && showSheets) return <ReadingSheets id={route.id} grades={sheetGrades} onGrades={saving.showSheetGrades} onGo={go} />
+  // Someone sent the link first sees what Storywood is. A device with a child on it opens where the child reads, and so does the home screen's app.
+  // Where progress could not be opened or cannot be saved, somebody may read here already, and the next screen tells a grown-up about it.
+  const isNew = children.length === 0 && !problem
+  if (homepage && (route.place === 'about' || (isNew && hasNoAddress() && !onHomeScreen()))) {
+    const place = child ? homeOf(child) : 'children'
+    const goBack = child ? (place === 'letter-garden' ? gardenLines.back : buttons.wood) : children.length > 0 ? childrenLines.whoIsReading : undefined
+    return <Homepage words={homepage} begin={{ place }} goBack={goBack} iconFirst={isNew && isOniPadOrPhone() && !onHomeScreen()} />
+  }
   // A new device asks who is reading before it shows a wood.
   if (route.place === 'children' || children.length === 0 || !child) return <Children onGo={go} />
 

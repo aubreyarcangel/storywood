@@ -478,7 +478,7 @@
     {
       "id": "ff-1",
       "approval": "approved",
-      "text": "The bell is on the hill.",
+      "text": "Your bell is on the hill.",
       "pattern": "ff",
       "patternWords": [
         "bell",
@@ -489,8 +489,9 @@
         "ff"
       ],
       "trickyWords": [
-        "the",
-        "is"
+        "your",
+        "is",
+        "the"
       ],
       "picture": {
         "kind": "scene",
@@ -648,7 +649,7 @@
     {
       "id": "ff-4",
       "approval": "approved",
-      "text": "The glass is on the desk.",
+      "text": "Your glass is on the desk.",
       "pattern": "ff",
       "patternWords": [
         "glass"
@@ -661,8 +662,9 @@
         "ff"
       ],
       "trickyWords": [
-        "the",
-        "is"
+        "your",
+        "is",
+        "the"
       ],
       "picture": {
         "kind": "scene",

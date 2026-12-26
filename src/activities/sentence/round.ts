@@ -45,13 +45,16 @@ export interface StartRound {
   random: () => number
 }
 
+/** The sentence as a child would read it who took one word for another. */
+export const misreadAs = (sentence: Sentence, from: string, to: string): string => sentence.text.replace(new RegExp(`\\b${from}\\b`, 'i'), to)
+
 export function startRound({ sentence, ready, taught, random }: StartRound): Round {
   const toTeach = wordsToShow(sentence).filter(({ word }) => !taught.has(word.text))
   const choices: Choice[] = [
     { picture: sentence.picture, meaning: sentence.text },
     ...sentence.wrong.map(({ from, to, picture }) => ({
       picture,
-      meaning: sentence.text.replace(new RegExp(`\\b${from}\\b`, 'i'), to),
+      meaning: misreadAs(sentence, from, to),
       misread: from,
     })),
   ]

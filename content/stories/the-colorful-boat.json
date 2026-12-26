@@ -4,10 +4,10 @@
   "approval": "approved",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "ch", "th", "start-blends", "end-blends", "ff", "all", "s_end", "open", "ee", "ea", "ai", "oa", "ow", "ed_end", "igh", "y_eye", "old", "or", "er", "oo", "oi", "ew", "soft_g", "rabbit", "tiger", "le", "er_end", "air", "nt", "ph", "augh", "re", "ful"],
-  "trickyWords": ["was", "and", "to", "the", "his", "a", "is", "from", "they", "of"],
+  "trickyWords": ["was", "and", "to", "the", "his", "a", "is", "from", "they", "of", "who"],
   "pages": [
     { "text": "Panda had an old boat. He was careful, and he painted it blue. Then he went home to bed, as joyful as can be.", "picture": "A panda in a paint apron holds a brush and admires a small wooden boat, freshly painted blue, on the grass by a lake at sunset" },
-    { "text": "The next day, the boat was yellow! Did the sun turn it yellow?", "picture": "In the morning the same boat is bright yellow. The panda stands beside it with wide eyes and an amused smile" },
+    { "text": "The next day, the boat was yellow! Who did that? Did the sun turn it yellow?", "picture": "In the morning the same boat is bright yellow. The panda stands beside it with wide eyes and an amused smile" },
     { "text": "Panda got his brush and repainted the boat. Now it was blue, and it was spotless.", "picture": "The panda brushes blue paint over the last yellow bit of the boat" },
     { "text": "But the next day, it was back to yellow! Was it a magic boat? Panda laughed.", "picture": "The boat is yellow again in the morning light, and the panda laughs and scratches its head" },
     { "text": "He refilled his paint can and repainted the boat. But that night, he didn't go home. He hid behind a big rock to see.", "picture": "At dusk the panda sits behind a big round rock, wrapped in a cozy quilt, and peeks out at the blue boat" },

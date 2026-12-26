@@ -24,6 +24,8 @@ export type Route =
   | { place: 'letter-check' }
   | { place: 'children' }
   | { place: 'grown-ups' }
+  /** The homepage, which says what Storywood is. */
+  | { place: 'about' }
   /** The reading sheets to print, or one of them. */
   | { place: 'sheets'; id?: string }
 
@@ -35,7 +37,7 @@ export function parseRoute(hash: string): Route {
   if (place === 'letters' && id) return { place, id }
   if (place === 'sentences' || place === 'words' || place === 'sheets') return id ? { place, id } : { place }
   if (place === 'check' && id) return { place, id }
-  if (place === 'treehouse' || place === 'mix' || place === 'starting-check' || place === 'letter-check' || place === 'letter-garden' || place === 'children' || place === 'grown-ups') return { place }
+  if (place === 'treehouse' || place === 'mix' || place === 'starting-check' || place === 'letter-check' || place === 'letter-garden' || place === 'children' || place === 'grown-ups' || place === 'about') return { place }
   return { place: 'wood' }
 }
 
