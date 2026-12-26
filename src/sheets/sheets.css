@@ -8,6 +8,12 @@
   font-size: 1.125rem;
 }
 
+/* In its place above the list, where the wood has it in a corner. Its check marks hang below it. */
+.sheets .grade-buttons {
+  position: static;
+  margin-bottom: 0.75rem;
+}
+
 .sheets ul {
   display: flex;
   flex-wrap: wrap;

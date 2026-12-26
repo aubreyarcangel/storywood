@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Route } from '../app/route'
 import { saving, useSaving } from '../app/saving'
+import { helping } from '../content/helping'
 import { letterStartLines } from '../content/letter-start'
 import { showsLetters } from '../content/letters'
 import { childrenLines, sheetLines, showSheets } from '../content/lines'
@@ -46,6 +47,18 @@ export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route:
           </button>
         )}
       </section>
+      {helping && (
+        <section>
+          <h2>{helping.title}</h2>
+          <ul className="helping">
+            {helping.tips.map((tip) => (
+              <li key={tip.do}>
+                <strong>{tip.do}</strong> {tip.how}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {showSheets && (
         <section>
           <h2>{sheetLines.title}</h2>

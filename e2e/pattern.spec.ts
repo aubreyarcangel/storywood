@@ -282,19 +282,27 @@ test('misses in the pairs and chains are kept with the place, each question once
   expect(await misses()).toEqual({ pair: pairs.size, chain: 0 })
 
   // Tries whatever comes first, so some changes in the chain are missed, some more than once.
-  const missed = new Set<string>()
+  // The page itself notes each miss, because on a busy machine one can come and go between two looks from here.
+  const missed = await page.evaluateHandle(() => {
+    const missed = new Set<string>()
+    const look = () => {
+      const board = document.querySelector('.question:has([data-wrong]) .board:not([data-made])')?.getAttribute('aria-label')
+      if (board) missed.add(board)
+    }
+    new MutationObserver(look).observe(document.body, { subtree: true, childList: true, attributes: true })
+    return missed
+  })
   while (!(await page.locator('.read-words').isVisible())) {
     const word = await asked('Make')
     const choices = '.board:not([data-made]) button, .question:has(.board:not([data-made])) .tile'
     const hinted = page.locator(choices).and(page.locator('[data-hinted]'))
     const next = (await hinted.count()) > 0 ? hinted : page.locator(choices).and(page.locator(':not([data-wrong])')).first()
     if (word || (await hinted.count()) > 0) await next.click({ timeout: 1000 }).catch(() => {})
-    const missedAt = await page.evaluate(() => document.querySelector('.question:has([data-wrong]) .board:not([data-made])')?.getAttribute('aria-label'))
-    if (missedAt) missed.add(missedAt)
     await page.waitForTimeout(40)
   }
-  expect(missed.size).toBeGreaterThan(0)
-  expect(await misses()).toEqual({ pair: pairs.size, chain: missed.size })
+  const chain = await missed.evaluate(({ size }) => size)
+  expect(chain).toBeGreaterThan(0)
+  expect(await misses()).toEqual({ pair: pairs.size, chain })
 })
 
 test('a child who stops partway goes on from there the same day', async ({ page }) => {
@@ -385,22 +393,36 @@ const openAtReading = (page: Page) => openAfter(page, 'u_e', 4)
 
 test('a golden outline goes around a word, and then it can be tapped', async ({ page }) => {
   await giveVoice(page)
+  // The page itself taps, as soon as the word takes taps. On a busy machine a tap from here can arrive when the outline is already all the way around.
+  await page.addInitScript(() => {
+    const tooSoon = new Promise((done) => {
+      new MutationObserver((_, watching) => {
+        const word = document.querySelector<HTMLElement>('.read-word:not([data-arriving]):has(.read-outline rect[data-measured])')
+        if (!word) return
+        watching.disconnect()
+        const goingAround = () => word.querySelector('.read-outline rect')?.getAnimations()[0]
+        const before = goingAround()
+        const outlines = document.querySelectorAll('.read-outline').length
+        const around = before?.playState
+        const left = parseFloat(getComputedStyle(word.querySelector('.read-outline rect')!).strokeDashoffset) > 0
+        word.click()
+        setTimeout(() => done({ outlines, around, left, wobbles: !!word.querySelector('[data-early]'), read: word.hasAttribute('data-read'), goesOn: goingAround() === before }))
+      }).observe(document, { subtree: true, childList: true, attributes: true })
+    })
+    Object.assign(window, { tooSoon })
+  })
   await openAtReading(page)
   const word = page.locator('.read-word').first()
-  const outline = word.locator('.read-outline')
-  await expect(outline).toBeVisible()
-  await expect(page.locator('.read-outline')).toHaveCount(1)
-  const left = () => outline.locator('rect').evaluate((rect) => parseFloat(getComputedStyle(rect).strokeDashoffset))
-  const early = await left()
-  expect(early).toBeGreaterThan(0)
 
   // Too soon: the letters wobble, nothing is checked, and the outline goes on from where it was.
-  await word.click()
-  await expect(word.locator('[data-early]')).toBeVisible()
-  await expect(word).not.toHaveAttribute('data-read')
-  expect(await left()).toBeLessThan(early)
+  const tooSoon = await page.evaluate(() => (window as unknown as { tooSoon: Promise<object> }).tooSoon)
+  expect(tooSoon).toEqual({ outlines: 1, around: 'running', left: true, wobbles: true, read: false, goesOn: true })
 
+  // It shows, and by now it has gone all the way around.
   await expect(word).toHaveAttribute('data-ready', 'true')
+  const outline = word.locator('.read-outline')
+  await expect(outline).toBeVisible()
+  await expect.poll(() => outline.locator('rect').evaluate((rect) => parseFloat(getComputedStyle(rect).strokeDashoffset))).toBe(0)
   await word.click()
   await expect(word).toHaveAttribute('data-read', 'true')
   await expect(word.locator('.read-outline')).toHaveCount(0)

@@ -13,7 +13,7 @@ interface GradeButtonsProps {
   letters?: { button: string; name: string; on: boolean; onTap: () => void } | undefined
 }
 
-/** Sits over the wood: a wooden tile for each grade, on or off. The last one on wobbles and stays on. */
+/** Sits over the wood, and above the list of reading sheets: a wooden tile for each grade, on or off. The last one on wobbles and stays on. */
 export function GradeButtons({ patterns, chosen, onChoose, letters }: GradeButtonsProps) {
   const [wobbling, setWobbling] = useState<Grade>()
   const grades = gradesIn(patterns)

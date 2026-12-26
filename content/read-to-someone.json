@@ -1,0 +1,9 @@
+{
+  "approval": "approved",
+  "note": "At the end of some lessons, a child can show three of the lesson's words, large, to read to someone. \"button\" is on the end screen, and \"ask\" is the title of the next one, which the voice says too, because many children who reach it cannot read *someone* yet. \"lessons\" holds the words, in the order they show: words the lesson taught, with no rhymes, and never the one on the end screen. No two are a pair in `notBeside` in reading-sheets.json or `apart` in word-book-lines.json. Read each three aloud as one phrase, across and down. The owner tries it in one lesson first. The live site has no such button until this is approved.",
+  "button": "Read to someone",
+  "ask": "Read to someone!",
+  "lessons": {
+    "sh": ["wish", "shop", "shell"]
+  }
+}

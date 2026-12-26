@@ -11,6 +11,16 @@ it('has every sheet that is written', () => {
   for (const { id } of mixedSheets) expect(patterns.map((pattern) => pattern.id)).not.toContain(id)
 })
 
+it('goes with the latest grade of its patterns, and every grade has one', () => {
+  const grades = new Map(mixedSheets.map(({ id, grade }) => [id, grade]))
+  expect(grades.get('mixed-short-vowels')).toBe('K')
+  // Three of its patterns are for kindergarten, and three for first grade.
+  expect(grades.get('mixed-two-letters')).toBe('1')
+  // Only one of its six is for second grade.
+  expect(grades.get('mixed-blends')).toBe('2')
+  expect(new Set(grades.values())).toEqual(new Set(['K', '1', '2']))
+})
+
 it('has every pattern on just one sheet', () => {
   const on = mixedSheetFile.sheets.flatMap(({ patterns: ids }) => ids)
   // Its words are those of the four short vowels, which have patterns of their own.

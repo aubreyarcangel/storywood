@@ -10,6 +10,7 @@ import { allPieces } from '../content/pieces'
 import { SOUNDS, type SoundId } from '../content/sounds'
 import { allTrickyWords, everyWord, spelled, trickyWord } from '../content/spellings'
 import { halvesOf, halvesToSpell, partsSaid } from '../content/split'
+import { readToLines, wordsToReadTo } from '../content/read-to-someone'
 import { allStories, lines as storyLines } from '../content/stories'
 import { wordsIn } from '../content/story'
 import { allTrickyWordPractice } from '../content/tricky-word-practice'
@@ -58,6 +59,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
           ...(teaching.breakers ? [sayLine(teaching.breakers.line), ...teaching.breakers.words.map(sayWord)] : []),
         ]
       : []),
+    ...(wordsToReadTo(pattern.id).length > 0 ? [sayLine(readToLines.ask)] : []),
     ...(squeezing ? [...squeezing.words.map(({ ask }) => ask), squeezing.hint].map(sayLine) : []),
     ...(splitting
       ? [

@@ -38,7 +38,7 @@ const nothingYet = emptyRecord()
 export function App() {
   const route = useRoute()
   const today = useToday()
-  const { children, current: child } = useSaving()
+  const { children, current: child, sheetGrades } = useSaving()
   const record = child?.record ?? nothingYet
   const shown = useMemo(() => {
     const grades = gradesOn(patterns, child?.grades)
@@ -127,7 +127,7 @@ export function App() {
     )
   }
   if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />
-  if (route.place === 'sheets' && showSheets) return <ReadingSheets id={route.id} onGo={go} />
+  if (route.place === 'sheets' && showSheets) return <ReadingSheets id={route.id} grades={sheetGrades} onGrades={saving.showSheetGrades} onGo={go} />
   // A new device asks who is reading before it shows a wood.
   if (route.place === 'children' || children.length === 0 || !child) return <Children onGo={go} />
 

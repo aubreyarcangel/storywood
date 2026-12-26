@@ -31,7 +31,7 @@ Saying a word's sounds in one smooth stretch, "hhooop", with each letter lit as 
 _Avoid_: Blending, segmenting
 
 **Grade**:
-Around when schools teach a pattern: kindergarten, first or second grade. The wood can show only the patterns of chosen grades.
+Around when schools teach a pattern: kindergarten, first or second grade. The wood can show only the patterns of chosen grades, and so can the list of reading sheets.
 _Avoid_: Level, year
 
 **Activity**:
@@ -117,6 +117,10 @@ _Avoid_: Worksheet, test
 **Mixed sheet**:
 A reading sheet with words and sentences from several patterns of one clearing, for after a child has played all of them. It is not a *mix*, which is six questions in the app.
 _Avoid_: Mix, review, mixed page
+
+**Read to someone**:
+Three of a lesson's words, shown large at its end for the child to read aloud to anyone. Nothing is marked or saved, unlike Read-to-me.
+_Avoid_: Show off, performance
 
 **Read-to-me**:
 An optional moment before a story when the child fetches someone to read aloud to, who can mark how it went.

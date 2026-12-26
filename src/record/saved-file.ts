@@ -19,6 +19,8 @@ export interface SavedFile {
   children: Child[]
   /** The child who played last. */
   current?: string
+  /** The grades whose reading sheets a grown-up wants to see. Without it, every grade. */
+  sheetGrades?: readonly Grade[]
 }
 
 export type FileProblem = 'damaged' | 'from a newer app'
@@ -36,7 +38,8 @@ export function readFile(text: string): { file: SavedFile } | { problem: FilePro
     const children = list(raw.children).map(child)
     if (new Set(children.map((c) => c.id)).size !== children.length) return { problem: 'damaged' }
     const current = children.find((c) => c.id === raw.current)?.id
-    return { file: { children, ...(current && { current }) } }
+    const sheetGrades = grades(raw.sheetGrades)
+    return { file: { children, ...(current && { current }), ...(sheetGrades && { sheetGrades }) } }
   } catch (error) {
     if (error instanceof SyntaxError || error instanceof WrongShape) return { problem: 'damaged' }
     throw error
@@ -97,15 +100,16 @@ type Raw = Record<string, unknown>
 
 function child(value: unknown): Child {
   const raw = object(value)
-  return { id: text(raw.id), name: text(raw.name), addedOn: day(raw.addedOn), ...grades(raw.grades), record: readingRecord(raw.record) }
+  const shown = grades(raw.grades)
+  return { id: text(raw.id), name: text(raw.name), addedOn: day(raw.addedOn), ...(shown && { grades: shown }), record: readingRecord(raw.record) }
 }
 
 /** Only a choice of what to show, so a grade this app does not know is passed over. */
-function grades(value: unknown): Pick<Child, 'grades'> {
-  if (value === undefined) return {}
+function grades(value: unknown): Grade[] | undefined {
+  if (value === undefined) return undefined
   const written = list(value).map(text)
   const known = GRADES.filter((grade) => written.includes(grade))
-  return known.length > 0 ? { grades: known } : {}
+  return known.length > 0 ? known : undefined
 }
 
 function readingRecord(value: unknown): ReadingRecord {

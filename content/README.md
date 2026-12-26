@@ -39,6 +39,9 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `word-book-lines.json` holds what the book of words a child has made says. While it is a draft, the live site has no book and no count, but words are kept.
   A new pattern's words can come in any order in the book, so read them in pairs. Any two that read badly together, such as *wet bed*, go in `notBeside` in
   `reading-sheets.json`, or in `apart` here if the sheets need not change.
+- `read-to-someone.json`: the button at the end of a lesson that shows three of its words, large, to read to someone, and which words those are. Only the lessons
+  in it have the button. While it is a draft, the live site has none.
+- `helping.json`: how a grown-up can help, on the page for grown-ups. While it is a draft, the live site leaves it out.
 - `reading-sheets.json`: the words a printed reading sheet adds to a pattern's own, the screens that open it, and `notBeside`, the words
   that read badly side by side, and `notTogether`, the same for sentences. After changing a pattern's `words` or sentences, read its sheet through: `docs/reading-sheets.md`.
 - `mixed-sheets.json`: the printed sheets that mix several patterns, word by word. While it is a draft, the live site has none.
