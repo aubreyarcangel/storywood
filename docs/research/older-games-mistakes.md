@@ -298,3 +298,5 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A letter put right on its space jumped back, because the voice was still talking. It looked as if the child had missed the space | `e2e/drop.spec.ts`, "waits in the space"; every `Tile` must say when it is `ready`, or the types fail |
 | Where a letter landed was judged by the finger alone, so one held by its edge went back though it covered the space | `src/ui/drop.test.ts`; `e2e/drop.spec.ts`, "dropped near the space" and "held by its edge" |
 | A finger resting on a waiting letter when the voice stopped would have counted it twice | `e2e/drop.spec.ts`, "counts once" |
+| A letter taken off the board while the voice was talking waited wherever it was let go. Over the speaker button, with no sound, nothing could be pressed any more | `e2e/drop.spec.ts`, "waits under the board" |
+| A fast drop beside the board now and then went back, because the tile was judged where it was last drawn | `e2e/drop.spec.ts`, "a fast drop" |

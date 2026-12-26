@@ -75,10 +75,13 @@ export function Tile({ letters, onChoose, ready, wrong = false, bounced = 0, hin
   }
 
   function release(event: PointerEvent<HTMLButtonElement>) {
-    const wasDragged = from.current !== null && dragged.current
+    const held = from.current
     from.current = null
-    if (!wasDragged) return
-    const landed = whereItLands(event, offset ?? { x: 0, y: 0 }, comesOff)
+    if (!held || !dragged.current) return
+    // Where the finger lifted, not where the tile was last drawn: after a fast drag that can be a move behind.
+    const finger = { x: event.clientX, y: event.clientY }
+    const moved = { x: held.offset.x + finger.x - held.finger.x, y: held.offset.y + finger.y - held.finger.y }
+    const landed = whereItLands(event.currentTarget, finger, moved, comesOff)
     if (landed && !ready) {
       if (sendBack !== goBack) sendBack?.()
       sendBack = goBack
@@ -124,14 +127,22 @@ export function Tile({ letters, onChoose, ready, wrong = false, bounced = 0, hin
   )
 }
 
-/** How far from its place the tile comes to rest, or nothing if it goes back. One that is put on the board rests over the empty place. */
-function whereItLands({ clientX, clientY, currentTarget }: PointerEvent<HTMLButtonElement>, offset: Point, comesOff: boolean): Point | undefined {
+/** The gap, in pixels, between the board and a letter that was taken off it. */
+const UNDER_THE_BOARD = 8
+
+/**
+ * How far from its place the tile comes to rest, or nothing if it goes back. One that is put on the board rests over the empty place. One that is
+ * taken off rests under the board, wherever it was let go, because above it would cover the button that says the question again.
+ */
+function whereItLands(button: HTMLElement, finger: Point, moved: Point, comesOff: boolean): Point | undefined {
   const onto = document.querySelector('[data-drop]')
   if (!onto) return undefined
-  const [tile, board] = [currentTarget.getBoundingClientRect(), onto.getBoundingClientRect()]
-  const home = new DOMRect(tile.x - offset.x, tile.y - offset.y, tile.width, tile.height)
-  const drop = { finger: { x: clientX, y: clientY }, tile, home, board }
-  if (comesOff) return comesOffBoard(drop) ? offset : undefined
+  const [drawn, board] = [button.getBoundingClientRect(), onto.getBoundingClientRect()]
+  const shift = new DOMMatrixReadOnly(getComputedStyle(button).transform)
+  const home = new DOMRect(drawn.x - shift.e, drawn.y - shift.f, drawn.width, drawn.height)
+  const tile = new DOMRect(home.x + moved.x, home.y + moved.y, home.width, home.height)
+  const drop = { finger, tile, home, board }
+  if (comesOff) return comesOffBoard(drop) ? { x: 0, y: board.bottom + UNDER_THE_BOARD - home.y } : undefined
   if (!landsOn(drop)) return undefined
   const place = (onto.querySelector('[data-next]') ?? onto.querySelector('.slot:not([data-filled])') ?? onto).getBoundingClientRect()
   return { x: place.x + place.width / 2 - home.x - home.width / 2, y: place.y + place.height / 2 - home.y - home.height / 2 }

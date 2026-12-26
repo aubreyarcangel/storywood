@@ -133,3 +133,41 @@ test('a waiting letter counts once when the voice stops under a resting finger, 
   await expect(page.locator('[data-two-moves]')).toHaveAttribute('aria-label', 'hopp')
   expect(await early()).toBe(2)
 })
+
+test('a letter taken off too early waits under the board, and never over the button that says the question', async ({ page }) => {
+  const voice = await openTalking(page, 'nt')
+  const letter = page.locator('.squeezes').getByRole('button', { name: 'o', exact: true })
+  const on = await boxOf(board(page))
+  // Let go just above the board, where the button is.
+  await dragTo(page, letter, { x: on.x + on.width / 2, y: on.y - 40 })
+  await expect(letter).toHaveAttribute('data-waiting')
+  expect((await boxOf(letter)).y).toBeGreaterThanOrEqual(on.y + on.height)
+  await voice.hold(false)
+  await expect(board(page)).toHaveAccessibleName('do not')
+})
+
+test('a fast drop counts where the finger lifted, though the tile is still drawn further back', async ({ page }) => {
+  await giveVoice(page)
+  await page.goto('/#/pattern/o_e')
+  const tile = page.locator('.tile[data-hinted]')
+  await expect(tile).toBeVisible()
+  await arrived(page)
+  const on = await boxOf(board(page))
+  const from = await middle(tile)
+  // The tile touches the board and the finger does not. The last move and the lift come together, before the page can draw again.
+  const to = { x: on.x + on.width / 2, y: on.y + on.height + 4 }
+  await page.mouse.move(from.x, from.y)
+  await page.mouse.down()
+  await tile.evaluate(
+    (button, { from, to }) => {
+      const send = (type: string, { x, y }: { x: number; y: number }) =>
+        button.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, pointerId: 1, isPrimary: true, bubbles: true }))
+      send('pointermove', { x: from.x, y: from.y - 10 })
+      send('pointermove', to)
+      send('pointerup', to)
+    },
+    { from, to },
+  )
+  await page.mouse.up()
+  await expect(page.locator('.board')).toHaveAttribute('data-does', 'take')
+})
