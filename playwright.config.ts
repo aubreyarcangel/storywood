@@ -20,7 +20,8 @@ function whereItIsEight(hourInUtc: number): string {
 }
 
 // In Chrome's engine the tests mostly wait, for a voice or a button to settle, so three can share a processor. In Safari's engine drawing
-// fills the processor. More of those at once only make each other slower.
+// fills the processor, and more of those at once only make each other slower. Its three devices have a limit each, so 4 processors play up
+// to 6 of its tests at a time.
 const processors = availableParallelism()
 const workers = processors * 3
 const safariWorkers = Math.max(1, Math.floor(processors / 2))
