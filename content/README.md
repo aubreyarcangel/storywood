@@ -38,7 +38,9 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `cheers.json` holds the word shown for a moment when a child finds or spells a word. While it is a draft, the live site shows the sparkles without one.
 - `word-book-lines.json` holds what the book of words a child has made says. While it is a draft, the live site has no book and no count, but words are kept.
   A new pattern's words can come in any order in the book, so read them in pairs. Any two that read badly together, such as *wet bed*, go in `notBeside` in
-  `reading-sheets.json`, or in `apart` here if the sheets need not change.
+  `reading-sheets.json`, or in `apart` here if the sheets need not change. `check.mjs` also fails when such a pair is
+  side by side in a lesson's row of words or in a chain, which the child reads back, or is among the words to choose from. It does not look at sentences, at the order words are spelled in,
+  or at words one under the other on a narrow screen.
 - `read-to-someone.json`: the button at the end of a lesson that shows three of its words, large, to read to someone, and which words those are. Only the lessons
   in it have the button. While it is a draft, the live site has none.
 - `helping.json`: how a grown-up can help, on the page for grown-ups. While it is a draft, the live site leaves it out.

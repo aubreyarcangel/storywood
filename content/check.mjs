@@ -293,13 +293,68 @@ for (const p of patterns) {
   console.log(`${p.id}: ${p.words.length} words, ${p.chains.length} chains, ${p.sentences.length} sentences (${p.approval})`);
 }
 
+// Words that read badly side by side do not meet on a lesson's screens either. The printed sheets and the word book keep the same pairs apart by themselves.
+const readBadly = [...load('reading-sheets.json').notBeside, ...load('word-book-lines.json').apart];
+const badlyIn = (together) => readBadly.filter((pair) => pair.every((word) => together.includes(word)));
+const neighborsIn = (row) => row.slice(1).flatMap((word, i) => badlyIn([row[i], word]));
+// These rows were live before this check. Take one out when it is changed, or when the owner says it may stay.
+const liveBefore = new Set([
+  'cut and cat, in short-a: cat cut',
+  'cut and cat, in short-a: cat cut cot cute',
+  'zip and lip, in short-i: sat sit sip lip zip',
+  'cut and cat, in short-o: cot cat cut',
+  'fish and dish, in sh: cash dash dish fish wish',
+  'pole and hole, in o_e: hole pole poke joke',
+  'pole and poke, in o_e: hole pole poke joke',
+  'lick and pick, in ck: back pack pick lick',
+  'chop and chick, in ch: chick chop lunch',
+  'wing and song, in ng: ring wing song',
+  'cut and cat, in u_e: cute cut cot cat',
+  'cut and cub, in c_or_k: hut cut cub cup',
+  'cut and cat, in c_or_k: kit cat cot cut',
+  'she and he, in open: me we he she',
+  'nail and snail, in ai: pail mail nail snail',
+  'cut and cat, in oa: coat cot cat cut',
+  'more and wore, in ore: wore more core score',
+  'tool and stool, in oo: pool cool tool stool',
+  'boil and oil, in oi: oil boil soil foil',
+  'paw and saw, in aw: saw paw jaw',
+  'mice and rice, in soft_c: rice mice nice',
+  'fair and hair, in air: far fair hair pair',
+  'want and wand, in wa: wand want',
+  'wrap and wrist, in wr: write wrap wrist',
+  'sleigh and neighbor, in eigh: eight sleigh neighbor',
+]);
+const found = new Set();
+for (const p of patterns) {
+  const text = (word) => word.word ?? word;
+  // In a row, in this order. After a chain, the child reads all its words.
+  const rows = [
+    p.lesson.words.map(text),
+    Object.keys(p.teaching?.breakers?.words ?? {}),
+    (p.otherSound?.words ?? []).map(text),
+    ...p.chains.map(({ start, steps }) => [start, ...steps.map(text)]),
+  ];
+  // On one screen, in any order.
+  const mixed = [
+    Object.keys(p.twoMoves?.words ?? {}),
+    ...p.pairs.map(({ word, other }) => [word, other]),
+    ...(p.closeWords?.sets ?? []).map(({ word, others }) => [word, ...others]),
+  ];
+  const note = (words) => (pair) => found.add(`${pair.join(' and ')}, in ${p.id}: ${words.join(' ')}`);
+  for (const row of rows) neighborsIn(row).forEach(note(row));
+  for (const words of mixed) badlyIn(words).forEach(note(words));
+}
+for (const one of found) expect(liveBefore.has(one), `read badly side by side: ${one}`);
+for (const one of liveBefore) expect(found.has(one), `check.mjs: no longer there, so take it out of liveBefore: ${one}`);
+
 // Words to read to someone at the end of a lesson are the lesson's own, and not the one the end already shows.
 for (const [id, three] of Object.entries(load('read-to-someone.json').lessons)) {
   const p = patterns.find((one) => one.id === id);
   expect(p, `read-to-someone.json: there is no lesson ${id}`);
   expect(three.length === 3 && new Set(three).size === 3, `read-to-someone.json: ${id} needs three different words`);
   for (const word of three) expect(p?.words.includes(word) && word !== p.example, `read-to-someone.json: ${word} is not a word of ${id}, or already shows at its end`);
-  const badly = [...load('reading-sheets.json').notBeside, ...load('word-book-lines.json').apart].filter((pair) => pair.every((word) => three.includes(word)));
+  const badly = badlyIn(three);
   expect(badly.length === 0, `read-to-someone.json: ${badly.map((pair) => pair.join(' and ')).join(', ')} read badly side by side`);
   // A child could guess the second of two rhymes from the first.
   const rhyme = (word) => words[word]?.split(' ').slice(-2).join(' ');
