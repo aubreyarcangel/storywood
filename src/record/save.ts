@@ -220,8 +220,9 @@ export function openSaving({
         })
         const added = backup.children.filter((c) => !f.children.some((mine) => mine.id === c.id))
         const current = f.current ?? backup.current
+        const sheetGrades = f.sheetGrades ?? backup.sheetGrades
         // Only after joining, so that what a child really did comes before what is taken as met.
-        return countParts({ ...f, children: [...restored, ...added], ...(current && { current }) })
+        return countParts({ children: [...restored, ...added], ...(current && { current }), ...(sheetGrades && { sheetGrades }) })
       })
       return { restored: backup.children.length }
     },

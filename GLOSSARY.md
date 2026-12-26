@@ -31,7 +31,7 @@ Saying a word's sounds in one smooth stretch, "hhooop", with each letter lit as 
 _Avoid_: Blending, segmenting
 
 **Grade**:
-Around when schools teach a pattern: kindergarten, first or second grade. The wood can show only the patterns of chosen grades.
+Around when schools teach a pattern: kindergarten, first or second grade. The wood can show only the patterns of chosen grades, and so can the list of reading sheets.
 _Avoid_: Level, year
 
 **Activity**:

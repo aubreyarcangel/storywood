@@ -94,6 +94,15 @@ describe('saving on the device', () => {
     saving.restoreBackup(saving.makeBackup().text)
     expect(open().getState().sheetGrades).toEqual(['K'])
     expect(open().getState().children.map((c) => c.grades)).toEqual([['2']])
+
+    // A backup brings the choice to a new device, and leaves one made there as it is.
+    const other = device().open()
+    other.restoreBackup(saving.makeBackup().text)
+    expect(other.getState().sheetGrades).toEqual(['K'])
+    other.showSheetGrades(['1'])
+    other.restoreBackup(saving.makeBackup().text)
+    expect(other.getState().sheetGrades).toEqual(['1'])
+
     saving.showSheetGrades(undefined)
     expect(open().getState()).not.toHaveProperty('sheetGrades')
   })

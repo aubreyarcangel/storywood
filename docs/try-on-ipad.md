@@ -15,6 +15,7 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | Open a sentence, wait a moment, and tap its words one after another | Start each word at once, with nothing cut off | Never |
 | Open the wood, tap where the yellow arrow points, and tap there again until a lesson opens | The arrow dips twice and is still. It shows the way on every screen | Never |
 | Turn 2nd off, turn it on again, and then try to turn every grade off | The check mark goes and comes back with its clearings, and the last grade stays on | Never |
+| On the page of reading sheets, leave only K on, open a sheet, and go back | Show only the kindergarten sheets, also after going back | Never |
 | Play Mix it up with the sound on | Say every word clearly, one at a time | Never |
 | Finish a lesson, close Storywood, and open it again | Show that lesson as done | Never |
 | On the grown-ups page, save a backup and restore it | Bring back the same children and progress | Never |

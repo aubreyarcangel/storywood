@@ -1,6 +1,6 @@
 {
   "approval": "approved",
-  "note": "The buttons that choose which grades the wood shows. A child sees \"button\". A screen reader says \"name\", and \"choose\" for all of them together.",
+  "note": "The buttons that choose which grades the wood shows, and the list of reading sheets. A child sees \"button\". A screen reader says \"name\", and \"choose\" for all of them together.",
   "choose": "Grades to show",
   "K": { "button": "K", "name": "Kindergarten" },
   "1": { "button": "1st", "name": "First grade" },
