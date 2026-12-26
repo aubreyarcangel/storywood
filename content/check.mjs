@@ -325,7 +325,8 @@ for (const p of patterns) {
     Object.keys(p.twoMoves?.words ?? {}),
     ...p.pairs.map(({ word, other }) => [word, other]),
     ...(p.closeWords?.sets ?? []).map(({ word, others }) => [word, ...others]),
-    // The starting check asks about four words from two pairs, the last pair with the first. A word with close words has those instead.
+    // The starting check asks about four words from two pairs, the last pair with the first. A word with close words has those instead. The same rule is in
+    // `src/activities/starting-check/questions.ts`: change both.
     ...p.pairs.flatMap(({ word, other }, i) => (p.closeWords?.sets.some((set) => [word, other].includes(set.word)) ? []
       : [[word, other, ...Object.values(p.pairs[(i + 1) % p.pairs.length])]])),
   ];
