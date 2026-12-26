@@ -95,7 +95,7 @@ The first version has six patterns: short *a*, the other short vowels, *sh*, mag
 - **Seeing how other families use it.** The first version tracks nothing. Before other families are invited, decide what to
   measure and get a parent's permission properly: United States law (COPPA) covers online data about children under 13.
 - **AI that listens to a child read.** Do not assume that whoever marks a reading is always a person.
-- Syncing between devices, letter sounds, and an App Store version.
+- Syncing between devices, and an App Store version.
 
 ## How we will know it worked
 

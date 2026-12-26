@@ -3,13 +3,11 @@
 For a child who does not read yet: letters and their sounds, before the first pattern (issue 37). The owner approved this plan on 2026-12-25. The words of
 each lesson still need their own yes.
 
-**Where it stands.** All twelve are written. The owner approved the one on *s* and *t* and said to make the rest like it. The other eleven are drafts until
-the owner has read them. The live site has no letter lesson, garden or question for a grown-up until all twelve are approved: a child who finished the few there are
-would be sent on to words without the other letters.
+**Where it stands.** All twelve are written, and the owner approved them all with the garden on 2026-12-25.
 
 **The plan**
 - Twelve lessons of two letters: a m, s t, p i, n f, o h, d u, c r, g l, b e, j w, k v, y z. *Qu* and *x* come later, with their patterns.
-- They live in a letter garden of their own, joined to the wood by an open arch, so no clearing moves. A child who reads never sees it.
+- They live in a letter garden of their own, joined to the wood by an open arch, so no clearing moves. A child who reads never sees it, unless someone taps the *abc* button beside the grades.
 - On the name screen, "Can [name] read short words, like cat and sun?" takes the place of the Start button. *Not yet* and *Not sure* lead to a few letters
   first, and *Yes* to the starting check, which turns to letters if the child misses two of its first three words.
 - `prototypes/letter-garden/` shows the garden and the way in, with what other programs do.

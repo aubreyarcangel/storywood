@@ -190,6 +190,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Opening the app worked out which patterns every sentence asks about, though that is needed only when one is answered. It was most of the work before the wood showed | `saving.test.ts` |
 | Four tests failed in a run that crossed midnight, because they had written down today before it | `playwright.config.ts` starts every run at 8 in the morning |
 | Two tests of the wobble took a busy computer for a slow wobble | `pattern.spec.ts` and `check.spec.ts` count wobbles, with `wobbles.ts`, and time nothing |
+| The test for starting a new version now and then failed in Safari's engine, though the app had started it: Playwright was holding the site's page back, or asked the page something as it reloaded | `e2e/updates.spec.ts` gives the site's answer inside the page, and asks only after `load` |
 
 ### Building and saving
 
@@ -293,3 +294,4 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The end of a letter lesson had to be scrolled on a phone on its side: the test stopped one screen too soon | `e2e/letters.spec.ts`, "the lesson fits" |
 | "What sound does mop start with?" offered *p*, the sound that ends it | `src/content/letters.test.ts`, "offers no letter for the sound that ends the word" |
 | A letter lesson had the child make *kid*, which the owner had said is only read | `src/content/letters.test.ts`, "has no word to make that may only be read" |
+| The page for grown-ups counted fewer letter lessons as done than the garden did, for letters that the letter check had found | `e2e/letter-check.spec.ts`, "a child who has done letter lessons" |
