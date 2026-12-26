@@ -150,17 +150,19 @@ test('a letter tried too early can be put in the moment it is right, and wobbles
     tile(word[1]!).click()
     // The first wobble has ended by the time it is tried again.
     await wait(700)
+    const tapped = performance.now()
     tile(word[1]!).click()
     await wait(50)
-    const time = Number(tile(word[1]!).getAnimations()[0]?.currentTime)
+    // How much older the wobble is than the tap. A busy machine can take far longer than 50 ms over the wait.
+    const older = Number(tile(word[1]!).getAnimations()[0]?.currentTime) - (performance.now() - tapped)
     for (const letter of word) {
       tile(letter).click()
       await wait(50)
     }
-    return time
+    return older
   }, word)
   await expect(page.getByRole('img', { name: '5 of 6 questions done' })).toBeVisible()
-  expect(wobble).toBeLessThan(250)
+  expect(wobble).toBeLessThan(200)
 })
 
 test('two misses offer practice and take nothing away', async ({ page }) => {
