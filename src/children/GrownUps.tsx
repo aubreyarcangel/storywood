@@ -69,6 +69,11 @@ export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route:
         </section>
       )}
       <Backup hasChildren={children.length > 0} moved={moved} />
+      <section>
+        <a className="privacy-link" data-showing={moved} href="/privacy">
+          Privacy policy
+        </a>
+      </section>
     </main>
   )
 }

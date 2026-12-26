@@ -1,49 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Storywood privacy policy</title>
-<meta name="claude:search" content="Mock-up of the privacy policy page for Storywood, a phonics and reading app for children. It shows the full draft wording: what stays on the device, what the website host receives, how to delete it. Dark green felt look with cream text and gold stitching.">
-<style>
-@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(../../node_modules/@fontsource/andika/files/andika-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(../../node_modules/@fontsource/andika/files/andika-latin-700-normal.woff2) format('woff2')}
-:root{color-scheme:dark;--paper:#122b24;--spruce:#1f4a3d;--line:#6f9485;--ink:#f0e2c4;--soft:#d3c6a8;--gold:#f5bb3d}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper) url(../../src/ui/pictures/felt-paper.webp) 0 0/200px;color:var(--ink);font:1.125rem/1.6 Andika,sans-serif;-webkit-text-size-adjust:100%}
-a{color:inherit;text-underline-offset:.2em;text-decoration-color:var(--gold)}
-:focus-visible{outline:4px solid #ffd34f;outline-offset:3px;border-radius:4px}
-header,main,.foot{width:min(74rem,100% - 3rem);margin-inline:auto}
-header{padding:1rem 0}
-header a{display:inline-flex;align-items:center;min-height:3.5rem;padding:0 1.25rem;border:2px solid var(--line);border-radius:1rem;text-decoration:none}
-h1{margin:1.5rem 0 .5rem;font-size:clamp(2.25rem,6vw,3.25rem);line-height:1.1;text-wrap:balance}
-.dates{margin:1rem 0 0;color:var(--soft)}
-.lead{max-width:42rem;font-size:1.25rem}
-.short{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:1.5rem;margin:2.5rem 0 1rem}
-.felt{position:relative;padding:1.75rem 2rem;border-radius:1.5rem;background:var(--spruce) url(../../src/ui/pictures/felt-spruce.webp) 0 0/200px;box-shadow:0 2px 2px rgb(10 20 15/30%),0 8px 14px rgb(10 20 15/30%)}
-.felt::after{content:'';position:absolute;inset:.5rem;border:2px dashed var(--gold);border-radius:1.1rem;pointer-events:none}
-.felt h2{margin:0 0 .5rem;font-size:1.4rem;line-height:1.3}
-.felt p{margin:0}
-.policy section{max-width:42rem;margin-top:3rem}
-.policy h2{margin:0 0 .5rem;font-size:1.6rem;line-height:1.25;text-wrap:balance}
-.policy p,.policy ul{margin:.75rem 0}
-.policy ul{padding-left:1.4rem}
-.policy li{margin:.4rem 0}
-.policy li::marker{color:var(--gold)}
-.fill{display:inline-block;padding:.1em .5em;border:2px dashed var(--gold);border-radius:.5rem}
-footer{margin-top:4rem;border-top:3px dashed var(--gold)}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 2rem;padding:1.25rem 0 2rem;color:var(--soft);font-size:1rem}
-.foot strong{color:var(--ink);font-size:1.25rem}
-.foot nav{display:flex;flex-wrap:wrap;gap:0 1.75rem}
-.foot nav a{display:inline-flex;align-items:center;min-height:44px}
-@media print{body{background:none;color:#000;color-scheme:light}.felt{background:none;box-shadow:none}header,footer{display:none}.dates{color:#000}}
-</style>
-</head>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Privacy policy - Storywood</title>
+    <meta name="description" content="What Storywood saves on your device, and what the company that hosts it receives." />
+    <meta name="theme-color" content="#122b24" />
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+    <!-- No script, so that it opens for anyone. Every statement here has to stay true: `e2e/privacy.spec.ts` checks the ones a test can. Change the
+         date whenever the wording changes. -->
+    <link rel="stylesheet" href="/src/privacy/privacy.css" />
+  </head>
 <body>
 <header><a href="/">Back to Storywood</a></header>
 <main>
 <h1>Privacy policy</h1>
-<p class="dates">In effect from <span class="fill">the day it goes live</span></p>
+<p class="dates">In effect from <time datetime="2026-12-26">December 26, 2026</time></p>
 <p class="lead">Storywood is a reading app for young children, made by one person. In this policy, “we” means that person. It covers Storywood at storywood-nine.vercel.app and the copy you add to a home screen.</p>
 
 <div class="short">

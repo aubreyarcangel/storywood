@@ -21,6 +21,13 @@ Storywood is hosted on Vercel. `vercel.json` holds every setting, so there is no
 Progress is saved on the device for one address. A new address, even for the same app, starts empty. Choose the address before
 children play. To move later, save a backup at the old address and restore it at the new one.
 
+## The privacy policy
+
+`privacy.html` is a page of its own at `/privacy`, with no script. `cleanUrls` in `vercel.json` gives it that address. It says what is saved on the device,
+what the host receives and what Storywood does not do, so it has to change **before** anything that makes a line untrue goes live: analytics, accounts,
+payments, a waiting list, saving anywhere but the device, or a file from another site. `e2e/privacy.spec.ts` fails for the ones a test can see. Change
+the date with the wording. It says that Storywood is shared with friends and family, and it has no contact details, so ask the owner about both before it is shared more widely.
+
 ## The home screen
 
 `public/manifest.webmanifest` and the tags in `index.html` give the name and the icon. `npm run icon` makes the icon. It is a
