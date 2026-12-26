@@ -18,7 +18,7 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
 - A story is one reading when two of its three questions are right. The questions test understanding, so that shows only
   that it was really read. If someone listened and marked it, the mark decides: smooth is worth a whole check, and help
   is worth nothing. A step the story had already completed stays, because nothing earned is taken away.
-- Looking at a book from the shelf is not a reading, so nothing is saved and the lantern does not move on. **Read without pictures** starts one, or goes on
+- Looking at a book from the shelf is not a reading, so nothing is saved and the pointer does not move on. **Read without pictures** starts one, or goes on
   with one left partway. One that has come to its pictures goes on there when the book is opened.
 - Words the child tapped to hear, and anything read with a grown-up, earn nothing and cost nothing.
 - Two misreadings in a row bring a pattern back for practice.
