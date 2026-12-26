@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import type { Route } from '../app/route'
 import { patterns } from '../content'
 import { mixedSheetFile, sheetLines } from '../content/lines'
@@ -24,6 +24,8 @@ interface ReadingSheetsProps {
 /** The list of reading sheets, or one of them with its Print button. For a grown-up. */
 export function ReadingSheets({ id, grades, onGrades, onGo }: ReadingSheetsProps) {
   const sheet = useMemo(() => sheetCalled(id), [id])
+  // The button that led here may have been far down its page, and the grade buttons and Print are at the top of these.
+  useLayoutEffect(() => void scrollTo(0, 0), [id])
   return (
     <main className="screen sheets">
       <BackToWood onLeave={() => onGo({ place: 'wood' })} />

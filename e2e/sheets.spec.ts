@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs'
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { addChild, reopen } from './children'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
@@ -63,6 +63,26 @@ test('the list shows only the sheets of the grades that are on, and remembers th
   await expect(page.getByRole('button', { name: 'Second grade' })).toHaveAttribute('aria-pressed', 'true')
   const { page: again } = await reopen(page, '/#/sheets')
   await expect(again.getByRole('listitem')).toHaveCount(kindergarten.length + 1)
+})
+
+test('the list and each sheet open at the top, however far down the button was', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.goto('/#/grown-ups')
+  // So short that every page here has to scroll.
+  await page.setViewportSize({ width: page.viewportSize()!.width, height: 400 })
+  const scrolled = () => page.evaluate(() => scrollY)
+  const tapFarDown = async (button: Locator) => {
+    await button.evaluate((one) => one.scrollIntoView({ block: 'end' }))
+    expect(await scrolled()).toBeGreaterThan(100)
+    await button.click()
+  }
+  await tapFarDown(page.getByRole('button', { name: 'See the sheets' }))
+  await expect(page.getByRole('heading', { name: 'Reading sheets' })).toBeInViewport()
+  expect(await scrolled()).toBe(0)
+  await tapFarDown(page.getByRole('listitem').last().getByRole('button'))
+  await expect(page.getByRole('button', { name: 'Print', exact: true })).toBeInViewport()
+  expect(await scrolled()).toBe(0)
 })
 
 test('every sheet keeps its words apart and inside the page', async ({ page }) => {
