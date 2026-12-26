@@ -17,7 +17,10 @@ export const catalog: Catalog = {
     id: sentence.id,
     home: sentence.pattern,
     patterns: [sentence.pattern, ...sentence.needs],
-    asks: patternsAsked(sentence),
+    // Worked out when a sentence is answered. Doing it for every sentence was most of what opening the app did.
+    get asks() {
+      return patternsAsked(sentence)
+    },
     trickyWords: sentence.trickyWords.map((tricky) => tricky.word.text),
   })),
   stories,

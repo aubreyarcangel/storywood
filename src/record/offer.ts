@@ -37,6 +37,8 @@ export interface PatternView {
   state: 'new' | 'met' | 'known'
   /** `baby` from hatching, `growing` once remembered on a later day, `grown` when known. */
   creature: 'egg' | 'baby' | 'growing' | 'grown'
+  /** On the nest of a grown creature: one flower once the pattern is remembered again, and all three the time after that. */
+  flowers: 0 | 1 | 3
   checkDue: boolean
   wantsPractice: boolean
 }
@@ -44,12 +46,14 @@ export interface PatternView {
 /** What to show for one pattern. Nothing in it ever goes backwards except the two offers at the end. */
 export function viewPattern(record: ReadingRecord, id: PatternId, today: Day): PatternView {
   const pattern = own(record.patterns, id)
-  if (!pattern) return { state: 'new', creature: 'egg', checkDue: false, wantsPractice: false }
+  if (!pattern) return { state: 'new', creature: 'egg', flowers: 0, checkDue: false, wantsPractice: false }
   const creature =
     pattern.steps >= STEPS_TO_KNOWN ? 'grown' : pattern.steps > 0 ? 'growing' : hasHatched(pattern) ? 'baby' : 'egg'
+  const stepsSinceGrown = pattern.steps - STEPS_TO_KNOWN
   return {
     state: pattern.knownOn ? 'known' : 'met',
     creature,
+    flowers: stepsSinceGrown >= 2 ? 3 : stepsSinceGrown === 1 ? 1 : 0,
     checkDue: isCheckDue(pattern, today),
     wantsPractice: pattern.wantsPractice,
   }

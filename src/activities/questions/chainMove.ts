@@ -22,11 +22,16 @@ export function chainMove(from: Word, to: Word): ChainMove {
       return { at: only.before.at[0]!, out: only.before.at.length, letters: lettersOf(to, only.part) }
     }
   }
+  return textMove(from.text, to.text)
+}
+
+/** The same for any letters on the board, which need not be a word: *hop* to *hopp*. */
+export function textMove(from: string, to: string): ChainMove {
   let start = 0
-  while (start < from.text.length && from.text[start] === to.text[start]) start++
+  while (start < from.length && from[start] === to[start]) start++
   let end = 0
-  while (end < Math.min(from.text.length, to.text.length) - start && from.text.at(-1 - end) === to.text.at(-1 - end)) end++
-  return { at: start, out: from.text.length - start - end, letters: to.text.slice(start, to.text.length - end) }
+  while (end < Math.min(from.length, to.length) - start && from.at(-1 - end) === to.at(-1 - end)) end++
+  return { at: start, out: from.length - start - end, letters: to.slice(start, to.length - end) }
 }
 
 /** Whether taking the letter at `place` makes the word. Either e of *meet* makes *met*, and any letter of a whole ending will do. */

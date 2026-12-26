@@ -32,7 +32,7 @@ describe('patterns that are part of one the child has', () => {
     const now = withParts(learnedBefore, catalog, jan(10))
     expect(metNow(now)).toEqual(['sh', 'short-a', 'short-i', 'short-o', 'short-vowels'])
     expect(now.patterns).toMatchObject(learnedBefore.patterns)
-    expect(viewPattern(now, 'short-i', jan(10))).toEqual({ state: 'met', creature: 'egg', checkDue: false, wantsPractice: false })
+    expect(viewPattern(now, 'short-i', jan(10))).toEqual({ state: 'met', creature: 'egg', flowers: 0, checkDue: false, wantsPractice: false })
     expect(viewPattern(now, 'short-i', jan(11)).checkDue).toBe(true)
     expect(withParts(now, catalog, jan(11))).toBe(now)
   })

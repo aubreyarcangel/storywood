@@ -33,6 +33,14 @@ it('gives the rule for a whole ending, even when a doubled letter comes first', 
   expect(said.map((one) => 'text' in one && one.text)).toEqual(['Add e, r for more, and e, s, t for the most.'])
 })
 
+it('says the rule for a word spelled by its beats, unless it only tells a child to look for a beat', () => {
+  const rule = (id: string, word: string, at: number, byBeats: boolean) => whyNot({ pattern: pattern(id), word: spelled(word), at, tried: 'v', first: true, byBeats }).slice(2).map((one) => 'text' in one && one.text)
+  expect(rule('le', 'puzzle', 4, true)).toEqual(['At the end of a longer word, l and e can say ul.'])
+  expect(rule('ly', 'neatly', 4, true)).toEqual(['l, y at the end can tell how.'])
+  expect(rule('un', 'unlock', 0, true)).toEqual([])
+  expect(rule('un', 'unlock', 0, false)).toEqual(['Look for a part at the start.'])
+})
+
 it('gives only the rule when both letters make the same sound', () => {
   expect(said('c_or_k', 'cat', 0, 'k')).toEqual(['Write c before a, o and u. Write k before e and i.'])
 })

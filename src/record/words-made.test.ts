@@ -45,4 +45,9 @@ it('keeps which chains a sitting has, and reads a place saved before it did', ()
   expect(paused.patterns['sh']!.place).toEqual({ on: jan(1), stepsDone: 2, chains: [1, 0] })
   const file = { children: [{ id: 'x', name: 'One', addedOn: jan(1), record: paused }] }
   expect(readFile(writeFile(file))).toEqual({ file })
+
+  const two = play([[1, finished('dbl')], [1, { type: 'pattern paused', pattern: 'dbl', stepsDone: 2, twoMoves: [3, 0] }]])
+  expect(two.patterns['dbl']!.place).toEqual({ on: jan(1), stepsDone: 2, twoMoves: [3, 0] })
+  const other = { children: [{ id: 'x', name: 'One', addedOn: jan(1), record: two }] }
+  expect(readFile(writeFile(other))).toEqual({ file: other })
 })

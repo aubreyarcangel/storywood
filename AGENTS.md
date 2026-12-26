@@ -61,6 +61,11 @@ Make the rest after the owner's yes.
 - `npm run ready` passed on your own machine on the last commit, every device and Safari's engine included, and the description says so in this
   line: `Full run: 1a2b3c4d, 570 passed, 35 skipped, 0 failed`. No merge without it: GitHub no longer plays the app, so nothing else would notice.
   Only a pull request that `check.yml` ignores, such as one under `docs/` alone, needs neither this nor `check`.
+- **When the test browser itself crashes, only the test it stopped is played again** (the owner, 2026-12-25). This holds only if `dmesg -T` shows the
+  browser's own process crashing while that test was playing. Play that test alone three times on the same commit and device, with
+  `SAFARI=1 npx playwright test e2e/story.spec.ts:17 --project=phone-safari --workers=1 --repeat-each=3`. If all three pass, count it as passed and
+  say so in the line: `Full run: 1a2b3c4d, 693 passed, 47 skipped, 0 failed, 1 replayed after a browser crash`. Name the test under it, with what `dmesg`
+  said. A second crash in the same test stops the merge, because a bug of ours may be crashing the browser. So does any other failure.
 - Then the run named `check` says `success` on that commit. See Code for when it runs.
 
 ## Code

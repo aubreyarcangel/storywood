@@ -63,7 +63,7 @@ export function Garden({ childId, record, today, onGo }: GardenProps) {
           return (
             <Tap key={nest.id} name={nest.name} x={at.x} y={at.y} size={size} chosen={chosen === nest.id} onTap={() => tapNest(nest)}>
               <rect x="-100" y="-145" width="200" height="270" fill="transparent" />
-              <NestArt pattern={nest.id} stage={stages.get(nest.id)!} changed={isNew(nest.id)} />
+              <NestArt pattern={nest.id} stage={stages.get(nest.id)!} flowers={0} changed={isNew(nest.id)} />
               <g transform="translate(0 44)">
                 <TileArt label={nest.label} />
               </g>

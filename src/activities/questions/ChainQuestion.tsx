@@ -9,6 +9,7 @@ import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { chainMove, takesAway } from './chainMove'
 import { sayYes } from './sayYes'
+import { SqueezeQuestion } from './SqueezeQuestion'
 import type { QuestionProps } from './types'
 import { whyNot, whyStays } from './whyNot'
 
@@ -18,8 +19,16 @@ interface Props extends QuestionProps {
   pattern: Pattern
 }
 
-/** Change one word into the next, by putting a tile on the board or taking a letter off it. */
-export function ChainQuestion({ from, step, pattern, onAnswer, onSolved, onDone }: Props) {
+/** Change one word into the next. How depends on what the pattern teaches. */
+export function ChainQuestion(props: Props) {
+  const { pattern: { squeezing }, step, onAnswer, onSolved, onDone } = props
+  const squeezed = squeezing?.words.find(({ word }) => word.text === step.word.text)
+  if (squeezing && squeezed) return <SqueezeQuestion {...{ squeezing, squeezed, onDone }} {...(onAnswer && { onAnswer })} {...(onSolved && { onSolved })} />
+  return <OneMove {...props} />
+}
+
+/** By putting a tile on the board or taking a letter off it. */
+function OneMove({ from, step, pattern, onAnswer, onSolved, onDone }: Props) {
   const { word, decoy } = step
   const { at, out, letters } = chainMove(from, word)
   const [rightFirst] = useState(() => Math.random() < 0.5)
@@ -101,6 +110,7 @@ export function ChainQuestion({ from, step, pattern, onAnswer, onSolved, onDone 
           <Tile
             key={tile}
             letters={tile}
+            ready={heard}
             gone={made && tile === letters}
             wrong={wrong.includes(tile)}
             hinted={wrong.length > 0 && !made && tile === letters}

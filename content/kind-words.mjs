@@ -292,5 +292,10 @@ export function plainlyBuilt(spare, tiles) {
   });
 }
 
+/** A rude word, a slur, a drug or another of the worst that a beat's own letters build with the spare one, in any order: *pad* and a *j*. The tiles of the other beat lie there too, so milder words are not looked for. */
+export function builtInBeat(spare, beat) {
+  return [...rude, ...group, ...drugs, ...worst].find((word) => word.length > 2 && word.includes(spare) && canBuild(word, [...beat, spare]));
+}
+
 /** Its letters sound like a rude word with a k or a d put in twice, so it is read and never spelled. */
 export const NEVER_SPELLED = ['kid']

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Route } from '../app/route'
 import type { ClearingId, Pattern, PatternId } from '../content/types'
-import { type Day, type ReadingRecord, hasMet, viewPattern } from '../record'
+import { type Day, type ReadingRecord, hasMet, type PatternView, viewPattern } from '../record'
 import { BackToWood } from '../ui/BackToWood'
 import { placeNames } from '../content/lines'
 import { sayLine, sayWord } from '../voice/speech'
@@ -12,7 +12,7 @@ import { nameOfSpot, type PointerSpot } from './pointerSpot'
 import { HEIGHT, insideClearing, WAY_OUT_REACHES } from './layout'
 import { creatureTop, GoArt, InsideArt, NestArt, PondArt, TileArt } from './pictures'
 import { Tap } from './Tap'
-import { useHatching } from './useHatching'
+import { type LastSeen, useLastSeen } from './useLastSeen'
 import { useWidth } from './useWidth'
 import './wood.css'
 
@@ -31,6 +31,11 @@ interface ClearingProps {
   onGo: (route: Route) => void
 }
 
+/** How each nest looked when a child last saw it. */
+const lastSeen: LastSeen<Nest> = new Map()
+
+type Nest = Pick<PatternView, 'creature' | 'flowers'>
+
 /** Inside one clearing: a nest for each pattern, and the pond for sentences. The first tap on a nest says its name, for a child who cannot
  *  read its tile yet, and the next one opens it. */
 export function Clearing({ clearing, patterns, lilies, childId, record, today, pointer, onGo }: ClearingProps) {
@@ -38,8 +43,8 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, p
   // The way out is sized in pixels.
   const pixel = HEIGHT / innerHeight
   const { size, nests, pond } = insideClearing(width, patterns.length, WAY_OUT_REACHES * pixel)
-  const stages = useMemo(() => new Map(patterns.map(({ id }) => [id, viewPattern(record, id, today).creature])), [patterns, record, today])
-  const isNew = useHatching(childId, stages)
+  const looks = useMemo(() => new Map(patterns.map(({ id }): [string, Nest] => [id, viewPattern(record, id, today)])), [patterns, record, today])
+  const before = useLastSeen(lastSeen, childId, looks)
 
   const [chosen, setChosen] = useState<PatternId>()
   useEffect(() => hush, [])
@@ -60,7 +65,7 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, p
   const top = WAY_OUT_REACHES * pixel
   // When the suggestion is somewhere else, it points at the way out.
   const at =
-    pointer?.in !== clearing ? pointAtWayOut(pixel) : nest ? pointAtNest(nests, nestAt, size, creatureTop(nest.id, stages.get(nest.id)!), top) : pointAtPond(pond, size)
+    pointer?.in !== clearing ? pointAtWayOut(pixel) : nest ? pointAtNest(nests, nestAt, size, creatureTop(nest.id, looks.get(nest.id)!.creature), top) : pointAtPond(pond, size)
   const target = pointer?.in === clearing ? nameOfSpot(pointer) : 'way out'
   // A nest that is chosen has an arrow of its own.
   const found = nest !== undefined && nest.id === chosen
@@ -75,10 +80,14 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, p
         {patterns.map((pattern, i) => {
           const at = nests[i]
           if (!at) return null
+          const { creature, flowers } = looks.get(pattern.id)!
+          const seen = before(pattern.id)
+          const changed = seen !== undefined && seen.creature !== creature
+          const newFlowers = seen ? Math.max(0, flowers - seen.flowers) : 0
           return (
             <Tap key={pattern.id} name={pattern.spokenName} x={at.x} y={at.y} size={size} chosen={chosen === pattern.id} onTap={() => tapNest(pattern)}>
               <rect x="-100" y="-145" width="200" height="270" fill="transparent" />
-              <NestArt pattern={pattern.id} stage={stages.get(pattern.id)!} changed={isNew(pattern.id)} />
+              <NestArt pattern={pattern.id} stage={creature} flowers={flowers} changed={changed} newFlowers={newFlowers} />
               <g transform="translate(0 44)">
                 <TileArt label={pattern.label} picture={pattern.signPicture} />
               </g>

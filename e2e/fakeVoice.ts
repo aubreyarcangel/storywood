@@ -19,7 +19,7 @@ interface FakeVoice {
   hold: (on: boolean) => Promise<void>
   /** Holds each word that is being sounded out this many milliseconds in. `null` lets it finish. */
   stopAt: (milliseconds: number | null) => Promise<void>
-  /** Never finishes saying this word by itself. */
+  /** Never finishes saying this word by itself, or the recording with this in its address, such as "/line/first.". */
   holdOn: (word: string) => Promise<void>
 }
 
@@ -77,7 +77,7 @@ export async function giveVoice(page: Page): Promise<FakeVoice> {
           if (mine !== state.plays) return
           if (state.holding) return void setTimeout(end, 5)
           if (state.stopAt !== null && this.src.includes('/smooth/')) return void setTimeout(end, 5)
-          if (state.holdOn && this.src.includes(`/word/${state.holdOn}.`)) return void setTimeout(end, 5)
+          if (state.holdOn && this.src.includes(state.holdOn.includes('/') ? state.holdOn : `/word/${state.holdOn}.`)) return void setTimeout(end, 5)
           this.onended?.(new Event('ended'))
         }
         end()

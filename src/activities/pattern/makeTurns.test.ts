@@ -1,11 +1,11 @@
 import { expect, it } from 'vitest'
 import { allPatterns } from '../../content/patterns'
 import { clipKey } from '../../voice/speech'
-import { makeTurns } from './makeTurns'
+import { makesIn, makeTurns } from './makeTurns'
 
 const turns = (id: string) => {
   const pattern = allPatterns.find((one) => one.id === id)!
-  return makeTurns(pattern.teaching!.makes, pattern).map(({ does, says }) => [does, ...says.map((one) => ('text' in one ? one.text : clipKey(one).split('/')[1]))])
+  return makeTurns(makesIn(pattern), pattern).map(({ does, says }) => [does, ...says.map((one) => ('text' in one ? one.text : clipKey(one).split('/')[1]))])
 }
 
 it('makes the word, says the rule, takes the letters off and puts them back', () => {
@@ -16,6 +16,23 @@ it('makes the word, says the rule, takes the letters off and puts them back', ()
     ['put', 'hop', 'Put it back.'],
     ['listen', 'hope'],
   ])
+})
+
+it('makes a word in two moves, with nothing to take off again', () => {
+  expect(turns('dbl')).toEqual([
+    ['change', 'hop', 'Double the p, then add i, n, g.'],
+    ['listen', 'hopping', 'One short vowel, then one letter at the end? Double that letter before you add i, n, g or e, d: hop, hopping, hopped.'],
+    ['change', 'sit', 'Double the t, then add i, n, g.'],
+    ['listen', 'sitting'],
+    // One that does not change, before the child is asked about any.
+    ['put', 'jump', "Two letters after the short vowel, so don't double. Just add i, n, g."],
+    ['listen', 'jumping'],
+  ])
+})
+
+it('makes the same word in one move where the two are left out, as on the live site before a yes', () => {
+  const { twoMoves: _, ...pattern } = allPatterns.find(({ id }) => id === 'dbl')!
+  expect(makeTurns(makesIn(pattern), pattern).map(({ does }) => does)).toEqual(['put', 'listen', 'take', 'put', 'listen', 'put', 'listen'])
 })
 
 it('fills a gap, and says the rule once when there are two words', () => {

@@ -44,6 +44,7 @@ const woodSheets = {
   'wood/trees-3': ['tree-puff'],
   'wood/clearings-5': ['clearing-puff'],
   'wood/nest': ['nest', 'egg', 'tile'],
+  'wood/flower': ['flower'],
   'wood/ponds': ['pond', 'pond-lily'],
   'wood/treehouse': ['treehouse'],
   'wood/arch': ['arch'],

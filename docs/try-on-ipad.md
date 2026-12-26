@@ -11,6 +11,7 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | Try this | It should | Last tried |
 |---|---|---|
 | Spell a word by dragging the letters, not tapping | Each letter follows the finger. The right one lands, and a wrong one goes back | Never |
+| Drop a letter on its space while the voice is still talking, and another a little beside the board | The first stays in the space and counts when the voice has finished. The second goes in too | Never |
 | Play Mix it up with the sound on | Say every word clearly, one at a time | Never |
 | Finish a lesson, close Storywood, and open it again | Show that lesson as done | Never |
 | On the grown-ups page, save a backup and restore it | Bring back the same children and progress | Never |

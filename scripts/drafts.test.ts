@@ -9,7 +9,8 @@ it('leaves out drafts that can be missing, and builds', () => {
   expect(liveSite(files)).toEqual({ leftOut: ['patterns/ou.json', 'stories/a-story.json', 'pieces.json', 'build-sentences.json', 'cheers.json', 'tricky-word-practice.json', 'lesson-lines.json', 'mix-lines.json', 'word-book-lines.json'], stops: [] })
 })
 
-it('names a splitting part that the owner has not read', () => {
+it('names a splitting or squeezing part that the owner has not read', () => {
+  expect(draftParts('patterns/nt.json', { approval: 'approved', squeezing: { approval: 'draft' } })).toEqual([draft('patterns/nt.json (squeezing)')])
   expect(draftParts('patterns/joined.json', { approval: 'approved', splitting: { approval: 'draft' } })).toEqual([draft('patterns/joined.json (splitting)')])
 })
 
