@@ -82,6 +82,31 @@ describe('saving on the device', () => {
     expect(open().getState().children[0]).not.toHaveProperty('grades')
   })
 
+  it('keeps which grades of reading sheets show, whatever happens to the children', () => {
+    const { open } = device()
+    const saving = open()
+    // A grown-up can open the sheets before there is a child.
+    saving.showSheetGrades(['K'])
+    const one = saving.addChild('One')
+    saving.addChild('Two')
+    saving.showGrades(['2'])
+    saving.removeChild(one.id)
+    saving.restoreBackup(saving.makeBackup().text)
+    expect(open().getState().sheetGrades).toEqual(['K'])
+    expect(open().getState().children.map((c) => c.grades)).toEqual([['2']])
+
+    // A backup brings the choice to a new device, and leaves one made there as it is.
+    const other = device().open()
+    other.restoreBackup(saving.makeBackup().text)
+    expect(other.getState().sheetGrades).toEqual(['K'])
+    other.showSheetGrades(['1'])
+    other.restoreBackup(saving.makeBackup().text)
+    expect(other.getState().sheetGrades).toEqual(['1'])
+
+    saving.showSheetGrades(undefined)
+    expect(open().getState()).not.toHaveProperty('sheetGrades')
+  })
+
   it('starts a child with no name when play begins before any set-up', () => {
     const { open } = device()
     const saving = open()
