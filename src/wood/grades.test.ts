@@ -28,7 +28,7 @@ test('a grade with no patterns has no button, and choosing only it does not empt
   expect(gradesOn(kindergarten, ['2'])).toEqual(['K'])
 })
 
-test('the lantern suggests only what shows, and stories still count', () => {
+test('the pointer suggests only what shows, and stories still count', () => {
   const catalog: Catalog = {
     patterns,
     sentences: [

@@ -94,9 +94,9 @@ for (const { steps, had, has } of [{ steps: 3, had: 0, has: 1 }, { steps: 4, had
     await expect(page.getByRole('button', { name: 'Short a.' })).toBeVisible()
     await expect(flowers).toHaveCount(had)
     if (had > 0) {
-      // The lantern stands beside this nest, because its check is due. It leaves the first flower in sight.
-      const lantern = page.getByTestId('lantern').locator('img')
-      await expect.poll(async () => (await lantern.boundingBox())!.x + (await lantern.boundingBox())!.width).toBeLessThan((await flowers.first().boundingBox())!.x)
+      // The pointer is at this nest, because its check is due. It ends above the first flower.
+      const pointer = page.getByTestId('pointer')
+      await expect.poll(async () => (await pointer.boundingBox())!.y + (await pointer.boundingBox())!.height).toBeLessThan((await flowers.first().boundingBox())!.y)
     }
     await openNest(page)
     await answerAll(page, voice.spoken)

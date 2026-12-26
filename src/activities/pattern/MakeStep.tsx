@@ -5,6 +5,7 @@ import { partsTaught } from '../../content/uses'
 import { HearButton } from '../../ui/HearButton'
 import { Tile } from '../../ui/Tile'
 import { usePrompt } from '../../ui/usePrompt'
+import { useReady } from '../../ui/useReady'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { TwoMoves } from '../questions/TwoMoves'
@@ -23,6 +24,7 @@ export function MakeStep({ pattern, makes, onMade, onDone }: Props) {
   const [turns] = useState(() => makeTurns(makes, pattern))
   const [at, setAt] = useState(0)
   const turn = turns[at]
+  useReady(turns[at + 1]?.says ?? [])
   if (!turn) return null
   function finishTurn({ does, make }: Turn) {
     if (does === 'put' || does === 'change') onMade(make.word)
@@ -44,6 +46,7 @@ function ChangeScreen({ says, move, content, onDone }: ChangeProps) {
   const [changed, setChanged] = useState(false)
   // Asked again after the change, it is only what is still to do.
   const { heard, unheard, ask } = usePrompt(changed ? [sayLine(line('chainAsk', move.word))] : says, false)
+  useReady([sayLine(content.first)])
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} />

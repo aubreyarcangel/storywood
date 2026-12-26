@@ -55,7 +55,7 @@ test('a child who learns letters opens the app in the garden, and the arch goes 
   await addChild(first, 'Ada')
   const { page, voice } = await openWith(first, { chosen: learning, found: {}, finished: {} })
   await expect(page.locator('.tap[aria-label^="Letters "]')).toHaveCount(12)
-  await expect(page.getByTestId('lantern')).toBeVisible()
+  await expect(page.getByTestId('pointer')).toBeVisible()
   await look(page, info.project.name, 'garden')
   await arrived(page)
   const boxes = await page.locator('.wood-inside .tap').evaluateAll((all) => all.map((one) => (({ x, y, right, bottom }) => ({ x, y, right, bottom }))(one.getBoundingClientRect())))

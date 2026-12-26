@@ -2,6 +2,7 @@ import { type LetterLesson, soundOfLetter } from '../../content/letters'
 import { HearButton } from '../../ui/HearButton'
 import { NextButton } from '../../ui/NextButton'
 import { usePrompt } from '../../ui/usePrompt'
+import { useReady } from '../../ui/useReady'
 import { sayLine, saySound } from '../../voice/speech'
 import { say } from '../../voice/voice'
 
@@ -13,6 +14,7 @@ export function MeetStep({ letter: { letter, picture, line }, onDone }: { letter
   const tall = /[bdfhikltu]/.test(letter) || undefined
   const low = /[gjpy]/.test(letter) || undefined
   const { heard, unheard, ask } = usePrompt([sayLine(line)])
+  useReady([saySound(soundOfLetter(letter))])
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} />

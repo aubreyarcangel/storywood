@@ -31,10 +31,10 @@ used.
 - A child who has finished *short-vowels*, or was found to know it, counts as having met its parts (`withParts`). They are not sent back to learn them. Each part
   shows a new egg and is checked from the next day, and a miss brings back that one lesson. Nothing the child had changes.
 - That is the same for a new child who opens *short-vowels* first and finishes it. This is a choice: the checks then show which part needs its lesson.
-- The parts count as met on the day *short-vowels* was, so the lantern does not take them for the newest lesson. Their wait starts on the day they are added, and is saved at once.
+- The parts count as met on the day *short-vowels* was, so the pointer does not take them for the newest lesson. Their wait starts on the day they are added, and is saved at once.
 - A part that the starting check asked about and the child missed stays new, so they get its lesson.
 - Outside the parts' own sentences, a word such as *pig* counts for *short-vowels* only. So later sentences and stories need that and not its parts.
-- When the lantern offers any ready sentence (rule 7 below), those of a part the child was never taught come last.
+- When the pointer offers any ready sentence (rule 7 below), those of a part the child was never taught come last.
 - When two copies of a record are equally far with a pattern, the one that was last checked, practiced or brought back by misreading says whether it wants practice. A copy in which the child did something beats one where the pattern was only found or counted as met.
 
 ## Tricky words
@@ -82,9 +82,9 @@ tiles beside the path, once three patterns that show have hatched. That is a fin
 
 - **It starts from the pattern left alone the longest,** then one that is easy to mix up with it (`src/content/alike.ts`), if one has hatched and was not
   worked on today, then the next longest. Each is asked once to find and once to spell, and never twice in a row.
-- **It is never extra.** The lantern offers one a week, in place of something else: of a check, on a day that would have all four, or of a whole lesson again
+- **It is never extra.** The pointer offers one a week, in place of something else: of a check, on a day that would have all four, or of a whole lesson again
   when nothing else is left. It comes after two of the day's checks (tricky words count as one), and itself counts as one of the four and of two in a row.
-- **The lantern never offers a mix and a check on the same pattern on one day,** or a mix on the day of one of its lessons. A child can still choose either.
+- **The pointer never offers a mix and a check on the same pattern on one day,** or a mix on the day of one of its lessons. A child can still choose either.
 - **Both questions right** on a pattern is one right reading, which helps only when that pattern's check is due. Two words are too few to be a check.
 - **A miss** on a pattern is one misreading, just as in a sentence. It takes nothing earned away, but it starts the count of right readings again,
   and a second misreading in a row, in a mix or a sentence, brings the pattern back for practice.
@@ -94,7 +94,7 @@ tiles beside the path, once three patterns that show have hatched. That is a fin
 
 One a week is a trade. This is a simulation with these rules, for a child who plays 15 minutes every day and has a tricky word come back every day:
 
-| Mixes the lantern offers | Every pattern met | Every pattern known | Most checks waiting |
+| Mixes the pointer offers | Every pattern met | Every pattern known | Most checks waiting |
 |---|---|---|---|
 | None | day 84 | day 136 | 53 |
 | **One a week** | day 84 | day 140 | 56 |
@@ -114,7 +114,7 @@ between *a_e* and *ai* in one word. Spell Book's mix has the same limit. Changin
 | Questions | 6, and each missed one again | 6, always |
 | Patterns in one | up to 6 | 3, each asked twice |
 | Opens after | 3 finished | 3 finished |
-| Who starts it | the child | the child, or the lantern once a week at most |
+| Who starts it | the child | the child, or the pointer once a week at most |
 | Which patterns | look-alikes first, then any | the one left the longest first, then a look-alike |
 | What a miss changes | nothing | one misreading |
 
@@ -174,8 +174,8 @@ lesson again, because by then they are worth hearing again. What was learned is 
 The words that break the rule show only after a lesson that went well: at most one question missed in the pairs, and one in the chains or the words made in two moves, as
 in Spell Book. Those misses are kept with the place, for that sitting only, and cost nothing else.
 
-These limits shape only what the lantern lights. A child can always choose anything that shows, except the check of a pattern the lantern offers as practice (rule 9). Turning a grade off in the wood
-(`docs/wood.md`) hides its patterns, and the lantern then passes over them and their sentences. What was done today still counts
+These limits shape only what the pointer marks. A child can always choose anything that shows, except the check of a pattern the pointer offers as practice (rule 9). Turning a grade off in the wood
+(`docs/wood.md`) hides its patterns, and the pointer then passes over them and their sentences. What was done today still counts
 toward the limits. Nothing in the record changes, and any child can turn the grade on again.
 
 ## The starting check

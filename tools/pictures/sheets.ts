@@ -46,7 +46,6 @@ const woodSheets = {
   'wood/nest': ['nest', 'egg', 'tile'],
   'wood/flower': ['flower'],
   'wood/ponds': ['pond', 'pond-lily'],
-  'wood/lantern': ['lantern'],
   'wood/treehouse': ['treehouse'],
   'wood/arch': ['arch'],
   'wood/creature-cat': ages('cat'),

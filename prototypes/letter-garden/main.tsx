@@ -19,7 +19,8 @@ import { NextButton } from '../../src/ui/NextButton'
 import { Tile } from '../../src/ui/Tile'
 import { Trail } from '../../src/ui/Trail'
 import '../../src/ui/steps.css'
-import { Lantern } from '../../src/wood/Lantern'
+import { Pointer } from '../../src/wood/Pointer'
+import { pointAtNest } from '../../src/wood/pointing'
 import { HEIGHT, insideClearing, isTall, WAY_OUT_REACHES } from '../../src/wood/layout'
 import { NestArt, TileArt } from '../../src/wood/pictures'
 import { Tap } from '../../src/wood/Tap'
@@ -90,7 +91,7 @@ function WoodWithGate() {
   }, [])
   return (
     <>
-      <Wood patterns={patterns} all={patterns} catalog={catalog} record={record} today={today} pondIn={() => ({ lilies: 0 }) as never} lantern={{ in: 'short-vowels', by: 'short-a' } as never} onGo={() => {}} />
+      <Wood patterns={patterns} all={patterns} catalog={catalog} record={record} today={today} pondIn={() => ({ lilies: 0 }) as never} childId="one" pointer={{ in: 'short-vowels', by: 'short-a' } as never} onGo={() => {}} />
       <svg className="over" viewBox={`0 0 ${width} ${HEIGHT}`}>
         <Tap name="Letter garden" x={at.x} y={at.y} size={at.size} onTap={go('garden')}>{asMat ? <Mat /> : <Arch sign="a b c" />}</Tap>
       </svg>
@@ -110,7 +111,6 @@ function Garden() {
   const width = useWidth()
   const pixel = HEIGHT / innerHeight
   const { size, nests, pond } = insideClearing(width, LESSONS.length, WAY_OUT_REACHES * pixel)
-  const next = nests[2]!
   return (
     <main className="wood">
       <button type="button" className="who-is-reading">Ada</button>
@@ -125,7 +125,7 @@ function Garden() {
         ))}
         <Tap name="The wood" x={pond.x} y={pond.y + 14 * size} size={size * 0.84} onTap={go('wood')}><Arch /></Tap>
       </svg>
-      <Lantern screen="wood" at={{ x: next.x - 100 * size, y: next.y + 66 * size }} size={size * 0.8} width={width} />
+      <Pointer screen="garden" target="next" at={pointAtNest(nests, 2, size, 72, WAY_OUT_REACHES * pixel)} width={width} />
     </main>
   )
 }

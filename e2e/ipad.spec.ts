@@ -405,8 +405,22 @@ test('the first tap plays the recorded sounds, one after another', async ({ page
     Object.assign(window, { played })
     const play = HTMLMediaElement.prototype.play
     const heard = new WeakSet<HTMLMediaElement>()
+    // A recording fetched ahead plays from a copy, whose address does not say which it is.
+    const recordings = new Map<unknown, string>()
+    const blob = Response.prototype.blob
+    Response.prototype.blob = async function () {
+      const copy = await blob.call(this)
+      recordings.set(copy, this.url)
+      return copy
+    }
+    const { createObjectURL } = URL
+    URL.createObjectURL = (copy) => {
+      const url = createObjectURL.call(URL, copy)
+      recordings.set(url, recordings.get(copy) ?? url)
+      return url
+    }
     HTMLMediaElement.prototype.play = function () {
-      if (!heard.has(this)) this.addEventListener('ended', () => played.push(this.currentSrc.replace(/^.*\/voice\/|\..*$/g, '')))
+      if (!heard.has(this)) this.addEventListener('ended', () => played.push((recordings.get(this.currentSrc) ?? this.currentSrc).replace(/^.*\/voice\/|\..*$/g, '')))
       heard.add(this)
       return play.call(this)
     }

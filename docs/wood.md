@@ -22,10 +22,12 @@ long wood dragged sideways, where far places are off screen.
 | The **pond** in a clearing | sentences, starting from that clearing's patterns | A water lily once one of its sentences has been read right, and one more for each set of five read there, up to seven |
 | The **treehouse** | stories, and the word book | Books to read, and finished ones on the shelf. One that is not ready shows an owl and a chick |
 | Three jumbled **tiles**, *m i x* | mixed questions (`docs/reading-record.md`) | They lie beside the path once three hatched patterns show |
-| The **lantern** | nothing; it marks the suggestion | It stands beside the clearing, and once inside, beside the exact nest or pond. It also stands by the treehouse or the *mix* tiles. If the suggestion is elsewhere, it waits by the way out |
+| The **pointer** | nothing; it marks the suggestion | A gold felt arrow. In the whole wood it points at the clearing, which has a gold ring, and once inside, at the exact nest or pond. It also points at the treehouse, the arch or the *mix* tiles. If the suggestion is elsewhere, it points at the way out. It goes away once its nest is chosen, which then shows its own arrow |
 
 - For a child who learns letters, an arch to the letter garden stands to the right of the first clearing (`docs/letter-lessons.md`).
-- When the suggestion changes, the lantern travels to its new place. That is the only thing in the wood that moves by itself.
+- When the wood or a clearing opens, the pointer dips twice and is then still. When the suggestion has changed, it travels to its new place first. That is the only thing in the wood that moves by itself, and it stays still for a child whose device asks for less motion.
+- The pointer was a small lantern until the owner found it too subtle, and chose the arrow and ring from four mock-ups (2026-12-25). The others were dimming everything else, a card with
+  the next lesson, and an animal holding the lantern. `src/wood/pointing.ts` decides where it points and how big it is, and inside a clearing it never covers the eyes, nose or mouth of a creature.
 - Nothing is grayed out, crossed out or locked. An egg looks as inviting as a creature.
 - Each clearing has its own trees and color, so a child who cannot read its tiles can still find it again.
 - Every egg is different, and so is every tile's picture within a clearing, so a child can tell the nests in a clearing apart before any egg hatches. See "Telling nests apart".
@@ -50,7 +52,7 @@ checks were already there, so now a flower shows for them (the owner chose this 
 - They ask for nothing extra: the same checks come on the same days, and reading can stand in for a check as it always could.
 - After a check the child is back in the clearing, and sees the flower open there. After a story or a mix it opens the next time they walk in. If the app was closed in
   between, it is simply there. Nothing says it is coming, and nobody is told to come back for it.
-- The first is on the right of the nest, because the lantern stands on the left, and would hide it on the very day its check is due.
+- The first is on the right of the nest. The pointer comes from above, so it hides none on the nest it points at, also on the very day a check is due. On a phone it can cover one on a clearing next door, in the whole wood.
 - A flower is never taken away. Nothing counts them.
 - They show in the whole wood and in the word book too.
 
@@ -69,8 +71,11 @@ that summarizes pages). That is why nothing announces them.
 Buttons at the top left of the whole wood, one for each grade: K, 1st and 2nd. The idea is Spell Book's, and the owner asked for it. Each turns its
 grade on or off, all are on to begin with, and the last one on wobbles and stays. The choice is kept for each child.
 
+- A green check mark means a grade shows. A dark button with an empty circle means it is hidden. Hidden grades used to have a bright gold edge, and the
+  owner could not tell which were on, so they have none now. The owner chose check marks over words, switches and one grade at a time on 2026-12-25.
+  This is design judgement, not evidence. The *abc* button has the same mark, because it shows or hides the letter garden, and on an iPad it stands a little apart.
 - Only nests of the chosen grades show. A clearing with none left gives way to trees, and comes back with its creatures as they were.
-- The lantern suggests only patterns and sentences that show. A check on a hidden pattern waits until its grade is on again.
+- The pointer suggests only patterns and sentences that show. A check on a hidden pattern waits until its grade is on again.
 - When a pattern's own sentences are read, its pond goes on to any the child is ready for, also from a hidden grade. They have met those patterns, so it is practice.
 - Restoring a backup keeps the choice a child already has on this device.
 - The treehouse always shows, because a story mixes patterns from several grades.

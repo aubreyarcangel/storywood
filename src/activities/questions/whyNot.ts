@@ -35,6 +35,12 @@ export function whyNot({ pattern, word, at, count = 1, tried, comesLater = false
   return first && ruled && helps ? [...about, sayLine(teaching.hint)] : about
 }
 
+/** Everything `whyNot` could say about these letters, to have it ready. */
+export const whyNotEver = ({ teaching }: Pattern, tiles: readonly string[]): Speech[] =>
+  teaching
+    ? [sayLine(lessonLines.thatSays), ...tiles.flatMap((letters) => (USUAL_SOUND[letters] ? [saySound(USUAL_SOUND[letters])] : [])), sayLine(lessonLines.comesLater), sayLine(teaching.hint)]
+    : []
+
 function aboutSound(tried: string, wantedSound: string | undefined): Speech[] {
   const sound = USUAL_SOUND[tried]
   // Where both make the same sound, such as c and k, only the rule can tell them apart.

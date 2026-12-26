@@ -19,14 +19,14 @@ import { findPattern, patterns } from '../content'
 import { findLetterLesson, letterCatalog, showsLetters } from '../content/letters'
 import { buttons, mixLines, showSheets, showsWordBook } from '../content/lines'
 import { Garden } from '../garden/Garden'
-import { gardenLantern } from '../garden/garden'
+import { gardenPointer } from '../garden/garden'
 import { checkRound, dayOf, emptyRecord, hasMet, knowsLetters, mixFor, nextLetterLesson, opensCheck, suggest, viewPond } from '../record'
 import { ReadingSheets } from '../sheets/ReadingSheets'
 import { Clearing } from '../wood/Clearing'
 import { clearingsIn, isClearing } from '../wood/clearings'
 import { GradeButtons } from '../wood/GradeButtons'
 import { catalogShowing, gradesOn } from '../wood/grades'
-import { lanternSpot, type LanternSpot } from '../wood/lanternSpot'
+import { pointerSpot, type PointerSpot } from '../wood/pointerSpot'
 import { Wood } from '../wood/Wood'
 import { go, goInstead, hasNoAddress, type Route, useRoute } from './route'
 import { homeOf } from './home'
@@ -143,8 +143,8 @@ export function App() {
   }
 
   const offered = suggest(record, catalogShowing(catalog, shown), today)
-  // For a child who learns letters, the lantern only shows the way back to the garden, on a day with a lesson left.
-  const lantern: LanternSpot | undefined = learnsLetters ? gardenLantern(record, letterCatalog, today) && { in: 'letter-garden' } : lanternSpot(offered, catalog, shown)
+  // For a child who learns letters, the pointer only shows the way back to the garden, on a day with a lesson left.
+  const pointer: PointerSpot | undefined = learnsLetters ? gardenPointer(record, letterCatalog, today) && { in: 'letter-garden' } : pointerSpot(offered, catalog, shown)
   const tapLetters = () => {
     // With no address, the app would go straight to the garden.
     go({ place: 'wood' })
@@ -154,11 +154,11 @@ export function App() {
     go(to.place === 'pattern' && opensCheck(record, to.id, offered, dayOf(new Date())) ? { place: 'check', id: to.id } : to)
   }
   if (route.place === 'clearing' && isClearing(route.id) && inside) {
-    return <Clearing key={route.id} clearing={route.id} patterns={inside} lilies={pondIn(route.id).lilies} childId={child.id} record={record} today={today} lantern={lantern} onGo={goFromClearing} />
+    return <Clearing key={route.id} clearing={route.id} patterns={inside} lilies={pondIn(route.id).lilies} childId={child.id} record={record} today={today} pointer={pointer} onGo={goFromClearing} />
   }
   return (
     <>
-      <Wood pondIn={pondIn} patterns={shown} all={patterns} catalog={catalog} record={record} today={today} lantern={lantern} arch={hasGarden ? gardenLines : undefined} onGo={go} />
+      <Wood childId={child.id} pondIn={pondIn} patterns={shown} all={patterns} catalog={catalog} record={record} today={today} pointer={pointer} arch={hasGarden ? gardenLines : undefined} onGo={go} />
       <GradeButtons
         key={child.id}
         patterns={patterns}

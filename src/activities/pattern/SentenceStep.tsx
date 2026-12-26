@@ -5,6 +5,8 @@ import { HearButton } from '../../ui/HearButton'
 import { NextButton } from '../../ui/NextButton'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { usePrompt } from '../../ui/usePrompt'
+import { useReady } from '../../ui/useReady'
+import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
 
@@ -23,6 +25,7 @@ export function SentenceStep({ sentence, together, lit, onDone }: Props) {
     [...(together ? [sayLine(sentenceLines.readTogether)] : []), sayLine(line('sentenceAsk'))],
     state === 'checked',
   )
+  useReady([sayLine(sentence.text), ...sentence.words.flatMap(soundsOf)])
   const written = sentence.text.split(' ')
 
   async function check() {

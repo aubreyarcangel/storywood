@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 import { arrived } from './arrived'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
@@ -33,7 +33,7 @@ test('the wood shows only the grades that are on, and remembers them for each ch
 
   await page.reload()
   await page.getByRole('button', { name: 'Two letters, one sound' }).click()
-  await expect(page.getByTestId('lantern')).toBeVisible()
+  await expect(page.getByTestId('pointer')).toBeVisible()
   await page.getByRole('button', { name: 'Back to the wood' }).click()
 
   // The address of a hidden clearing leads to the wood, and turning its grade on does not open it.
@@ -44,6 +44,36 @@ test('the wood shows only the grades that are on, and remembers them for each ch
 
   await addChild(page, 'Ben')
   await expect(grade('Second grade')).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('a check mark says which grades show, and a hidden one has no bright edge that makes it look chosen', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await page.getByRole('button', { name: 'Second grade' }).click()
+  const looks = await page
+    .getByRole('group', { name: 'Grades to show' })
+    .getByRole('button')
+    .evaluateAll((all) =>
+      all.map((one) => {
+        const mark = getComputedStyle(one, '::after')
+        const words = document.createRange()
+        words.selectNodeContents(one)
+        const inside = one.getBoundingClientRect().bottom - parseFloat(getComputedStyle(one).borderBottomWidth)
+        return {
+          text: one.textContent,
+          checked: mark.backgroundImage.includes('svg'),
+          edge: getComputedStyle(one).borderBottomColor !== 'rgba(0, 0, 0, 0)',
+          // Text sits in a line with room above and below it, and the letters end about a quarter from its foot.
+          clearOfLetters: inside - parseFloat(mark.bottom) - parseFloat(mark.height) >= words.getBoundingClientRect().bottom - words.getBoundingClientRect().height / 4,
+        }
+      }),
+    )
+  expect(looks).toEqual([
+    { text: 'abc', checked: false, edge: false, clearOfLetters: true },
+    { text: 'K', checked: true, edge: true, clearOfLetters: true },
+    { text: '1st', checked: true, edge: true, clearOfLetters: true },
+    { text: '2nd', checked: false, edge: false, clearOfLetters: true },
+  ])
 })
 
 for (const standStill of [false, true]) {
@@ -118,13 +148,16 @@ test('a child goes from the wood to a pattern, taps its word and comes back', as
   const voice = await giveVoice(page)
   await addChild(page, 'Ada')
   await page.getByRole('button', { name: 'Short vowels' }).click()
-  await expect(page.getByTestId('lantern')).toBeVisible()
+  await expect(page.getByTestId('pointer')).toBeVisible()
   const nest = page.getByRole('button', { name: 'Short a.' })
   const other = page.getByRole('button', { name: 'Short e, i, o and u.' })
   // The first tap says its name and an example. Only a second tap on the same nest opens it.
   await nest.click()
   await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Short a.', 'hat'])
+  // The arrow that marks it goes, because a chosen nest has its own. It is back when another is chosen.
+  await expect(page.getByTestId('pointer')).toBeHidden()
   await other.click()
+  await expect(page.getByTestId('pointer')).toBeVisible()
   await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Short e, i, o and u.', 'bug'])
   await expect(other).toHaveAttribute('aria-pressed', 'true')
   await expect(nest).toHaveAttribute('aria-pressed', 'false')
@@ -174,4 +207,61 @@ test('the app opens and changes screens when the browser loses the messages a pa
   await page.goto('/#/story/the-cake')
   await page.getByRole('button', { name: 'Read by myself' }).click()
   await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible()
+})
+
+/** Every way the arrow has been told to move since the page opened. */
+async function watchArrow(page: Page) {
+  await page.addInitScript(() => {
+    const moves: string[] = []
+    Object.assign(window, { arrowMoves: moves })
+    const animate = Element.prototype.animate
+    Element.prototype.animate = function (...how) {
+      if (this.closest('.pointer')) moves.push(this.matches('.pointer') ? 'travels' : 'dips')
+      return animate.apply(this, how)
+    }
+  })
+  return () => page.evaluate(() => (window as unknown as { arrowMoves: string[] }).arrowMoves.splice(0))
+}
+
+test('the arrow dips when a screen opens, and not when the device is turned', async ({ page }) => {
+  const newMoves = await watchArrow(page)
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await expect(page.getByTestId('pointer')).toBeVisible()
+  expect(await newMoves()).toEqual(['dips'])
+  const wood = page.locator('.wood-deep')
+  const before = await wood.getAttribute('viewBox')
+  const { width, height } = page.viewportSize()!
+  await page.setViewportSize({ width: height, height: width })
+  // The wood has been drawn again for the new shape, and the arrow with it.
+  await expect(wood).not.toHaveAttribute('viewBox', before!)
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
+  expect(await newMoves()).toEqual([])
+})
+
+test('the arrow travels only when the suggestion has changed for that child', async ({ page }) => {
+  const newMoves = await watchArrow(page)
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await expect(page.getByTestId('pointer')).toBeVisible()
+  expect(await newMoves()).toEqual(['dips'])
+  await arrived(page)
+  await page.getByRole('button', { name: 'Kindergarten' }).click()
+  await expect.poll(newMoves).toEqual(['travels', 'dips'])
+  // Another child's arrow starts afresh, though it points somewhere else.
+  await addChild(page, 'Ben')
+  await expect(page.getByTestId('pointer')).toBeVisible()
+  expect(await newMoves()).toEqual(['dips'])
+})
+
+test('the arrow stays still for a child whose device asks for less motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const newMoves = await watchArrow(page)
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await arrived(page)
+  await page.getByRole('button', { name: 'Kindergarten' }).click()
+  await expect(page.getByRole('button', { name: 'Kindergarten' })).toHaveAttribute('aria-pressed', 'false')
+  await expect(page.getByTestId('pointer')).toBeVisible()
+  expect(await newMoves()).toEqual([])
 })
