@@ -60,6 +60,22 @@ Everything a child reads or hears about words and sentences. `node content/check
   live site has the lesson without it. It lists the words a child takes apart, in `groups` that share a `hint`, which a child who tapped another place hears.
   Where a word comes apart is written in `words.json`: at its bar, or else at its one slash. A word with neither, or with two slashes and no bar, cannot be
   listed. Read each half by itself too, because a child sees and hears it: is it kind? The example is shown first, then three others are asked.
+- `spelling-by-beats.json` lists the `lessons` where a long word is spelled one beat at a time, and holds what the voice says before each beat. Only words
+  listed under `splitting` are, and the beats are the same two sides. The second beat stands after a gap, so the check reads it by itself too as it grows,
+  and tries the spare letters in each half alone. A word whose second half shows something unkind on the way goes under `whole` and is asked for in one piece.
+  `ruleUnsaid` lists the lessons whose rule only says to look for a beat, so it is not repeated after a wrong letter. Until the file is `approved`, the live site asks for the whole word.
+- `twoMoves` in a pattern has its own `approval`. While it is `approved`, it takes the place of the chains in word building and in the later checks, and until then the
+  live site has the chains. Each word has the word before it (`from`). One that changes before its ending goes on has what stands on the board in
+  between (`between`): *hop*, *hopp*, *hopping*. A child sees `between` and never hears it, so read each one: is it kind? One that does not change, such as *jump* to *jumping*,
+  has the letter it does not need (`spare`) instead, so that a child has to decide. Each sitting has two of each kind, and each later check one, so there must be two or more of each. `shown` is one that does not change, made in the lesson after the others. `endings` are the tiles beside the letter.
+  `first` is said to a child who tries an ending too soon, and `stays` to one who puts the letter on a word that does not change. The change may put a letter in or swap one.
+  Taking a letter away, as in *hope* to *hoping*, is not built yet, and the check stops it.
+- `squeezing` in a pattern has its own `approval`. Until it and `lesson-lines.json` are `approved`, the live site makes these words with tiles, as `chains` and `makes` say.
+  `words` gives each word with the two it is made from (*isn't*, `is not`). Letters of the second word come out, where the little mark is. Two
+  that come out together share a tile: *will* without its w is an unkind word. `asks` says what to drag out of each second word. *Can't* takes letters from
+  *cannot*, and the lessons do not teach *does*, *could* or *would*, so those stay out. `lesson` names the ones made in the lesson, in place of `makes`.
+  Every chain that asks for one of `words` becomes this step, in later checks too. Only the letters of the second word move.
+  Say each pair without the space as well: *is not* has to keep a wide one. `hint` is the rule, after a first miss, while the letters are still there.
 - `pieces.json`: who and where the pictures and silly sentences can use. A place lists who may be in it or on it. What is not
   listed is not allowed. `"silly": false` keeps a piece out of silly sentences. `every-silly-sentence.md` lists all of those.
 - `build-sentences.json`: what the voice says when a child builds a sentence from tiles, and the words that keep a sentence from being built.

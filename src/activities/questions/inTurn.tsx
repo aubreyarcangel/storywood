@@ -17,13 +17,13 @@ export function EachInTurn<T>({ items, onDone, children }: EachProps<T, () => vo
   return <Fragment key={at}>{children(item, () => (at + 1 < items.length ? setAt(at + 1) : onDone()))}</Fragment>
 }
 
-export interface OnMiss {
+export interface OnMiss<Q> {
   /** A question was missed. One that has come back does not count again. */
-  onMiss?: (() => void) | undefined
+  onMiss?: ((missed: Q) => void) | undefined
 }
 
 /** Asks questions one at a time. A missed one comes back once, after the others. */
-export function EachQuestion<Q>({ items, onMiss, onDone, children }: EachProps<Q, QuestionProps> & OnMiss) {
+export function EachQuestion<Q>({ items, onMiss, onDone, children }: EachProps<Q, QuestionProps> & OnMiss<Q>) {
   const [waiting, setWaiting] = useState(() => firstAsking(items))
   const [asked, setAsked] = useState(0)
   const missed = useRef(false)
@@ -41,7 +41,7 @@ export function EachQuestion<Q>({ items, onMiss, onDone, children }: EachProps<Q
   const { question, again } = now
   function onAnswer(answer: Answer) {
     missed.current = answer === 'missed'
-    if (missed.current && !again) onMiss?.()
+    if (missed.current && !again) onMiss?.(question)
   }
 
   return (

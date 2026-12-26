@@ -1,6 +1,6 @@
 # Wood pictures
 
-Generated with OpenAI ImageGen (`image_gen.imagegen`). All images are 1536 × 1024 PNGs.
+Generated with OpenAI ImageGen (`image_gen.imagegen`). All images are 1536 × 1024 PNGs, but for `flower.png`, which has no prompt: it is the middle daisy of `clearings-3.png`, cut out and put on white.
 
 Attach `../looks/felt/a-wood.png` and `../looks/felt/b-creature.png` in that order for every prompt. For the cat, also attach `../looks/felt/c-pieces.png`. For the decorated clearings, also attach the transparent generation of `clearings-1.png` before its white export.
 

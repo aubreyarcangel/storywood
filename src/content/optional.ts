@@ -8,6 +8,7 @@ import mixLines from '../../content/mix-lines.json'
 import mixedSheets from '../../content/mixed-sheets.json'
 import pieces from '../../content/pieces.json'
 import sheets from '../../content/reading-sheets.json'
+import byBeats from '../../content/spelling-by-beats.json'
 import splittingLines from '../../content/splitting-lines.json'
 import practice from '../../content/tricky-word-practice.json'
 import wordBook from '../../content/word-book-lines.json'
@@ -21,6 +22,7 @@ const files: Readonly<Record<OptionalFile, { approval: string; waitsFor?: string
   'tricky-word-practice.json': practice,
   'lesson-lines.json': lessonLines,
   'splitting-lines.json': splittingLines,
+  'spelling-by-beats.json': byBeats,
   'mix-lines.json': mixLines,
   'reading-sheets.json': sheets,
   'mixed-sheets.json': mixedSheets,

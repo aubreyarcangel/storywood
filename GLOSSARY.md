@@ -90,6 +90,13 @@ _Avoid_: Sight word, heart word
 A part of a long word with one vowel sound, such as the *rab* and the *bit* of *rabbit*. A child claps it.
 _Avoid_: Syllable, chunk
 
+**Squeeze**:
+Making one word out of two by taking letters out, such as *isn't* from *is not*. The little mark takes their place.
+_Avoid_: Contraction, short form
+
+**Two moves**:
+Making a longer word by changing the word first and then putting its ending on: *hop*, *hopp*, *hopping*. A word that takes its ending as it is, such as *jump*, is mixed in.
+
 **Split**:
 To find the one place where a long word comes apart: between its two short words (*sun, set*), or between its two beats (*rab, bit*).
 _Avoid_: Divide, break
@@ -139,7 +146,7 @@ _Avoid_: Library
 
 **Creature**:
 An animal that hatches when a child first finishes a pattern, or first passes a check on one they were not taught here, and
-grows as the pattern becomes known. It is never sad and
+grows as the pattern becomes known. When the pattern is remembered again after that, **flowers** open on its nest. It is never sad and
 never leaves.
 _Avoid_: Pet, character, prize
 

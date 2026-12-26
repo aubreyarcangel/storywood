@@ -1,6 +1,7 @@
 import written from '../../content/lines.json'
 import lessonFile from '../../content/lesson-lines.json'
 import splittingFile from '../../content/splitting-lines.json'
+import byBeatsFile from '../../content/spelling-by-beats.json'
 import gradeFile from '../../content/grade-lines.json'
 import sentenceFile from '../../content/sentence-lines.json'
 import cheerFile from '../../content/cheers.json'
@@ -27,6 +28,9 @@ export const lessonLines = { putBack: lessonFile.putBack, putThemBack: lessonFil
 
 /** What the voice says when a long word comes apart. Only a pattern's `splitting` uses them. */
 export const splittingLines = { first: splittingFile.first, ask: splittingFile.ask }
+
+/** Said before each beat, as in "First, un" and "Now, lock". Only a pattern that `spellsByBeats` uses them. */
+export const beatLines = { first: byBeatsFile.first, next: byBeatsFile.next }
 
 /** The words on buttons. */
 export const buttons = written.buttons

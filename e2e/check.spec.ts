@@ -4,20 +4,21 @@ import { watchCelebrations } from './celebrations'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
 import { tapEverythingTwice } from './tapTwice'
+import { countWobbles, type Wobbles } from './wobbles'
 
-/** A child who finished short a long ago, so its first check is due. */
-async function seedDueCheck(page: Page) {
-  await page.addInitScript(() => {
+/** A child who finished short a long ago, so its next check is due. `steps` is how often they have remembered it. */
+async function seedDueCheck(page: Page, steps = 0) {
+  await page.addInitScript((steps) => {
     if (localStorage.getItem('storywood')) return
     const day = '2026-01-01'
     const shortA = {
-      metOn: day, metBy: 'lesson', finishedOn: day, practicedOn: day, steps: 0, gapFrom: day,
-      passedCheck: false, wantsPractice: false, readings: [], misreadings: 0,
+      metOn: day, metBy: 'lesson', finishedOn: day, practicedOn: day, steps, gapFrom: day,
+      passedCheck: steps > 0, ...(steps > 2 && { knownOn: day }), wantsPractice: false, readings: [], misreadings: 0,
     }
     const record = { patterns: { 'short-a': shortA }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
     const children = [{ id: 'x', name: 'Ada', addedOn: day, record }]
     localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
-  })
+  }, steps)
 }
 
 const shortA = (page: Page) =>
@@ -84,6 +85,44 @@ test('a nest whose check is due opens it, and passing helps the creature grow', 
   await expect(page).toHaveURL(/#\/pattern\/short-a/)
 })
 
+for (const { steps, had, has } of [{ steps: 3, had: 0, has: 1 }, { steps: 4, had: 1, has: 3 }]) {
+  test(`remembering a grown creature's pattern takes its nest from ${had} flowers to ${has}`, async ({ page }, info) => {
+    const voice = await giveVoice(page)
+    await seedDueCheck(page, steps)
+    await page.goto('/#/clearing/short-vowels')
+    const flowers = page.locator('.flower')
+    await expect(page.getByRole('button', { name: 'Short a.' })).toBeVisible()
+    await expect(flowers).toHaveCount(had)
+    if (had > 0) {
+      // The lantern stands beside this nest, because its check is due. It leaves the first flower in sight.
+      const lantern = page.getByTestId('lantern').locator('img')
+      await expect.poll(async () => (await lantern.boundingBox())!.x + (await lantern.boundingBox())!.width).toBeLessThan((await flowers.first().boundingBox())!.x)
+    }
+    await openNest(page)
+    await answerAll(page, voice.spoken)
+    await expect(page.getByRole('heading', { name: 'You remembered!' })).toBeVisible()
+    await page.locator('.big-button').click()
+    await expect(flowers).toHaveCount(has)
+    // Only the new ones open. The creature and the flowers from before stay as they are.
+    await expect(page.locator('.flower .creature-changed')).toHaveCount(has - had)
+    await expect(page.locator('.creature-changed')).toHaveCount(has - had)
+    await page.locator('.creature-changed').last().evaluate((flower) => Promise.all(flower.getAnimations().map(({ finished }) => finished)))
+    if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-flowers-${has}.png` })
+    const tile = (await page.getByRole('button', { name: 'Short a.' }).locator('rect.ring').boundingBox())!
+    for (const flower of await flowers.all()) {
+      const { y, height } = (await flower.boundingBox())!
+      expect(y + height).toBeLessThanOrEqual(tile.y + 1)
+    }
+
+    // Another day they are simply there, in the whole wood too.
+    await page.reload()
+    await expect(flowers).toHaveCount(has)
+    await expect(page.locator('.creature-changed')).toHaveCount(0)
+    await page.goto('/#/')
+    await expect(flowers).toHaveCount(has)
+  })
+}
+
 test('a child who taps everything twice goes through a check', async ({ page }) => {
   const voice = await giveVoice(page)
   const twice = await tapEverythingTwice(page)
@@ -106,23 +145,28 @@ test('a letter tried too early can be put in the moment it is right, and wobbles
   await expect.poll(asked).toBeTruthy()
   await arrived(page)
   const word = (await asked())!.replace(/^Spell (.*)\.$/, '$1')
-  const wobble = await page.evaluate(async (word) => {
+  await countWobbles(page)
+  const again = await page.evaluate(async (word) => {
+    const { wobbles } = window as unknown as { wobbles: Wobbles }
     const tile = (letter: string) => [...document.querySelectorAll<HTMLElement>('.tile:not([data-gone])')].find(({ textContent }) => textContent === letter)!
     const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
+    const until = async (done: () => boolean) => {
+      for (let i = 0; i < 200 && !done(); i++) await wait(50)
+    }
     tile(word[1]!).click()
-    // The first wobble has ended by the time it is tried again.
-    await wait(700)
+    await until(() => wobbles.ended > 0)
+    const before = wobbles.begun
     tile(word[1]!).click()
-    await wait(50)
-    const time = Number(tile(word[1]!).getAnimations()[0]?.currentTime)
+    await until(() => wobbles.begun > before)
+    const again = wobbles.begun - before
     for (const letter of word) {
       tile(letter).click()
       await wait(50)
     }
-    return time
+    return again
   }, word)
   await expect(page.getByRole('img', { name: '5 of 6 questions done' })).toBeVisible()
-  expect(wobble).toBeLessThan(250)
+  expect(again).toBe(1)
 })
 
 test('two misses offer practice and take nothing away', async ({ page }) => {

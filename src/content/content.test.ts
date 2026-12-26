@@ -131,3 +131,15 @@ it('never offers a picture that could be the job in the sentence', () => {
   const found = allSentences.filter(({ wrong }) => wrong.some(({ from, to }) => alike(from, to))).map(({ id }) => id)
   expect(found).toEqual([])
 })
+
+// A word left out of a "squeezing" list would quietly be made the old way, by adding letters. These are left out on purpose.
+// That the two words make the word is checked as the file loads, in `squeezedFrom`.
+const notSqueezed: Readonly<Record<string, readonly string[]>> = {
+  // Can't loses two letters, and does, could and would are not taught.
+  nt: ["can't", "couldn't", "doesn't", "wouldn't"],
+}
+
+it.each(allPatterns.flatMap(({ id, words, squeezing }) => (squeezing ? [[id, words, squeezing.words] as const] : [])))('%s squeezes two words into each of its words', (id, words, squeezed) => {
+  const texts = squeezed.map(({ word }) => word.text)
+  expect([...texts, ...(notSqueezed[id] ?? [])].sort()).toEqual(words.map(({ text }) => text).sort())
+})

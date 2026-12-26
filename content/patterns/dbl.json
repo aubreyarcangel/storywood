@@ -68,6 +68,54 @@
       }
     }
   },
+  "twoMoves": {
+    "approval": "approved",
+    "first": "First, double the last letter.",
+    "stays": "Two letters after the short vowel, so don't double.",
+    "shown": { "from": "jump", "word": "jumping", "put": "Two letters after the short vowel, so don't double. Just add i, n, g." },
+    "endings": [
+      "ing",
+      "ed"
+    ],
+    "words": {
+      "hopping": {
+        "from": "hop",
+        "between": "hopp"
+      },
+      "jumping": {
+        "from": "jump",
+        "spare": "p"
+      },
+      "running": {
+        "from": "run",
+        "between": "runn"
+      },
+      "helping": {
+        "from": "help",
+        "spare": "p"
+      },
+      "sitting": {
+        "from": "sit",
+        "between": "sitt"
+      },
+      "clapping": {
+        "from": "clap",
+        "between": "clapp"
+      },
+      "hugging": {
+        "from": "hug",
+        "between": "hugg"
+      },
+      "camping": {
+        "from": "camp",
+        "spare": "p"
+      },
+      "resting": {
+        "from": "rest",
+        "spare": "t"
+      }
+    }
+  },
   "sounds": [
     "p",
     "n",

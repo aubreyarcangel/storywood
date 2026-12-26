@@ -72,16 +72,19 @@ export function Wood({ patterns, all, catalog, record, pondIn, today, lantern, a
         art: (
           <Tap key={clearing} name={placeNames[clearing]} x={at.x} y={at.y} size={radius / 190} onTap={() => onGo({ place: 'clearing', id: clearing })}>
             <MatArt clearing={clearing} />
-            {inside.map((pattern, i) => (
-              <g key={pattern.id} transform={bare ? seated(i, inside.length) : nestInMiniature(i, inside.length)}>
-                <NestArt pattern={pattern.id} stage={viewPattern(record, pattern.id, today).creature} fromAbove />
-                {!bare && (
-                  <g transform="translate(0 28)">
-                    <TileArt label={pattern.label} />
-                  </g>
-                )}
-              </g>
-            ))}
+            {inside.map((pattern, i) => {
+              const { creature, flowers } = viewPattern(record, pattern.id, today)
+              return (
+                <g key={pattern.id} transform={bare ? seated(i, inside.length) : nestInMiniature(i, inside.length)}>
+                  <NestArt pattern={pattern.id} stage={creature} flowers={flowers} fromAbove />
+                  {!bare && (
+                    <g transform="translate(0 28)">
+                      <TileArt label={pattern.label} />
+                    </g>
+                  )}
+                </g>
+              )
+            })}
             {!bare && (
               <g transform={inside.length > 1 ? 'translate(14 68) scale(.34)' : 'translate(104 36) scale(.4)'}>
                 <PondArt lilies={pondIn(clearing).lilies} />

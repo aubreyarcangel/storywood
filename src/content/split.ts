@@ -1,6 +1,6 @@
 import { spelledSame } from './spellings'
 import type { SoundId } from './sounds'
-import type { Word } from './types'
+import type { Pattern, Word } from './types'
 
 /** One side of a long word that has come apart, such as the "rab" of *rabbit*. */
 export interface Half {
@@ -26,6 +26,10 @@ export function halvesOf(word: Word): [Half, Half] {
   }
   return [half(0, letter, word.parts.slice(0, at)), half(letter, word.text.length, word.parts.slice(at))]
 }
+
+/** The two sides of a word that this pattern has the child spell one at a time: only a word that the child takes apart in it, and that is not on the list of those still asked for whole. */
+export const halvesToSpell = (word: Word, { spellsByBeats, splitting }: Pattern): [Half, Half] | undefined =>
+  spellsByBeats && !spellsByBeats.whole.includes(word.text) && splitting?.words.some((split) => split.word.text === word.text) ? halvesOf(word) : undefined
 
 /** The letters' places where a new beat or a new word begins: 3 in *rabbit* and in *sunset*. */
 export const beatStarts = ({ parts, secondWordAt, beatsAt = [] }: Word): number[] =>
