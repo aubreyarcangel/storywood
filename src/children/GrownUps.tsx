@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Route } from '../app/route'
+import { addressOf, type Route } from '../app/route'
 import { saving, useSaving } from '../app/saving'
 import { helping } from '../content/helping'
 import { homepage } from '../content/homepage'
@@ -70,11 +70,16 @@ export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route:
         </section>
       )}
       <Backup hasChildren={children.length > 0} moved={moved} />
-      {homepage && (
-        <button type="button" data-showing={moved} className="quiet-button" onClick={() => onGo({ place: 'about' })}>
-          {homepage.about}
-        </button>
-      )}
+      <section className="row">
+        {homepage && (
+          <a className="quiet-link" data-showing={moved} href={addressOf({ place: 'about' })}>
+            {homepage.about}
+          </a>
+        )}
+        <a className="quiet-link" data-showing={moved} href="/privacy">
+          Privacy policy
+        </a>
+      </section>
     </main>
   )
 }

@@ -30,7 +30,7 @@ async function answer(page: Page, spoken: () => Promise<string[]>, answers: stri
 }
 
 async function begin(page: Page, choice: string, name = 'Ada') {
-  await page.goto('/')
+  await page.goto('/#/children')
   await page.getByLabel('Name').fill(name)
   await button(page, choice).click()
 }
@@ -43,7 +43,7 @@ test('"Not yet" and "Not sure" lead to a few letters, and then the letter garden
     expect(Math.max(...over), `${name} does not fit`).toBeLessThanOrEqual(0)
     await expectReadable(page, name)
   }
-  await page.goto('/')
+  await page.goto('/#/children')
   await expect(button(page, 'Start')).toHaveCount(0)
   await page.getByLabel('Name').fill('Ada')
   await expect(page.getByText('Can Ada read short words, like cat and sun?')).toBeVisible()
@@ -204,7 +204,7 @@ test('leaving the letters partway keeps the child with letters, and says nothing
 
 test('the keyboard’s Go button answers nothing for the grown-up', async ({ page }) => {
   await giveVoice(page)
-  await page.goto('/')
+  await page.goto('/#/children')
   await page.getByLabel('Name').fill('Ada')
   await page.getByLabel('Name').press('Enter')
   await expect(page.getByLabel('Name')).not.toBeFocused()

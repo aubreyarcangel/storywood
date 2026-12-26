@@ -21,18 +21,26 @@ Storywood is hosted on Vercel. `vercel.json` holds every setting, so there is no
 Progress is saved on the device for one address. A new address, even for the same app, starts empty. Choose the address before
 children play. To move later, save a backup at the old address and restore it at the new one.
 
+## The privacy policy
+
+`privacy.html` is a page of its own at `/privacy`, with no script. `cleanUrls` in `vercel.json` gives it that address. It says what is saved on the device,
+what the host receives and what Storywood does not do, so it has to change **before** anything that makes a line untrue goes live: analytics, accounts,
+payments, a waiting list, saving anywhere but the device, or a file from another site. `e2e/privacy.spec.ts` fails for the ones a test can see. Change
+the date with the wording. It says that Storywood is shared with friends and family, and it has no contact details, so ask the owner about both before it is shared more widely.
+
 ## The home screen
 
 `public/manifest.webmanifest` and the tags in `index.html` give the name and the icon. `npm run icon` makes the icon. It is a
 stand-in, cut from the approved look, until the final art is here. An icon already on a home screen may not change until
 Storywood is added again. Save a backup before removing it, because removing it can delete its progress.
 
-The browser and the home screen keep separate progress, so the first screen asks a grown-up to add Storywood to the home screen
+The browser and the home screen keep separate progress, so the homepage and the screen after it ask a grown-up to add Storywood to the home screen
 before play starts.
 
 ## When someone shares the link
 
 The `og:` tags in `index.html` give the title, description and picture that a message or a post shows. The owner chose all three on 2026-12-24.
+People who open the link see the homepage first (`docs/homepage.md`).
 `npm run link-preview` makes the picture. The tags hold the live address in full, so change them if the address ever changes. Apps keep their own copy
 for days, so give a changed picture a new file name.
 

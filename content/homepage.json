@@ -52,7 +52,7 @@
     "calm": "It’s calm on purpose. There are no timers and no streaks to keep, and each activity comes to an end.",
     "sheet": {
       "shows": "A printed reading sheet for sh.",
-      "words": ["ship", "wish", "hush", "dish", "mash", "fish", "cash", "rush", "shed", "shin", "shop", "dash"],
+      "words": ["ship", "wish", "hush", "dish", "mash", "fish", "rush", "cash", "shed", "shin", "shop", "dash"],
       "sentences": ["The fish has a hat.", "The cat is on the shed.", "The pig has a red dish."]
     }
   },

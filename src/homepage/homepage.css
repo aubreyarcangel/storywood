@@ -323,7 +323,7 @@
 .home-board i {
   display: grid;
   place-items: center;
-  width: clamp(3.9rem, 7vw, 5.75rem);
+  width: clamp(min(3.9rem, 17vw), 7vw, 5.75rem);
   aspect-ratio: 0.84;
   padding-bottom: 0.12em;
   border-radius: 0.8rem;

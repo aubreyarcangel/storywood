@@ -34,8 +34,11 @@ const FRIENDS = { owl: 'teacher', fox: 'fox', frog: 'frog', hedgehog: 'hedgehog'
 export function Homepage({ words, begin }: { words: NonNullable<typeof homepage>; begin: Route }) {
   const problem = useRef<HTMLElement>(null)
   const { opening, steps, where, grownUps, answers, ending } = words
-  // The next screen would otherwise open as far down as this page was read.
-  useLayoutEffect(() => () => scrollTo(0, 0), [])
+  // This page and the next would otherwise open as far down as the one before was read.
+  useLayoutEffect(() => {
+    scrollTo(0, 0)
+    return () => scrollTo(0, 0)
+  }, [])
   const seeHow = () => {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
     problem.current?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
@@ -190,7 +193,7 @@ export function Homepage({ words, begin }: { words: NonNullable<typeof homepage>
           <p>Storywood</p>
           <nav aria-label="More">
             <a href={addressOf({ place: 'grown-ups' })}>{childrenLines.grownUps}</a>
-            <a href={`${import.meta.env.BASE_URL}privacy`}>{ending.privacy}</a>
+            <a href="/privacy">{ending.privacy}</a>
           </nav>
         </div>
       </footer>

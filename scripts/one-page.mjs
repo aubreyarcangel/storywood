@@ -18,6 +18,8 @@ const html = readFileSync(page, 'utf8')
 if (/(src|href)="\.\/assets/.test(html)) throw new Error('Something in assets/ is still outside the page')
 writeFileSync(page, html)
 
+// The privacy policy is a page of the live site only.
+rmSync(join(folder, 'privacy.html'), { force: true })
 for (const name of readdirSync(join(folder, 'assets'))) if (/\.(js|css)$/.test(name)) rmSync(join(folder, 'assets', name))
 
 // Some of those hosts take only a few hundred files, so the recordings go in a few big ones. The app starts once it has them.
