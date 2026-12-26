@@ -103,7 +103,8 @@ test('a child who knows the letters and reads a first word leaves the letters be
 })
 
 for (const how of ['leaves', 'closes the app']) {
-  test(`a reader who ${how} partway through the words is not kept among the letters`, async ({ page }) => {
+  test(`a reader who ${how} partway through the words is not kept among the letters`, async ({ page: first }) => {
+    let page = first
     const voice = await giveVoice(page)
     await begin(page, 'Not sure')
     // Misses s, so the garden still has a lesson for them.
@@ -111,7 +112,7 @@ for (const how of ['leaves', 'closes the app']) {
     await answer(page, voice.spoken, 'rrrrrr', 8)
     await expect.poll(async () => (await asked(voice.spoken)).length).toBe(15)
     if (how === 'leaves') await button(page, 'Back to the wood').click()
-    else await page.goto('about:blank').then(() => page.goto('/'))
+    else page = (await reopen(page, '/')).page
     await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
     await expect(page).not.toHaveURL(/letter-garden/)
     const { letters, patterns } = await record(page)
