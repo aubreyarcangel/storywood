@@ -21,7 +21,7 @@
     { "word": "gate", "choices": ["l", "s", "g"] },
     { "word": "lemon", "choices": ["g", "l", "f"] },
     { "word": "cat", "choices": ["a", "l", "c"] },
-    { "word": "ladder", "choices": ["s", "l", "g"] },
+    { "word": "ladder", "choices": ["p", "l", "g"] },
     { "word": "gift", "choices": ["g", "l", "u"] }
   ],
   "makes": [

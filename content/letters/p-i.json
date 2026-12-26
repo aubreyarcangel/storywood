@@ -4,7 +4,7 @@
   "id": "p-i",
   "letters": [
     { "letter": "p", "picture": "p", "line": "This is the letter p. It says p, as in pig." },
-    { "letter": "i", "picture": "i", "line": "This is the letter i. It says ih, as in iguana." }
+    { "letter": "i", "picture": "i", "line": "This is the letter i. It says ih, as in inchworm." }
   ],
   "lookBack": [
     { "letter": "s", "choices": ["a", "t", "s"] },
@@ -17,10 +17,10 @@
     { "letter": "p", "choices": ["i", "p", "m"] }
   ],
   "firsts": [
-    { "word": "pot", "choices": ["m", "i", "p"] },
+    { "word": "pig", "choices": ["p", "m", "a"] },
     { "word": "tent", "choices": ["i", "t", "s"] },
     { "word": "panda", "choices": ["a", "i", "p"] },
-    { "word": "sock", "choices": ["m", "p", "s"] },
+    { "word": "sock", "choices": ["a", "p", "s"] },
     { "word": "mop", "choices": ["m", "i", "s"] }
   ],
   "makes": [

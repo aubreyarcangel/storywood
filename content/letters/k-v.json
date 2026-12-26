@@ -18,9 +18,9 @@
   ],
   "firsts": [
     { "word": "kite", "choices": ["k", "v", "s"] },
-    { "word": "vase", "choices": ["k", "e", "v"] },
-    { "word": "jar", "choices": ["k", "v", "j"] },
-    { "word": "key", "choices": ["a", "v", "k"] },
+    { "word": "vase", "choices": ["e", "v", "k"] },
+    { "word": "jar", "choices": ["k", "e", "j"] },
+    { "word": "key", "choices": ["a", "k", "v"] },
     { "word": "wagon", "choices": ["i", "k", "w"] }
   ],
   "makes": [

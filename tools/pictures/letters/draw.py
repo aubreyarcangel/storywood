@@ -308,19 +308,28 @@ def pig():
     save(picture, 'p')
 
 
-def iguana():
-    green, dark = (96, 150, 62), (52, 104, 50)
-    stem = line((250, 225), (250, 510))
+def inchworm():
+    green, light = (132, 178, 70), (176, 206, 104)
+    stem = line((240, 236), (240, 506))
     picture = Image.new('RGBA', SIZE)
-    patch(picture, blob([[(284, y), (322, y + 22), (284, y + 42)] for y in range(196, 500, 38)]), dark)
-    patch(picture, blob([(166, 226, 290, 356)]), (150, 180, 84))
-    for y in (410, 492):
-        patch(picture, stroke(path(line((250, y), (196, y + 4)), line((196, y + 4), (186, y + 20))), 24), dark)
-    picture.alpha_composite(body([stem], 84, green, None, lambda whole: bands(stem, 84, 34, 9, whole, 3), (66, 112, 48)))
-    side_face(picture, 246, 220, green, 42)
-    # The dot is a leaf, which an iguana eats.
-    patch(picture, blob([(208, 52, 292, 136)]), (190, 200, 70))
-    stitches(picture, line((250, 70), (250, 120)), 0, GOLD, gap=16, sides=(0,))
+    # An inchworm has three pairs of small legs near its head and two pairs of soft ones at its tail, and none between.
+    for y in (300, 336, 372, 458, 492):
+        for side in (-1, 1):
+            patch(picture, stroke(line((240, y), (240 + side * 58, y + 6)), 24), light)
+    # Rings, each lying a little over the one before.
+    for i, (x, y) in enumerate(evenly(stem[::-1], 30)[0]):
+        patch(picture, blob([(x - 43, y - 34, x + 43, y + 34)]), light if i % 2 else green)
+    patch(picture, blob([(172, 158, 308, 292)]), green)
+    draw = ImageDraw.Draw(picture)
+    for x in (213, 267):
+        draw.ellipse([(x - 12) * S, 206 * S, (x + 12) * S, 232 * S], fill=(28, 20, 24, 255))
+        draw.ellipse([(x - 7) * S, 210 * S, (x + 1) * S, 218 * S], fill=(255, 255, 255, 255))
+    for x in (194, 286):
+        patch(picture, blob([(x - 13, 236, x + 13, 260)]), (246, 150, 160))
+    draw.arc([222 * S, 226 * S, 258 * S, 258 * S], 20, 160, fill=(50, 32, 28, 255), width=5 * S)
+    # The dot is a leaf, which an inchworm eats.
+    patch(picture, blob([(198, 46, 282, 130)]), (92, 142, 58))
+    stitches(picture, line((240, 62), (240, 116)), 0, GOLD, gap=16, sides=(0,))
     save(picture, 'i')
 
 
@@ -596,7 +605,7 @@ def things():
 
 DRAW = {
     'things': things,
-    'a': apple, 'b': bear, 'c': cat, 'd': dog, 'e': elephant, 'f': fox, 'g': goat, 'h': horse, 'i': iguana, 'j': jellyfish, 'k': kangaroo, 'l': lamb,
+    'a': apple, 'b': bear, 'c': cat, 'd': dog, 'e': elephant, 'f': fox, 'g': goat, 'h': horse, 'i': inchworm, 'j': jellyfish, 'k': kangaroo, 'l': lamb,
     'm': mouse, 'n': newt, 'o': octopus, 'p': pig, 'r': rabbit, 's': snake, 't': tiger, 'u': umbrella, 'v': vase, 'w': worm, 'y': yarn, 'z': zebra,
 }
 

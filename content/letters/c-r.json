@@ -18,14 +18,14 @@
   ],
   "firsts": [
     { "word": "cow", "choices": ["r", "f", "c"] },
-    { "word": "ring", "choices": ["f", "r", "c"] },
+    { "word": "ring", "choices": ["f", "r", "s"] },
     { "word": "dog", "choices": ["m", "c", "d"] },
     { "word": "robot", "choices": ["s", "c", "r"] },
     { "word": "cup", "choices": ["c", "r", "d"] }
   ],
   "makes": [
     { "word": "run", "at": 0, "line": "Drag the r to the start." },
-    { "word": "cut", "at": 0, "line": "Drag the c to the start." }
+    { "word": "can", "at": 0, "line": "Drag the c to the start." }
   ],
   "read": [{ "word": "cat", "pictures": ["rat", "cat", "cap"] }]
 }

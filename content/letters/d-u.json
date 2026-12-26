@@ -18,7 +18,7 @@
     { "letter": "d", "choices": ["d", "i", "u"] }
   ],
   "firsts": [
-    { "word": "duck", "choices": ["f", "d", "u"] },
+    { "word": "duck", "choices": ["h", "d", "m"] },
     { "word": "umbrella", "choices": ["d", "s", "u"] },
     { "word": "hat", "choices": ["h", "o", "d"] },
     { "word": "desk", "choices": ["d", "m", "u"] },

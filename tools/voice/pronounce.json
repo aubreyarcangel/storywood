@@ -693,6 +693,7 @@
     "This is a. It says aaa, as in cat.": "This is [a](/ˈA/). It says {a}, as in cat.",
     "This is the letter s. It says sss, as in snake.": "This is the letter [s](/ˈɛs/). It says {s}, as in snake.",
     "What sound does sock start with? Tap the letter.": "What sound [does](/dˈʌz/) sock start with? Tap the letter.",
+    "What sound does pig start with? Tap the letter.": "What sound [does](/dˈʌz/) pig start with? Tap the letter.",
     "What sound does tent start with? Tap the letter.": "What sound [does](/dˈʌz/) tent start with? Tap the letter.",
     "What sound does moon start with? Tap the letter.": "What sound [does](/dˈʌz/) moon start with? Tap the letter.",
     "What sound does seal start with? Tap the letter.": "What sound [does](/dˈʌz/) seal start with? Tap the letter.",
@@ -728,7 +729,7 @@
     "This is the letter f. It says fff, as in fox.": "This is the letter [f](/ˈɛf/). It says {f}, as in fox.",
     "This is the letter g. It says g, as in goat.": "This is the letter [g](/ʤˈi/). It says {g}, as in goat.",
     "This is the letter h. It says h, as in horse.": "This is the letter [h](/ˈAʧ/). It says {h}, as in horse.",
-    "This is the letter i. It says ih, as in iguana.": "This is the letter [i](/ˈI/). It says {i}, as in [iguana](/ɪɡwˈɑnə/).",
+    "This is the letter i. It says ih, as in inchworm.": "This is the letter [i](/ˈI/). It says {i}, as in [inchworm](/ˈɪnʧwˌɜɹm/).",
     "This is the letter j. It says j, as in jellyfish.": "This is the letter [j](/ʤˈA/). It says {j}, as in jellyfish.",
     "This is the letter k. It says k, as in kangaroo.": "This is the letter [k](/kˈA/). It says {k}, as in kangaroo.",
     "This is the letter l. It says lll, as in lamb.": "This is the letter [l](/ˈɛl/). It says {l}, as in lamb.",
@@ -1907,8 +1908,10 @@
       "held_vowel": 0.45
     },
     "h-u-t": {
-      "slow": 0.6,
-      "after": "ðə wˈɜɹd ɪz "
+      "speed": 0.9,
+      "vowel": "ʌ",
+      "lower": 1.12,
+      "held_vowel": 0.14
     },
     "k-e-l-p": {
       "speed": 0.75,
@@ -3029,6 +3032,7 @@
     "s-l-ee-p-uh-l-ee": {"speed": 0.75, "held_vowel": 0.24, "lower": 1.0, "uh": "ᵻ"},
     "s-t-e-p-s": {"speed": 0.9, "held_vowel": 0.2, "lower": 1.1, "vowel": "ɛ"},
     "w-igh-d-uh-s-t": {"speed": 0.75, "held_vowel": 0.24, "lower": 1.0, "uh": "ə"},
-    "y-e-t": {"slow": 0.55}
+    "y-e-t": {"slow": 0.55},
+    "j-e-t": {"speed": 0.75, "held_vowel": 0.3, "lower": 1.2, "vowel": "ɛ"}
   }
 }

@@ -18,7 +18,7 @@
     { "letter": "j", "choices": ["w", "p", "j"] }
   ],
   "firsts": [
-    { "word": "jar", "choices": ["c", "j", "w"] },
+    { "word": "jar", "choices": ["e", "j", "n"] },
     { "word": "watch", "choices": ["j", "h", "w"] },
     { "word": "hen", "choices": ["a", "h", "j"] },
     { "word": "jelly", "choices": ["j", "t", "w"] },

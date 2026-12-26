@@ -20,7 +20,7 @@
   "firsts": [
     { "word": "yarn", "choices": ["p", "y", "z"] },
     { "word": "zebra", "choices": ["z", "y", "m"] },
-    { "word": "lemon", "choices": ["l", "s", "y"] },
+    { "word": "lemon", "choices": ["l", "p", "y"] },
     { "word": "ring", "choices": ["i", "y", "r"] },
     { "word": "hen", "choices": ["y", "h", "s"] }
   ],
