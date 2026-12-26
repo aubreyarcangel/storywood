@@ -57,3 +57,20 @@ it('waits until everything being said is here', async () => {
   second()
   expect(asked()).toEqual(['a'])
 })
+
+it('keeps an old copy that a new screen asks for, however many come after it', async () => {
+  const { fetchAhead, readiest } = await import('./ready')
+  const answerAll = async () => {
+    for (let round = 0; round < 40; round++) {
+      for (const answer of answers.values()) answer()
+      await settle()
+    }
+  }
+  fetchAhead(['listen', ...Array.from({ length: 99 }, (_, i) => `old ${i}`)])
+  await answerAll()
+  fetchAhead(['listen', 'new 1', 'new 2'])
+  await answerAll()
+  expect(readiest('new 2')).toMatch(/^blob:/)
+  expect(readiest('listen')).toMatch(/^blob:/)
+  expect(readiest('old 0')).toBe('old 0')
+})

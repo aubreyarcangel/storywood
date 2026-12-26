@@ -19,6 +19,8 @@ export const getReady = (speech: readonly Speech[]): void => fetchAhead(speech.f
 
 /** The same, by the addresses of the recordings. */
 export function fetchAhead(urls: readonly string[]): void {
+  // What a screen asks for again is kept as if it had just come, or the new copies could push it out.
+  for (const url of urls) if (copies.has(url)) readiest(url)
   const wanted = urls.filter((url) => !copies.has(url) && !fetching.has(url))
   // What this screen asks for comes before what is left from the one before.
   waiting = [...new Set([...wanted, ...waiting])].slice(0, KEEP)

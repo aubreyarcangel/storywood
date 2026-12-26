@@ -3,6 +3,7 @@ import type { Route } from '../app/route'
 import type { ClearingId, Pattern, PatternId } from '../content/types'
 import { type Day, type ReadingRecord, hasMet, type PatternView, viewPattern } from '../record'
 import { BackToWood } from '../ui/BackToWood'
+import { useReady } from '../ui/useReady'
 import { placeNames } from '../content/lines'
 import { sayLine, sayWord } from '../voice/speech'
 import { hush, say } from '../voice/voice'
@@ -34,6 +35,9 @@ interface ClearingProps {
 /** How each nest looked when a child last saw it. */
 const lastSeen: LastSeen<Nest> = new Map()
 
+/** What the first tap on a nest says. */
+const nameOf = (pattern: Pattern) => [sayLine(pattern.spokenName), sayWord(pattern.example)]
+
 type Nest = Pick<PatternView, 'creature' | 'flowers'>
 
 /** Inside one clearing: a nest for each pattern, and the pond for sentences. The first tap on a nest says its name, for a child who cannot
@@ -54,7 +58,7 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, p
       return
     }
     setChosen(pattern.id)
-    void say(sayLine(pattern.spokenName), sayWord(pattern.example))
+    void say(...nameOf(pattern))
   }
 
   // The pond opens on the pattern whose sentence the pointer suggests, or the newest one here that the child has met.
@@ -62,6 +66,7 @@ export function Clearing({ clearing, patterns, lilies, childId, record, today, p
   const home = suggested ?? patterns.filter(({ id }) => hasMet(record, id)).at(-1) ?? patterns[0]
   const nestAt = pointer?.in === clearing ? patterns.findIndex(({ id }) => id === pointer.by) : -1
   const nest = patterns[nestAt]
+  useReady(nest ? nameOf(nest) : [])
   const top = WAY_OUT_REACHES * pixel
   // When the suggestion is somewhere else, it points at the way out.
   const at =

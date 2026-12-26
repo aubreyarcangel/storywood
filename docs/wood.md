@@ -52,7 +52,7 @@ checks were already there, so now a flower shows for them (the owner chose this 
 - They ask for nothing extra: the same checks come on the same days, and reading can stand in for a check as it always could.
 - After a check the child is back in the clearing, and sees the flower open there. After a story or a mix it opens the next time they walk in. If the app was closed in
   between, it is simply there. Nothing says it is coming, and nobody is told to come back for it.
-- The first is on the right of the nest. The pointer comes from above, so it hides none, also on the very day a check is due.
+- The first is on the right of the nest. The pointer comes from above, so it hides none on the nest it points at, also on the very day a check is due. On a phone it can cover one on a clearing next door, in the whole wood.
 - A flower is never taken away. Nothing counts them.
 - They show in the whole wood and in the word book too.
 

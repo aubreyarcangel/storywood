@@ -5,6 +5,7 @@ import { letterCatalog, soundOfLetter } from '../content/letters'
 import { buttons } from '../content/lines'
 import type { Day, ReadingRecord } from '../record'
 import { saySound } from '../voice/speech'
+import { useReady } from '../ui/useReady'
 import { hush, say } from '../voice/voice'
 import { ARCH, HEIGHT, insideClearing, WAY_OUT_REACHES } from '../wood/layout'
 import { Pointer } from '../wood/Pointer'
@@ -23,6 +24,9 @@ interface GardenProps {
   onGo: (route: Route) => void
 }
 
+/** What the first tap on a nest says. */
+const soundsIn = (letters: readonly string[]) => letters.map((letter) => saySound(soundOfLetter(letter)))
+
 /** The letter garden: a nest for every two letters, and the arch to the wood. The first tap on a nest says its letters' sounds, and the next one opens it. */
 export function Garden({ childId, record, today, onGo }: GardenProps) {
   const width = useWidth()
@@ -40,7 +44,7 @@ export function Garden({ childId, record, today, onGo }: GardenProps) {
       return
     }
     setChosen(id)
-    void say(...letters.map((letter) => saySound(soundOfLetter(letter))))
+    void say(...soundsIn(letters))
   }
 
   // As tall as the pond's room, and in the middle of it. The arch reaches further above its place than below.
@@ -48,6 +52,7 @@ export function Garden({ childId, record, today, onGo }: GardenProps) {
   const archAt = { x: pond.x, y: pond.y + (ARCH.top - ARCH.height / 2) * archSize }
   const pointer = gardenPointer(record, letterCatalog, today)
   const nestAt = pointer?.by === 'nest' ? letterNests.findIndex(({ id }) => id === pointer.id) : -1
+  useReady(soundsIn(letterNests[nestAt]?.letters ?? []))
   const next = letterNests[nestAt]
   const target = next?.id ?? 'arch'
   const at = next ? pointAtNest(places, nestAt, size, creatureTop(next.id, stages.get(next.id)!), top) : pointer && pointAtWayToWood({ ...archAt, size: archSize })

@@ -4,7 +4,8 @@ import { celebrate } from '../../ui/celebrate'
 import { HearButton } from '../../ui/HearButton'
 import { Tile } from '../../ui/Tile'
 import { usePrompt } from '../../ui/usePrompt'
-import { useSoundOut } from '../../ui/useSoundOut'
+import { useReady } from '../../ui/useReady'
+import { soundsOf, useSoundOut } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 
 /** The child puts the new letter into a word, and hears it sounded out. There is no wrong answer here. */
@@ -12,6 +13,7 @@ export function FillStep({ word, at, line, onDone }: LetterLesson['makes'][numbe
   const [made, setMade] = useState(false)
   const board = useRef<HTMLDivElement>(null)
   const { heard, unheard, ask } = usePrompt([sayLine(line)], made)
+  useReady(soundsOf(word))
   const { sounding, soundOut } = useSoundOut()
   const letter = word.text[at]!
 

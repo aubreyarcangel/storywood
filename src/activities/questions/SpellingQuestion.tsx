@@ -14,7 +14,7 @@ import { sayHalf, soundsOfHalf } from './half'
 import { sayYes } from './sayYes'
 import { isSpelled, litTile, startSpelling, tryTile } from './spelling'
 import type { QuestionProps } from './types'
-import { whyNot } from './whyNot'
+import { whyNot, whyNotEver } from './whyNot'
 
 interface Props extends QuestionProps {
   spelling: SpellingWord
@@ -40,7 +40,7 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
   const half = halves?.[onSecond ? 1 : 0]
   const askHalf = half ? [sayLine(onSecond ? beatLines.next : beatLines.first), ...sayHalf(half)] : []
   const { heard, unheard, ask, sayLater, dropLater } = usePrompt([sayLine(line('spellAsk', word))], spelled, undefined, askHalf)
-  useReady([sayLine(line('yes', word)), sayLine(line('listen')), ...(halves ? [sayLine(beatLines.next), ...sayHalf(halves[1])] : [])])
+  useReady([sayLine(line('yes', word)), sayLine(line('listen')), ...(halves ? [sayLine(beatLines.next), ...sayHalf(halves[1])] : []), ...(pattern ? whyNotEver(pattern, tiles) : []), ...soundsOf(word)])
 
   async function choose(tile: number) {
     if (!heard || spelled) return

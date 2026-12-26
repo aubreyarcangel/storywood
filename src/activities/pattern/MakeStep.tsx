@@ -46,6 +46,7 @@ function ChangeScreen({ says, move, content, onDone }: ChangeProps) {
   const [changed, setChanged] = useState(false)
   // Asked again after the change, it is only what is still to do.
   const { heard, unheard, ask } = usePrompt(changed ? [sayLine(line('chainAsk', move.word))] : says, false)
+  useReady([sayLine(content.first)])
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} />

@@ -12,7 +12,7 @@ import { chainMove, takesAway } from './chainMove'
 import { sayYes } from './sayYes'
 import { SqueezeQuestion } from './SqueezeQuestion'
 import type { QuestionProps } from './types'
-import { whyNot, whyStays } from './whyNot'
+import { whyNot, whyNotEver, whyStays } from './whyNot'
 
 interface Props extends QuestionProps {
   from: Word
@@ -37,7 +37,7 @@ function OneMove({ from, step, pattern, onAnswer, onSolved, onDone }: Props) {
   const board = useRef<HTMLDivElement>(null)
   const [made, setMade] = useState(false)
   const { heard, unheard, ask } = usePrompt([sayLine(line('chainAsk', word))], made)
-  useReady([sayLine(line('yes', word)), sayLine(line('listen'))])
+  useReady([sayLine(line('yes', word)), sayLine(line('listen')), ...(decoy === null ? whyStays(pattern) : whyNotEver(pattern, [decoy])), ...soundsOf(word)])
 
   /** `choice` names the tile or place, so a wrong one can be shown. */
   async function choose(choice: string, right: boolean) {
