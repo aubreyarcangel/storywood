@@ -4,6 +4,7 @@ import type { ChainStep, Pattern, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { Tile } from '../../ui/Tile'
 import { usePrompt } from '../../ui/usePrompt'
+import { useReady } from '../../ui/useReady'
 import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
@@ -27,6 +28,7 @@ export function ChainQuestion({ from, step, pattern, onAnswer, onSolved, onDone 
   const board = useRef<HTMLDivElement>(null)
   const [made, setMade] = useState(false)
   const { heard, unheard, ask } = usePrompt([sayLine(line('chainAsk', word))], made)
+  useReady([sayLine(line('yes', word)), sayLine(line('listen'))])
 
   /** `choice` names the tile or place, so a wrong one can be shown. */
   async function choose(choice: string, right: boolean) {

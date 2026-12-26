@@ -5,6 +5,7 @@ import type { Sentence } from '../../content/types'
 import { NextButton } from '../../ui/NextButton'
 import { Tile } from '../../ui/Tile'
 import { usePrompt } from '../../ui/usePrompt'
+import { useReady } from '../../ui/useReady'
 import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
@@ -32,6 +33,7 @@ export function BuildSentence({ sentence, extra, onAnswer, onNext, onSilly }: Pr
   const [failed, setFailed] = useState(false)
   const { phase, board, tiles } = build
   usePrompt([sayLine(buildLines.makeIt)], phase === 'done')
+  useReady([sentence.text, buildLines.lookAtPicture].map(sayLine))
 
   function play(action: BuildAction) {
     const before = latest.current

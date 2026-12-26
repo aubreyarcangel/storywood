@@ -6,6 +6,7 @@ import { hasMet, type ReadingRecord } from '../../record'
 import { NextButton } from '../../ui/NextButton'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { useAskAgain } from '../../ui/useAskAgain'
+import { useReady } from '../../ui/useReady'
 import { sayLine, sayWord, type Speech } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { sentenceLines as lines } from '../../content/lines'
@@ -55,6 +56,8 @@ export function SillySentence({ pieces, record, first = '', endsSet = false, onD
   const showing = asking ?? 'finished'
   useEffect(() => void say(sayLine(lines.who)), [])
   useAskAgain(() => say(sayLine(questionFor(asking ?? 'who', silly))), asking === undefined)
+
+  useReady(asking ? options.map(({ word }) => sayWord(word)) : [])
 
   function ask(blank: Blank, from: Silly, ...before: readonly Speech[]) {
     setAsking(blank)

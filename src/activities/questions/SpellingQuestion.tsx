@@ -6,6 +6,7 @@ import { HearButton } from '../../ui/HearButton'
 import { NextButton } from '../../ui/NextButton'
 import { Tile } from '../../ui/Tile'
 import { usePrompt } from '../../ui/usePrompt'
+import { useReady } from '../../ui/useReady'
 import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
@@ -27,6 +28,7 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
   const board = useRef<HTMLDivElement>(null)
   const spelled = isSpelled(spelling)
   const { heard, unheard, ask } = usePrompt([sayLine(line('spellAsk', word))], spelled)
+  useReady([sayLine(line('yes', word)), sayLine(line('listen'))])
 
   async function choose(tile: number) {
     if (!heard || spelled) return

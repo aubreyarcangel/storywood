@@ -4,6 +4,7 @@ import { halvesOf, placesToTry, type Half } from '../../content/split'
 import type { SplitWord } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { usePrompt } from '../../ui/usePrompt'
+import { useReady } from '../../ui/useReady'
 import { useWobble } from '../../ui/useWobble'
 import { sayBeat, sayLine, saySound, sayWord, type Speech } from '../../voice/speech'
 import { canSay, say, type Heard } from '../../voice/voice'
@@ -24,6 +25,7 @@ export function SplitQuestion({ split: { word, hint }, shown = false, onAnswer, 
   const [apart, setApart] = useState(false)
   const [sounding, setSounding] = useState<Half | null>(null)
   const { heard, unheard, ask } = usePrompt([...(shown ? [sayLine(splittingLines.first)] : []), sayWord(word), sayLine(splittingLines.ask)], apart)
+  useReady([...halves.flatMap(speechOf), sayLine(line('yes', word)), sayLine(hint)])
 
   /** Lights each side as it is said. */
   async function sayHalves(): Promise<Heard> {

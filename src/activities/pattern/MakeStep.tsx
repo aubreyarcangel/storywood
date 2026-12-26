@@ -4,6 +4,7 @@ import { partsTaught } from '../../content/uses'
 import { HearButton } from '../../ui/HearButton'
 import { Tile } from '../../ui/Tile'
 import { usePrompt } from '../../ui/usePrompt'
+import { useReady } from '../../ui/useReady'
 import { makeTurns, type Turn } from './makeTurns'
 
 interface Props {
@@ -18,6 +19,7 @@ export function MakeStep({ pattern, makes, onMade, onDone }: Props) {
   const [turns] = useState(() => makeTurns(makes, pattern))
   const [at, setAt] = useState(0)
   const turn = turns[at]
+  useReady(turns[at + 1]?.says ?? [])
   if (!turn) return null
   function finishTurn({ does, make }: Turn) {
     if (does === 'put') onMade(make.word)

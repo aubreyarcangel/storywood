@@ -6,7 +6,8 @@ import { HearButton } from '../../ui/HearButton'
 import { NextButton } from '../../ui/NextButton'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { usePrompt } from '../../ui/usePrompt'
-import type { FirstTry } from '../../ui/useSoundOut'
+import { useReady } from '../../ui/useReady'
+import { soundsOf, type FirstTry } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 
 interface Props {
@@ -47,6 +48,12 @@ interface HearEveryWordProps {
 function HearEveryWord({ says, words, lit, onDone, children }: HearEveryWordProps) {
   const [tapped, setTapped] = useState<ReadonlySet<string>>(new Set())
   const { unheard, ask } = usePrompt(says.map(sayLine), tapped.size === words.length)
+  useReady(
+    words.flatMap(({ word, firstTry }) => [
+      ...(firstTry ? [...soundsOf({ ...word, parts: word.parts.map((part, i) => ({ ...part, sound: firstTry.sounds[i]! })) }), sayLine(firstTry.line)] : []),
+      ...soundsOf(word),
+    ]),
+  )
   const letters = words.reduce((sum, { word }) => sum + word.text.length, 0)
 
   return (
