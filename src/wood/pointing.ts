@@ -99,14 +99,16 @@ export function pointAtMix(wood: Wood): Pointer {
 
 /**
  * Points at the arch to the letter garden from above. On a tall screen a clearing may be close above it. Then it points from the side, or, where
- * the tiles of the mix are there, its tip reaches over the arch's flowers.
+ * the tiles of the mix or the edge of the screen are too near for that, its tip reaches over the arch's flowers.
  */
 export function pointAtArch({ x, y, size }: Arch, wood: Wood): Pointer {
   const above = { x, y: y - ARCH.top * size - 10, size: isTall(wood.width) ? SMALLEST : 0.8, turn: 0 }
   const lowest = nestsOver(x, above.y - wood.radius * 0.35, above.size, wood) + POINTER.length * above.size
   if (above.y >= lowest) return above
-  if (wood.spots.has('mix')) return { ...above, y: lowest }
-  return { x: x + (ARCH.width / 2) * size + 6, y, size: 0.62, turn: 90 }
+  const beside = x + (ARCH.width / 2) * size + 6
+  const room = Math.min(0.62, (wood.width - beside) / POINTER.length)
+  if (wood.spots.has('mix') || room < SMALLEST) return { ...above, y: lowest }
+  return { x: beside, y, size: room, turn: 90 }
 }
 
 /** How far a nest's sign reaches below the nest's place, at size 1. */

@@ -265,6 +265,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Turning the iPad made the arrow travel and dip again, though nothing new was suggested | `e2e/app.spec.ts`, "the arrow dips when a screen opens, and not when the device is turned" |
 | On a phone, the arrows at the arch and at *Mix it up* covered a nest of the clearing above | `pointing.test.ts`, "off every nest" |
 | The lantern that marked where to start was small, and on a phone it stood in the corner, partly cut off, so the owner found it too subtle | `pointing.test.ts` holds the arrow's size and that all of it is on the screen |
+| On a very narrow screen, such as an iPad app beside another, most of the arrow at the arch was past the edge | `pointing.test.ts`, on "narrow beside another app" and "narrow phone" |
+| The test that turns the device looked for movement before the app had handled the turn, so it could pass with the mistake there | `e2e/app.spec.ts` counts every movement the arrow is given, and waits for the wood to be drawn again |
 | A double tap on the *abc* button turned the letters on and off again, and its test could not fail, because it began after the page had opened | `garden.spec.ts`, "taps everything twice" |
 | A new version never started for a child who opens the app in the letter garden | `updates.spec.ts` |
 | Going back in the browser opened the letter garden for a child who does not learn letters | `garden.spec.ts` |

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 import { arrived } from './arrived'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
@@ -179,16 +179,59 @@ test('the app opens and changes screens when the browser loses the messages a pa
   await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible()
 })
 
+/** Every way the arrow has been told to move since the page opened. */
+async function watchArrow(page: Page) {
+  await page.addInitScript(() => {
+    const moves: string[] = []
+    Object.assign(window, { arrowMoves: moves })
+    const animate = Element.prototype.animate
+    Element.prototype.animate = function (...how) {
+      if (this.closest('.pointer')) moves.push(this.matches('.pointer') ? 'travels' : 'dips')
+      return animate.apply(this, how)
+    }
+  })
+  return () => page.evaluate(() => (window as unknown as { arrowMoves: string[] }).arrowMoves.splice(0))
+}
+
 test('the arrow dips when a screen opens, and not when the device is turned', async ({ page }) => {
+  const newMoves = await watchArrow(page)
   await giveVoice(page)
   await addChild(page, 'Ada')
-  const moving = () => page.evaluate(() => document.getAnimations().filter(({ effect }) => (effect as KeyframeEffect).target?.closest('.pointer')).length)
-  await expect.poll(moving).toBeGreaterThan(0)
-  await expect.poll(moving).toBe(0)
-  const pointer = page.getByTestId('pointer')
-  const before = await pointer.boundingBox()
+  await expect(page.getByTestId('pointer')).toBeVisible()
+  expect(await newMoves()).toEqual(['dips'])
+  const wood = page.locator('.wood-deep')
+  const before = await wood.getAttribute('viewBox')
   const { width, height } = page.viewportSize()!
   await page.setViewportSize({ width: height, height: width })
-  await expect.poll(() => pointer.boundingBox()).not.toEqual(before)
-  expect(await moving()).toBe(0)
+  // The wood has been drawn again for the new shape, and the arrow with it.
+  await expect(wood).not.toHaveAttribute('viewBox', before!)
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
+  expect(await newMoves()).toEqual([])
+})
+
+test('the arrow travels only when the suggestion has changed for that child', async ({ page }) => {
+  const newMoves = await watchArrow(page)
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await expect(page.getByTestId('pointer')).toBeVisible()
+  expect(await newMoves()).toEqual(['dips'])
+  await arrived(page)
+  await page.getByRole('button', { name: 'Kindergarten' }).click()
+  await expect.poll(newMoves).toEqual(['travels', 'dips'])
+  // Another child's arrow starts afresh, though it points somewhere else.
+  await addChild(page, 'Ben')
+  await expect(page.getByTestId('pointer')).toBeVisible()
+  expect(await newMoves()).toEqual(['dips'])
+})
+
+test('the arrow stays still for a child whose device asks for less motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const newMoves = await watchArrow(page)
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await arrived(page)
+  await page.getByRole('button', { name: 'Kindergarten' }).click()
+  await expect(page.getByRole('button', { name: 'Kindergarten' })).toHaveAttribute('aria-pressed', 'false')
+  await expect(page.getByTestId('pointer')).toBeVisible()
+  expect(await newMoves()).toEqual([])
 })

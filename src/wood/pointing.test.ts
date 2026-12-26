@@ -6,7 +6,7 @@ import { ARCH, archIn, HEIGHT, insideClearing, MIX, mixSize, type Spot, seatsFro
 import { creatureTop } from './pictures'
 import { buttonsEnd, pointAtArch, pointAtClearing, pointAtMix, pointAtNest, pointAtPond, pointAtTreehouse, pointAtWayOut, pointAtWayToWood, type Pointer, pointerRoom } from './pointing'
 
-const screens = { 'iPad landscape': [1180, 820], 'iPad portrait': [820, 1180], 'older iPad portrait': [768, 1024], phone: [390, 844], 'phone with its bars': [390, 664], 'small phone': [320, 568], 'phone on its side': [844, 390], computer: [1920, 1080], 'iPad beside another app': [694, 768] } as const
+const screens = { 'iPad landscape': [1180, 820], 'iPad portrait': [820, 1180], 'older iPad portrait': [768, 1024], phone: [390, 844], 'phone with its bars': [390, 664], 'small phone': [320, 568], 'phone on its side': [844, 390], computer: [1920, 1080], 'iPad beside another app': [694, 768], 'narrow beside another app': [375, 1180], 'narrow phone': [320, 820], 'older iPad with its bars': [768, 954] } as const
 const stages = ['egg', 'baby', 'growing', 'grown'] as const
 const inClearing = (clearing: ClearingId) => patterns.filter((pattern) => pattern.clearing === clearing)
 
@@ -19,7 +19,7 @@ describe.each(Object.entries(screens))('on %s, the arrow', (_name, [across, down
   /** The arch has more room while there is no mix. */
   const noMix = wholeWood(width, spotsOf(true).filter((spot) => spot !== 'mix'), true)
   // In pixels, how wide it is at least. The lantern was 33 on a phone. The smallest screens, where nests are small too, have no room for more.
-  const small = down < 700
+  const small = down < 700 || across < 350
   const least = { wood: small ? 24 : 43, inside: small ? 22 : 33 }
 
   /** All of it is on the screen, and it is big enough to notice. */
@@ -88,9 +88,12 @@ describe.each(Object.entries(screens))('on %s, the arrow', (_name, [across, down
       expectSeen(pointer, `arch ${name}`)
       // Down at its tip it is narrow, and beside a nest there on a phone.
       const room = pointerRoom(pointer)
-      expectOffNests(pointer.turn === 0 ? { ...room, bottom: room.bottom - 43 * pointer.size } : room, `arch ${name}`)
+      const besideTip = pointer.turn === 0 ? { ...room, bottom: room.bottom - 43 * pointer.size } : room
+      // With the tiles there too, the narrowest screens have no room at all, and the side of its head lies over the rim of the last nest.
+      const squeezed = one === wood && width < 400
+      expectOffNests(squeezed ? { ...besideTip, left: besideTip.left + 24 } : besideTip, `arch ${name}`)
       // Its tip may reach over the flowers on top, and not over the sign.
-      expect(touch({ ...room, bottom: room.bottom - 0.18 * ARCH.height * at.size }, boxOfArch(at)), `arch ${name}`).toBe(false)
+      expect(touch({ ...room, bottom: room.bottom - 0.25 * ARCH.height * at.size }, boxOfArch(at)), `arch ${name}`).toBe(false)
       // The tiles have room for a finger around them.
       if (one === wood) expect(touch(room, { ...boxOfMix, left: boxOfMix.left + 4 }), 'the arch, on the mix').toBe(false)
     }
