@@ -5,14 +5,14 @@ import { giveVoice } from './fakeVoice'
 const board = (page: Page) => page.locator('[data-drop]')
 const boxOf = async (what: Locator) => (await what.boundingBox())!
 
-/** Picks a tile up by its middle, or by its right edge as a child often does, and lets go with its middle here. */
-async function dragTo(page: Page, tile: Locator, to: { x: number; y: number }, byEdge = false) {
+/** Picks a tile up by its middle, or by an edge as a child often does, and lets go with its middle here. */
+async function dragTo(page: Page, tile: Locator, to: { x: number; y: number }, edge?: 'right' | 'top') {
   const box = await boxOf(tile)
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
-  const held = byEdge ? box.width / 2 - 4 : 0
-  await page.mouse.move(x + held, y)
+  const held = { x: edge === 'right' ? box.width / 2 - 4 : 0, y: edge === 'top' ? 4 - box.height / 2 : 0 }
+  await page.mouse.move(x + held.x, y + held.y)
   await page.mouse.down()
-  await page.mouse.move(to.x + held, to.y, { steps: 5 })
+  await page.mouse.move(to.x + held.x, to.y + held.y, { steps: 5 })
   await page.mouse.up()
 }
 
@@ -35,7 +35,7 @@ test('a letter dropped while the voice is talking waits in the space, and counts
   const voice = await openTalking(page, 'o_e')
   const tile = page.locator('.tile')
   const slot = page.locator('.slot[data-next]')
-  await dragTo(page, tile, await middle(slot), true)
+  await dragTo(page, tile, await middle(slot), 'right')
   await expect(tile).toHaveAttribute('data-waiting')
   const [rests, space] = [await middle(tile), await middle(slot)]
   expect(Math.hypot(rests.x - space.x, rests.y - space.y)).toBeLessThan(2)
@@ -71,9 +71,10 @@ test('only the last of two letters dropped while the voice is talking counts', a
   await expect(page.locator('.tile[data-waiting]')).toHaveCount(1)
   expect((await middle(tiles.nth(0))).y).toBeCloseTo(home.y, 0)
   await voice.hold(false)
-  // The ending came too soon, so it is back and the p is still to do.
+  // The ending counted, too soon, so it is back and the p is still to do.
   await expect(page.locator('.tile[data-waiting]')).toHaveCount(0)
   await expect(page.locator('[data-two-moves]')).toHaveAttribute('aria-label', 'hop')
+  await expect(tiles.nth(1)).toHaveAttribute('data-bounced')
   await expect(tiles.nth(0)).toHaveAttribute('data-hinted')
 })
 
@@ -95,9 +96,40 @@ test('a letter held by its edge comes off the board', async ({ page }) => {
   const voice = await openTalking(page, 'nt')
   const letter = page.locator('.squeezes').getByRole('button', { name: 'o', exact: true })
   const on = await boxOf(board(page))
-  await dragTo(page, letter, { x: (await middle(letter)).x, y: on.y + on.height + 30 }, true)
+  // The finger is still on the board, and most of the letter is not.
+  await dragTo(page, letter, { x: (await middle(letter)).x, y: on.y + on.height + 6 }, 'top')
   await expect(letter).toHaveAttribute('data-waiting')
   await expect(board(page)).toHaveAccessibleName('is not')
   await voice.hold(false)
   await expect(board(page)).toHaveAccessibleName('do not')
+})
+
+test('a waiting letter counts once when the voice stops under a resting finger, and still waits after a lost touch', async ({ page }) => {
+  const voice = await openTalking(page, 'dbl')
+  const ending = page.locator('.tile').filter({ hasText: /^ing$/ })
+  await dragTo(page, ending, await middle(board(page)))
+  await expect(ending).toHaveAttribute('data-waiting')
+
+  // The iPad can take a touch away, as when it locks.
+  const { x, y } = await middle(ending)
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await ending.dispatchEvent('pointercancel')
+  await page.mouse.up()
+  await expect(ending).toHaveAttribute('data-waiting')
+
+  await page.mouse.down()
+  await voice.hold(false)
+  await expect(ending).not.toHaveAttribute('data-waiting')
+  await expect(ending).toHaveAttribute('data-bounced')
+  // The iPad gives the click to the letter that the finger went down on, wherever that is by now.
+  await page.mouse.up()
+  await expect(page.locator('[data-two-moves]')).toHaveAttribute('aria-label', 'hop')
+  // Tapped again it is a new try. By the time that is answered, a second answer to the first would have been heard too.
+  await ending.click()
+  const early = async () => (await voice.spoken()).filter((line) => line === 'First, double the last letter.').length
+  await expect.poll(early).toBeGreaterThan(1)
+  await page.locator('.tile').filter({ hasText: /^p$/ }).click()
+  await expect(page.locator('[data-two-moves]')).toHaveAttribute('aria-label', 'hopp')
+  expect(await early()).toBe(2)
 })

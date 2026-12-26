@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { comesOffBoard, landsOn } from './drop'
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
+import { comesOffBoard, landsOn, type Point } from './drop'
 import { useWobble } from './useWobble'
 
 interface Props {
@@ -22,32 +22,32 @@ interface Props {
 /** A finger that has moved this far, in pixels, is dragging and not tapping. */
 export const DRAG_STARTS_AT = 8
 
-interface Offset {
-  x: number
-  y: number
-}
-
-/** Sends the tile that waits on the board back to its place. Only one waits at a time, the last one dropped. */
+/** Sends the waiting tile back to its place. Only one waits at a time, the last one dropped. */
 let sendBack: (() => void) | undefined
 
 /** A wooden letter. A child can tap it, or drag it onto the element marked `data-drop`, or off it. */
 export function Tile({ letters, onChoose, ready, wrong = false, bounced = 0, hinted = false, gone = false, comesOff = false }: Props) {
   /** Where the finger went down, and how far from its place the tile was then. */
-  const from = useRef<{ finger: Offset; tile: Offset } | null>(null)
+  const from = useRef<{ finger: Point; offset: Point } | null>(null)
   const dragged = useRef(false)
-  const [offset, setOffset] = useState<Offset | null>(null)
+  const [offset, setOffset] = useState<Point | null>(null)
   const [waiting, setWaiting] = useState(false)
   const tile = useWobble(bounced)
+
+  const goBack = useCallback(() => {
+    from.current = null
+    setOffset(null)
+    setWaiting(false)
+  }, [])
 
   useEffect(() => {
     if (!waiting) return
     if (ready) {
+      // A finger that rests on it now has nothing left to choose when it lifts.
+      if (from.current) dragged.current = true
       goBack()
       onChoose()
-      return
     }
-    sendBack?.()
-    sendBack = goBack
     return () => {
       if (sendBack === goBack) sendBack = undefined
     }
@@ -58,20 +58,20 @@ export function Tile({ letters, onChoose, ready, wrong = false, bounced = 0, hin
   function press(event: PointerEvent<HTMLButtonElement>) {
     if (!event.isPrimary || event.button !== 0) return
     dragged.current = false
-    from.current = { finger: { x: event.clientX, y: event.clientY }, tile: offset ?? { x: 0, y: 0 } }
+    from.current = { finger: { x: event.clientX, y: event.clientY }, offset: offset ?? { x: 0, y: 0 } }
     event.currentTarget.setPointerCapture(event.pointerId)
   }
 
   function move(event: PointerEvent) {
     if (!from.current) return
-    const { finger, tile } = from.current
+    const { finger, offset: before } = from.current
     const x = event.clientX - finger.x
     const y = event.clientY - finger.y
     if (!dragged.current && Math.hypot(x, y) < DRAG_STARTS_AT) return
     dragged.current = true
     // Picked up again, it no longer waits.
     setWaiting(false)
-    setOffset({ x: tile.x + x, y: tile.y + y })
+    setOffset({ x: before.x + x, y: before.y + y })
   }
 
   function release(event: PointerEvent<HTMLButtonElement>) {
@@ -80,6 +80,8 @@ export function Tile({ letters, onChoose, ready, wrong = false, bounced = 0, hin
     if (!wasDragged) return
     const landed = whereItLands(event, offset ?? { x: 0, y: 0 }, comesOff)
     if (landed && !ready) {
+      if (sendBack !== goBack) sendBack?.()
+      sendBack = goBack
       setOffset(landed)
       setWaiting(true)
       return
@@ -88,10 +90,10 @@ export function Tile({ letters, onChoose, ready, wrong = false, bounced = 0, hin
     if (landed) onChoose()
   }
 
-  function goBack() {
-    from.current = null
-    setOffset(null)
-    setWaiting(false)
+  /** The iPad took the touch away. A tile that waits, and was only touched, goes on waiting. */
+  function cancel() {
+    if (dragged.current) goBack()
+    else from.current = null
   }
 
   return (
@@ -110,7 +112,7 @@ export function Tile({ letters, onChoose, ready, wrong = false, bounced = 0, hin
       onPointerDown={press}
       onPointerMove={move}
       onPointerUp={release}
-      onPointerCancel={goBack}
+      onPointerCancel={cancel}
       // A drag ends in a click too, and has already been dealt with.
       onClick={() => {
         if (!dragged.current) onChoose()
@@ -123,7 +125,7 @@ export function Tile({ letters, onChoose, ready, wrong = false, bounced = 0, hin
 }
 
 /** How far from its place the tile comes to rest, or nothing if it goes back. One that is put on the board rests over the empty place. */
-function whereItLands({ clientX, clientY, currentTarget }: PointerEvent<HTMLButtonElement>, offset: Offset, comesOff: boolean): Offset | undefined {
+function whereItLands({ clientX, clientY, currentTarget }: PointerEvent<HTMLButtonElement>, offset: Point, comesOff: boolean): Point | undefined {
   const onto = document.querySelector('[data-drop]')
   if (!onto) return undefined
   const [tile, board] = [currentTarget.getBoundingClientRect(), onto.getBoundingClientRect()]

@@ -16,7 +16,7 @@ it('takes a tile that covers the end of the board, though the finger is past it'
 })
 
 it.each([
-  ['below', moved(0, -30)],
+  ['below', moved(0, -40)],
   ['above', box(450, 0, 100, 100)],
   ['left', box(100, 210, 100, 100)],
   ['right', box(800, 210, 100, 100)],
@@ -25,7 +25,7 @@ it.each([
 })
 
 it.each([
-  ['hardly left its place', moved(0, -15)],
+  ['hardly left its place', moved(0, -30)],
   ['went sideways', moved(200, 0)],
   ['went down', moved(0, 80)],
   ['went far past the board', box(900, 210, 100, 100)],
@@ -38,4 +38,14 @@ it('takes a letter off once the finger or most of the letter is off the board', 
   expect(off(330, 220, { x: 380, y: 300 })).toBe(false)
   expect(off(330, 280, { x: 370, y: 310 })).toBe(true)
   expect(off(330, 240, { x: 370, y: 330 })).toBe(true)
+})
+
+it('sends back a tile that was only nudged where the tray all but touches the board', () => {
+  const close = box(450, board.bottom + 8, 100, 100)
+  const up = (y: number) => {
+    const tile = box(450, close.top - y, 100, 100)
+    return landsOn({ finger: { x: 500, y: tile.bottom - 5 }, tile, home: close, board })
+  }
+  expect(up(35)).toBe(false)
+  expect(up(45)).toBe(true)
 })
