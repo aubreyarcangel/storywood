@@ -20,7 +20,7 @@ One wood that a child wanders through, three activities, and one reading record 
 
 ## The activities
 
-**Pattern.** Spell Book's order, with three additions from `docs/research/pattern-lesson.md`, marked *new*:
+**Pattern.** Spell Book's order, with additions marked *new*. Three are from `docs/research/pattern-lesson.md`; the last has its own reason, given there:
 
 1. *New:* a very short warm-up on earlier patterns.
 2. Lesson. The child drags in the letters that make the pattern (the e that turns *hop* into *hope*), hears the rule, and in most lessons takes them
@@ -32,6 +32,9 @@ One wood that a child wanders through, three activities, and one reading record 
 7. Spell with chunky wooden letter tiles. A long word that the lesson splits is spelled one beat at a time.
 8. Words that break the rule (*come*, *love*), where there are some. The child taps to hear them, and nothing is asked.
 9. *New:* read one sentence that uses the pattern.
+10. *New, in the lesson on sh for now:* a small button at the end shows three of the lesson's words, large, to read to someone. It is easy to skip, a tap on a word
+    helps, and nothing is asked, scored or saved. The earlier games had nothing like it. The evidence is thin: in a review of one phonics game, GraphoGame, studies
+    with a lot of adult support did better ([as reported here](https://www.frontiersin.org/articles/10.3389/feduc.2020.00132)), which does not prove the adults caused it. (Read through a tool that summarizes pages.) The owner tries it here before other lessons get it (2026-12-26).
 
 A wrong answer is told why, in kind words, and never called wrong: what the word tapped says ("It has no magic e, so the o says ah"), or the sound
 of the letter chosen. Spell Book does the same.

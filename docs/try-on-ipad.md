@@ -21,6 +21,7 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | On the grown-ups page, save a backup and restore it | Bring back the same children and progress | Never |
 | On the grown-ups page, print one reading sheet | Fit on the page, with nothing cut off | Never |
 | Open a lesson and tap everything twice, fast | Move on one step at a time, and never skip a question | Never |
+| Finish the lesson on sh, tap Read to someone twice, fast, and then tap *shop* and *shell* | Show three words and stay there. Each word starts at once, with its letters lighting | Never |
 | Lock the iPad in the middle of a question, then unlock it | Ask the question again | 2026-12-23: works |
 | In the treehouse, open a book from the shelf, tap "Read it to me", and turn the page | Open at its first picture, read that page, and stop when the page turns | Never |
 | Read a story to the end | Show every picture, and a picture on every answer | 2026-12-23: pictures show |

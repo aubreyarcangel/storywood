@@ -1,0 +1,11 @@
+{
+  "approval": "approved",
+  "note": "How a grown-up can help, on the page for grown-ups. A child may look too, so it only says kind things. The live site has it only while this is approved.",
+  "title": "How to help",
+  "tips": [
+    { "do": "Listen for a few minutes, on most days.", "how": "A story or one reading sheet is plenty." },
+    { "do": "Give them time with a hard word.", "how": "Count to five in your head. Then sound it out together." },
+    { "do": "Start with “Good to practice.”", "how": "Play one of those lessons again, then read its sheet together." },
+    { "do": "Stop while it is still fun.", "how": "They keep everything they have learned." }
+  ]
+}

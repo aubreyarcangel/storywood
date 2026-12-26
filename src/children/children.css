@@ -153,6 +153,16 @@ div.another-child {
   white-space: nowrap;
 }
 
+.grown-ups .helping {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.helping strong {
+  display: block;
+}
+
 .saving-notice {
   max-width: 42rem;
   margin: 0;

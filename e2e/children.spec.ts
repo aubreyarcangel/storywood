@@ -156,7 +156,7 @@ test('two children share a device, and a grown-up renames and removes one', asyn
   await expect(page.getByRole('button', { name: 'Remove Ben' })).toBeDisabled()
   await page.getByLabel('Type “remove”').fill('Remove')
   await page.getByRole('button', { name: 'Remove Ben' }).click()
-  await expect(page.getByRole('listitem')).toHaveCount(1)
+  await expect(page.locator('.children > li')).toHaveCount(1)
   expect((await savedChildren(page)).map((c: { name: string }) => c.name)).toEqual(['Ada B'])
 })
 
@@ -294,6 +294,7 @@ test('a grown-up sees what each child knows and what to practice', async ({ page
   await expect(lessons('Still learning')).toHaveText(['i pig', 'o pot', 'u cup', 'e bed', 'o_e rose', 'ou ow mouse'])
   await expect(child('Ada')).toContainText('Read so far: 1 story and 3 sentences.')
   await expect(child('Ben')).toContainText('Lessons will show here once they begin.')
+  await expect(page.locator('section').filter({ has: page.getByRole('heading', { name: 'How to help' }) }).getByRole('listitem')).toHaveCount(4)
   await expectReadable(page)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-grown-ups.png`, fullPage: true })

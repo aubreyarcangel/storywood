@@ -100,7 +100,7 @@ After changing `content/`, record what is new: `tools/voice/README.md`.
 | `src/voice/` | `say(sayWord(word))`, `saySound`, `sayLine`. `saySmoothly` sounds a word out in one stretch, and tells which sound has started. They answer whether the child heard it. `chime.ts` plays the note under it. `useReady` (in `src/ui/`) fetches what a tap on a screen will say, so that it starts at once. Use it where a screen has a few things to tap. Story pages and the word book have too many words, so there a word waits the first time, and in the wood only the nest the pointer is at is ready |
 | `src/activities/` | `pattern/`, `sentence/` and `story/`, `word-book/`, the `starting-check/`, `letter-check/` for a child who does not read yet, `check/` for the later checks and `mix/` for mixed questions, `letters/` for lessons on two letters before the first pattern. `questions/` is shared. Each but the word book takes `ActivityProps`, and none knows of the others |
 | `src/activities/pieces/` | The cut-out pictures that stories, sentences and the wood's nest signs share, by name |
-| `src/children/` | Choosing and adding a child, and the page for grown-ups: names, how each child is doing, removing, backup |
+| `src/children/` | Choosing and adding a child, and the page for grown-ups: names, how each child is doing, how to help, removing, backup |
 | `src/sheets/` | The reading sheets a grown-up prints (`docs/reading-sheets.md`) |
 | `src/garden/` | The letter garden (`docs/letter-lessons.md`). It shares the wood's nests, arch and pointer |
 | `src/wood/` | The wood |

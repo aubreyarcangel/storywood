@@ -10,6 +10,7 @@ const content = new Map(
     .filter((file) => file.endsWith('.json'))
     .map((file) => [file.replaceAll('\\', '/'), JSON.parse(readFileSync(join(folder, file), 'utf8')) as Written]),
 )
+const readToLessons = (content.get('read-to-someone.json') as { lessons: object }).lessons
 const byBeats = (content.get('spelling-by-beats.json') as { lessons: string[] }).lessons
 const inside = (part: string) => [...content].filter(([file]) => file.startsWith(part) && file !== 'stories/lines.json')
 const patternFiles = inside('patterns/').sort(([, a], [, b]) => a.order! - b.order!)
@@ -28,8 +29,8 @@ async function open(changes: Changes, showDrafts = false) {
   vi.resetModules()
   vi.stubGlobal('__SHOW_DRAFTS__', showDrafts)
   for (const [file, change] of Object.entries(changes)) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), ...change } }))
-  const [index, { stories }, lines, building, meanings, practice, optional, letters] = await Promise.all([
-    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'), import('./optional'), import('./letters'),
+  const [index, { stories }, lines, building, meanings, practice, optional, letters, readTo, { helping }] = await Promise.all([
+    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'), import('./optional'), import('./letters'), import('./read-to-someone'), import('./helping'),
   ])
   for (const file of Object.keys(changes)) vi.doUnmock(join(folder, file))
   // Whether the patterns shown still have this part, where any of them was written with it.
@@ -51,6 +52,8 @@ async function open(changes: Changes, showDrafts = false) {
     'letter-lines.json': letters.showsLetters,
     'letter-start-lines.json': letters.showsLetters,
     'garden-lines.json': letters.showsLetters,
+    'read-to-someone.json': index.patterns.some(({ id }) => id in readToLessons) ? index.patterns.some(({ id }) => readTo.wordsToReadTo(id).length > 0) : optional.isShown('read-to-someone.json'),
+    'helping.json': helping !== undefined,
   }
   return { index, stories, shows, letterLessons: letters.letterLessons, mixed: lines.mixedSheetFile.sheets.map(({ id }) => id) }
 }

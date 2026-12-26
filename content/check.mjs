@@ -293,6 +293,17 @@ for (const p of patterns) {
   console.log(`${p.id}: ${p.words.length} words, ${p.chains.length} chains, ${p.sentences.length} sentences (${p.approval})`);
 }
 
+// Words to read to someone at the end of a lesson are the lesson's own, and not the one the end already shows.
+for (const [id, three] of Object.entries(load('read-to-someone.json').lessons)) {
+  const p = patterns.find((one) => one.id === id);
+  expect(p, `read-to-someone.json: there is no lesson ${id}`);
+  expect(three.length === 3 && new Set(three).size === 3, `read-to-someone.json: ${id} needs three different words`);
+  for (const word of three) expect(p?.words.includes(word) && word !== p.example, `read-to-someone.json: ${word} is not a word of ${id}, or already shows at its end`);
+  // A child could guess the second of two rhymes from the first.
+  const rhyme = (word) => words[word]?.split(' ').slice(-2).join(' ');
+  expect(new Set(three.map(rhyme)).size === three.length, `read-to-someone.json: two of the words for ${id} rhyme`);
+}
+
 // Nothing a child sees or hears is negative or rude. Notes and sources are for whoever works on the content.
 const forUs = new Set(['note', 'source', 'approval']);
 function readThrough(file, value, key) {
