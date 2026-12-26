@@ -486,8 +486,8 @@
   "sentences": [
     {
       "id": "a_e-1",
-      "approval": "approved",
-      "text": "The snake is in the cave.",
+      "approval": "draft",
+      "text": "The snake got into the cave.",
       "pattern": "a_e",
       "patternWords": [
         "snake",
@@ -499,7 +499,7 @@
       ],
       "trickyWords": [
         "the",
-        "is"
+        "into"
       ],
       "picture": {
         "kind": "scene",

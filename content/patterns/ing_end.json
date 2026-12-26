@@ -814,8 +814,8 @@
     },
     {
       "id": "ing_end-10",
-      "approval": "approved",
-      "text": "The frog and the duck are playing in the snow.",
+      "approval": "draft",
+      "text": "The frog and the duck were playing in the snow.",
       "pattern": "ing_end",
       "patternWords": [
         "playing"
@@ -831,7 +831,7 @@
       "trickyWords": [
         "the",
         "and",
-        "are"
+        "were"
       ],
       "picture": {
         "kind": "drawn",

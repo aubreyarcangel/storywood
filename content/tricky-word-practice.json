@@ -1,6 +1,6 @@
 {
   "approval": "approved",
-  "note": "How a tricky word comes back on a later day. The voice asks for it, and the child finds it beside the three \"others\", which can be read by the time it is first taught, or builds it from \"tiles\", which are its letters and one more. A word of one letter does not come back. *Two* has no tiles, because by ear *to* is right as well, *bear* has none, because its own letters make *bare*, and *there* has none, because by ear *their* is right as well.",
+  "note": "How a tricky word comes back on a later day. The voice asks for it, and the child finds it beside the three \"others\", which can be read by the time it is first taught, or builds it from \"tiles\", which are its letters and one more. A word of one letter does not come back. *Two* has no tiles, because by ear *to* is right as well, *bear* has none, because its own letters make *bare*, and *there* has none, because by ear *their* is right as well. *Their*, *one* and *would* have none for the same reason (*there*, *won*, *wood*), and the letters of *other*, *could*, *should*, *were* and *many* make words we leave out.",
   "words": [
     {"word": "the", "others": ["tan", "tap", "hat"], "tiles": ["h", "p", "e", "t"]},
     {"word": "and", "others": ["am", "can", "had"], "tiles": ["d", "a", "p", "n"]},
@@ -26,6 +26,20 @@
     {"word": "ready", "others": ["red", "reach", "day"], "tiles": ["d", "a", "l", "r", "y", "e"]},
     {"word": "two", "others": ["ten", "tub", "top"], "tiles": null},
     {"word": "there", "others": ["ten", "hut", "red"], "tiles": null},
+    {"word": "into", "others": ["tin", "not", "net"], "tiles": ["t", "o", "m", "i", "n"]},
+    {"word": "one", "others": ["on", "hen", "net"], "tiles": null},
+    {"word": "what", "others": ["hat", "wet", "chat"], "tiles": ["h", "n", "t", "a", "w"]},
+    {"word": "do", "others": ["dog", "dot", "dig"], "tiles": ["o", "n", "d"]},
+    {"word": "your", "others": ["out", "our", "yes"], "tiles": ["u", "t", "y", "r", "o"]},
+    {"word": "where", "others": ["when", "wheel", "white"], "tiles": ["e", "h", "m", "r", "w", "e"]},
+    {"word": "who", "others": ["how", "hop", "shop"], "tiles": ["o", "n", "h", "w"]},
+    {"word": "many", "others": ["mat", "can", "map"], "tiles": null},
+    {"word": "other", "others": ["on", "moth", "path"], "tiles": null},
+    {"word": "would", "others": ["loud", "wait", "week"], "tiles": null},
+    {"word": "could", "others": ["coat", "loud", "cow"], "tiles": null},
+    {"word": "should", "others": ["shout", "shed", "shop"], "tiles": null},
+    {"word": "were", "others": ["wet", "week", "wheel"], "tiles": null},
+    {"word": "their", "others": ["thin", "thick", "teeth"], "tiles": null},
     {"word": "bear", "others": ["barn", "bean", "beak"], "tiles": null}
   ]
 }

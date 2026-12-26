@@ -382,7 +382,7 @@
   "sentences": [
     {
       "id": "short-vowels-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "There is a pig in the mud.",
       "pattern": "short-vowels",
       "patternWords": [
@@ -778,7 +778,7 @@
     },
     {
       "id": "short-vowels-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "There is a pen in the cup.",
       "pattern": "short-vowels",
       "patternWords": [

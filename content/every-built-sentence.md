@@ -49,7 +49,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The fish has a hat. | bag |
 | The fish is in the ship. | shed |
 | The dog can dash to the shed. | shop, ship |
-| The snake is in the cave. | lake, van |
+| The snake got into the cave. | lake, van |
 | The cat has a cape. | cap, cake |
 | The grape is on the cake. | tape, plate |
 | The snake is in the lake. | rake, cave |
@@ -65,10 +65,8 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The rope is in the hole. | robe, bone, box |
 | The rat is in the robe. | tub |
 | The dog hid the bone. | note, rope |
-| The cow is in the house. | mud |
-| The mouse is in the house. | bus |
 | The owl has a gown. | cloud |
-| The owl is in the tub. | bed |
+| The owl got into the tub. | bed |
 | The duck has a sock. | rock, lock |
 | The pig is in the truck. | tub |
 | The sock is in the box. | rock, lock, bag |
@@ -117,10 +115,8 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The lamp is on the desk. | plant, bed, rug |
 | The dog has a gift. | plant, lamp |
 | The crab is on the sand. | tent, raft |
-| The bell is on the hill. | shell, hut, log |
 | The dog has a shell. | bell, sled |
 | The frog is in the grass. | pond, nest |
-| The glass is on the desk. | bell, lamp, bed |
 | The plum is in the glass. | shell, grass, cup |
 | The kid has a bell. | belt, shell |
 | The dog can smell the rose. | pick, cake |
@@ -214,7 +210,6 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The fly is on my cake. | flag |
 | The fly has a hat. | cup |
 | The owl is in the sky. | ship, sink |
-| The fly is on my hat. | hut |
 | The ball is in the sky. | bell, bowl, sink |
 | The fly is on the swing. | flag |
 | The cow can dry my coat. | fold, boat |

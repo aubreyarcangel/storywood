@@ -510,12 +510,11 @@
     },
     {
       "id": "y_eye-5",
-      "approval": "approved",
-      "text": "The fly is on my hat.",
+      "approval": "draft",
+      "text": "The fly is on your hat.",
       "pattern": "y_eye",
       "patternWords": [
-        "fly",
-        "my"
+        "fly"
       ],
       "needs": [
         "short-a",
@@ -525,7 +524,8 @@
       ],
       "trickyWords": [
         "the",
-        "is"
+        "is",
+        "your"
       ],
       "picture": {
         "kind": "scene",

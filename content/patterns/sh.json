@@ -305,7 +305,7 @@
   "sentences": [
     {
       "id": "sh-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "There is a fish in the tub.",
       "pattern": "sh",
       "patternWords": [
