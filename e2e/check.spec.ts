@@ -4,6 +4,7 @@ import { watchCelebrations } from './celebrations'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
 import { tapEverythingTwice } from './tapTwice'
+import { countWobbles, type Wobbles } from './wobbles'
 
 /** A child who finished short a long ago, so its next check is due. `steps` is how often they have remembered it. */
 async function seedDueCheck(page: Page, steps = 0) {
@@ -144,25 +145,28 @@ test('a letter tried too early can be put in the moment it is right, and wobbles
   await expect.poll(asked).toBeTruthy()
   await arrived(page)
   const word = (await asked())!.replace(/^Spell (.*)\.$/, '$1')
-  const wobble = await page.evaluate(async (word) => {
+  await countWobbles(page)
+  const again = await page.evaluate(async (word) => {
+    const { wobbles } = window as unknown as { wobbles: Wobbles }
     const tile = (letter: string) => [...document.querySelectorAll<HTMLElement>('.tile:not([data-gone])')].find(({ textContent }) => textContent === letter)!
     const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
+    const until = async (done: () => boolean) => {
+      for (let i = 0; i < 200 && !done(); i++) await wait(50)
+    }
     tile(word[1]!).click()
-    // The first wobble has ended by the time it is tried again.
-    await wait(700)
-    const tapped = performance.now()
+    await until(() => wobbles.ended > 0)
+    const before = wobbles.begun
     tile(word[1]!).click()
-    await wait(50)
-    // How much older the wobble is than the tap. A busy machine can take far longer than 50 ms over the wait.
-    const older = Number(tile(word[1]!).getAnimations()[0]?.currentTime) - (performance.now() - tapped)
+    await until(() => wobbles.begun > before)
+    const again = wobbles.begun - before
     for (const letter of word) {
       tile(letter).click()
       await wait(50)
     }
-    return older
+    return again
   }, word)
   await expect(page.getByRole('img', { name: '5 of 6 questions done' })).toBeVisible()
-  expect(wobble).toBeLessThan(200)
+  expect(again).toBe(1)
 })
 
 test('two misses offer practice and take nothing away', async ({ page }) => {

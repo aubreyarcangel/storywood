@@ -5,6 +5,7 @@ import { giveVoice } from './fakeVoice'
 import { button, madeEveryShortA, makeWords, playToTheEnd } from './play'
 import { expectReadable } from './readable'
 import { tapEverythingTwice, tapTwice } from './tapTwice'
+import { countWobbles, type Wobbles } from './wobbles'
 
 for (const id of ['short-a', 'ing_end', 'joined', 'dbl', 'nt', 'un']) test(`a child who taps everything twice plays ${id} to the end`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
@@ -456,27 +457,30 @@ test('a wrong place to split a word takes the next tap at once, and wobbles each
   await openAfter(page, 'joined', 5)
   await expect(page.locator('.split-place[data-hinted]')).toBeVisible()
   await arrived(page)
-  const { held, during, ended } = await page.evaluate(async () => {
+  await countWobbles(page)
+  const { held, during, after } = await page.evaluate(async () => {
+    const { wobbles } = window as unknown as { wobbles: Wobbles }
     const place = document.querySelector<HTMLElement>('.split-place:not([data-hinted])')!
     const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
-    place.click()
-    await wait(300)
-    const held = document.querySelectorAll('.split-place[data-arriving]').length
-    // How much older the wobble is than the tap. A busy machine can take far longer than 50 ms over the wait.
-    const tryAgain = async () => {
-      const tapped = performance.now()
-      place.click()
-      await wait(50)
-      return Number(place.getAnimations({ subtree: true })[0]?.currentTime) - (performance.now() - tapped)
+    const until = async (done: () => boolean) => {
+      for (let i = 0; i < 200 && !done(); i++) await wait(50)
     }
-    const during = await tryAgain()
-    // The wobble has ended by the time it is tried once more.
-    await wait(700)
-    return { held, during, ended: await tryAgain() }
+    /** How many wobbles one tap begins. */
+    const wobblesOnTap = async () => {
+      const before = wobbles.begun
+      place.click()
+      await until(() => wobbles.begun > before)
+      return wobbles.begun - before
+    }
+    await wobblesOnTap()
+    const held = document.querySelectorAll('.split-place[data-arriving]').length
+    const during = await wobblesOnTap()
+    await until(() => wobbles.ended > 0)
+    return { held, during, after: await wobblesOnTap() }
   })
   expect(held).toBe(0)
-  expect(during).toBeLessThan(200)
-  expect(ended).toBeLessThan(200)
+  expect(during).toBe(1)
+  expect(after).toBe(1)
 })
 
 test('hearing a long word again puts out the letters of the half that was being said', async ({ page }) => {
