@@ -41,6 +41,7 @@ export function Stories({ record, report, onLeave, storyId, wordsMade, go }: Pro
     <StoryActivity
       key={story.id}
       story={story}
+      finished={shelfOf(record).includes(story.id)}
       ready={ready}
       taught={story.trickyWords.filter((word) => !trickyWordsToTeach.includes(word))}
       saved={record.bookmarks[story.id]}

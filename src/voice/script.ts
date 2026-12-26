@@ -165,7 +165,8 @@ const shared = (): Speech[] => [
   ...[
     ...Object.values(checkLines),
     ...(mixLines ? [mixLines.begin] : []),
-    ...Object.entries(storyLines).filter(([name, text]) => name !== 'approval' && !text.includes('{')).map(([, text]) => text),
+    // Nothing reads out the button "Read without pictures", so it has no recording.
+    ...Object.entries(storyLines).filter(([name, text]) => !['approval', 'withoutPictures'].includes(name) && !text.includes('{')).map(([, text]) => text),
     ...Object.values(sentenceLines),
     ...Object.values(buildLines),
   ].map(sayLine),

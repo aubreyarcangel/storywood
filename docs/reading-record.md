@@ -18,6 +18,8 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
 - A story is one reading when two of its three questions are right. The questions test understanding, so that shows only
   that it was really read. If someone listened and marked it, the mark decides: smooth is worth a whole check, and help
   is worth nothing. A step the story had already completed stays, because nothing earned is taken away.
+- Looking at a book from the shelf is not a reading, so nothing is saved and the pointer does not move on. **Read without pictures** starts one, or goes on
+  with one left partway. One that has come to its pictures goes on there when the book is opened.
 - Words the child tapped to hear, and anything read with a grown-up, earn nothing and cost nothing.
 - Two misreadings in a row bring a pattern back for practice.
 
@@ -40,7 +42,7 @@ used.
 ## Tricky words
 
 - A tricky word is taught on a card, just before the first sentence or story that uses it. It then comes back on later days, one word
-  just before a sentence, or before a story's invitation, and never as a check of its own.
+  just before a sentence, or before a story's invitation, and never as a check of its own. A book opened from the shelf only to look at brings none back.
 - It waits the same days as a pattern: 1 after it was taught, then 2, 4, 7, 14 and 30 after the last time it was remembered. It is known at the third step.
 - The child **builds** it from its letters and one more, and the next time **finds** it beside three other words. The two take turns. *Two* is only ever found, because by ear *to* is right as well.
 - A miss takes nothing away. On a later day the child looks at the word's card and builds it (*two* is found instead), and it is asked again the day after that at the soonest.

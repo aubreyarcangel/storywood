@@ -181,3 +181,147 @@ test('having no sound does not keep a child from reading, and teaches no tricky 
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('storywood') ?? '{}'))
   expect(saved.children[0].record.trickyWords).toEqual({})
 })
+
+/** A child who has read The Cake, and was taught its tricky words on `taughtOn`, or today, so that none is due. Whatever the app saves later stays. */
+async function withTheCakeRead(page: Page, taughtOn?: string, alsoRead: string[] = []) {
+  await page.addInitScript(({ taughtOn, alsoRead }) => {
+    if (localStorage.getItem('storywood')) return
+    const day = '2026-01-01'
+    const taught = taughtOn ?? new Date().toLocaleDateString('en-CA')
+    const trickyWords = Object.fromEntries(['a', 'the', 'have', 'some', 'and', 'I'].map((word) => [word, taught]))
+    const record = { patterns: {}, sentences: {}, bookmarks: {}, stories: Object.fromEntries(['the-cake', ...alsoRead].map((id) => [id, { finishedOn: day, lastReadOn: day }])), trickyWords }
+    localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children: [{ id: 'x', name: 'Ada', addedOn: day, record }], current: 'x' }))
+  }, { taughtOn, alsoRead })
+  await page.goto('/#/treehouse')
+}
+const recordOf = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record)
+const openTheCake = (page: Page) => page.locator('.shelf-book.is-read').click()
+const withoutPictures = 'Read without pictures'
+
+test('a finished book opens at its pictures, and looking at them is not a reading', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await withTheCakeRead(page)
+  await expect(page.locator('.shelf-book.is-read')).toBeVisible()
+  const before = await recordOf(page)
+  await openTheCake(page)
+  for (let i = 1; i <= 5; i++) {
+    await expect(page.getByText(`${i} of 5`)).toBeVisible()
+    await expect(page.getByRole('img')).toHaveJSProperty('tagName', 'IMG')
+    await expectReadable(page)
+    if (i === 1) {
+      await tap(page, 'Read it to me')
+      await expect.poll(voice.spoken).toContain('The pig made a big cake.')
+      await tap(page, 'pig')
+    }
+    if (i < 5) await tap(page, 'Next')
+  }
+  await tap(page, 'To the treehouse')
+  await expect(page.locator('.shelf-book.is-read')).toBeVisible()
+  expect(await recordOf(page)).toEqual(before)
+})
+
+test('a tricky word that is due waits until a finished book is read without pictures', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await withTheCakeRead(page, '2026-01-01')
+  await openTheCake(page)
+  await expect(page.getByText('1 of 5')).toBeVisible()
+  expect((await voice.spoken()).join()).not.toMatch(/Spell|Make|Tap/)
+  await tap(page, withoutPictures)
+  await expect.poll(async () => (await voice.spoken()).join()).toMatch(/(Spell|Make) (the|have|some|and)\./)
+  await expect(page.getByRole('button', { name: 'Read by myself' })).toBeHidden()
+})
+
+test('a finished book can be read without pictures again, and that counts', async ({ page }) => {
+  await giveVoice(page)
+  await withTheCakeRead(page)
+  await openTheCake(page)
+  await tap(page, withoutPictures)
+  await tap(page, 'Read by myself')
+  await expect(page.getByText('The pictures come when you have read the story.')).toBeVisible()
+  await readTo(page, 4)
+  await tap(page, 'I read it!')
+  for (const answer of ['pig', 'Next', 'dish', 'Next', 'hen', 'Next']) await tap(page, answer)
+  await readTo(page, 5)
+  await expect(page.getByText('It is on your shelf!')).toBeVisible()
+  const { finishedOn, lastReadOn } = (await recordOf(page)).stories['the-cake']
+  expect(finishedOn).toBe('2026-01-01')
+  expect(lastReadOn > finishedOn).toBe(true)
+})
+
+test('a second reading left partway still shows the pictures first, and goes on where it stopped', async ({ page }) => {
+  await giveVoice(page)
+  await withTheCakeRead(page)
+  await openTheCake(page)
+  await tap(page, withoutPictures)
+  await tap(page, 'Read by myself')
+  await tap(page, 'Next')
+  await expect(page.getByText('2 of 5')).toBeVisible()
+  await tap(page, 'Back to the wood')
+  await tap(page, 'Treehouse')
+  await openTheCake(page)
+  await expect(page.getByText('1 of 5')).toBeVisible()
+  await expect(page.getByRole('img')).toBeVisible()
+  await readTo(page, 4)
+  await tap(page, 'To the treehouse')
+  await openTheCake(page)
+  await tap(page, withoutPictures)
+  await expect(page.getByText('2 of 5')).toBeVisible()
+  await expect(page.getByText('The pictures come when you have read the story.')).toBeVisible()
+  // Once it has come to its pictures it goes on there, so that finishing it counts.
+  await readTo(page, 3)
+  await tap(page, 'I read it!')
+  for (const answer of ['pig', 'Next', 'dish', 'Next', 'hen', 'Next', 'Next']) await tap(page, answer)
+  await page.reload()
+  await expect(page.getByText('2 of 5')).toBeVisible()
+  await expect(page.getByRole('button', { name: withoutPictures })).toBeHidden()
+  await readTo(page, 4)
+  await expect(page.getByText('It is on your shelf!')).toBeVisible()
+})
+
+test('a child who taps everything twice looks at a finished book one page at a time', async ({ page }) => {
+  await giveVoice(page)
+  const twice = await tapEverythingTwice(page)
+  await withTheCakeRead(page)
+  await openTheCake(page)
+  for (let i = 1; i <= 5; i++) {
+    await expect(page.getByText(`${i} of 5`)).toBeVisible()
+    await tap(page, i < 5 ? 'Next' : 'To the treehouse')
+  }
+  await openTheCake(page)
+  await expect(page.getByText('1 of 5')).toBeVisible()
+  await tap(page, withoutPictures)
+  await expect(page.getByRole('button', { name: withoutPictures })).toBeHidden()
+  await twice.hitNothingNew()
+})
+
+test('the way to read without pictures keeps clear of the way out and the book, and the last page fits', async ({ page }) => {
+  await giveVoice(page)
+  await withTheCakeRead(page, undefined, ['the-slow-race'])
+  await page.goto('/#/story/the-slow-race')
+  await readTo(page, 9)
+  // "10 of 10" is as long as it gets.
+  await expect(page.getByText('10 of 10')).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  const { width: own, height } = page.viewportSize()!
+  for (const width of [own, 414, 401, 400, 375, 320]) {
+    await page.setViewportSize({ width, height })
+    const room = await page.evaluate(() => {
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
+      const [again, out, book, place, next] = ['.story-without-pictures', '.back-to-wood', '.story-book', '.story-place', '.story-turn .is-main'].map(box)
+      return { fromOut: again!.left - out!.right, aboveBook: book!.top - again!.bottom, besidePlace: next!.left - place!.right, inBook: Math.round(book!.right - next!.right) }
+    })
+    for (const [where, left] of Object.entries(room)) expect(left, `${where} at ${width}`).toBeGreaterThanOrEqual(0)
+  }
+})
+
+test('a finished book opens at the top, however far down the shelf was', async ({ page }) => {
+  await giveVoice(page)
+  await page.setViewportSize({ width: 844, height: 390 })
+  await withTheCakeRead(page)
+  await page.locator('.shelf-book.is-read').scrollIntoViewIfNeeded()
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+  await openTheCake(page)
+  await expect(page.getByText('1 of 5')).toBeVisible()
+  await expect(page.getByRole('button', { name: withoutPictures })).toBeInViewport({ ratio: 1 })
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+})
