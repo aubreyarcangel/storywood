@@ -24,6 +24,8 @@ const full: Full<ReadingRecord> = {
       passedCheck: true,
       knownOn: jan(9),
       checks: 4,
+      missedChecks: 3,
+      missedInLesson: ['spelling ship'],
       place: { on: jan(10), stepsDone: 2, chains: [1, 0], twoMoves: [3, 0], misses: { pair: 1, chain: 2 }, missed: ['pair hop', 'chain hope', 'chain rope'] },
       wantsPractice: true,
       readings: ['sh-1', 'sh-2'],
@@ -38,7 +40,7 @@ const full: Full<ReadingRecord> = {
   wordsMade: { ship: jan(19) },
   readAtPond: { sh: 5 },
   checksInARow: { on: jan(20), count: 2 },
-  letters: { chosen: { on: jan(21), learning: true }, found: { m: jan(22) }, finished: { 's-t': jan(23) } },
+  letters: { chosen: { on: jan(21), learning: true }, found: { m: jan(22) }, finished: { 's-t': jan(23) }, playedOn: { 's-t': jan(24) }, asked: { s: { on: jan(25), misses: 2, missedOn: jan(26) } }, reading: { on: jan(27), misses: 3, missedOn: jan(28) } },
 }
 const child: Full<Child> = { id: 'one', name: 'One', addedOn: jan(1), grades: ['K', '1'], record: full }
 

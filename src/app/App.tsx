@@ -20,7 +20,7 @@ import { findLetterLesson, letterCatalog, showsLetters } from '../content/letter
 import { buttons, mixLines, showSheets, showsWordBook } from '../content/lines'
 import { Garden } from '../garden/Garden'
 import { gardenPointer } from '../garden/garden'
-import { checkRound, dayOf, emptyRecord, hasMet, knowsLetters, mixFor, nextLetterLesson, opensCheck, suggest, viewPond } from '../record'
+import { checkRound, dayOf, emptyRecord, hasMet, isPatternHard, knowsLetters, mixFor, needsLetters, nextLetterLesson, opensCheck, suggest, viewPond } from '../record'
 import { ReadingSheets } from '../sheets/ReadingSheets'
 import { Clearing } from '../wood/Clearing'
 import { clearingsIn, isClearing } from '../wood/clearings'
@@ -49,7 +49,9 @@ export function App() {
   // The patterns of the next mix. There is none until enough of what shows is finished.
   const toMix = route.place === 'mix' ? mixFor(record, catalogShowing(catalog, shown), today) : undefined
   // The arch stays when the last letter lesson is done, so that a child can look back.
-  const hasGarden = showsLetters && record.letters?.chosen?.learning === true
+  const learning = record.letters?.chosen?.learning === true
+  // It is there too for a child who keeps missing the first patterns, until a check on one is passed.
+  const hasGarden = showsLetters && (learning || needsLetters(record))
   // A clearing whose grades are off is not there. Without this, turning one on would drop the child into it. So it is with the letter garden.
   const nowhere = (route.place === 'clearing' && !inside) || (route.place === 'mix' && !toMix) || (route.place === 'letter-garden' && !hasGarden)
   useEffect(() => {
@@ -88,6 +90,7 @@ export function App() {
             report={saving.record}
             onLeave={backToClearing}
             onPractice={() => go({ place: 'pattern', id: pattern.id })}
+            isHard={isPatternHard(record.patterns[pattern.id]!)}
           />
         )
       }
@@ -101,7 +104,7 @@ export function App() {
   if (letters) {
     // Only a child who learns letters has a garden to go back to.
     const [back, home]: [string, Route] = hasGarden ? [gardenLines.back, { place: 'letter-garden' }] : [buttons.wood, { place: 'wood' }]
-    return <LetterActivity key={letters.id} lesson={letters} report={saving.record} back={back} onLeave={() => go(home)} />
+    return <LetterActivity key={letters.id} lesson={letters} record={record} report={saving.record} back={back} onLeave={() => go(home)} />
   }
   // Read again as they leave, because what the check has just saved can change where they belong.
   const leaveCheck = () => go({ place: homeOf(saving.getState().current) })
@@ -148,7 +151,7 @@ export function App() {
   const tapLetters = () => {
     // With no address, the app would go straight to the garden.
     go({ place: 'wood' })
-    saving.record({ type: 'letters chosen', learning: !hasGarden })
+    saving.record({ type: 'letters chosen', learning: !learning })
   }
   const goFromClearing = (to: Route) => {
     go(to.place === 'pattern' && opensCheck(record, to.id, offered, dayOf(new Date())) ? { place: 'check', id: to.id } : to)
@@ -164,7 +167,7 @@ export function App() {
         patterns={patterns}
         chosen={child.grades}
         onChoose={saving.showGrades}
-        letters={showsLetters ? { button: gardenLines.button, name: gardenLines.letters, on: hasGarden, onTap: tapLetters } : undefined}
+        letters={showsLetters ? { button: gardenLines.button, name: gardenLines.letters, on: learning, onTap: tapLetters } : undefined}
       />
       <WhoIsReading onGo={go} />
     </>

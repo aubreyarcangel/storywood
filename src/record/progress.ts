@@ -1,8 +1,10 @@
 import type { Catalog, PatternId } from './catalog'
-import { own, type ReadingRecord } from './record'
+import { isPatternHard, own, type ReadingRecord } from './record'
 
 /** How a child is doing, for a grown-up. Every pattern that shows is in one place only, in the order they are taught. */
 export interface Progress {
+  /** Its checks keep being missed, so it is left alone for a few days at a time, until one is passed. */
+  hard: PatternId[]
   /** Worth another go now, whether or not it was known before. */
   practice: PatternId[]
   known: PatternId[]
@@ -16,6 +18,7 @@ export interface Progress {
 
 export function progressOf(record: ReadingRecord, catalog: Catalog): Progress {
   const progress: Progress = {
+    hard: [],
     practice: [],
     known: [],
     learning: [],
@@ -25,7 +28,7 @@ export function progressOf(record: ReadingRecord, catalog: Catalog): Progress {
   }
   for (const { id } of catalog.patterns) {
     const pattern = own(record.patterns, id)
-    const place = !pattern ? 'notMet' : pattern.wantsPractice ? 'practice' : pattern.knownOn ? 'known' : 'learning'
+    const place = !pattern ? 'notMet' : isPatternHard(pattern) ? 'hard' : pattern.wantsPractice ? 'practice' : pattern.knownOn ? 'known' : 'learning'
     progress[place].push(id)
   }
   return progress

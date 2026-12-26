@@ -31,3 +31,9 @@ test('the pointer goes to the next lesson, one a day, and then to the arch', () 
   expect(gardenPointer(having({ 'a-m': '2027-01-02' }), lessons, today)).toBeUndefined()
   expect(gardenPointer(having(Object.fromEntries(lessons.map(({ id }) => [id, '2027-01-02']))), lessons, today)).toEqual({ by: 'arch' })
 })
+
+test('a lesson whose letter keeps being missed comes before the next one', () => {
+  const record = having({ 'a-m': '2027-01-01', 's-t': '2027-01-02' })
+  const missed = { ...record, letters: { ...record.letters!, asked: { a: { on: '2027-01-04' as Day, misses: 3, missedOn: '2027-01-04' as Day } } } }
+  expect(gardenPointer(missed, lessons, '2027-01-05' as Day)).toEqual({ by: 'nest', id: 'a-m' })
+})

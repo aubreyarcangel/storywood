@@ -13,7 +13,8 @@ each lesson still need their own yes.
 - `prototypes/letter-garden/` shows the garden and the way in, with what other programs do.
 
 **One lesson**, two to five minutes
-1. Find the two letters of the lesson before, by sound, and in every other lesson from the fourth an older vowel too. The first lesson has nothing to look back at.
+1. Find the two letters of the lesson before, by sound, and in every other lesson from the fourth an older vowel too. The first lesson has nothing to look back at. From
+   the third lesson on, two more come from further back: one the child missed last time, or the ones left alone the longest.
 2. Meet each new letter: an animal or a thing in its shape, its name once, and its sound.
 3. Hear a sound and find its letter. Then hear a word and find the letter it starts with.
 4. Put the new letter into a word, and hear it sounded out.
@@ -27,7 +28,7 @@ only as its sound comes. The question comes back once, after the others, but not
   one of its letters (`GARDEN_CREATURES`).
 - An egg hatches when its lesson is done, or when the letter check found both its letters. The creature grows with each of the next two lessons, which ask for its letters
   again, and all are grown once the last egg hatches.
-- The pointer marks the next lesson, and the arch when all are done. After one lesson it is gone until tomorrow, though every nest still opens. In the wood
+- The pointer marks the next lesson, and the arch when all are done. A letter missed on three days in a row brings its lesson back first (`docs/reading-record.md`). After one lesson it is gone until tomorrow, though every nest still opens. In the wood
   it points at the arch while there is a lesson left today, and at *short a* or a later pattern once all are done.
 - The *abc* button beside the grades is the same mark as the grown-up's answer: on for a child who learns letters. The arch shows only while it is on. The app opens
   in the garden for as long as a lesson is left.
@@ -36,7 +37,7 @@ only as its sound comes. The question comes back once, after the others, but not
 
 The growing, and one lesson a day, are judgement.
 
-**In the reading record**, `letters` holds what a grown-up last said, the letters the letter check found, and the lessons finished. `inLetterGarden` says
+**In the reading record**, `letters` holds what a grown-up last said, the letters the letter check found, the lessons finished, and how each letter and the word to read went. `inLetterGarden` says
 whether the garden is where the child belongs, and `nextLetterLesson` which lesson is next. A lesson whose letters were all found counts as done.
 
 **The way in**, in `src/children/AddChildForm.tsx`, `src/activities/letter-check/` and `src/activities/starting-check/tooSoon.ts`

@@ -322,6 +322,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The word for short *i* was *iguana*, whose first sound is weak and which some Americans start with "eye" | `docs/letter-lessons.md`, rules for writing one |
 | A right first letter was praised without its sound ("Yes! moon."), so a miss taught more than a right answer | `e2e/letters.spec.ts`, "a right first letter says its sound" |
 | *Hut* sounded out was heard as *hot*, and *jet* as *jat*. A child reads *hut* beside a picture of a hat | "Checking" in `tools/voice/README.md`: the vowel of a sounded-out short *e* or *u* |
+| A child who missed every check was sent to the same lesson every day for a year, and a letter lesson kept no misses at all | `src/record/hard.test.ts` and `src/record/letters.test.ts` |
 | Dozens more pairs in lessons read badly together: *cat* and *cut*, *hole* and *poke*, *thick* and *chick* | `content/check.mjs`, "read badly side by side", for rows, chains, choices and the starting check's two pairs |
 | Sentences, or their wrong answers, meant something else: *the wet chick*, a pig that bought a lamb, a fish in a shop | `phrases` in `content/kind-words.mjs`. `check.mjs` reads each sentence with every wrong answer put in |
 | Silly sentences could put a bone on a pole, a kid in a van or a cow in a shop | `content/pieces.json` leaves *bone*, *kid*, *pole* and *shop* out of them, and `every-silly-sentence.md` lists the rest |

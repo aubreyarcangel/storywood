@@ -6,9 +6,13 @@ import {
   checksInARow,
   endOfGap,
   hasHatched,
+  hasPlayedLetters,
   isCheckDue,
+  isPatternHard,
+  isResting,
   isTrickyWordDue,
   lastMixOn,
+  nextLetterLesson,
   own,
   STEPS_TO_KNOWN,
   trickyWordRecord,
@@ -30,6 +34,8 @@ export const CHECKS_BEFORE_A_MIX = 2
 export const TRICKY_WORDS_A_DAY = CHECK_QUESTIONS
 /** After this many new patterns in a day, the pointer prefers reading. */
 export const NEW_PATTERNS_SUGGESTED_A_DAY = 2
+/** While this many patterns rest because their checks keep being missed, the pointer offers no new one. A child who guesses would otherwise be led through them all. */
+export const RESTING_BEFORE_NO_MORE = 2
 /** How many of a pattern's sentences the pointer offers before moving on. */
 export const SENTENCES_BEFORE_MOVING_ON = 3
 
@@ -92,11 +98,13 @@ export function shelfOf(record: ReadingRecord): StoryId[] {
 export type Suggestion =
   | { activity: 'pattern'; pattern: PatternId; why: 'learn' | 'finish' | 'practice' | 'check' }
   | { activity: 'mix'; why: 'practice' }
+  /** The letter garden, for a child who keeps missing the first patterns. */
+  | { activity: 'letters'; why: 'practice' }
   | { activity: 'sentence'; sentence: SentenceId; why: 'read' }
   | { activity: 'story'; story: StoryId; why: 'read' | 'read again' }
 
 /**
- * The one next thing the pointer marks. Undefined only when the catalog has no patterns. The catalog may hold only what is
+ * The one next thing the pointer marks. Undefined when the catalog has no patterns, and once a child who keeps missing the first patterns has done one easier thing that day. The catalog may hold only what is
  * showing, so what was done today is counted from the whole record.
  */
 export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Suggestion | undefined {
@@ -104,11 +112,13 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
     const pattern = own(record.patterns, entry.id)
     return pattern ? [{ id: entry.id, ...pattern }] : []
   })
+  const resting = met.filter((p) => isResting(p, today))
+  const ready = met.filter((p) => !resting.includes(p))
 
   const unfinished = met.find((p) => p.metBy === 'lesson' && !p.finishedOn)
   if (unfinished) return { activity: 'pattern', pattern: unfinished.id, why: 'finish' }
 
-  const wanted = met.find((p) => p.wantsPractice)
+  const wanted = ready.find((p) => p.wantsPractice)
   if (wanted) return { activity: 'pattern', pattern: wanted.id, why: 'practice' }
 
   const everMet = Object.values(record.patterns)
@@ -116,31 +126,48 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   const checkedToday = checksToday(record, today) + (trickyWordsToday(record, today) > 0 ? 1 : 0)
   if (checkedToday < CHECKS_SUGGESTED_A_DAY && checksInARow(record, today) < CHECKS_IN_A_ROW) {
     // One that a mix asked about today would still be fresh, so its check waits for another day.
-    const due = met.filter((p) => isCheckDue(p, today) && p.mixedOn !== today).sort((a, b) => compare(checkDueOn(a)!, checkDueOn(b)!))
+    const due = ready.filter((p) => isCheckDue(p, today) && p.mixedOn !== today).sort((a, b) => compare(checkDueOn(a)!, checkDueOn(b)!))
     // Only on a day that would be full of checks anyway, so that a mix takes the place of one and is never extra.
     const isFull = checkedToday + due.length >= CHECKS_SUGGESTED_A_DAY
     if (mixDue && isFull && checkedToday >= CHECKS_BEFORE_A_MIX) return { activity: 'mix', why: 'practice' }
     if (due[0]) return { activity: 'pattern', pattern: due[0].id, why: 'check' }
   }
 
+  // Something easier in place of what keeps being missed: once a day, a pattern before it that the child has remembered.
+  const passed = ready.filter((p) => p.steps > 0)
+  if (resting.length > 0 && !everMet.some((p) => p.practicedOn === today)) {
+    const last = met.indexOf(resting.at(-1)!)
+    const easier = longestLeft(passed.filter((p) => met.indexOf(p) < last && !isCheckDue(p, today)))[0]
+    if (easier) return { activity: 'pattern', pattern: easier.id, why: 'practice' }
+  }
+  // With nothing remembered yet, the letters come before any new pattern, one lesson a day.
+  const tooSoon = resting.length > 0 && needsLetters(record)
+  if (tooSoon) {
+    // Enough for today: nothing left to do would be easier.
+    if (hasPlayedLetters(record, today) || resting.some((p) => p.practicedOn === today)) return undefined
+    if (catalog.letters && nextLetterLesson(record, catalog.letters)) return { activity: 'letters', why: 'practice' }
+  }
+
+  const canRead = (item: SentenceEntry | StoryEntry) => !resting.some(({ id }) => item.patterns.includes(id))
+
   // Reading follows the newest pattern. What is left of older ones comes after a story and new patterns.
   const newest = [...met].reverse().sort((a, b) => compare(b.metOn, a.metOn))[0]
   const itsSentences = catalog.sentences.filter((s) => s.home === newest?.id)
   const read = itsSentences.filter((s) => own(record.sentences, s.id)?.rightOn).length
-  const toRead = itsSentences.find((s) => isNextToRead(record, s, today))
+  const toRead = itsSentences.find((s) => canRead(s) && isNextToRead(record, s, today))
   if (toRead && read < SENTENCES_BEFORE_MOVING_ON) return { activity: 'sentence', sentence: toRead.id, why: 'read' }
 
-  const story = catalog.stories.find((s) => !own(record.stories, s.id) && readinessOf(record, s).ready)
+  const story = catalog.stories.find((s) => !own(record.stories, s.id) && canRead(s) && readinessOf(record, s).ready)
   if (story) return { activity: 'story', story: story.id, why: 'read' }
 
-  const nextNew = catalog.patterns.find((p) => !own(record.patterns, p.id))
+  const nextNew = tooSoon || resting.length >= RESTING_BEFORE_NO_MORE ? undefined : catalog.patterns.find((p) => !own(record.patterns, p.id))
   const learnedToday = everMet.filter((p) => p.metBy === 'lesson' && p.metOn === today).length
   if (nextNew && learnedToday < NEW_PATTERNS_SUGGESTED_A_DAY) return learn(nextNew)
 
   // Those of a pattern that was only taken as met with a later one are easy for this child, so they come last.
   const isEasy = ({ home }: SentenceEntry) =>
     catalog.patterns.some(({ id, partOf }) => id === home && partOf && own(record.patterns, partOf)) && !own(record.patterns, home)?.finishedOn
-  const next = catalog.sentences.filter((s) => isNextToRead(record, s, today))
+  const next = catalog.sentences.filter((s) => canRead(s) && isNextToRead(record, s, today))
   const sentence = next.find((s) => !isEasy(s)) ?? next[0]
   if (sentence) return { activity: 'sentence', sentence: sentence.id, why: 'read' }
 
@@ -158,10 +185,14 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   if (mixDue && checkedToday < CHECKS_SUGGESTED_A_DAY && checksInARow(record, today) < CHECKS_IN_A_ROW) return { activity: 'mix', why: 'practice' }
 
   // One whose check is due only when they all are, because practicing it puts the check off.
-  const left = longestLeft(met)
+  const left = longestLeft(ready.length > 0 ? ready : met)
   const stalest = left.find((p) => !isCheckDue(p, today)) ?? left[0]
   return stalest && { activity: 'pattern', pattern: stalest.id, why: 'practice' }
 }
+
+/** Whether a child keeps missing a pattern and has not remembered any yet. Letters may then help more than another pattern. */
+export const needsLetters = ({ patterns }: ReadingRecord): boolean =>
+  Object.values(patterns).some(isPatternHard) && !Object.values(patterns).some(({ steps }) => steps > 0)
 
 export interface TrickyWordView {
   state: 'new' | 'met' | 'known'

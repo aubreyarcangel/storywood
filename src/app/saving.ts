@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { patterns, sentences } from '../content'
 import { alikeTo } from '../content/alike'
+import { letterCatalog } from '../content/letters'
 import { mixLines } from '../content/lines'
 import { patternsIn } from '../content/spellings'
 import type { PatternId, Sentence } from '../content/types'
@@ -25,6 +26,7 @@ export const catalog: Catalog = {
   })),
   stories,
   mixes: mixLines !== undefined,
+  letters: letterCatalog,
 }
 
 export const saving = openSaving({ catalog, shelf: () => window.localStorage })

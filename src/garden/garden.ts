@@ -1,4 +1,4 @@
-import { type Day, hasFinishedLetters, type LetterLessonEntry, nextLetterLesson, type PatternView, type ReadingRecord } from '../record'
+import { type Day, hasFinishedLetters, hasPlayedLetters, letterLessonToRepeat, type LetterLessonEntry, nextLetterLesson, type PatternView, type ReadingRecord } from '../record'
 
 /**
  * How far a nest's creature has come. It hatches when its lesson is done, and grows as the child does later lessons, because each one asks
@@ -12,11 +12,11 @@ export function creatureIn(nest: LetterLessonEntry, nests: readonly LetterLesson
 }
 
 /**
- * What the pointer points at in the garden: the nest of the next lesson, or the arch to the wood when all are done. One lesson is enough
+ * What the pointer points at in the garden: the nest of a lesson whose letters keep being missed, or of the next one, or the arch to the wood when all are done. One lesson is enough
  * for a day, so after that it is gone until tomorrow. The nests open all the same.
  */
 export function gardenPointer(record: ReadingRecord, lessons: readonly LetterLessonEntry[], today: Day): { by: 'arch' } | { by: 'nest'; id: string } | undefined {
-  const next = nextLetterLesson(record, lessons)
+  const next = letterLessonToRepeat(record, lessons, today) ?? nextLetterLesson(record, lessons)
   if (!next) return { by: 'arch' }
-  return Object.values(record.letters?.finished ?? {}).includes(today) ? undefined : { by: 'nest', id: next.id }
+  return hasPlayedLetters(record, today) ? undefined : { by: 'nest', id: next.id }
 }

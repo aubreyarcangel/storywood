@@ -1,5 +1,5 @@
 import { earlier, later, type Day } from './day'
-import { own, type ChecksInARow, type LettersRecord, type PatternRecord, type ReadingRecord, type TrickyWordRecord } from './record'
+import { missesInARow, own, type AskedRecord, type ChecksInARow, type LettersRecord, type PatternRecord, type ReadingRecord, type TrickyWordRecord } from './record'
 
 /**
  * Joins two copies of one child's record, such as this device's and a backup's. Everything earned in either is kept.
@@ -51,8 +51,14 @@ function mergeLetters(a?: LettersRecord, b?: LettersRecord): LettersRecord {
     ...(chosen && { chosen }),
     found: mergeEach(a?.found ?? {}, b?.found ?? {}, earlier),
     finished: mergeEach(a?.finished ?? {}, b?.finished ?? {}, earlier),
+    ...((a?.playedOn || b?.playedOn) && { playedOn: mergeEach(a?.playedOn ?? {}, b?.playedOn ?? {}, later) }),
+    ...((a?.asked || b?.asked) && { asked: mergeEach(a?.asked ?? {}, b?.asked ?? {}, latestAsked) }),
+    ...((a?.reading || b?.reading) && { reading: a?.reading && b?.reading ? latestAsked(a.reading, b.reading) : (a?.reading ?? b?.reading)! }),
   }
 }
+
+/** The one asked last knows how it stands. Of two on one day, the one with more misses, so that the child gets help. */
+const latestAsked = (a: AskedRecord, b: AskedRecord): AskedRecord => (b.on > a.on || (b.on === a.on && missesInARow(b) > missesInARow(a)) ? b : a)
 
 /** What a grown-up said last. Of two on one day, that the child is done with letters, so that a reader is not sent back. */
 function latestChoice(a: LettersRecord['chosen'], b: LettersRecord['chosen']): LettersRecord['chosen'] {
@@ -107,8 +113,15 @@ function mergePatterns(a: PatternRecord, b: PatternRecord): PatternRecord {
   const checkedOn = pick(later, a.checkedOn, b.checkedOn)
   const mixedOn = pick(later, a.mixedOn, b.mixedOn)
   const broughtBackOn = pick(later, a.broughtBackOn, b.broughtBackOn)
+  // The last check says how many were missed in a row. A pass in it leaves none.
+  const [x, y] = [a.checkedOn ?? '', b.checkedOn ?? '']
+  const missedChecks = x === y ? Math.max(a.missedChecks ?? 0, b.missedChecks ?? 0) : (x > y ? a : b).missedChecks
+  const { missedChecks: _count, missedInLesson: _lesson, ...rest } = furthest
+  const missedInLesson = (a.practicedOn ?? '') > (b.practicedOn ?? '') ? a.missedInLesson : (b.practicedOn ?? '') > (a.practicedOn ?? '') ? b.missedInLesson : (a.missedInLesson ?? b.missedInLesson)
   return {
-    ...furthest,
+    ...rest,
+    ...(missedChecks && { missedChecks }),
+    ...(missedInLesson && { missedInLesson }),
     // As far along in both, so the last try says whether it wants practice.
     wantsPractice: a.steps === b.steps ? latestTried(a, b).wantsPractice : furthest.wantsPractice,
     metOn: earlier(a.metOn, b.metOn),
