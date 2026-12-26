@@ -454,10 +454,12 @@ test('a wrong place to split a word takes the next tap at once, and wobbles each
     place.click()
     await wait(300)
     const held = document.querySelectorAll('.split-place[data-arriving]').length
+    // How much older the wobble is than the tap. A busy machine can take far longer than 50 ms over the wait.
     const tryAgain = async () => {
+      const tapped = performance.now()
       place.click()
       await wait(50)
-      return Number(place.getAnimations({ subtree: true })[0]?.currentTime)
+      return Number(place.getAnimations({ subtree: true })[0]?.currentTime) - (performance.now() - tapped)
     }
     const during = await tryAgain()
     // The wobble has ended by the time it is tried once more.
@@ -465,8 +467,8 @@ test('a wrong place to split a word takes the next tap at once, and wobbles each
     return { held, during, ended: await tryAgain() }
   })
   expect(held).toBe(0)
-  expect(during).toBeLessThan(250)
-  expect(ended).toBeLessThan(250)
+  expect(during).toBeLessThan(200)
+  expect(ended).toBeLessThan(200)
 })
 
 test('hearing a long word again puts out the letters of the half that was being said', async ({ page }) => {

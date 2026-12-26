@@ -182,6 +182,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Opening the app worked out which patterns every sentence asks about, though that is needed only when one is answered. It was most of the work before the wood showed | `saving.test.ts` |
 | Four tests failed in a run that crossed midnight, because they had written down today before it | `playwright.config.ts` starts every run at 8 in the morning |
 
+| Two tests of the wobble took a busy computer for a slow wobble | `pattern.spec.ts` and `check.spec.ts` compare it with the time since the tap |
 ### Building and saving
 
 | What went wrong | Guard |
