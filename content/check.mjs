@@ -314,6 +314,8 @@ for (const p of patterns) {
   // In a row, in this order. After a chain, the child reads all its words.
   const rows = [
     p.lesson.words.map(text),
+    // Made in the lesson, one after the other.
+    (p.teaching?.makes ?? []).map(text),
     Object.keys(p.teaching?.breakers?.words ?? {}),
     (p.otherSound?.words ?? []).map(text),
     ...p.chains.map(({ start, steps }) => [start, ...steps.map(text)]),

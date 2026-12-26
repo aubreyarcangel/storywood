@@ -70,9 +70,10 @@ const phrases = [
   // Slang about a woman, a rude double meaning, and an animal bought (the owner, 2026-12-26).
   'cute chick', 'wet chick', 'hot chick', 'brown chick', 'black chick', 'red chick', 'thick chick', 'kick the balls', 'hold the balls', 'lick the balls',
   'bought a lamb', 'bought a pig', 'bought a hen', 'bought a chick', 'bought a fish', 'bought a kid', 'bought a cub',
-  // Food for sale, or being cooked. Other animals may go shopping.
-  ...['fish', 'squid', 'crab', 'chick', 'hen', 'duck', 'goose', 'turkey', 'lamb', 'sheep', 'goat', 'cow', 'snail']
-    .flatMap((animal) => ['in the shop', 'in the store', 'in the sink', 'in the pan', 'in the pot', 'on the tray', 'on the plate'].map((place) => `${animal} is ${place}`)),
+  // An animal for sale as food, or cooked. Others may go shopping, as a pig does. Only these exact words are caught.
+  ...['fish', 'squid', 'crab', 'chick', 'hen', 'duck', 'goose', 'turkey', 'lamb', 'sheep', 'goat', 'cow', 'snail', 'pig', 'rabbit'].flatMap((animal) => [
+    ...(['pig', 'rabbit'].includes(animal) ? [] : ['in the shop', 'in the store']), 'in the sink', 'in the pan', 'in the pot', 'on the tray', 'on the plate',
+  ].map((place) => `${animal} is ${place}`)),
 ];
 
 /** Words that only look made from a negative one: *means* is not the unkind *mean*. */

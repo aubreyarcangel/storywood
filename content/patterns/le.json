@@ -32,8 +32,8 @@
         "put": "Drag l and e to the end."
       },
       {
-        "from": "pick",
-        "word": "pickle",
+        "from": "hand",
+        "word": "handle",
         "put": "Drag l and e to the end.",
         "away": "Take l and e away."
       }

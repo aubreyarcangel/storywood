@@ -128,12 +128,8 @@
       ]
     },
     {
-      "start": "ding",
+      "start": "sing",
       "steps": [
-        {
-          "word": "sing",
-          "decoy": "h"
-        },
         {
           "word": "wing",
           "decoy": "v"

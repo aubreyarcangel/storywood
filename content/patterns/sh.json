@@ -795,12 +795,12 @@
         },
         {
           "from": "ship",
-          "to": "tub",
+          "to": "shed",
           "picture": {
             "kind": "scene",
             "who": "fish",
             "relation": "in",
-            "place": "tub"
+            "place": "shed"
           }
         }
       ]

@@ -836,10 +836,10 @@
         },
         {
           "from": "chick",
-          "to": "duck",
+          "to": "cub",
           "picture": {
             "kind": "scene",
-            "who": "duck",
+            "who": "cub",
             "relation": "has",
             "place": "cake"
           }

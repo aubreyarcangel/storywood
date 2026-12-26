@@ -50,7 +50,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The dog has a ship. | shell |
 | The shell is on the bed. | ship, dish, rug |
 | The fish has a hat. | bag |
-| The fish is in the ship. | tub |
+| The fish is in the ship. | shed |
 | The dog can dash to the shed. | shop, ship |
 | The snake is in the cave. | lake, van |
 | The cat has a cape. | cap, cake |
@@ -182,6 +182,7 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The snail has a pail. | peach, bell |
 | The cake is on the tray. | pail, peach, train |
 | The pig is in the train. | van |
+| The snail is on the leaf. | raft |
 | The pail is on the sand. | peach, desk |
 | The goat is in the boat. | bus, bed |
 | The toad is on the road. | raft |
@@ -477,3 +478,4 @@ Each extra word is one that the sentence's wrong pictures already use. Sentences
 | The cat is full of happiness. | sleepiness |
 | The goose is full of silliness. | sleepiness, fluffiness |
 | The puppy is full of sleepiness. | silliness |
+| The puppy is full of silliness. | sleepiness |

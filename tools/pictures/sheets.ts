@@ -595,7 +595,6 @@ export const sets: readonly PictureSet[] = [
       'cards/ness-3': ['hen-on-fitness-mat', 'pig-on-fitness-mat', 'hen-on-fish-mat', 'hen-on-fitness-bike'],
       'cards/ness-6': ['silly-goose', 'silly-cow', 'sleepy-goose', 'fluffy-goose'],
       'cards/ness-7': ['sleepy-puppy', 'sleepy-pig', 'sleepy-bunny', 'silly-puppy'],
-      'cards/ness-8': ['cub-can-feel-soft-quilt', 'cow-can-feel-soft-quilt', '~', 'cub-can-feel-soft-sheep'],
       'cards/ness-9': ['goat-showed-kindness-to-frog', 'duck-showed-kindness-to-frog', 'goat-showed-silliness-to-frog', 'goat-showed-kindness-to-fox'],
       'cards/ness-10': ['mouse-can-see-red-rose', 'moose-can-see-red-rose', 'mouse-can-see-wet-rose', 'mouse-can-see-red-kite'],
       'cards/extra-67-to-78-1': ['duck-can-smell-rose', 'they-are-throwing-ball', 'robot-is-throwing-ball', 'they-said-hi-to-duck'],
