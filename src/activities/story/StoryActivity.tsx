@@ -18,8 +18,8 @@ import './story.css'
 
 interface Props {
   story: Story
-  /** True when the story is on the shelf, so that it opens at its pictures. */
-  finished: boolean
+  /** True for a story on the shelf, unless it is time to read one again. */
+  opensAtPictures: boolean
   /** False when the story has a pattern the child has not met. It can still be read. */
   ready: boolean
   /** Tricky words the child has already been taught. */
@@ -42,11 +42,11 @@ interface Props {
 
 /** One story, from the invitation to the shelf. */
 export function StoryActivity(props: Props) {
-  const { story, finished, ready, taught, saved, onPause, onWordTaught, back, report, onFinish, onMark, onTreehouse, onLeave } = props
+  const { story, opensAtPictures, ready, taught, saved, onPause, onWordTaught, back, report, onFinish, onMark, onTreehouse, onLeave } = props
   const [session, setSession] = useState(() => resumed(story, saved) ?? newSession(story, taught))
   const latest = useRef(session)
   // Kept from when the book was opened, because finishing a story puts it on the shelf. A reading that has come to its pictures goes on there.
-  const [looking, setLooking] = useState(finished && session.stage !== 'pictures')
+  const [looking, setLooking] = useState(opensAtPictures && session.stage !== 'pictures')
   // Kept from when the story was opened, because answering changes what is due.
   const [comingBack, setComingBack] = useState(session.stage === 'invitation' ? back : undefined)
 

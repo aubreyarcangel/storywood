@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
 import { giveVoice } from './fakeVoice'
@@ -324,4 +325,42 @@ test('a finished book opens at the top, however far down the shelf was', async (
   await expect(page.getByText('1 of 5')).toBeVisible()
   await expect(page.getByRole('button', { name: withoutPictures })).toBeInViewport({ ratio: 1 })
   expect(await page.evaluate(() => scrollY)).toBe(0)
+})
+
+test('when the arrow asks for a story again, a finished book opens to be read, once', async ({ page }) => {
+  await giveVoice(page)
+  // Every story is read and two checks are done today, with none read lately. The same child as above, further on.
+  await page.addInitScript(({ patterns, stories }) => {
+    if (localStorage.getItem('storywood')) return
+    const day = '2026-01-01'
+    const today = new Date().toLocaleDateString('en-CA')
+    const finished = { metOn: day, metBy: 'lesson', finishedOn: day, practicedOn: day, steps: 1, gapFrom: day, passedCheck: true, wantsPractice: false, readings: [], misreadings: 0 }
+    const trickyWords = Object.fromEntries(['a', 'the', 'have', 'some', 'and', 'I'].map((word) => [word, today]))
+    const record = {
+      patterns: Object.fromEntries(patterns.map((id, i) => [id, i < 2 ? { ...finished, gapFrom: today, checkedOn: today } : finished])),
+      sentences: {}, bookmarks: {}, trickyWords, stories: Object.fromEntries(stories.map((id) => [id, { finishedOn: day, lastReadOn: day }])),
+    }
+    localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children: [{ id: 'x', name: 'Ada', addedOn: day, record }], current: 'x' }))
+  }, { patterns: ['short-a', 'short-vowels', 'sh', 'a_e', 'o_e', 'ou'], stories: readdirSync('content/stories').filter((file) => file !== 'lines.json').map((file) => file.replace('.json', '')) })
+  // Its tip is a short way above what it points at.
+  const besideTreehouse = async () => {
+    await page.goto('/#/')
+    const [arrow, treehouse] = await Promise.all([page.getByTestId('pointer').boundingBox(), page.getByRole('button', { name: 'Treehouse' }).boundingBox()])
+    return Math.abs(arrow!.x + arrow!.width / 2 - treehouse!.x - treehouse!.width / 2) < treehouse!.width / 2 + arrow!.width
+  }
+  await page.goto('/#/')
+  await expect.poll(besideTreehouse).toBe(true)
+  await page.goto('/#/treehouse')
+  const book = page.getByRole('button', { name: /The Cake/ })
+  await book.click()
+  await tap(page, 'Read by myself')
+  await expect(page.getByText('The pictures come when you have read the story.')).toBeVisible()
+  await readTo(page, 4)
+  await tap(page, 'I read it!')
+  for (const answer of ['pig', 'Next', 'dish', 'Next', 'hen', 'Next']) await tap(page, answer)
+  await readTo(page, 5)
+  await tap(page, 'To the treehouse')
+  await book.click()
+  await expect(page.getByRole('button', { name: withoutPictures })).toBeVisible()
+  await expect.poll(besideTreehouse).toBe(false)
 })

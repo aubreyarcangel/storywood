@@ -18,6 +18,11 @@ export const MOST_LILIES = 7
 /** How many misreadings in a row bring a pattern back for practice. */
 const MISREADINGS_FOR_PRACTICE = 2
 
+/** After this many misses in a row, each on its own day, something easier comes first and a grown-up is told. */
+export const MISSES_FOR_A_REST = 3
+/** How many days something that keeps being missed is left alone. */
+export const DAYS_OF_REST = 3
+
 /** A child's first answer to a question. `unheard` means the sound did not play, and it is never scored. */
 export type Answer = 'right' | 'missed' | 'unheard'
 
@@ -45,6 +50,10 @@ export interface PatternRecord {
   knownOn?: Day
   /** How many decided checks there have been, so that each can ask about other words. */
   checks?: number
+  /** Checks missed in a row. A passed one, or reading that stands in for it, starts it again. */
+  missedChecks?: number
+  /** The questions missed at first in the last lesson that was finished. It decides nothing yet. */
+  missedInLesson?: readonly string[]
   /** Where a sitting stopped partway: how many steps after the lesson were done, and on which day. */
   place?: { on: Day } & Place
   wantsPractice: boolean
@@ -115,6 +124,21 @@ export interface LettersRecord {
   found: Record<string, Day>
   /** The day each letter lesson was first finished. */
   finished: Record<string, Day>
+  /** The day each letter lesson was last finished. */
+  playedOn?: Record<string, Day>
+  /** How each letter went when a lesson asked for it. */
+  asked?: Record<string, AskedRecord>
+  /** How reading a word alone went. */
+  reading?: AskedRecord
+}
+
+/** Something a letter lesson asks for again and again. */
+export interface AskedRecord {
+  /** The last day it was asked. */
+  on: Day
+  /** Days in a row, of those it was asked on, with a first answer that was missed. Read it with `missesInARow`, because a day with none ends the row. */
+  misses: number
+  missedOn?: Day
 }
 
 export interface TrickyWordRecord {
@@ -190,6 +214,10 @@ export type RecordEvent =
   | { type: 'letters found'; letters: readonly string[] }
   /** Every step of a letter lesson is done, the first time or again. */
   | { type: 'letters finished'; lesson: string }
+  /** The first answer to a question about a letter. Send it at once, so that leaving a lesson loses nothing. */
+  | { type: 'letter answered'; letter: string; answer: Answer }
+  /** The first answer to a word that a child reads alone in a letter lesson. */
+  | { type: 'letter word answered'; answer: Answer }
   /** Keeps a reading's place. Finishing the story clears it. */
   | { type: 'story paused'; story: StoryId; bookmark: unknown }
 
@@ -210,6 +238,32 @@ export const hasFinishedLetters = ({ letters }: ReadingRecord, { id, letters: ta
 /** The first lesson, in the order given, that the child has not done. */
 export const nextLetterLesson = <T extends LetterLessonEntry>(record: ReadingRecord, lessons: readonly T[]): T | undefined =>
   lessons.find((lesson) => !hasFinishedLetters(record, lesson))
+
+/** 0 if nothing was missed on the last day it was asked. */
+export const missesInARow = (asked: AskedRecord | undefined): number => (asked && asked.missedOn === asked.on ? asked.misses : 0)
+
+/** Missed often enough in a row that something easier should come first. */
+export const isHard = (asked: AskedRecord | undefined): boolean => missesInARow(asked) >= MISSES_FOR_A_REST
+
+/**
+ * The first lesson with a letter that keeps being missed, unless it was played in the last few days. Repeats and new lessons take turns, or a
+ * child who misses much would go around the same three for ever.
+ */
+export const letterLessonToRepeat = <T extends LetterLessonEntry>({ letters }: ReadingRecord, lessons: readonly T[], today: Day): T | undefined =>
+  !lastWasNew(letters) ? undefined : lessons.find(({ id, letters: taught }) => {
+    const played = own(letters?.playedOn ?? {}, id)
+    return taught.some((letter) => isHard(own(letters?.asked ?? {}, letter))) && !(played && addDays(played, DAYS_OF_REST) > today)
+  })
+
+/** Whether the last letter lesson was finished for the first time that day. */
+function lastWasNew(letters: LettersRecord | undefined): boolean {
+  const last = Object.values(letters?.playedOn ?? {}).sort().at(-1)
+  return last === undefined || Object.values(letters?.finished ?? {}).includes(last)
+}
+
+/** One letter lesson is enough for a day. */
+export const hasPlayedLetters = ({ letters }: ReadingRecord, today: Day): boolean =>
+  [...Object.values(letters?.finished ?? {}), ...Object.values(letters?.playedOn ?? {})].includes(today)
 
 /** Whether there is anything to go by, so that a child need not be asked for letters again. */
 export const knowsLetters = ({ letters }: ReadingRecord): boolean => letters !== undefined && Object.keys(letters.found).length + Object.keys(letters.finished).length > 0
@@ -277,6 +331,13 @@ export function isCheckDue(pattern: PatternRecord, today: Day): boolean {
   return due !== undefined && due <= today && isLeftAlone(pattern, today)
 }
 
+/** Whether its checks keep being missed. It stays so until one is passed. */
+export const isPatternHard = ({ missedChecks = 0 }: Pick<PatternRecord, 'missedChecks'>): boolean => missedChecks >= MISSES_FOR_A_REST
+
+/** Whether it is left alone for a few days, because its checks keep being missed. */
+export const isResting = (pattern: PatternRecord, today: Day): boolean =>
+  isPatternHard(pattern) && pattern.checkedOn !== undefined && addDays(pattern.checkedOn, DAYS_OF_REST) > today
+
 /** How many steps after the lesson are done, and what was missed, if the child stopped partway today. Another day starts from the beginning. */
 export function placeIn(record: ReadingRecord, id: PatternId, today: Day): Place | undefined {
   const place = own(record.patterns, id)?.place
@@ -334,13 +395,14 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
     }
 
     case 'pattern finished': {
-      const { place: _done, ...before } = own(record.patterns, event.pattern) ?? newlyMet('lesson', today)
+      const { place, missedInLesson: _last, ...before } = own(record.patterns, event.pattern) ?? newlyMet('lesson', today)
       return withPattern(record, event.pattern, {
         ...before,
         finishedOn: before.finishedOn ?? today,
         // The first wait starts when the first lesson ends, which can be days after it began.
         gapFrom: before.finishedOn || before.metBy === 'starting check' ? before.gapFrom : today,
         practicedOn: today,
+        ...(place?.missed?.length && { missedInLesson: place.missed }),
         wantsPractice: false,
         misreadings: 0,
       })
@@ -352,9 +414,13 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       if (!pattern || result === 'undecided') return record
       const before = { ...pattern, checks: (pattern.checks ?? 0) + 1 }
       if (result === 'missed') {
-        return withPattern(record, event.pattern, { ...before, checkedOn: today, wantsPractice: true, readings: [] })
+        return withPattern(record, event.pattern, { ...before, checkedOn: today, missedChecks: missedOnceMore(before, today), wantsPractice: true, readings: [] })
       }
-      if (!isCheckDue(before, today)) return record
+      // Too soon to be worth a step, but the child did pass.
+      if (!isCheckDue(before, today)) {
+        const { missedChecks, ...passed } = pattern
+        return missedChecks ? withPattern(record, event.pattern, passed) : record
+      }
       return withPattern(record, event.pattern, {
         ...remembered({ ...before, passedCheck: true }, today),
         checkedOn: today,
@@ -442,12 +508,32 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
     }
 
     case 'letters finished':
-      if (Object.hasOwn(record.letters?.finished ?? {}, event.lesson)) return record
-      return withLetters(record, { finished: { ...record.letters?.finished, [event.lesson]: today } })
+      if (own(record.letters?.playedOn ?? {}, event.lesson) === today) return record
+      return withLetters(record, {
+        finished: { [event.lesson]: today, ...record.letters?.finished },
+        playedOn: { ...record.letters?.playedOn, [event.lesson]: today },
+      })
+
+    case 'letter answered': {
+      if (event.answer === 'unheard') return record
+      const asked = record.letters?.asked ?? {}
+      return withLetters(record, { asked: { ...asked, [event.letter]: afterAsking(own(asked, event.letter), event.answer, today) } })
+    }
+
+    case 'letter word answered':
+      return event.answer === 'unheard' ? record : withLetters(record, { reading: afterAsking(record.letters?.reading, event.answer, today) })
 
     case 'story paused':
       return { ...record, bookmarks: { ...record.bookmarks, [event.story]: event.bookmark } }
   }
+}
+
+/** A day with any miss counts as one miss, because one lesson can ask for a letter several times. */
+function afterAsking(before: AskedRecord | undefined, answer: Answer, today: Day): AskedRecord {
+  if (before?.missedOn === today) return before
+  // A right answer today keeps the row as it was, because a miss may still come today.
+  const misses = before?.on === today ? before.misses : missesInARow(before)
+  return answer === 'missed' ? { on: today, misses: misses + 1, missedOn: today } : { on: today, misses }
 }
 
 const withLetters = (record: ReadingRecord, change: Partial<LettersRecord>): ReadingRecord => ({
@@ -502,11 +588,14 @@ function newlyMet(metBy: PatternRecord['metBy'], today: Day): PatternRecord {
   }
 }
 
-function remembered(pattern: PatternRecord, today: Day): PatternRecord {
+function remembered({ missedChecks: _over, ...pattern }: PatternRecord, today: Day): PatternRecord {
   const steps = pattern.steps + 1
   const known = steps >= STEPS_TO_KNOWN ? { knownOn: pattern.knownOn ?? today } : {}
   return { ...pattern, ...known, steps, gapFrom: today, wantsPractice: false, readings: [], misreadings: 0 }
 }
+
+/** A check missed again on the same day is not another miss. */
+const missedOnceMore = ({ missedChecks = 0, checkedOn }: PatternRecord, today: Day): number => (missedChecks > 0 && checkedOn === today ? missedChecks : missedChecks + 1)
 
 /** One miss is allowed in a check of five or more, and none in a shorter one. */
 function checkResult(answers: readonly Answer[]): 'passed' | 'missed' | 'undecided' {

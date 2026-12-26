@@ -11,8 +11,9 @@ import { sayLine, sayWord } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { pieceNamed } from '../pieces/pieces'
 import { sayYes } from '../questions/sayYes'
+import type { QuestionProps } from '../questions/types'
 
-type Props = LetterLesson['read'][number] & { onDone: () => void }
+type Props = LetterLesson['read'][number] & Pick<QuestionProps, 'onAnswer' | 'onDone'>
 
 /** Every picture is named before there is a word to read, so that a child who would call the mat a rug can still find it. */
 export function PictureQuestion(props: Props) {
@@ -44,7 +45,7 @@ function NamePicture({ pictures, at, onNamed }: { pictures: readonly Word[]; at:
 }
 
 /** Read a word that the voice does not say, and tap its picture. */
-function ReadAndChoose({ word, pictures, onDone }: Props) {
+function ReadAndChoose({ word, pictures, onAnswer, onDone }: Props) {
   const [wrong, setWrong] = useState<readonly string[]>([])
   const [found, setFound] = useState(false)
   const { sounding, soundOut, settle } = useSoundOut()
@@ -56,6 +57,7 @@ function ReadAndChoose({ word, pictures, onDone }: Props) {
   async function choose(choice: Word, card: Element) {
     if (!heard || found) return
     const right = choice.text === word.text
+    if (wrong.length === 0) onAnswer?.(right ? 'right' : 'missed')
     if (!right) {
       setWrong([...wrong, choice.text])
       settle()

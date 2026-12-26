@@ -8,7 +8,7 @@ export type PointerSpot =
   | { in: ClearingId; by: 'pond'; pattern: PatternId }
   | { in: 'treehouse' }
   | { in: 'mix' }
-  /** The arch, for a child whose next lesson is in the letter garden. */
+  /** The arch, for a child whose next lesson is in the letter garden, or who has something easier to do there. */
   | { in: 'letter-garden' }
 
 /** One name for each target, so that the arrow can tell a new one from the same one. */
@@ -22,6 +22,7 @@ export function pointerSpot(
   if (!suggestion) return undefined
   if (suggestion.activity === 'story') return { in: 'treehouse' }
   if (suggestion.activity === 'mix') return { in: 'mix' }
+  if (suggestion.activity === 'letters') return { in: 'letter-garden' }
   const id =
     suggestion.activity === 'pattern'
       ? suggestion.pattern

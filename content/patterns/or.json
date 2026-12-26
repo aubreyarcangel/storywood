@@ -796,7 +796,7 @@
     {
       "id": "or-9",
       "approval": "approved",
-      "text": "The horse and the stork eat corn.",
+      "text": "The horse and the stork eat their corn.",
       "pattern": "or",
       "patternWords": [
         "horse",
@@ -810,7 +810,8 @@
       ],
       "trickyWords": [
         "the",
-        "and"
+        "and",
+        "their"
       ],
       "picture": {
         "kind": "drawn",

@@ -74,6 +74,7 @@ it('still says "your child" to a grown-up', () => {
 it('breaks a sentence too long for a line before its last part', () => {
   expect(inLines('The badger can nudge the ball to the hedgehog.')).toEqual(['The badger can nudge the ball', 'to the hedgehog.'])
   expect(inLines('The pig and the goat park the car at the farm.')).toHaveLength(1)
+  expect(inLines('The pig and the goat park their car at the farm.')).toEqual(['The pig and the goat park their car', 'at the farm.'])
 })
 
 it('writes a PDF whose table points at each of its parts', () => {

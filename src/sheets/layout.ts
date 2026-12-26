@@ -34,7 +34,7 @@ const apart = (text: string) => text.replace(/f(?=[fil])/g, 'f\u200c')
  * with what follows. Letters are counted as narrow, usual or wide, since nothing here can measure the font. `sheets.spec.ts` can, and does.
  */
 export function inLines(sentence: string): string[] {
-  const width = [...sentence].reduce((sum, letter) => sum + (/[iljtfr. ']/.test(letter) ? 0.5 : /[mw]/i.test(letter) ? 1.5 : 1), 0)
+  const width = [...sentence].reduce((sum, letter) => sum + (/[iljtf. ']/.test(letter) ? 0.5 : letter === 'r' ? 0.8 : /[mw]/i.test(letter) ? 1.5 : 1), 0)
   const place = Math.max(...['on', 'in', 'at', 'to', 'with', 'for', 'from', 'by', 'of'].map((word) => sentence.lastIndexOf(` ${word} `)))
   return width > 38 && place > 0 ? [sentence.slice(0, place), sentence.slice(place + 1)] : [sentence]
 }
@@ -62,7 +62,9 @@ export function layOut({ label, labelLines = [label], example, columns, rows, tr
   y += 40
   if (tricky.length > 0) {
     marks.push({ text: sheetLines.tricky, x: 0, y, size: 18 })
-    tricky.forEach((word, i) => marks.push({ text: word, x: 180 + i * 92, y, size: 30, middle: true }))
+    // Six fit at the usual distance. *Ou* has more, so they stand closer.
+    const step = Math.min(92, (WIDE - 220) / Math.max(1, tricky.length - 1))
+    tricky.forEach((word, i) => marks.push({ text: word, x: 180 + i * step, y, size: 30, middle: true }))
   }
   const inTheirLines = sentences.map(inLines)
   const row = inTheirLines.some((lines) => lines.length > 1) ? TIGHT_SENTENCE_ROW : SENTENCE_ROW

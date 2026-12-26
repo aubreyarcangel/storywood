@@ -45,12 +45,13 @@ function Sitting({ pattern, record, report, onLeave, onWords, onAgain }: Props &
   const step = steps[at]
 
   /** Reported at once, because a child who leaves before the step is done would otherwise start again with none. */
-  function miss(part: keyof Misses, asked: string) {
+  function miss(part: keyof Misses | 'spelling', asked: string) {
     const question = `${part} ${asked}`
     // Asked again because the child left and came back.
     if (missed.current.includes(question)) return
     missed.current = [...missed.current, question]
-    misses.current = { ...misses.current, [part]: misses.current[part] + 1 }
+    // Spelling misses are kept, but do not bring more practice in the lesson.
+    if (part !== 'spelling') misses.current = { ...misses.current, [part]: misses.current[part] + 1 }
     report({ type: 'pattern paused', pattern: pattern.id, stepsDone: at - lessonAt - 1, ...chosen, misses: misses.current, missed: missed.current })
   }
 
@@ -101,7 +102,7 @@ interface StepProps {
   pattern: Pattern
   onTrickyTaught: (word: string) => void
   /** `asked` tells the question from the others of its part. */
-  onMiss: (part: keyof Misses, asked: string) => void
+  onMiss: (part: keyof Misses | 'spelling', asked: string) => void
   onMade: (word: Word) => void
   onDone: () => void
 }
@@ -146,7 +147,7 @@ function StepScreen({ step, pattern, onTrickyTaught, onMiss, onMade, onDone }: S
       )
     case 'spelling':
       return (
-        <EachQuestion items={step.words} onDone={onDone}>
+        <EachQuestion items={step.words} onMiss={({ word }) => onMiss('spelling', word.text)} onDone={onDone}>
           {(spelling, question) => <SpellingQuestion spelling={spelling} pattern={pattern} {...question} onSolved={() => onMade(spelling.word)} />}
         </EachQuestion>
       )

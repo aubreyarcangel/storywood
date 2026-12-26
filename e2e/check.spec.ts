@@ -7,18 +7,18 @@ import { tapEverythingTwice } from './tapTwice'
 import { countWobbles, type Wobbles } from './wobbles'
 
 /** A child who finished short a long ago, so its next check is due. `steps` is how often they have remembered it. */
-async function seedDueCheck(page: Page, steps = 0) {
-  await page.addInitScript((steps) => {
+async function seedDueCheck(page: Page, steps = 0, missedChecks = 0) {
+  await page.addInitScript(([steps, missedChecks]) => {
     if (localStorage.getItem('storywood')) return
     const day = '2026-01-01'
     const shortA = {
       metOn: day, metBy: 'lesson', finishedOn: day, practicedOn: day, steps, gapFrom: day,
-      passedCheck: steps > 0, ...(steps > 2 && { knownOn: day }), wantsPractice: false, readings: [], misreadings: 0,
+      passedCheck: steps > 0, ...(steps > 2 && { knownOn: day }), wantsPractice: false, readings: [], misreadings: 0, ...(missedChecks && { missedChecks }),
     }
     const record = { patterns: { 'short-a': shortA }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
     const children = [{ id: 'x', name: 'Ada', addedOn: day, record }]
     localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current: 'x' }))
-  }, steps)
+  }, [steps, missedChecks] as const)
 }
 
 const shortA = (page: Page) =>
@@ -177,6 +177,32 @@ test('two misses offer practice and take nothing away', async ({ page }) => {
   await page.getByRole('button', { name: 'Practice' }).click()
   await expect(page).toHaveURL(/#\/pattern\/short-a/)
   expect(await shortA(page)).toMatchObject({ steps: 0, wantsPractice: true })
+})
+
+test('the third miss in a row rests the pattern, leads to the letters, and tells a grown-up', async ({ page }, info) => {
+  const look = async (name: string) => {
+    await arrived(page)
+    if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-hard-${name}.png` })
+  }
+  const voice = await giveVoice(page)
+  await seedDueCheck(page, 0, 2)
+  await page.goto('/#/check/short-a')
+  await answerAll(page, voice.spoken, true)
+  await expect(page.getByRole('heading', { name: "Nearly! Let's play something else, and try this one again another day." })).toBeVisible()
+  expect((await voice.spoken()).join(' ')).not.toContain("Let's practice")
+  await expect(page.getByRole('button', { name: 'Practice' })).toHaveCount(0)
+  await look('end')
+  expect(await shortA(page)).toMatchObject({ missedChecks: 3, wantsPractice: true })
+  await page.locator('.big-button').click()
+  await page.goto('/#/wood')
+  await expect(page.locator('.pointer, [data-pointer]').first()).toBeVisible()
+  await look('wood')
+  await page.getByRole('button', { name: 'Letter garden', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Letters a and m' })).toBeVisible()
+  await look('garden')
+  await page.goto('/#/grown-ups')
+  await expect(page.getByRole('heading', { name: 'Taking our time with' })).toBeVisible()
+  await look('grown-ups')
 })
 
 test('leaving a check early counts for nothing', async ({ page }) => {

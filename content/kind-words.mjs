@@ -76,8 +76,8 @@ const phrases = [
   ].map((place) => `${animal} is ${place}`)),
 ];
 
-/** Words that only look made from a negative one: *means* is not the unkind *mean*. */
-const fine = new Set(['hammer', 'means', 'meaning', 'meant', 'slipper', 'slippers']);
+/** Words that only look made from one on a list: *means* is not the unkind *mean*, nor *many* a *man*. */
+const fine = new Set(['hammer', 'many', 'means', 'meaning', 'meant', 'slipper', 'slippers']);
 
 /** Rude words and slurs, each letter moved 13 places along, so that nobody has to read them here. */
 const rude = unscramble(`

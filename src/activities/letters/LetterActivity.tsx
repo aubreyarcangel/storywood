@@ -6,27 +6,30 @@ import { StepsScreen } from '../../ui/StepsScreen'
 import { usePrompt } from '../../ui/usePrompt'
 import { sayLine, saySound } from '../../voice/speech'
 import { EachInTurn, EachQuestion } from '../questions/inTurn'
+import type { QuestionProps } from '../questions/types'
 import type { ActivityProps } from '../types'
 import { FillStep } from './FillStep'
 import { FirstLetterQuestion, LetterQuestion } from './LetterQuestion'
 import './letters.css'
 import { MeetStep } from './MeetStep'
+import { olderLetters } from './olderLetters'
 import { PictureQuestion } from './PictureQuestion'
 
-interface Props extends Pick<ActivityProps, 'report' | 'onLeave'> {
+interface Props extends Pick<ActivityProps, 'record' | 'report' | 'onLeave'> {
   lesson: LetterLesson
   /** What the way out is called. */
   back: string
 }
 
-/** Two letters, from meeting them to reading a word with them. The reading record keeps only that it was finished. */
+/** Two letters, from meeting them to reading a word with them. The reading record keeps that it was finished, and how each letter went. */
 export function LetterActivity(props: Props) {
   const [sitting, setSitting] = useState(1)
   return <Sitting key={sitting} {...props} onAgain={() => setSitting(sitting + 1)} />
 }
 
-function Sitting({ lesson, report, back, onLeave, onAgain }: Props & { onAgain: () => void }) {
-  const steps = stepsOf(lesson)
+function Sitting({ lesson, record, report, back, onLeave, onAgain }: Props & { onAgain: () => void }) {
+  // Chosen once, so that an answer does not change the questions still to come.
+  const [steps] = useState(() => stepsOf(lesson, olderLetters(lesson, record)))
   const [at, setAt] = useState(0)
   const step = steps[at]
 
@@ -37,7 +40,7 @@ function Sitting({ lesson, report, back, onLeave, onAgain }: Props & { onAgain: 
 
   return (
     <StepsScreen clearing="letter-garden" done={at} of={steps.length} name="steps" onLeave={onLeave} back={back}>
-      {step ? <StepScreen key={at} step={step} onDone={finishStep} /> : <End lesson={lesson} back={back} onAgain={onAgain} onLeave={onLeave} />}
+      {step ? <StepScreen key={at} step={step} report={report} onDone={finishStep} /> : <End lesson={lesson} back={back} onAgain={onAgain} onLeave={onLeave} />}
     </StepsScreen>
   )
 }
@@ -50,8 +53,8 @@ type Step =
   | { kind: 'read'; items: LetterLesson['read'] }
 
 /** The first lesson has nothing to look back at, and nothing to read yet. */
-const stepsOf = ({ letters, lookBack, find, firsts, makes, read }: LetterLesson): Step[] => [
-  ...(lookBack.length > 0 ? [{ kind: 'find', items: lookBack } as const] : []),
+const stepsOf = ({ letters, lookBack, find, firsts, makes, read }: LetterLesson, older: LetterLesson['find']): Step[] => [
+  ...(lookBack.length > 0 ? [{ kind: 'find', items: [...lookBack, ...older] } as const] : []),
   ...letters.map((letter): Step => ({ kind: 'meet', letter })),
   { kind: 'find', items: find },
   { kind: 'firsts', items: firsts },
@@ -59,7 +62,14 @@ const stepsOf = ({ letters, lookBack, find, firsts, makes, read }: LetterLesson)
   ...(read.length > 0 ? [{ kind: 'read', items: read } as const] : []),
 ]
 
-function StepScreen({ step, onDone }: { step: Step; onDone: () => void }) {
+function StepScreen({ step, report, onDone }: { step: Step; report: Props['report']; onDone: () => void }) {
+  const keeping = (question: QuestionProps, letter: string): QuestionProps => ({
+    ...question,
+    onAnswer(answer) {
+      question.onAnswer?.(answer)
+      report({ type: 'letter answered', letter, answer })
+    },
+  })
   switch (step.kind) {
     case 'meet':
       return <MeetStep letter={step.letter} onDone={onDone} />
@@ -68,14 +78,14 @@ function StepScreen({ step, onDone }: { step: Step; onDone: () => void }) {
         <EachQuestion items={step.items} onDone={onDone}>
           {(item, question) => {
             const sound = saySound(soundOfLetter(item.letter))
-            return <LetterQuestion {...item} {...question} ask={[sayLine(letterLines.tap), sound]} yes={[sayLine(letterLines.yes), sound]} />
+            return <LetterQuestion {...item} {...keeping(question, item.letter)} ask={[sayLine(letterLines.tap), sound]} yes={[sayLine(letterLines.yes), sound]} />
           }}
         </EachQuestion>
       )
     case 'firsts':
       return (
         <EachQuestion items={step.items} onDone={onDone}>
-          {(item, question) => <FirstLetterQuestion {...item} {...question} />}
+          {(item, question) => <FirstLetterQuestion {...item} {...keeping(question, item.letter)} />}
         </EachQuestion>
       )
     case 'makes':
@@ -88,13 +98,13 @@ function StepScreen({ step, onDone }: { step: Step; onDone: () => void }) {
       return (
         // A missed one does not come back: with one word it would come at once, right after its answer.
         <EachInTurn items={step.items} onDone={onDone}>
-          {(item, next) => <PictureQuestion {...item} onDone={next} />}
+          {(item, next) => <PictureQuestion {...item} onAnswer={(answer) => report({ type: 'letter word answered', answer })} onDone={next} />}
         </EachInTurn>
       )
   }
 }
 
-function End({ lesson, back, onAgain, onLeave }: Omit<Props, 'report'> & { onAgain: () => void }) {
+function End({ lesson, back, onAgain, onLeave }: Omit<Props, 'record' | 'report'> & { onAgain: () => void }) {
   usePrompt([sayLine(line('done'))])
   return (
     <div className="question">

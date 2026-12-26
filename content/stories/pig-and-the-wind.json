@@ -4,10 +4,10 @@
   "approval": "approved",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "a_e", "ou", "ck", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "nk", "all", "s_end", "open", "ee", "ea", "ai", "oa", "ow", "ing_end", "ed_end"],
-  "trickyWords": ["a", "and", "the", "was", "to", "for", "of", "is", "said"],
+  "trickyWords": ["a", "and", "the", "was", "to", "for", "of", "is", "said", "what", "should"],
   "pages": [
     { "text": "Pig packed a kite and went up the hill. But no wind was blowing.", "picture": "A pig stands on a hill with a kite. The kite rests on the grass, because there is no wind" },
-    { "text": "Pig had to wait. So Pig went down the hill to help.", "picture": "The pig trots down the hill, ready to help" },
+    { "text": "Pig had to wait. What should Pig do? Pig went down the hill to help.", "picture": "The pig trots down the hill, ready to help" },
     { "text": "Hen was picking plums, and Pig helped. Hen handed Pig a red rag for the kite.", "picture": "The pig helps a hen pick plums, and the hen gives the pig a red rag" },
     { "text": "Goat was painting a gate, and Pig helped. Now the gate was green, and so was Pig!", "picture": "The pig, dabbed with green paint, helps a goat paint a gate green" },
     { "text": "Goat handed Pig a green rag for the kite.", "picture": "The goat gives the laughing pig a green rag" },

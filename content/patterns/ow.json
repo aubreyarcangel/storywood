@@ -851,14 +851,13 @@
     {
       "id": "ow-10",
       "approval": "approved",
-      "text": "The cub can throw the ball to the crow.",
+      "text": "The cub could throw the ball to the crow.",
       "pattern": "ow",
       "patternWords": [
         "throw",
         "crow"
       ],
       "needs": [
-        "short-a",
         "short-vowels",
         "th",
         "start-blends",
@@ -868,6 +867,7 @@
       ],
       "trickyWords": [
         "the",
+        "could",
         "to"
       ],
       "picture": {

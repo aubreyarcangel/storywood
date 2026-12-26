@@ -206,7 +206,7 @@ test('the pictures wait until the sentence has been read, and the words tell whi
   const top = () => page.locator('.home-pattern').evaluate((next) => next.getBoundingClientRect().top + scrollY)
   const before = await top()
   const card = (name: string) => page.getByRole('button', { name, exact: true })
-  const match = card('The fish is in the tub.')
+  const match = card('There is a fish in the tub.')
   await expect(match).toHaveCount(0)
   // The second tap of a double tap does not pick the picture that comes under it.
   await tapTwice(card('I read it!'), { at: 0.2 })
@@ -214,12 +214,12 @@ test('the pictures wait until the sentence has been read, and the words tell whi
   await expect(page.getByText(written.read.after)).toBeVisible()
   // The pictures took the place of the blank cards, and nothing moved.
   expect(Math.abs((await top()) - before)).toBeLessThan(1)
-  await card('The dish is in the tub.').click()
-  await expect(card('The dish is in the tub.')).toBeFocused()
+  await card('There is a dish in the tub.').click()
+  await expect(card('There is a dish in the tub.')).toBeFocused()
   await expect(page.getByText(written.read.again)).toBeVisible()
   await match.click()
   await expect(page.getByText(written.read.right)).toBeVisible()
-  await expect(card('The fish is in the bus.')).toBeDisabled()
+  await expect(card('There is a fish in the bus.')).toBeDisabled()
 })
 
 test('a fast double tap on the h leaves it in, and lets the voice finish', async ({ page }) => {

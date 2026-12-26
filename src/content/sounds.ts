@@ -51,12 +51,14 @@ export const SOUNDS = {
   ks: 'fox',
   kw: 'quick',
   uh: 'the',
+  /** Two sounds for one letter: the o of *one*. */
+  wu: 'one',
 } as const
 
 export type SoundId = keyof typeof SOUNDS
 
 export const VOWEL_SOUNDS: ReadonlySet<SoundId> = new Set([
-  'a', 'e', 'i', 'o', 'u', 'ay', 'ee', 'igh', 'oh', 'you', 'oo', 'uu', 'ow', 'oy', 'aw', 'ar', 'or', 'er', 'air', 'eer', 'ul', 'uh',
+  'a', 'e', 'i', 'o', 'u', 'ay', 'ee', 'igh', 'oh', 'you', 'oo', 'uu', 'ow', 'oy', 'aw', 'ar', 'or', 'er', 'air', 'eer', 'ul', 'uh', 'wu',
 ])
 
 /** The sound a spelling makes unless the word says otherwise. */

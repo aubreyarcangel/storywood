@@ -4,9 +4,9 @@
   "approval": "approved",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "ch", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "all", "s_end", "open", "ai", "oa", "ed_end", "igh", "y_eye", "old", "or", "er", "oo", "oobook", "rabbit", "tiger", "ph", "augh", "un"],
-  "trickyWords": ["and", "to", "a", "the", "was", "they", "of", "said"],
+  "trickyWords": ["and", "to", "a", "the", "was", "they", "of", "said", "their"],
   "pages": [
-    { "text": "Kangaroo and her daughter had to pack for a trip to the lake. Robot came to help. Robot likes to help!", "picture": "A kangaroo and her young daughter stand by a small blue truck in front of a house, and a smiling robot rolls up and waves" },
+    { "text": "Kangaroo and her daughter had to pack for their trip to the lake. Robot came to help. Robot likes to help!", "picture": "A kangaroo and her young daughter stand by a small blue truck in front of a house, and a smiling robot rolls up and waves" },
     { "text": "Kangaroo asked Robot to pack the bag. But Robot unpacked it! Up went the socks and the hats. Her daughter thought it was a game!", "picture": "The robot happily tosses socks and hats up out of a blue bag. The kangaroo's daughter wears a sock on one ear and laughs" },
     { "text": "She asked him to roll up the rug. But Robot unrolled it, all the way down the path!", "picture": "The robot gives a striped rug a push, and it unrolls along a garden path. The kangaroo watches with a surprised smile" },
     { "text": "She asked him to load the truck. But Robot unloaded it! Kangaroo laughed and laughed.", "picture": "The robot lifts the last box out of the back of the blue truck. Boxes and bags are all around on the grass, and the kangaroo laughs with a paw on her tummy" },

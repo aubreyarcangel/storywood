@@ -4,9 +4,9 @@
   "approval": "approved",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "th", "ng", "start-blends", "end-blends", "ff", "all", "s_end", "es_end"],
-  "trickyWords": ["a", "for", "and", "was", "the", "from", "of"],
+  "trickyWords": ["a", "for", "and", "was", "the", "from", "of", "who"],
   "pages": [
-    { "text": "A truck came with a big box for Hen.", "picture": "A truck brings a very big box to a delighted hen" },
+    { "text": "A truck came with a big box for Hen. Who was it from?", "picture": "A truck brings a very big box to a delighted hen" },
     { "text": "Cat and Dog ran up. Was it hats? Was it balls? Was it dishes?", "picture": "A cat and a dog run up to look at the big box with the hen" },
     { "text": "Hen cut the tape. In the big box was a box!", "picture": "The hen looks into the big open box and finds another box inside" },
     { "text": "In that box was a box. And in that box? A box! And a box! And a box!", "picture": "The hen, the cat and the dog lift smaller and smaller boxes out of each other" },
