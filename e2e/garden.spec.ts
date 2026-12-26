@@ -3,7 +3,7 @@ import { arrived } from './arrived'
 import { addChild, reopen } from './children'
 import { giveVoice } from './fakeVoice'
 import { button } from './play'
-import { tapEverythingTwice } from './tapTwice'
+import { tapEverythingTwice, tapTwice } from './tapTwice'
 
 const letters = (page: Page) => button(page, 'Letters')
 const arch = (page: Page) => button(page, 'Letter garden')
@@ -20,6 +20,18 @@ async function openWith(page: Page, saved: object) {
 }
 const LESSONS = ['a-m', 's-t', 'p-i', 'n-f', 'o-h', 'd-u', 'c-r', 'g-l', 'b-e', 'j-w', 'k-v', 'y-z']
 const learning = { on: '2026-01-01', learning: true }
+
+const GRADES = ['Kindergarten', 'First grade', 'Second grade']
+const clearings = (page: Page) => page.locator('.wood-deep')
+const onButtons = (page: Page) => page.getByRole('group', { name: 'Grades to show' }).locator('[aria-pressed="true"]').allTextContents()
+
+/** Turns the letters on and every grade off, in the wood. */
+async function onlyLetters(page: Page) {
+  await letters(page).click()
+  await expect(arch(page)).toBeVisible()
+  for (const grade of GRADES) await button(page, grade).click()
+  await expect(nest(page, 'a and m')).toBeVisible()
+}
 
 async function look(page: Page, project: string, name: string) {
   if (!process.env.LOOK) return
@@ -127,4 +139,84 @@ test('the garden is not there for a child who does not learn letters', async ({ 
   await page.goto('/#/letter-garden')
   await expect(letters(page)).toBeVisible()
   await expect(page).not.toHaveURL(/letter-garden/)
+})
+
+test('with every grade off and abc on, the letter garden is there by itself, and any grade brings the wood back', async ({ page: first }, info) => {
+  await giveVoice(first)
+  await addChild(first, 'Ada')
+  await onlyLetters(first)
+  await expect.poll(() => onButtons(first)).toEqual(['abc'])
+  await expect(clearings(first)).toHaveCount(0)
+  // There is no wood to go to, so there is no arch.
+  await expect(button(first, 'Back to the wood')).toHaveCount(0)
+  await arrived(first)
+  const boxes = (all: Element[]) => all.map((one) => (({ x, y, right, bottom }) => ({ x, y, right, bottom }))(one.getBoundingClientRect()))
+  const nests = await first.locator('.wood-inside .tap').evaluateAll(boxes)
+  const over = await first.locator('.grade-buttons button, .who-is-reading').evaluateAll(boxes)
+  expect(nests).toHaveLength(12)
+  expect(over).toHaveLength(5)
+  for (const one of over) expect(nests.filter((at) => at.x < one.right && at.right > one.x && at.y < one.bottom && at.bottom > one.y), 'nests under a button').toEqual([])
+  await look(first, info.project.name, 'only-letters')
+  // The last button on stays on.
+  await letters(first).click()
+  await expect(letters(first)).toHaveClass(/wobble/)
+  await expect(nest(first, 'a and m')).toBeVisible()
+
+  // It is kept, whatever address the app opens at, and a lesson comes back to it.
+  const { page } = await reopen(first, '/#/')
+  await expect.poll(() => onButtons(page)).toEqual(['abc'])
+  await arrived(page)
+  await nest(page, 'a and m').click()
+  await arrived(page)
+  await nest(page, 'a and m').click()
+  await button(page, 'Back to the garden').click()
+  await expect.poll(() => onButtons(page)).toEqual(['abc'])
+  await arrived(page)
+  await button(page, 'First grade').click()
+  await expect(clearings(page)).toBeVisible()
+  await expect(arch(page)).toBeVisible()
+  await expect(nest(page, 'a and m'), 'the garden is gone').toHaveCount(0)
+  expect(await onButtons(page)).toEqual(['abc', '1st'])
+})
+
+test('a double tap on the last grade opens the garden and stays there, and one in the garden opens the wood and stays there', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await letters(page).click()
+  await button(page, 'First grade').click()
+  await button(page, 'Second grade').click()
+  await tapTwice(button(page, 'Kindergarten'))
+  await page.waitForTimeout(300)
+  expect(await onButtons(page)).toEqual(['abc'])
+  await expect(nest(page, 'a and m')).toBeVisible()
+  await tapTwice(button(page, 'Kindergarten'))
+  await page.waitForTimeout(300)
+  expect(await onButtons(page)).toEqual(['abc', 'K'])
+  await expect(clearings(page)).toBeVisible()
+})
+
+test('a child who sees only letters and has done them all goes through the arch to a wood with every grade', async ({ page: first }, info) => {
+  await giveVoice(first)
+  await addChild(first, 'Ada')
+  await onlyLetters(first)
+  const { page } = await openWith(first, { chosen: learning, found: {}, finished: Object.fromEntries(LESSONS.map((id) => [id, '2026-01-01'])) })
+  await expect(nest(page, 'a and m')).toBeVisible()
+  await expect(page.getByTestId('pointer')).toBeVisible()
+  await look(page, info.project.name, 'only-letters-done')
+  await arrived(page)
+  await button(page, 'Back to the wood').click()
+  await expect(clearings(page)).toBeVisible()
+  expect(await onButtons(page)).toEqual(['abc', 'K', '1st', '2nd'])
+  await expect(page.getByTestId('pointer')).toBeVisible()
+  await look(page, info.project.name, 'wood-after-letters')
+})
+
+test('moving on to words, on the page for grown-ups, brings the wood back for a child who saw only letters', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await onlyLetters(page)
+  await page.goto('/#/grown-ups')
+  await button(page, 'Move on to words').click()
+  await expect(clearings(page)).toBeVisible()
+  expect(await onButtons(page)).toEqual(['K', '1st', '2nd'])
 })

@@ -10,7 +10,7 @@ import { Stories } from '../activities/story/Stories'
 import type { ActivityProps } from '../activities/types'
 import { wordsInBook } from '../activities/word-book/pages'
 import { WordBook } from '../activities/word-book/WordBook'
-import type { ClearingId } from '../content/types'
+import type { ClearingId, Grade } from '../content/types'
 import { gardenLines } from '../content/garden'
 import { Children } from '../children/Children'
 import { GrownUps } from '../children/GrownUps'
@@ -22,7 +22,7 @@ import { buttons, childrenLines, mixLines, showSheets, showsWordBook } from '../
 import { Garden } from '../garden/Garden'
 import { gardenPointer } from '../garden/garden'
 import { Homepage } from '../homepage/Homepage'
-import { checkRound, dayOf, emptyRecord, hasMet, isPatternHard, isRereadingDue, knowsLetters, mixFor, needsLetters, nextLetterLesson, opensCheck, suggest, viewPond } from '../record'
+import { areLettersOn, checkRound, dayOf, emptyRecord, hasMet, isPatternHard, isRereadingDue, knowsLetters, mixFor, needsLetters, nextLetterLesson, opensCheck, suggest, viewPond } from '../record'
 import { ReadingSheets } from '../sheets/ReadingSheets'
 import { Clearing } from '../wood/Clearing'
 import { clearingsIn, isClearing } from '../wood/clearings'
@@ -31,7 +31,7 @@ import { catalogShowing, gradesOn } from '../wood/grades'
 import { pointerSpot, type PointerSpot } from '../wood/pointerSpot'
 import { Wood } from '../wood/Wood'
 import { go, goInstead, hasNoAddress, type Route, useRoute } from './route'
-import { homeOf } from './home'
+import { homeOf, seesOnlyLetters } from './home'
 import { catalog, saving, useSaving } from './saving'
 import { useToday } from './useToday'
 
@@ -48,16 +48,17 @@ export function App() {
   const today = useToday()
   const { children, current: child, sheetGrades, problem } = useSaving()
   const record = child?.record ?? nothingYet
+  const learning = areLettersOn(record)
+  const onlyLetters = child !== undefined && seesOnlyLetters(child)
   const shown = useMemo(() => {
-    const grades = gradesOn(patterns, child?.grades)
+    const grades = gradesOn(patterns, child?.grades, onlyLetters)
     return patterns.filter(({ grade }) => grades.includes(grade))
-  }, [child?.grades])
+  }, [child?.grades, onlyLetters])
 
   const inside = route.place === 'clearing' && isClearing(route.id) ? clearingsIn(shown).get(route.id) : undefined
   // The patterns of the next mix. There is none until enough of what shows is finished.
   const toMix = route.place === 'mix' ? mixFor(record, catalogShowing(catalog, shown), today) : undefined
-  // The arch stays when the last letter lesson is done, so that a child can look back.
-  const learning = record.letters?.chosen?.learning === true
+  // The arch in the wood stays when the last letter lesson is done, so that a child can look back.
   // It is there too for a child who keeps missing the first patterns, until a check on one is passed.
   const hasGarden = showsLetters && (learning || needsLetters(record))
   // A clearing whose grades are off is not there. Without this, turning one on would drop the child into it. So it is with the letter garden.
@@ -135,7 +136,7 @@ export function App() {
         {...activity}
         onLeave={leaveCheck}
         onTooSoon={mayTurnToLetters ? turnToLetters : undefined}
-        onReads={record.letters?.chosen?.learning ? leaveLetters : undefined}
+        onReads={learning ? leaveLetters : undefined}
       />
     )
   }
@@ -152,12 +153,36 @@ export function App() {
   // A new device asks who is reading before it shows a wood.
   if (route.place === 'children' || children.length === 0 || !child) return <Children onGo={go} />
 
+  const tapLetters = () => {
+    // With no address, the app would go straight to the garden.
+    go({ place: 'wood' })
+    saving.record({ type: 'letters chosen', learning: !learning })
+  }
+  const chooseGrades = (grades: readonly Grade[] | undefined) => {
+    // Turning a grade on in the garden brings the wood back.
+    if (onlyLetters) go({ place: 'wood' })
+    saving.showGrades(grades)
+  }
+  const gradeButtons = (
+    <GradeButtons
+      // Not the child alone: the garden beside it has that key, and with two alike React would leave the garden standing.
+      key={`${child.id}/grades`}
+      patterns={patterns}
+      chosen={child.grades}
+      onChoose={chooseGrades}
+      letters={showsLetters ? { button: gardenLines.button, name: gardenLines.letters, on: learning, onTap: tapLetters } : undefined}
+    />
+  )
+
   const learnsLetters = homeOf(child) === 'letter-garden'
   // The app opens in the garden for a child who belongs there. The arch goes to the wood by its address, so it does not end up here again.
-  if (hasGarden && (route.place === 'letter-garden' || (route.place === 'wood' && learnsLetters && hasNoAddress()))) {
+  // With only the letters on, the garden is there in place of the wood, and the grade buttons with it. Its arch comes once no letter lesson is left. Going through turns every grade on, as for a new child, so that reading can begin.
+  const toWood = !onlyLetters ? () => go({ place: 'wood' }) : nextLetterLesson(record, letterCatalog) ? undefined : () => chooseGrades(undefined)
+  if (hasGarden && (onlyLetters || route.place === 'letter-garden' || (route.place === 'wood' && learnsLetters && hasNoAddress()))) {
     return (
       <>
-        <Garden key={child.id} childId={child.id} record={record} today={today} onGo={go} />
+        <Garden key={child.id} childId={child.id} record={record} today={today} onWood={toWood} onGo={go} />
+        {onlyLetters && gradeButtons}
         <WhoIsReading onGo={go} />
       </>
     )
@@ -166,11 +191,6 @@ export function App() {
   const offered = suggest(record, catalogShowing(catalog, shown), today)
   // For a child who learns letters, the pointer only shows the way back to the garden, on a day with a lesson left.
   const pointer: PointerSpot | undefined = learnsLetters ? gardenPointer(record, letterCatalog, today) && { in: 'letter-garden' } : pointerSpot(offered, catalog, shown)
-  const tapLetters = () => {
-    // With no address, the app would go straight to the garden.
-    go({ place: 'wood' })
-    saving.record({ type: 'letters chosen', learning: !learning })
-  }
   const goFromClearing = (to: Route) => {
     go(to.place === 'pattern' && opensCheck(record, to.id, offered, dayOf(new Date())) ? { place: 'check', id: to.id } : to)
   }
@@ -180,13 +200,7 @@ export function App() {
   return (
     <>
       <Wood childId={child.id} pondIn={pondIn} patterns={shown} all={patterns} catalog={catalog} record={record} today={today} pointer={pointer} arch={hasGarden ? gardenLines : undefined} onGo={go} />
-      <GradeButtons
-        key={child.id}
-        patterns={patterns}
-        chosen={child.grades}
-        onChoose={saving.showGrades}
-        letters={showsLetters ? { button: gardenLines.button, name: gardenLines.letters, on: learning, onTap: tapLetters } : undefined}
-      />
+      {gradeButtons}
       <WhoIsReading onGo={go} />
     </>
   )

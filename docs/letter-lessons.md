@@ -32,6 +32,9 @@ only as its sound comes. The question comes back once, after the others, but not
   it points at the arch while there is a lesson left today, and at *short a* or a later pattern once all are done.
 - The *abc* button beside the grades is the same mark as the grown-up's answer: on for a child who learns letters. The arch shows only while it is on, or for a child who keeps missing the first pattern (`needsLetters`). The app opens
   in the garden for as long as a lesson is left.
+- With *abc* on and every grade off, the garden is all there is: no wood, no arch and no treehouse. The child is there to read the stories, and one who is still
+  learning letters cannot yet. Any grade button brings the wood and the stories back. Once no lesson is left the arch appears, and going through it
+  turns every grade on, as for a new child, so nobody is stuck. Turning the letters off in another place, such as *Move on to words*, does the same. This is judgement.
 - Nothing in the wood moves for the arch. A few trees that would stand in its way are left out while it shows, and on a phone it is small when the *mix* tiles are there. A finger still has 44
   pixels to tap, some of them beside its picture.
 
