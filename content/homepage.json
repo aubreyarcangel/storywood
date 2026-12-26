@@ -1,0 +1,75 @@
+{
+  "approval": "draft",
+  "note": "The homepage, for a grown-up who was sent the link (docs/homepage.md). {lessons}, {stories} and {letters} are counted from what the site shows. While this is a draft, the live site opens at the question of who is reading, as before.",
+  "about": "About Storywood",
+  "start": "Start reading",
+  "opening": {
+    "title": "Learn the sounds. Read the stories.",
+    "what": "Storywood is a phonics and reading app for pre-K to 2nd grade.",
+    "how": "See how it works",
+    "early": "An early version, shared with friends and family. No ads."
+  },
+  "problem": {
+    "title": "Letters come first. Patterns come next.",
+    "says": [
+      "Put s and h side by side, and they make a new sound. English is full of patterns like that, and most children need to be taught them.",
+      "Often the lessons are in one place and the books are in another, full of words a child hasn’t been taught yet. Storywood joins the two. Your child learns a pattern, reads sentences that use it, and meets it again in stories."
+    ]
+  },
+  "try": {
+    "pattern": "sh",
+    "before": { "word": "sip", "hint": "Turn your sound on, and tap the h.", "button": "Put in the h" },
+    "after": { "word": "ship", "hint": "Sip turned into ship.", "button": "Take it out" },
+    "again": "Now it says sip. Tap the h."
+  },
+  "steps": {
+    "title": "From one pattern to a whole story",
+    "all": [
+      { "picture": "lesson", "shows": "A lesson on sh, with the words fish, ship and shop.", "title": "Learn a pattern", "says": "Hear what sh says, and find it in three words." },
+      { "picture": "spelling", "shows": "Spelling the word shell with wooden letter tiles.", "title": "Build words with it", "says": "Move wooden letters to make and spell words." },
+      { "picture": "sentence", "shows": "The sentence The fish is in the tub, above four pictures.", "title": "Read a sentence", "says": "The words come first. Then four pictures appear, and your child finds the one that matches." },
+      { "picture": "story", "shows": "A story page. A pig puts a cake on a dish.", "title": "Read a story", "says": "Your child reads it through first. The pictures come at the end, and here’s sh again, in dish." }
+    ]
+  },
+  "where": {
+    "title": "Start where your child is",
+    "says": "A few quick questions find a good first lesson. Nothing is locked, and your child sets the pace.",
+    "all": [
+      { "title": "Learning letters", "says": "{letters} short lessons on letters and their sounds. A good place for pre-K." },
+      { "title": "Sounding out words", "says": "Short words like cat and sun, then patterns like sh, ee and the e that ends cake." },
+      { "title": "Reading on their own", "says": "Longer words and longer stories, up to the end of 2nd grade." }
+    ],
+    "count": "{lessons} lessons on words and {stories} stories so far. Each lesson hatches an egg."
+  },
+  "grownUps": {
+    "title": "Sit beside them, or start dinner",
+    "says": "A friendly voice explains each step, so your child can play without help. There’s plenty for you when you want to join in.",
+    "all": [
+      { "title": "Be the one they read to", "says": "Before a story, Storywood invites your child to go and find someone." },
+      { "title": "See how it’s going", "says": "A page for grown-ups shows what your child knows well and what is still new." },
+      { "title": "Take it off the screen", "says": "Print a sheet of words and sentences for any lesson on words." }
+    ],
+    "calm": "It’s calm on purpose. There are no timers and no streaks to keep, and each activity comes to an end.",
+    "sheet": {
+      "shows": "A printed reading sheet for sh.",
+      "words": ["ship", "wish", "hush", "dish", "mash", "fish", "cash", "rush", "shed", "shin", "shop", "dash"],
+      "sentences": ["The fish has a hat.", "The cat is on the shed.", "The pig has a red dish."]
+    }
+  },
+  "answers": {
+    "title": "Good questions to ask",
+    "all": [
+      { "title": "Does it work?", "says": "Storywood is new, so there are no results to show you yet. It’s built on phonics, which is well studied: teach the patterns in a clear order, practice them again on later days, and read them in real sentences." },
+      { "title": "Who makes the stories and pictures?", "says": "They’re made with the help of AI, and the voice is a computer’s. A parent guides what goes in and approves the stories." },
+      { "title": "Is it finished?", "says": "Not yet. This is an early version, shared with friends and family, and it’s still growing." },
+      { "title": "What do I need?", "says": "An iPad is best. A phone or a computer works too. It opens in a web browser and needs the internet. Progress is saved on that device." }
+    ]
+  },
+  "ending": {
+    "title": "Come on in",
+    "why": "On an iPad or iPhone, add Storywood to the home screen before your child plays. Safari can clear what a website saves, and the icon keeps its own progress.",
+    "steps": ["Open this page in Safari.", "Tap Share, then Add to Home Screen. It may be under View More.", "From then on, open Storywood from its new icon."],
+    "computer": "On a computer, just start.",
+    "privacy": "Privacy policy"
+  }
+}

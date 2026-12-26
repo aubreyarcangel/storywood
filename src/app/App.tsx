@@ -16,10 +16,12 @@ import { Children } from '../children/Children'
 import { GrownUps } from '../children/GrownUps'
 import { WhoIsReading } from '../children/WhoIsReading'
 import { findPattern, patterns } from '../content'
+import { homepage } from '../content/homepage'
 import { findLetterLesson, letterCatalog, showsLetters } from '../content/letters'
 import { buttons, mixLines, showSheets, showsWordBook } from '../content/lines'
 import { Garden } from '../garden/Garden'
 import { gardenPointer } from '../garden/garden'
+import { Homepage } from '../homepage/Homepage'
 import { checkRound, dayOf, emptyRecord, hasMet, knowsLetters, mixFor, nextLetterLesson, opensCheck, suggest, viewPond } from '../record'
 import { ReadingSheets } from '../sheets/ReadingSheets'
 import { Clearing } from '../wood/Clearing'
@@ -34,6 +36,9 @@ import { catalog, saving, useSaving } from './saving'
 import { useToday } from './useToday'
 
 const nothingYet = emptyRecord()
+
+/** Whether this is the app on a home screen, and not a page in a browser. */
+const onHomeScreen = () => matchMedia('(display-mode: standalone)').matches
 
 export function App() {
   const route = useRoute()
@@ -128,6 +133,10 @@ export function App() {
   }
   if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />
   if (route.place === 'sheets' && showSheets) return <ReadingSheets id={route.id} grades={sheetGrades} onGrades={saving.showSheetGrades} onGo={go} />
+  // Someone sent the link first sees what Storywood is. A device with a child on it opens where the child reads, and so does the home screen's app.
+  if (homepage && (route.place === 'about' || (children.length === 0 && hasNoAddress() && !onHomeScreen()))) {
+    return <Homepage words={homepage} begin={{ place: child ? homeOf(child) : 'children' }} />
+  }
   // A new device asks who is reading before it shows a wood.
   if (route.place === 'children' || children.length === 0 || !child) return <Children onGo={go} />
 

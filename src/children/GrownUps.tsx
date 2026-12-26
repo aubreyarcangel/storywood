@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { Route } from '../app/route'
 import { saving, useSaving } from '../app/saving'
 import { helping } from '../content/helping'
+import { homepage } from '../content/homepage'
 import { letterStartLines } from '../content/letter-start'
 import { showsLetters } from '../content/letters'
 import { childrenLines, sheetLines, showSheets } from '../content/lines'
@@ -69,6 +70,11 @@ export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route:
         </section>
       )}
       <Backup hasChildren={children.length > 0} moved={moved} />
+      {homepage && (
+        <button type="button" data-showing={moved} className="quiet-button" onClick={() => onGo({ place: 'about' })}>
+          {homepage.about}
+        </button>
+      )}
     </main>
   )
 }
