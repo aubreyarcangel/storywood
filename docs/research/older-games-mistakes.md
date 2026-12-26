@@ -182,6 +182,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The thread around *jumping* crossed the tails of its letters at the end of a lesson | `pattern.spec.ts` |
 | The first screen fetched large pictures it showed small, and pictures for other screens at the same time, so it would have become slow with every lesson | `speed.spec.ts`, `small.test.ts` |
 | The lantern's glow was part of the wood's drawing, so all of it was painted again many times a second | `speed.spec.ts` |
+| Opening the app worked out which patterns every sentence asks about, though that is needed only when one is answered. It was most of the work before the wood showed | `saving.test.ts` |
+| Four tests failed in a run that crossed midnight, because they had written down today before it | `playwright.config.ts` starts every run at 8 in the morning |
 
 ### Building and saving
 

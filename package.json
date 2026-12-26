@@ -18,7 +18,7 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "check": "node content/check.mjs && npm run types && npm run lint && npm test && npm run build",
-    "ready": "npm run check && playwright install --with-deps webkit && SAFARI=1 playwright test --workers=4",
+    "ready": "npm run check && playwright install --with-deps webkit && SAFARI=1 playwright test",
     "drafts": "node scripts/drafts.ts",
     "icon": "node tools/pictures/icon.ts",
     "link-preview": "node tools/pictures/link-preview.ts",
