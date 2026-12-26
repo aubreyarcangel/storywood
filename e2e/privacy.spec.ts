@@ -1,3 +1,4 @@
+import homepage from '../content/homepage.json' with { type: 'json' }
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
 import { giveVoice } from './fakeVoice'
@@ -31,7 +32,7 @@ test('what the privacy policy says is true: a name and progress stay on the devi
   context.on('request', (request) => asked.push({ address: request.url(), sent: `${request.method()} ${request.url()} ${request.postData() ?? ''}` }))
   await giveVoice(page)
   await page.goto('/')
-  await page.getByRole('link', { name: 'Start reading' }).first().click()
+  await page.getByRole('link', { name: homepage.ending.anyway }).click()
   await page.getByLabel('Name').fill('Zebratest')
   await button(page, 'Yes').click()
   await expect(page).toHaveURL(/#\/starting-check$/)
