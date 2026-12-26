@@ -60,7 +60,7 @@ test.describe('on a computer', () => {
     await giveVoice(page)
     await page.goto('/')
     await expect(start(page).first()).not.toHaveAttribute('data-arriving')
-    await start(page).first().dblclick()
+    await tapTwice(start(page).first())
     await expect(whoIsReading(page)).toBeVisible()
     await expect(page).toHaveURL(/#\/children$/)
   })
@@ -87,6 +87,8 @@ test('a device with a child on it opens in the wood, and the page for grown-ups 
   // There is no first lesson to find, and the icon would open without Ada's progress.
   await expect(toTheIcon(page)).toHaveCount(0)
   await expect(start(page)).toHaveCount(0)
+  await expect(iconSteps(page)).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: written.ending.title })).toHaveCount(0)
   await page.getByRole('link', { name: 'Back to the wood' }).first().click()
   await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
 })
@@ -131,6 +133,12 @@ test('with children here and none chosen, it asks who is reading', async ({ page
   await expect(whoIsReading(page)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Ada', exact: true })).toBeVisible()
   await expect(title(page)).toHaveCount(0)
+  // Nor does the homepage tell them to start over.
+  await page.goto('/#/about')
+  await expect(title(page)).toBeVisible()
+  await expect(iconSteps(page)).toHaveCount(0)
+  await page.getByRole('link', { name: 'Who is reading?' }).first().click()
+  await expect(whoIsReading(page)).toBeVisible()
 })
 
 test('Back after adding a child does not lead to the homepage again', async ({ page }) => {
@@ -194,14 +202,20 @@ test('the pictures wait until the sentence has been read, and the words tell whi
   await page.goto('/')
   await page.getByRole('button', { name: written.opening.how }).click()
   await expect(page.getByRole('heading', { name: written.read.title })).toBeInViewport()
+  await expect(page.locator('.home-sentence')).toBeInViewport({ ratio: 1 })
+  const top = () => page.locator('.home-pattern').evaluate((next) => next.getBoundingClientRect().top + scrollY)
+  const before = await top()
   const card = (name: string) => page.getByRole('button', { name, exact: true })
   const match = card('The fish is in the tub.')
   await expect(match).toHaveCount(0)
-  // The second tap of a double tap does not pick a picture.
-  await tapTwice(card('I read it!'))
+  // The second tap of a double tap does not pick the picture that comes under it.
+  await tapTwice(card('I read it!'), { at: 0.2 })
   await expect(match).toBeVisible()
   await expect(page.getByText(written.read.after)).toBeVisible()
+  // The pictures took the place of the blank cards, and nothing moved.
+  expect(Math.abs((await top()) - before)).toBeLessThan(1)
   await card('The dish is in the tub.').click()
+  await expect(card('The dish is in the tub.')).toBeFocused()
   await expect(page.getByText(written.read.again)).toBeVisible()
   await match.click()
   await expect(page.getByText(written.read.right)).toBeVisible()

@@ -31,7 +31,7 @@ interface Props {
   words: NonNullable<typeof homepage>
   /** Where the big button leads. */
   begin: Route
-  /** What the button says for someone who has a child here already, and so has no first lesson to find. */
+  /** What the button says for someone who has a child here already, and so has no first lesson to find and needs no icon steps. */
   goBack?: string | undefined
   /** On an iPad or iPhone, progress is safer in the app on the home screen. So the big button leads to how to add it, and then starting here is a quieter choice. */
   iconFirst: boolean
@@ -84,17 +84,17 @@ export function Homepage({ words, begin, goBack, iconFirst }: Props) {
             <p className="home-lead">{opening.what}</p>
             <div className="home-actions">
               {iconFirst ? (
-                <button type="button" className="home-go" onClick={() => showSection(icon.current)}>
+                <button type="button" className="home-go" onClick={() => show(icon.current, icon.current)}>
                   {words.start}
                 </button>
               ) : (
                 start
               )}
-              <button type="button" className="home-more" onClick={() => showSection(how.current)}>
+              <button type="button" className="home-more" onClick={() => show(how.current?.closest('section'), how.current)}>
                 {opening.how}
               </button>
             </div>
-            <p className="home-small">{opening.small}</p>
+            {!goBack && <p className="home-small">{opening.small}</p>}
           </div>
           <div className="home-scene" aria-hidden="true">
             <img className="home-house" src={treehouse} alt="" />
@@ -213,19 +213,23 @@ export function Homepage({ words, begin, goBack, iconFirst }: Props) {
           <div className="home-wide">
             <img src={treehouse} alt="" loading="lazy" />
             <div className="home-words">
-              <h2 ref={icon} tabIndex={-1}>
-                {ending.title}
-              </h2>
-              <p>{ending.says}</p>
-              <div className="home-icon">
-                <h3>{ending.icon.title}</h3>
-                <p>{ending.icon.why}</p>
-                <ol>
-                  {ending.icon.steps.map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
-                </ol>
-              </div>
+              {!goBack && (
+                <>
+                  <h2 ref={icon} tabIndex={-1}>
+                    {ending.title}
+                  </h2>
+                  <p>{ending.says}</p>
+                  <div className="home-icon">
+                    <h3>{ending.icon.title}</h3>
+                    <p>{ending.icon.why}</p>
+                    <ol>
+                      {ending.icon.steps.map((step) => (
+                        <li key={step}>{step}</li>
+                      ))}
+                    </ol>
+                  </div>
+                </>
+              )}
               <div className="home-actions">
                 {iconFirst ? (
                   <a className="home-more" href={addressOf(begin)}>
@@ -253,10 +257,10 @@ export function Homepage({ words, begin, goBack, iconFirst }: Props) {
   )
 }
 
-/** Goes down to the part of the page that this heading is in. */
-function showSection(heading: HTMLHeadingElement | null) {
+/** Goes down to a part of the page, and on to its heading. */
+function show(part: Element | null | undefined, heading: HTMLElement | null) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-  heading?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
+  part?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
   // So that the keyboard and a screen reader go on from there too.
   heading?.focus({ preventScroll: true })
 }

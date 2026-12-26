@@ -18,7 +18,7 @@ import { WhoIsReading } from '../children/WhoIsReading'
 import { findPattern, patterns } from '../content'
 import { homepage } from '../content/homepage'
 import { findLetterLesson, letterCatalog, showsLetters } from '../content/letters'
-import { buttons, mixLines, showSheets, showsWordBook } from '../content/lines'
+import { buttons, childrenLines, mixLines, showSheets, showsWordBook } from '../content/lines'
 import { Garden } from '../garden/Garden'
 import { gardenPointer } from '../garden/garden'
 import { Homepage } from '../homepage/Homepage'
@@ -141,7 +141,7 @@ export function App() {
   const isNew = children.length === 0 && !problem
   if (homepage && (route.place === 'about' || (isNew && hasNoAddress() && !onHomeScreen()))) {
     const place = child ? homeOf(child) : 'children'
-    const goBack = child && (place === 'letter-garden' ? gardenLines.back : buttons.wood)
+    const goBack = child ? (place === 'letter-garden' ? gardenLines.back : buttons.wood) : children.length > 0 ? childrenLines.whoIsReading : undefined
     return <Homepage words={homepage} begin={{ place }} goBack={goBack} iconFirst={isNew && isOniPadOrPhone() && !onHomeScreen()} />
   }
   // A new device asks who is reading before it shows a wood.

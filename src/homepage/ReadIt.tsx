@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { misreadAs } from '../activities/sentence/round'
 import { ScenePicture } from '../activities/sentence/ScenePicture'
 import { sentences } from '../content'
 import { sentenceLines } from '../content/lines'
@@ -14,7 +15,7 @@ export function ReadIt({ words }: { words: NonNullable<typeof homepage>['read'] 
 
   // The match comes last, so that nobody finds it by tapping the first.
   const choices = [
-    ...sentence.wrong.map(({ from, to, picture }) => ({ picture, meaning: sentence.text.replace(from, to) })).reverse(),
+    ...sentence.wrong.map(({ from, to, picture }) => ({ picture, meaning: misreadAs(sentence, from, to) })).reverse(),
     { picture: sentence.picture, meaning: sentence.text },
   ]
   const match = choices.length - 1
@@ -26,26 +27,24 @@ export function ReadIt({ words }: { words: NonNullable<typeof homepage>['read'] 
     said.current?.focus({ preventScroll: true })
   }
 
+  const pick = (i: number) => {
+    if (!isFound && !tried.includes(i)) setTried([...tried, i])
+  }
+
   return (
     <div className="home-read-it">
       <p className="home-sentence">{sentence.text}</p>
       <div className="home-cards">
-        {choices.map(({ picture, meaning }, i) =>
-          hasRead ? (
-            <button
-              type="button"
-              key={meaning}
-              className={tried.includes(i) ? (i === match ? 'is-match' : 'is-faded') : undefined}
-              aria-label={meaning}
-              disabled={isFound || tried.includes(i)}
-              onClick={() => setTried([...tried, i])}
-            >
-              <ScenePicture picture={picture} />
-            </button>
-          ) : (
-            <span key={meaning} aria-hidden="true" />
-          ),
-        )}
+        {choices.map(({ picture, meaning }, i) => (
+          <div key={meaning} className={tried.includes(i) ? (i === match ? 'is-match' : 'is-faded') : undefined}>
+            {hasRead && (
+              // Not `disabled`, which would throw the keyboard back to the top of the page.
+              <button type="button" aria-label={meaning} aria-disabled={isFound || tried.includes(i)} onClick={() => pick(i)}>
+                <ScenePicture picture={picture} />
+              </button>
+            )}
+          </div>
+        ))}
         {!hasRead && (
           <button type="button" className="home-i-read-it" onClick={showPictures}>
             {sentenceLines.readIt}

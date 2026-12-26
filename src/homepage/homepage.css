@@ -191,13 +191,23 @@
   grid-area: 2 / 2;
 }
 
-.home-cards > :not(.home-i-read-it) {
+.home-cards > div {
+  position: relative;
   aspect-ratio: 1;
-  padding: 0;
   border: 5px solid var(--wood-mid);
   border-radius: 1.25rem;
   background: var(--picture-card);
-  opacity: 1;
+}
+
+.home-cards > div > button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0.9rem;
+  background: none;
 }
 
 /* The card's own size, on every Safari. */
@@ -214,7 +224,7 @@
   border-color: var(--lantern-bright);
 }
 
-/* In a parent's own words */
+/* In the owner's own words */
 .home-quote {
   padding: clamp(2.5rem, 5vw, 4rem) 0;
   background: var(--felt);
@@ -614,6 +624,11 @@ li:first-child > .home-spot img {
   margin-top: 1.6rem;
 }
 
+/* So that it stays clear of the round window. */
+.home-grown-ups h2 {
+  max-width: 12em;
+}
+
 .home-sheet {
   justify-self: center;
   width: min(100%, 27rem);
@@ -834,6 +849,11 @@ li:first-child > .home-spot img {
 
   .home-icon {
     padding: 1.1rem 1.2rem 1.3rem;
+  }
+
+  /* Room for the longest line, so that what follows does not move when it changes. */
+  .home-read-it > :last-child {
+    min-height: 3.2em;
   }
 
   .home-where ul,
