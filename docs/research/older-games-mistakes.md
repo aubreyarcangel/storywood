@@ -253,6 +253,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The list of bad words kept missing some, and the new letters chosen in a hurry were bad too | `npm run trays` prints the words new or changed tiles can build, and `check.mjs` stops until someone who did not choose the letters has read them (`scripts/trays-read.json`) |
 | The spare tile for *lift* built a rude word spelled with a k in place of a c, and so did nine live ones | `withK` in `kind-words.mjs` |
 | The spare u for *alike* sounded right, because its a is a quick uh | `alsoRight` in `check.mjs` |
+| Safari's test browser crashed more than once in the test that opens every screen, because its Linux version now and then crashes as a page loads, and that test loaded 24 | `saved-progress.spec.ts` loads one page in that engine, and goes on by the address |
 | Runs of every browser test were lost to a crash in Safari's engine, a time limit two seconds too short, and content that was still changing | `playwright.config.ts` sets what Safari's engine needs and one long limit; *Before a merge* in `AGENTS.md` |
 | The lantern stood in front of the first flower on a nest, on the day its check was due, so the flower seemed to be gone | `check.spec.ts`, which measures the flower against the arrow that took its place |
 | A rabbit was *she* in two stories and *he* in a third | content 10 |
