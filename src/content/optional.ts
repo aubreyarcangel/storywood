@@ -1,12 +1,14 @@
 import building from '../../content/build-sentences.json'
 import cheers from '../../content/cheers.json'
 import gardenLines from '../../content/garden-lines.json'
+import helping from '../../content/helping.json'
 import lessonLines from '../../content/lesson-lines.json'
 import letterLines from '../../content/letter-lines.json'
 import letterStart from '../../content/letter-start-lines.json'
 import mixLines from '../../content/mix-lines.json'
 import mixedSheets from '../../content/mixed-sheets.json'
 import pieces from '../../content/pieces.json'
+import readTo from '../../content/read-to-someone.json'
 import sheets from '../../content/reading-sheets.json'
 import byBeats from '../../content/spelling-by-beats.json'
 import splittingLines from '../../content/splitting-lines.json'
@@ -31,6 +33,8 @@ const files: Readonly<Record<OptionalFile, { approval: string; waitsFor?: string
   'letter-lines.json': letterLines,
   'letter-start-lines.json': letterStart,
   'garden-lines.json': gardenLines,
+  'read-to-someone.json': readTo,
+  'helping.json': helping,
 }
 
 /** Whether the live site has what is in this file. */

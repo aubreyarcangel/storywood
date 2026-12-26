@@ -661,8 +661,19 @@ button.board-letter::after {
   gap: 1rem;
 }
 
-/* The words made so far, and the way to the book they are in. */
-.end-words {
+/* What else there is at the end: the words made so far, with the way to their book, and words to read to someone. */
+.end-extras {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.end-extras:empty {
+  display: none;
+}
+
+.end-extra {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -673,10 +684,55 @@ button.board-letter::after {
   background: var(--felt);
   box-shadow: var(--lift);
   color: var(--on-paper);
+  font-size: 1.375rem;
 }
 
-.end-words .icon {
+.end-extra .icon {
   width: 2.25rem;
+}
+
+/* Words to read to someone. All in one row, or one under the other on a narrow screen. */
+.read-to .sign {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+}
+
+.read-to-words {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1.1rem, 2.4vw, 1.75rem);
+}
+
+.read-to-words .lesson-word {
+  font-size: min(7rem, (100vw - 9rem) / (var(--letters) * 0.57 + 2.4), 26vh);
+}
+
+@media (max-width: 40rem) {
+  .question[data-reads-to],
+  .read-to {
+    gap: 1rem;
+  }
+
+  [data-reads-to] .end-extras,
+  [data-reads-to] .end-choices {
+    gap: 0.5rem;
+  }
+
+  [data-reads-to] .end-word {
+    font-size: 3.5rem;
+  }
+
+  [data-reads-to] .big-button {
+    min-height: 4.25rem;
+  }
+
+  .read-to-words {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .read-to-words .lesson-word {
+    font-size: min(3.4rem, 9vh);
+  }
 }
 
 /* A phone on its side is short. The board and all its letters must show at once. */

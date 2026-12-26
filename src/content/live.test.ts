@@ -28,8 +28,8 @@ async function open(changes: Changes, showDrafts = false) {
   vi.resetModules()
   vi.stubGlobal('__SHOW_DRAFTS__', showDrafts)
   for (const [file, change] of Object.entries(changes)) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), ...change } }))
-  const [index, { stories }, lines, building, meanings, practice, optional, letters] = await Promise.all([
-    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'), import('./optional'), import('./letters'),
+  const [index, { stories }, lines, building, meanings, practice, optional, letters, readTo, { helping }] = await Promise.all([
+    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'), import('./optional'), import('./letters'), import('./read-to-someone'), import('./helping'),
   ])
   for (const file of Object.keys(changes)) vi.doUnmock(join(folder, file))
   // Whether the patterns shown still have this part, where any of them was written with it.
@@ -51,6 +51,8 @@ async function open(changes: Changes, showDrafts = false) {
     'letter-lines.json': letters.showsLetters,
     'letter-start-lines.json': letters.showsLetters,
     'garden-lines.json': letters.showsLetters,
+    'read-to-someone.json': index.patterns.some(({ id }) => readTo.wordsToReadTo(id).length > 0) || !index.patterns.some(({ id }) => id === 'sh'),
+    'helping.json': helping !== undefined,
   }
   return { index, stories, shows, letterLessons: letters.letterLessons, mixed: lines.mixedSheetFile.sheets.map(({ id }) => id) }
 }
