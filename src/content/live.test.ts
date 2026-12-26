@@ -10,6 +10,7 @@ const content = new Map(
     .filter((file) => file.endsWith('.json'))
     .map((file) => [file.replaceAll('\\', '/'), JSON.parse(readFileSync(join(folder, file), 'utf8')) as Written]),
 )
+const readToLessons = (content.get('read-to-someone.json') as { lessons: object }).lessons
 const byBeats = (content.get('spelling-by-beats.json') as { lessons: string[] }).lessons
 const inside = (part: string) => [...content].filter(([file]) => file.startsWith(part) && file !== 'stories/lines.json')
 const patternFiles = inside('patterns/').sort(([, a], [, b]) => a.order! - b.order!)
@@ -51,7 +52,7 @@ async function open(changes: Changes, showDrafts = false) {
     'letter-lines.json': letters.showsLetters,
     'letter-start-lines.json': letters.showsLetters,
     'garden-lines.json': letters.showsLetters,
-    'read-to-someone.json': index.patterns.some(({ id }) => readTo.wordsToReadTo(id).length > 0) || !index.patterns.some(({ id }) => id === 'sh'),
+    'read-to-someone.json': index.patterns.some(({ id }) => id in readToLessons) ? index.patterns.some(({ id }) => readTo.wordsToReadTo(id).length > 0) : optional.isShown('read-to-someone.json'),
     'helping.json': helping !== undefined,
   }
   return { index, stories, shows, letterLessons: letters.letterLessons, mixed: lines.mixedSheetFile.sheets.map(({ id }) => id) }

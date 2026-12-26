@@ -11,6 +11,17 @@ test('a child finishes the lesson on sh, and reads three of its words to someone
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
   const voice = await giveVoice(page)
+  // Notes which recordings the page asks for ahead of a tap. The pretend voice refuses them, so each screen asks again.
+  await page.addInitScript(() => {
+    const ahead: string[] = []
+    Object.assign(window, { ahead })
+    const fetchIt = window.fetch
+    window.fetch = (what, how) => {
+      ahead.push(String(what))
+      return fetchIt(what, how)
+    }
+  })
+  const ahead = () => page.evaluate(() => (window as unknown as { ahead: string[] }).ahead)
   const look = async (name: string) => {
     if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-${name}.png` })
   }
@@ -20,11 +31,15 @@ test('a child finishes the lesson on sh, and reads three of its words to someone
   await expectReadable(page)
   await look('sh-end')
   const before = await saved(page)
+  const earlier = (await ahead()).length
 
   // The second tap of a double tap must not land on a word, or on the way out.
   await tapTwice(button(page, 'Read to someone'))
   await expect(page.getByRole('heading', { name: 'Read to someone!' })).toBeVisible()
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Read to someone!')
+  // A tap says the sounds first, and then the word. Both are fetched ahead.
+  for (const sound of ['smooth/f-i-sh', 'smooth/sh-o-p', 'smooth/sh-e-l', 'word/fish', 'word/shop', 'word/shell'])
+    await expect.poll(async () => (await ahead()).slice(earlier).some((url) => url.includes(`/${sound}.`)), sound).toBe(true)
   const words = page.locator('.sounded-word')
   await expect(words).toHaveText(['fish', 'shop', 'shell'])
   await arrived(page)
@@ -33,7 +48,7 @@ test('a child finishes the lesson on sh, and reads three of its words to someone
 
   // Everything is on the screen without scrolling, on whatever device this is, and on its side.
   const { width, height } = page.viewportSize()!
-  for (const size of [{ width, height }, { width: height, height: width }]) {
+  for (const size of [{ width, height }, { width: height, height: width }, { width: 568, height: 320 }]) {
     await page.setViewportSize(size)
     for (const shown of [page.getByRole('heading'), ...(await words.all()), button(page, 'Back to the wood').last()]) await expect(shown).toBeInViewport({ ratio: 1 })
   }

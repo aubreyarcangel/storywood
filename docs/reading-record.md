@@ -126,10 +126,11 @@ The page for grown-ups puts every pattern a child has met in one of three places
 - **Knows well:** known, so remembered on three later days or more.
 - **Still learning:** met, and not known yet. What the starting check found is here until later checks show it.
 
-Under the children, *How to help* has four short tips (`content/helping.json`). Parents who listened to their child read helped more when shown how
-([a review of 20 studies](https://carleton.ca/cllr/parents-and-educators/parent-involvement-and-learning-to-read-meta-analysis/), read through a tool that summarizes pages). The tips themselves are judgement.
+Under the children, *How to help* has a few short tips (`content/helping.json`). Parents who listened to their child read helped more when shown how
+([a review of 20 studies](https://carleton.ca/cllr/parents-and-educators/parent-involvement-and-learning-to-read-meta-analysis/), read through a tool that summarizes pages). Parents who taught set exercises helped most of all, but that asks
+more of a family. Waiting about five seconds is common advice ([Learning Potential](https://www.learningpotential.gov.au/articles/the-tricky-words-trick-pause-prompt-praise)). How long and how often to listen is judgement.
 
-It shows patterns of every grade, also those turned off in the wood. A child may look at the page too, so its words are kind
+The page shows patterns of every grade, also those turned off in the wood. A child may look at the page too, so its words are kind
 and it gives no scores.
 
 ## Sets of sentences

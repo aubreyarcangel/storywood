@@ -307,3 +307,4 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A finger resting on a waiting letter when the voice stopped would have counted it twice | `e2e/drop.spec.ts`, "counts once" |
 | A letter taken off the board while the voice was talking waited wherever it was let go. Over the speaker button, with no sound, nothing could be pressed any more | `e2e/drop.spec.ts`, "waits under the board" |
 | A fast drop beside the board now and then went back, because the tile was judged where it was last drawn | `e2e/drop.spec.ts`, "a fast drop" |
+| On a new screen of words to tap, only the whole word was fetched ahead, and not its sounds, so the first tap could wait for the network | `e2e/read-to-someone.spec.ts`, "fetched ahead" |

@@ -5,12 +5,13 @@ import type { Word } from '../../content/types'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { usePrompt } from '../../ui/usePrompt'
 import { useReady } from '../../ui/useReady'
-import { sayLine, sayWord } from '../../voice/speech'
+import { soundsOf } from '../../ui/useSoundOut'
+import { sayLine } from '../../voice/speech'
 
 /** A few of the lesson's words, large, for the child to read to someone. A tap on one helps. Nothing is asked, scored or saved. */
 export function ReadToSomeone({ words, onLeave }: { words: readonly Word[]; onLeave: () => void }) {
   usePrompt([sayLine(readToLines.ask)])
-  useReady(words.map(sayWord))
+  useReady(words.flatMap(soundsOf))
   return (
     <div className="question read-to">
       <h1 className="sign">{readToLines.ask}</h1>

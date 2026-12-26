@@ -498,8 +498,8 @@ button.board-letter::after {
   font-size: clamp(2.25rem, 8vw, 4.5rem);
 }
 
-/* Three long words stay in one row on an iPad, so that Next shows without scrolling: kindness, softness, happiness. `LessonStep` and
-   `RuleBreakersStep` count their letters. */
+/* Three long words stay in one row on an iPad, so that Next shows without scrolling: kindness, softness, happiness. `LessonStep`,
+   `RuleBreakersStep` and `ReadToSomeone` count their letters. */
 @media (min-width: 60rem) {
   .lesson-word {
     font-size: min(4.5rem, (100vw - 7rem) / (var(--letters) * 0.57 + 2.4));
@@ -732,6 +732,26 @@ button.board-letter::after {
 
   .read-to-words .lesson-word {
     font-size: min(3.4rem, 9vh);
+  }
+}
+
+/* The smallest phones on their side: narrow and short at once. */
+@media (max-width: 40rem) and (max-height: 30rem) {
+  .question[data-reads-to],
+  .read-to {
+    gap: 0.5rem;
+  }
+
+  .read-to .sign {
+    font-size: 1.5rem;
+  }
+
+  .read-to-words {
+    flex-direction: row;
+  }
+
+  .read-to-words .lesson-word {
+    font-size: min(3.4rem, (100vw - 6rem) / (var(--letters) * 0.57 + 2.4));
   }
 }
 

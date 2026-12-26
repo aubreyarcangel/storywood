@@ -118,6 +118,10 @@ _Avoid_: Worksheet, test
 A reading sheet with words and sentences from several patterns of one clearing, for after a child has played all of them. It is not a *mix*, which is six questions in the app.
 _Avoid_: Mix, review, mixed page
 
+**Read to someone**:
+Three of a lesson's words, shown large at its end for the child to read aloud to anyone. Nothing is marked or saved, unlike Read-to-me.
+_Avoid_: Show off, performance
+
 **Read-to-me**:
 An optional moment before a story when the child fetches someone to read aloud to, who can mark how it went.
 _Avoid_: Test, assessment
