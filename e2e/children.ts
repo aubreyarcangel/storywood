@@ -18,9 +18,10 @@ export async function addChild(page: Page, name: string): Promise<void> {
  * then crashes the part of Safari's engine that loads files.
  */
 export async function reopen(page: Page, address: string) {
-  const next = await page.context().newPage()
+  const context = page.context()
+  await page.close()
+  const next = await context.newPage()
   const voice = await giveVoice(next)
   await next.goto(address)
-  await page.close()
   return { page: next, voice }
 }
