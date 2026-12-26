@@ -1,0 +1,31 @@
+{
+  "approval": "approved",
+  "note": "A lesson on two letters, for a child who does not read yet. The choices show in the order they are written, so read each row from both ends.",
+  "id": "o-h",
+  "letters": [
+    { "letter": "o", "picture": "o", "line": "This is the letter o. It says ah, as in octopus." },
+    { "letter": "h", "picture": "h", "line": "This is the letter h. It says h, as in horse." }
+  ],
+  "lookBack": [
+    { "letter": "n", "choices": ["n", "p", "f"] },
+    { "letter": "f", "choices": ["a", "n", "f"] }
+  ],
+  "find": [
+    { "letter": "h", "choices": ["h", "o", "i"] },
+    { "letter": "o", "choices": ["i", "o", "h"] },
+    { "letter": "h", "choices": ["o", "s", "h"] },
+    { "letter": "o", "choices": ["h", "o", "n"] }
+  ],
+  "firsts": [
+    { "word": "hat", "choices": ["o", "i", "h"] },
+    { "word": "octopus", "choices": ["n", "o", "h"] },
+    { "word": "moon", "choices": ["m", "p", "o"] },
+    { "word": "house", "choices": ["o", "m", "h"] },
+    { "word": "fish", "choices": ["o", "n", "f"] }
+  ],
+  "makes": [
+    { "word": "hop", "at": 0, "line": "Drag the h to the start." },
+    { "word": "not", "at": 1, "line": "Drag the o to the middle." }
+  ],
+  "read": [{ "word": "mop", "pictures": ["map", "mop", "pot"] }]
+}

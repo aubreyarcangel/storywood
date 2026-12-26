@@ -1,0 +1,52 @@
+import { Fragment, useRef, useState, type ReactNode } from 'react'
+import type { Answer } from '../../record'
+import type { QuestionProps } from './types'
+import { firstAsking, moveOn } from './waiting'
+
+interface EachProps<T, Given> {
+  items: readonly T[]
+  onDone: () => void
+  children: (item: T, given: Given) => ReactNode
+}
+
+/** Shows things one at a time. */
+export function EachInTurn<T>({ items, onDone, children }: EachProps<T, () => void>) {
+  const [at, setAt] = useState(0)
+  const item = items[at]
+  if (item === undefined) return null
+  return <Fragment key={at}>{children(item, () => (at + 1 < items.length ? setAt(at + 1) : onDone()))}</Fragment>
+}
+
+export interface OnMiss {
+  /** A question was missed. One that has come back does not count again. */
+  onMiss?: (() => void) | undefined
+}
+
+/** Asks questions one at a time. A missed one comes back once, after the others. */
+export function EachQuestion<Q>({ items, onMiss, onDone, children }: EachProps<Q, QuestionProps> & OnMiss) {
+  const [waiting, setWaiting] = useState(() => firstAsking(items))
+  const [asked, setAsked] = useState(0)
+  const missed = useRef(false)
+  const now = waiting[0]
+  if (!now) return null
+
+  function next() {
+    const rest = moveOn(waiting, missed.current)
+    missed.current = false
+    if (rest.length === 0) return onDone()
+    setWaiting(rest)
+    setAsked(asked + 1)
+  }
+
+  const { question, again } = now
+  function onAnswer(answer: Answer) {
+    missed.current = answer === 'missed'
+    if (missed.current && !again) onMiss?.()
+  }
+
+  return (
+    <Fragment key={asked}>
+      {children(question, { onAnswer, onDone: next })}
+    </Fragment>
+  )
+}

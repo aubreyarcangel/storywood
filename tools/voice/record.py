@@ -12,7 +12,7 @@ import onnxruntime
 from kokoro_onnx import Kokoro
 from misaki import en, espeak
 
-from smooth import PAUSE, SETTINGS, TimedKokoro, sound_out
+from smooth import AHEAD, LEAD, PAUSE, SETTINGS, TimedKokoro, sound_out
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
@@ -35,34 +35,40 @@ VOWELS = {
     'or': ('ˈɔɹ', 0.88), 'er': ('ˈɜɹ', 0.88),
     'air': ('ˈɛɹ', 0.88), 'eer': ('ˈɪɹ', 0.88),
 }
+# These are held longer instead, as in a word sounded out, for this many seconds. The owner chose them by ear.
+HELD_LONGER = {'a': 0.4, 'o': 0.4, 'u': 0.4}
+# The first sound of this word sounded out, for a sound that is a little vowel of its own. The owner chose it by ear.
+FIRST_OF = {'y': 'y-e-s'}
 # Kokoro cannot say a consonant alone: asked for "sss" it says "uhs". So each one is cut out of speech, where it is said
 # cleanly: the phrase, where the consonant starts and ends in it (milliseconds), and how long to hold it (0: as it is).
 # The times belong to this voice and TAKEN_SPEED. Find them again if either changes.
 TAKEN_SPEED = 0.7
 TAKEN = {
     's': ('mˈɪs sˈʌn.', 780, 980, 450), 'sh': ('fˈɪʃ ʃˈɪp.', 820, 1020, 450),
-    'z': ('bˈʌz zˈɪp.', 830, 940, 450),
     'zh': ('vˈɪʒən.', 810, 860, 420), 'm': ('hˈæm mˈæn.', 850, 915, 450),
-    'n': ('fˈʌn nˈʌt.', 830, 1010, 450), 'ng': ('sˈɪŋ ˈɑn.', 805, 865, 450), 'l': ('bˈɛl lˈɪp.', 815, 880, 420),
-    'r': ('kˈɑɹ ɹˈʌn.', 825, 885, 420), 'ks': ('bˈɑks.', 1035, 1240, 0), 'ch': ('mˈæʧ.', 1010, 1170, 0),
-    'h': ('jˈɛs. hˈʌɡ.', 1235, 1312, 0),
+    'n': ('fˈʌn nˈʌt.', 830, 1010, 450), 'ng': ('sˈɪŋ ˈɑn.', 805, 865, 450),
+    'ks': ('bˈɑks.', 1035, 1240, 0), 'ch': ('mˈæʧ.', 1010, 1170, 0),
+    'h': ('jˈɛs. hˈʌɡ.', 1235, 1312, 220),
     # The end of *apple*. Alone, "ul" comes out as "oh".
     'ul': ('ˈæpᵊl.', 930, 1180, 0),
     # Two or three sounds said fast, for the lines of the blend lessons only.
     'fr': ('fɹˈɑɡ.', 562, 795, 0), 'st': ('nˈɛst.', 915, 1180, 0), 'str': ('stɹˈɪŋ.', 575, 862, 0),
 }
+# Written several times, the sound is held by the voice itself. The owner chose these by ear, because r, l and z made longer the way
+# above sounded like a robot. After "Yes.": what is said, how many times the sound is written, and the speed.
+HELD_BY_VOICE = {'r': ('ɹɹɹɹˈʌn.', 4, 0.8), 'l': ('lllˈif.', 3, 0.6), 'z': ('zzzˈɪp.', 3, 0.6)}
 # Too weak to hold: longer or louder, th was heard as s. So each is as short as it is in the word: the phrase, where the
 # sound starts and ends in it (milliseconds), and how loud. An earlier f and th were cut from the s of "Yes." by mistake, so
 # measure the times in the recording itself, and check what is cut with a speech recognizer.
 WEAK = {
-    'f': ('jˈɛs. lˈif.', 1640, 1870, 0.045), 'th': ('jˈɛs. tˈiθ.', 1500, 1670, 0.03),
-    'v': ('jˈɛs. vˈɑn.', 1430, 1550, 0.08), 'dh': ('jˈɛs. smˈuð.', 1520, 1720, 0.08),
+    'f': ('jˈɛs. lˈif.', 1640, 1870, 0.11), 'th': ('jˈɛs. tˈiθ.', 1500, 1670, 0.03),
+    'v': ('jˈɛs. vˈɑn.', 1430, 1550, 0.18), 'dh': ('jˈɛs. smˈuð.', 1520, 1720, 0.08),
 }
 # A sound that is over at once. With no voice in it, it ends where the vowel starts. The others are the start of a word,
 # kept until this many milliseconds after the mouth opens, or they would not be heard at all.
-CLIPPED = {'p': 'p.', 't': 't.', 'k': 'k.'}
+CLIPPED = {'p': 'pˈɪn.', 't': 't.', 'k': 'k.'}
 OPENED = {
-    'b': ('bˈʌd.', 55), 'd': ('dˈʌɡ.', 55), 'g': ('ɡˈʌm.', 55), 'j': ('ʤˈʌmp.', 45), 'w': ('wˈʌn.', 45),
+    'b': ('bˈʌd.', 25), 'd': ('dˈɑt.', 25), 'g': ('ɡˈʌm.', 10), 'j': ('ʤˈʌmp.', 30), 'w': ('wˈʌn.', 45),
     'y': ('jˈʌm.', 45), 'kw': ('kwˈɪt.', 45),
 }
 
@@ -194,6 +200,13 @@ def tidy(audio, shortest=0.0, loudness=0.1):
     return np.concatenate([audio, np.zeros(max(0, int(shortest * RATE) - len(audio)), dtype=np.float32)])
 
 
+def softened(audio, fall):
+    """A sound cut from the middle of speech, as loud as the others and with no click at either end. `fall` is in seconds."""
+    rise, fall = np.arange(len(audio)) / (RATE * 0.03), np.arange(len(audio))[::-1] / (RATE * fall)
+    audio = audio * np.minimum(1, np.minimum(rise, fall))
+    return np.pad(audio * 0.1 / np.sqrt((audio ** 2).mean()), RATE // 50).astype(np.float32)
+
+
 def lost_marks(written, phonemes):
     """What `written` spells out as [a](/ˈA/) that is not in `phonemes`, in that order. Misaki can drop or garble a mark."""
     at = 0
@@ -239,7 +252,7 @@ class Speaker:
         if kind == 'sound':
             if text in VOWELS:
                 return 'jˈɛs. ' + VOWELS[text][0] + '.'
-            return CLIPPED[text] if text in CLIPPED else (TAKEN.get(text) or WEAK.get(text) or OPENED[text])[0]
+            return CLIPPED[text] if text in CLIPPED else (TAKEN.get(text) or HELD_BY_VOICE.get(text) or WEAK.get(text) or OPENED[text])[0]
         if kind in ('word', 'beat') and text in self.pronounce['words']:
             return self.pronounce['words'][text] + '.'
         if kind == 'beat':
@@ -274,6 +287,15 @@ class Speaker:
         audio[-len(edge):] *= edge[::-1]
         # `tidy` would take much of a sound this weak for silence.
         return np.pad(audio, RATE // 50).astype(np.float32)
+
+    def first_of(self, word):
+        said, starts = sound_out(self.timed, word.split('-'))
+        return softened(tidy(said)[starts[0]:starts[1]], fall=0.05)
+
+    def held_by_voice(self, text):
+        phrase, times, speed = HELD_BY_VOICE[text]
+        audio, places = self.timed.say(LEAD + phrase, speed)
+        return softened(audio[int(places[len(LEAD)]) - AHEAD:int(places[len(LEAD) + times]) - AHEAD], fall=0.07)
 
     def after_yes(self, phonemes, speed, cut):
         """Said after "Yes.", which is then cut off. It starts cleanly, with no hum in front."""
@@ -324,6 +346,12 @@ class Speaker:
             return tidy(self.word(text, phonemes))
         if kind in ('word', 'beat'):
             return tidy(self.word(text, phonemes))
+        if kind == 'sound' and text in HELD_LONGER:
+            return tidy(sound_out(self.timed, [text], held_vowel=HELD_LONGER[text])[0], shortest=0.25)
+        if kind == 'sound' and text in FIRST_OF:
+            return self.first_of(FIRST_OF[text])
+        if kind == 'sound' and text in HELD_BY_VOICE:
+            return self.held_by_voice(text)
         if kind == 'sound' and text in VOWELS:
             return tidy(self.vowel(text), shortest=0.25)
         if kind == 'sound' and text in WEAK:
@@ -374,7 +402,7 @@ def main():
             settings.append(speaker.pronounce['takes'].get(text))
         for sound in [text] if kind == 'sound' else SOUND_IN_LINE.findall(phonemes):
             settings += [TAKEN.get(sound), TAKEN_SPEED, OPENED.get(sound), sound in CLIPPED]
-            settings += [table[sound] for table in (VOWELS, WEAK) if sound in table]
+            settings += [table[sound] for table in (VOWELS, WEAK, HELD_LONGER, FIRST_OF, HELD_BY_VOICE) if sound in table]
         if kind == 'smooth':
             settings = [VOICE, SETTINGS, text, speaker.pronounce['smooth'].get(text)]
         tag = hashlib.sha1(json.dumps(settings).encode()).hexdigest()[:6]

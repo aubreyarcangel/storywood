@@ -1,0 +1,31 @@
+{
+  "approval": "approved",
+  "note": "A lesson on two letters, for a child who does not read yet. The choices show in the order they are written, so read each row from both ends.",
+  "id": "c-r",
+  "letters": [
+    { "letter": "c", "picture": "c", "line": "This is the letter c. It says c, as in cat." },
+    { "letter": "r", "picture": "r", "line": "This is the letter r. It says rrr, as in rabbit." }
+  ],
+  "lookBack": [
+    { "letter": "d", "choices": ["d", "m", "u"] },
+    { "letter": "u", "choices": ["d", "s", "u"] }
+  ],
+  "find": [
+    { "letter": "r", "choices": ["c", "r", "s"] },
+    { "letter": "c", "choices": ["c", "r", "u"] },
+    { "letter": "r", "choices": ["c", "s", "r"] },
+    { "letter": "c", "choices": ["c", "r", "i"] }
+  ],
+  "firsts": [
+    { "word": "cow", "choices": ["r", "f", "c"] },
+    { "word": "ring", "choices": ["f", "r", "c"] },
+    { "word": "dog", "choices": ["m", "c", "d"] },
+    { "word": "robot", "choices": ["s", "c", "r"] },
+    { "word": "cup", "choices": ["c", "r", "d"] }
+  ],
+  "makes": [
+    { "word": "run", "at": 0, "line": "Drag the r to the start." },
+    { "word": "cut", "at": 0, "line": "Drag the c to the start." }
+  ],
+  "read": [{ "word": "cat", "pictures": ["rat", "cat", "cap"] }]
+}

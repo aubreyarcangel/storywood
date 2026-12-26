@@ -8,6 +8,8 @@ export type LanternSpot =
   | { in: ClearingId; by: 'pond'; pattern: PatternId }
   | { in: 'treehouse' }
   | { in: 'mix' }
+  /** By the arch, for a child whose next lesson is in the letter garden. */
+  | { in: 'letter-garden' }
 
 export function lanternSpot(
   suggestion: Suggestion | undefined,

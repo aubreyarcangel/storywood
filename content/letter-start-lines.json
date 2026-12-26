@@ -1,0 +1,22 @@
+{
+  "approval": "approved",
+  "note": "How a child who does not read yet gets to the letters. \"ask\" and its three answers take the place of Start when a grown-up adds a child, and {name} is the child's name. The words between stars are bold. The voice says \"begin\", and \"tap\" from letter-lines.json before each letter's sound. \"questions\" are the letters of the first four letter lessons. The choices show in the order they are written, in a row or two by two, so read each row, column and corner to corner, both ways. \"start\" and \"stop\" are buttons on the page for grown-ups.",
+  "ask": "Can {name} read short words, like *cat* and *sun*?",
+  "askWithoutName": "Can they read short words, like *cat* and *sun*?",
+  "notYet": "Not yet",
+  "yes": "Yes",
+  "notSure": "Not sure",
+  "begin": "Let's find some letters. Some may be new, and that's okay.",
+  "questions": [
+    { "letter": "m", "choices": ["g", "m", "a", "l"] },
+    { "letter": "a", "choices": ["a", "k", "t", "p"] },
+    { "letter": "s", "choices": ["r", "g", "i", "s"] },
+    { "letter": "t", "choices": ["r", "s", "t", "o"] },
+    { "letter": "p", "choices": ["p", "r", "m", "l"] },
+    { "letter": "i", "choices": ["r", "i", "k", "n"] },
+    { "letter": "f", "choices": ["o", "e", "r", "f"] },
+    { "letter": "n", "choices": ["l", "s", "n", "f"] }
+  ],
+  "start": "Start with letters",
+  "stop": "Move on to words"
+}

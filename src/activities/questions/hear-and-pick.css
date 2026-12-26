@@ -1,0 +1,54 @@
+.word-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 13rem));
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 1.5rem);
+  width: 100%;
+}
+
+/* Three words go in a column or a row, never two and one, which would point at the odd one out. */
+.word-choices[data-count='3'] {
+  grid-template-columns: minmax(0, 13rem);
+}
+
+@media (min-width: 45rem) {
+  .word-choices[data-count='3'] {
+    grid-template-columns: repeat(3, minmax(0, 13rem));
+  }
+}
+
+@media (min-width: 60rem) {
+  .word-choices[data-count='4'] {
+    grid-template-columns: repeat(4, minmax(0, 13rem));
+  }
+}
+
+.word-choice {
+  min-height: 7rem;
+  padding: 0 0.5rem;
+  font-size: clamp(2.5rem, 11vw, 3.5rem);
+}
+
+.word-choice:disabled {
+  color: var(--on-paper-soft);
+}
+
+/* Andika's letters sit low in their line. */
+.word-choices[data-big] .word-choice {
+  min-height: clamp(8.5rem, 22vh, 11rem);
+  padding-bottom: 0.25em;
+  font-size: clamp(4.5rem, 13vh, 6.5rem);
+  line-height: 1;
+}
+
+/* A phone on its side has room for one row only. */
+@media (orientation: landscape) and (max-height: 30rem) {
+  .word-choices[data-big] {
+    grid-template-columns: repeat(4, minmax(0, 9rem));
+  }
+
+  .word-choices[data-big] .word-choice {
+    min-height: 6.5rem;
+    font-size: 3.25rem;
+  }
+}

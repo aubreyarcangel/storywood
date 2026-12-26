@@ -1,27 +1,28 @@
 import type { ReactNode } from 'react'
-import type { ClearingId } from '../content/types'
 import { BackToWood } from './BackToWood'
-import { ClearingBehind } from './ClearingBehind'
+import { ClearingBehind, type Place } from './ClearingBehind'
 import './steps.css'
 import { Trail } from './Trail'
 
 interface Props {
-  clearing: ClearingId
+  clearing: Place
   done: number
   of: number
   /** What the trail counts. */
   name: 'steps' | 'questions'
   onLeave: () => void
+  /** What the way out is called, if it does not lead to the wood. */
+  back?: string | undefined
   children: ReactNode
 }
 
 /** A pattern or a later check: one thing at a time in the pattern's own clearing, with the trail on top. */
-export function StepsScreen({ clearing, done, of, name, onLeave, children }: Props) {
+export function StepsScreen({ clearing, done, of, name, onLeave, back, children }: Props) {
   return (
     <main className="in-steps">
       <ClearingBehind clearing={clearing} />
       <header>
-        <BackToWood onLeave={onLeave} />
+        <BackToWood onLeave={onLeave} name={back} />
         <Trail done={done} of={of} name={name} />
       </header>
       {children}

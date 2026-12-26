@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'vitest'
 import { patterns } from '../content'
-import { HEIGHT, insideClearing, isCrowded, lanternSize, MIX, mixSize, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, standsBy, treeWidth, WAY_OUT_REACHES, wholeWood } from './layout'
+import { ARCH, archFinger, archIn, HEIGHT, insideClearing, isCrowded, lanternSize, MIX, mixSize, MOST_NESTS, needsFullWood, seatsFromAbove, spotsOf, standsBy, treesBeside, treeWidth, WAY_OUT_REACHES, wholeWood } from './layout'
 
 const SPOTS = spotsOf(false)
 
-const screens = { 'iPad landscape': [1180, 820], 'iPad portrait': [820, 1180], 'older iPad portrait': [768, 1024], phone: [390, 844], 'phone on its side': [844, 390], computer: [1920, 1080], 'iPad beside another app': [694, 768], 'square window': [810, 800], 'nearly square window': [900, 800] } as const
+const screens = { 'iPad landscape': [1180, 820], 'iPad portrait': [820, 1180], 'older iPad portrait': [768, 1024], phone: [390, 844], 'phone on its side': [844, 390], computer: [1920, 1080], 'iPad mini 4 landscape': [1024, 768], 'iPad Pro landscape': [1366, 1024], 'iPad beside another app': [694, 768], 'square window': [810, 800], 'nearly square window': [900, 800] } as const
 
 describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
   const width = (HEIGHT * across) / down
@@ -108,6 +108,45 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
       }
     })
 
+    // The arch came when the wood already had room for all eight.
+    if (full) test.each([[true], [false]])('the arch stands on nothing and is big enough for a finger, with the tiles of the mix there: %s', (hasMix) => {
+      const wood = wholeWood(width, spotsOf(full).filter((spot) => hasMix || spot !== 'mix'), full)
+      const arch = archIn(wood)
+      const [w, h] = [ARCH.width * arch.size, ARCH.height * arch.size]
+      const [left, top] = [arch.x - w / 2, arch.y - ARCH.top * arch.size]
+      expect(Math.min(w, h) * pixels).toBeGreaterThanOrEqual(44)
+      expect(left).toBeGreaterThanOrEqual(0)
+      expect(left + w).toBeLessThanOrEqual(width)
+      expect(top + h).toBeLessThanOrEqual(HEIGHT)
+      for (const [spot, { x, y }] of wood.spots) {
+        if (spot === 'mix') {
+          const size = mixSize(wood.radius, width < 800)
+          const beside = Math.abs(x - arch.x) >= (MIX.width * size + w) / 2 - 1
+          expect(beside || y - (MIX.height * size) / 2 >= top + h, 'mix').toBe(true)
+          continue
+        }
+        // The nearest point of the arch, from the middle of the clearing's oval.
+        const across = Math.max(0, left - x, x - left - w) / wood.radius
+        const down = Math.max(0, top - y, y - top - h) / (0.53 * wood.radius)
+        expect(Math.hypot(across, down), spot).toBeGreaterThan(1)
+      }
+      for (const spot of wood.spots.keys()) {
+        const size = lanternSize(wood.radius, width < 800)
+        const at = standsBy(spot, wood, width < 800, arch)!
+        const [across, up] = [84 * size, 133 * size]
+        const [x, y] = [at.x, at.y - 20 * size - up / 2]
+        expect(x - across / 2, `the lantern by ${spot}`).toBeGreaterThanOrEqual(-1e-6)
+        expect(x + across / 2, `the lantern by ${spot}`).toBeLessThanOrEqual(width + 1e-6)
+        const overlaps = Math.abs(x - arch.x) < (across + w) / 2 && y - up / 2 < top + h && y + up / 2 > top
+        expect(overlaps, `the lantern by ${spot}, on the arch`).toBe(false)
+      }
+      for (const tree of treesBeside(wood.trees, arch)) {
+        // What stands lower on the screen is drawn over what is behind it.
+        const overlaps = Math.abs(tree.x - arch.x) < w / 2 + (treeWidth(tree.near) / 2) * tree.size && tree.y > arch.y + ARCH.foot * arch.size && tree.y - 250 * tree.size < top + h
+        expect(overlaps, `the tree at ${Math.round(tree.x)},${Math.round(tree.y)}`).toBe(false)
+      }
+    })
+
     // The first wood was looked at by hand: on an iPad held upright, one clearing's empty corner reaches the box around the oak.
     if (full) test('nothing stands on the treehouse', () => {
       const house = wood.spots.get('treehouse')!
@@ -144,6 +183,28 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
       }),
     )
   })
+})
+
+test.each([[320, 568], [375, 667], [568, 320], [667, 375]])('a finger can tap the arch on a small phone, %i by %i, and still every nest and the mix', (across, down) => {
+  const [width, pixels] = [(HEIGHT * across) / down, down / HEIGHT]
+  const wood = wholeWood(width, spotsOf(true), true)
+  const arch = archIn(wood)
+  const finger = archFinger(arch, pixels)
+  expect(Math.min(finger.width, finger.height) * arch.size * pixels).toBeGreaterThanOrEqual(44 - 1e-6)
+  const [left, top] = [arch.x + finger.x * arch.size, arch.y + finger.y * arch.size]
+  const [right, bottom] = [left + finger.width * arch.size, top + finger.height * arch.size]
+  expect(left).toBeGreaterThanOrEqual(0)
+  expect(bottom).toBeLessThanOrEqual(HEIGHT)
+  const mix = wood.spots.get('mix')!
+  const size = mixSize(wood.radius, width < 800)
+  expect(right <= mix.x - (MIX.width / 2) * size + 1 || bottom <= mix.y - (MIX.height / 2) * size, 'beside or above the mix').toBe(true)
+  for (const [spot, at] of wood.spots) {
+    if (spot === 'mix' || spot === 'treehouse') continue
+    for (const seat of seatsFromAbove(MOST_NESTS)) {
+      const [x, y] = [at.x + (seat.x * wood.radius) / 190, at.y + (seat.y * wood.radius) / 190]
+      expect(x > left && x < right && y > top && y < bottom, `a nest of ${spot}`).toBe(false)
+    }
+  }
 })
 
 test('the wood is full only once a clearing opens that the first wood has no place for', () => {

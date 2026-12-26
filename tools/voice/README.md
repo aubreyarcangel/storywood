@@ -20,10 +20,13 @@ recording, a letter sound is silent, and a word is sounded out one recorded soun
 The first run downloads the model (about 340 MB).
 
 - **Letter sounds.** Kokoro cannot say one sound alone: asked for "sss" it adds a vowel in front, and a vowel swoops and
-  drifts. So each is cut out of a word, and some are made longer. The tables in `record.py` say where. The owner heard an
-  earlier set and called the vowels, f, v and both th sounds weird. They were remade on 2026-12-24 and nobody has confirmed
-  the new ones by ear. f, v and both th sounds are too weak to hold, so they are as short as in the word they are cut from
-  (`WEAK`). Two sound models hear each as itself in front of "up" and "eat". They are hard to hear on a quiet iPad.
+  drifts. So each is cut out of a word, and some are made longer. The tables in `record.py` say where. The owner heard
+  them on 2026-12-25, each twice and with a word, and chose longer ones for a, o, u (`HELD_LONGER`) and h, a louder f, and a y and a j
+  with less "uh" after them. Later that day the owner
+  went with our picks for d, r, l, z and the word *dog*, "for now". Made longer by laying pieces end to end, r, l and z sounded like a robot, so
+  now the voice holds them itself (`HELD_BY_VOICE`: "lllif"). Try that first for any other sound that has to be long. Keep those. f, v and both th sounds are too weak to hold, so they are as
+  short as in the word they are cut from (`WEAK`): held, f and v are no longer heard as themselves. b, d and g keep a trace of the vowel after
+  them, or nobody would hear them. p, t and k have none.
 - **Sounding a word out** ("hhooop") is one stretch for each word, named by its sounds: `smooth/h-oh-p`. The owner chose it over
   separate sounds on 2026-12-24. `smooth.py` makes it. Kokoro cannot hold a sound: it fades, or drifts to another vowel. So it says
   the word at its own length and only the steady middle of each sound is made longer. p, t, k and other quick sounds stay as they
@@ -71,4 +74,6 @@ The first run downloads the model (about 340 MB).
      Being heard right is not enough: keep the word's own vowel (the oo of *book* is `ʊ`, never `u`), and play a take that was hard
      to get to a person.
   4. A lone sound that changed: check it as above, and look at where it was cut. An f and a th once came from the s of "Yes."
+     Software cannot hear that a sound is robotic, so play it to a person, twice in a row and then in a word.
+     The letter name s after "is" was heard as a rude word. Write it `[s](/ˈɛss/)` there, and play the line twice in a row.
   5. Record again by hand what no table holds: after a change to the code that cuts or evens a sound, delete its files first.

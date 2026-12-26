@@ -24,6 +24,7 @@ long wood dragged sideways, where far places are off screen.
 | Three jumbled **tiles**, *m i x* | mixed questions (`docs/reading-record.md`) | They lie beside the path once three hatched patterns show |
 | The **lantern** | nothing; it marks the suggestion | It stands beside the clearing, and once inside, beside the exact nest or pond. It also stands by the treehouse or the *mix* tiles. If the suggestion is elsewhere, it waits by the way out |
 
+- For a child who learns letters, an arch to the letter garden stands to the right of the first clearing (`docs/letter-lessons.md`).
 - When the suggestion changes, the lantern travels to its new place. That is the only thing in the wood that moves by itself.
 - Nothing is grayed out, crossed out or locked. An egg looks as inviting as a creature.
 - Each clearing has its own trees and color, so a child who cannot read its tiles can still find it again.
@@ -76,6 +77,11 @@ For lessons 55 to 78, which the owner approved that day too: *beetle*, *otter*, 
 *chameleon*, *octopus*, *kangaroo*, *armadillo*, *retriever*, *panda*, *sloth*, *alpaca*.
 
 ## Pictures
+
+**The letter garden** has a creature of its own in each nest, and its name starts with one of the nest's two sounds, by itself: *seahorse* for *s t*. A name that
+starts with another sound for its letter, or with two consonants, is left out: *emu*, *flamingo*, *dragonfly*. The owner approved
+the twelve on 2026-12-25: *meerkat* (a m), *seahorse* (s t), *pelican* (p i), *narwhal* (n f), *hamster* (o h), *dinosaur* (d u), *rhino* (c r), *ladybug* (g l),
+*buffalo* (b e), *jellyfish* (j w), *kiwi*, the bird (k v), and *zebra* (y z). `docs/art/wood/inside-garden.png` is the garden and `arch.png` the arch between it and the wood.
 
 `docs/art/wood/` holds the pictures as they were made, except the treehouse room, which is in `docs/art/stories/`. `npm run pictures` cuts them into `src/wood/pictures/`, with a small copy (`-small`) of each creature for the whole wood, as
 `tools/pictures/sheets.ts` lists them, and `src/wood/pictures.tsx` says how big each piece is and what it stands on.

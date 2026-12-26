@@ -1,6 +1,6 @@
 import { GRADES, type Grade } from '../content/types'
 import { earlier, isDay, type Day } from './day'
-import type { ChecksInARow, Misses, PatternRecord, ReadingRecord, SentenceRecord, StoryRecord, TrickyWordRecord } from './record'
+import type { ChecksInARow, LettersRecord, Misses, PatternRecord, ReadingRecord, SentenceRecord, StoryRecord, TrickyWordRecord } from './record'
 
 /** Raise this when an older app could not read what a newer one writes, and teach `readFile` the older shape. */
 const VERSION = 1
@@ -81,6 +81,13 @@ export function settleDays(record: ReadingRecord, today: Day): ReadingRecord {
     }),
     ...(record.wordsMade && { wordsMade: mapValues(record.wordsMade, settle) }),
     ...(record.checksInARow && { checksInARow: { ...record.checksInARow, on: settle(record.checksInARow.on) } }),
+    ...(record.letters && {
+      letters: {
+        ...(record.letters.chosen && { chosen: { ...record.letters.chosen, on: settle(record.letters.chosen.on) } }),
+        found: mapValues(record.letters.found, settle),
+        finished: mapValues(record.letters.finished, settle),
+      },
+    }),
   }
 }
 
@@ -114,7 +121,22 @@ function readingRecord(value: unknown): ReadingRecord {
     ...(raw.wordsMade !== undefined && { wordsMade: mapValues(object(raw.wordsMade), day) }),
     ...(raw.readAtPond !== undefined && { readAtPond: mapValues(object(raw.readAtPond), count) }),
     ...(raw.checksInARow !== undefined && { checksInARow: checksInARow(raw.checksInARow) }),
+    ...(raw.letters !== undefined && { letters: lettersRecord(raw.letters) }),
   }
+}
+
+function lettersRecord(value: unknown): LettersRecord {
+  const raw = object(value)
+  return {
+    ...(raw.chosen !== undefined && { chosen: choice(raw.chosen) }),
+    found: mapValues(object(raw.found), day),
+    finished: mapValues(object(raw.finished), day),
+  }
+}
+
+function choice(value: unknown): LettersRecord['chosen'] {
+  const raw = object(value)
+  return { on: day(raw.on), learning: yesOrNo(raw.learning) }
 }
 
 function checksInARow(value: unknown): ChecksInARow {

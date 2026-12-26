@@ -291,3 +291,6 @@ export function plainlyBuilt(spare, tiles) {
     return [letters.join(''), letters.toReversed().join('')].some((tray) => tray.includes(word));
   });
 }
+
+/** Its letters sound like a rude word with a k or a d put in twice, so it is read and never spelled. */
+export const NEVER_SPELLED = ['kid']

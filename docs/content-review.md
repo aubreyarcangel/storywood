@@ -31,6 +31,12 @@ not check. `npm run check` catches part of this and proves none of it.
    is in the paws, a paw has no pointing finger, and footprints are that animal's own. Red and white stripes, or red beside green, look like Christmas: a red bell on a green box, a red and white
    popcorn tub, a long green sock with a red patch. Look for it even where the words ask for those colors, and then change the words too.
    Look at what they hold and at the picture's edges too: a hockey stick once ended in a stump with bits floating by it, and an edge cut off a dog's ear.
+   Look at outlines alone, as if filled in with one color: tulips with three points looked like small crowns, and a seahorse's thick round snout looked rude. Do it for eggs too: two
+   round cheeks with a dot each looked rude, a horn on a wide oval like a witch's hat, and two dark eyes over a nose like a skull. Marks over the eyes
+   must not slope like angry eyebrows, nor small toes look like teeth. Count the legs: an insect
+   has six, feet and all.
+   A flower is round on top, and red flowers on green leaves look like Christmas. An egg shows its animal's own patches, not a neat pattern that looks
+   like an Easter egg, and an open arch shows a path that runs out of it, or it looks like a shut door.
    Then look at the finished scene, not only its parts: a sleeping cub's closed eyes were once hidden by the boat, and a gold leaf on the bed sat above the
    bird's head like a crown.
    Look at every face enlarged, too: no eyes a child could find creepy, such as stitched buttons, empty black circles, staring rings, or eyes with no face.

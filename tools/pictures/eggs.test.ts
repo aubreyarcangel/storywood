@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 import { allPatterns } from '../../src/content/patterns'
-import { CREATURES } from '../../src/wood/pictures'
+import { CREATURES, GARDEN_CREATURES } from '../../src/wood/pictures'
 
 const FOLDER = 'src/wood/pictures'
 /** About how big an egg is in the whole wood on a phone. */
@@ -37,14 +37,15 @@ async function lowerPart(file: string): Promise<number[]> {
 
 const LIKE_ITS_EGG = 40
 
-const creatures = Object.values(CREATURES)
+const creatures = [...Object.values(CREATURES), ...Object.values(GARDEN_CREATURES)]
+const nests = [...allPatterns.map(({ id }) => [id, CREATURES[id]] as const), ...Object.entries(GARDEN_CREATURES)]
 
 async function closest(gray: boolean) {
   const eggs = await Promise.all(creatures.map((creature) => seen(`${creature}-egg`, gray)))
   return creatures.flatMap((one, i) => creatures.slice(i + 1).map((other, j) => ({ pair: `${one} and ${other}`, apart: apart(eggs[i]!, eggs[i + 1 + j]!) }))).sort((a, b) => a.apart - b.apart)
 }
 
-describe.each(allPatterns.map(({ id }) => [id, CREATURES[id]] as const))('%s', (_id, creature) => {
+describe.each(nests)('%s', (_id, creature) => {
   it('has a creature with an egg and all its ages', () => {
     expect(creature, 'add it to CREATURES in src/wood/pictures.tsx').toBeDefined()
     const missing = ['egg', 'hatching', 'baby', 'grown'].filter((age) => !existsSync(`${FOLDER}/${creature}-${age}.webp`))

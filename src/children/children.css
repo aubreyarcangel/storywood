@@ -201,3 +201,22 @@ div.another-child {
   display: grid;
   justify-items: center;
 }
+
+.can-they-read {
+  display: grid;
+  gap: 1rem;
+  max-width: 100%;
+}
+
+.can-they-read p {
+  max-width: 34rem;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.another-child .can-they-read p {
+  margin-inline: 0;
+  text-align: start;
+}

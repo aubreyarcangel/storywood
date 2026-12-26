@@ -99,6 +99,18 @@ export interface ReadingRecord {
   readAtPond?: Record<PatternId, number>
   /** Checks and mixes done one after another, with no reading, lesson or practice since. It counts only on that day. */
   checksInARow?: ChecksInARow
+  /** Only for a child whose grown-up was asked whether they read words yet, or who has done something with letters. */
+  letters?: LettersRecord
+}
+
+/** What a child has learned of letters and their sounds, before the first pattern. */
+export interface LettersRecord {
+  /** Whether the child is learning letters, as a grown-up last said, and on which day. */
+  chosen?: { on: Day; learning: boolean }
+  /** The day the letter check found each letter. */
+  found: Record<string, Day>
+  /** The day each letter lesson was first finished. */
+  finished: Record<string, Day>
 }
 
 export interface TrickyWordRecord {
@@ -168,12 +180,39 @@ export type RecordEvent =
     }
   /** Someone listened and said how it went. Send it after `story finished`, on the same day, and only if they did. */
   | { type: 'reading marked'; story: StoryId; mark: ReadingMark; helped?: readonly PatternId[] }
+  /** A grown-up said whether the child is still learning letters, at the start or later. Nothing learned is lost either way. */
+  | { type: 'letters chosen'; learning: boolean }
+  /** The letters a child found by sound in the letter check. Send it each time it finds more, so that closing the app loses nothing. */
+  | { type: 'letters found'; letters: readonly string[] }
+  /** Every step of a letter lesson is done, the first time or again. */
+  | { type: 'letters finished'; lesson: string }
   /** Keeps a reading's place. Finishing the story clears it. */
   | { type: 'story paused'; story: StoryId; bookmark: unknown }
 
 export function emptyRecord(): ReadingRecord {
   return { patterns: {}, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
 }
+
+/** A lesson on letters, as far as the rules need to know it. */
+export interface LetterLessonEntry {
+  id: string
+  letters: readonly string[]
+}
+
+/** Whether the child has done this lesson, or knew all its letters already. */
+export const hasFinishedLetters = ({ letters }: ReadingRecord, { id, letters: taught }: LetterLessonEntry): boolean =>
+  letters !== undefined && (Object.hasOwn(letters.finished, id) || (taught.length > 0 && taught.every((letter) => Object.hasOwn(letters.found, letter))))
+
+/** The first lesson, in the order given, that the child has not done. */
+export const nextLetterLesson = <T extends LetterLessonEntry>(record: ReadingRecord, lessons: readonly T[]): T | undefined =>
+  lessons.find((lesson) => !hasFinishedLetters(record, lesson))
+
+/** Whether there is anything to go by, so that a child need not be asked for letters again. */
+export const knowsLetters = ({ letters }: ReadingRecord): boolean => letters !== undefined && Object.keys(letters.found).length + Object.keys(letters.finished).length > 0
+
+/** Whether the letter garden is where this child belongs: a grown-up said so, and there is a lesson left. */
+export const inLetterGarden = (record: ReadingRecord, lessons: readonly LetterLessonEntry[]): boolean =>
+  record.letters?.chosen?.learning === true && nextLetterLesson(record, lessons) !== undefined
 
 /** How a tricky word stands, or undefined before it is taught. */
 export function trickyWordRecord(record: ReadingRecord, word: string): TrickyWordRecord | undefined {
@@ -388,10 +427,29 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       return withReading(record, without(story.patterns, event.helped), source, READINGS_FOR_A_CHECK, today)
     }
 
+    case 'letters chosen':
+      if (record.letters?.chosen?.learning === event.learning && record.letters.chosen.on === today) return record
+      return withLetters(record, { chosen: { on: today, learning: event.learning } })
+
+    case 'letters found': {
+      const added = event.letters.filter((letter) => !Object.hasOwn(record.letters?.found ?? {}, letter))
+      if (added.length === 0) return record
+      return withLetters(record, { found: { ...record.letters?.found, ...Object.fromEntries(added.map((letter) => [letter, today])) } })
+    }
+
+    case 'letters finished':
+      if (Object.hasOwn(record.letters?.finished ?? {}, event.lesson)) return record
+      return withLetters(record, { finished: { ...record.letters?.finished, [event.lesson]: today } })
+
     case 'story paused':
       return { ...record, bookmarks: { ...record.bookmarks, [event.story]: event.bookmark } }
   }
 }
+
+const withLetters = (record: ReadingRecord, change: Partial<LettersRecord>): ReadingRecord => ({
+  ...record,
+  letters: { found: {}, finished: {}, ...record.letters, ...change },
+})
 
 /**
  * A child who has finished a pattern that mixes others, or was found to know it, has met those others too, so the lantern does not

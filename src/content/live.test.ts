@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { liveSite, readFile, type Written } from '../../scripts/drafts'
-import { OPTIONAL, type OptionalFile } from './ready'
+import { LETTER_LINES, OPTIONAL, type OptionalFile } from './ready'
 
 const folder = join(import.meta.dirname, '../../content')
 const content = new Map(
@@ -12,6 +12,7 @@ const content = new Map(
 )
 const inside = (part: string) => [...content].filter(([file]) => file.startsWith(part) && file !== 'stories/lines.json')
 const patternFiles = inside('patterns/').sort(([, a], [, b]) => a.order! - b.order!)
+const letterFiles = inside('letters/')
 const storyFiles = inside('stories/')
 
 type Changes = Readonly<Record<string, Partial<Written>>>
@@ -26,8 +27,8 @@ async function open(changes: Changes, showDrafts = false) {
   vi.resetModules()
   vi.stubGlobal('__SHOW_DRAFTS__', showDrafts)
   for (const [file, change] of Object.entries(changes)) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), ...change } }))
-  const [index, { stories }, lines, building, meanings, practice] = await Promise.all([
-    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'),
+  const [index, { stories }, lines, building, meanings, practice, letters] = await Promise.all([
+    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'), import('./letters'),
   ])
   for (const file of Object.keys(changes)) vi.doUnmock(join(folder, file))
   // Whether the patterns shown still have this part, where any of them was written with it.
@@ -44,13 +45,16 @@ async function open(changes: Changes, showDrafts = false) {
     'mixed-sheets.json': lines.mixedSheetFile.sheets.length > 0,
     'word-book-lines.json': lines.showsWordBook,
     'word-meanings.json': meanings.explained.length > 0,
+    'letter-lines.json': letters.showsLetters,
+    'letter-start-lines.json': letters.showsLetters,
+    'garden-lines.json': letters.showsLetters,
   }
-  return { index, stories, shows, mixed: lines.mixedSheetFile.sheets.map(({ id }) => id) }
+  return { index, stories, shows, letterLessons: letters.letterLessons, mixed: lines.mixedSheetFile.sheets.map(({ id }) => id) }
 }
 
 /** What a child cannot find on the live site, by the names the report uses. */
 async function hidden(changes: Changes): Promise<string[]> {
-  const { index, stories, shows, mixed } = await open(changes)
+  const { index, stories, shows, letterLessons, mixed } = await open(changes)
   const missing = (file: string, written: Written): string[] => {
     const { id, closeWords, teaching, splitting, sentences = [] } = { ...written, ...changes[file] } as Written & { id: string; closeWords?: { sets: unknown[] } }
     const pattern = index.patterns.find((one) => one.id === id)
@@ -65,6 +69,7 @@ async function hidden(changes: Changes): Promise<string[]> {
     ...OPTIONAL.filter((file) => !shows[file]),
     ...(shows['mixed-sheets.json'] ? content.get('mixed-sheets.json')!.sheets! : []).flatMap(({ id }) => (mixed.includes(id) ? [] : [`mixed-sheets.json (${id})`])),
     ...patternFiles.flatMap(([file, written]) => missing(file, written)),
+    ...letterFiles.map(([file]) => file).filter((file) => !letterLessons.some(({ id }) => file === `letters/${id}.json`)),
     ...storyFiles.map(([file]) => file).filter((file) => !stories.some(({ id }) => file === `stories/${id}.json`)),
   ].sort()
 }
@@ -85,18 +90,24 @@ const [split, { splitting }] = has('splitting')
 const [story] = storyFiles.find(([, { approval, waitsFor }]) => approval === 'approved' && !waitsFor)!
 const draft = { approval: 'draft' }
 
+/** Every letter lesson approved, to change one of. */
+const linesYes: Changes = Object.fromEntries(LETTER_LINES.map((file) => [file, { approval: 'approved' }]))
+const letterYes: Changes = Object.fromEntries(letterFiles.map(([file]) => [file, { approval: 'approved' }]))
+
 describe('the live site and the report on drafts', () => {
   it.each<[string, Changes, string[]]>([
     ['as the content is now', {}, []],
     ['with an early pattern waiting', { [early]: { waitsFor: 'pictures' } }, patternFiles.slice(20).map(([file]) => file)],
     ['with an early pattern a draft', { [early]: draft }, patternFiles.slice(20).map(([file]) => file)],
     ['with the last pattern a draft', { [last]: draft }, [last]],
+    ['with a letter lesson a draft', { ...letterYes, ...linesYes, [letterFiles[4]![0]]: draft }, letterFiles.map(([file]) => file)],
     ['with a story a draft', { [story]: draft }, [story]],
     ['with a story waiting', { [story]: { waitsFor: 'pictures' } }, [story]],
     ['with a sentence a draft', { [first]: { sentences: firstPattern.sentences!.map((one, i) => (i === 1 ? { ...one, ...draft } : one)) } }, [`${first} (${firstPattern.sentences![1]!.id})`]],
     ['with close words a draft', { [first]: { closeWords: { ...firstPattern.closeWords, ...draft } } }, [`${first} (close words)`]],
     ['with teaching a draft', { [taught]: { teaching: { ...teaching, ...draft } } }, [`${taught} (teaching)`]],
     ['with splitting a draft', { [split]: { splitting: { ...splitting, ...draft } } }, [`${split} (splitting)`]],
+    ['with everything for learning letters approved', { ...letterYes, ...linesYes }, []],
     ...OPTIONAL.map((file): [string, Changes, string[]] => [`with ${file} a draft`, { [file]: draft }, [file]]),
     ...OPTIONAL.map((file): [string, Changes, string[]] => [`with ${file} waiting`, { [file]: { waitsFor: 'pictures' } }, [file]]),
   ])('agree %s', async (_, changes, leftOut) => {
@@ -118,4 +129,19 @@ it('shows every draft away from the live site', async () => {
 it('has an approval in every file of content', () => {
   // Only spellings. What uses a word has an approval of its own.
   expect([...content].filter(([file, written]) => readFile(file, written).length === 0).map(([file]) => file)).toEqual(['words.json'])
+})
+
+it('has everything for learning letters on the live site, or none of it', async () => {
+  const all = ['letter-start-lines.json', 'garden-lines.json', 'letter-lines.json', ...letterFiles.map(([file]) => file)]
+  const has = async (missing?: string) => {
+    vi.resetModules()
+    vi.stubGlobal('__SHOW_DRAFTS__', false)
+    for (const file of all) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), approval: file === missing ? 'draft' : 'approved' } }))
+    const { findLetterLesson, letterLessons, lettersLive, showsLetters } = await import('./letters')
+    for (const file of all) vi.doUnmock(join(folder, file))
+    expect([lettersLive, findLetterLesson('s-t') !== undefined], missing).toEqual([showsLetters, showsLetters])
+    return letterLessons.length
+  }
+  expect(await has()).toBe(12)
+  for (const file of all) expect(await has(file), file).toBe(0)
 })
