@@ -150,7 +150,7 @@ function saidInLetters({ letters, lookBack, find, firsts, makes, read }: LetterL
 
 /** Everything more in the letter lessons where the child says something out loud. */
 const saidAloud = (): Speech[] => [
-  ...[...Object.values(aloudLines), line('readAsk')].map(sayLine),
+  ...Object.values(aloudLines).map(sayLine),
   ...[...allAloud.values()].flatMap(({ together, alone }) => [together, ...alone]).flatMap(wordAndSounds),
 ]
 

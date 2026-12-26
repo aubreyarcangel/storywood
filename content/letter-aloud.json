@@ -1,10 +1,11 @@
 {
   "approval": "draft",
-  "note": "Where a letter lesson asks the child to say something out loud. The app cannot hear them, so nothing here is scored. A letter's sound follows \"yourTurn\" and \"big\". \"together\" is a word the voice sounds out with the child, and \"alone\" holds the words they then read one at a time, tapping each to check, in the order they show. Read each row from both ends. Only the lessons in it have these steps: the owner tries one first. The live site has none until this is approved.",
+  "note": "Where a letter lesson asks the child to say something out loud. The app cannot hear them, so nothing here is scored. A letter's sound follows \"yourTurn\" and \"big\". \"together\" is a word the voice sounds out with the child, twice, and \"alone\" holds the words they then read one at a time, tapping each to check, in the order they show. Never put the \"together\" word in \"alone\", because a child who has just heard it can say it from memory. Read each row from both ends. Only the lessons in it have these steps: the owner tries one first. The live site has none until this is approved.",
   "yourTurn": "Your turn! Say",
-  "big": "Here is the big one. It says",
+  "big": "Here is the small one. Here is the big one. They both say",
   "sayWithMe": "Say it with me.",
+  "readAlone": "Your turn! Read each word out loud. Then tap it.",
   "lessons": {
-    "s-t": { "together": "sat", "alone": ["at", "am", "sat"] }
+    "s-t": { "together": "sat", "alone": ["am", "at"] }
   }
 }

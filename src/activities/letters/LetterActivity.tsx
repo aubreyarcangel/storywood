@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { aloudIn } from '../../content/letter-aloud'
+import { aloudIn, aloudLines } from '../../content/letter-aloud'
 import { buttons, line } from '../../content/lines'
 import { type LetterLesson, letterLines, soundOfLetter } from '../../content/letters'
 import type { Word } from '../../content/types'
@@ -7,8 +7,8 @@ import { AgainIcon } from '../../ui/icons'
 import { StepsScreen } from '../../ui/StepsScreen'
 import { usePrompt } from '../../ui/usePrompt'
 import { sayLine, saySound } from '../../voice/speech'
-import { ReadStep } from '../pattern/ReadStep'
 import { EachInTurn, EachQuestion } from '../questions/inTurn'
+import { ReadStep } from '../questions/ReadStep'
 import type { QuestionProps } from '../questions/types'
 import type { ActivityProps } from '../types'
 import { BigLetterStep } from './BigLetterStep'
@@ -52,7 +52,7 @@ function Sitting({ lesson, record, report, back, onLeave, onAgain }: Props & { o
 
 type Step =
   | { kind: 'meet'; letter: LetterLesson['letters'][number]; aloud: boolean }
-  | { kind: 'big'; letter: string }
+  | { kind: 'big'; letters: readonly string[] }
   | { kind: 'together'; word: Word }
   | { kind: 'alone'; words: readonly Word[] }
   | { kind: 'find'; items: LetterLesson['find'] }
@@ -63,8 +63,9 @@ type Step =
 /** The first lesson has nothing to look back at, and nothing to read yet. */
 const stepsOf = ({ id, letters, lookBack, find, firsts, makes, read }: LetterLesson, older: LetterLesson['find'], aloud = aloudIn(id)): Step[] => [
   ...(lookBack.length > 0 ? [{ kind: 'find', items: [...lookBack, ...older] } as const] : []),
-  ...letters.flatMap((letter): Step[] => [{ kind: 'meet', letter, aloud: aloud !== undefined }, ...(aloud ? [{ kind: 'big', letter: letter.letter } as const] : [])]),
+  ...letters.map((letter): Step => ({ kind: 'meet', letter, aloud: aloud !== undefined })),
   { kind: 'find', items: find },
+  ...(aloud ? [{ kind: 'big', letters: letters.map(({ letter }) => letter) } as const] : []),
   { kind: 'firsts', items: firsts },
   { kind: 'makes', items: makes },
   ...(aloud ? [{ kind: 'together', word: aloud.together } as const, { kind: 'alone', words: aloud.alone } as const] : []),
@@ -83,11 +84,15 @@ function StepScreen({ step, report, onDone }: { step: Step; report: Props['repor
     case 'meet':
       return <MeetStep letter={step.letter} aloud={step.aloud} onDone={onDone} />
     case 'big':
-      return <BigLetterStep letter={step.letter} onDone={onDone} />
+      return (
+        <EachInTurn items={step.letters} onDone={onDone}>
+          {(letter, next) => <BigLetterStep letter={letter} onDone={next} />}
+        </EachInTurn>
+      )
     case 'together':
       return <TogetherStep word={step.word} onDone={onDone} />
     case 'alone':
-      return <ReadStep words={step.words} slowly onDone={onDone} />
+      return <ReadStep words={step.words} slowly ask={aloudLines.readAlone} onDone={onDone} />
     case 'find':
       return (
         <EachQuestion items={step.items} onDone={onDone}>

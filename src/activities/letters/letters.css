@@ -35,7 +35,7 @@
 }
 
 /* Room for the color behind each letter as it is sounded out. */
-.question:has(.picture-card) .end-word {
+:is(.question:has(.picture-card) .end-word, .end-word.together) {
   padding-block: 0;
   line-height: 1.7;
 }
@@ -141,16 +141,21 @@
     --high: 34vh;
   }
 
-  :is(.meet-letter, .together, .read-words[data-slowly]) + .next-place {
+  :is(.meet-letter, .together) + .next-place {
     min-height: 0;
+  }
+
+  /* Kept from the start, so that the words stay still when the way on shows. */
+  .read-words[data-slowly] + .next-place {
+    min-height: 3.5rem;
   }
 
   :is(.meet-letter, .together, .read-words[data-slowly]) + .next-place .next-button {
     min-height: 3.5rem;
   }
 
-  .together {
-    font-size: 4rem;
+  .end-word.together {
+    font-size: 3.5rem;
   }
 
   .question:has(.letters-met) .done {

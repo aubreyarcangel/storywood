@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { aloudLines } from '../../content/letter-aloud'
 import type { Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
@@ -8,22 +8,40 @@ import { useAskAgain } from '../../ui/useAskAgain'
 import { useReady } from '../../ui/useReady'
 import { soundsOf, useSoundOut } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
-import { hush } from '../../voice/voice'
+import { hush, say } from '../../voice/voice'
 
-/** The child sounds a word out along with the voice, as its letters light. The app cannot hear them, so nothing is scored. */
+/** A breath before the word, and time to finish saying it before it comes again. */
+const BREATH_MS = 700
+const BETWEEN_MS = 1200
+
+const pause = (ms: number) => new Promise((done) => setTimeout(done, ms))
+
+/** The child sounds a word out along with the voice, twice, as its letters light. The app cannot hear them, so nothing is scored. */
 export function TogetherStep({ word, onDone }: { word: Word; onDone: () => void }) {
   const { sounding, soundOut } = useSoundOut()
   const [ended, setEnded] = useState<'heard' | 'unheard'>()
   useReady(soundsOf(word))
+  // Which asking is the newest, because one that was cut off may be waiting to go on.
+  const newest = useRef(0)
 
   const ask = useCallback(async () => {
-    const result = await soundOut(word, [sayLine(aloudLines.sayWithMe)])
+    const mine = ++newest.current
+    let result = await say(sayLine(aloudLines.sayWithMe))
+    for (const wait of [BREATH_MS, BETWEEN_MS]) {
+      if (result !== 'heard') break
+      await pause(wait)
+      if (mine !== newest.current) return 'cut'
+      result = await soundOut(word)
+    }
     if (result !== 'cut') setEnded(result)
     return result
   }, [soundOut, word])
   useEffect(() => {
     void ask()
-    return hush
+    return () => {
+      newest.current++
+      hush()
+    }
   }, [ask])
   useAskAgain(ask, ended === 'heard')
 

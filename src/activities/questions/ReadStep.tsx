@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useState } from 'react'
 import { line } from '../../content/lines'
 import type { Pattern, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
@@ -9,9 +9,12 @@ import { useReady } from '../../ui/useReady'
 import { soundsOf, useSoundOut } from '../../ui/useSoundOut'
 import { sayLine, sayWord } from '../../voice/speech'
 import { say } from '../../voice/voice'
+import { Outline } from './Outline'
 
 /** Long enough to try the word before checking it, and how long the outline takes to go around. A tap before this only wobbles the letters. */
 const TRY_FIRST_MS = 1500
+/** Joining sounds for the first time takes longer. */
+const TRY_SLOWLY_MS = 2500
 
 interface Props {
   words: readonly Word[]
@@ -19,14 +22,17 @@ interface Props {
   lit?: Pattern
   /** Checking a word sounds it out before saying it, for a child who is only starting to join sounds. */
   slowly?: boolean
+  /** What the child is told to do. */
+  ask?: string
   onDone: () => void
 }
 
 /** The child reads each word out loud while a golden outline goes around it. Once it is all the way around, they tap the word to
  *  check. The app cannot hear them, so nothing is scored. */
-export function ReadStep({ words, lit, slowly = false, onDone }: Props) {
+export function ReadStep({ words, lit, slowly = false, ask: told = line('readAsk'), onDone }: Props) {
+  const tryFirst = slowly ? TRY_SLOWLY_MS : TRY_FIRST_MS
   const [read, setRead] = useState(0)
-  const { heard, unheard, ask } = usePrompt([sayLine(line('readAsk'))], read === words.length)
+  const { heard, unheard, ask } = usePrompt([sayLine(told)], read === words.length)
   useReady(words.flatMap((word) => (slowly ? soundsOf(word) : [sayWord(word)])))
   const { sounding, soundOut } = useSoundOut()
   const [checked, setChecked] = useState<number>()
@@ -38,9 +44,9 @@ export function ReadStep({ words, lit, slowly = false, onDone }: Props) {
 
   useEffect(() => {
     if (!heard) return
-    const wait = setTimeout(() => setReadyAt(read), TRY_FIRST_MS)
+    const wait = setTimeout(() => setReadyAt(read), tryFirst)
     return () => clearTimeout(wait)
-  }, [heard, read])
+  }, [heard, read, tryFirst])
 
   async function check(word: Word, place: number) {
     if (place > read || !heard) return
@@ -73,29 +79,12 @@ export function ReadStep({ words, lit, slowly = false, onDone }: Props) {
               <span className="read-letters" key={place === read ? early : 0} data-early={(place === read && early > 0 && !ready) || undefined}>
                 <Letters word={word} lit={place < read ? lit : undefined} sounding={place === checked ? sounding : null} />
               </span>
-              {place === read && heard && <Outline />}
+              {place === read && heard && <Outline ms={tryFirst} />}
             </button>
           </li>
         ))}
       </ol>
       <div className="next-place">{read === words.length && <NextButton onNext={onDone} />}</div>
     </div>
-  )
-}
-
-/** Measured, because older Safari may not take a `pathLength` on a rectangle. It sets off only then, because older Safari does not
- *  notice a length that changes once the outline is moving. */
-function measure(rect: SVGRectElement | null) {
-  if (!rect) return
-  rect.style.setProperty('--around', `${rect.getTotalLength()}px`)
-  rect.dataset.measured = ''
-}
-
-/** Draws itself around the word it is in. */
-function Outline() {
-  return (
-    <svg className="read-outline" aria-hidden="true" style={{ '--try-first': `${TRY_FIRST_MS}ms` } as CSSProperties}>
-      <rect ref={measure} />
-    </svg>
   )
 }

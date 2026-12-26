@@ -183,7 +183,9 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
 | Trees hid the nests at the edges of a full clearing | `layout.test.ts` |
 | New lessons were not listed with the ones they look like, so a mix never asked about them side by side | `questions.test.ts` |
-| Hearing a question again in the middle of a word left its letters lit | `pattern.spec.ts` |
+| Hearing a question again in the middle of a word left its letters lit. It came back on another step, so now `useSoundOut` puts them out for every screen | `pattern.spec.ts`, `letters.spec.ts` |
+| The gold behind a letter stood out of the top of its card, because the pictures were taken after the voice had stopped | `letters.spec.ts` (while the voice is saying the word) |
+| The app said "Your turn" or "Say it with me" and left no time to speak | `letters.spec.ts` |
 | The thread around *jumping* crossed the tails of its letters at the end of a lesson | `pattern.spec.ts` |
 | The first screen fetched large pictures it showed small, and pictures for other screens at the same time, so it would have become slow with every lesson | `speed.spec.ts`, `small.test.ts` |
 | The lantern's glow was part of the wood's drawing, so all of it was painted again many times a second | `speed.spec.ts` |

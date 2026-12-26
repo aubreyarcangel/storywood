@@ -153,6 +153,7 @@ it.each([...allAloud])('has words to say out loud in %s that the child can read,
     expect(parts.map(({ sound }) => sound)).toEqual([...text].map(soundOfLetter))
     expect(read.map(({ word }) => word.text)).not.toContain(text)
   }
+  expect(alone.map(({ text }) => text), 'A child who has just heard a word can say it from memory.').not.toContain(together.text)
   const row = alone.map(({ text }) => text)
   expect(new Set(row).size).toBe(row.length)
   expect(inARow([together.text, ...row]).filter((pair) => NOT_NEIGHBORS.has(sorted(pair)))).toEqual([])

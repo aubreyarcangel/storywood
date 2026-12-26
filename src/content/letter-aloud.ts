@@ -11,7 +11,7 @@ export interface Aloud {
   alone: readonly Word[]
 }
 
-export const aloudLines = { yourTurn: written.yourTurn, big: written.big, sayWithMe: written.sayWithMe }
+export const aloudLines = { yourTurn: written.yourTurn, big: written.big, sayWithMe: written.sayWithMe, readAlone: written.readAlone }
 
 /** Every lesson's, drafts too. */
 export const allAloud: ReadonlyMap<string, Aloud> = new Map(
