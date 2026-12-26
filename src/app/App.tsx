@@ -79,7 +79,8 @@ export function App() {
     return <SentenceActivity key={route.id} {...activity} onLeave={leave} pattern={route.id} pondIn={pondIn} />
   }
   if (route.place === 'treehouse' || route.place === 'story') {
-    const readAgain = isRereadingDue(record, catalogShowing(catalog, shown), today)
+    // The letter garden has a pointer of its own, which never asks for a story.
+    const readAgain = homeOf(child) !== 'letter-garden' && isRereadingDue(record, catalogShowing(catalog, shown), today)
     return <Stories {...activity} readAgain={readAgain} wordsMade={wordsInBook(record)} storyId={route.place === 'story' ? route.id : null} go={go} />
   }
   if (route.place === 'words' && showsWordBook) return <WordBook record={record} today={today} id={route.id} go={go} />

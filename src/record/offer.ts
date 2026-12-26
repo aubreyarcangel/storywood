@@ -131,7 +131,7 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   const checkedToday = checksToday(record, today) + (trickyWordsToday(record, today) > 0 ? 1 : 0)
   // Without this, a child with many checks waiting hardly reads. One who has remembered nothing yet is led to something easier instead.
   if (!needsLetters(record) && checkedToday >= CHECKS_ON_A_STORY_DAY && !readStoryOn(record, today) && !readStoryLately(record, today)) {
-    const story = storyToRead(record, stories) ?? storyToReadAgain(record, stories, today)
+    const story = storyToRead(record, stories) ?? storyToReadAgain(record, stories)
     if (story) return story
   }
   const mostToday = mostChecks(record, today)
@@ -180,7 +180,8 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
 
   if (nextNew) return learn(nextNew)
 
-  const reread = storyToReadAgain(record, stories, today)
+  // One a day. The next book would open at its pictures, and the pointer would wait at it.
+  const reread = readStoryOn(record, today) ? undefined : storyToReadAgain(record, stories)
   if (reread) return reread
 
   // Shorter than a whole lesson again.
@@ -302,24 +303,24 @@ function storyToRead(record: ReadingRecord, stories: StoryEntry[]): Suggestion |
   return story && { activity: 'story', story: story.id, why: 'read' }
 }
 
-/** The story read longest ago, but not one read today. */
-function storyToReadAgain(record: ReadingRecord, stories: StoryEntry[], today: Day): Suggestion | undefined {
+/** The story read longest ago. Ask only on a day when none has been read. */
+function storyToReadAgain(record: ReadingRecord, stories: StoryEntry[]): Suggestion | undefined {
   const story = stories
     .flatMap((s) => {
       const read = own(record.stories, s.id)
-      return read && read.lastReadOn < today ? [{ id: s.id, lastReadOn: read.lastReadOn }] : []
+      return read ? [{ id: s.id, lastReadOn: read.lastReadOn }] : []
     })
     .sort((a, b) => compare(a.lastReadOn, b.lastReadOn))[0]
   return story && { activity: 'story', story: story.id, why: 'read again' }
 }
 
 /**
- * Whether the pointer asks for a finished story to be read again, and none has been read today. Then a book from the shelf opens to be read.
+ * Whether the pointer asks for a finished story to be read again, which it does once a day. Then a book from the shelf opens to be read.
  * Otherwise it opens at its pictures, and looking at them is no reading, so the pointer would wait there.
  */
 export function isRereadingDue(record: ReadingRecord, catalog: Catalog, today: Day): boolean {
   const offered = suggest(record, catalog, today)
-  return offered?.activity === 'story' && offered.why === 'read again' && !readStoryOn(record, today)
+  return offered?.activity === 'story' && offered.why === 'read again'
 }
 
 const learn = (pattern: PatternEntry): Suggestion => ({ activity: 'pattern', pattern: pattern.id, why: 'learn' })

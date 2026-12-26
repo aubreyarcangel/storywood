@@ -174,15 +174,15 @@ The first of these that applies:
 3. A check that is due, up to four a day, or three when tricky words have come back. Once a week, on a day that would have all four, a mix takes the place of one. After two in a row, the child reads, learns or practices something before the next.
    Every other day a story comes after two checks and takes the place of the other two: the first one that is ready and not read, or else the one read longest ago.
    A story the child chose takes their place too. When there was also a story the day before, none is taken away, so a child who reads every day keeps
-   the checks and the mix. The day's tricky words keep to the same limit. None of these stories uses a pattern that is resting, and a child who has
-   remembered nothing yet gets none.
+   the checks and the mix. The day's tricky words keep to the same limit. None of these stories uses a pattern that is resting, and a child who keeps
+   missing the first patterns, with nothing remembered yet, gets none.
    While a pattern rests, something easier comes here.
 4. A sentence for the newest pattern, until three have been read right.
 5. A ready story not read yet.
 6. The next new pattern, up to two a day.
 7. Any other ready sentence.
 8. The next new pattern, even after two.
-9. The story read longest ago, then a mix if there has been none for a week, then the pattern left alone the longest, for practice. One whose check is due comes only when they all
+9. The story read longest ago, if none has been read that day, then a mix if there has been none for a week, then the pattern left alone the longest, for practice. One whose check is due comes only when they all
    are, and then its nest opens the lesson, not the check.
 
 Four checks a day suit the 82 patterns best. This is a simulation with these rules, for a child who plays 15 minutes every day, passes

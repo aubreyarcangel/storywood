@@ -110,6 +110,16 @@ describe('the suggestion', () => {
     expect(isRereadingDue(allRead, six, jan(5))).toBe(false)
   })
 
+  it('asks for one story again a day, also when nothing else is left', () => {
+    const everything = play([
+      [1, found(...catalog.patterns.map(({ id }) => id))], [1, story('early')], [1, story('late')],
+      ...catalog.sentences.map(({ id }): [number, RecordEvent] => [1, sentence(id)]),
+      ...catalog.patterns.map(({ id }): [number, RecordEvent] => [3, check(id)]),
+    ])
+    expect(next(everything, 4)).toMatchObject({ why: 'read again' })
+    expect(next(play([[4, story('early')]], everything), 4)).toMatchObject({ activity: 'pattern', why: 'practice' })
+  })
+
   it('practices a pattern when nothing else is left, and does not slip in a third check that way', () => {
     const sentences = catalog.sentences.map(({ id }): [number, RecordEvent] => [1, sentence(id)])
     const ids = catalog.patterns.map(({ id }) => id)
