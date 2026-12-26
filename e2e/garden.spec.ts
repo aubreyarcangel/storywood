@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { arrived } from './arrived'
-import { addChild } from './children'
+import { addChild, reopen } from './children'
 import { giveVoice } from './fakeVoice'
 import { button } from './play'
 import { tapEverythingTwice } from './tapTwice'
@@ -9,15 +9,14 @@ const letters = (page: Page) => button(page, 'Letters')
 const arch = (page: Page) => button(page, 'Letter garden')
 const nest = (page: Page, name: string) => button(page, `Letters ${name}`)
 
-/** Changes what is saved of the child's letters, and opens the app as from the home screen. */
+/** Changes what is saved of the child's letters, and opens the app as from the home screen, in a page of its own. */
 async function openWith(page: Page, saved: object) {
   await page.evaluate((change) => {
     const file = JSON.parse(localStorage.getItem('storywood')!)
     file.children[0].record.letters = change
     localStorage.setItem('storywood', JSON.stringify(file))
   }, saved)
-  await page.goto('about:blank')
-  await page.goto('/')
+  return reopen(page, '/')
 }
 const LESSONS = ['a-m', 's-t', 'p-i', 'n-f', 'o-h', 'd-u', 'c-r', 'g-l', 'b-e', 'j-w', 'k-v', 'y-z']
 const learning = { on: '2026-01-01', learning: true }
@@ -43,19 +42,18 @@ test('the wood has an arch only while the abc button is on, and nothing else mov
   await expect(arch(page)).toHaveCount(0)
 })
 
-test('turning the abc button on does not leave the wood, when the app was opened with no address', async ({ page }) => {
-  await giveVoice(page)
-  await addChild(page, 'Ada')
-  await page.goto('about:blank')
-  await page.goto('/')
+test('turning the abc button on does not leave the wood, when the app was opened with no address', async ({ page: first }) => {
+  await giveVoice(first)
+  await addChild(first, 'Ada')
+  const { page } = await reopen(first, '/')
   await letters(page).click()
   await expect(arch(page)).toBeVisible()
 })
 
-test('a child who learns letters opens the app in the garden, and the arch goes both ways', async ({ page }, info) => {
-  const voice = await giveVoice(page)
-  await addChild(page, 'Ada')
-  await openWith(page, { chosen: learning, found: {}, finished: {} })
+test('a child who learns letters opens the app in the garden, and the arch goes both ways', async ({ page: first }, info) => {
+  await giveVoice(first)
+  await addChild(first, 'Ada')
+  const { page, voice } = await openWith(first, { chosen: learning, found: {}, finished: {} })
   await expect(page.locator('.tap[aria-label^="Letters "]')).toHaveCount(12)
   await expect(page.getByTestId('pointer')).toBeVisible()
   await look(page, info.project.name, 'garden')
@@ -87,10 +85,10 @@ test('a child who learns letters opens the app in the garden, and the arch goes 
   await expect(nest(page, 's and t')).toBeVisible()
 })
 
-test('after the last lesson the app opens in the wood, and the garden is still there', async ({ page }, info) => {
-  await giveVoice(page)
-  await addChild(page, 'Ada')
-  await openWith(page, { chosen: learning, found: {}, finished: Object.fromEntries(LESSONS.map((id) => [id, '2026-01-01'])) })
+test('after the last lesson the app opens in the wood, and the garden is still there', async ({ page: first }, info) => {
+  await giveVoice(first)
+  await addChild(first, 'Ada')
+  const { page } = await openWith(first, { chosen: learning, found: {}, finished: Object.fromEntries(LESSONS.map((id) => [id, '2026-01-01'])) })
   await expect(arch(page)).toBeVisible()
   await arrived(page)
   await arch(page).click()

@@ -14,7 +14,6 @@ let folder: string
 test.beforeAll(async ({ browserName }, info) => {
   // One build is enough, in one engine.
   if (info.project.name !== 'ipad' || browserName !== 'chromium') return
-  test.setTimeout(90_000)
   folder = mkdtempSync(join(tmpdir(), 'storywood-live-'))
   process.env.VERCEL_ENV = 'production'
   await build({ logLevel: 'error', build: { outDir: folder, emptyOutDir: true } })

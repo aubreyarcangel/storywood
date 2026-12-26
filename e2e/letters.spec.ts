@@ -48,13 +48,16 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
         await hinted.click()
       }
       await page.waitForTimeout(40)
-    } else if (await screen.locator('.naming').isVisible()) {
+    } else if (await page.locator('.question.naming').isVisible()) {
       await page.waitForTimeout(20)
     } else {
       // Waits for a question that has not been answered yet, and works out its answer from what was said.
       let right = ''
+      const other = page.locator('.question.naming, .question :is(.done, .meet-letter, .board)').first()
       await expect
         .poll(async () => {
+          // The screen may have changed while the lines above looked at it, so this may be no question at all.
+          if (await other.isVisible()) return (right = 'not a question')
           const all = await spoken()
           const asks = all.flatMap((said, i) => {
             const word = /^What sound does (\w+) start with\? Tap the letter\.$/.exec(said)?.[1]
@@ -67,6 +70,7 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
           return right
         })
         .not.toBe('')
+      if (right === 'not a question') continue
       const cards = screen.locator('.word-card')
       // The sound of c is written as a k.
       if (right === 'k' && (await cards.filter({ hasText: 'k' }).count()) === 0) right = 'c'
@@ -86,9 +90,6 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
   }
   throw new Error('The lesson never ended')
 }
-
-// The lesson has twelve questions, and each waits for its screen to hold still.
-test.setTimeout(90_000)
 
 test('a child plays the lesson on s and t to the end', async ({ page }, info) => {
   const problems: string[] = []
