@@ -401,8 +401,8 @@
   }
 }
 
-/* On the smallest phones, the way to read without pictures keeps clear of the way out, and the last page's buttons fit beside each other. */
-@media (max-width: 23rem) {
+/* On small phones, the way to read without pictures keeps clear of the way out, and the last page's buttons fit beside each other. */
+@media (max-width: 25rem) {
   .story .story-button.story-without-pictures,
   .story .story-turn .story-button {
     padding-inline: 0.75rem;
@@ -410,6 +410,9 @@
   }
   .story-turn {
     gap: 0.5rem;
+  }
+  .story-place {
+    font-size: 1rem;
   }
 }
 

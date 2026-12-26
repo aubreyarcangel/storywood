@@ -151,6 +151,8 @@ function Invitation({ story, ready, send }: { story: Story; ready: boolean; send
 /** The pages of a story on the shelf, with their pictures. It is not a reading, so nothing here is kept or reported. */
 function LookAgain({ story, onTreehouse }: { story: Story; onTreehouse: () => void }) {
   const [at, setAt] = useState(0)
+  // The shelf is below the new stories, so on a small screen the book would open as far down as the shelf was.
+  useEffect(() => void scrollTo(0, 0), [])
   const turn = (by: 1 | -1) => (at + by < story.pages.length ? setAt(at + by) : onTreehouse())
   return <Book story={story} at={at} withPictures nextOnLast={lines.leave} onSoundOut={() => {}} onTurn={turn} />
 }

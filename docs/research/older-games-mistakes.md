@@ -278,3 +278,5 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A letter lesson had the child make *kid*, which the owner had said is only read | `src/content/letters.test.ts`, "has no word to make that may only be read" |
 | The page for grown-ups counted fewer letter lessons as done than the garden did, for letters that the letter check had found | `e2e/letter-check.spec.ts`, "a child who has done letter lessons" |
 | A finished book started over with a practice word, blank pages and questions before it showed its pictures, so a child could not simply look at it again | `story.spec.ts`, "a finished book opens at its pictures" |
+| On a small phone, "To the treehouse" ran past the edge on the last page of a ten-page story, and the first test looked only at a five-page one | `story.spec.ts`, "the last page fits" |
+| On a phone on its side, a book from the shelf opened as far down as the shelf was, with its top out of sight | `story.spec.ts`, "opens at the top" |

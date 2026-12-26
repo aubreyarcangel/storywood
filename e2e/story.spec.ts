@@ -183,15 +183,15 @@ test('having no sound does not keep a child from reading, and teaches no tricky 
 })
 
 /** A child who has read The Cake, and was taught its tricky words on `taughtOn`, or today, so that none is due. Whatever the app saves later stays. */
-async function withTheCakeRead(page: Page, taughtOn?: string) {
-  await page.addInitScript((taughtOn) => {
+async function withTheCakeRead(page: Page, taughtOn?: string, alsoRead: string[] = []) {
+  await page.addInitScript(({ taughtOn, alsoRead }) => {
     if (localStorage.getItem('storywood')) return
     const day = '2026-01-01'
     const taught = taughtOn ?? new Date().toLocaleDateString('en-CA')
     const trickyWords = Object.fromEntries(['a', 'the', 'have', 'some', 'and', 'I'].map((word) => [word, taught]))
-    const record = { patterns: {}, sentences: {}, bookmarks: {}, stories: { 'the-cake': { finishedOn: day, lastReadOn: day } }, trickyWords }
+    const record = { patterns: {}, sentences: {}, bookmarks: {}, stories: Object.fromEntries(['the-cake', ...alsoRead].map((id) => [id, { finishedOn: day, lastReadOn: day }])), trickyWords }
     localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children: [{ id: 'x', name: 'Ada', addedOn: day, record }], current: 'x' }))
-  }, taughtOn)
+  }, { taughtOn, alsoRead })
   await page.goto('/#/treehouse')
 }
 const recordOf = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record)
@@ -296,20 +296,32 @@ test('a child who taps everything twice looks at a finished book one page at a t
 
 test('the way to read without pictures keeps clear of the way out and the book, and the last page fits', async ({ page }) => {
   await giveVoice(page)
-  await withTheCakeRead(page)
-  await openTheCake(page)
-  await readTo(page, 4)
+  await withTheCakeRead(page, undefined, ['the-slow-race'])
+  await page.goto('/#/story/the-slow-race')
+  await readTo(page, 9)
+  // "10 of 10" is as long as it gets.
+  await expect(page.getByText('10 of 10')).toBeVisible()
   await page.evaluate(() => document.fonts.ready)
-  for (const width of [page.viewportSize()!.width, 320]) {
-    await page.setViewportSize({ width, height: page.viewportSize()!.height })
-    const places = await page.evaluate((width) => {
+  const { width: own, height } = page.viewportSize()!
+  for (const width of [own, 414, 401, 400, 375, 320]) {
+    await page.setViewportSize({ width, height })
+    const room = await page.evaluate(() => {
       const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
-      const [again, out, book] = [box('.story-without-pictures'), box('.back-to-wood'), box('.story-book')]
-      return { fromOut: again.left - out.right, toEdge: width - again.right, aboveBook: book.top - again.bottom, wide: document.documentElement.scrollWidth - width, last: width - box('.story-turn .is-main').right }
-    }, width)
-    for (const [what, room] of Object.entries(places)) {
-      if (what === 'wide') expect(room, `${what} at ${width}`).toBeLessThanOrEqual(0)
-      else expect(room, `${what} at ${width}`).toBeGreaterThanOrEqual(0)
-    }
+      const [again, out, book, place, next] = ['.story-without-pictures', '.back-to-wood', '.story-book', '.story-place', '.story-turn .is-main'].map(box)
+      return { fromOut: again!.left - out!.right, aboveBook: book!.top - again!.bottom, besidePlace: next!.left - place!.right, inBook: Math.round(book!.right - next!.right) }
+    })
+    for (const [where, left] of Object.entries(room)) expect(left, `${where} at ${width}`).toBeGreaterThanOrEqual(0)
   }
+})
+
+test('a finished book opens at the top, however far down the shelf was', async ({ page }) => {
+  await giveVoice(page)
+  await page.setViewportSize({ width: 844, height: 390 })
+  await withTheCakeRead(page)
+  await page.locator('.shelf-book.is-read').scrollIntoViewIfNeeded()
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+  await openTheCake(page)
+  await expect(page.getByText('1 of 5')).toBeVisible()
+  await expect(page.getByRole('button', { name: withoutPictures })).toBeInViewport({ ratio: 1 })
+  expect(await page.evaluate(() => scrollY)).toBe(0)
 })
