@@ -81,10 +81,10 @@ describe('the first pattern, missed three times with nothing remembered yet', ()
     expect(suggest(stuck, catalog, jan(5))).toBeUndefined()
   })
 
-  it('leaves the letters alone once a grown-up says so', () => {
-    const chosen: RecordEvent = { type: 'letters chosen', learning: false }
-    expect(needsLetters(play([[1, chosen], ...missedThree('short-a', 2)], play([[1, finished('short-a')]])))).toBe(true)
-    expect(needsLetters(play([[5, chosen]], stuck))).toBe(false)
+  it('still leads there after two taps on the abc button, and until a check is passed', () => {
+    const twoTaps = play([[5, { type: 'letters chosen', learning: true }], [5, { type: 'letters chosen', learning: false }]], stuck)
+    expect(next(twoTaps, 5)).toEqual({ activity: 'letters', why: 'practice' })
+    expect(needsLetters(play([[8, check('short-a')]], twoTaps))).toBe(false)
   })
 })
 

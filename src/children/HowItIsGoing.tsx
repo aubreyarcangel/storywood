@@ -33,7 +33,7 @@ export function HowItIsGoing({ child }: { child: Child }) {
       {nothingYet && lettersDone === 0 && <p>Lessons will show here once they begin.</p>}
       <Lessons
         title="Taking our time with"
-        about="These have been hard a few times, and that is okay. Storywood plays easier things in between. To help, say one of the words slowly, part by part, and let them put it together."
+        about="These have been hard a few times, and that is okay. Storywood plays easier things in between, such as letter sounds or an earlier lesson. To help, say a word from the lesson slowly, part by part, and let them put it together."
         ids={hard}
       />
       <Lessons title="Good to practice" about="A little more practice will help here. Tap the lesson in the wood to play it again." ids={practice} />

@@ -188,15 +188,11 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
 }
 
 /**
- * Whether a child keeps missing a pattern and has not remembered any yet. Letters may then help more than another pattern, unless a grown-up has
- * said since the last miss that the child is done with them.
+ * Whether a child keeps missing a pattern and has not remembered any yet. Letters may then help more than another pattern. It does not go by
+ * whether letters are turned off, because the *abc* button is in the wood, where a child who taps it twice would lose the easier way.
  */
-export function needsLetters({ patterns, letters }: ReadingRecord): boolean {
-  const all = Object.values(patterns)
-  const hard = all.filter(isPatternHard)
-  const saidNo = letters?.chosen?.learning === false && hard.every(({ checkedOn = '' }) => letters.chosen!.on >= checkedOn)
-  return hard.length > 0 && !all.some(({ steps }) => steps > 0) && !saidNo
-}
+export const needsLetters = ({ patterns }: ReadingRecord): boolean =>
+  Object.values(patterns).some(isPatternHard) && !Object.values(patterns).some(({ steps }) => steps > 0)
 
 export interface TrickyWordView {
   state: 'new' | 'met' | 'known'
