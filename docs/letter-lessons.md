@@ -19,7 +19,7 @@ each lesson still need their own yes.
 4. Put the new letter into a word, and hear it sounded out.
 5. Hear the names of three pictures. Then read a word that the voice does not say and that was not made a moment ago, and tap its picture. One wrong picture starts with the same letter, so the first letter is not enough. The first lesson has only *am* to put together, and nothing to read.
 
-A miss says the sound of the letter the child chose and then the right one. The right letter lights up
+A right first letter gives its sound and then the word: "Yes! Mmm, moon." A miss says the sound of the letter the child chose and then the right one. The right letter lights up
 only as its sound comes. The question comes back once, after the others, but not the word to read, which is one question by itself.
 
 **The letter garden** (`src/garden/`)
@@ -59,6 +59,8 @@ whether the garden is where the child belongs, and `nextLetterLesson` which less
 - A word to read has only letters the child has met.
 - The picture is an animal where we have one that starts with the sound and fits the shape. *A* is an apple, *u* an umbrella, *v* a vase and *y* yarn. Someone who has not seen
   the name can say what it is: the first iguana and newt looked like frogs.
+- The word for a new letter starts with its sound said clearly, and Americans agree on it. *Iguana* had a weak first sound, and some say "eye-guana", so *i* is an inchworm.
+- A wrong letter on the front of a word makes nothing unkind by its sound, and no two words said in a row read badly together.
 - No right answer stands beside a letter that looks or sounds like it, and no word asked about ends in the sound of a wrong choice, such as *lamb* with a *b*.
 - An animal is in the shape of the small letter, and its face is never above a crossbar, where it looks like an animal with its arms held out.
 - `src/content/letters.test.ts` holds what a machine can check.

@@ -319,3 +319,10 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Dozens more pairs in lessons read badly together: *cat* and *cut*, *hole* and *poke*, *thick* and *chick* | `content/check.mjs`, "read badly side by side", for rows, chains, choices and the starting check's two pairs |
 | Sentences, or their wrong answers, meant something else: *the wet chick*, a pig that bought a lamb, a fish in a shop | `phrases` in `content/kind-words.mjs`. `check.mjs` reads each sentence with every wrong answer put in |
 | Silly sentences could put a bone on a pole, a kid in a van or a cow in a shop | `content/pieces.json` leaves *bone*, *kid*, *pole* and *shop* out of them, and `every-silly-sentence.md` lists the rest |
+| *Duck* offered the letter *f*, which makes a swear word on the front. The check read only the row of letters | `src/content/letters.test.ts`, "with a wrong letter on the front of a word" |
+| *Umbrella* offered *d* ("dumb-rella"), *lemon* offered *s* and *yarn* offered *p*. The check put a wrong letter in place of the first and never before it | `src/content/letters.test.ts`, "with a wrong letter on the front of a word" and `SOUNDS_LIKE` |
+| Gold leaves around the rim of the pot looked like a crown | `docs/content-review.md`, crowns in pictures |
+| A letter lesson named a pot between a fish and a newt, and *cut* just before *rat, cat, cap* | `src/content/letters.test.ts`, "no two words in a row that read badly together" |
+| The word for short *i* was *iguana*, whose first sound is weak and which some Americans start with "eye" | `docs/letter-lessons.md`, rules for writing one |
+| A right first letter was praised without its sound ("Yes! moon."), so a miss taught more than a right answer | `e2e/letters.spec.ts`, "a right first letter says its sound" |
+| *Hut* sounded out was heard as *hot*, and *jet* as *jat*. A child reads *hut* beside a picture of a hat | "Checking" in `tools/voice/README.md`: the vowel of a sounded-out short *e* or *u* |

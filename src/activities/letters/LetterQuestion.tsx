@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { lessonLines, line } from '../../content/lines'
-import { firstLetterLine, type LetterChoice, soundOfLetter } from '../../content/letters'
+import { firstLetterLine, letterLines, type LetterChoice, soundOfLetter } from '../../content/letters'
 import type { Word } from '../../content/types'
 import { celebrate } from '../../ui/celebrate'
 import { HearButton } from '../../ui/HearButton'
@@ -86,7 +86,7 @@ export function FirstLetterQuestion({ word, ...question }: LetterChoice & Questi
       {...question}
       picture={pieceNamed(word.text)?.file}
       ask={[sayLine(firstLetterLine(word))]}
-      yes={[sayLine(line('yes', word))]}
+      yes={[sayLine(letterLines.yes), saySound(soundOfLetter(question.letter)), sayWord(word)]}
       after={[sayWord(word)]}
     />
   )
