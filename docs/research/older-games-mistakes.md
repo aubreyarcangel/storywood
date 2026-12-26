@@ -326,3 +326,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The word for short *i* was *iguana*, whose first sound is weak and which some Americans start with "eye" | `docs/letter-lessons.md`, rules for writing one |
 | A right first letter was praised without its sound ("Yes! moon."), so a miss taught more than a right answer | `e2e/letters.spec.ts`, "a right first letter says its sound" |
 | *Hut* sounded out was heard as *hot*, and *jet* as *jat*. A child reads *hut* beside a picture of a hat | "Checking" in `tools/voice/README.md`: the vowel of a sounded-out short *e* or *u* |
+| A fast double tap on the homepage's *h* put it in and took it out again, and cut off the voice, because the button stayed while its meaning changed | `e2e/homepage.spec.ts`, "leaves it in" |
+| A page used `overflow: clip`, which Safari 15 does not know, with `hidden` before it for that. The build drops the first of the two, so an old iPad could have slid sideways | `src/ui/colors.test.ts`, "Safari 15" |
+| The homepage would have hidden the message that progress could not be opened or saved | `e2e/homepage.spec.ts`, "told to a grown-up" and "cannot save" |

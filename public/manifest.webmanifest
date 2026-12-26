@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Storywood",
   "short_name": "Storywood",
-  "description": "A reading app for early elementary children.",
+  "description": "A phonics and reading app for pre-K to 2nd grade.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

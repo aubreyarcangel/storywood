@@ -22,6 +22,9 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | On the grown-ups page, print one reading sheet | Fit on the page, with nothing cut off | Never |
 | Open a lesson and tap everything twice, fast | Move on one step at a time, and never skip a question | Never |
 | Finish the lesson on sh, tap Read to someone twice, fast, and then tap *shop* and *shell* | Show three words and stay there. Each word starts at once, with its letters lighting | Never |
+| In a private tab in Safari, open the link. Tap the *h* with the sound on, and tap it again after a moment | Show the homepage first. The *h* goes in, a ship sails in and the voice says the rule. Then it comes out again | Never |
+| Open Storywood from its icon on the home screen, where a child is already added | Open where that child reads, and not at the homepage | Never |
+| At the end of the page for grown-ups, tap *About Storywood*, then *Start reading*. Go back there and tap *Privacy policy*, then *Back to Storywood* | Each opens at its top, and both lead back to the child's wood | Never |
 | Lock the iPad in the middle of a question, then unlock it | Ask the question again | 2026-12-23: works |
 | In the treehouse, open a book from the shelf, tap "Read it to me", and turn the page | Open at its first picture, read that page, and stop when the page turns | Never |
 | Read a story to the end | Show every picture, and a picture on every answer | 2026-12-23: pictures show |

@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test } from '@playwright/test'
 import { build, preview, type PreviewServer } from 'vite'
+import homepage from '../content/homepage.json' with { type: 'json' }
 import { showsNow } from './shows'
 import { giveVoice } from './fakeVoice'
 import { button } from './play'
@@ -31,6 +32,8 @@ test('the live site has Start until the way to the letters is approved, and a ne
   await giveVoice(page)
   const address = site!.resolvedUrls!.local[0]!
   await page.goto(address)
+  // The homepage comes first once it is approved.
+  if (homepage.approval === 'approved') await page.getByRole('link', { name: homepage.start }).first().click()
   await page.getByLabel('Name').fill('Ada')
   if (showsNow) {
     await expect(button(page, 'Start')).toHaveCount(0)

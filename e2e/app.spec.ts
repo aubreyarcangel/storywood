@@ -11,7 +11,7 @@ test('the app opens on an iPad that stops at Safari 15', async ({ page }) => {
   await page.addInitScript(() => {
     for (const name of ['toSorted', 'toReversed', 'toSpliced', 'with', 'findLast', 'findLastIndex']) Reflect.deleteProperty(Array.prototype, name)
   })
-  await page.goto('/')
+  await page.goto('/#/children')
   await expect(page.getByRole('heading', { name: 'Who is reading?' })).toBeVisible()
 })
 
