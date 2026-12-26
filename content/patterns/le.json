@@ -910,7 +910,7 @@
     },
     {
       "id": "le-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The turtle can juggle the balls.",
       "pattern": "le",
       "patternWords": [

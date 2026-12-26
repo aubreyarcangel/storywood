@@ -393,7 +393,7 @@
   "sentences": [
     {
       "id": "ai-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snail is on the train.",
       "pattern": "ai",
       "patternWords": [
@@ -564,7 +564,7 @@
     },
     {
       "id": "ai-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cake is on the tray.",
       "pattern": "ai",
       "patternWords": [
@@ -735,7 +735,7 @@
     },
     {
       "id": "ai-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snail is on the leaf.",
       "pattern": "ai",
       "patternWords": [

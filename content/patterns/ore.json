@@ -260,7 +260,7 @@
   "sentences": [
     {
       "id": "ore-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The shark is in the store.",
       "pattern": "ore",
       "patternWords": [
@@ -490,7 +490,7 @@
     },
     {
       "id": "ore-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The horse is in the store.",
       "pattern": "ore",
       "patternWords": [
