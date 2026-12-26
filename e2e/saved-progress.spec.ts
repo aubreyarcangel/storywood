@@ -63,11 +63,17 @@ test('every screen opens for a child who has done a little of everything', async
   for (const [at, place] of PLACES.entries()) {
     await test.step(place || 'the wood', async () => {
       if (at > 0 && browserName === 'webkit') {
-        // By the address alone. Safari's engine on Linux now and then crashes while it connects for a page that loads, whatever is on the
-        // page (https://bugs.webkit.org/show_bug.cgi?id=276819), and 24 loads in one test gave it 24 chances.
-        const before = await page.locator('#root').innerHTML()
-        await page.evaluate((to) => void (location.hash = to), `#/${place}`)
-        await expect.poll(() => page.locator('#root').innerHTML(), place).not.toBe(before)
+        // By the address alone. Safari's engine on Linux now and then crashes in its network library as a page loads, whatever is on the
+        // page, and 24 loads in one test gave it 24 chances. (https://bugs.webkit.org/show_bug.cgi?id=276819 is a crash much like it.)
+        // The app hears of the new address before this does, and has drawn its screen when the timer runs.
+        await page.evaluate(
+          (to) =>
+            new Promise((drawn) => {
+              addEventListener('hashchange', () => setTimeout(drawn), { once: true })
+              location.hash = to
+            }),
+          `#/${place}`,
+        )
       } else if (at > 0) {
         await page.close()
         page = await open(place)
