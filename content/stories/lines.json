@@ -1,5 +1,5 @@
 {
-  "approval": "approved",
+  "approval": "draft",
   "invitation": "Go and find someone to read to! Or read by yourself.",
   "invitationNotReady": "This story has some new sounds. Find a grown-up to read it with! Or read by yourself.",
   "foundSomeone": "I found someone",
@@ -7,6 +7,7 @@
   "back": "Back",
   "next": "Next",
   "finishedReading": "I read it!",
+  "withoutPictures": "Read without pictures",
   "picturesLater": "The pictures come when you have read the story.",
   "hearAgain": "Hear it again",
   "lookBack": "Look back",

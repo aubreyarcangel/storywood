@@ -148,5 +148,5 @@ Where every word a child has made from letters is kept, on a page for each patte
 _Avoid_: Spell book, collection, score
 
 **Shelf**:
-Where the stories a child has finished are kept to read again.
+Where the stories a child has finished are kept. A book there opens at its pages with pictures. That is looking, not a reading. *Read without pictures* starts another reading.
 _Avoid_: Library, collection

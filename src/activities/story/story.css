@@ -71,6 +71,21 @@
   text-align: center;
 }
 
+/* Level with the way out, in the other corner. */
+.story .story-without-pictures {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+}
+
+/* Clear of the way out on the smallest phones. */
+@media (max-width: 23rem) {
+  .story .story-button.story-without-pictures {
+    padding-inline: 0.75rem;
+    font-size: 1rem;
+  }
+}
+
 /* The book lies open: pictures on the left leaf, words on the right. */
 .story-book {
   width: 100%;
@@ -162,6 +177,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
+}
+.story-place {
+  white-space: nowrap;
 }
 
 .story-question {
@@ -352,6 +371,15 @@
 }
 
 @media (max-width: 46rem) {
+  /* "To the treehouse" fits on one line beside Back. */
+  .story-turn {
+    gap: 0.5rem;
+  }
+  .story .story-turn .story-button {
+    padding: 0.5rem 1rem;
+    font-size: 1.2rem;
+    white-space: nowrap;
+  }
   .story-book,
   .story-book.shows-pictures {
     grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);

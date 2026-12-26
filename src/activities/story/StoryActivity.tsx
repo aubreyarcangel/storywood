@@ -4,7 +4,7 @@ import { lines } from '../../content/stories'
 import type { Story, StoryPage } from '../../content/story'
 import type { ReadingMark, RecordEvent, TrickyWordBack } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
-import { HearIcon } from '../../ui/icons'
+import { BookIcon, HearIcon } from '../../ui/icons'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { usePrompt } from '../../ui/usePrompt'
 import { sayLine } from '../../voice/speech'
@@ -18,6 +18,8 @@ import './story.css'
 
 interface Props {
   story: Story
+  /** True when the story is on the shelf, so that it opens at its pictures. */
+  finished: boolean
   /** False when the story has a pattern the child has not met. It can still be read. */
   ready: boolean
   /** Tricky words the child has already been taught. */
@@ -40,9 +42,11 @@ interface Props {
 
 /** One story, from the invitation to the shelf. */
 export function StoryActivity(props: Props) {
-  const { story, ready, taught, saved, onPause, onWordTaught, back, report, onFinish, onMark, onTreehouse, onLeave } = props
+  const { story, finished, ready, taught, saved, onPause, onWordTaught, back, report, onFinish, onMark, onTreehouse, onLeave } = props
   const [session, setSession] = useState(() => resumed(story, saved) ?? newSession(story, taught))
   const latest = useRef(session)
+  // Kept from when the book was opened, because finishing a story puts it on the shelf. A reading that has come to its pictures goes on there.
+  const [looking, setLooking] = useState(finished && session.stage !== 'pictures')
   // Kept from when the story was opened, because answering changes what is due.
   const [comingBack, setComingBack] = useState(session.stage === 'invitation' ? back : undefined)
 
@@ -58,6 +62,18 @@ export function StoryActivity(props: Props) {
 
   const soundOut = (word: string) => send({ type: 'sound-out', word })
   const teaching = session.toTeach[0]
+
+  if (looking) {
+    return (
+      <main className="story">
+        <BackToWood onLeave={onLeave} />
+        <button type="button" className="story-button is-small story-without-pictures" onClick={() => setLooking(false)}>
+          <BookIcon /> {lines.withoutPictures}
+        </button>
+        <LookAgain story={story} onTreehouse={onTreehouse} />
+      </main>
+    )
+  }
 
   // Before the invitation, so that whoever the child fetches is not kept waiting and cannot help.
   if (comingBack) {
@@ -84,7 +100,14 @@ export function StoryActivity(props: Props) {
         />
       )}
       {(session.stage === 'reading' || session.stage === 'pictures') && (
-        <Book story={story} session={session} onSoundOut={soundOut} send={send} />
+        <Book
+          story={story}
+          at={session.page}
+          withPictures={session.stage === 'pictures'}
+          nextOnLast={session.stage === 'pictures' ? lines.next : lines.finishedReading}
+          onSoundOut={soundOut}
+          onTurn={(by) => send({ type: 'turn', by })}
+        />
       )}
       {session.stage === 'questions' && (
         <Question key={session.question} story={story} session={session} onSoundOut={soundOut} send={send} />
@@ -125,35 +148,47 @@ function Invitation({ story, ready, send }: { story: Story; ready: boolean; send
   )
 }
 
+/** The pages of a story on the shelf, with their pictures. It is not a reading, so nothing here is kept or reported. */
+function LookAgain({ story, onTreehouse }: { story: Story; onTreehouse: () => void }) {
+  const [at, setAt] = useState(0)
+  const turn = (by: 1 | -1) => (at + by < story.pages.length ? setAt(at + by) : onTreehouse())
+  return <Book story={story} at={at} withPictures nextOnLast={lines.leave} onSoundOut={() => {}} onTurn={turn} />
+}
+
 function Book({
   story,
-  session,
+  at,
+  withPictures,
+  nextOnLast,
   onSoundOut,
-  send,
+  onTurn,
 }: {
   story: Story
-  session: StorySession
+  /** The page that is open, counting from 0. */
+  at: number
+  withPictures: boolean
+  /** What the button that turns the page says on the last one. */
+  nextOnLast: string
   onSoundOut: (word: string) => void
-  send: Send
+  onTurn: (by: 1 | -1) => void
 }) {
-  const page = story.pages[session.page]
+  const page = story.pages[at]
   // Turning the page stops the voice, so it never reads one page over another.
-  useEffect(() => hush, [session.page, session.stage])
+  useEffect(() => hush, [at, withPictures])
   // The next picture is fetched early, so that turning the page shows it at once.
-  const upNext = pictureOfPage(story, session.stage === 'pictures' ? session.page + 1 : 0)
+  const upNext = pictureOfPage(story, withPictures ? at + 1 : 0)
   useEffect(() => {
     if (upNext) new Image().src = upNext
   }, [upNext])
   // These buttons stay, and Hear moves with the length of the page, so the second tap of a double tap must not turn another page or read it out.
-  const showing = `${session.stage} ${session.page}`
+  const showing = `${withPictures ? 'pictures' : 'reading'} ${at}`
   if (!page) return null
-  const withPictures = session.stage === 'pictures'
-  const last = session.page === story.pages.length - 1
+  const last = at === story.pages.length - 1
   return (
     <section className={`story-book${withPictures ? ' shows-pictures' : ''}`} aria-label={story.title}>
       <div className="story-leaf is-picture">
         {withPictures ? (
-          <Scene key={session.page} page={page} picture={pictureOfPage(story, session.page)} />
+          <Scene key={at} page={page} picture={pictureOfPage(story, at)} />
         ) : (
           <div className="story-frame is-empty">
             <p>{lines.picturesLater}</p>
@@ -169,14 +204,14 @@ function Book({
         )}
       </div>
       <nav className="story-turn">
-        <button type="button" className="story-button" disabled={session.page === 0} data-showing={showing} onClick={() => send({ type: 'turn', by: -1 })}>
+        <button type="button" className="story-button" disabled={at === 0} data-showing={showing} onClick={() => onTurn(-1)}>
           {lines.back}
         </button>
         <span className="story-place">
-          {lines.pageOf.replace('{page}', String(session.page + 1)).replace('{pages}', String(story.pages.length))}
+          {lines.pageOf.replace('{page}', String(at + 1)).replace('{pages}', String(story.pages.length))}
         </span>
-        <button type="button" className="story-button is-main" data-showing={showing} onClick={() => send({ type: 'turn', by: 1 })}>
-          {last && !withPictures ? lines.finishedReading : lines.next}
+        <button type="button" className="story-button is-main" data-showing={showing} onClick={() => onTurn(1)}>
+          {last ? nextOnLast : lines.next}
         </button>
       </nav>
     </section>

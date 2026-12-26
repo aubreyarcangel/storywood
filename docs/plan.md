@@ -46,7 +46,7 @@ ten fixed sentences for each pattern. They come in sets of five. A child can als
 questions with picture answers come after reading. Then come the pictures, which would give the answers away, and the story
 goes on the shelf. Stories are the best of Story
 Time's tales plus new ones with more plot, matched to patterns. A story that is not ready is offered for reading with a
-grown-up.
+grown-up. A book on the shelf opens straight at its pages with pictures (the owner, 2026-12-25). A small button starts it the first way again.
 
 ## Knowing a pattern
 
