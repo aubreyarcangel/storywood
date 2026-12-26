@@ -31,6 +31,7 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `letters/<letters>.json`: a lesson on two letters, before the first pattern. The choices show in the order they are written, so read each row from both
   ends. `letter-lines.json` holds what every one of them says. A letter's sound is played right after `tap` and `yes`.
   These files and the next two go live together: while any of them is a draft, the live site has no letter lessons, no garden and no question for a grown-up.
+- `letter-aloud.json`: where a letter lesson asks the child to say something out loud, and shows the capital. Only the lessons in it have those steps, and while it is a draft the live site has none.
 - `garden-lines.json`: the letter garden's nests in order, the sign on its arch and the *abc* button.
 - `letter-start-lines.json`: the question that a grown-up answers about a new child, and the letter check. Its four letters stand in a row on an iPad and two by two
   on a phone, so read them across, down and corner to corner. Without it, a new child has the Start button.

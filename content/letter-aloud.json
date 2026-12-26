@@ -1,0 +1,10 @@
+{
+  "approval": "draft",
+  "note": "Where a letter lesson asks the child to say something out loud. The app cannot hear them, so nothing here is scored. A letter's sound follows \"yourTurn\" and \"big\". \"together\" is a word the voice sounds out with the child, and \"alone\" holds the words they then read one at a time, tapping each to check, in the order they show. Read each row from both ends. Only the lessons in it have these steps: the owner tries one first. The live site has none until this is approved.",
+  "yourTurn": "Your turn! Say",
+  "big": "Here is the big one. It says",
+  "sayWithMe": "Say it with me.",
+  "lessons": {
+    "s-t": { "together": "sat", "alone": ["at", "am", "sat"] }
+  }
+}

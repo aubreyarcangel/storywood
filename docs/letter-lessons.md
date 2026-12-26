@@ -20,6 +20,12 @@ each lesson still need their own yes.
 4. Put the new letter into a word, and hear it sounded out.
 5. Hear the names of three pictures. Then read a word that the voice does not say and that was not made a moment ago, and tap its picture. One wrong picture starts with the same letter, so the first letter is not enough. The first lesson has only *am* to put together, and nothing to read.
 
+**Said out loud** (`content/letter-aloud.json`, a draft that only *s t* has, for the owner to try first)
+- After each new letter's sound: "Your turn! Say sss." Then the big letter stands beside the small one, once. Every question keeps to small letters.
+- After step 4 the voice and the child sound out *sat* together, and the child reads *at*, *am* and *sat* alone. A gold outline goes around each word while they try it. Then a tap
+  sounds it out to check. Nothing is scored, because the app cannot hear them.
+- Why: a lesson had one word to read alone, and nothing asked the child to speak. Teaching children to join sounds is strongly supported (`docs/research/letter-sounds.md`). How many words, and showing the big letter once, are judgement.
+
 A right first letter gives its sound and then the word: "Yes! Mmm, moon." A miss says the sound of the letter the child chose and then the right one. The right letter lights up
 only as its sound comes. The question comes back once, after the others, but not the word to read, which is one question by itself.
 

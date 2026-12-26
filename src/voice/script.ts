@@ -10,6 +10,8 @@ import { allPieces } from '../content/pieces'
 import { SOUNDS, type SoundId } from '../content/sounds'
 import { allTrickyWords, everyWord, spelled, trickyWord } from '../content/spellings'
 import { halvesOf, halvesToSpell, partsSaid } from '../content/split'
+import { allAloud, aloudLines } from '../content/letter-aloud'
+import { isLive } from '../content/optional'
 import { readToLines, wordsToReadTo } from '../content/read-to-someone'
 import { allStories, lines as storyLines } from '../content/stories'
 import { wordsIn } from '../content/story'
@@ -98,9 +100,10 @@ const everything: Content = { patterns: allPatterns, sentences: allSentences, st
 /** The one list of what the voice says. The recorder, the test browsers' voice and the check that nothing is missing all use it. */
 export function fullScript(content = everything): Script {
   const letters = allLetterLessons.flatMap(saidInLetters)
+  const aloud = saidAloud()
   const start = saidInLetterCheck()
-  const byContent = [...saidIn(content), ...letters, ...start]
-  const mustHave = new Set([...saidIn(onLiveSite(content)), ...(lettersLive ? [...letters, ...start] : []), ...shared()].map(clipKey))
+  const byContent = [...saidIn(content), ...letters, ...start, ...aloud]
+  const mustHave = new Set([...saidIn(onLiveSite(content)), ...(lettersLive ? [...letters, ...start, ...(isLive('letter-aloud.json') ? aloud : [])] : []), ...shared()].map(clipKey))
   return {
     all: onceEach([...byContent, ...shared(), ...writtenOut()]),
     mayWait: new Set(byContent.map(clipKey).filter((key) => !mustHave.has(key))),
@@ -144,6 +147,12 @@ function saidInLetters({ letters, lookBack, find, firsts, makes, read }: LetterL
     ...readings.flatMap((word) => [sayLine(line('yes', word)), sayLine(line('pairMiss', word))]),
   ]
 }
+
+/** Everything more in the letter lessons where the child says something out loud. */
+const saidAloud = (): Speech[] => [
+  ...[...Object.values(aloudLines), line('readAsk')].map(sayLine),
+  ...[...allAloud.values()].flatMap(({ together, alone }) => [together, ...alone]).flatMap(wordAndSounds),
+]
 
 /** Everything a child can hear in the letter check, besides the lines that every check has. */
 const saidInLetterCheck = (): Speech[] => [sayLine(letterStartLines.begin), sayLine(letterLines.tap), ...letterCheckQuestions.map(({ letter }) => saySound(soundOfLetter(letter)))]

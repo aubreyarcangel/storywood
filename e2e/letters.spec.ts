@@ -20,7 +20,27 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
     if (await screen.locator('.done').isVisible()) return
     if (until && (await page.locator(until).isVisible())) return
     await arrived(page)
-    if (await screen.locator('.meet-letter').isVisible()) {
+    if (await screen.locator('.big-letter').isVisible()) {
+      await expect(button(page, 'Next')).toBeVisible()
+      await look?.(`big ${(await screen.locator('.letter-card').allTextContents()).join(' ')}`)
+      await button(page, 'Next').click()
+      await expect(screen.locator('.big-letter')).toHaveCount(0)
+    } else if (await screen.locator('.read-words').isVisible()) {
+      const words = screen.locator('.read-word')
+      for (let n = 0; n < (await words.count()); n++) {
+        await expect(words.nth(n)).toHaveAttribute('data-ready')
+        await look?.('read alone')
+        await words.nth(n).click()
+        await expect(words.nth(n)).toHaveAttribute('data-read')
+      }
+      await button(page, 'Next').click()
+      await expect(screen.locator('.read-words')).toHaveCount(0)
+    } else if (await screen.locator('.together').isVisible()) {
+      await expect(button(page, 'Next')).toBeVisible()
+      await look?.('say it together')
+      await button(page, 'Next').click()
+      await expect(screen.locator('.together')).toHaveCount(0)
+    } else if (await screen.locator('.meet-letter').isVisible()) {
       const letter = (await screen.locator('.letter-card').textContent())!
       const inside = await screen.locator('.meet-letter img').evaluate((picture) => {
         const [one, card] = [picture.getBoundingClientRect(), picture.parentElement!.getBoundingClientRect()]
@@ -41,7 +61,7 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
       expect(Math.min(above!, below!), `${letter} touches the edge of its card`).toBeGreaterThan(5)
       await look?.(`meet ${letter}`)
       await button(page, 'Next').click()
-      await expect(screen.locator('.letter-card').filter({ hasText: letter }).and(screen.locator('.meet-letter > button'))).toHaveCount(0)
+      await expect(screen.locator('.letter-card').filter({ hasText: letter }).and(screen.locator('.meet-letter:not(.big-letter) > button'))).toHaveCount(0)
     } else if (await screen.locator('.board').isVisible()) {
       const hinted = screen.locator('.tile[data-hinted]')
       if (await hinted.isVisible()) {
@@ -54,7 +74,7 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
     } else {
       // Waits for a question that has not been answered yet, and works out its answer from what was said.
       let right = ''
-      const other = page.locator('.question.naming, .question :is(.done, .meet-letter, .board)').first()
+      const other = page.locator('.question.naming, .question :is(.done, .meet-letter, .board, .together, .read-words)').first()
       await expect
         .poll(async () => {
           // The screen may have changed while the lines above looked at it, so this may be no question at all.
@@ -113,7 +133,7 @@ test('a child plays the lesson on s and t to the end', async ({ page }, info) =>
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.letters)
   expect(Object.keys(saved.finished)).toEqual(['s-t'])
   await button(page, 'Play again').click()
-  await expect(page.getByRole('img', { name: '0 of 7 steps done' })).toBeVisible()
+  await expect(page.getByRole('img', { name: '0 of 11 steps done' })).toBeVisible()
 })
 
 for (const { id, letters } of LESSONS.filter((one) => one.id !== 's-t')) {
@@ -173,6 +193,21 @@ test('the answers are kept, and a lesson asks for two letters from further back'
   expect(Object.keys(asked).sort()).toEqual(['a', 'i', 'm', 'p', 's', 't'])
   expect(asked.p.misses).toBe(1)
   expect(reading.misses).toBe(1)
+})
+
+test('a child is asked to say things out loud, and only where a lesson has that', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/letters/s-t')
+  await playLetters(page, voice.spoken)
+  const said = (await voice.spoken()).join(' ')
+  for (const [letter, sound] of [['s', 's'], ['t', 't']]) {
+    expect(said).toMatch(new RegExp(`This is the letter ${letter}\\.[^/]*Your turn! Say /${sound}/ Here is the big one\\. It says /${sound}/`))
+  }
+  expect(said).toContain('Say it with me. /s-a-t/ sat Now you read.')
+  expect(said).toContain('/a-t/ at /a-m/ am /s-a-t/ sat')
+  await page.goto('/#/letters/a-m')
+  await playLetters(page, voice.spoken, { until: '.board' })
+  expect((await voice.spoken()).filter((one) => one.startsWith('Your turn'))).toHaveLength(2)
 })
 
 test('the right letter lights up only when its own sound comes', async ({ page }) => {

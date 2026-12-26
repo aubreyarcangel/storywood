@@ -94,6 +94,11 @@
   line-height: 0.88;
 }
 
+/* Larger than in the later lessons, for a child who is only starting to read. */
+.read-words[data-slowly] .read-word {
+  font-size: clamp(3rem, min(11vw, 17vh), 6.5rem);
+}
+
 /* A phone on its side is short. Everything must show at once. */
 @media (max-height: 36rem) {
   .meet-letter {
@@ -136,12 +141,16 @@
     --high: 34vh;
   }
 
-  .meet-letter + .next-place {
+  :is(.meet-letter, .together, .read-words[data-slowly]) + .next-place {
     min-height: 0;
   }
 
-  .meet-letter + .next-place .next-button {
+  :is(.meet-letter, .together, .read-words[data-slowly]) + .next-place .next-button {
     min-height: 3.5rem;
+  }
+
+  .together {
+    font-size: 4rem;
   }
 
   .question:has(.letters-met) .done {
