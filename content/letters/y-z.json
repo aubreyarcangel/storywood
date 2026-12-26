@@ -18,9 +18,9 @@
     { "letter": "y", "choices": ["m", "z", "y"] }
   ],
   "firsts": [
-    { "word": "yarn", "choices": ["p", "y", "z"] },
+    { "word": "yarn", "choices": ["h", "y", "z"] },
     { "word": "zebra", "choices": ["z", "y", "m"] },
-    { "word": "lemon", "choices": ["l", "p", "y"] },
+    { "word": "lemon", "choices": ["l", "p", "z"] },
     { "word": "ring", "choices": ["i", "y", "r"] },
     { "word": "hen", "choices": ["y", "h", "s"] }
   ],

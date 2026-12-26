@@ -72,7 +72,7 @@ The first run downloads the model (about 340 MB).
   3. A stretch that changed: `listen.py` does not play these. Play each to Whisper `small.en` and `medium.en`, once and twice in a row.
      *Cook* was right to the first and rude to the second.
      Being heard right is not enough: keep the word's own vowel (the oo of *book* is `ʊ`, never `u`), and play a take that was hard
-     to get to a person. Listen hardest to a short e and a short u, which drift toward the a of *hat* and the o of *hot* once they are held:
+     to get to a person. Listen hardest to a short e and a short u, which can drift toward the a of *hat* and the o of *hot*:
      *jet* was heard as "jat" and *hut* as "hot", and the owner heard them that way too.
   4. A lone sound that changed: check it as above, and look at where it was cut. An f and a th once came from the s of "Yes."
      Software cannot hear that a sound is robotic, so play it to a person, twice in a row and then in a word.

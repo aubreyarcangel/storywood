@@ -316,6 +316,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | On a busy machine two lesson tests failed though the app was right: one looked for each miss from outside the page and overlooked one, and one tapped "too soon" when the outline was already all the way around | `e2e/pattern.spec.ts`, "kept with the place" and "a golden outline": the page itself now notes the misses, and taps |
 | The lesson on sh showed *fish* right beside *shop*, though the sheets and the word book kept them apart | `content/check.mjs`, "read badly side by side". It names the pairs that were live before it, in `liveBefore` |
 | *Duck* offered the letter *f*, which makes a swear word on the front. The check read only the row of letters | `src/content/letters.test.ts`, "with a wrong letter on the front of a word" |
+| *Umbrella* offered *d* ("dumb-rella"), *lemon* offered *s* and *yarn* offered *p*. The check put a wrong letter in place of the first and never before it | `src/content/letters.test.ts`, "with a wrong letter on the front of a word" and `SOUNDS_LIKE` |
+| Gold leaves around the rim of the pot looked like a crown | `docs/content-review.md`, crowns in pictures |
 | A letter lesson named a pot between a fish and a newt, and *cut* just before *rat, cat, cap* | `src/content/letters.test.ts`, "no two words in a row that read badly together" |
 | The word for short *i* was *iguana*, whose first sound is weak and which some Americans start with "eye" | `docs/letter-lessons.md`, rules for writing one |
 | A right first letter was praised without its sound ("Yes! moon."), so a miss taught more than a right answer | `e2e/letters.spec.ts`, "a right first letter says its sound" |

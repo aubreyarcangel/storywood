@@ -3,9 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { NEVER_SPELLED, wrongWith, wrongWithTry } from '../../content/kind-words.mjs'
 import garden from '../../content/garden-lines.json'
 import pieces from '../../content/pieces.json'
-import sheets from '../../content/reading-sheets.json'
-import wordBook from '../../content/word-book-lines.json'
 import { allLetterLessons, firstLetterLine, type LetterLesson, soundOfLetter } from './letters'
+import { notNeighbors } from './made-words'
 
 const lettersOf = ({ letters }: LetterLesson | { letters: [] }) => letters.map(({ letter }) => letter)
 
@@ -17,10 +16,15 @@ const ALIKE = new Set(
 /** Slang, short forms and brands that no list of words has. Reviewers found the first of these in a draft. */
 const SHORT_FOR = /ho$|hos|fu|vd|ky|ju|mf|bs|bj|jb|fk|kf|kk|ipa|pcp|std|uds|gfe|foh|fro|lfg|bfe|smh|kjv/
 
+/** What a wrong letter on the front of a picture's word can sound like, which no list of words has. Reviewers found each: *dumb-rella*, *semon*, *parn*, and *meal* for a seal. */
+const SOUNDS_LIKE = /^(dum|semon|parn|meal|yemon)/
+
 const inARow = (words: readonly string[]) => words.slice(1).map((word, i) => [words[i]!, word])
 
 /** A pot or a pan beside an animal can suggest cooking it. */
-const ANIMALS = new Set(pieces.who.filter(({ kind }) => kind === 'animal').map(({ word }) => word))
+const ANIMALS = new Set([...pieces.who.filter(({ kind }) => kind === 'animal').map(({ word }) => word), 'octopus', 'zebra'])
+const sorted = (pair: readonly string[]) => [...pair].sort().join(' ')
+const NOT_NEIGHBORS = new Set(notNeighbors.map(sorted))
 const cooksAnAnimal = (pair: readonly string[]) => pair.some((word) => ['pot', 'pan'].includes(word)) && pair.some((word) => ANIMALS.has(word))
 
 it('teaches the lessons and letters of the letter garden, in its order', () => {
@@ -70,19 +74,25 @@ describe.each(allLetterLessons)('the letter lesson $id', ({ id, letters, lookBac
 
   // *Duck* with an f to choose, or *ring* with a c, which says k. A child tries the wrong letter on the front, by its sound.
   it('makes nothing unkind with a wrong letter on the front of a word', () => {
-    const tries = firsts.flatMap(({ word, letter, choices }) => choices.filter((choice) => choice !== letter).map((choice) => soundOfLetter(choice) + word.text.slice(1)))
-    expect(tries.filter((made) => wrongWithTry(made, () => false))).toEqual([])
+    const tries = firsts.flatMap(({ word: { text }, letter, choices }) =>
+      choices
+        .filter((choice) => choice !== letter)
+        // Before a vowel, a child may keep the whole word: *d* and *umbrella*.
+        .flatMap((choice) => ['', ...('aeiou'.includes(letter) ? [letter] : [])].map((kept) => soundOfLetter(choice) + kept + text.slice(1))),
+    )
+    expect(tries.filter((made) => wrongWithTry(made, () => false) || SOUNDS_LIKE.test(made))).toEqual([])
   })
 
   it('says no two words in a row that read badly together', () => {
+    const asked = firsts.map(({ word }) => word.text)
+    const made = makes.map(({ word }) => word.text)
     // The pictures are named right after the last word is made, and then any of them may be tapped.
     const named = read.flatMap(({ pictures }) => pictures.map(({ text }) => text))
-    const pairs = [...inARow(firsts.map(({ word }) => word.text)), ...[...makes.map(({ word }) => word.text), ...named].flatMap((one, i, all) => all.slice(i + 1).map((other) => [one, other]))]
-    // Missed questions come back at the end, so any two of them may be asked in a row.
-    const asked = firsts.map(({ word }) => word.text)
+    const last = [...made, ...named]
+    const pairs = [...inARow([...asked, made[0]!]), ...last.flatMap((one, i) => last.slice(i + 1).map((other) => [one, other]))]
+    expect(pairs.filter((pair) => NOT_NEIGHBORS.has(sorted(pair)) || cooksAnAnimal(pair))).toEqual([])
+    // Missed questions come back at the end, so a pot stays out of a lesson that asks for an animal at all.
     expect(asked.flatMap((one) => asked.map((other) => [one, other])).filter(cooksAnAnimal)).toEqual([])
-    const badly = [...sheets.notBeside, ...wordBook.apart].map((pair) => [...pair].sort().join(' '))
-    expect(pairs.filter((pair) => badly.includes([...pair].sort().join(' ')) || cooksAnAnimal(pair))).toEqual([])
   })
 
   it('names the letter it teaches or asks for', () => {

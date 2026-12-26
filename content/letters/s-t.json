@@ -20,7 +20,7 @@
     { "word": "sock", "choices": ["s", "t", "a"] },
     { "word": "tent", "choices": ["m", "t", "s"] },
     { "word": "moon", "choices": ["t", "s", "m"] },
-    { "word": "seal", "choices": ["m", "s", "t"] },
+    { "word": "seal", "choices": ["a", "s", "t"] },
     { "word": "turtle", "choices": ["t", "m", "s"] }
   ],
   "makes": [
