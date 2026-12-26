@@ -404,8 +404,9 @@ test('a golden outline goes around a word, and then it can be tapped', async ({ 
         const before = goingAround()
         const outlines = document.querySelectorAll('.read-outline').length
         const around = before?.playState
+        const left = parseFloat(getComputedStyle(word.querySelector('.read-outline rect')!).strokeDashoffset) > 0
         word.click()
-        setTimeout(() => done({ outlines, around, wobbles: !!word.querySelector('[data-early]'), read: word.hasAttribute('data-read'), goesOn: goingAround() === before }))
+        setTimeout(() => done({ outlines, around, left, wobbles: !!word.querySelector('[data-early]'), read: word.hasAttribute('data-read'), goesOn: goingAround() === before }))
       }).observe(document, { subtree: true, childList: true, attributes: true })
     })
     Object.assign(window, { tooSoon })
@@ -415,9 +416,13 @@ test('a golden outline goes around a word, and then it can be tapped', async ({ 
 
   // Too soon: the letters wobble, nothing is checked, and the outline goes on from where it was.
   const tooSoon = await page.evaluate(() => (window as unknown as { tooSoon: Promise<object> }).tooSoon)
-  expect(tooSoon).toEqual({ outlines: 1, around: 'running', wobbles: true, read: false, goesOn: true })
+  expect(tooSoon).toEqual({ outlines: 1, around: 'running', left: true, wobbles: true, read: false, goesOn: true })
 
+  // It shows, and by now it has gone all the way around.
   await expect(word).toHaveAttribute('data-ready', 'true')
+  const outline = word.locator('.read-outline')
+  await expect(outline).toBeVisible()
+  await expect.poll(() => outline.locator('rect').evaluate((rect) => parseFloat(getComputedStyle(rect).strokeDashoffset))).toBe(0)
   await word.click()
   await expect(word).toHaveAttribute('data-read', 'true')
   await expect(word.locator('.read-outline')).toHaveCount(0)
