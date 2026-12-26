@@ -1,5 +1,5 @@
 {
-  "approval": "draft",
+  "approval": "approved",
   "note": "The homepage, for a grown-up who was sent the link (docs/homepage.md). {lessons}, {stories} and {letters} are counted from what the site shows. While this is a draft, the live site opens at the question of who is reading, as before.",
   "about": "About Storywood",
   "start": "Start reading",
@@ -25,7 +25,7 @@
   "steps": {
     "title": "From one pattern to a whole story",
     "all": [
-      { "picture": "lesson", "shows": "A lesson on sh, with the words fish, ship and shop.", "title": "Learn a pattern", "says": "Hear what sh says, and find it in three words." },
+      { "picture": "lesson", "shows": "A lesson on sh, with the words fish, ship and shop.", "title": "Learn a pattern", "says": "Hear what sh says, then tap three words that have it." },
       { "picture": "spelling", "shows": "Spelling the word shell with wooden letter tiles.", "title": "Build words with it", "says": "Move wooden letters to make and spell words." },
       { "picture": "sentence", "shows": "The sentence The fish is in the tub, above four pictures.", "title": "Read a sentence", "says": "The words come first. Then four pictures appear, and your child finds the one that matches." },
       { "picture": "story", "shows": "A story page. A pig puts a cake on a dish.", "title": "Read a story", "says": "Your child reads it through first. The pictures come at the end, and here’s sh again, in dish." }
@@ -52,14 +52,14 @@
     "calm": "It’s calm on purpose. There are no timers and no streaks to keep, and each activity comes to an end.",
     "sheet": {
       "shows": "A printed reading sheet for sh.",
-      "words": ["ship", "wish", "hush", "dish", "mash", "fish", "rush", "cash", "shed", "shin", "shop", "dash"],
+      "words": ["ship", "fish", "hush", "dish", "mash", "wish", "rush", "cash", "shed", "shin", "shop", "dash"],
       "sentences": ["The fish has a hat.", "The cat is on the shed.", "The pig has a red dish."]
     }
   },
   "answers": {
     "title": "Good questions to ask",
     "all": [
-      { "title": "Does it work?", "says": "Storywood is new, so there are no results to show you yet. It’s built on phonics, which is well studied: teach the patterns in a clear order, practice them again on later days, and read them in real sentences." },
+      { "title": "Does it work?", "says": "Storywood is new, so there are no results to show you yet. It’s built on phonics, which is well studied. It teaches the patterns in a clear order, brings them back on later days, and has your child read them in real sentences." },
       { "title": "Who makes the stories and pictures?", "says": "They’re made with the help of AI, and the voice is a computer’s. A parent guides what goes in and approves the stories." },
       { "title": "Is it finished?", "says": "Not yet. This is an early version, shared with friends and family, and it’s still growing." },
       { "title": "What do I need?", "says": "An iPad is best. A phone or a computer works too. It opens in a web browser and needs the internet. Progress is saved on that device." }

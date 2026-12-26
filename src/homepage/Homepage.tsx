@@ -28,11 +28,11 @@ const TREES = [birch, autumn, green, fir, blossom, plum, birch, autumn, green, f
 const FRIENDS = { owl: 'teacher', fox: 'fox', frog: 'frog', hedgehog: 'hedgehog' }
 
 /**
- * What Storywood is, for a grown-up who was sent the link: the only page not made for a child. `begin` is where Start reading leads.
+ * What Storywood is, for a grown-up who was sent the link. `begin` is where Start reading leads.
  * A finger can select its words, unlike anywhere else, so that they can be copied into a message.
  */
 export function Homepage({ words, begin }: { words: NonNullable<typeof homepage>; begin: Route }) {
-  const problem = useRef<HTMLElement>(null)
+  const problem = useRef<HTMLHeadingElement>(null)
   const { opening, steps, where, grownUps, answers, ending } = words
   // This page and the next would otherwise open as far down as the one before was read.
   useLayoutEffect(() => {
@@ -41,7 +41,9 @@ export function Homepage({ words, begin }: { words: NonNullable<typeof homepage>
   }, [])
   const seeHow = () => {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-    problem.current?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
+    problem.current?.closest('section')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
+    // So that the keyboard and a screen reader go on from there too.
+    problem.current?.focus({ preventScroll: true })
   }
   const start = (
     <a className="home-go" href={addressOf(begin)}>
@@ -87,10 +89,12 @@ export function Homepage({ words, begin }: { words: NonNullable<typeof homepage>
       </header>
 
       <main>
-        <section className="home-problem" ref={problem}>
+        <section className="home-problem">
           <div className="home-wide">
             <div className="home-words">
-              <h2>{words.problem.title}</h2>
+              <h2 ref={problem} tabIndex={-1}>
+                {words.problem.title}
+              </h2>
               {words.problem.says.map((line) => (
                 <p key={line}>{line}</p>
               ))}

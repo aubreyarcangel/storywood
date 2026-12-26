@@ -8,7 +8,7 @@ import { nameOf } from './nameOf'
 import { SavingNotice } from './SavingNotice'
 import './children.css'
 
-/** Who is reading? The first thing on a new device, and the way to change child after that. */
+/** Who is reading? The first thing on a new home screen, what follows the homepage in a browser, and the way to change child after that. */
 export function Children({ onGo }: { onGo: (route: Route) => void }) {
   const { children, current } = useSaving()
   const [adding, setAdding] = useState(false)

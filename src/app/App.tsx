@@ -134,8 +134,8 @@ export function App() {
   if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />
   if (route.place === 'sheets' && showSheets) return <ReadingSheets id={route.id} grades={sheetGrades} onGrades={saving.showSheetGrades} onGo={go} />
   // Someone sent the link first sees what Storywood is. A device with a child on it opens where the child reads, and so does the home screen's app.
-  // Progress that could not be opened is no reason to think nobody reads here, and the next screen tells a grown-up about it.
-  const isNew = children.length === 0 && (!problem || problem === 'not saving')
+  // Where progress could not be opened or cannot be saved, somebody may read here already, and the next screen tells a grown-up about it.
+  const isNew = children.length === 0 && !problem
   if (homepage && (route.place === 'about' || (isNew && hasNoAddress() && !onHomeScreen()))) {
     return <Homepage words={homepage} begin={{ place: child ? homeOf(child) : 'children' }} />
   }

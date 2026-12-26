@@ -314,3 +314,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Words to read to someone put *fish* beside *shop*, which can suggest meat | `content/check.mjs`: no two of them may be a pair in `notBeside` or `apart` |
 | The page of reading sheets opened as far down as the page before it was scrolled, so its grade buttons were out of sight | `e2e/sheets.spec.ts`, "open at the top" |
 | On a busy machine two lesson tests failed though the app was right: one looked for each miss from outside the page and overlooked one, and one tapped "too soon" when the outline was already all the way around | `e2e/pattern.spec.ts`, "kept with the place" and "a golden outline": the page itself now notes the misses, and taps |
+| A fast double tap on the homepage's *h* put it in and took it out again, and cut off the voice, because the button stayed while its meaning changed | `e2e/homepage.spec.ts`, "leaves it in" |
+| A page used `overflow: clip`, which Safari 15 does not know, with `hidden` before it for that. The build drops the first of the two, so an old iPad could have slid sideways | `src/ui/colors.test.ts`, "Safari 15" |
+| The homepage would have hidden the message that progress could not be opened or saved | `e2e/homepage.spec.ts`, "told to a grown-up" and "cannot save" |

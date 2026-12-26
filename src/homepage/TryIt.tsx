@@ -4,6 +4,7 @@ import { findPattern } from '../content'
 import type { homepage } from '../content/homepage'
 import { sayLine, sayWord } from '../voice/speech'
 import { say } from '../voice/voice'
+import { useReady } from '../ui/useReady'
 
 /** An h goes in, and sip turns into ship. The one thing to try on the homepage. Nothing plays until it is tapped. */
 export function TryIt({ words }: { words: NonNullable<typeof homepage>['try'] }) {
@@ -13,12 +14,16 @@ export function TryIt({ words }: { words: NonNullable<typeof homepage>['try'] })
   const hint = tapped === 0 ? words.before.hint : isIn ? words.after.hint : words.again
   const [first, second, ...rest] = words.after.word
 
+  // The lesson's own line, which says what the two letters do together and ends with the word.
+  const rule = findPattern(words.pattern)?.lesson.lines[0]
+  const putIn = rule ? sayLine(rule) : sayWord({ text: words.after.word })
+  const takenOut = sayWord({ text: words.before.word })
+  useReady([putIn, takenOut])
+
   const tap = () => {
     setTapped(tapped + 1)
-    // The lesson's own words: what the two letters say together, and then the word.
-    const rule = isIn ? undefined : findPattern(words.pattern)?.lesson.lines[0]
     // With the sound off, the letters still show what happened.
-    void say(rule ? sayLine(rule) : sayWord({ text: isIn ? words.before.word : words.after.word }))
+    void say(isIn ? takenOut : putIn)
   }
 
   return (
@@ -31,7 +36,8 @@ export function TryIt({ words }: { words: NonNullable<typeof homepage>['try'] })
           <i key={letter}>{letter}</i>
         ))}
       </div>
-      <button type="button" aria-label={isIn ? undefined : button} onClick={tap}>
+      {/* It stays, but undoes what it did, so it waits as a new button does. */}
+      <button type="button" data-showing={word} aria-label={isIn ? undefined : button} onClick={tap}>
         {isIn ? button : second}
       </button>
       <p aria-live="polite">{hint}</p>

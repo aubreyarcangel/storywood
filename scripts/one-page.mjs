@@ -13,6 +13,8 @@ const html = readFileSync(page, 'utf8')
     /<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/g,
     (_, path) => `<script type="module">${read(path).replaceAll('</script', '<\\/script')}</script>`,
   )
+  // The privacy policy is a page of the live site only, so its links go there.
+  .replace(/(["'`])\/privacy\1/g, '"https://storywood-nine.vercel.app/privacy"')
   // The script, like the styles above, looked for pictures next to itself, in assets/.
   .replace(/new URL\((["'`])(?=[\w-]+\.\w+\1, ?import\.meta\.url)/g, '$&assets/')
 if (/(src|href)="\.\/assets/.test(html)) throw new Error('Something in assets/ is still outside the page')

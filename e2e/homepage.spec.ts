@@ -45,6 +45,60 @@ test('a device with a child on it opens in the wood, and the page for grown-ups 
   await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
 })
 
+/** What was saved here before the homepage was made, with only what the first version kept. */
+async function savedBefore(page: Page, names: readonly string[], current: string | null) {
+  await page.addInitScript(
+    ([names, current]) => {
+      if (localStorage.getItem('storywood')) return
+      const record = { patterns: {}, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
+      const children = names.map((name) => ({ id: name, name, addedOn: '2025-01-01', record }))
+      localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children, current }))
+    },
+    [names, current] as const,
+  )
+}
+
+test('someone who already has a child here never lands on the homepage: not on opening, on loading again, or in a new tab', async ({ page, context }) => {
+  await giveVoice(page)
+  await savedBefore(page, ['Ada', 'Ben'], 'Ben')
+  const inTheWood = async (tab: Page) => {
+    await expect(tab.getByRole('button', { name: 'Change child: Ben' })).toBeVisible()
+    await expect(title(tab)).toHaveCount(0)
+  }
+  await page.goto('/')
+  await inTheWood(page)
+  await page.reload()
+  await inTheWood(page)
+  const later = await context.newPage()
+  await giveVoice(later)
+  await savedBefore(later, ['Ada', 'Ben'], 'Ben')
+  await later.goto('/')
+  await inTheWood(later)
+})
+
+test('with children here and none chosen, it asks who is reading', async ({ page }) => {
+  await giveVoice(page)
+  await savedBefore(page, ['Ada', 'Ben'], null)
+  await page.goto('/')
+  await expect(whoIsReading(page)).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Ada', exact: true })).toBeVisible()
+  await expect(title(page)).toHaveCount(0)
+})
+
+test('Back after adding a child does not lead to the homepage again', async ({ page }) => {
+  await giveVoice(page)
+  await page.goto('/')
+  await start(page).first().click()
+  await page.getByLabel('Name').fill('Ada')
+  await page.getByRole('button', { name: 'Yes' }).click()
+  await page.getByRole('button', { name: 'Back to the wood' }).click()
+  await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
+  // The wood, the starting check, who is reading, and then the plain address.
+  while (new URL(page.url()).hash) await page.goBack()
+  await expect(page.getByRole('button', { name: 'Change child: Ada' })).toBeVisible()
+  await expect(title(page)).toHaveCount(0)
+})
+
 test('the app on a home screen asks who is reading, not what Storywood is', async ({ page }) => {
   await giveVoice(page)
   await page.addInitScript(() => {
@@ -53,6 +107,18 @@ test('the app on a home screen asks who is reading, not what Storywood is', asyn
   })
   await page.goto('/')
   await expect(whoIsReading(page)).toBeVisible()
+})
+
+test('a device that cannot save says so before anyone reads the homepage', async ({ page }) => {
+  await giveVoice(page)
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException('full', 'QuotaExceededError')
+    }
+    Storage.prototype.getItem = () => 'not what was saved'
+  })
+  await page.goto('/')
+  await expect(page.getByRole('alert')).toContainText('not saving')
 })
 
 test('progress that could not be opened is told to a grown-up, not hidden behind the homepage', async ({ page }) => {
@@ -75,6 +141,13 @@ test('the h goes in and comes out again, and the voice says what changed', async
   await page.getByRole('button', { name: written.try.after.button }).click()
   await expect(word).toHaveAccessibleName('sip')
   await expect.poll(voice.spoken).toEqual(['s and h together say shhh, like a whisper: ship.', 'sip'])
+})
+
+test('a fast double tap on the h leaves it in, and lets the voice finish', async ({ page }) => {
+  await giveVoice(page)
+  await page.goto('/')
+  await tapTwice(page.getByRole('button', { name: written.try.before.button }))
+  await expect(page.locator('.home-board')).toHaveAccessibleName('ship')
 })
 
 test('it can be read at every size, and nothing is wider than the screen', async ({ page }, info) => {
