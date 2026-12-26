@@ -154,6 +154,13 @@ test('a letter that is missed is shown, said, and asked once more', async ({ pag
   expect(said.filter((one) => one === 'Read the word. Then tap its picture.')).toHaveLength(1)
 })
 
+test('a right first letter says its sound and then the word', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/letters/a-m')
+  await playLetters(page, voice.spoken, { until: '.board' })
+  expect((await voice.spoken()).join(' ')).toContain('What sound does moon start with? Tap the letter. Yes! /m/ moon')
+})
+
 test('the right letter lights up only when its own sound comes', async ({ page }) => {
   const voice = await giveVoice(page)
   await page.goto('/#/letters/s-t')

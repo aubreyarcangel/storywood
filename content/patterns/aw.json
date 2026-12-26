@@ -132,12 +132,8 @@
   },
   "chains": [
     {
-      "start": "saw",
+      "start": "paw",
       "steps": [
-        {
-          "word": "paw",
-          "decoy": "v"
-        },
         {
           "word": "jaw",
           "decoy": "g"

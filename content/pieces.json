@@ -97,7 +97,8 @@
       "id": "kid",
       "word": "kid",
       "kind": "animal",
-      "pattern": "short-vowels"
+      "pattern": "short-vowels",
+      "silly": false
     },
     {
       "id": "jam",
@@ -224,7 +225,8 @@
       "id": "bone",
       "word": "bone",
       "kind": "thing",
-      "pattern": "o_e"
+      "pattern": "o_e",
+      "silly": false
     },
     {
       "id": "note",
@@ -2123,7 +2125,8 @@
         "thing"
       ],
       "on": [],
-      "pattern": "sh"
+      "pattern": "sh",
+      "silly": false
     },
     {
       "id": "ship",
@@ -2251,7 +2254,8 @@
         "animal",
         "thing"
       ],
-      "pattern": "o_e"
+      "pattern": "o_e",
+      "silly": false
     },
     {
       "id": "rope",

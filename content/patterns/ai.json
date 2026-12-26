@@ -172,8 +172,12 @@
           "decoy": "g"
         },
         {
+          "word": "sail",
+          "decoy": "v"
+        },
+        {
           "word": "snail",
-          "decoy": "t"
+          "decoy": "m"
         }
       ]
     },
@@ -434,12 +438,12 @@
         },
         {
           "from": "train",
-          "to": "tray",
+          "to": "leaf",
           "picture": {
             "kind": "scene",
             "who": "snail",
             "relation": "on",
-            "place": "tray"
+            "place": "leaf"
           }
         }
       ]
@@ -585,10 +589,10 @@
       "wrong": [
         {
           "from": "cake",
-          "to": "snail",
+          "to": "pail",
           "picture": {
             "kind": "scene",
-            "who": "snail",
+            "who": "pail",
             "relation": "on",
             "place": "tray"
           }
@@ -776,12 +780,12 @@
         },
         {
           "from": "leaf",
-          "to": "tray",
+          "to": "raft",
           "picture": {
             "kind": "scene",
             "who": "snail",
             "relation": "on",
-            "place": "tray"
+            "place": "raft"
           }
         }
       ]

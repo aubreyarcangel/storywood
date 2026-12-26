@@ -111,8 +111,7 @@
         "word": "lamb",
         "others": [
           "lamp",
-          "land",
-          "jam"
+          "land"
         ]
       },
       {
@@ -135,12 +134,8 @@
   },
   "chains": [
     {
-      "start": "limb",
+      "start": "lamb",
       "steps": [
-        {
-          "word": "lamb",
-          "decoy": "o"
-        },
         {
           "word": "lambs",
           "decoy": "t"

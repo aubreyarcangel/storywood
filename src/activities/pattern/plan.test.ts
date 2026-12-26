@@ -82,7 +82,7 @@ describe('one sitting', () => {
 
   it('knows why the other word of a pair was not the one asked for', () => {
     const step = planSteps({ pattern: shortA, warmUpFrom: [], sentence, isTaught: () => true, shuffle: inOrder }).find(({ kind }) => kind === 'pair')
-    expect(step?.kind === 'pair' && step.items[0]).toMatchObject({ asked: { text: 'cat' }, why: 'It has u in the middle, and u says uh.' })
+    expect(step?.kind === 'pair' && step.items[0]).toMatchObject({ asked: { text: 'hat' }, why: 'It has o in the middle, and o says ah.' })
   })
 
   it('asks first for the words that have not been made', () => {

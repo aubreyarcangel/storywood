@@ -133,15 +133,15 @@
       "start": "oil",
       "steps": [
         {
-          "word": "boil",
-          "decoy": "n"
-        },
-        {
           "word": "soil",
           "decoy": "v"
         },
         {
           "word": "foil",
+          "decoy": "n"
+        },
+        {
+          "word": "boil",
           "decoy": "n"
         }
       ]

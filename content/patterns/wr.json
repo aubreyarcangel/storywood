@@ -16,8 +16,8 @@
       "At the start, w and r say rrr: write. The w is quiet."
     ],
     "words": [
-      "write",
       "wrap",
+      "write",
       "wrist"
     ]
   },
@@ -39,11 +39,9 @@
     ],
     "hint": "Remember the quiet w.",
     "why": {
-      "write": "It has w and r at the start, and the w is quiet.",
       "wrote": "It has w and r at the start, and the w is quiet.",
       "wren": "It has w and r at the start, and the w is quiet.",
       "wrench": "It has w and r at the start, and the w is quiet.",
-      "white": "It has w and h together, and they say wuh.",
       "when": "It has w and h together, and they say wuh.",
       "note": "It starts with n, and n says nnn.",
       "bench": "It starts with b, and b says buh."
@@ -74,10 +72,6 @@
   ],
   "pairs": [
     {
-      "word": "write",
-      "other": "white"
-    },
-    {
       "word": "wrote",
       "other": "note"
     },
@@ -96,7 +90,6 @@
       {
         "word": "write",
         "others": [
-          "white",
           "while",
           "wide"
         ]
@@ -120,12 +113,8 @@
   },
   "chains": [
     {
-      "start": "white",
+      "start": "write",
       "steps": [
-        {
-          "word": "write",
-          "decoy": "n"
-        },
         {
           "word": "wrote",
           "decoy": "a"

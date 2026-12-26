@@ -17,12 +17,12 @@
   "source": "new",
   "lesson": {
     "lines": [
-      "Here are all the short sounds: cat, bed, pig, pot, sun."
+      "Here are all the short sounds: cat, bed, pig, fox, sun."
     ],
     "words": [
       "bed",
       "pig",
-      "pot",
+      "fox",
       "sun"
     ]
   },
@@ -42,7 +42,7 @@
         "put": "Drag the i into the gap."
       },
       {
-        "word": "pot",
+        "word": "fox",
         "letters": "o",
         "put": "Drag the o into the gap."
       },

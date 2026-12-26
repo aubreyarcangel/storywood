@@ -52,8 +52,8 @@
       "hope": "It has the magic e, so the o says its name.",
       "not": "It has no magic e, so the o says ah.",
       "note": "It has the magic e, so the o says its name.",
-      "rod": "It has no magic e, so the o says ah.",
-      "rode": "It has the magic e, so the o says its name."
+      "cod": "It has no magic e, so the o says ah.",
+      "code": "It has the magic e, so the o says its name."
     },
     "breakers": {
       "line": "Surprise! Rule breakers! They have an e at the end, but the o does not say its name. Tap each word to hear it.",
@@ -102,8 +102,8 @@
       "other": "note"
     },
     {
-      "word": "rod",
-      "other": "rode"
+      "word": "cod",
+      "other": "code"
     }
   ],
   "closeWords": {
@@ -172,13 +172,14 @@
       "start": "hole",
       "steps": [
         {
-          "word": "pole",
+          "word": "home",
           "decoy": "b"
-        },
-        {
-          "word": "poke",
-          "decoy": "b"
-        },
+        }
+      ]
+    },
+    {
+      "start": "poke",
+      "steps": [
         {
           "word": "joke",
           "decoy": "g"

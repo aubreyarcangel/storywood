@@ -296,10 +296,10 @@
         },
         {
           "from": "shark",
-          "to": "sheep",
+          "to": "snake",
           "picture": {
             "kind": "scene",
-            "who": "sheep",
+            "who": "snake",
             "relation": "in",
             "place": "store"
           }
@@ -515,10 +515,10 @@
       "wrong": [
         {
           "from": "horse",
-          "to": "goat",
+          "to": "mouse",
           "picture": {
             "kind": "scene",
-            "who": "goat",
+            "who": "mouse",
             "relation": "in",
             "place": "store"
           }

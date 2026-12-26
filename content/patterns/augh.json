@@ -576,10 +576,10 @@
         },
         {
           "from": "lamp",
-          "to": "lamb",
+          "to": "cake",
           "picture": {
             "kind": "drawn",
-            "id": "pig-bought-toy-lamb"
+            "id": "pig-bought-cake"
           }
         }
       ]
