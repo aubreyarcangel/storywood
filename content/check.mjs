@@ -299,6 +299,8 @@ for (const [id, three] of Object.entries(load('read-to-someone.json').lessons)) 
   expect(p, `read-to-someone.json: there is no lesson ${id}`);
   expect(three.length === 3 && new Set(three).size === 3, `read-to-someone.json: ${id} needs three different words`);
   for (const word of three) expect(p?.words.includes(word) && word !== p.example, `read-to-someone.json: ${word} is not a word of ${id}, or already shows at its end`);
+  const badly = [...load('reading-sheets.json').notBeside, ...load('word-book-lines.json').apart].filter((pair) => pair.every((word) => three.includes(word)));
+  expect(badly.length === 0, `read-to-someone.json: ${badly.map((pair) => pair.join(' and ')).join(', ')} read badly side by side`);
   // A child could guess the second of two rhymes from the first.
   const rhyme = (word) => words[word]?.split(' ').slice(-2).join(' ');
   expect(new Set(three.map(rhyme)).size === three.length, `read-to-someone.json: two of the words for ${id} rhyme`);

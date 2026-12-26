@@ -38,10 +38,10 @@ test('a child finishes the lesson on sh, and reads three of its words to someone
   await expect(page.getByRole('heading', { name: 'Read to someone!' })).toBeVisible()
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Read to someone!')
   // A tap says the sounds first, and then the word. Both are fetched ahead.
-  for (const sound of ['smooth/f-i-sh', 'smooth/sh-o-p', 'smooth/sh-e-l', 'word/fish', 'word/shop', 'word/shell'])
+  for (const sound of ['smooth/w-i-sh', 'smooth/sh-o-p', 'smooth/sh-e-l', 'word/wish', 'word/shop', 'word/shell'])
     await expect.poll(async () => (await ahead()).slice(earlier).some((url) => url.includes(`/${sound}.`)), sound).toBe(true)
   const words = page.locator('.sounded-word')
-  await expect(words).toHaveText(['fish', 'shop', 'shell'])
+  await expect(words).toHaveText(['wish', 'shop', 'shell'])
   await arrived(page)
   await expectReadable(page)
   await look('sh-read-to-someone')
