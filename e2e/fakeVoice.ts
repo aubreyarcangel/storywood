@@ -51,6 +51,9 @@ export async function giveVoice(page: Page): Promise<FakeVoice> {
         },
       },
     })
+    // Nothing is fetched ahead either, so every recording is played by its own address. e2e/voice.spec.ts plays the real ones.
+    const realFetch = window.fetch
+    window.fetch = (what, how) => (String(what).includes('/voice/') ? Promise.reject(new TypeError('No recordings here')) : realFetch(what, how))
     // Nothing is really loaded. Loading a recording and dropping it at once now and then crashes the part of Safari's engine
     // that also carries React's own messages, and then the page stops changing.
     const sources = new WeakMap<HTMLMediaElement, string>()

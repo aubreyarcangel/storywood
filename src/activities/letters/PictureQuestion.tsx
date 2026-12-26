@@ -5,6 +5,7 @@ import type { Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { Letters } from '../../ui/Letters'
 import { usePrompt } from '../../ui/usePrompt'
+import { useReady } from '../../ui/useReady'
 import { useSoundOut } from '../../ui/useSoundOut'
 import { sayLine, sayWord } from '../../voice/speech'
 import { say } from '../../voice/voice'
@@ -48,6 +49,7 @@ function ReadAndChoose({ word, pictures, onDone }: Props) {
   const [found, setFound] = useState(false)
   const { sounding, soundOut, settle } = useSoundOut()
   const { heard, unheard, ask } = usePrompt([sayLine(letterLines.read)], found)
+  useReady([sayLine(line('yes', word)), ...pictures.filter(({ text }) => text !== word.text).map((other) => sayLine(line('pairMiss', other)))])
   // The right picture lights up only when its word comes, and not while the wrong one is named.
   const [shown, setShown] = useState(false)
 

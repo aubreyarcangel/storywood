@@ -1,5 +1,6 @@
 import type { SoundId } from '../content/sounds'
 import { clips, soundStarts } from './clips'
+import { fetchAhead, forget, getReady, letThisLoadFirst, readiest } from './ready'
 import { clipKey, type Smooth, type Speech } from './speech'
 
 /**
@@ -59,7 +60,10 @@ export async function say(...speech: readonly Speech[]): Promise<Heard> {
   if (document.hidden) return 'unheard'
   const mine = turn
   for (const one of speech) {
-    const heard = await sayOne(one)
+    const saying = sayOne(one)
+    // Asked for after it, so that it waits until this one has come.
+    if (one === speech[0]) getReady(speech.slice(1))
+    const heard = await saying
     if (mine !== turn) return 'cut'
     if (!heard) return 'unheard'
   }
@@ -126,20 +130,29 @@ function playClip(url: string, follow?: (seconds: number) => void): Promise<bool
     const audio = (player ??= new Audio())
     let ending: ReturnType<typeof setTimeout> | undefined
     let drawing = 0
+    /** What is playing: a copy fetched ahead, or the recording's own address. */
+    let source = ''
+    let over = false
+    let loaded = () => {}
     const watch = () => {
       follow?.(audio.currentTime)
       drawing = requestAnimationFrame(watch)
     }
     const finish = once((heard: boolean) => {
+      over = true
       clearTimeout(silence)
       clearTimeout(ending)
       cancelAnimationFrame(drawing)
-      audio.onplaying = audio.onended = audio.onerror = null
+      audio.onplaying = audio.oncanplaythrough = audio.onended = audio.onerror = null
+      loaded()
       stopCurrent = undefined
       resolve(heard)
     })
     // Stopped, so that a slow recording does not start after the app has given up on it.
-    const silence = setTimeout(() => stopCurrent?.(), SILENCE_MS)
+    const silence = setTimeout(() => {
+      if (source !== url) forget(url)
+      stopCurrent?.()
+    }, SILENCE_MS)
     stopCurrent = () => {
       audio.pause()
       finish(false)
@@ -155,11 +168,28 @@ function playClip(url: string, follow?: (seconds: number) => void): Promise<bool
         cancelAnimationFrame(drawing)
         watch()
       }
+      // For the next time it is said, such as when the child taps the word again.
+      if (source === url) fetchAhead([url])
     }
+    audio.oncanplaythrough = () => loaded()
     audio.onended = () => finish(true)
-    audio.onerror = () => finish(false)
-    audio.src = url
-    audio.play().catch(() => finish(false))
+    const start = (from: string) => {
+      source = from
+      if (from === url) loaded = letThisLoadFirst()
+      const failed = (why?: unknown) => {
+        // Both the error and the refused play may say so.
+        if (over || source !== from) return
+        // An iPad that wants a tap first refuses any sound, so nothing is wrong with the copy.
+        if (from === url || (why instanceof DOMException && why.name === 'NotAllowedError')) return finish(false)
+        // The fetched copy would not play. The recording itself may.
+        forget(url)
+        start(url)
+      }
+      audio.onerror = () => failed()
+      audio.src = from
+      audio.play().catch(failed)
+    }
+    start(readiest(url))
   })
 }
 

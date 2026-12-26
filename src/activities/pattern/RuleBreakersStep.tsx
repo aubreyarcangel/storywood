@@ -4,6 +4,7 @@ import { HearButton } from '../../ui/HearButton'
 import { NextButton } from '../../ui/NextButton'
 import { OddLetters } from '../../ui/OddLetters'
 import { usePrompt } from '../../ui/usePrompt'
+import { useReady } from '../../ui/useReady'
 import { sayLine, sayWord } from '../../voice/speech'
 import { say } from '../../voice/voice'
 
@@ -18,6 +19,7 @@ export function RuleBreakersStep({ breakers: { line, words }, onDone }: Props) {
   const allHeard = tapped.size === words.length
   const letters = words.reduce((sum, { text }) => sum + text.length, 0)
   const { heard, unheard, ask } = usePrompt([sayLine(line)], allHeard)
+  useReady(words.map(sayWord))
 
   async function hear(word: RuleBreaker) {
     // The line says how they break the rule, so a tap does not cut it short.

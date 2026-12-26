@@ -3,6 +3,7 @@ import { lessonLines, line } from '../../content/lines'
 import type { SqueezedWord, Squeezing } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { usePrompt } from '../../ui/usePrompt'
+import { useReady } from '../../ui/useReady'
 import { sayLine, sayWord } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { sayYes } from './sayYes'
@@ -23,6 +24,7 @@ export function SqueezeQuestion({ squeezed, squeezing, onAnswer, onSolved, onDon
   const helpAfter = Math.min(2, from[1].text.length - out.length)
   const board = useRef<HTMLDivElement>(null)
   const { heard, unheard, ask } = usePrompt([...from.map(sayWord), sayLine(line('chainAsk', word))], made)
+  useReady([sayLine(line('yes', word)), sayLine(lessonLines.stays), sayLine(squeezing.hint), sayLine(squeezed.ask)])
 
   async function choose(place: number) {
     if (!heard || made || wrong.includes(place)) return

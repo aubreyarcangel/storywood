@@ -4,6 +4,8 @@ import { NextButton } from '../../ui/NextButton'
 import { SoundedWord } from '../../ui/SoundedWord'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { useAskAgain } from '../../ui/useAskAgain'
+import { useReady } from '../../ui/useReady'
+import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { sentenceLines as lines } from '../../content/lines'
@@ -23,6 +25,7 @@ interface Props {
 export function ReadAndChoose({ round, onPlay, onNext, onSilly }: Props) {
   const { phase, sentence } = round
   const help = helpFor(round)
+  useReady([lines.whichPicture, sentence.text, lines.lookAgain].map(sayLine))
 
   if (phase === 'tricky-words') {
     const tricky = round.toTeach[0]!
@@ -93,6 +96,7 @@ interface SentenceLineProps {
 
 export function SentenceLine({ sentence, glowing, onHeard }: SentenceLineProps) {
   const shown = sentence.text.split(' ')
+  useReady(sentence.words.flatMap(soundsOf))
   return (
     <p className="sentence-line">
       {sentence.words.map((word, i) => (
