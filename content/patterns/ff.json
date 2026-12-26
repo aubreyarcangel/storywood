@@ -477,7 +477,7 @@
   "sentences": [
     {
       "id": "ff-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "Your bell is on the hill.",
       "pattern": "ff",
       "patternWords": [
@@ -648,7 +648,7 @@
     },
     {
       "id": "ff-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "Your glass is on the desk.",
       "pattern": "ff",
       "patternWords": [

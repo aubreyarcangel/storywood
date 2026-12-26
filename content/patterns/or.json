@@ -795,7 +795,7 @@
     },
     {
       "id": "or-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The horse and the stork eat their corn.",
       "pattern": "or",
       "patternWords": [

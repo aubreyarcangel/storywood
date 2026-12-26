@@ -1,7 +1,7 @@
 {
   "id": "the-map-to-the-gold",
   "title": "The Map to the Gold",
-  "approval": "draft",
+  "approval": "approved",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "th", "start-blends", "end-blends", "ff", "wh", "s_end", "open", "ee", "oa", "ow", "y_eye", "old"],
   "trickyWords": ["was", "a", "to", "and", "the", "said", "some", "of", "should", "they"],

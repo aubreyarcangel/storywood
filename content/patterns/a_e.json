@@ -486,7 +486,7 @@
   "sentences": [
     {
       "id": "a_e-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snake got into the cave.",
       "pattern": "a_e",
       "patternWords": [

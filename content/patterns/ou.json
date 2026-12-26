@@ -440,7 +440,7 @@
   "sentences": [
     {
       "id": "ou-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "There is one cow in the house.",
       "pattern": "ou",
       "patternWords": [
@@ -667,7 +667,7 @@
     },
     {
       "id": "ou-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "There is one mouse in the house.",
       "pattern": "ou",
       "patternWords": [
@@ -892,7 +892,7 @@
     },
     {
       "id": "ou-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The owl got into the tub.",
       "pattern": "ou",
       "patternWords": [

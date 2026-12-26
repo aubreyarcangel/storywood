@@ -1,7 +1,7 @@
 {
   "id": "snail-mail",
   "title": "Snail Mail",
-  "approval": "draft",
+  "approval": "approved",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "th", "i_e", "ng", "start-blends", "end-blends", "open", "ee", "ai", "oa", "ow"],
   "trickyWords": ["for", "was", "a", "to", "and", "the", "you", "have", "said", "from", "I", "my", "what", "would", "other", "two"],

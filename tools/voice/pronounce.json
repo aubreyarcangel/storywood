@@ -1669,6 +1669,9 @@
     "Drag the letter a out of are.": "Drag the letter [a](/ˈA/) out of [are](/ˈɑɹ/)."
   },
   "smooth": {
+    "uh-dh-er": {
+      "held_vowel": 0.2
+    },
     "p-u-p": {
       "speed": 0.9,
       "vowel": "ə",

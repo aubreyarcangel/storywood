@@ -1,7 +1,7 @@
 {
   "id": "pig-and-the-wind",
   "title": "Pig and the Wind",
-  "approval": "draft",
+  "approval": "approved",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "a_e", "ou", "ck", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "nk", "all", "s_end", "open", "ee", "ea", "ai", "oa", "ow", "ing_end", "ed_end"],
   "trickyWords": ["a", "and", "the", "was", "to", "for", "of", "is", "said", "what", "should"],
