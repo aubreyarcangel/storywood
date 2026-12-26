@@ -1,0 +1,9 @@
+{
+  "approval": "approved",
+  "note": "What the voice says when a child spells a long word one beat at a time: \"Spell unlock.\" \"First,\" \"un\", and then \"Now,\" \"lock\". The beats are the ones the child takes the word apart into. \"lessons\" holds the patterns that spell this way, and in them only the words listed under \"splitting\" do. \"whole\" holds words that are still asked for whole, because their second beat would show something unkind by itself on the way. After a first wrong letter the lesson's rule is said, but not in the lessons under \"ruleUnsaid\": theirs only says to look or listen for a beat, which the voice has just named. The live site asks for the whole word unless this is approved.",
+  "first": "First,",
+  "next": "Now,",
+  "lessons": ["joined", "rabbit", "tiger", "le", "er_end", "er_who", "un", "re", "ful", "ly", "ness"],
+  "whole": ["repaint", "beehive"],
+  "ruleUnsaid": ["joined", "rabbit", "tiger", "un", "ful"]
+}

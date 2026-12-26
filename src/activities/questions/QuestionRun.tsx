@@ -7,6 +7,7 @@ import { say } from '../../voice/voice'
 import { ChainQuestion } from './ChainQuestion'
 import { PairQuestion } from './PairQuestion'
 import { SpellingQuestion } from './SpellingQuestion'
+import { TwoMoveQuestion } from './TwoMoveQuestion'
 import type { Question, QuestionProps } from './types'
 
 /** A question, and the pattern it asks about. */
@@ -69,6 +70,8 @@ function Ask({ question, pattern, onMade, ...calls }: PatternQuestion & Question
       return <PairQuestion shown={question.shown} asked={question.asked} why={question.why} lit={pattern} {...calls} />
     case 'chain':
       return <ChainQuestion from={question.from} step={question.step} pattern={pattern} onSolved={() => onMade(question.step.word)} {...calls} />
+    case 'two moves':
+      return <TwoMoveQuestion move={question.move} content={question.content} onSolved={() => onMade(question.move.word)} {...calls} />
     case 'spelling':
       return <SpellingQuestion spelling={question.spelling} pattern={pattern} onSolved={() => onMade(question.spelling.word)} {...calls} />
   }

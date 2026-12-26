@@ -1,7 +1,8 @@
 /** Reads `content/patterns/*.json`, and refuses to start the app on a word or sound that does not exist. */
+import byBeats from '../../content/spelling-by-beats.json'
 import { patternFiles } from './pattern-files'
 import { SOUNDS, VOWEL_SOUNDS, type SoundId } from './sounds'
-import { CLEARINGS, GRADES, type Approval, type Pattern, type Picture, type Make, type Sentence, type Teaching, type TwoTries, type Word } from './types'
+import { CLEARINGS, GRADES, type Approval, type Pattern, type Picture, type Make, type Sentence, type SqueezedWord, type Squeezing, type Teaching, type TwoTries, type Word } from './types'
 import { oddPlaces, spelled, spelledInSentence, trickyWord } from './spellings'
 
 interface WrittenPattern {
@@ -31,6 +32,10 @@ interface WrittenPattern {
   teaching?: WrittenTeaching
   /** Words that come apart, with one hint for all in a group. */
   splitting?: { approval: string; groups: { hint: string; words: string[] }[] }
+  /** Words made in two moves, each with the word before it and what stands on the board in between, or the letter it does not need. */
+  twoMoves?: { approval: string; first: string; stays?: string; shown?: WrittenTeaching['makes'][number]; endings: string[]; words: Record<string, { from: string; between?: string; spare?: string }> }
+  /** `words` has each word with the two it is squeezed from, and `asks` what to drag out of each second word. */
+  squeezing?: { approval: string; asks: Record<string, string>; hint: string; lesson: string[]; words: Record<string, string> }
   chains: { start: string; steps: { word: string; decoy: string | null }[] }[]
   spelling: { word: string; tiles: string[] }[]
   sentences: { id: string; approval?: string; text: string; needs: string[]; trickyWords: string[]; patternWords: string[]; picture: WrittenPicture; wrong: WrittenWrong[] }[]
@@ -91,6 +96,31 @@ const teachingOf = ({ approval: own, makes, hint, why, breakers }: WrittenTeachi
     : undefined,
 })
 
+/** The little mark stands exactly where the letters were. */
+function squeezedFrom(text: string, twoWords: string, asks: Record<string, string>): SqueezedWord {
+  const [first = '', second = '', ...more] = twoWords.split(' ')
+  const together = first + second
+  const outAt = text.indexOf("'")
+  const out = together.slice(outAt, outAt + together.length - text.length + 1)
+  if (more.length > 0 || outAt < first.length || out === '' || together.slice(0, outAt) + "'" + together.slice(outAt + out.length) !== text) {
+    throw new Error(`"${twoWords}" does not turn into "${text}" when letters of its second word come out`)
+  }
+  const ask = asks[second]
+  if (!ask) throw new Error(`Nothing asks for the letters to be dragged out of "${second}"`)
+  return { word: spelled(text), from: [spelled(first), spelled(second)], out, outAt, ask }
+}
+
+function squeezingOf({ approval: own, asks, hint, lesson, words }: NonNullable<WrittenPattern['squeezing']>): Squeezing {
+  const all = Object.entries(words).map(([text, from]) => squeezedFrom(text, from, asks))
+  if (lesson.length === 0) throw new Error('Nothing is squeezed in the lesson')
+  const inLesson = lesson.map((text) => {
+    const found = all.find(({ word }) => word.text === text)
+    if (!found) throw new Error(`"${text}" is squeezed in the lesson, but the two words behind it are missing`)
+    return found
+  })
+  return { approval: approval(own), hint, lesson: inLesson, words: all }
+}
+
 const approval = (value: string) => oneOf<Approval>(['draft', 'approved'], value)
 
 export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
@@ -123,6 +153,18 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
       words: pattern.splitting.groups.flatMap(({ hint, words }) => words.map((text) => ({ word: spelled(text), hint }))),
     },
   }),
+  ...(byBeats.lessons.includes(pattern.id) && { spellsByBeats: { whole: byBeats.whole, saysRule: !byBeats.ruleUnsaid.includes(pattern.id) } }),
+  ...(pattern.twoMoves && {
+    twoMoves: {
+      approval: approval(pattern.twoMoves.approval),
+      first: pattern.twoMoves.first,
+      stays: pattern.twoMoves.stays,
+      shown: pattern.twoMoves.shown && makeOf(pattern.twoMoves.shown),
+      endings: pattern.twoMoves.endings,
+      words: Object.entries(pattern.twoMoves.words).map(([text, { from, between = from, spare }]) => ({ from: spelled(from), between, spare, word: spelled(text) })),
+    },
+  }),
+  ...(pattern.squeezing && { squeezing: squeezingOf(pattern.squeezing) }),
   chains: pattern.chains.map(({ start, steps }) => ({
     start: spelled(start),
     steps: steps.map(({ word, decoy }) => ({ word: spelled(word), decoy })),

@@ -206,11 +206,13 @@
 }
 
 /* A long word gets smaller letters, so that the board stays on the screen: jumping, training. */
-/* `MakeStep` and `ChainQuestion` count for themselves, because one tile can hold more than one letter. So does `SplitQuestion`, to leave
-   room to come apart. */
+/* `MakeStep` and `ChainQuestion` count for themselves, because one tile can hold more than one letter. So do `SplitQuestion` and
+   `SpellingQuestion`, to leave room between two beats. */
 .board:has(> :nth-child(6)),
 .board[data-does='take'],
 .board[data-counted],
+.board[data-beats],
+.board.squeezes,
 .board.comes-apart {
   --count: 6;
   font-size: min(var(--size), (100vw - 3.5rem - var(--count) * var(--gap)) / (var(--count) * 1.2));
@@ -293,7 +295,8 @@
   transition: margin 320ms ease-out;
 }
 
-.comes-apart[data-made] .board-letter[data-second] {
+.comes-apart[data-made] .board-letter[data-second],
+.board[data-beats] .board-letter[data-second] {
   margin-left: 0.6em;
 }
 
@@ -334,6 +337,20 @@
   color: var(--pattern-on-paper);
 }
 
+/* Two words that become one. The room between them closes once the letter is out. */
+.between-words {
+  width: 0.7em;
+  transition:
+    width 420ms ease-out,
+    margin 420ms ease-out;
+}
+
+.squeezes[data-made] .between-words {
+  width: 0;
+  /* So that one gap is left where there were two. */
+  margin-left: calc(-1 * var(--gap));
+}
+
 /* A tile on the board, to be taken off, is as big as the letters beside it. */
 .board .tile {
   min-width: 1.15em;
@@ -341,6 +358,30 @@
   padding: 0 0.15em 0.2em;
   border-radius: 0.16em;
   font-size: inherit;
+}
+
+/* The little mark is what the child has made, and it is tiny on a phone. */
+.squeezes .board-letter[data-lit] {
+  font-weight: 700;
+  font-size: 1.35em;
+  min-width: calc(1.15em / 1.35);
+  height: calc(1.4em / 1.35);
+}
+
+.squeezes .tile {
+  border-radius: 0.3em;
+}
+
+/* The corners of the maple picture would meet in the middle of a small one, and it would look like a button. */
+.squeezes .tile::before {
+  border-width: min(26px, 0.4em);
+}
+
+/* A finger can miss a small one by a little. */
+.squeezes .tile::after {
+  content: '';
+  position: absolute;
+  inset: -0.6rem calc(var(--gap) / -2);
 }
 
 /* A letter to take away can be tapped up to halfway to the next one, because the letters of a long word are small on a phone. */
@@ -394,7 +435,8 @@ button.board-letter::after {
   }
 }
 
-.tile[data-dragging] {
+.tile[data-dragging],
+.tile[data-waiting] {
   z-index: 2;
 }
 

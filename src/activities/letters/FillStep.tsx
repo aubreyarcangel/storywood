@@ -43,7 +43,7 @@ export function FillStep({ word, at, line, onDone }: LetterLesson['makes'][numbe
         )}
       </div>
       <div className="tray">
-        <Tile letters={letter} hinted={heard && !made} gone={made} onChoose={() => void put()} />
+        <Tile letters={letter} ready={heard} hinted={heard && !made} gone={made} onChoose={() => void put()} />
       </div>
     </div>
   )

@@ -104,9 +104,10 @@ function TurnButton({ turns, to, onTurn }: { turns: 'back' | 'next'; to: Pattern
 
 /** The pattern's nest and tile, as they are in the wood, so that a child who cannot read the tile knows the page. */
 function Creature({ pattern, record, today }: Omit<PageProps, 'children'>) {
+  const { creature, flowers } = viewPattern(record, pattern.id, today)
   return (
     <svg className="word-creature" viewBox="-110 -150 220 280" role="img" aria-label={pattern.spokenName}>
-      <NestArt pattern={pattern.id} stage={viewPattern(record, pattern.id, today).creature} />
+      <NestArt pattern={pattern.id} stage={creature} flowers={flowers} />
       <g transform="translate(0 44)">
         <TileArt label={pattern.label} />
       </g>

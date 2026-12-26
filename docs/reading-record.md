@@ -9,8 +9,8 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
 - The first check comes 1 day after the first lesson is finished, then 2, 4, 7, 14 and 30 days after the last one passed. After
   that it comes every 30 days.
 - It is **known** at the third step, so 7 days after the lesson at the soonest. Checks go on after that, because a
-  pattern can still be forgotten.
-- A check has six questions, two each of pairs, chain steps and spelling, and allows one miss. The words change from one
+  pattern can still be forgotten. The two steps after it open flowers on the creature's nest (`docs/wood.md`).
+- A check has six questions, two each of pairs, chain steps and spelling (where words are made in two moves, one that changes and one that does not, in place of the chain steps), and allows one miss. The words change from one
   check to the next. Leaving partway counts for nothing. A missed check takes nothing away. The pattern asks for practice, and the check
   is offered again the next day.
 - **Reading counts too.** Once a check is due, three different sentences, stories or mixes (below) stand in for it. Reading
@@ -58,7 +58,7 @@ design judgement.
 
 ## Words made
 
-- A word is kept the first time a child makes it from letters: in the lesson, in a chain, in the spelling, in a later check or in a mix. A miss
+- A word is kept the first time a child makes it from letters: in the lesson, in a chain or in two moves, in the spelling, in a later check or in a mix. A miss
   on the way does not matter. Words only tapped are not kept, and neither are tricky words learned as such, which come back in their own way. *Go* and *no* are kept when the lesson on open vowels asks for them.
 - It decides nothing about what is known, and nothing takes a word away. A word that leaves the lessons stays saved and does not show.
 - A pattern's words are all those it asks a child to make (`made-words.ts`). Two patterns can share a word, such as *cat* in short a and in *c or k*, and then making it
@@ -66,6 +66,8 @@ design judgement.
 - A page shows once the child has met its pattern and made a word of it.
 - **A sitting asks for new words first,** as in Spell Book: the two chains with the most words not made yet, then four words to spell, new ones first.
   `plan.test.ts` holds that every pattern can be filled this way. A sitting that stopped partway keeps its chains.
+  A pattern with words made in two moves has those in place of the chains: two that change, new ones first, and two that do not. A place saved with
+  one of these does not fit the other, so after an update that switches them the child goes on from just after the lesson.
 - Some words would read badly side by side, or one under the other. The book has four words in a row, or two on a narrow screen, so that it can
   keep them apart in both (`inKindOrder`). It takes the pairs from the list the reading sheets use and `apart` in `content/word-book-lines.json`.
 - Words made before this was added were never saved, so a child who has played already starts with an empty book.
@@ -169,7 +171,7 @@ plays only 10 minutes, five days a week, would spend about half of it in checks 
 
 A pattern stopped partway goes on from the same step for the rest of that day. On a later day it starts from the warm-up and the
 lesson again, because by then they are worth hearing again. What was learned is kept either way.
-The words that break the rule show only after a lesson that went well: at most one question missed in the pairs, and one in the chains, as
+The words that break the rule show only after a lesson that went well: at most one question missed in the pairs, and one in the chains or the words made in two moves, as
 in Spell Book. Those misses are kept with the place, for that sitting only, and cost nothing else.
 
 These limits shape only what the lantern lights. A child can always choose anything that shows, except the check of a pattern the lantern offers as practice (rule 9). Turning a grade off in the wood

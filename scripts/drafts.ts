@@ -4,9 +4,9 @@
  *   npm run drafts
  *
  * The live site stops before the first pattern that is a draft or waits for something, and a story waits until every pattern it uses is live.
- * It has everything for learning letters or none of it. A draft pattern, sentence, story, picture piece, or `teaching` or `splitting` part of a pattern is left out of the live site, and so are
+ * It has everything for learning letters or none of it. A draft pattern, sentence, story, picture piece, or `teaching`, `splitting`, `twoMoves` or `squeezing` part of a pattern is left out of the live site, and so are
  * building sentences, tricky words coming back, the mix, the reading sheets to print, those that mix lessons, the cheers after a right answer, the word book, the
- * words whose meaning is explained, and the lines that only those parts use, `lesson-lines.json` and `splitting-lines.json`. Other buttons and spoken lines cannot be left out,
+ * words whose meaning is explained, and the lines that only those parts use, `lesson-lines.json`, `splitting-lines.json` and `spelling-by-beats.json`. Other buttons and spoken lines cannot be left out,
  * because the screens need them. So while any of those is a draft, no pattern is ready, a live pattern has no
  * approved sentence, or it is in a clearing whose name is a draft, the live site will not build, and Vercel keeps showing the version
  * before it.
@@ -75,6 +75,8 @@ export interface Written {
   closeWords?: { approval: string }
   teaching?: { approval: string }
   splitting?: { approval: string }
+  twoMoves?: { approval: string }
+  squeezing?: { approval: string }
   /** The mixed reading sheets. */
   sheets?: WrittenSentence[]
   clearing?: string
@@ -82,12 +84,14 @@ export interface Written {
 }
 
 /** What an approved pattern goes live without, or the file of mixed sheets. A draft takes all of its own with it. */
-export function draftParts(file: string, { approval, sentences = [], sheets = [], closeWords, teaching, splitting }: Written): ContentFile[] {
+export function draftParts(file: string, { approval, sentences = [], sheets = [], closeWords, teaching, splitting, twoMoves, squeezing }: Written): ContentFile[] {
   if (approval !== 'approved') return []
   const drafts = [...sentences, ...sheets].filter((part) => part.approval !== 'approved').map(({ id }) => id)
   if (closeWords && closeWords.approval !== 'approved') drafts.push('close words')
   if (teaching && teaching.approval !== 'approved') drafts.push('teaching')
   if (splitting && splitting.approval !== 'approved') drafts.push('splitting')
+  if (twoMoves && twoMoves.approval !== 'approved') drafts.push('two moves')
+  if (squeezing && squeezing.approval !== 'approved') drafts.push('squeezing')
   return drafts.map((part) => ({ file: `${file} (${part})`, approval: 'draft' }))
 }
 

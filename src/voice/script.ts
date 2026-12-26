@@ -2,14 +2,14 @@ import { everySillyHalf } from '../activities/sentence/silly'
 import { buildLines } from '../content/building'
 import { letterCheckQuestions, letterStartLines } from '../content/letter-start'
 import { allLetterLessons, firstLetterLine, letterLines, type LetterLesson, lettersLive, soundOfLetter } from '../content/letters'
-import { checkLines, lessonLines, line, mixLines, sentenceLines, splittingLines } from '../content/lines'
+import { beatLines, checkLines, lessonLines, line, mixLines, sentenceLines, splittingLines } from '../content/lines'
 import { type Content, onLiveSite } from '../content/live'
 import { explained, wordsToShow } from '../content/meanings'
 import { allPatterns, allSentences } from '../content/patterns'
 import { allPieces } from '../content/pieces'
 import { SOUNDS, type SoundId } from '../content/sounds'
 import { allTrickyWords, everyWord, spelled, trickyWord } from '../content/spellings'
-import { halvesOf, partsSaid } from '../content/split'
+import { halvesOf, halvesToSpell, partsSaid } from '../content/split'
 import { allStories, lines as storyLines } from '../content/stories'
 import { wordsIn } from '../content/story'
 import { allTrickyWordPractice } from '../content/tricky-word-practice'
@@ -22,12 +22,13 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
   const pairs = pattern.pairs.flatMap((pair) => [pair.word, pair.other])
   const made = pattern.chains.flatMap((chain) => chain.steps.map((step) => step.word))
   const spelled = pattern.spelling.map((spelling) => spelling.word)
-  const { teaching, splitting } = pattern
+  const { teaching, splitting, twoMoves, squeezing } = pattern
   const split = splitting?.words.map(({ word }) => word) ?? []
   const words = [
     pattern.example,
     ...pattern.lesson.words,
     ...(teaching?.makes.flatMap(({ word, from }) => (from ? [from, word] : [word])) ?? []),
+    ...(squeezing?.words.flatMap(({ word, from }) => [...from, word]) ?? []),
     ...pairs,
     ...pattern.chains.map((chain) => chain.start),
     ...made,
@@ -57,10 +58,22 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
           ...(teaching.breakers ? [sayLine(teaching.breakers.line), ...teaching.breakers.words.map(sayWord)] : []),
         ]
       : []),
+    ...(squeezing ? [...squeezing.words.map(({ ask }) => ask), squeezing.hint].map(sayLine) : []),
     ...(splitting
       ? [
           ...[...Object.values(splittingLines), ...splitting.words.map(({ hint }) => hint)].map(sayLine),
           ...split.flatMap(halvesOf).map(({ word, sounds }) => (word ? sayWord(word) : sayBeat(sounds))),
+        ]
+      : []),
+    ...spelled.flatMap((word) => {
+      const halves = halvesToSpell(word, pattern)
+      return halves ? [sayLine(beatLines.first), sayLine(beatLines.next), ...halves.filter(({ sounds }) => sounds.length > 1).map(({ sounds }) => saySmooth(sounds))] : []
+    }),
+    ...(twoMoves
+      ? [
+          ...[twoMoves.first, ...(twoMoves.stays ? [twoMoves.stays] : []), ...(twoMoves.shown ? [twoMoves.shown.put] : [])].map(sayLine),
+          ...twoMoves.words.flatMap(({ word }) => [about('chainAsk')(word), about('yes')(word)]),
+          ...twoMoves.words.flatMap(({ from, word }) => [from, word]).flatMap(wordAndSounds),
         ]
       : []),
     ...words.map(smoothly),

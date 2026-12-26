@@ -110,11 +110,16 @@ are used here. The notes were read in shortened form, and comments in the code w
 | "That did not make a word" followed a real word: *head* read as *heed* | content 4 |
 | The plot made a wrong answer true too | content 2 |
 | Something seen late in a story was missing from the earlier pictures | content 5 |
+| Two words that become one showed a rude word while a letter of the first was held away: *is not* without its *i* | `content/check.mjs`, and only the second word's letters move, in `e2e/squeeze.spec.ts` |
+| A hint said where the little mark goes while the letter was still there | content 4 |
 | Too much quoted speech | `stories.test.ts` |
 | Children were asked to hear *pen* from *pin* | content 2 |
 | Kings, queens and crowns, which the owner does not want | `kind-words.test.ts` for words, content 1 for pictures |
 | Jobs and roles followed a gender stereotype | content 8 |
 | A pronunciation or a picture was not American | `content/american.mjs`, American 6 and 7 |
+| A question missed, left, and missed again the same day counted as two misses, and the rule breakers were then left out | "each pair once" in `e2e/pattern.spec.ts`, "two questions" in `e2e/squeeze.spec.ts` |
+| The check of what a child sees while squeezing two words skipped the letters that come out, so it could not find a rude word there | `content/check.mjs` reads those too, all but *I'll* |
+| Squeezing *I am*, a child whose first try left only the right letter was never told or shown which one | "help comes after one try" in `e2e/squeeze.spec.ts` |
 | Every nest had the same egg, so a child who could not read the signs could not tell them apart | `eggs.test.ts`, `signs.test.ts` |
 | The word on a nest's sign did not have the sign's letters, so "flag" stood beside "fr cl" | `signs.test.ts` |
 | Juice "in the glass" was a carton standing in a glass, a red bell sat on a green box, and a popcorn tub had red and white stripes | "never puts a red thing in or on a green one" in `src/activities/sentence/sentence.test.ts`, and "Pictures match the words" in `docs/content-review.md` |
@@ -182,7 +187,9 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The thread around *jumping* crossed the tails of its letters at the end of a lesson | `pattern.spec.ts` |
 | The first screen fetched large pictures it showed small, and pictures for other screens at the same time, so it would have become slow with every lesson | `speed.spec.ts`, `small.test.ts` |
 | The lantern's glow was part of the wood's drawing, so all of it was painted again many times a second | `speed.spec.ts` |
+| Opening the app worked out which patterns every sentence asks about, though that is needed only when one is answered. It was most of the work before the wood showed | `saving.test.ts` |
 | Four tests failed in a run that crossed midnight, because they had written down today before it | `playwright.config.ts` starts every run at 8 in the morning |
+| Two tests of the wobble took a busy computer for a slow wobble | `pattern.spec.ts` and `check.spec.ts` count wobbles, with `wobbles.ts`, and time nothing |
 | The test for starting a new version now and then failed in Safari's engine, though the app had started it: Playwright was holding the site's page back, or asked the page something as it reloaded | `e2e/updates.spec.ts` gives the site's answer inside the page, and asks only after `load` |
 
 ### Building and saving
@@ -247,6 +254,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The spare tile for *lift* built a rude word spelled with a k in place of a c, and so did nine live ones | `withK` in `kind-words.mjs` |
 | The spare u for *alike* sounded right, because its a is a quick uh | `alsoRight` in `check.mjs` |
 | Runs of every browser test were lost to a crash in Safari's engine, a time limit two seconds too short, and content that was still changing | `playwright.config.ts` sets what Safari's engine needs and one long limit; *Before a merge* in `AGENTS.md` |
+| The lantern stood in front of the first flower on a nest, on the day its check was due, so the flower seemed to be gone | `check.spec.ts`, which measures the flower against the lantern |
 | A rabbit was *she* in two stories and *he* in a third | content 10 |
 | A gray wrench nearly vanished on the gray-green card behind it | `colors.test.ts` measures every cut-out picture against the card |
 | When the part of Safari that loads files stopped while the app was opening, the screen stayed empty until it was opened again | `app.spec.ts`; `src/steadyReact.ts` |
@@ -255,6 +263,16 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Stories and sentences each had their own list of names for the same pictures, so one could miss a picture that the other found | `src/activities/pieces/pieces.test.ts` |
 | *Scarf* in place of *earmuffs* made "has blue scarf", which a child could have built. It is *socks* now | "One right answer" in `docs/content-review.md` |
 | A stack of pancakes grew and shrank between the pages of one story, and boxes and photos came and went | content-review.md, all ten pages side by side |
+| A spare letter could make a slur in the second beat of a long word, once that beat was asked for by itself | `check.mjs` tries every spare letter in each beat alone |
+| Taps were ignored until both the word and its first beat had been said, so a child who started at once lost a letter, and the next one counted as a miss | `pattern.spec.ts`, starting before the first beat has been said |
+| Spelling by beats dropped the lesson's rule after a wrong letter everywhere, though in some lessons the rule is what helps, such as l and e saying "ul" | `whyNot.test.ts` says which lessons keep it |
+| Words made in two moves would have asked, in some later checks, only for words that double their letter, so the letter was always right | `check/questions.test.ts`, over 20 checks; `check.mjs` needs two words of each kind |
+| A place saved partway through a lesson would have gone on at the wrong step after an update changed the lesson's steps | `plan.test.ts` |
+| "Two letters at the end, so don't double" is true of *hop* as well, which does double | content review, the American reading specialist's part: is the rule false for a word in the same lesson? |
+| A miss in the first beat of a long word used up the lesson's rule, so a miss on the l and e of *puzzle* got none | `pattern.spec.ts`, with a miss in each beat |
+| Help with a wrong letter went on after the right one was there, and asked for a letter already doubled | `pattern.spec.ts` |
+| The letters of one beat and a spare one built a slur (*pad* and a *j*), though the tray of the whole word passed | `builtInBeat` in `kind-words.mjs` |
+| A child who missed the first letter of a beat and corrected it fast never heard which beat to spell | `pattern.spec.ts` |
 | Tulips in the letter garden had three points and looked like small crowns, as did gold points on top of the seahorse's egg, and red ones on green leaves like Christmas | content 5, outlines alone |
 | The first seahorse had a thick, round-ended snout that looked rude | content 5, outlines alone |
 | The top stripes on the letter garden's zebra sloped like angry eyebrows, the rhino's two horns made one rude shape, and the dinosaur's toes looked like teeth | content 5, faces, enlarged, and outlines alone |
@@ -277,3 +295,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | "What sound does mop start with?" offered *p*, the sound that ends it | `src/content/letters.test.ts`, "offers no letter for the sound that ends the word" |
 | A letter lesson had the child make *kid*, which the owner had said is only read | `src/content/letters.test.ts`, "has no word to make that may only be read" |
 | The page for grown-ups counted fewer letter lessons as done than the garden did, for letters that the letter check had found | `e2e/letter-check.spec.ts`, "a child who has done letter lessons" |
+| A letter put right on its space jumped back, because the voice was still talking. It looked as if the child had missed the space | `e2e/drop.spec.ts`, "waits in the space"; every `Tile` must say when it is `ready`, or the types fail |
+| Where a letter landed was judged by the finger alone, so one held by its edge went back though it covered the space | `src/ui/drop.test.ts`; `e2e/drop.spec.ts`, "dropped near the space" and "held by its edge" |
+| A finger resting on a waiting letter when the voice stopped would have counted it twice | `e2e/drop.spec.ts`, "counts once" |
+| A letter taken off the board while the voice was talking waited wherever it was let go. Over the speaker button, with no sound, nothing could be pressed any more | `e2e/drop.spec.ts`, "waits under the board" |
+| A fast drop beside the board now and then went back, because the tile was judged where it was last drawn | `e2e/drop.spec.ts`, "a fast drop" |
