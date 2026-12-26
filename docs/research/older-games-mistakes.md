@@ -183,6 +183,7 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The first screen fetched large pictures it showed small, and pictures for other screens at the same time, so it would have become slow with every lesson | `speed.spec.ts`, `small.test.ts` |
 | The lantern's glow was part of the wood's drawing, so all of it was painted again many times a second | `speed.spec.ts` |
 | Four tests failed in a run that crossed midnight, because they had written down today before it | `playwright.config.ts` starts every run at 8 in the morning |
+| The test for starting a new version now and then failed in Safari's engine, though the app had started it: Playwright was holding the site's page back, or asked the page something as it reloaded | `e2e/updates.spec.ts` gives the site's answer inside the page, and asks only after `load` |
 
 ### Building and saving
 
