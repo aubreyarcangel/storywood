@@ -86,6 +86,7 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `pieces.json`: who and where the pictures and silly sentences can use. A place lists who may be in it or on it. What is not
   listed is not allowed. `"silly": false` keeps a piece out of silly sentences. `every-silly-sentence.md` lists all of those.
 - `build-sentences.json`: what the voice says when a child builds a sentence from tiles, and the words that keep a sentence from being built.
+  `otherOrders` holds the other orders of a sentence that are right too (`docs/activities/sentence.md`), or `[]` where someone looked and found none.
   `every-built-sentence.md` lists all that can be. After changing sentences run `npm test -- -u` and read it through: a child can put the
   words in any order. While this file is a draft, the live site has no building.
 

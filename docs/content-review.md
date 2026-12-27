@@ -9,6 +9,7 @@ not check. `npm run check` catches part of this and proves none of it.
    sound rude. Whoever chose the letters does not do this read. A letter that replaces a bad one gets it too.
    `npm run trays -- --read ship stop` records the ones you read, and `npm run check` stops until every tray is recorded.
 2. **One right answer.** Read each sentence aloud with its wrong word put in: it is still good English, because the child may build it. *Has blue scarf* is not.
+   Then try its words in every order that starts with the same capital, beside its picture. Each order that is good English and true is under `otherOrders` in `content/build-sentences.json`: *The map is on the unrolled rug* was true too.
    No wrong tile sounds right: after an *s*, *b* sounds like *p*. A word that its own tiles can spell another
    way by ear, such as *purse*, is read and not spelled. No wrong picture also fits the sentence: a dog that hugs a cat behind a tree has found it, a cub singing with its arms wide looks like it is stretching, a moth is a bug too, friends who sing beside a train wait for it,
    a goat always has a beard, and children call one animal *it*. No wrong

@@ -34,6 +34,10 @@ _Avoid_: Blending, segmenting
 Around when schools teach a pattern: kindergarten, first or second grade. The wood can show only the patterns of chosen grades, or none for a child who learns letters, and so can the list of reading sheets.
 _Avoid_: Level, year
 
+**Right order**:
+An order of a sentence's words that is good English and true of its picture. Every sentence has the one it is written in, and some have **other orders** too.
+_Avoid_: Correct answer, variant
+
 **Activity**:
 One of the three kinds of practice: working with a pattern, reading and building a sentence, or reading a story.
 _Avoid_: Game, mode
