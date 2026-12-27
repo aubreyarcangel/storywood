@@ -117,6 +117,8 @@
     "dog": {"ends": "This is a dog.", "speed": 0.8, "early": 0.0625},
     "spoons": "after yes",
     "Who had the map?": "after yes",
+    "The coin is gold on the book.": "after yes",
+    "The goose is on the book.": "after yes",
     "And Goose had a book for Moose. She had made it!": "after yes",
     "What did Goat bring?": "after yes 0.8",
     "And the cake house had a red lock on it. In went the key. It fit!": 0.86,

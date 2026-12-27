@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { ordersLookedFor, otherOrders } from '../../content/building'
 import { allSentences } from '../../content/patterns'
 import { answerOfBuild, everyBuiltSentence, extraWords, playBuild, rightSoFar, shownTile, startBuild, type Build } from './build'
 
@@ -44,7 +45,7 @@ describe('which sentences can be built', () => {
   })
 
   // "The spotless plate is on the desk" and "The plate is on the spotless desk" can both be true of one picture. The words listed
-  // here do not move to the other thing in their picture. Before adding one, move it to the other word and read that too.
+  // here were looked at in each sentence that has them. The next test asks for the same in every new sentence, whatever its words.
   it('has no describing word that would fit somewhere else', () => {
     const staysPut = new Set(['blue', 'gold', 'purple', 'silver', 'unzipped', 'unlocked', 'unwrapped', 'unfolded', 'unplugged', 'unrolled', 'sleeveless', 'colorful', 'fitness', 'two', 'three', 'eight', 'this', 'that', 'my', 'daughter', 'polar', "isn't", "wasn't", 'asleep', 'awake', "we'll", 'go', 'down', 'brought', 'got', 'into'])
     const describing = allSentences.filter((sentence) => extraWords(sentence).length > 0).flatMap(({ id, text, picture }) => {
@@ -55,6 +56,48 @@ describe('which sentences can be built', () => {
       return words.length > 2 ? words.slice(0, -1).filter((word) => !things.includes(word) && !staysPut.has(word)).map((word) => `${id}: ${word}`) : []
     })
     expect(describing).toEqual([])
+  })
+
+  // "The unlocked chest is in the cave" was once the only right order, and "The chest is unlocked in the cave" was sent back.
+  // For each sentence named here, look at its picture, try every order that starts with the same word, and write the ones that are good
+  // English and true of the picture under `otherOrders` in content/build-sentences.json. If there are none, write [].
+  it('has had its other orders looked for, if a word or a place in it could move', () => {
+    const the = '(the|an?|this|that|these|those|my|your|his|her|our|their)'
+    const count = '(two|three|four|five|six|seven|eight|nine|ten|some|many|all)'
+    const movable = [
+      // Two words or more before *is*: *the unlocked chest is*, *eight gold bells are*.
+      new RegExp(`^(${the}|${count})( [a-z']+){2,} (is|are|isn't|aren't) `),
+      // Or at the end: *in the cloudless sky*, *has a blue hat*.
+      new RegExp(` ${the}( [a-z']+){2,}$`),
+      new RegExp(` (has|have)(?! (${the}|${count}) )( [a-z']+){2,}$`),
+      // A place that does not come right after *is*: *can kneel by the pond*.
+      /(?<! is| are|'s|'re|n't) (in|on|under|by|behind|beside|near|next|at|over|around|across|between|above|below|inside|outside) /,
+      // One that is as true the other way around: *the lamp is by the clock*.
+      / (by|beside|near|next) /,
+      // How something is done: *is happily singing*. Not *the jelly*.
+      new RegExp(`(?<!^${the}| ${the}) [a-z]+ly( |$)`),
+    ]
+    const couldMove = (text: string) => movable.some((shape) => shape.test(text.toLowerCase().replace(/[.,!?]/g, '')))
+    const caught = ['The unlocked chest is in the cave.', 'The kite is in the cloudless sky.', 'The cow can kneel by the pond.', 'Eight gold bells are in the box.', 'The elephant has a blue cup.', 'The elephant has blue cups.', 'The robot can fix the unplugged lamp.', 'The lamp is by the clock.', 'The pig is happily singing.']
+    expect(caught.filter((text) => !couldMove(text))).toEqual([])
+    expect(['The cat is on the mat.', 'The cook is making a cake.', 'Eight ducks are in the pond.', 'The dog has two bones.', 'The jelly is on the plate.'].filter(couldMove)).toEqual([])
+    const notLookedAt = allSentences.filter((sentence) => extraWords(sentence).length > 0 && couldMove(sentence.text) && !ordersLookedFor(sentence))
+    expect(notLookedAt.map(({ id, text }) => `${id}: ${text}`)).toEqual([])
+  })
+
+  // A capital in the middle of a sentence is wrong, so another order starts with the same word.
+  it('has other right orders with the same words, and the same capital first', () => {
+    const tokens = (text: string) => text.replace(/\.$/, '').split(' ')
+    const written = allSentences.flatMap((sentence) => otherOrders(sentence).map((order) => ({ sentence, order })))
+    expect(written.length).toBeGreaterThan(0)
+    for (const { sentence, order } of written) {
+      expect(extraWords(sentence), `${sentence.id} can be built`).not.toEqual([])
+      expect(order.text).toMatch(/\.$/)
+      expect(order.text).not.toBe(sentence.text)
+      expect(tokens(order.text)[0]).toBe(tokens(sentence.text)[0])
+      expect(tokens(order.text).sort()).toEqual(tokens(sentence.text).sort())
+      expect(order.words.map(({ text }) => text.toLowerCase())).toEqual(tokens(order.text.toLowerCase()))
+    }
   })
 
   // Run `npm test -- -u` after changing sentences, read the new list through, and give it to the owner.
@@ -117,5 +160,82 @@ describe('building a sentence', () => {
     expect(build.tiles[shownTile(build)!]).toBe('cat')
     expect(shownTile(place(build, 'mat'))).toBeUndefined()
     expect(build.tiles[shownTile(place(build, 'cat'))!]).toBe('is')
+  })
+})
+
+describe('a sentence with more than one right order', () => {
+  const chest = find('un-2')
+  const locked = { from: 'unlocked', to: 'locked' }
+  const startChest = () => startBuild(chest, locked, () => 0.5)
+  const putBack = (words: string, build = startChest()) => playBuild(place(build, words), { type: 'put back' })
+  const onBoard = (build: Build) => build.board.flatMap((tile) => (tile === undefined ? [] : [build.tiles[tile]])).join(' ')
+
+  const RIGHT = ['The unlocked chest is in the cave', 'The chest is unlocked in the cave', 'The chest in the cave is unlocked', 'The chest is in the cave unlocked']
+
+  it.each(RIGHT)('takes "%s"', (words) => {
+    const done = place(startChest(), words)
+    expect(done.phase).toBe('done')
+    expect(answerOfBuild(done, patternsIn)).toMatchObject({ sentence: 'un-2', answer: 'right', misread: [] })
+    // The voice and the finished sentence are what the child made.
+    expect(done.order.text).toBe(`${words}.`)
+    expect(done.order.words.map(({ text }) => text).join(' ')).toBe(words.toLowerCase())
+  })
+
+  it.each(['The cave is in the unlocked chest', 'The unlocked cave is in the chest', 'The chest is in the unlocked cave', 'The chest is locked in the cave'])('sends "%s" back', (words) =>
+    expect(place(startChest(), words).phase).toBe('wrong'))
+
+  const next = (build: Build) => ({ lit: build.tiles[shownTile(build) ?? -1], said: build.order.words[rightSoFar(build)]?.text })
+
+  it('keeps the start of the order the child was making, and goes on with that one', () => {
+    let build = putBack('The chest in the cave unlocked is')
+    expect(onBoard(build)).toBe('The chest in the cave')
+    build = putBack('unlocked is', build)
+    expect(next(build)).toEqual({ lit: 'is', said: 'is' })
+    const done = place(build, 'is unlocked')
+    expect(done.phase).toBe('done')
+    expect(answerOfBuild(done, patternsIn)).toMatchObject({ answer: 'missed' })
+  })
+
+  it('still goes on with that order after one of its words is taken back', () => {
+    let build = putBack('unlocked is', putBack('The chest in the cave unlocked is'))
+    build = playBuild(build, { type: 'take', place: 1 })
+    expect(next(build)).toEqual({ lit: 'chest', said: 'chest' })
+  })
+
+  it('sees a word misread anywhere in another order, and helps with that word', () => {
+    const bell = startBuild(find('old-4'), { from: 'bell', to: 'ball' }, () => 0.5)
+    const once = place(bell, 'The ball is gold on the box')
+    expect(answerOfBuild(once, (word) => [word])).toMatchObject({ answer: 'missed', misread: ['bell'] })
+    const twice = putBack('ball is gold on the box', playBuild(once, { type: 'put back' }))
+    expect(next(twice)).toEqual({ lit: 'bell', said: 'bell' })
+  })
+
+  it('counts the extra word as misread in every right order of every sentence', () => {
+    for (const sentence of allSentences) {
+      for (const order of otherOrders(sentence)) {
+        for (const extra of extraWords(sentence)) {
+          const words = order.text.replace('.', '').split(' ').map((word) => (word === extra.from ? extra.to : word)).join(' ')
+          const answer = answerOfBuild(place(startBuild(sentence, extra, () => 0.5), words), (word) => [word])
+          expect(answer, words).toMatchObject({ answer: 'missed', misread: [extra.from] })
+        }
+      }
+    }
+  })
+
+  it('is never handed over already in one of its right orders', () => {
+    const all = new Set(RIGHT.map((words) => `${words.toLowerCase()}.`))
+    // Every way that eight tiles can be mixed, once each.
+    for (let n = 0; n < 40320; n++) {
+      let left = n
+      let size = 8
+      const random = () => {
+        const pick = left % size
+        left = Math.floor(left / size)
+        return (pick + 0.5) / size--
+      }
+      const { tiles } = startBuild(chest, locked, random)
+      const inOrder = `${tiles.filter((tile) => tile !== 'locked').join(' ').toLowerCase()}.`
+      if (all.has(inOrder)) throw new Error(`handed over as ${inOrder}`)
+    }
   })
 })

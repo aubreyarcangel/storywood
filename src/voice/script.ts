@@ -1,5 +1,5 @@
 import { everySillyHalf } from '../activities/sentence/silly'
-import { buildLines } from '../content/building'
+import { buildLines, rightOrders } from '../content/building'
 import { letterCheckQuestions, letterStartLines } from '../content/letter-start'
 import { allLetterLessons, firstLetterLine, letterLines, type LetterLesson, lettersLive, soundOfLetter } from '../content/letters'
 import { beatLines, checkLines, lessonLines, line, mixLines, sentenceLines, splittingLines } from '../content/lines'
@@ -119,7 +119,7 @@ function saidIn({ patterns, sentences, stories, pieces }: Content): Speech[] {
       ...[...pattern.words, ...pattern.closeWords.sets.flatMap(({ word, others }) => [word, ...others])].flatMap(wordAndSounds),
     ]),
     ...sentences.flatMap((sentence) => [
-      sayLine(sentence.text),
+      ...rightOrders(sentence).map(({ text }) => sayLine(text)),
       ...sentence.words.flatMap(wordAndSounds),
       ...wordsToShow(sentence).map(({ line }) => sayLine(line)),
       ...sentence.trickyWords.flatMap(({ word }) => trickyAgain(word.text)),

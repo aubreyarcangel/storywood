@@ -1,6 +1,6 @@
 {
-  "approval": "approved",
-  "note": "For building a sentence from mixed-up word tiles. The voice says \"says\". A sentence is never built when it has a word from \"notWith\": some could be true of the picture in another order (the pig has a small hat, the small pig has a hat; the duck can play the drum loudly, the duck can loudly play the drum; the box is on the toy rug), and the others could be put in an unkind order (the cake ate the snake, the net has a dog), and *they* is never the extra word, because they has a kite is not English. Nor is it built when a word from \"heavy\" could go on top of an animal (the truck is on the duck). every-built-sentence.md lists what can be built.",
+  "approval": "draft",
+  "note": "For building a sentence from mixed-up word tiles. The voice says \"says\". A sentence is never built when it has a word from \"notWith\": some could be true of the picture in another order (the pig has a small hat, the small pig has a hat; the duck can play the drum loudly, the duck can loudly play the drum; the box is on the toy rug), and the others could be put in an unkind order (the cake ate the snake, the net has a dog), and *they* is never the extra word, because they has a kite is not English. Nor is it built when a word from \"heavy\" could go on top of an animal (the truck is on the duck). \"otherOrders\" holds, by sentence, the other orders that are good English and true of the picture. The child is told they are right, and sees and hears the order they made. A sentence whose words could move has an entry even when no other order is right. every-built-sentence.md lists what can be built.",
   "says": {
     "makeIt": "Make the sentence for this picture.",
     "lookAtPicture": "Look at the picture again."
@@ -16,5 +16,45 @@
     "house", "shed", "wall", "gate", "chest", "couch", "bench", "bed", "desk", "bunk", "trunk",
     "rock", "stone", "log", "block", "hill", "train", "truck", "bike", "sled", "slide",
     "van", "bus", "car", "cart", "wagon", "tractor", "ship", "plane", "airplane", "barn", "stage", "stairs", "ladder", "hutch"
-  ]
+  ],
+  "otherOrders": {
+    "The unzipped bag is on the bench.": ["The bag is unzipped on the bench.", "The bag on the bench is unzipped.", "The bag is on the bench unzipped."],
+    "The unlocked chest is in the cave.": ["The chest is unlocked in the cave.", "The chest in the cave is unlocked.", "The chest is in the cave unlocked."],
+    "The unwrapped gift is on the bed.": ["The gift is unwrapped on the bed.", "The gift on the bed is unwrapped.", "The gift is on the bed unwrapped."],
+    "The unfolded quilt is on the couch.": ["The quilt is unfolded on the couch.", "The quilt on the couch is unfolded.", "The quilt is on the couch unfolded."],
+    "The unplugged lamp is on the desk.": ["The lamp is unplugged on the desk.", "The lamp on the desk is unplugged.", "The lamp is on the desk unplugged."],
+    "The unrolled map is on the rug.": ["The map is unrolled on the rug.", "The map on the rug is unrolled.", "The map is on the rug unrolled.", "The map is on the unrolled rug."],
+    "The unlocked box is in the van.": ["The box is unlocked in the van.", "The box in the van is unlocked.", "The box is in the van unlocked.", "The box is in the unlocked van."],
+    "The blue kite is on the bench.": ["The kite is blue on the bench.", "The kite on the bench is blue."],
+    "The blue pencil is on the desk.": ["The pencil is blue on the desk.", "The pencil on the desk is blue."],
+    "The blue sleigh is on the snow.": ["The sleigh is blue on the snow.", "The sleigh on the snow is blue."],
+    "The gold coin is on the book.": ["The coin is gold on the book.", "The coin on the book is gold."],
+    "The gold bell is on the box.": ["The bell is gold on the box.", "The bell on the box is gold."],
+    "The gold leaf is on the path.": ["The leaf is gold on the path.", "The leaf on the path is gold."],
+    "The gold badge is in the box.": ["The badge is gold in the box.", "The badge in the box is gold."],
+    "The colorful kite is in the sky.": ["The kite is colorful in the sky.", "The kite in the sky is colorful."],
+    "The sleeveless shirt is on the bed.": ["The shirt is sleeveless on the bed.", "The shirt on the bed is sleeveless."],
+    "The cow can kneel by the pond.": ["The cow by the pond can kneel."],
+    "The kite is in the cloudless sky.": [],
+    "The dog can bark at the star.": [],
+    "The dog ran around the tree.": [],
+    "The mouse ran across the bridge.": [],
+    "The horse can neigh at the moon.": [],
+    "The owl has a gold ring.": [],
+    "The goat has a gold drum.": [],
+    "The fox has a gold bell.": [],
+    "The crow has a gold cup.": [],
+    "The newt has a blue suit.": [],
+    "The newt has a blue hat.": [],
+    "The horse has a blue tie.": [],
+    "The quilt has a blue patch.": [],
+    "The turtle has a purple hat.": [],
+    "The sailor has a silver ring.": [],
+    "The painter has a blue hat.": [],
+    "The moose has a blue comb.": [],
+    "The elephant has a gold trophy.": [],
+    "The rabbit can make the coin disappear.": [],
+    "The mouse has a fitness ball.": [],
+    "The polar bear has blue earmuffs.": []
+  }
 }
