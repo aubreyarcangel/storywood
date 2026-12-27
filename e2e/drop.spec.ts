@@ -171,3 +171,97 @@ test('a fast drop counts where the finger lifted, though the tile is still drawn
   await page.mouse.up()
   await expect(page.locator('.board')).toHaveAttribute('data-does', 'take')
 })
+
+/** Opens the first chain of magic e with a, cap, cape, tape, tap, and goes on to where the e comes off. */
+async function openTakingAway(page: Page) {
+  const voice = await giveVoice(page)
+  await page.addInitScript(() => {
+    const now = new Date()
+    const on = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+    const pattern = {
+      metOn: on, metBy: 'lesson', practicedOn: on, steps: 0, gapFrom: on, passedCheck: false, wantsPractice: false,
+      readings: [], misreadings: 0, place: { on, stepsDone: 1, chains: [0, 1] },
+    }
+    const record = { patterns: { a_e: pattern }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
+    localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children: [{ id: 'x', name: 'Ada', addedOn: on, record }], current: 'x' }))
+  })
+  await page.goto('/#/pattern/a_e')
+  for (const [letter, word] of [['e', 'tape'], ['t', 'tap']]) {
+    await page.getByRole('button', { name: letter!, exact: true }).click()
+    await expect.poll(async () => (await voice.spoken()).at(-1)).toBe(`Make ${word}.`)
+  }
+  await expect(board(page)).toHaveAccessibleName('tape')
+  await arrived(page)
+  return voice
+}
+
+const offPlace = (page: Page) => page.locator('[data-off]')
+const onBoard = (page: Page, letter: string) => board(page).getByRole('button', { name: letter, exact: true })
+const look = async (page: Page, name: string) => {
+  if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${test.info().project.name}-${name}.png` })
+}
+
+for (const way of ['drag', 'tap'] as const) {
+  test(`a letter of a word comes off by ${way}, and lies in the place that waited for it`, async ({ page }) => {
+    const voice = await openTakingAway(page)
+    await expect(offPlace(page)).toBeVisible()
+    await expect(offPlace(page)).toHaveText('')
+    await look(page, 'taking')
+    // Until the voice has said the word, which here it never does, the next screen does not come.
+    await voice.hold(true)
+    if (way === 'drag') await dragTo(page, onBoard(page, 'e'), await middle(offPlace(page)))
+    else await onBoard(page, 'e').click()
+    await expect(board(page)).toHaveAccessibleName('tap')
+    await expect(offPlace(page)).toHaveText('e')
+    await look(page, `taken-by-${way}`)
+  })
+}
+
+test('a wrong letter dragged off a word goes back to it', async ({ page }) => {
+  const voice = await openTakingAway(page)
+  await dragTo(page, onBoard(page, 'p'), await middle(offPlace(page)))
+  await expect(onBoard(page, 'p')).toHaveAttribute('data-wrong')
+  await expect(offPlace(page)).toHaveText('')
+  await expect(board(page)).toHaveAccessibleName('tape')
+  await expect.poll(voice.spoken).toContain('That one stays in the word.')
+  await voice.hold(true)
+  await onBoard(page, 'e').click()
+  await expect(board(page)).toHaveAccessibleName('tap')
+})
+
+/** The empty place is under the board, and nobody has to scroll to it. */
+async function placeFits(page: Page) {
+  await arrived(page)
+  const [place, on, screen] = [await boxOf(offPlace(page)), await boxOf(board(page)), page.viewportSize()!]
+  expect(place.y).toBeGreaterThanOrEqual(on.y + on.height)
+  expect(place.y + place.height).toBeLessThanOrEqual(screen.height)
+  expect(place.x).toBeGreaterThanOrEqual(0)
+  expect(place.x + place.width).toBeLessThanOrEqual(screen.width)
+}
+
+/** A phone on its side is the shortest screen. */
+async function placeFitsOnItsSide(page: Page, name: string) {
+  if (page.viewportSize()!.width > 600) return
+  await page.setViewportSize({ width: 667, height: 375 })
+  await placeFits(page)
+  await look(page, `${name}-side`)
+}
+
+test('where a word loses a letter, the place for it is on the screen', async ({ page }) => {
+  await openTakingAway(page)
+  await placeFits(page)
+  await placeFitsOnItsSide(page, 'taking')
+})
+
+// One letter, the longest ending, and two words that are squeezed into one.
+for (const id of ['a_e', 'ness', 'nt']) {
+  test(`in the lesson on ${id}, the place where letters come off to is lit and on the screen`, async ({ page }) => {
+    await giveVoice(page)
+    await page.goto(`/#/pattern/${id}`)
+    if (id !== 'nt') await page.locator('.tile[data-hinted]').click()
+    await expect(offPlace(page)).toHaveAttribute('data-next')
+    await placeFits(page)
+    await look(page, id)
+    await placeFitsOnItsSide(page, id)
+  })
+}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { lessonLines } from '../../content/lines'
 import type { Pattern, SqueezedWord, Squeezing, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
+import { OffPlace } from '../../ui/OffPlace'
 import { usePrompt } from '../../ui/usePrompt'
 import { useReady } from '../../ui/useReady'
 import { sayLine, sayWord, type Speech } from '../../voice/speech'
@@ -65,7 +66,9 @@ function SqueezeTurn({ squeezed, rule, onMade, onDone }: TurnProps) {
         <Says key="ask" speech={[...from.map(sayWord), sayLine(ask)]} answered={false} onHeard={() => setHeard(true)} />
       )}
       <SqueezeBoard squeezed={squeezed} made={made} wrong={wrong} heard={heard} hinted={heard} onChoose={choose} />
-      <div className="tray" />
+      <div className="tray">
+        <OffPlace holds={made ? squeezed.out : undefined} room={squeezed.out} next={heard && !made} />
+      </div>
     </div>
   )
 }

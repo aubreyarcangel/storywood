@@ -3,6 +3,7 @@ import { line } from '../../content/lines'
 import type { Make, Pattern, Word } from '../../content/types'
 import { partsTaught } from '../../content/uses'
 import { HearButton } from '../../ui/HearButton'
+import { OffPlace } from '../../ui/OffPlace'
 import { Tile } from '../../ui/Tile'
 import { usePrompt } from '../../ui/usePrompt'
 import { useReady } from '../../ui/useReady'
@@ -96,7 +97,10 @@ function TurnScreen({ turn: { make, does, says }, lit, onDone }: { turn: Turn; l
         {onlyListens && places.slice(at, end).map(letterAt)}
         {places.slice(end).map(letterAt)}
       </div>
-      <div className="tray">{does === 'put' && tile}</div>
+      <div className="tray">
+        {does === 'put' && tile}
+        {does === 'take' && <OffPlace room={letters} next={heard} />}
+      </div>
     </div>
   )
 }
