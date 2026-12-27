@@ -2,7 +2,7 @@ import type { Grade } from '../content/types'
 import type { Catalog } from './catalog'
 import { dayOf, type Day } from './day'
 import { mergeRecords } from './merge'
-import { addToRecord, emptyRecord, withParts, type ReadingRecord, type RecordEvent } from './record'
+import { addToRecord, areLettersOn, emptyRecord, withParts, type ReadingRecord, type RecordEvent } from './record'
 import { readFile, settleDays, writeFile, type Child, type FileProblem, type SavedFile } from './saved-file'
 
 const KEY = 'storywood'
@@ -37,7 +37,7 @@ export interface Saving {
   /** Cannot be undone without a backup. Ask a grown-up first. */
   removeChild(id: string): void
   chooseChild(id: string): void
-  /** Which grades the current child's wood shows. Undefined shows every grade. */
+  /** Which grades the current child's wood shows. Undefined shows every grade, and none shows the letter garden by itself, while the letters are on. */
   showGrades(grades: readonly Grade[] | undefined): void
   /** Which grades the list of reading sheets shows. It leaves every child's wood as it is. */
   showSheetGrades(grades: readonly Grade[] | undefined): void
@@ -149,9 +149,16 @@ export function openSaving({
     children: from.children.map((c) => ({ ...c, record: settleDays(c.record, today()) })),
   })
 
-  /** The same file when no child has anything to add. */
+  /** With the letters off, a child with no grade on would have nothing to see. They get every grade, like a new child. */
+  function withAWood(c: Child): Child {
+    if (c.grades?.length !== 0 || areLettersOn(c.record)) return c
+    const { grades: _none, ...child } = c
+    return child
+  }
+
+  /** Adds what the record can now tell, and the grades a child must have. The same file when there is nothing to add. */
   function countParts(from: SavedFile): SavedFile {
-    const children = from.children.map((c) => {
+    const children = from.children.map(withAWood).map((c) => {
       const record = withParts(c.record, catalog, today())
       return record === c.record ? c : { ...c, record }
     })
@@ -160,7 +167,7 @@ export function openSaving({
 
   const editChild = (id: string, edit: (child: Child) => Child) =>
     change((f) => {
-      const children = f.children.map((c) => (c.id === id ? edit(c) : c))
+      const children = f.children.map((c) => (c.id === id ? withAWood(edit(c)) : c))
       return children.some((c, i) => c !== f.children[i]) ? { ...f, children } : f
     })
 

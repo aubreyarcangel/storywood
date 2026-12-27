@@ -13,15 +13,16 @@ interface GradeButtonsProps {
   letters?: { button: string; name: string; on: boolean; onTap: () => void } | undefined
 }
 
-/** Sits over the wood, and above the list of reading sheets: a wooden tile for each grade, on or off. The last one on wobbles and stays on. */
+/** Sits over the wood, and above the list of reading sheets: a wooden tile for each grade, on or off. The last one on, letters or grade, wobbles and stays on. */
 export function GradeButtons({ patterns, chosen, onChoose, letters }: GradeButtonsProps) {
-  const [wobbling, setWobbling] = useState<Grade>()
+  const [wobbling, setWobbling] = useState<Grade | 'letters'>()
   const grades = gradesIn(patterns)
   if (grades.length < 2) return null
-  const on = gradesOn(patterns, chosen)
+  const on = gradesOn(patterns, chosen, letters?.on)
+  const onlyLetters = on.length === 0
 
   function tap(grade: Grade) {
-    const next = tapGrade(patterns, chosen, grade)
+    const next = tapGrade(patterns, chosen, grade, letters?.on)
     if (next === 'last one') setWobbling(grade)
     else onChoose(next)
   }
@@ -30,7 +31,15 @@ export function GradeButtons({ patterns, chosen, onChoose, letters }: GradeButto
     <div className="grade-buttons" role="group" aria-label={gradeLines.choose}>
       {letters && (
         // The second tap of a double tap would turn it off again.
-        <button type="button" aria-label={letters.name} aria-pressed={letters.on} data-showing={letters.on} onClick={letters.onTap}>
+        <button
+          type="button"
+          aria-label={letters.name}
+          aria-pressed={letters.on}
+          data-showing={letters.on}
+          className={wobbling === 'letters' ? 'wobble' : undefined}
+          onAnimationEnd={() => setWobbling(undefined)}
+          onClick={onlyLetters ? () => setWobbling('letters') : letters.onTap}
+        >
           {letters.button}
         </button>
       )}
@@ -40,6 +49,8 @@ export function GradeButtons({ patterns, chosen, onChoose, letters }: GradeButto
           key={grade}
           aria-label={gradeLines[grade].name}
           aria-pressed={on.includes(grade)}
+          // Turning the last grade off, or the first one on, changes the screen. The second tap of a double tap would change it back.
+          data-showing={!onlyLetters}
           className={wobbling === grade ? 'wobble' : undefined}
           onAnimationEnd={() => setWobbling(undefined)}
           onClick={() => tap(grade)}

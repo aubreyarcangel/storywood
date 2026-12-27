@@ -19,16 +19,18 @@ interface ReadingSheetsProps {
   grades: readonly Grade[] | undefined
   onGrades: (grades: readonly Grade[] | undefined) => void
   onGo: (route: Route) => void
+  /** What the way out says, if not the wood. */
+  back?: string | undefined
 }
 
 /** The list of reading sheets, or one of them with its Print button. For a grown-up. */
-export function ReadingSheets({ id, grades, onGrades, onGo }: ReadingSheetsProps) {
+export function ReadingSheets({ id, grades, onGrades, onGo, back }: ReadingSheetsProps) {
   const sheet = useMemo(() => sheetCalled(id), [id])
   // The button that led here may have been far down its page, and the grade buttons and Print are at the top of these.
   useLayoutEffect(() => void scrollTo(0, 0), [id])
   return (
     <main className="screen sheets">
-      <BackToWood onLeave={() => onGo({ place: 'wood' })} />
+      <BackToWood onLeave={() => onGo({ place: 'wood' })} name={back} />
       {id !== undefined && sheet ? <OneSheet key={id} id={id} sheet={sheet} onGo={onGo} /> : <AllSheets grades={grades} onGrades={onGrades} onGo={onGo} />}
     </main>
   )
@@ -39,7 +41,7 @@ function sheetCalled(id: string | undefined): ReadingSheet | undefined {
   return pattern ? sheetFor(pattern) : mixedSheets.find((one) => one.id === id)?.sheet
 }
 
-function AllSheets({ grades, onGrades, onGo }: Omit<ReadingSheetsProps, 'id'>) {
+function AllSheets({ grades, onGrades, onGo }: Omit<ReadingSheetsProps, 'id' | 'back'>) {
   const on = gradesOn(patterns, grades)
   const shows = ({ grade }: { grade: Grade }) => on.includes(grade)
   const mixed = mixedSheets.filter(shows)

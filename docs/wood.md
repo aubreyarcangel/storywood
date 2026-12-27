@@ -69,7 +69,7 @@ that summarizes pages). That is why nothing announces them.
 ## Choosing grades
 
 Buttons at the top left of the whole wood, one for each grade: K, 1st and 2nd. The idea is Spell Book's, and the owner asked for it. Each turns its
-grade on or off, all are on to begin with, and the last one on wobbles and stays. The choice is kept for each child.
+grade on or off, all are on to begin with, and the last button on, a grade or *abc*, wobbles and stays. The choice is kept for each child.
 
 - A green check mark means a grade shows. A dark button with an empty circle means it is hidden. Hidden grades used to have a bright gold edge, and the
   owner could not tell which were on, so they have none now. The owner chose check marks over words, switches and one grade at a time on 2026-12-25.
@@ -77,8 +77,10 @@ grade on or off, all are on to begin with, and the last one on wobbles and stays
 - Only nests of the chosen grades show. A clearing with none left gives way to trees, and comes back with its creatures as they were.
 - The pointer suggests only patterns and sentences that show. A check on a hidden pattern waits until its grade is on again.
 - When a pattern's own sentences are read, its pond goes on to any the child is ready for, also from a hidden grade. They have met those patterns, so it is practice.
-- Restoring a backup keeps the choice a child already has on this device.
-- The treehouse always shows, because a story mixes patterns from several grades.
+- While *abc* is on, every grade can be off. Then the letter garden is there in place of the wood, with the same buttons over it
+  (`docs/letter-lessons.md`). The owner asked for this on 2026-12-26. Before, one grade always had to stay on, a rule from before there were letters.
+- Restoring a backup keeps the choice a child already has on this device. If they saw only letters, and the backup turns the letters off, every grade shows.
+- The treehouse always shows in the wood, because a story mixes patterns from several grades.
 - Each pattern's grade is in its file in `content/patterns/`, from the approved list in `docs/pattern-order.md`. It says around when schools
   teach the pattern, not what a child in that grade should know.
 

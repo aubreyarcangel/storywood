@@ -21,14 +21,16 @@ interface GardenProps {
   childId: string
   record: ReadingRecord
   today: Day
+  /** Goes to the wood. There is no arch without it. */
+  onWood?: (() => void) | undefined
   onGo: (route: Route) => void
 }
 
 /** What the first tap on a nest says. */
 const soundsIn = (letters: readonly string[]) => letters.map((letter) => saySound(soundOfLetter(letter)))
 
-/** The letter garden: a nest for every two letters, and the arch to the wood. The first tap on a nest says its letters' sounds, and the next one opens it. */
-export function Garden({ childId, record, today, onGo }: GardenProps) {
+/** The letter garden: a nest for every two letters, and the arch to the wood when there is a wood to go to. The first tap on a nest says its letters' sounds, and the next one opens it. */
+export function Garden({ childId, record, today, onWood, onGo }: GardenProps) {
   const width = useWidth()
   // What stands over the garden at the top is sized in pixels. The arch has the place that a pond has in a clearing.
   const top = (WAY_OUT_REACHES * HEIGHT) / innerHeight
@@ -80,9 +82,11 @@ export function Garden({ childId, record, today, onGo }: GardenProps) {
             </Tap>
           )
         })}
-        <Tap name={buttons.wood} x={archAt.x} y={archAt.y} size={archSize} onTap={() => onGo({ place: 'wood' })}>
-          <ArchArt />
-        </Tap>
+        {onWood && (
+          <Tap name={buttons.wood} x={archAt.x} y={archAt.y} size={archSize} onTap={onWood}>
+            <ArchArt />
+          </Tap>
+        )}
       </svg>
       {/* A nest that is chosen has an arrow of its own. */}
       {at && <Pointer key={target} screen={`${childId}/letter-garden`} target={target} at={at} width={width} hidden={next !== undefined && chosen === next.id} />}

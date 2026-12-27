@@ -11,6 +11,7 @@ export {
   hasMet,
   hasPassed,
   hasPlayedLetters,
+  areLettersOn,
   inLetterGarden,
   isHard,
   isPatternHard,
