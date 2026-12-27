@@ -7,10 +7,15 @@ const tag = (name: string) => html.match(new RegExp(`<meta (?:property|name)="${
 
 describe('a shared link', () => {
   it('shows the title and description the owner chose', () => {
-    expect(tag('og:title')).toBe('Storywood: a phonics and reading app for children')
+    expect(tag('og:title')).toBe('Phonics and reading for pre-K to 2nd grade')
     expect(tag('og:description')).toBe(
       'Short lessons teach one letter pattern at a time. Then children read sentences and stories about the animals of the wood. For pre-K to 2nd grade.',
     )
+  })
+
+  // Messages drops the site's name from the front of the title, and what is left would start in the middle of a sentence.
+  it('has a title that does not start with the name of the site', () => {
+    expect(tag('og:title')!.startsWith(tag('og:site_name')!)).toBe(false)
   })
 
   // Apps that show links do not run the page, and most ignore an address that leaves out the site.

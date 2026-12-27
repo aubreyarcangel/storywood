@@ -35,7 +35,7 @@
 }
 
 /* Room for the color behind each letter as it is sounded out. */
-.question:has(.picture-card) .end-word {
+:is(.question:has(.picture-card) .end-word, .end-word.together) {
   padding-block: 0;
   line-height: 1.7;
 }
@@ -94,6 +94,20 @@
   line-height: 0.88;
 }
 
+/* A small m or w only just fits its card, and a big W is wider still. */
+@media (min-height: 36.01rem) {
+  .meet-letter .letter-card[data-wide] {
+    place-items: end center;
+    /* Down to the line that the other letters stand on. */
+    padding-bottom: calc(min(48vh, 56vw, 24rem) * 0.135 - 0.09em);
+    font-size: min(46vh, 43vw, 20.5rem);
+  }
+
+  .meet-letter.big-letter .letter-card[data-wide] {
+    font-size: min(46vh, 37vw, 17.5rem);
+  }
+}
+
 /* A phone on its side is short. Everything must show at once. */
 @media (max-height: 36rem) {
   .meet-letter {
@@ -122,6 +136,16 @@
     font-size: calc(var(--high) * 0.92);
   }
 
+  .meet-letter .letter-card[data-wide] {
+    place-items: end center;
+    padding-bottom: calc(var(--high) * 0.15 - 0.09em);
+    font-size: min(var(--high) * 0.92, 43vw);
+  }
+
+  .meet-letter.big-letter .letter-card[data-wide] {
+    font-size: min(var(--high) * 0.92, 37vw);
+  }
+
   .meet-letter .letter-card[data-low] {
     font-size: calc(var(--high) * 0.82);
   }
@@ -136,12 +160,18 @@
     --high: 34vh;
   }
 
-  .meet-letter + .next-place {
-    min-height: 0;
+  /* Kept from the start, so that nothing moves when the way on shows. */
+  :is(.meet-letter, .together, .read-words[data-slowly]) + .next-place {
+    min-height: 4rem;
   }
 
-  .meet-letter + .next-place .next-button {
+  :is(.meet-letter, .together, .read-words[data-slowly]) + .next-place .next-button {
     min-height: 3.5rem;
+  }
+
+  .end-word.together {
+    margin-block: 0.4rem;
+    font-size: 3.5rem;
   }
 
   .question:has(.letters-met) .done {

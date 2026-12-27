@@ -2,9 +2,10 @@ import { readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { pictureNames } from '../activities/story/pictures'
 import { patternFiles as patterns } from './pattern-files'
+import { allPatterns } from './patterns'
 import { patternsIn, spelled, trickyWord } from './spellings'
 import { allStories } from './stories'
-import { storiesFor, tokens, wordsIn } from './story'
+import { gradeOf, storiesFor, tokens, wordsIn } from './story'
 import { partsTaught, type Spellings } from './uses'
 
 /** A reminder, not a filter: the rule is in content/README.md, and a person has to read for it. */
@@ -24,6 +25,21 @@ it('is left out until every pattern it uses is live', () => {
   const taught = patterns.filter(({ id }) => story.patterns.includes(id))
   expect(storiesFor([story], taught)).toEqual([story])
   for (const missing of story.patterns) expect(storiesFor([story], taught.filter(({ id }) => id !== missing)), missing).toEqual([])
+})
+
+it('goes with the latest grade of its patterns, not counting *ou, ow*', () => {
+  const grade = (id: string) => gradeOf(allStories.find((story) => story.id === id)!, allPatterns)
+  expect(grade('hop-in')).toBe('K')
+  expect(grade('the-cake')).toBe('1')
+  // *Ou, ow* is for second grade, and is all this one has from there. It is taught sixth on purpose.
+  expect(grade('the-loud-cave')).toBe('1')
+  expect(grade('goose-on-the-roof')).toBe('2')
+})
+
+// Counting *ou, ow* put nearly every story in second grade, and then the grade buttons in the treehouse were hardly any use.
+it('has no grade that holds nearly every story', () => {
+  const grades = allStories.map((story) => gradeOf(story, allPatterns))
+  for (const one of new Set(grades)) expect(grades.filter((grade) => grade === one).length, one).toBeLessThan((allStories.length * 2) / 3)
 })
 
 /** The places in a word that one pattern teaches. */

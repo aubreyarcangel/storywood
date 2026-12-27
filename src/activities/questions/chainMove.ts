@@ -34,9 +34,17 @@ export function textMove(from: string, to: string): ChainMove {
   return { at: start, out: from.length - start - end, letters: to.slice(start, to.length - end) }
 }
 
-/** Whether taking the letter at `place` makes the word. Either e of *meet* makes *met*, and any letter of a whole ending will do. */
-export function takesAway(from: Word, to: Word, place: number): boolean {
+/** The letters of a word that can each be taken off, with where each starts. A whole ending comes off in one move, so its letters stay together. */
+export function comeOff(from: Word, to: Word): { place: number; letters: string }[] {
   const { at, out } = chainMove(from, to)
+  return [...from.text].flatMap((letter, place) => {
+    if (place > at && place < at + out) return []
+    return [{ place, letters: place === at ? from.text.slice(at, at + out) : letter }]
+  })
+}
+
+/** Whether taking off what starts at `place` makes the word. Either e of *meet* makes *met*. */
+export function takesAway(from: Word, to: Word, place: number): boolean {
   const without = from.text.slice(0, place) + from.text.slice(place + 1)
-  return without === to.text || (place >= at && place < at + out)
+  return without === to.text || place === chainMove(from, to).at
 }

@@ -1,18 +1,23 @@
 import { useState } from 'react'
+import { aloudIn, aloudLines } from '../../content/letter-aloud'
 import { buttons, line } from '../../content/lines'
 import { type LetterLesson, letterLines, soundOfLetter } from '../../content/letters'
+import type { Word } from '../../content/types'
 import { AgainIcon } from '../../ui/icons'
 import { StepsScreen } from '../../ui/StepsScreen'
 import { usePrompt } from '../../ui/usePrompt'
 import { sayLine, saySound } from '../../voice/speech'
 import { EachInTurn, EachQuestion } from '../questions/inTurn'
+import { ReadStep } from '../questions/ReadStep'
 import type { QuestionProps } from '../questions/types'
 import type { ActivityProps } from '../types'
+import { BigLetterStep } from './BigLetterStep'
 import { FillStep } from './FillStep'
 import { FirstLetterQuestion, LetterQuestion } from './LetterQuestion'
 import './letters.css'
 import { MeetStep } from './MeetStep'
 import { olderLetters } from './olderLetters'
+import { TogetherStep } from './TogetherStep'
 import { PictureQuestion } from './PictureQuestion'
 
 interface Props extends Pick<ActivityProps, 'record' | 'report' | 'onLeave'> {
@@ -46,21 +51,30 @@ function Sitting({ lesson, record, report, back, onLeave, onAgain }: Props & { o
 }
 
 type Step =
-  | { kind: 'meet'; letter: LetterLesson['letters'][number] }
+  | { kind: 'meet'; letter: LetterLesson['letters'][number]; aloud: boolean }
+  | { kind: 'big'; letters: readonly string[] }
+  | { kind: 'together'; word: Word }
+  | { kind: 'alone'; words: readonly Word[] }
   | { kind: 'find'; items: LetterLesson['find'] }
   | { kind: 'firsts'; items: LetterLesson['firsts'] }
   | { kind: 'makes'; items: LetterLesson['makes'] }
   | { kind: 'read'; items: LetterLesson['read'] }
 
 /** The first lesson has nothing to look back at, and nothing to read yet. */
-const stepsOf = ({ letters, lookBack, find, firsts, makes, read }: LetterLesson, older: LetterLesson['find']): Step[] => [
-  ...(lookBack.length > 0 ? [{ kind: 'find', items: [...lookBack, ...older] } as const] : []),
-  ...letters.map((letter): Step => ({ kind: 'meet', letter })),
-  { kind: 'find', items: find },
-  { kind: 'firsts', items: firsts },
-  { kind: 'makes', items: makes },
-  ...(read.length > 0 ? [{ kind: 'read', items: read } as const] : []),
-]
+function stepsOf({ id, letters, lookBack, find, firsts, makes, read }: LetterLesson, older: LetterLesson['find']): Step[] {
+  const aloud = aloudIn(id)
+  return [
+    ...(lookBack.length > 0 ? [{ kind: 'find', items: [...lookBack, ...older] } as const] : []),
+    ...letters.map((letter): Step => ({ kind: 'meet', letter, aloud: aloud !== undefined })),
+    { kind: 'find', items: find },
+    ...(aloud ? [{ kind: 'big', letters: letters.map(({ letter }) => letter) } as const] : []),
+    { kind: 'firsts', items: firsts },
+    { kind: 'makes', items: makes },
+    ...(aloud ? [{ kind: 'together', word: aloud.together } as const] : []),
+    ...(aloud && aloud.alone.length > 0 ? [{ kind: 'alone', words: aloud.alone } as const] : []),
+    ...(read.length > 0 ? [{ kind: 'read', items: read } as const] : []),
+  ]
+}
 
 function StepScreen({ step, report, onDone }: { step: Step; report: Props['report']; onDone: () => void }) {
   const keeping = (question: QuestionProps, letter: string): QuestionProps => ({
@@ -72,7 +86,17 @@ function StepScreen({ step, report, onDone }: { step: Step; report: Props['repor
   })
   switch (step.kind) {
     case 'meet':
-      return <MeetStep letter={step.letter} onDone={onDone} />
+      return <MeetStep letter={step.letter} aloud={step.aloud} onDone={onDone} />
+    case 'big':
+      return (
+        <EachInTurn items={step.letters} onDone={onDone}>
+          {(letter, next) => <BigLetterStep letter={letter} onDone={next} />}
+        </EachInTurn>
+      )
+    case 'together':
+      return <TogetherStep word={step.word} onDone={onDone} />
+    case 'alone':
+      return <ReadStep words={step.words} slowly instruction={aloudLines.readAlone} onDone={onDone} />
     case 'find':
       return (
         <EachQuestion items={step.items} onDone={onDone}>

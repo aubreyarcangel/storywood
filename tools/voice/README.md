@@ -54,7 +54,8 @@ The first run downloads the model (about 340 MB).
 - **Silly sentences** are recorded in two halves, "The cat is in" and "the van.", because whole there are 1,600.
 - **What fails by itself.** `npm run check`: anything the live site says that has no recording, a recording that nothing says any more, a word with two ways to say it, such as *read*, that has none chosen in
   `pronounce.json`, and an s that runs into "has". `record.py`: a sound written out in `pronounce.json` that would not be said, and a
-  lone p, t or k with a vowel after it. `record.py list.tsv --check`: a recording that is not made the way the tables say now.
+  lone p, t or k with a vowel after it. It also stops on a list with fewer than nine tenths of the recordings there are now, because it
+  deletes what is not on the list. `record.py list.tsv --check`: a recording that is not made the way the tables say now.
   `npm run e2e`: a word or line that a play-through reaches and that has no recording, on the list or not.
 - **What may wait.** While a pattern, sentence or story is a draft, waits for its pictures, or comes after a pattern that is not
   ready, what only it says may have no recording yet. `npm run check` fails as soon as the live

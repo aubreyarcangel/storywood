@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { lessonLines, line } from '../../content/lines'
 import type { SqueezedWord, Squeezing } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
+import { OffPlace } from '../../ui/OffPlace'
 import { usePrompt } from '../../ui/usePrompt'
 import { useReady } from '../../ui/useReady'
 import { sayLine, sayWord } from '../../voice/speech'
@@ -45,7 +46,9 @@ export function SqueezeQuestion({ squeezed, squeezing, onAnswer, onSolved, onDon
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} disabled={made} />
       <SqueezeBoard ref={board} squeezed={squeezed} made={made} wrong={wrong} heard={heard} hinted={wrong.length >= helpAfter} onChoose={(place) => void choose(place)} />
-      <div className="tray" />
+      <div className="tray">
+        <OffPlace holds={made ? squeezed.out : undefined} />
+      </div>
     </div>
   )
 }

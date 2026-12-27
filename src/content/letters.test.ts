@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { NEVER_SPELLED, wrongWith, wrongWithTry } from '../../content/kind-words.mjs'
 import garden from '../../content/garden-lines.json'
 import pieces from '../../content/pieces.json'
+import { allAloud } from './letter-aloud'
 import { allLetterLessons, firstLetterLine, type LetterLesson, soundOfLetter } from './letters'
 import { notNeighbors } from './made-words'
 
@@ -139,4 +140,31 @@ describe.each(allLetterLessons)('the letter lesson $id', ({ id, letters, lookBac
       expect(existsSync(`src/activities/pieces/pictures/${text}.webp`), text).toBe(true)
     }
   })
+})
+
+it('has something to say out loud in every lesson', () => {
+  expect([...allAloud.keys()].sort()).toEqual(allLetterLessons.map(({ id }) => id).sort())
+})
+
+// The words come before the last one to read, which must still be new, and a row is read across.
+it.each([...allAloud])('has words to say out loud in %s that the child can read, in an order that says nothing unkind', (id, { together, alone }) => {
+  const place = allLetterLessons.findIndex((one) => one.id === id)
+  const { makes, read } = allLetterLessons[place]!
+  const known = allLetterLessons.slice(0, place + 1).flatMap(lettersOf)
+  const words = [together, ...alone]
+  for (const { text, parts } of words) {
+    expect([...text].filter((letter) => !known.includes(letter)), text).toEqual([])
+    expect(parts.map(({ sound }) => sound)).toEqual([...text].map(soundOfLetter))
+    expect(read.map(({ word }) => word.text)).not.toContain(text)
+    expect(text, 'Two consonants together come much later.').not.toMatch(/[^aeiou]{2}/)
+  }
+  expect(alone.map(({ text }) => text), 'A child who has just heard a word can say it from memory.').not.toContain(together.text)
+  // The first lesson has only "am", which the voice has just said.
+  expect(alone.length).toBe(place === 0 ? 0 : 2)
+  const made = makes.map(({ word }) => word.text)
+  expect(alone.map(({ text }) => text).filter((text) => made.includes(text) && !(id === 's-t' && text === 'at'))).toEqual([])
+  const row = alone.map(({ text }) => text)
+  expect(new Set(row).size).toBe(row.length)
+  expect(inARow([made.at(-1)!, together.text, ...row, ...read.flatMap(({ pictures }) => pictures.map(({ text }) => text))]).filter((pair) => NOT_NEIGHBORS.has(sorted(pair)))).toEqual([])
+  expect([row.join(''), [...row].reverse().join('')].filter((made) => wrongWith(made))).toEqual([])
 })
