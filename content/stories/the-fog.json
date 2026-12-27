@@ -1,0 +1,20 @@
+{
+  "id": "the-fog",
+  "title": "The Fog",
+  "approval": "draft",
+  "source": "Written for Storywood, so that a child can read a whole story after the lesson on short o, before the rest of the short vowels. Every word but *the*, *a* and *is* is sounded out with short a, short i or short o.",
+  "patterns": ["short-a", "short-i", "short-o"],
+  "trickyWords": ["the", "a", "is"],
+  "pages": [
+    { "text": "The dog sat on a log.", "picture": "A happy dog sits on a long log at the edge of the wood" },
+    { "text": "The fog got on the log. The fog got on the dog!", "picture": "Soft white fog drifts over the log and up to the dog's chest. The dog smiles" },
+    { "text": "Hop, hop, hop! Is it a big fox?", "picture": "A soft, pale shape with pointed ears hops along in the fog, too misty to make out. The dog looks at it with a curious smile" },
+    { "text": "It is not a fox. It is a cat on a pig!", "picture": "The fog gets thin. The shape was a cat sitting on top of a pig, both of them happy" },
+    { "text": "Hop on, pig! Hop on, cat! It is a big log!", "picture": "The fog is gone. The dog, the pig and the cat sit side by side on the log" }
+  ],
+  "questions": [
+    { "ask": "What did the dog think it was?", "answer": "fox", "wrong": ["rat", "bat", "dog"] },
+    { "ask": "Who was hopping in the fog?", "answer": "pig", "wrong": ["dog", "fox", "rat"] },
+    { "ask": "Who was on the pig?", "answer": "cat", "wrong": ["dog", "rat", "bat"] }
+  ]
+}

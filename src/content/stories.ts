@@ -20,6 +20,7 @@ import theBigTrade from '../../content/stories/the-big-trade.json'
 import theCake from '../../content/stories/the-cake.json'
 import theColorfulBoat from '../../content/stories/the-colorful-boat.json'
 import theHatRan from '../../content/stories/the-hat-ran.json'
+import theFog from '../../content/stories/the-fog.json'
 import theLongLongScarf from '../../content/stories/the-long-long-scarf.json'
 import theLongString from '../../content/stories/the-long-string.json'
 import theLoudCave from '../../content/stories/the-loud-cave.json'
@@ -44,6 +45,7 @@ import type { Story } from './story'
 /** Every story written so far, drafts too, with the easiest first. */
 export const allStories = [
   theHatRan,
+  theFog,
   gotYou,
   hopIn,
   theCake,

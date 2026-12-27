@@ -137,3 +137,7 @@ Landscape 1536 x 1024, 3:2. Warm funny photograph of a handmade miniature set fo
 ## The Hat Ran
 
 Put together with code from our own cut-outs (cat, rat, bat, hat, fan) on the lawn of `a-box-for-hen-3.png`. FLUX.2 klein 4B emptied the lawn and drew the new poses from those cut-outs: the cat running and looking up, the rat with the fan, and the sleeping faces. Pages 3 and 4 were smoothed by it as a whole.
+
+## The Fog
+
+Put together with code from our own cut-outs (dog, pig, cat, log). FLUX.2 klein 4B drew the long log and the dog looking to the side from those cut-outs, and the meadow from the lawn of *The Hat Ran*. The fog, and the shape in it on page 3, are drawn with code from page 4's pig and cat.
