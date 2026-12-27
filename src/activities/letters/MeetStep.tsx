@@ -34,7 +34,7 @@ export function MeetStep({ letter: { letter, picture, line }, aloud, onDone }: {
         <div className="word-card">
           <img src={pictures[`./pictures/${picture}.webp`]} alt="" data-tall={tall} data-low={low} />
         </div>
-        <button type="button" className="word-card letter-card reading" data-low={low} aria-disabled={!heard} onClick={() => heard && void say(saySound(soundOfLetter(letter)))}>
+        <button type="button" className="word-card letter-card reading" data-low={low} data-wide={/[mw]/.test(letter) || undefined} aria-disabled={!heard} onClick={() => heard && void say(saySound(soundOfLetter(letter)))}>
           {letter}
           {aloud && heard && <Outline ms={YOUR_TURN_MS} />}
         </button>

@@ -94,6 +94,20 @@
   line-height: 0.88;
 }
 
+/* A small m or w only just fits its card, and a big W is wider still. */
+@media (min-height: 36.01rem) {
+  .meet-letter .letter-card[data-wide] {
+    place-items: end center;
+    /* Down to the line that the other letters stand on. */
+    padding-bottom: calc(min(48vh, 56vw, 24rem) * 0.135 - 0.09em);
+    font-size: min(46vh, 43vw, 20.5rem);
+  }
+
+  .meet-letter.big-letter .letter-card[data-wide] {
+    font-size: min(46vh, 37vw, 17.5rem);
+  }
+}
+
 /* Larger than in the later lessons, for a child who is only starting to read. */
 .read-words[data-slowly] .read-word {
   font-size: clamp(3rem, min(11vw, 17vh), 6.5rem);
@@ -125,6 +139,14 @@
 
   .meet-letter .letter-card {
     font-size: calc(var(--high) * 0.92);
+  }
+
+  .meet-letter .letter-card[data-wide] {
+    font-size: min(var(--high) * 0.92, 43vw);
+  }
+
+  .meet-letter.big-letter .letter-card[data-wide] {
+    font-size: min(var(--high) * 0.92, 37vw);
   }
 
   .meet-letter .letter-card[data-low] {

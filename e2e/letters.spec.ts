@@ -137,6 +137,18 @@ test('a child plays the lesson on s and t to the end', async ({ page }, info) =>
   await expect(page.getByRole('img', { name: '0 of 10 steps done' })).toBeVisible()
 })
 
+/** Letters that stand out past the sides of their cards. */
+function outOfTheirCards(page: Page) {
+  return page.locator('.letter-card').evaluateAll((cards) =>
+    cards.filter((card) => {
+      const text = document.createRange()
+      text.selectNodeContents(card.firstChild!)
+      const [letter, around] = [text.getBoundingClientRect(), card.getBoundingClientRect()]
+      return letter.left < around.left || letter.right > around.right
+    }).map((card) => card.textContent),
+  )
+}
+
 for (const { id, letters } of LESSONS.filter((one) => one.id !== 's-t')) {
   test(`the lesson on ${letters.map(({ letter }) => letter).join(' and ')} fits, and plays to the end`, async ({ page }, info) => {
     const problems: string[] = []
@@ -148,6 +160,8 @@ for (const { id, letters } of LESSONS.filter((one) => one.id !== 's-t')) {
         if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-${id}-${name}.png` })
         const over = await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight])
         expect(Math.max(...over), `${name} does not fit`).toBeLessThanOrEqual(0)
+        const out = await outOfTheirCards(page)
+        expect(out, `${name} has a letter that stands out of its card`).toEqual([])
       },
     })
     expect(problems).toEqual([])
@@ -306,6 +320,13 @@ test('a child who taps everything twice gets through the lesson on s and t', asy
   await page.goto('/#/letters/s-t')
   await playLetters(page, voice.spoken)
   await twice.hitNothingNew()
+})
+
+test('the widest letter stays on its card on a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 553 })
+  const voice = await giveVoice(page)
+  await page.goto('/#/letters/j-w')
+  await playLetters(page, voice.spoken, { look: async (name) => expect(await outOfTheirCards(page), name).toEqual([]) })
 })
 
 test('no letter can be chosen until the child has heard which one', async ({ page }) => {

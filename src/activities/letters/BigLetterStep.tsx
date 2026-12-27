@@ -15,7 +15,7 @@ export function BigLetterStep({ letter, onDone }: { letter: string; onDone: () =
       <HearButton onHear={ask} unheard={unheard} />
       <div className="meet-letter big-letter">
         {[letter, letter.toUpperCase()].map((one) => (
-          <button key={one} type="button" className="word-card letter-card reading" data-low={/[gjpy]/.test(one) || undefined} aria-disabled={!heard} onClick={() => heard && void say(sound)}>
+          <button key={one} type="button" className="word-card letter-card reading" data-low={/[gjpy]/.test(one) || undefined} data-wide={/[mw]/i.test(one) || undefined} aria-disabled={!heard} onClick={() => heard && void say(sound)}>
             {one}
           </button>
         ))}
