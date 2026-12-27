@@ -7,7 +7,7 @@ import { button } from './play'
 import { expectReadable } from './readable'
 import { tapEverythingTwice } from './tapTwice'
 
-const LESSONS = readdirSync('content/letters').map((file) => JSON.parse(readFileSync(`content/letters/${file}`, 'utf8')) as { id: string; letters: { letter: string }[]; read: { word: string }[] })
+const LESSONS = readdirSync('content/letters').map((file) => JSON.parse(readFileSync(`content/letters/${file}`, 'utf8')) as { id: string; letters: { letter: string; line: string }[]; read: { word: string }[] })
 const WORDS: Record<string, string> = Object.fromEntries(LESSONS.map(({ id, read }) => [id, read[0]?.word ?? '']))
 
 /** Plays the letter lesson that is open by listening, and misses each question first if told to. */
@@ -20,7 +20,30 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
     if (await screen.locator('.done').isVisible()) return
     if (until && (await page.locator(until).isVisible())) return
     await arrived(page)
-    if (await screen.locator('.meet-letter').isVisible()) {
+    // It may have come only now, and must not be played past.
+    if (until && (await page.locator(until).isVisible())) return
+    if (await screen.locator('.big-letter').isVisible()) {
+      const seen = (await screen.locator('.letter-card').first().textContent())!
+      await expect(button(page, 'Next')).toBeVisible()
+      await look?.(`big ${(await screen.locator('.letter-card').allTextContents()).join(' ')}`)
+      await button(page, 'Next').click()
+      await expect(screen.locator('.big-letter', { hasText: seen })).toHaveCount(0)
+    } else if (await screen.locator('.read-words').isVisible()) {
+      const words = screen.locator('.read-word')
+      for (let n = 0; n < (await words.count()); n++) {
+        await expect(words.nth(n)).toHaveAttribute('data-ready')
+        await look?.('read alone')
+        await words.nth(n).click()
+        await expect(words.nth(n)).toHaveAttribute('data-read')
+      }
+      await button(page, 'Next').click()
+      await expect(screen.locator('.read-words')).toHaveCount(0)
+    } else if (await screen.locator('.together').isVisible()) {
+      await expect(button(page, 'Next')).toBeVisible()
+      await look?.('say it together')
+      await button(page, 'Next').click()
+      await expect(screen.locator('.together')).toHaveCount(0)
+    } else if (await screen.locator('.meet-letter').isVisible()) {
       const letter = (await screen.locator('.letter-card').textContent())!
       const inside = await screen.locator('.meet-letter img').evaluate((picture) => {
         const [one, card] = [picture.getBoundingClientRect(), picture.parentElement!.getBoundingClientRect()]
@@ -41,7 +64,7 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
       expect(Math.min(above!, below!), `${letter} touches the edge of its card`).toBeGreaterThan(5)
       await look?.(`meet ${letter}`)
       await button(page, 'Next').click()
-      await expect(screen.locator('.letter-card').filter({ hasText: letter }).and(screen.locator('.meet-letter > button'))).toHaveCount(0)
+      await expect(screen.locator('.letter-card').filter({ hasText: letter }).and(screen.locator('.meet-letter:not(.big-letter) > button'))).toHaveCount(0)
     } else if (await screen.locator('.board').isVisible()) {
       const hinted = screen.locator('.tile[data-hinted]')
       if (await hinted.isVisible()) {
@@ -54,7 +77,7 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
     } else {
       // Waits for a question that has not been answered yet, and works out its answer from what was said.
       let right = ''
-      const other = page.locator('.question.naming, .question :is(.done, .meet-letter, .board)').first()
+      const other = page.locator('.question.naming, .question :is(.done, .meet-letter, .board, .together, .read-words)').first()
       await expect
         .poll(async () => {
           // The screen may have changed while the lines above looked at it, so this may be no question at all.
@@ -113,8 +136,20 @@ test('a child plays the lesson on s and t to the end', async ({ page }, info) =>
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.letters)
   expect(Object.keys(saved.finished)).toEqual(['s-t'])
   await button(page, 'Play again').click()
-  await expect(page.getByRole('img', { name: '0 of 7 steps done' })).toBeVisible()
+  await expect(page.getByRole('img', { name: '0 of 10 steps done' })).toBeVisible()
 })
+
+/** Letters that stand out past the sides of their cards. */
+function outOfTheirCards(page: Page) {
+  return page.locator('.letter-card').evaluateAll((cards) =>
+    cards.filter((card) => {
+      const text = document.createRange()
+      text.selectNodeContents(card.firstChild!)
+      const [letter, around] = [text.getBoundingClientRect(), card.getBoundingClientRect()]
+      return letter.left < around.left || letter.right > around.right
+    }).map((card) => card.textContent),
+  )
+}
 
 for (const { id, letters } of LESSONS.filter((one) => one.id !== 's-t')) {
   test(`the lesson on ${letters.map(({ letter }) => letter).join(' and ')} fits, and plays to the end`, async ({ page }, info) => {
@@ -127,6 +162,17 @@ for (const { id, letters } of LESSONS.filter((one) => one.id !== 's-t')) {
         if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-${id}-${name}.png` })
         const over = await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight])
         expect(Math.max(...over), `${name} does not fit`).toBeLessThanOrEqual(0)
+        const out = await outOfTheirCards(page)
+        // Both are the same size, so their lines of text end together only when the letters stand on one line.
+        const feet = await page.locator('.big-letter .letter-card').evaluateAll((cards) =>
+          cards.map((card) => {
+            const text = document.createRange()
+            text.selectNodeContents(card)
+            return Math.round(text.getBoundingClientRect().bottom)
+          }),
+        )
+        expect(new Set(feet).size, `${name} do not stand on one line`).toBeLessThanOrEqual(1)
+        expect(out, `${name} has a letter that stands out of its card`).toEqual([])
       },
     })
     expect(problems).toEqual([])
@@ -175,6 +221,133 @@ test('the answers are kept, and a lesson asks for two letters from further back'
   expect(reading.misses).toBe(1)
 })
 
+test('a child is asked to say things out loud, and the first lesson has nothing to read alone', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/letters/s-t')
+  await playLetters(page, voice.spoken)
+  const said = (await voice.spoken()).join(' ')
+  for (const { letter: sound, line } of LESSONS.find(({ id }) => id === 's-t')!.letters) {
+    expect(said).toContain(`${line} Your turn! Say /${sound}/`)
+    expect(said).toContain(`Here is the small one. Here is the big one. They both say /${sound}/`)
+  }
+  expect(said).toContain('Say it with me. /s-a-t/ sat /s-a-t/ sat Your turn! Read each word out loud. Then tap it.')
+  expect(said).toContain('/a-m/ am /a-t/ at')
+  await page.goto('/#/letters/a-m')
+  await expect(page.getByRole('img', { name: '0 of 7 steps done' })).toBeVisible()
+  await playLetters(page, voice.spoken)
+  const next = (await voice.spoken()).join(' ').slice(said.length)
+  expect(next).toContain('Say it with me. /a-m/ am /a-m/ am')
+  expect(next).not.toContain('Read each word')
+})
+
+test('the child has time to say a new sound before the way on shows', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/letters/s-t')
+  await playLetters(page, voice.spoken, { until: '.meet-letter' })
+  await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Your turn! Say', '/s/'])
+  await expect(page.locator('.meet-letter .read-outline')).toBeVisible()
+  expect(await button(page, 'Next').count()).toBe(0)
+  // Asking again starts the turn over, once the child has heard it all again.
+  await page.goto('/#/letters/a-m')
+  await expect(page.locator('.read-outline')).toBeVisible()
+  await voice.hold(true)
+  await button(page, 'Hear it again').click()
+  await expect(page.locator('.read-outline')).toHaveCount(0)
+  await page.waitForTimeout(2200)
+  expect(await button(page, 'Next').count()).toBe(0)
+  await voice.hold(false)
+  await expect(page.locator('.read-outline')).toBeVisible()
+  await expect(button(page, 'Next')).toBeVisible()
+  await expect(page.locator('.read-outline')).toHaveCount(0)
+})
+
+test('the voice leaves time to say a word with it', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/letters/s-t')
+  await playLetters(page, voice.spoken, { until: '.together' })
+  await expect(button(page, 'Next')).toBeVisible()
+  const [spoken, at] = [await voice.spoken(), await voice.startedAt()]
+  const start = spoken.lastIndexOf('Say it with me.')
+  expect(spoken.slice(start)).toEqual(['Say it with me.', '/s-a-t/', 'sat', '/s-a-t/', 'sat'])
+  expect(at[start + 1]! - at[start]!, 'before the word').toBeGreaterThan(600)
+  expect(at[start + 3]! - at[start + 2]!, 'before it comes again').toBeGreaterThan(1100)
+})
+
+test('with no sound a child can still go on from what they say out loud, and it is not skipped once the sound is back', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/letters/s-t')
+  await playLetters(page, voice.spoken, { until: '.board' })
+  await voice.silence('/line/say-it-with-me')
+  await playLetters(page, voice.spoken, { until: '.together' })
+  await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
+  await expect(button(page, 'Next')).toBeVisible()
+  await voice.silence(false)
+  await button(page, 'Hear it again').click()
+  await expect(button(page, 'Next')).toHaveCount(0)
+  await expect(page.locator('.hear-button[data-unheard]')).toHaveCount(0)
+  await expect(button(page, 'Next')).toBeVisible()
+  await arrived(page)
+  await voice.silence(true)
+  await button(page, 'Next').click()
+  await expect(page.locator('.read-words')).toBeVisible()
+  await expect(button(page, 'Next')).toBeVisible()
+})
+
+for (const [width, height] of [[1080, 810], [390, 844], [375, 553], [844, 390]] as const) {
+  test(`every letter stands on the same line, and nothing moves when the way on shows, at ${width} by ${height}`, async ({ page }, info) => {
+    test.skip(!info.project.name.startsWith('phone'), 'The size is set here, so once in each engine is enough')
+    await page.setViewportSize({ width, height })
+    const voice = await giveVoice(page)
+    await page.goto('/#/letters/a-m')
+    const feet: number[] = []
+    for (const letter of ['a', 'm']) {
+      await playLetters(page, voice.spoken, { until: `.meet-letter:not(.big-letter):has(.letter-card:text-is("${letter}"))` })
+      await arrived(page)
+      const card = page.locator('.meet-letter .letter-card')
+      const before = (await card.boundingBox())!
+      feet.push(await card.evaluate((one) => {
+        // A copy, because React looks after the card itself.
+        const copy = one.cloneNode(false) as HTMLElement
+        const [text, line] = [document.createElement('span'), document.createElement('span')]
+        line.style.display = 'inline-block'
+        text.append(one.firstChild!.textContent!, line)
+        copy.append(text)
+        one.after(copy)
+        one.remove()
+        const from = copy.getBoundingClientRect().bottom - line.getBoundingClientRect().bottom
+        copy.replaceWith(one)
+        return from
+      }))
+      await expect(button(page, 'Next')).toBeVisible()
+      expect((await card.boundingBox())!.y).toBeCloseTo(before.y, 0)
+    }
+    expect(Math.abs(feet[0]! - feet[1]!), `a is ${feet[0]} and m is ${feet[1]} above the bottom of the card`).toBeLessThan(height / 100)
+  })
+}
+
+test('the gold behind a word said together stays on its card, and goes out when something else is said', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/letters/s-t')
+  await playLetters(page, voice.spoken, { until: '.together' })
+  await voice.stopAt(5000)
+  await expect(page.locator('.together [data-sounding]')).not.toHaveCount(0)
+  const card = (await page.locator('.together').boundingBox())!
+  for (const lit of await page.locator('.together [data-sounding]').all()) {
+    const box = (await lit.boundingBox())!
+    expect(box.y).toBeGreaterThanOrEqual(card.y)
+    expect(box.y + box.height).toBeLessThanOrEqual(card.y + card.height)
+  }
+  await voice.stopAt(null)
+  await playLetters(page, voice.spoken, { until: '.read-words' })
+  const word = page.locator('.read-word').first()
+  await expect(word).toHaveAttribute('data-ready')
+  await voice.stopAt(5000)
+  await word.click()
+  await expect(page.locator('[data-sounding]')).not.toHaveCount(0)
+  await button(page, 'Hear it again').click()
+  await expect(page.locator('[data-sounding]')).toHaveCount(0)
+})
+
 test('the right letter lights up only when its own sound comes', async ({ page }) => {
   const voice = await giveVoice(page)
   await page.goto('/#/letters/s-t')
@@ -219,6 +392,7 @@ for (const [name, size] of [['a phone on its side', { width: 844, height: 390 }]
       if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${size.width}-${name}.png` })
       const high = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
       expect(high, `${name} has to be scrolled`).toBeLessThanOrEqual(0)
+      expect(await outOfTheirCards(page), name).toEqual([])
     },
   })
   await arrived(page)
@@ -233,6 +407,13 @@ test('a child who taps everything twice gets through the lesson on s and t', asy
   await page.goto('/#/letters/s-t')
   await playLetters(page, voice.spoken)
   await twice.hitNothingNew()
+})
+
+test('the widest letter stays on its card on a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 553 })
+  const voice = await giveVoice(page)
+  await page.goto('/#/letters/j-w')
+  await playLetters(page, voice.spoken, { look: async (name) => expect(await outOfTheirCards(page), name).toEqual([]) })
 })
 
 test('no letter can be chosen until the child has heard which one', async ({ page }) => {

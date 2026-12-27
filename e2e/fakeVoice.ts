@@ -12,6 +12,8 @@ for (const row of execFileSync('node', ['scripts/voice-list.mjs'], { encoding: '
 
 interface FakeVoice {
   spoken: () => Promise<string[]>
+  /** When each of them started, in milliseconds. */
+  startedAt: () => Promise<number[]>
   /** `true` for no sound at all, or part of a recording's address when only that one will not play. */
   silence: (on: boolean | string) => Promise<void>
   hang: (on: boolean) => Promise<void>
@@ -32,7 +34,7 @@ export async function giveVoice(page: Page): Promise<FakeVoice> {
   await page.exposeFunction('saidWithoutRecording', (text: string) => expect.soft(text, 'said by the device, because it has no recording').toBe(''))
   await page.addInitScript(() => {
     let waiting: ReturnType<typeof setTimeout> | undefined
-    const state = { spoken: [] as string[], silent: false as boolean | string, hanging: false, holding: false, plays: 0, stopAt: null as number | null, holdOn: '' }
+    const state = { spoken: [] as string[], startedAt: [] as number[], silent: false as boolean | string, hanging: false, holding: false, plays: 0, stopAt: null as number | null, holdOn: '' }
     Object.assign(window, { fakeVoice: state })
     Object.defineProperty(window, 'speechSynthesis', {
       value: {
@@ -45,6 +47,7 @@ export async function giveVoice(page: Page): Promise<FakeVoice> {
           waiting = setTimeout(() => {
             if (state.silent === true) return utterance.onerror?.(new Event('error') as SpeechSynthesisErrorEvent)
             state.spoken.push(utterance.text)
+            state.startedAt.push(performance.now())
             utterance.onstart?.(new Event('start') as SpeechSynthesisEvent)
             utterance.onend?.(new Event('end') as SpeechSynthesisEvent)
           }, 5)
@@ -74,6 +77,7 @@ export async function giveVoice(page: Page): Promise<FakeVoice> {
       setTimeout(() => {
         if (typeof state.silent === 'string' ? this.src.includes(state.silent) : state.silent) return this.onerror?.(new Event('error'))
         state.spoken.push(this.src.replace(/^.*\/voice\//, ''))
+        state.startedAt.push(performance.now())
         this.onplaying?.(new Event('playing'))
         const end = () => {
           // Something else plays now.
@@ -89,12 +93,13 @@ export async function giveVoice(page: Page): Promise<FakeVoice> {
     }
     Object.defineProperty(HTMLMediaElement.prototype, 'currentTime', { get: () => (state.stopAt ?? 0) / 1000 })
   })
-  type Fake = { fakeVoice: { spoken: string[]; silent: boolean | string; hanging: boolean; holding: boolean; stopAt: number | null; holdOn: string } }
+  type Fake = { fakeVoice: { spoken: string[]; startedAt: number[]; silent: boolean | string; hanging: boolean; holding: boolean; stopAt: number | null; holdOn: string } }
   return {
     spoken: async () => {
       const spoken = await page.evaluate(() => (window as unknown as Fake).fakeVoice.spoken)
       return spoken.map((one) => recorded.get(one) ?? one)
     },
+    startedAt: () => page.evaluate(() => (window as unknown as Fake).fakeVoice.startedAt),
     silence: (on) => page.evaluate((silent) => void ((window as unknown as Fake).fakeVoice.silent = silent), on),
     hang: (on) => page.evaluate((hanging) => void ((window as unknown as Fake).fakeVoice.hanging = hanging), on),
     hold: (on) => page.evaluate((holding) => void ((window as unknown as Fake).fakeVoice.holding = holding), on),

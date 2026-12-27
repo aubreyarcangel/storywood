@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import type { SoundId } from '../content/sounds'
 import { partsSaid } from '../content/split'
 import type { Word } from '../content/types'
@@ -25,7 +25,9 @@ export interface FirstTry {
 export function useSoundOut() {
   const [sounding, setSounding] = useState<Sounding>(null)
 
-  const soundOut = useCallback(async (word: Word, before: readonly Speech[] = [], firstTry?: FirstTry): Promise<Heard> => {
+  const newest = useRef(0)
+
+  const start = useCallback(async (word: Word, before: readonly Speech[] = [], firstTry?: FirstTry): Promise<Heard> => {
     if (before.length > 0) {
       setSounding(null)
       const heard = await say(...before)
@@ -60,6 +62,14 @@ export function useSoundOut() {
     if (heard !== 'cut') setSounding(null)
     return heard
   }, [])
+
+  /** Something else said in the middle of a word puts its letters out, unless that is another word being sounded out. */
+  const soundOut = useCallback(async (...asked: Parameters<typeof start>): Promise<Heard> => {
+    const mine = ++newest.current
+    const heard = await start(...asked)
+    if (heard === 'cut' && mine === newest.current) setSounding(null)
+    return heard
+  }, [start])
 
   const settle = useCallback(() => setSounding(null), [])
   return { sounding, soundOut, settle }
