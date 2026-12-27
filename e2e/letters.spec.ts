@@ -20,6 +20,8 @@ async function playLetters(page: Page, spoken: () => Promise<string[]>, { miss =
     if (await screen.locator('.done').isVisible()) return
     if (until && (await page.locator(until).isVisible())) return
     await arrived(page)
+    // It may have come only now, and must not be played past.
+    if (until && (await page.locator(until).isVisible())) return
     if (await screen.locator('.big-letter').isVisible()) {
       const seen = (await screen.locator('.letter-card').first().textContent())!
       await expect(button(page, 'Next')).toBeVisible()
