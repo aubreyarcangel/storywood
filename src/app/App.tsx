@@ -51,9 +51,9 @@ export function App() {
   const learning = areLettersOn(record)
   const onlyLetters = child !== undefined && seesOnlyLetters(child)
   const shown = useMemo(() => {
-    const grades = gradesOn(patterns, child?.grades, onlyLetters)
+    const grades = gradesOn(patterns, child?.grades, showsLetters && learning)
     return patterns.filter(({ grade }) => grades.includes(grade))
-  }, [child?.grades, onlyLetters])
+  }, [child?.grades, learning])
 
   const inside = route.place === 'clearing' && isClearing(route.id) ? clearingsIn(shown).get(route.id) : undefined
   // The patterns of the next mix. There is none until enough of what shows is finished.
@@ -61,8 +61,14 @@ export function App() {
   // The arch in the wood stays when the last letter lesson is done, so that a child can look back.
   // It is there too for a child who keeps missing the first patterns, until a check on one is passed.
   const hasGarden = showsLetters && (learning || needsLetters(record))
+  // The treehouse is in the wood, so it is not there for a child who sees only letters. Back in the browser could still lead to it.
+  const hasTreehouse = !onlyLetters
+  // What the way out says where it leads to the garden, because there is no wood.
+  const back = onlyLetters ? gardenLines.back : undefined
   // A clearing whose grades are off is not there. Without this, turning one on would drop the child into it. So it is with the letter garden.
-  const nowhere = (route.place === 'clearing' && !inside) || (route.place === 'mix' && !toMix) || (route.place === 'letter-garden' && !hasGarden)
+  const nowhere =
+    ((route.place === 'treehouse' || route.place === 'story') && !hasTreehouse) ||
+    (route.place === 'clearing' && !inside) || (route.place === 'mix' && !toMix) || (route.place === 'letter-garden' && !hasGarden)
   useEffect(() => {
     if (nowhere) goInstead({ place: 'wood' })
   }, [nowhere])
@@ -82,7 +88,7 @@ export function App() {
     const leave = () => go(home ? { place: 'clearing', id: home.clearing } : { place: 'wood' })
     return <SentenceActivity key={route.id} {...activity} onLeave={leave} pattern={route.id} pondIn={pondIn} />
   }
-  if (route.place === 'treehouse' || route.place === 'story') {
+  if (hasTreehouse && (route.place === 'treehouse' || route.place === 'story')) {
     // The letter garden has a pointer of its own, which never asks for a story.
     const readAgain = homeOf(child) !== 'letter-garden' && isRereadingDue(record, catalogShowing(catalog, shown), today)
     return <Stories {...activity} readAgain={readAgain} wordsMade={wordsInBook(record)} storyId={route.place === 'story' ? route.id : null} go={go} />
@@ -114,13 +120,13 @@ export function App() {
   const letters = route.place === 'letters' ? findLetterLesson(route.id) : undefined
   if (letters) {
     // Only a child who learns letters has a garden to go back to.
-    const [back, home]: [string, Route] = hasGarden ? [gardenLines.back, { place: 'letter-garden' }] : [buttons.wood, { place: 'wood' }]
-    return <LetterActivity key={letters.id} lesson={letters} record={record} report={saving.record} back={back} onLeave={() => go(home)} />
+    const [name, home]: [string, Route] = hasGarden ? [gardenLines.back, { place: 'letter-garden' }] : [buttons.wood, { place: 'wood' }]
+    return <LetterActivity key={letters.id} lesson={letters} record={record} report={saving.record} back={name} onLeave={() => go(home)} />
   }
   // Read again as they leave, because what the check has just saved can change where they belong.
   const leaveCheck = () => go({ place: homeOf(saving.getState().current) })
   if (route.place === 'letter-check' && showsLetters && child) {
-    return <LetterCheck key={child.id} report={saving.record} onLeave={leaveCheck} onWords={() => goInstead({ place: 'starting-check' })} />
+    return <LetterCheck key={child.id} back={back} report={saving.record} onLeave={leaveCheck} onWords={() => goInstead({ place: 'starting-check' })} />
   }
   if (route.place === 'starting-check') {
     // Only a child with no pattern yet may turn out not to read, and only while there are letters left to learn.
@@ -134,14 +140,15 @@ export function App() {
       <StartingCheck
         key={child?.id}
         {...activity}
+        back={back}
         onLeave={leaveCheck}
         onTooSoon={mayTurnToLetters ? turnToLetters : undefined}
         onReads={learning ? leaveLetters : undefined}
       />
     )
   }
-  if (route.place === 'grown-ups') return <GrownUps onLeave={activity.onLeave} onGo={go} />
-  if (route.place === 'sheets' && showSheets) return <ReadingSheets id={route.id} grades={sheetGrades} onGrades={saving.showSheetGrades} onGo={go} />
+  if (route.place === 'grown-ups') return <GrownUps back={back} onLeave={activity.onLeave} onGo={go} />
+  if (route.place === 'sheets' && showSheets) return <ReadingSheets back={back} id={route.id} grades={sheetGrades} onGrades={saving.showSheetGrades} onGo={go} />
   // Someone sent the link first sees what Storywood is. A device with a child on it opens where the child reads, and so does the home screen's app.
   // Where progress could not be opened or cannot be saved, somebody may read here already, and the next screen tells a grown-up about it.
   const isNew = children.length === 0 && !problem

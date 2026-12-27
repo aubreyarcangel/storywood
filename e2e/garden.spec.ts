@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { arrived } from './arrived'
 import { addChild, reopen } from './children'
 import { giveVoice } from './fakeVoice'
@@ -162,7 +162,7 @@ test('with every grade off and abc on, the letter garden is there by itself, and
   await expect(letters(first)).toHaveClass(/wobble/)
   await expect(nest(first, 'a and m')).toBeVisible()
 
-  // It is kept, whatever address the app opens at, and a lesson comes back to it.
+  // It is kept when the app opens again, and a lesson comes back to it.
   const { page } = await reopen(first, '/#/')
   await expect.poll(() => onButtons(page)).toEqual(['abc'])
   await arrived(page)
@@ -201,7 +201,10 @@ test('a child who sees only letters and has done them all goes through the arch 
   await onlyLetters(first)
   const { page } = await openWith(first, { chosen: learning, found: {}, finished: Object.fromEntries(LESSONS.map((id) => [id, '2026-01-01'])) })
   await expect(nest(page, 'a and m')).toBeVisible()
-  await expect(page.getByTestId('pointer')).toBeVisible()
+  await arrived(page)
+  // The arrow is beside the arch, below the last row of nests.
+  const top = async (one: Locator) => (await one.boundingBox())!.y
+  expect(await top(page.getByTestId('pointer'))).toBeGreaterThan(await top(button(page, 'Back to the wood')))
   await look(page, info.project.name, 'only-letters-done')
   await arrived(page)
   await button(page, 'Back to the wood').click()
@@ -219,4 +222,21 @@ test('moving on to words, on the page for grown-ups, brings the wood back for a 
   await button(page, 'Move on to words').click()
   await expect(clearings(page)).toBeVisible()
   expect(await onButtons(page)).toEqual(['K', '1st', '2nd'])
+})
+
+test('stories cannot be reached with only letters on, not even with Back, and the way out names the garden', async ({ page }) => {
+  await giveVoice(page)
+  await addChild(page, 'Ada')
+  await letters(page).click()
+  await button(page, 'Treehouse').click()
+  await expect(page).toHaveURL(/treehouse/)
+  await button(page, 'Back to the wood').click()
+  for (const grade of GRADES) await button(page, grade).click()
+  await expect(nest(page, 'a and m')).toBeVisible()
+  await page.goBack()
+  await expect(page).not.toHaveURL(/treehouse/)
+  await expect(nest(page, 'a and m')).toBeVisible()
+  await page.goto('/#/grown-ups')
+  await button(page, 'Back to the garden').click()
+  await expect(nest(page, 'a and m')).toBeVisible()
 })

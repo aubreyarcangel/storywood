@@ -156,7 +156,7 @@ export function openSaving({
     return child
   }
 
-  /** The same file when no child has anything to add. */
+  /** Adds what the record can now tell, and the grades a child must have. The same file when there is nothing to add. */
   function countParts(from: SavedFile): SavedFile {
     const children = from.children.map(withAWood).map((c) => {
       const record = withParts(c.record, catalog, today())

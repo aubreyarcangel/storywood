@@ -14,10 +14,12 @@ import { nextInLetterCheck } from './rules'
 interface Props extends Pick<ActivityProps, 'report' | 'onLeave'> {
   /** The child knows the letters, so it goes on to words. */
   onWords: () => void
+  /** What the way out says, if not the wood. */
+  back?: string | undefined
 }
 
 /** Finds which letters a child knows, a few at most. Like the starting check, it never says whether an answer was right. */
-export function LetterCheck({ report, onLeave, onWords }: Props) {
+export function LetterCheck({ report, onLeave, onWords, back }: Props) {
   const [answers, setAnswers] = useState<readonly ('right' | 'missed')[]>([])
   const { ask, found, readyForWords } = useMemo(() => nextInLetterCheck(letterCheckQuestions, answers), [answers])
 
@@ -39,7 +41,7 @@ export function LetterCheck({ report, onLeave, onWords }: Props) {
   return (
     <main className="screen is-in-clearing">
       <ClearingBehind clearing="letter-garden" />
-      <BackToWood onLeave={onLeave} />
+      <BackToWood onLeave={onLeave} name={back} />
       {ask && (
         <HearAndPick
           key={answers.length}

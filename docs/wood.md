@@ -79,7 +79,7 @@ grade on or off, all are on to begin with, and the last button on, a grade or *a
 - When a pattern's own sentences are read, its pond goes on to any the child is ready for, also from a hidden grade. They have met those patterns, so it is practice.
 - While *abc* is on, every grade can be off. Then the letter garden is there in place of the wood, with the same buttons over it
   (`docs/letter-lessons.md`). The owner asked for this on 2026-12-26. Before, one grade always had to stay on, a rule from before there were letters.
-- Restoring a backup keeps the choice a child already has on this device.
+- Restoring a backup keeps the choice a child already has on this device. If they saw only letters, and the backup turns the letters off, every grade shows.
 - The treehouse always shows in the wood, because a story mixes patterns from several grades.
 - Each pattern's grade is in its file in `content/patterns/`, from the approved list in `docs/pattern-order.md`. It says around when schools
   teach the pattern, not what a child in that grade should know.
