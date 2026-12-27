@@ -26,6 +26,7 @@ export function TogetherStep({ word, onDone }: { word: Word; onDone: () => void 
 
   const ask = useCallback(async () => {
     const mine = ++newest.current
+    setEnded((before) => (before === 'unheard' ? undefined : before))
     let result = await say(sayLine(aloudLines.sayWithMe))
     for (const wait of [BREATH_MS, BETWEEN_MS]) {
       if (result !== 'heard') break

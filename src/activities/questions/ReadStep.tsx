@@ -23,16 +23,16 @@ interface Props {
   /** Checking a word sounds it out before saying it, for a child who is only starting to join sounds. */
   slowly?: boolean
   /** What the child is told to do. */
-  ask?: string
+  instruction?: string
   onDone: () => void
 }
 
 /** The child reads each word out loud while a golden outline goes around it. Once it is all the way around, they tap the word to
  *  check. The app cannot hear them, so nothing is scored. */
-export function ReadStep({ words, lit, slowly = false, ask: told = line('readAsk'), onDone }: Props) {
+export function ReadStep({ words, lit, slowly = false, instruction = line('readAsk'), onDone }: Props) {
   const tryFirst = slowly ? TRY_SLOWLY_MS : TRY_FIRST_MS
   const [read, setRead] = useState(0)
-  const { heard, unheard, ask } = usePrompt([sayLine(told)], read === words.length)
+  const { heard, unheard, ask } = usePrompt([sayLine(instruction)], read === words.length)
   useReady(words.flatMap((word) => (slowly ? soundsOf(word) : [sayWord(word)])))
   const { sounding, soundOut } = useSoundOut()
   const [checked, setChecked] = useState<number>()
@@ -84,7 +84,8 @@ export function ReadStep({ words, lit, slowly = false, ask: told = line('readAsk
           </li>
         ))}
       </ol>
-      <div className="next-place">{read === words.length && <NextButton onNext={onDone} />}</div>
+      {/* A child who is only starting is never stopped by having no sound. */}
+      <div className="next-place">{(read === words.length || (slowly && (unheard || failed))) && <NextButton onNext={onDone} />}</div>
     </div>
   )
 }

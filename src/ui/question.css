@@ -526,6 +526,11 @@ button.board-letter::after {
   font-size: clamp(2.5rem, 9vw, 4.5rem);
 }
 
+/* Larger than in the later lessons, for a child who is only starting to read. */
+.read-words[data-slowly] .read-word {
+  font-size: clamp(3rem, min(11vw, 17vh), 6.5rem);
+}
+
 .read-word:disabled {
   opacity: 0.55;
   box-shadow: none;

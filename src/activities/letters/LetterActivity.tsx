@@ -61,17 +61,20 @@ type Step =
   | { kind: 'read'; items: LetterLesson['read'] }
 
 /** The first lesson has nothing to look back at, and nothing to read yet. */
-const stepsOf = ({ id, letters, lookBack, find, firsts, makes, read }: LetterLesson, older: LetterLesson['find'], aloud = aloudIn(id)): Step[] => [
-  ...(lookBack.length > 0 ? [{ kind: 'find', items: [...lookBack, ...older] } as const] : []),
-  ...letters.map((letter): Step => ({ kind: 'meet', letter, aloud: aloud !== undefined })),
-  { kind: 'find', items: find },
-  ...(aloud ? [{ kind: 'big', letters: letters.map(({ letter }) => letter) } as const] : []),
-  { kind: 'firsts', items: firsts },
-  { kind: 'makes', items: makes },
-  ...(aloud ? [{ kind: 'together', word: aloud.together } as const] : []),
-  ...(aloud && aloud.alone.length > 0 ? [{ kind: 'alone', words: aloud.alone } as const] : []),
-  ...(read.length > 0 ? [{ kind: 'read', items: read } as const] : []),
-]
+function stepsOf({ id, letters, lookBack, find, firsts, makes, read }: LetterLesson, older: LetterLesson['find']): Step[] {
+  const aloud = aloudIn(id)
+  return [
+    ...(lookBack.length > 0 ? [{ kind: 'find', items: [...lookBack, ...older] } as const] : []),
+    ...letters.map((letter): Step => ({ kind: 'meet', letter, aloud: aloud !== undefined })),
+    { kind: 'find', items: find },
+    ...(aloud ? [{ kind: 'big', letters: letters.map(({ letter }) => letter) } as const] : []),
+    { kind: 'firsts', items: firsts },
+    { kind: 'makes', items: makes },
+    ...(aloud ? [{ kind: 'together', word: aloud.together } as const] : []),
+    ...(aloud && aloud.alone.length > 0 ? [{ kind: 'alone', words: aloud.alone } as const] : []),
+    ...(read.length > 0 ? [{ kind: 'read', items: read } as const] : []),
+  ]
+}
 
 function StepScreen({ step, report, onDone }: { step: Step; report: Props['report']; onDone: () => void }) {
   const keeping = (question: QuestionProps, letter: string): QuestionProps => ({
@@ -93,7 +96,7 @@ function StepScreen({ step, report, onDone }: { step: Step; report: Props['repor
     case 'together':
       return <TogetherStep word={step.word} onDone={onDone} />
     case 'alone':
-      return <ReadStep words={step.words} slowly ask={aloudLines.readAlone} onDone={onDone} />
+      return <ReadStep words={step.words} slowly instruction={aloudLines.readAlone} onDone={onDone} />
     case 'find':
       return (
         <EachQuestion items={step.items} onDone={onDone}>

@@ -187,10 +187,10 @@ are used here. The notes were read in shortened form, and comments in the code w
 | The gold behind a letter stood out of the top of its card, because the pictures were taken after the voice had stopped | `letters.spec.ts` (while the voice is saying the word) |
 | An empty list of what to record made the recorder delete every recording. Git had them all | `record.py` stops when the list is missing more than a tenth of them |
 | *Elk*, with two consonants together, was in a lesson for children who read three sounds | `letters.test.ts` |
-| Small g, j, p and y stood higher than their big letters, and m and w higher than the rest | `letters.spec.ts` (every pair stands on one line) |
+| Small g, j, p and y stood higher than their big letters, and m and w higher than the rest | `letters.spec.ts` (every pair, and the m beside the a at four sizes) |
 | *Mud* came two words before *hut* | "Second meanings" in `docs/content-review.md` |
 | The m on a phone, and the big M and W everywhere, stood out of their cards | `letters.spec.ts` (every letter of every lesson) |
-| The app said "Your turn" or "Say it with me" and left no time to speak | `letters.spec.ts` |
+| The app said "Your turn" or "Say it with me" and left no time to speak, or let the child go on in the middle of hearing it again | `letters.spec.ts` |
 | The thread around *jumping* crossed the tails of its letters at the end of a lesson | `pattern.spec.ts` |
 | The first screen fetched large pictures it showed small, and pictures for other screens at the same time, so it would have become slow with every lesson | `speed.spec.ts`, `small.test.ts` |
 | The lantern's glow was part of the wood's drawing, so all of it was painted again many times a second | `speed.spec.ts` |

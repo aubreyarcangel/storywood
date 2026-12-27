@@ -162,7 +162,7 @@ it.each([...allAloud])('has words to say out loud in %s that the child can read,
   // The first lesson has only "am", which the voice has just said.
   expect(alone.length).toBe(place === 0 ? 0 : 2)
   const made = makes.map(({ word }) => word.text)
-  expect(alone.map(({ text }) => text).filter((text) => made.includes(text) && text !== 'at')).toEqual([])
+  expect(alone.map(({ text }) => text).filter((text) => made.includes(text) && !(id === 's-t' && text === 'at'))).toEqual([])
   const row = alone.map(({ text }) => text)
   expect(new Set(row).size).toBe(row.length)
   expect(inARow([made.at(-1)!, together.text, ...row, ...read.flatMap(({ pictures }) => pictures.map(({ text }) => text))]).filter((pair) => NOT_NEIGHBORS.has(sorted(pair)))).toEqual([])
