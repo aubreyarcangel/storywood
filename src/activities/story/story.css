@@ -320,9 +320,10 @@
   background: var(--paper);
   color: var(--on-paper);
 }
-/* As tall as the screen, so that hiding a grade never makes the page so short that the buttons jump out from under the finger. */
+/* Taller than the screen by the heading and the buttons, so that hiding a grade never makes the page so short that the buttons jump out from
+   under the finger, however far down the page is. */
 .more-stories {
-  min-height: 100dvh;
+  min-height: calc(100dvh + 11rem);
 }
 .more-stories-top {
   display: flex;
@@ -337,6 +338,10 @@
 }
 .more-stories .grade-buttons {
   position: static;
+}
+/* The page scrolls under the way out, and the grade buttons with it. */
+.treehouse .back-to-wood {
+  z-index: 2;
 }
 .story .shelf-book {
   border: 0;

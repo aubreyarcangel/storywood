@@ -36,7 +36,7 @@ it('goes with the latest grade of its patterns, not counting *ou, ow*', () => {
   expect(grade('goose-on-the-roof')).toBe('2')
 })
 
-// Counting *ou, ow* put 33 of 36 stories in second grade, and then the grade buttons in the treehouse were hardly any use.
+// Counting *ou, ow* put nearly every story in second grade, and then the grade buttons in the treehouse were hardly any use.
 it('has no grade that holds nearly every story', () => {
   const grades = allStories.map((story) => gradeOf(story, allPatterns))
   for (const one of new Set(grades)) expect(grades.filter((grade) => grade === one).length, one).toBeLessThan((allStories.length * 2) / 3)

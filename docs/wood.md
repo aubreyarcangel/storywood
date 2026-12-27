@@ -89,12 +89,12 @@ grade on or off, all are on to begin with, and the last button on, a grade or *a
 There were too many books in one long list to pick from (the owner, 2026-12-26). The owner chose this from a mock-up the same day.
 
 - **"Ready for you"** holds up to three books the child has met every pattern of and has not read, easiest first. The first is the one the pointer asks for, and none
-  has a pattern that is resting (`storiesToRead`).
-- **With nothing ready and nothing read**, the three easiest are there under "With a grown-up". **With every ready book read**, the shelf comes first, for reading again.
+  has a pattern that is resting, of the grades the wood shows (`storiesToRead`).
+- **Until there is a book the child can read alone**, the three easiest not read yet are there under "With a grown-up". **With every ready book read**, the shelf comes first, for reading again.
 - **The shelf** comes next, and **"More stories"** last, with the grade buttons beside it. They work as in the wood, and change only that list. The choice is kept for
   each child, apart from their wood's.
 - A story goes with the latest grade of its patterns, not counting *ou, ow*. That one is for second grade but is taught sixth, and nearly every story uses it, so
-  counting it put 33 of 36 stories in second grade (`gradeOf`).
+  counting it would put nearly every story in second grade (`gradeOf`).
 - Story Time picks the story for the child, at a level a grown-up can set. Spell Book has its stories on one shelf, and each opens when its egg hatches. Here nothing is locked.
 
 That it is three, and all the rest here, is design judgement, not evidence.

@@ -11,13 +11,13 @@ export interface Arranged {
   more: readonly Story[]
 }
 
-/** Which books stand where in the treehouse. Each book is in one place only. `toRead` holds the ids the child can read alone, easiest first. */
-export function arrange(stories: readonly Story[], finished: readonly string[], toRead: readonly string[]): Arranged {
+/** Which books stand where in the treehouse. Each book is in one place only. `toRead` holds the ids of those to offer first, easiest first. */
+export function arrange(stories: readonly Story[], finished: readonly string[], toRead: readonly string[], isReady: (story: Story) => boolean): Arranged {
   const onShelf = stories.filter(({ id }) => finished.includes(id))
   const unread = stories.filter(({ id }) => !finished.includes(id))
   const ready = unread.filter(({ id }) => toRead.includes(id)).slice(0, FIRST_CHOICES)
-  // With nothing ready and nothing to read again, the easiest books are still a better start than the whole list.
-  const first = ready.length > 0 ? 'ready' : onShelf.length === 0 && unread.length > 0 ? 'with a grown-up' : undefined
+  // Until there is a book the child can read alone, the easiest ones are a better start than the whole list, also after some were read with a grown-up.
+  const first = ready.length > 0 ? 'ready' : unread.length > 0 && !onShelf.some(isReady) ? 'with a grown-up' : undefined
   const choices = first === 'with a grown-up' ? unread.slice(0, FIRST_CHOICES) : ready
   return { ...(first && { first }), choices, onShelf, more: unread.filter((story) => !choices.includes(story)) }
 }

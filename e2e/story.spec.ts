@@ -404,12 +404,32 @@ test('a child with nothing ready sees three books to read with a grown-up, and o
   await expect(booksUnder(page, 'With a grown-up').first()).toHaveText('The Cat Hid')
   await expect(page.locator('section').first().locator('.shelf-book')).toHaveCount(3)
   await expectReadable(page)
+  // The wall behind it is a picture, which expectReadable cannot judge.
+  const card = await page.getByText('Read a story and it will live here.').evaluate((line) => getComputedStyle(line).backgroundColor)
+  expect(card).toMatch(/^rgb\(/)
 
   const other = await page.context().newPage()
   await giveVoice(other)
   await other.addInitScript(() => localStorage.removeItem('storywood'))
   await inTheTreehouse(other, ['short-a', 'short-vowels'], ['got-you', 'hop-in'])
   await expect(headings(other)).toHaveText(['My shelf', 'More stories'])
+})
+
+test('the way out stays on top of the grade buttons that scroll under it', async ({ page }) => {
+  await giveVoice(page)
+  await inTheTreehouse(page, firstSix, ['got-you'])
+  const out = page.getByRole('button', { name: 'Back to the wood' })
+  await out.click({ trial: true })
+  const covered = await page.evaluate(() => {
+    const grades = [...document.querySelectorAll('.more-stories .grade-buttons button')]
+    const { left, right, top, height } = document.querySelector('.back-to-wood')!.getBoundingClientRect()
+    scrollBy(0, grades[0]!.getBoundingClientRect().top - top)
+    const x = grades.map((grade) => grade.getBoundingClientRect()).find((box) => box.left < right && box.right > left)
+    // On an iPad the heading is there, and no grade button.
+    const over = x ? (Math.max(x.left, left) + Math.min(x.right, right)) / 2 : (left + right) / 2
+    return !document.elementFromPoint(over, top + height / 2)?.closest('.back-to-wood')
+  })
+  expect(covered).toBe(false)
 })
 
 test('the grade buttons change only the other stories, stay where they are, and are remembered for each child', async ({ page }) => {
@@ -422,11 +442,13 @@ test('the grade buttons change only the other stories, stay where they are, and 
   // A button that has just appeared waits a moment, and a tap in that time would make the test scroll.
   await grades.nth(0).click({ trial: true })
   // As far down as the buttons still show, where a shorter page would be pulled the furthest.
-  await page.evaluate(() => scrollBy(0, document.querySelector('.more-stories')!.getBoundingClientRect().top - 90))
+  await page.evaluate(() => scrollBy(0, document.querySelector('.more-stories .grade-buttons')!.getBoundingClientRect().top - 4))
   const before = await grades.nth(2).boundingBox()
-  await grades.nth(2).click()
+  // Pressed without Playwright's own scrolling, because on a phone the way out covers part of one up here.
+  const press = (n: number) => grades.nth(n).evaluate((grade: HTMLElement) => grade.click())
+  await press(2)
   await expect.poll(() => others.count()).toBeLessThan(all)
-  await grades.nth(1).click()
+  await press(1)
   // Both stories for kindergarten are further up.
   await expect(page.getByText('No more stories here right now.')).toBeVisible()
   await expectReadable(page)

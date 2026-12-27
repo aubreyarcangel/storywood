@@ -31,10 +31,10 @@ interface Props {
 
 /** Where stories live: a few to choose from, the shelf of ones already read, and all the others. Nothing is locked. */
 export function Treehouse({ stories, finished, toRead, isReady, grades, onGrades, onOpen, wordsMade, onWords, onLeave }: Props) {
-  const { first, choices, onShelf, more } = arrange(stories, finished, toRead)
+  const { first, choices, onShelf, more } = arrange(stories, finished, toRead, isReady)
   const graded = stories.map((story) => ({ id: story.id, grade: gradeOf(story, patterns) }))
   const on = gradesOn(graded, grades)
-  const listed = more.filter(({ id }) => graded.some((one) => one.id === id && on.includes(one.grade)))
+  const listed = more.filter((story) => on.includes(gradeOf(story, patterns)))
   return (
     <main className="story treehouse">
       <BackToWood onLeave={onLeave} />
