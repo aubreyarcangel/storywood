@@ -1,6 +1,6 @@
 # Story pictures
 
-Generated with OpenAI ImageGen (`image_gen.imagegen`). The tool did not expose the model version. All 20 PNGs are 1536 × 1024.
+Generated with OpenAI ImageGen (`image_gen.imagegen`), unless a story's own section below says otherwise. The tool did not expose the model version. All 20 PNGs are 1536 × 1024.
 
 I used the two felt references for every image and the grown pig and cat for the second animal sheet. ImageGen accepts five reference files per call, so I combined the four finished sheets into one temporary contact sheet for all scenes. The contact sheet is outside the repository.
 

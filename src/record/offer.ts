@@ -304,25 +304,27 @@ const restingIn = (record: ReadingRecord, { patterns }: Pick<Catalog, 'patterns'
     return pattern && isResting(pattern, today) ? [id] : []
   })
 
-/** The stories a child can read by themselves and has not read yet, easiest first, with any that `isOutgrown` last. The pointer asks for the first. None uses a pattern that is resting. */
+/**
+ * The stories a child can read by themselves and has not read yet, easiest first, with those they have outgrown last. The pointer asks
+ * for the first, unless it is outgrown. None uses a pattern that is resting.
+ */
 export function storiesToRead(record: ReadingRecord, catalog: Pick<Catalog, 'patterns' | 'stories'>, today: Day): StoryId[] {
   const resting = restingIn(record, catalog, today)
-  const ready = catalog.stories.filter((s) => !own(record.stories, s.id) && readinessOf(record, s).ready && !s.patterns.some((id) => resting.includes(id)))
-  return [...ready.filter((s) => !isOutgrown(record, catalog, s)), ...ready.filter((s) => isOutgrown(record, catalog, s))].map(({ id }) => id)
+  return catalog.stories
+    .filter((s) => !own(record.stories, s.id) && readinessOf(record, s).ready && !s.patterns.some((id) => resting.includes(id)))
+    .sort((a, b) => Number(isOutgrown(record, a, today)) - Number(isOutgrown(record, b, today)))
+    .map(({ id }) => id)
 }
 
-/**
- * Whether a story was written for the lessons before the one that mixes them, and the child has met that one. A child who reads
- * harder stories by now should not be led back to it first.
- */
-function isOutgrown(record: ReadingRecord, { patterns }: Pick<Catalog, 'patterns'>, story: StoryEntry): boolean {
-  const mixed = patterns.findIndex(({ id }) => patterns.some(({ partOf }) => partOf === id))
-  if (mixed < 0 || !own(record.patterns, patterns[mixed]!.id)) return false
-  return story.patterns.every((needed) => patterns.slice(0, mixed).some(({ id }) => id === needed))
+/** Whether the child is past the lessons a story was made for. While the later lesson rests, an easier story is what they need. */
+function isOutgrown(record: ReadingRecord, { outgrownWith }: StoryEntry, today: Day): boolean {
+  const later = outgrownWith && own(record.patterns, outgrownWith)
+  return !!later && !isResting(later, today)
 }
 
 function storyToRead(record: ReadingRecord, catalog: Catalog, today: Day): Suggestion | undefined {
-  const [story] = storiesToRead(record, catalog, today)
+  const stories = catalog.stories.filter((s) => !isOutgrown(record, s, today))
+  const [story] = storiesToRead(record, { ...catalog, stories }, today)
   return story === undefined ? undefined : { activity: 'story', story, why: 'read' }
 }
 

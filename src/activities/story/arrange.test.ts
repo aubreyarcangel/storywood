@@ -9,7 +9,7 @@ const placed = (finished: string, toRead: string, ready = toRead) => {
   return { first, choices: ids(choices), onShelf: ids(onShelf), more: ids(more) }
 }
 
-test('up to three ready books come first, easiest first, and each book is in one place', () => {
+test('up to three ready books come first, in the order given, and each book is in one place', () => {
   expect(placed('b', 'acde')).toEqual({ first: 'ready', choices: 'acd', onShelf: 'b', more: 'ef' })
   expect(placed('b', 'e')).toEqual({ first: 'ready', choices: 'e', onShelf: 'b', more: 'acdf' })
   // The order is the reading record's: a book the child has outgrown is last, and then it is one of the others.

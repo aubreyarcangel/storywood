@@ -88,7 +88,7 @@ grade on or off, all are on to begin with, and the last button on, a grade or *a
 
 There were too many books in one long list to pick from (the owner, 2026-12-26). The owner chose this from a mock-up the same day.
 
-- **"Ready for you"** holds up to three books the child has met every pattern of and has not read, easiest first. The first is the one the pointer asks for, and none
+- **"Ready for you"** holds up to three books the child has met every pattern of and has not read, easiest first, and those the child has outgrown last (`outgrownWith`). The first is the one the pointer asks for, unless it is outgrown, and none
   has a pattern that is resting, of the grades the wood shows (`storiesToRead`).
 - **Until there is a book the child can read alone**, the three easiest not read yet are there under "With a grown-up". **With every ready book read**, the shelf comes first, for reading again.
 - **The shelf** comes next, and **"More stories"** last, with the grade buttons beside it. They work as in the wood, and change only that list. The choice is kept for

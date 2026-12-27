@@ -4,6 +4,7 @@
   "approval": "approved",
   "source": "Written for Storywood, so that a child can read a whole story after the lesson on short a. Every word but *the*, *a*, *on* and *and* is one of that lesson's own.",
   "patterns": ["short-a"],
+  "outgrownWith": "short-vowels",
   "trickyWords": ["the", "a", "on", "and"],
   "pages": [
     { "text": "The cat had a hat.", "picture": "A happy cat in a mustard sun hat, outside on the grass" },

@@ -14,7 +14,7 @@ interface Props extends ActivityProps {
   storyId: string | null
   /** How many words are in the word book. */
   wordsMade: number
-  /** The stories the child can read alone and has not read, easiest first. */
+  /** The stories the child can read alone and has not read, in the order to offer them. */
   toRead: readonly StoryId[]
   /** The grades "More stories" lists. Undefined lists every grade. */
   grades: readonly Grade[] | undefined

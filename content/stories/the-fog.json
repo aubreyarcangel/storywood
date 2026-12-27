@@ -4,6 +4,7 @@
   "approval": "approved",
   "source": "Written for Storywood, so that a child can read a whole story after the lesson on short o, before the rest of the short vowels. Every word but *the*, *a* and *is* is sounded out with short a, short i or short o.",
   "patterns": ["short-a", "short-i", "short-o"],
+  "outgrownWith": "short-vowels",
   "trickyWords": ["the", "a", "is"],
   "pages": [
     { "text": "The dog sat on a log.", "picture": "A happy dog sits on a long log at the edge of the wood" },
