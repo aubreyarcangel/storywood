@@ -143,6 +143,10 @@ describe.each(allLetterLessons)('the letter lesson $id', ({ id, letters, lookBac
 })
 
 // The words come before the last one to read, which must still be new, and a row is read across.
+it('has something to say out loud in every lesson', () => {
+  expect([...allAloud.keys()].sort()).toEqual(allLetterLessons.map(({ id }) => id).sort())
+})
+
 it.each([...allAloud])('has words to say out loud in %s that the child can read, in an order that says nothing unkind', (id, { together, alone }) => {
   const place = allLetterLessons.findIndex((one) => one.id === id)
   const { read } = allLetterLessons[place]!
@@ -154,6 +158,10 @@ it.each([...allAloud])('has words to say out loud in %s that the child can read,
     expect(read.map(({ word }) => word.text)).not.toContain(text)
   }
   expect(alone.map(({ text }) => text), 'A child who has just heard a word can say it from memory.').not.toContain(together.text)
+  // The first lesson has only "am", which the voice has just said.
+  expect(alone.length).toBe(place === 0 ? 0 : 2)
+  const made = allLetterLessons[place]!.makes.map(({ word }) => word.text)
+  expect(alone.map(({ text }) => text).filter((text) => made.includes(text) && text !== 'at')).toEqual([])
   const row = alone.map(({ text }) => text)
   expect(new Set(row).size).toBe(row.length)
   expect(inARow([together.text, ...row]).filter((pair) => NOT_NEIGHBORS.has(sorted(pair)))).toEqual([])

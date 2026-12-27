@@ -68,7 +68,8 @@ const stepsOf = ({ id, letters, lookBack, find, firsts, makes, read }: LetterLes
   ...(aloud ? [{ kind: 'big', letters: letters.map(({ letter }) => letter) } as const] : []),
   { kind: 'firsts', items: firsts },
   { kind: 'makes', items: makes },
-  ...(aloud ? [{ kind: 'together', word: aloud.together } as const, { kind: 'alone', words: aloud.alone } as const] : []),
+  ...(aloud ? [{ kind: 'together', word: aloud.together } as const] : []),
+  ...(aloud && aloud.alone.length > 0 ? [{ kind: 'alone', words: aloud.alone } as const] : []),
   ...(read.length > 0 ? [{ kind: 'read', items: read } as const] : []),
 ]
 

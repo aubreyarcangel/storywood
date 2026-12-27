@@ -382,6 +382,9 @@ def main():
     options.add_argument('--models', type=Path, default=Path.home() / '.cache' / 'storywood-voice')
     options.add_argument('--check', action='store_true', help='record nothing, and fail if a recording is not made the way it would be now')
     options = options.parse_args()
+    # Everything not on the list is deleted, so a list that failed to print must stop here.
+    if not options.list.read_text('utf8').strip():
+        raise SystemExit(f'{options.list} is empty. Print it again with `npm run -s voice:list`.')
 
     speaker = Speaker(options.models)
     out = ROOT / 'public' / 'voice'

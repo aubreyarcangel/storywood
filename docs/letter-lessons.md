@@ -20,12 +20,15 @@ each lesson still need their own yes.
 4. Put the new letter into a word, and hear it sounded out.
 5. Hear the names of three pictures. Then read a word that the voice does not say and that was not made a moment ago, and tap its picture. One wrong picture starts with the same letter, so the first letter is not enough. The first lesson has only *am* to put together, and nothing to read.
 
-**Said out loud** (`content/letter-aloud.json`, a draft that only *s t* has, for the owner to try first)
+**Said out loud** (`content/letter-aloud.json`)
 - After each new letter's sound: "Your turn! Say sss." A gold outline goes around the letter for two seconds, and only then can the child go on.
 - After step 2 each small letter stands beside its big one, once: "Here is the small one. Here is the big one. They both say sss." Every question keeps to small letters. No line says
   "big s", because a letter's name after "big" can be heard as a rude word.
-- After step 4 the voice and the child sound out *sat* together, twice, with a pause before each. Then the child reads *am* and *at* alone. The outline goes around each word while they
-  try it, and a tap sounds it out to check. *Sat* is not there, because they have just heard it. Nothing is scored, because the app cannot hear them.
+- After step 4 the voice and the child sound out a word together, twice, with a pause before each. Then the child reads two more words alone, made of letters they have met.
+  The outline goes around each word while they try it, and a tap sounds it out to check. The word they said together, the words they made and the last word to read are not among
+  them, because a word just heard can be said from memory. (*At* in *s t* is the one exception: there are only four letters then.) The first lesson has *am* together and none alone.
+- Nothing is scored, because the app cannot hear them.
+- Each word was picked by ear of software too: *vet* came out as *vat*, *cup* as *cub* and *ten* as *tan* when sounded out, so they are not used.
 - Why: a lesson had one word to read alone, and nothing asked the child to speak. Teaching children to join sounds is strongly supported (`docs/research/letter-sounds.md`).
   Asking a child to speak to an app that cannot hear, how many words, the length of the pauses and showing the big letter once are judgement.
 

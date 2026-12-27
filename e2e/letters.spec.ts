@@ -196,7 +196,7 @@ test('the answers are kept, and a lesson asks for two letters from further back'
   expect(reading.misses).toBe(1)
 })
 
-test('a child is asked to say things out loud, and only where a lesson has that', async ({ page }) => {
+test('a child is asked to say things out loud, and the first lesson has nothing to read alone', async ({ page }) => {
   const voice = await giveVoice(page)
   await page.goto('/#/letters/s-t')
   await playLetters(page, voice.spoken)
@@ -208,17 +208,15 @@ test('a child is asked to say things out loud, and only where a lesson has that'
   expect(said).toContain('Say it with me. /s-a-t/ sat /s-a-t/ sat Your turn! Read each word out loud. Then tap it.')
   expect(said).toContain('/a-m/ am /a-t/ at')
   await page.goto('/#/letters/a-m')
-  await expect(page.getByRole('img', { name: '0 of 5 steps done' })).toBeVisible()
+  await expect(page.getByRole('img', { name: '0 of 7 steps done' })).toBeVisible()
   await playLetters(page, voice.spoken)
   const next = (await voice.spoken()).join(' ').slice(said.length)
-  expect(next).toContain('This is the letter a.')
-  expect(next).not.toMatch(/Your turn|Say it with me|the big one/)
+  expect(next).toContain('Say it with me. /a-m/ am /a-m/ am')
+  expect(next).not.toContain('Read each word')
 })
 
 test('the child has time to say a new sound before the way on shows', async ({ page }) => {
   const voice = await giveVoice(page)
-  await page.goto('/#/letters/a-m')
-  await expect(button(page, 'Next')).toBeVisible()
   await page.goto('/#/letters/s-t')
   await playLetters(page, voice.spoken, { until: '.meet-letter' })
   await expect.poll(async () => (await voice.spoken()).slice(-2)).toEqual(['Your turn! Say', '/s/'])
