@@ -127,9 +127,6 @@ export function Tile({ letters, onChoose, ready, wrong = false, bounced = 0, hin
   )
 }
 
-/** The gap, in pixels, between the board and a letter that was taken off it. */
-const UNDER_THE_BOARD = 8
-
 /**
  * How far from its place the tile comes to rest, or nothing if it goes back. One that is put on the board rests over the empty place. One that is
  * taken off rests in the empty place under the board, wherever it was let go, because above it would cover the button that says the question again.
@@ -143,9 +140,9 @@ function whereItLands(button: HTMLElement, finger: Point, moved: Point, comesOff
   const tile = new DOMRect(home.x + moved.x, home.y + moved.y, home.width, home.height)
   const drop = { finger, tile, home, board }
   if (comesOff) {
-    if (!comesOffBoard(drop)) return undefined
+    // Every board that letters come off has an `OffPlace` under it.
     const off = document.querySelector('[data-off]')
-    return off ? over(off, home) : { x: 0, y: board.bottom + UNDER_THE_BOARD - home.y }
+    return off && comesOffBoard(drop) ? over(off, home) : undefined
   }
   if (!landsOn(drop)) return undefined
   return over(onto.querySelector('[data-next]') ?? onto.querySelector('.slot:not([data-filled])') ?? onto, home)

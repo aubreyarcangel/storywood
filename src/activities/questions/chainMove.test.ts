@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { spelled } from '../../content/spellings'
-import { chainMove, takesAway } from './chainMove'
+import { chainMove, comeOff, takesAway } from './chainMove'
 
 it('puts a whole ending on in one move', () => {
   expect(chainMove(spelled('box'), spelled('boxes'))).toEqual({ at: 3, out: 0, letters: 'es' })
@@ -11,8 +11,14 @@ it('changes one letter between two magic e words', () => {
 })
 
 it('lets either of two same letters be taken away', () => {
-  const places = (from: string, to: string) => [...from].map((_, place) => place).filter((place) => takesAway(spelled(from), spelled(to), place))
+  const places = (from: string, to: string) => comeOff(spelled(from), spelled(to)).map(({ place }) => place).filter((place) => takesAway(spelled(from), spelled(to), place))
   expect(places('meet', 'met')).toEqual([1, 2])
-  expect(places('foxes', 'fox')).toEqual([3, 4])
+  expect(places('foxes', 'fox')).toEqual([3])
   expect(places('wing', 'win')).toEqual([3])
+})
+
+it('keeps an ending that comes off in one move together', () => {
+  const letters = (from: string, to: string) => comeOff(spelled(from), spelled(to)).map((one) => one.letters)
+  expect(letters('picking', 'pick')).toEqual(['p', 'i', 'c', 'k', 'ing'])
+  expect(letters('meet', 'met')).toEqual(['m', 'e', 'e', 't'])
 })

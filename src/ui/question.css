@@ -280,11 +280,6 @@
   box-shadow: 0 0 0 12px var(--right-on-paper);
 }
 
-.board-letter[data-wrong] {
-  opacity: 0.55;
-}
-
-.board-letter[data-hinted],
 .board-letter[data-sounding] {
   background: var(--lantern-on-paper);
   color: var(--ink);
@@ -370,13 +365,15 @@
 }
 
 .squeezes .tile,
-.takes .tile {
+.takes .tile,
+.board[data-does='take'] .tile {
   border-radius: 0.3em;
 }
 
 /* The corners of the maple picture would meet in the middle of a small one, and it would look like a button. */
 .squeezes .tile::before,
-.takes .tile::before {
+.takes .tile::before,
+.board[data-does='take'] .tile::before {
   border-width: min(26px, 0.4em);
 }
 
@@ -396,27 +393,10 @@
   min-height: 7rem;
 }
 
-.tile {
-  position: relative;
-  isolation: isolate;
-  min-width: clamp(4.75rem, min(21vw, 17vh), 8.5rem);
-  height: clamp(5rem, min(22vw, 17.5vh), 8.75rem);
-  padding: 0 0.3em 0.16em;
-  border: 0;
-  border-radius: 1.5rem;
-  background: var(--tile);
-  color: var(--ink);
-  font-size: clamp(2.75rem, min(12vw, 10vh), 5.5rem);
-  line-height: 1;
-  touch-action: none;
-}
-
-/* Where a letter goes when it is taken off the board: a dashed place, like the one on the board where a letter goes in. */
+.tile,
 .off-place {
   position: relative;
   isolation: isolate;
-  display: grid;
-  place-items: center;
   min-width: clamp(4.75rem, min(21vw, 17vh), 8.5rem);
   height: clamp(5rem, min(22vw, 17.5vh), 8.75rem);
   padding: 0 0.3em 0.16em;
@@ -424,6 +404,27 @@
   color: var(--ink);
   font-size: clamp(2.75rem, min(12vw, 10vh), 5.5rem);
   line-height: 1;
+}
+
+.tile {
+  border: 0;
+  background: var(--tile);
+  touch-action: none;
+}
+
+/* Where a letter goes when it is taken off the board: a dashed place, like the one on the board where a letter goes in. A letter that waits there
+   can be picked up again. */
+.off-place {
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* So that a letter lies over that place, and not under it. */
+.squeezes,
+.takes,
+.board[data-does='take'] {
+  z-index: 1;
 }
 
 .off-place:not([data-filled]) {

@@ -12,6 +12,7 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 |---|---|---|
 | Spell a word by dragging the letters, not tapping | Each letter follows the finger. The right one lands, and a wrong one goes back | Never |
 | Drop a letter on its space while the voice is still talking, and another a little beside the board | The first stays in the space and counts when the voice has finished. The second goes in too | Never |
+| Open the lesson on *cake*. When the voice says to take the e away, drag it off, and the next time a letter comes off a word, tap it | It follows the finger, over the empty place under the word. Both ways it comes off | Never |
 | Open a sentence, wait a moment, and tap its words one after another | Start each word at once, with nothing cut off | Never |
 | Open the wood, tap where the yellow arrow points, and tap there again until a lesson opens | The arrow dips twice and is still. It shows the way on every screen | Never |
 | Turn 2nd off, turn it on again, and then, with *abc* off, try to turn every grade off | The check mark goes and comes back with its clearings, and the last grade stays on | Never |

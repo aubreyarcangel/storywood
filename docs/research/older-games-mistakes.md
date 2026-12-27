@@ -311,6 +311,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | A finger resting on a waiting letter when the voice stopped would have counted it twice | `e2e/drop.spec.ts`, "counts once" |
 | A letter taken off the board while the voice was talking waited wherever it was let go. Over the speaker button, with no sound, nothing could be pressed any more | `e2e/drop.spec.ts`, "waits under the board" |
 | Where a letter had to come off a word, nothing showed whether to tap it or drag it. In the word chains the letters looked fixed, and dragging one did nothing | `e2e/drop.spec.ts`, "comes off by drag", "comes off by tap", "the place for it is on the screen" and "is lit and on the screen" |
+| An ending such as *ing* had a tile for each letter in the word chains, so a child who moved the g saw the i and n go too | `src/activities/questions/chainMove.test.ts`, "together", and `e2e/drop.spec.ts`, "a whole ending" |
+| The place for a letter that comes off lay over the letter, so one that waited there could not be taken back | `e2e/drop.spec.ts`, "put back on the board" |
 | A fast drop beside the board now and then went back, because the tile was judged where it was last drawn | `e2e/drop.spec.ts`, "a fast drop" |
 | On a new screen of words to tap, only the whole word was fetched ahead, and not its sounds, so the first tap could wait for the network | `e2e/read-to-someone.spec.ts`, "fetched ahead" |
 | Words to read to someone put *fish* beside *shop*, which can suggest meat | `content/check.mjs`: no two of them may be a pair in `notBeside` or `apart` |

@@ -9,7 +9,7 @@ import { useReady } from '../../ui/useReady'
 import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
-import { chainMove, takesAway } from './chainMove'
+import { chainMove, comeOff, takesAway } from './chainMove'
 import { sayYes } from './sayYes'
 import { SqueezeQuestion } from './SqueezeQuestion'
 import type { QuestionProps } from './types'
@@ -60,8 +60,7 @@ function OneMove({ from, step, pattern, onAnswer, onSolved, onDone }: Props) {
   const tiles = decoy === null ? [] : rightFirst ? [letters, decoy] : [decoy, letters]
 
   // For the size of the letters, the same before and after the change. The ones that share a place sit closer together than letters on their own.
-  // Where a letter comes off, each has a tile of its own.
-  const count = decoy === null ? from.text.length : Math.max(from.text.length - Math.floor(out / 2), word.text.length - Math.floor(letters.length / 2))
+  const count = Math.max(from.text.length - Math.floor(out / 2), word.text.length - Math.floor(letters.length / 2))
   const size = { '--count': count } as CSSProperties
 
   return (
@@ -69,10 +68,10 @@ function OneMove({ from, step, pattern, onAnswer, onSolved, onDone }: Props) {
       <HearButton onHear={ask} unheard={unheard} disabled={made} />
       {decoy === null && !made ? (
         <div ref={board} className="board reading takes" data-drop data-counted role="group" aria-label={from.text} style={size}>
-          {[...from.text].map((letter, place) => (
+          {comeOff(from, word).map(({ place, letters }) => (
             <Tile
               key={place}
-              letters={letter}
+              letters={letters}
               ready={heard}
               comesOff
               wrong={wrong.includes(String(place))}

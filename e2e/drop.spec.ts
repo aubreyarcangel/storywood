@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
@@ -172,25 +173,32 @@ test('a fast drop counts where the finger lifted, though the tile is still drawn
   await expect(page.locator('.board')).toHaveAttribute('data-does', 'take')
 })
 
-/** Opens the first chain of magic e with a, cap, cape, tape, tap, and goes on to where the e comes off. */
-async function openTakingAway(page: Page) {
+/** Opens a lesson at the chain with this number. */
+async function openChain(page: Page, id: string, chain: number) {
   const voice = await giveVoice(page)
-  await page.addInitScript(() => {
+  await page.addInitScript(({ id, chain }) => {
     const now = new Date()
     const on = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
     const pattern = {
       metOn: on, metBy: 'lesson', practicedOn: on, steps: 0, gapFrom: on, passedCheck: false, wantsPractice: false,
-      readings: [], misreadings: 0, place: { on, stepsDone: 1, chains: [0, 1] },
+      readings: [], misreadings: 0, place: { on, stepsDone: 1, chains: [chain] },
     }
-    const record = { patterns: { a_e: pattern }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
+    const record = { patterns: { [id]: pattern }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
     localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children: [{ id: 'x', name: 'Ada', addedOn: on, record }], current: 'x' }))
-  })
-  await page.goto('/#/pattern/a_e')
-  for (const [letter, word] of [['e', 'tape'], ['t', 'tap']]) {
-    await page.getByRole('button', { name: letter!, exact: true }).click()
-    await expect.poll(async () => (await voice.spoken()).at(-1)).toBe(`Make ${word}.`)
-  }
-  await expect(board(page)).toHaveAccessibleName('tape')
+  }, { id, chain })
+  await page.goto(`/#/pattern/${id}`)
+  return voice
+}
+
+/** Magic e with a, cap, cape, tape, tap, at the point where the e comes off. */
+async function openTakingAway(page: Page, talking = false) {
+  const voice = await openChain(page, 'a_e', 0)
+  await page.getByRole('button', { name: 'e', exact: true }).click()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make tape.')
+  if (talking) await voice.holdOn('/line/make-tap.')
+  await page.getByRole('button', { name: 't', exact: true }).click()
+  await expect(page.locator('.takes')).toHaveAccessibleName('tape')
+  if (!talking) await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make tap.')
   await arrived(page)
   return voice
 }
@@ -265,3 +273,40 @@ for (const id of ['a_e', 'ness', 'nt']) {
     await placeFitsOnItsSide(page, id)
   })
 }
+
+test('a letter that waits in the place under the word can be put back on the board', async ({ page }) => {
+  await openTakingAway(page, true)
+  const letter = onBoard(page, 'e')
+  const home = await middle(letter)
+  await dragTo(page, letter, await middle(offPlace(page)))
+  await expect(letter).toHaveAttribute('data-waiting')
+  await look(page, 'taking-waits')
+  await dragTo(page, letter, home)
+  await expect(letter).not.toHaveAttribute('data-waiting')
+  await expect(board(page)).toHaveAccessibleName('tape')
+})
+
+test('a whole ending comes off a word in one piece', async ({ page }) => {
+  const words = JSON.parse(readFileSync('content/patterns/ing_end.json', 'utf8')) as { chains: { start: string; steps: { word: string; decoy: string | null }[] }[] }
+  // The chain where it comes off soonest.
+  const soonest = words.chains.map(({ steps }, chain) => ({ chain, at: steps.findIndex(({ decoy }) => decoy === null) })).filter(({ at }) => at >= 0).sort((a, b) => a.at - b.at)[0]!
+  const { start, steps } = words.chains[soonest.chain]!
+  const voice = await openChain(page, 'ing_end', soonest.chain)
+  for (const [i, { word }] of steps.slice(0, soonest.at).entries()) {
+    await expect.poll(async () => (await voice.spoken()).at(-1)).toBe(`Make ${word}.`)
+    const from = i === 0 ? start : steps[i - 1]!.word
+    const tiles = page.locator('.tray .tile')
+    for (const tile of await tiles.allTextContents()) {
+      if (from + tile === word || (word.length === from.length && word === tile + from.slice(tile.length))) await tiles.filter({ hasText: new RegExp(`^${tile}$`) }).click()
+    }
+  }
+  const { word } = steps[soonest.at]!
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe(`Make ${word}.`)
+  await arrived(page)
+  await look(page, 'ending')
+  await voice.hold(true)
+  await dragTo(page, onBoard(page, 'ing'), await middle(offPlace(page)))
+  await expect(board(page)).toHaveAccessibleName(word)
+  await expect(offPlace(page)).toHaveText('ing')
+  await look(page, 'ending-off')
+})
