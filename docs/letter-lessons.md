@@ -20,7 +20,7 @@ each lesson still need their own yes.
 4. Put the new letter into a word, and hear it sounded out.
 5. Hear the names of three pictures. Then read a word that the voice does not say and that was not made a moment ago, and tap its picture. One wrong picture starts with the same letter, so the first letter is not enough. The first lesson has only *am* to put together, and nothing to read.
 
-**Said out loud** (`content/letter-aloud.json`, a draft until the owner has read the words)
+**Said out loud** (`content/letter-aloud.json`)
 - After each new letter's sound: "Your turn! Say sss." A gold outline goes around the letter for two seconds, and only then can the child go on.
 - After step 2 each small letter stands beside its big one, once: "Here is the small one. Here is the big one. They both say sss." Every question keeps to small letters. No line says
   "big s", because a letter's name after "big" can be heard as a rude word.
