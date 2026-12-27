@@ -1,0 +1,20 @@
+{
+  "id": "the-hat-ran",
+  "title": "The Hat Ran",
+  "approval": "draft",
+  "source": "Written for Storywood, so that a child can read a whole story after the lesson on short a. Every word but *the*, *a*, *on* and *and* is one of that lesson's own.",
+  "patterns": ["short-a"],
+  "trickyWords": ["the", "a", "on", "and"],
+  "pages": [
+    { "text": "The cat had a hat.", "picture": "A happy cat in a mustard sun hat, outside on the grass" },
+    { "text": "The rat had a fan. Fan, fan, fan!", "picture": "A rat waves a big plum and mustard fan, and the hat lifts off the cat" },
+    { "text": "The hat ran! The cat ran and ran!", "picture": "The hat tumbles over the grass, and the cat runs after it, laughing" },
+    { "text": "The hat sat on a bat. The bat had a hat!", "picture": "A bat flies over the fence with the hat on its head, and the cat and the rat laugh with it" },
+    { "text": "The cat had the hat. Nap, cat! Nap, rat! Nap, bat!", "picture": "The cat, in the hat again, the rat and the bat nap side by side on the grass, with small smiles" }
+  ],
+  "questions": [
+    { "ask": "Who had the fan?", "answer": "rat", "wrong": ["cat", "bat", "pig"] },
+    { "ask": "What did the cat run after?", "answer": "hat", "wrong": ["fan", "map", "van"] },
+    { "ask": "What did the hat sit on?", "answer": "bat", "wrong": ["bag", "mat", "van"] }
+  ]
+}

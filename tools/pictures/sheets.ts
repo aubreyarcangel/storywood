@@ -171,6 +171,7 @@ export const sets: readonly PictureSet[] = [
     to: 'src/activities/story/pictures',
     sheets: {},
     scenes: [
+      ...pages('the-hat-ran', 5),
       ...pages('the-cake', 5),
       ...pages('the-loud-cave', 10),
       ...pages('got-you', 5),
