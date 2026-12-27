@@ -450,13 +450,13 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The goat thought about the moon. | sang, star |  |
 | The pig bought a lamp. | painted, cake |  |
 | The dog thought about a bone. | sang, phone |  |
-| The unzipped bag is on the bench. | zipped, bed, desk | The bag is unzipped on the bench. The bag on the bench is unzipped. |
-| The unlocked chest is in the cave. | locked, car, shed | The chest is unlocked in the cave. The chest in the cave is unlocked. |
-| The unwrapped gift is on the bed. | wrapped, bench, desk | The gift is unwrapped on the bed. The gift on the bed is unwrapped. |
-| The unfolded quilt is on the couch. | folded, coat, bed | The quilt is unfolded on the couch. The quilt on the couch is unfolded. |
-| The unplugged lamp is on the desk. | plugged, fan, bed | The lamp is unplugged on the desk. The lamp on the desk is unplugged. |
-| The unrolled map is on the rug. | rolled, desk, raft | The map is unrolled on the rug. The map on the rug is unrolled. The map is on the unrolled rug. |
-| The unlocked box is in the van. | locked, barn, tent | The box is unlocked in the van. The box in the van is unlocked. |
+| The unzipped bag is on the bench. | zipped, bed, desk | The bag is unzipped on the bench. The bag on the bench is unzipped. The bag is on the bench unzipped. |
+| The unlocked chest is in the cave. | locked, car, shed | The chest is unlocked in the cave. The chest in the cave is unlocked. The chest is in the cave unlocked. |
+| The unwrapped gift is on the bed. | wrapped, bench, desk | The gift is unwrapped on the bed. The gift on the bed is unwrapped. The gift is on the bed unwrapped. |
+| The unfolded quilt is on the couch. | folded, coat, bed | The quilt is unfolded on the couch. The quilt on the couch is unfolded. The quilt is on the couch unfolded. |
+| The unplugged lamp is on the desk. | plugged, fan, bed | The lamp is unplugged on the desk. The lamp on the desk is unplugged. The lamp is on the desk unplugged. |
+| The unrolled map is on the rug. | rolled, desk, raft | The map is unrolled on the rug. The map on the rug is unrolled. The map is on the rug unrolled. The map is on the unrolled rug. |
+| The unlocked box is in the van. | locked, barn, tent | The box is unlocked in the van. The box in the van is unlocked. The box is in the van unlocked. The box is in the unlocked van. |
 | The rabbit can make the coin disappear. | corn, float |  |
 | The pig can repaint the train. | tree, ride |  |
 | The pig can replant the tree. | repaint, rose |  |

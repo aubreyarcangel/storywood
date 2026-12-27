@@ -327,13 +327,18 @@ for (const made of ['The chest is unlocked in the cave.', 'The chest in the cave
 }
 
 test('after a miss, a child goes on with the order they were making', async ({ page }) => {
-  await giveVoice(page)
+  const voice = await giveVoice(page)
   await openChest(page)
-  for (const word of ['The', 'chest', 'is', 'unlocked', 'the', 'in', 'cave']) await tile(page, word).click()
-  await expect(page.locator('.placed-word')).toHaveText(['The', 'chest', 'is', 'unlocked'])
-  for (const word of ['the', 'in', 'cave']) await tile(page, word).click()
-  await expect(page.locator('.tile[data-hinted]')).toHaveText('in')
-  for (const word of ['in', 'the', 'cave']) await tile(page, word).click()
+  const kept = ['The', 'chest', 'in', 'the', 'cave']
+  for (const word of [...kept, 'unlocked', 'is']) await tile(page, word).click()
+  await expect(page.locator('.placed-word')).toHaveText(kept)
+  for (const word of ['unlocked', 'is']) await tile(page, word).click()
+  await expect(page.locator('.tile[data-hinted]')).toHaveText('is')
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('is')
+  // A word taken out of the middle is the one to put back.
+  await page.locator('.placed-word').nth(1).click()
+  await expect(page.locator('.tile[data-hinted]')).toHaveText('chest')
+  for (const word of ['chest', 'is', 'unlocked']) await tile(page, word).click()
   await expect(page.locator('.sentence-line')).toBeVisible()
   expect((await chest(page)).rightOn).toBeUndefined()
 })

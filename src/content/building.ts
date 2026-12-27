@@ -1,7 +1,7 @@
 import written from '../../content/build-sentences.json'
 import { isShown } from './optional'
 import { allPieces } from './pieces'
-import type { Sentence, SentenceId } from './types'
+import type { Sentence } from './types'
 
 /** What the voice says while a child builds a sentence. */
 export const buildLines = written.says
@@ -9,15 +9,19 @@ export const buildLines = written.says
 /** Until the owner has approved it, the live site only has sentences to read. */
 export const canBuild = isShown('build-sentences.json')
 
-/** Whether someone has looked for other right orders of this sentence, even if there are none. */
-export const hasOtherOrders = (id: SentenceId): boolean => Object.hasOwn(written.alsoRight, id)
+const others: Readonly<Record<string, readonly string[]>> = written.otherOrders
 
-/** The sentence as it is written, and then every other order that is good English and true of its picture. */
-export function rightOrders(sentence: Sentence): readonly [Sentence, ...Sentence[]] {
-  const others: readonly string[] = (written.alsoRight as Readonly<Record<SentenceId, readonly string[]>>)[sentence.id] ?? []
+/** Whether someone has looked for other right orders of this sentence. They are kept by its text, so that a new wording is looked at again. */
+export const ordersLookedFor = ({ text }: Sentence): boolean => Object.hasOwn(others, text)
+
+/** Every other order of the sentence that is good English and true of its picture. */
+export function otherOrders(sentence: Sentence): readonly Sentence[] {
   const wordFor = (shown: string) => sentence.words.find(({ text }) => text.toLowerCase() === shown.replace(/[.,!?]/g, '').toLowerCase())!
-  return [sentence, ...others.map((text) => ({ ...sentence, text, words: text.split(' ').map(wordFor) }))]
+  return (others[sentence.text] ?? []).map((text) => ({ ...sentence, text, words: text.split(' ').map(wordFor) }))
 }
+
+/** The sentence as it is written, and then its other orders. */
+export const rightOrders = (sentence: Sentence): readonly Sentence[] => [sentence, ...otherOrders(sentence)]
 
 /** Words that could go somewhere else in a sentence and still fit, or make it unkind. */
 export const notBuiltWith: ReadonlySet<string> = new Set(written.notWith)
