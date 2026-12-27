@@ -131,7 +131,7 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   const checkedToday = checksToday(record, today) + (trickyWordsToday(record, today) > 0 ? 1 : 0)
   // Without this, a child with many checks waiting hardly reads. One who has remembered nothing yet is led to something easier instead.
   if (!needsLetters(record) && checkedToday >= CHECKS_ON_A_STORY_DAY && !readStoryOn(record, today) && !readStoryLately(record, today)) {
-    const story = storyToRead(record, catalog, today) ?? storyToReadAgain(record, stories)
+    const story = storyToRead(record, catalog, today) ?? storyToReadAgain(record, stories, today)
     if (story) return story
   }
   const mostToday = mostChecks(record, today)
@@ -181,7 +181,7 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   if (nextNew) return learn(nextNew)
 
   // One a day. The next book would open at its pictures, and the pointer would wait at it.
-  const reread = readStoryOn(record, today) ? undefined : storyToReadAgain(record, stories)
+  const reread = readStoryOn(record, today) ? undefined : storyToReadAgain(record, stories, today)
   if (reread) return reread
 
   // Shorter than a whole lesson again.
@@ -328,14 +328,14 @@ function storyToRead(record: ReadingRecord, catalog: Catalog, today: Day): Sugge
   return story === undefined ? undefined : { activity: 'story', story, why: 'read' }
 }
 
-/** The story read longest ago. Ask only on a day when none has been read. */
-function storyToReadAgain(record: ReadingRecord, stories: StoryEntry[]): Suggestion | undefined {
+/** The story read longest ago, and one the child has outgrown only when they have read no other. Ask only on a day when none has been read. */
+function storyToReadAgain(record: ReadingRecord, stories: StoryEntry[], today: Day): Suggestion | undefined {
   const story = stories
     .flatMap((s) => {
       const read = own(record.stories, s.id)
-      return read ? [{ id: s.id, lastReadOn: read.lastReadOn }] : []
+      return read ? [{ id: s.id, lastReadOn: read.lastReadOn, outgrown: isOutgrown(record, s, today) }] : []
     })
-    .sort((a, b) => compare(a.lastReadOn, b.lastReadOn))[0]
+    .sort((a, b) => Number(a.outgrown) - Number(b.outgrown) || compare(a.lastReadOn, b.lastReadOn))[0]
   return story && { activity: 'story', story: story.id, why: 'read again' }
 }
 

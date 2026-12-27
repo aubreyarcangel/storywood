@@ -180,6 +180,14 @@ describe('a story for the lessons before the one that mixes them', () => {
     expect(asked(withStories.stories.slice(0, 2))?.activity).not.toBe('story')
   })
 
+  it('is not the one to read again while there is another', () => {
+    const readOn = (day: number) => ({ finishedOn: jan(day), lastReadOn: jan(day) })
+    const checked = play([[20, check('short-a')], [20, check('sh')]], past)
+    const again = (stories: ReadingRecord['stories']) => suggest({ ...checked, stories }, withStories, jan(20))
+    expect(again({ first: readOn(4), second: readOn(5), later: readOn(12) })).toEqual({ activity: 'story', story: 'later', why: 'read again' })
+    expect(suggest({ ...checked, stories: { first: readOn(4) } }, { ...withStories, stories: withStories.stories.slice(0, 1) }, jan(20))).toEqual({ activity: 'story', story: 'first', why: 'read again' })
+  })
+
   it('comes first again while the lesson that mixes them rests', () => {
     const missed = [11, 12, 13].flatMap((n): [number, RecordEvent][] => [[n, check('short-vowels', 0, 6)], [n, finished('short-vowels')]]).slice(0, -1)
     expect(storiesToRead(play(missed, past), withStories, jan(14))).toEqual(['first', 'second'])
