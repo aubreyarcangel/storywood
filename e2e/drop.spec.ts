@@ -286,6 +286,20 @@ test('a letter that waits in the place under the word can be put back on the boa
   await expect(board(page)).toHaveAccessibleName('tape')
 })
 
+test('a letter leaves its print in the word while it is off, so that no other word shows', async ({ page }) => {
+  await openTakingAway(page, true)
+  const letter = onBoard(page, 'p')
+  const print = board(page).locator('.print').filter({ hasText: /^p$/ })
+  const home = await boxOf(letter)
+  await expect(print).toBeHidden()
+  await dragTo(page, letter, await middle(offPlace(page)))
+  await expect(letter).toHaveAttribute('data-waiting')
+  await expect(print).toBeVisible()
+  const left = await boxOf(print)
+  expect(Math.abs(left.x - home.x) + Math.abs(left.y - home.y) + Math.abs(left.width - home.width)).toBeLessThan(3)
+  await look(page, 'print')
+})
+
 test('a whole ending comes off a word in one piece', async ({ page }) => {
   const words = JSON.parse(readFileSync('content/patterns/ing_end.json', 'utf8')) as { chains: { start: string; steps: { word: string; decoy: string | null }[] }[] }
   // The chain where it comes off soonest.

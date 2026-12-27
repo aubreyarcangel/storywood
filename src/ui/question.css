@@ -420,6 +420,24 @@
   pointer-events: none;
 }
 
+/* A tile that can be lifted, with its print behind it. */
+.lifts {
+  display: grid;
+}
+
+.lifts > * {
+  grid-area: 1 / 1;
+}
+
+.lifts .print {
+  visibility: hidden;
+}
+
+.lifts .tile[data-dragging] + .print,
+.lifts .tile[data-waiting] + .print {
+  visibility: visible;
+}
+
 /* So that a letter lies over that place, and not under it. */
 .squeezes,
 .takes,

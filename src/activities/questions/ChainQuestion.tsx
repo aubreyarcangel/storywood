@@ -69,15 +69,20 @@ function OneMove({ from, step, pattern, onAnswer, onSolved, onDone }: Props) {
       {decoy === null && !made ? (
         <div ref={board} className="board reading takes" data-drop data-counted role="group" aria-label={from.text} style={size}>
           {comeOff(from, word).map(({ place, letters }) => (
-            <Tile
-              key={place}
-              letters={letters}
-              ready={heard}
-              comesOff
-              wrong={wrong.includes(String(place))}
-              hinted={wrong.length > 1 && place === at}
-              onChoose={() => void choose(String(place), takesAway(from, word, place))}
-            />
+            <span className="lifts" key={place}>
+              <Tile
+                letters={letters}
+                ready={heard}
+                comesOff
+                wrong={wrong.includes(String(place))}
+                hinted={wrong.length > 1 && place === at}
+                onChoose={() => void choose(String(place), takesAway(from, word, place))}
+              />
+              {/* Shows while the tile is off the board, so that the letters left behind never read as another word. */}
+              <span className="board-letter slot print" aria-hidden="true">
+                {letters}
+              </span>
+            </span>
           ))}
         </div>
       ) : (
