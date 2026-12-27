@@ -22,6 +22,16 @@ test('the only grade showing stays on', () => {
   expect(tapGrade(patterns, ['1'], '1')).toBe('last one')
 })
 
+test('every grade can be off only while the letters are on', () => {
+  expect(tapGrade(patterns, ['1'], '1', true)).toEqual([])
+  expect(gradesOn(patterns, [], true)).toEqual([])
+  expect(tapGrade(patterns, [], 'K', true)).toEqual(['K'])
+  // The reading sheets have no letters, and neither has a child whose letters are off.
+  expect(gradesOn(patterns, [])).toEqual(['K', '1', '2'])
+  // No choice yet is not the same as no grade.
+  expect(gradesOn(patterns, undefined, true)).toEqual(['K', '1', '2'])
+})
+
 test('a grade with no patterns has no button, and choosing only it does not empty the wood', () => {
   const kindergarten = patterns.filter(({ grade }) => grade === 'K')
   expect(gradesIn(kindergarten)).toEqual(['K'])

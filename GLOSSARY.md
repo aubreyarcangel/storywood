@@ -23,7 +23,7 @@ Two letters and their sounds, for a child who does not read yet. It comes before
 _Avoid_: Pre-K, phonemes, ABCs
 
 **Letter garden**:
-Where the letter lessons are, joined to the wood by an open arch.
+Where the letter lessons are, joined to the wood by an open arch. With no grade chosen it shows by itself, in place of the wood.
 _Avoid_: Level, ninth clearing
 
 **Sounding out**:
@@ -31,7 +31,7 @@ Saying a word's sounds in one smooth stretch, "hhooop", with each letter lit as 
 _Avoid_: Blending, segmenting
 
 **Grade**:
-Around when schools teach a pattern: kindergarten, first or second grade. The wood can show only the patterns of chosen grades, and so can the list of reading sheets.
+Around when schools teach a pattern: kindergarten, first or second grade. The wood can show only the patterns of chosen grades, or none for a child who learns letters, and so can the list of reading sheets.
 _Avoid_: Level, year
 
 **Activity**:

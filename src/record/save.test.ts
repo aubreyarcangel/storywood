@@ -82,6 +82,40 @@ describe('saving on the device', () => {
     expect(open().getState().children[0]).not.toHaveProperty('grades')
   })
 
+  it('keeps every grade off while the letters are on, and shows them all again when the letters are turned off', () => {
+    const { open } = device()
+    const saving = open()
+    saving.addChild('One')
+    saving.showGrades([])
+    expect(saving.getState().current, 'with the letters off').not.toHaveProperty('grades')
+
+    saving.record({ type: 'letters chosen', learning: true })
+    saving.showGrades([])
+    expect(open().getState().children[0]!.grades).toEqual([])
+    const backup = saving.makeBackup().text
+    const other = device().open()
+    other.restoreBackup(backup)
+    expect(other.getState().children[0]!.grades).toEqual([])
+
+    saving.record({ type: 'letters chosen', learning: false })
+    expect(open().getState().children[0]).not.toHaveProperty('grades')
+  })
+
+  it('shows every grade when a backup turns the letters off on a device where only they were on', () => {
+    const { open, clock } = device()
+    const saving = open()
+    saving.addChild('One')
+    saving.record({ type: 'letters chosen', learning: true })
+    saving.showGrades([])
+    const other = device()
+    other.clock.now = clock.now = new Date(2027, 0, 2, 12)
+    const second = other.open()
+    second.restoreBackup(saving.makeBackup().text)
+    second.record({ type: 'letters chosen', learning: false })
+    saving.restoreBackup(second.makeBackup().text)
+    expect(saving.getState().children[0]).not.toHaveProperty('grades')
+  })
+
   it('keeps which grades of reading sheets show, whatever happens to the children', () => {
     const { open } = device()
     const saving = open()

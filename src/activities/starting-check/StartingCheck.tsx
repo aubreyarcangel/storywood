@@ -18,10 +18,12 @@ interface Props extends Omit<ActivityProps, 'record'> {
   onTooSoon?: (() => void) | undefined
   /** The child has a pattern, or came to the end, so words are where they belong. It is told at once, as they may leave early. */
   onReads?: (() => void) | undefined
+  /** What the way out says, if not the wood. */
+  back?: string | undefined
 }
 
 /** Finds where a new child begins. Leaving early keeps what it has found. */
-export function StartingCheck({ report, onLeave, onTooSoon, onReads }: Props) {
+export function StartingCheck({ report, onLeave, onTooSoon, onReads, back }: Props) {
   const [answers, setAnswers] = useState<readonly StartingCheckAnswer[]>([])
   const step = useMemo(() => nextInStartingCheck(catalog, answers), [answers])
   const reported = useRef(false)
@@ -65,6 +67,7 @@ export function StartingCheck({ report, onLeave, onTooSoon, onReads }: Props) {
     <main className="screen is-in-clearing">
       <ClearingBehind clearing="short-vowels" />
       <BackToWood
+        name={back}
         onLeave={() => {
           finish()
           onLeave()

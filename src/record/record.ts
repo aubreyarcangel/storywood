@@ -268,9 +268,12 @@ export const hasPlayedLetters = ({ letters }: ReadingRecord, today: Day): boolea
 /** Whether there is anything to go by, so that a child need not be asked for letters again. */
 export const knowsLetters = ({ letters }: ReadingRecord): boolean => letters !== undefined && Object.keys(letters.found).length + Object.keys(letters.finished).length > 0
 
+/** Whether the letters are on, as a grown-up last said. It is what the abc button shows. */
+export const areLettersOn = (record: ReadingRecord): boolean => record.letters?.chosen?.learning === true
+
 /** Whether the letter garden is where this child belongs: a grown-up said so, and there is a lesson left. */
 export const inLetterGarden = (record: ReadingRecord, lessons: readonly LetterLessonEntry[]): boolean =>
-  record.letters?.chosen?.learning === true && nextLetterLesson(record, lessons) !== undefined
+  areLettersOn(record) && nextLetterLesson(record, lessons) !== undefined
 
 /** How a tricky word stands, or undefined before it is taught. */
 export function trickyWordRecord(record: ReadingRecord, word: string): TrickyWordRecord | undefined {

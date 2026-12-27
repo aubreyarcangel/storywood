@@ -6,7 +6,7 @@ import { homepage } from '../content/homepage'
 import { letterStartLines } from '../content/letter-start'
 import { showsLetters } from '../content/letters'
 import { childrenLines, sheetLines, showSheets } from '../content/lines'
-import { type Child, knowsLetters } from '../record'
+import { areLettersOn, type Child, knowsLetters } from '../record'
 import { BackToWood } from '../ui/BackToWood'
 import { giveFile } from '../ui/giveFile'
 import { AddChildForm } from './AddChildForm'
@@ -16,7 +16,7 @@ import { SavingNotice } from './SavingNotice'
 import './children.css'
 
 /** How each child is doing, names, adding and removing a child, and the backup file. */
-export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route: Route) => void }) {
+export function GrownUps({ onLeave, onGo, back }: { onLeave: () => void; onGo: (route: Route) => void; back?: string | undefined }) {
   const { children } = useSaving()
   const [adding, setAdding] = useState(false)
   const [formsTurned, setFormsTurned] = useState(0)
@@ -24,7 +24,7 @@ export function GrownUps({ onLeave, onGo }: { onLeave: () => void; onGo: (route:
   const moved = `${adding} ${formsTurned} ${children.length}`
   return (
     <main className="screen grown-ups">
-      <BackToWood onLeave={onLeave} />
+      <BackToWood onLeave={onLeave} name={back} />
       <h1>For grown-ups</h1>
       <SavingNotice />
       <section>
@@ -126,7 +126,7 @@ function ChildRow({ child, moved, onFormTurned, onGo }: { child: Child; moved: s
 /** Turns learning letters on or off later. Nothing the child has done is lost either way. */
 function Letters({ child, onGo }: { child: Child; onGo: (route: Route) => void }) {
   // The same as the abc button in the wood goes by, so that the two always agree.
-  const learning = child.record.letters?.chosen?.learning === true
+  const learning = areLettersOn(child.record)
   const known = knowsLetters(child.record)
   return (
     <button
