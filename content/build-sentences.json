@@ -1,6 +1,6 @@
 {
-  "approval": "approved",
-  "note": "For building a sentence from mixed-up word tiles. The voice says \"says\". A sentence is never built when it has a word from \"notWith\": some could be true of the picture in another order (the pig has a small hat, the small pig has a hat; the duck can play the drum loudly, the duck can loudly play the drum; the box is on the toy rug), and the others could be put in an unkind order (the cake ate the snake, the net has a dog), and *they* is never the extra word, because they has a kite is not English. Nor is it built when a word from \"heavy\" could go on top of an animal (the truck is on the duck). every-built-sentence.md lists what can be built.",
+  "approval": "draft",
+  "note": "For building a sentence from mixed-up word tiles. The voice says \"says\". A sentence is never built when it has a word from \"notWith\": some could be true of the picture in another order (the pig has a small hat, the small pig has a hat; the duck can play the drum loudly, the duck can loudly play the drum; the box is on the toy rug), and the others could be put in an unkind order (the cake ate the snake, the net has a dog), and *they* is never the extra word, because they has a kite is not English. Nor is it built when a word from \"heavy\" could go on top of an animal (the truck is on the duck). \"alsoRight\" holds the other orders that are good English and true of the picture. The child is told they are right, and sees and hears the order they made. A sentence whose words could move has an entry even when no other order is right. every-built-sentence.md lists what can be built.",
   "says": {
     "makeIt": "Make the sentence for this picture.",
     "lookAtPicture": "Look at the picture again."
@@ -16,5 +16,29 @@
     "house", "shed", "wall", "gate", "chest", "couch", "bench", "bed", "desk", "bunk", "trunk",
     "rock", "stone", "log", "block", "hill", "train", "truck", "bike", "sled", "slide",
     "van", "bus", "car", "cart", "wagon", "tractor", "ship", "plane", "airplane", "barn", "stage", "stairs", "ladder", "hutch"
-  ]
+  ],
+  "alsoRight": {
+    "un-1": ["The bag is unzipped on the bench.", "The bag on the bench is unzipped."],
+    "un-2": ["The chest is unlocked in the cave.", "The chest in the cave is unlocked."],
+    "un-3": ["The gift is unwrapped on the bed.", "The gift on the bed is unwrapped."],
+    "un-4": ["The quilt is unfolded on the couch.", "The quilt on the couch is unfolded."],
+    "un-5": ["The lamp is unplugged on the desk.", "The lamp on the desk is unplugged."],
+    "un-6": ["The map is unrolled on the rug.", "The map on the rug is unrolled.", "The map is on the unrolled rug."],
+    "un-8": ["The box is unlocked in the van.", "The box in the van is unlocked."],
+    "ew-7": ["The kite is blue on the bench.", "The kite on the bench is blue."],
+    "soft_c-7": ["The pencil is blue on the desk.", "The pencil on the desk is blue."],
+    "eigh-6": ["The sleigh is blue on the snow.", "The sleigh on the snow is blue."],
+    "oi-8": ["The coin is gold on the book.", "The coin on the book is gold."],
+    "old-4": ["The bell is gold on the box.", "The bell on the box is gold."],
+    "old-8": ["The leaf is gold on the path.", "The leaf on the path is gold."],
+    "dge-7": ["The badge is gold in the box.", "The badge in the box is gold."],
+    "ful-1": ["The kite is colorful in the sky.", "The kite in the sky is colorful."],
+    "ful-4": ["The shirt is sleeveless on the bed.", "The shirt on the bed is sleeveless."],
+    "kn-5": ["The cow by the pond can kneel."],
+    "ful-6": [],
+    "ar-9": [],
+    "a_start-8": [],
+    "a_start-10": [],
+    "eigh-9": []
+  }
 }

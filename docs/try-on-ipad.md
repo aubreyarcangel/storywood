@@ -30,6 +30,7 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | On the homepage, tap the *h* with the sound on, and tap it again after a moment | The *h* goes in, a ship sails in and the voice says the rule. Then it comes out again | Never |
 | Open Storywood from its icon on the home screen, where a child is already added | Open where that child reads, and not at the homepage | Never |
 | At the end of the page for grown-ups, tap *About Storywood*, then *Back to the wood*. Go back there and tap *Privacy policy*, then *Back to Storywood* | Each opens at its top, and both lead back to the child's wood | Never |
+| Open the lesson on un-, go to its pond, and build *The chest is unlocked in the cave* when the picture of the chest comes | Say that sentence, show it, and go on to Next | Never |
 | Lock the iPad in the middle of a question, then unlock it | Ask the question again | 2026-12-23: works |
 | In the treehouse, open a book from the shelf, tap "Read it to me", and turn the page | Open at its first picture, read that page, and stop when the page turns | Never |
 | Read a story to the end | Show every picture, and a picture on every answer | 2026-12-23: pictures show |

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { hasOtherOrders, rightOrders } from '../../content/building'
 import { allSentences } from '../../content/patterns'
-import { answerOfBuild, everyBuiltSentence, extraWords, playBuild, rightSoFar, shownTile, startBuild, type Build } from './build'
+import { answerOfBuild, everyBuiltSentence, extraWords, orderMade, playBuild, rightSoFar, shownTile, startBuild, type Build } from './build'
 
 const find = (id: string) => allSentences.find((sentence) => sentence.id === id)!
 const catOnMat = find('short-a-1')
@@ -55,6 +56,40 @@ describe('which sentences can be built', () => {
       return words.length > 2 ? words.slice(0, -1).filter((word) => !things.includes(word) && !staysPut.has(word)).map((word) => `${id}: ${word}`) : []
     })
     expect(describing).toEqual([])
+  })
+
+  // "The unlocked chest is in the cave" was once the only right order, and "The chest is unlocked in the cave" was sent back.
+  // For each sentence named here, look at its picture, try every order that starts with the same word, and write the ones that are good
+  // English and true of the picture under `alsoRight` in content/build-sentences.json. If there are none, write [].
+  it('has had its other orders looked for, if a word or a place in it could move', () => {
+    const the = '(the|an?|this|that|these|those|my|your|his|her|our|their)'
+    const movable = [
+      // Two words or more before *is*, or at the end: *the unlocked chest is*, *in the cloudless sky*.
+      new RegExp(`^${the}( [a-z']+){2,} (is|are|isn't|aren't) `),
+      new RegExp(`( is| are|'s|'re|n't) .*\\b${the}( [a-z']+){2,}$`),
+      // A place that does not come right after *is*: *can kneel by the pond*.
+      /(?<! is| are|'s|'re|n't) (in|on|under|by|behind|beside|near|next|at|over|around|across|between|above|below|inside|outside) /,
+    ]
+    const couldMove = ({ text }: { text: string }) => movable.some((shape) => shape.test(text.toLowerCase().replace(/[.,!?]/g, '')))
+    expect(['The unlocked chest is in the cave.', 'The kite is in the cloudless sky.', 'The cow can kneel by the pond.'].filter((text) => !couldMove({ text }))).toEqual([])
+    expect(['The cat is on the mat.', 'The cook is making a cake.', 'The owl has a gold ring.'].filter((text) => couldMove({ text }))).toEqual([])
+    const notLookedAt = allSentences.filter((sentence) => extraWords(sentence).length > 0 && couldMove(sentence) && !hasOtherOrders(sentence.id))
+    expect(notLookedAt.map(({ id, text }) => `${id}: ${text}`)).toEqual([])
+  })
+
+  // A capital in the middle of a sentence is wrong, so another order starts with the same word.
+  it('has other right orders with the same words, and the same capital first', () => {
+    const tokens = (text: string) => text.replace(/\.$/, '').split(' ')
+    const written = allSentences.flatMap((sentence) => rightOrders(sentence).slice(1).map((order) => ({ sentence, order })))
+    expect(written.length).toBeGreaterThan(0)
+    for (const { sentence, order } of written) {
+      expect(extraWords(sentence), `${sentence.id} can be built`).not.toEqual([])
+      expect(order.text).toMatch(/\.$/)
+      expect(order.text).not.toBe(sentence.text)
+      expect(tokens(order.text)[0]).toBe(tokens(sentence.text)[0])
+      expect(tokens(order.text).sort()).toEqual(tokens(sentence.text).sort())
+      expect(order.words.map(({ text }) => text.toLowerCase())).toEqual(tokens(order.text.toLowerCase()))
+    }
   })
 
   // Run `npm test -- -u` after changing sentences, read the new list through, and give it to the owner.
@@ -117,5 +152,63 @@ describe('building a sentence', () => {
     expect(build.tiles[shownTile(build)!]).toBe('cat')
     expect(shownTile(place(build, 'mat'))).toBeUndefined()
     expect(build.tiles[shownTile(place(build, 'cat'))!]).toBe('is')
+  })
+})
+
+describe('a sentence with more than one right order', () => {
+  const chest = find('un-2')
+  const locked = { from: 'unlocked', to: 'locked' }
+  const startChest = () => startBuild(chest, locked, () => 0.5)
+  const putBack = (words: string, build = startChest()) => playBuild(place(build, words), { type: 'put back' })
+  const onBoard = (build: Build) => build.board.flatMap((tile) => (tile === undefined ? [] : [build.tiles[tile]])).join(' ')
+
+  it.each(['The unlocked chest is in the cave', 'The chest is unlocked in the cave', 'The chest in the cave is unlocked'])('takes "%s"', (words) => {
+    const done = place(startChest(), words)
+    expect(done.phase).toBe('done')
+    expect(answerOfBuild(done, patternsIn)).toMatchObject({ sentence: 'un-2', answer: 'right', misread: [] })
+    // The voice and the finished sentence are what the child made.
+    expect(orderMade(done).text).toBe(`${words}.`)
+    expect(orderMade(done).words.map(({ text }) => text).join(' ')).toBe(words.toLowerCase())
+  })
+
+  it.each(['The cave is in the unlocked chest', 'The unlocked cave is in the chest', 'The chest is in the unlocked cave', 'The chest is locked in the cave'])('sends "%s" back', (words) =>
+    expect(place(startChest(), words).phase).toBe('wrong'))
+
+  it('keeps the start of the order the child was making, and goes on with that one', () => {
+    let build = putBack('The chest is unlocked the in cave')
+    expect(onBoard(build)).toBe('The chest is unlocked')
+    build = putBack('the in cave', build)
+    expect(build.tiles[shownTile(build)!]).toBe('in')
+    expect(orderMade(build).words[rightSoFar(build)]!.text).toBe('in')
+    const done = place(build, 'in the cave')
+    expect(done.phase).toBe('done')
+    expect(answerOfBuild(done, patternsIn)).toMatchObject({ answer: 'missed' })
+  })
+
+  it('goes on with the sentence as it is written when nothing tells them apart', () => {
+    const build = putBack('The cave is in the unlocked chest')
+    expect(orderMade(build).text).toBe(chest.text)
+  })
+
+  it('counts the extra word as misread in another order too', () => {
+    const patternsOf = (word: string) => (word === 'unlocked' ? ['un'] : [])
+    expect(answerOfBuild(place(startChest(), 'The chest is locked in the cave'), patternsOf)).toMatchObject({ answer: 'missed', misread: ['un'] })
+  })
+
+  it('is never handed over already in one of its right orders', () => {
+    const all = new Set(rightOrders(chest).map(({ text }) => text.toLowerCase()))
+    // Every way that eight tiles can be mixed, once each.
+    for (let n = 0; n < 40320; n++) {
+      let left = n
+      let size = 8
+      const random = () => {
+        const pick = left % size
+        left = Math.floor(left / size)
+        return (pick + 0.5) / size--
+      }
+      const { tiles } = startBuild(chest, locked, random)
+      const inOrder = `${tiles.filter((tile) => tile !== 'locked').join(' ').toLowerCase()}.`
+      if (all.has(inOrder)) throw new Error(`handed over as ${inOrder}`)
+    }
   })
 })

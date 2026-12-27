@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { buildLines } from '../../content/building'
+import { buildLines, rightOrders } from '../../content/building'
 import { patternsIn } from '../../content/spellings'
 import type { Sentence } from '../../content/types'
 import { NextButton } from '../../ui/NextButton'
@@ -9,7 +9,7 @@ import { useReady } from '../../ui/useReady'
 import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
-import { answerOfBuild, playBuild, rightSoFar, shownTile, startBuild, type BuildAction, type ExtraWord } from './build'
+import { answerOfBuild, orderMade, playBuild, rightSoFar, shownTile, startBuild, type BuildAction, type ExtraWord } from './build'
 import { SentenceLine } from './ReadAndChoose'
 import type { SentenceAnswered } from './round'
 import { ScenePicture } from './ScenePicture'
@@ -33,7 +33,7 @@ export function BuildSentence({ sentence, extra, onAnswer, onNext, onSilly }: Pr
   const [failed, setFailed] = useState(false)
   const { phase, board, tiles } = build
   usePrompt([sayLine(buildLines.makeIt)], phase === 'done')
-  useReady([sentence.text, buildLines.lookAtPicture].map(sayLine))
+  useReady([...rightOrders(sentence).map(({ text }) => text), buildLines.lookAtPicture].map(sayLine))
 
   function play(action: BuildAction) {
     const before = latest.current
@@ -44,9 +44,9 @@ export function BuildSentence({ sentence, extra, onAnswer, onNext, onSilly }: Pr
 
     const answer = !before.firstAnswer && answerOfBuild(after, (word) => patternsIn(word, sentence.pattern))
     if (answer) onAnswer(answer)
-    if (after.phase === 'done') void say(sayLine(sentence.text))
+    if (after.phase === 'done') void say(sayLine(orderMade(after).text))
     if (after.phase !== 'wrong') return
-    const nextWord = sentence.words[rightSoFar(after)]
+    const nextWord = orderMade(after).words[rightSoFar(after)]
     void say(...(after.misses > 1 && nextWord ? soundsOf(nextWord) : [sayLine(buildLines.lookAtPicture)]))
   }
 
@@ -66,7 +66,7 @@ export function BuildSentence({ sentence, extra, onAnswer, onNext, onSilly }: Pr
 
       {phase === 'done' ? (
         <>
-          <SentenceLine sentence={sentence} />
+          <SentenceLine sentence={orderMade(build)} />
           <NextButton onNext={onNext} />
         </>
       ) : (

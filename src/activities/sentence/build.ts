@@ -1,5 +1,5 @@
 import type { PatternId, Sentence, WrongPicture } from '../../content/types'
-import { isHeavy, isLiving, notBuiltWith } from '../../content/building'
+import { isHeavy, isLiving, notBuiltWith, rightOrders } from '../../content/building'
 import { shuffle } from '../shuffle'
 import type { SentenceAnswered } from './round'
 
@@ -17,7 +17,7 @@ export interface Build {
   tiles: readonly string[]
   /** For each place in the sentence, which tile is there. */
   board: readonly (number | undefined)[]
-  /** `wrong` is a full board that is not the sentence, for the moment before its tiles go back. */
+  /** `wrong` is a full board that is not a right order, for the moment before its tiles go back. */
   phase: 'building' | 'wrong' | 'done'
   misses: number
   /** The first full board. */
@@ -34,8 +34,8 @@ const same = (a: string | undefined, b: string | undefined) => a?.toLowerCase() 
 const placeCouldMove = (words: readonly string[]) => words.some((word, i) => /^(in|on|up|down|under)$/.test(word) && !/(^is|^are|'s|'re)$/.test(words[i - 1] ?? ''))
 
 /**
- * The extra words that may be offered with this sentence, or none when it cannot be built. Only one order may fit the
- * picture, and no order may be unkind, so there is never more than one animal among the tiles, nor anything
+ * The extra words that may be offered with this sentence, or none when it cannot be built. Every order that fits the
+ * picture has to be known (`rightOrders`), and no order may be unkind, so there is never more than one animal among the tiles, nor anything
  * heavy to put on top of them.
  */
 export function extraWords(sentence: Sentence): ExtraWord[] {
@@ -56,15 +56,22 @@ export function startBuild(sentence: Sentence, extra: ExtraWord, random: () => n
   const shown = same(words[0], extra.from) ? extra.to[0]!.toUpperCase() + extra.to.slice(1) : extra.to
   let tiles = shuffle([...words, shown], random)
   // Never handed over already in order.
-  if (words.every((word, i) => same(word, tiles.filter((tile) => tile !== shown)[i]))) tiles = tiles.reverse()
+  const inOrder = tiles.filter((tile) => tile !== shown)
+  if (rightOrders(sentence).some((order) => wordsOf(order).every((word, i) => same(word, inOrder[i])))) tiles = tiles.reverse()
   return { sentence, extra, tiles, board: words.map(() => undefined), phase: 'building', misses: 0 }
 }
 
-/** How many words from the start are right. */
-export function rightSoFar({ sentence, tiles, board }: Build): number {
-  const wrongAt = wordsOf(sentence).findIndex((word, i) => !same(word, tiles[board[i] ?? -1]))
+function rightIn(order: Sentence, { tiles, board }: Build): number {
+  const wrongAt = wordsOf(order).findIndex((word, i) => !same(word, tiles[board[i] ?? -1]))
   return wrongAt < 0 ? board.length : wrongAt
 }
+
+/** The right order that the child is making: the one that most of the board fits from the start, or else the sentence as it is written. */
+export const orderMade = (build: Build): Sentence =>
+  rightOrders(build.sentence).reduce((best, order) => (rightIn(order, build) > rightIn(best, build) ? order : best))
+
+/** How many words from the start are right. */
+export const rightSoFar = (build: Build): number => rightIn(orderMade(build), build)
 
 /** Taps that make no sense right now change nothing. */
 export function playBuild(build: Build, action: BuildAction): Build {
@@ -76,7 +83,7 @@ export function playBuild(build: Build, action: BuildAction): Build {
       const after = { ...build, board: board.map((tile, i) => (i === place ? action.tile : tile)) }
       if (after.board.includes(undefined)) return after
       const right = rightSoFar(after) === board.length
-      const tookItsPlace = wordsOf(build.sentence).some((word, i) => same(word, extra.from) && same(tiles[after.board[i] ?? -1], extra.to))
+      const tookItsPlace = wordsOf(orderMade(after)).some((word, i) => same(word, extra.from) && same(tiles[after.board[i] ?? -1], extra.to))
       const firstAnswer = build.firstAnswer ?? { right, misread: tookItsPlace }
       return right ? { ...after, firstAnswer, phase: 'done' } : { ...after, firstAnswer, phase: 'wrong', misses: build.misses + 1 }
     }
@@ -95,7 +102,7 @@ export function playBuild(build: Build, action: BuildAction): Build {
 export function shownTile(build: Build): number | undefined {
   const place = build.board.indexOf(undefined)
   if (build.phase !== 'building' || build.misses < 2 || rightSoFar(build) !== place) return undefined
-  const word = wordsOf(build.sentence)[place]
+  const word = wordsOf(orderMade(build))[place]
   const free = build.tiles.flatMap((tile, i) => (same(tile, word) && !build.board.includes(i) ? [i] : []))
   return free.find((i) => build.tiles[i] === word) ?? free[0]
 }
@@ -117,15 +124,16 @@ export function answerOfBuild({ sentence, extra, firstAnswer }: Build, patternsI
 export function everyBuiltSentence(sentences: readonly Sentence[]): string {
   const rows = sentences.flatMap((sentence) => {
     const extras = extraWords(sentence)
-    return extras.length > 0 ? [`| ${sentence.text} | ${extras.map(({ to }) => to).join(', ')} |`] : []
+    return extras.length > 0 ? [`| ${sentence.text} | ${extras.map(({ to }) => to).join(', ')} | ${rightOrders(sentence).slice(1).map(({ text }) => text).join(' ')} |`] : []
   })
   return `# Every sentence a child can build
 
 The tests write this file. A child sees the picture and the sentence's own words mixed up, with one extra word that does not belong.
 Each extra word is one that the sentence's wrong pictures already use. Sentences that are not here are only for reading.
+A child who makes one of the other right orders is told it is right, and sees and hears the order they made.
 
-| Sentence | Extra word, one of |
-|---|---|
+| Sentence | Extra word, one of | Also right |
+|---|---|---|
 ${rows.join('\n')}
 `
 }

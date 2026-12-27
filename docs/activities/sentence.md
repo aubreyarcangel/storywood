@@ -36,16 +36,22 @@ with a grown-up. It is never locked, and the report says a grown-up was there.
    mixed up, with **one extra word** that does not belong.
 3. The child taps a word or drags it to the board, and it goes in the first empty place. Tapping it there takes it back. No word is
    said on a tap, because a word said aloud need not be read. Every place is the same width, so its size gives nothing away.
-4. **The last place filled is the answer.** Right: the voice reads the sentence, and **Next** appears.
-5. **Wrong, first time:** the wrong words wobble and go back. The words that are right from the start stay.
-6. **Wrong again:** the next word is sounded out and its tile lights up, and so on to the end. Nobody gets stuck.
+4. **The last place filled is the answer.** Right: the voice reads the sentence the child made, and **Next** appears.
+5. **Wrong, first time:** the wrong words wobble and go back. The words that are right from the start stay, in whichever right order they fit best.
+6. **Wrong again:** the next word of that order is sounded out and its tile lights up, and so on to the end. Nobody gets stuck.
 
 **When.** Every visit starts with reading, and then the two take turns. A sentence that cannot be built is read, and building waits
 for the next. A sentence for reading with a grown-up, or one whose picture is not made, is never built.
 
 **The extra word** is one that the sentence's wrong pictures already use (*hat* for *mat*), and only one the child can read.
 
-**Which sentences.** Only one order may fit the picture, and no order may be unkind, since a child can put the words in any order. So a
+**More than one right order.** *The unlocked chest is in the cave* can also be *The chest is unlocked in the cave* or *The chest in the cave is
+unlocked*. Each is good English and true of the picture, so each is right, even where one sounds a little odd (*The leaf is gold on the path*). They
+are written out under `alsoRight` in `content/build-sentences.json`, for the owner to read, and each has its own recording. An order that makes no
+sense, or that the picture does not show, goes back. Every right order starts with the word that has the capital, so *in the cave is The unlocked chest* and
+*a cat has The hat* go back too. A test names any new sentence whose words could move and that nobody has looked at yet.
+
+**Which sentences.** Every right order must be known, and no order may be unkind, since a child can put the words in any order. So a
 sentence is only for reading when it has more than seven words, more than one person or animal, a place that could move
 (*The duck in the nest is sleeping*), or a word listed in `content/build-sentences.json`: *The pig has a small hat* could also be *The small pig
 has a hat*. Heavy things are listed there too, so that nothing heavy can be put on an animal. The extra word is never a person or animal.

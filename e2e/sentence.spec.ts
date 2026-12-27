@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
@@ -283,6 +284,66 @@ test('long words to build with go in two rows on an iPad', async ({ page }) => {
       expect(tops, `rows for "${words}" at ${size.width}`).toBe(2)
     }
   }
+})
+
+/** Has met every lesson, and reads the first sentence of *un* right. The next one, "The unlocked chest is in the cave.", is to build. */
+async function openChest(page: Page) {
+  const lessons = readdirSync('content/patterns').map((file) => file.replace('.json', ''))
+  await page.addInitScript((lessons) => {
+    const day = '2026-01-01'
+    const met = {
+      metOn: day, metBy: 'lesson', finishedOn: day, practicedOn: day, steps: 0, gapFrom: day,
+      passedCheck: false, wantsPractice: false, readings: [], misreadings: 0,
+    }
+    // Asked for today, so no word comes back between the sentences.
+    const today = new Date().toLocaleDateString('en-CA')
+    const record = { patterns: Object.fromEntries(lessons.map((id) => [id, met])), sentences: {}, stories: {}, bookmarks: {}, trickyWords: { the: today, is: today } }
+    localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children: [{ id: 'x', name: 'Ada', addedOn: day, record }], current: 'x' }))
+  }, lessons)
+  await page.goto('/#/sentences/un')
+  await page.getByRole('button', { name: 'I read it!' }).click()
+  await picture(page, 'The unzipped bag is on the bench.').click()
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.locator('.word-tray .tile')).toHaveCount(8)
+  await arrived(page)
+}
+
+const chest = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.sentences['un-2'])
+
+for (const made of ['The chest is unlocked in the cave.', 'The chest in the cave is unlocked.']) {
+  test(`another right order is right, shown and said: "${made}"`, async ({ page }) => {
+    const voice = await giveVoice(page)
+    await openChest(page)
+    for (const word of made.replace('.', '').split(' ')) await tile(page, word).click()
+    await expect(page.locator('.sentence-line .sounded-word')).toHaveText(made.split(' '))
+    await expect.poll(async () => (await voice.spoken()).at(-1)).toBe(made)
+    expect((await chest(page)).rightOn).toBeTruthy()
+    // Each word still sounds itself out.
+    await arrived(page)
+    await page.locator('.sentence-line').getByRole('button', { name: 'unlocked' }).click()
+    await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('unlocked')
+    await expect(page.getByRole('button', { name: 'Next' })).toBeVisible()
+  })
+}
+
+test('after a miss, a child goes on with the order they were making', async ({ page }) => {
+  await giveVoice(page)
+  await openChest(page)
+  for (const word of ['The', 'chest', 'is', 'unlocked', 'the', 'in', 'cave']) await tile(page, word).click()
+  await expect(page.locator('.placed-word')).toHaveText(['The', 'chest', 'is', 'unlocked'])
+  for (const word of ['the', 'in', 'cave']) await tile(page, word).click()
+  await expect(page.locator('.tile[data-hinted]')).toHaveText('in')
+  for (const word of ['in', 'the', 'cave']) await tile(page, word).click()
+  await expect(page.locator('.sentence-line')).toBeVisible()
+  expect((await chest(page)).rightOn).toBeUndefined()
+})
+
+test('an order that makes no sense goes back', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openChest(page)
+  for (const word of ['The', 'cave', 'is', 'in', 'the', 'unlocked', 'chest']) await tile(page, word).click()
+  await expect.poll(voice.spoken).toContain('Look at the picture again.')
+  await expect(page.locator('.placed-word')).toHaveText(['The'])
 })
 
 test('nothing runs off the side of the screen', async ({ page }) => {
