@@ -69,6 +69,7 @@ describe('which sentences can be built', () => {
       new RegExp(`^(${the}|${count})( [a-z']+){2,} (is|are|isn't|aren't) `),
       // Or at the end: *in the cloudless sky*, *has a blue hat*.
       new RegExp(` ${the}( [a-z']+){2,}$`),
+      new RegExp(` (has|have)(?! (${the}|${count}) )( [a-z']+){2,}$`),
       // A place that does not come right after *is*: *can kneel by the pond*.
       /(?<! is| are|'s|'re|n't) (in|on|under|by|behind|beside|near|next|at|over|around|across|between|above|below|inside|outside) /,
       // One that is as true the other way around: *the lamp is by the clock*.
@@ -77,9 +78,9 @@ describe('which sentences can be built', () => {
       new RegExp(`(?<!^${the}| ${the}) [a-z]+ly( |$)`),
     ]
     const couldMove = (text: string) => movable.some((shape) => shape.test(text.toLowerCase().replace(/[.,!?]/g, '')))
-    const caught = ['The unlocked chest is in the cave.', 'The kite is in the cloudless sky.', 'The cow can kneel by the pond.', 'Eight gold bells are in the box.', 'The elephant has a blue cup.', 'The robot can fix the unplugged lamp.', 'The lamp is by the clock.', 'The pig is happily singing.']
+    const caught = ['The unlocked chest is in the cave.', 'The kite is in the cloudless sky.', 'The cow can kneel by the pond.', 'Eight gold bells are in the box.', 'The elephant has a blue cup.', 'The elephant has blue cups.', 'The robot can fix the unplugged lamp.', 'The lamp is by the clock.', 'The pig is happily singing.']
     expect(caught.filter((text) => !couldMove(text))).toEqual([])
-    expect(['The cat is on the mat.', 'The cook is making a cake.', 'Eight ducks are in the pond.', 'The jelly is on the plate.'].filter(couldMove)).toEqual([])
+    expect(['The cat is on the mat.', 'The cook is making a cake.', 'Eight ducks are in the pond.', 'The dog has two bones.', 'The jelly is on the plate.'].filter(couldMove)).toEqual([])
     const notLookedAt = allSentences.filter((sentence) => extraWords(sentence).length > 0 && couldMove(sentence.text) && !ordersLookedFor(sentence))
     expect(notLookedAt.map(({ id, text }) => `${id}: ${text}`)).toEqual([])
   })
