@@ -390,8 +390,12 @@ test('up to three ready books come first, then the shelf, then all the others', 
   await expect(booksUnder(page, 'Ready for you')).toHaveText(['Hop In!', 'The Cake', 'The Note'])
   await expect(booksUnder(page, 'My shelf')).toHaveText(['The Cat Hid'])
   // Ready too, but there are three before it. The one after it has patterns this child has not met.
-  await expect(page.locator('.more-stories .shelf-book').nth(0)).toHaveText('Snake at the Shop')
-  await expect(page.locator('.more-stories .shelf-book').nth(2)).toContainText('With a grown-up')
+  // The first two are from before the short vowels were mixed, so they no longer come first.
+  const others = page.locator('.more-stories .shelf-book')
+  await expect(others.nth(0)).toHaveText('The Hat Ran')
+  await expect(others.nth(1)).toHaveText('The Fog')
+  await expect(others.nth(2)).toHaveText('Snake at the Shop')
+  await expect(others.nth(4)).toContainText('With a grown-up')
   await expectReadable(page)
   await page.getByRole('button', { name: 'Hop In!' }).click()
   await expect(page).toHaveURL(/story\/hop-in/)
@@ -401,7 +405,7 @@ test('a child with nothing ready sees three books to read with a grown-up, and o
   await giveVoice(page)
   await inTheTreehouse(page, [], [])
   await expect(headings(page)).toHaveText([/^With a grown-up/, 'My shelf', 'More stories'])
-  await expect(booksUnder(page, 'With a grown-up').first()).toHaveText('The Cat Hid')
+  await expect(booksUnder(page, 'With a grown-up').first()).toHaveText('The Hat Ran')
   await expect(page.locator('section').first().locator('.shelf-book')).toHaveCount(3)
   await expectReadable(page)
   // The wall behind it is a picture, which expectReadable cannot judge.
@@ -411,7 +415,7 @@ test('a child with nothing ready sees three books to read with a grown-up, and o
   const other = await page.context().newPage()
   await giveVoice(other)
   await other.addInitScript(() => localStorage.removeItem('storywood'))
-  await inTheTreehouse(other, ['short-a', 'short-vowels'], ['got-you', 'hop-in'])
+  await inTheTreehouse(other, ['short-a', 'short-vowels'], ['the-hat-ran', 'the-fog', 'got-you', 'hop-in'])
   await expect(headings(other)).toHaveText(['My shelf', 'More stories'])
 })
 
@@ -434,7 +438,7 @@ test('the way out stays on top of the grade buttons that scroll under it', async
 
 test('the grade buttons change only the other stories, stay where they are, and are remembered for each child', async ({ page }) => {
   await giveVoice(page)
-  await inTheTreehouse(page, firstSix, ['got-you'])
+  await inTheTreehouse(page, firstSix, ['the-hat-ran', 'the-fog', 'got-you'])
   const others = page.locator('.more-stories .shelf-book')
   const grades = page.getByRole('group', { name: 'Grades to show' }).getByRole('button')
   await expect(grades).toHaveText(['K', '1st', '2nd'])
@@ -449,12 +453,12 @@ test('the grade buttons change only the other stories, stay where they are, and 
   await press(2)
   await expect.poll(() => others.count()).toBeLessThan(all)
   await press(1)
-  // Both stories for kindergarten are further up.
+  // Every story for kindergarten is further up.
   await expect(page.getByText('No more stories here right now.')).toBeVisible()
   await expectReadable(page)
   expect(await grades.nth(2).boundingBox()).toEqual(before)
   await expect(booksUnder(page, 'Ready for you')).toHaveCount(3)
-  await expect(booksUnder(page, 'My shelf')).toHaveCount(1)
+  await expect(booksUnder(page, 'My shelf')).toHaveCount(3)
   // The last one stays on.
   await grades.nth(0).click()
   await expect(grades.nth(0)).toHaveAttribute('aria-pressed', 'true')
@@ -465,4 +469,17 @@ test('the grade buttons change only the other stories, stay where they are, and 
   // The wood still has every grade.
   await tap(page, 'Back to the wood')
   await expect(page.getByRole('button', { name: 'First grade' })).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('a new reader finds a first story after the first lesson, and one who reads harder stories is not sent back to it', async ({ page }) => {
+  await giveVoice(page)
+  await inTheTreehouse(page, ['short-a'], [])
+  await expect(booksUnder(page, 'Ready for you')).toHaveText(['The Hat Ran'])
+
+  const further = await page.context().newPage()
+  await giveVoice(further)
+  await further.addInitScript(() => localStorage.removeItem('storywood'))
+  await inTheTreehouse(further, firstSix, ['got-you'])
+  await expect(booksUnder(further, 'Ready for you')).toHaveText(['Hop In!', 'The Cake', 'The Note'])
+  await expect(further.locator('.more-stories').getByText('The Hat Ran')).toBeVisible()
 })

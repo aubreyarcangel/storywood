@@ -16,7 +16,7 @@ interface Props {
   stories: readonly Story[]
   /** Ids of the stories the child has finished. */
   finished: readonly string[]
-  /** Ids of the stories the child can read alone and has not read, easiest first. */
+  /** Ids of the stories the child can read alone and has not read, in the order to offer them. */
   toRead: readonly string[]
   isReady: (story: Story) => boolean
   /** The grades "More stories" lists. Undefined lists every grade. */

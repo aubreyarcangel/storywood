@@ -62,6 +62,12 @@ describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_
       const words = plainWords.filter((word) => patternsIn(word).includes(id))
       if (words.every((word) => taughtBy(id, word).every((place) => known(word).has(place)))) used.delete(id)
     }
+    // A story for the first few lessons names each short vowel's own lesson, which `patternsIn` leaves to the lesson that mixes them.
+    // A later story names only the one that mixes them.
+    for (const id of story.patterns) {
+      const isPart = 'partOf' in patterns.find((one) => one.id === id)!
+      if (isPart && !used.has('short-vowels') && plainWords.some((word) => taughtBy(id, word).length > 0)) used.add(id)
+    }
     expect([...used].sort()).toEqual([...story.patterns].sort())
     expect(story.patterns).toEqual(patterns.map(({ id }) => id).filter((id) => story.patterns.includes(id)))
   })
@@ -115,4 +121,15 @@ describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_
 it('keeps a shortened word in one piece, so a tap says all of it', () => {
   const tapped = (text: string) => tokens(text).flatMap(({ word }) => word ?? [])
   expect(tapped(`"It's a shadow. I'm Giraffe!" It wasn't.`)).toEqual(["it's", 'a', 'shadow', "I'm", 'giraffe', 'it', "wasn't"])
+})
+
+// Every story used to wait for all five short vowels, so a new reader had nothing to read for the first five lessons.
+it('has a story to read after the first lesson, and another before all the short vowels', () => {
+  const readableAfter = (...lessons: string[]) => allStories.filter((story) => story.patterns.every((id) => lessons.includes(id))).length
+  expect(readableAfter('short-a')).toBeGreaterThanOrEqual(1)
+  expect(readableAfter('short-a', 'short-i', 'short-o')).toBeGreaterThanOrEqual(2)
+})
+
+it('knows which lesson a story from before all the short vowels is outgrown with, and no other story has one', () => {
+  for (const { title, patterns: needed, outgrownWith } of allStories) expect(outgrownWith, title).toBe(needed.includes('short-vowels') ? undefined : 'short-vowels')
 })

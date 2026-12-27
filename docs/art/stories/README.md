@@ -1,6 +1,6 @@
 # Story pictures
 
-Generated with OpenAI ImageGen (`image_gen.imagegen`). The tool did not expose the model version. All 20 PNGs are 1536 × 1024.
+Generated with OpenAI ImageGen (`image_gen.imagegen`), unless a story's own section below says otherwise. The tool did not expose the model version. All 20 PNGs are 1536 × 1024.
 
 I used the two felt references for every image and the grown pig and cat for the second animal sheet. ImageGen accepts five reference files per call, so I combined the four finished sheets into one temporary contact sheet for all scenes. The contact sheet is outside the repository.
 
@@ -133,3 +133,11 @@ Landscape 1536 x 1024, 3:2. Warm funny photograph of a handmade miniature set fo
 References in order — `looks/felt/a-wood.png`, `looks/felt/c-pieces.png`, contact sheet, `stories/animals-1.png`, `wood/treehouse-inside.png`
 
 Landscape 1536 x 1024, 3:2. Warm funny photograph of a handmade miniature set for young readers. Match references exactly: thick wool felt, visible neat stitches, smooth chunky carved maple wood furniture, trunks and buildings, soft daylight from left. Spruce green, plum, sky blue, mustard and natural maple. Kind, happy and safe. No people, text, letters, numbers, speech bubbles, symbols, logos, watermarks or borders. Full bleed single immersive photograph, no white background or panels. Central action with generous crop safety. Use the attached sheets as identity guides only. Preserve exact animal colors, faces, ear shapes, markings and proportions. Show ONLY the named characters, one of each, no other animals. Reproduce final reference treehouse interior straight on, same architecture but REMOVE BOTH SHELVES completely. One uninterrupted smooth plain light maple wall evenly lit all the way from a SMALL round window near very top center to bare floor. No shelves, no ledges, no props, no animals, no furniture. Window only 13 percent of frame width, tucked up high, diffuse light, absolutely no cast shadows or sunbeams on wall.
+
+## The Hat Ran
+
+Put together with code from our own cut-outs (cat, rat, bat, hat, fan) on the lawn of `a-box-for-hen-3.png`. FLUX.2 klein 4B emptied the lawn and drew the new poses from those cut-outs: the cat running and looking up, the rat with the fan, and the sleeping faces. Pages 3 and 4 were smoothed by it as a whole.
+
+## The Fog
+
+Put together with code from our own cut-outs (dog, pig, cat, log). FLUX.2 klein 4B drew the long log and the dog looking to the side from those cut-outs, and the meadow from the lawn of *The Hat Ran*. The fog, and the shape in it on page 3, are drawn with code from page 4's pig and cat.

@@ -37,6 +37,7 @@ used.
 - The parts count as met on the day *short-vowels* was, so the pointer does not take them for the newest lesson. Their wait starts on the day they are added, and is saved at once.
 - A part that the starting check asked about and the child missed stays new, so they get its lesson.
 - Outside the parts' own sentences, a word such as *pig* counts for *short-vowels* only. So later sentences and stories need that and not its parts.
+- Two stories, *The Hat Ran* and *The Fog*, are made for the lessons before *short-vowels*, and name its parts. Once a child has met *short-vowels*, other ready stories come before those two and the pointer does not ask for them as new, and asks for them again only when no other has been read, so a child who reads harder ones is not sent back. While *short-vowels* rests, they come first again.
 - When the pointer offers any ready sentence (rule 7 below), those of a part the child was never taught come last.
 - When two copies of a record are equally far with a pattern, the one that was last checked, practiced or brought back by misreading says whether it wants practice. A copy in which the child did something beats one where the pattern was only found or counted as met.
 

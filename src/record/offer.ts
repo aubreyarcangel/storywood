@@ -131,7 +131,7 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   const checkedToday = checksToday(record, today) + (trickyWordsToday(record, today) > 0 ? 1 : 0)
   // Without this, a child with many checks waiting hardly reads. One who has remembered nothing yet is led to something easier instead.
   if (!needsLetters(record) && checkedToday >= CHECKS_ON_A_STORY_DAY && !readStoryOn(record, today) && !readStoryLately(record, today)) {
-    const story = storyToRead(record, catalog, today) ?? storyToReadAgain(record, stories)
+    const story = storyToRead(record, catalog, today) ?? storyToReadAgain(record, stories, today)
     if (story) return story
   }
   const mostToday = mostChecks(record, today)
@@ -181,7 +181,7 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   if (nextNew) return learn(nextNew)
 
   // One a day. The next book would open at its pictures, and the pointer would wait at it.
-  const reread = readStoryOn(record, today) ? undefined : storyToReadAgain(record, stories)
+  const reread = readStoryOn(record, today) ? undefined : storyToReadAgain(record, stories, today)
   if (reread) return reread
 
   // Shorter than a whole lesson again.
@@ -304,27 +304,38 @@ const restingIn = (record: ReadingRecord, { patterns }: Pick<Catalog, 'patterns'
     return pattern && isResting(pattern, today) ? [id] : []
   })
 
-/** The stories a child can read by themselves and has not read yet, easiest first. The pointer asks for the first. None uses a pattern that is resting. */
+/**
+ * The stories a child can read by themselves and has not read yet, easiest first, with those they have outgrown last. The pointer asks
+ * for the first, unless it is outgrown. None uses a pattern that is resting.
+ */
 export function storiesToRead(record: ReadingRecord, catalog: Pick<Catalog, 'patterns' | 'stories'>, today: Day): StoryId[] {
   const resting = restingIn(record, catalog, today)
   return catalog.stories
     .filter((s) => !own(record.stories, s.id) && readinessOf(record, s).ready && !s.patterns.some((id) => resting.includes(id)))
+    .sort((a, b) => Number(isOutgrown(record, a, today)) - Number(isOutgrown(record, b, today)))
     .map(({ id }) => id)
 }
 
+/** Whether the child is past the lessons a story was made for. While the later lesson rests, an easier story is what they need. */
+function isOutgrown(record: ReadingRecord, { outgrownWith }: StoryEntry, today: Day): boolean {
+  const later = outgrownWith && own(record.patterns, outgrownWith)
+  return !!later && !isResting(later, today)
+}
+
 function storyToRead(record: ReadingRecord, catalog: Catalog, today: Day): Suggestion | undefined {
-  const [story] = storiesToRead(record, catalog, today)
+  const stories = catalog.stories.filter((s) => !isOutgrown(record, s, today))
+  const [story] = storiesToRead(record, { ...catalog, stories }, today)
   return story === undefined ? undefined : { activity: 'story', story, why: 'read' }
 }
 
-/** The story read longest ago. Ask only on a day when none has been read. */
-function storyToReadAgain(record: ReadingRecord, stories: StoryEntry[]): Suggestion | undefined {
+/** The story read longest ago, and one the child has outgrown only when they have read no other. Ask only on a day when none has been read. */
+function storyToReadAgain(record: ReadingRecord, stories: StoryEntry[], today: Day): Suggestion | undefined {
   const story = stories
     .flatMap((s) => {
       const read = own(record.stories, s.id)
-      return read ? [{ id: s.id, lastReadOn: read.lastReadOn }] : []
+      return read ? [{ id: s.id, lastReadOn: read.lastReadOn, outgrown: isOutgrown(record, s, today) }] : []
     })
-    .sort((a, b) => compare(a.lastReadOn, b.lastReadOn))[0]
+    .sort((a, b) => Number(a.outgrown) - Number(b.outgrown) || compare(a.lastReadOn, b.lastReadOn))[0]
   return story && { activity: 'story', story: story.id, why: 'read again' }
 }
 

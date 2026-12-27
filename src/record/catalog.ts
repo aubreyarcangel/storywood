@@ -33,6 +33,8 @@ export interface StoryEntry {
   id: StoryId
   /** Every pattern a child needs to read it. */
   patterns: readonly PatternId[]
+  /** The lesson after which this story is easy for the child. From then on, other ready stories come first, and the pointer does not ask for it. */
+  outgrownWith?: PatternId
   trickyWords: readonly string[]
 }
 

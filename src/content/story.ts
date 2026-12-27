@@ -11,6 +11,8 @@ export interface Story {
   source: string
   /** Every pattern a child must have met for the story to be ready. */
   patterns: PatternId[]
+  /** For a story made for the lessons before one that mixes them: that later lesson (`StoryEntry` in `src/record/catalog.ts`). */
+  outgrownWith?: PatternId
   /** Words taught by themselves before the story is read. */
   trickyWords: string[]
   pages: StoryPage[]

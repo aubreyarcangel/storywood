@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Catalog } from './catalog'
 import { mergeRecords } from './merge'
-import { suggest, viewPattern } from './offer'
+import { storiesToRead, suggest, viewPattern } from './offer'
 import { addToRecord, withParts, type ReadingRecord, type RecordEvent } from './record'
 import { openSaving } from './save'
 import { writeFile } from './saved-file'
@@ -147,5 +147,49 @@ describe('saving them', () => {
     const others = [play([[7, misread]], learned), play([[6, finished('sh')]], learned)]
     for (const other of others)
       for (const both of [mergeRecords(wants, other), mergeRecords(other, wants)]) expect(both.patterns.sh!.wantsPractice).toBe(true)
+  })
+})
+
+describe('a story for the lessons before the one that mixes them', () => {
+  const story = (id: string, patterns: string[]) => ({ id, patterns, trickyWords: [] })
+  const early = { outgrownWith: 'short-vowels' }
+  const withStories: Catalog = {
+    ...catalog,
+    stories: [{ ...story('first', ['short-a']), ...early }, { ...story('second', ['short-a', 'short-i']), ...early }, story('later', ['short-a', 'short-vowels'])],
+  }
+  const toRead = (record: ReadingRecord, from = withStories) => storiesToRead(record, from, jan(20))
+  const past = withParts(learnedBefore, catalog, jan(10))
+
+  it('is offered as soon as its own lessons are done', () => {
+    const one = play([[1, finished('short-a')]], playBefore([]))
+    expect(toRead(one)).toEqual(['first'])
+    expect(toRead(play([[2, finished('short-i')]], one))).toEqual(['first', 'second'])
+  })
+
+  it('comes last for a child who is past them, also with the grade of those lessons turned off', () => {
+    expect(toRead(past)).toEqual(['later', 'first', 'second'])
+    const onlySh = { ...withStories, patterns: withStories.patterns.filter(({ id }) => id === 'sh') }
+    expect(toRead(past, onlySh)).toEqual(['later', 'first', 'second'])
+  })
+
+  it('is not what the pointer asks for then, also with every other story read', () => {
+    // Two checks on a day that a story takes the place of the others.
+    const checked = play([[20, check('short-a')], [20, check('sh')]], past)
+    const asked = (stories: Catalog['stories']) => suggest(checked, { ...withStories, stories }, jan(20))
+    expect(asked(withStories.stories)).toMatchObject({ story: 'later' })
+    expect(asked(withStories.stories.slice(0, 2))?.activity).not.toBe('story')
+  })
+
+  it('is not the one to read again while there is another', () => {
+    const readOn = (day: number) => ({ finishedOn: jan(day), lastReadOn: jan(day) })
+    const checked = play([[20, check('short-a')], [20, check('sh')]], past)
+    const again = (stories: ReadingRecord['stories']) => suggest({ ...checked, stories }, withStories, jan(20))
+    expect(again({ first: readOn(4), second: readOn(5), later: readOn(12) })).toEqual({ activity: 'story', story: 'later', why: 'read again' })
+    expect(suggest({ ...checked, stories: { first: readOn(4) } }, { ...withStories, stories: withStories.stories.slice(0, 1) }, jan(20))).toEqual({ activity: 'story', story: 'first', why: 'read again' })
+  })
+
+  it('comes first again while the lesson that mixes them rests', () => {
+    const missed = [11, 12, 13].flatMap((n): [number, RecordEvent][] => [[n, check('short-vowels', 0, 6)], [n, finished('short-vowels')]]).slice(0, -1)
+    expect(storiesToRead(play(missed, past), withStories, jan(14))).toEqual(['first', 'second'])
   })
 })
