@@ -25,8 +25,8 @@
     { "word": "hen", "choices": ["y", "h", "s"] }
   ],
   "makes": [
-    { "word": "yes", "at": 0, "line": "Drag the y to the start." },
-    { "word": "zip", "at": 0, "line": "Drag the z to the start." }
+    { "word": "zip", "at": 0, "line": "Drag the z to the start." },
+    { "word": "yes", "at": 0, "line": "Drag the y to the start." }
   ],
   "read": [{ "word": "yam", "pictures": ["yarn", "yam", "jam"] }]
 }

@@ -53,6 +53,7 @@ not check. `npm run check` catches part of this and proves none of it.
    religion or culture shown as everyone's?
    Read printed words in a row, and down each column, aloud as one phrase. On a reading sheet *me so* mocked how some people speak, *ding song
    thing* mocked a language, and *glass sniff puff* suggested drugs. Each word alone was fine.
+   Read what a child hears in a lesson the same way, a few words apart too: *mud* came shortly before *hut*.
 10. **Animals that a child can follow.** *He* and *she* are each one animal, and *we* is two or more.
    One kind of animal is not *he* in one lesson and *she* in another: the painter is a fox, a *he*. Nobody can see which animal is a *he*, so no wrong
    picture asks a child to. A *kid* is never beside a goat. The worker is never beside the same plain animal as a wrong answer.

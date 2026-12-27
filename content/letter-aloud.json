@@ -11,12 +11,12 @@
     "p-i": { "together": "tip", "alone": ["it", "pat"] },
     "n-f": { "together": "nap", "alone": ["an", "fin"] },
     "o-h": { "together": "top", "alone": ["on", "hip"] },
-    "d-u": { "together": "mud", "alone": ["fun", "did"] },
+    "d-u": { "together": "fun", "alone": ["did", "us"] },
     "c-r": { "together": "cot", "alone": ["ran", "tip"] },
     "g-l": { "together": "dig", "alone": ["tag", "lot"] },
-    "b-e": { "together": "pen", "alone": ["tub", "let"] },
+    "b-e": { "together": "leg", "alone": ["tub", "let"] },
     "j-w": { "together": "web", "alone": ["jog", "win"] },
-    "k-v": { "together": "van", "alone": ["elk", "hop"] },
+    "k-v": { "together": "van", "alone": ["wig", "sun"] },
     "y-z": { "together": "zip", "alone": ["yak", "yet"] }
   }
 }

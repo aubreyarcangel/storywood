@@ -161,6 +161,15 @@ for (const { id, letters } of LESSONS.filter((one) => one.id !== 's-t')) {
         const over = await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight])
         expect(Math.max(...over), `${name} does not fit`).toBeLessThanOrEqual(0)
         const out = await outOfTheirCards(page)
+        // Both are the same size, so their lines of text end together only when the letters stand on one line.
+        const feet = await page.locator('.big-letter .letter-card').evaluateAll((cards) =>
+          cards.map((card) => {
+            const text = document.createRange()
+            text.selectNodeContents(card)
+            return Math.round(text.getBoundingClientRect().bottom)
+          }),
+        )
+        expect(new Set(feet).size, `${name} do not stand on one line`).toBeLessThanOrEqual(1)
         expect(out, `${name} has a letter that stands out of its card`).toEqual([])
       },
     })
