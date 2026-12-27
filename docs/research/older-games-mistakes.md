@@ -183,7 +183,14 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
 | Trees hid the nests at the edges of a full clearing | `layout.test.ts` |
 | New lessons were not listed with the ones they look like, so a mix never asked about them side by side | `questions.test.ts` |
-| Hearing a question again in the middle of a word left its letters lit | `pattern.spec.ts` |
+| Hearing a question again in the middle of a word left its letters lit. It came back on another step, so now `useSoundOut` puts them out for every screen | `pattern.spec.ts`, `letters.spec.ts` |
+| The gold behind a letter stood out of the top of its card, because the pictures were taken after the voice had stopped | `letters.spec.ts` (while the voice is saying the word) |
+| An empty list of what to record made the recorder delete every recording. Git had them all | `record.py` stops when the list is missing more than a tenth of them |
+| *Elk*, with two consonants together, was in a lesson for children who read three sounds | `letters.test.ts` |
+| Small g, j, p and y stood higher than their big letters, and m and w higher than the rest | `letters.spec.ts` (every pair, and the m beside the a at four sizes) |
+| *Mud* came two words before *hut* | "Second meanings" in `docs/content-review.md` |
+| The m on a phone, and the big M and W everywhere, stood out of their cards | `letters.spec.ts` (every letter of every lesson) |
+| The app said "Your turn" or "Say it with me" and left no time to speak, or let the child go on in the middle of hearing it again | `letters.spec.ts` |
 | The thread around *jumping* crossed the tails of its letters at the end of a lesson | `pattern.spec.ts` |
 | The first screen fetched large pictures it showed small, and pictures for other screens at the same time, so it would have become slow with every lesson | `speed.spec.ts`, `small.test.ts` |
 | The lantern's glow was part of the wood's drawing, so all of it was painted again many times a second | `speed.spec.ts` |
@@ -310,6 +317,10 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Where a letter landed was judged by the finger alone, so one held by its edge went back though it covered the space | `src/ui/drop.test.ts`; `e2e/drop.spec.ts`, "dropped near the space" and "held by its edge" |
 | A finger resting on a waiting letter when the voice stopped would have counted it twice | `e2e/drop.spec.ts`, "counts once" |
 | A letter taken off the board while the voice was talking waited wherever it was let go. Over the speaker button, with no sound, nothing could be pressed any more | `e2e/drop.spec.ts`, "waits under the board" |
+| Where a letter had to come off a word, nothing showed whether to tap it or drag it. In the word chains the letters looked fixed, and dragging one did nothing | `e2e/drop.spec.ts`, "comes off by drag", "comes off by tap", "the place for it is on the screen" and "is lit and on the screen" |
+| An ending such as *ing* had a tile for each letter in the word chains, so a child who moved the g saw the i and n go too | `src/activities/questions/chainMove.test.ts`, "together", and `e2e/drop.spec.ts`, "a whole ending" |
+| The place for a letter that comes off lay over the letter, so one that waited there could not be taken back | `e2e/drop.spec.ts`, "put back on the board" |
+| Once letters could be dragged off a word, a wrong one left letters behind that read as a rude word | `e2e/drop.spec.ts`, "leaves its print" |
 | A fast drop beside the board now and then went back, because the tile was judged where it was last drawn | `e2e/drop.spec.ts`, "a fast drop" |
 | On a new screen of words to tap, only the whole word was fetched ahead, and not its sounds, so the first tap could wait for the network | `e2e/read-to-someone.spec.ts`, "fetched ahead" |
 | Words to read to someone put *fish* beside *shop*, which can suggest meat | `content/check.mjs`: no two of them may be a pair in `notBeside` or `apart` |
@@ -341,6 +352,8 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Scrolled on a phone, a grade button in the treehouse lay over the way back to the wood and took its taps | `e2e/story.spec.ts`, "the way out stays on top" |
 | A new child had three books to start with, and after reading one with a grown-up had the whole long list again | `src/activities/story/arrange.test.ts`, "nothing ready yet" |
 | The letters came after the rule that one grade always stays on, and nobody went back to it, so the letter garden could not show by itself | `e2e/garden.spec.ts`, "there by itself", and `src/wood/grades.test.ts` |
+| In a letter lesson, a child who asked again and then tapped the letter while the voice was talking never got the arrow to go on | `e2e/letters.spec.ts`, "taps the letter while it is said again" |
+| A shared link's title began with "Storywood:", which Messages dropped, so parents saw "a phonics and reading app for children" | `tools/pictures/link-preview.test.ts`, "does not start with the name of the site" |
 | A child who built *The chest is unlocked in the cave* was told to look again, because only *The unlocked chest is in the cave* counted. The check for a second right order knew a list of words, and *unlocked* was marked as safe | `src/activities/sentence/build.test.ts`, "has had its other orders looked for", and `e2e/sentence.spec.ts`, "another right order" |
 | With more than one right order, a child who took back a word from the middle was shown the next word of a different order, and a word misread near the start of another order was not noticed. Found by playing it, before it went live | `src/activities/sentence/build.test.ts`, "after one of its words is taken back" and "misread in every right order" |
 | A new reader had no story for the first five lessons, because every story used all five short vowels | `src/content/stories.test.ts`, "a story to read after the first lesson" |

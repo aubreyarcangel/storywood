@@ -127,12 +127,9 @@ export function Tile({ letters, onChoose, ready, wrong = false, bounced = 0, hin
   )
 }
 
-/** The gap, in pixels, between the board and a letter that was taken off it. */
-const UNDER_THE_BOARD = 8
-
 /**
  * How far from its place the tile comes to rest, or nothing if it goes back. One that is put on the board rests over the empty place. One that is
- * taken off rests under the board, wherever it was let go, because above it would cover the button that says the question again.
+ * taken off rests in the empty place under the board, wherever it was let go, because above it would cover the button that says the question again.
  */
 function whereItLands(button: HTMLElement, finger: Point, moved: Point, comesOff: boolean): Point | undefined {
   const onto = document.querySelector('[data-drop]')
@@ -142,8 +139,17 @@ function whereItLands(button: HTMLElement, finger: Point, moved: Point, comesOff
   const home = new DOMRect(drawn.x - shift.e, drawn.y - shift.f, drawn.width, drawn.height)
   const tile = new DOMRect(home.x + moved.x, home.y + moved.y, home.width, home.height)
   const drop = { finger, tile, home, board }
-  if (comesOff) return comesOffBoard(drop) ? { x: 0, y: board.bottom + UNDER_THE_BOARD - home.y } : undefined
+  if (comesOff) {
+    // Every board that letters come off has an `OffPlace` under it.
+    const off = document.querySelector('[data-off]')
+    return off && comesOffBoard(drop) ? over(off, home) : undefined
+  }
   if (!landsOn(drop)) return undefined
-  const place = (onto.querySelector('[data-next]') ?? onto.querySelector('.slot:not([data-filled])') ?? onto).getBoundingClientRect()
+  return over(onto.querySelector('[data-next]') ?? onto.querySelector('.slot:not([data-filled])') ?? onto, home)
+}
+
+/** How far a tile goes from its home to lie in the middle of this. */
+function over(what: Element, home: DOMRect): Point {
+  const place = what.getBoundingClientRect()
   return { x: place.x + place.width / 2 - home.x - home.width / 2, y: place.y + place.height / 2 - home.y - home.height / 2 }
 }

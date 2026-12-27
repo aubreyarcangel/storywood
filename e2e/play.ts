@@ -148,7 +148,7 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
         const without = (place: number) => from.slice(0, place) + from.slice(place + 1)
         const place = [...from].findIndex((_, i) => without(i) === word)
         // Where no single letter does it, a whole ending comes off, and it comes last.
-        await board.locator('button').nth(place < 0 ? from.length - 1 : place).click()
+        await (place < 0 ? board.locator('button').last() : board.locator('button').nth(place)).click()
       } else {
         await lookOnce('chain')
         const [before, after] = await board.evaluate((el) => {

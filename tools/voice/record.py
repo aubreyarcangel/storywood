@@ -382,6 +382,10 @@ def main():
     options.add_argument('--models', type=Path, default=Path.home() / '.cache' / 'storywood-voice')
     options.add_argument('--check', action='store_true', help='record nothing, and fail if a recording is not made the way it would be now')
     options = options.parse_args()
+    # Everything not on the list is deleted, so a list that failed to print, or that holds only one pattern, must stop here.
+    listed, recorded = len(options.list.read_text('utf8').splitlines()), len(json.loads((ROOT / 'src' / 'voice' / 'clips.json').read_text('utf8')))
+    if listed < 0.9 * recorded:
+        raise SystemExit(f'{options.list} has {listed} of {recorded} recordings, and the rest would be deleted. Print all of it with `npm run -s voice:list`.')
 
     speaker = Speaker(options.models)
     out = ROOT / 'public' / 'voice'

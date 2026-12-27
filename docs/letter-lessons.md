@@ -12,13 +12,26 @@ each lesson still need their own yes.
   first, and *Yes* to the starting check, which turns to letters if the child misses two of its first three words.
 - `prototypes/letter-garden/` shows the garden and the way in, with what other programs do.
 
-**One lesson**, two to five minutes
+**One lesson**, about three to six minutes with what is said out loud (a guess: no child has been timed)
 1. Find the two letters of the lesson before, by sound, and in every other lesson from the fourth an older vowel too. The first lesson has nothing to look back at. From
    the third lesson on, two more come from further back: one the child missed last time, or the ones left alone the longest.
 2. Meet each new letter: an animal or a thing in its shape, its name once, and its sound.
 3. Hear a sound and find its letter. Then hear a word and find the letter it starts with.
 4. Put the new letter into a word, and hear it sounded out.
 5. Hear the names of three pictures. Then read a word that the voice does not say and that was not made a moment ago, and tap its picture. One wrong picture starts with the same letter, so the first letter is not enough. The first lesson has only *am* to put together, and nothing to read.
+
+**Said out loud** (`content/letter-aloud.json`)
+- After each new letter's sound: "Your turn! Say sss." A gold outline goes around the letter for two seconds, and only then can the child go on. Hearing it again starts their turn over.
+- In the middle of step 3, once the letters are found by sound, each small letter stands beside its big one, once: "Here is the small one. Here is the big one. They both say sss." Every question keeps to small letters. No line says
+  "big s", because a letter's name after "big" can be heard as a rude word.
+- After step 4 the voice and the child sound out a word together, twice, with a pause before each. Then the child reads two more words alone, made of letters they have met.
+  The outline goes around each word while they try it, and a tap sounds it out to check. The word they said together, the words they made and the last word to read are not among
+  them, because a word just heard can be said from memory. (*At* in *s t* is the one exception: there are only four letters then.) The first lesson has *am* together and none alone.
+- Nothing is scored, because the app cannot hear them, and with no sound the child can still go on.
+- Software listened to each word sounded out. *Vet* came out as *vat*, *cup* as *cub* and *ten* as *tan* when sounded out, so they are not used.
+- The owner approved these words and steps on 2026-12-26.
+- Why: a lesson had one word to read alone, and nothing asked the child to speak. Teaching children to join sounds is strongly supported (`docs/research/letter-sounds.md`).
+  Asking a child to speak to an app that cannot hear, how many words, the length of the pauses and showing the big letter once are judgement.
 
 A right first letter gives its sound and then the word: "Yes! Mmm, moon." A miss says the sound of the letter the child chose and then the right one. The right letter lights up
 only as its sound comes. The question comes back once, after the others, but not the word to read, which is one question by itself.

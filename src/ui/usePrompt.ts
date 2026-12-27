@@ -9,10 +9,11 @@ import { useAskAgain } from './useAskAgain'
  * again until it is `answered`. Without that, there is nothing to answer, and it is said again only if they had not heard it all.
  * `opening` is said before it, once: never again after anything has sounded here, not even when the child cuts it short.
  * If it alone cannot be played, the question is asked without it.
+ * `hearings` counts the times they have heard all of it.
  * `help` is said right after it, but the child may answer without waiting for that.
  */
 export function usePrompt(speech: readonly Speech[], answered?: boolean, opening?: Speech, help: readonly Speech[] = []) {
-  const [heard, setHeard] = useState(false)
+  const [hearings, setHearings] = useState(0)
   const [unheard, setUnheard] = useState(false)
   const latest = useRef({ speech, opening, help })
   useEffect(() => {
@@ -35,7 +36,7 @@ export function usePrompt(speech: readonly Speech[], answered?: boolean, opening
     if (opening && soundsStarted() === soundsBefore && (await say(opening)) === 'cut') return 'cut'
     let result = await say(...speech)
     if (result === 'heard') {
-      setHeard(true)
+      setHearings((before) => before + 1)
       if (latest.current.help.length > 0) result = await say(...latest.current.help)
     }
     if (result === 'unheard') setUnheard(true)
@@ -50,7 +51,8 @@ export function usePrompt(speech: readonly Speech[], answered?: boolean, opening
     }
   }, [ask, dropLater])
 
+  const heard = hearings > 0
   useAskAgain(ask, answered ?? heard)
 
-  return { heard, unheard, ask: () => void ask(), sayLater, dropLater }
+  return { heard, hearings, unheard, ask: () => void ask(), sayLater, dropLater }
 }

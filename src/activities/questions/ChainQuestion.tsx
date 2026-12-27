@@ -2,13 +2,14 @@ import { useRef, useState, type CSSProperties } from 'react'
 import { line } from '../../content/lines'
 import type { ChainStep, Pattern, Word } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
+import { OffPlace } from '../../ui/OffPlace'
 import { Tile } from '../../ui/Tile'
 import { usePrompt } from '../../ui/usePrompt'
 import { useReady } from '../../ui/useReady'
 import { soundsOf } from '../../ui/useSoundOut'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
-import { chainMove, takesAway } from './chainMove'
+import { chainMove, comeOff, takesAway } from './chainMove'
 import { sayYes } from './sayYes'
 import { SqueezeQuestion } from './SqueezeQuestion'
 import type { QuestionProps } from './types'
@@ -60,23 +61,28 @@ function OneMove({ from, step, pattern, onAnswer, onSolved, onDone }: Props) {
 
   // For the size of the letters, the same before and after the change. The ones that share a place sit closer together than letters on their own.
   const count = Math.max(from.text.length - Math.floor(out / 2), word.text.length - Math.floor(letters.length / 2))
+  const size = { '--count': count } as CSSProperties
 
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} disabled={made} />
       {decoy === null && !made ? (
-        <div ref={board} className="board reading" role="group" aria-label={from.text}>
-          {[...from.text].map((letter, place) => (
-            <button
-              type="button"
-              key={place}
-              className="board-letter"
-              data-wrong={wrong.includes(String(place)) || undefined}
-              data-hinted={(wrong.length > 1 && place === at) || undefined}
-              onClick={() => void choose(String(place), takesAway(from, word, place))}
-            >
-              {letter}
-            </button>
+        <div ref={board} className="board reading takes" data-drop data-counted role="group" aria-label={from.text} style={size}>
+          {comeOff(from, word).map(({ place, letters }) => (
+            <span className="lifts" key={place}>
+              <Tile
+                letters={letters}
+                ready={heard}
+                comesOff
+                wrong={wrong.includes(String(place))}
+                hinted={wrong.length > 1 && place === at}
+                onChoose={() => void choose(String(place), takesAway(from, word, place))}
+              />
+              {/* Shows while the tile is off the board, so that the letters left behind never read as another word. */}
+              <span className="board-letter slot print" aria-hidden="true">
+                {letters}
+              </span>
+            </span>
           ))}
         </div>
       ) : (
@@ -88,7 +94,7 @@ function OneMove({ from, step, pattern, onAnswer, onSolved, onDone }: Props) {
           data-counted
           role="img"
           aria-label={made ? word.text : from.text}
-          style={{ '--count': count } as CSSProperties}
+          style={size}
         >
           {[...before].map((letter, i) => (
             <span className="board-letter" key={`before-${i}`}>
@@ -108,6 +114,7 @@ function OneMove({ from, step, pattern, onAnswer, onSolved, onDone }: Props) {
         </div>
       )}
       <div className="tray">
+        {decoy === null && <OffPlace holds={made ? from.text.slice(at, at + out) : undefined} />}
         {tiles.map((tile) => (
           <Tile
             key={tile}

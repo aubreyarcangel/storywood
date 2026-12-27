@@ -12,6 +12,7 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 |---|---|---|
 | Spell a word by dragging the letters, not tapping | Each letter follows the finger. The right one lands, and a wrong one goes back | Never |
 | Drop a letter on its space while the voice is still talking, and another a little beside the board | The first stays in the space and counts when the voice has finished. The second goes in too | Never |
+| Open the lesson on *hats*. When the voice says to take the s away, drag it off, and the next time a letter comes off a word, tap it | It follows the finger, over the empty place under the word. Both ways it comes off | Never |
 | Open a sentence, wait a moment, and tap its words one after another | Start each word at once, with nothing cut off | Never |
 | Open the wood, tap where the yellow arrow points, and tap there again until a lesson opens | The arrow dips twice and is still. It shows the way on every screen | Never |
 | Turn 2nd off, turn it on again, and then, with *abc* off, try to turn every grade off | The check mark goes and comes back with its clearings, and the last grade stays on | Never |
@@ -31,6 +32,7 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | Open Storywood from its icon on the home screen, where a child is already added | Open where that child reads, and not at the homepage | Never |
 | At the end of the page for grown-ups, tap *About Storywood*, then *Back to the wood*. Go back there and tap *Privacy policy*, then *Back to Storywood* | Each opens at its top, and both lead back to the child's wood | Never |
 | Open the lesson on un-, go to its pond, and build *The chest is unlocked in the cave* when the picture of the chest comes | Say that sentence, show it, and go on to Next | Never |
+| In the letter garden, open the lesson on s and t with the sound on, and play it to the end without touching the screen while the voice talks | Leave time to say each sound before the arrow shows, sound out *sat* twice with a pause before each, and wait while *am* and *at* are read | Never |
 | Lock the iPad in the middle of a question, then unlock it | Ask the question again | 2026-12-23: works |
 | In the treehouse, open a book from the shelf, tap "Read it to me", and turn the page | Open at its first picture, read that page, and stop when the page turns | Never |
 | In the treehouse, scroll to More stories, turn 2nd off and then K, and tap a book under Ready for you | Change only the books under More stories. The buttons stay where they are, and the book opens | Never |
