@@ -1,7 +1,7 @@
 {
   "id": "the-fog",
   "title": "The Fog",
-  "approval": "draft",
+  "approval": "approved",
   "source": "Written for Storywood, so that a child can read a whole story after the lesson on short o, before the rest of the short vowels. Every word but *the*, *a* and *is* is sounded out with short a, short i or short o.",
   "patterns": ["short-a", "short-i", "short-o"],
   "trickyWords": ["the", "a", "is"],
