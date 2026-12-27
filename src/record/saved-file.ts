@@ -12,6 +12,8 @@ export interface Child {
   addedOn: Day
   /** The grades their wood shows. Without it, every grade. Empty only while the letters are on: then the letter garden shows by itself. */
   grades?: readonly Grade[]
+  /** The grades whose stories "More stories" lists in their treehouse. Without it, every grade. */
+  storyGrades?: readonly Grade[]
   record: ReadingRecord
 }
 
@@ -105,7 +107,8 @@ type Raw = Record<string, unknown>
 function child(value: unknown): Child {
   const raw = object(value)
   const shown = grades(raw.grades)
-  return { id: text(raw.id), name: text(raw.name), addedOn: day(raw.addedOn), ...(shown && { grades: shown }), record: readingRecord(raw.record) }
+  const storyGrades = grades(raw.storyGrades)
+  return { id: text(raw.id), name: text(raw.name), addedOn: day(raw.addedOn), ...(shown && { grades: shown }), ...(storyGrades && { storyGrades }), record: readingRecord(raw.record) }
 }
 
 /** Only a choice of what to show, so a grade this app does not know is passed over. An empty choice was made on purpose. */

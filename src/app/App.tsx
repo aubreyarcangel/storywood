@@ -22,7 +22,7 @@ import { buttons, childrenLines, mixLines, showSheets, showsWordBook } from '../
 import { Garden } from '../garden/Garden'
 import { gardenPointer } from '../garden/garden'
 import { Homepage } from '../homepage/Homepage'
-import { areLettersOn, checkRound, dayOf, emptyRecord, hasMet, isPatternHard, isRereadingDue, knowsLetters, mixFor, needsLetters, nextLetterLesson, opensCheck, suggest, viewPond } from '../record'
+import { areLettersOn, checkRound, dayOf, emptyRecord, hasMet, isPatternHard, isRereadingDue, knowsLetters, mixFor, needsLetters, nextLetterLesson, opensCheck, storiesToRead, suggest, viewPond } from '../record'
 import { ReadingSheets } from '../sheets/ReadingSheets'
 import { Clearing } from '../wood/Clearing'
 import { clearingsIn, isClearing } from '../wood/clearings'
@@ -55,9 +55,10 @@ export function App() {
     return patterns.filter(({ grade }) => grades.includes(grade))
   }, [child?.grades, learning])
 
+  const showing = catalogShowing(catalog, shown)
   const inside = route.place === 'clearing' && isClearing(route.id) ? clearingsIn(shown).get(route.id) : undefined
   // The patterns of the next mix. There is none until enough of what shows is finished.
-  const toMix = route.place === 'mix' ? mixFor(record, catalogShowing(catalog, shown), today) : undefined
+  const toMix = route.place === 'mix' ? mixFor(record, showing, today) : undefined
   // The arch in the wood stays when the last letter lesson is done, so that a child can look back.
   // It is there too for a child who keeps missing the first patterns, until a check on one is passed.
   const hasGarden = showsLetters && (learning || needsLetters(record))
@@ -90,8 +91,19 @@ export function App() {
   }
   if (hasTreehouse && (route.place === 'treehouse' || route.place === 'story')) {
     // The letter garden has a pointer of its own, which never asks for a story.
-    const readAgain = homeOf(child) !== 'letter-garden' && isRereadingDue(record, catalogShowing(catalog, shown), today)
-    return <Stories {...activity} readAgain={readAgain} wordsMade={wordsInBook(record)} storyId={route.place === 'story' ? route.id : null} go={go} />
+    const readAgain = homeOf(child) !== 'letter-garden' && isRereadingDue(record, showing, today)
+    return (
+      <Stories
+        {...activity}
+        readAgain={readAgain}
+        wordsMade={wordsInBook(record)}
+        toRead={storiesToRead(record, showing, today)}
+        grades={child?.storyGrades}
+        onGrades={saving.showStoryGrades}
+        storyId={route.place === 'story' ? route.id : null}
+        go={go}
+      />
+    )
   }
   if (route.place === 'words' && showsWordBook) return <WordBook record={record} today={today} id={route.id} go={go} />
   if (route.place === 'pattern' || route.place === 'check') {
@@ -195,7 +207,7 @@ export function App() {
     )
   }
 
-  const offered = suggest(record, catalogShowing(catalog, shown), today)
+  const offered = suggest(record, showing, today)
   // For a child who learns letters, the pointer only shows the way back to the garden, on a day with a lesson left.
   const pointer: PointerSpot | undefined = learnsLetters ? gardenPointer(record, letterCatalog, today) && { in: 'letter-garden' } : pointerSpot(offered, catalog, shown)
   const goFromClearing = (to: Route) => {

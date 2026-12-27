@@ -1,4 +1,4 @@
-import type { Approval, PatternId, StoryId } from './types'
+import { GRADES, type Approval, type Grade, type Pattern, type PatternId, type StoryId } from './types'
 
 /** A story as it is written in content/stories/. */
 export interface Story {
@@ -20,6 +20,18 @@ export interface Story {
 /** The stories a child can be given where these patterns are taught. A story that uses any other pattern is left out. */
 export const storiesFor = (stories: readonly Story[], taught: readonly { id: PatternId }[]): Story[] =>
   stories.filter((story) => story.patterns.every((needed) => taught.some(({ id }) => id === needed)))
+
+/**
+ * Patterns for a later grade that are taught among the first ones on purpose (`docs/pattern-order.md`). Nearly every story uses *ou, ow*, so
+ * counting it would put nearly every story in second grade.
+ */
+const TAUGHT_EARLY: readonly PatternId[] = ['ou']
+
+/** The latest grade of the patterns a story uses, because it is for a child who has met them all. */
+export function gradeOf({ patterns: used }: Pick<Story, 'patterns'>, patterns: readonly Pick<Pattern, 'id' | 'grade'>[]): Grade {
+  const its = patterns.filter(({ id }) => used.includes(id) && !TAUGHT_EARLY.includes(id))
+  return GRADES.filter((grade) => its.some((pattern) => pattern.grade === grade)).at(-1) ?? GRADES[0]
+}
 
 export interface StoryPage {
   text: string

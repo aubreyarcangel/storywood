@@ -39,6 +39,8 @@ export interface Saving {
   chooseChild(id: string): void
   /** Which grades the current child's wood shows. Undefined shows every grade, and none shows the letter garden by itself, while the letters are on. */
   showGrades(grades: readonly Grade[] | undefined): void
+  /** Which grades the current child's list of more stories shows. It leaves their wood as it is. */
+  showStoryGrades(grades: readonly Grade[] | undefined): void
   /** Which grades the list of reading sheets shows. It leaves every child's wood as it is. */
   showSheetGrades(grades: readonly Grade[] | undefined): void
   /**
@@ -202,6 +204,10 @@ export function openSaving({
     showGrades(grades) {
       if (!state.current) return
       editChild(state.current.id, ({ grades: _before, ...child }) => (grades ? { ...child, grades } : child))
+    },
+    showStoryGrades(grades) {
+      if (!state.current) return
+      editChild(state.current.id, ({ storyGrades: _before, ...child }) => (grades ? { ...child, storyGrades: grades } : child))
     },
     showSheetGrades: (grades) => change(({ sheetGrades: _before, ...f }) => (grades ? { ...f, sheetGrades: grades } : f)),
     record(event) {

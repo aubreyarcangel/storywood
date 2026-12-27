@@ -33,4 +33,5 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | Open the lesson on un-, go to its pond, and build *The chest is unlocked in the cave* when the picture of the chest comes | Say that sentence, show it, and go on to Next | Never |
 | Lock the iPad in the middle of a question, then unlock it | Ask the question again | 2026-12-23: works |
 | In the treehouse, open a book from the shelf, tap "Read it to me", and turn the page | Open at its first picture, read that page, and stop when the page turns | Never |
+| In the treehouse, scroll to More stories, turn 2nd off and then K, and tap a book under Ready for you | Change only the books under More stories. The buttons stay where they are, and the book opens | Never |
 | Read a story to the end | Show every picture, and a picture on every answer | 2026-12-23: pictures show |

@@ -49,6 +49,7 @@ export {
   opensCheck,
   readinessOf,
   shelfOf,
+  storiesToRead,
   suggest,
   trickyWordBack,
   viewPattern,

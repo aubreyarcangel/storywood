@@ -312,8 +312,36 @@
   border-bottom: 1.1rem solid var(--tile-edge);
   border-radius: 0 0 0.4rem 0.4rem;
 }
-.shelf-row.is-shelf .story-line {
+/* On a dark card, because the wood behind it is too close to the letters. */
+.shelf-row .story-line {
   align-self: center;
+  padding: 0.2rem 0.9rem 0.3rem;
+  border-radius: 0.6rem;
+  background: var(--paper);
+  color: var(--on-paper);
+}
+/* Taller than the screen by the heading and the buttons, so that hiding a grade never makes the page so short that the buttons jump out from
+   under the finger, however far down the page is. */
+.more-stories {
+  min-height: calc(100dvh + 11rem);
+}
+.more-stories-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  /* The check marks hang below the buttons. */
+  margin-bottom: 2.25rem;
+}
+.more-stories-top h2 {
+  margin-bottom: 0;
+}
+.more-stories .grade-buttons {
+  position: static;
+}
+/* The page scrolls under the way out, and the grade buttons with it. */
+.treehouse .back-to-wood {
+  z-index: 2;
 }
 .story .shelf-book {
   border: 0;
@@ -436,6 +464,13 @@
   display: block;
   font-size: 2rem;
   line-height: 1.2;
+}
+
+.treehouse h2 .shelf-people {
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-size: 1.6rem;
+  vertical-align: -0.15em;
 }
 
 .shelf-people > :last-child {
