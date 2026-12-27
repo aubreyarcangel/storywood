@@ -10,7 +10,7 @@ export interface Child {
   /** What the child is called on this device. It never leaves the device except in a backup a grown-up makes. */
   name: string
   addedOn: Day
-  /** The grades their wood shows. Without it, every grade. */
+  /** The grades their wood shows. Without it, every grade. Empty only while the letters are on: then the letter garden shows by itself. */
   grades?: readonly Grade[]
   record: ReadingRecord
 }
@@ -108,12 +108,12 @@ function child(value: unknown): Child {
   return { id: text(raw.id), name: text(raw.name), addedOn: day(raw.addedOn), ...(shown && { grades: shown }), record: readingRecord(raw.record) }
 }
 
-/** Only a choice of what to show, so a grade this app does not know is passed over. */
+/** Only a choice of what to show, so a grade this app does not know is passed over. An empty choice was made on purpose. */
 function grades(value: unknown): Grade[] | undefined {
   if (value === undefined) return undefined
   const written = list(value).map(text)
   const known = GRADES.filter((grade) => written.includes(grade))
-  return known.length > 0 ? known : undefined
+  return known.length > 0 || written.length === 0 ? known : undefined
 }
 
 function readingRecord(value: unknown): ReadingRecord {

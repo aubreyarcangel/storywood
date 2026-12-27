@@ -14,7 +14,8 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | Drop a letter on its space while the voice is still talking, and another a little beside the board | The first stays in the space and counts when the voice has finished. The second goes in too | Never |
 | Open a sentence, wait a moment, and tap its words one after another | Start each word at once, with nothing cut off | Never |
 | Open the wood, tap where the yellow arrow points, and tap there again until a lesson opens | The arrow dips twice and is still. It shows the way on every screen | Never |
-| Turn 2nd off, turn it on again, and then try to turn every grade off | The check mark goes and comes back with its clearings, and the last grade stays on | Never |
+| Turn 2nd off, turn it on again, and then, with *abc* off, try to turn every grade off | The check mark goes and comes back with its clearings, and the last grade stays on | Never |
+| With *abc* on, turn off K, 1st and 2nd, tapping the last one twice, fast. Then tap K | Show the letter garden by itself and stay there. K brings the wood back | Never |
 | On the page of reading sheets, leave only K on, open a sheet, and go back | Show only the kindergarten sheets, also after going back | Never |
 | Play Mix it up with the sound on | Say every word clearly, one at a time | Never |
 | Finish a lesson, close Storywood, and open it again | Show that lesson as done | Never |
