@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Catalog } from './catalog'
 import { mergeRecords } from './merge'
-import { suggest, viewPattern } from './offer'
+import { storiesToRead, suggest, viewPattern } from './offer'
 import { addToRecord, withParts, type ReadingRecord, type RecordEvent } from './record'
 import { openSaving } from './save'
 import { writeFile } from './saved-file'
@@ -147,5 +147,21 @@ describe('saving them', () => {
     const others = [play([[7, misread]], learned), play([[6, finished('sh')]], learned)]
     for (const other of others)
       for (const both of [mergeRecords(wants, other), mergeRecords(other, wants)]) expect(both.patterns.sh!.wantsPractice).toBe(true)
+  })
+})
+
+describe('a story for the lessons before the one that mixes them', () => {
+  const story = (id: string, patterns: string[]) => ({ id, patterns, trickyWords: [] })
+  const withStories = { ...catalog, stories: [story('first', ['short-a']), story('second', ['short-a', 'short-i']), story('later', ['short-a', 'short-vowels'])] }
+  const toRead = (record: ReadingRecord) => storiesToRead(record, withStories, jan(20))
+
+  it('is offered as soon as its own lessons are done', () => {
+    const one = play([[1, finished('short-a')]], playBefore([]))
+    expect(toRead(one)).toEqual(['first'])
+    expect(toRead(play([[2, finished('short-i')]], one))).toEqual(['first', 'second'])
+  })
+
+  it('comes last for a child who is past them, and is still there', () => {
+    expect(toRead(withParts(learnedBefore, catalog, jan(10)))).toEqual(['later', 'first', 'second'])
   })
 })

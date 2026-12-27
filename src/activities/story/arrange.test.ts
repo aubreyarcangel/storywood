@@ -12,6 +12,8 @@ const placed = (finished: string, toRead: string, ready = toRead) => {
 test('up to three ready books come first, easiest first, and each book is in one place', () => {
   expect(placed('b', 'acde')).toEqual({ first: 'ready', choices: 'acd', onShelf: 'b', more: 'ef' })
   expect(placed('b', 'e')).toEqual({ first: 'ready', choices: 'e', onShelf: 'b', more: 'acdf' })
+  // The order is the reading record's: a book the child has outgrown is last, and then it is one of the others.
+  expect(placed('b', 'cdea')).toEqual({ first: 'ready', choices: 'cde', onShelf: 'b', more: 'af' })
 })
 
 test('with nothing ready yet, the three easiest are for reading with a grown-up', () => {
