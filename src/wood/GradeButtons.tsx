@@ -5,15 +5,15 @@ import { gradesIn, gradesOn, tapGrade } from './grades'
 import './wood.css'
 
 interface GradeButtonsProps {
-  /** Every pattern there is, showing or not. */
-  patterns: readonly Pattern[]
+  /** Every pattern there is, showing or not, or whatever else is chosen by its grade. */
+  patterns: readonly Pick<Pattern, 'id' | 'grade'>[]
   chosen: readonly Grade[] | undefined
   onChoose: (grades: readonly Grade[] | undefined) => void
   /** The button for the letter garden, which is on for a child who learns letters. */
   letters?: { button: string; name: string; on: boolean; onTap: () => void } | undefined
 }
 
-/** Sits over the wood, and above the list of reading sheets: a wooden tile for each grade, on or off. The last one on, letters or grade, wobbles and stays on. */
+/** Sits over the wood, and above the list of reading sheets and beside "More stories" in the treehouse: a wooden tile for each grade, on or off. The last one on, letters or grade, wobbles and stays on. */
 export function GradeButtons({ patterns, chosen, onChoose, letters }: GradeButtonsProps) {
   const [wobbling, setWobbling] = useState<Grade | 'letters'>()
   const grades = gradesIn(patterns)

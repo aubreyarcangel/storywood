@@ -32,4 +32,5 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | At the end of the page for grown-ups, tap *About Storywood*, then *Back to the wood*. Go back there and tap *Privacy policy*, then *Back to Storywood* | Each opens at its top, and both lead back to the child's wood | Never |
 | Lock the iPad in the middle of a question, then unlock it | Ask the question again | 2026-12-23: works |
 | In the treehouse, open a book from the shelf, tap "Read it to me", and turn the page | Open at its first picture, read that page, and stop when the page turns | Never |
+| In the treehouse, scroll to More stories, turn 2nd off and then K, and tap a book under Ready for you | Change only the books under More stories. The buttons stay where they are, and the book opens | Never |
 | Read a story to the end | Show every picture, and a picture on every answer | 2026-12-23: pictures show |

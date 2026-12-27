@@ -336,4 +336,6 @@ are used here. The notes were read in shortened form, and comments in the code w
 | Start on the homepage led past how to add the icon, so a family on an iPad could begin in Safari, where progress can be lost | `e2e/homepage.spec.ts`, "nobody starts in Safari without passing it" |
 | A change to the order of the *sh* words left the homepage with a picture of the old reading sheet | `src/sheets/sheet.test.ts`, "is shown on the homepage as it prints" |
 | A child who missed every check was sent to the same lesson every day for a year, and a letter lesson kept no misses at all | `src/record/hard.test.ts` and `src/record/letters.test.ts` |
+| Going by the hardest pattern put 33 of 36 stories in second grade, so grade buttons over them would hardly have helped. Found while drawing the mock-up | `src/content/stories.test.ts`, "no grade that holds nearly every story" |
+| "Read a story and it will live here" was dark letters on dark wood, and the test for faint letters does not look at letters over a picture | It stands on a card now, which `e2e/story.spec.ts` looks at: "nothing ready" |
 | The letters came after the rule that one grade always stays on, and nobody went back to it, so the letter garden could not show by itself | `e2e/garden.spec.ts`, "there by itself", and `src/wood/grades.test.ts` |
