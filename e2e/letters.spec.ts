@@ -261,6 +261,19 @@ test('the child has time to say a new sound before the way on shows', async ({ p
   await expect(page.locator('.read-outline')).toHaveCount(0)
 })
 
+test('a child who taps the letter while it is said again still gets the way on', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/letters/a-m')
+  await expect(page.locator('.read-outline')).toBeVisible()
+  await voice.hold(true)
+  await button(page, 'Hear it again').click()
+  await expect(page.locator('.read-outline')).toHaveCount(0)
+  // The tap cuts the voice short, so nothing here is ever heard to its end.
+  await page.locator('.letter-card').click()
+  await expect(page.locator('.read-outline')).toBeVisible()
+  await expect(button(page, 'Next')).toBeVisible()
+})
+
 test('the voice leaves time to say a word with it', async ({ page }) => {
   const voice = await giveVoice(page)
   await page.goto('/#/letters/s-t')

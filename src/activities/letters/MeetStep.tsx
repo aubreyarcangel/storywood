@@ -36,6 +36,9 @@ export function MeetStep({ letter: { letter, picture, line }, aloud, onDone }: {
     ask()
   }
 
+  /** A tap on the card says the sound and cuts the voice short, so it would never be heard to its end. Their turn comes now instead. */
+  const tapCard = () => setAskedAgainAfter(0)
+
   return (
     <div className="question">
       <HearButton onHear={hear} unheard={unheard} />
@@ -43,7 +46,7 @@ export function MeetStep({ letter: { letter, picture, line }, aloud, onDone }: {
         <div className="word-card">
           <img src={pictures[`./pictures/${picture}.webp`]} alt="" data-tall={tall} data-low={hasTail(letter) || undefined} />
         </div>
-        <LetterCard letter={letter} lowTail={hasTail(letter)} heard={heard}>
+        <LetterCard letter={letter} lowTail={hasTail(letter)} heard={heard} onTap={tapCard}>
           {theirTurn && <Outline ms={YOUR_TURN_MS} />}
         </LetterCard>
       </div>
