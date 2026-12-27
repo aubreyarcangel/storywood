@@ -1,7 +1,8 @@
 import type { Route } from '../../app/route'
+import type { Grade } from '../../content/types'
 import { patternsIn } from '../../content/spellings'
 import { stories } from '../../content/stories'
-import { readinessOf, shelfOf } from '../../record'
+import { readinessOf, shelfOf, type StoryId } from '../../record'
 import { wordComingBack } from '../questions/ComeBack'
 import type { ActivityProps } from '../types'
 import { answersOf, type StorySession } from './session'
@@ -13,13 +14,18 @@ interface Props extends ActivityProps {
   storyId: string | null
   /** How many words are in the word book. */
   wordsMade: number
+  /** The stories the child can read alone and has not read, easiest first. */
+  toRead: readonly StoryId[]
+  /** The grades "More stories" lists. Undefined lists every grade. */
+  grades: readonly Grade[] | undefined
+  onGrades: (grades: readonly Grade[] | undefined) => void
   /** True when a finished book opens to be read, and not at its pictures. */
   readAgain: boolean
   go: (route: Route) => void
 }
 
 /** The treehouse, and whichever story the child has open. */
-export function Stories({ record, report, onLeave, storyId, wordsMade, readAgain, go }: Props) {
+export function Stories({ record, report, onLeave, storyId, wordsMade, toRead, grades, onGrades, readAgain, go }: Props) {
   const story = stories.find(({ id }) => id === storyId)
 
   if (!story) {
@@ -27,7 +33,10 @@ export function Stories({ record, report, onLeave, storyId, wordsMade, readAgain
       <Treehouse
         stories={stories}
         finished={shelfOf(record)}
+        toRead={toRead}
         isReady={(one) => readinessOf(record, one).ready}
+        grades={grades}
+        onGrades={onGrades}
         onOpen={({ id }) => go({ place: 'story', id })}
         wordsMade={wordsMade}
         onWords={() => go({ place: 'words' })}

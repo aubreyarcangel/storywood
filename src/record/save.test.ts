@@ -141,6 +141,27 @@ describe('saving on the device', () => {
     expect(open().getState()).not.toHaveProperty('sheetGrades')
   })
 
+  it("keeps the grades of each child's stories apart from their wood, and through a backup", () => {
+    const { open } = device()
+    const saving = open()
+    saving.showStoryGrades(['1'])
+    expect(saving.getState().children).toEqual([])
+    saving.addChild('One')
+    saving.showGrades(['K'])
+    saving.showStoryGrades(['1'])
+    saving.addChild('Two')
+    saving.showStoryGrades(['2'])
+    const chosen = [{ name: 'One', grades: ['K'], storyGrades: ['1'] }, { name: 'Two', storyGrades: ['2'] }]
+    expect(open().getState().children).toMatchObject(chosen)
+
+    const other = device().open()
+    other.restoreBackup(saving.makeBackup().text)
+    expect(other.getState().children).toMatchObject(chosen)
+
+    saving.showStoryGrades(undefined)
+    expect(open().getState().current).not.toHaveProperty('storyGrades')
+  })
+
   it('starts a child with no name when play begins before any set-up', () => {
     const { open } = device()
     const saving = open()

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Catalog } from './catalog'
 import { mergeRecords } from './merge'
-import { mixFor, needsLetters, suggest, warmUpFor } from './offer'
+import { mixFor, needsLetters, storiesToRead, suggest, warmUpFor } from './offer'
 import { progressOf } from './progress'
 import type { ReadingRecord, RecordEvent } from './record'
 import { catalog, check, finished, found, jan, play, sentence } from './test-catalog'
@@ -37,6 +37,9 @@ describe('a pattern whose checks are missed three times in a row', () => {
   it('keeps the story of a story day from using it', () => {
     const others = play([[1, found('short-a', 'short-vowels', 'sh', 'a_e')], ...missedThree('short-vowels', 2), [6, check('short-a')], [6, check('sh')]])
     expect(next(others, 6)).toEqual({ activity: 'story', story: 'late', why: 'read' })
+    // The first books in the treehouse are the ones the arrow would ask for.
+    expect(storiesToRead(others, catalog, jan(6))).toEqual(['late'])
+    expect(storiesToRead(others, catalog, jan(20))).toEqual(['early', 'late'])
   })
 
   it('is in no warm-up, and in no mix while it rests', () => {

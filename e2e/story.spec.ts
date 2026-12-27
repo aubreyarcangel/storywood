@@ -319,7 +319,7 @@ test('a finished book opens at the top, however far down the shelf was', async (
   await giveVoice(page)
   await page.setViewportSize({ width: 844, height: 390 })
   await withTheCakeRead(page)
-  await page.locator('.shelf-book.is-read').scrollIntoViewIfNeeded()
+  await page.locator('.shelf-book.is-read').evaluate((book) => book.scrollIntoView())
   expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
   await openTheCake(page)
   await expect(page.getByText('1 of 5')).toBeVisible()
@@ -363,4 +363,106 @@ test('when the arrow asks for a story again, a finished book opens to be read, o
   await book.click()
   await expect(page.getByRole('button', { name: withoutPictures })).toBeVisible()
   await expect.poll(besideTreehouse).toBe(false)
+})
+
+/** A child who has met these patterns and read these stories, in the treehouse. */
+async function inTheTreehouse(page: Page, patterns: string[], stories: string[]) {
+  await page.addInitScript(({ patterns, stories }) => {
+    if (localStorage.getItem('storywood')) return
+    const day = '2026-01-01'
+    const met = { metOn: day, metBy: 'lesson', finishedOn: day, steps: 1, gapFrom: day, passedCheck: true, wantsPractice: false, readings: [], misreadings: 0 }
+    const record = {
+      patterns: Object.fromEntries(patterns.map((id) => [id, met])), sentences: {}, bookmarks: {}, trickyWords: {},
+      stories: Object.fromEntries(stories.map((id) => [id, { finishedOn: day, lastReadOn: day }])),
+    }
+    localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children: [{ id: 'x', name: 'Ada', addedOn: day, record }], current: 'x' }))
+  }, { patterns, stories })
+  await page.goto('/#/treehouse')
+}
+const firstSix = ['short-a', 'short-vowels', 'sh', 'a_e', 'o_e', 'ou']
+const booksUnder = (page: Page, heading: string) => page.locator('section', { has: page.getByRole('heading', { name: heading }) }).locator('.shelf-title')
+const headings = (page: Page) => page.getByRole('heading', { level: 2 })
+
+test('up to three ready books come first, then the shelf, then all the others', async ({ page }) => {
+  await giveVoice(page)
+  await inTheTreehouse(page, firstSix, ['got-you'])
+  await expect(headings(page)).toHaveText(['Ready for you', 'My shelf', 'More stories'])
+  await expect(booksUnder(page, 'Ready for you')).toHaveText(['Hop In!', 'The Cake', 'The Note'])
+  await expect(booksUnder(page, 'My shelf')).toHaveText(['The Cat Hid'])
+  // Ready too, but there are three before it. The one after it has patterns this child has not met.
+  await expect(page.locator('.more-stories .shelf-book').nth(0)).toHaveText('Snake at the Shop')
+  await expect(page.locator('.more-stories .shelf-book').nth(2)).toContainText('With a grown-up')
+  await expectReadable(page)
+  await page.getByRole('button', { name: 'Hop In!' }).click()
+  await expect(page).toHaveURL(/story\/hop-in/)
+})
+
+test('a child with nothing ready sees three books to read with a grown-up, and one who has read all that is ready sees the shelf', async ({ page }) => {
+  await giveVoice(page)
+  await inTheTreehouse(page, [], [])
+  await expect(headings(page)).toHaveText([/^With a grown-up/, 'My shelf', 'More stories'])
+  await expect(booksUnder(page, 'With a grown-up').first()).toHaveText('The Cat Hid')
+  await expect(page.locator('section').first().locator('.shelf-book')).toHaveCount(3)
+  await expectReadable(page)
+  // The wall behind it is a picture, which expectReadable cannot judge.
+  const card = await page.getByText('Read a story and it will live here.').evaluate((line) => getComputedStyle(line).backgroundColor)
+  expect(card).toMatch(/^rgb\(/)
+
+  const other = await page.context().newPage()
+  await giveVoice(other)
+  await other.addInitScript(() => localStorage.removeItem('storywood'))
+  await inTheTreehouse(other, ['short-a', 'short-vowels'], ['got-you', 'hop-in'])
+  await expect(headings(other)).toHaveText(['My shelf', 'More stories'])
+})
+
+test('the way out stays on top of the grade buttons that scroll under it', async ({ page }) => {
+  await giveVoice(page)
+  await inTheTreehouse(page, firstSix, ['got-you'])
+  const out = page.getByRole('button', { name: 'Back to the wood' })
+  await out.click({ trial: true })
+  const covered = await page.evaluate(() => {
+    const grades = [...document.querySelectorAll('.more-stories .grade-buttons button')]
+    const { left, right, top, height } = document.querySelector('.back-to-wood')!.getBoundingClientRect()
+    scrollBy(0, grades[0]!.getBoundingClientRect().top - top)
+    const x = grades.map((grade) => grade.getBoundingClientRect()).find((box) => box.left < right && box.right > left)
+    // On an iPad the heading is there, and no grade button.
+    const over = x ? (Math.max(x.left, left) + Math.min(x.right, right)) / 2 : (left + right) / 2
+    return !document.elementFromPoint(over, top + height / 2)?.closest('.back-to-wood')
+  })
+  expect(covered).toBe(false)
+})
+
+test('the grade buttons change only the other stories, stay where they are, and are remembered for each child', async ({ page }) => {
+  await giveVoice(page)
+  await inTheTreehouse(page, firstSix, ['got-you'])
+  const others = page.locator('.more-stories .shelf-book')
+  const grades = page.getByRole('group', { name: 'Grades to show' }).getByRole('button')
+  await expect(grades).toHaveText(['K', '1st', '2nd'])
+  const all = await others.count()
+  // A button that has just appeared waits a moment, and a tap in that time would make the test scroll.
+  await grades.nth(0).click({ trial: true })
+  // As far down as the buttons still show, where a shorter page would be pulled the furthest.
+  await page.evaluate(() => scrollBy(0, document.querySelector('.more-stories .grade-buttons')!.getBoundingClientRect().top - 4))
+  const before = await grades.nth(2).boundingBox()
+  // Pressed without Playwright's own scrolling, because on a phone the way out covers part of one up here.
+  const press = (n: number) => grades.nth(n).evaluate((grade: HTMLElement) => grade.click())
+  await press(2)
+  await expect.poll(() => others.count()).toBeLessThan(all)
+  await press(1)
+  // Both stories for kindergarten are further up.
+  await expect(page.getByText('No more stories here right now.')).toBeVisible()
+  await expectReadable(page)
+  expect(await grades.nth(2).boundingBox()).toEqual(before)
+  await expect(booksUnder(page, 'Ready for you')).toHaveCount(3)
+  await expect(booksUnder(page, 'My shelf')).toHaveCount(1)
+  // The last one stays on.
+  await grades.nth(0).click()
+  await expect(grades.nth(0)).toHaveAttribute('aria-pressed', 'true')
+
+  await page.reload()
+  await expect(grades.nth(1)).toHaveAttribute('aria-pressed', 'false')
+  await expect(others).toHaveCount(0)
+  // The wood still has every grade.
+  await tap(page, 'Back to the wood')
+  await expect(page.getByRole('button', { name: 'First grade' })).toHaveAttribute('aria-pressed', 'true')
 })

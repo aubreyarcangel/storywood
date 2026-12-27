@@ -20,7 +20,7 @@ long wood dragged sideways, where far places are off screen.
 |---|---|---|
 | A **nest** in a clearing, with a wooden tile saying its pattern and, inside the clearing, showing its example word | the pattern, on the second tap. The first says its name and that word, and shows an arrow | An egg that hints at who is inside, then a creature that grows from baby to grown, and then flowers, as `viewPattern` says |
 | The **pond** in a clearing | sentences, starting from that clearing's patterns | A water lily once one of its sentences has been read right, and one more for each set of five read there, up to seven |
-| The **treehouse** | stories, and the word book | Books to read, and finished ones on the shelf. One that is not ready shows an owl and a chick |
+| The **treehouse** | stories, and the word book | Up to three books the child can read, then finished ones on the shelf, then all the others. See "Picking a story" |
 | Three jumbled **tiles**, *m i x* | mixed questions (`docs/reading-record.md`) | They lie beside the path once three hatched patterns show |
 | The **pointer** | nothing; it marks the suggestion | A gold felt arrow. In the whole wood it points at the clearing, which has a gold ring, and once inside, at the exact nest or pond. It also points at the treehouse, the arch or the *mix* tiles. If the suggestion is elsewhere, it points at the way out. It goes away once its nest is chosen, which then shows its own arrow |
 
@@ -83,6 +83,21 @@ grade on or off, all are on to begin with, and the last button on, a grade or *a
 - The treehouse always shows in the wood, because a story mixes patterns from several grades.
 - Each pattern's grade is in its file in `content/patterns/`, from the approved list in `docs/pattern-order.md`. It says around when schools
   teach the pattern, not what a child in that grade should know.
+
+## Picking a story
+
+There were too many books in one long list to pick from (the owner, 2026-12-26). The owner chose this from a mock-up the same day.
+
+- **"Ready for you"** holds up to three books the child has met every pattern of and has not read, easiest first. The first is the one the pointer asks for, and none
+  has a pattern that is resting, of the grades the wood shows (`storiesToRead`).
+- **Until there is a book the child can read alone**, the three easiest not read yet are there under "With a grown-up". **With every ready book read**, the shelf comes first, for reading again.
+- **The shelf** comes next, and **"More stories"** last, with the grade buttons beside it. They work as in the wood, and change only that list. The choice is kept for
+  each child, apart from their wood's.
+- A story goes with the latest grade of its patterns, not counting *ou, ow*. That one is for second grade but is taught sixth, and nearly every story uses it, so
+  counting it would put nearly every story in second grade (`gradeOf`).
+- Story Time picks the story for the child, at a level a grown-up can set. Spell Book has its stories on one shelf, and each opens when its egg hatches. Here nothing is locked.
+
+That it is three, and all the rest here, is design judgement, not evidence.
 
 ## Telling nests apart
 

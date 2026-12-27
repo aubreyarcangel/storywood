@@ -31,7 +31,7 @@ Saying a word's sounds in one smooth stretch, "hhooop", with each letter lit as 
 _Avoid_: Blending, segmenting
 
 **Grade**:
-Around when schools teach a pattern: kindergarten, first or second grade. The wood can show only the patterns of chosen grades, or none for a child who learns letters, and so can the list of reading sheets.
+Around when schools teach a pattern: kindergarten, first or second grade. The wood can show only the patterns of chosen grades, or none for a child who learns letters, and so can the list of reading sheets, and *More stories* in the treehouse. A story goes with the latest grade of its patterns, not counting *ou, ow*, which is taught early.
 _Avoid_: Level, year
 
 **Right order**:
@@ -153,7 +153,7 @@ The gold felt arrow that marks the current suggestion, with a gold ring around i
 _Avoid_: Lantern (what it was until December 2026), hint, next button
 
 **Treehouse**:
-The part of the wood where stories are read and the shelf stands.
+The part of the wood where stories are read and the shelf stands. Up to three stories the child can read come first, under *Ready for you*.
 _Avoid_: Library
 
 **Creature**:

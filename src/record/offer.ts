@@ -115,9 +115,9 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
     const pattern = own(record.patterns, entry.id)
     return pattern ? [{ id: entry.id, ...pattern }] : []
   })
-  const resting = met.filter((p) => isResting(p, today))
-  const ready = met.filter((p) => !resting.includes(p))
-  const canRead = (item: SentenceEntry | StoryEntry) => !resting.some(({ id }) => item.patterns.includes(id))
+  const resting = restingIn(record, catalog, today)
+  const ready = met.filter(({ id }) => !resting.includes(id))
+  const canRead = (item: SentenceEntry | StoryEntry) => !item.patterns.some((id) => resting.includes(id))
   const stories = catalog.stories.filter(canRead)
 
   const unfinished = met.find((p) => p.metBy === 'lesson' && !p.finishedOn)
@@ -131,7 +131,7 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   const checkedToday = checksToday(record, today) + (trickyWordsToday(record, today) > 0 ? 1 : 0)
   // Without this, a child with many checks waiting hardly reads. One who has remembered nothing yet is led to something easier instead.
   if (!needsLetters(record) && checkedToday >= CHECKS_ON_A_STORY_DAY && !readStoryOn(record, today) && !readStoryLately(record, today)) {
-    const story = storyToRead(record, stories) ?? storyToReadAgain(record, stories)
+    const story = storyToRead(record, catalog, today) ?? storyToReadAgain(record, stories)
     if (story) return story
   }
   const mostToday = mostChecks(record, today)
@@ -147,7 +147,7 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   // Something easier in place of what keeps being missed: once a day, a pattern before it that the child has remembered.
   const passed = ready.filter((p) => p.steps > 0)
   if (resting.length > 0 && !everMet.some((p) => p.practicedOn === today)) {
-    const last = met.indexOf(resting.at(-1)!)
+    const last = met.findIndex(({ id }) => id === resting.at(-1))
     const easier = longestLeft(passed.filter((p) => met.indexOf(p) < last && !isCheckDue(p, today)))[0]
     if (easier) return { activity: 'pattern', pattern: easier.id, why: 'practice' }
   }
@@ -164,7 +164,7 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   const toRead = itsSentences.find((s) => canRead(s) && isNextToRead(record, s, today))
   if (toRead && read < SENTENCES_BEFORE_MOVING_ON) return { activity: 'sentence', sentence: toRead.id, why: 'read' }
 
-  const story = storyToRead(record, stories)
+  const story = storyToRead(record, catalog, today)
   if (story) return story
 
   const nextNew = resting.length >= RESTING_BEFORE_NO_MORE ? undefined : catalog.patterns.find((p) => !own(record.patterns, p.id))
@@ -297,10 +297,24 @@ function isMixDue(record: ReadingRecord, catalog: Catalog, today: Day): boolean 
   return mixFor(record, catalog, today)?.every((id) => lastTouched(record.patterns[id]!) < today) ?? false
 }
 
-/** The first story that is ready and not read yet. */
-function storyToRead(record: ReadingRecord, stories: StoryEntry[]): Suggestion | undefined {
-  const story = stories.find((s) => !own(record.stories, s.id) && readinessOf(record, s).ready)
-  return story && { activity: 'story', story: story.id, why: 'read' }
+/** The patterns in the catalog that are left alone for a few days. */
+const restingIn = (record: ReadingRecord, { patterns }: Pick<Catalog, 'patterns'>, today: Day): PatternId[] =>
+  patterns.flatMap(({ id }) => {
+    const pattern = own(record.patterns, id)
+    return pattern && isResting(pattern, today) ? [id] : []
+  })
+
+/** The stories a child can read by themselves and has not read yet, easiest first. The pointer asks for the first. None uses a pattern that is resting. */
+export function storiesToRead(record: ReadingRecord, catalog: Pick<Catalog, 'patterns' | 'stories'>, today: Day): StoryId[] {
+  const resting = restingIn(record, catalog, today)
+  return catalog.stories
+    .filter((s) => !own(record.stories, s.id) && readinessOf(record, s).ready && !s.patterns.some((id) => resting.includes(id)))
+    .map(({ id }) => id)
+}
+
+function storyToRead(record: ReadingRecord, catalog: Catalog, today: Day): Suggestion | undefined {
+  const [story] = storiesToRead(record, catalog, today)
+  return story === undefined ? undefined : { activity: 'story', story, why: 'read' }
 }
 
 /** The story read longest ago. Ask only on a day when none has been read. */

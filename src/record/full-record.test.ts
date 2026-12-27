@@ -42,7 +42,7 @@ const full: Full<ReadingRecord> = {
   checksInARow: { on: jan(20), count: 2 },
   letters: { chosen: { on: jan(21), learning: true }, found: { m: jan(22) }, finished: { 's-t': jan(23) }, playedOn: { 's-t': jan(24) }, asked: { s: { on: jan(25), misses: 2, missedOn: jan(26) } }, reading: { on: jan(27), misses: 3, missedOn: jan(28) } },
 }
-const child: Full<Child> = { id: 'one', name: 'One', addedOn: jan(1), grades: ['K', '1'], record: full }
+const child: Full<Child> = { id: 'one', name: 'One', addedOn: jan(1), grades: ['K', '1'], storyGrades: ['2'], record: full }
 
 /** The same places in the record with only what must be there, as an older app or a copy that did less would have. */
 const bare: ReadingRecord = {

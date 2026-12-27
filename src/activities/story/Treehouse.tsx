@@ -1,8 +1,13 @@
 import { lines } from '../../content/stories'
+import { patterns } from '../../content'
 import { showsWordBook, wordBookLines, wordsMadeLine } from '../../content/lines'
-import type { Story } from '../../content/story'
+import { gradeOf, type Story } from '../../content/story'
+import type { Grade } from '../../content/types'
 import { BackToWood } from '../../ui/BackToWood'
 import { BookIcon } from '../../ui/icons'
+import { GradeButtons } from '../../wood/GradeButtons'
+import { gradesOn } from '../../wood/grades'
+import { arrange } from './arrange'
 import { MadePicture } from './MadePicture'
 import { coverOf, standIn, thingsOn } from './pictures'
 import './story.css'
@@ -11,7 +16,12 @@ interface Props {
   stories: readonly Story[]
   /** Ids of the stories the child has finished. */
   finished: readonly string[]
+  /** Ids of the stories the child can read alone and has not read, easiest first. */
+  toRead: readonly string[]
   isReady: (story: Story) => boolean
+  /** The grades "More stories" lists. Undefined lists every grade. */
+  grades: readonly Grade[] | undefined
+  onGrades: (grades: readonly Grade[] | undefined) => void
   onOpen: (story: Story) => void
   /** How many words the child has made. */
   wordsMade: number
@@ -19,10 +29,12 @@ interface Props {
   onLeave: () => void
 }
 
-/** Where stories live: ones to read, and the shelf of ones already read. Nothing is locked. */
-export function Treehouse({ stories, finished, isReady, onOpen, wordsMade, onWords, onLeave }: Props) {
-  const toRead = stories.filter((story) => !finished.includes(story.id))
-  const onShelf = stories.filter((story) => finished.includes(story.id))
+/** Where stories live: a few to choose from, the shelf of ones already read, and all the others. Nothing is locked. */
+export function Treehouse({ stories, finished, toRead, isReady, grades, onGrades, onOpen, wordsMade, onWords, onLeave }: Props) {
+  const { first, choices, onShelf, more } = arrange(stories, finished, toRead, isReady)
+  const graded = stories.map((story) => ({ id: story.id, grade: gradeOf(story, patterns) }))
+  const on = gradesOn(graded, grades)
+  const listed = more.filter((story) => on.includes(gradeOf(story, patterns)))
   return (
     <main className="story treehouse">
       <BackToWood onLeave={onLeave} />
@@ -36,24 +48,15 @@ export function Treehouse({ stories, finished, isReady, onOpen, wordsMade, onWor
           </span>
         </button>
       )}
-      {toRead.length > 0 && (
+      {first && (
         <section>
-          <h2>{lines.newStories}</h2>
+          <h2>
+            {first === 'ready' ? lines.readyForYou : lines.withGrownUp}
+            {first === 'with a grown-up' && <OwlAndChick />}
+          </h2>
           <div className="shelf-row">
-            {toRead.map((story) => (
-              <button key={story.id} type="button" className="shelf-book" onClick={() => onOpen(story)}>
-                <span className="shelf-title">{story.title}</span>
-                {!isReady(story) && (
-                  <span className="shelf-note">
-                    {/* STAND-IN for a grown-up and a child, as animals. */}
-                    <span className="shelf-people" aria-hidden="true">
-                      <span>🦉</span>
-                      <span>🐥</span>
-                    </span>
-                    {lines.withGrownUp}
-                  </span>
-                )}
-              </button>
+            {choices.map((story) => (
+              <UnreadBook key={story.id} story={story} onOpen={onOpen} />
             ))}
           </div>
         </section>
@@ -74,6 +77,45 @@ export function Treehouse({ stories, finished, isReady, onOpen, wordsMade, onWor
           ))}
         </div>
       </section>
+      {more.length > 0 && (
+        <section className="more-stories">
+          <div className="more-stories-top">
+            <h2>{lines.moreStories}</h2>
+            <GradeButtons patterns={graded} chosen={grades} onChoose={onGrades} />
+          </div>
+          <div className="shelf-row">
+            {listed.length === 0 && <p className="story-line">{lines.noMoreStories}</p>}
+            {listed.map((story) => (
+              <UnreadBook key={story.id} story={story} onOpen={onOpen} withGrownUp={!isReady(story)} />
+            ))}
+          </div>
+        </section>
+      )}
     </main>
+  )
+}
+
+/** It has no picture yet: the pictures come when the child has read it. */
+function UnreadBook({ story, onOpen, withGrownUp = false }: { story: Story; onOpen: (story: Story) => void; withGrownUp?: boolean }) {
+  return (
+    <button type="button" className="shelf-book" onClick={() => onOpen(story)}>
+      <span className="shelf-title">{story.title}</span>
+      {withGrownUp && (
+        <span className="shelf-note">
+          <OwlAndChick />
+          {lines.withGrownUp}
+        </span>
+      )}
+    </button>
+  )
+}
+
+/** STAND-IN for a grown-up and a child, as animals. */
+function OwlAndChick() {
+  return (
+    <span className="shelf-people" aria-hidden="true">
+      <span>🦉</span>
+      <span>🐥</span>
+    </span>
   )
 }
