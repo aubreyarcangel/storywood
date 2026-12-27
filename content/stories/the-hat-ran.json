@@ -1,7 +1,7 @@
 {
   "id": "the-hat-ran",
   "title": "The Hat Ran",
-  "approval": "draft",
+  "approval": "approved",
   "source": "Written for Storywood, so that a child can read a whole story after the lesson on short a. Every word but *the*, *a*, *on* and *and* is one of that lesson's own.",
   "patterns": ["short-a"],
   "trickyWords": ["the", "a", "on", "and"],
