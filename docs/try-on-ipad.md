@@ -10,6 +10,8 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 
 | Try this | It should | Last tried |
 |---|---|---|
+| In the wood, in a lesson and in the treehouse, spread two fingers apart, and then double tap the background | Stay the same size every time | Never |
+| In the treehouse, put one finger on a book and slide up | Scroll, and open nothing | Never |
 | Spell a word by dragging the letters, not tapping | Each letter follows the finger. The right one lands, and a wrong one goes back | Never |
 | Drop a letter on its space while the voice is still talking, and another a little beside the board | The first stays in the space and counts when the voice has finished. The second goes in too | Never |
 | Open the lesson on *hats*. When the voice says to take the s away, drag it off, and the next time a letter comes off a word, tap it | It follows the finger, over the empty place under the word. Both ways it comes off | Never |

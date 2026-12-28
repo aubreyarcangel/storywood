@@ -76,7 +76,6 @@ body {
   background: var(--wood-deep);
   color: var(--ink);
   font-family: var(--font-reading);
-  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
   /* A finger held on a word would select it and bring up Safari's copy menu. */
@@ -100,7 +99,6 @@ button {
   font: inherit;
   color: inherit;
   cursor: pointer;
-  touch-action: manipulation;
 }
 
 :focus-visible {
