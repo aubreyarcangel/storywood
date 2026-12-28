@@ -25,24 +25,36 @@ async function spreadTwoFingers(page: Page) {
   return page.evaluate(() => visualViewport!.scale)
 }
 
-/** What lets a finger do more than scroll. A thing a child drags has `none`. */
+/** What a finger could zoom, by its style. This stands for a double tap too, which no engine here zooms with. Only what a child drags has `none`. */
 const letsZoom = (page: Page) =>
   page.evaluate(() =>
     [document.documentElement, ...document.body.querySelectorAll('*')]
-      .filter((one) => !['pan-x pan-y', 'none'].includes(getComputedStyle(one).touchAction))
+      .filter((one) => getComputedStyle(one).touchAction !== (one.matches('.tile') ? 'none' : 'pan-x pan-y'))
       .map((one) => `${one.tagName} ${one.getAttribute('class')}`),
   )
 
-const PLACES = ['wood', 'clearing/two-letters-one-sound', 'pattern/sh', 'sentences', 'treehouse', 'words', 'children', 'grown-ups', 'sheets', 'about']
+/** Each place, and what is only there. An address that leads nowhere shows the wood. */
+const PLACES = {
+  wood: '.grade-buttons',
+  'clearing/two-letters-one-sound': '.wood .back-to-wood',
+  'pattern/sh': '.in-steps .tile',
+  sentences: '.sentence-activity',
+  treehouse: '.treehouse',
+  'story/the-cake': '.story:not(.treehouse)',
+  words: '.word-book',
+  children: '.screen',
+  'grown-ups': '.grown-ups',
+  sheets: '.sheets',
+  about: '.home-go',
+}
 
-test('nothing on any screen zooms in with two fingers or a double tap', async ({ page, browserName }) => {
+test('nothing on any screen can be zoomed', async ({ page, browserName }) => {
   await giveVoice(page)
   await addChild(page, 'Ada')
-  for (const place of PLACES) {
+  for (const [place, there] of Object.entries(PLACES)) {
     await page.goto(`/#/${place}`)
+    await expect(page.locator(there).first(), place).toBeVisible()
     await arrived(page)
-    // A place that is not there leads to the wood.
-    expect(page.url()).toContain(place)
     expect(await letsZoom(page), place).toEqual([])
     if (browserName === 'chromium') expect(await spreadTwoFingers(page), place).toBe(1)
   }
