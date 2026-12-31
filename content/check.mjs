@@ -90,7 +90,7 @@ const beginnings = ['un', 'dis', 're', 'an', 'di', 'tele'];
 const rareParts = {
   'au:a': ['laugh', 'laughs', 'laughing'], 'ou:u': ['rough', 'tough', 'enough'], 'ou:oo': ["you'll"], 'ou:uu': ["you're"], 'ar:air': ['character'],
   'a:u': ["wasn't"], 'oe:u': ["doesn't"], 'oul:uu': ["couldn't", "wouldn't"], 'are:ar': ["aren't"], 'ey:e': ["they're"], 'ey:ay': ["they'll"],
-  'irr:er': ['squirrel'], 'i:ee': ['lollipop'], 'rr:r': ['strawberry', 'blueberry'], 'u:oo': ['duet'],
+  'irr:er': ['squirrel'], 'i:ee': ['lollipop'], 'rr:r': ['strawberry', 'blueberry'], 'u:oo': ['duet'], 'z:s': ['pretzel'],
   'o:u': ['colorful', 'stomach'], 'u:uu': ['full'], 'I:igh': ["I'm", "I'll"], 've:v': ["haven't", 'sleeveless'],
 };
 const isRare = (word, part) => Boolean(rareParts[part]?.includes(word));

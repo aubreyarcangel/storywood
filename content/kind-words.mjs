@@ -278,6 +278,7 @@ const notEvenHidden = withK(unscramble(`
   jrrq jrrqf ubr ubrf xhag yfq
   tbbx cnxv jbc fcvp snt xvxr puvax pbba jrgonpx fyhg fynt pyvg jnax gjng fuvg cvff cravf phag pbpx cevpx gvgf fzhg juber encr
   encrq encvfg phz phzf cbea obare qvyqb gubat ahqr ahqrf areq qbex qjrro gjrec qbcr zrgu incr urebva penpx fgno fgnof nohfr gjrex inqtr
+  srprf srpny obvax obax
   fughc nahf crei creif gnvt gnvtf crarf encrf erpghz`));
 const notInTiles = [
   ...notEvenHidden, ...withK([...worst, ...rude, ...group]), ...drugs, ...secondMeaning,

@@ -31,7 +31,7 @@ On a pattern's own sheet nearly every word has the same spelling, so a child can
 four to six patterns, so the child has to look at each one. It looks the same: 16 words, four sentences, their tricky words and four leaves. Its
 heading is its patterns' letters, in two lines where they are long.
 
-There are 16. Each clearing of the wood has two, its first lessons on one and its last on the other, and every lesson is on just one sheet, except lesson 2, whose four vowels have lessons of their own. A sheet
+There are 18. Lessons up to 78 have 16: each clearing of the wood has two, its first lessons on one and its last on the other. Lessons 79 to 90 have two of their own, five on the first and seven on the second, and every lesson is on just one sheet, except lesson 2, whose four vowels have lessons of their own. A sheet
 shows once all of its lessons are live and the owner has approved it. A new lesson fails a test until it is on one.
 
 The sentences practise every lesson of a sheet, except on two sheets of six lessons, where four sentences cannot reach them all: *teacher* and *-ly* on one,
