@@ -29,6 +29,12 @@
     ["nail", "tail"],
     ["skin", "frog"],
     ["skin", "crab"],
-    ["squish", "squid"]
+    ["squish", "squid"],
+    ["fresh", "fish"], ["slice", "face"], ["slice", "mice"], ["hot", "dog"], ["pot", "hen"], ["pot", "dog"], ["pot", "hog"], ["pan", "cat"], ["pan", "rat"],
+    ["cut", "pig"], ["cut", "hen"], ["cut", "dog"], ["cut", "fox"], ["cut", "pet"], ["bin", "kid"], ["fox", "hen"], ["chick", "lunch"], ["chick", "munch"], ["chop", "chimp"],
+    ["snack", "frog"], ["snack", "crab"], ["puff", "grass"], ["sniff", "grass"], ["sell", "grass"], ["junk", "trunk"], ["whiff", "whiz"], ["small", "ball"], ["sweet", "cheek"],
+    ["licked", "picked"], ["her", "fur"], ["food", "moose"], ["boil", "oink"], ["threw", "bluebird"], ["fried", "magpie"], ["tied", "magpie"], ["magpie", "pie"], ["magpie", "pies"], ["fudge", "hedgehog"],
+    ["fudge", "badger"], ["fridge", "badger"], ["bunny", "basket"], ["rabbit", "basket"], ["rabbit", "muffin"], ["guppy", "muffin"], ["purple", "pickle"], ["gnaw", "knee"], ["gnaw", "knees"], ["wrench", "wrist"],
+    ["bought", "daughters"], ["bought", "granddaughter"], ["ding", "long"], ["cow", "ground"], ["ate", "snake"], ["daughter", "bought"], ["seal", "team"], ["wrap", "wren"]
   ]
 }

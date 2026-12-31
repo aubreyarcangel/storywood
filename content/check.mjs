@@ -2,6 +2,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { notAmerican, voiceNotAmerican } from './american.mjs';
 import { NEVER_SPELLED, badInTiles, builtInBeat, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from './kind-words.mjs';
+import { allRows, rowsOf, unreadRows } from './rows.mjs';
 import { allTrays, spareTiles, unreadTrays } from './trays.mjs';
 import { writtenUses } from './uses.mjs';
 
@@ -310,29 +311,9 @@ const liveBefore = new Set([
 ]);
 const found = new Set();
 for (const p of patterns) {
-  const text = (word) => word.word ?? word;
-  // In a row, in this order. After a chain, the child reads all its words.
-  const rows = [
-    p.lesson.words.map(text),
-    // Made in the lesson, one after the other.
-    (p.teaching?.makes ?? []).map(text),
-    Object.keys(p.teaching?.breakers?.words ?? {}),
-    (p.otherSound?.words ?? []).map(text),
-    ...p.chains.map(({ start, steps }) => [start, ...steps.map(text)]),
-  ];
-  // On one screen, in any order.
-  const mixed = [
-    Object.keys(p.twoMoves?.words ?? {}),
-    ...p.pairs.map(({ word, other }) => [word, other]),
-    ...(p.closeWords?.sets ?? []).map(({ word, others }) => [word, ...others]),
-    // The starting check asks about four words from two pairs, the last pair with the first. A word with close words has those instead. The same rule is in
-    // `src/activities/starting-check/questions.ts`: change both.
-    ...p.pairs.flatMap(({ word, other }, i) => (p.closeWords?.sets.some((set) => [word, other].includes(set.word)) ? []
-      : [[word, other, ...Object.values(p.pairs[(i + 1) % p.pairs.length])]])),
-  ];
-  const note = (words) => (pair) => found.add(`${pair.join(' and ')}, in ${p.id}: ${words.join(' ')}`);
-  for (const row of rows) neighborsIn(row).forEach(note(row));
-  for (const words of mixed) badlyIn(words).forEach(note(words));
+  for (const { words, inOrder } of rowsOf(p)) {
+    for (const pair of inOrder ? neighborsIn(words) : badlyIn(words)) found.add(`${pair.join(' and ')}, in ${p.id}: ${words.join(' ')}`);
+  }
 }
 for (const one of found) expect(liveBefore.has(one), `read badly side by side: ${one}`);
 for (const one of liveBefore) expect(found.has(one), `check.mjs: no longer there, so take it out of liveBefore: ${one}`);
@@ -473,6 +454,12 @@ for (const { word } of practice) expect(tricky.has(word.toLowerCase()), `${word}
 // Somebody who did not choose the letters has read every word each tray can build. The lists above always miss some.
 const notRead = unreadTrays(allTrays(patterns, practice), load('../scripts/trays-read.json')).map(({ word, spare }) => `${word} + ${spare}`);
 expect(notRead.length === 0, `Nobody has read what these new or changed spelling tiles can build: ${notRead.join(', ')}. See npm run trays, and docs/content-review.md.`);
+
+// Somebody who did not choose the words has read every row of them. The list of pairs above only knows the ones already found.
+const letterLessons = readdirSync(new URL('letters/', import.meta.url)).filter((name) => name.endsWith('.json')).sort().map((name) => load(`letters/${name}`));
+const rows = allRows({ letterLessons, patterns, readToSomeone: load('read-to-someone.json').lessons, practice, sheetOrder: load('reading-sheets.json').order, mixedSheets: load('mixed-sheets.json').sheets });
+const rowsNotRead = unreadRows(rows, load('../scripts/rows-read.json')).map(({ id, row }) => `${id}, ${row}`);
+expect(rowsNotRead.length === 0, `Nobody has read these new or changed rows of words:\n  ${rowsNotRead.join('\n  ')}\nSee npm run rows, and docs/content-review.md.`);
 
 // Every word has the sounds an American dictionary gives it, as the lesson says it and as the voice is told to say it.
 for (const [word, parts] of [...Object.entries(words), ...trickyWords.map((t) => [t.word, t.parts])]) problems.push(...notAmerican(word, parts));

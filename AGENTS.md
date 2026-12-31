@@ -3,7 +3,8 @@
 A phonics and reading app for early elementary children (pre-K to about second grade). It is a new codebase,
 inspired by three earlier web games: Spell Book, Story Time and Word Magic. What each one does, and what is worth
 carrying over, is in `docs/research/source-games.md`. Take ideas from them, not code.
-Before building something they had, read `docs/research/older-games-mistakes.md`: what went wrong there and here, and what guards against it now.
+Before you change anything, read the page of `docs/mistakes/` for that work: what went wrong there and here, and what guards against it now. `content.md` is for
+words, sentences, stories, pictures and sheets, `voice.md` for recordings, `screens.md` for screens and touch, and `tests-and-saving.md` for tests, saved progress and what comes next.
 
 **Status:** live. Every merge to the default branch publishes (`docs/hosting.md`). `docs/plan.md` holds the decisions from the design
 interview, so read it first. `docs/pattern-order.md` is the approved list of patterns.
@@ -27,7 +28,7 @@ interview, so read it first. `docs/pattern-order.md` is the approved list of pat
 
 - **No mistake counts as fixed until something guards against it** (the owner, 2026-12-24): a test that fails without the fix. If no
   test can catch it, add a line to `docs/content-review.md` or `docs/screen-review.md`, or for a recording to "Checking" in
-  `tools/voice/README.md`. Then add the mistake and its guard to `docs/research/older-games-mistakes.md`.
+  `tools/voice/README.md`. Then add the mistake and its guard to its page in `docs/mistakes/`.
 
 ## Before you make a batch
 
@@ -39,12 +40,14 @@ Make the rest after the owner's yes.
   lessons included, fix what it finds, and have the fixes reviewed. Then ask the owner once, with the finished list.
 - **Start from the newest version.** Before your first change, merge the open pull request that goes live next, or the default branch if there is none. If the next update is not pushed
   yet, ask whoever is testing it.
+- **New work gets a new thread**, even when it grew out of an old one. A thread that waits for a test run wakes once, when the run ends, and does not look in on it.
 - **Give counts and lists from finished, pushed work.** A pull request whose pictures are still being made is a draft, with "x of y made" in its title.
 
 ## Before the owner reads new content
 
 1. The three steps above are done.
-2. An agent that did not write it goes through `docs/content-review.md`, and then reads it as an American reading specialist, the last part of that page.
+2. An agent that did not write it goes through `docs/content-review.md`, reads what `npm run trays` and `npm run rows` print, and then reads it as an American reading
+   specialist, the last part of that page. A finished set of lessons also gets "As one journey" on that page.
 3. The fixes are in. The ask says what changed since the owner last read it.
 4. The ask is short. It opens with up to three things a parent might object to, or says there are none, and the full list comes after.
 5. You recommend a picture only after looking at it enlarged.
@@ -57,7 +60,10 @@ Make the rest after the owner's yes.
 - The `code-review` skill has covered the whole branch. Each finding is fixed, or listed in the pull request with the reason.
 - An agent that did not write it went through `docs/screen-review.md`, if a screen, a sound or a test changed.
 - If anything a child uses changed, an agent played the finished update from start to finish as a child would: a careful one, one who often misses, one who taps
-  everything twice, and one who comes back the next day with saved progress. Every serious bug is fixed and played again.
+  everything twice, one who comes back the next day with saved progress, and one who changes their mind and tries to undo each step, by tapping and by dragging.
+  Every serious bug is fixed and played again.
+- **One full run for each update.** Whoever leads the update names what is in it before the full run starts, and anything later waits for the next one. Before that run, each
+  new or changed browser test passed three times in Safari's engine: `SAFARI=1 npx playwright test e2e/story.spec.ts:17 --project=ipad-safari --repeat-each=3`.
 - The `pr` skill wrote the description, with screenshots of anything a person will see change.
 - `npm run ready` passed on your own machine on the last commit, every device and Safari's engine included, and the description says so in this
   line: `Full run: 1a2b3c4d, 570 passed, 35 skipped, 0 failed`. No merge without it: GitHub no longer plays the app, so nothing else would notice.
@@ -69,11 +75,19 @@ Make the rest after the owner's yes.
   said. A second crash in the same test stops the merge, because a bug of ours may be crashing the browser. So does any other failure.
 - Then the run named `check` says `success` on that commit. See Code for when it runs.
 
+## After a merge
+
+Whoever merged does these three before calling it done:
+
+1. Bring the project's build notes up to date: what is live, and which commit new work starts from.
+2. Move the approvals that went live out of the list of what is waiting.
+3. Close the tickets it finished, after checking each line of a ticket against the code.
+
 ## Code
 
 `npm run dev` runs the app. `npm run check` runs the types, lint, unit tests and build. `npm run e2e` plays through the app
 at iPad and phone size. Run both before pushing. `npm run ready` does all of it and plays in Safari's engine too, on your own
-machine, in about 20 minutes. Run it before asking for a merge.
+machine, in about 50 minutes. Run it before asking for a merge.
 
 Commit on your own machine as often as you like, but push in batches: Vercel builds every push to every branch, and the owner pays for each build.
 
@@ -92,6 +106,8 @@ two minutes, once per pull request:
 
 `npm run one-page` builds a page, its large pictures and a few files of recordings that can be hosted anywhere, in `dist-page/`, to share before there is a live site.
 `npm run drafts` prints what the live site would leave out, and what stops it from going live (`docs/hosting.md`).
+`npm run trays` and `npm run rows` print the spelling tiles and rows of words nobody has read yet, and `npm run check` stops until someone who did not write them has.
+`npm run pretend-children` plays a year as six made-up children, to see how the lessons work as a whole (`tools/pretend-children/README.md`).
 After changing `content/`, record what is new: `tools/voice/README.md`.
 
 | Folder | What it holds |

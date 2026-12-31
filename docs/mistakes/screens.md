@@ -1,0 +1,110 @@
+# Mistakes on screens and iPads
+
+Read this before you change a screen, what a tap or drag does, or how fast the app is. `README.md` beside this says what the guards are.
+
+## From the older games
+
+| What went wrong | Guard |
+|---|---|
+| In a long word, misses were counted for the whole word, so help never went away (pull request 96) | `e2e/pattern.spec.ts`, `plan.test.ts` † |
+| A whole page stopped working when it opened with saved progress | `saved-progress.spec.ts` |
+| Buttons went below a short screen, a card covered a button, and long words ran out of their boxes | `ipad.spec.ts`, `pattern.spec.ts` |
+| Letters were too close in color to what was behind them | `readable.ts`, used on every screen in `ipad.spec.ts` |
+| Letters mixed two shapes of a and g, and "Level 1 · 10 books" was misread | screen 5 |
+| The iPad kept an old version after an update | `updates.spec.ts` |
+| Choosing the same level again wiped the run | screen 4 |
+
+## From Storywood
+
+| What went wrong | Guard |
+|---|---|
+| Squeezing *I am*, a child whose first try left only the right letter was never told or shown which one | "help comes after one try" in `e2e/squeeze.spec.ts` |
+| A long name on the button that changes child covered the "2nd" button on the smallest phones | "however long the name" in `children.spec.ts` |
+| Letters could run off a sign, because the test worked from guessed letter widths | "every lesson name fits its sign" in `e2e/ipad.spec.ts` measures them |
+| Story pictures were blank, because the iPad pads a button that keeps Safari's look | `ipad.spec.ts` |
+| A question was not asked again after the iPad was locked | `ipad.spec.ts` |
+| A picture that did not load gave the answer away or left a gap | `sentence.spec.ts`, `story.spec.ts` |
+| Long words in the word book ran into each other | `ipad.spec.ts` |
+| Two long words on a printed sheet looked like one, and a long sentence ran off the paper | `sheets.spec.ts`, `sheet.test.ts` |
+| The lantern covered a nest, and then the tiles of Mix it up | `pointing.test.ts`, for the arrow that took its place |
+| A double tap on Next skipped a page of a story, and one on "Back to reading" opened a silly sentence again | `story.spec.ts`, `sentence.spec.ts` |
+| A long lesson name ran off the screen of a phone, touched the next sign on an iPad, and broke in two in its lesson | `ipad.spec.ts` |
+| A double tap on Back or "To the treehouse" went through to the next screen, and one turned off kindergarten. The same could happen after choosing a name | `app.spec.ts` |
+| When the iPad stood still for half a second, the guard against double taps ran out before the second tap was handled. It could turn two pages of a story, open a nest or switch off kindergarten | `doubleTaps.ts` counts in short turns. "also when the iPad stands still" in `app.spec.ts`, `story.spec.ts` and `sentence.spec.ts` |
+| A double tap on the last word of a built sentence could hit the Next that came there, and skip the finished sentence | `sentence.spec.ts`, "a double tap on the last word" |
+| The second tap of a double tap could also reach "I read it!" in a lesson, the way out of a silly sentence and the buttons on a story's later screens | `pattern.spec.ts`, `sets.spec.ts`, `story.spec.ts` |
+| Each screen had to remember its own guard against double taps, and every new screen that forgot let one through | `doubleTaps.ts` holds back every button that has just appeared, on every screen. "taps everything twice" in `pattern.spec.ts`, `sets.spec.ts`, `story.spec.ts` and `check.spec.ts`. For a button that stays or moves, screen 12 |
+| The guard against double taps covered the screen again in the middle of a first lesson, because a child was added then | `pattern.spec.ts`, "a child drags the e" |
+| Sentences went on forever, though Word Magic stopped after ten | `sets.spec.ts`, screen 10 |
+| A child who had read everything got the same five sentences on every visit that day | `sets.spec.ts` |
+| Leaving a screen crashed the app, because an effect returned what `scrollTo` gives back | `sets.spec.ts` |
+| Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
+| Trees hid the nests at the edges of a full clearing | `layout.test.ts` |
+| Hearing a question again in the middle of a word left its letters lit. It came back on another step, so now `useSoundOut` puts them out for every screen | `pattern.spec.ts`, `letters.spec.ts` |
+| The gold behind a letter stood out of the top of its card, because the pictures were taken after the voice had stopped | `letters.spec.ts` (while the voice is saying the word) |
+| Small g, j, p and y stood higher than their big letters, and m and w higher than the rest | `letters.spec.ts` (every pair, and the m beside the a at four sizes) |
+| The m on a phone, and the big M and W everywhere, stood out of their cards | `letters.spec.ts` (every letter of every lesson) |
+| The app said "Your turn" or "Say it with me" and left no time to speak, or let the child go on in the middle of hearing it again | `letters.spec.ts` |
+| The thread around *jumping* crossed the tails of its letters at the end of a lesson | `pattern.spec.ts` |
+| The first screen fetched large pictures it showed small, and pictures for other screens at the same time, so it would have become slow with every lesson | `speed.spec.ts`, `small.test.ts` |
+| The lantern's glow was part of the wood's drawing, so all of it was painted again many times a second | `speed.spec.ts` |
+| Opening the app worked out which patterns every sentence asks about, though that is needed only when one is answered. It was most of the work before the wood showed | `saving.test.ts` |
+| A double tap on Cancel under "Add a child" opened the reading sheets, which had moved up under the finger. Found before it was live. Cancel under a child's own form could do the same | `children.spec.ts`, "no button takes the place" |
+| A double tap on the last Next of a lesson opened the word book and skipped "You did it!" | `pattern.spec.ts` |
+| The way on after a finished silly sentence was below the edge of a small phone | `sets.spec.ts` |
+| A creature whose full picture could not be fetched would have gone blank, though its small copy was there | `speed.spec.ts` |
+| Rule breaker words shrank to a quarter of their size on an iPad on its side, because a size for long words was never told how many letters they had | `pattern.spec.ts` measures them |
+| Pages were nearly white and the bars around them pale blue, too bright to read from in the evening | `expectReadable` in `e2e/readable.ts`, on every screen the tests visit; `felt.test.ts` |
+| On the dark evening page, black animals and things nearly vanished | cut-out pictures sit on a middle color; `colors.test.ts` |
+| On the evening page, the green around a finished word and a right picture could not be told from the grass and the border | `colors.test.ts` |
+| A letter fading from dark to lit passed through its own color and was gone for a moment | `expectReadable` in `pattern.spec.ts` |
+| On an iPad held sideways, a long page pushed Next below the screen while the child looked at the pictures | `ipad.spec.ts`, under the longest page of every story |
+| A letter tried too early did nothing for half a second when it became the right one, and so did a wrong place to split a word | `check.spec.ts`; `pattern.spec.ts` |
+| The second tap on "Change" in a silly sentence read out a word that had moved there, and "Read it to me" could take the second tap of a double tap on Next | `sets.spec.ts`; `story.spec.ts` |
+| A wrong place to split a word wobbled once, and not when it was tried again a second later | `pattern.spec.ts`; `check.spec.ts` |
+| The lantern stood in front of the first flower on a nest, on the day its check was due, so the flower seemed to be gone | `check.spec.ts`, which measures the flower against the arrow that took its place |
+| A gray wrench nearly vanished on the gray-green card behind it | `colors.test.ts` measures every cut-out picture against the card |
+| When the part of Safari that loads files stopped while the app was opening, the screen stayed empty until it was opened again | `app.spec.ts`; `src/steadyReact.ts` |
+| Taps were ignored until both the word and its first beat had been said, so a child who started at once lost a letter, and the next one counted as a miss | `pattern.spec.ts`, starting before the first beat has been said |
+| Spelling by beats dropped the lesson's rule after a wrong letter everywhere, though in some lessons the rule is what helps, such as l and e saying "ul" | `whyNot.test.ts` says which lessons keep it |
+| A miss in the first beat of a long word used up the lesson's rule, so a miss on the l and e of *puzzle* got none | `pattern.spec.ts`, with a miss in each beat |
+| Help with a wrong letter went on after the right one was there, and asked for a letter already doubled | `pattern.spec.ts` |
+| A child who missed the first letter of a beat and corrected it fast never heard which beat to spell | `pattern.spec.ts` |
+| The lantern of *Mix it up* stood in the arch to the letter garden on a wide iPad | `pointing.test.ts`, which holds the arrow off the arch |
+| Turning the iPad made the arrow travel and dip again, though nothing new was suggested | `e2e/app.spec.ts`, "the arrow dips when a screen opens, and not when the device is turned" |
+| On a phone, the arrows at the arch and at *Mix it up* covered a nest of the clearing above | `pointing.test.ts`, "off every nest" |
+| The lantern that marked where to start was small, and on a phone it stood in the corner, partly cut off, so the owner found it too subtle | `pointing.test.ts` holds the arrow's size and that all of it is on the screen |
+| On a very narrow screen, such as an iPad app beside another, most of the arrow at the arch was past the edge | `pointing.test.ts`, on "narrow beside another app" and "narrow phone" |
+| A double tap on the *abc* button turned the letters on and off again, and its test could not fail, because it began after the page had opened | `garden.spec.ts`, "taps everything twice" |
+| A new version never started for a child who opens the app in the letter garden | `updates.spec.ts` |
+| Going back in the browser opened the letter garden for a child who does not learn letters | `garden.spec.ts` |
+| Tall letter pictures hung out of their cards, and the tail of a *g* or *j* was cut off | `e2e/letters.spec.ts`, "fits, and plays to the end" |
+| On a small phone, the arch to the letter garden was narrower than a finger needs | `layout.test.ts`, "a finger can tap the arch" |
+| The end of a letter lesson had to be scrolled on a phone on its side: the test stopped one screen too soon | `e2e/letters.spec.ts`, "the lesson fits" |
+| A finished book started over with a practice word, blank pages and questions before it showed its pictures, so a child could not simply look at it again | `story.spec.ts`, "a finished book opens at its pictures" |
+| On a small phone, "To the treehouse" ran past the edge on the last page of a ten-page story, and the first test looked only at a five-page one | `story.spec.ts`, "the last page fits" |
+| On a phone on its side, a book from the shelf opened as far down as the shelf was, with its top out of sight | `story.spec.ts`, "opens at the top" |
+| The buttons for hidden grades had a bright gold edge, so the owner could not tell which grades were on | `e2e/app.spec.ts`, "a check mark says which grades show" |
+| A letter put right on its space jumped back, because the voice was still talking. It looked as if the child had missed the space | `e2e/drop.spec.ts`, "waits in the space"; every `Tile` must say when it is `ready`, or the types fail |
+| Where a letter landed was judged by the finger alone, so one held by its edge went back though it covered the space | `src/ui/drop.test.ts`; `e2e/drop.spec.ts`, "dropped near the space" and "held by its edge" |
+| A finger resting on a waiting letter when the voice stopped would have counted it twice | `e2e/drop.spec.ts`, "counts once" |
+| A letter taken off the board while the voice was talking waited wherever it was let go. Over the speaker button, with no sound, nothing could be pressed any more | `e2e/drop.spec.ts`, "waits under the board" |
+| Where a letter had to come off a word, nothing showed whether to tap it or drag it. In the word chains the letters looked fixed, and dragging one did nothing | `e2e/drop.spec.ts`, "comes off by drag", "comes off by tap", "the place for it is on the screen" and "is lit and on the screen" |
+| An ending such as *ing* had a tile for each letter in the word chains, so a child who moved the g saw the i and n go too | `src/activities/questions/chainMove.test.ts`, "together", and `e2e/drop.spec.ts`, "a whole ending" |
+| The place for a letter that comes off lay over the letter, so one that waited there could not be taken back | `e2e/drop.spec.ts`, "put back on the board" |
+| Once letters could be dragged off a word, a wrong one left letters behind that read as a rude word | `e2e/drop.spec.ts`, "leaves its print" |
+| A fast drop beside the board now and then went back, because the tile was judged where it was last drawn | `e2e/drop.spec.ts`, "a fast drop" |
+| On a new screen of words to tap, only the whole word was fetched ahead, and not its sounds, so the first tap could wait for the network | `e2e/read-to-someone.spec.ts`, "fetched ahead" |
+| The page of reading sheets opened as far down as the page before it was scrolled, so its grade buttons were out of sight | `e2e/sheets.spec.ts`, "open at the top" |
+| A right first letter was praised without its sound ("Yes! moon."), so a miss taught more than a right answer | `e2e/letters.spec.ts`, "a right first letter says its sound" |
+| A fast double tap on the homepage's *h* put it in and took it out again, and cut off the voice, because the button stayed while its meaning changed | `e2e/homepage.spec.ts`, "leaves it in" |
+| A page used `overflow: clip`, which Safari 15 does not know, with `hidden` before it for that. The build drops the first of the two, so an old iPad could have slid sideways | `src/ui/colors.test.ts`, "Safari 15" |
+| The homepage would have hidden the message that progress could not be opened or saved | `e2e/homepage.spec.ts`, "told to a grown-up" and "cannot save" |
+| New tricky words ran off the printed sheet for *ou*, and a sentence with many r's off the one for *ar* | `e2e/sheets.spec.ts`, "keeps its words apart and inside the page", and `src/sheets/sheet.test.ts` |
+| Start on the homepage led past how to add the icon, so a family on an iPad could begin in Safari, where progress can be lost | `e2e/homepage.spec.ts`, "nobody starts in Safari without passing it" |
+| "Read a story and it will live here" was dark letters on dark wood, and the test for faint letters does not look at letters over a picture | It stands on a card now: `e2e/story.spec.ts`, "nothing ready" |
+| Scrolled on a phone, a grade button in the treehouse lay over the way back to the wood and took its taps | `e2e/story.spec.ts`, "the way out stays on top" |
+| The letters came after the rule that one grade always stays on, and nobody went back to it, so the letter garden could not show by itself | `e2e/garden.spec.ts`, "there by itself", and `src/wood/grades.test.ts` |
+| In a letter lesson, a child who asked again and then tapped the letter while the voice was talking never got the arrow to go on | `e2e/letters.spec.ts`, "taps the letter while it is said again" |
+| Two fingers zoomed the app in, and a young child may not know how to get back. The rule against a double tap's zoom, `manipulation`, allows two fingers | `e2e/zoom.spec.ts`, "nothing on any screen can be zoomed" |
+| A new feature left an older rule or screen behind that no longer made sense: one grade always on, once letters came, and a letter that could be dragged on and not off | screen 13, and the child who changes their mind in "Before a merge" in `AGENTS.md` |
