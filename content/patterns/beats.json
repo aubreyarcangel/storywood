@@ -1,7 +1,6 @@
 {
   "id": "beats",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 85,
   "grade": "2",
   "label": "banana",

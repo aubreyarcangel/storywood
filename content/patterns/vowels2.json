@@ -1,7 +1,6 @@
 {
   "id": "vowels2",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 86,
   "grade": "2",
   "label": "lion",

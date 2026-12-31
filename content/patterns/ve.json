@@ -1,7 +1,6 @@
 {
   "id": "ve",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 82,
   "grade": "2",
   "label": "-ve",

@@ -1,7 +1,6 @@
 {
   "id": "our_or",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 83,
   "grade": "2",
   "label": "four door",

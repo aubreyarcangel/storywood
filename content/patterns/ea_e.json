@@ -1,7 +1,6 @@
 {
   "id": "ea_e",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 80,
   "grade": "2",
   "label": "bread",

@@ -1,7 +1,6 @@
 {
   "id": "sion",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 90,
   "grade": "2",
   "label": "-sion -sure",
