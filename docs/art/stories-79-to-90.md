@@ -1,12 +1,7 @@
 # The pictures for the two stories in lessons 79 to 90
 
 Two cut-out sheets and ten pages for each of two stories, 22 images. **All are finished and in `docs/art/stories/`: nothing is left to make.** The owner has approved the words, which are in `content/stories/`.
-This page has the list. How to work, the look, the rules, the checks and how to finish are in `docs/art/stories-13-to-30.md`, and hold here too, except for these:
-
-- A run may make only the images named under "The three made again", and those are finished now. Every other image and list is finished, so leave their files alone. Where that page counts every list, count these three.
-- Start from the branch `claude/project-thread-u8lyyj`, take references and instructions from it, and open the draft pull request into it, wherever that page says `claude/project-thread-hkrwsv`.
-- Work on a new branch, `art/stories-79-to-90-again`, wherever that page says `art/stories-13-to-30`.
-- Commit after every image, but push only once, when all three are made or you near your image limit. Every push costs the owner a build.
+This page has the list, kept for whoever has to make one of them again. How to work, the look, the rules and the checks are in `docs/art/stories-13-to-30.md`. What was mended by hand afterward is in `stories-79-to-90-made.md`.
 
 Check each image enlarged against its references before you make the next one.
 
@@ -22,7 +17,7 @@ The reference pictures are not to scale with each other. The elephant is the big
 
 ## The three made again
 
-Each was made once, with a mistake. What went wrong is said here, and the full description is in the lists below. The other pages of Bring Your Best Roll are finished. Use them as references, and do not make them again.
+These were made twice, because the first try had a mistake. What went wrong is said here, and the full description is in the lists below. The other pages of Bring Your Best Roll are finished. Use them as references, and do not make them again.
 
 - stories/things-79.png: the bread roll had a cross cut into the top, which is a holiday bun. Make it a plain, smooth, round, golden-brown roll with no cuts and no lines on top, like the ones in `stories/bring-your-best-roll-3.png`.
 - stories/bring-your-best-roll-6.png: the window showed the colt's own house outside, though everyone is inside it. Show only the tree, the bushes, the green hill and the plain post through the window. Use the room and the window of the mended page 5.
@@ -32,7 +27,7 @@ Each was made once, with a mistake. What went wrong is said here, and the full d
 
 Each is 1536 x 1024 on a plain pure white background, no scenery and no shadow on it, everything well apart, not touching, nothing cropped, with complete, crisp outlines and no loose fibers.
 
-- stories/things-79.png: three things in one row. A round, golden-brown bread roll, plain and smooth with no cuts on top; a thick roll of sky blue tape; a wide roll of cream drawing paper with its loose end showing a crayon flower, so that it is plainly for drawing.
+- stories/things-79.png: three things in one row. A round, golden-brown bread roll, plain and smooth with no cuts on top; a thick roll of sky blue tape; a tall roll of cream drawing paper, closed and standing up, with a crayon flower on it, so that it is plainly for drawing.
 - stories/things-90.png: four things in one row. A small, coiled, gold horn, the instrument; a round, sky blue drum with two maple drumsticks; an orange violin with its bow; the round stone opening of a short tunnel in a small grassy hill.
 
 ## The pages
@@ -60,5 +55,5 @@ The Action Video. A sunny meadow with a small, grassy hill and the round stone o
 - stories/the-action-video-6.png: the moose marches out of the tunnel with the blue drum on a strap and two drumsticks. The duck plays the horn beside the squirrel, who giggles.
 - stories/the-action-video-7.png: the squirrel leans at the opening of the tunnel with one paw behind an ear and listens, smiling. The duck and the moose wait on the grass with the horn and the drum.
 - stories/the-action-video-8.png: the lion walks out of the tunnel with bright eyes and a soft smile and plays the orange violin with its bow. Just inside, behind the lion, are the open, empty chest and two round lamps on the floor.
-- stories/the-action-video-9.png: in a row before the tunnel, the duck holds the horn at its side, the lion plays the violin and the moose plays the drum. All four sing, and the squirrel dances and holds up the phone.
+- stories/the-action-video-9.png: in a row before the tunnel, the duck plays the horn, the lion plays the violin and the moose plays the drum. The others sing, and the squirrel dances and holds up the phone.
 - stories/the-action-video-10.png: at night in the cozy tree house, the four friends sit on a big rug with a bowl of popcorn before the blue television, which shows the tunnel in the meadow. The lion throws up its front paws with a huge, happy roar, and the others laugh and clap.
