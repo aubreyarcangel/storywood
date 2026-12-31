@@ -1,6 +1,7 @@
 {
   "id": "ture",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 89,
   "grade": "2",
   "label": "-ture",
@@ -27,7 +28,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "mix",
@@ -55,7 +56,7 @@
     "breakers": null
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split before the part that says cher.",
@@ -106,7 +107,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "picture",
@@ -200,14 +201,14 @@
     {
       "word": "picture",
       "tiles": [
-        "e",
-        "v",
-        "u",
+        "p",
+        "r",
+        "f",
         "c",
         "i",
-        "p",
-        "t",
-        "r"
+        "e",
+        "u",
+        "t"
       ]
     },
     {
@@ -251,7 +252,7 @@
   "sentences": [
     {
       "id": "ture-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The picture is on the wall.",
       "pattern": "ture",
       "patternWords": [
@@ -301,7 +302,7 @@
     },
     {
       "id": "ture-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat is in the pasture.",
       "pattern": "ture",
       "patternWords": [
@@ -351,7 +352,7 @@
     },
     {
       "id": "ture-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog painted a picture at the beach.",
       "pattern": "ture",
       "patternWords": [
@@ -405,7 +406,7 @@
     },
     {
       "id": "ture-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck can stir the mixture.",
       "pattern": "ture",
       "patternWords": [
@@ -456,7 +457,7 @@
     },
     {
       "id": "ture-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mouse made a sculpture of a whale.",
       "pattern": "ture",
       "patternWords": [
@@ -509,7 +510,7 @@
     },
     {
       "id": "ture-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The little creature is in the shell.",
       "pattern": "ture",
       "patternWords": [
@@ -563,7 +564,7 @@
     },
     {
       "id": "ture-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fox and the owl went on an adventure.",
       "pattern": "ture",
       "patternWords": [
@@ -615,7 +616,7 @@
     },
     {
       "id": "ture-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The furniture is in the truck.",
       "pattern": "ture",
       "patternWords": [
@@ -666,7 +667,7 @@
     },
     {
       "id": "ture-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pasture is full of sheep.",
       "pattern": "ture",
       "patternWords": [
@@ -718,7 +719,7 @@
     },
     {
       "id": "ture-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The sculpture is by the lake.",
       "pattern": "ture",
       "patternWords": [

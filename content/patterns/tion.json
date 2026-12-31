@@ -1,6 +1,7 @@
 {
   "id": "tion",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 88,
   "grade": "2",
   "label": "-tion",
@@ -29,7 +30,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "act",
@@ -64,7 +65,7 @@
     }
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split before the part that says shun.",
@@ -121,7 +122,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "action",
@@ -256,7 +257,7 @@
   "sentences": [
     {
       "id": "tion-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The train stopped at the station.",
       "pattern": "tion",
       "patternWords": [
@@ -308,7 +309,7 @@
     },
     {
       "id": "tion-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig had cupcakes at the celebration.",
       "pattern": "tion",
       "patternWords": [
@@ -361,7 +362,7 @@
     },
     {
       "id": "tion-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The robot fixed the invention.",
       "pattern": "tion",
       "patternWords": [
@@ -411,7 +412,7 @@
     },
     {
       "id": "tion-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The lotion is in the bag.",
       "pattern": "tion",
       "patternWords": [
@@ -468,7 +469,7 @@
     },
     {
       "id": "tion-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hippo took a vacation at the beach.",
       "pattern": "tion",
       "patternWords": [
@@ -523,7 +524,7 @@
     },
     {
       "id": "tion-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow has a collection of shells.",
       "pattern": "tion",
       "patternWords": [
@@ -578,7 +579,7 @@
     },
     {
       "id": "tion-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bunny sat on a bench in the station.",
       "pattern": "tion",
       "patternWords": [
@@ -631,7 +632,7 @@
     },
     {
       "id": "tion-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The invention made a cupcake.",
       "pattern": "tion",
       "patternWords": [
@@ -682,7 +683,7 @@
     },
     {
       "id": "tion-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog has lotion and the cat has soap.",
       "pattern": "tion",
       "patternWords": [
@@ -733,7 +734,7 @@
     },
     {
       "id": "tion-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The sheep sang at the celebration.",
       "pattern": "tion",
       "patternWords": [

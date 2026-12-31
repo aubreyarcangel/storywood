@@ -1,6 +1,7 @@
 {
   "id": "beats",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 85,
   "grade": "2",
   "label": "banana",
@@ -25,7 +26,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "basket",
@@ -48,20 +49,19 @@
     "breakers": null
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Read one beat at a time.",
         "words": [
           "banana",
-          "butterfly",
           "ladybug",
           "umbrella",
           "kangaroo",
           "lollipop",
-          "telescope",
-          "elephant",
-          "caterpillar"
+          "potato",
+          "tomato",
+          "elephant"
         ]
       }
     ]
@@ -107,7 +107,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "potato",
@@ -127,7 +127,7 @@
         "word": "lollipop",
         "others": [
           "lip",
-          "lap"
+          "lot"
         ]
       }
     ]
@@ -174,16 +174,16 @@
     {
       "word": "telescope",
       "tiles": [
-        "t",
         "e",
-        "e",
+        "c",
         "o",
+        "t",
+        "f",
+        "s",
         "p",
         "l",
-        "c",
-        "n",
         "e",
-        "s"
+        "e"
       ]
     },
     {
@@ -211,16 +211,16 @@
       ]
     },
     {
-      "word": "computer",
+      "word": "elephant",
       "tiles": [
-        "t",
-        "r",
+        "l",
+        "a",
+        "n",
         "e",
-        "o",
-        "c",
-        "m",
-        "f",
-        "u",
+        "w",
+        "h",
+        "t",
+        "e",
         "p"
       ]
     }
@@ -228,7 +228,7 @@
   "sentences": [
     {
       "id": "beats-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The banana is in the basket.",
       "pattern": "beats",
       "patternWords": [
@@ -278,7 +278,7 @@
     },
     {
       "id": "beats-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The butterfly is on the cow.",
       "pattern": "beats",
       "patternWords": [
@@ -329,7 +329,7 @@
     },
     {
       "id": "beats-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The caterpillar ate the leaf.",
       "pattern": "beats",
       "patternWords": [
@@ -381,7 +381,7 @@
     },
     {
       "id": "beats-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The alligator can play the drum.",
       "pattern": "beats",
       "patternWords": [
@@ -433,7 +433,7 @@
     },
     {
       "id": "beats-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The helicopter is above the barn.",
       "pattern": "beats",
       "patternWords": [
@@ -486,7 +486,7 @@
     },
     {
       "id": "beats-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kangaroo and the alligator play basketball.",
       "pattern": "beats",
       "patternWords": [
@@ -545,7 +545,7 @@
     },
     {
       "id": "beats-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The rabbit has a potato and a tomato.",
       "pattern": "beats",
       "patternWords": [
@@ -599,7 +599,7 @@
     },
     {
       "id": "beats-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mouse has an umbrella.",
       "pattern": "beats",
       "patternWords": [
@@ -650,7 +650,7 @@
     },
     {
       "id": "beats-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The ladybug is on the strawberry.",
       "pattern": "beats",
       "patternWords": [
@@ -704,7 +704,7 @@
     },
     {
       "id": "beats-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The owl looked at the moon with a telescope.",
       "pattern": "beats",
       "patternWords": [

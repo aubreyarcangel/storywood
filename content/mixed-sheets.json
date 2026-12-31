@@ -136,6 +136,20 @@
       "headings": {"mark": "'ll 're 's"},
       "words": "we'll refill didn't disagree can't that's unfold isn't it's remix they're unlock redraw don't unplug replay",
       "sentences": ["nt-7", "mark-9", "un-10", "re-2"]
+    },
+    {
+      "id": "mixed-bread-and-monkey",
+      "approval": "draft",
+      "patterns": ["ea_e", "o_u", "ve", "our_or", "ost"],
+      "words": "bread monkey door roll active most heavy sleeve warm twelve month feather colt four poster touch",
+      "sentences": ["o_u-5", "ve-2", "our_or-5", "ost-1"]
+    },
+    {
+      "id": "mixed-big-words",
+      "approval": "draft",
+      "patterns": ["own", "beats", "vowels2", "el_al", "tion", "ture", "sion"],
+      "words": "lion picture dog's station banana quiet treasure towel action telescope tunnel hen's vision nature poem butterfly",
+      "sentences": ["vowels2-6", "el_al-4", "ture-3", "sion-1"]
     }
   ]
 }

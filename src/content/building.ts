@@ -30,8 +30,9 @@ const heavy: ReadonlySet<string> = new Set(written.heavy)
 /** Whether it would be unkind to put this on top of an animal. */
 export const isHeavy = (text: string): boolean => heavy.has(text)
 
-const living = new Set(
-  allPieces.who.filter(({ kind }) => kind !== 'thing').flatMap(({ word: { text } }) => [text, `${text}s`, `${text}es`]),
-)
+const living = new Set([
+  ...allPieces.who.filter(({ kind }) => kind !== 'thing').flatMap(({ word: { text } }) => [text, `${text}s`, `${text}es`]),
+  ...written.alsoLiving,
+])
 /** Whether the word is an animal, one or many. */
 export const isLiving = (text: string): boolean => living.has(text)

@@ -1,6 +1,7 @@
 {
   "id": "own",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 79,
   "grade": "2",
   "label": "'s",
@@ -26,7 +27,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "dog",
@@ -87,7 +88,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "dog's",
@@ -248,7 +249,7 @@
   "sentences": [
     {
       "id": "own-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bug is on the frog's hat.",
       "pattern": "own",
       "patternWords": [
@@ -297,7 +298,7 @@
     },
     {
       "id": "own-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bird is on the goat's horn.",
       "pattern": "own",
       "patternWords": [
@@ -347,7 +348,7 @@
     },
     {
       "id": "own-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog's scarf is blue.",
       "pattern": "own",
       "patternWords": [
@@ -397,7 +398,7 @@
     },
     {
       "id": "own-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck is in the hen's nest.",
       "pattern": "own",
       "patternWords": [
@@ -446,7 +447,7 @@
     },
     {
       "id": "own-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub's kite is in the wagon.",
       "pattern": "own",
       "patternWords": [
@@ -496,7 +497,7 @@
     },
     {
       "id": "own-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snail is on the pig's boot.",
       "pattern": "own",
       "patternWords": [
@@ -546,7 +547,7 @@
     },
     {
       "id": "own-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The sheep's mittens are blue.",
       "pattern": "own",
       "patternWords": [
@@ -599,7 +600,7 @@
     },
     {
       "id": "own-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The moth is on the rabbit's ear.",
       "pattern": "own",
       "patternWords": [
@@ -650,7 +651,7 @@
     },
     {
       "id": "own-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The robot can fix the goat's bike.",
       "pattern": "own",
       "patternWords": [
@@ -700,7 +701,7 @@
     },
     {
       "id": "own-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bird sat on the elephant's back.",
       "pattern": "own",
       "patternWords": [

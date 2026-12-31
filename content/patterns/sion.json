@@ -1,6 +1,7 @@
 {
   "id": "sion",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 90,
   "grade": "2",
   "label": "-sion -sure",
@@ -28,7 +29,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "vision",
@@ -55,7 +56,7 @@
     "breakers": null
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split before the part that says zhun or zher.",
@@ -105,7 +106,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "treasure",
@@ -184,15 +185,15 @@
     {
       "word": "treasure",
       "tiles": [
-        "a",
-        "e",
+        "r",
+        "u",
+        "r",
         "t",
+        "w",
         "s",
-        "r",
         "e",
-        "r",
-        "n",
-        "u"
+        "e",
+        "a"
       ]
     },
     {
@@ -220,26 +221,12 @@
         "e",
         "n"
       ]
-    },
-    {
-      "word": "pleasure",
-      "tiles": [
-        "u",
-        "s",
-        "e",
-        "l",
-        "r",
-        "p",
-        "w",
-        "a",
-        "e"
-      ]
     }
   ],
   "sentences": [
     {
       "id": "sion-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The treasure is in the chest.",
       "pattern": "sion",
       "patternWords": [
@@ -291,7 +278,7 @@
     },
     {
       "id": "sion-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The television is on the desk.",
       "pattern": "sion",
       "patternWords": [
@@ -341,7 +328,7 @@
     },
     {
       "id": "sion-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The snail can measure the leaf.",
       "pattern": "sion",
       "patternWords": [
@@ -392,7 +379,7 @@
     },
     {
       "id": "sion-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig found treasure in the sand.",
       "pattern": "sion",
       "patternWords": [
@@ -444,7 +431,7 @@
     },
     {
       "id": "sion-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The robot and the cat watch television.",
       "pattern": "sion",
       "patternWords": [
@@ -496,7 +483,7 @@
     },
     {
       "id": "sion-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mouse has the treasure map.",
       "pattern": "sion",
       "patternWords": [
@@ -547,7 +534,7 @@
     },
     {
       "id": "sion-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The baker can measure the milk.",
       "pattern": "sion",
       "patternWords": [
@@ -599,7 +586,7 @@
     },
     {
       "id": "sion-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The sheep measured the door.",
       "pattern": "sion",
       "patternWords": [
@@ -649,7 +636,7 @@
     },
     {
       "id": "sion-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The treasure is under the tree.",
       "pattern": "sion",
       "patternWords": [
@@ -702,7 +689,7 @@
     },
     {
       "id": "sion-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kitten measured the giraffe.",
       "pattern": "sion",
       "patternWords": [
