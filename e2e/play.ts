@@ -67,19 +67,21 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
       const right = screen.locator('.split-place[data-hinted]')
       await lookOnce('a long word')
       // The first word shows where. After that a tap on the wrong place does, once for each place, and *banana* has two.
-      const made = screen.locator('.comes-apart[data-made]')
-      const open = screen.locator('.board-letter[data-second]')
-      while (!(await made.isVisible())) {
+      // After its last place the word is done, and in a quick test the next question can be up before the test looks again.
+      const unfinished = screen.locator(`.comes-apart[aria-label="${long}"]:not([data-made])`)
+      const open = unfinished.locator('.board-letter[data-second]')
+      while (await unfinished.isVisible()) {
         const opened = await open.count()
+        const found = async () => !(await unfinished.isVisible()) || (await open.count()) > opened
         if (!(await right.isVisible())) {
           await screen.locator('.split-place').first().click()
           // That was a right place, by luck, or the right one is lit now.
-          if ((await open.count()) > opened) continue
+          if (await found()) continue
           await expect(right).toBeVisible()
           await lookOnce('a long word missed')
         }
         await right.click()
-        await expect(open).toHaveCount(opened + 1)
+        await expect.poll(found).toBe(true)
       }
       await expect.poll(spoken).toContain(`Yes! ${long}.`)
       await expect(screen.locator('.comes-apart[data-made]')).toHaveCount(0)
