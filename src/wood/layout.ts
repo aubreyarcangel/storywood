@@ -246,7 +246,7 @@ export interface InsideClearing {
 /** How far down the way out reaches, in the screen's own pixels. */
 export const WAY_OUT_REACHES = 88
 /** The most nests a clearing holds. */
-export const MOST_NESTS = 12
+export const MOST_NESTS = 16
 /** More nests than fit in one row seen from above, or in the open arrangement inside. */
 export const isCrowded = (nestCount: number): boolean => nestCount > 4
 
@@ -364,5 +364,7 @@ export function seatsFromAbove(nestCount: number): Seat[] {
   if (!isCrowded(nestCount)) return row(nestCount, nestCount === 2 ? 340 : 360, nestCount > 2 ? -8 : -16, Math.min(0.72, 1.85 / nestCount))
   const size = Math.min(0.5, 1.72 / nestCount + 0.22)
   const back = Math.floor(nestCount / 2)
-  return [...row(back, 320, -42, size), ...row(nestCount - back, 385, 24, size)]
+  // A row of more than six sits closer, so that it reaches no further out than six do and no tree hides its ends.
+  const across = (count: number, wide: number) => (count > 6 ? wide * (count === 7 ? 0.985 : 0.965) : wide)
+  return [...row(back, across(back, 320), -42, size), ...row(nestCount - back, across(nestCount - back, 385), 24, size)]
 }

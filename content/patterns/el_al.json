@@ -1,0 +1,735 @@
+{
+  "id": "el_al",
+  "approval": "draft",
+  "order": 87,
+  "grade": "2",
+  "label": "-el -al",
+  "spokenName": "e, l and a, l at the end.",
+  "clearing": "long-words",
+  "example": "tunnel",
+  "graphemes": [
+    "el",
+    "al"
+  ],
+  "where": "end",
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "You know l, e at the end says ul: little.",
+      "At the end of a longer word, e, l can say ul too: tunnel, towel.",
+      "So can a, l: petal, animal."
+    ],
+    "words": [
+      "tunnel",
+      "towel",
+      "petal"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "from": "pet",
+        "word": "petal",
+        "put": "Drag a, l to the end.",
+        "away": "Take a, l away."
+      },
+      {
+        "word": "tunnel",
+        "letters": "el",
+        "put": "Drag e, l to the end."
+      }
+    ],
+    "hint": "At the end, e, l and a, l both say ul.",
+    "why": {
+      "towel": "It ends with e, l, and they say ul.",
+      "tower": "It ends with e, r, and they say er.",
+      "petal": "It ends with a, l, and they say ul.",
+      "pet": "There is no ul at the end.",
+      "metal": "It ends with a, l, and they say ul.",
+      "met": "There is no ul at the end.",
+      "sandal": "It ends with a, l, and they say ul.",
+      "sand": "There is no ul at the end."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "ul"
+  ],
+  "words": [
+    "tunnel",
+    "towel",
+    "bagel",
+    "label",
+    "pretzel",
+    "nickel",
+    "travel",
+    "squirrel",
+    "petal",
+    "metal",
+    "sandal",
+    "sandals",
+    "signal",
+    "animal",
+    "final",
+    "total",
+    "musical"
+  ],
+  "pairs": [
+    {
+      "word": "towel",
+      "other": "tower"
+    },
+    {
+      "word": "petal",
+      "other": "pet"
+    },
+    {
+      "word": "metal",
+      "other": "met"
+    },
+    {
+      "word": "sandal",
+      "other": "sand"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "towel",
+        "others": [
+          "tower",
+          "town"
+        ]
+      },
+      {
+        "word": "sandal",
+        "others": [
+          "sand",
+          "sandy"
+        ]
+      },
+      {
+        "word": "petal",
+        "others": [
+          "pet",
+          "party"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "tower",
+      "steps": [
+        {
+          "word": "towel",
+          "decoy": "n"
+        },
+        {
+          "word": "towels",
+          "decoy": "y"
+        }
+      ]
+    },
+    {
+      "start": "pet",
+      "steps": [
+        {
+          "word": "petal",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "met",
+      "steps": [
+        {
+          "word": "metal",
+          "decoy": "y"
+        }
+      ]
+    },
+    {
+      "start": "sand",
+      "steps": [
+        {
+          "word": "sandal",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "music",
+      "steps": [
+        {
+          "word": "musical",
+          "decoy": "ly"
+        }
+      ]
+    },
+    {
+      "start": "travel",
+      "steps": [
+        {
+          "word": "traveled",
+          "decoy": "ay"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "label",
+      "tiles": [
+        "a",
+        "l",
+        "g",
+        "b",
+        "l",
+        "e"
+      ]
+    },
+    {
+      "word": "towel",
+      "tiles": [
+        "e",
+        "n",
+        "t",
+        "w",
+        "o",
+        "l"
+      ]
+    },
+    {
+      "word": "petal",
+      "tiles": [
+        "t",
+        "p",
+        "e",
+        "a",
+        "l",
+        "k"
+      ]
+    },
+    {
+      "word": "bagel",
+      "tiles": [
+        "a",
+        "g",
+        "e",
+        "l",
+        "b",
+        "k"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "el_al-1",
+      "approval": "draft",
+      "text": "The train is in the tunnel.",
+      "pattern": "el_al",
+      "patternWords": [
+        "tunnel"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ai",
+        "rabbit",
+        "el_al"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "train-in-tunnel"
+      },
+      "wrong": [
+        {
+          "from": "train",
+          "to": "bus",
+          "picture": {
+            "kind": "drawn",
+            "id": "bus-in-tunnel"
+          }
+        },
+        {
+          "from": "tunnel",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "train-in-barn"
+          }
+        },
+        {
+          "from": "tunnel",
+          "to": "field",
+          "picture": {
+            "kind": "drawn",
+            "id": "train-in-field"
+          }
+        }
+      ]
+    },
+    {
+      "id": "el_al-2",
+      "approval": "draft",
+      "text": "The squirrel has a nut.",
+      "pattern": "el_al",
+      "patternWords": [
+        "squirrel"
+      ],
+      "needs": [
+        "short-vowels",
+        "qu",
+        "tiger",
+        "el_al"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "squirrel-has-nut"
+      },
+      "wrong": [
+        {
+          "from": "squirrel",
+          "to": "mouse",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-has-nut"
+          }
+        },
+        {
+          "from": "nut",
+          "to": "bagel",
+          "picture": {
+            "kind": "drawn",
+            "id": "squirrel-has-bagel"
+          }
+        },
+        {
+          "from": "nut",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "squirrel-has-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "el_al-3",
+      "approval": "draft",
+      "text": "The seal has a blue towel.",
+      "pattern": "el_al",
+      "patternWords": [
+        "towel"
+      ],
+      "needs": [
+        "ou",
+        "start-blends",
+        "ea",
+        "ew",
+        "tiger",
+        "el_al"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "seal-has-blue-towel"
+      },
+      "wrong": [
+        {
+          "from": "seal",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-has-blue-towel"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-has-red-towel"
+          }
+        },
+        {
+          "from": "towel",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-has-blue-hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "el_al-4",
+      "approval": "draft",
+      "text": "The petal is on the pig's nose.",
+      "pattern": "el_al",
+      "patternWords": [
+        "petal"
+      ],
+      "needs": [
+        "short-vowels",
+        "o_e",
+        "tiger",
+        "own",
+        "el_al"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "petal-on-pigs-nose"
+      },
+      "wrong": [
+        {
+          "from": "petal",
+          "to": "bug",
+          "picture": {
+            "kind": "drawn",
+            "id": "bug-on-pigs-nose"
+          }
+        },
+        {
+          "from": "pig's",
+          "to": "goat's",
+          "picture": {
+            "kind": "drawn",
+            "id": "petal-on-goats-nose"
+          }
+        },
+        {
+          "from": "nose",
+          "to": "back",
+          "picture": {
+            "kind": "drawn",
+            "id": "petal-on-pigs-back"
+          }
+        }
+      ]
+    },
+    {
+      "id": "el_al-5",
+      "approval": "draft",
+      "text": "The bagel is on the plate.",
+      "pattern": "el_al",
+      "patternWords": [
+        "bagel"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "tiger",
+        "el_al"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bagel-on-plate"
+      },
+      "wrong": [
+        {
+          "from": "bagel",
+          "to": "egg",
+          "picture": {
+            "kind": "drawn",
+            "id": "egg-on-plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "book",
+          "picture": {
+            "kind": "drawn",
+            "id": "bagel-on-book"
+          }
+        },
+        {
+          "from": "on",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "bagel-under-plate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "el_al-6",
+      "approval": "draft",
+      "text": "The camel has a bagel.",
+      "pattern": "el_al",
+      "patternWords": [
+        "bagel"
+      ],
+      "needs": [
+        "short-a",
+        "tiger",
+        "el_al"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "camel-has-bagel"
+      },
+      "wrong": [
+        {
+          "from": "camel",
+          "to": "tiger",
+          "picture": {
+            "kind": "drawn",
+            "id": "tiger-has-bagel"
+          }
+        },
+        {
+          "from": "bagel",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "camel-has-bell"
+          }
+        },
+        {
+          "from": "bagel",
+          "to": "book",
+          "picture": {
+            "kind": "drawn",
+            "id": "camel-has-book"
+          }
+        }
+      ]
+    },
+    {
+      "id": "el_al-7",
+      "approval": "draft",
+      "text": "The sandals are under the bench.",
+      "pattern": "el_al",
+      "patternWords": [
+        "sandals"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch",
+        "s_end",
+        "er",
+        "rabbit",
+        "el_al"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sandals-under-bench"
+      },
+      "wrong": [
+        {
+          "from": "sandals",
+          "to": "mittens",
+          "picture": {
+            "kind": "drawn",
+            "id": "mittens-under-bench"
+          }
+        },
+        {
+          "from": "under",
+          "to": "on",
+          "picture": {
+            "kind": "drawn",
+            "id": "sandals-on-bench"
+          }
+        },
+        {
+          "from": "bench",
+          "to": "tree",
+          "picture": {
+            "kind": "drawn",
+            "id": "sandals-under-tree"
+          }
+        }
+      ]
+    },
+    {
+      "id": "el_al-8",
+      "approval": "draft",
+      "text": "The pretzel is in the bag.",
+      "pattern": "el_al",
+      "patternWords": [
+        "pretzel"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "rabbit",
+        "el_al"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pretzel-in-bag"
+      },
+      "wrong": [
+        {
+          "from": "pretzel",
+          "to": "pencil",
+          "picture": {
+            "kind": "drawn",
+            "id": "pencil-in-bag"
+          }
+        },
+        {
+          "from": "bag",
+          "to": "box",
+          "picture": {
+            "kind": "drawn",
+            "id": "pretzel-in-box"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "drawn",
+            "id": "pretzel-on-bag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "el_al-9",
+      "approval": "draft",
+      "text": "Six animals are on the bus.",
+      "pattern": "el_al",
+      "patternWords": [
+        "animals"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "s_end",
+        "beats",
+        "el_al"
+      ],
+      "trickyWords": [
+        "are",
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "six-animals-on-bus"
+      },
+      "wrong": [
+        {
+          "from": "six",
+          "to": "three",
+          "picture": {
+            "kind": "drawn",
+            "id": "three-animals-on-bus"
+          }
+        },
+        {
+          "from": "animals",
+          "to": "apples",
+          "picture": {
+            "kind": "drawn",
+            "id": "six-apples-on-bus"
+          }
+        },
+        {
+          "from": "bus",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "six-animals-on-boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "el_al-10",
+      "approval": "draft",
+      "text": "The jar has a red label.",
+      "pattern": "el_al",
+      "patternWords": [
+        "label"
+      ],
+      "needs": [
+        "short-vowels",
+        "ar",
+        "tiger",
+        "el_al"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "jar-has-red-label"
+      },
+      "wrong": [
+        {
+          "from": "jar",
+          "to": "box",
+          "picture": {
+            "kind": "drawn",
+            "id": "box-has-red-label"
+          }
+        },
+        {
+          "from": "red",
+          "to": "blue",
+          "picture": {
+            "kind": "drawn",
+            "id": "jar-has-blue-label"
+          }
+        },
+        {
+          "from": "label",
+          "to": "lid",
+          "picture": {
+            "kind": "drawn",
+            "id": "jar-has-red-lid"
+          }
+        }
+      ]
+    }
+  ]
+}

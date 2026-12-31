@@ -1,0 +1,728 @@
+{
+  "id": "our_or",
+  "approval": "draft",
+  "order": 83,
+  "grade": "2",
+  "label": "four door",
+  "spokenName": "o, u, r, and o, o, r, and w, a, r.",
+  "clearing": "vowels-with-r",
+  "example": "door",
+  "graphemes": [
+    "our",
+    "oor",
+    "w ar"
+  ],
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "o, u, r can say or: four, pour.",
+      "o, o, r says or too: door, floor.",
+      "When a, r comes after w, it can say or: warm, swarm."
+    ],
+    "words": [
+      "four",
+      "door",
+      "warm"
+    ]
+  },
+  "ruleBreakers": [
+    "our"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "door",
+        "letters": "oor",
+        "put": "Drag o, o, r to the end."
+      },
+      {
+        "word": "warm",
+        "letters": "ar",
+        "put": "Drag a and r into the gap."
+      }
+    ],
+    "hint": "o, u, r can say or. So can o, o, r. So can a, r after w.",
+    "why": {
+      "warm": "It has a and r after w, and they say or.",
+      "worm": "It has o and r after w, and they say er.",
+      "court": "It has o, u, r, and they say or.",
+      "count": "It has o, u with no r. They say ow.",
+      "pour": "It has o, u, r, and they say or.",
+      "our": "Its o, u, r do not say or.",
+      "four": "It has o, u, r, and they say or.",
+      "fur": "It has u and r together, and they say er."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In our, o, u, r do not say or. Tap it to hear it.",
+      "words": {
+        "our": [
+          "our"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "or",
+    "w"
+  ],
+  "words": [
+    "four",
+    "fourteen",
+    "fourth",
+    "pour",
+    "court",
+    "course",
+    "door",
+    "doorbell",
+    "floor",
+    "indoors",
+    "outdoors",
+    "warm",
+    "warmer",
+    "swarm",
+    "award",
+    "reward"
+  ],
+  "pairs": [
+    {
+      "word": "warm",
+      "other": "worm"
+    },
+    {
+      "word": "court",
+      "other": "count"
+    },
+    {
+      "word": "pour",
+      "other": "our"
+    },
+    {
+      "word": "four",
+      "other": "fur"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "door",
+        "others": [
+          "deer",
+          "dark"
+        ]
+      },
+      {
+        "word": "floor",
+        "others": [
+          "flat",
+          "float"
+        ]
+      },
+      {
+        "word": "warm",
+        "others": [
+          "worm",
+          "wall"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "our",
+      "steps": [
+        {
+          "word": "four",
+          "decoy": "z"
+        },
+        {
+          "word": "pour",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "farm",
+      "steps": [
+        {
+          "word": "warm",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "arm",
+      "steps": [
+        {
+          "word": "warm",
+          "decoy": "f"
+        },
+        {
+          "word": "swarm",
+          "decoy": "l"
+        }
+      ]
+    },
+    {
+      "start": "warm",
+      "steps": [
+        {
+          "word": "warmer",
+          "decoy": "ay"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "fourteen",
+      "tiles": [
+        "e",
+        "o",
+        "r",
+        "e",
+        "u",
+        "t",
+        "m",
+        "n",
+        "f"
+      ]
+    },
+    {
+      "word": "door",
+      "tiles": [
+        "v",
+        "o",
+        "r",
+        "o",
+        "d"
+      ]
+    },
+    {
+      "word": "pour",
+      "tiles": [
+        "r",
+        "p",
+        "y",
+        "o",
+        "u"
+      ]
+    },
+    {
+      "word": "court",
+      "tiles": [
+        "u",
+        "o",
+        "r",
+        "c",
+        "g",
+        "t"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "our_or-1",
+      "approval": "draft",
+      "text": "The frog is at the door.",
+      "pattern": "our_or",
+      "patternWords": [
+        "door"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "our_or"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "frog-at-door"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-at-door"
+          }
+        },
+        {
+          "from": "door",
+          "to": "desk",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-at-desk"
+          }
+        },
+        {
+          "from": "door",
+          "to": "lake",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-at-lake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "our_or-2",
+      "approval": "draft",
+      "text": "The cat is on the floor.",
+      "pattern": "our_or",
+      "patternWords": [
+        "floor"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "our_or"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cat-on-floor"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "puppy",
+          "picture": {
+            "kind": "drawn",
+            "id": "puppy-on-floor"
+          }
+        },
+        {
+          "from": "floor",
+          "to": "bed",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-on-bed"
+          }
+        },
+        {
+          "from": "floor",
+          "to": "table",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-on-table"
+          }
+        }
+      ]
+    },
+    {
+      "id": "our_or-3",
+      "approval": "draft",
+      "text": "Four ducks are on the pond.",
+      "pattern": "our_or",
+      "patternWords": [
+        "four"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "end-blends",
+        "s_end",
+        "our_or"
+      ],
+      "trickyWords": [
+        "are",
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "four-ducks-on-pond"
+      },
+      "wrong": [
+        {
+          "from": "four",
+          "to": "two",
+          "picture": {
+            "kind": "drawn",
+            "id": "two-ducks-on-pond"
+          }
+        },
+        {
+          "from": "ducks",
+          "to": "frogs",
+          "picture": {
+            "kind": "drawn",
+            "id": "four-frogs-on-pond"
+          }
+        },
+        {
+          "from": "pond",
+          "to": "log",
+          "picture": {
+            "kind": "drawn",
+            "id": "four-ducks-on-log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "our_or-4",
+      "approval": "draft",
+      "text": "The elephant can pour the juice.",
+      "pattern": "our_or",
+      "patternWords": [
+        "pour"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "ew",
+        "soft_c",
+        "ph",
+        "our_or"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "elephant-can-pour-juice"
+      },
+      "wrong": [
+        {
+          "from": "elephant",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-pour-juice"
+          }
+        },
+        {
+          "from": "pour",
+          "to": "drink",
+          "picture": {
+            "kind": "drawn",
+            "id": "elephant-can-drink-juice"
+          }
+        },
+        {
+          "from": "juice",
+          "to": "milk",
+          "picture": {
+            "kind": "drawn",
+            "id": "elephant-can-pour-milk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "our_or-5",
+      "approval": "draft",
+      "text": "The warm bread is on the table.",
+      "pattern": "our_or",
+      "patternWords": [
+        "warm"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "tiger",
+        "le",
+        "ea_e",
+        "our_or"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "warm-bread-on-table"
+      },
+      "wrong": [
+        {
+          "from": "warm",
+          "to": "square",
+          "picture": {
+            "kind": "drawn",
+            "id": "square-bread-on-table"
+          }
+        },
+        {
+          "from": "bread",
+          "to": "pie",
+          "picture": {
+            "kind": "drawn",
+            "id": "warm-pie-on-table"
+          }
+        },
+        {
+          "from": "table",
+          "to": "rock",
+          "picture": {
+            "kind": "drawn",
+            "id": "warm-bread-on-rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "our_or-6",
+      "approval": "draft",
+      "text": "The doorbell is red.",
+      "pattern": "our_or",
+      "patternWords": [
+        "doorbell"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff",
+        "joined",
+        "our_or"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "doorbell-red"
+      },
+      "wrong": [
+        {
+          "from": "doorbell",
+          "to": "door",
+          "picture": {
+            "kind": "drawn",
+            "id": "door-red"
+          }
+        },
+        {
+          "from": "red",
+          "to": "blue",
+          "picture": {
+            "kind": "drawn",
+            "id": "doorbell-blue"
+          }
+        },
+        {
+          "from": "doorbell",
+          "to": "chair",
+          "picture": {
+            "kind": "drawn",
+            "id": "chair-red"
+          }
+        }
+      ]
+    },
+    {
+      "id": "our_or-7",
+      "approval": "draft",
+      "text": "The goat and the fox play on the court.",
+      "pattern": "our_or",
+      "patternWords": [
+        "court"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ai",
+        "oa",
+        "our_or"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-and-fox-play-on-court"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-and-fox-play-on-court"
+          }
+        },
+        {
+          "from": "court",
+          "to": "beach",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-and-fox-play-on-beach"
+          }
+        },
+        {
+          "from": "play",
+          "to": "sit",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-and-fox-sit-on-court"
+          }
+        }
+      ]
+    },
+    {
+      "id": "our_or-8",
+      "approval": "draft",
+      "text": "The pig has fourteen shells.",
+      "pattern": "our_or",
+      "patternWords": [
+        "fourteen"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "ff",
+        "s_end",
+        "ee",
+        "tiger",
+        "our_or"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-has-fourteen-shells"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "crab",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-has-fourteen-shells"
+          }
+        },
+        {
+          "from": "fourteen",
+          "to": "four",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-four-shells"
+          }
+        },
+        {
+          "from": "shells",
+          "to": "stars",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-fourteen-stars"
+          }
+        }
+      ]
+    },
+    {
+      "id": "our_or-9",
+      "approval": "draft",
+      "text": "The mouse can sweep the floor.",
+      "pattern": "our_or",
+      "patternWords": [
+        "floor"
+      ],
+      "needs": [
+        "short-a",
+        "ou",
+        "start-blends",
+        "ee",
+        "our_or"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-can-sweep-floor"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "moose",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-can-sweep-floor"
+          }
+        },
+        {
+          "from": "sweep",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-can-paint-floor"
+          }
+        },
+        {
+          "from": "floor",
+          "to": "path",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-can-sweep-path"
+          }
+        }
+      ]
+    },
+    {
+      "id": "our_or-10",
+      "approval": "draft",
+      "text": "The mouse rang the doorbell.",
+      "pattern": "our_or",
+      "patternWords": [
+        "doorbell"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "ng",
+        "ff",
+        "joined",
+        "our_or"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-rang-doorbell"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "moose",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-rang-doorbell"
+          }
+        },
+        {
+          "from": "mouse",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-rang-doorbell"
+          }
+        },
+        {
+          "from": "doorbell",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-rang-bell"
+          }
+        }
+      ]
+    }
+  ]
+}

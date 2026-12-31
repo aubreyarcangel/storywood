@@ -129,12 +129,14 @@ export function pointAtNest(nests: readonly Point[], at: number, size: number, c
   const signs = nests.filter((nest) => nest.y < y - 1).map((nest) => nest.y + SIGN_FOOT * size)
   const roof = Math.max(inCorner ? top : 0, ...signs)
   const highest = y - creature * size
-  const arrow = Math.min(size * 0.85, Math.max(size * 0.6, (highest - roof) / POINTER.length))
+  // In a full clearing on a phone the nests are small, and the arrow has to stay big enough to notice.
+  const [least, beside] = size < 0.6 ? [0.72, 0.72] : [0.6, 0.68]
+  const arrow = Math.min(size * 0.85, Math.max(size * least, (highest - roof) / POINTER.length))
   const tip = Math.max(highest, roof + arrow * POINTER.length)
   if (tip <= highest + OVER_EARS * size) return { x, y: tip, size: arrow, turn: 0 }
   // On the side where the middle of the screen is, or its end would be cut off.
   const side = x + 1 > Math.max(...across) ? -1 : 1
-  return { x: x + side * 54 * size, y: y - 66 * size, size: size * 0.68, turn: side * 45 }
+  return { x: x + side * 54 * size, y: y - 66 * size, size: size * beside, turn: side * 45 }
 }
 
 /** Points at the near side of a clearing's pond. */

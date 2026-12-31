@@ -9,9 +9,13 @@ export interface Spellings {
   where?: 'start' | 'end'
   /** For the pattern that joins two words, as in *sunset*. Its part of a word is the second one. */
   joinsWords?: true
-  /** For the patterns about where beats come apart: between two consonants as in *rabbit*, or beside one as in *tiger* and *camel*. */
-  splitsWords?: 'rabbit' | 'tiger'
+  /** For the patterns about where beats come apart, named after a word that does it. */
+  splitsWords?: SplitKind
 }
+
+/** Between two consonants as in *rabbit*, beside one as in *tiger* and *camel*, in more than one place as in *banana*, or between two vowels as in *lion*. */
+export const SPLIT_KINDS = ['rabbit', 'tiger', 'banana', 'lion'] as const
+export type SplitKind = (typeof SPLIT_KINDS)[number]
 
 /** Which parts of the word are one of these spellings, as places in its `parts`. With `sounds`, only those that make one of them. */
 export function partsSpelled(word: Word, { graphemes, where, joinsWords, splitsWords }: Spellings, sounds?: readonly string[]): number[] {
@@ -38,11 +42,23 @@ export function partsSpelled(word: Word, { graphemes, where, joinsWords, splitsW
 }
 
 /** Spellings that are a beat by themselves and start with a consonant. */
-const WHOLE_BEATS: ReadonlySet<string> = new Set(['le', 'tion', 'ssion'])
+const WHOLE_BEATS: ReadonlySet<string> = new Set(['le', 'tion', 'ssion', 'ture', 'sion', 'sure'])
 
-/** The parts of the last beat. A soft first beat, as in *away*, has its own pattern. */
-function partsAfterSplit(word: Word, kind: 'rabbit' | 'tiger'): number[] {
-  const { parts, beatsAt = [] } = word
+/** A vowel by itself, or the a and e of *create*. */
+const ONE_VOWEL = /^[aeiou](_e)?$/
+
+
+/** The parts of the last beat, or of every beat but the first for *banana*, or the two vowels of *lion*. A soft first beat, as in *away*, has its own pattern. */
+function partsAfterSplit(word: Word, kind: SplitKind): number[] {
+  const { parts, beatsAt = [], secondWordAt } = word
+  if (kind === 'banana') {
+    const starts = [...beatsAt, ...(secondWordAt === undefined ? [] : [secondWordAt])]
+    return starts.length > 1 ? parts.flatMap((_, i) => (i >= Math.min(...starts) ? [i] : [])) : []
+  }
+  if (kind === 'lion') {
+    const written = graphemesOf(word)
+    return beatsAt.flatMap((at) => (ONE_VOWEL.test(written[at - 1]!) && ONE_VOWEL.test(written[at]!) ? [at - 1, at] : []))
+  }
   const at = beatsAt.at(-1)
   if (at === undefined || parts[at - 1]!.sound === 'uh') return []
   // The le of *whistle* and the tion of *action* start with a consonant, though their one sound has a vowel in it.

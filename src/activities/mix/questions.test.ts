@@ -24,6 +24,6 @@ test('look-alikes are patterns there are, and go both ways', () => {
   for (const id of LOOK_ALIKES.flat()) expect(ids).toContain(id)
   expect([...new Set(LOOK_ALIKES.flat()), ...LIKE_NO_OTHER].sort()).toEqual([...ids].sort())
   expect(alikeTo('ow')).toEqual(['o_e', 'oa', 'ou'])
-  expect(alikeTo('ou')).toEqual(['ow'])
+  expect(alikeTo('ou')).toEqual(['ow', 'o_u', 'our_or'])
   expect(alikeTo('qu')).toEqual([])
 })

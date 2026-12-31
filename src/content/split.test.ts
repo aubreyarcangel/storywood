@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { allPatterns } from './patterns'
 import { VOWEL_SOUNDS } from './sounds'
-import { beatStarts, halvesOf, halvesToSpell, partsSaid, placesToTry } from './split'
+import { beatsOf, beatStarts, halvesOf, halvesToSpell, partsSaid, placesToTry } from './split'
 import { spelled } from './spellings'
 import { word } from './word'
 
@@ -12,6 +12,20 @@ it('takes a word apart between its two words, or between its two beats', () => {
   expect(textOf('r a b / b i t')).toEqual(['rab', 'bit'])
   expect(textOf('s u n | f l ow / er')).toEqual(['sun', 'flower'])
   for (const none of ['c a t', 'b a:uh / n a / n a:uh']) expect(() => halvesOf(word(none))).toThrow('one place')
+})
+
+it('takes a word with three beats or more apart into every one of them', () => {
+  const beats = (written: string) => beatsOf(word(written)).map(({ from, to }) => word(written).text.slice(from, to))
+  expect(beats('b a:uh / n a n / a:uh')).toEqual(['ba', 'nan', 'a'])
+  expect(beats('l a:ay / d y:ee | b u g')).toEqual(['la', 'dy', 'bug'])
+  expect(beats('c a t / er / p i l / l ar:er')).toEqual(['cat', 'er', 'pil', 'lar'])
+})
+
+it('asks for every beat only in the lesson on them, and for two sides everywhere else', () => {
+  for (const { id, splitting } of allPatterns) for (const { word, sides } of splitting?.words ?? []) {
+    if (id === 'beats') expect(sides.length, word.text).toBeGreaterThan(2)
+    else expect(sides, `${id}: ${word.text}`).toHaveLength(2)
+  }
 })
 
 it('knows the letters that begin a new beat', () => {

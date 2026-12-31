@@ -18,6 +18,12 @@
     "van", "bus", "car", "cart", "wagon", "tractor", "ship", "plane", "airplane", "barn", "stage", "stairs", "ladder", "hutch"
   ],
   "otherOrders": {
+    "The frog made breakfast on the log.": ["The frog on the log made breakfast."],
+    "The frog can touch the cloud.": ["The cloud can touch the frog."],
+    "The warm bread is on the table.": ["The bread on the table is warm.", "The bread is warm on the table.", "The bread is on the warm table."],
+    "The dog can roll in the grass.": ["The dog in the grass can roll."],
+    "The giant strawberry is on the wagon.": ["The strawberry on the wagon is giant.", "The strawberry is giant on the wagon."],
+    "The pig found treasure in the sand.": ["The pig in the sand found treasure."],
     "The unzipped bag is on the bench.": ["The bag is unzipped on the bench.", "The bag on the bench is unzipped.", "The bag is on the bench unzipped."],
     "The unlocked chest is in the cave.": ["The chest is unlocked in the cave.", "The chest in the cave is unlocked.", "The chest is in the cave unlocked."],
     "The unwrapped gift is on the bed.": ["The gift is unwrapped on the bed.", "The gift on the bed is unwrapped.", "The gift is on the bed unwrapped."],

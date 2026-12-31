@@ -7,7 +7,7 @@ const ARPABET = {
   a: 'AE', e: 'EH', i: 'IH', o: 'AA', u: 'AH', uh: 'AH', ay: 'EY', ee: 'IY', igh: 'AY', oh: 'OW', you: 'Y UW', oo: 'UW', uu: 'UH', ow: 'AW',
   oy: 'OY', aw: 'AO', ar: 'AA R', or: 'AO R', er: 'ER', air: 'EH R', eer: 'IH R', ul: 'AH L',
   b: 'B', k: 'K', d: 'D', f: 'F', g: 'G', h: 'HH', j: 'JH', l: 'L', m: 'M', n: 'N',
-  ng: 'NG', p: 'P', r: 'R', s: 'S', t: 'T', v: 'V', w: 'W', y: 'Y', z: 'Z', sh: 'SH', ch: 'CH', th: 'TH', dh: 'DH', zh: 'ZH', ks: 'K S', kw: 'K W', wu: 'W AH', shun: 'SH AH N',
+  ng: 'NG', p: 'P', r: 'R', s: 'S', t: 'T', v: 'V', w: 'W', y: 'Y', z: 'Z', sh: 'SH', ch: 'CH', th: 'TH', dh: 'DH', zh: 'ZH', ks: 'K S', kw: 'K W', wu: 'W AH', shun: 'SH AH N', cher: 'CH ER', zhun: 'ZH AH N', zher: 'ZH ER',
 };
 for (const sound of Object.keys(SOUNDS)) if (!ARPABET[sound]) throw new Error(`american.mjs does not know the sound "${sound}"`);
 
@@ -19,6 +19,14 @@ const VOICE = {
 
 /** Words the dictionary lacks, or has another way, with what an American dictionary says. Look a word up before adding it. */
 const LOOKED_UP = {
+  "donkey's": 'D AO1 NG K IY0 Z', // Merriam-Webster
+  "crab's": 'K R AE1 B Z', // Merriam-Webster
+  "cub's": 'K AH1 B Z', // Merriam-Webster
+  "owl's": 'AW1 L Z', // Merriam-Webster
+  "rabbit's": 'R AE1 B AH0 T S', // Merriam-Webster
+  "caterpillar": 'K AE1 T ER0 P IH2 L ER0', // Merriam-Webster
+  "live": 'L IH1 V', // Merriam-Webster
+
   squish: 'S K W IH1 SH', // Merriam-Webster
   oink: 'OY1 NG K', // Merriam-Webster
   woof: 'W UH1 F', // Merriam-Webster gives the sound of book first, for a dog

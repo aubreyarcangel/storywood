@@ -130,11 +130,12 @@ describe.each(Object.entries(screens))('on %s', (_name, [across, down]) => {
     const boxes = [
       // From the ears of the tallest creature, the grown mule, to the foot of the tile.
       ...nests.map(({ x, y }) => ({ x, y: y - 33 * size, w: 200 * size, h: 316 * size })),
-      { x: pond.x, y: pond.y, w: 300 * size, h: 116 * size },
+      // What shows of the pond. A tap counts on a taller oval around it, `ring` in PondArt.
+      { x: pond.x, y: pond.y, w: 300 * size, h: 116 * size, finger: 186 * size },
     ]
     if (isCrowded(count)) for (const box of boxes) expect(box.y - box.h / 2).toBeGreaterThanOrEqual(top - 1e-6)
     for (const box of boxes) {
-      expect(Math.min(box.w, box.h) * pixels).toBeGreaterThanOrEqual(44)
+      expect(Math.min(box.w, 'finger' in box ? box.finger : box.h) * pixels).toBeGreaterThanOrEqual(44)
       expect(box.x - box.w / 2).toBeGreaterThanOrEqual(0)
       expect(box.x + box.w / 2).toBeLessThanOrEqual(width)
       expect(box.y + box.h / 2).toBeLessThanOrEqual(HEIGHT)

@@ -1,0 +1,757 @@
+{
+  "id": "ost",
+  "approval": "draft",
+  "order": 84,
+  "grade": "2",
+  "label": "ost oll olt",
+  "spokenName": "o, s, t, and o, l, l, and o, l, t.",
+  "clearing": "long-vowels",
+  "example": "roll",
+  "graphemes": [
+    "o s t",
+    "o ll",
+    "o l t"
+  ],
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "You know o says its name in old. It can before s, t too: most, post.",
+      "It can before l, l too: roll. It can before l, t: colt.",
+      "If the short o does not make a word, try its name."
+    ],
+    "words": [
+      "most",
+      "roll",
+      "colt"
+    ]
+  },
+  "ruleBreakers": [
+    "frost"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "draft",
+    "makes": [
+      {
+        "word": "most",
+        "letters": "o",
+        "put": "Drag the o into the gap."
+      },
+      {
+        "word": "roll",
+        "letters": "oll",
+        "put": "Drag o, l, l to the end."
+      }
+    ],
+    "hint": "In some words, o says its name before s, t. It can before l, l and l, t too.",
+    "why": {
+      "most": "It has o before s, t, and the o says its name.",
+      "must": "It has a u, and the u says uh.",
+      "colt": "It has o before l, t, and the o says its name.",
+      "cot": "It has no l, and its o says ah.",
+      "bolt": "It has o before l, t, and the o says its name.",
+      "belt": "It has an e, and the e says eh.",
+      "post": "It has o before s, t, and the o says its name.",
+      "past": "It has an a, and the a says aaa."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In frost, the o does not say its name. Tap it to hear it.",
+      "words": {
+        "frost": [
+          "o"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "oh",
+    "s",
+    "t",
+    "l"
+  ],
+  "words": [
+    "most",
+    "almost",
+    "post",
+    "poster",
+    "postcard",
+    "host",
+    "roll",
+    "rolled",
+    "rolling",
+    "stroll",
+    "strolling",
+    "scroll",
+    "colt",
+    "bolt",
+    "jolt"
+  ],
+  "pairs": [
+    {
+      "word": "most",
+      "other": "must"
+    },
+    {
+      "word": "colt",
+      "other": "cot"
+    },
+    {
+      "word": "bolt",
+      "other": "belt"
+    },
+    {
+      "word": "post",
+      "other": "past"
+    }
+  ],
+  "closeWords": {
+    "approval": "draft",
+    "sets": [
+      {
+        "word": "colt",
+        "others": [
+          "cot",
+          "cut"
+        ]
+      },
+      {
+        "word": "post",
+        "others": [
+          "past",
+          "pot"
+        ]
+      },
+      {
+        "word": "roll",
+        "others": [
+          "rule",
+          "rock"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "must",
+      "steps": [
+        {
+          "word": "most",
+          "decoy": "e"
+        },
+        {
+          "word": "post",
+          "decoy": "f"
+        }
+      ]
+    },
+    {
+      "start": "post",
+      "steps": [
+        {
+          "word": "poster",
+          "decoy": "ay"
+        }
+      ]
+    },
+    {
+      "start": "belt",
+      "steps": [
+        {
+          "word": "bolt",
+          "decoy": "u"
+        },
+        {
+          "word": "jolt",
+          "decoy": "f"
+        },
+        {
+          "word": "colt",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "roll",
+      "steps": [
+        {
+          "word": "rolled",
+          "decoy": "ay"
+        }
+      ]
+    },
+    {
+      "start": "stroll",
+      "steps": [
+        {
+          "word": "strolling",
+          "decoy": "ay"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "most",
+      "tiles": [
+        "s",
+        "o",
+        "m",
+        "f",
+        "t"
+      ]
+    },
+    {
+      "word": "post",
+      "tiles": [
+        "s",
+        "m",
+        "t",
+        "p",
+        "o"
+      ]
+    },
+    {
+      "word": "roll",
+      "tiles": [
+        "l",
+        "o",
+        "r",
+        "l",
+        "f"
+      ]
+    },
+    {
+      "word": "colt",
+      "tiles": [
+        "o",
+        "t",
+        "h",
+        "c",
+        "l"
+      ]
+    },
+    {
+      "word": "bolt",
+      "tiles": [
+        "h",
+        "t",
+        "o",
+        "b",
+        "l"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ost-1",
+      "approval": "draft",
+      "text": "The colt is in the barn.",
+      "pattern": "ost",
+      "patternWords": [
+        "colt"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "ar",
+        "ost"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "colt-in-barn"
+      },
+      "wrong": [
+        {
+          "from": "colt",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-in-barn"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "field",
+          "picture": {
+            "kind": "drawn",
+            "id": "colt-in-field"
+          }
+        },
+        {
+          "from": "in",
+          "to": "behind",
+          "picture": {
+            "kind": "drawn",
+            "id": "colt-behind-barn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ost-2",
+      "approval": "draft",
+      "text": "The dog can roll in the grass.",
+      "pattern": "ost",
+      "patternWords": [
+        "roll"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "ost"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-can-roll-in-grass"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-roll-in-grass"
+          }
+        },
+        {
+          "from": "roll",
+          "to": "jump",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-jump-in-grass"
+          }
+        },
+        {
+          "from": "grass",
+          "to": "sand",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-roll-in-sand"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ost-3",
+      "approval": "draft",
+      "text": "The hen has a roll of tape.",
+      "pattern": "ost",
+      "patternWords": [
+        "roll"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ff",
+        "ost"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "hen-has-roll-of-tape"
+      },
+      "wrong": [
+        {
+          "from": "hen",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-has-roll-of-tape"
+          }
+        },
+        {
+          "from": "tape",
+          "to": "paper",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-has-roll-of-paper"
+          }
+        },
+        {
+          "from": "roll",
+          "to": "box",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-has-box-of-tape"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ost-4",
+      "approval": "draft",
+      "text": "The poster is on the wall.",
+      "pattern": "ost",
+      "patternWords": [
+        "poster"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff",
+        "all",
+        "er",
+        "tiger",
+        "ost"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "poster-on-wall"
+      },
+      "wrong": [
+        {
+          "from": "poster",
+          "to": "clock",
+          "picture": {
+            "kind": "drawn",
+            "id": "clock-on-wall"
+          }
+        },
+        {
+          "from": "wall",
+          "to": "door",
+          "picture": {
+            "kind": "drawn",
+            "id": "poster-on-door"
+          }
+        },
+        {
+          "from": "poster",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "hat-on-wall"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ost-5",
+      "approval": "draft",
+      "text": "The puppy ate most of the pie.",
+      "pattern": "ost",
+      "patternWords": [
+        "most"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "end-blends",
+        "y_ee",
+        "ie",
+        "rabbit",
+        "ost"
+      ],
+      "trickyWords": [
+        "the",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "puppy-ate-most-of-pie"
+      },
+      "wrong": [
+        {
+          "from": "puppy",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-ate-most-of-pie"
+          }
+        },
+        {
+          "from": "most",
+          "to": "some",
+          "picture": {
+            "kind": "drawn",
+            "id": "puppy-ate-some-of-pie"
+          }
+        },
+        {
+          "from": "pie",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "puppy-ate-most-of-cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ost-6",
+      "approval": "draft",
+      "text": "The duck and the owl stroll by the lake.",
+      "pattern": "ost",
+      "patternWords": [
+        "stroll"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ou",
+        "ck",
+        "start-blends",
+        "ff",
+        "start3",
+        "y_eye",
+        "ost"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-and-owl-stroll-by-lake"
+      },
+      "wrong": [
+        {
+          "from": "stroll",
+          "to": "skate",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-and-owl-skate-by-lake"
+          }
+        },
+        {
+          "from": "owl",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-and-hen-stroll-by-lake"
+          }
+        },
+        {
+          "from": "lake",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-and-owl-stroll-by-barn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ost-7",
+      "approval": "draft",
+      "text": "The robot has a gold bolt.",
+      "pattern": "ost",
+      "patternWords": [
+        "bolt"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "old",
+        "tiger",
+        "ost"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "robot-has-gold-bolt"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "mouse",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-has-gold-bolt"
+          }
+        },
+        {
+          "from": "gold",
+          "to": "blue",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-has-blue-bolt"
+          }
+        },
+        {
+          "from": "bolt",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-has-gold-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ost-8",
+      "approval": "draft",
+      "text": "The postcard is in the mailbox.",
+      "pattern": "ost",
+      "patternWords": [
+        "postcard"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "ai",
+        "ar",
+        "joined",
+        "ost"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "postcard-in-mailbox"
+      },
+      "wrong": [
+        {
+          "from": "postcard",
+          "to": "apple",
+          "picture": {
+            "kind": "drawn",
+            "id": "apple-in-mailbox"
+          }
+        },
+        {
+          "from": "mailbox",
+          "to": "backpack",
+          "picture": {
+            "kind": "drawn",
+            "id": "postcard-in-backpack"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "drawn",
+            "id": "postcard-on-mailbox"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ost-9",
+      "approval": "draft",
+      "text": "The bird is on the post.",
+      "pattern": "ost",
+      "patternWords": [
+        "post"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "er",
+        "ost"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bird-on-post"
+      },
+      "wrong": [
+        {
+          "from": "bird",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-on-post"
+          }
+        },
+        {
+          "from": "post",
+          "to": "rock",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-on-rock"
+          }
+        },
+        {
+          "from": "on",
+          "to": "behind",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-behind-post"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ost-10",
+      "approval": "draft",
+      "text": "The colt and the lamb rolled down the hill.",
+      "pattern": "ost",
+      "patternWords": [
+        "colt",
+        "rolled"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "end-blends",
+        "ff",
+        "ed_end",
+        "mb",
+        "ost"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "colt-and-lamb-rolled-down-hill"
+      },
+      "wrong": [
+        {
+          "from": "colt",
+          "to": "cub",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-and-lamb-rolled-down-hill"
+          }
+        },
+        {
+          "from": "rolled",
+          "to": "ran",
+          "picture": {
+            "kind": "drawn",
+            "id": "colt-and-lamb-ran-down-hill"
+          }
+        },
+        {
+          "from": "hill",
+          "to": "slide",
+          "picture": {
+            "kind": "drawn",
+            "id": "colt-and-lamb-rolled-down-slide"
+          }
+        }
+      ]
+    }
+  ]
+}

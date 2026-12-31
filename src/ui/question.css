@@ -291,7 +291,7 @@
   transition: margin 320ms ease-out;
 }
 
-.comes-apart[data-made] .board-letter[data-second],
+.comes-apart .board-letter[data-second],
 .board[data-beats] .board-letter[data-second] {
   margin-left: 0.6em;
 }
