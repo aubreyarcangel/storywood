@@ -332,6 +332,7 @@ export const sets: readonly PictureSet[] = [
       'creatures/creature-giraffe': ['~', '~', 'giraffe'],
       'creatures/creature-rabbit': ['~', '~', 'rabbit'],
       'creatures/creature-tiger': ['~', '~', 'tiger'],
+      'creatures/creature-lion': ['~', '~', 'lion'],
       'pieces/animals-6': [['hawk', 'bluebird', 'gerbil', 'kitten'], ['puppy', 'camel-side', 'helmet', 'melon']],
       'pieces/things-8': ['robot', 'puppet', 'toys'],
       'pieces/toybox': ['toybox'],
@@ -375,6 +376,7 @@ export const sets: readonly PictureSet[] = [
       'pieces/colors-55-1': [['~', 'purple-hat', 'purple-boot', 'red-ring', 'silver-ring'], ['silver-bell', 'red-book', '~', 'pony']],
       'pieces/again-55': [['wand', 'blue-earmuffs', 'yellow-earmuffs'], ['blue-sock', 'knitting-sock']],
       // Drawn by `letters/draw.py`.
+      'pieces/things-79-1': ['bread', 'glove'],
       'pieces/things-88-1': ['lotion'],
       'pieces/letters-1': ['umbrella', 'vase', 'zebra'],
       'pieces/plain-55-1': ['plain-cake', 'plain-teacher'],
