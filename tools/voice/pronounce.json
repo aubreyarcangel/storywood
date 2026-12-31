@@ -735,7 +735,10 @@
     "zhun": "after yes 0.75",
     "zher": "after yes",
     "Make hen's.": 0.84,
-    "beat/t-r-e": "after yes 0.75"
+    "beat/t-r-e": "after yes 0.75",
+    "What rolled off the rug?": "after yes",
+    "colt's": "after yes 0.75",
+    "Where did Colt roll?": 0.8
   },
   "lines": {
     "t, i, o, n at the end.": "[t](/tˈi/), [i](/ˈI/), [o](/ˈO/), [n](/ˈɛn/) at the end.",
@@ -1879,7 +1882,10 @@
     "Spell colt.": "Spell [colt](/kˈOltt/).",
     "That one is colt. Listen.": "That one is [colt](/kˈOltt/). Listen.",
     "Make colt.": "Make... [colt](/kˈOltt/).",
-    "Make hen's.": "Make... [hen's](/hˈᵻnz/)."
+    "Make hen's.": "Make... [hen's](/hˈᵻnz/).",
+    "Beaver had a roll of blue tape. And Elephant? He rolled up his long, heavy rug and set it on his back.": "Beaver had a roll of blue tape. [And](/ˈænd/) Elephant? He rolled up his long, heavy rug and set it on his back.",
+    "Where did Colt roll?": "Where did [Colt](/kˈOltt/) roll?",
+    "What rolled off the rug?": "[What](/wˈʌt/) [rolled](/ɹˈOld/) off the rug?"
   },
   "smooth": {
     "k-u-p-k-ay-k-s": {"slow": 0.6},
@@ -3470,6 +3476,16 @@
     "t-r-ay-l": {"slow": 0.55},
     "w-aw-l-r-uh-s": {"slow": 0.55, "uh": "ə"},
     "w-o-sh-t": {"slow": 0.55},
-    "p-r-e-t-s-ul": {"slow": 0.55}
+    "p-r-e-t-s-ul": {"slow": 0.55},
+    "p-oh-s-t-k-ar-d-z": {"slow": 0.65},
+    "r-oh-l-z": {"slow": 0.75},
+    "k-oh-l-t-s": {"slow": 0.65, "after": "ðə wˈɜɹd ɪz "},
+    "l-ay": {"slow": 0.65, "after": "ðə wˈɜɹd ɪz "},
+    "t-ay-p-t": {"slow": 0.75},
+    "o-t-er-z": {"speed": 0.9, "held_vowel": 0.25, "lower": 1.12},
+    "p-i-k-cher-z": {"slow": 0.65, "after": "ðə wˈɜɹd ɪz "},
+    "p-ar-t-s": {"slow": 0.65, "after": "ðə wˈɜɹd ɪz "},
+    "th-i-ng-z": {"slow": 0.65},
+    "h-e-l-d": {"slow": 0.75}
   }
 }
