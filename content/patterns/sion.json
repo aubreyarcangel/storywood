@@ -413,10 +413,10 @@
         },
         {
           "from": "treasure",
-          "to": "shells",
+          "to": "sandals",
           "picture": {
             "kind": "drawn",
-            "id": "pig-found-shells-in-sand"
+            "id": "pig-found-sandals-in-sand"
           }
         },
         {

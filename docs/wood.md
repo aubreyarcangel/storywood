@@ -122,7 +122,7 @@ For lessons 31 to 54, which the owner approved the same day: *springbok*, *night
 For lessons 55 to 78, which the owner approved that day too: *beetle*, *otter*, *glider*, *ostrich*, *ponies*, *beaver*, *grasshopper*, *hare*, *reindeer*, *swan*, *gnu*, *wren*, *penguin*, *parrot*, *koala*, *dolphin*,
 *chameleon*, *octopus*, *kangaroo*, *armadillo*, *retriever*, *panda*, *sloth*, *alpaca*.
 For lessons 79 to 90: *hermit crab*, *pheasant*, *honey possum*, *dove*, yellow *warbler*, *roller* (a small bright blue bird), *crocodile*, *lion* (no crown), *caracal*, *flamingo*, *axolotl*, *bowerbird*. The owner
-approved which animals these are on 2026-12-31, and how the flamingo looks. How the other eleven look waits for the owner.
+approved which animals these are, and how all twelve look, on 2026-12-31.
 
 ## Pictures
 
