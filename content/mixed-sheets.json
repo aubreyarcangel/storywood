@@ -139,14 +139,14 @@
     },
     {
       "id": "mixed-bread-and-monkey",
-      "approval": "draft",
+      "approval": "approved",
       "patterns": ["ea_e", "o_u", "ve", "our_or", "ost"],
       "words": "bread monkey door roll active most heavy sleeve warm twelve month feather colt four poster touch",
       "sentences": ["o_u-5", "ve-2", "our_or-5", "ost-1"]
     },
     {
       "id": "mixed-big-words",
-      "approval": "draft",
+      "approval": "approved",
       "patterns": ["own", "beats", "vowels2", "el_al", "tion", "ture", "sion"],
       "words": "lion picture dog's station banana quiet treasure towel action telescope tunnel hen's vision nature poem butterfly",
       "sentences": ["vowels2-6", "el_al-4", "ture-3", "sion-1"]
