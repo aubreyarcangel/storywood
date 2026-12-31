@@ -285,14 +285,15 @@ const notInTiles = [
     .flat().flatMap((word) => [word, `${word}s`]),
 ].filter((word) => word.length > 2);
 
-/** The owner wants this one gone from every tray, the word's own letters included. */
-const never = unscramble('qvpx');
+/** Gone from every tray, the word's own letters included: the owner's wish for the first, and *section* and *station* build the others. */
+const never = unscramble('qvpx vaprfg gnvag gnvagf');
 
 /** A word nobody should find in a tray, if the tiles for a spelling word plainly build it: with the spare one in it, and two tiles or fewer left over. */
 export function plainlyBuilt(spare, tiles) {
   const letters = tiles.filter((tile) => tile !== "'");
+  const always = never.find((word) => canBuild(word, letters));
+  if (always) return always;
   return notInTiles.find((word) => {
-    if (never.includes(word) && canBuild(word, letters)) return true;
     if (word.includes(spare) && (letters.length - word.length <= TILES_LEFT || notEvenHidden.includes(word)) && canBuild(word, letters)) return true;
     // Side by side it counts with any number of tiles left over.
     return [letters.join(''), letters.toReversed().join('')].some((tray) => tray.includes(word));

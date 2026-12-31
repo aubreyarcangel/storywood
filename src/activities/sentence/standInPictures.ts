@@ -61,6 +61,7 @@ const EMOJI: Readonly<Record<string, string>> = {
   unzipped: '👐', zipped: '🤐', unlocked: '🔓', locked: '🔒', unwrapped: '🎊', unfolded: '⬜', folded: '🔽', unplugged: '📴', plugged: '🔌', unrolled: '📜', rolled: '🌀', peeled: '🍌', unpack: '📤', disappear: '✨',
   reuse: '♻️', heat: '♨️',
   colorful: '🌈', spotted: '🔴', playful: '🎲', sleeveless: '🎽', striped: '🦓', cloudless: '☀️', cloudy: '☁️', cheerful: '😀', joyful: '😀', sleepy: '😴',
+  station: '🚉', lotion: '🧴', invention: '⚙️', celebration: '🎊', vacation: '🏝️', collection: '🗃️',
   loudly: '🔊', softly: '🔉', quickly: '⚡',
   fitness: '💪', fluffy: '☁️', feel: '✋', soft: '🪶', showed: '🎁', kindness: '💗', see: '👀', dark: '⬛',
   asleep: '💤', awake: '👀', around: '🔄', across: '↔️', under: '⬇️',

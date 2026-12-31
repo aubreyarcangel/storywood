@@ -7,7 +7,7 @@ const ARPABET = {
   a: 'AE', e: 'EH', i: 'IH', o: 'AA', u: 'AH', uh: 'AH', ay: 'EY', ee: 'IY', igh: 'AY', oh: 'OW', you: 'Y UW', oo: 'UW', uu: 'UH', ow: 'AW',
   oy: 'OY', aw: 'AO', ar: 'AA R', or: 'AO R', er: 'ER', air: 'EH R', eer: 'IH R', ul: 'AH L',
   b: 'B', k: 'K', d: 'D', f: 'F', g: 'G', h: 'HH', j: 'JH', l: 'L', m: 'M', n: 'N',
-  ng: 'NG', p: 'P', r: 'R', s: 'S', t: 'T', v: 'V', w: 'W', y: 'Y', z: 'Z', sh: 'SH', ch: 'CH', th: 'TH', dh: 'DH', zh: 'ZH', ks: 'K S', kw: 'K W', wu: 'W AH',
+  ng: 'NG', p: 'P', r: 'R', s: 'S', t: 'T', v: 'V', w: 'W', y: 'Y', z: 'Z', sh: 'SH', ch: 'CH', th: 'TH', dh: 'DH', zh: 'ZH', ks: 'K S', kw: 'K W', wu: 'W AH', shun: 'SH AH N',
 };
 for (const sound of Object.keys(SOUNDS)) if (!ARPABET[sound]) throw new Error(`american.mjs does not know the sound "${sound}"`);
 

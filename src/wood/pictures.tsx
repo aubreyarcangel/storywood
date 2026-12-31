@@ -14,7 +14,7 @@ type Picture = keyof typeof sizes
 type Creature =
   | 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl' | 'duck' | 'chick' | 'moth' | 'hedgehog' | 'kingfisher' | 'mule'
   | 'frog' | 'elephant' | 'puffin' | 'camel' | 'skunk' | 'squirrel' | 'whale' | 'wallaby' | 'ducklings' | 'foxes' | 'hippo' | 'bee' | 'seal' | 'snail' | 'goat' | 'crow' | 'starling' | 'red-panda'
-  | 'penguin' | 'parrot' | 'koala' | 'dolphin' | 'chameleon' | 'octopus' | 'kangaroo' | 'armadillo' | 'retriever' | 'panda' | 'sloth' | 'alpaca'
+  | 'penguin' | 'parrot' | 'koala' | 'dolphin' | 'chameleon' | 'octopus' | 'kangaroo' | 'armadillo' | 'retriever' | 'panda' | 'sloth' | 'alpaca' | 'flamingo'
   | 'springbok' | 'nightingale' | 'butterfly' | 'goldfish' | 'shark' | 'stork' | 'boar' | 'turtle' | 'donkey' | 'starfish' | 'moose' | 'woodpecker'
   | 'koi' | 'fawn' | 'walrus' | 'newt' | 'magpie' | 'nuthatch' | 'badger' | 'mice' | 'giraffe' | 'rabbit' | 'tiger' | 'agouti'
   | 'chimp' | 'dog' | 'cub' | 'hen'
@@ -163,6 +163,7 @@ export const CREATURES: Record<PatternId, Creature> = {
   ful: 'panda',
   ly: 'sloth',
   ness: 'alpaca',
+  tion: 'flamingo',
   start3: 'springbok',
   igh: 'nightingale',
   y_eye: 'butterfly',

@@ -472,3 +472,9 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The goose is full of silliness. | sleepiness, fluffiness |  |
 | The puppy is full of sleepiness. | silliness |  |
 | The puppy is full of silliness. | sleepiness |  |
+| The train stopped at the station. | truck, stage, store | The train at the station stopped. |
+| The robot fixed the invention. | wagon, tent |  |
+| The lotion is in the bag. | lemon, on, box |  |
+| The cow has a collection of shells. | photo, bells |  |
+| The invention made a cupcake. | pancake, candle |  |
+| The sheep sang at the celebration. | sat, station | The sheep at the celebration sang. |

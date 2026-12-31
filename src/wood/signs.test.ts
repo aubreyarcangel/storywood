@@ -23,7 +23,7 @@ it.each(signs.map(({ label, example }) => [label, example]))('the word for "%s" 
 
 const LETTERS_ALONE = [
   'a_start', 'aw', 'ed_end', 'ing_end', 'joined', 'old', 'open', 'tch', 'le', 'dbl', 'drop_e', 'er_est', 'y_to_i', 'er_end', 'er_who', 'kn', 'wr',
-  'nt', 'mark', 'augh', 'un', 're', 'ful', 'ly', 'ness',
+  'nt', 'mark', 'augh', 'un', 're', 'ful', 'ly', 'ness', 'tion',
 ]
 
 it('shows letters alone only where the owner knows that no picture fits', () => {

@@ -21,10 +21,13 @@ it('goes with the latest grade of its patterns, and every grade has one', () => 
   expect(new Set(grades.values())).toEqual(new Set(['K', '1', '2']))
 })
 
+/** The first lessons past the first 82. Their sheet is made once the rest of their set is, so take each out of here then. */
+const SHEET_COMES_LATER: readonly PatternId[] = ['tion']
+
 it('has every pattern on just one sheet', () => {
   const on = mixedSheetFile.sheets.flatMap(({ patterns: ids }) => ids)
   // Its words are those of the four short vowels, which have patterns of their own.
-  expect([...on, 'short-vowels'].sort()).toEqual(allPatterns.map(({ id }) => id).sort())
+  expect([...on, ...SHEET_COMES_LATER, 'short-vowels'].sort()).toEqual(allPatterns.map(({ id }) => id).sort())
 })
 
 /** Patterns that add to another on their sheet, so that their words have its spelling too: *hopping* also has the -ing of *jumping*. */

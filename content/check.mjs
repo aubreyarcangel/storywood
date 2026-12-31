@@ -67,7 +67,7 @@ function changes(a, b) {
 }
 
 // Letters a child may fairly pick for the same sound. "noze" is right by ear, so *nose* must not offer a z.
-const soundsLike = { le: ['e', 'a', 'o', 'u', 'i'], air: ['e', 'y'], are: ['i', 'y'], ear: ['i', 'y'], eer: ['a', 'i', 'y'], kn: ['g'], gn: ['k'], wr: ['h'], igh: ['y', 'e'], y: ['i', 'e'], oo: ['u', 'e'], or: ['e', 'a', 'u'], ore: ['a', 'u'], oar: ['e', 'u'], er: ['i', 'u', 'o'], ir: ['e', 'u', 'o'], ur: ['e', 'i', 'o'], c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'], ee: ['a'], ea: ['e'], ai: ['y', 'e'], ay: ['i', 'e'], oa: ['w', 'e'], oe: ['w', 'a'], a: ['o'] };
+const soundsLike = { tion: ['s', 'c'], ssion: ['t', 'c'], le: ['e', 'a', 'o', 'u', 'i'], air: ['e', 'y'], are: ['i', 'y'], ear: ['i', 'y'], eer: ['a', 'i', 'y'], kn: ['g'], gn: ['k'], wr: ['h'], igh: ['y', 'e'], y: ['i', 'e'], oo: ['u', 'e'], or: ['e', 'a', 'u'], ore: ['a', 'u'], oar: ['e', 'u'], er: ['i', 'u', 'o'], ir: ['e', 'u', 'o'], ur: ['e', 'i', 'o'], c: ['k'], k: ['c'], s: ['z'], z: ['s'], zz: ['s'], ss: ['c', 'z'], qu: ['w', 'c', 'k'], ee: ['a'], ea: ['e'], ai: ['y', 'e'], ay: ['i', 'e'], oa: ['w', 'e'], oe: ['w', 'a'], a: ['o'] };
 // One more letter that makes another word with the same sound. *Red* must not offer an a, because *read* is right by ear.
 const addedLetter = {
   be: 'e', born: 'e', boy: 'u', by: 'eu', cord: 'h', for: 'eu', him: 'n', hole: 'w', in: 'n', jam: 'b', led: 'a', new: 'k', night: 'k', not: 'k',
@@ -80,7 +80,7 @@ const between = { t: 'd', tt: 'd', d: 't', dd: 't' };
 // In *c or k* the spare is always the other letter, so this one cannot change.
 // The owner chose the l for *ready*.
 const mayBuild = { cub: 'buck', ready: 'lard' };
-const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'ness', "n't", "'m", "'s", "'re", "'ll"];
+const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'ness', 'ion', "n't", "'m", "'s", "'re", "'ll"];
 // Parts that go on the front as one move.
 const beginnings = ['un', 'dis', 're'];
 // Letters that say something else in just a few words, so they have no pattern of their own. Only these words may use them.

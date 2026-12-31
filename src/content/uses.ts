@@ -37,13 +37,16 @@ export function partsSpelled(word: Word, { graphemes, where, joinsWords, splitsW
   return [...found].sort((a, b) => a - b)
 }
 
+/** Spellings that are a beat by themselves and start with a consonant. */
+const WHOLE_BEATS: ReadonlySet<string> = new Set(['le', 'tion', 'ssion'])
+
 /** The parts of the last beat. A soft first beat, as in *away*, has its own pattern. */
 function partsAfterSplit(word: Word, kind: 'rabbit' | 'tiger'): number[] {
   const { parts, beatsAt = [] } = word
   const at = beatsAt.at(-1)
   if (at === undefined || parts[at - 1]!.sound === 'uh') return []
-  // The le of *whistle* starts with a consonant, though its one sound has a vowel in it.
-  const isBetweenTwo = !VOWEL_SOUNDS.has(parts[at - 1]!.sound) && (graphemesOf(word)[at] === 'le' || !VOWEL_SOUNDS.has(parts[at]!.sound))
+  // The le of *whistle* and the tion of *action* start with a consonant, though their one sound has a vowel in it.
+  const isBetweenTwo = !VOWEL_SOUNDS.has(parts[at - 1]!.sound) && (WHOLE_BEATS.has(graphemesOf(word)[at]!) || !VOWEL_SOUNDS.has(parts[at]!.sound))
   return isBetweenTwo === (kind === 'rabbit') ? parts.flatMap((_, i) => (i >= at ? [i] : [])) : []
 }
 

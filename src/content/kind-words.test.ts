@@ -104,6 +104,9 @@ it('the tiles of a spelling word do not plainly build one of the worst words', (
   for (const word of ['weed', 'dork', 'nerd', 'jerk', 'nude', 'beer', 'steak', 'crown']) expect(plainlyBuilt(word[0]!, tray(word, 'v')), word).toBe(word)
   // One word is out of every tray, even when the word's own letters build it.
   expect(plainlyBuilt('g', ['l', 'g', 'c', 'k', 'd', 'e', 'i'])).toBeTruthy()
+  // Nor may a word be spelled when its own letters build one of the worst, whatever the spare is.
+  expect(plainlyBuilt('m', [...'sectionm'])).toBeTruthy()
+  expect(plainlyBuilt('m', [...'stationm'])).toBeTruthy()
   // An apostrophe is not a tile left over.
   expect(plainlyBuilt('p', ['r', 'e', "'", 'a', 'n', 't', 'p'])).toBeTruthy()
   // Side by side, from either end, with any number left over.

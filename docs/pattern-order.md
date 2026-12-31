@@ -1,7 +1,9 @@
 # The order of the patterns
 
 **82 patterns, and each is one lesson. The owner approved this list on 2026-12-24**, in place of an earlier one of 55. It goes from short
-words to the end of second grade. Why 82, and what it asks of the app, is in `docs/research/how-many-lessons.md`.
+words to the end of second grade. Why 82, and what it asks of the app, is in `docs/research/how-many-lessons.md`. On 2026-12-30 the owner approved
+12 more, 79 to 90, for a child who has finished those. They are being made, *-tion* first as the example, and none is live yet. The rest of what
+could follow is in issue 76, not approved.
 
 Patterns 1 to 78 are in `content/patterns/`, and `npm run drafts` says which are live. They keep their numbers. 2a to 2d come before 2, which mixes them, and are 1.2 to 1.8 in their files' `order`.
 
@@ -94,8 +96,20 @@ The order only decides what the pointer suggests and which words a sentence may 
 | 76 | -ful, -less | helpful, spotless | Second grade | 83, 84 |  |
 | 77 | -ly | slowly | Second grade | 85 |  |
 | 78 | -ness | kindness | Second grade | 86 |  |
+| 79 | 's for belonging | the dog's hat | Second grade | new | Not a new sound. *It's* and *let's* came at 67 |
+| 80 | ea as in bread | bread, heavy | Second grade | new |  |
+| 81 | o, ou as in monkey | some, touch | Second grade | new |  |
+| 82 | -ve | give, active | Second grade | new |  |
+| 83 | our, oor, war | four, door, warm | Second grade | new |  |
+| 84 | ost, oll, olt | most, roll, colt | Second grade | new |  |
+| 85 | three beats and more | caterpillar | Second grade | new |  |
+| 86 | two vowels side by side | lion, piano | Second grade | new |  |
+| 87 | -el, -al | tunnel, animal | Second grade | new |  |
+| 88 | -tion, -ssion | action, mission | Second grade | new | Draft, `content/patterns/tion.json` |
+| 89 | -ture | picture, nature | Second grade | new |  |
+| 90 | -sion, -sure | vision, treasure | Second grade | new |  |
 
-"Around" is a rough guide to when schools teach it, not a rule. Every page in the Spell Book game is in the table once. Its plan also has a page 20, magic e with e (*these*), which was never built.
+"Around" is a rough guide to when schools teach it, not a rule. Every page in the Spell Book game is in the table once, and none after 78. Its plan also has a page 20, magic e with e (*these*), which was never built.
 It is left out here on purpose, because few short words use it. *These* can be a tricky word.
 
 ## Why this order

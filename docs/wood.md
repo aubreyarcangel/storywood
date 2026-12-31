@@ -121,6 +121,7 @@ For lessons 31 to 54, which the owner approved the same day: *springbok*, *night
 *magpie*, *nuthatch*, *badger*, a pair of *mice*, *giraffe*, *rabbit*, *tiger*, *agouti*.
 For lessons 55 to 78, which the owner approved that day too: *beetle*, *otter*, *glider*, *ostrich*, *ponies*, *beaver*, *grasshopper*, *hare*, *reindeer*, *swan*, *gnu*, *wren*, *penguin*, *parrot*, *koala*, *dolphin*,
 *chameleon*, *octopus*, *kangaroo*, *armadillo*, *retriever*, *panda*, *sloth*, *alpaca*.
+For *-tion*, a *flamingo*, which the owner has not approved yet.
 
 ## Pictures
 

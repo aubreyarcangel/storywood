@@ -12,7 +12,7 @@ ROOT = Path(__file__).parent.parent.parent
 VOICE = {
     'a': 'æ', 'e': 'ɛ', 'i': 'ɪ', 'o': 'ɑ', 'u': 'ʌ', 'uh': 'ʌ', 'ay': 'A', 'ee': 'i', 'igh': 'I', 'oh': 'O', 'you': 'ju', 'oo': 'u', 'uu': 'ʊ',
     'ow': 'W', 'oy': 'Y', 'aw': 'ɑ', 'ar': 'ɑɹ', 'or': 'ɑɹ', 'er': 'R', 'g': 'ɡ', 'j': 'ʤ', 'ng': 'ŋ', 'r': 'ɹ', 'y': 'j', 'sh': 'ʃ', 'ch': 'ʧ',
-    'th': 'θ', 'dh': 'ð', 'zh': 'ʒ', 'ks': 'ks', 'kw': 'kw', 'ul': 'ʌl', 'air': 'ɛɹ', 'eer': 'ɪɹ', 'wu': 'wʌ',
+    'th': 'θ', 'dh': 'ð', 'zh': 'ʒ', 'ks': 'ks', 'kw': 'kw', 'ul': 'ʌl', 'air': 'ɛɹ', 'eer': 'ɪɹ', 'wu': 'wʌ', 'shun': 'ʃʌn',
 }
 # The vowels of hot and dog are one here, because many Americans use one for both. So are the soft vowels.
 ALIKE = str.maketrans({'ɔ': 'ɑ', 'o': 'ɑ', 'ᵻ': 'ɪ', 'ə': 'ʌ', 'ɐ': 'ʌ', 'T': 't', 'ɾ': 't', 'e': 'ɛ'})

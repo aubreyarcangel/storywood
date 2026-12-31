@@ -1,5 +1,6 @@
 {
   "words": {
+    "attention": "ətˈɛnʃᵊn",
     "vase": "vˈAs",
     "umbrella": "ʌmbɹˈɛlə",
     "lawn": "lˈɔn",
@@ -676,6 +677,20 @@
     "Make they'll.": "after yes 0.85"
   },
   "lines": {
+    "t, i, o, n at the end.": "[t](/tˈi/), [i](/ˈI/), [o](/ˈO/), [n](/ˈɛn/) at the end.",
+    "t, i, o, n at the end says shun: act, action.": "[t](/tˈi/), [i](/ˈI/), [o](/ˈO/), [n](/ˈɛn/) at the end says [shun](/ʃˈən/): act, action.",
+    "Right before shun, a and o say their names: station, motion.": "Right before [shun](/ʃʌn/), [a](/ˈA/) and [o](/ˈO/) say their names: station, motion.",
+    "In some words, s, s, i, o, n says shun too: mission.": "In some words, [s](/ˈɛs/), [s](/ˈɛs/), [i](/ˈI/), [o](/ˈO/), [n](/ˈɛn/) says [shun](/ʃˈʌn/) too: mission.",
+    "t, i, o, n at the end says shun.": "[t](/tˈi/), [i](/ˈI/), [o](/ˈO/), [n](/ˈɛn/) at the end says [shun](/ʃʌn/).",
+    "It ends with t, i, o, n, and they say shun.": "It ends with [t](/tˈi/), [i](/ˈI/), [o](/ˈO/), [n](/ˈɛn/), and they say [shun](/ʃʌn/).",
+    "It ends with c and t. There is no shun.": "It ends with [c](/sˈi/) and [t](/tˈi/). There is no [shun](/ʃʌn/).",
+    "It ends with n and t. There is no shun.": "It ends with [n](/ˈɛn/) and [t](/tˈi/). There is no [shun](/ʃʌn/).",
+    "It ends with a and y. There is no shun.": "It ends with [a](/ˈA/) and [y](/wˈI/). There is no [shun](/ʃʌn/).",
+    "Drag i, o, n to the end.": "Drag [i](/ˈI/), [o](/ˈO/), [n](/ˈɛn/) to the end.",
+    "Take i, o, n away.": "Take [i](/ˈI/), [o](/ˈO/), [n](/ˈɛn/), away.",
+    "Drag t, i, o, n to the end.": "Drag [t](/tˈi/), [i](/ˈI/), [o](/ˈO/), [n](/ˈɛn/) to the end.",
+    "Surprise! A rule breaker! In question, t, i, o, n says chun, because an s comes before it. Tap it to hear it.": "Surprise! A rule breaker! In question, [t](/tˈi/), [i](/ˈI/), [o](/ˈO/), [n](/ˈɛn/) says [chun](/ʧʌn/), because an [s](/ˈɛs/) comes before it. Tap it to hear it.",
+    "Split before the part that says shun.": "Split before the part that says [shun](/ʃʌn/).",
     "Moose looked at his boots. Moose looked at the book. The moose in the book was Moose!": "Moose looked at his boots. Moose looked at the [book](/bʊk/). The moose in the [book](/bʊk/) was Moose!",
     "And the cake house had a red lock on it. In went the key. It fit!": "And the cake house had a red lock on it. [In](/ˈɪn/) went the key. It fit!",
     "The e says uh.": "The [e](/ˈi/) says [uh](/ˈʌ/).",
@@ -1672,6 +1687,30 @@
     "Drag the letter a out of are.": "Drag the letter [a](/ˈA/) out of [are](/ˈɑɹ/)."
   },
   "smooth": {
+    "k-u-p-k-ay-k-s": {"slow": 0.6},
+    "a-k-shun": {"slow": 0.55},
+    "s-t-ay-shun": {"slow": 0.65},
+    "m-i-shun": {"slow": 0.55},
+    "m-oh-shun": {"slow": 0.55},
+    "l-oh-shun": {"slow": 0.55},
+    "k-a-p-shun": {"slow": 0.55},
+    "f-r-a-k-shun": {"slow": 0.55},
+    "s-e-k-shun": {"slow": 0.55},
+    "i-n-v-e-n-shun": {"slow": 0.55, "stress": 2},
+    "k-uh-l-e-k-shun": {"slow": 0.55, "stress": 2, "vowel": "ə"},
+    "k-uh-n-e-k-shun": {"slow": 0.55, "stress": 2, "vowel": "ə"},
+    "s-u-b-t-r-a-k-shun": {"slow": 0.55, "stress": 2},
+    "i-n-s-p-e-k-shun": {"slow": 0.55, "stress": 2},
+    "v-ay-k-ay-shun": {"slow": 0.55, "stress": 2},
+    "s-e-l-uh-b-r-ay-shun": {"slow": 0.55, "stress": 3},
+    "uh-d-i-shun": {"slow": 0.55, "stress": 2, "vowel": "ə"},
+    "uh-t-e-n-shun": {"slow": 0.55, "stress": 2, "vowel": "ə"},
+    "p-er-m-i-shun": {"slow": 0.55, "stress": 2},
+    "i-n-v-e-n-t": {"slow": 0.55, "stress": 2},
+    "k-uh-l-e-k-t": {"slow": 0.55, "stress": 2, "vowel": "ə"},
+    "k-uh-n-e-k-t": {"slow": 0.55, "stress": 2, "vowel": "ə"},
+    "s-u-b-t-r-a-k-t": {"slow": 0.55, "stress": 2},
+    "i-n-s-p-e-k-t": {"slow": 0.55, "stress": 2},
     "uh-dh-er": {
       "slow": 0.5
     },

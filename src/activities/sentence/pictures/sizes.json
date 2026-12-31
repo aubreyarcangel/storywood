@@ -2579,6 +2579,150 @@
     "width": 560,
     "height": 560
   },
+  "train-stopped-at-station": {
+    "width": 560,
+    "height": 560
+  },
+  "truck-stopped-at-station": {
+    "width": 560,
+    "height": 560
+  },
+  "train-stopped-at-stage": {
+    "width": 560,
+    "height": 560
+  },
+  "train-stopped-at-store": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-had-cupcakes-at-celebration": {
+    "width": 560,
+    "height": 560
+  },
+  "puppy-had-cupcakes-at-celebration": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-had-cookies-at-celebration": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-had-cupcakes-at-station": {
+    "width": 560,
+    "height": 560
+  },
+  "robot-fixed-invention": {
+    "width": 560,
+    "height": 560
+  },
+  "rabbit-fixed-invention": {
+    "width": 560,
+    "height": 560
+  },
+  "robot-fixed-wagon": {
+    "width": 560,
+    "height": 560
+  },
+  "robot-fixed-tent": {
+    "width": 560,
+    "height": 560
+  },
+  "hippo-took-vacation-at-beach": {
+    "width": 560,
+    "height": 560
+  },
+  "horse-took-vacation-at-beach": {
+    "width": 560,
+    "height": 560
+  },
+  "hippo-took-bath-at-beach": {
+    "width": 560,
+    "height": 560
+  },
+  "hippo-took-vacation-at-lake": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-has-collection-of-shells": {
+    "width": 560,
+    "height": 560
+  },
+  "crow-has-collection-of-shells": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-has-photo-of-shells": {
+    "width": 560,
+    "height": 560
+  },
+  "cow-has-collection-of-bells": {
+    "width": 560,
+    "height": 560
+  },
+  "bunny-sat-on-bench-in-station": {
+    "width": 560,
+    "height": 560
+  },
+  "puppy-sat-on-bench-in-station": {
+    "width": 560,
+    "height": 560
+  },
+  "bunny-sat-on-box-in-station": {
+    "width": 560,
+    "height": 560
+  },
+  "bunny-sat-on-bench-in-store": {
+    "width": 560,
+    "height": 560
+  },
+  "invention-made-cupcake": {
+    "width": 560,
+    "height": 560
+  },
+  "elephant-made-cupcake": {
+    "width": 560,
+    "height": 560
+  },
+  "invention-made-pancake": {
+    "width": 560,
+    "height": 560
+  },
+  "invention-made-candle": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-has-lotion-and-cat-has-soap": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-has-lotion-and-cat-has-soap": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-has-lights-and-cat-has-soap": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-has-lotion-and-cat-has-toast": {
+    "width": 560,
+    "height": 560
+  },
+  "sheep-sang-at-celebration": {
+    "width": 560,
+    "height": 560
+  },
+  "seal-sang-at-celebration": {
+    "width": 560,
+    "height": 560
+  },
+  "sheep-sat-at-celebration": {
+    "width": 560,
+    "height": 560
+  },
+  "sheep-sang-at-station": {
+    "width": 560,
+    "height": 560
+  },
   "duck-can-smell-rose": {
     "width": 560,
     "height": 560

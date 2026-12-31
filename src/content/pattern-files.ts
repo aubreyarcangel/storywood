@@ -80,6 +80,7 @@ import ly from '../../content/patterns/ly.json'
 import ness from '../../content/patterns/ness.json'
 import notShort from '../../content/patterns/nt.json'
 import littleMark from '../../content/patterns/mark.json'
+import tion from '../../content/patterns/tion.json'
 import yToI from '../../content/patterns/y_to_i.json'
 
 export const patternFiles = [
@@ -90,5 +91,5 @@ export const patternFiles = [
   oiOy, awAu, al, ewUeUi, ie, tch, dge, softC, softG, rabbitWords, tigerWords, aInAway,
   lAndE, doubling, droppingE, erEst, yToI, erAtEnd,
   erWho, airAre, earEer, waWor, knGn, wr,
-  quietBT, phGh, chInSchool, eigh, aughOugh, unDis, re, fulLess, ly, ness, notShort, littleMark,
+  quietBT, phGh, chInSchool, eigh, aughOugh, unDis, re, fulLess, ly, ness, notShort, littleMark, tion,
 ].sort((a, b) => a.order - b.order)
