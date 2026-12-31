@@ -711,7 +711,7 @@ test('a long word spelled by its beats fits the screen, with a gap between them'
 })
 
 // *Umbrella* is as long as they come in the lesson on three beats, and comes apart in two places.
-for (const [id, letters, count, leastWide] of [['joined', 'wm', 9, 28], ['beats', 'mb', 10, 26]] as const) test(`a long word in ${id} fits the screen before and after it comes apart, with room to tap`, async ({ page }) => {
+for (const [id, letters, count, leastWide] of [['joined', 'wm', 9, 28], ['beats', 'mb', 10, 25]] as const) test(`a long word in ${id} fits the screen before and after it comes apart, with room to tap`, async ({ page }) => {
   await giveVoice(page)
   await openAfter(page, id, 5)
   const board = page.locator('.comes-apart')

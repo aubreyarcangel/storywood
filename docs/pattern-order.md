@@ -2,7 +2,7 @@
 
 **82 patterns, and each is one lesson. The owner approved this list on 2026-12-24**, in place of an earlier one of 55. It goes from short
 words to the end of second grade. Why 82, and what it asks of the app, is in `docs/research/how-many-lessons.md`. On 2026-12-30 the owner approved
-12 more, 79 to 90, for a child who has finished those. They are being made, *-tion* first as the example, and none is live yet. The rest of what
+12 more, 79 to 90, for a child who has finished those. Their words and sentences are approved and in `content/patterns/`. They wait for pictures, so none is live yet. The rest of what
 could follow is in issue 76, not approved.
 
 Patterns 1 to 78 are in `content/patterns/`, and `npm run drafts` says which are live. They keep their numbers. 2a to 2d come before 2, which mixes them, and are 1.2 to 1.8 in their files' `order`.
@@ -105,7 +105,7 @@ The order only decides what the pointer suggests and which words a sentence may 
 | 85 | three beats and more | caterpillar | Second grade | new |  |
 | 86 | two vowels side by side | lion, piano | Second grade | new |  |
 | 87 | -el, -al | tunnel, animal | Second grade | new |  |
-| 88 | -tion, -ssion | action, mission | Second grade | new | Draft, `content/patterns/tion.json` |
+| 88 | -tion, -ssion | action, mission | Second grade | new |  |
 | 89 | -ture | picture, nature | Second grade | new |  |
 | 90 | -sion, -sure | vision, treasure | Second grade | new |  |
 
@@ -129,7 +129,7 @@ It is left out here on purpose, because few short words use it. *These* can be a
 
 ## What the wood needs
 
-Eight clearings of up to 12 nests. Which pattern goes in which is in `docs/wood.md`.
+Eight clearings of up to 16 nests. Which pattern goes in which is in `docs/wood.md`.
 
 ## Sources
 
