@@ -504,7 +504,7 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The alligator can play the drum. | fix, horn |  |
 | The helicopter is above the barn. | airplane, boat, behind |  |
 | The mouse has an umbrella. | orange, anchor |  |
-| The ladybug is on the strawberry. | banana, under |  |
+| The ladybug is on the strawberry. | banana |  |
 | The goose can play the piano. | violin, paint |  |
 | The radio is on the shelf. | clock, table, bench |  |
 | The giant strawberry is on the wagon. | banana, plate | The strawberry on the wagon is giant. The strawberry is giant on the wagon. |
@@ -513,9 +513,9 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The train is in the tunnel. | bus, barn, field |  |
 | The squirrel has a nut. | bagel, bell |  |
 | The seal has a blue towel. | hat |  |
-| The bagel is on the plate. | egg, book, under |  |
+| The bagel is on the plate. | egg, book |  |
 | The camel has a bagel. | bell, book |  |
-| The sandals are under the bench. | mittens, on, tree |  |
+| The sandals are under the bench. | mittens, tree |  |
 | The pretzel is in the bag. | pencil, box, on |  |
 | The train stopped at the station. | truck, stage, store | The train at the station stopped. |
 | The robot fixed the invention. | wagon, tent |  |
@@ -531,7 +531,7 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The pasture is full of sheep. | bus, boat |  |
 | The sculpture is by the lake. | barn, tree | The lake is by the sculpture. |
 | The treasure is in the chest. | apple, boat, on |  |
-| The television is on the desk. | radio, floor, under |  |
+| The television is on the desk. | radio, floor |  |
 | The snail can measure the leaf. | paint, stick |  |
 | The mouse has the treasure map. | chest, weather |  |
 | The baker can measure the milk. | drink, rope |  |

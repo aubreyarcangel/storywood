@@ -146,7 +146,7 @@ All of this is design judgement, to be watched in use: the pond as the home of s
 - The voice saying a clearing's name when a child walks in.
 - `WhoIsReading`, the way to change child, belongs in the wood's look too. Keep `SavingNotice` with it.
 
-## How it grows to 82 patterns
+## How it grows
 
 **The owner chose fuller clearings on 2026-12-24,** over many small clearings or a trail to scroll. The whole wood stays on one screen, and any pattern is two taps away.
 Since then a nest's first tap says its name, which makes it three.

@@ -37,6 +37,12 @@ describe('which sentences can be built', () => {
     for (const sentence of inside) expect(extraWords(sentence).map(({ to }) => to)).not.toContain('on')
   })
 
+  it('never offers a word that is right once two things change places: the plate is under the bagel', () => {
+    const on = allSentences.filter(({ text, wrong }) => / on /.test(text) && wrong.some(({ to }) => to === 'under'))
+    expect(on.length).toBeGreaterThan(0)
+    for (const sentence of on) expect(extraWords(sentence).map(({ to }) => to), sentence.text).not.toContain('under')
+  })
+
   // "The dog can dig in the sun" and "The dog in the sun can dig" are both right.
   it('has no place that could move next to who or what is there', () => {
     const couldMove = allSentences.filter((sentence) => extraWords(sentence).length > 0 && / (in|on|under) the \w+\.$/.test(sentence.text))

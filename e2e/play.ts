@@ -66,17 +66,20 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
       const long = (await screen.locator('.comes-apart').getAttribute('aria-label'))!
       const right = screen.locator('.split-place[data-hinted]')
       await lookOnce('a long word')
-      // The first one shows where. After that a tap on the wrong place does.
-      if (!(await right.isVisible())) {
-        await screen.locator('.split-place').first().click()
-        if (!(await screen.locator('.comes-apart[data-made]').isVisible())) await expect(right).toBeVisible()
-        await lookOnce('a long word missed')
-      }
-      // *Banana* comes apart in two places, one after the other. Once one is open, the next has the hint only after a miss.
-      const places = screen.locator('.split-place')
-      for (let left = await places.count(); (await right.isVisible()) && left > 0; left--) {
+      // The first word shows where. After that a tap on the wrong place does, once for each place, and *banana* has two.
+      const made = screen.locator('.comes-apart[data-made]')
+      const open = screen.locator('.board-letter[data-second]')
+      while (!(await made.isVisible())) {
+        const opened = await open.count()
+        if (!(await right.isVisible())) {
+          await screen.locator('.split-place').first().click()
+          // That was a right place, by luck, or the right one is lit now.
+          if ((await open.count()) > opened) continue
+          await expect(right).toBeVisible()
+          await lookOnce('a long word missed')
+        }
         await right.click()
-        if (await screen.locator('.comes-apart[data-made]').isVisible()) break
+        await expect(open).toHaveCount(opened + 1)
       }
       await expect.poll(spoken).toContain(`Yes! ${long}.`)
       await expect(screen.locator('.comes-apart[data-made]')).toHaveCount(0)

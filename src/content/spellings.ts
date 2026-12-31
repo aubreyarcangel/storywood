@@ -57,7 +57,7 @@ export function oddPlaces(text: string, odds: readonly string[]): number[] {
   return places
 }
 
-/** The last of the first 82 lessons. */
+/** The `order` of the last of the first 82 lessons. Lesson 2 has four more beside it, 2a to 2d, so it is not 82. */
 const LAST_OF_FIRST = 78
 /**
  * Words that sentences, sheets and stories of the first 82 lessons already had. They are read there without the later lessons on their spelling, such as

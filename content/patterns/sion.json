@@ -28,7 +28,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "approved",
+    "approval": "draft",
     "makes": [
       {
         "word": "vision",
@@ -55,7 +55,7 @@
     "breakers": null
   },
   "splitting": {
-    "approval": "approved",
+    "approval": "draft",
     "groups": [
       {
         "hint": "Split before the part that says zhun or zher.",

@@ -69,8 +69,9 @@ async function hidden(changes: Changes): Promise<string[]> {
     if (!pattern) return [file]
     const parts = sentences.map((sentence) => sentence.id).filter((sentence) => !index.sentences.some((one) => one.id === sentence))
     if (closeWords?.sets.length && pattern.closeWords.sets.length === 0) parts.push('close words')
-    if (teaching && !pattern.teaching && shows['lesson-lines.json']) parts.push('teaching')
-    if (splitting && !pattern.splitting && shows['splitting-lines.json']) parts.push('splitting')
+    // Lines still waiting for the owner are named even while the file they need is missing too.
+    if (teaching && !pattern.teaching && (shows['lesson-lines.json'] || teaching.approval !== 'approved')) parts.push('teaching')
+    if (splitting && !pattern.splitting && (shows['splitting-lines.json'] || splitting.approval !== 'approved')) parts.push('splitting')
     if (twoMoves && !pattern.twoMoves) parts.push('two moves')
     // It goes with the lesson lines it needs, and the report then names only those, unless it is a draft itself.
     if (squeezing && !pattern.squeezing && (shows['lesson-lines.json'] || squeezing.approval === 'draft')) parts.push('squeezing')

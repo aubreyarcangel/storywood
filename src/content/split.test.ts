@@ -28,6 +28,13 @@ it('asks for every beat only in the lesson on them, and for two sides everywhere
   }
 })
 
+// The browser tests measure words as long as these on a small phone, with one more for each place. *Sleeveless*, in one place, is the longest there is. *Caterpillar*, in two, was too long for a finger.
+it('leaves room for a finger between the letters of every word that comes apart', () => {
+  for (const { id, splitting } of allPatterns) for (const { word, sides } of splitting?.words ?? []) {
+    expect(word.text.length + sides.length - 1, `${id}: ${word.text}`).toBeLessThanOrEqual(sides.length > 2 ? 10 : 11)
+  }
+})
+
 it('knows the letters that begin a new beat', () => {
   expect(beatStarts(word('r a b / b i t'))).toEqual([3])
   expect(beatStarts(word('c u p | c a_e k'))).toEqual([3])

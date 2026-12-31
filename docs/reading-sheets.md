@@ -12,7 +12,7 @@ This is design judgement, not evidence.
 
 ## What is on one
 
-- **Up to 16 of the pattern's words**, at 30 points. Words made of two, such as *snowball*, and the words of *hopping* and *-ness* stand in three columns, so there are 12. A word of more than
+- **Up to 16 of the pattern's words**, at 30 points. Words made of two, such as *snowball*, and the words of *hopping*, *-ness*, *banana* and *vision* stand in three columns, so there are 12. A word of more than
   eight letters is left out, because it crowds the words beside it. Words that need a pattern taught later are left out, unless fewer than seven would
   be left. The order is fixed and keeps rhymes apart.
 - **Four to six of its sentences**, at 25 points: more where there are fewer words. Those a child can read by now come first, then those
@@ -28,14 +28,14 @@ the first. Where many do, write that sheet's words in a better order in `order`.
 ## A sheet that mixes lessons
 
 On a pattern's own sheet nearly every word has the same spelling, so a child can read it without looking closely. A mixed sheet has words from
-four to six patterns, so the child has to look at each one. It looks the same: 16 words, four sentences, their tricky words and four leaves. Its
+four to seven patterns, so the child has to look at each one. It looks the same: 16 words, four sentences, their tricky words and four leaves. Its
 heading is its patterns' letters, in two lines where they are long.
 
 There are 18. Lessons up to 78 have 16: each clearing of the wood has two, its first lessons on one and its last on the other. Lessons 79 to 90 have two of their own, five on the first and seven on the second, and every lesson is on just one sheet, except lesson 2, whose four vowels have lessons of their own. A sheet
 shows once all of its lessons are live and the owner has approved it. A new lesson fails a test until it is on one.
 
-The sentences practise every lesson of a sheet, except on two sheets of six lessons, where four sentences cannot reach them all: *teacher* and *-ly* on one,
-*my* and *old* on the other, have words only. A mixed sheet always has four columns, so choose at most a few long words and put short ones beside them.
+The sentences practise every lesson of a sheet, except on three sheets of six or seven lessons, where four sentences cannot reach them all: *teacher* and *-ly* on one,
+*my* and *old* on another, and *-tion* on the last, have words only. A mixed sheet always has four columns, so choose at most a few long words and put short ones beside them.
 
 The words and sentences are chosen by hand, in the order they are printed, in `content/mixed-sheets.json`. `mixed.test.ts` holds the rules: only
 approved words and sentences of its patterns, an equal share for each, no word that two of them could claim (*think* has th and nk), unless one pattern adds to the other, as in *hopping*, or both are spelled the same, as in *taller* and *baker*, no two words of one

@@ -491,6 +491,37 @@ test('a child finds every place where a word with three beats comes apart, in an
   await button(page, 'ba nana').click()
   await expect.poll(voice.spoken).toContain('Yes! banana.')
   await expect(board).not.toHaveAttribute('aria-label', 'banana')
+
+  // Help for a place that was missed is gone once that place is found.
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Tap where it comes apart.')
+  await arrived(page)
+  await expect(page.locator('.split-place[data-hinted]')).toHaveCount(0)
+  const places = page.locator('.split-place')
+  for (let i = 0; (await page.locator('.split-place[data-hinted]').count()) === 0; i += 1) await places.nth(i).click()
+  const before = await places.count()
+  await page.locator('.split-place[data-hinted]').click()
+  await expect(places).toHaveCount(before - 1)
+  await expect(page.locator('.split-place[data-hinted]')).toHaveCount(0)
+})
+
+test('the longest words to make and to spell stay on the screen', async ({ page }) => {
+  await giveVoice(page)
+  await openAfter(page, 'beats', 6)
+  const board = page.locator('.board')
+  await expect(board).toBeVisible()
+  // As many letters as *telescope*, *basketball* and *caterpillar*. Only the size matters here.
+  for (const letters of [9, 10, 11]) {
+    await board.evaluate((el, letters) => {
+      el.removeAttribute('style')
+      while (el.children.length < letters) el.append(el.lastElementChild!.cloneNode(true))
+    }, letters)
+    for (const size of [{ width: 1080, height: 810 }, { width: 810, height: 1080 }, { width: 390, height: 664 }, ...SMALL_SCREENS]) {
+      await page.setViewportSize(size)
+      const box = (await board.boundingBox())!
+      expect(box.x, `${letters} letters at ${size.width}`).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.width, `${letters} letters at ${size.width}`).toBeLessThanOrEqual(size.width)
+    }
+  }
 })
 
 test('a wrong place to split a word takes the next tap at once, and wobbles each time it is tried', async ({ page }) => {
@@ -724,7 +755,11 @@ for (const [id, letters, count, leastWide] of [['joined', 'wm', 9, 28], ['beats'
   for (const size of [...SMALL_SCREENS, { width: 390, height: 664 }]) {
     await page.setViewportSize(size)
     for (const made of [false, true]) {
-      await board.evaluate((el, made) => el.toggleAttribute('data-made', made), made)
+      // In *beats* a word opens in two places, and in *joined* in one.
+      await board.evaluate((el, [made, places]) => {
+        el.toggleAttribute('data-made', made)
+        for (const at of [2, 5].slice(0, places)) el.children[at]!.toggleAttribute('data-second', made)
+      }, [made, id === 'beats' ? 2 : 1] as const)
       await expect.poll(() => board.evaluate((el) => el.getBoundingClientRect().right - innerWidth), `the board at ${size.width}, apart: ${made}`).toBeLessThanOrEqual(0)
       expect(await board.evaluate((el) => el.getBoundingClientRect().left)).toBeGreaterThanOrEqual(0)
     }

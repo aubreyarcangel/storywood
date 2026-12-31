@@ -27,7 +27,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "approved",
+    "approval": "draft",
     "makes": [
       {
         "from": "mix",
@@ -55,7 +55,7 @@
     "breakers": null
   },
   "splitting": {
-    "approval": "approved",
+    "approval": "draft",
     "groups": [
       {
         "hint": "Split before the part that says cher.",
