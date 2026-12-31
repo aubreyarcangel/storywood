@@ -35,6 +35,12 @@ it('leaves room for a finger between the letters of every word that comes apart'
   }
 })
 
+// Merriam-Webster: yel-low, lol-li-pop. An ending keeps the word before it whole: tall-er.
+it('comes apart between two letters alike in the lesson on three beats', () => {
+  for (const { word, sides } of allPatterns.find(({ id }) => id === 'beats')!.splitting!.words)
+    for (const side of sides.slice(0, -1)) expect(word.text.slice(side.from, side.to), word.text).not.toMatch(/(ll|ff|bb|tt|rr)$/)
+})
+
 it('knows the letters that begin a new beat', () => {
   expect(beatStarts(word('r a b / b i t'))).toEqual([3])
   expect(beatStarts(word('c u p | c a_e k'))).toEqual([3])

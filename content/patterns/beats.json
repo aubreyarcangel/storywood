@@ -390,7 +390,6 @@
         "short-a",
         "short-vowels",
         "start-blends",
-        "ff",
         "ai",
         "tiger",
         "er_end",
@@ -608,8 +607,7 @@
         "short-a",
         "short-vowels",
         "ou",
-        "ff",
-        "tiger",
+        "rabbit",
         "beats"
       ],
       "trickyWords": [

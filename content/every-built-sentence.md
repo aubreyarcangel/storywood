@@ -219,7 +219,7 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The goat has a gold drum. | ring |  |
 | The gold bell is on the box. | ball, bed | The bell is gold on the box. The bell on the box is gold. |
 | The fox has a gold bell. | drum |  |
-| The goat is behind the tree. | in, tent |  |
+| The goat is behind the tree. | tent |  |
 | The crow has a gold cup. | ring |  |
 | The gold leaf is on the path. | loaf, bed | The leaf is gold on the path. The leaf on the path is gold. |
 | The shark is in the car. | shell, cave |  |
@@ -495,7 +495,7 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The pig has fourteen shells. | four, stars |  |
 | The mouse can sweep the floor. | paint, path |  |
 | The mouse rang the doorbell. | bell |  |
-| The colt is in the barn. | field, behind |  |
+| The colt is in the barn. | field |  |
 | The hen has a roll of tape. | paper, box |  |
 | The poster is on the wall. | clock, door, hat |  |
 | The robot has a gold bolt. | blue, bell |  |

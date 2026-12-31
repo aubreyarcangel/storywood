@@ -33,7 +33,7 @@ const wordsOf = ({ text }: Sentence) => text.replace(/[^A-Za-z' ]/g, '').split('
 const same = (a: string | undefined, b: string | undefined) => a?.toLowerCase() === b?.toLowerCase()
 
 /** Two places that say the same about two things, once the things change places. */
-const OPPOSITES: readonly (readonly string[])[] = [['on', 'under'], ['above', 'under'], ['above', 'below'], ['over', 'under']]
+const OPPOSITES: readonly (readonly string[])[] = [['on', 'under'], ['above', 'under'], ['above', 'below'], ['over', 'under'], ['in', 'behind']]
 
 /** *The duck is sleeping in the nest* could also be *The duck in the nest is sleeping*. After *is*, the place can only come last. */
 const placeCouldMove = (words: readonly string[]) => words.some((word, i) => /^(in|on|up|down|under)$/.test(word) && !/(^is|^are|'s|'re)$/.test(words[i - 1] ?? ''))
