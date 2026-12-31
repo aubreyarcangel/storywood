@@ -38,9 +38,13 @@ describe('which sentences can be built', () => {
   })
 
   it('never offers a word that is right once two things change places: the plate is under the bagel', () => {
-    const on = allSentences.filter(({ text, wrong }) => / on /.test(text) && wrong.some(({ to }) => to === 'under'))
-    expect(on.length).toBeGreaterThan(0)
-    for (const sentence of on) expect(extraWords(sentence).map(({ to }) => to), sentence.text).not.toContain('under')
+    const turned = [['on', 'under'], ['above', 'under'], ['above', 'below'], ['over', 'under'], ['in', 'behind']]
+    const tried = turned.flatMap(([one, other]) => [[one!, other!], [other!, one!]] as const).map(([from, to]) => {
+      const having = allSentences.filter(({ wrong }) => wrong.some((change) => change.from === from && change.to === to))
+      for (const sentence of having) expect(extraWords(sentence), sentence.text).not.toContainEqual({ from, to })
+      return having.length > 0 && `${from} ${to}`
+    })
+    expect(tried).toEqual(expect.arrayContaining(['on under', 'under on', 'in behind', 'behind in']))
   })
 
   // "The dog can dig in the sun" and "The dog in the sun can dig" are both right.

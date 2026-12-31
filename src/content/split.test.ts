@@ -28,7 +28,8 @@ it('asks for every beat only in the lesson on them, and for two sides everywhere
   }
 })
 
-// The browser tests measure words as long as these on a small phone, with one more for each place. *Sleeveless*, in one place, is the longest there is. *Caterpillar*, in two, was too long for a finger.
+// A browser test measures ten on a small phone: the letters, and one more for each place. *Caterpillar*, with 13, was too narrow for a finger.
+// *Sleeveless* and *brightness* have 11 and one place, and are older than this rule.
 it('leaves room for a finger between the letters of every word that comes apart', () => {
   for (const { id, splitting } of allPatterns) for (const { word, sides } of splitting?.words ?? []) {
     expect(word.text.length + sides.length - 1, `${id}: ${word.text}`).toBeLessThanOrEqual(sides.length > 2 ? 10 : 11)
@@ -38,7 +39,7 @@ it('leaves room for a finger between the letters of every word that comes apart'
 // Merriam-Webster: yel-low, lol-li-pop. An ending keeps the word before it whole: tall-er.
 it('comes apart between two letters alike in the lesson on three beats', () => {
   for (const { word, sides } of allPatterns.find(({ id }) => id === 'beats')!.splitting!.words)
-    for (const side of sides.slice(0, -1)) expect(word.text.slice(side.from, side.to), word.text).not.toMatch(/(ll|ff|bb|tt|rr)$/)
+    for (const side of sides.slice(0, -1)) expect(word.text.slice(side.from, side.to), word.text).not.toMatch(/(.)\1$/)
 })
 
 it('knows the letters that begin a new beat', () => {
