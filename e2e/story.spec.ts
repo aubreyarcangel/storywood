@@ -602,6 +602,10 @@ test('a miss on why or its clue opens the page with the clue, without its pictur
   await tap(page, 'Back')
   // Partway through, the child stops and comes back.
   await page.reload()
+  // The question again, and not the line about a page that is closed. A reload empties the list of what was said.
+  await expect.poll(voice.spoken).toContain('How do you know? Tap the line that gives you a clue.')
+  await page.waitForTimeout(300)
+  expect(await voice.spoken()).not.toContain(again)
   await tap(page, orangeFeet)
   await expect(page.locator('.story-because')).toContainText('So Frog hopped on the boat')
   await expect.poll(async () => (await voice.spoken()).join()).toContain('So Frog hopped on the boat')
@@ -611,23 +615,33 @@ test('a miss on why or its clue opens the page with the clue, without its pictur
   await twice.hitNothingNew()
 })
 
-test('why and its clue fit on every size of screen', async ({ page }) => {
+test('why and its clue fit on every size of screen, with the button that goes on in sight', async ({ page }) => {
   await giveVoice(page)
   await askedWhy(page)
   const { width: own, height: tall } = page.viewportSize()!
-  const fits = async (what: string) => {
-    for (const [width, height] of [[own, tall], [1024, 768], [768, 1024], [390, 664], [320, 568]] as const) {
+  const fits = async (what: string, goesOn?: string) => {
+    for (const [width, height] of [[own, tall], [1024, 768], [768, 1024], [844, 390], [390, 664], [320, 568]] as const) {
       await page.setViewportSize({ width, height })
+      // Longer than the smallest phones, and one held sideways, can show at once. There the child scrolls to Next, as in many lessons.
+      const scrolls = goesOn === 'Next' && (width === 320 || height === 390)
+      if (goesOn && !scrolls) {
+        const end = await page.getByRole('button', { name: goesOn, exact: true }).evaluate((button) => button.getBoundingClientRect().bottom)
+        expect(end, `${what} at ${width}`).toBeLessThanOrEqual(height)
+      }
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${what} at ${width}`).toBeLessThanOrEqual(0)
     }
     await page.setViewportSize({ width: own, height: tall })
   }
   await fits('why')
   await tap(page, 'Owl painted it yellow.')
-  await fits('the page again')
+  await fits('the page again', 'Back')
+  // The clue is the last thing on the page.
+  await page.setViewportSize({ width: 844, height: 390 })
+  expect(await page.locator('.story-look-back-pages').evaluate((box) => box.scrollHeight - box.clientHeight)).toBeLessThanOrEqual(0)
+  await page.setViewportSize({ width: own, height: tall })
   await tap(page, 'Back')
   await tap(page, 'Frog hopped on it.')
   await tap(page, 'Next')
   await tap(page, orangeFeet)
-  await fits('the clue, explained')
+  await fits('the clue, explained', 'Next')
 })

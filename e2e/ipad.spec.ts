@@ -124,10 +124,10 @@ for (const { name, ...size } of SCREENS) {
 async function atTheLongestPages(page: Page) {
   const stories = readdirSync('content/stories')
     .filter((file) => file !== 'lines.json')
-    .map((file) => JSON.parse(readFileSync(`content/stories/${file}`, 'utf8')) as { id: string; pages: { text: string }[]; trickyWords: string[]; questions: unknown[] })
+    .map((file) => JSON.parse(readFileSync(`content/stories/${file}`, 'utf8')) as { id: string; pages: { text: string }[]; trickyWords: string[]; questions: unknown[]; why?: unknown })
   const longest = ({ pages }: { pages: { text: string }[] }) => pages.reduce((best, { text }, i) => (text.length > pages[best]!.text.length ? i : best), 0)
   const bookmarks = Object.fromEntries(stories.map((story) => {
-    const shape = JSON.stringify([story.pages.map(({ text }) => text), story.trickyWords, story.questions])
+    const shape = JSON.stringify([story.pages.map(({ text }) => text), story.trickyWords, story.questions, ...(story.why ? [story.why] : [])])
     const session = { storyId: story.id, shape, stage: 'pictures', page: longest(story), readingTo: 'nobody', toTeach: [], helped: [], choices: [], question: 0, misses: [], answers: [], settled: false, heard: false, lookingBack: false, mark: null }
     return [story.id, session]
   }))

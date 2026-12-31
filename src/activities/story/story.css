@@ -242,8 +242,8 @@
 /* Answers to read, one under the other. They start at the top, so that what comes in under them does not move them from under the finger. */
 .story-question.has-lines {
   align-content: start;
-  gap: clamp(1.25rem, 3vh, 2rem);
-  padding-top: clamp(0rem, 6vh, 4rem);
+  gap: clamp(1rem, 2.5vh, 2rem);
+  padding-top: clamp(0rem, 100vh - 48rem, 4rem);
 }
 .story-lines {
   margin: 0;
@@ -284,7 +284,9 @@
 }
 .story-because {
   max-width: 46rem;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .story-look-back {
@@ -494,7 +496,7 @@
     padding: 0.4rem 1rem;
     font-size: 1.25rem;
   }
-  .story-because {
+  .story-because .story-line {
     font-size: 1.15rem;
   }
 }
@@ -527,6 +529,43 @@
   }
   .shows-pictures .story-leaf.is-words {
     border-radius: 0 0 0.5rem 0.5rem;
+  }
+}
+
+/* A phone held sideways. The lines go beside the way out, and the whole page with the clue shows. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .story:has(> .has-lines, > .is-one-page) {
+    padding-top: 1rem;
+  }
+  .story-question.has-lines {
+    gap: 0.6rem;
+    padding: 0 var(--below-back);
+  }
+  .has-lines .story-ask h1 {
+    font-size: 1.4rem;
+  }
+  .has-lines .story-hear {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+  .story-lines {
+    gap: 0.5rem;
+  }
+  .story .story-line-choice {
+    min-height: 3.25rem;
+    padding-block: 0.3rem;
+    font-size: 1.25rem;
+  }
+  .story-look-back.is-one-page {
+    max-height: calc(100dvh - 2rem);
+    padding-inline: var(--below-back);
+    gap: 0.75rem;
+  }
+  .is-one-page .story-look-back-pages {
+    padding: 0.75rem 1.5rem;
+  }
+  .story-look-back.is-one-page .story-text {
+    font-size: 1.5rem;
   }
 }
 

@@ -154,7 +154,7 @@ export function resumed(story: Story, saved: unknown): StorySession | null {
   return session as StorySession
 }
 
-/** Changes whenever the story's words, tricky words or questions do, so a child never meets a new tricky word untaught. */
+/** Changes whenever the story's words, tricky words or questions do, so a child never meets a new tricky word untaught. e2e/ipad.spec.ts writes one too. */
 const shapeOf = (story: Story): string => JSON.stringify([story.pages.map(({ text }) => text), story.trickyWords, story.questions, ...(story.why ? [story.why] : [])])
 
 function turn(story: Story, session: StorySession, by: 1 | -1): StorySession {

@@ -259,23 +259,37 @@ function Question({
   useEffect(() => {
     if (heard) latestSend.current({ type: 'heard' })
   }, [heard])
+  // The line about the page goes with the page. Said when a child comes back to the question, it would cut the question off.
+  const pageOpen = session.lookingBack && isWhy
+  const help = pageOpen ? lines.readPageAgain : missed && !isWhy ? lines.tryAgain : undefined
   useEffect(() => {
-    if (missed) void say(sayLine(isWhy ? lines.readPageAgain : lines.tryAgain))
-  }, [missed, isWhy])
+    if (help) void say(sayLine(help))
+  }, [help])
+  // The screen before may have been scrolled, on a phone held sideways.
+  useEffect(() => {
+    if (isWhy) scrollTo(0, 0)
+  }, [isWhy, pageOpen])
   useEffect(() => {
     if (because) void say(sayLine(because))
   }, [because])
 
   if (!question) return null
 
-  if (session.lookingBack && isWhy && why) {
+  if (pageOpen && why) {
     return (
       <section className="story-look-back is-one-page">
         <p className="story-line">{lines.readPageAgain}</p>
         <div className="story-look-back-pages">
           <StoryText text={story.pages[why.clue.page - 1]!.text} onSoundOut={onSoundOut} />
         </div>
-        <button type="button" className="story-button is-main" onClick={() => send({ type: 'look-back', open: false })}>
+        <button
+          type="button"
+          className="story-button is-main"
+          onClick={() => {
+            hush()
+            send({ type: 'look-back', open: false })
+          }}
+        >
           {lines.back}
         </button>
       </section>
@@ -331,7 +345,14 @@ function Question({
           })}
         </div>
       )}
-      {because && <p className="story-line story-because">{because}</p>}
+      {because && (
+        <div className="story-because">
+          <button type="button" className="story-hear" aria-label={`${lines.hearAgain}: ${because}`} onClick={() => void say(sayLine(because))}>
+            <HearIcon />
+          </button>
+          <p className="story-line">{because}</p>
+        </div>
+      )}
       <div className="story-actions" aria-live="polite">
         {missed && (
           <>

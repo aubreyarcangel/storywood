@@ -15,10 +15,10 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
   is offered again the next day.
 - **Reading counts too.** Once a check is due, three different sentences, stories or mixes (below) stand in for it. Reading
   alone cannot make a pattern known. At least one real check must be passed, because a picture can be guessed.
-- A story is one reading when two of its three questions are right. The questions test understanding, so that shows only
+- A story is one reading when two of its three questions are right, or both in a story that also asks why. The questions test understanding, so that shows only
   that it was really read. If someone listened and marked it, the mark decides: smooth is worth a whole check, and help
   is worth nothing. A step the story had already completed stays, because nothing earned is taken away.
-- **Two or three questions missed after a story** bring its patterns back for practice, as two missed sentences do. See "Questions missed after a story" below.
+- **Two or three questions with pictures missed after a story** bring its patterns back for practice, as two missed sentences do. See "Questions missed after a story" below.
 - Looking at a book from the shelf is not a reading, so nothing is saved and the pointer does not move on. When the pointer asks for a story to be read again, and none has been
   read that day, a book from the shelf opens to be read first, with its pictures at the end. Without that the pointer would wait there all day. **Read without pictures** starts one, or goes on
   with one left partway. One that has come to its pictures goes on there when the book is opened.
