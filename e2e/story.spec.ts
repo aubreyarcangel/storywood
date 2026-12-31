@@ -1,6 +1,7 @@
 import { readdirSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { addChild } from './children'
+import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
 import { expectReadable } from './readable'
 import { tapEverythingTwice, tapTwice } from './tapTwice'
@@ -482,4 +483,54 @@ test('a new reader finds a first story after the first lesson, and one who reads
   await inTheTreehouse(further, firstSix, ['got-you'])
   await expect(booksUnder(further, 'Ready for you')).toHaveText(['Hop In!', 'The Cake', 'The Note'])
   await expect(further.locator('.more-stories').getByText('The Hat Ran')).toBeVisible()
+})
+
+/** Reads The Cake, tapping these pictures for its questions, up to the end. */
+async function readTheCake(page: Page, start: string, answers: string[]) {
+  await inTheTreehouse(page, firstSix, [])
+  await page.goto('/#/story/the-cake')
+  await page.getByRole('button', { name: start }).click()
+  const finished = page.getByRole('button', { name: 'I read it!' })
+  while (!(await finished.isVisible())) await tap(page, 'Next')
+  await finished.click()
+  for (const answer of answers) await tap(page, answer)
+  await readTo(page, 5)
+}
+/** A wrong picture and then the right one, for each question. */
+const missingAll = ['fox', 'pig', 'Next', 'bed', 'dish', 'Next', 'cat', 'hen', 'Next']
+const goodToPractice = (page: Page) => page.locator('.children section', { has: page.getByRole('heading', { name: 'Good to practice' }) }).getByRole('listitem')
+
+test('missing the questions after a story brings two of its lessons back, and the arrow leads there', async ({ page }) => {
+  await giveVoice(page)
+  await readTheCake(page, 'Read by myself', missingAll)
+  await tap(page, 'To the treehouse')
+  // Still on the shelf: nothing earned is taken away.
+  await expect(booksUnder(page, 'My shelf')).toHaveText(['The Cake'])
+  // The Cake uses four patterns, and all were remembered as often and left alone as long.
+  const wanted = Object.entries((await recordOf(page)).patterns as Record<string, { wantsPractice: boolean }>).filter(([, one]) => one.wantsPractice)
+  expect(wanted.map(([id]) => id)).toEqual(['short-a', 'short-vowels'])
+  await page.goto('/#/grown-ups')
+  await expect(goodToPractice(page)).toHaveText(['a hat', 'e i o u bug'])
+  await page.goto('/#/clearing/short-vowels')
+  const nest = page.getByRole('button', { name: 'Short a.' })
+  // The arrow is above the nest, and not beside the way out.
+  await expect.poll(async () => {
+    const [arrow, at] = await Promise.all([page.getByTestId('pointer').boundingBox(), nest.boundingBox()])
+    return Math.abs(arrow!.x + arrow!.width / 2 - at!.x - at!.width / 2) < at!.width / 2
+  }).toBe(true)
+  // The first tap says its name. The second opens the lesson to practice, and not a check.
+  await nest.click()
+  await arrived(page)
+  await nest.click()
+  await expect(page).toHaveURL(/pattern\/short-a$/)
+})
+
+test('a listener who says the story was smooth keeps its lessons from coming back', async ({ page }) => {
+  await giveVoice(page)
+  await readTheCake(page, 'I found someone', missingAll)
+  await expect.poll(async () => (await recordOf(page)).patterns['short-a'].wantsPractice).toBe(true)
+  await tap(page, 'Smoothly')
+  await page.goto('/#/grown-ups')
+  await expect(page.getByRole('heading', { name: 'Still learning' })).toBeVisible()
+  await expect(goodToPractice(page)).toHaveCount(0)
 })

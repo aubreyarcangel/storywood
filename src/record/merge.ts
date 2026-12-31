@@ -12,8 +12,9 @@ export function mergeRecords(a: ReadingRecord, b: ReadingRecord): ReadingRecord 
     patterns: mergeEach(a.patterns, b.patterns, mergePatterns),
     sentences: mergeSentences(a.sentences, b.sentences),
     stories: mergeEach(a.stories, b.stories, (x, y) => ({
+      // What the last reading brought back goes with that reading.
+      ...(y.lastReadOn > x.lastReadOn ? y : x),
       finishedOn: earlier(x.finishedOn, y.finishedOn),
-      lastReadOn: later(x.lastReadOn, y.lastReadOn),
     })),
     bookmarks: { ...b.bookmarks, ...a.bookmarks },
     trickyWords: mergeEach(a.trickyWords, b.trickyWords, earlier),

@@ -49,5 +49,5 @@ Read this before you change a test, what is saved, what the arrow suggests, or h
 | A new child had three books to start with, and after reading one with a grown-up had the whole long list again | `src/activities/story/arrange.test.ts`, "nothing ready yet" |
 | The two easy stories written for that would have come first for a child who reads much harder ones, most of all with kindergarten turned off. Found in review, before it went live | `src/record/parts.test.ts`, "a story for the lessons before" |
 | An activity could be added that kept no misses, as letter lessons did, and nothing would have said so | `src/app/misses.test.ts` names every activity |
-| A child who misses every question after a story has no miss kept, and is led to nothing easier | **Open**. `src/app/misses.test.ts` marks it. What should happen is the owner's choice |
+| A child who misses every question after a story has no miss kept, and is led to nothing easier | `src/app/misses.test.ts` plays every story; `src/record/record.test.ts`, "whose questions were missed"; `e2e/story.spec.ts`, "missing the questions after a story" |
 | Work was added to an update after its full run had started, so the run had to be done again | "Before a merge" in `AGENTS.md`: what is in an update is named first |

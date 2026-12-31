@@ -1,5 +1,5 @@
 import { addDays, type Day } from './day'
-import type { Catalog, PatternId, SentenceId, StoryId } from './catalog'
+import type { Catalog, PatternId, SentenceId, StoryEntry, StoryId } from './catalog'
 
 /** Days to wait before each check, counted from the step before. The last gap repeats for good. */
 export const CHECK_GAPS = [1, 2, 4, 7, 14, 30] as const
@@ -17,6 +17,8 @@ export const SENTENCES_IN_A_SET = 5
 export const MOST_LILIES = 7
 /** How many misreadings in a row bring a pattern back for practice. */
 const MISREADINGS_FOR_PRACTICE = 2
+/** Questions missed after one story count against at most this many of its patterns. A late story uses forty. */
+const PATTERNS_FROM_A_MISSED_STORY = 2
 
 /** After this many misses in a row, each on its own day, something easier comes first and a grown-up is told. */
 export const MISSES_FOR_A_REST = 3
@@ -90,6 +92,8 @@ export interface SentenceRecord {
 export interface StoryRecord {
   finishedOn: Day
   lastReadOn: Day
+  /** The patterns that came back for practice because of its missed questions, the last time it was read. */
+  broughtBack?: readonly PatternId[]
 }
 
 /** Everything the app knows about what one child has learned. Plain data: change it only through `addToRecord`. */
@@ -337,6 +341,11 @@ export function isCheckDue(pattern: PatternRecord, today: Day): boolean {
 /** Whether its checks keep being missed. It stays so until one is passed. */
 export const isPatternHard = ({ missedChecks = 0 }: Pick<PatternRecord, 'missedChecks'>): boolean => missedChecks >= MISSES_FOR_A_REST
 
+export type Touched = Pick<PatternRecord, 'metOn' | 'practicedOn' | 'checkedOn' | 'mixedOn'>
+
+/** The last day the child worked on a pattern. Reading does not count. */
+export const lastTouched = ({ metOn, practicedOn = '', checkedOn = '', mixedOn = '' }: Touched): Day => [metOn, practicedOn, checkedOn, mixedOn].sort().at(-1)!
+
 /** Whether it is left alone for a few days, because its checks keep being missed. */
 export const isResting = (pattern: PatternRecord, today: Day): boolean =>
   isPatternHard(pattern) && pattern.checkedOn !== undefined && addDays(pattern.checkedOn, DAYS_OF_REST) > today
@@ -488,7 +497,8 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       const { [story.id]: _finished, ...bookmarks } = record.bookmarks
       const stories = { ...record.stories, [story.id]: { finishedOn, lastReadOn: today } }
       const read = { ...record, stories, bookmarks }
-      if (event.withGrownUp || !wasUnderstood(event.answers)) return read
+      if (event.withGrownUp) return read
+      if (!wasUnderstood(event.answers)) return withMissedStory(read, story, event, today)
       return withReading(read, without(story.patterns, event.helped), `story:${story.id}`, 1, today)
     }
 
@@ -497,7 +507,7 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       if (!story) return record
       const source = `story:${story.id}`
       if (event.mark !== 'smooth') return withoutReading(record, source)
-      return withReading(record, without(story.patterns, event.helped), source, READINGS_FOR_A_CHECK, today)
+      return withReading(withoutBringingBack(record, story.id), without(story.patterns, event.helped), source, READINGS_FOR_A_CHECK, today)
     }
 
     case 'letters chosen':
@@ -668,12 +678,48 @@ function withoutReading(record: ReadingRecord, source: string): ReadingRecord {
   return { ...record, patterns: Object.fromEntries(patterns) }
 }
 
-function withMisreading(record: ReadingRecord, ids: readonly PatternId[], today: Day): ReadingRecord {
+/**
+ * Each missed question counts as one misreading, so two bring practice back, as two missed sentences do. Nothing
+ * says which one was misread, so only those the child is least sure of count.
+ */
+function withMissedStory(record: ReadingRecord, story: StoryEntry, { answers, helped }: { answers: readonly Answer[]; helped?: readonly PatternId[] }, today: Day): ReadingRecord {
+  const misses = answers.filter((answer) => answer === 'missed').length
+  // What the child has not been taught yet explains the misses better than anything they have.
+  if (misses === 0 || story.patterns.some((id) => !own(record.patterns, id))) return record
+  const shaky = leastSure(record, without(story.patterns, helped), today)
+  const after = withMisreading(record, shaky, today, misses)
+  const broughtBack = shaky.filter((id) => !record.patterns[id]!.wantsPractice && after.patterns[id]!.wantsPractice)
+  if (broughtBack.length === 0) return after
+  return { ...after, stories: { ...after.stories, [story.id]: { ...after.stories[story.id]!, broughtBack } } }
+}
+
+/**
+ * Those that already want practice, so that a second story does not add more, then those remembered the fewest times, and of these the
+ * ones left alone the longest. One that is resting stays at rest.
+ */
+const leastSure = ({ patterns }: ReadingRecord, ids: readonly PatternId[], today: Day): PatternId[] =>
+  ids
+    .map((id) => ({ id, ...patterns[id]! }))
+    .filter((pattern) => !isResting(pattern, today))
+    .sort((a, b) => Number(b.wantsPractice) - Number(a.wantsPractice) || a.steps - b.steps || lastTouched(a).localeCompare(lastTouched(b)))
+    .slice(0, PATTERNS_FROM_A_MISSED_STORY)
+    .map(({ id }) => id)
+
+/** Someone heard the story read smoothly, so its missed questions say nothing about the patterns in it. */
+function withoutBringingBack(record: ReadingRecord, id: StoryId): ReadingRecord {
+  const { broughtBack, ...story } = own(record.stories, id) ?? {}
+  if (!broughtBack) return record
+  const patterns = { ...record.patterns }
+  for (const one of broughtBack) patterns[one] = { ...patterns[one]!, wantsPractice: false }
+  return { ...record, patterns, stories: { ...record.stories, [id]: story as StoryRecord } }
+}
+
+function withMisreading(record: ReadingRecord, ids: readonly PatternId[], today: Day, times = 1): ReadingRecord {
   const patterns = { ...record.patterns }
   for (const id of new Set(ids)) {
     const before = own(patterns, id)
     if (!before) continue
-    const misreadings = before.misreadings + 1
+    const misreadings = before.misreadings + times
     const bringsBack = misreadings >= MISREADINGS_FOR_PRACTICE
     patterns[id] = {
       ...before,
