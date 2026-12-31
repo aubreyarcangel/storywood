@@ -61,6 +61,12 @@ test('no word with the oo of book is sounded out with the oo of moon', () => {
   expect(long).toEqual([])
 })
 
+// "And they say zher" was heard as "and they seizure", and "at the end says cher" as "at the ancestor".
+test('a sound that is no word has a pause before it', () => {
+  const runsOn = Object.entries(pronounce.lines).filter(([, says]) => /\b(say|says|no) \[(ul|cher|zher|zhun|iv)\]/.test(says))
+  expect(runsOn).toEqual([])
+})
+
 // "This is s." was heard as a rude word until its s was held.
 test('the letter s right after "is" is said with a long s', () => {
   const short = Object.entries(pronounce.lines).filter(([, says]) => /\bis,? \[s\]\(\/ˈɛs\/\)/i.test(says))
