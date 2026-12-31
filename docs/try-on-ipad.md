@@ -11,7 +11,7 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | Try this | It should | Last tried |
 |---|---|---|
 | In Safari, open a link straight to a lesson, or reload one, and drag the first letter onto its space without tapping anything before | The voice says what to do, and then the letter goes in. It never hangs there | Never |
-| In a lesson, start dictation or call Siri while the voice asks for something, close it, and tap a letter | The voice asks again. The next tap counts | Never |
+| In a lesson, call Siri while the voice asks for something, and close it. If the voice does not ask again by itself, tap a letter | The voice asks again, by itself or after that tap. Once it has finished, a tap counts | Never |
 | In the wood, in a lesson and in the treehouse, spread two fingers apart, and then double tap the background | Stay the same size every time | Never |
 | In the treehouse, put one finger on a book and slide up | Scroll, and open nothing | Never |
 | Spell a word by dragging the letters, not tapping | Each letter follows the finger. The right one lands, and a wrong one goes back | Never |
