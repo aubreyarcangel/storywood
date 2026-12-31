@@ -123,21 +123,24 @@ test('a welcome that cannot be played does not hold up the question', async ({ p
   expect(await voice.spoken()).toEqual([expect.stringMatching(/^Tap \w+\.$/)])
 })
 
-test('the starting check waits when there is no sound', async ({ page }) => {
-  const voice = await giveVoice(page)
-  await page.goto('/#/children')
-  await voice.silence(true)
-  await page.getByRole('button', { name: 'Yes' }).click()
-  await expect(page.getByRole('alert')).toContainText('No sound')
-  await expect(page.locator('.word-choice').first()).toBeDisabled()
-  await voice.silence(false)
-  await arrived(page)
-  // The button is glowing, so it never stands still.
-  await page.getByRole('button', { name: 'Hear it again' }).click({ force: true })
-  await expect(page.locator('.word-choice').first()).toBeEnabled()
-  // Nothing had sounded, so the welcome was still to come.
-  expect(await voice.spoken()).toEqual([WELCOME, expect.stringMatching(/^Tap \w+\.$/)])
-})
+for (const way of ['the button', 'a word']) {
+  test(`the starting check waits when there is no sound, and asks again when ${way} is tapped`, async ({ page }) => {
+    const voice = await giveVoice(page)
+    await page.goto('/#/children')
+    await voice.silence(true)
+    await page.getByRole('button', { name: 'Yes' }).click()
+    await expect(page.getByRole('alert')).toContainText('No sound')
+    await expect(page.locator('.word-choice').first()).toBeDisabled()
+    await voice.silence(false)
+    await arrived(page)
+    // The button is glowing, so it never stands still.
+    await (way === 'the button' ? page.getByRole('button', { name: 'Hear it again' }) : page.locator('.word-choice').first()).click({ force: true })
+    await expect(page.locator('.word-choice').first()).toBeEnabled()
+    await expect(page.locator('.word-choice[aria-pressed=true]')).toHaveCount(0)
+    // Nothing had sounded, so the welcome was still to come.
+    expect(await voice.spoken()).toEqual([WELCOME, expect.stringMatching(/^Tap \w+\.$/)])
+  })
+}
 
 test('two children share a device, and a grown-up renames and removes one', async ({ page }) => {
   await giveVoice(page)

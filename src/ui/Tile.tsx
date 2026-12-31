@@ -7,6 +7,8 @@ interface Props {
   onChoose: () => void
   /** False while the child has not heard what to do. A tile dropped before that waits where it landed, and counts once they have. */
   ready: boolean
+  /** From `usePrompt`: there when the child could not hear what to do. A tile that is touched then has it said again, and none goes on waiting for it. */
+  retry: (() => void) | undefined
   /** A wrong tile goes back to its place and stays there. */
   wrong?: boolean
   /** Wrong for now, but it may be right later in the word. The number of the miss, so that it wobbles again when it is tried again. */
@@ -26,7 +28,7 @@ export const DRAG_STARTS_AT = 8
 let sendBack: (() => void) | undefined
 
 /** A wooden letter. A child can tap it, or drag it onto the element marked `data-drop`, or off it. */
-export function Tile({ letters, onChoose, ready, wrong = false, bounced = 0, hinted = false, gone = false, comesOff = false }: Props) {
+export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced = 0, hinted = false, gone = false, comesOff = false }: Props) {
   /** Where the finger went down, and how far from its place the tile was then. */
   const from = useRef<{ finger: Point; offset: Point } | null>(null)
   const dragged = useRef(false)
@@ -54,6 +56,11 @@ export function Tile({ letters, onChoose, ready, wrong = false, bounced = 0, hin
     // Once, when it can count. `onChoose` is new each time this renders.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [waiting, ready])
+
+  const unheard = retry !== undefined
+  useEffect(() => {
+    if (waiting && unheard) goBack()
+  }, [waiting, unheard, goBack])
 
   function press(event: PointerEvent<HTMLButtonElement>) {
     if (!event.isPrimary || event.button !== 0) return
@@ -87,6 +94,7 @@ export function Tile({ letters, onChoose, ready, wrong = false, bounced = 0, hin
       sendBack = goBack
       setOffset(landed)
       setWaiting(true)
+      retry?.()
       return
     }
     goBack()
@@ -118,7 +126,7 @@ export function Tile({ letters, onChoose, ready, wrong = false, bounced = 0, hin
       onPointerCancel={cancel}
       // A drag ends in a click too, and has already been dealt with.
       onClick={() => {
-        if (!dragged.current) onChoose()
+        if (!dragged.current) (retry ?? onChoose)()
         dragged.current = false
       }}
     >

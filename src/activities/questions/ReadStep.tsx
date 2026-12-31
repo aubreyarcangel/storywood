@@ -32,7 +32,7 @@ interface Props {
 export function ReadStep({ words, lit, slowly = false, instruction = line('readAsk'), onDone }: Props) {
   const tryFirst = slowly ? TRY_SLOWLY_MS : TRY_FIRST_MS
   const [read, setRead] = useState(0)
-  const { heard, unheard, ask } = usePrompt([sayLine(instruction)], read === words.length)
+  const { heard, unheard, ask, retry } = usePrompt([sayLine(instruction)], read === words.length)
   useReady(words.flatMap((word) => (slowly ? soundsOf(word) : [sayWord(word)])))
   const { sounding, soundOut } = useSoundOut()
   const [checked, setChecked] = useState<number>()
@@ -49,6 +49,7 @@ export function ReadStep({ words, lit, slowly = false, instruction = line('readA
   }, [heard, read, tryFirst])
 
   async function check(word: Word, place: number) {
+    if (retry) return retry()
     if (place > read || !heard) return
     if (place === read && !ready) return setEarly(early + 1)
     setChecked(place)

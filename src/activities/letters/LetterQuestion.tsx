@@ -25,12 +25,13 @@ interface Props extends LetterChoice, QuestionProps {
 export function LetterQuestion({ letter, choices, ask, yes, after = [], picture, onAnswer, onSolved, onDone }: Props) {
   const [wrong, setWrong] = useState<readonly string[]>([])
   const [found, setFound] = useState(false)
-  const { heard, unheard, ask: askAgain } = usePrompt(ask, found)
+  const { heard, unheard, ask: askAgain, retry } = usePrompt(ask, found)
   useReady([...yes, ...choices.map((choice) => saySound(soundOfLetter(choice))), sayLine(lessonLines.thatSays), sayLine(line('listen')), ...after])
   // The right letter lights up only when its own sound comes, or a child could take the sound of the wrong one for it.
   const [shown, setShown] = useState(false)
 
   async function choose(choice: string, card: Element) {
+    if (retry) return retry()
     if (!heard || found) return
     const right = choice === letter
     if (wrong.length === 0) onAnswer?.(right ? 'right' : 'missed')

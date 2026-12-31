@@ -29,10 +29,11 @@ export function PairQuestion({ shown, asked, lit, why, quiet = false, onAnswer, 
   const [wrong, setWrong] = useState<readonly string[]>([])
   const missed = wrong.length > 0
   const [found, setFound] = useState(false)
-  const { heard, unheard, ask } = usePrompt([sayLine(line('pairAsk', asked))], found)
+  const { heard, unheard, ask, retry } = usePrompt([sayLine(line('pairAsk', asked))], found)
   useReady([sayLine(line('yes', asked)), ...shown.filter(({ text }) => text !== asked.text).map((word) => sayLine(line('pairMiss', word))), ...soundsOf(asked)])
 
   async function choose(word: Word, card: Element) {
+    if (retry) return retry()
     if (!heard || found) return
     const right = word.text === asked.text
     if (!missed) onAnswer?.(right ? 'right' : 'missed')

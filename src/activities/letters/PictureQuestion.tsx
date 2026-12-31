@@ -49,12 +49,13 @@ function ReadAndChoose({ word, pictures, onAnswer, onDone }: Props) {
   const [wrong, setWrong] = useState<readonly string[]>([])
   const [found, setFound] = useState(false)
   const { sounding, soundOut, settle } = useSoundOut()
-  const { heard, unheard, ask } = usePrompt([sayLine(letterLines.read)], found)
+  const { heard, unheard, ask, retry } = usePrompt([sayLine(letterLines.read)], found)
   useReady([sayLine(line('yes', word)), ...pictures.filter(({ text }) => text !== word.text).map((other) => sayLine(line('pairMiss', other))), ...soundsOf(word)])
   // The right picture lights up only when its word comes, and not while the wrong one is named.
   const [shown, setShown] = useState(false)
 
   async function choose(choice: Word, card: Element) {
+    if (retry) return retry()
     if (!heard || found) return
     const right = choice.text === word.text
     if (wrong.length === 0) onAnswer?.(right ? 'right' : 'missed')

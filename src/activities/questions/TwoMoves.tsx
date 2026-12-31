@@ -11,6 +11,8 @@ interface Props {
   tiles: readonly string[]
   /** False until the child has heard what to make. Nothing can be moved before that. */
   heard: boolean
+  /** From `usePrompt`. */
+  retry: (() => void) | undefined
   /** In the lesson, where the next tile is always lit. */
   shown?: boolean
   onMiss: (why: Miss) => void
@@ -20,7 +22,7 @@ interface Props {
 }
 
 /** A board where the word changes first, and then its ending goes on. */
-export function TwoMoves({ move, tiles, heard, shown = false, onMiss, onChanged, onMade, board }: Props) {
+export function TwoMoves({ move, tiles, heard, retry, shown = false, onMiss, onChanged, onMade, board }: Props) {
   // A word that does not change is ready for its ending from the start.
   const [changed, setChanged] = useState(move.spare !== undefined)
   const [made, setMade] = useState(false)
@@ -90,6 +92,7 @@ export function TwoMoves({ move, tiles, heard, shown = false, onMiss, onChanged,
             key={tile}
             letters={tile}
             ready={heard}
+            retry={retry}
             gone={(changed && !move.spare && tile === letter) || (made && tile === ending)}
             bounced={tile === early ? misses : 0}
             wrong={wrong.includes(tile)}
