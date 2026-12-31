@@ -367,17 +367,17 @@ test('when the arrow asks for a story again, a finished book opens to be read, o
 })
 
 /** A child who has met these patterns and read these stories, in the treehouse. */
-async function inTheTreehouse(page: Page, patterns: string[], stories: string[]) {
-  await page.addInitScript(({ patterns, stories }) => {
+async function inTheTreehouse(page: Page, patterns: string[], stories: string[], { rememberedOn = '2026-01-01', grades = ['K', '1', '2'] } = {}) {
+  await page.addInitScript(({ patterns, stories, rememberedOn, grades }) => {
     if (localStorage.getItem('storywood')) return
     const day = '2026-01-01'
-    const met = { metOn: day, metBy: 'lesson', finishedOn: day, steps: 1, gapFrom: day, passedCheck: true, wantsPractice: false, readings: [], misreadings: 0 }
+    const met = { metOn: day, metBy: 'lesson', finishedOn: day, steps: 1, gapFrom: rememberedOn, passedCheck: true, wantsPractice: false, readings: [], misreadings: 0 }
     const record = {
       patterns: Object.fromEntries(patterns.map((id) => [id, met])), sentences: {}, bookmarks: {}, trickyWords: {},
       stories: Object.fromEntries(stories.map((id) => [id, { finishedOn: day, lastReadOn: day }])),
     }
-    localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children: [{ id: 'x', name: 'Ada', addedOn: day, record }], current: 'x' }))
-  }, { patterns, stories })
+    localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children: [{ id: 'x', name: 'Ada', addedOn: day, grades, record }], current: 'x' }))
+  }, { patterns, stories, rememberedOn, grades })
   await page.goto('/#/treehouse')
 }
 const firstSix = ['short-a', 'short-vowels', 'sh', 'a_e', 'o_e', 'ou']
@@ -486,8 +486,9 @@ test('a new reader finds a first story after the first lesson, and one who reads
 })
 
 /** Reads The Cake, tapping these pictures for its questions, up to the end. */
-async function readTheCake(page: Page, start: string, answers: string[]) {
-  await inTheTreehouse(page, firstSix, [])
+async function readTheCake(page: Page, start: string, answers: string[], grades?: string[]) {
+  // Remembered today, so no check is due that a listener's mark could stand in for.
+  await inTheTreehouse(page, firstSix, [], { rememberedOn: new Date().toLocaleDateString('en-CA'), grades })
   await page.goto('/#/story/the-cake')
   await page.getByRole('button', { name: start }).click()
   const finished = page.getByRole('button', { name: 'I read it!' })
@@ -500,20 +501,21 @@ async function readTheCake(page: Page, start: string, answers: string[]) {
 const missingAll = ['fox', 'pig', 'Next', 'bed', 'dish', 'Next', 'cat', 'hen', 'Next']
 const goodToPractice = (page: Page) => page.locator('.children section', { has: page.getByRole('heading', { name: 'Good to practice' }) }).getByRole('listitem')
 
-test('missing the questions after a story brings two of its lessons back, and the arrow leads there', async ({ page }) => {
+test('missing the questions after a story brings two of its patterns back, and the arrow leads there', async ({ page }) => {
   await giveVoice(page)
   await readTheCake(page, 'Read by myself', missingAll)
   await tap(page, 'To the treehouse')
   // Still on the shelf: nothing earned is taken away.
   await expect(booksUnder(page, 'My shelf')).toHaveText(['The Cake'])
-  // The Cake uses four patterns, and all were remembered as often and left alone as long.
+  // The Cake uses four patterns, all remembered as often, so the two that were taught last.
   const wanted = Object.entries((await recordOf(page)).patterns as Record<string, { wantsPractice: boolean }>).filter(([, one]) => one.wantsPractice)
-  expect(wanted.map(([id]) => id)).toEqual(['short-a', 'short-vowels'])
+  expect(wanted.map(([id]) => id)).toEqual(['sh', 'a_e'])
   await page.goto('/#/grown-ups')
-  await expect(goodToPractice(page)).toHaveText(['a hat', 'e i o u bug'])
-  await page.goto('/#/clearing/short-vowels')
-  const nest = page.getByRole('button', { name: 'Short a.' })
-  // The arrow is above the nest, and not beside the way out.
+  await expect(goodToPractice(page)).toHaveText(['sh ship', 'a_e cake'])
+  await page.goto('/#/clearing/two-letters-one-sound')
+  const nest = page.getByRole('button', { name: 's and h together.' })
+  // The arrow is above the nest. The way out is in the same corner, so it must not be beside that.
+  await expect(page.locator('.pointer')).not.toHaveClass(/pointer-by-way-out/)
   await expect.poll(async () => {
     const [arrow, at] = await Promise.all([page.getByTestId('pointer').boundingBox(), nest.boundingBox()])
     return Math.abs(arrow!.x + arrow!.width / 2 - at!.x - at!.width / 2) < at!.width / 2
@@ -522,15 +524,23 @@ test('missing the questions after a story brings two of its lessons back, and th
   await nest.click()
   await arrived(page)
   await nest.click()
-  await expect(page).toHaveURL(/pattern\/short-a$/)
+  await expect(page).toHaveURL(/pattern\/sh$/)
 })
 
-test('a listener who says the story was smooth keeps its lessons from coming back', async ({ page }) => {
+test('a listener who says the story was smooth keeps its patterns from coming back', async ({ page }) => {
   await giveVoice(page)
   await readTheCake(page, 'I found someone', missingAll)
-  await expect.poll(async () => (await recordOf(page)).patterns['short-a'].wantsPractice).toBe(true)
+  await expect.poll(async () => (await recordOf(page)).patterns.sh.wantsPractice).toBe(true)
   await tap(page, 'Smoothly')
   await page.goto('/#/grown-ups')
   await expect(page.getByRole('heading', { name: 'Still learning' })).toBeVisible()
   await expect(goodToPractice(page)).toHaveCount(0)
+})
+
+test('missing the questions brings back only patterns that show', async ({ page }) => {
+  await giveVoice(page)
+  // With K off, sh has no nest.
+  await readTheCake(page, 'Read by myself', missingAll, ['1', '2'])
+  const { patterns } = await recordOf(page)
+  expect(Object.keys(patterns).filter((id) => patterns[id].wantsPractice)).toEqual(['a_e'])
 })

@@ -2,7 +2,7 @@ import type { Route } from '../../app/route'
 import type { Grade } from '../../content/types'
 import { patternsIn } from '../../content/spellings'
 import { stories } from '../../content/stories'
-import { readinessOf, shelfOf, type StoryId } from '../../record'
+import { readinessOf, shelfOf, type PatternId, type StoryId } from '../../record'
 import { wordComingBack } from '../questions/ComeBack'
 import type { ActivityProps } from '../types'
 import { answersOf, type StorySession } from './session'
@@ -16,6 +16,8 @@ interface Props extends ActivityProps {
   wordsMade: number
   /** The stories the child can read alone and has not read, in the order to offer them. */
   toRead: readonly StoryId[]
+  /** The patterns whose nests show. Only these can come back for practice. */
+  showing: readonly PatternId[]
   /** The grades "More stories" lists. Undefined lists every grade. */
   grades: readonly Grade[] | undefined
   onGrades: (grades: readonly Grade[] | undefined) => void
@@ -25,7 +27,7 @@ interface Props extends ActivityProps {
 }
 
 /** The treehouse, and whichever story the child has open. */
-export function Stories({ record, report, onLeave, storyId, wordsMade, toRead, grades, onGrades, readAgain, go }: Props) {
+export function Stories({ record, report, onLeave, storyId, wordsMade, toRead, showing, grades, onGrades, readAgain, go }: Props) {
   const story = stories.find(({ id }) => id === storyId)
 
   if (!story) {
@@ -66,6 +68,7 @@ export function Stories({ record, report, onLeave, storyId, wordsMade, toRead, g
           story: story.id,
           answers: answersOf(session),
           helped: helped(session),
+          showing,
           // Someone listening to a story that is ready may only listen, and can say how it went. For one that is not
           // ready, the child was asked to find a grown-up to read it with.
           withGrownUp: !ready && session.readingTo === 'someone',

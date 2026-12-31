@@ -12,12 +12,11 @@ import {
   isResting,
   isTrickyWordDue,
   lastMixOn,
-  lastTouched,
   own,
   STEPS_TO_KNOWN,
   trickyWordRecord,
+  type PatternRecord,
   type ReadingRecord,
-  type Touched,
 } from './record'
 
 /** The pointer offers no more checks than this in a day. The rest wait, and a child can still choose them. */
@@ -356,6 +355,11 @@ function isNextToRead(record: ReadingRecord, sentence: SentenceEntry, today: Day
   const read = own(record.sentences, sentence.id)
   return !read?.rightOn && read?.lastReadOn !== today && readinessOf(record, sentence).ready
 }
+
+type Touched = Pick<PatternRecord, 'metOn' | 'practicedOn' | 'checkedOn' | 'mixedOn'>
+
+/** The last day the child worked on a pattern. Reading does not count. */
+const lastTouched = ({ metOn, practicedOn = '', checkedOn = '', mixedOn = '' }: Touched): Day => [metOn, practicedOn, checkedOn, mixedOn].sort().at(-1)!
 
 function longestLeft<T extends Touched>(patterns: readonly T[]): T[] {
   return [...patterns].sort((a, b) => compare(lastTouched(a), lastTouched(b)))
