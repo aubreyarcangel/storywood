@@ -565,7 +565,7 @@
     {
       "id": "ture-7",
       "approval": "approved",
-      "text": "The fox and the owl went on an adventure.",
+      "text": "The fox and the owl had an adventure.",
       "pattern": "ture",
       "patternWords": [
         "adventure"
@@ -574,7 +574,6 @@
         "short-a",
         "short-vowels",
         "ou",
-        "end-blends",
         "rabbit",
         "beats",
         "ture"
@@ -585,7 +584,7 @@
       ],
       "picture": {
         "kind": "drawn",
-        "id": "fox-and-owl-went-on-adventure"
+        "id": "fox-and-owl-had-adventure"
       },
       "wrong": [
         {
@@ -593,7 +592,7 @@
           "to": "bunny",
           "picture": {
             "kind": "drawn",
-            "id": "bunny-and-owl-went-on-adventure"
+            "id": "bunny-and-owl-had-adventure"
           }
         },
         {
@@ -601,15 +600,15 @@
           "to": "hen",
           "picture": {
             "kind": "drawn",
-            "id": "fox-and-hen-went-on-adventure"
+            "id": "fox-and-hen-had-adventure"
           }
         },
         {
           "from": "adventure",
-          "to": "airplane",
+          "to": "apple",
           "picture": {
             "kind": "drawn",
-            "id": "fox-and-owl-went-on-airplane"
+            "id": "fox-and-owl-had-apple"
           }
         }
       ]
