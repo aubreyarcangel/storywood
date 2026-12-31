@@ -136,7 +136,7 @@
       ]
     },
     {
-      "text": "It is hard to make a trunk work at first. A baby elephant has to try and try. It may hold its trunk in its mouth, like a baby with its thumb!",
+      "text": "It is hard to make a trunk work at first. A baby elephant has to try and try. It may even hold its trunk in its mouth!",
       "picture": "A small baby elephant with no tusks stands close beside its mother with the tip of its own short trunk in its mouth",
       "facts": [
         {
@@ -184,7 +184,7 @@
       ]
     },
     {
-      "ask": "What may a baby elephant hold in its mouth, like a thumb?",
+      "ask": "What may a baby elephant hold in its mouth?",
       "answer": "trunk",
       "wrong": [
         "ear",
