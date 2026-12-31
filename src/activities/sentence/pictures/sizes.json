@@ -2723,6 +2723,478 @@
     "width": 560,
     "height": 560
   },
+  "train-in-tunnel": {
+    "width": 560,
+    "height": 560
+  },
+  "bus-in-tunnel": {
+    "width": 560,
+    "height": 560
+  },
+  "train-in-barn": {
+    "width": 560,
+    "height": 560
+  },
+  "train-in-field": {
+    "width": 560,
+    "height": 560
+  },
+  "squirrel-has-nut": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-has-nut": {
+    "width": 560,
+    "height": 560
+  },
+  "squirrel-has-bagel": {
+    "width": 560,
+    "height": 560
+  },
+  "squirrel-has-bell": {
+    "width": 560,
+    "height": 560
+  },
+  "seal-has-blue-towel": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-has-blue-towel": {
+    "width": 560,
+    "height": 560
+  },
+  "seal-has-red-towel": {
+    "width": 560,
+    "height": 560
+  },
+  "seal-has-blue-hat": {
+    "width": 560,
+    "height": 560
+  },
+  "petal-on-pigs-nose": {
+    "width": 560,
+    "height": 560
+  },
+  "bug-on-pigs-nose": {
+    "width": 560,
+    "height": 560
+  },
+  "petal-on-goats-nose": {
+    "width": 560,
+    "height": 560
+  },
+  "petal-on-pigs-back": {
+    "width": 560,
+    "height": 560
+  },
+  "bagel-on-plate": {
+    "width": 560,
+    "height": 560
+  },
+  "egg-on-plate": {
+    "width": 560,
+    "height": 560
+  },
+  "bagel-on-book": {
+    "width": 560,
+    "height": 560
+  },
+  "bagel-under-plate": {
+    "width": 560,
+    "height": 560
+  },
+  "camel-has-bagel": {
+    "width": 560,
+    "height": 560
+  },
+  "tiger-has-bagel": {
+    "width": 560,
+    "height": 560
+  },
+  "camel-has-bell": {
+    "width": 560,
+    "height": 560
+  },
+  "camel-has-book": {
+    "width": 560,
+    "height": 560
+  },
+  "sandals-under-bench": {
+    "width": 560,
+    "height": 560
+  },
+  "mittens-under-bench": {
+    "width": 560,
+    "height": 560
+  },
+  "sandals-on-bench": {
+    "width": 560,
+    "height": 560
+  },
+  "sandals-under-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "pretzel-in-bag": {
+    "width": 560,
+    "height": 560
+  },
+  "pencil-in-bag": {
+    "width": 560,
+    "height": 560
+  },
+  "pretzel-in-box": {
+    "width": 560,
+    "height": 560
+  },
+  "pretzel-on-bag": {
+    "width": 560,
+    "height": 560
+  },
+  "six-animals-on-bus": {
+    "width": 560,
+    "height": 560
+  },
+  "three-animals-on-bus": {
+    "width": 560,
+    "height": 560
+  },
+  "six-apples-on-bus": {
+    "width": 560,
+    "height": 560
+  },
+  "six-animals-on-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "jar-has-red-label": {
+    "width": 560,
+    "height": 560
+  },
+  "box-has-red-label": {
+    "width": 560,
+    "height": 560
+  },
+  "jar-has-blue-label": {
+    "width": 560,
+    "height": 560
+  },
+  "jar-has-red-lid": {
+    "width": 560,
+    "height": 560
+  },
+  "picture-on-wall": {
+    "width": 560,
+    "height": 560
+  },
+  "picture-on-floor": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-in-pasture": {
+    "width": 560,
+    "height": 560
+  },
+  "horse-in-pasture": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-in-tunnel": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-in-wagon": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-painted-picture-at-beach": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-painted-picture-at-beach": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-painted-boat-at-beach": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-painted-picture-at-school": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-can-stir-mixture": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-can-stir-mixture": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-can-smell-mixture": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-can-stir-juice": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-made-sculpture-of-whale": {
+    "width": 560,
+    "height": 560
+  },
+  "moose-made-sculpture-of-whale": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-made-sculpture-of-camel": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-made-picture-of-whale": {
+    "width": 560,
+    "height": 560
+  },
+  "little-creature-in-shell": {
+    "width": 560,
+    "height": 560
+  },
+  "little-bell-in-shell": {
+    "width": 560,
+    "height": 560
+  },
+  "little-creature-in-boot": {
+    "width": 560,
+    "height": 560
+  },
+  "little-creature-on-shell": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-and-owl-went-on-adventure": {
+    "width": 560,
+    "height": 560
+  },
+  "bunny-and-owl-went-on-adventure": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-and-hen-went-on-adventure": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-and-owl-went-on-airplane": {
+    "width": 560,
+    "height": 560
+  },
+  "furniture-in-truck": {
+    "width": 560,
+    "height": 560
+  },
+  "fruit-in-truck": {
+    "width": 560,
+    "height": 560
+  },
+  "furniture-in-barn": {
+    "width": 560,
+    "height": 560
+  },
+  "furniture-in-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "pasture-full-of-sheep": {
+    "width": 560,
+    "height": 560
+  },
+  "bus-full-of-sheep": {
+    "width": 560,
+    "height": 560
+  },
+  "pasture-full-of-birds": {
+    "width": 560,
+    "height": 560
+  },
+  "boat-full-of-sheep": {
+    "width": 560,
+    "height": 560
+  },
+  "sculpture-by-lake": {
+    "width": 560,
+    "height": 560
+  },
+  "swan-by-lake": {
+    "width": 560,
+    "height": 560
+  },
+  "sculpture-by-barn": {
+    "width": 560,
+    "height": 560
+  },
+  "sculpture-by-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "treasure-in-chest": {
+    "width": 560,
+    "height": 560
+  },
+  "apple-in-chest": {
+    "width": 560,
+    "height": 560
+  },
+  "treasure-in-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "treasure-on-chest": {
+    "width": 560,
+    "height": 560
+  },
+  "television-on-desk": {
+    "width": 560,
+    "height": 560
+  },
+  "radio-on-desk": {
+    "width": 560,
+    "height": 560
+  },
+  "television-on-floor": {
+    "width": 560,
+    "height": 560
+  },
+  "television-under-desk": {
+    "width": 560,
+    "height": 560
+  },
+  "snail-can-measure-leaf": {
+    "width": 560,
+    "height": 560
+  },
+  "ladybug-can-measure-leaf": {
+    "width": 560,
+    "height": 560
+  },
+  "snail-can-paint-leaf": {
+    "width": 560,
+    "height": 560
+  },
+  "snail-can-measure-stick": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-found-treasure-in-sand": {
+    "width": 560,
+    "height": 560
+  },
+  "crab-found-treasure-in-sand": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-found-shells-in-sand": {
+    "width": 560,
+    "height": 560
+  },
+  "pig-found-treasure-in-snow": {
+    "width": 560,
+    "height": 560
+  },
+  "robot-and-cat-watch-television": {
+    "width": 560,
+    "height": 560
+  },
+  "rabbit-and-cat-watch-television": {
+    "width": 560,
+    "height": 560
+  },
+  "robot-and-dog-watch-television": {
+    "width": 560,
+    "height": 560
+  },
+  "robot-and-cat-watch-fish": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-has-treasure-map": {
+    "width": 560,
+    "height": 560
+  },
+  "goose-has-treasure-map": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-has-treasure-chest": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-has-weather-map": {
+    "width": 560,
+    "height": 560
+  },
+  "baker-can-measure-milk": {
+    "width": 560,
+    "height": 560
+  },
+  "baker-can-drink-milk": {
+    "width": 560,
+    "height": 560
+  },
+  "baker-can-measure-rope": {
+    "width": 560,
+    "height": 560
+  },
+  "farmer-can-measure-milk": {
+    "width": 560,
+    "height": 560
+  },
+  "sheep-measured-door": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-measured-door": {
+    "width": 560,
+    "height": 560
+  },
+  "sheep-painted-door": {
+    "width": 560,
+    "height": 560
+  },
+  "sheep-measured-bed": {
+    "width": 560,
+    "height": 560
+  },
+  "treasure-under-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "banana-under-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "treasure-in-tree": {
+    "width": 560,
+    "height": 560
+  },
+  "treasure-under-bridge": {
+    "width": 560,
+    "height": 560
+  },
+  "kitten-measured-giraffe": {
+    "width": 560,
+    "height": 560
+  },
+  "puppy-measured-giraffe": {
+    "width": 560,
+    "height": 560
+  },
+  "kitten-measured-lion": {
+    "width": 560,
+    "height": 560
+  },
+  "kitten-hugged-giraffe": {
+    "width": 560,
+    "height": 560
+  },
   "duck-can-smell-rose": {
     "width": 560,
     "height": 560
