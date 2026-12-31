@@ -724,7 +724,7 @@ function settleBroughtBack(record: ReadingRecord, id: StoryId, mark: ReadingMark
     const before = own(patterns, one)
     if (!before) continue
     const { broughtBackOn: _day, ...pattern } = before
-    patterns[one] = mark === 'smooth' ? { ...pattern, wantsPractice: false } : { ...pattern, wantsPractice: true, broughtBackOn: today }
+    patterns[one] = mark === 'smooth' ? { ...pattern, wantsPractice: false, misreadings: 0 } : { ...pattern, wantsPractice: true, broughtBackOn: today }
   }
   return { ...record, patterns }
 }

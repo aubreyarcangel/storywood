@@ -230,6 +230,11 @@ describe('credit from reading', () => {
         expect(wanted(missedThen('some-help'))).toEqual([A, 'short-vowels'])
       })
 
+      it('forgets the misses when it was smooth, also of a word tapped to hear', () => {
+        const tapped = play([[3, { type: 'story finished', story: 'early', answers: answers(0, 3), helped: [A] }], [3, { type: 'reading marked', story: 'early', mark: 'smooth', helped: [A] }]], fresh)
+        expect(wanted(play([[3, sentence('short-a-1', 'missed')]], tapped))).toEqual([])
+      })
+
       it('can tap another mark, and the last one decides', () => {
         expect(wanted(missedThen('smooth', 'lots-of-help'))).toEqual([A, 'short-vowels'])
         expect(wanted(missedThen('smooth', 'some-help', 'smooth'))).toEqual([])
