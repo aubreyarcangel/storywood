@@ -1,6 +1,7 @@
 {
   "id": "our_or",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 83,
   "grade": "2",
   "label": "four door",
@@ -30,7 +31,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "door",
@@ -104,7 +105,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "door",
@@ -225,7 +226,7 @@
   "sentences": [
     {
       "id": "our_or-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog is at the door.",
       "pattern": "our_or",
       "patternWords": [
@@ -274,7 +275,7 @@
     },
     {
       "id": "our_or-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cat is on the floor.",
       "pattern": "our_or",
       "patternWords": [
@@ -323,7 +324,7 @@
     },
     {
       "id": "our_or-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "Four ducks are on the pond.",
       "pattern": "our_or",
       "patternWords": [
@@ -373,7 +374,7 @@
     },
     {
       "id": "our_or-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The elephant can pour the juice.",
       "pattern": "our_or",
       "patternWords": [
@@ -424,7 +425,7 @@
     },
     {
       "id": "our_or-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The warm bread is on the table.",
       "pattern": "our_or",
       "patternWords": [
@@ -475,7 +476,7 @@
     },
     {
       "id": "our_or-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The doorbell is red.",
       "pattern": "our_or",
       "patternWords": [
@@ -524,7 +525,7 @@
     },
     {
       "id": "our_or-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goat and the fox play on the court.",
       "pattern": "our_or",
       "patternWords": [
@@ -574,7 +575,7 @@
     },
     {
       "id": "our_or-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has fourteen shells.",
       "pattern": "our_or",
       "patternWords": [
@@ -626,7 +627,7 @@
     },
     {
       "id": "our_or-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mouse can sweep the floor.",
       "pattern": "our_or",
       "patternWords": [
@@ -675,7 +676,7 @@
     },
     {
       "id": "our_or-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mouse rang the doorbell.",
       "pattern": "our_or",
       "patternWords": [

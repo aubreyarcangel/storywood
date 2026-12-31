@@ -1,6 +1,7 @@
 {
   "id": "ea_e",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 80,
   "grade": "2",
   "label": "bread",
@@ -26,7 +27,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "bread",
@@ -91,7 +92,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "bread",
@@ -217,7 +218,7 @@
   "sentences": [
     {
       "id": "ea_e-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bread is in the basket.",
       "pattern": "ea_e",
       "patternWords": [
@@ -267,7 +268,7 @@
     },
     {
       "id": "ea_e-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The feather is on the dog's head.",
       "pattern": "ea_e",
       "patternWords": [
@@ -319,7 +320,7 @@
     },
     {
       "id": "ea_e-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The sheep has a red sweater.",
       "pattern": "ea_e",
       "patternWords": [
@@ -372,7 +373,7 @@
     },
     {
       "id": "ea_e-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog made breakfast on the log.",
       "pattern": "ea_e",
       "patternWords": [
@@ -422,7 +423,7 @@
     },
     {
       "id": "ea_e-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The elephant can lift the heavy rock.",
       "pattern": "ea_e",
       "patternWords": [
@@ -474,7 +475,7 @@
     },
     {
       "id": "ea_e-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck can spread the jam.",
       "pattern": "ea_e",
       "patternWords": [
@@ -524,7 +525,7 @@
     },
     {
       "id": "ea_e-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cow is in the meadow.",
       "pattern": "ea_e",
       "patternWords": [
@@ -574,7 +575,7 @@
     },
     {
       "id": "ea_e-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has a feather and a bell.",
       "pattern": "ea_e",
       "patternWords": [
@@ -627,7 +628,7 @@
     },
     {
       "id": "ea_e-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fox has a hat on his head.",
       "pattern": "ea_e",
       "patternWords": [
@@ -677,7 +678,7 @@
     },
     {
       "id": "ea_e-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bird took the thread to the nest.",
       "pattern": "ea_e",
       "patternWords": [

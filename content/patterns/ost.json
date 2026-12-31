@@ -1,6 +1,7 @@
 {
   "id": "ost",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 84,
   "grade": "2",
   "label": "ost oll olt",
@@ -30,7 +31,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "most",
@@ -105,7 +106,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "colt",
@@ -163,10 +164,15 @@
         {
           "word": "jolt",
           "decoy": "f"
-        },
+        }
+      ]
+    },
+    {
+      "start": "cot",
+      "steps": [
         {
           "word": "colt",
-          "decoy": "n"
+          "decoy": "f"
         }
       ]
     },
@@ -244,7 +250,7 @@
   "sentences": [
     {
       "id": "ost-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The colt is in the barn.",
       "pattern": "ost",
       "patternWords": [
@@ -293,7 +299,7 @@
     },
     {
       "id": "ost-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog can roll in the grass.",
       "pattern": "ost",
       "patternWords": [
@@ -342,7 +348,7 @@
     },
     {
       "id": "ost-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hen has a roll of tape.",
       "pattern": "ost",
       "patternWords": [
@@ -393,7 +399,7 @@
     },
     {
       "id": "ost-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The poster is on the wall.",
       "pattern": "ost",
       "patternWords": [
@@ -444,7 +450,7 @@
     },
     {
       "id": "ost-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The puppy ate most of the pie.",
       "pattern": "ost",
       "patternWords": [
@@ -496,7 +502,7 @@
     },
     {
       "id": "ost-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck and the owl stroll by the lake.",
       "pattern": "ost",
       "patternWords": [
@@ -550,7 +556,7 @@
     },
     {
       "id": "ost-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The robot has a gold bolt.",
       "pattern": "ost",
       "patternWords": [
@@ -601,7 +607,7 @@
     },
     {
       "id": "ost-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The postcard is in the mailbox.",
       "pattern": "ost",
       "patternWords": [
@@ -652,7 +658,7 @@
     },
     {
       "id": "ost-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bird is on the post.",
       "pattern": "ost",
       "patternWords": [
@@ -701,7 +707,7 @@
     },
     {
       "id": "ost-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The colt and the lamb rolled down the hill.",
       "pattern": "ost",
       "patternWords": [

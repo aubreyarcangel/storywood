@@ -91,7 +91,7 @@ const rude = unscramble(`
   ones ovag pebgpu qrzbaf qrivyf snegf tbl tebva ahqrf cnagvrf cnagl crrq crrf cbbcf cbbf ehzc fynccre fgevccre
   gnef grngf gvgf jnat zbsb
   oernfg oernfgf crei creif ivetva ivetvaf dhvz dhvzf zvysf snc snccrq shtyl shtyvrf qvxf ovpu phyb phybf
-  yrjq gjrex funtf cbhs cbhsf cbba cbbaf qvx qvp`);
+  yrjq gjrex funtf cbhs cbhsf cbba cbbaf qvx qvp erpghz erpghzf crarf`);
 
 /**
  * Words that are racist, sexist or unkind to any group of people, moved along in the same way. The owner's rule
@@ -278,15 +278,16 @@ const notEvenHidden = withK(unscramble(`
   jrrq jrrqf ubr ubrf xhag yfq
   tbbx cnxv jbc fcvp snt xvxr puvax pbba jrgonpx fyhg fynt pyvg jnax gjng fuvg cvff cravf phag pbpx cevpx gvgf fzhg juber encr
   encrq encvfg phz phzf cbea obare qvyqb gubat ahqr ahqrf areq qbex qjrro gjrec qbcr zrgu incr urebva penpx fgno fgnof nohfr gjrex inqtr
-  fughc`));
+  srprf srpny obvax obax
+  fughc nahf crei creif gnvt gnvtf crarf encrf erpghz`));
 const notInTiles = [
   ...notEvenHidden, ...withK([...worst, ...rude, ...group]), ...drugs, ...secondMeaning,
   ...[nameToCall, ...['about drugs', 'a name to call someone', 'not for a child', 'royalty'].map((reason) => plain(negative[reason])), plain(leftOut.meat)]
     .flat().flatMap((word) => [word, `${word}s`]),
 ].filter((word) => word.length > 2);
 
-/** Gone from every tray, the word's own letters included: the owner's wish for the first, and *section* and *station* build the others. */
-const never = unscramble('qvpx vaprfg gnvag gnvagf');
+/** Gone from every tray, the word's own letters included: the owner's wish for the first, and *section*, *station* and *computer* build the others. */
+const never = unscramble('qvpx vaprfg gnvag gnvagf erpghz');
 
 /** A word nobody should find in a tray, if the tiles for a spelling word plainly build it: with the spare one in it, and two tiles or fewer left over. */
 export function plainlyBuilt(spare, tiles) {

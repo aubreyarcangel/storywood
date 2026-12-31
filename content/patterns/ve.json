@@ -1,6 +1,7 @@
 {
   "id": "ve",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 82,
   "grade": "2",
   "label": "-ve",
@@ -27,7 +28,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "give",
@@ -91,7 +92,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "have",
@@ -227,20 +228,20 @@
     {
       "word": "active",
       "tiles": [
-        "i",
-        "v",
-        "e",
         "a",
-        "c",
         "t",
-        "g"
+        "i",
+        "m",
+        "e",
+        "v",
+        "c"
       ]
     }
   ],
   "sentences": [
     {
       "id": "ve-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fox has a blue glove.",
       "pattern": "ve",
       "patternWords": [
@@ -291,7 +292,7 @@
     },
     {
       "id": "ve-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The robot can give the frog a gift.",
       "pattern": "ve",
       "patternWords": [
@@ -342,7 +343,7 @@
     },
     {
       "id": "ve-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mice live in the boot.",
       "pattern": "ve",
       "patternWords": [
@@ -391,7 +392,7 @@
     },
     {
       "id": "ve-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dove is on the roof.",
       "pattern": "ve",
       "patternWords": [
@@ -440,7 +441,7 @@
     },
     {
       "id": "ve-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "Twelve eggs are in the box.",
       "pattern": "ve",
       "patternWords": [
@@ -490,7 +491,7 @@
     },
     {
       "id": "ve-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kite is above the tree.",
       "pattern": "ve",
       "patternWords": [
@@ -542,7 +543,7 @@
     },
     {
       "id": "ve-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The duck can wash the gloves.",
       "pattern": "ve",
       "patternWords": [
@@ -595,7 +596,7 @@
     },
     {
       "id": "ve-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub and the lamb have a kite.",
       "pattern": "ve",
       "patternWords": [
@@ -646,7 +647,7 @@
     },
     {
       "id": "ve-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mouse is in the sleeve.",
       "pattern": "ve",
       "patternWords": [
@@ -696,7 +697,7 @@
     },
     {
       "id": "ve-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig can draw a curve.",
       "pattern": "ve",
       "patternWords": [

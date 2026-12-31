@@ -1,6 +1,6 @@
 {
   "approval": "approved",
-  "note": "For building a sentence from mixed-up word tiles. The voice says \"says\". A sentence is never built when it has a word from \"notWith\": some could be true of the picture in another order (the pig has a small hat, the small pig has a hat; the duck can play the drum loudly, the duck can loudly play the drum; the box is on the toy rug), and the others could be put in an unkind order (the cake ate the snake, the net has a dog, the cupcakes had pig at the party), and *they* is never the extra word, because they has a kite is not English. Nor is it built when a word from \"heavy\" could go on top of an animal (the truck is on the duck). \"otherOrders\" holds, by sentence, the other orders that are good English and true of the picture. The child is told they are right, and sees and hears the order they made. A sentence whose words could move has an entry even when no other order is right. every-built-sentence.md lists what can be built.",
+  "note": "For building a sentence from mixed-up word tiles. The voice says \"says\". A sentence is never built when it has a word from \"notWith\": some could be true of the picture in another order (the pig has a small hat, the small pig has a hat; the duck can play the drum loudly, the duck can loudly play the drum; the box is on the toy rug), and the others could be put in an unkind order (the cake ate the snake, the net has a dog, the cupcakes had pig at the party, the frog is on the bug's hat), and *they* is never the extra word, because they has a kite is not English. Nor is it built when a word from \"heavy\" could go on top of an animal (the truck is on the duck). \"alsoLiving\" holds animals that no piece shows. \"otherOrders\" holds, by sentence, the other orders that are good English and true of the picture. The child is told they are right, and sees and hears the order they made. A sentence whose words could move has an entry even when no other order is right. every-built-sentence.md lists what can be built.",
   "says": {
     "makeIt": "Make the sentence for this picture.",
     "lookAtPicture": "Look at the picture again."
@@ -10,20 +10,28 @@
     "wet", "red", "small", "tall", "long", "thin", "thick", "cute", "brown", "black", "white", "pink", "gray", "green", "quick",
     "big", "large", "tiny", "biggest", "smallest", "tallest", "spotless", "playful", "helpful", "restful", "peeled", "unpeeled",
     "toy", "loudly", "softly", "quietly", "quickly", "slowly",
+    "dog's", "cat's", "pig's", "hen's", "cub's", "frog's", "goat's", "owl's", "cow's", "sheep's", "rabbit's", "donkey's", "elephant's", "heavy",
     "cupcakes", "eat", "ate", "eating", "kick", "kicked", "kicking", "throw", "throwing", "net", "they", "there", "your"
   ],
   "heavy": [
     "house", "shed", "wall", "gate", "chest", "couch", "bench", "bed", "desk", "bunk", "trunk",
     "rock", "stone", "log", "block", "hill", "train", "truck", "bike", "sled", "slide",
-    "van", "bus", "car", "cart", "wagon", "tractor", "ship", "plane", "airplane", "barn", "stage", "stairs", "ladder", "hutch"
+    "van", "bus", "car", "cart", "wagon", "tractor", "helicopter", "piano", "television", "furniture", "sculpture", "ship", "plane", "airplane", "barn", "stage", "stairs", "ladder", "hutch", "post"
   ],
+  "alsoLiving": ["monkey", "dove", "colt", "alligator", "caterpillar", "butterfly", "ladybug", "lion", "koala", "kangaroo", "hippo", "octopus", "squirrel", "walrus", "chicks", "creature", "animals"],
   "otherOrders": {
-    "The frog made breakfast on the log.": ["The frog on the log made breakfast."],
     "The frog can touch the cloud.": ["The cloud can touch the frog."],
     "The warm bread is on the table.": ["The bread on the table is warm.", "The bread is warm on the table.", "The bread is on the warm table."],
-    "The dog can roll in the grass.": ["The dog in the grass can roll."],
     "The giant strawberry is on the wagon.": ["The strawberry on the wagon is giant.", "The strawberry is giant on the wagon."],
-    "The pig found treasure in the sand.": ["The pig in the sand found treasure."],
+    "The pig has a jar of honey.": [],
+    "The fox has a blue glove.": [],
+    "The pig has fourteen shells.": [],
+    "The hen has a roll of tape.": [],
+    "The robot has a gold bolt.": [],
+    "The seal has a blue towel.": [],
+    "The little creature is in the shell.": ["The creature is in the little shell.", "The creature in the shell is little.", "The creature is little in the shell."],
+    "The sculpture is by the lake.": ["The lake is by the sculpture."],
+    "The mouse has the treasure map.": [],
     "The unzipped bag is on the bench.": ["The bag is unzipped on the bench.", "The bag on the bench is unzipped.", "The bag is on the bench unzipped."],
     "The unlocked chest is in the cave.": ["The chest is unlocked in the cave.", "The chest in the cave is unlocked.", "The chest is in the cave unlocked."],
     "The unwrapped gift is on the bed.": ["The gift is unwrapped on the bed.", "The gift on the bed is unwrapped.", "The gift is on the bed unwrapped."],

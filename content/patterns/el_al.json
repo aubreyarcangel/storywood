@@ -1,6 +1,7 @@
 {
   "id": "el_al",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 87,
   "grade": "2",
   "label": "-el -al",
@@ -28,7 +29,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "pet",
@@ -96,7 +97,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "towel",
@@ -225,12 +226,24 @@
         "b",
         "k"
       ]
+    },
+    {
+      "word": "travel",
+      "tiles": [
+        "l",
+        "a",
+        "v",
+        "n",
+        "e",
+        "r",
+        "t"
+      ]
     }
   ],
   "sentences": [
     {
       "id": "el_al-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The train is in the tunnel.",
       "pattern": "el_al",
       "patternWords": [
@@ -280,7 +293,7 @@
     },
     {
       "id": "el_al-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The squirrel has a nut.",
       "pattern": "el_al",
       "patternWords": [
@@ -330,7 +343,7 @@
     },
     {
       "id": "el_al-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The seal has a blue towel.",
       "pattern": "el_al",
       "patternWords": [
@@ -382,7 +395,7 @@
     },
     {
       "id": "el_al-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The petal is on the pig's nose.",
       "pattern": "el_al",
       "patternWords": [
@@ -432,7 +445,7 @@
     },
     {
       "id": "el_al-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bagel is on the plate.",
       "pattern": "el_al",
       "patternWords": [
@@ -482,7 +495,7 @@
     },
     {
       "id": "el_al-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The camel has a bagel.",
       "pattern": "el_al",
       "patternWords": [
@@ -531,7 +544,7 @@
     },
     {
       "id": "el_al-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The sandals are under the bench.",
       "pattern": "el_al",
       "patternWords": [
@@ -583,7 +596,7 @@
     },
     {
       "id": "el_al-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pretzel is in the bag.",
       "pattern": "el_al",
       "patternWords": [
@@ -633,7 +646,7 @@
     },
     {
       "id": "el_al-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "Six animals are on the bus.",
       "pattern": "el_al",
       "patternWords": [
@@ -683,7 +696,7 @@
     },
     {
       "id": "el_al-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The jar has a red label.",
       "pattern": "el_al",
       "patternWords": [

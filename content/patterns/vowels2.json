@@ -1,6 +1,7 @@
 {
   "id": "vowels2",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 86,
   "grade": "2",
   "label": "lion",
@@ -25,7 +26,7 @@
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "quit",
@@ -48,7 +49,7 @@
     "breakers": null
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Split between the two vowels.",
@@ -100,7 +101,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "lion",
@@ -215,7 +216,7 @@
   "sentences": [
     {
       "id": "vowels2-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The lion is on the rock.",
       "pattern": "vowels2",
       "patternWords": [
@@ -264,7 +265,7 @@
     },
     {
       "id": "vowels2-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The goose can play the piano.",
       "pattern": "vowels2",
       "patternWords": [
@@ -316,7 +317,7 @@
     },
     {
       "id": "vowels2-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The radio is on the shelf.",
       "pattern": "vowels2",
       "patternWords": [
@@ -367,7 +368,7 @@
     },
     {
       "id": "vowels2-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The giant strawberry is on the wagon.",
       "pattern": "vowels2",
       "patternWords": [
@@ -424,7 +425,7 @@
     },
     {
       "id": "vowels2-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dandelion is in the cup.",
       "pattern": "vowels2",
       "patternWords": [
@@ -474,7 +475,7 @@
     },
     {
       "id": "vowels2-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The lion has a red violin.",
       "pattern": "vowels2",
       "patternWords": [
@@ -525,7 +526,7 @@
     },
     {
       "id": "vowels2-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has an idea.",
       "pattern": "vowels2",
       "patternWords": [
@@ -575,7 +576,7 @@
     },
     {
       "id": "vowels2-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The koala made a video of the whale.",
       "pattern": "vowels2",
       "patternWords": [
@@ -629,7 +630,7 @@
     },
     {
       "id": "vowels2-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The lion and the mouse play a duet.",
       "pattern": "vowels2",
       "patternWords": [
@@ -682,7 +683,7 @@
     },
     {
       "id": "vowels2-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hen has a poem for the chicks.",
       "pattern": "vowels2",
       "patternWords": [

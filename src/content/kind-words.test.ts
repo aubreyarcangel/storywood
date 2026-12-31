@@ -107,6 +107,9 @@ it('the tiles of a spelling word do not plainly build one of the worst words', (
   // Nor may a word be spelled when its own letters build one of the worst, whatever the spare is.
   expect(plainlyBuilt('m', [...'sectionm'])).toBeTruthy()
   expect(plainlyBuilt('m', [...'stationm'])).toBeTruthy()
+  expect(plainlyBuilt('m', [...'computerm'])).toBeTruthy()
+  // Found by a reader in long words, with more than two tiles left over: each was offered once.
+  for (const [word, spare] of [['treasure', 'n'], ['picture', 'v'], ['active', 'g'], ['telescope', 'n'], ['telescope', 'f'], ['baking', 'o'], ['lunches', 'a']] as const) expect(plainlyBuilt(spare, [...word, spare]), word).toBeTruthy()
   // An apostrophe is not a tile left over.
   expect(plainlyBuilt('p', ['r', 'e', "'", 'a', 'n', 't', 'p'])).toBeTruthy()
   // Side by side, from either end, with any number left over.

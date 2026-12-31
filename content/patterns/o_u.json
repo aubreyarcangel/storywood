@@ -1,6 +1,7 @@
 {
   "id": "o_u",
-  "approval": "draft",
+  "approval": "approved",
+  "waitsFor": "pictures",
   "order": 81,
   "grade": "2",
   "label": "monkey",
@@ -20,14 +21,14 @@
     ],
     "words": [
       "monkey",
-      "other",
+      "month",
       "young"
     ]
   },
   "ruleBreakers": [],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "word": "monkey",
@@ -97,7 +98,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "month",
@@ -250,7 +251,7 @@
   "sentences": [
     {
       "id": "o_u-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The monkey is in the tree.",
       "pattern": "o_u",
       "patternWords": [
@@ -301,7 +302,7 @@
     },
     {
       "id": "o_u-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The pig has a jar of honey.",
       "pattern": "o_u",
       "patternWords": [
@@ -353,7 +354,7 @@
     },
     {
       "id": "o_u-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bread is in the oven.",
       "pattern": "o_u",
       "patternWords": [
@@ -403,7 +404,7 @@
     },
     {
       "id": "o_u-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The crab has a red shovel.",
       "pattern": "o_u",
       "patternWords": [
@@ -455,7 +456,7 @@
     },
     {
       "id": "o_u-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cub is in front of the tent.",
       "pattern": "o_u",
       "patternWords": [
@@ -505,7 +506,7 @@
     },
     {
       "id": "o_u-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The frog can touch the cloud.",
       "pattern": "o_u",
       "patternWords": [
@@ -555,7 +556,7 @@
     },
     {
       "id": "o_u-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The kitten and her brother ride a bike.",
       "pattern": "o_u",
       "patternWords": [
@@ -609,7 +610,7 @@
     },
     {
       "id": "o_u-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mouse has a wet sponge.",
       "pattern": "o_u",
       "patternWords": [
@@ -660,7 +661,7 @@
     },
     {
       "id": "o_u-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The young elephant can climb the hill.",
       "pattern": "o_u",
       "patternWords": [
@@ -713,7 +714,7 @@
     },
     {
       "id": "o_u-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fox can cover the chair.",
       "pattern": "o_u",
       "patternWords": [

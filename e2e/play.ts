@@ -72,7 +72,12 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
         if (!(await screen.locator('.comes-apart[data-made]').isVisible())) await expect(right).toBeVisible()
         await lookOnce('a long word missed')
       }
-      if (await right.isVisible()) await right.click()
+      // *Banana* comes apart in two places, one after the other. Once one is open, the next has the hint only after a miss.
+      const places = screen.locator('.split-place')
+      for (let left = await places.count(); (await right.isVisible()) && left > 0; left--) {
+        await right.click()
+        if (await screen.locator('.comes-apart[data-made]').isVisible()) break
+      }
       await expect.poll(spoken).toContain(`Yes! ${long}.`)
       await expect(screen.locator('.comes-apart[data-made]')).toHaveCount(0)
     } else if (await screen.locator('.lesson-words').isVisible()) {
