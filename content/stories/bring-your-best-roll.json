@@ -2,7 +2,6 @@
   "id": "bring-your-best-roll",
   "title": "Bring Your Best Roll",
   "approval": "approved",
-  "waitsFor": "pictures",
   "source": "New for Storywood.",
   "patterns": ["short-a", "short-vowels", "sh", "a_e", "ou", "ck", "ch", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "nk", "all", "s_end", "open", "ea", "ai", "ow", "ed_end", "y_eye", "old", "ar", "ore", "er", "y_ee", "joined", "oobook", "al", "ew", "soft_c", "rabbit", "tiger", "air", "ph", "un", "own", "ea_e", "o_u", "ve", "our_or", "ost"],
   "trickyWords": ["said", "your", "of", "a", "to", "and", "his", "they", "the", "one", "was", "were", "from"],

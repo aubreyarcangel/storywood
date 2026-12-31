@@ -12,7 +12,7 @@ import { sayLine } from '../../voice/speech'
 export function FillStep({ word, at, line, onDone }: LetterLesson['makes'][number] & { onDone: () => void }) {
   const [made, setMade] = useState(false)
   const board = useRef<HTMLDivElement>(null)
-  const { heard, unheard, ask } = usePrompt([sayLine(line)], made)
+  const { heard, unheard, ask, retry } = usePrompt([sayLine(line)], made)
   useReady(soundsOf(word))
   const { sounding, soundOut } = useSoundOut()
   const letter = word.text[at]!
@@ -45,7 +45,7 @@ export function FillStep({ word, at, line, onDone }: LetterLesson['makes'][numbe
         )}
       </div>
       <div className="tray">
-        <Tile letters={letter} ready={heard} hinted={heard && !made} gone={made} onChoose={() => void put()} />
+        <Tile letters={letter} ready={heard} retry={retry} hinted={heard && !made} gone={made} onChoose={() => void put()} />
       </div>
     </div>
   )

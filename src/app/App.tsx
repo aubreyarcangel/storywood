@@ -98,6 +98,7 @@ export function App() {
         readAgain={readAgain}
         wordsMade={wordsInBook(record)}
         toRead={storiesToRead(record, showing, today)}
+        showing={showing.patterns.map(({ id }) => id)}
         grades={child?.storyGrades}
         onGrades={saving.showStoryGrades}
         storyId={route.place === 'story' ? route.id : null}

@@ -22,10 +22,12 @@ export function SplitQuestion({ split: { word, sides, hint }, shown = false, onA
   const places = sides.slice(1).map(({ from }) => from)
   const [found, setFound] = useState<readonly number[]>([])
   const [misses, setMisses] = useState(0)
+  // Since the last place was found, so that help for one place is gone at the next.
+  const [missedHere, setMissedHere] = useState(false)
   const [justMissed, setJustMissed] = useState<number | null>(null)
   const apart = found.length === places.length
   const [sounding, setSounding] = useState<Half | null>(null)
-  const { heard, unheard, ask } = usePrompt([...(shown ? [sayLine(splittingLines.first)] : []), sayWord(word), sayLine(splittingLines.ask)], apart)
+  const { heard, unheard, ask, retry } = usePrompt([...(shown ? [sayLine(splittingLines.first)] : []), sayWord(word), sayLine(splittingLines.ask)], apart)
   useReady([...sides.flatMap(sayHalf), sayLine(line('yes', word)), sayLine(hint)])
 
   /** Lights each side as it is said. */
@@ -40,18 +42,21 @@ export function SplitQuestion({ split: { word, sides, hint }, shown = false, onA
   }
 
   async function choose(place: number) {
+    if (retry) return retry()
     if (!heard || apart) return
     // Whatever was lit belongs to help that this tap cuts short.
     setSounding(null)
     if (!places.includes(place)) {
       setJustMissed(place)
       setMisses(misses + 1)
+      setMissedHere(true)
       if (misses === 0) onAnswer?.('missed')
       if ((await say(sayLine(hint), sayLine(line('listen')))) === 'cut') return
       if ((await saySides()) !== 'cut') await say(sayWord(word))
       return
     }
     setJustMissed(null)
+    setMissedHere(false)
     setFound([...found, place])
     if (found.length + 1 < places.length) {
       await say(sayLine(splittingLines.ask))
@@ -93,7 +98,7 @@ export function SplitQuestion({ split: { word, sides, hint }, shown = false, onA
               <SplitPlace
                 bounced={at === justMissed ? misses : 0}
                 aria-label={`${word.text.slice(0, at)} ${word.text.slice(at)}`}
-                data-hinted={(at === next && heard && (shown || misses > 0)) || undefined}
+                data-hinted={(at === next && heard && (shown || missedHere)) || undefined}
                 onClick={() => void choose(at)}
               />
             )}

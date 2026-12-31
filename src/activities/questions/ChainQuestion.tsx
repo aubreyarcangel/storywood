@@ -37,7 +37,7 @@ function OneMove({ from, step, pattern, onAnswer, onSolved, onDone }: Props) {
   const [wrong, setWrong] = useState<readonly string[]>([])
   const board = useRef<HTMLDivElement>(null)
   const [made, setMade] = useState(false)
-  const { heard, unheard, ask } = usePrompt([sayLine(line('chainAsk', word))], made)
+  const { heard, unheard, ask, retry } = usePrompt([sayLine(line('chainAsk', word))], made)
   useReady([sayLine(line('yes', word)), sayLine(line('listen')), ...(decoy === null ? whyStays(pattern) : whyNotEver(pattern, [decoy])), ...soundsOf(word)])
 
   /** `choice` names the tile or place, so a wrong one can be shown. */
@@ -73,6 +73,7 @@ function OneMove({ from, step, pattern, onAnswer, onSolved, onDone }: Props) {
               <Tile
                 letters={letters}
                 ready={heard}
+                retry={retry}
                 comesOff
                 wrong={wrong.includes(String(place))}
                 hinted={wrong.length > 1 && place === at}
@@ -120,6 +121,7 @@ function OneMove({ from, step, pattern, onAnswer, onSolved, onDone }: Props) {
             key={tile}
             letters={tile}
             ready={heard}
+            retry={retry}
             gone={made && tile === letters}
             wrong={wrong.includes(tile)}
             hinted={wrong.length > 0 && !made && tile === letters}

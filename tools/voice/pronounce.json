@@ -128,6 +128,7 @@
     "beat/m-e": "mˈe"
   },
   "takes": {
+    "beat/l-uh": "after yes 0.75",
     "dog": {"ends": "This is a dog.", "speed": 0.8, "early": 0.0625},
     "spoons": "after yes",
     "Who had the map?": "after yes",

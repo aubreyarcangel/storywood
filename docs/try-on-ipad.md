@@ -10,6 +10,8 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 
 | Try this | It should | Last tried |
 |---|---|---|
+| In Safari, open a link straight to a lesson, or reload one, and drag the first letter onto its space without tapping anything before | The voice says what to do, and then the letter goes in. It never hangs there | Never |
+| In a lesson, call Siri while the voice asks for something, and close it. If the voice does not ask again by itself, tap a letter | The voice asks again, by itself or after that tap. Once it has finished, a tap counts | Never |
 | In the wood, in a lesson and in the treehouse, spread two fingers apart, and then double tap the background | Stay the same size every time | Never |
 | In the treehouse, put one finger on a book and slide up | Scroll, and open nothing | Never |
 | Spell a word by dragging the letters, not tapping | Each letter follows the finger. The right one lands, and a wrong one goes back | Never |
@@ -38,4 +40,8 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | Lock the iPad in the middle of a question, then unlock it | Ask the question again | 2026-12-23: works |
 | In the treehouse, open a book from the shelf, tap "Read it to me", and turn the page | Open at its first picture, read that page, and stop when the page turns | Never |
 | In the treehouse, scroll to More stories, turn 2nd off and then K, and tap a book under Ready for you | Change only the books under More stories. The buttons stay where they are, and the book opens | Never |
+| With a child added for trying, finish the lesson on *hat*, read *The Hat Ran* by yourself and tap a wrong picture first for every question. Then tap *To the treehouse* and go back to the wood | Go on kindly, put the book on the shelf, and then point the arrow at the lesson on *hat* | Never |
 | Read a story to the end | Show every picture, and a picture on every answer | 2026-12-23: pictures show |
+| Open the lesson on *banana*. When a long word comes, tap a wrong place, and then find both places | The right place lights up after the miss and goes dark once it is found. The next place stays dark until it is missed | Never |
+| In the lesson on *banana*, make *basketball* by dragging the letters, and listen to *umbrella* come apart: um, brel, la | The whole word stays on the screen, and each beat is clear | Never |
+| Open the lesson on *treasure* and play it to the end | Every *zher* and *zhun* is clear | Never |

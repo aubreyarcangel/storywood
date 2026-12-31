@@ -5,7 +5,7 @@ words to the end of second grade. Why 82, and what it asks of the app, is in `do
 12 more, 79 to 90, for a child who has finished those. Their words and sentences are approved and in `content/patterns/`. They go live together. The rest of what
 could follow is in issue 76, not approved.
 
-Patterns 1 to 78 are in `content/patterns/`, and `npm run drafts` says which are live. They keep their numbers. 2a to 2d come before 2, which mixes them, and are 1.2 to 1.8 in their files' `order`.
+Patterns 1 to 90 are in `content/patterns/`, and `npm run drafts` says which are live. They keep their numbers. 2a to 2d come before 2, which mixes them, and are 1.2 to 1.8 in their files' `order`.
 
 **The rule for a new one:** a lesson teaches one new thing, and has enough words to practice it. Spellings share a lesson only when the
 place in the word says which to use, when the move is the same, or when one is rare and has a partner with the same sound.

@@ -24,7 +24,7 @@ Everything a child reads or hears about words and sentences. `node content/check
   Word building in *y to i* is the one other exception: a wrong tile such as `ys` for *puppies* sounds right, because changing the y is the
   whole lesson, and the line after a miss says so. Its spelling trays keep the rule.
   `joinsWords` marks the pattern that puts two words together. It has no `graphemes`: the second word is its part.
-  `splitsWords` marks the two about beats: `rabbit` for a slash between two consonants, `tiger` for a slash beside one. They have no `graphemes` either: the last beat is their part.
+  `splitsWords` marks the four about beats: `rabbit` for a slash between two consonants, `tiger` for a slash beside one, `lion` for one between two vowels, and `banana` for two slashes or more. They have no `graphemes` either: the last beat is their part.
 - `grade` in a pattern is `K`, `1` or `2`, as `docs/pattern-order.md` lists it. `grade-lines.json` holds the buttons that choose grades.
 - `new-clearing-names.json` names the clearings that open after the first twelve patterns.
 - `word-meanings.json` holds what the voice says, once for each child, before the first sentence with a word they may know as something else, such as *kid*.

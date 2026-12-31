@@ -24,7 +24,7 @@ export function SqueezeQuestion({ squeezed, squeezing, onAnswer, onSolved, onDon
   // Two tries, or one where only the right letters are left after it.
   const helpAfter = Math.min(2, from[1].text.length - out.length)
   const board = useRef<HTMLDivElement>(null)
-  const { heard, unheard, ask } = usePrompt([...from.map(sayWord), sayLine(line('chainAsk', word))], made)
+  const { heard, unheard, ask, retry } = usePrompt([...from.map(sayWord), sayLine(line('chainAsk', word))], made)
   useReady([sayLine(line('yes', word)), sayLine(lessonLines.stays), sayLine(squeezing.hint), sayLine(squeezed.ask)])
 
   async function choose(place: number) {
@@ -45,7 +45,7 @@ export function SqueezeQuestion({ squeezed, squeezing, onAnswer, onSolved, onDon
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} disabled={made} />
-      <SqueezeBoard ref={board} squeezed={squeezed} made={made} wrong={wrong} heard={heard} hinted={wrong.length >= helpAfter} onChoose={(place) => void choose(place)} />
+      <SqueezeBoard ref={board} squeezed={squeezed} made={made} wrong={wrong} heard={heard} retry={retry} hinted={wrong.length >= helpAfter} onChoose={(place) => void choose(place)} />
       <div className="tray">
         <OffPlace holds={made ? squeezed.out : undefined} />
       </div>

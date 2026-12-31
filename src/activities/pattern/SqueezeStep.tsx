@@ -42,9 +42,9 @@ interface TurnProps {
 
 function SqueezeTurn({ squeezed, rule, onMade, onDone }: TurnProps) {
   const { word, from, outAt, ask } = squeezed
-  const [heard, setHeard] = useState(false)
   const [made, setMade] = useState(false)
   const [wrong, setWrong] = useState<readonly number[]>([])
+  const { heard, unheard, ask: hearAgain, retry } = usePrompt([...from.map(sayWord), sayLine(ask)], made)
   useReady([sayWord(word), sayLine(lessonLines.stays), ...rule.map(sayLine)])
 
   function choose(place: number) {
@@ -61,11 +61,11 @@ function SqueezeTurn({ squeezed, rule, onMade, onDone }: TurnProps) {
   return (
     <div className="question" data-teaches>
       {made ? (
-        <Says key="made" speech={[sayWord(word), ...rule.map(sayLine)]} onHeard={onDone} />
+        <Says speech={[sayWord(word), ...rule.map(sayLine)]} onHeard={onDone} />
       ) : (
-        <Says key="ask" speech={[...from.map(sayWord), sayLine(ask)]} answered={false} onHeard={() => setHeard(true)} />
+        <HearButton onHear={hearAgain} unheard={unheard} />
       )}
-      <SqueezeBoard squeezed={squeezed} made={made} wrong={wrong} heard={heard} hinted={heard} onChoose={choose} />
+      <SqueezeBoard squeezed={squeezed} made={made} wrong={wrong} heard={heard} retry={retry} hinted={heard} onChoose={choose} />
       <div className="tray">
         <OffPlace holds={made ? squeezed.out : undefined} room={squeezed.out} next={heard && !made} />
       </div>
@@ -73,9 +73,9 @@ function SqueezeTurn({ squeezed, rule, onMade, onDone }: TurnProps) {
   )
 }
 
-/** Says something as soon as it is there, and holds the button to hear it again. The board stays while what is said changes. */
-function Says({ speech, answered, onHeard }: { speech: readonly Speech[]; answered?: boolean; onHeard: () => void }) {
-  const { heard, unheard, ask } = usePrompt(speech, answered)
+/** Says something as soon as it is there, and holds the button to hear it again. */
+function Says({ speech, onHeard }: { speech: readonly Speech[]; onHeard: () => void }) {
+  const { heard, unheard, ask } = usePrompt(speech)
   useEffect(() => {
     if (heard) onHeard()
     // Once, when it has been heard. `onHeard` is new each time this renders.

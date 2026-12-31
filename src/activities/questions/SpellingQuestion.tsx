@@ -39,7 +39,7 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
   const onSecond = secondAt !== undefined && spelling.landed.length >= secondAt
   const half = halves?.[onSecond ? 1 : 0]
   const askHalf = half ? [sayLine(onSecond ? beatLines.next : beatLines.first), ...sayHalf(half)] : []
-  const { heard, unheard, ask, sayLater, dropLater } = usePrompt([sayLine(line('spellAsk', word))], spelled, undefined, askHalf)
+  const { heard, unheard, ask, retry, sayLater, dropLater } = usePrompt([sayLine(line('spellAsk', word))], spelled, undefined, askHalf)
   useReady([sayLine(line('yes', word)), sayLine(line('listen')), ...(halves ? [sayLine(beatLines.next), ...sayHalf(halves[1])] : []), ...(pattern ? whyNotEver(pattern, tiles) : []), ...soundsOf(word)])
 
   async function choose(tile: number) {
@@ -114,6 +114,7 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
             key={tile}
             letters={letter}
             ready={heard}
+            retry={retry}
             gone={spelling.landed.includes(tile)}
             bounced={tile === justMissed ? spelling.misses : 0}
             hinted={tile === litTile(spelling)}
