@@ -1,9 +1,9 @@
 # The pictures for the two stories in lessons 79 to 90
 
-Two cut-out sheets and ten pages for each of two stories, 22 images. Nineteen are finished and in `docs/art/stories/`. **Three are left to make: see "The three to make" below.** The owner has approved the words, which are in `content/stories/`.
+Two cut-out sheets and ten pages for each of two stories, 22 images. **All are finished and in `docs/art/stories/`: nothing is left to make.** The owner has approved the words, which are in `content/stories/`.
 This page has the list. How to work, the look, the rules, the checks and how to finish are in `docs/art/stories-13-to-30.md`, and hold here too, except for these:
 
-- Make only the three images under "The three to make". Every other image and list is finished, so leave their files alone. Where that page counts every list, count these three.
+- A run may make only the images named under "The three made again", and those are finished now. Every other image and list is finished, so leave their files alone. Where that page counts every list, count these three.
 - Start from the branch `claude/project-thread-u8lyyj`, take references and instructions from it, and open the draft pull request into it, wherever that page says `claude/project-thread-hkrwsv`.
 - Work on a new branch, `art/stories-79-to-90-again`, wherever that page says `art/stories-13-to-30`.
 - Commit after every image, but push only once, when all three are made or you near your image limit. Every push costs the owner a build.
@@ -20,7 +20,7 @@ Paths are inside `docs/art/`. From the second page of a story on, attach the fir
 
 The reference pictures are not to scale with each other. The elephant is the biggest, then the moose and the lion, then the colt. The rabbit, otter, beaver, duck and squirrel are small.
 
-## The three to make
+## The three made again
 
 Each was made once, with a mistake. What went wrong is said here, and the full description is in the lists below. The other pages of Bring Your Best Roll are finished. Use them as references, and do not make them again.
 
