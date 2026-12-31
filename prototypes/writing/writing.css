@@ -1,0 +1,52 @@
+.writing { position: relative; min-height: 100dvh; display: grid; place-items: center; padding: clamp(1rem, 3vw, 2rem); }
+.picking, .page-being-written, .book, .paper-view { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1.25rem, 4vh, 2.75rem); width: 100%; }
+.ask-sign { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; }
+.writing .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 38rem, 68dvh); max-width: none; }
+.writing .silly-picture { width: min(38dvh, 70vw); }
+
+/* The page's line: felt, with the words that are given and hollows for the ones the child writes. */
+.write-line {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.18em 0.3em;
+  max-width: 100%; padding: 0.35em 0.55em 0.4em; border-radius: var(--card-corner);
+  background: var(--felt); box-shadow: inset 0 0 0 3px var(--paper-line), var(--lift); color: var(--on-paper);
+  font-size: clamp(2.1rem, min(6.2vw, 9vh), 4.25rem); line-height: 1.25;
+}
+.write-line[data-made] { box-shadow: inset 0 0 0 5px var(--right-on-paper), var(--lift); }
+.write-line .sounded-word { min-height: var(--tap); }
+.given { color: var(--on-paper-soft); }
+.slots { display: flex; gap: 0.1em; }
+.slot, .gap, .line-word:empty, .dot:empty { height: 1.35em; border-radius: 0.16em; }
+.slot { display: grid; place-items: center; width: 0.95em; padding-bottom: 0.12em; background: var(--hollow); outline: 2px dashed var(--hollow-edge); outline-offset: -5px; }
+.slot[data-next] { background: var(--hollow-next); outline: 5px solid var(--lantern-bright); outline-offset: -5px; }
+.slot[data-filled] { background: var(--tile); outline: 0; color: var(--ink); }
+.gap, .line-word:empty { width: calc(var(--letters) * 0.8em); border-bottom: 4px solid var(--paper-line); border-radius: 0; }
+.line-word:empty[data-next] { border: 5px solid var(--lantern-bright); border-radius: 0.16em; background: var(--hollow-next); width: 1.7em; }
+.dot { min-width: 0.4em; margin-left: -0.3em; }
+.dot:empty { width: 0.7em; margin-left: 0; border: 5px solid var(--lantern-bright); background: var(--hollow-next); }
+.write-line .line-word:has(+ .dot:not(:empty)) .sounded-word { padding-right: 0; }
+
+.tray-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(1rem, 4vw, 2.5rem); min-height: 9rem; }
+.tray-row .tray { min-height: 0; }
+
+.book h1 { font-size: clamp(2rem, 5vw, 3rem); padding-inline: 1.2em; }
+.leaves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 1.5rem); width: min(100%, 44rem, 72dvh); }
+.leaf { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 0.4rem; aspect-ratio: 1.2; padding: 0.75rem; border: 0; border-radius: 1.25rem; background: var(--felt); box-shadow: inset 0 0 0 3px var(--paper-line), var(--lift); color: var(--on-paper); font-size: clamp(1.05rem, 2.7vw, 1.6rem); line-height: 1.25; }
+.leaf-picture { container-type: size; flex: 1; aspect-ratio: 1; border-radius: 0.9rem; background: var(--picture-card); }
+.leaf.is-empty { background: rgb(18 43 36 / 45%); box-shadow: none; border: 4px dashed var(--paper-line); }
+.book-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+
+/* The sheet is ink on white paper. */
+.sheet { display: flex; flex-direction: column; width: min(100%, 34rem, 66dvh); padding: 6% 8%; background: #fff; color: #111; box-shadow: var(--lift); aspect-ratio: 8.5 / 10.6; }
+.sheet-picture { container-type: size; align-self: center; width: 40%; aspect-ratio: 1; }
+.sheet p { margin: 0; }
+.sheet-sentence { text-align: center; font-size: clamp(1.3rem, 3.4vw, 2rem); }
+.sheet-ask { margin-top: 0.9em !important; font-size: clamp(0.9rem, 2vw, 1.1rem); font-weight: 700; }
+.handwriting { flex: 1; min-height: 1.6rem; margin-top: 0.7rem; margin-bottom: 0.35rem; border-block: 1.5px solid #555; display: grid; align-items: center; }
+.handwriting i { border-top: 1.5px dashed #999; }
+.leaf { font-size: clamp(0.95rem, 2.2vw, 1.4rem); }
+@media (max-width: 37.5rem) {
+  .tray-row { flex-direction: column; min-height: 11rem; gap: 0.9rem; }
+  .writing .tray { flex-wrap: nowrap; gap: 0.6rem; }
+  .writing .tile { min-width: 4.6rem; }
+  .writing .silly-picture { width: 28dvh; }
+}
