@@ -157,6 +157,7 @@ test('nothing can be taken out until the child has heard the question', async ({
   await arrived(page)
   await letter(page, 'n').click()
   await expect(page.locator('[data-wrong]')).toHaveCount(0)
+  await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
   await voice.silence(false)
   await letter(page, 'n').click()
   await expect.poll(voice.spoken).toContain("Make isn't.")
