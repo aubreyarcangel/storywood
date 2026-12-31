@@ -237,7 +237,9 @@ for (const p of patterns) {
     }
     expect(word.startsWith(between) && endings.includes(word.slice(between.length)), `${p.id}: ${between} and an ending on offer do not make ${word}`);
     expect(endings.length > 1 && !endings.includes(letter), `${p.id}: ${word} needs a wrong ending, and no ending that is its letter`);
-    expect(!wrongWith(between), `${p.id}: ${word} shows ${between} on the way (${wrongWith(between)})`);
+    // By ear too: what is left of *hike* reads as a name to call someone.
+    const onTheWay = wrongWith(between) ?? wrongWithTry(between, (one) => one in words);
+    expect(!onTheWay, `${p.id}: ${word} shows ${between} on the way (${onTheWay})`);
     // The tiles lie in any order. What stands in the finished word is there anyway, as the "gin" of *hugging*.
     const read = anyOrder([...(letter ? [letter] : []), ...endings]).map((row) => badInTiles('', '', row)).find((made) => made && !word.includes(made));
     expect(!read, `${p.id}: the tiles for ${word} can be read as ${read}`);

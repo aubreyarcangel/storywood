@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { watchCelebrations } from './celebrations'
 import { arrived } from './arrived'
@@ -983,10 +984,12 @@ test('the lesson makes hopping in two moves, and says what to do first to a chil
   ])
 })
 
+const dropE = JSON.parse(readFileSync('content/patterns/drop_e.json', 'utf8')) as { twoMoves: { words: object } }
+const [HELP, SMILE, SLEEP] = ['helping', 'smiling', 'sleeping'].map((word) => Object.keys(dropE.twoMoves.words).indexOf(word)) as [number, number, number]
 /** *Hope*, *help*, *smile* and *sleep*, whose e has to come off or has to stay. */
 async function openTakingE(page: Page) {
   const voice = await giveVoice(page)
-  await openAfter(page, 'drop_e', 1, undefined, [0, 18, 14, 20])
+  await openAfter(page, 'drop_e', 1, undefined, [0, HELP, SMILE, SLEEP])
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make hoping.')
   await arrived(page)
   return voice
@@ -1054,7 +1057,7 @@ test('the e of help stays, with the reason, and the ending goes on as it is', as
   await expect(board.getByRole('button', { name: 'e', exact: true })).toBeDisabled()
   await expect(page.locator('[data-off]')).toHaveText('')
   await expect(page.locator('.tile[data-hinted]')).toHaveText('ing')
-  await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual(['There is no magic e, so nothing goes away.', 'Listen.', '/h-e-l-p-i-ng/', 'helping'])
+  await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual(['There is no magic e at the end, so nothing goes away.', 'Listen.', '/h-e-l-p-i-ng/', 'helping'])
   await lookAt(page, 'help-missed')
   await button(page, 'ing').click()
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make smiling.')
@@ -1095,6 +1098,30 @@ test('the e can be dragged off and the ending dragged on, and an ending waits ov
   expect(await chainMisses(page, 'drop_e')).toBe(0)
 })
 
+test('the e taken off and the ending put on while the voice is still asking both count, in that order', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.addInitScript(() => Object.assign((window as unknown as { fakeVoice: object }).fakeVoice, { holding: true }))
+  await openAfter(page, 'drop_e', 1, undefined, [0, HELP, SMILE, SLEEP])
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make hoping.')
+  await arrived(page)
+  const board = page.locator('[data-two-moves]')
+  const e = board.getByRole('button', { name: 'e', exact: true })
+  for (const [what, to] of [[e, page.locator('[data-off]')], [button(page, 'ing'), board.locator('.slot:not(.print)')]] as const) {
+    const [from, onto] = [(await what.boundingBox())!, (await to.boundingBox())!]
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(onto.x + onto.width / 2, onto.y + onto.height / 2, { steps: 5 })
+    await page.mouse.up()
+    await expect(what).toHaveAttribute('data-waiting')
+  }
+  await expect(e).toHaveAttribute('data-waiting')
+  await lookAt(page, 'both-wait')
+  await voice.hold(false)
+  await expect.poll(voice.spoken).toContain('Yes! hoping.')
+  expect(await chainMisses(page, 'drop_e')).toBe(0)
+  expect(await voice.spoken()).not.toContain('First, take the magic e away.')
+})
+
 test('the lesson takes the e off ride, and shows a word where nothing goes away', async ({ page }) => {
   const voice = await giveVoice(page)
   await page.goto('/#/pattern/drop_e')
@@ -1116,12 +1143,12 @@ test('the lesson takes the e off ride, and shows a word where nothing goes away'
   await expect(lit).toHaveText('e')
   await lit.click()
   await lit.click()
-  await expect.poll(voice.spoken).toContain('There is no magic e, so nothing goes away. Just add i, n, g.')
+  await expect.poll(voice.spoken).toContain('There is no magic e at the end, so nothing goes away. Just add i, n, g.')
 })
 
 test('a word that loses its e, and what is under it, fit the screen in both moves', async ({ page }) => {
   const voice = await giveVoice(page)
-  await openAfter(page, 'drop_e', 1, undefined, [14, 20, 0, 18])
+  await openAfter(page, 'drop_e', 1, undefined, [SMILE, SLEEP, 0, HELP])
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make smiling.')
   await arrived(page)
   const board = page.locator('[data-two-moves]')

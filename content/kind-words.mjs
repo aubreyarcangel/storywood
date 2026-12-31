@@ -38,7 +38,7 @@ const negative = {
   'a name to call someone': `
     asses berk bimbo boor brats bratty brutes bums cad chav cheater chub chump clod coward creeps cretin crooks
     dimwit ditz dolts dopey dorks dorky dummy dunce dweeb fatso fink fools freaks geek geeky git goon grinch
-    grouch hags harlot hick hoes idiots jackass jerks jerky klutz kook kooky lamer liars loon losers lout meanie
+    grouch hags harlot hick hoes idiots jackass jock jocks jerks jerky klutz kook kooky lamer liars loon losers lout meanie
     morons nerds ninny nit nitwit noob numpty nutter nutty oaf patsy pests pillock plonker prat prig prude punk
     putz runt schmo simp slacker slags slob snitch snob sod stooge sucker swine tart thug tramps twerp twits
     weakling weirdo wimp wimpy wuss`,

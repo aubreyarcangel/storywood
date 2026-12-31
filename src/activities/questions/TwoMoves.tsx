@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type Ref } from 'react'
+import { useRef, useState, type CSSProperties, type Ref } from 'react'
 import type { TwoMoveWord } from '../../content/types'
 import { OffPlace } from '../../ui/OffPlace'
 import { Tile } from '../../ui/Tile'
@@ -28,6 +28,8 @@ interface Props {
 export function TwoMoves({ move, tiles, takes = false, heard, retry, shown = false, onMiss, onChanged, onMade, board }: Props) {
   // A word that does not change is ready for its ending from the start.
   const [changed, setChanged] = useState(!move.changes)
+  /** The same at once: a letter and an ending that both waited for the voice count one right after the other. */
+  const ready = useRef(changed)
   const [made, setMade] = useState(false)
   /** Counted again after the change, so that help with the first move does not go on into the second. */
   const [misses, setMisses] = useState(0)
@@ -39,11 +41,12 @@ export function TwoMoves({ move, tiles, takes = false, heard, retry, shown = fal
   /** `tile` is one from under the board, or the place of a letter on it. */
   function choose(tile: string | number) {
     if (!heard || made) return
-    const does = typeof tile === 'number' ? tryTaking(move, tile) : tryMove(move, changed, tile)
+    const does = typeof tile === 'number' ? tryTaking(move, tile) : tryMove(move, ready.current, tile)
     if (does === 'changes') {
       // What to do first is done, and would now ask for one more p.
       hush()
       onChanged?.()
+      ready.current = true
       setChanged(true)
       setMisses(0)
       setEarly(null)

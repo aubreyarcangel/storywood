@@ -24,8 +24,9 @@ interface Props {
 /** A finger that has moved this far, in pixels, is dragging and not tapping. */
 export const DRAG_STARTS_AT = 8
 
-/** Sends the waiting tile back to its place. Only one waits at a time, the last one dropped. */
-let sendBack: (() => void) | undefined
+/** Sends the waiting tile back to its place. Of those put on the board only one waits at a time, the last one dropped, and so it is with those taken off. One of each
+ *  can wait together: a child who takes the e off *hope* and puts *ing* on while the voice is talking has done both. */
+const sendBack: { on?: (() => void) | undefined; off?: (() => void) | undefined } = {}
 
 /** A wooden letter. A child can tap it, or drag it onto the element marked `data-drop`, or off it. */
 export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced = 0, hinted = false, gone = false, comesOff = false }: Props) {
@@ -35,6 +36,7 @@ export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced =
   const [offset, setOffset] = useState<Point | null>(null)
   const [waiting, setWaiting] = useState(false)
   const tile = useWobble(bounced)
+  const goes = comesOff ? 'off' : 'on'
 
   const goBack = useCallback(() => {
     from.current = null
@@ -51,7 +53,7 @@ export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced =
       onChoose()
     }
     return () => {
-      if (sendBack === goBack) sendBack = undefined
+      if (sendBack[goes] === goBack) sendBack[goes] = undefined
     }
     // Once, when it can count. `onChoose` is new each time this renders.
     // oxlint-disable-next-line react-hooks/exhaustive-deps
@@ -90,8 +92,8 @@ export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced =
     const moved = { x: held.offset.x + finger.x - held.finger.x, y: held.offset.y + finger.y - held.finger.y }
     const landed = whereItLands(event.currentTarget, finger, moved, comesOff)
     if (landed && !ready) {
-      if (sendBack !== goBack) sendBack?.()
-      sendBack = goBack
+      if (sendBack[goes] !== goBack) sendBack[goes]?.()
+      sendBack[goes] = goBack
       setOffset(landed)
       setWaiting(true)
       retry?.()

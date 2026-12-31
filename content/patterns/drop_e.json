@@ -146,7 +146,7 @@
   "twoMoves": {
     "approval": "draft",
     "first": "First, take the magic e away.",
-    "stays": "There is no magic e, so nothing goes away.",
+    "stays": "There is no magic e at the end, so nothing goes away.",
     "takes": true,
     "makes": [
       {
@@ -163,7 +163,7 @@
     "shown": {
       "from": "jump",
       "word": "jumping",
-      "put": "There is no magic e, so nothing goes away. Just add i, n, g."
+      "put": "There is no magic e at the end, so nothing goes away. Just add i, n, g."
     },
     "endings": [
       "ing",
@@ -189,10 +189,6 @@
       "waking": {
         "from": "wake",
         "between": "wak"
-      },
-      "skating": {
-        "from": "skate",
-        "between": "skat"
       },
       "waving": {
         "from": "wave",
@@ -222,10 +218,6 @@
         "from": "bike",
         "between": "bik"
       },
-      "hiking": {
-        "from": "hike",
-        "between": "hik"
-      },
       "smiling": {
         "from": "smile",
         "between": "smil"
@@ -233,10 +225,6 @@
       "shining": {
         "from": "shine",
         "between": "shin"
-      },
-      "joking": {
-        "from": "joke",
-        "between": "jok"
       },
       "jumping": {
         "from": "jump"
