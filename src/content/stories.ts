@@ -1,6 +1,7 @@
 import storyLines from '../../content/stories/lines.json'
 import aBoxForHen from '../../content/stories/a-box-for-hen.json'
 import aMatchForTheSock from '../../content/stories/a-match-for-the-sock.json'
+import bringYourBestRoll from '../../content/stories/bring-your-best-roll.json'
 import chirpRoar from '../../content/stories/chirp-roar.json'
 import eightArmsToLook from '../../content/stories/eight-arms-to-look.json'
 import gooseOnTheRoof from '../../content/stories/goose-on-the-roof.json'
@@ -82,6 +83,7 @@ export const allStories = [
   unpackRobot,
   theColorfulBoat,
   theSlowRace,
+  bringYourBestRoll,
 ] as readonly Story[]
 
 /** What a child can see here: a story is shown only where every pattern it uses is. */
