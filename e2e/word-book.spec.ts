@@ -59,6 +59,26 @@ test('the words a child makes in a lesson are in their book, today and after the
   expect(problems).toEqual([])
 })
 
+test('long words stay in their columns, and a tall creature keeps its head', async ({ page }) => {
+  await giveVoice(page)
+  const grown = { metOn: '2026-01-01', metBy: 'lesson', finishedOn: '2026-01-01', steps: 3, gapFrom: '2026-01-10', passedCheck: true, knownOn: '2026-01-10', wantsPractice: false, readings: [], misreadings: 0 }
+  const words = ['motion', 'invention', 'collection', 'connection', 'subtraction', 'inspection', 'action', 'caption']
+  await saveFirst(page, { patterns: { tion: grown }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {}, wordsMade: Object.fromEntries(words.map((word) => [word, '2026-01-01'])) })
+  await page.goto('/#/words/tion')
+  await expect(page.locator('.word-page .sounded-word')).toHaveCount(words.length)
+  const over = await page.locator('.word-page > li').evaluateAll((items) =>
+    items.filter((item) => item.firstElementChild!.getBoundingClientRect().width > item.getBoundingClientRect().width + 1).map((item) => item.textContent),
+  )
+  expect(over).toEqual([])
+  const cut = await page.locator('.word-creature').evaluate((svg) => {
+    const top = svg.getBoundingClientRect().top
+    return [...svg.querySelectorAll('image')].filter((image) => image.getBoundingClientRect().top < top - 1).length
+  })
+  expect(cut, 'pictures that start above the page they are in').toBe(0)
+  await expectNoWider(page)
+  if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/word-book-${test.info().project.name}.png` })
+})
+
 test('a child turns the pages, and progress saved before there was a book is kept', async ({ page }) => {
   await giveVoice(page)
   const pattern = { metOn: '2026-01-01', metBy: 'lesson', finishedOn: '2026-01-01', steps: 3, gapFrom: '2026-01-10', passedCheck: true, knownOn: '2026-01-10', wantsPractice: false, readings: [], misreadings: 0 }
