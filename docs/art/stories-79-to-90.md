@@ -20,18 +20,24 @@ Paths are inside `docs/art/`. From the second page of a story on, attach the fir
 
 The reference pictures are not to scale with each other. The elephant is the biggest, then the moose and the lion, then the colt. The rabbit, otter, beaver, duck and squirrel are small.
 
+## Make these again
+
+Made once already, and to be made again, with the same name and everything else as it was:
+
+- stories/things-79.png: the bread roll had a cross cut into the top, which is a holiday bun. Make it a plain, smooth, round, golden-brown roll with no cuts and no lines on top, like the ones in `stories/bring-your-best-roll-3.png`.
+
 ## The cut-out sheets
 
 Each is 1536 x 1024 on a plain pure white background, no scenery and no shadow on it, everything well apart, not touching, nothing cropped, with complete, crisp outlines and no loose fibers.
 
-- stories/things-79.png: three things in one row. A round, golden-brown bread roll; a thick roll of sky blue tape; a wide roll of cream drawing paper with its loose end showing a crayon flower, so that it is plainly for drawing.
+- stories/things-79.png: three things in one row. A round, golden-brown bread roll, plain and smooth with no cuts on top; a thick roll of sky blue tape; a wide roll of cream drawing paper with its loose end showing a crayon flower, so that it is plainly for drawing.
 - stories/things-90.png: four things in one row. A small, coiled, gold horn, the instrument; a round, sky blue drum with two maple drumsticks; an orange violin with its bow; the round stone opening of a short tunnel in a small grassy hill.
 
 ## The pages
 
 Each is 1536 x 1024 and fills the whole picture. Count the animals, and count their arms, legs and tails. Hooves and paws have no fingers. No writing and no numbers anywhere: the clock has plain marks, and the postcards have only a stitched heart.
 
-Bring Your Best Roll. A sunny green place with a wooden house, a low, soft hill behind it and a wooden post on top of the hill. The rug is mustard yellow, the tape is sky blue, the paper is cream, and the basket is maple. Each keeps its color and size on every page. The hill is gentle, and nobody bumps into anybody.
+Bring Your Best Roll. A sunny green place with a wooden house, a low, soft hill behind it and a plain wooden post on top of the hill: a short, straight post with nothing on it, no arm and no hanging lantern (the first pages had those, and will be mended by hand, so do not copy them or make those pages again). The rug is mustard yellow, the tape is sky blue, the paper is cream, and the basket is maple. Each keeps its color and size on every page. The hill is gentle, and nobody bumps into anybody.
 - stories/bring-your-best-roll-1.png: the colt puts four postcards into the blue mailbox beside a country path, smiling.
 - stories/bring-your-best-roll-2.png: in a cozy room, the rabbit hugs a wide roll of drawing paper that stands nearly as tall as the rabbit. Crayons and one postcard are on a table.
 - stories/bring-your-best-roll-3.png: in a kitchen, the otter sets down a wide basket of exactly twelve round golden bread rolls and sniffs them happily.
