@@ -14,7 +14,7 @@ import { allAloud, aloudLines } from '../content/letter-aloud'
 import { isLive } from '../content/optional'
 import { readToLines, wordsToReadTo } from '../content/read-to-someone'
 import { allStories, lines as storyLines } from '../content/stories'
-import { wordsIn } from '../content/story'
+import { type WhyQuestion, wordsIn } from '../content/story'
 import { allTrickyWordPractice } from '../content/tricky-word-practice'
 import type { Pattern, Sentence, Word } from '../content/types'
 import { clipKey, sayBeat, sayLine, saySmooth, saySound, sayWord, type Speech } from './speech'
@@ -125,7 +125,7 @@ function saidIn({ patterns, sentences, stories, pieces }: Content): Speech[] {
       ...sentence.trickyWords.flatMap(({ word }) => trickyAgain(word.text)),
     ]),
     ...stories.flatMap((story) => [
-      ...[story.title, ...story.pages.map(({ text }) => text), ...story.questions.map(({ ask }) => ask)].map(sayLine),
+      ...[story.title, ...story.pages.map(({ text }) => text), ...story.questions.map(({ ask }) => ask), ...(story.why ? saidInWhy(story.why) : [])].map(sayLine),
       ...wordsIn(story).flatMap((text) => wordAndSounds(spelled(text))),
       ...story.trickyWords.flatMap((text) => [sayLine(trickyWord(text).line), ...trickyAgain(text)]),
     ]),
@@ -134,6 +134,8 @@ function saidIn({ patterns, sentences, stories, pieces }: Content): Speech[] {
     ...[...silly.who, ...silly.places].flatMap(({ word }) => wordAndSounds(word)),
   ]
 }
+
+const saidInWhy = ({ ask, answer, wrong, clue, because }: WhyQuestion): string[] => [ask, answer, ...wrong, clue.line, ...clue.wrong, because]
 
 /** Everything a child can hear in a lesson on two letters. */
 function saidInLetters({ letters, lookBack, find, firsts, makes, read }: LetterLesson): Speech[] {

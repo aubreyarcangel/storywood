@@ -498,6 +498,8 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       const stories = { ...record.stories, [story.id]: { finishedOn: before?.finishedOn ?? today, lastReadOn: today, ...(broughtBack.length > 0 && { broughtBack }) } }
       const read = { ...record, stories, bookmarks }
       if (event.withGrownUp) return read
+      // With only two questions, one miss is half of them. That is too little to go on, either way.
+      if (event.answers.length === 2 && event.answers.filter((answer) => answer === 'missed').length === 1) return read
       if (!wasUnderstood(event.answers)) return withMissedStory(read, story, event, catalog, today)
       return withReading(read, without(story.patterns, event.helped), `story:${story.id}`, 1, today)
     }

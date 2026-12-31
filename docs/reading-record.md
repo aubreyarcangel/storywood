@@ -95,6 +95,11 @@ The owner asked for this on 2026-12-31. Before it, a child who missed every ques
 - **The listener's mark decides.** Smooth ends the practice the story brought back (`broughtBack` on the story), because the child read the words. The last mark tapped is the one that counts.
 - Nothing earned is taken away, the story stays on the shelf, and the child sees nothing about it but where the arrow points. A grown-up sees the patterns under *Good to practice*.
 
+**A story that asks why** has two questions with pictures in place of three (`why` in its file). Then:
+
+- Both missed bring practice, as above. One missed is half of them, too little to go on, so it adds no reading and costs nothing. Where there are three, one miss still leaves a good reading.
+- *Why* and its clue are not reported at all. A miss there shows that a child did not work something out, not that they could not read a word.
+
 **Its limit:** the questions test understanding. A child who reads every word and does not follow the story gets practice of sounds as well, unless someone listens and marks it. Two lessons at a time is the most that costs. No study
 tested this: it is design judgement.
 

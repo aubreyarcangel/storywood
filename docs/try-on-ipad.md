@@ -23,6 +23,7 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | With *abc* on, turn off K, 1st and 2nd, tapping the last one twice, fast. Then tap K | Show the letter garden by itself and stay there. K brings the wood back | Never |
 | On the page of reading sheets, leave only K on, open a sheet, and go back | Show only the kindergarten sheets, also after going back | Never |
 | Play Mix it up with the sound on | Say every word clearly, one at a time | Never |
+| Read *The Colorful Boat* to its last question, *Why did the boat have orange spots?*, tap a small speaker, and then a wrong answer | The speaker reads its line and chooses nothing. The wrong answer opens the page with the clue, and says to look for it | Never |
 | Finish a lesson, close Storywood, and open it again | Show that lesson as done | Never |
 | On the grown-ups page, save a backup and restore it | Bring back the same children and progress | Never |
 | On the grown-ups page, print one reading sheet | Fit on the page, with nothing cut off | Never |

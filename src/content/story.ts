@@ -16,7 +16,9 @@ export interface Story {
   /** Words taught by themselves before the story is read. */
   trickyWords: string[]
   pages: StoryPage[]
+  /** With picture answers. Three, or two in a story that also asks why. */
   questions: StoryQuestion[]
+  why?: WhyQuestion
 }
 
 /** The stories a child can be given where these patterns are taught. A story that uses any other pattern is left out. */
@@ -46,6 +48,24 @@ export interface StoryQuestion {
   /** Picture names. Each wrong one is a picture too. */
   answer: string
   wrong: string[]
+}
+
+/** Asked last. The child works the answer out, because the story never says it, and then finds the line that gives it away. */
+export interface WhyQuestion {
+  ask: string
+  /** Short lines to read or hear. */
+  answer: string
+  wrong: string[]
+  clue: {
+    /** The page that opens again after a miss, counting from 1. */
+    page: number
+    /** A line from that page, word for word. */
+    line: string
+    /** Lines from anywhere in the story that do not help to answer. */
+    wrong: string[]
+  }
+  /** Said at the end to a child who missed: how the clue leads to the answer. */
+  because: string
 }
 
 export interface Token {

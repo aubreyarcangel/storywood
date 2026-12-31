@@ -1,3 +1,4 @@
+import { allStories } from '../content/stories'
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import type { Answer, PatternId, ReadingRecord, RecordEvent } from '../record'
@@ -128,7 +129,7 @@ const activities = {
       // Every story there is, because the late ones use dozens of patterns and must not bring them all back.
       for (const story of catalog.stories) {
         const before = play(emptyRecord(), 1, ...story.patterns.flatMap(lesson))
-        const after = play(before, 2, { type: 'story finished', story: story.id, answers: missed(3) })
+        const after = play(before, 2, { type: 'story finished', story: story.id, answers: missed(allStories.find(({ id }) => id === story.id)!.questions.length) })
         const back = story.patterns.filter((id) => after.patterns[id]!.wantsPractice)
         expect(back).toHaveLength(Math.min(2, story.patterns.length))
         // The last ones taught, so that a child who is far along is not sent back to *hat*.

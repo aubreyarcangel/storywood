@@ -102,7 +102,8 @@ use one for both.
 
 ## Stories
 
-`stories/<id>.json` holds a story, and `stories/lines.json` holds everything else the story activity says.
+`stories/<id>.json` holds a story, and `stories/lines.json` holds everything else the story activity says. A story has three questions with pictures, or
+two and a `why`, whose answer the story never says. The clue is kept beside it: the page and the exact line, for whoever reviews it. Item 6 of `docs/content-review.md` says how.
 
 **Every story and sentence fits `docs/what-storywood-is.md`**: its words, questions, wrong answers and pictures. A plot can still pull a child along,
 with a happy puzzle, a surprise or a joke.

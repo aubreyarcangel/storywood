@@ -19,7 +19,17 @@
   ],
   "questions": [
     { "ask": "Who painted the boat yellow?", "answer": "owl", "wrong": ["panda", "frog", "duck"] },
-    { "ask": "Where did Panda hide?", "answer": "rock", "wrong": ["shed", "tree", "bed"] },
-    { "ask": "Who had orange paint on his feet?", "answer": "frog", "wrong": ["panda", "rabbit", "snail"] }
-  ]
+    { "ask": "Where did Panda hide?", "answer": "rock", "wrong": ["shed", "tree", "bed"] }
+  ],
+  "why": {
+    "ask": "Why did the boat have orange spots?",
+    "answer": "Frog hopped on it.",
+    "wrong": ["Owl painted it yellow.", "The sun made the spots."],
+    "clue": {
+      "page": 10,
+      "line": "And Frog had orange paint on his feet.",
+      "wrong": ["Each night, she had painted the boat yellow.", "They painted all of the boat green."]
+    },
+    "because": "The spots are orange. Frog has orange paint on his feet. So Frog hopped on the boat and made the spots!"
+  }
 }
