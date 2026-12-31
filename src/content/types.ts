@@ -165,6 +165,10 @@ export interface TwoMoves {
   stays?: string | undefined
   /** A word that does not change, made in the lesson after the words that do. */
   shown?: Make | undefined
+  /** The change is a letter taken off, as in *hope, hop, hoping*. Every letter of the word can then come off, so that the child has to find which. */
+  takes?: boolean | undefined
+  /** What the lesson makes in two moves, in place of the same words in `teaching.makes`, where a line there tells of only one move. */
+  makes?: readonly Make[] | undefined
   /** The endings on offer. */
   endings: readonly string[]
   words: readonly TwoMoveWord[]
@@ -173,7 +177,9 @@ export interface TwoMoves {
 /** A word that changes before its ending goes on: *hop*, *hopp*, *hopping*. Or one that does not, so that the child has to decide: *jump*, *jumping*. */
 export interface TwoMoveWord {
   from: Word
-  /** For a word that does not change: the letter offered beside the endings all the same. */
+  /** False for a word that takes its ending as it is. */
+  changes: boolean
+  /** For a word that does not change, where a letter goes in: the one offered beside the endings all the same. */
   spare?: string | undefined
   /** What stands on the board between the two moves: the same as `from` in a word that does not change. The voice never says it. */
   between: string

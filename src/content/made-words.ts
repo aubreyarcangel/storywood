@@ -10,7 +10,7 @@ import type { Pattern, Word } from './types'
 export function wordsToMake({ teaching, twoMoves, squeezing, chains, spelling }: Pattern): Word[] {
   const asked = [
     ...(squeezing?.lesson ?? teaching?.makes ?? []).map(({ word }) => word),
-    ...(twoMoves ? twoMoves.words.filter(({ spare }) => !spare) : chains.flatMap(({ steps }) => steps)).map(({ word }) => word),
+    ...(twoMoves ? twoMoves.words.filter(({ changes }) => changes) : chains.flatMap(({ steps }) => steps)).map(({ word }) => word),
     ...spelling.map(({ word }) => word),
   ]
   return [...new Map(asked.map((word) => [word.text, word])).values()]

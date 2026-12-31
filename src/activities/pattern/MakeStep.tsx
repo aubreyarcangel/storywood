@@ -42,7 +42,7 @@ interface ChangeProps extends TwoMovesFound {
   onDone: () => void
 }
 
-/** The word changes, and then its ending goes on. Only the right two tiles are here, and the next one is lit. */
+/** The word changes, and then its ending goes on. Only what it takes is loose, and the next one is lit. */
 function ChangeScreen({ says, move, content, onDone }: ChangeProps) {
   const [changed, setChanged] = useState(false)
   // Asked again after the change, it is only what is still to do.
@@ -51,7 +51,7 @@ function ChangeScreen({ says, move, content, onDone }: ChangeProps) {
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} />
-      <TwoMoves move={move} tiles={[letterOf(move), endingOf(move)]} heard={heard} retry={retry} shown onMiss={() => void say(sayLine(content.first))} onChanged={() => setChanged(true)} onMade={onDone} />
+      <TwoMoves move={move} tiles={[letterOf(move) ?? [], endingOf(move)].flat()} takes={content.takes} heard={heard} retry={retry} shown onMiss={() => void say(sayLine(content.first))} onChanged={() => setChanged(true)} onMade={onDone} />
     </div>
   )
 }

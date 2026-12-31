@@ -469,6 +469,18 @@
   outline-offset: -4px;
 }
 
+/* Beside tiles that are still to be used, a letter that is off is put away, and does not look like one of them. */
+.tray:has(> .tile) .off-place[data-filled] {
+  background: rgb(0 0 0 / 22%);
+  outline: 4px dashed var(--hollow-edge);
+  outline-offset: -4px;
+  color: var(--on-paper);
+}
+
+.tray:has(> .tile) .off-place[data-filled]::before {
+  content: none;
+}
+
 .off-place[data-next] {
   outline: 6px solid var(--lantern-bright);
 }

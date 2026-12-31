@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 import { watchCelebrations } from './celebrations'
 import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
@@ -7,7 +7,7 @@ import { expectReadable } from './readable'
 import { tapEverythingTwice, tapTwice } from './tapTwice'
 import { countWobbles, type Wobbles } from './wobbles'
 
-for (const id of ['short-a', 'ing_end', 'joined', 'dbl', 'nt', 'un', 'tion', 'beats']) test(`a child who taps everything twice plays ${id} to the end`, async ({ page }, info) => {
+for (const id of ['short-a', 'ing_end', 'joined', 'dbl', 'drop_e', 'nt', 'un', 'tion', 'beats']) test(`a child who taps everything twice plays ${id} to the end`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
   const voice = await giveVoice(page)
   const twice = await tapEverythingTwice(page)
@@ -18,8 +18,8 @@ for (const id of ['short-a', 'ing_end', 'joined', 'dbl', 'nt', 'un', 'tion', 'be
 })
 
 // Between them these have every kind of step: a second sound to try, endings that go on and come off, long words, and words to take apart.
-// Lesson 88 has the longest words so far and a part said as one beat. Lesson 67 has the little mark in every word it asks for, lesson 56 makes a word in two moves, and lesson 74 asks for long words one beat at a time.
-for (const id of ['short-a', 'ea', 'ing_end', 'joined', 'nt', 'dbl', 'un', 'tion', 'beats', 'vowels2']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
+// Lesson 88 has the longest words so far and a part said as one beat. Lesson 67 has the little mark in every word it asks for, lesson 56 makes a word in two moves, lesson 57 takes a letter off in the first of them, and lesson 74 asks for long words one beat at a time.
+for (const id of ['short-a', 'ea', 'ing_end', 'joined', 'nt', 'dbl', 'drop_e', 'un', 'tion', 'beats', 'vowels2']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
@@ -853,7 +853,7 @@ async function openTwoMoves(page: Page) {
   await arrived(page)
   return voice
 }
-const chainMisses = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('storywood')!).children[0].record.patterns.dbl.place.misses?.chain ?? 0)
+const chainMisses = (page: Page, id = 'dbl') => page.evaluate((id) => JSON.parse(localStorage.getItem('storywood')!).children[0].record.patterns[id].place.misses?.chain ?? 0, id)
 const madeHopping = (page: Page) => page.evaluate(() => Object.hasOwn(JSON.parse(localStorage.getItem('storywood')!).children[0].record.wordsMade ?? {}, 'hopping'))
 
 test('a child doubles the p, and then puts the ending on', async ({ page }) => {
@@ -981,6 +981,164 @@ test('the lesson makes hopping in two moves, and says what to do first to a chil
   expect(await voice.spoken()).toEqual([
     'hop', 'Double the p, then add i, n, g.', 'First, double the last letter.', 'Make hopping.', 'hopping', expect.stringMatching(/^One short vowel/), 'sit', ...((await voice.spoken()).slice(7)),
   ])
+})
+
+/** *Hope*, *help*, *smile* and *sleep*, whose e has to come off or has to stay. */
+async function openTakingE(page: Page) {
+  const voice = await giveVoice(page)
+  await openAfter(page, 'drop_e', 1, undefined, [0, 18, 14, 20])
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make hoping.')
+  await arrived(page)
+  return voice
+}
+const lookAt = async (page: Page, name: string) => {
+  if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${test.info().project.name}-e-${name}.png` })
+}
+
+test('a child takes the e off, and then puts the ending on', async ({ page }) => {
+  const voice = await openTakingE(page)
+  const board = page.locator('[data-two-moves]')
+  // Nothing tells which letter comes off, or that one does.
+  await expect(board.getByRole('button')).toHaveText(['h', 'o', 'p', 'e'])
+  await expect(page.locator('.tile[data-hinted], [data-next]')).toHaveCount(0)
+  await lookAt(page, 'hope')
+  await tapTwice(board.getByRole('button', { name: 'e', exact: true }))
+  await expect(board).toHaveAttribute('aria-label', 'hop')
+  await expect(page.locator('[data-off]')).toHaveText('e')
+  // Put away: beside *ing* and *ed* it must not look like one more tile to use.
+  expect(await page.locator('[data-off]').evaluate((el) => getComputedStyle(el, '::before').content)).toBe('none')
+  await expect(page.locator('.tile[data-wrong], .tile[data-bounced], .tile[data-hinted]')).toHaveCount(0)
+  await lookAt(page, 'hop')
+  await button(page, 'ing').click()
+  await expect.poll(voice.spoken).toContain('Yes! hoping.')
+  // *Help* looks just the same: every letter is loose, its e too.
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make helping.')
+  await expect(board.getByRole('button')).toHaveText(['h', 'e', 'l', 'p'])
+  await expect(page.locator('.tile[data-hinted], [data-next]')).toHaveCount(0)
+  expect(await chainMisses(page, 'drop_e')).toBe(0)
+  // The voice never says what stands between the moves.
+  expect((await voice.spoken()).join(' ')).not.toMatch(/\bhop\b/)
+})
+
+test('an ending or another letter tried before the e is off goes back, and the voice says what to do first', async ({ page }) => {
+  const voice = await openTakingE(page)
+  const board = page.locator('[data-two-moves]')
+  await tapTwice(button(page, 'ing'))
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('First, take the magic e away.')
+  await expect(board).toHaveAttribute('aria-label', 'hope')
+  await expect(page.locator('.tile[data-hinted]')).toHaveText('e')
+  await board.getByRole('button', { name: 'p', exact: true }).click()
+  await expect(board.getByRole('button', { name: 'p', exact: true })).toBeDisabled()
+  await expect(board).toHaveAttribute('aria-label', 'hope')
+  await lookAt(page, 'missed')
+  await expect.poll(async () => (await voice.spoken()).filter((said) => said === 'First, take the magic e away.').length).toBeGreaterThan(1)
+  await board.getByRole('button', { name: 'e', exact: true }).click()
+  await expect(page.locator('.tile[data-hinted]')).toHaveCount(0)
+  await button(page, 'ed').click()
+  await expect(board).toHaveAttribute('aria-label', 'hop')
+  await expect(page.locator('.tile[data-hinted]')).toHaveText('ing')
+  await button(page, 'ing').click()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make helping.')
+  expect(await chainMisses(page, 'drop_e')).toBe(1)
+})
+
+test('the e of help stays, with the reason, and the ending goes on as it is', async ({ page }) => {
+  const voice = await openTakingE(page)
+  const board = page.locator('[data-two-moves]')
+  await board.getByRole('button', { name: 'e', exact: true }).click()
+  await button(page, 'ing').click()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make helping.')
+  await arrived(page)
+  await tapTwice(board.getByRole('button', { name: 'e', exact: true }))
+  await expect(board).toHaveAttribute('aria-label', 'help')
+  await expect(board.getByRole('button', { name: 'e', exact: true })).toBeDisabled()
+  await expect(page.locator('[data-off]')).toHaveText('')
+  await expect(page.locator('.tile[data-hinted]')).toHaveText('ing')
+  await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual(['There is no magic e, so nothing goes away.', 'Listen.', '/h-e-l-p-i-ng/', 'helping'])
+  await lookAt(page, 'help-missed')
+  await button(page, 'ing').click()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make smiling.')
+  expect(await chainMisses(page, 'drop_e')).toBe(1)
+})
+
+test('the e can be dragged off and the ending dragged on, and an ending waits over its own place', async ({ page }) => {
+  const voice = await openTakingE(page)
+  const board = page.locator('[data-two-moves]')
+  const middle = async (what: Locator) => {
+    const { x, y, width, height } = (await what.boundingBox())!
+    return { x: x + width / 2, y: y + height / 2 }
+  }
+  const drag = async (what: Locator, to: { x: number; y: number }) => {
+    const from = await middle(what)
+    await page.mouse.move(from.x, from.y)
+    await page.mouse.down()
+    await page.mouse.move(to.x, to.y, { steps: 5 })
+    await page.mouse.up()
+  }
+  const e = board.getByRole('button', { name: 'e', exact: true })
+  // Let go over its own place, it is still there, and nothing was missed.
+  const home = await middle(e)
+  await drag(e, { x: home.x + 10, y: home.y + 6 })
+  await expect(board).toHaveAttribute('aria-label', 'hope')
+  await drag(e, await middle(page.locator('[data-off]')))
+  await expect(board).toHaveAttribute('aria-label', 'hop')
+  await voice.holdOn('/line/make-helping.')
+  await drag(button(page, 'ing'), await middle(board.locator('.slot')))
+  await expect(board).toHaveAttribute('aria-label', 'help')
+  await arrived(page)
+  // The voice is still asking. The empty prints behind the letters are not a place for an ending.
+  const slot = board.locator('.slot:not(.print)')
+  await drag(button(page, 'ing'), await middle(board))
+  await expect(button(page, 'ing')).toHaveAttribute('data-waiting')
+  const [rests, space] = [await middle(button(page, 'ing')), await middle(slot)]
+  expect(Math.hypot(rests.x - space.x, rests.y - space.y)).toBeLessThan(2)
+  expect(await chainMisses(page, 'drop_e')).toBe(0)
+})
+
+test('the lesson takes the e off ride, and shows a word where nothing goes away', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.goto('/#/pattern/drop_e')
+  const lit = page.locator('.tile[data-hinted]')
+  await expect(lit).toHaveText('e')
+  await expect(page.locator('[data-off]')).toHaveAttribute('data-next')
+  await arrived(page)
+  await lookAt(page, 'lesson')
+  await button(page, 'ing').click()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('First, take the magic e away.')
+  await lit.click()
+  await expect(lit).toHaveText('ing')
+  await lookAt(page, 'lesson-second')
+  await lit.click()
+  await expect.poll(voice.spoken).toContain('smile')
+  expect((await voice.spoken()).slice(0, 6)).toEqual([
+    'ride', 'Take the magic e away, then add i, n, g.', 'First, take the magic e away.', 'riding', expect.stringMatching(/^A word with magic e drops/), 'smile',
+  ])
+  await expect(lit).toHaveText('e')
+  await lit.click()
+  await lit.click()
+  await expect.poll(voice.spoken).toContain('There is no magic e, so nothing goes away. Just add i, n, g.')
+})
+
+test('a word that loses its e, and what is under it, fit the screen in both moves', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await openAfter(page, 'drop_e', 1, undefined, [14, 20, 0, 18])
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make smiling.')
+  await arrived(page)
+  const board = page.locator('[data-two-moves]')
+  for (const shows of ['smile', 'smil']) {
+    await expect(board).toHaveAttribute('aria-label', shows)
+    for (const size of SMALL_SCREENS) {
+      await page.setViewportSize(size)
+      for (const part of await page.locator('[data-two-moves], [data-two-moves] > *, [data-off], .tile:not([data-gone])').all()) {
+        const box = (await part.boundingBox())!
+        expect(box.x, `${shows} at ${size.width}`).toBeGreaterThanOrEqual(0)
+        expect(box.x + box.width, `${shows} at ${size.width}`).toBeLessThanOrEqual(size.width)
+        expect(Math.floor(box.y + box.height), `${shows} at ${size.width} by ${size.height}`).toBeLessThanOrEqual(size.height)
+      }
+      await lookAt(page, `${shows}-${size.width}`)
+    }
+    if (shows === 'smile') await board.getByRole('button', { name: 'e', exact: true }).click()
+  }
 })
 
 test('the board and its tiles fit the screen in both moves', async ({ page }) => {

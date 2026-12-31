@@ -142,12 +142,17 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
         const from = (await board.getAttribute('aria-label'))!
         // *Hopping* has a letter more than *hop* and its ending. *Jumping* does not.
         const letter = word[from.length] === from.at(-1) ? from.at(-1)! : ''
-        if (letter) {
+        // *Hoping* has lost the e of *hope*, which comes off the board.
+        if (!word.startsWith(from)) {
+          await board.locator('.tile').last().click()
+          await expect(twoMoves).toHaveAttribute('aria-label', from.slice(0, -1))
+          await lookOnce('the second move')
+        } else if (letter) {
           await button(page, letter).click()
           await expect(twoMoves).toHaveAttribute('aria-label', from + letter)
           await lookOnce('the second move')
         }
-        await button(page, word.slice(from.length + letter.length)).click()
+        await button(page, word.startsWith(from) ? word.slice(from.length + letter.length) : word.slice(from.length - 1)).click()
       } else if (await screen.locator('.squeezes').isVisible()) {
         await lookOnce('two words to squeeze')
         // The letter whose place the little mark takes.

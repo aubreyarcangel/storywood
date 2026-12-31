@@ -212,25 +212,34 @@ for (const p of patterns) {
   const twoMoveWords = Object.entries(p.twoMoves?.words ?? {});
   if (p.twoMoves) {
     const { shown, endings } = p.twoMoves;
-    const stay = twoMoveWords.filter(([, { spare }]) => spare).length;
-    expect(stay >= 2 && twoMoveWords.length - stay >= 2, `${p.id}: words made in two moves need two that change and two that do not, or the letter is always right`);
-    expect(shown && p.twoMoves.words[shown.word]?.spare && p.twoMoves.words[shown.word].from === shown.from && shown.put?.trim() && !shown.away && endings.includes(shown.word.slice(shown.from.length)), `${p.id}: the lesson needs to show one of its words that does not change`);
+    const stays = ({ from, between = from }) => from === between;
+    const stay = twoMoveWords.filter(([, one]) => stays(one)).length;
+    expect(stay >= 2 && twoMoveWords.length - stay >= 2, `${p.id}: words made in two moves need two that change and two that do not, or the change is always right`);
+    expect(shown && p.twoMoves.words[shown.word] && stays(p.twoMoves.words[shown.word]) && p.twoMoves.words[shown.word].from === shown.from && shown.put?.trim() && !shown.away && endings.includes(shown.word.slice(shown.from.length)), `${p.id}: the lesson needs to show one of its words that does not change`);
   }
+  // The word book and the rows of words go by the lesson's own list.
+  const makes = p.twoMoves?.makes;
+  expect(!makes || (makes.map(({ word }) => word).join() === p.teaching?.makes.map(({ word }) => word).join()
+    && makes.every(({ word, from, put }) => put?.trim() && p.twoMoves.words[word]?.from === from)), `${p.id}: the lesson makes other words in two moves than in one`);
   for (const [word, { from, between = from, spare }] of twoMoveWords) {
-    const { endings, first, stays } = p.twoMoves;
+    const { endings, first, stays, takes } = p.twoMoves;
     const letter = spare ?? [...between].find((one, at) => one !== from[at]);
     expect(hasParts(word) && hasParts(from), `${p.id}: ${word} or ${from} has no parts`);
     expect(known(word), `${p.id}: ${word} needs a spelling that is not taught yet`);
-    if (spare) expect(between === from && stays?.trim() && !p.words.includes(word), `${p.id}: ${word} does not change, so it needs a line that says why, nothing in between, and to be no word of the pattern`);
+    if (between === from) {
+      expect(stays?.trim() && !p.words.includes(word), `${p.id}: ${word} does not change, so it needs a line that says why, and to be no word of the pattern`);
+      // Where letters come off the board, all of them do. Where one goes in, a tile that is there only when it is right gives the answer away.
+      expect(Boolean(spare) !== Boolean(takes), `${p.id}: ${word} does not change, so it needs a letter it could do without, unless letters come off`);
+    }
     else {
       expect(p.words.includes(word) && first?.trim(), `${p.id}: ${word} is not one of its words, or no line says what to do first`);
-      expect(letter && between.length >= from.length && changes(from, between) === 1, `${p.id}: ${from} to ${between} is not one letter put in or swapped`);
+      expect(!spare && changes(from, between) === 1 && (between.length < from.length) === Boolean(takes), `${p.id}: ${from} to ${between} is not one letter ${takes ? 'taken off' : 'put in or swapped'}`);
     }
     expect(word.startsWith(between) && endings.includes(word.slice(between.length)), `${p.id}: ${between} and an ending on offer do not make ${word}`);
     expect(endings.length > 1 && !endings.includes(letter), `${p.id}: ${word} needs a wrong ending, and no ending that is its letter`);
     expect(!wrongWith(between), `${p.id}: ${word} shows ${between} on the way (${wrongWith(between)})`);
     // The tiles lie in any order. What stands in the finished word is there anyway, as the "gin" of *hugging*.
-    const read = anyOrder([letter, ...endings]).map((row) => badInTiles('', '', row)).find((made) => made && !word.includes(made));
+    const read = anyOrder([...(letter ? [letter] : []), ...endings]).map((row) => badInTiles('', '', row)).find((made) => made && !word.includes(made));
     expect(!read, `${p.id}: the tiles for ${word} can be read as ${read}`);
   }
 

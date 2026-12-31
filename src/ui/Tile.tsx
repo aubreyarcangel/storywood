@@ -153,7 +153,7 @@ function whereItLands(button: HTMLElement, finger: Point, moved: Point, comesOff
     return off && comesOffBoard(drop) ? over(off, home) : undefined
   }
   if (!landsOn(drop)) return undefined
-  return over(onto.querySelector('[data-next]') ?? onto.querySelector('.slot:not([data-filled])') ?? onto, home)
+  return over(onto.querySelector('[data-next]') ?? onto.querySelector('.slot:not(.print, [data-filled])') ?? onto, home)
 }
 
 /** How far a tile goes from its home to lie in the middle of this. */

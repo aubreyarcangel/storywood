@@ -68,7 +68,7 @@ function splitStep({ splitting, example }: Pattern, shuffle: Shuffle): Step[] {
 function chooseTwoMoves({ words }: TwoMoves, toMake: readonly string[], shuffle: Shuffle): TwoMoveWord[] {
   const isNew = ({ word }: TwoMoveWord) => Number(toMake.includes(word.text))
   const some = (kind: readonly TwoMoveWord[]) => shuffle(kind).sort((a, b) => isNew(b) - isNew(a)).slice(0, TWO_MOVES_EACH)
-  return shuffle([...some(words.filter(({ spare }) => !spare)), ...some(words.filter(({ spare }) => spare))])
+  return shuffle([...some(words.filter(({ changes }) => changes)), ...some(words.filter(({ changes }) => !changes))])
 }
 
 /** A place counts steps, so one saved while the pattern had chains does not fit once it has two moves, or the reverse. Then only the lesson is done. */
