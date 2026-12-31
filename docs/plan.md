@@ -28,7 +28,7 @@ One wood that a child wanders through, three activities, and one reading record 
 3. Warm-up pair.
 4. Word chain (*hop, hope, rope*). Some words are made by hand in another way: *hopping* in two moves, *isn't* by squeezing *is not*.
 5. Read the words aloud, tapping each to check it. A golden outline goes around the word while the child tries it, and it can be tapped once the outline is whole.
-6. In a lesson on long words, split some: the child hears *sunset* and taps the place where it comes apart (`docs/research/splitting-words.md`).
+6. In a lesson on long words, split some: the child hears *sunset* and taps the place where it comes apart (`docs/research/splitting-words.md`). A word with three beats or more has more than one place, found in any order.
 7. Spell with chunky wooden letter tiles. A long word that the lesson splits is spelled one beat at a time.
 8. Words that break the rule (*come*, *love*), where there are some. The child taps to hear them, and nothing is asked.
 9. *New:* read one sentence that uses the pattern.

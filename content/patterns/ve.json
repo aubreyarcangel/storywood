@@ -1,0 +1,750 @@
+{
+  "id": "ve",
+  "approval": "approved",
+  "order": 82,
+  "grade": "2",
+  "label": "-ve",
+  "spokenName": "v and e at the end.",
+  "clearing": "magic-e",
+  "example": "glove",
+  "signPicture": "glove",
+  "graphemes": [
+    "ve"
+  ],
+  "where": "end",
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "Our words do not like to end with v. So an e comes along: have, give.",
+      "Sometimes that e does nothing else: give. Sometimes it is a magic e too: five.",
+      "At the end of a longer word, i, v, e can say iv: active, massive."
+    ],
+    "words": [
+      "have",
+      "give",
+      "glove"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "give",
+        "letters": "ve",
+        "put": "Drag v and e to the end."
+      },
+      {
+        "word": "glove",
+        "letters": "ve",
+        "put": "Drag v and e to the end."
+      }
+    ],
+    "hint": "At the end, v brings an e along.",
+    "why": {
+      "give": "Its i says ih. The e is only there for the v.",
+      "gave": "It has a magic e, so the a says its name.",
+      "have": "Its a says aaa. The e is only there for the v.",
+      "hive": "It has a magic e, so the i says its name.",
+      "glove": "It has a v near the end, and its o says uh.",
+      "globe": "It has a b near the end, and its o says its name.",
+      "love": "It has an o, and the o says uh.",
+      "live": "It has an i, and the i says ih."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "v"
+  ],
+  "words": [
+    "have",
+    "give",
+    "live",
+    "dove",
+    "love",
+    "above",
+    "twelve",
+    "glove",
+    "gloves",
+    "sleeve",
+    "curve",
+    "olive",
+    "active",
+    "massive"
+  ],
+  "pairs": [
+    {
+      "word": "give",
+      "other": "gave"
+    },
+    {
+      "word": "glove",
+      "other": "globe"
+    },
+    {
+      "word": "have",
+      "other": "hive"
+    },
+    {
+      "word": "love",
+      "other": "live"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "have",
+        "others": [
+          "hat",
+          "hive"
+        ]
+      },
+      {
+        "word": "give",
+        "others": [
+          "gave",
+          "gift"
+        ]
+      },
+      {
+        "word": "glove",
+        "others": [
+          "globe",
+          "glow"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "gave",
+      "steps": [
+        {
+          "word": "give",
+          "decoy": "u"
+        }
+      ]
+    },
+    {
+      "start": "globe",
+      "steps": [
+        {
+          "word": "glove",
+          "decoy": "m"
+        },
+        {
+          "word": "gloves",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "hive",
+      "steps": [
+        {
+          "word": "have",
+          "decoy": "u"
+        }
+      ]
+    },
+    {
+      "start": "act",
+      "steps": [
+        {
+          "word": "active",
+          "decoy": "ly"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "have",
+      "tiles": [
+        "h",
+        "n",
+        "a",
+        "e",
+        "v"
+      ]
+    },
+    {
+      "word": "give",
+      "tiles": [
+        "e",
+        "v",
+        "g",
+        "i",
+        "m"
+      ]
+    },
+    {
+      "word": "love",
+      "tiles": [
+        "v",
+        "t",
+        "o",
+        "e",
+        "l"
+      ]
+    },
+    {
+      "word": "glove",
+      "tiles": [
+        "o",
+        "v",
+        "n",
+        "g",
+        "l",
+        "e"
+      ]
+    },
+    {
+      "word": "twelve",
+      "tiles": [
+        "l",
+        "w",
+        "v",
+        "e",
+        "e",
+        "m",
+        "t"
+      ]
+    },
+    {
+      "word": "sleeve",
+      "tiles": [
+        "s",
+        "e",
+        "e",
+        "e",
+        "v",
+        "t",
+        "l"
+      ]
+    },
+    {
+      "word": "active",
+      "tiles": [
+        "a",
+        "t",
+        "i",
+        "m",
+        "e",
+        "v",
+        "c"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ve-1",
+      "approval": "approved",
+      "text": "The fox has a blue glove.",
+      "pattern": "ve",
+      "patternWords": [
+        "glove"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ew",
+        "o_u",
+        "ve"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fox-has-blue-glove"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-has-blue-glove"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-has-red-glove"
+          }
+        },
+        {
+          "from": "glove",
+          "to": "sock",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-has-blue-sock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ve-2",
+      "approval": "approved",
+      "text": "The robot can give the frog a gift.",
+      "pattern": "ve",
+      "patternWords": [
+        "give"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "tiger",
+        "ve"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "robot-can-give-frog-gift"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "rabbit",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-can-give-frog-gift"
+          }
+        },
+        {
+          "from": "give",
+          "to": "draw",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-can-draw-frog-gift"
+          }
+        },
+        {
+          "from": "gift",
+          "to": "map",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-can-give-frog-map"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ve-3",
+      "approval": "approved",
+      "text": "The mice live in the boot.",
+      "pattern": "ve",
+      "patternWords": [
+        "live"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "oo",
+        "soft_c",
+        "ve"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mice-live-in-boot"
+      },
+      "wrong": [
+        {
+          "from": "mice",
+          "to": "frogs",
+          "picture": {
+            "kind": "drawn",
+            "id": "frogs-live-in-boot"
+          }
+        },
+        {
+          "from": "boot",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "mice-live-in-barn"
+          }
+        },
+        {
+          "from": "live",
+          "to": "jump",
+          "picture": {
+            "kind": "drawn",
+            "id": "mice-jump-in-boot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ve-4",
+      "approval": "approved",
+      "text": "The dove is on the roof.",
+      "pattern": "ve",
+      "patternWords": [
+        "dove"
+      ],
+      "needs": [
+        "short-vowels",
+        "oo",
+        "o_u",
+        "ve"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dove-on-roof"
+      },
+      "wrong": [
+        {
+          "from": "dove",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-on-roof"
+          }
+        },
+        {
+          "from": "roof",
+          "to": "bench",
+          "picture": {
+            "kind": "drawn",
+            "id": "dove-on-bench"
+          }
+        },
+        {
+          "from": "dove",
+          "to": "owl",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-on-roof"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ve-5",
+      "approval": "approved",
+      "text": "Twelve eggs are in the box.",
+      "pattern": "ve",
+      "patternWords": [
+        "twelve"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "s_end",
+        "dbl",
+        "ve"
+      ],
+      "trickyWords": [
+        "are",
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "twelve-eggs-in-box"
+      },
+      "wrong": [
+        {
+          "from": "twelve",
+          "to": "seven",
+          "picture": {
+            "kind": "drawn",
+            "id": "seven-eggs-in-box"
+          }
+        },
+        {
+          "from": "eggs",
+          "to": "cupcakes",
+          "picture": {
+            "kind": "drawn",
+            "id": "twelve-cupcakes-in-box"
+          }
+        },
+        {
+          "from": "box",
+          "to": "nest",
+          "picture": {
+            "kind": "drawn",
+            "id": "twelve-eggs-in-nest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ve-6",
+      "approval": "approved",
+      "text": "The kite is above the tree.",
+      "pattern": "ve",
+      "patternWords": [
+        "above"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "start-blends",
+        "ee",
+        "a_start",
+        "o_u",
+        "ve"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kite-above-tree"
+      },
+      "wrong": [
+        {
+          "from": "kite",
+          "to": "cloud",
+          "picture": {
+            "kind": "drawn",
+            "id": "cloud-above-tree"
+          }
+        },
+        {
+          "from": "above",
+          "to": "behind",
+          "picture": {
+            "kind": "drawn",
+            "id": "kite-behind-tree"
+          }
+        },
+        {
+          "from": "tree",
+          "to": "house",
+          "picture": {
+            "kind": "drawn",
+            "id": "kite-above-house"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ve-7",
+      "approval": "approved",
+      "text": "The duck can wash the gloves.",
+      "pattern": "ve",
+      "patternWords": [
+        "gloves"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "ck",
+        "start-blends",
+        "s_end",
+        "wa",
+        "o_u",
+        "ve"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-can-wash-gloves"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-wash-gloves"
+          }
+        },
+        {
+          "from": "wash",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-paint-gloves"
+          }
+        },
+        {
+          "from": "gloves",
+          "to": "cups",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-wash-cups"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ve-8",
+      "approval": "approved",
+      "text": "The cub and the lamb have a kite.",
+      "pattern": "ve",
+      "patternWords": [
+        "have"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "i_e",
+        "mb",
+        "ve"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cub-and-lamb-have-kite"
+      },
+      "wrong": [
+        {
+          "from": "have",
+          "to": "draw",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-and-lamb-draw-kite"
+          }
+        },
+        {
+          "from": "lamb",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-and-hen-have-kite"
+          }
+        },
+        {
+          "from": "kite",
+          "to": "wagon",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-and-lamb-have-wagon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ve-9",
+      "approval": "approved",
+      "text": "The mouse is in the sleeve.",
+      "pattern": "ve",
+      "patternWords": [
+        "sleeve"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "ee",
+        "ve"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-in-sleeve"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-in-sleeve"
+          }
+        },
+        {
+          "from": "sleeve",
+          "to": "mitten",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-in-mitten"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-on-sleeve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ve-10",
+      "approval": "approved",
+      "text": "The pig can draw a curve.",
+      "pattern": "ve",
+      "patternWords": [
+        "curve"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "er",
+        "aw",
+        "ve"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-can-draw-curve"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-draw-curve"
+          }
+        },
+        {
+          "from": "curve",
+          "to": "square",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-draw-square"
+          }
+        },
+        {
+          "from": "curve",
+          "to": "star",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-draw-star"
+          }
+        }
+      ]
+    }
+  ]
+}

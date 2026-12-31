@@ -1,0 +1,732 @@
+{
+  "id": "ea_e",
+  "approval": "approved",
+  "order": 80,
+  "grade": "2",
+  "label": "bread",
+  "spokenName": "e and a together, as in bread.",
+  "clearing": "long-vowels",
+  "example": "bread",
+  "signPicture": "bread",
+  "graphemes": [
+    "ea"
+  ],
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "You know e and a together can say ee, as in leaf.",
+      "In many words they say eh: bread, head.",
+      "Try ee first. If that does not make sense, try eh: heavy, feather."
+    ],
+    "words": [
+      "bread",
+      "head",
+      "feather"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "bread",
+        "letters": "ea",
+        "put": "Drag e and a into the gap."
+      },
+      {
+        "word": "head",
+        "letters": "ea",
+        "put": "Drag e and a into the gap."
+      }
+    ],
+    "hint": "Here, e and a together say eh.",
+    "why": {
+      "head": "Its e and a together say eh.",
+      "heat": "Its e and a together say ee.",
+      "bread": "Its e and a together say eh.",
+      "bead": "Its e and a together say ee.",
+      "sweater": "It has e and a, and they say eh.",
+      "sweeter": "It has two e together, and they say ee.",
+      "herd": "It has e and r together, and they say er."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "e"
+  ],
+  "words": [
+    "bread",
+    "head",
+    "heavy",
+    "ready",
+    "feather",
+    "weather",
+    "sweater",
+    "breakfast",
+    "meadow",
+    "health",
+    "thread",
+    "spread",
+    "steady",
+    "instead",
+    "already",
+    "breath"
+  ],
+  "pairs": [
+    {
+      "word": "head",
+      "other": "heat"
+    },
+    {
+      "word": "bread",
+      "other": "bead"
+    },
+    {
+      "word": "sweater",
+      "other": "sweeter"
+    },
+    {
+      "word": "head",
+      "other": "herd"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "bread",
+        "others": [
+          "bead",
+          "bed"
+        ]
+      },
+      {
+        "word": "head",
+        "others": [
+          "heat",
+          "hid"
+        ]
+      },
+      {
+        "word": "sweater",
+        "others": [
+          "sweeter",
+          "sweep"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "heat",
+      "steps": [
+        {
+          "word": "head",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "bead",
+      "steps": [
+        {
+          "word": "bread",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "feather",
+      "steps": [
+        {
+          "word": "weather",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "sweeter",
+      "steps": [
+        {
+          "word": "sweater",
+          "decoy": "i"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "bread",
+      "tiles": [
+        "d",
+        "v",
+        "r",
+        "e",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "word": "head",
+      "tiles": [
+        "d",
+        "a",
+        "e",
+        "h",
+        "k"
+      ]
+    },
+    {
+      "word": "heavy",
+      "tiles": [
+        "y",
+        "h",
+        "a",
+        "e",
+        "v",
+        "n"
+      ]
+    },
+    {
+      "word": "feather",
+      "tiles": [
+        "r",
+        "f",
+        "n",
+        "h",
+        "t",
+        "a",
+        "e",
+        "e"
+      ]
+    },
+    {
+      "word": "sweater",
+      "tiles": [
+        "r",
+        "e",
+        "a",
+        "e",
+        "m",
+        "w",
+        "t",
+        "s"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ea_e-1",
+      "approval": "approved",
+      "text": "The bread is in the basket.",
+      "pattern": "ea_e",
+      "patternWords": [
+        "bread"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "rabbit",
+        "ea_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bread-in-basket"
+      },
+      "wrong": [
+        {
+          "from": "bread",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "bell-in-basket"
+          }
+        },
+        {
+          "from": "basket",
+          "to": "bag",
+          "picture": {
+            "kind": "drawn",
+            "id": "bread-in-bag"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "drawn",
+            "id": "bread-on-basket"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea_e-2",
+      "approval": "approved",
+      "text": "The feather is on the dog's head.",
+      "pattern": "ea_e",
+      "patternWords": [
+        "feather",
+        "head"
+      ],
+      "needs": [
+        "short-vowels",
+        "th",
+        "er",
+        "tiger",
+        "own",
+        "ea_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "feather-on-dogs-head"
+      },
+      "wrong": [
+        {
+          "from": "feather",
+          "to": "leaf",
+          "picture": {
+            "kind": "drawn",
+            "id": "leaf-on-dogs-head"
+          }
+        },
+        {
+          "from": "dog's",
+          "to": "goat's",
+          "picture": {
+            "kind": "drawn",
+            "id": "feather-on-goats-head"
+          }
+        },
+        {
+          "from": "head",
+          "to": "back",
+          "picture": {
+            "kind": "drawn",
+            "id": "feather-on-dogs-back"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea_e-3",
+      "approval": "approved",
+      "text": "The sheep has a red sweater.",
+      "pattern": "ea_e",
+      "patternWords": [
+        "sweater"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "ee",
+        "er",
+        "tiger",
+        "ea_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sheep-has-red-sweater"
+      },
+      "wrong": [
+        {
+          "from": "sheep",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-has-red-sweater"
+          }
+        },
+        {
+          "from": "red",
+          "to": "blue",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-has-blue-sweater"
+          }
+        },
+        {
+          "from": "sweater",
+          "to": "scarf",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-has-red-scarf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea_e-4",
+      "approval": "approved",
+      "text": "The frog made breakfast on the log.",
+      "pattern": "ea_e",
+      "patternWords": [
+        "breakfast"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "end-blends",
+        "rabbit",
+        "ea_e"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "frog-made-breakfast-on-log"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-made-breakfast-on-log"
+          }
+        },
+        {
+          "from": "log",
+          "to": "bed",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-made-breakfast-on-bed"
+          }
+        },
+        {
+          "from": "breakfast",
+          "to": "music",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-made-music-on-log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea_e-5",
+      "approval": "approved",
+      "text": "The elephant can lift the heavy rock.",
+      "pattern": "ea_e",
+      "patternWords": [
+        "heavy"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "end-blends",
+        "y_ee",
+        "tiger",
+        "ph",
+        "ea_e"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "elephant-can-lift-heavy-rock"
+      },
+      "wrong": [
+        {
+          "from": "elephant",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-lift-heavy-rock"
+          }
+        },
+        {
+          "from": "rock",
+          "to": "log",
+          "picture": {
+            "kind": "drawn",
+            "id": "elephant-can-lift-heavy-log"
+          }
+        },
+        {
+          "from": "heavy",
+          "to": "small",
+          "picture": {
+            "kind": "drawn",
+            "id": "elephant-can-lift-small-rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea_e-6",
+      "approval": "approved",
+      "text": "The duck can spread the jam.",
+      "pattern": "ea_e",
+      "patternWords": [
+        "spread"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "start3",
+        "ea_e"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-can-spread-jam"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-spread-jam"
+          }
+        },
+        {
+          "from": "spread",
+          "to": "smell",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-smell-jam"
+          }
+        },
+        {
+          "from": "jam",
+          "to": "glue",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-spread-glue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea_e-7",
+      "approval": "approved",
+      "text": "The cow is in the meadow.",
+      "pattern": "ea_e",
+      "patternWords": [
+        "meadow"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "ow",
+        "tiger",
+        "ea_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cow-in-meadow"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-in-meadow"
+          }
+        },
+        {
+          "from": "meadow",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-in-barn"
+          }
+        },
+        {
+          "from": "meadow",
+          "to": "pond",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-in-pond"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea_e-8",
+      "approval": "approved",
+      "text": "The pig has a feather and a bell.",
+      "pattern": "ea_e",
+      "patternWords": [
+        "feather"
+      ],
+      "needs": [
+        "short-vowels",
+        "th",
+        "ff",
+        "er",
+        "tiger",
+        "ea_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-has-feather-and-bell"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "mouse",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-has-feather-and-bell"
+          }
+        },
+        {
+          "from": "feather",
+          "to": "leaf",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-leaf-and-bell"
+          }
+        },
+        {
+          "from": "bell",
+          "to": "ball",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-feather-and-ball"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea_e-9",
+      "approval": "approved",
+      "text": "The fox has a hat on his head.",
+      "pattern": "ea_e",
+      "patternWords": [
+        "head"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ea_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a",
+        "his"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fox-has-hat-on-his-head"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-hat-on-his-head"
+          }
+        },
+        {
+          "from": "hat",
+          "to": "sock",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-has-sock-on-his-head"
+          }
+        },
+        {
+          "from": "head",
+          "to": "foot",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-has-hat-on-his-foot"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea_e-10",
+      "approval": "approved",
+      "text": "The bird took the thread to the nest.",
+      "pattern": "ea_e",
+      "patternWords": [
+        "thread"
+      ],
+      "needs": [
+        "short-vowels",
+        "th",
+        "start-blends",
+        "end-blends",
+        "er",
+        "oobook",
+        "ea_e"
+      ],
+      "trickyWords": [
+        "the",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bird-took-thread-to-nest"
+      },
+      "wrong": [
+        {
+          "from": "bird",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-took-thread-to-nest"
+          }
+        },
+        {
+          "from": "thread",
+          "to": "leaf",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-took-leaf-to-nest"
+          }
+        },
+        {
+          "from": "nest",
+          "to": "bench",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-took-thread-to-bench"
+          }
+        }
+      ]
+    }
+  ]
+}

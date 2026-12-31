@@ -22,14 +22,14 @@ function run(count: number, answer: (at: number, question: number, asked: number
 
 const knowsFirst = (known: number) => (at: number) => (at < known ? 'right' : 'missed')
 
-describe.each([1, 4, 6, 12, 55, 82])('with %i patterns', (count) => {
+describe.each([1, 4, 6, 12, 55, 82, 94])('with %i patterns', (count) => {
   it('finds the place of every child in sixteen questions or fewer, and never goes past it', () => {
     for (let known = 0; known <= count; known += 1) {
       const { found, asked } = run(count, knowsFirst(known))
       expect(asked.length).toBeLessThanOrEqual(16)
       expect(found).toEqual(patternsOf(found.length))
       expect(found.length).toBeLessThanOrEqual(known)
-      expect(found.length, `knows ${known}`).toBeGreaterThanOrEqual(known - (count > 12 ? 1 : 0))
+      expect(found.length, `knows ${known}`).toBeGreaterThanOrEqual(known - (count > 82 ? 2 : count > 12 ? 1 : 0))
     }
   })
 

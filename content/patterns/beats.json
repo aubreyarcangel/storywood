@@ -1,0 +1,757 @@
+{
+  "id": "beats",
+  "approval": "approved",
+  "order": 85,
+  "grade": "2",
+  "label": "banana",
+  "spokenName": "Words with three beats or more.",
+  "clearing": "long-words",
+  "example": "banana",
+  "graphemes": [],
+  "splitsWords": "banana",
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "Some words have three beats: ba, nan, a.",
+      "Read one beat at a time, and then all of them together.",
+      "Some have even more: cat, er, pil, lar."
+    ],
+    "words": [
+      "banana",
+      "butterfly",
+      "caterpillar"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "basket",
+        "word": "basketball",
+        "put": "Drag b, a, l, l to the end.",
+        "away": "Take b, a, l, l away."
+      }
+    ],
+    "hint": "Read one beat at a time.",
+    "why": {
+      "basketball": "It has three beats.",
+      "basket": "It has two beats.",
+      "strawberry": "It has three beats.",
+      "straw": "It has one beat.",
+      "blueberry": "It has three beats.",
+      "blue": "It has one beat.",
+      "potato": "It starts with p, and p says p.",
+      "tomato": "It starts with t, and t says t."
+    },
+    "breakers": null
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Read one beat at a time.",
+        "words": [
+          "banana",
+          "ladybug",
+          "umbrella",
+          "kangaroo",
+          "lollipop",
+          "potato",
+          "tomato",
+          "elephant"
+        ]
+      }
+    ]
+  },
+  "sounds": [],
+  "words": [
+    "banana",
+    "butterfly",
+    "caterpillar",
+    "alligator",
+    "crocodile",
+    "ladybug",
+    "helicopter",
+    "computer",
+    "basketball",
+    "potato",
+    "tomato",
+    "kangaroo",
+    "strawberry",
+    "blueberry",
+    "lollipop",
+    "pineapple",
+    "telescope",
+    "umbrella",
+    "elephant"
+  ],
+  "pairs": [
+    {
+      "word": "basketball",
+      "other": "basket"
+    },
+    {
+      "word": "strawberry",
+      "other": "straw"
+    },
+    {
+      "word": "blueberry",
+      "other": "blue"
+    },
+    {
+      "word": "potato",
+      "other": "tomato"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "potato",
+        "others": [
+          "tomato",
+          "paper"
+        ]
+      },
+      {
+        "word": "banana",
+        "others": [
+          "bean",
+          "band"
+        ]
+      },
+      {
+        "word": "lollipop",
+        "others": [
+          "lip",
+          "lot"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "basket",
+      "steps": [
+        {
+          "word": "basketball",
+          "decoy": "bell"
+        }
+      ]
+    },
+    {
+      "start": "straw",
+      "steps": [
+        {
+          "word": "strawberry",
+          "decoy": "boat"
+        }
+      ]
+    },
+    {
+      "start": "blue",
+      "steps": [
+        {
+          "word": "blueberry",
+          "decoy": "boat"
+        }
+      ]
+    },
+    {
+      "start": "butter",
+      "steps": [
+        {
+          "word": "butterfly",
+          "decoy": "boat"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "telescope",
+      "tiles": [
+        "e",
+        "c",
+        "o",
+        "t",
+        "m",
+        "s",
+        "p",
+        "l",
+        "e",
+        "e"
+      ]
+    },
+    {
+      "word": "banana",
+      "tiles": [
+        "m",
+        "b",
+        "a",
+        "a",
+        "n",
+        "n",
+        "a"
+      ]
+    },
+    {
+      "word": "tomato",
+      "tiles": [
+        "n",
+        "o",
+        "m",
+        "o",
+        "t",
+        "t",
+        "a"
+      ]
+    },
+    {
+      "word": "elephant",
+      "tiles": [
+        "l",
+        "a",
+        "n",
+        "e",
+        "w",
+        "h",
+        "t",
+        "e",
+        "p"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "beats-1",
+      "approval": "approved",
+      "text": "The banana is in the basket.",
+      "pattern": "beats",
+      "patternWords": [
+        "banana"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "rabbit",
+        "tiger",
+        "beats"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "banana-in-basket"
+      },
+      "wrong": [
+        {
+          "from": "banana",
+          "to": "lemon",
+          "picture": {
+            "kind": "drawn",
+            "id": "lemon-in-basket"
+          }
+        },
+        {
+          "from": "basket",
+          "to": "backpack",
+          "picture": {
+            "kind": "drawn",
+            "id": "banana-in-backpack"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "drawn",
+            "id": "banana-on-basket"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beats-2",
+      "approval": "approved",
+      "text": "The butterfly is on the cow.",
+      "pattern": "beats",
+      "patternWords": [
+        "butterfly"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "y_eye",
+        "er",
+        "tiger",
+        "beats"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "butterfly-on-cow"
+      },
+      "wrong": [
+        {
+          "from": "butterfly",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-on-cow"
+          }
+        },
+        {
+          "from": "cow",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "butterfly-on-dog"
+          }
+        },
+        {
+          "from": "cow",
+          "to": "bus",
+          "picture": {
+            "kind": "drawn",
+            "id": "butterfly-on-bus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beats-3",
+      "approval": "approved",
+      "text": "The caterpillar ate the leaf.",
+      "pattern": "beats",
+      "patternWords": [
+        "caterpillar"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "ea",
+        "er",
+        "rabbit",
+        "er_end",
+        "beats"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "caterpillar-ate-leaf"
+      },
+      "wrong": [
+        {
+          "from": "caterpillar",
+          "to": "snail",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-ate-leaf"
+          }
+        },
+        {
+          "from": "leaf",
+          "to": "banana",
+          "picture": {
+            "kind": "drawn",
+            "id": "caterpillar-ate-banana"
+          }
+        },
+        {
+          "from": "ate",
+          "to": "painted",
+          "picture": {
+            "kind": "drawn",
+            "id": "caterpillar-painted-leaf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beats-4",
+      "approval": "approved",
+      "text": "The alligator can play the drum.",
+      "pattern": "beats",
+      "patternWords": [
+        "alligator"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ai",
+        "tiger",
+        "er_end",
+        "beats"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "alligator-can-play-drum"
+      },
+      "wrong": [
+        {
+          "from": "alligator",
+          "to": "octopus",
+          "picture": {
+            "kind": "drawn",
+            "id": "octopus-can-play-drum"
+          }
+        },
+        {
+          "from": "play",
+          "to": "fix",
+          "picture": {
+            "kind": "drawn",
+            "id": "alligator-can-fix-drum"
+          }
+        },
+        {
+          "from": "drum",
+          "to": "horn",
+          "picture": {
+            "kind": "drawn",
+            "id": "alligator-can-play-horn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beats-5",
+      "approval": "approved",
+      "text": "The helicopter is above the barn.",
+      "pattern": "beats",
+      "patternWords": [
+        "helicopter"
+      ],
+      "needs": [
+        "short-vowels",
+        "ar",
+        "er",
+        "rabbit",
+        "a_start",
+        "o_u",
+        "ve",
+        "beats"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "helicopter-above-barn"
+      },
+      "wrong": [
+        {
+          "from": "helicopter",
+          "to": "airplane",
+          "picture": {
+            "kind": "drawn",
+            "id": "airplane-above-barn"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "helicopter-above-boat"
+          }
+        },
+        {
+          "from": "above",
+          "to": "behind",
+          "picture": {
+            "kind": "drawn",
+            "id": "helicopter-behind-barn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beats-6",
+      "approval": "approved",
+      "text": "The kangaroo and the alligator play basketball.",
+      "pattern": "beats",
+      "patternWords": [
+        "kangaroo",
+        "alligator",
+        "basketball"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "all",
+        "ai",
+        "joined",
+        "oo",
+        "rabbit",
+        "tiger",
+        "er_end",
+        "beats"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kangaroo-and-alligator-play-basketball"
+      },
+      "wrong": [
+        {
+          "from": "kangaroo",
+          "to": "elephant",
+          "picture": {
+            "kind": "drawn",
+            "id": "elephant-and-alligator-play-basketball"
+          }
+        },
+        {
+          "from": "alligator",
+          "to": "hippo",
+          "picture": {
+            "kind": "drawn",
+            "id": "kangaroo-and-hippo-play-basketball"
+          }
+        },
+        {
+          "from": "basketball",
+          "to": "football",
+          "picture": {
+            "kind": "drawn",
+            "id": "kangaroo-and-alligator-play-football"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beats-7",
+      "approval": "approved",
+      "text": "The rabbit has a potato and a tomato.",
+      "pattern": "beats",
+      "patternWords": [
+        "potato",
+        "tomato"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "open",
+        "rabbit",
+        "tiger",
+        "beats"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "rabbit-has-potato-and-tomato"
+      },
+      "wrong": [
+        {
+          "from": "rabbit",
+          "to": "mouse",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-has-potato-and-tomato"
+          }
+        },
+        {
+          "from": "potato",
+          "to": "banana",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-has-banana-and-tomato"
+          }
+        },
+        {
+          "from": "tomato",
+          "to": "lemon",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-has-potato-and-lemon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beats-8",
+      "approval": "approved",
+      "text": "The mouse has an umbrella.",
+      "pattern": "beats",
+      "patternWords": [
+        "umbrella"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "rabbit",
+        "beats"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-has-umbrella"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-umbrella"
+          }
+        },
+        {
+          "from": "umbrella",
+          "to": "orange",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-has-orange"
+          }
+        },
+        {
+          "from": "umbrella",
+          "to": "anchor",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-has-anchor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beats-9",
+      "approval": "approved",
+      "text": "The ladybug is on the strawberry.",
+      "pattern": "beats",
+      "patternWords": [
+        "ladybug",
+        "strawberry"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "start3",
+        "y_ee",
+        "joined",
+        "aw",
+        "tiger",
+        "beats"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "ladybug-on-strawberry"
+      },
+      "wrong": [
+        {
+          "from": "ladybug",
+          "to": "butterfly",
+          "picture": {
+            "kind": "drawn",
+            "id": "butterfly-on-strawberry"
+          }
+        },
+        {
+          "from": "strawberry",
+          "to": "banana",
+          "picture": {
+            "kind": "drawn",
+            "id": "ladybug-on-banana"
+          }
+        },
+        {
+          "from": "on",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "ladybug-under-strawberry"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beats-10",
+      "approval": "approved",
+      "text": "The owl looked at the moon with a telescope.",
+      "pattern": "beats",
+      "patternWords": [
+        "telescope"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "o_e",
+        "ou",
+        "th",
+        "ed_end",
+        "oo",
+        "oobook",
+        "beats"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "owl-looked-at-moon-with-telescope"
+      },
+      "wrong": [
+        {
+          "from": "owl",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-looked-at-moon-with-telescope"
+          }
+        },
+        {
+          "from": "moon",
+          "to": "cloud",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-looked-at-cloud-with-telescope"
+          }
+        },
+        {
+          "from": "telescope",
+          "to": "flashlight",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-looked-at-moon-with-flashlight"
+          }
+        }
+      ]
+    }
+  ]
+}

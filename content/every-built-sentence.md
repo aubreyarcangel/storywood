@@ -219,7 +219,7 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The goat has a gold drum. | ring |  |
 | The gold bell is on the box. | ball, bed | The bell is gold on the box. The bell on the box is gold. |
 | The fox has a gold bell. | drum |  |
-| The goat is behind the tree. | in, tent |  |
+| The goat is behind the tree. | tent |  |
 | The crow has a gold cup. | ring |  |
 | The gold leaf is on the path. | loaf, bed | The leaf is gold on the path. The leaf on the path is gold. |
 | The shark is in the car. | shell, cave |  |
@@ -472,3 +472,68 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The goose is full of silliness. | sleepiness, fluffiness |  |
 | The puppy is full of sleepiness. | silliness |  |
 | The puppy is full of silliness. | sleepiness |  |
+| The bread is in the basket. | bell, bag, on |  |
+| The duck can spread the jam. | smell, glue |  |
+| The cow is in the meadow. | barn, pond |  |
+| The monkey is in the tree. | boat, under |  |
+| The pig has a jar of honey. | jam |  |
+| The bread is in the oven. | cake, box, on |  |
+| The frog can touch the cloud. | draw, moon | The cloud can touch the frog. |
+| The young elephant can climb the hill. | ladder |  |
+| The fox can cover the chair. | paint, box |  |
+| The fox has a blue glove. | sock |  |
+| Twelve eggs are in the box. | seven, nest |  |
+| The kite is above the tree. | cloud, behind, house |  |
+| The duck can wash the gloves. | paint, cups |  |
+| The mouse is in the sleeve. | mitten, on |  |
+| The pig can draw a curve. | square, star |  |
+| The frog is at the door. | desk, lake |  |
+| The cat is on the floor. | table |  |
+| Four ducks are on the pond. | two |  |
+| The elephant can pour the juice. | drink, milk |  |
+| The warm bread is on the table. | square, pie, rock | The bread on the table is warm. The bread is warm on the table. The bread is on the warm table. |
+| The pig has fourteen shells. | four, stars |  |
+| The mouse can sweep the floor. | paint, path |  |
+| The mouse rang the doorbell. | bell |  |
+| The colt is in the barn. | field |  |
+| The hen has a roll of tape. | paper, box |  |
+| The poster is on the wall. | clock, door, hat |  |
+| The robot has a gold bolt. | blue, bell |  |
+| The postcard is in the mailbox. | apple, backpack, on |  |
+| The banana is in the basket. | lemon, backpack, on |  |
+| The alligator can play the drum. | fix, horn |  |
+| The helicopter is above the barn. | airplane, boat, behind |  |
+| The mouse has an umbrella. | orange, anchor |  |
+| The ladybug is on the strawberry. | banana |  |
+| The goose can play the piano. | violin, paint |  |
+| The radio is on the shelf. | clock, table, bench |  |
+| The giant strawberry is on the wagon. | banana, plate | The strawberry on the wagon is giant. The strawberry is giant on the wagon. |
+| The dandelion is in the cup. | feather, boot, hat |  |
+| The pig has an idea. | apple, egg |  |
+| The train is in the tunnel. | bus, barn, field |  |
+| The squirrel has a nut. | bagel, bell |  |
+| The seal has a blue towel. | hat |  |
+| The bagel is on the plate. | egg, book |  |
+| The camel has a bagel. | bell, book |  |
+| The sandals are under the bench. | mittens, tree |  |
+| The pretzel is in the bag. | pencil, box, on |  |
+| The train stopped at the station. | truck, stage, store | The train at the station stopped. |
+| The robot fixed the invention. | wagon, tent |  |
+| The lotion is in the bag. | lemon, on, box |  |
+| The cow has a collection of shells. | photo, bells |  |
+| The invention made a cupcake. | pancake, candle |  |
+| The sheep sang at the celebration. | sat, station | The sheep at the celebration sang. |
+| The picture is on the wall. | clock, floor, hat |  |
+| The goat is in the pasture. | tunnel, wagon |  |
+| The duck can stir the mixture. | smell, juice |  |
+| The little creature is in the shell. | bell, boot, on | The creature is in the little shell. The creature in the shell is little. The creature is little in the shell. |
+| The furniture is in the truck. | fruit, barn, boat |  |
+| The pasture is full of sheep. | bus, boat |  |
+| The sculpture is by the lake. | barn, tree | The lake is by the sculpture. |
+| The treasure is in the chest. | apple, boat, on |  |
+| The television is on the desk. | radio, floor |  |
+| The snail can measure the leaf. | paint, stick |  |
+| The mouse has the treasure map. | chest, weather |  |
+| The baker can measure the milk. | drink, rope |  |
+| The sheep measured the door. | painted, bed |  |
+| The treasure is under the tree. | banana, in, bridge |  |

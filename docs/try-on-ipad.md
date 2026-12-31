@@ -42,3 +42,6 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | In the treehouse, scroll to More stories, turn 2nd off and then K, and tap a book under Ready for you | Change only the books under More stories. The buttons stay where they are, and the book opens | Never |
 | With a child added for trying, finish the lesson on *hat*, read *The Hat Ran* by yourself and tap a wrong picture first for every question. Then tap *To the treehouse* and go back to the wood | Go on kindly, put the book on the shelf, and then point the arrow at the lesson on *hat* | Never |
 | Read a story to the end | Show every picture, and a picture on every answer | 2026-12-23: pictures show |
+| Open the lesson on *banana*. When a long word comes, tap a wrong place, and then find both places | The right place lights up after the miss and goes dark once it is found. The next place stays dark until it is missed | Never |
+| In the lesson on *banana*, make *basketball* by dragging the letters, and listen to *umbrella* come apart: um, brel, la | The whole word stays on the screen, and each beat is clear | Never |
+| Open the lesson on *treasure* and play it to the end | Every *zher* and *zhun* is clear | Never |

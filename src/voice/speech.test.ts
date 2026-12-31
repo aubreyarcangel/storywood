@@ -9,7 +9,8 @@ test('a shortened word has a recording of its own, not the one of the word witho
 })
 
 test('no two things the voice says share a recording', () => {
-  const plain = (text: string) => text.toLowerCase().replace(/[^a-z0-9'’]+/g, ' ').trim()
+  // *Dog's* and *dogs* sound the same, so they may share one.
+  const plain = (text: string) => text.toLowerCase().replace(/['’]s\b/g, 's').replace(/[^a-z0-9'’]+/g, ' ').trim()
   const said = [...allPatterns.flatMap((pattern) => scriptFor(pattern, undefined)), ...allSentences.map(({ text }) => sayLine(text))]
   const first = new Map<string, string>()
   const mixed = said.flatMap((one) => {

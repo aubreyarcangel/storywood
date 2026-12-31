@@ -80,6 +80,18 @@ import ly from '../../content/patterns/ly.json'
 import ness from '../../content/patterns/ness.json'
 import notShort from '../../content/patterns/nt.json'
 import littleMark from '../../content/patterns/mark.json'
+import tion from '../../content/patterns/tion.json'
+import whose from '../../content/patterns/own.json'
+import eaInBread from '../../content/patterns/ea_e.json'
+import oInMonkey from '../../content/patterns/o_u.json'
+import veAtEnd from '../../content/patterns/ve.json'
+import ourInFour from '../../content/patterns/our_or.json'
+import ostInMost from '../../content/patterns/ost.json'
+import threeBeats from '../../content/patterns/beats.json'
+import twoVowels from '../../content/patterns/vowels2.json'
+import elAl from '../../content/patterns/el_al.json'
+import ture from '../../content/patterns/ture.json'
+import sionSure from '../../content/patterns/sion.json'
 import yToI from '../../content/patterns/y_to_i.json'
 
 export const patternFiles = [
@@ -91,4 +103,5 @@ export const patternFiles = [
   lAndE, doubling, droppingE, erEst, yToI, erAtEnd,
   erWho, airAre, earEer, waWor, knGn, wr,
   quietBT, phGh, chInSchool, eigh, aughOugh, unDis, re, fulLess, ly, ness, notShort, littleMark,
+  whose, eaInBread, oInMonkey, veAtEnd, ourInFour, ostInMost, threeBeats, twoVowels, elAl, tion, ture, sionSure,
 ].sort((a, b) => a.order - b.order)

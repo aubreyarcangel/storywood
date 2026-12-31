@@ -226,6 +226,19 @@
   --count: 8;
 }
 
+/* *Telescope* to spell, and *basketball* once it is made. */
+.board:has(> :nth-child(9)) {
+  --count: 9;
+}
+
+.board:has(> :nth-child(10)) {
+  --count: 10;
+}
+
+.board:has(> :nth-child(11)) {
+  --count: 11;
+}
+
 /* The picture of a maple block, stretched in the middle so that its corners stay round. */
 .board::before,
 .tile::before,
@@ -291,7 +304,7 @@
   transition: margin 320ms ease-out;
 }
 
-.comes-apart[data-made] .board-letter[data-second],
+.comes-apart .board-letter[data-second],
 .board[data-beats] .board-letter[data-second] {
   margin-left: 0.6em;
 }

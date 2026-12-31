@@ -47,6 +47,7 @@ const NOT_FOUND: readonly PatternId[] = ['c_or_k', 'er_end']
 const NO_SENTENCE: Record<string, readonly PatternId[]> = {
   'mixed-long-endings': ['er_who', 'ly'],
   'mixed-night-and-sky': ['y_eye', 'old'],
+  'mixed-big-words': ['tion'],
 }
 
 describe.each(mixedSheets.map((mixed) => [mixed.id, mixed] as const))('the mixed sheet %s', (mixedId, { patterns: its, sheet }) => {

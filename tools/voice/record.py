@@ -54,6 +54,8 @@ TAKEN = {
     # Two or three sounds said fast, for the lines of the blend lessons only.
     'fr': ('fɹˈɑɡ.', 562, 795, 0), 'st': ('nˈɛst.', 915, 1180, 0), 'str': ('stɹˈɪŋ.', 575, 862, 0),
 }
+# A whole beat that has one name, so it is said as a word. Cut from the end of *action*, `shun` was heard as "gin".
+SAID_WHOLE = {'shun': 'ʃˈʌn.', 'cher': 'ʧˈɜɹ.', 'zhun': 'ʒˈən.', 'zher': 'ʒˈɜɹ.'}
 # Written several times, the sound is held by the voice itself. The owner chose these by ear, because r, l and z made longer the way
 # above sounded like a robot. After "Yes.": what is said, how many times the sound is written, and the speed.
 HELD_BY_VOICE = {'r': ('ɹɹɹɹˈʌn.', 4, 0.8), 'l': ('lllˈif.', 3, 0.6), 'z': ('zzzˈɪp.', 3, 0.6)}
@@ -77,7 +79,7 @@ OPENED = {
 WRITTEN = {
     'a': 'æ', 'e': 'ɛ', 'i': 'ɪ', 'o': 'ɑ', 'u': 'ʌ', 'uh': 'ʌ', 'ay': 'A', 'ee': 'i', 'igh': 'I', 'oh': 'O', 'you': 'ju', 'oo': 'u', 'uu': 'ʊ',
     'ow': 'W', 'oy': 'Y', 'aw': 'ɔ', 'ar': 'ɑɹ', 'or': 'ɔɹ', 'er': 'ɜɹ',
-    'air': 'ɛɹ', 'eer': 'ɪɹ', 'ul': 'ˈᵊl',
+    'air': 'ɛɹ', 'eer': 'ɪɹ', 'ul': 'ˈᵊl', 'shun': 'ʃˈʌn', 'cher': 'ʧˈɜɹ', 'zhun': 'ʒˈʌn', 'zher': 'ʒˈɜɹ',
     'g': 'ɡ', 'j': 'ʤ', 'ng': 'ŋ', 'r': 'ɹ', 'y': 'j', 'sh': 'ʃ', 'ch': 'ʧ', 'th': 'θ', 'dh': 'ð', 'zh': 'ʒ',
 }
 
@@ -252,6 +254,8 @@ class Speaker:
         if kind == 'sound':
             if text in VOWELS:
                 return 'jˈɛs. ' + VOWELS[text][0] + '.'
+            if text in SAID_WHOLE:
+                return SAID_WHOLE[text]
             return CLIPPED[text] if text in CLIPPED else (TAKEN.get(text) or HELD_BY_VOICE.get(text) or WEAK.get(text) or OPENED[text])[0]
         if kind in ('word', 'beat') and text in self.pronounce['words']:
             return self.pronounce['words'][text] + '.'
@@ -344,7 +348,7 @@ class Speaker:
             return self.line(phonemes)
         if kind == 'line' and text in self.pronounce['takes']:
             return tidy(self.word(text, phonemes))
-        if kind in ('word', 'beat'):
+        if kind in ('word', 'beat') or (kind == 'sound' and text in SAID_WHOLE):
             return tidy(self.word(text, phonemes))
         if kind == 'sound' and text in HELD_LONGER:
             return tidy(sound_out(self.timed, [text], held_vowel=HELD_LONGER[text])[0], shortest=0.25)
@@ -404,6 +408,8 @@ def main():
         settings = [VOICE, WORD_SPEEDS if kind in ('word', 'beat') else SPEED, phonemes]
         if kind in ('word', 'beat') or (kind == 'line' and text in speaker.pronounce['takes']):
             settings.append(speaker.pronounce['takes'].get(text))
+        if kind == 'sound' and text in SAID_WHOLE and text in speaker.pronounce['takes']:
+            settings.append(speaker.pronounce['takes'][text])
         for sound in [text] if kind == 'sound' else SOUND_IN_LINE.findall(phonemes):
             settings += [TAKEN.get(sound), TAKEN_SPEED, OPENED.get(sound), sound in CLIPPED]
             settings += [table[sound] for table in (VOWELS, WEAK, HELD_LONGER, FIRST_OF, HELD_BY_VOICE) if sound in table]

@@ -32,6 +32,9 @@ const wordsOf = ({ text }: Sentence) => text.replace(/[^A-Za-z' ]/g, '').split('
 /** "the" for "The" is still the right word. */
 const same = (a: string | undefined, b: string | undefined) => a?.toLowerCase() === b?.toLowerCase()
 
+/** Two places that say the same about two things, once the things change places. */
+const OPPOSITES: readonly (readonly string[])[] = [['on', 'under'], ['above', 'under'], ['above', 'below'], ['over', 'under'], ['in', 'behind']]
+
 /** *The duck is sleeping in the nest* could also be *The duck in the nest is sleeping*. After *is*, the place can only come last. */
 const placeCouldMove = (words: readonly string[]) => words.some((word, i) => /^(in|on|up|down|under)$/.test(word) && !/(^is|^are|'s|'re)$/.test(words[i - 1] ?? ''))
 
@@ -49,7 +52,9 @@ export function extraWords(sentence: Sentence): ExtraWord[] {
   const letsSquash = (word: string) => word === 'on' && words.some(isHeavy) && words.some(isLiving)
   // *The ball is smaller than the box* and *The box is bigger than the ball* are both right.
   const turnsItAround = (word: string) => words[words.indexOf('than') - 1] === word
-  return sentence.wrong.filter(({ from, to }) => !isLiving(to) && !couldSquash(to) && !letsSquash(to) && !turnsItAround(from) && !notBuiltWith.has(to) && !words.includes(to)).map(({ from, to }) => ({ from, to }))
+  // So are *The bagel is on the plate* and *The plate is under the bagel*.
+  const turnsPlacesAround = (from: string, to: string) => OPPOSITES.some((pair) => pair.includes(from) && pair.includes(to))
+  return sentence.wrong.filter(({ from, to }) => !isLiving(to) && !couldSquash(to) && !letsSquash(to) && !turnsItAround(from) && !turnsPlacesAround(from, to) && !notBuiltWith.has(to) && !words.includes(to)).map(({ from, to }) => ({ from, to }))
 }
 
 export function startBuild(sentence: Sentence, extra: ExtraWord, random: () => number): Build {

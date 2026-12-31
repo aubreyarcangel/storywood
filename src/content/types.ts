@@ -137,9 +137,21 @@ export interface Splitting {
   words: readonly SplitWord[]
 }
 
-/** A long word that comes apart in one place. The child finds the place. */
+/** One side of a long word that has come apart, such as the "rab" of *rabbit*, or one beat of *banana*. */
+export interface Half {
+  /** Its letters' places in the word: from the first up to, and not with, the last. */
+  from: number
+  to: number
+  sounds: readonly SoundId[]
+  /** The side as a word of its own, where it is one that sounds the same: the *sun* of *sunset*, not the "ten" of *kitten*. */
+  word: Word | undefined
+}
+
+/** A long word that comes apart. The child finds every place where it does. */
 export interface SplitWord {
   word: Word
+  /** Its two halves, or every beat in the lesson on words like *banana*. */
+  sides: readonly Half[]
   /** Where it comes apart, for a child who tapped another place. */
   hint: string
 }

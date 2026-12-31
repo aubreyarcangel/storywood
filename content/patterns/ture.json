@@ -1,0 +1,770 @@
+{
+  "id": "ture",
+  "approval": "approved",
+  "order": 89,
+  "grade": "2",
+  "label": "-ture",
+  "spokenName": "t, u, r, e at the end.",
+  "clearing": "long-words",
+  "example": "picture",
+  "graphemes": [
+    "ture"
+  ],
+  "where": "end",
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "t, u, r, e at the end says cher: picture.",
+      "It is a beat by itself: pic, ture. mix, ture.",
+      "Right before cher, a and u can say their names: nature, future."
+    ],
+    "words": [
+      "picture",
+      "mixture",
+      "nature"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "mix",
+        "word": "mixture",
+        "put": "Drag t, u, r, e to the end.",
+        "away": "Take t, u, r, e away."
+      },
+      {
+        "word": "picture",
+        "letters": "ture",
+        "put": "Drag t, u, r, e to the end."
+      }
+    ],
+    "hint": "t, u, r, e at the end says cher.",
+    "why": {
+      "mixture": "It ends with t, u, r, e, and they say cher.",
+      "mix": "It ends with x. There is no cher.",
+      "fixture": "It ends with t, u, r, e, and they say cher.",
+      "fix": "It ends with x. There is no cher.",
+      "texture": "It ends with t, u, r, e, and they say cher.",
+      "text": "It ends with x and t. There is no cher.",
+      "pasture": "It ends with t, u, r, e, and they say cher.",
+      "past": "It ends with s and t. There is no cher."
+    },
+    "breakers": null
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split before the part that says cher.",
+        "words": [
+          "picture",
+          "nature",
+          "mixture",
+          "future",
+          "creature",
+          "pasture"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "cher"
+  ],
+  "words": [
+    "picture",
+    "nature",
+    "mixture",
+    "future",
+    "creature",
+    "pasture",
+    "adventure",
+    "sculpture",
+    "furniture",
+    "fixture",
+    "texture",
+    "moisture"
+  ],
+  "pairs": [
+    {
+      "word": "mixture",
+      "other": "mix"
+    },
+    {
+      "word": "fixture",
+      "other": "fix"
+    },
+    {
+      "word": "texture",
+      "other": "text"
+    },
+    {
+      "word": "pasture",
+      "other": "past"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "picture",
+        "others": [
+          "pick",
+          "pitch"
+        ]
+      },
+      {
+        "word": "mixture",
+        "others": [
+          "mix",
+          "mixing"
+        ]
+      },
+      {
+        "word": "creature",
+        "others": [
+          "cream",
+          "crew"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "mix",
+      "steps": [
+        {
+          "word": "mixture",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "fix",
+      "steps": [
+        {
+          "word": "fixture",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "text",
+      "steps": [
+        {
+          "word": "texture",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "past",
+      "steps": [
+        {
+          "word": "pasture",
+          "decoy": "ing"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "creature",
+      "tiles": [
+        "e",
+        "r",
+        "e",
+        "a",
+        "r",
+        "c",
+        "t",
+        "w",
+        "u"
+      ]
+    },
+    {
+      "word": "fixture",
+      "tiles": [
+        "t",
+        "f",
+        "e",
+        "x",
+        "i",
+        "l",
+        "r",
+        "u"
+      ]
+    },
+    {
+      "word": "picture",
+      "tiles": [
+        "p",
+        "r",
+        "f",
+        "c",
+        "i",
+        "e",
+        "u",
+        "t"
+      ]
+    },
+    {
+      "word": "nature",
+      "tiles": [
+        "r",
+        "l",
+        "e",
+        "u",
+        "n",
+        "a",
+        "t"
+      ]
+    },
+    {
+      "word": "mixture",
+      "tiles": [
+        "i",
+        "r",
+        "u",
+        "x",
+        "m",
+        "t",
+        "l",
+        "e"
+      ]
+    },
+    {
+      "word": "future",
+      "tiles": [
+        "r",
+        "t",
+        "e",
+        "u",
+        "u",
+        "m",
+        "f"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ture-1",
+      "approval": "approved",
+      "text": "The picture is on the wall.",
+      "pattern": "ture",
+      "patternWords": [
+        "picture"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff",
+        "all",
+        "rabbit",
+        "ture"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "picture-on-wall"
+      },
+      "wrong": [
+        {
+          "from": "picture",
+          "to": "clock",
+          "picture": {
+            "kind": "drawn",
+            "id": "clock-on-wall"
+          }
+        },
+        {
+          "from": "wall",
+          "to": "floor",
+          "picture": {
+            "kind": "drawn",
+            "id": "picture-on-floor"
+          }
+        },
+        {
+          "from": "picture",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "hat-on-wall"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ture-2",
+      "approval": "approved",
+      "text": "The goat is in the pasture.",
+      "pattern": "ture",
+      "patternWords": [
+        "pasture"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "oa",
+        "rabbit",
+        "ture"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-in-pasture"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "horse",
+          "picture": {
+            "kind": "drawn",
+            "id": "horse-in-pasture"
+          }
+        },
+        {
+          "from": "pasture",
+          "to": "tunnel",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-in-tunnel"
+          }
+        },
+        {
+          "from": "pasture",
+          "to": "wagon",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-in-wagon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ture-3",
+      "approval": "approved",
+      "text": "The dog painted a picture at the beach.",
+      "pattern": "ture",
+      "patternWords": [
+        "picture"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch",
+        "end-blends",
+        "ea",
+        "ai",
+        "ed_end",
+        "rabbit",
+        "ture"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-painted-picture-at-beach"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-painted-picture-at-beach"
+          }
+        },
+        {
+          "from": "picture",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-painted-boat-at-beach"
+          }
+        },
+        {
+          "from": "beach",
+          "to": "school",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-painted-picture-at-school"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ture-4",
+      "approval": "approved",
+      "text": "The duck can stir the mixture.",
+      "pattern": "ture",
+      "patternWords": [
+        "mixture"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "er",
+        "rabbit",
+        "ture"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-can-stir-mixture"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "cat",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-can-stir-mixture"
+          }
+        },
+        {
+          "from": "stir",
+          "to": "smell",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-smell-mixture"
+          }
+        },
+        {
+          "from": "mixture",
+          "to": "juice",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-can-stir-juice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ture-5",
+      "approval": "approved",
+      "text": "The mouse made a sculpture of a whale.",
+      "pattern": "ture",
+      "patternWords": [
+        "sculpture"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "ou",
+        "start-blends",
+        "wh",
+        "rabbit",
+        "ture"
+      ],
+      "trickyWords": [
+        "the",
+        "a",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-made-sculpture-of-whale"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "moose",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-made-sculpture-of-whale"
+          }
+        },
+        {
+          "from": "whale",
+          "to": "camel",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-made-sculpture-of-camel"
+          }
+        },
+        {
+          "from": "sculpture",
+          "to": "picture",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-made-picture-of-whale"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ture-6",
+      "approval": "approved",
+      "text": "The little creature is in the shell.",
+      "pattern": "ture",
+      "patternWords": [
+        "creature"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "ff",
+        "ea",
+        "rabbit",
+        "tiger",
+        "le",
+        "ture"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "little-creature-in-shell"
+      },
+      "wrong": [
+        {
+          "from": "creature",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "little-bell-in-shell"
+          }
+        },
+        {
+          "from": "shell",
+          "to": "boot",
+          "picture": {
+            "kind": "drawn",
+            "id": "little-creature-in-boot"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "drawn",
+            "id": "little-creature-on-shell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ture-7",
+      "approval": "approved",
+      "text": "The fox and the owl had an adventure.",
+      "pattern": "ture",
+      "patternWords": [
+        "adventure"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "rabbit",
+        "beats",
+        "ture"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fox-and-owl-had-adventure"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "bunny",
+          "picture": {
+            "kind": "drawn",
+            "id": "bunny-and-owl-had-adventure"
+          }
+        },
+        {
+          "from": "owl",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-and-hen-had-adventure"
+          }
+        },
+        {
+          "from": "adventure",
+          "to": "apple",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-and-owl-had-apple"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ture-8",
+      "approval": "approved",
+      "text": "The furniture is in the truck.",
+      "pattern": "ture",
+      "patternWords": [
+        "furniture"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "er",
+        "beats",
+        "ture"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "furniture-in-truck"
+      },
+      "wrong": [
+        {
+          "from": "furniture",
+          "to": "fruit",
+          "picture": {
+            "kind": "drawn",
+            "id": "fruit-in-truck"
+          }
+        },
+        {
+          "from": "truck",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "furniture-in-barn"
+          }
+        },
+        {
+          "from": "truck",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "furniture-in-boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ture-9",
+      "approval": "approved",
+      "text": "The pasture is full of sheep.",
+      "pattern": "ture",
+      "patternWords": [
+        "pasture"
+      ],
+      "needs": [
+        "short-a",
+        "sh",
+        "ff",
+        "ee",
+        "rabbit",
+        "ture"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pasture-full-of-sheep"
+      },
+      "wrong": [
+        {
+          "from": "pasture",
+          "to": "bus",
+          "picture": {
+            "kind": "drawn",
+            "id": "bus-full-of-sheep"
+          }
+        },
+        {
+          "from": "sheep",
+          "to": "birds",
+          "picture": {
+            "kind": "drawn",
+            "id": "pasture-full-of-birds"
+          }
+        },
+        {
+          "from": "pasture",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "boat-full-of-sheep"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ture-10",
+      "approval": "approved",
+      "text": "The sculpture is by the lake.",
+      "pattern": "ture",
+      "patternWords": [
+        "sculpture"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "y_eye",
+        "rabbit",
+        "ture"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sculpture-by-lake"
+      },
+      "wrong": [
+        {
+          "from": "sculpture",
+          "to": "swan",
+          "picture": {
+            "kind": "drawn",
+            "id": "swan-by-lake"
+          }
+        },
+        {
+          "from": "lake",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "sculpture-by-barn"
+          }
+        },
+        {
+          "from": "lake",
+          "to": "tree",
+          "picture": {
+            "kind": "drawn",
+            "id": "sculpture-by-tree"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -14,6 +14,9 @@ function splitLike(written) {
 // Whether a word has one of a pattern's spellings, where the pattern wants it. A spelling such as `f r` is a run of two.
 export function writtenUses(p, written) {
   if (p.joinsWords) return written.includes('|');
+  // Three beats or more, as in *banana*, and two vowels in two beats, as in *lion*.
+  if (p.splitsWords === 'banana') return written.split(/ [/|] /).length > 2;
+  if (p.splitsWords === 'lion') return /(^| )[aeiou](:\w+)? \/ [aeiou](_e)?(:\w+)?( |$)/.test(written);
   if (p.splitsWords) return splitLike(written) === p.splitsWords;
   return written.split(' | ').some((half) => halfUses(p, half));
 }

@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, type CSSProperties, type ReactNode } from 'react'
 import type { Route } from '../../app/route'
 import { inKindOrder, patterns, wordsIn } from '../../content'
 import { wordBookLines } from '../../content/lines'
@@ -9,7 +9,7 @@ import { ClearingBehind } from '../../ui/ClearingBehind'
 import { WordCount } from '../../ui/WordCount'
 import { BookIcon, NextIcon } from '../../ui/icons'
 import { SoundedWord } from '../../ui/SoundedWord'
-import { NestArt, TileArt } from '../../wood/pictures'
+import { creatureTop, NestArt, TileArt } from '../../wood/pictures'
 import { pagesOf } from './pages'
 import './word-book.css'
 
@@ -82,7 +82,7 @@ function Page({ pattern, record, today, children }: PageProps) {
           <WordCount pattern={pattern.id} record={record} />
         </p>
       </header>
-      <ul className="word-page">
+      <ul className="word-page" style={{ '--longest': Math.max(...made.map(({ text }) => text.length)) } as CSSProperties}>
         {made.map((word) => (
           <li key={word.text}>
             <SoundedWord word={word} lit={pattern} />
@@ -105,8 +105,10 @@ function TurnButton({ turns, to, onTurn }: { turns: 'back' | 'next'; to: Pattern
 /** The pattern's nest and tile, as they are in the wood, so that a child who cannot read the tile knows the page. */
 function Creature({ pattern, record, today }: Omit<PageProps, 'children'>) {
   const { creature, flowers } = viewPattern(record, pattern.id, today)
+  // A tall creature, such as the mule, keeps its ears.
+  const top = Math.max(150, Math.ceil(creatureTop(pattern.id, creature)) + 4)
   return (
-    <svg className="word-creature" viewBox="-110 -150 220 280" role="img" aria-label={pattern.spokenName}>
+    <svg className="word-creature" viewBox={`-110 ${-top} 220 ${top + 130}`} role="img" aria-label={pattern.spokenName}>
       <NestArt pattern={pattern.id} stage={creature} flowers={flowers} />
       <g transform="translate(0 44)">
         <TileArt label={pattern.label} />

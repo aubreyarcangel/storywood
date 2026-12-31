@@ -14,11 +14,12 @@ type Picture = keyof typeof sizes
 type Creature =
   | 'cat' | 'pig' | 'sheep' | 'snake' | 'mole' | 'owl' | 'duck' | 'chick' | 'moth' | 'hedgehog' | 'kingfisher' | 'mule'
   | 'frog' | 'elephant' | 'puffin' | 'camel' | 'skunk' | 'squirrel' | 'whale' | 'wallaby' | 'ducklings' | 'foxes' | 'hippo' | 'bee' | 'seal' | 'snail' | 'goat' | 'crow' | 'starling' | 'red-panda'
-  | 'penguin' | 'parrot' | 'koala' | 'dolphin' | 'chameleon' | 'octopus' | 'kangaroo' | 'armadillo' | 'retriever' | 'panda' | 'sloth' | 'alpaca'
+  | 'penguin' | 'parrot' | 'koala' | 'dolphin' | 'chameleon' | 'octopus' | 'kangaroo' | 'armadillo' | 'retriever' | 'panda' | 'sloth' | 'alpaca' | 'flamingo'
   | 'springbok' | 'nightingale' | 'butterfly' | 'goldfish' | 'shark' | 'stork' | 'boar' | 'turtle' | 'donkey' | 'starfish' | 'moose' | 'woodpecker'
   | 'koi' | 'fawn' | 'walrus' | 'newt' | 'magpie' | 'nuthatch' | 'badger' | 'mice' | 'giraffe' | 'rabbit' | 'tiger' | 'agouti'
   | 'chimp' | 'dog' | 'cub' | 'hen'
   | 'beetle' | 'otter' | 'glider' | 'ostrich' | 'ponies' | 'beaver' | 'grasshopper' | 'hare' | 'reindeer' | 'swan' | 'gnu' | 'wren'
+  | 'hermit-crab' | 'pheasant' | 'honey-possum' | 'dove' | 'warbler' | 'roller' | 'crocodile' | 'lion' | 'caracal' | 'axolotl' | 'bowerbird'
   | 'meerkat' | 'seahorse' | 'pelican' | 'narwhal' | 'hamster' | 'dinosaur' | 'rhino' | 'ladybug' | 'buffalo' | 'jellyfish' | 'kiwi' | 'zebra'
 
 const files = import.meta.glob<string>('./pictures/*.webp', { eager: true, query: '?url', import: 'default' })
@@ -163,6 +164,18 @@ export const CREATURES: Record<PatternId, Creature> = {
   ful: 'panda',
   ly: 'sloth',
   ness: 'alpaca',
+  own: 'hermit-crab',
+  ea_e: 'pheasant',
+  o_u: 'honey-possum',
+  ve: 'dove',
+  our_or: 'warbler',
+  ost: 'roller',
+  beats: 'crocodile',
+  vowels2: 'lion',
+  el_al: 'caracal',
+  tion: 'flamingo',
+  ture: 'axolotl',
+  sion: 'bowerbird',
   start3: 'springbok',
   igh: 'nightingale',
   y_eye: 'butterfly',

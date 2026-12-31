@@ -1331,6 +1331,10 @@
     "width": 510,
     "height": 637
   },
+  "lion": {
+    "width": 513,
+    "height": 620
+  },
   "hawk": {
     "width": 332,
     "height": 409
@@ -2110,6 +2114,18 @@
   "knitting-sock": {
     "width": 422,
     "height": 416
+  },
+  "bread": {
+    "width": 398,
+    "height": 260
+  },
+  "glove": {
+    "width": 391,
+    "height": 426
+  },
+  "lotion": {
+    "width": 337,
+    "height": 796
   },
   "umbrella": {
     "width": 420,
