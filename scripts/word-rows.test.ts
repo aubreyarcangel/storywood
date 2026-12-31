@@ -6,9 +6,11 @@ const lesson = {
   id: 'sh',
   words: ['ship', 'fish', 'shell'],
   lesson: { words: ['fish', { word: 'ship' }] },
-  teaching: { makes: [{ word: 'ship' }], breakers: { words: { sugar: 'It has no h.', sure: 'It has no h.' } } },
-  otherSound: null,
+  teaching: { makes: [{ word: 'ship' }, { word: 'shut' }], breakers: { words: { sugar: 'It has no h.', sure: 'It has no h.' } } },
+  otherSound: { words: ['sugar', { word: 'sure' }] },
   chains: [{ start: 'hop', steps: [{ word: 'shop' }, { word: 'ship' }] }],
+  twoMoves: { words: { shopping: {}, shipping: {} } },
+  spelling: [{ word: 'shed' }],
   pairs: [{ word: 'ship', other: 'sip' }, { word: 'shell', other: 'sell' }],
   closeWords: { sets: [{ word: 'ship', others: ['shop', 'chip'] }] },
 }
@@ -16,29 +18,33 @@ const content = {
   letterLessons: [{ id: 'a-m', firsts: [{ word: 'map' }], makes: [{ word: 'am' }], read: [{ word: 'am', pictures: ['moon', 'ant'] }] }],
   patterns: [lesson],
   readToSomeone: { sh: ['wish', 'shop', 'shell'] },
+  readAlone: { 'a-m': { alone: ['am', 'at'] }, 's-t': { alone: ['it'] } },
   practice: [{ word: 'the', others: ['tan', 'tap', 'hat'] }],
-  sheetOrder: { sh: 'shell fish ship' },
-  mixedSheets: [{ id: 'mixed', words: 'ship wing' }],
+  sheets: { sh: 'shell fish / ship' },
 }
 
 it('collects every row of words, and says whether its order can change', () => {
   // A single word is no row.
   expect(rowsOf(lesson)).toEqual([
     { where: 'shown in the lesson', words: ['fish', 'ship'], inOrder: true },
+    { where: 'made in the lesson', words: ['ship', 'shut'], inOrder: true },
     { where: 'rule breakers', words: ['sugar', 'sure'], inOrder: true },
+    { where: 'other sound', words: ['sugar', 'sure'], inOrder: true },
     { where: 'chain', words: ['hop', 'shop', 'ship'], inOrder: true },
+    { where: 'made in two moves', words: ['shopping', 'shipping'], inOrder: false },
     { where: 'pair', words: ['ship', 'sip'], inOrder: false },
     { where: 'pair', words: ['shell', 'sell'], inOrder: false },
     { where: 'close words', words: ['ship', 'shop', 'chip'], inOrder: false },
     { where: 'starting check', words: ['shell', 'sell', 'ship', 'sip'], inOrder: false },
   ])
   expect(allRows(content)[0]).toEqual({ id: 'a-m', row: 'heard in the lesson: map am am moon ant' })
-  expect(allRows(content).slice(8)).toEqual([
-    { id: 'sh', row: 'all its words: ship fish shell' },
+  expect(allRows(content)[1]).toEqual({ id: 'a-m', row: 'read alone: am at' })
+  expect(allRows(content).slice(12)).toEqual([
+    // With those it only has a child make.
+    { id: 'sh', row: 'all its words: ship fish shell shut shop shopping shipping shed' },
     { id: 'sh', row: 'read to someone: wish shop shell' },
     { id: 'tricky words', row: 'found beside: the tan tap hat' },
-    { id: 'sh', row: 'printed: shell fish ship' },
-    { id: 'mixed sheet mixed', row: 'printed: ship wing' },
+    { id: 'sh', row: 'printed: shell fish / ship' },
   ])
 })
 

@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { notAmerican, voiceNotAmerican } from './american.mjs';
 import { NEVER_SPELLED, badInTiles, builtInBeat, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from './kind-words.mjs';
-import { allRows, rowsOf, unreadRows } from './rows.mjs';
+import { rowsNow, rowsOf, unreadRows } from './rows.mjs';
 import { allTrays, spareTiles, unreadTrays } from './trays.mjs';
 import { writtenUses } from './uses.mjs';
 
@@ -456,9 +456,7 @@ const notRead = unreadTrays(allTrays(patterns, practice), load('../scripts/trays
 expect(notRead.length === 0, `Nobody has read what these new or changed spelling tiles can build: ${notRead.join(', ')}. See npm run trays, and docs/content-review.md.`);
 
 // Somebody who did not choose the words has read every row of them. The list of pairs above only knows the ones already found.
-const letterLessons = readdirSync(new URL('letters/', import.meta.url)).filter((name) => name.endsWith('.json')).sort().map((name) => load(`letters/${name}`));
-const rows = allRows({ letterLessons, patterns, readToSomeone: load('read-to-someone.json').lessons, practice, sheetOrder: load('reading-sheets.json').order, mixedSheets: load('mixed-sheets.json').sheets });
-const rowsNotRead = unreadRows(rows, load('../scripts/rows-read.json')).map(({ id, row }) => `${id}, ${row}`);
+const rowsNotRead = unreadRows(rowsNow(), load('../scripts/rows-read.json')).map(({ id, row }) => `${id}, ${row}`);
 expect(rowsNotRead.length === 0, `Nobody has read these new or changed rows of words:\n  ${rowsNotRead.join('\n  ')}\nSee npm run rows, and docs/content-review.md.`);
 
 // Every word has the sounds an American dictionary gives it, as the lesson says it and as the voice is told to say it.

@@ -52,7 +52,8 @@ not check. `npm run check` catches part of this and proves none of it.
    gender, such as a purse for a *she*? A picture note says who a doctor, farmer or pilot is, so that it is not left to habit.
 9. **Second meanings.** Is a word, a wrong tile or a row of tiles also a slur? Is an accent, clothing, food or a body the joke? Is one
    religion or culture shown as everyone's?
-   Run `npm run rows`, which prints the rows of words that are new or changed and that nobody has read yet: in lessons, chains, choices and printed sheets. Read them all.
+   Run `npm run rows`, which prints the rows of words that are new or changed and that nobody has read yet: in lessons, chains, choices,
+   the word book and printed sheets. A new order of a sheet counts too: `npm test -- -u` writes it down first. Read them all.
    Whoever wrote a row does not do this read. `npm run rows -- --read sh ck` records the ones you read, and `npm run check` stops until every row is recorded.
    Read printed words in a row, and down each column, aloud as one phrase. On a reading sheet *me so* mocked how some people speak, *ding song
    thing* mocked a language, and *glass sniff puff* suggested drugs. Each word alone was fine.

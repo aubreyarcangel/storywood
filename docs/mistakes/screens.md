@@ -13,6 +13,7 @@ Read this before you change a screen, what a tap or drag does, or how fast the a
 | Letters mixed two shapes of a and g, and "Level 1 · 10 books" was misread | screen 5 |
 | The iPad kept an old version after an update | `updates.spec.ts` |
 | Choosing the same level again wiped the run | screen 4 |
+| Taking off an ending accepted only one of two same letters | `chainMove.test.ts` |
 
 ## From Storywood
 

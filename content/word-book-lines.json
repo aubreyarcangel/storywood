@@ -35,6 +35,8 @@
     ["snack", "frog"], ["snack", "crab"], ["puff", "grass"], ["sniff", "grass"], ["sell", "grass"], ["junk", "trunk"], ["whiff", "whiz"], ["small", "ball"], ["sweet", "cheek"],
     ["licked", "picked"], ["her", "fur"], ["food", "moose"], ["boil", "oink"], ["threw", "bluebird"], ["fried", "magpie"], ["tied", "magpie"], ["magpie", "pie"], ["magpie", "pies"], ["fudge", "hedgehog"],
     ["fudge", "badger"], ["fridge", "badger"], ["bunny", "basket"], ["rabbit", "basket"], ["rabbit", "muffin"], ["guppy", "muffin"], ["purple", "pickle"], ["gnaw", "knee"], ["gnaw", "knees"], ["wrench", "wrist"],
-    ["bought", "daughters"], ["bought", "granddaughter"], ["ding", "long"], ["cow", "ground"], ["ate", "snake"], ["daughter", "bought"], ["seal", "team"], ["wrap", "wren"]
+    ["bought", "daughters"], ["bought", "granddaughter"], ["ding", "long"], ["cow", "ground"], ["ate", "snake"], ["daughter", "bought"], ["seal", "team"], ["wrap", "wren"],
+    ["cut", "hog"], ["cut", "leg"], ["cut", "lip"], ["hen", "net"], ["hot", "pig"], ["hot", "hog"], ["mud", "hut"], ["chick", "chest"], ["kiss", "grass"], ["silly", "donkey"], ["eight", "neighbors"],
+    ["hot", "box"], ["rub", "nut"], ["rub", "bun"], ["pink", "thing"], ["kiss", "brass"], ["kiss", "glass"], ["off", "dress"], ["bed", "me"], ["bed", "she"], ["bed", "he"], ["bed", "we"], ["get", "pot"], ["hen", "leg"], ["cut", "cod"], ["can", "cod"], ["cake", "cod"], ["skunk", "chunk"], ["goat", "loaf"], ["toad", "loaf"], ["chimp", "lunch"], ["chimp", "munch"], ["cat", "lunch"], ["cat", "munch"], ["cut", "mule"], ["cut", "bug"], ["kick", "cod"], ["thump", "moth"], ["rich", "chick"], ["me", "go"], ["he", "be"], ["she", "be"], ["we", "be"]
   ]
 }

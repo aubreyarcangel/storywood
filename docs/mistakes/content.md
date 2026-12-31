@@ -13,10 +13,7 @@ Read this before you write, draw or change anything a child reads or sees. `READ
 | Rules were taught without their conditions (issue 105) | American 1 |
 | Wrong answers were made while the child played, and came out rude, as names, or sounding right | the rule in `AGENTS.md` that a child sees only what the owner has read, `content/check.mjs` |
 | A letter offered only when it was right, a capital, or the shape of *I* and *a* gave the answer away | content 2 |
-| A pattern, once known, was never checked again (issue 107) | `record.test.ts` |
-| A limit on checks a day did not hold after a reload | `save.test.ts`, `offer.test.ts` |
 | Practice asked for the same word twice | `starting-check/questions.test.ts`, `check/questions.test.ts` |
-| Taking off an ending accepted only one of two same letters | `chainMove.test.ts` |
 | Look-alike spellings were never mixed for review (issue 107) | `mix.test.ts`, `mix.spec.ts` |
 | Two answers were right, or a wrong picture also fitted | content 2 |
 | A frog was the wrong picture for *it's*, and children call a frog *it* | `sentence.test.ts` |
@@ -44,7 +41,6 @@ Read this before you write, draw or change anything a child reads or sees. `READ
 | The start of a word, half spelled, was a bad word | `kind-words.test.ts` |
 | A word's own tiles spelled it another right way by ear: *nurse* | content 2 |
 | The starting check used spellings taught later | content 3 |
-| The starting check saved each find too soon, so a few lucky guesses skipped lessons a child still needed, and later misses could not correct it | "seldom skips a lesson" in `starting-check.test.ts`, "lucky answers" in `e2e/children.spec.ts` |
 | "That did not make a word" followed a real word: *head* read as *heed* | content 4 |
 | The plot made a wrong answer true too | content 2 |
 | Something seen late in a story was missing from the earlier pictures | content 5 |

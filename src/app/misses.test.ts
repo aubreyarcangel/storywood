@@ -14,6 +14,7 @@ const { wordsAreTooSoon } = await import('../activities/starting-check/tooSoon')
 /*
  * A child who misses every question must have the misses kept, and be led to something easier. Pre-K once went live with neither: all 12
  * lessons could be finished that way, and nobody was told. So every folder in src/activities is here, and a new one fails until it is too.
+ * It cannot see a new kind of question inside a folder that is here: add that by hand.
  */
 
 const day = (n: number) => `2027-01-${String(n).padStart(2, '0')}`
@@ -29,8 +30,8 @@ type Answered = Extract<RecordEvent, { answer: Answer } | { answers: readonly un
 interface Activity {
   /** What it reports about the answers. */
   sends: readonly Answered[]
-  /** True where one of the two things is not so yet. `docs/mistakes/tests-and-saving.md` says which. */
-  open?: true
+  /** What happens instead, where the two things are not both so. `docs/mistakes/tests-and-saving.md` has the ones that wait for a decision. */
+  instead?: string
   /** Plays it, missing every question, and checks both things. */
   missesEverything(): void
 }
@@ -38,13 +39,14 @@ interface Activity {
 const activities = {
   'letter-check': {
     sends: ['letters found'],
+    instead: 'has no letter counted as known, so letters start from the first lesson',
     missesEverything() {
       const answers: 'missed'[] = []
       while (nextInLetterCheck(letterCheckQuestions, answers).ask) answers.push('missed')
       expect(answers.length).toBeLessThan(letterCheckQuestions.length)
       expect(nextInLetterCheck(letterCheckQuestions, answers)).toEqual({ found: [], readyForWords: false })
       // Nothing is counted as known, so the very first letter lesson comes next.
-      expect(nextLetterLesson(emptyRecord(), catalog.letters!)).toBe(catalog.letters![0])
+      expect(nextLetterLesson(play(emptyRecord(), 1, { type: 'letters found', letters: [] }), catalog.letters!)).toBe(catalog.letters![0])
     },
   },
   letters: {
@@ -77,6 +79,7 @@ const activities = {
   },
   pattern: {
     sends: ['pattern paused'],
+    instead: 'has each miss kept, and is asked more in the lesson and checked the next day',
     missesEverything() {
       const misses: RecordEvent = { type: 'pattern paused', pattern: first, stepsDone: 1, misses: { pair: 1, chain: 1 }, missed: ['pair hat', 'chain had'] }
       const record = play(emptyRecord(), 1, { type: 'pattern taught', pattern: first }, misses, { type: 'pattern finished', pattern: first })
@@ -122,7 +125,7 @@ const activities = {
   story: {
     sends: ['story finished'],
     // The misses are not kept, and nothing easier follows. This says what happens today, so that a change to it is noticed.
-    open: true,
+    instead: 'OPEN, has no miss kept',
     missesEverything() {
       const story = catalog.stories[0]!
       const before = play(emptyRecord(), 1, ...story.patterns.flatMap(lesson))
@@ -167,8 +170,9 @@ describe('a child who misses every question', () => {
         expect(codeOf(name)).not.toMatch(/\breport\(|\bonAnswer\b|from '\.\.\/questions\//)
       })
     } else {
-      it(`${name}: ${'open' in activity ? 'OPEN, is not noticed yet' : 'is noticed, and led to something easier'}`, activity.missesEverything)
-      it(`${name}: is reported by the screens themselves`, () => {
+      it(`${name}: ${'instead' in activity ? activity.instead : 'is noticed, and led to something easier'}`, activity.missesEverything)
+      // Only that they send it. Whether the answers in it are the child's is for the browser tests.
+      it(`${name}: has screens that send what it answered`, () => {
         for (const type of activity.sends) expect(codeOf(name)).toContain(`type: '${type}'`)
       })
     }

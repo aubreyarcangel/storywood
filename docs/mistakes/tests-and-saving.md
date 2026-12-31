@@ -13,11 +13,14 @@ Read this before you change a test, what is saved, what the arrow suggests, or h
 | Tests were loosened without anyone saying so | screen 8 |
 | Counts in documents went out of date | screen 9 |
 | A request that could mean two things was built the wrong way | screen 1 |
+| A pattern, once known, was never checked again (issue 107) | `record.test.ts` |
+| A limit on checks a day did not hold after a reload | `save.test.ts`, `offer.test.ts` |
 
 ## From Storywood
 
 | What went wrong | Guard |
 |---|---|
+| The starting check saved each find too soon, so a few lucky guesses skipped lessons a child still needed, and later misses could not correct it | "seldom skips a lesson" in `starting-check.test.ts`, "lucky answers" in `e2e/children.spec.ts` |
 | A question missed, left, and missed again the same day counted as two misses, and the rule breakers were then left out | "each pair once" in `e2e/pattern.spec.ts`, "two questions" in `e2e/squeeze.spec.ts` |
 | Four tests failed in a run that crossed midnight, because they had written down today before it | `playwright.config.ts` starts every run at 8 in the morning |
 | Two tests of the wobble took a busy computer for a slow wobble | `pattern.spec.ts` and `check.spec.ts` count wobbles, with `wobbles.ts`, and time nothing |
