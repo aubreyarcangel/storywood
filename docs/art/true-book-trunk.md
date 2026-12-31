@@ -1,8 +1,8 @@
 # The pictures for the first true book
 
 *What Can a Trunk Do?* is a true book about what an elephant can do with its trunk. The owner has approved its words, which are in
-`content/true-books/what-can-a-trunk-do.json`. The first run made page 1, and its look is right. **This run makes ten:
-page 1 again, to mend the tip of the trunk, and pages 2 to 10.** The owner starts this run only after liking page 1.
+`content/true-books/what-can-a-trunk-do.json`. All ten pictures are made. **Make only pages 6, 7, 9 and 10 again**, as
+"Make these again" says. The other six are right, so leave their files alone.
 
 This page is all you need. It is for an agent that can make pictures and open a pull request.
 
@@ -16,9 +16,9 @@ Do not draw the picture with code, SVG or placeholders, and do not make it by re
 - Before the first commit: `git config user.email aubreyarcangel@users.noreply.github.com`. If `git var GIT_AUTHOR_IDENT` or `git var GIT_COMMITTER_IDENT` then shows another
   address, unset `GIT_AUTHOR_EMAIL` and `GIT_COMMITTER_EMAIL`. Never commit with any other address.
 - Read this page from the newest `claude/project-thread-dcs890` on GitHub. Work on the branch `art/true-book-trunk`, starting from the copy on GitHub. Never force-push.
-- Commit after every picture, but push only when all ten are made or you near your image limit. Every push costs the owner a build. If a page from 2 to 10 is there from an earlier run, keep it and make the missing ones. Page 1
-  is done again once a commit on that branch is called `Mend the tip of the trunk on page 1`.
-- Keep draft pull request 87 open, as a draft, and change its title to `True book pictures: x of 10 made`. Do not merge it.
+- Commit after every picture, and call the commit `Make page 6 again`, with that page's number. A page is done when that branch has its commit, so after an earlier run make only what is missing. The old copies are there, but they do not count.
+- Push only when all four are made or you near your image limit. Every push costs the owner a build.
+- Keep draft pull request 87 open, as a draft, and change its title to `True book pictures: x of 4 made again`. Do not merge it.
 - The repository is public: no person's name, school or anything about a real child in files, commits or the pull request.
 - Add only the pictures. Change nothing else.
 
@@ -26,8 +26,7 @@ Do not draw the picture with code, SVG or placeholders, and do not make it by re
 
 A photograph of a handmade miniature set, like every picture in the app. Animals, grass, trees and hills are thick wool felt. Soft daylight from the left.
 
-Attach page 1, `docs/art/stories/what-can-a-trunk-do-1.png` on `art/true-book-trunk`, to every picture: match its elephant, felt, light, grass and trees. Once page 1 is mended, attach the mended one.
-**Do not use any other elephant in the repository as a reference.** Those are toys that sit up, with pink cheeks and a tiny trunk. This one is a real animal, made of felt.
+Attach page 1, `docs/art/stories/what-can-a-trunk-do-1.png` on `art/true-book-trunk`, to every picture: match its elephant, felt, light, grass and trees. **Do not use any other elephant in the repository as a reference.** Those are toys that sit up, with pink cheeks and a tiny trunk. This one is a real animal, made of felt.
 
 **The elephant** is a grown African savanna elephant with the true shape and proportions of one:
 
@@ -48,12 +47,24 @@ no other animal.
 Where a page has two grown elephants, both are as described and about the same size. **The baby** is the same kind of elephant, about as high as a grown one's belly, with a short trunk, big ears and no tusks.
 **The lake** is wide, calm and blue, with a sandy edge, in the same gold grassland.
 
+## Make these again
+
+Everything about each page in the list below still holds. This is what went wrong the first time:
+
+- **Page 6:** the water was too low. Its words say "when your face is in the water", but the mouth, the chin and both tusks were above it, and the far tusk grew out of the front of the trunk. Raise the water to just under the eyes, so that the mouth, the chin,
+  the tusks and the lower half of the ears are all under it and cannot be seen. Only the trunk, the eyes, the top of the head, the upper part of the ears and a little of the back are above the water. The elephant looks happy and at ease.
+- **Page 7:** the picture was right but for the trunk under the log, which spread out to both sides as if it had two ends. Keep everything else. The trunk comes down in front of the log, goes under it one way only, and curls up behind it.
+- **Page 9:** the baby's trunk did not go into its mouth. It curled down and grew into the chin, with grass showing through the gap. The short trunk hangs from between the eyes, bends back under itself, and its **tip goes inside the open mouth**, with the lips around it. The
+  lower lip and chin are whole, below the trunk and apart from it. The baby reaches no higher than its mother's belly, and stands close beside her. Its eyes are dark all over, like hers, with no white. Page 4 shows a trunk with its tip in the mouth: attach it too.
+- **Page 10:** both trunks ended in a flat, round disc with two holes, like a pig's snout, and the hills stood much higher at the sides than in the middle. Each tip has its two soft points, and is turned a little away so that no holes show. The grass meets the hills
+  in one straight, level line across the whole picture, behind both elephants, as on page 1. The baby reaches no higher than a grown one's belly, and its eyes are dark all over.
+
 ## The pictures
 
 Each is 1536 x 1024 and fills the whole picture, with no white background. Keep the elephants in the middle and whole unless a line says otherwise, because the edges may be cropped. The files are
 `docs/art/stories/what-can-a-trunk-do-1.png` to `docs/art/stories/what-can-a-trunk-do-10.png`. After each number come the words the child reads, and the picture has to show them.
 
-1. "An elephant has a trunk. A trunk is a nose and a top lip, all in one. What can a trunk do?" Keep the picture as it is, and change only the tip of the trunk: two nostrils and two points, as above. Commit it as `Mend the tip of the trunk on page 1`.
+1. "An elephant has a trunk. A trunk is a nose and a top lip, all in one. What can a trunk do?" Finished.
 2. "A trunk can bend and curl. It has no bones in it at all!" The same elephant from the side, standing, with its trunk held out in front and curled up in a loose, round curl at the end.
 3. "A trunk can sniff. When there is a new smell in the air, elephants lift their trunks up high." Two grown elephants stand side by side, calm and curious, with their trunks lifted high and the tips bent forward to sniff. Far off stands one round tree
    with small green fruit, and yellow fruit lies on the ground under it.
