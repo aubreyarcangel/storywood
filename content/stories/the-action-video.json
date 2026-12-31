@@ -1,0 +1,26 @@
+{
+  "id": "the-action-video",
+  "title": "The Action Video",
+  "approval": "approved",
+  "waitsFor": "pictures",
+  "source": "New for Storywood.",
+  "patterns": ["short-a", "short-vowels", "sh", "a_e", "o_e", "ou", "ck", "ch", "th", "i_e", "ng", "start-blends", "end-blends", "ff", "qu", "wh", "all", "s_end", "open", "ee", "ai", "ing_end", "ed_end", "igh", "old", "ar", "or", "ore", "er", "oo", "oobook", "tch", "soft_g", "rabbit", "tiger", "le", "ear", "wa", "ph", "ea_e", "beats", "vowels2", "el_al", "tion", "ture", "sion"],
+  "trickyWords": ["the", "a", "to", "of", "would", "into", "from", "and", "was", "where", "could", "one", "they", "what", "were"],
+  "pages": [
+    { "text": "Squirrel had a big idea. She wanted to make an action video! She made pictures of all the parts.", "picture": "A reddish-brown squirrel sits at a table in a cozy tree house with crayons. Three drawings are on the table: a tunnel, a treasure chest, and a lion with his mouth wide open in a happy roar" },
+    { "text": "First, Lion would go into a dark tunnel. Next, he would find a treasure chest. Then he would run out with a giant roar! What an adventure!", "picture": "The squirrel holds up her three drawings, side by side, and a friendly lion with a round brown mane looks at them and nods with a big smile" },
+    { "text": "Squirrel needed treasure, so she filled a chest with old things from her house. She set the chest in the tunnel.", "picture": "The squirrel pushes a big wooden chest with its lid shut into the round stone opening of a short tunnel under a grassy hill. She has a paw at her lips and a happy grin" },
+    { "text": "Lion went into the tunnel. Duck and Moose went with him to hold the lights. It was so quiet! Squirrel held up her phone. Action!", "picture": "The squirrel stands on green grass and points a blue phone at the round stone opening of a short tunnel under a grassy hill. A soft yellow glow comes from inside. No other animal shows" },
+    { "text": "But Lion did not run out. Out came Duck, and she was playing a horn!", "picture": "A yellow duck marches out of the tunnel and plays a small gold horn. The squirrel looks out from behind her phone with a surprised smile" },
+    { "text": "Squirrel giggled. That was not in her pictures! Action! This time, Moose came out. He was playing a drum!", "picture": "A brown moose marches out of the tunnel with a round blue drum on a strap and two drumsticks. The duck plays her horn beside the squirrel, who giggles" },
+    { "text": "But where was Lion? Squirrel looked into the tunnel. She could hear soft music. She held up her phone one more time. Action!", "picture": "The squirrel leans at the opening of the tunnel with one paw behind her ear and listens, smiling. The duck and the moose wait on the grass with their horn and drum" },
+    { "text": "Out came Lion at last! He did not run or roar. He was playing a violin! The horn, the drum and the violin were all from the chest!", "picture": "The lion walks out of the tunnel with bright eyes and a soft smile and plays an orange violin with a bow. The big wooden chest, open and empty, is just inside the tunnel behind him, with two round lamps on the floor beside it" },
+    { "text": "They all sang and played. That was the best treasure of all! It was not an action video now. It was a musical!", "picture": "The duck holds her horn at her side, the lion plays the violin and the moose plays the drum, in a row before the tunnel. All four sing, and the squirrel dances and holds up her phone" },
+    { "text": "That night, they all sat down to watch it on television. And when it was over, Lion gave a giant roar!", "picture": "At night in the cozy tree house, the four friends sit on a big rug with a bowl of popcorn. A television shows the tunnel. The lion throws up his front paws with a huge, happy roar, and the others laugh and clap" }
+  ],
+  "questions": [
+    { "ask": "Who had the idea for the video?", "answer": "squirrel", "wrong": ["lion", "duck", "moose"] },
+    { "ask": "Where did Squirrel hear soft music?", "answer": "tunnel", "wrong": ["barn", "shed", "boat"] },
+    { "ask": "What did Lion play?", "answer": "violin", "wrong": ["horn", "drum", "bell"] }
+  ]
+}
