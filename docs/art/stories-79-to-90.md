@@ -1,9 +1,12 @@
 # The pictures for the two stories in lessons 79 to 90
 
-Two cut-out sheets and ten pages for each of two stories: **22 images**. The words are in `content/stories/`. **The owner has approved Bring Your Best Roll.
-Make The Action Video only once its file there says `"approval": "approved"`.** How to work, the look, the rules and the checks are in
-`docs/art/stories-13-to-30.md`, and hold here too, with two differences: work on the branch `art/stories-79-to-90`, and wherever that page says
-`claude/project-thread-hkrwsv`, use `claude/project-thread-u8lyyj`.
+Two cut-out sheets and ten pages for each of two stories: **22 images**. The owner has approved the words, which are in `content/stories/`.
+This page has the list. How to work, the look, the rules, the checks and how to finish are in `docs/art/stories-13-to-30.md`, and hold here too, except for these:
+
+- Make only the 22 images on this page. The other lists are finished. Where that page counts every list, count these 22.
+- Start from the branch `claude/project-thread-u8lyyj`, take references and instructions from it, and open the draft pull request into it, wherever that page says `claude/project-thread-hkrwsv`.
+- Work on the branch `art/stories-79-to-90`, wherever that page says `art/stories-13-to-30`.
+- Commit after every image, but push only after page 1 of a story, after every five images, before you stop, and when you near your image limit. Every push costs the owner a build.
 
 **Make page 1 of a story first and check it enlarged against its references before you make page 2.** Every later page copies its animals and places.
 
