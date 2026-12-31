@@ -29,7 +29,7 @@ export const LOOK_ALIKES: readonly (readonly PatternId[])[] = [
   ['ar', 'or', 'ore', 'er'],
   ['start-blends', 'start3'],
   ['c_or_k', 'soft_c'],
-  ['dge', 'soft_g'],
+  ['dge', 'soft_g', 'age'],
   ['rabbit', 'tiger', 'beats', 'vowels2'],
   ['ing_end', 'dbl', 'drop_e'],
   ['es_end', 'y_to_i'],

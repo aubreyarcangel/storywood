@@ -63,7 +63,7 @@ test('no word with the oo of book is sounded out with the oo of moon', () => {
 
 // "And they say zher" was heard as "and they seizure", and "at the end says cher" as "at the ancestor".
 test('a sound that is no word has a pause before it', () => {
-  const runsOn = Object.entries(pronounce.lines).filter(([, says]) => /\b(say|says|no) \[(ul|cher|zher|zhun|iv)\]/.test(says))
+  const runsOn = Object.entries(pronounce.lines).filter(([, says]) => /\b(say|says|no) \[(ul|cher|zher|zhun|iv|ij)\]/.test(says))
   expect(runsOn).toEqual([])
 })
 

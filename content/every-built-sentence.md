@@ -537,3 +537,9 @@ A child who makes one of the other right orders is told it is right, and sees an
 | The baker can measure the milk. | drink, rope |  |
 | The sheep measured the door. | painted, bed |  |
 | The treasure is under the tree. | banana, in, bridge |  |
+| The package is on the bench. | pancake, pickle, bed |  |
+| The rabbit has a cabbage. | cupcake, candle |  |
+| The village is by the lake. | tent, wagon, road | The lake is by the village. |
+| The mouse is in the cottage. | tent |  |
+| The hippo has yellow luggage. | blue, mittens |  |
+| The cabbage is bigger than the pig. | cupcake |  |

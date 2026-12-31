@@ -64,7 +64,7 @@ const EMOJI: Readonly<Record<string, string>> = {
   station: '🚉', lotion: '🧴', invention: '⚙️', celebration: '🎊', vacation: '🏝️', collection: '🗃️',
   on: '🔛', in: '📥', most: '🌕', some: '🌗', back: '🔚', ear: '👂', nose: '👃', head: '🎩', foot: '🐾', fix: '🔧', bread: '🥖', feather: '🪶', sweater: '🧥', breakfast: '🥣', lift: '🆙', heavy: '⚓', spread: '🧈', meadow: '🌼', thread: '🧵',
   monkey: '🐵', honey: '🍯', oven: '♨️', shovel: '⛏️', front: '⏩', touch: '👉', brother: '🧢', mother: '💗', sponge: '🧽', mop: '🧹', young: '🍼', big: '🔶', cover: '🛏️',
-  glove: '🥊', give: '🎁', live: '🏡', dove: '🕊️', twelve: '🕛', seven: '7️⃣', above: '⬆️', sleeve: '👕', curve: '〰️',
+  package: '📦', cabbage: '🥬', luggage: '🧳', cottage: '🏡', glove: '🥊', give: '🎁', live: '🏡', dove: '🕊️', twelve: '🕛', seven: '7️⃣', above: '⬆️', sleeve: '👕', curve: '〰️',
   door: '🚪', floor: '🟫', four: '4️⃣', fourteen: '🔢', pour: '🫗', warm: '☀️', doorbell: '🛎️', court: '🏟️', rang: '🔔',
   colt: '🐴', roll: '🌀', paper: '📄', poster: '🪧', stroll: '🌳', skate: '⛸️', bolt: '🔩', postcard: '🏞️', mailbox: '📬', post: '🪵',
   banana: '🍌', butterfly: '🦋', caterpillar: '🐛', alligator: '🐊', octopus: '🐙', helicopter: '🚁', kangaroo: '🦘', basketball: '🏀', hippo: '🦛', potato: '🥔', tomato: '🍅', umbrella: '☂️', ladybug: '🐞', strawberry: '🍓', telescope: '🔭', flashlight: '🔦',

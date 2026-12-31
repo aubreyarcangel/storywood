@@ -92,6 +92,7 @@ import twoVowels from '../../content/patterns/vowels2.json'
 import elAl from '../../content/patterns/el_al.json'
 import ture from '../../content/patterns/ture.json'
 import sionSure from '../../content/patterns/sion.json'
+import age from '../../content/patterns/age.json'
 import yToI from '../../content/patterns/y_to_i.json'
 
 export const patternFiles = [
@@ -103,5 +104,5 @@ export const patternFiles = [
   lAndE, doubling, droppingE, erEst, yToI, erAtEnd,
   erWho, airAre, earEer, waWor, knGn, wr,
   quietBT, phGh, chInSchool, eigh, aughOugh, unDis, re, fulLess, ly, ness, notShort, littleMark,
-  whose, eaInBread, oInMonkey, veAtEnd, ourInFour, ostInMost, threeBeats, twoVowels, elAl, tion, ture, sionSure,
+  whose, eaInBread, oInMonkey, veAtEnd, ourInFour, ostInMost, threeBeats, twoVowels, elAl, tion, ture, sionSure, age,
 ].sort((a, b) => a.order - b.order)

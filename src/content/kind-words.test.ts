@@ -108,6 +108,7 @@ it('the tiles of a spelling word do not plainly build one of the worst words', (
   expect(plainlyBuilt('m', [...'sectionm'])).toBeTruthy()
   expect(plainlyBuilt('m', [...'stationm'])).toBeTruthy()
   expect(plainlyBuilt('m', [...'computerm'])).toBeTruthy()
+  expect(plainlyBuilt('m', [...'postagem'])).toBeTruthy()
   // Found by a reader in long words, with more than two tiles left over: each was offered once.
   for (const [word, spare] of [['treasure', 'n'], ['picture', 'v'], ['active', 'g'], ['telescope', 'n'], ['telescope', 'f'], ['baking', 'o'], ['lunches', 'a']] as const) expect(plainlyBuilt(spare, [...word, spare]), word).toBeTruthy()
   // An apostrophe is not a tile left over.

@@ -443,6 +443,10 @@
     "width": 180,
     "height": 237
   },
+  "chipmunk-egg": {
+    "width": 180,
+    "height": 237
+  },
   "seahorse-egg": {
     "width": 180,
     "height": 237
@@ -1450,6 +1454,18 @@
   "bowerbird-grown": {
     "width": 600,
     "height": 595
+  },
+  "chipmunk-hatching": {
+    "width": 338,
+    "height": 405
+  },
+  "chipmunk-baby": {
+    "width": 397,
+    "height": 460
+  },
+  "chipmunk-grown": {
+    "width": 521,
+    "height": 620
   },
   "beetle-hatching": {
     "width": 336,

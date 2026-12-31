@@ -39,7 +39,7 @@ Read this before you change a screen, what a tap or drag does, or how fast the a
 | Sentences went on forever, though Word Magic stopped after ten | `sets.spec.ts`, screen 10 |
 | A child who had read everything got the same five sentences on every visit that day | `sets.spec.ts` |
 | Leaving a screen crashed the app, because an effect returned what `scrollTo` gives back | `sets.spec.ts` |
-| Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
+| Seven long word tiles made a third row, below the screen of an iPad, and later eight did in one order out of twenty | `sentence.spec.ts` |
 | Trees hid the nests at the edges of a full clearing | `layout.test.ts` |
 | Hearing a question again in the middle of a word left its letters lit. It came back on another step, so now `useSoundOut` puts them out for every screen | `pattern.spec.ts`, `letters.spec.ts` |
 | The gold behind a letter stood out of the top of its card, because the pictures were taken after the voice had stopped | `letters.spec.ts` (while the voice is saying the word) |

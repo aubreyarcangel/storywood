@@ -6,7 +6,7 @@
     "lookAtPicture": "Look at the picture again."
   },
   "notWith": [
-    "and", "with",
+    "and", "with", "open",
     "wet", "red", "small", "tall", "long", "thin", "thick", "cute", "brown", "black", "white", "pink", "gray", "green", "quick",
     "big", "large", "tiny", "biggest", "smallest", "tallest", "spotless", "playful", "helpful", "restful", "peeled", "unpeeled",
     "toy", "loudly", "softly", "quietly", "quickly", "slowly",
@@ -16,7 +16,7 @@
   "heavy": [
     "house", "shed", "wall", "gate", "chest", "couch", "bench", "bed", "desk", "bunk", "trunk",
     "rock", "stone", "log", "block", "hill", "train", "truck", "bike", "sled", "slide",
-    "van", "bus", "car", "cart", "wagon", "tractor", "helicopter", "piano", "television", "furniture", "sculpture", "ship", "plane", "airplane", "barn", "stage", "stairs", "ladder", "hutch", "post"
+    "van", "bus", "car", "cart", "wagon", "tractor", "helicopter", "piano", "television", "furniture", "sculpture", "ship", "plane", "airplane", "barn", "stage", "stairs", "ladder", "hutch", "post", "cottage", "village"
   ],
   "alsoLiving": ["monkey", "dove", "colt", "alligator", "caterpillar", "butterfly", "ladybug", "lion", "koala", "kangaroo", "hippo", "octopus", "squirrel", "walrus", "chicks", "creature", "animals"],
   "otherOrders": {
@@ -31,6 +31,8 @@
     "The seal has a blue towel.": [],
     "The little creature is in the shell.": ["The creature is in the little shell.", "The creature in the shell is little.", "The creature is little in the shell."],
     "The sculpture is by the lake.": ["The lake is by the sculpture."],
+    "The village is by the lake.": ["The lake is by the village."],
+    "The hippo has yellow luggage.": [],
     "The mouse has the treasure map.": [],
     "The unzipped bag is on the bench.": ["The bag is unzipped on the bench.", "The bag on the bench is unzipped.", "The bag is on the bench unzipped."],
     "The unlocked chest is in the cave.": ["The chest is unlocked in the cave.", "The chest in the cave is unlocked.", "The chest is in the cave unlocked."],

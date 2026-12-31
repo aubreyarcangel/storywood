@@ -2127,6 +2127,34 @@
     "width": 337,
     "height": 796
   },
+  "package": {
+    "width": 368,
+    "height": 368
+  },
+  "cabbage": {
+    "width": 442,
+    "height": 393
+  },
+  "yellow-luggage": {
+    "width": 384,
+    "height": 440
+  },
+  "blue-luggage": {
+    "width": 384,
+    "height": 440
+  },
+  "yellow-mittens": {
+    "width": 442,
+    "height": 283
+  },
+  "cottage": {
+    "width": 406,
+    "height": 385
+  },
+  "hippo": {
+    "width": 512,
+    "height": 618
+  },
   "umbrella": {
     "width": 420,
     "height": 501

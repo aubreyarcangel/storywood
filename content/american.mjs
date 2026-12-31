@@ -7,7 +7,7 @@ const ARPABET = {
   a: 'AE', e: 'EH', i: 'IH', o: 'AA', u: 'AH', uh: 'AH', ay: 'EY', ee: 'IY', igh: 'AY', oh: 'OW', you: 'Y UW', oo: 'UW', uu: 'UH', ow: 'AW',
   oy: 'OY', aw: 'AO', ar: 'AA R', or: 'AO R', er: 'ER', air: 'EH R', eer: 'IH R', ul: 'AH L',
   b: 'B', k: 'K', d: 'D', f: 'F', g: 'G', h: 'HH', j: 'JH', l: 'L', m: 'M', n: 'N',
-  ng: 'NG', p: 'P', r: 'R', s: 'S', t: 'T', v: 'V', w: 'W', y: 'Y', z: 'Z', sh: 'SH', ch: 'CH', th: 'TH', dh: 'DH', zh: 'ZH', ks: 'K S', kw: 'K W', wu: 'W AH', shun: 'SH AH N', cher: 'CH ER', zhun: 'ZH AH N', zher: 'ZH ER',
+  ng: 'NG', p: 'P', r: 'R', s: 'S', t: 'T', v: 'V', w: 'W', y: 'Y', z: 'Z', sh: 'SH', ch: 'CH', th: 'TH', dh: 'DH', zh: 'ZH', ks: 'K S', kw: 'K W', wu: 'W AH', shun: 'SH AH N', cher: 'CH ER', zhun: 'ZH AH N', zher: 'ZH ER', ij: 'IH JH',
 };
 for (const sound of Object.keys(SOUNDS)) if (!ARPABET[sound]) throw new Error(`american.mjs does not know the sound "${sound}"`);
 
@@ -31,6 +31,7 @@ const LOOKED_UP = {
   oink: 'OY1 NG K', // Merriam-Webster
   woof: 'W UH1 F', // Merriam-Webster gives the sound of book first, for a dog
   giraffe: 'JH AH0 R AE1 F', // CMUdict runs its first two sounds into one
+  garage: 'G AH0 R AA1 ZH', // and here
   around: 'AH0 R AW1 N D', // the same
   // Merriam-Webster has these sounds too. CMUdict lists another way first, or another word spelled the same.
   our: 'AW1 R',

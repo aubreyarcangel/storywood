@@ -58,12 +58,14 @@ export const SOUNDS = {
   cher: 'picture',
   zhun: 'vision',
   zher: 'treasure',
+  /** Two sounds for one spelling, the end of *package*. */
+  ij: 'package',
 } as const
 
 export type SoundId = keyof typeof SOUNDS
 
 export const VOWEL_SOUNDS: ReadonlySet<SoundId> = new Set([
-  'a', 'e', 'i', 'o', 'u', 'ay', 'ee', 'igh', 'oh', 'you', 'oo', 'uu', 'ow', 'oy', 'aw', 'ar', 'or', 'er', 'air', 'eer', 'ul', 'uh', 'wu', 'shun', 'cher', 'zhun', 'zher',
+  'a', 'e', 'i', 'o', 'u', 'ay', 'ee', 'igh', 'oh', 'you', 'oo', 'uu', 'ow', 'oy', 'aw', 'ar', 'or', 'er', 'air', 'eer', 'ul', 'uh', 'wu', 'shun', 'cher', 'zhun', 'zher', 'ij',
 ])
 
 /** The sound a spelling makes unless the word says otherwise. */
@@ -73,5 +75,5 @@ export const USUAL_SOUND: Readonly<Record<string, SoundId>> = {
   ff: 'f', ll: 'l', ss: 's', zz: 'z', ck: 'k', sh: 'sh', ch: 'ch', th: 'th', wh: 'w', ng: 'ng',
   a_e: 'ay', i_e: 'igh', o_e: 'oh', u_e: 'you',
   ai: 'ay', ay: 'ay', ee: 'ee', ea: 'ee', oa: 'oh', oe: 'oh', igh: 'igh', oi: 'oy', oy: 'oy', ou: 'ow', ow: 'ow',
-  ar: 'ar', or: 'or', er: 'er', ir: 'er', ur: 'er', tion: 'shun', ssion: 'shun', ture: 'cher', sion: 'zhun', sure: 'zher', our: 'or', oor: 'or',
+  ar: 'ar', or: 'or', er: 'er', ir: 'er', ur: 'er', tion: 'shun', ssion: 'shun', ture: 'cher', sion: 'zhun', sure: 'zher', our: 'or', oor: 'or', age: 'ij',
 }
