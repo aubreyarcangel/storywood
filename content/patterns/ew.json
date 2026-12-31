@@ -106,12 +106,12 @@
       "other": "blow"
     },
     {
-      "word": "glue",
-      "other": "glow"
-    },
-    {
       "word": "suit",
       "other": "seat"
+    },
+    {
+      "word": "glue",
+      "other": "glow"
     }
   ],
   "closeWords": {

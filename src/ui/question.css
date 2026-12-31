@@ -445,6 +445,11 @@
   z-index: 1;
 }
 
+/* As on a tile: without it, a letter would be dark on the dark page until the maple picture has loaded, or if it never does. */
+.off-place[data-filled] {
+  background: var(--tile);
+}
+
 .off-place:not([data-filled]) {
   background: rgb(0 0 0 / 22%);
   outline: 4px dashed var(--hollow-edge);

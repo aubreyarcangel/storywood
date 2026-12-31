@@ -54,10 +54,10 @@
         "who": [
           "wh"
         ],
-        "whose": [
+        "whole": [
           "wh"
         ],
-        "whole": [
+        "whose": [
           "wh"
         ]
       }
@@ -82,12 +82,12 @@
       "other": "hen"
     },
     {
-      "word": "which",
-      "other": "rich"
-    },
-    {
       "word": "white",
       "other": "bite"
+    },
+    {
+      "word": "which",
+      "other": "rich"
     },
     {
       "word": "whisk",
