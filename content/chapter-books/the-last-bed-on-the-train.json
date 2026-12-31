@@ -1,0 +1,217 @@
+{
+  "id": "the-last-bed-on-the-train",
+  "title": "The Last Bed on the Train",
+  "approval": "approved",
+  "note": "The first book in chapters. It is not in the app yet, and needs its pictures, its voice and a screen for chapters. For after the first 82 lessons: only 'conductor', which chapter 1 explains, and 'four' are taught later or not at all.",
+  "source": "New for Storywood.",
+  "chapters": [
+    {
+      "title": "Bed One",
+      "paragraphs": [
+        "The moon was up, and the sleeper train was set to go. A sleeper train has beds, so its riders can sleep along the way. It was the first night for Hedgehog, the new conductor. A conductor takes the tickets and helps the riders.",
+        "Badger drove the train. She gave Hedgehog a cap, a lamp and a list. Then he went to see the beds. There were six! He fluffed up each pillow two times.",
+        "The list said who would sleep in each bed but the last one. That bed was small and round. Who was it for? Hedgehog went back to ask Badger, but she just smiled.",
+        "Choo, choo! At the first stop, Horse got on with a big bag and a big yawn. Hedgehog took his ticket and led him to Bed One. Horse set his bag on the bed. But he did not get in. He just stood by it.",
+        "Was the pillow too flat? Hedgehog got him a bigger pillow. Horse did not get in. Did he need a song? Hedgehog sang him a song about the moon. Horse did not clap, and he did not say a thing.",
+        "Then there was a low sound. Was it the train? No, the train went clack, clack, clack. This sound went snore, snore, snore! Hedgehog held up his lamp. It was Horse! He was asleep all along, standing up. That was just how he liked to sleep.",
+        "Hedgehog tiptoed up and wrapped a blanket around Horse. But what about Bed One? It had two pillows and a bag on it. So Hedgehog tucked the bag in. \"Good night, bag,\" he said."
+      ],
+      "questions": [
+        {
+          "ask": "Who drove the train?",
+          "answer": "badger",
+          "wrong": [
+            "horse",
+            "hedgehog",
+            "bat"
+          ]
+        },
+        {
+          "ask": "What did Hedgehog tuck into Bed One at the end?",
+          "answer": "bag",
+          "wrong": [
+            "lamp",
+            "cap",
+            "drum"
+          ]
+        },
+        {
+          "ask": "Why didn't Horse clap for the song?",
+          "answer": "He was asleep.",
+          "wrong": [
+            "He was in Bed One.",
+            "He was holding his bag.",
+            "He was not sleepy yet."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Beds Two and Three",
+      "paragraphs": [
+        "At the next stop, Otter and his sister got on. They came up the steps paw in paw. Hedgehog took their tickets. Bed Two was on the left side of the train. Bed Three was on the right side.",
+        "Otter got into Bed Two. His sister got into Bed Three. Hedgehog was just about to tiptoe away. Then Otter sat up. His sister sat up too. They lay down. They sat up. Up, down, up, down!",
+        "Was it the pillows? Hedgehog swapped them. The otters lay down. But then up they sat! Was it the beds? Hedgehog had the otters swap beds. They lay down. But then up they sat!",
+        "Hedgehog held up his lamp. A small brown paw was reaching out from the left. A small brown paw was reaching out from the right. But the beds were too far apart, and the paws could not meet.",
+        "Otter looked at his sister, and she looked at the beds. She had a plan! She hopped down and gave her bed a tug. It had little wheels! Hedgehog saw her plan, and he helped her. Squeak, squeak, squeak! Now the two beds were side by side.",
+        "The otters got back in, and the two paws met. This time, they did not sit up. That was just how they liked to sleep.",
+        "Soon Otter let out a snore. Then his sister let out a snore. Down the train, Horse let out a big, low snore. Snore, snore, SNORE! It was a band! Hedgehog did a little dance to it. Three beds were set, with three to go."
+      ],
+      "questions": [
+        {
+          "ask": "Who let out a big, low snore?",
+          "answer": "horse",
+          "wrong": [
+            "bat",
+            "hedgehog",
+            "badger"
+          ]
+        },
+        {
+          "ask": "What helped the bed go side by side with the other one?",
+          "answer": "wheels",
+          "wrong": [
+            "lamp",
+            "books",
+            "boots"
+          ]
+        },
+        {
+          "ask": "Why did the otters keep sitting up?",
+          "answer": "They could not hold paws.",
+          "wrong": [
+            "They were not sleepy.",
+            "The train was too fast.",
+            "The pillows were too thick."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Bed Four",
+      "paragraphs": [
+        "The moon was high when Bat got on. She had a stack of books and a big smile. \"Good morning!\" she said. Good morning? Hedgehog looked up at the moon. Then he led her to Bed Four.",
+        "Hedgehog went to get Bat a cup of mint tea. When he came back, she was not in bed. The blanket was still flat. The pillow was still fluffed. Where was Bat?",
+        "Was she under the bed? No, that was just a sock. Was she with the otters? No, they were asleep, paw in paw. Was she with Horse? No, but his bag was still snug in Bed One.",
+        "Then there was a little sound. Flip! It was the sound of a page, and it came from up high. Hedgehog held up his lamp. There was Bat! She was hanging by her feet, upside down, with a book of jokes.",
+        "Didn't Bat like her bed? She did. But bats sleep in the day. Moonlight was her sunshine! She was not one bit sleepy.",
+        "What can you do for a rider who is wide awake? Hedgehog thought and thought. Then he held out his list. Would Bat like to help? She would!",
+        "So Bat zipped up and down the train. She shut the shades. She hung up the coats. She went fast, and she made no sound at all.",
+        "But what about Bed Four? Bat set her books on it, and Hedgehog tucked them in. He was getting good at that."
+      ],
+      "questions": [
+        {
+          "ask": "What did Hedgehog go to get for Bat?",
+          "answer": "tea",
+          "wrong": [
+            "sock",
+            "coat",
+            "lamp"
+          ]
+        },
+        {
+          "ask": "What was in Bed Four at the end?",
+          "answer": "books",
+          "wrong": [
+            "bag",
+            "bat",
+            "lamp"
+          ]
+        },
+        {
+          "ask": "Why did Bat say \"Good morning\" at night?",
+          "answer": "Bats get up at night.",
+          "wrong": [
+            "The sun was up.",
+            "She was going to bed.",
+            "She did not see the moon."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Bed Five",
+      "paragraphs": [
+        "Now just two beds were left. One was the small, round bed. The other was Bed Five. The list said it was for mice. But it did not say how many!",
+        "At the next stop, a mouse got on. Then one more mouse got on. Then one more! Hedgehog took the tickets, and Bat counted them. One, two, three, four, five, six, seven, eight!",
+        "Eight mice, and just one bed for them! Hedgehog and Bat had to find eight little beds, and fast.",
+        "A boot made a good bed. So did a mitten. Bat found a teacup, a basket and a wool sock. Hedgehog found a box and a popcorn bowl. That made seven. Then Hedgehog took off his blue cap. That made eight!",
+        "They set the eight little beds side by side. Each one had a cotton ball for a pillow. Then Hedgehog and Bat went to get the mice.",
+        "But where were the mice? It was so still in there. Bat pointed her wing at Bed Five. The blanket on it went up and down, up and down. Hedgehog lifted the edge to see.",
+        "There were the mice, all eight of them, asleep in a heap! A tail was on a nose. A foot was on an ear. That was just how they liked to sleep.",
+        "Now there were eight little beds with no one in them! Bat had to laugh. Hedgehog started to laugh too, but it came out as a yawn. It was the biggest yawn on the train. Bat looked at Hedgehog. Then she looked at the small, round bed."
+      ],
+      "questions": [
+        {
+          "ask": "What did Hedgehog take off to make a bed for a mouse?",
+          "answer": "cap",
+          "wrong": [
+            "boot",
+            "mitten",
+            "sock"
+          ]
+        },
+        {
+          "ask": "How many mice slept in Bed Five?",
+          "answer": "eight",
+          "wrong": [
+            "one",
+            "three",
+            "seven"
+          ]
+        },
+        {
+          "ask": "How can you tell that Hedgehog was sleepy?",
+          "answer": "He had a big yawn.",
+          "wrong": [
+            "He took off his cap.",
+            "He counted the mice.",
+            "He looked under the blanket."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Last Bed",
+      "paragraphs": [
+        "The sky was getting light. All the riders were on the train. But no one had slept in the last bed.",
+        "Who was it for? It was too small for Horse. It was too round for the otters. The bed for Bat was full of books. And the mice had nine beds by now!",
+        "Then Bat held up the lamp. The blanket on the last bed had a patch on it, in the shape of a blue cap. Hedgehog looked at the patch. Then he looked at his own blue cap, in the row of little beds.",
+        "So the bed was for someone small and round, with a blue cap. It was for him!",
+        "Hedgehog ran to tell Badger, and she smiled her big smile. She had made that bed just for him. All night long, he had helped the riders sleep. But a conductor needs to sleep too! And hedgehogs, like bats, go to bed when the sun comes up.",
+        "Hedgehog got into the last bed. He turned around and around. Then he curled up in a ball. That was just how he liked to sleep.",
+        "Now the riders were getting up. Horse came with the bigger pillow. The otters came with a blanket, paw in paw. The mice came with a cotton ball. They all tucked Hedgehog in, and Bat turned down the lamp.",
+        "The train went along next to the sea. The sun came up, and the water turned gold. \"Good night, Hedgehog!\" called Badger. And who was tucked in next to his bed? It was the bag!"
+      ],
+      "questions": [
+        {
+          "ask": "What did the mice come with?",
+          "answer": "cotton ball",
+          "wrong": [
+            "pillow",
+            "blanket",
+            "lamp"
+          ]
+        },
+        {
+          "ask": "Who made the last bed?",
+          "answer": "badger",
+          "wrong": [
+            "bat",
+            "horse",
+            "otter"
+          ]
+        },
+        {
+          "ask": "How did Hedgehog know that the bed was for him?",
+          "answer": "The patch looked like his cap.",
+          "wrong": [
+            "The list said his name.",
+            "Badger told him first.",
+            "Bat saw him sleep in it."
+          ]
+        }
+      ]
+    }
+  ]
+}
