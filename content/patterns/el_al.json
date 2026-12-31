@@ -1,7 +1,6 @@
 {
   "id": "el_al",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 87,
   "grade": "2",
   "label": "-el -al",

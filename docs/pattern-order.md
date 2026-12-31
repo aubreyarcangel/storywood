@@ -2,7 +2,7 @@
 
 **82 patterns, and each is one lesson. The owner approved this list on 2026-12-24**, in place of an earlier one of 55. It goes from short
 words to the end of second grade. Why 82, and what it asks of the app, is in `docs/research/how-many-lessons.md`. On 2026-12-30 the owner approved
-12 more, 79 to 90, for a child who has finished those. Their words and sentences are approved and in `content/patterns/`. They wait for pictures, so none is live yet. The rest of what
+12 more, 79 to 90, for a child who has finished those. Their words and sentences are approved and in `content/patterns/`. They go live together. The rest of what
 could follow is in issue 76, not approved.
 
 Patterns 1 to 78 are in `content/patterns/`, and `npm run drafts` says which are live. They keep their numbers. 2a to 2d come before 2, which mixes them, and are 1.2 to 1.8 in their files' `order`.

@@ -1,7 +1,6 @@
 {
   "id": "o_u",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 81,
   "grade": "2",
   "label": "monkey",

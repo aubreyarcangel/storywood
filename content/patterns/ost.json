@@ -1,7 +1,6 @@
 {
   "id": "ost",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 84,
   "grade": "2",
   "label": "ost oll olt",

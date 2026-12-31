@@ -1,7 +1,6 @@
 {
   "id": "tion",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 88,
   "grade": "2",
   "label": "-tion",

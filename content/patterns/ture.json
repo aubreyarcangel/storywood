@@ -1,7 +1,6 @@
 {
   "id": "ture",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 89,
   "grade": "2",
   "label": "-ture",

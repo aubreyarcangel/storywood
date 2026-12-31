@@ -1,13 +1,13 @@
 {
   "id": "ea_e",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 80,
   "grade": "2",
   "label": "bread",
   "spokenName": "e and a together, as in bread.",
   "clearing": "long-vowels",
   "example": "bread",
+  "signPicture": "bread",
   "graphemes": [
     "ea"
   ],

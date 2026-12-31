@@ -1,13 +1,13 @@
 {
   "id": "ve",
   "approval": "approved",
-  "waitsFor": "pictures",
   "order": 82,
   "grade": "2",
   "label": "-ve",
   "spokenName": "v and e at the end.",
   "clearing": "magic-e",
   "example": "glove",
+  "signPicture": "glove",
   "graphemes": [
     "ve"
   ],
