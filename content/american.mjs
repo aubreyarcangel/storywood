@@ -121,9 +121,13 @@ function saidWrong(word, phonemes) {
   return matches(ours, american) ? [] : [`pronounce.json says ${word} as ${phonemes} (${ours.join(' ')}), and American English says ${american}`];
 }
 
+/** Beats of a long word that are spelled like a whole word: the end of *lion* is not *on*. Only this exact pair, said this way, is let through. */
+const BEATS_LIKE_WORDS = ['[li](/lˈI/), [on](/ˈʌn/)', '[gi](/ʤˈI/), [ant](/ˈʌnt/)'];
+const withoutBeats = (line) => BEATS_LIKE_WORDS.reduce((rest, pair) => rest.replaceAll(pair, ''), line);
+
 /** Checks the voice's own entries: whole words, and words marked inside a line. `real` keeps out letters and lone sounds. */
 export function voiceNotAmerican({ words, lines }, real) {
-  const marked = Object.values(lines).flatMap((line) => [...line.matchAll(/\[([a-z]{2,})\]\(\/([^)]*)\/\)/gi)].map(([, word, said]) => [word.toLowerCase(), said]));
+  const marked = Object.values(lines).flatMap((line) => [...withoutBeats(line).matchAll(/\[([a-z]{2,})\]\(\/([^)]*)\/\)/gi)].map(([, word, said]) => [word.toLowerCase(), said]));
   const wrong = [...Object.entries(words), ...marked].filter(([word]) => real(word)).flatMap(([word, said]) => saidWrong(word, said));
   return [...new Set(wrong)];
 }

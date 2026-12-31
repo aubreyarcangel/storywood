@@ -3285,7 +3285,7 @@
     "g-oh-t-s": {"slow": 0.65},
     "ow-l-z": {"slow": 0.55},
     "k-r-a-b-z": {"slow": 0.55},
-    "sh-ee-p-s": {"slow": 0.75},
+    "sh-ee-p-s": {"slow": 0.65, "after": "ðə wˈɜɹd ɪz "},
     "k-ow-z": {"slow": 0.55},
     "r-a-b-i-t-s": {"slow": 0.55},
     "r-oh-b-o-t-s": {"slow": 0.55},

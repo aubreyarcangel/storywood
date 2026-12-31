@@ -24,4 +24,8 @@ it('stops a wrong sound the voice is told to say, in a word or marked in a line'
   expect(voiceNotAmerican({ words: { buzz: 'bˈʊz' }, lines: {} }, real)).toHaveLength(1)
   expect(voiceNotAmerican({ words: {}, lines: { 'Spell buzz.': 'Spell [buzz](/bˈʊz/).' } }, real)).toHaveLength(1)
   expect(voiceNotAmerican({ words: { buzz: 'bˈʌz', seat: 'sˈiːt' }, lines: {} }, real)).toEqual([])
+  // The beats of *lion* are not the words *li* and *on*, but *on* by itself still has to be said as *on*.
+  const line = (said: string) => ({ words: {}, lines: { 'It has two beats: li, on.': said } })
+  expect(voiceNotAmerican(line('It has two beats: [li](/lˈI/), [on](/ˈʌn/).'), (word) => word === 'on')).toEqual([])
+  expect(voiceNotAmerican(line('Tap [on](/ˈʌn/).'), (word) => word === 'on')).toHaveLength(1)
 })
