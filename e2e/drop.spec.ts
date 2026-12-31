@@ -46,6 +46,54 @@ test('a letter dropped while the voice is talking waits in the space, and counts
   await expect(page.locator('.board')).toHaveAttribute('data-does', 'take')
 })
 
+/** Opens a lesson with no sound, as Safari does when nothing has been tapped yet or something else is using the sound. */
+async function openSilent(page: Page, id: string) {
+  const voice = await giveVoice(page)
+  await page.addInitScript(() => Object.assign((window as unknown as { fakeVoice: object }).fakeVoice, { silent: true }))
+  await page.goto(`/#/pattern/${id}`)
+  await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
+  await arrived(page)
+  return voice
+}
+
+test('a letter dropped when the voice could not be heard has it said again, and then goes in', async ({ page }) => {
+  const voice = await openSilent(page, 'o_e')
+  await voice.silence(false)
+  await dragTo(page, page.locator('.tile'), await middle(page.locator('.slot[data-next]')))
+  await expect(page.locator('.board')).toHaveAttribute('data-does', 'take')
+})
+
+test('a letter never stays over its space when there is no sound, and can be tried again', async ({ page }) => {
+  const voice = await openSilent(page, 'o_e')
+  const tile = page.locator('.tile')
+  const home = await middle(tile)
+  const space = await middle(page.locator('.slot[data-next]'))
+  await dragTo(page, tile, space)
+  await expect(tile).not.toHaveAttribute('data-waiting')
+  await expect.poll(async () => Math.round((await middle(tile)).y - home.y)).toBe(0)
+  await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
+  await expect(page.locator('.board')).toHaveAttribute('data-does', 'put')
+
+  // A tap has it said again as well, and like every first tap in silence it does nothing else.
+  await voice.silence(false)
+  await tile.click()
+  await expect(tile).toHaveAttribute('data-hinted')
+  await expect(page.locator('.board')).toHaveAttribute('data-does', 'put')
+  await tile.click()
+  await expect(page.locator('.board')).toHaveAttribute('data-does', 'take')
+})
+
+test('a letter that waits goes back when the voice stops partway', async ({ page }) => {
+  const voice = await openTalking(page, 'o_e')
+  const tile = page.locator('.tile')
+  await dragTo(page, tile, await middle(page.locator('.slot[data-next]')))
+  await expect(tile).toHaveAttribute('data-waiting')
+  // As when a call or the microphone takes the sound.
+  await voice.interrupt()
+  await expect(tile).not.toHaveAttribute('data-waiting')
+  await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
+})
+
 test('a letter that waits can be taken back out of the space', async ({ page }) => {
   const voice = await openTalking(page, 'o_e')
   const tile = page.locator('.tile')

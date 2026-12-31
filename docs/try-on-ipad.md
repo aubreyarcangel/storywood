@@ -10,6 +10,7 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 
 | Try this | It should | Last tried |
 |---|---|---|
+| In Safari, open a link straight to a lesson, or reload one, and drag the first letter onto its space without tapping anything before | The voice says what to do, and then the letter goes in. It never hangs there | Never |
 | In the wood, in a lesson and in the treehouse, spread two fingers apart, and then double tap the background | Stay the same size every time | Never |
 | In the treehouse, put one finger on a book and slide up | Scroll, and open nothing | Never |
 | Spell a word by dragging the letters, not tapping | Each letter follows the finger. The right one lands, and a wrong one goes back | Never |

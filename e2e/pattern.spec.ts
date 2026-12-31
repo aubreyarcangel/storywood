@@ -66,9 +66,11 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await page.locator('.word-card').first().click({ force: true })
   await expect(page.locator('[data-found], [data-wrong]')).toHaveCount(0)
 
+  // With sound again, a tap on a card asks, and still answers nothing.
   await voice.silence(false)
-  await button(page, 'Hear it again').click({ force: true })
+  await page.locator('.word-card').first().click({ force: true })
   await expect(page.locator('.word-card').first()).toHaveAttribute('aria-disabled', 'false')
+  await expect(page.locator('[data-found], [data-wrong]')).toHaveCount(0)
   // The wrong card, because a right one moves straight on.
   const asked = /^Tap (\w+)\.$/.exec((await voice.spoken()).at(-1)!)![1]!
   await page.locator('.word-card').filter({ hasNotText: new RegExp(`^${asked}$`) }).click()

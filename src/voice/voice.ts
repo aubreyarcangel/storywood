@@ -143,7 +143,7 @@ function playClip(url: string, follow?: (seconds: number) => void): Promise<bool
       clearTimeout(silence)
       clearTimeout(ending)
       cancelAnimationFrame(drawing)
-      audio.onplaying = audio.oncanplaythrough = audio.onended = audio.onerror = null
+      audio.onplaying = audio.oncanplaythrough = audio.onpause = audio.onended = audio.onerror = null
       loaded()
       stopCurrent = undefined
       resolve(heard)
@@ -161,7 +161,7 @@ function playClip(url: string, follow?: (seconds: number) => void): Promise<bool
       started += 1
       clearTimeout(silence)
       clearTimeout(ending)
-      // Locking an iPad or taking a call can pause a recording for good. The child then has to be able to ask again.
+      // It may also just stop, and never say so. The child then has to be able to ask again.
       ending = setTimeout(() => stopCurrent?.(), LONGEST_CLIP_MS)
       if (follow) {
         // It can start more than once, when it had to wait for the network.
@@ -172,6 +172,10 @@ function playClip(url: string, follow?: (seconds: number) => void): Promise<bool
       if (source === url) fetchAhead([url])
     }
     audio.oncanplaythrough = () => loaded()
+    // A call or the microphone can take the sound partway, and may never give it back. A recording also pauses as it ends, which is no trouble.
+    audio.onpause = () => {
+      if (audio.paused && !audio.ended) stopCurrent?.()
+    }
     audio.onended = () => finish(true)
     const start = (from: string) => {
       source = from
