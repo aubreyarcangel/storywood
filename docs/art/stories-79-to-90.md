@@ -26,9 +26,9 @@ Made once already, and to be made again, with the same name and everything else 
 
 - stories/things-79.png: the bread roll had a cross cut into the top, which is a holiday bun. Make it a plain, smooth, round, golden-brown roll with no cuts and no lines on top, like the ones in `stories/bring-your-best-roll-3.png`.
 
-Pages 1, 2, 3, 4, 7, 8 and 9 of Bring Your Best Roll were mended by hand. Take them from `claude/project-thread-u8lyyj` as references, not from your own branch, and do not make them again.
+Pages 1, 2, 3, 4, 5, 7, 8 and 9 of Bring Your Best Roll were mended by hand. Take them from `claude/project-thread-u8lyyj` as references, not from your own branch, and do not make them again.
 
-- stories/bring-your-best-roll-6.png: the window showed the colt's own house outside, though everyone is inside it. Show only the tree, the bushes, the green hill and the plain post through the window. Make page 5 with the same room and window.
+- stories/bring-your-best-roll-6.png: the window showed the colt's own house outside, though everyone is inside it. Show only the tree, the bushes, the green hill and the plain post through the window. Use the room and the window of the mended page 5.
 - stories/bring-your-best-roll-10.png: every animal pointed with a finger, hooves too. Point with a whole paw, hoof or trunk, with no finger. The poster hung from an arm on the post, with the colt upside down. Make the post plain, and the poster just as in the mended page 9, taped to the front of the post. The jug is the maple and glass one from page 9. The five friends and the yellow rug are on top of the hill, by the post, and the bread roll is on its way down the slope.
 
 ## The cut-out sheets
