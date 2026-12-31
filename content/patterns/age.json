@@ -51,7 +51,7 @@
       "postage": "It ends with a, g, e, and they say ij.",
       "poster": "It ends with e and r. There is no ij.",
       "cottage": "It ends with a, g, e, and they say ij.",
-      "cotton": "It ends with o and n. There is no ij.",
+      "comic": "It ends with i and c. There is no ij.",
       "storage": "It ends with a, g, e, and they say ij.",
       "story": "It ends with y. There is no ij."
     },
@@ -100,7 +100,7 @@
     "image",
     "voyage",
     "storage",
-    "passage",
+    "yardage",
     "manage",
     "footage"
   ],
@@ -111,7 +111,7 @@
     },
     {
       "word": "cottage",
-      "other": "cotton"
+      "other": "comic"
     },
     {
       "word": "postage",
@@ -135,8 +135,8 @@
       {
         "word": "cottage",
         "others": [
-          "cotton",
-          "cot"
+          "cot",
+          "coat"
         ]
       },
       {
@@ -168,10 +168,10 @@
       ]
     },
     {
-      "start": "pass",
+      "start": "yard",
       "steps": [
         {
-          "word": "passage",
+          "word": "yardage",
           "decoy": "ed"
         }
       ]

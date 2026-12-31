@@ -57,6 +57,9 @@ const leftOut = {
   'a person, and only animals live here': `
     boy girl man men woman women mom dad lady gentleman child children clown cowboy cowgirl fairy gnome knight nurse
     snowman policeman fireman mailman mermaid pirate elf santa church chief`,
+  // Plain words, but some can bring slavery to mind, so they are left out as a doubt.
+  'a reminder of slavery': `
+    cotton plantation passage slave slavery auction`,
   // Agreed the same day: no meat, and nobody eats or catches a fish.
   meat: `
     ham bacon beef pork steak meat meatball sausage hamburger burger hotdog salami pepperoni fishing fisherman`,
