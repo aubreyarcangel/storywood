@@ -1,5 +1,5 @@
 import { earlier, later, type Day } from './day'
-import { missesInARow, own, type AskedRecord, type ChecksInARow, type LettersRecord, type PatternRecord, type ReadingRecord, type TrickyWordRecord } from './record'
+import { missesInARow, own, type AskedRecord, type ChecksInARow, type LettersRecord, type PatternRecord, type ReadingRecord, type TrickyWordRecord, type WrittenPage } from './record'
 
 /**
  * Joins two copies of one child's record, such as this device's and a backup's. Everything earned in either is kept.
@@ -22,10 +22,17 @@ export function mergeRecords(a: ReadingRecord, b: ReadingRecord): ReadingRecord 
       trickyWordChecks: mergeEach(a.trickyWordChecks ?? {}, b.trickyWordChecks ?? {}, mergeTrickyWords),
     }),
     ...((a.wordsMade || b.wordsMade) && { wordsMade: mergeEach(a.wordsMade ?? {}, b.wordsMade ?? {}, earlier) }),
+    ...((a.pagesWritten || b.pagesWritten) && { pagesWritten: mergePages(a.pagesWritten ?? [], b.pagesWritten ?? []) }),
     ...((a.readAtPond || b.readAtPond) && { readAtPond: mergeEach(a.readAtPond ?? {}, b.readAtPond ?? {}, Math.max) }),
     ...((a.checksInARow || b.checksInARow) && { checksInARow: latestChecks(a.checksInARow, b.checksInARow) }),
     ...((a.letters || b.letters) && { letters: mergeLetters(a.letters, b.letters) }),
   }
+}
+
+/** Every page of both, oldest first. Those of one day keep the order each copy has them in. */
+function mergePages(a: readonly WrittenPage[], b: readonly WrittenPage[]): readonly WrittenPage[] {
+  const inA = new Set(a.map(({ id }) => id))
+  return [...a, ...b.filter(({ id }) => !inA.has(id))].sort((x, y) => (x.on < y.on ? -1 : x.on > y.on ? 1 : 0))
 }
 
 /** The one read more lately says when, and its place in the order says what was read after what that day. */

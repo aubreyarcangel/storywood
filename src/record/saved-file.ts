@@ -1,6 +1,6 @@
 import { GRADES, type Grade } from '../content/types'
 import { earlier, isDay, type Day } from './day'
-import type { AskedRecord, ChecksInARow, LettersRecord, Misses, PatternRecord, ReadingRecord, SentenceRecord, StoryRecord, TrickyWordRecord } from './record'
+import type { AskedRecord, ChecksInARow, LettersRecord, Misses, PatternRecord, ReadingRecord, SentenceRecord, StoryRecord, TrickyWordRecord, WrittenPage } from './record'
 
 /** Raise this when an older app could not read what a newer one writes, and teach `readFile` the older shape. */
 const VERSION = 1
@@ -86,6 +86,7 @@ export function settleDays(record: ReadingRecord, today: Day): ReadingRecord {
       })),
     }),
     ...(record.wordsMade && { wordsMade: mapValues(record.wordsMade, settle) }),
+    ...(record.pagesWritten && { pagesWritten: record.pagesWritten.map((page) => ({ ...page, on: settle(page.on) })) }),
     ...(record.checksInARow && { checksInARow: { ...record.checksInARow, on: settle(record.checksInARow.on) } }),
     ...(record.letters && {
       letters: {
@@ -130,10 +131,17 @@ function readingRecord(value: unknown): ReadingRecord {
     trickyWords: mapValues(object(raw.trickyWords), day),
     ...(raw.trickyWordChecks !== undefined && { trickyWordChecks: mapValues(object(raw.trickyWordChecks), trickyWordRecord) }),
     ...(raw.wordsMade !== undefined && { wordsMade: mapValues(object(raw.wordsMade), day) }),
+    ...(raw.pagesWritten !== undefined && { pagesWritten: list(raw.pagesWritten).map(writtenPage) }),
     ...(raw.readAtPond !== undefined && { readAtPond: mapValues(object(raw.readAtPond), count) }),
     ...(raw.checksInARow !== undefined && { checksInARow: checksInARow(raw.checksInARow) }),
     ...(raw.letters !== undefined && { letters: lettersRecord(raw.letters) }),
   }
+}
+
+/** Words and not a choice of them, because a newer app may know places and words that this one does not. */
+function writtenPage(value: unknown): WrittenPage {
+  const raw = object(value)
+  return { id: text(raw.id), who: text(raw.who), relation: text(raw.relation), place: text(raw.place), on: day(raw.on) }
 }
 
 function lettersRecord(value: unknown): LettersRecord {

@@ -17,6 +17,7 @@ import splittingLines from '../../content/splitting-lines.json'
 import practice from '../../content/tricky-word-practice.json'
 import wordBook from '../../content/word-book-lines.json'
 import meanings from '../../content/word-meanings.json'
+import writing from '../../content/writing.json'
 import { canGoLive, type OptionalFile } from './ready'
 
 const files: Readonly<Record<OptionalFile, { approval: string; waitsFor?: string }>> = {
@@ -39,6 +40,7 @@ const files: Readonly<Record<OptionalFile, { approval: string; waitsFor?: string
   'helping.json': helping,
   'letter-aloud.json': letterAloud,
   'homepage.json': homepage,
+  'writing.json': writing,
 }
 
 /** Whether the live site has what is in this file. */
