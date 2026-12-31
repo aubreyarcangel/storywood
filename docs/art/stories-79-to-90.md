@@ -1,14 +1,14 @@
 # The pictures for the two stories in lessons 79 to 90
 
-Two cut-out sheets and ten pages for each of two stories: **22 images**. The owner has approved the words, which are in `content/stories/`.
+Two cut-out sheets and ten pages for each of two stories, 22 images. Nineteen are finished and in `docs/art/stories/`. **Three are left to make: see "The three to make" below.** The owner has approved the words, which are in `content/stories/`.
 This page has the list. How to work, the look, the rules, the checks and how to finish are in `docs/art/stories-13-to-30.md`, and hold here too, except for these:
 
-- Make only the 22 images on this page. The other lists are finished. Where that page counts every list, count these 22.
+- Make only the three images under "The three to make". Every other image and list is finished, so leave their files alone. Where that page counts every list, count these three.
 - Start from the branch `claude/project-thread-u8lyyj`, take references and instructions from it, and open the draft pull request into it, wherever that page says `claude/project-thread-hkrwsv`.
-- Work on the branch `art/stories-79-to-90`, wherever that page says `art/stories-13-to-30`.
-- Commit after every image, but push only after page 1 of a story, after every five images, before you stop, and when you near your image limit. Every push costs the owner a build.
+- Work on a new branch, `art/stories-79-to-90-again`, wherever that page says `art/stories-13-to-30`.
+- Commit after every image, but push only once, when all three are made or you near your image limit. Every push costs the owner a build.
 
-**Make page 1 of a story first and check it enlarged against its references before you make page 2.** Every later page copies its animals and places.
+Check each image enlarged against its references before you make the next one.
 
 ## References
 
@@ -20,16 +20,13 @@ Paths are inside `docs/art/`. From the second page of a story on, attach the fir
 
 The reference pictures are not to scale with each other. The elephant is the biggest, then the moose and the lion, then the colt. The rabbit, otter, beaver, duck and squirrel are small.
 
-## Make these again
+## The three to make
 
-Made once already, and to be made again, with the same name and everything else as it was:
+Each was made once, with a mistake. What went wrong is said here, and the full description is in the lists below. The other pages of Bring Your Best Roll are finished. Use them as references, and do not make them again.
 
 - stories/things-79.png: the bread roll had a cross cut into the top, which is a holiday bun. Make it a plain, smooth, round, golden-brown roll with no cuts and no lines on top, like the ones in `stories/bring-your-best-roll-3.png`.
-
-Pages 1, 2, 3, 4, 5, 7, 8 and 9 of Bring Your Best Roll were mended by hand. Take them from `claude/project-thread-u8lyyj` as references, not from your own branch, and do not make them again.
-
 - stories/bring-your-best-roll-6.png: the window showed the colt's own house outside, though everyone is inside it. Show only the tree, the bushes, the green hill and the plain post through the window. Use the room and the window of the mended page 5.
-- stories/bring-your-best-roll-10.png: every animal pointed with a finger, hooves too. Point with a whole paw, hoof or trunk, with no finger. The poster hung from an arm on the post, with the colt upside down. Make the post plain, and the poster just as in the mended page 9, taped to the front of the post. The jug is the maple and glass one from page 9. The five friends and the yellow rug are on top of the hill, by the post, and the bread roll is on its way down the slope.
+- stories/bring-your-best-roll-10.png: every animal pointed with a finger, hooves too. Point with a whole paw, hoof or trunk, with no finger. The poster hung from an arm on the post, with the colt upside down. Make the post plain, and the poster just as in the mended page 9, taped to the front of the post. The jug is the maple and glass one from page 9. The five friends and the yellow rug are on top of the hill, by the post, and the bread roll rolls down the slope, touching the grass.
 
 ## The cut-out sheets
 
