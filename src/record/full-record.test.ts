@@ -33,7 +33,7 @@ const full: Full<ReadingRecord> = {
     },
   },
   sentences: { 'sh-1': { lastReadOn: jan(11), rightOn: jan(12) } },
-  stories: { early: { finishedOn: jan(13), lastReadOn: jan(14) } },
+  stories: { early: { finishedOn: jan(13), lastReadOn: jan(14), broughtBack: ['sh'] } },
   bookmarks: { late: { page: 2 } },
   trickyWords: { said: jan(15) },
   trickyWordChecks: { said: { steps: 2, gapFrom: jan(16), checkedOn: jan(17), practicedOn: jan(18), wantsPractice: true } },
