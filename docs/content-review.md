@@ -52,12 +52,28 @@ not check. `npm run check` catches part of this and proves none of it.
    gender, such as a purse for a *she*? A picture note says who a doctor, farmer or pilot is, so that it is not left to habit.
 9. **Second meanings.** Is a word, a wrong tile or a row of tiles also a slur? Is an accent, clothing, food or a body the joke? Is one
    religion or culture shown as everyone's?
+   Run `npm run rows`, which prints the rows of words that are new or changed and that nobody has read yet: in lessons, chains, choices,
+   the word book and printed sheets. A new order of a sheet counts too: `npm test -- -u` writes it down first. Read them all.
+   Whoever wrote a row does not do this read. `npm run rows -- --read sh ck` records the ones you read, and `npm run check` stops until every row is recorded.
    Read printed words in a row, and down each column, aloud as one phrase. On a reading sheet *me so* mocked how some people speak, *ding song
    thing* mocked a language, and *glass sniff puff* suggested drugs. Each word alone was fine.
    Read what a child hears in a lesson the same way, a few words apart too: *mud* came shortly before *hut*.
 10. **Animals that a child can follow.** *He* and *she* are each one animal, and *we* is two or more.
    One kind of animal is not *he* in one lesson and *she* in another: the painter is a fox, a *he*. Nobody can see which animal is a *he*, so no wrong
    picture asks a child to. A *kid* is never beside a goat. The worker is never beside the same plain animal as a wrong answer.
+
+## As one journey
+
+For a finished set of lessons, before it goes live, by an agent that did not write it. Each lesson can be right while the whole is not.
+Run `npm run pretend-children` before and after the set is joined, and read what changed. Then answer these from the content itself:
+
+1. **How much is read alone.** Count the words, sentences and stories the child reads with no help. Reading takes a fair share of the time next to checks, and no long
+   stretch of lessons goes by without a new story.
+2. **What comes back later.** Each sound and tricky word in the set is met again after its own lesson, in a story, a mix or a check, and not only the next day.
+3. **How big the step is** from the set before, and to the one after: new sounds, longer words, more words on a page. Name the hardest step.
+4. **Which words sit near each other across lessons.** Read the last rows of each lesson with the first rows of the next, as a child would who does both in a day.
+5. **What a child who misses everything gets.** Something easier follows, and they are not sent round the same lesson for ever. `src/app/misses.test.ts` holds
+   the rule, and the pretend child who misses everything shows how it feels over a year.
 
 ## As an American reading specialist
 

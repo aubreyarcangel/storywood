@@ -38,7 +38,7 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `mix-lines.json` holds what a mix says, and the letters on its tiles in the wood. While it is a draft, the live site has no mix.
 - `cheers.json` holds the word shown for a moment when a child finds or spells a word. While it is a draft, the live site shows the sparkles without one.
 - `word-book-lines.json` holds what the book of words a child has made says. While it is a draft, the live site has no book and no count, but words are kept.
-  A new pattern's words can come in any order in the book, so read them in pairs. Any two that read badly together, such as *wet bed*, go in `notBeside` in
+  A new pattern's words can come in any order in the book, so read them in pairs, which `npm run rows` cannot do for you. Any two that read badly together, such as *wet bed*, go in `notBeside` in
   `reading-sheets.json`, or in `apart` here if the sheets need not change. `check.mjs` also fails when such a pair is
   side by side in a lesson's row of words or in a chain, which the child reads back, or is among the words to choose from. Two words that no lesson has
   both of, such as *we* and *wet*, go in the list in `check.mjs` itself. For whole sentences, wrong answers put in, add the words to `phrases` in

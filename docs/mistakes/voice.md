@@ -1,0 +1,43 @@
+# Mistakes in the voice
+
+Read this before you record, change a spoken line or change how a word is sounded out. `README.md` beside this says what the guards are.
+
+## From the older games
+
+| What went wrong | Guard |
+|---|---|
+| Speech that was muted, cut off or never played was scored as a miss | `record.test.ts`, `session.test.ts` |
+| Speech started on touch-down, which the iPad blocks (issue 50) | `ipad.spec.ts`, screen 2 |
+| Sounds were said one by one with a vowel added to each, and *jumped* sounded like two beats (issue 104) | `app.spec.ts` for one stretch. For the added vowel, `record.py` stops |
+| The voice misread a letter or a short word in a line: *a*, *es* | `tools/voice/american.py`, run by hand before recording |
+| It read *am* as "A.M.", and "Now you read" as the past tense | `pronounce.test.ts` |
+| Words ran into their neighbors and made another word, or a rude one | `tools/voice/listen.py`, run by hand after recording |
+| *cost*, *log* and *wrong* were said with "aw" beside a line saying o says "ah" | American 6 |
+| An f and a th were cut from the *s* of "Yes." | "Checking" in `tools/voice/README.md` |
+| Changing how a clip is made did not record it again | `record.py --check`, run by hand |
+| A line was cut off by the next one, and a picture appeared before the voice had finished | screen 2 |
+| Letters stayed lit after the sound ended | `app.spec.ts` |
+
+## From Storywood
+
+| What went wrong | Guard |
+|---|---|
+| Lines and words started with a hum | `record.py` listens for it in lines, voice |
+| A word came out as its neighbor, or a new take pleased one listener and was worse for the others | voice, "Checking" |
+| "a and i together say eh" was heard as "say ah", the wrong sound | `pronounce.test.ts` |
+| "s and h together" sounded rude | `pronounce.test.ts`, `tools/voice/listen.py` run by hand |
+| A recording in the list had no file | `clips.test.ts` |
+| Nothing noticed a word or line that had no recording: *fix* and *let* could not be sounded out in one stretch | `clips.test.ts`, and `fakeVoice.ts` for a line that is not on the list |
+| *Enjoy*, sounded out, stopped after "en", and its last letters lit in silence | `clips.test.ts` |
+| *Cook*, sounded out, sounded rude to one listener and right to another | voice, "Checking" |
+| *Biggest* and *bubble*, sounded out, sounded rude, and only the larger recognizer heard it | voice, "Checking" |
+| About 50 words in lessons 1 to 54, sounded out, came out as a neighbor: *cups* as "cops", *lights* as "light". Only the smaller recognizer had played them | voice, "Checking" |
+| *Cook* got the long oo of *moon* to keep it from sounding rude, and *age* sounded like a robot. Software heard both right | `pronounce.test.ts` for the oo; voice, "Checking" |
+| "This is s." was heard as a rude word | `pronounce.test.ts` |
+| g and d alone were heard as other letters, and b, d and g had too much "uh" after them | voice, "Checking" 4 |
+| r, l and z alone sounded like a robot, though they were measured as clear | the voice holds them itself now (`HELD_BY_VOICE`); voice, "Checking" 4: play a lone sound to a person |
+| An empty list of what to record made the recorder delete every recording. Git had them all | `record.py` stops when the list is missing more than a tenth of them |
+| *Newness* sounded out could be heard as a rude word, and *rustle* as another word, with no better take to be had. Both words left their lessons | "Before new recordings are handed over", step 3, in `tools/voice/README.md` |
+| *We'll* and *well* shared one recording | `speech.test.ts` |
+| *Hut* sounded out was heard as *hot*, and *jet* as *jat*. A child reads *hut* beside a picture of a hat | "Checking" in `tools/voice/README.md`: the vowel of a sounded-out short *e* or *u* |
+| *Other* sounded out was heard as "ah, there" | "Checking" in `tools/voice/README.md`: a word that starts with a held short *u* |

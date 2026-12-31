@@ -1,4 +1,4 @@
-import { pairsMeeting, WORDS_IN_A_ROW, type Pairs } from './apart'
+import { isPairIn, WORDS_IN_A_ROW, type Pairs } from './apart'
 import { notBeside, wordBookLines } from './lines'
 import type { Pattern, Word } from './types'
 
@@ -19,35 +19,47 @@ export function wordsToMake({ teaching, twoMoves, squeezing, chains, spelling }:
 /** Pairs that read badly together, in either order. The reading sheets keep the first ones apart too. */
 export const notNeighbors: Pairs = [...notBeside, ...wordBookLines.apart]
 
-/** How badly a list reads on the page, where words meet side by side or one under the other. Side by side counts twice. */
-const badness = (words: readonly string[], pairs: Pairs): number =>
-  pairsMeeting(words, pairs, [1]).length + pairsMeeting(words, pairs, [1, ...WORDS_IN_A_ROW]).length
-
 /**
  * The words in the order they were made, except that two change places while that keeps apart words that read badly together. A page
  * of very few words may have no order that does, and then this is the best there is.
  */
 export function inKindOrder(texts: readonly string[]): string[] {
-  const pairs = notNeighbors.filter((pair) => pair.every((text) => texts.includes(text)))
-  let best = [...texts]
+  // Every change of two words is tried, so each pair is looked up once, here, and not again for every try.
+  const clash = texts.map((one) => texts.map((other) => one !== other && isPairIn(notNeighbors, one, other)))
+  const start = texts.map((_, i) => i)
+  let best = start
   // Now and then no change of two helps, and then the same words are tried from another start.
-  for (let start = 0; start < texts.length && badness(best, pairs) > 0; start++) {
-    const order = changedAbout([...texts.slice(start), ...texts.slice(0, start)], pairs)
-    if (badness(order, pairs) < badness(best, pairs)) best = order
+  for (let from = 0; from < texts.length && badness(best, clash) > 0; from++) {
+    const order = changedAbout([...start.slice(from), ...start.slice(0, from)], clash)
+    if (badness(order, clash) < badness(best, clash)) best = order
   }
-  return best
+  return best.map((i) => texts[i]!)
+}
+
+/** Which words, by their place in the list, read badly together. */
+type Clash = readonly (readonly boolean[])[]
+
+/** How badly an order reads on the page, where words meet side by side or one under the other. Side by side counts twice. */
+function badness(order: readonly number[], clash: Clash): number {
+  let bad = 0
+  order.forEach((word, i) => {
+    if (i >= 1 && clash[word]![order[i - 1]!]) bad += 2
+    for (const far of WORDS_IN_A_ROW) if (i >= far && clash[word]![order[i - far]!]) bad++
+  })
+  return bad
 }
 
 /** Makes the change of two words that helps most, until none helps. */
-function changedAbout(words: string[], pairs: Pairs): string[] {
-  let best = { order: words, badness: badness(words, pairs) }
+function changedAbout(words: number[], clash: Clash): number[] {
+  let best = { order: words, badness: badness(words, clash) }
+  if (best.badness === 0) return words
   for (let one = 0; one < words.length; one++) {
     for (let other = one + 1; other < words.length; other++) {
       const order = [...words]
       ;[order[one], order[other]] = [words[other]!, words[one]!]
-      const now = badness(order, pairs)
+      const now = badness(order, clash)
       if (now < best.badness) best = { order, badness: now }
     }
   }
-  return best.order === words ? words : changedAbout(best.order, pairs)
+  return best.order === words ? words : changedAbout(best.order, clash)
 }
