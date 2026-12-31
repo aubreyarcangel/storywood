@@ -11,7 +11,7 @@ import { otherNames, pieceFor, pieceNamed, type UsedIn } from './pieces'
  * Pictures that are not made yet, by the name a story uses, or the sentence's whole picture, as *cat in box*. Add a name here when its content is written first, and
  * take it out when the picture is made. A name in neither place is a mistake: a child would see an emoji, and nobody was told.
  */
-const NOT_MADE_YET: Readonly<Record<UsedIn, readonly string[]>> = { story: ['beaver', 'otter', 'paper', 'squirrel', 'tunnel', 'violin'], sentence: [] }
+const NOT_MADE_YET: Readonly<Record<UsedIn, readonly string[]>> = { story: ['paper'], sentence: [] }
 
 const tables = Object.entries(otherNames).flatMap(([table, names]) => Object.entries(names).map(([name, picture]) => [table, name, picture] as const))
 
@@ -41,7 +41,7 @@ it('knows every name that a sentence asks for', () => {
 
 // Written out again here, because another picture that exists would show a child the wrong thing and nothing else would notice.
 it.each([
-  ['story', { anchor: 'gray-anchor', candy: 'purple-candy', flag: 'flag', flags: 'flag', ice: 'ice', key: 'red-key', scarf: 'blue-scarf', ship: 'ship', sleigh: 'blue-sleigh', socks: 'sock', tractor: 'silver-tractor', trunk: 'photo-of-trunk' }],
+  ['story', { anchor: 'gray-anchor', candy: 'purple-candy', flag: 'flag', flags: 'flag', horn: 'gold-horn', ice: 'ice', key: 'red-key', scarf: 'blue-scarf', ship: 'ship', sleigh: 'blue-sleigh', socks: 'sock', tractor: 'silver-tractor', trunk: 'photo-of-trunk', violin: 'orange-violin' }],
   ['sentence', { anchor: 'anchor', bunny: 'rabbit', candy: 'candy', flag: 'red-flag', he: 'cat', ice: 'ice-cubes', key: 'key', 'red-rose': 'rose', scarf: 'red-scarf', she: 'dog', ship: 'toy-ship', sleigh: 'sleigh', tractor: 'tractor', trunk: 'trunk' }],
 ] as const)('keeps what a %s calls by a name that the other uses differently', (usedIn, pictures) => {
   for (const [name, picture] of Object.entries(pictures)) expect(pieceFor(name, usedIn), name).toEqual(pieceNamed(picture))

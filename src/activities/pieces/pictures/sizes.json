@@ -143,6 +143,22 @@
     "width": 456,
     "height": 473
   },
+  "gold-horn": {
+    "width": 329,
+    "height": 288
+  },
+  "blue-drum": {
+    "width": 320,
+    "height": 358
+  },
+  "orange-violin": {
+    "width": 288,
+    "height": 550
+  },
+  "tunnel": {
+    "width": 469,
+    "height": 290
+  },
   "octopus": {
     "width": 522,
     "height": 499
@@ -206,6 +222,18 @@
   "goat": {
     "width": 518,
     "height": 688
+  },
+  "squirrel": {
+    "width": 503,
+    "height": 620
+  },
+  "otter": {
+    "width": 520,
+    "height": 597
+  },
+  "beaver": {
+    "width": 576,
+    "height": 596
   },
   "crow": {
     "width": 511,

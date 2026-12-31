@@ -21,6 +21,6 @@
   "questions": [
     { "ask": "Who had the idea for the video?", "answer": "squirrel", "wrong": ["lion", "duck", "moose"] },
     { "ask": "Where did Squirrel hear soft music?", "answer": "tunnel", "wrong": ["barn", "shed", "boat"] },
-    { "ask": "What did Lion play?", "answer": "violin", "wrong": ["horn", "drum", "bell"] }
+    { "ask": "What did Lion play?", "answer": "violin", "wrong": ["horn", "blue-drum", "bell"] }
   ]
 }

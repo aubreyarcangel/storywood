@@ -32,6 +32,7 @@ const STAND_INS: Record<string, string> = {
   bells: '🔔',
   bench: '🪑',
   bird: '🐦',
+  'blue-drum': '🥁',
   boat: '⛵',
   bone: '🦴',
   book: '📗',
