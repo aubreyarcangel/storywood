@@ -1,0 +1,10 @@
+/* No zooming, with two fingers or a double tap (the owner, 2026-12-28): a young child who zooms in by accident may not know how to get back.
+   The privacy policy leaves this out, because only grown-ups read it. Safari does not listen to `user-scalable=no`, but it does to this.
+
+   It is on everything, because a box that scrolls starts again from what the browser allows. Never write `manipulation` on anything: it allows
+   two fingers, and it shares nothing with this, so on an iPad a finger that starts there could not scroll. What a child drags has `none`. */
+*,
+*::before,
+*::after {
+  touch-action: pan-x pan-y;
+}
