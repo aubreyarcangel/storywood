@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { addDays, dayOf } from './day'
-import { addToRecord, checkDueOn, isCheckDue, type ReadingMark, type RecordEvent } from './record'
+import { mergeRecords } from './merge'
+import { addToRecord, checkDueOn, isCheckDue, type ReadingMark, type ReadingRecord, type RecordEvent } from './record'
+import type { Catalog } from './catalog'
 import { answers, catalog, check, finished, found, jan, play, sentence, taught } from './test-catalog'
 
 const A = 'short-a'
@@ -142,7 +144,7 @@ describe('credit from reading', () => {
   it.each([
     ['two of three questions right is one reading', [story(2, 1)], 0, 1],
     ['one of three is none', [story(1, 2)], 0, 0],
-    ['marked smooth is a whole check', [story(0, 3), marked('smooth')], 1, 0],
+    ['marked smooth is a whole check, whatever was missed', [story(0, 3), marked('smooth')], 1, 0],
     ['marked as helped is nothing', [story(), marked('some-help')], 0, 0],
     ['read with a grown-up is nothing', [{ ...story(), withGrownUp: true } as RecordEvent], 0, 0],
   ])('from a story: %s', (_, events, steps, readings) => {
@@ -150,6 +152,118 @@ describe('credit from reading', () => {
     expect(record.patterns[A]!.steps).toBe(steps)
     expect(record.patterns[A]!.readings).toHaveLength(readings)
     expect(record.stories['early']).toEqual({ finishedOn: jan(2), lastReadOn: jan(2) })
+  })
+
+  describe('whose questions were missed', () => {
+    const both = play([[1, finished(A)], [1, finished('short-vowels')]])
+    const wanted = (record: ReadingRecord) => Object.keys(record.patterns).filter((id) => record.patterns[id]!.wantsPractice)
+    const big: Catalog = { ...catalog, stories: [{ id: 'big', patterns: ['short-a', 'short-vowels', 'sh', 'a_e'], trickyWords: [] }] }
+    const missBig = (from: ReadingRecord, day = 9, more = {}) => addToRecord(from, { type: 'story finished', story: 'big', answers: answers(0, 3), ...more }, big, jan(day))
+    /** short-a was remembered twice, and the others once. */
+    const four = play([
+      ...['short-a', 'short-vowels', 'sh', 'a_e'].map((id): [number, RecordEvent] => [1, finished(id)]),
+      [2, check('short-a')], [4, check('short-a')], [5, check('sh')], [6, check('a_e')], [7, check('short-vowels')],
+    ])
+
+    it('brings its patterns back, takes nothing earned away, and is remembered with the story', () => {
+      for (const missed of [story(0, 3), story(1, 2)]) {
+        const after = play([[2, missed]], both)
+        expect(wanted(after)).toEqual([A, 'short-vowels'])
+        expect(after.patterns[A]).toMatchObject({ steps: 0, broughtBackOn: jan(2) })
+        expect(after.stories.early!.broughtBack).toHaveLength(2)
+      }
+    })
+
+    it('counts one miss, with another unheard, as one misreading', () => {
+      for (const [right, unheard] of [[0, 2], [1, 1]] as const) {
+        const once = play([[2, { type: 'story finished', story: 'early', answers: answers(right, 1, unheard) }]], both)
+        expect(wanted(once)).toEqual([])
+        expect(once.patterns[A]!.misreadings).toBe(1)
+      }
+      expect(play([[2, { type: 'story finished', story: 'early', answers: answers(0, 0, 3) }]], both).patterns).toEqual(both.patterns)
+    })
+
+    it('counts the two patterns remembered the fewest times, and of those the ones taught last', () => {
+      expect(wanted(missBig(four))).toEqual(['sh', 'a_e'])
+      expect(wanted(missBig(play([[8, check('a_e')], [8, check('sh')]], four)))).toEqual(['short-vowels', 'a_e'])
+    })
+
+    it('adds no more while two wait for practice, from this story or anything else', () => {
+      const once = missBig(four)
+      expect(wanted(missBig(once, 11))).toEqual(['sh', 'a_e'])
+      expect(wanted(play([[11, story(0, 3)]], once))).toEqual(['sh', 'a_e'])
+      expect(wanted(missBig(play([[8, check('short-a', 0, 6)]], four)))).toEqual(['short-a', 'a_e'])
+    })
+
+    it('makes no difference between words tapped to hear and others, and counts nothing when read with a grown-up', () => {
+      expect(wanted(missBig(four, 9, { helped: ['short-a', 'short-vowels', 'sh', 'a_e'] }))).toEqual(['sh', 'a_e'])
+      expect(missBig(four, 9, { withGrownUp: true }).patterns).toEqual(four.patterns)
+    })
+
+    it('passes over a pattern that rests, though it was remembered the fewest times', () => {
+      const others = play([[1, finished('short-a')], [1, finished('short-vowels')], [1, finished('sh')], [1, finished('a_e')], [2, check('short-a')], [2, check('short-vowels')], [2, check('sh')]])
+      const resting = play([10, 11, 12].flatMap((n): [number, RecordEvent][] => [[n, check('a_e', 0, 6)], [n, finished('a_e')]]), others)
+      expect(resting.patterns.a_e!.steps).toBe(0)
+      expect(wanted(missBig(resting, 13))).toEqual(['short-vowels', 'sh'])
+    })
+
+    it('passes over a pattern that a grade button hides, also one that waits', () => {
+      const showing = ['short-vowels', 'sh']
+      expect(wanted(missBig(four, 9, { showing }))).toEqual(['short-vowels', 'sh'])
+      const waiting = play([[8, check('short-a', 0, 6)], [8, check('a_e', 0, 6)]], four)
+      expect(wanted(missBig(waiting, 9, { showing }))).toEqual(['short-a', 'short-vowels', 'sh', 'a_e'])
+    })
+
+    it('blames nothing when the story has a pattern that was never taught', () => {
+      const three = play([[1, finished('short-a')], [1, finished('short-vowels')], [1, finished('sh')]])
+      expect(missBig(three).patterns).toEqual(three.patterns)
+    })
+
+    describe('and a listener who marks it', () => {
+      // Remembered yesterday, so no check is due. When one is, a smooth reading is worth it, and that alone would end the practice.
+      const fresh = play([[2, check(A)], [2, check('short-vowels')]], both)
+      const missedThen = (...marks: ReadingMark[]) => play([[3, story(0, 3)], ...marks.map((mark): [number, RecordEvent] => [3, marked(mark)])], fresh)
+
+      it('ends the practice when it was smooth, and only then', () => {
+        expect(wanted(missedThen())).toEqual([A, 'short-vowels'])
+        expect(missedThen('smooth').patterns).toEqual(fresh.patterns)
+        expect(wanted(missedThen('some-help'))).toEqual([A, 'short-vowels'])
+      })
+
+      it('forgets the misses when it was smooth, also of a word tapped to hear', () => {
+        const tapped = play([[3, { type: 'story finished', story: 'early', answers: answers(0, 3), helped: [A] }], [3, { type: 'reading marked', story: 'early', mark: 'smooth', helped: [A] }]], fresh)
+        expect(wanted(play([[3, sentence('short-a-1', 'missed')]], tapped))).toEqual([])
+      })
+
+      it('can tap another mark, and the last one decides', () => {
+        expect(wanted(missedThen('smooth', 'lots-of-help'))).toEqual([A, 'short-vowels'])
+        expect(wanted(missedThen('smooth', 'some-help', 'smooth'))).toEqual([])
+      })
+
+      it('decides also about what an earlier reading of the story brought back', () => {
+        for (const again of [story(0, 3), story()]) for (const day of [3, 4]) {
+          expect(wanted(play([[day, again], [day, marked('smooth')]], missedThen()))).toEqual([])
+        }
+      })
+
+      it('leaves practice that something else asked for', () => {
+        const before = play([[2, check(A, 0, 6)]], both)
+        expect(wanted(play([[2, story(0, 3)], [2, marked('smooth')]], before))).toEqual([A])
+        // Practiced since, and then missed in a check.
+        const since = play([[4, finished(A)], [4, finished('short-vowels')], [6, check(A, 0, 6)], [6, story()], [6, marked('smooth')]], missedThen())
+        expect(wanted(since)).toEqual([A])
+        // Practiced since, and then brought back by missed sentences.
+        const bySentences = play([[7, finished(A)], [7, finished('short-vowels')], [7, sentence('short-a-1', 'missed')], [7, sentence('short-a-2', 'missed')], [7, story()], [7, marked('smooth')]], missedThen())
+        expect(wanted(bySentences)).toEqual([A])
+      })
+
+      it('does not hide a check missed on another device', () => {
+        const twice = play([[4, check(A)], [4, check('short-vowels')]], fresh)
+        const other = play([[5, check(A, 0, 6)]], twice)
+        const here = play([[6, story(0, 3)], [6, marked('smooth')]], twice)
+        for (const joined of [mergeRecords(here, other), mergeRecords(other, here)]) expect(wanted(joined)).toEqual([A])
+      })
+    })
   })
 })
 

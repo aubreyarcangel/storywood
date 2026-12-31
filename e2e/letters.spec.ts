@@ -449,7 +449,30 @@ test('no letter can be chosen until the child has heard which one', async ({ pag
   await arrived(page)
   await page.locator('.word-card').first().click({ force: true })
   await expect(page.locator('[data-found], [data-wrong]')).toHaveCount(0)
+  await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
   await voice.silence(false)
-  await button(page, 'Hear it again').click({ force: true })
+  await page.locator('.word-card').first().click({ force: true })
   await expect(page.locator('.word-card').first()).toHaveAttribute('aria-disabled', 'false')
+  await expect(page.locator('[data-found], [data-wrong]')).toHaveCount(0)
 })
+
+for (const { what, line, touch } of [
+  { what: 'picture', line: '/line/read-the-word-then-tap-its-picture', touch: 'button.picture-card' },
+  { what: 'word to read', line: '/line/your-turn-read-each-word-out-loud', touch: '.read-word' },
+]) {
+  test(`a tap on a ${what} asks again when the child could not hear what to do`, async ({ page }) => {
+    const voice = await giveVoice(page)
+    await page.goto('/#/letters/s-t')
+    await voice.silence(line)
+    const unheard = page.locator(`.question:has(${touch}) .hear-button[data-unheard]`)
+    await playLetters(page, voice.spoken, { until: `.question:has(${touch}):has([data-unheard])` })
+    await expect(unheard).toBeVisible()
+    await arrived(page)
+    await voice.silence(false)
+    const before = (await voice.spoken()).length
+    await page.locator(touch).first().click({ force: true })
+    await expect(unheard).toHaveCount(0)
+    await expect.poll(async () => (await voice.spoken()).length).toBe(before + 1)
+    await expect(page.locator('[data-found], [data-wrong], [data-read]')).toHaveCount(0)
+  })
+}

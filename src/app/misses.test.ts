@@ -30,7 +30,7 @@ type Answered = Extract<RecordEvent, { answer: Answer } | { answers: readonly un
 interface Activity {
   /** What it reports about the answers. */
   sends: readonly Answered[]
-  /** What happens instead, where the two things are not both so. `docs/mistakes/tests-and-saving.md` has the ones that wait for a decision. */
+  /** What happens instead, where the two things are not both so. */
   instead?: string
   /** Plays it, missing every question, and checks both things. */
   missesEverything(): void
@@ -124,14 +124,17 @@ const activities = {
   },
   story: {
     sends: ['story finished'],
-    // The misses are not kept, and nothing easier follows. This says what happens today, so that a change to it is noticed.
-    instead: 'OPEN, has no miss kept',
     missesEverything() {
-      const story = catalog.stories[0]!
-      const before = play(emptyRecord(), 1, ...story.patterns.flatMap(lesson))
-      const after = play(before, 2, { type: 'story finished', story: story.id, answers: missed(3) })
-      expect(after.patterns).toEqual(before.patterns)
-      expect(after.stories[story.id]).toEqual({ finishedOn: day(2), lastReadOn: day(2) })
+      // Every story there is, because the late ones use dozens of patterns and must not bring them all back.
+      for (const story of catalog.stories) {
+        const before = play(emptyRecord(), 1, ...story.patterns.flatMap(lesson))
+        const after = play(before, 2, { type: 'story finished', story: story.id, answers: missed(3) })
+        const back = story.patterns.filter((id) => after.patterns[id]!.wantsPractice)
+        expect(back).toHaveLength(Math.min(2, story.patterns.length))
+        // The last ones taught, so that a child who is far along is not sent back to *hat*.
+        expect(back).toEqual(catalog.patterns.map(({ id }) => id).filter((id) => story.patterns.includes(id)).slice(-2))
+        expect(next(after, 2)).toEqual({ activity: 'pattern', pattern: back[0], why: 'practice' })
+      }
     },
   },
   // Shared by the others. The one thing it reports by itself is a tricky word that comes back.

@@ -1,5 +1,5 @@
 import { addDays, type Day } from './day'
-import type { Catalog, PatternId, SentenceId, StoryId } from './catalog'
+import type { Catalog, PatternId, SentenceId, StoryEntry, StoryId } from './catalog'
 
 /** Days to wait before each check, counted from the step before. The last gap repeats for good. */
 export const CHECK_GAPS = [1, 2, 4, 7, 14, 30] as const
@@ -17,6 +17,8 @@ export const SENTENCES_IN_A_SET = 5
 export const MOST_LILIES = 7
 /** How many misreadings in a row bring a pattern back for practice. */
 const MISREADINGS_FOR_PRACTICE = 2
+/** Questions missed after a story bring no more patterns back while this many wait for practice, whatever brought them. A late story uses dozens. */
+const MOST_WAITING_FOR_A_STORY = 2
 
 /** After this many misses in a row, each on its own day, something easier comes first and a grown-up is told. */
 export const MISSES_FOR_A_REST = 3
@@ -90,6 +92,8 @@ export interface SentenceRecord {
 export interface StoryRecord {
   finishedOn: Day
   lastReadOn: Day
+  /** The patterns that came back for practice because of its missed questions. A listener's mark settles whether they stay. */
+  broughtBack?: readonly PatternId[]
 }
 
 /** Everything the app knows about what one child has learned. Plain data: change it only through `addToRecord`. */
@@ -205,6 +209,8 @@ export type RecordEvent =
       /** Patterns in the words the child tapped to hear while reading. */
       helped?: readonly PatternId[]
       withGrownUp?: boolean
+      /** The patterns whose nests show, because the arrow cannot lead to one that a grade button hides. Without it, all do. */
+      showing?: readonly PatternId[]
     }
   /** Someone listened and said how it went. Send it after `story finished`, on the same day, and only if they did. */
   | { type: 'reading marked'; story: StoryId; mark: ReadingMark; helped?: readonly PatternId[] }
@@ -220,6 +226,8 @@ export type RecordEvent =
   | { type: 'letter word answered'; answer: Answer }
   /** Keeps a reading's place. Finishing the story clears it. */
   | { type: 'story paused'; story: StoryId; bookmark: unknown }
+
+type StoryFinished = Extract<RecordEvent, { type: 'story finished' }>
 
 export function emptyRecord(): ReadingRecord {
   return { patterns: {}, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {} }
@@ -484,11 +492,13 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
     case 'story finished': {
       const story = catalog.stories.find((s) => s.id === event.story)
       if (!story) return record
-      const finishedOn = own(record.stories, story.id)?.finishedOn ?? today
+      const before = own(record.stories, story.id)
+      const broughtBack = stillBroughtBack(record, before)
       const { [story.id]: _finished, ...bookmarks } = record.bookmarks
-      const stories = { ...record.stories, [story.id]: { finishedOn, lastReadOn: today } }
+      const stories = { ...record.stories, [story.id]: { finishedOn: before?.finishedOn ?? today, lastReadOn: today, ...(broughtBack.length > 0 && { broughtBack }) } }
       const read = { ...record, stories, bookmarks }
-      if (event.withGrownUp || !wasUnderstood(event.answers)) return read
+      if (event.withGrownUp) return read
+      if (!wasUnderstood(event.answers)) return withMissedStory(read, story, event, catalog, today)
       return withReading(read, without(story.patterns, event.helped), `story:${story.id}`, 1, today)
     }
 
@@ -496,8 +506,9 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       const story = catalog.stories.find((s) => s.id === event.story)
       if (!story) return record
       const source = `story:${story.id}`
-      if (event.mark !== 'smooth') return withoutReading(record, source)
-      return withReading(record, without(story.patterns, event.helped), source, READINGS_FOR_A_CHECK, today)
+      const settled = settleBroughtBack(record, story.id, event.mark, today)
+      if (event.mark !== 'smooth') return withoutReading(settled, source)
+      return withReading(settled, without(story.patterns, event.helped), source, READINGS_FOR_A_CHECK, today)
     }
 
     case 'letters chosen':
@@ -668,12 +679,62 @@ function withoutReading(record: ReadingRecord, source: string): ReadingRecord {
   return { ...record, patterns: Object.fromEntries(patterns) }
 }
 
-function withMisreading(record: ReadingRecord, ids: readonly PatternId[], today: Day): ReadingRecord {
+/**
+ * Each missed question counts as one misreading, so two bring practice back, as two missed sentences do. Nothing says which pattern was
+ * misread, so those the child is least sure of count. Words tapped to hear make no difference: a child who needed many still gets practice.
+ */
+function withMissedStory(record: ReadingRecord, story: StoryEntry, { answers, showing }: StoryFinished, catalog: Catalog, today: Day): ReadingRecord {
+  const misses = answers.filter((answer) => answer === 'missed').length
+  // What the child has not been taught yet explains the misses better than anything they have.
+  if (misses === 0 || story.patterns.some((id) => !own(record.patterns, id))) return record
+  const canBeOffered = catalog.patterns.flatMap(({ id }) => {
+    const pattern = own(record.patterns, id)
+    return pattern && !isResting(pattern, today) && (!showing || showing.includes(id)) ? [{ id, ...pattern }] : []
+  })
+  const waiting = canBeOffered.filter(({ wantsPractice }) => wantsPractice).length
+  const leastSure = canBeOffered
+    .filter(({ id, wantsPractice }) => !wantsPractice && story.patterns.includes(id))
+    // Of those remembered as often, the one taught last, so that a child who reads well is not sent back to the very first lessons.
+    .reverse()
+    .sort((a, b) => a.steps - b.steps)
+    .slice(0, Math.max(0, MOST_WAITING_FOR_A_STORY - waiting))
+    .map(({ id }) => id)
+  const after = withMisreading(record, leastSure, today, misses)
+  const added = leastSure.filter((id) => after.patterns[id]!.wantsPractice)
+  const { broughtBack = [], ...read } = after.stories[story.id]!
+  const all = [...broughtBack, ...added]
+  return all.length === 0 ? after : { ...after, stories: { ...after.stories, [story.id]: { ...read, broughtBack: all } } }
+}
+
+/** What the last reading of a story brought back and still waits, so that a mark after another reading can settle it. */
+const stillBroughtBack = ({ patterns }: ReadingRecord, { broughtBack = [], lastReadOn }: Partial<StoryRecord> = {}): PatternId[] =>
+  broughtBack.filter((id) => {
+    const pattern = own(patterns, id)
+    // A check on a later day would be a newer reason to practice.
+    return pattern?.wantsPractice && pattern.broughtBackOn === lastReadOn && (pattern.checkedOn ?? '') <= lastReadOn!
+  })
+
+/**
+ * The listener's mark decides whether what the story brought back stays. Someone who heard it read smoothly knows that the missed questions
+ * say nothing about its patterns. The list is kept, because a listener may tap one mark and then another.
+ */
+function settleBroughtBack(record: ReadingRecord, id: StoryId, mark: ReadingMark, today: Day): ReadingRecord {
+  const patterns = { ...record.patterns }
+  for (const one of own(record.stories, id)?.broughtBack ?? []) {
+    const before = own(patterns, one)
+    if (!before) continue
+    const { broughtBackOn: _day, ...pattern } = before
+    patterns[one] = mark === 'smooth' ? { ...pattern, wantsPractice: false, misreadings: 0 } : { ...pattern, wantsPractice: true, broughtBackOn: today }
+  }
+  return { ...record, patterns }
+}
+
+function withMisreading(record: ReadingRecord, ids: readonly PatternId[], today: Day, times = 1): ReadingRecord {
   const patterns = { ...record.patterns }
   for (const id of new Set(ids)) {
     const before = own(patterns, id)
     if (!before) continue
-    const misreadings = before.misreadings + 1
+    const misreadings = before.misreadings + times
     const bringsBack = misreadings >= MISREADINGS_FOR_PRACTICE
     patterns[id] = {
       ...before,

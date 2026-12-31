@@ -26,12 +26,13 @@ const PAUSE_MS = 500
  */
 export function HearAndPick({ ask: question, answer, choices, big = false, opening, onAnswer }: Props) {
   const [picked, setPicked] = useState<string>()
-  const { heard, unheard, ask } = usePrompt(question, picked !== undefined, opening ? sayLine(opening) : undefined)
+  const { heard, unheard, ask, retry } = usePrompt(question, picked !== undefined, opening ? sayLine(opening) : undefined)
   const next = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(next.current), [])
 
   function pick(choice: string) {
-    if (picked) return
+    if (retry) return retry()
+    if (!heard || picked) return
     setPicked(choice)
     next.current = setTimeout(() => onAnswer(choice === answer ? 'right' : 'missed'), PAUSE_MS)
   }
@@ -47,7 +48,7 @@ export function HearAndPick({ ask: question, answer, choices, big = false, openi
             key={choice}
             className="word-choice reading"
             aria-pressed={choice === picked}
-            disabled={!heard}
+            aria-disabled={!heard}
             onClick={() => pick(choice)}
           >
             {choice}

@@ -10,6 +10,8 @@ interface Props {
   wrong: readonly number[]
   /** False until the child has heard what to do. */
   heard: boolean
+  /** From `usePrompt`. */
+  retry: (() => void) | undefined
   /** Shows which letters come out. */
   hinted: boolean
   /** A letter was dragged off the board, or tapped. */
@@ -22,7 +24,7 @@ interface Props {
  * too, *is not* would show another word without its *i*. Letters that come out together share a tile, because *will* without its *w* is
  * another word as well.
  */
-export function SqueezeBoard({ squeezed: { word, from, out, outAt }, made, wrong, heard, hinted, onChoose, ref }: Props) {
+export function SqueezeBoard({ squeezed: { word, from, out, outAt }, made, wrong, heard, retry, hinted, onChoose, ref }: Props) {
   const [first, second] = from
   const start = first.text.length
   // Each tile has the place in `word` of what is there afterwards.
@@ -47,7 +49,7 @@ export function SqueezeBoard({ squeezed: { word, from, out, outAt }, made, wrong
       <span className="between-words" />
       {tiles.map((letters, i) => {
         const at = start + i
-        if (!made) return <Tile key={at} letters={letters} ready={heard} comesOff wrong={wrong.includes(at)} hinted={hinted && at === outAt} onChoose={() => onChoose(at)} />
+        if (!made) return <Tile key={at} letters={letters} ready={heard} retry={retry} comesOff wrong={wrong.includes(at)} hinted={hinted && at === outAt} onChoose={() => onChoose(at)} />
         return (
           <span className="board-letter" key={at} data-lit={at === outAt || undefined}>
             {word.text[at]}

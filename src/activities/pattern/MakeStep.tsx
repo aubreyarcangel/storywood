@@ -46,12 +46,12 @@ interface ChangeProps extends TwoMovesFound {
 function ChangeScreen({ says, move, content, onDone }: ChangeProps) {
   const [changed, setChanged] = useState(false)
   // Asked again after the change, it is only what is still to do.
-  const { heard, unheard, ask } = usePrompt(changed ? [sayLine(line('chainAsk', move.word))] : says, false)
+  const { heard, unheard, ask, retry } = usePrompt(changed ? [sayLine(line('chainAsk', move.word))] : says, false)
   useReady([sayLine(content.first)])
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} />
-      <TwoMoves move={move} tiles={[letterOf(move), endingOf(move)]} heard={heard} shown onMiss={() => void say(sayLine(content.first))} onChanged={() => setChanged(true)} onMade={onDone} />
+      <TwoMoves move={move} tiles={[letterOf(move), endingOf(move)]} heard={heard} retry={retry} shown onMiss={() => void say(sayLine(content.first))} onChanged={() => setChanged(true)} onMade={onDone} />
     </div>
   )
 }
@@ -59,7 +59,7 @@ function ChangeScreen({ says, move, content, onDone }: ChangeProps) {
 function TurnScreen({ turn: { make, does, says }, lit, onDone }: { turn: Turn; lit: Pattern; onDone: () => void }) {
   const onlyListens = does === 'listen'
   // Asked again after the iPad was locked, until the child has done it. The next turn is a new screen.
-  const { heard, unheard, ask } = usePrompt(says, onlyListens ? undefined : false)
+  const { heard, unheard, ask, retry } = usePrompt(says, onlyListens ? undefined : false)
   useEffect(() => {
     if (heard && onlyListens) onDone()
     // Once, when it has been heard. `onDone` is new each time this renders.
@@ -69,7 +69,7 @@ function TurnScreen({ turn: { make, does, says }, lit, onDone }: { turn: Turn; l
   const { word, letters, at } = make
   const end = at + letters.length
   const litAt = new Set(partsTaught(word, lit).flatMap((part) => word.parts[part]!.at))
-  const tile = <Tile letters={letters} ready={heard} hinted={heard} comesOff={does === 'take'} onChoose={() => heard && onDone()} />
+  const tile = <Tile letters={letters} ready={heard} retry={retry} hinted={heard} comesOff={does === 'take'} onChoose={() => heard && onDone()} />
   const letterAt = (place: number) => (
     <span className="board-letter" key={place} data-lit={(onlyListens && litAt.has(place)) || undefined}>
       {word.text[place]}

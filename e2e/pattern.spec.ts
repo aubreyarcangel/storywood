@@ -66,9 +66,12 @@ test('nothing can be answered until the child has heard the question', async ({ 
   await page.locator('.word-card').first().click({ force: true })
   await expect(page.locator('[data-found], [data-wrong]')).toHaveCount(0)
 
+  await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
+  // With sound again, a tap on a card asks, and still answers nothing.
   await voice.silence(false)
-  await button(page, 'Hear it again').click({ force: true })
+  await page.locator('.word-card').first().click({ force: true })
   await expect(page.locator('.word-card').first()).toHaveAttribute('aria-disabled', 'false')
+  await expect(page.locator('[data-found], [data-wrong]')).toHaveCount(0)
   // The wrong card, because a right one moves straight on.
   const asked = /^Tap (\w+)\.$/.exec((await voice.spoken()).at(-1)!)![1]!
   await page.locator('.word-card').filter({ hasNotText: new RegExp(`^${asked}$`) }).click()
@@ -472,6 +475,19 @@ test('a child finds where a long word comes apart', async ({ page }) => {
   await expect(board).not.toHaveAttribute('aria-label', 'sunset')
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Tap where it comes apart.')
   await expect(page.locator('.split-place[data-hinted]')).toHaveCount(0)
+})
+
+test('a tap on a long word that could not be heard asks again, and splits nothing', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.addInitScript(() => Object.assign((window as unknown as { fakeVoice: object }).fakeVoice, { silent: 'tap-where-it-comes-apart' }))
+  await openAfter(page, 'joined', 5)
+  await expect(page.locator('.hear-button[data-unheard]')).toBeVisible()
+  await arrived(page)
+  await voice.silence(false)
+  await button(page, 's unset').click()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Tap where it comes apart.')
+  await expect(page.locator('.split-place[data-hinted]')).toBeVisible()
+  await expect(page.locator('.split-place[data-bounced]')).toHaveCount(0)
 })
 
 test('a wrong place to split a word takes the next tap at once, and wobbles each time it is tried', async ({ page }) => {

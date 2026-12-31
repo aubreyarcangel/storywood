@@ -75,7 +75,7 @@ export function settleDays(record: ReadingRecord, today: Day): ReadingRecord {
       lastReadOn: settle(s.lastReadOn),
       ...settleOptional('rightOn', s.rightOn),
     })),
-    stories: mapValues(record.stories, (s) => ({ finishedOn: settle(s.finishedOn), lastReadOn: settle(s.lastReadOn) })),
+    stories: mapValues(record.stories, (s) => ({ ...s, finishedOn: settle(s.finishedOn), lastReadOn: settle(s.lastReadOn) })),
     trickyWords: mapValues(record.trickyWords, settle),
     ...(record.trickyWordChecks && {
       trickyWordChecks: mapValues(record.trickyWordChecks, (word) => ({
@@ -216,7 +216,7 @@ function sentenceRecord(value: unknown): SentenceRecord {
 
 function storyRecord(value: unknown): StoryRecord {
   const raw = object(value)
-  return { finishedOn: day(raw.finishedOn), lastReadOn: day(raw.lastReadOn) }
+  return { finishedOn: day(raw.finishedOn), lastReadOn: day(raw.lastReadOn), ...(raw.broughtBack !== undefined && { broughtBack: list(raw.broughtBack).map(text) }) }
 }
 
 const isCount = (value: unknown): value is number => Number.isInteger(value) && (value as number) >= 0

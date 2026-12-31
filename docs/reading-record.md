@@ -18,10 +18,11 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
 - A story is one reading when two of its three questions are right. The questions test understanding, so that shows only
   that it was really read. If someone listened and marked it, the mark decides: smooth is worth a whole check, and help
   is worth nothing. A step the story had already completed stays, because nothing earned is taken away.
+- **Two or three questions missed after a story** bring its patterns back for practice, as two missed sentences do. See "Questions missed after a story" below.
 - Looking at a book from the shelf is not a reading, so nothing is saved and the pointer does not move on. When the pointer asks for a story to be read again, and none has been
   read that day, a book from the shelf opens to be read first, with its pictures at the end. Without that the pointer would wait there all day. **Read without pictures** starts one, or goes on
   with one left partway. One that has come to its pictures goes on there when the book is opened.
-- Words the child tapped to hear, and anything read with a grown-up, earn nothing and cost nothing.
+- Words the child tapped to hear, and anything read with a grown-up, earn nothing and cost nothing. Questions missed after a story are the one difference (below).
 - Two misreadings in a row bring a pattern back for practice.
 
 Spacing practice out is well supported, but no study tested this schedule. It is close to Spell Book's, which children have
@@ -78,6 +79,38 @@ design judgement.
 
 Spell Book also keeps words the child only found by ear, shows the newest first and says when a page is full. Here words stand in the order they were made, and a full page has green thread and no message. These are design judgement, to keep it calm. Nobody has studied whether such a collection helps
 children read; it is here because it worked well in Spell Book.
+
+## Questions missed after a story
+
+The owner asked for this on 2026-12-31. Before it, a child who missed every question got no extra help, and the misses were not kept.
+
+- It takes two missed first answers of the three, the same line as for a reading that counts. Each counts as one misreading, so the practice comes at once. One heard miss with
+  another question unheard is one misreading.
+- **It adds nothing while two patterns wait for practice** (`MOST_WAITING_FOR_A_STORY`), whatever brought them, because a late story uses dozens and a picture does not show which one was hard.
+  Those that come back are the ones the child is least sure of: remembered the fewest times, and of those the ones taught last, so that a child who reads well is not sent back to *hat*.
+- **What does not count:** a pattern that is resting or that a grade button hides, a story read with a grown-up because it was not ready, and a story with a pattern the child has not met. There
+  the new pattern explains the misses better.
+- **Tapping a word to hear it makes no difference here.** In a sentence it takes that word's patterns out of a miss. A short story has so few patterns that one or two taps would leave a child who
+  needs help with none.
+- **The listener's mark decides.** Smooth ends the practice the story brought back (`broughtBack` on the story), because the child read the words. The last mark tapped is the one that counts.
+- Nothing earned is taken away, the story stays on the shelf, and the child sees nothing about it but where the arrow points. A grown-up sees the patterns under *Good to practice*.
+
+**Its limit:** the questions test understanding. A child who reads every word and does not follow the story gets practice of sounds as well, unless someone listens and marks it. Two lessons at a time is the most that costs. No study
+tested this: it is design judgement.
+
+Story Time brings the same story back later with other wrong pictures, and one miss in three is enough for that. Here two are, and the sounds come back in place of the story.
+
+It costs little. This is a simulation of a year, with 12 runs for each made-up child (`RUNS=12 npm run pretend-children`):
+
+| Child | Every pattern met | Known at the end of the year |
+|---|---|---|
+| Learns fast | day 109, now 111 | 82, now 82 |
+| Typical | day 170, now 171 | 82, now 82 |
+| Forgets fast | day 347, now 352 | 77, now 76 |
+| Struggles | 50 patterns in the year, now 49 | 48, now 47 |
+| Only guesses | 4 patterns in the year, now 5 | 0, now 0 |
+
+The child who misses everything is not in it, because nothing changed. It shows what the practice costs and no gain: made-up children cannot say whether it helps.
 
 ## The mix
 
@@ -163,7 +196,7 @@ After **three misses in a row, each on its own day**, something easier comes fir
 - The questions missed in a lesson, spelling too, are kept with the pattern (`missedInLesson`). They decide nothing yet. Misses in the warm-up are about other patterns and are not kept.
 
 In a simulation of a year, a child who misses everything went from 364 checks on one pattern to 93, with a letter lesson on almost every day.
-A child who only guesses is no longer led on by a lucky check: 4 patterns met in the year. For children who learn quickly, typically or slowly, the
+A child who only guesses is no longer led on by a lucky check: 4 or 5 patterns met in the year. For children who learn quickly, typically or slowly, the
 number of patterns met in a year and the day every one was known stayed about the same. Three misses, three days and two patterns are design judgement.
 
 ## The suggestion

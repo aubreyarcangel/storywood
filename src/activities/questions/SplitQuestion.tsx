@@ -25,7 +25,7 @@ export function SplitQuestion({ split: { word, hint }, shown = false, onAnswer, 
   const [justMissed, setJustMissed] = useState<number | null>(null)
   const [apart, setApart] = useState(false)
   const [sounding, setSounding] = useState<Half | null>(null)
-  const { heard, unheard, ask } = usePrompt([...(shown ? [sayLine(splittingLines.first)] : []), sayWord(word), sayLine(splittingLines.ask)], apart)
+  const { heard, unheard, ask, retry } = usePrompt([...(shown ? [sayLine(splittingLines.first)] : []), sayWord(word), sayLine(splittingLines.ask)], apart)
   useReady([...halves.flatMap(sayHalf), sayLine(line('yes', word)), sayLine(hint)])
 
   /** Lights each side as it is said. */
@@ -40,6 +40,7 @@ export function SplitQuestion({ split: { word, hint }, shown = false, onAnswer, 
   }
 
   async function choose(place: number) {
+    if (retry) return retry()
     if (!heard || apart) return
     // Whatever was lit belongs to help that this tap cuts short.
     setSounding(null)

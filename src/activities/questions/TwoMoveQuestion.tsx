@@ -21,7 +21,7 @@ export function TwoMoveQuestion({ move, content: { first, stays, endings }, onAn
   const [made, setMade] = useState(false)
   const missed = useRef(false)
   const board = useRef<HTMLDivElement>(null)
-  const { heard, unheard, ask } = usePrompt([sayLine(line('chainAsk', word))], made)
+  const { heard, unheard, ask, retry } = usePrompt([sayLine(line('chainAsk', word))], made)
   useReady([sayLine(line('yes', word)), sayLine(first), ...(stays ? [sayLine(stays)] : []), sayLine(line('listen')), ...soundsOf(word)])
 
   function miss(why: Miss) {
@@ -41,7 +41,7 @@ export function TwoMoveQuestion({ move, content: { first, stays, endings }, onAn
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} disabled={made} />
-      <TwoMoves move={move} tiles={tiles} heard={heard} onMiss={miss} onMade={() => void finish()} board={board} />
+      <TwoMoves move={move} tiles={tiles} heard={heard} retry={retry} onMiss={miss} onMade={() => void finish()} board={board} />
     </div>
   )
 }
