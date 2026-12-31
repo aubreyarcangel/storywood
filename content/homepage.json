@@ -57,7 +57,7 @@
     ],
     "sheet": {
       "shows": "A printed reading sheet for sh.",
-      "words": ["ship", "wish", "hush", "dish", "mash", "fish", "cash", "rush", "shed", "shin", "shop", "dash"],
+      "words": ["ship", "wish", "hush", "dish", "dash", "fish", "cash", "rush", "shed", "shin", "shop", "mash"],
       "sentences": ["The fish has a hat.", "The cat is on the shed.", "The pig has a red dish."]
     }
   },

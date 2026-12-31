@@ -33,7 +33,7 @@
       "id": "mixed-blends",
       "approval": "approved",
       "patterns": ["ck", "start-blends", "end-blends", "ff", "start3", "tch"],
-      "words": "duck catch flag lamp string nest bell swim moss splash jump buzz kitchen sock frog pack",
+      "words": "duck catch frog lamp string nest bell swim moss splash jump buzz kitchen sock flag pack",
       "sentences": ["start-blends-7", "ff-4", "start3-9", "tch-10"]
     },
     {
@@ -76,14 +76,14 @@
       "approval": "approved",
       "patterns": ["aw", "al", "ew", "augh"],
       "headings": {"augh": "augh ough"},
-      "words": "bought paw thought launch flew chalk blue walnut draw new also lawn daughter salt taught fruit",
+      "words": "bought launch thought paw flew chalk blue walnut draw new also lawn daughter salt taught fruit",
       "sentences": ["aw-10", "al-10", "ew-10", "augh-5"]
     },
     {
       "id": "mixed-vowels-with-r",
       "approval": "approved",
       "patterns": ["ar", "or", "ore", "er"],
-      "words": "north fern roar horse before yard shirt store bird corn shark curl farm board porch car",
+      "words": "horse fern roar north before yard shirt store bird corn shark curl farm board porch car",
       "sentences": ["ar-9", "or-9", "ore-10", "er-10"]
     },
     {

@@ -82,12 +82,12 @@
       "other": "sail"
     },
     {
-      "word": "boil",
-      "other": "bowl"
-    },
-    {
       "word": "coin",
       "other": "cone"
+    },
+    {
+      "word": "boil",
+      "other": "bowl"
     }
   ],
   "closeWords": {
