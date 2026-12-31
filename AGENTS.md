@@ -87,7 +87,7 @@ Whoever merged does these three before calling it done:
 
 `npm run dev` runs the app. `npm run check` runs the types, lint, unit tests and build. `npm run e2e` plays through the app
 at iPad and phone size. Run both before pushing. `npm run ready` does all of it and plays in Safari's engine too, on your own
-machine, in about 50 minutes. Run it before asking for a merge.
+machine, in about 40 minutes. Run it before asking for a merge.
 
 Commit on your own machine as often as you like, but push in batches: Vercel builds every push to every branch, and the owner pays for each build.
 
