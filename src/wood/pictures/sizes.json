@@ -399,6 +399,50 @@
     "width": 180,
     "height": 237
   },
+  "hermit-crab-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "pheasant-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "honey-possum-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "dove-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "warbler-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "roller-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "crocodile-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "lion-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "caracal-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "axolotl-egg": {
+    "width": 180,
+    "height": 237
+  },
+  "bowerbird-egg": {
+    "width": 180,
+    "height": 237
+  },
   "seahorse-egg": {
     "width": 180,
     "height": 237
@@ -1274,6 +1318,138 @@
   "flamingo-grown": {
     "width": 285,
     "height": 648
+  },
+  "hermit-crab-hatching": {
+    "width": 338,
+    "height": 371
+  },
+  "hermit-crab-baby": {
+    "width": 430,
+    "height": 359
+  },
+  "hermit-crab-grown": {
+    "width": 600,
+    "height": 582
+  },
+  "pheasant-hatching": {
+    "width": 338,
+    "height": 363
+  },
+  "pheasant-baby": {
+    "width": 429,
+    "height": 410
+  },
+  "pheasant-grown": {
+    "width": 599,
+    "height": 563
+  },
+  "honey-possum-hatching": {
+    "width": 338,
+    "height": 361
+  },
+  "honey-possum-baby": {
+    "width": 430,
+    "height": 401
+  },
+  "honey-possum-grown": {
+    "width": 600,
+    "height": 592
+  },
+  "dove-hatching": {
+    "width": 338,
+    "height": 349
+  },
+  "dove-baby": {
+    "width": 430,
+    "height": 443
+  },
+  "dove-grown": {
+    "width": 600,
+    "height": 605
+  },
+  "warbler-hatching": {
+    "width": 338,
+    "height": 343
+  },
+  "warbler-baby": {
+    "width": 429,
+    "height": 453
+  },
+  "warbler-grown": {
+    "width": 599,
+    "height": 620
+  },
+  "roller-hatching": {
+    "width": 338,
+    "height": 375
+  },
+  "roller-baby": {
+    "width": 321,
+    "height": 459
+  },
+  "roller-grown": {
+    "width": 503,
+    "height": 620
+  },
+  "crocodile-hatching": {
+    "width": 338,
+    "height": 348
+  },
+  "crocodile-baby": {
+    "width": 430,
+    "height": 317
+  },
+  "crocodile-grown": {
+    "width": 600,
+    "height": 429
+  },
+  "lion-hatching": {
+    "width": 338,
+    "height": 403
+  },
+  "lion-baby": {
+    "width": 378,
+    "height": 460
+  },
+  "lion-grown": {
+    "width": 513,
+    "height": 620
+  },
+  "caracal-hatching": {
+    "width": 338,
+    "height": 391
+  },
+  "caracal-baby": {
+    "width": 333,
+    "height": 460
+  },
+  "caracal-grown": {
+    "width": 468,
+    "height": 620
+  },
+  "axolotl-hatching": {
+    "width": 338,
+    "height": 346
+  },
+  "axolotl-baby": {
+    "width": 430,
+    "height": 351
+  },
+  "axolotl-grown": {
+    "width": 600,
+    "height": 551
+  },
+  "bowerbird-hatching": {
+    "width": 338,
+    "height": 369
+  },
+  "bowerbird-baby": {
+    "width": 429,
+    "height": 419
+  },
+  "bowerbird-grown": {
+    "width": 600,
+    "height": 595
   },
   "beetle-hatching": {
     "width": 336,
