@@ -685,6 +685,7 @@ test('why and its clue fit for every story that asks why, however long their lin
 const trueBooks = [
   { title: 'What Can a Trunk Do?', trueLine: 'All of this is true. Real elephants do it!', answers: ['sun', 'lake', 'elephant-trunk'], face: [0.17, 0.45] },
   { title: 'A Snail Has One Foot', trueLine: 'All of this is true. Real land snails are like this!', answers: ['leaf', 'snail-shell', 'rain'], face: [0.68, 0.96] },
+  { title: 'What Is in the Pouch?', trueLine: 'All of this is true. Real seahorses are like this!', answers: ['seahorse-tail', 'seahorse-eggs', 'jelly-bean'], face: [0.25, 0.58] },
 ]
 for (const { title, trueLine, answers, face } of trueBooks) {
   test(`${title} is told from a story before it is opened, when it opens, and on the shelf`, async ({ page }) => {
