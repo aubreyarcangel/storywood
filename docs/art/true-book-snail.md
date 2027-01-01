@@ -1,12 +1,7 @@
 # The pictures for the second true book
 
 *A Snail Has One Foot* is a true book about a land snail. The owner has approved its words, which are in
-`content/stories/a-snail-has-one-foot.json`. **All the pictures are made, so there is nothing left to do here.** Two were mended with code after they were made:
-
-- **Page 6:** the short stalks stood on top of the head, so they were moved down to the front of it, and a bite was added to the leaf beside them.
-- **Page 7:** the eggs of the second try were nearly half as big as the grown snail's shell, so its small snail was set into the first try.
-
-What follows is what the pictures were made from.
+`content/stories/a-snail-has-one-foot.json`. **All the pictures are made, so there is nothing left to do here.** What was changed afterward is in `true-book-snail-made.md`.
 
 This page is all you need. It is for an agent that can make pictures and open a pull request.
 
