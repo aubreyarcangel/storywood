@@ -77,7 +77,8 @@ test('a new reader skips the cards before a chapter, and the next chapter offers
   await onPage.click()
   await expect.poll(async () => (await voice.spoken()).slice(before)).toContain(word)
   await page.goto('/#/story/the-last-bed-on-the-train-2')
-  // Who the child reads to is not asked again in one sitting.
+  // Opening the app again above ended the sitting, so it asks again who is listening.
+  await page.getByRole('button', { name: 'Read by myself' }).click()
   await expect(page.locator('.tricky-word')).toBeVisible()
   await expect(skip).toBeVisible()
 })
