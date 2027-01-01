@@ -239,6 +239,56 @@
   box-shadow: 0 0 0 7px var(--lantern);
 }
 
+/* Answers to read, one under the other. They start at the top, so that what comes in under them does not move them from under the finger. */
+.story-question.has-lines {
+  align-content: start;
+  gap: clamp(1rem, 2.5vh, 2rem);
+  padding-top: clamp(0rem, 100vh - 48rem, 4rem);
+}
+.story-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+  max-width: 46rem;
+  display: grid;
+  gap: 1rem;
+}
+.story-lines li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.story .story-line-choice {
+  flex: 1;
+  min-width: 0;
+  min-height: 4.5rem;
+  padding: 0.6rem 1.5rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--on-paper);
+  font-size: clamp(1.35rem, 3.4vw, 2rem);
+  line-height: 1.3;
+  text-align: left;
+}
+.story .story-line-choice:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.story .story-line-choice.is-miss {
+  box-shadow: inset 0 0 0 5px var(--pattern-on-paper);
+}
+.story .story-line-choice.is-answer {
+  box-shadow: 0 0 0 7px var(--lantern);
+}
+.story-because {
+  max-width: 46rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 .story-look-back {
   max-width: 52rem;
   max-height: calc(100dvh - var(--below-back) - max(1.5rem, env(safe-area-inset-bottom)));
@@ -259,6 +309,12 @@
 }
 .story-look-back .story-text {
   font-size: 1.6rem;
+}
+.story-look-back.is-one-page {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.story-look-back.is-one-page .story-text {
+  font-size: clamp(1.6rem, 3.4vw, 2.25rem);
 }
 .story-marks {
   margin: 0;
@@ -456,6 +512,22 @@
   .story-choices {
     grid-template-columns: repeat(2, minmax(0, 10rem));
   }
+  /* So that Next stays in sight under the longest of these. */
+  .story-question.has-lines {
+    gap: 1rem;
+    padding-top: 0;
+  }
+  .story-lines {
+    gap: 0.6rem;
+  }
+  .story .story-line-choice {
+    min-height: 4rem;
+    padding: 0.4rem 1rem;
+    font-size: 1.25rem;
+  }
+  .story-because .story-line {
+    font-size: 1.15rem;
+  }
 }
 
 /* On small phones, the way to read without pictures keeps clear of the way out, and the last page's buttons fit beside each other. */
@@ -486,6 +558,43 @@
   }
   .shows-pictures .story-leaf.is-words {
     border-radius: 0 0 0.5rem 0.5rem;
+  }
+}
+
+/* A phone held sideways. The lines go beside the way out, and the whole page with the clue shows. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .story:has(> .has-lines, > .is-one-page) {
+    padding-top: 1rem;
+  }
+  .story-question.has-lines {
+    gap: 0.6rem;
+    padding: 0 var(--below-back);
+  }
+  .has-lines .story-ask h1 {
+    font-size: 1.4rem;
+  }
+  .has-lines .story-hear {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+  .story-lines {
+    gap: 0.5rem;
+  }
+  .story .story-line-choice {
+    min-height: 3.25rem;
+    padding-block: 0.3rem;
+    font-size: 1.25rem;
+  }
+  .story-look-back.is-one-page {
+    max-height: calc(100dvh - 2rem);
+    padding-inline: var(--below-back);
+    gap: 0.75rem;
+  }
+  .is-one-page .story-look-back-pages {
+    padding: 0.75rem 1.5rem;
+  }
+  .story-look-back.is-one-page .story-text {
+    font-size: 1.5rem;
   }
 }
 

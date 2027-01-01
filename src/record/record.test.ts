@@ -183,6 +183,16 @@ describe('credit from reading', () => {
       expect(play([[2, { type: 'story finished', story: 'early', answers: answers(0, 0, 3) }]], both).patterns).toEqual(both.patterns)
     })
 
+    it('lets one miss of two questions change nothing, and two bring practice, in a story that also asks why', () => {
+      const answered = (right: number, missed: number, unheard = 0) => play([[2, { type: 'story finished', story: 'early', answers: answers(right, missed, unheard) }]], both)
+      for (const one of [answered(1, 1), answered(0, 1, 1)]) {
+        expect(one.patterns).toEqual(both.patterns)
+        expect(one.stories.early).toEqual({ finishedOn: jan(2), lastReadOn: jan(2) })
+      }
+      expect(wanted(answered(0, 2))).toEqual([A, 'short-vowels'])
+      expect(answered(2, 0).patterns[A]!.readings).toHaveLength(1)
+    })
+
     it('counts the two patterns remembered the fewest times, and of those the ones taught last', () => {
       expect(wanted(missBig(four))).toEqual(['sh', 'a_e'])
       expect(wanted(missBig(play([[8, check('a_e')], [8, check('sh')]], four)))).toEqual(['short-vowels', 'a_e'])
