@@ -18,7 +18,7 @@ const EMOJI: Readonly<Record<string, string>> = {
   rope: '🪢', rose: '🌹', shell: '🐚', tape: '📼', yam: '🍠',
   block: '🧱', chip: '🍟', clock: '🕰️', cube: '🧊', flute: '🪈', kite: '🪁', lime: '🍋‍🟩', lock: '🔒', ring: '💍', rock: '🗿',
   sock: '🧦', stick: '🥢', tube: '🧴',
-  pudding: '🍮', pulled: '⬅️', pushed: '➡️', smell: '👃', stir: '🌀',
+  pudding: '🍮', pulled: '⬅️', pushed: '➡️',
   bell: '🔔', belt: '➰', dress: '👚', drum: '🥁', flag: '🚩', gift: '🎁', lamp: '💡', milk: '🥛', plant: '🪴', plum: '🟣',
   quill: '🪶', quilt: '🟪',
   ball: '⚽', boat: '⛵', bowl: '🥣', brush: '🖌️', coat: '🧥', leaf: '🍃', loaf: '🍞', pail: '🪣', peach: '🍑', seed: '🌱', soap: '🧼', whisk: '🍴', wheel: '🛞',

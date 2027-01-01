@@ -1847,7 +1847,8 @@
     "close words: full fill fuzz",
     "close words: put pat pit",
     "starting check: push mush full fill",
-    "all its words: bush push put pull full pudding bullfrog bulldog pushcart pushed pulled sugar"
+    "all its words: bush push put pull full pudding bullfrog bulldog pushcart pushed pulled sugar",
+    "printed: bush pudding pulled bullfrog / pushcart pull sugar push / full pushed put bulldog"
   ],
   "e_e": [
     "shown in the lesson: these theme athlete",
@@ -1865,7 +1866,8 @@
     "close words: theme them thumb",
     "close words: compete compute compare",
     "starting check: delete delight these those",
-    "all its words: these theme complete compete concrete extreme delete athlete athletes trapeze centipede millipede millipedes"
+    "all its words: these theme complete compete concrete extreme delete athlete athletes trapeze centipede millipede millipedes",
+    "printed: these athlete concrete theme / athletes extreme complete trapeze / delete compete"
   ],
   "ear_er": [
     "shown in the lesson: learn pearl early",
@@ -1884,7 +1886,8 @@
     "close words: learn lean lawn",
     "close words: pearl peel pail",
     "starting check: search such heard hard",
-    "all its words: learn learned learning earn early pearl pearls search searched searching heard earth earthworm"
+    "all its words: learn learned learning earn early pearl pearls search searched searching heard earth earthworm",
+    "printed: learn pearl earth early / heard earn searched learning / search learned pearls"
   ],
   "f_to_v": [
     "shown in the lesson: leaves wolves shelves",
@@ -1903,7 +1906,8 @@
     "close words: shelves shelf shells",
     "starting check: wolves wolf shelves shelf",
     "starting check: scarves scarf leaves leaf",
-    "all its words: leaves wolves shelves bookshelves loaves scarves themselves ourselves"
+    "all its words: leaves wolves shelves bookshelves loaves scarves themselves ourselves",
+    "printed: leaves scarves shelves / ourselves loaves wolves / themselves bookshelves"
   ],
   "age": [
     "shown in the lesson: package village cabbage",
@@ -1939,7 +1943,8 @@
     "close words: curtain curly curled",
     "close words: mountain mounted morning",
     "starting check: certain circle captain caption",
-    "all its words: mountain mountains captain captains fountain fountains curtain curtains certain certainly"
+    "all its words: mountain mountains captain captains fountain fountains curtain curtains certain certainly",
+    "printed: mountain curtains fountain captain / certain captains curtain"
   ],
   "ci_ti": [
     "shown in the lesson: special musician patient",
@@ -1957,12 +1962,12 @@
     "close words: musician musical music",
     "close words: patient painted painter",
     "starting check: social sofa musician musical",
-    "all its words: special specially social musician musicians magician electrician glacier glaciers patient patiently initial"
+    "all its words: special specially social musician musicians magician electrician glacier glaciers patient patiently initial",
+    "printed: special glaciers musician initial / glacier social patient magician"
   ],
   "i_ee": [
     "shown in the lesson: pizza taxi radio",
     "made in the lesson: ski taxi",
-    "chain: sky ski",
     "chain: ski skis",
     "chain: tax taxi",
     "chain: taxi taxis",
@@ -1976,7 +1981,8 @@
     "close words: radio ready reading",
     "starting check: skis skies macaroni macaroon",
     "starting check: macaroni macaroon ski sky",
-    "all its words: pizza taxi taxis ski skis skiing kiwi confetti macaroni radio piano patio champion emoji kiwis"
+    "all its words: pizza taxi taxis ski skis skiing kiwi confetti macaroni radio piano patio champion emoji kiwis",
+    "printed: pizza skiing piano taxi / kiwi patio taxis confetti / champion ski macaroni emoji / skis radio"
   ],
   "y_i": [
     "shown in the lesson: gym lynx gymnast",
@@ -1994,7 +2000,8 @@
     "close words: system sister stem",
     "starting check: gyms games lynx lamps",
     "starting check: cymbal camel gym jam",
-    "all its words: gym gyms gymnast gymnasts lynx mystery system bicycle bicycles tricycle cymbal cymbals"
+    "all its words: gym gyms gymnast gymnasts lynx mystery system bicycle bicycles tricycle cymbal cymbals",
+    "printed: gym mystery cymbal gymnasts / bicycles gyms system cymbals / lynx tricycle gymnast bicycle"
   ],
   "gu_rh": [
     "shown in the lesson: guess guide rhino",
@@ -2012,7 +2019,8 @@
     "close words: guide glide good",
     "close words: rhyme roam room",
     "starting check: guess goose guest gust",
-    "all its words: guess guest guests guide guides guitar guitars rhino rhinos rhyme rhymes"
+    "all its words: guess guest guests guide guides guitar guitars rhino rhinos rhyme rhymes",
+    "printed: guess guitar rhymes guides / rhyme guide rhinos guests / rhino guest guitars"
   ],
   "ch_sh": [
     "shown in the lesson: chef machine parachute",
@@ -2029,7 +2037,8 @@
     "close words: machine marching making",
     "close words: mustache mustard must",
     "starting check: parachute parakeet mustache mustard",
-    "all its words: chef chefs machine machines parachute parachutes mustache mustaches pistachio pistachios"
+    "all its words: chef chefs machine machines parachute parachutes mustache mustaches pistachio pistachios",
+    "printed: chef parachutes chefs / mustache machine mustaches / machines pistachio parachute"
   ],
   "tricky words": [
     "found beside: the tan tap hat",

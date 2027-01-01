@@ -1,0 +1,33 @@
+.sound-alikes .word-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1em;
+  padding: 0.75rem 0.75rem 0.25em;
+  font-size: clamp(2.75rem, min(11vw, 12vh), 5.5rem);
+  line-height: 1.2;
+}
+
+.sound-alikes img {
+  width: min(100%, 30vh);
+  aspect-ratio: 1;
+  border-radius: calc(var(--card-corner) * 0.6);
+}
+
+.with-gap {
+  font-size: clamp(2rem, 6.5vw, 4rem);
+  text-align: center;
+  line-height: 1.35;
+}
+
+/* As wide for a short word as for a long one, so that its size does not tell which fits. */
+.with-gap .gap {
+  display: inline-block;
+  min-width: 2.8em;
+  border-bottom: 0.08em solid var(--on-paper-soft);
+  text-align: center;
+}
+
+.with-gap .gap[data-filled] {
+  border-color: var(--right-on-paper);
+}
