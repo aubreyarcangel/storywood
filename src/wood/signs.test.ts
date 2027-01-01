@@ -21,10 +21,19 @@ it.each(signs.map(({ label, example }) => [label, example]))('the word for "%s" 
   expect(spellings.some((spelling) => spelling.test(example))).toBe(true)
 })
 
+/** Letters that make a word-like label, and are not a word. */
+const NOT_WORDS = ['augh', 'eigh']
+
+// A sign once said *earth* while the voice said "as in earth" and then *pearl*, so a child who can't read it yet heard two words for one sign.
+it('says the word on its sign, where the sign is a word', () => {
+  const words = allPatterns.filter(({ label }) => /^[a-z]{4,}$/.test(label) && !NOT_WORDS.includes(label))
+  expect(words.filter(({ label, example }) => label !== example.text).map(({ id }) => id)).toEqual([])
+})
+
 const LETTERS_ALONE = [
   'a_start', 'aw', 'ed_end', 'ing_end', 'joined', 'old', 'open', 'tch', 'le', 'dbl', 'drop_e', 'er_est', 'y_to_i', 'er_end', 'er_who', 'kn', 'wr',
   'nt', 'mark', 'augh', 'un', 're', 'ful', 'ly', 'ness', 'tion',
-  'e_e', 'ci_ti', 'y_i', 'same', 'ear_er',
+  'e_e', 'ci_ti', 'y_i', 'same',
   'own', 'o_u', 'our_or', 'ost', 'beats', 'el_al', 'ture', 'sion',
 ]
 

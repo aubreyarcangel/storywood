@@ -2188,8 +2188,12 @@
     "height": 283
   },
   "bush": {
-    "width": 399,
-    "height": 325
+    "width": 400,
+    "height": 259
+  },
+  "pearl": {
+    "width": 397,
+    "height": 399
   },
   "leaves": {
     "width": 399,

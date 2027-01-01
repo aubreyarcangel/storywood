@@ -3,10 +3,11 @@
   "approval": "approved",
   "order": 93,
   "grade": "2",
-  "label": "earth",
-  "spokenName": "e, a, r, as in earth.",
+  "label": "pearl",
+  "spokenName": "e, a, r, as in pearl.",
   "clearing": "vowels-with-r",
   "example": "pearl",
+  "signPicture": "pearl",
   "graphemes": [
     "ear"
   ],

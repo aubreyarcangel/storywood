@@ -399,7 +399,7 @@ export const sets: readonly PictureSet[] = [
       'pieces/things-88-1': ['lotion'],
       'pieces/things-95-1': [['package', 'cabbage'], ['yellow-luggage', 'blue-luggage', 'yellow-mittens']],
       // The pictures on the signs at the nests of lessons 91 to 100.
-      'pieces/signs-91-1': [['bush', 'leaves', 'mountain'], ['pizza', 'guitar', 'chef']],
+      'pieces/signs-91-1': [['bush', 'pearl', 'leaves', 'mountain'], ['pizza', 'guitar', 'chef']],
       'places/places-95-1': ['cottage'],
       'creatures/creature-hippo': ['~', '~', 'hippo'],
       'pieces/letters-1': ['umbrella', 'vase', 'zebra'],
@@ -843,7 +843,7 @@ export const sets: readonly PictureSet[] = [
       'cards/ch_sh-9': ['pistachio-on-plate', 'potato-on-plate', 'pistachio-on-leaf', 'pistachio-under-plate'],
       'cards/ch_sh-10': ['mouse-has-parachute-and-helmet', 'duck-has-parachute-and-helmet', 'mouse-has-shovel-and-helmet', 'mouse-has-parachute-and-scarf'],
       'cards/ain-1': ['goat-on-mountain', 'frog-on-mountain', 'goat-on-roof', 'goat-on-stage'],
-      'cards/ain-2': ['captain-has-blue-bell', 'pilot-has-blue-bell', 'captain-has-red-bell', 'captain-has-blue-drum'],
+      'cards/ain-2': ['captain-has-blue-bell', 'baker-has-blue-bell', 'captain-has-red-bell', 'captain-has-blue-drum'],
       'cards/ain-3': ['fountain-in-park', 'swing-in-park', 'fountain-in-barn', 'slide-in-park'],
       'cards/ain-4': ['cat-behind-curtain', 'dog-behind-curtain', 'cat-behind-couch', 'cat-behind-door'],
       'cards/ain-5': ['captain-can-steer-ship', 'robot-can-steer-ship', 'captain-can-wash-ship', 'captain-can-steer-tractor'],

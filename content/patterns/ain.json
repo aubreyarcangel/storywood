@@ -308,10 +308,10 @@
       "wrong": [
         {
           "from": "captain",
-          "to": "pilot",
+          "to": "baker",
           "picture": {
             "kind": "drawn",
-            "id": "pilot-has-blue-bell"
+            "id": "baker-has-blue-bell"
           }
         },
         {

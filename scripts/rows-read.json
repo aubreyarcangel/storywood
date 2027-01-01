@@ -2042,7 +2042,8 @@
   ],
   "same": [
     "shown in the lesson: sea see",
-    "all its words: sea see tail tale sun son road rode blue blew hear here flower flour eight ate won hair hare write right"
+    "all its words: sea see tail tale sun son road rode blue blew hear here flower flour eight ate won hair hare write right",
+    "printed: sea road flour blew / son here hare tale / write hair tail hear / ate rode see eight"
   ],
   "tricky words": [
     "found beside: the tan tap hat",
@@ -2138,5 +2139,14 @@
   ],
   "mixed sheet mixed-big-words": [
     "printed: lion picture dog's station / banana quiet treasure towel / action telescope tunnel hen's / vision nature poem butterfly"
+  ],
+  "mixed sheet mixed-bush-and-leaves": [
+    "printed: bush these pearl wolves / early leaves pudding theme / put athlete learn scarves / heard loaves full complete"
+  ],
+  "mixed sheet mixed-mountain-and-pizza": [
+    "printed: village curtain special ski / initial taxi message captain / cabbage mountain social radio / glacier kiwi package certain"
+  ],
+  "mixed sheet mixed-gym-and-chef": [
+    "printed: gym rhino chef road / mustache eight mystery guess / system guitar machine flower / parachute sea lynx guide"
   ]
 }

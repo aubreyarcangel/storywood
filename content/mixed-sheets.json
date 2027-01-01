@@ -162,14 +162,14 @@
       "id": "mixed-mountain-and-pizza",
       "approval": "draft",
       "patterns": ["age", "ain", "ci_ti", "i_ee"],
-      "words": "village curtain special ski patient taxi message captain cabbage mountain social radio glacier kiwi package certain",
+      "words": "village curtain special ski initial taxi message captain cabbage mountain social radio glacier kiwi package certain",
       "sentences": ["age-6", "ain-8", "ci_ti-5", "i_ee-9"]
     },
     {
       "id": "mixed-gym-and-chef",
       "approval": "draft",
       "patterns": ["y_i", "gu_rh", "ch_sh", "same"],
-      "words": "gym rhino chef road mustache eight lynx guess system guitar machine flower parachute sea mystery guide",
+      "words": "gym rhino chef road mustache eight mystery guess system guitar machine flower parachute sea lynx guide",
       "sentences": ["y_i-5", "gu_rh-4", "ch_sh-7", "same-7"]
     }
   ]

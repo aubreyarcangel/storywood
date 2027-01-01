@@ -5,7 +5,7 @@ words to the end of second grade. Why 82, and what it asks of the app, is in `do
 12 more, 79 to 90, for a child who has finished those. Their words and sentences are approved and in `content/patterns/`. They are live. On 2026-12-31 the owner
 approved 12 more, 91 to 102, which are being built. The rest of what could follow is in issue 76, not approved.
 
-Patterns 1 to 101 are in `content/patterns/`, and `npm run drafts` says which are live. They keep their numbers. 2a to 2d come before 2, which mixes them, and are 1.2 to 1.8 in their files' `order`.
+Patterns 1 to 102 are in `content/patterns/`, and `npm run drafts` says which are live. They keep their numbers. 2a to 2d come before 2, which mixes them, and are 1.2 to 1.8 in their files' `order`.
 
 **The rule for a new one:** a lesson teaches one new thing, and has enough words to practice it. Spellings share a lesson only when the
 place in the word says which to use, when the move is the same, or when one is rare and has a partner with the same sound.
@@ -110,7 +110,7 @@ The order only decides what the pointer suggests and which words a sentence may 
 | 90 | -sion, -sure | vision, treasure | Second grade | new |  |
 | 91 | u as in bush | push, pudding | Second grade | new | Not a new sound. It is the oo of *book*, and *sugar* also has s for "sh" |
 | 92 | e_e | these, athlete | Second grade | new |  |
-| 93 | ear as in earth | learn, pearl | Second grade | new |  |
+| 93 | ear as in pearl | learn, pearl | Second grade | new |  |
 | 94 | f changes to v | wolf, wolves | Second grade | new |  |
 | 95 | -age | package, village | Second grade | new | *Garage* is its rule breaker |
 | 96 | -ain | mountain, captain | Second grade | new |  |
@@ -119,7 +119,7 @@ The order only decides what the pointer suggests and which words a sentence may 
 | 99 | y as in gym | gymnast, mystery | Second grade | new |  |
 | 100 | gu, rh | guitar, rhino | Second grade | new | The u or the h is quiet |
 | 101 | ch as in chef | machine, parachute | Second grade | new | At 71 these were rule breakers |
-| 102 | words that sound the same | sea and see | Second grade | new | Asks which spelling fits a sentence. Being built |
+| 102 | words that sound the same | sea and see | Second grade | new | Asks which spelling fits a sentence. |
 
 "Around" is a rough guide to when schools teach it, not a rule. Every page in the Spell Book game is in the table once, and none after 78. Its plan also has a page 20, magic e with e (*these*), which was never built.
 It is left out here on purpose, because few short words use it. *These* can be a tricky word.
