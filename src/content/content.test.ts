@@ -122,12 +122,14 @@ it.each(allSentences.map((sentence) => [sentence.id, sentence] as const))('%s ne
   expect([...used].filter((id) => !needs.includes(id) && orderOf(id) <= orderOf(pattern)), 'used, but not listed').toEqual([])
 })
 
-// A child can't be asked to tell these pictures apart: the baker and the cook are the same pig, in an apron and a white hat.
+// A child can't be asked to tell these pictures apart: the baker, the cook and the chef are the same pig, in an apron and a white hat.
 it('never offers a picture that could be the job in the sentence', () => {
   const animals: Readonly<Record<string, string>> = {
     teacher: 'owl', doctor: 'goose', pilot: 'crow', mechanic: 'badger', farmer: 'goat', painter: 'fox', baker: 'pig', cook: 'pig', sailor: 'walrus',
+    athlete: 'horse', captain: 'tiger', musician: 'hippo', magician: 'penguin', electrician: 'elephant', dancer: 'rabbit', gymnast: 'koala', guide: 'otter', chef: 'pig',
   }
-  const alike = (a: string, b: string) => animals[a] === b || animals[b] === a || (a === 'baker' && b === 'cook') || (a === 'cook' && b === 'baker')
+  const animalOf = (word: string) => animals[word.replace(/s$/, '')] ?? word.replace(/s$/, '')
+  const alike = (a: string, b: string) => a !== b && animalOf(a) === animalOf(b)
   const found = allSentences.filter(({ wrong }) => wrong.some(({ from, to }) => alike(from, to))).map(({ id }) => id)
   expect(found).toEqual([])
 })

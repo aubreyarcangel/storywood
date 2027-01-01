@@ -348,7 +348,7 @@
           "to": "lemon",
           "picture": {
             "kind": "drawn",
-            "id": "lemon-in-bowl"
+            "id": "lemon-in-blue-bowl"
           }
         },
         {
@@ -663,7 +663,7 @@
           "to": "boots",
           "picture": {
             "kind": "drawn",
-            "id": "boots-by-door"
+            "id": "blue-boots-by-door"
           }
         },
         {
