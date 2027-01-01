@@ -223,6 +223,7 @@ export const sets: readonly PictureSet[] = [
       ...pages('bring-your-best-roll', 10),
       ...pages('the-action-video', 10),
       ...pages('what-can-a-trunk-do', 10),
+      ...pages('a-snail-has-one-foot', 10),
     ],
     sceneWidth: 1280,
     // The cover on the shelf, at the sharpest a phone shows it.
@@ -245,6 +246,9 @@ export const sets: readonly PictureSet[] = [
       'stories/things-79': ['bread-roll', 'blue-tape', 'drawing-paper'],
       // A real elephant, for the questions of a true book. The photos of lesson 67 show the one from the stories.
       'stories/true-elephant': [['elephant-trunk', 'elephant-ear', 'sun'], ['elephant-leg', 'elephant-tail']],
+      // For the questions of the snail's true book. The shell of the sentences is a seashell.
+      'stories/snail-question-rain': ['rain'],
+      'stories/snail-question-shell': ['snail-shell'],
       'stories/things-90': ['gold-horn', 'blue-drum', 'orange-violin', 'tunnel'],
       'references/octopus': ['octopus'],
       'references/panda': ['panda'],

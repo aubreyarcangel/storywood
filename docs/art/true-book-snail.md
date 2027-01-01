@@ -1,7 +1,12 @@
 # The pictures for the second true book
 
 *A Snail Has One Foot* is a true book about a land snail. The owner has approved its words, which are in
-`content/stories/a-snail-has-one-foot.json`. Page 1 is finished. **Make pages 2 to 10 and the two question pictures, 11 pictures in all.**
+`content/stories/a-snail-has-one-foot.json`. All the pictures are finished but two.
+
+**Make only these two again: pages 6 and 7.** The copies in the repository have mistakes, so do not count them as made, and do not use them as references. Put the new ones in their place.
+
+- **Page 6:** the two short stalks pointed down onto the leaf and looked like little front feet, in a book that says the snail has one foot. The bites were dark holes hidden under its head.
+- **Page 7:** the small snail's shell had two coils, and a snail just out of its egg has one.
 
 This page is all you need. It is for an agent that can make pictures and open a pull request.
 
@@ -14,11 +19,11 @@ Do not draw the picture with code, SVG or placeholders, and do not make it by re
 
 - Before the first commit: `git config user.email aubreyarcangel@users.noreply.github.com`. If `git var GIT_AUTHOR_IDENT` or `git var GIT_COMMITTER_IDENT` then shows another
   address, unset `GIT_AUTHOR_EMAIL` and `GIT_COMMITTER_EMAIL`. Never commit with any other address.
-- Work on a new branch, `art/true-book-snail-2`, that starts from the branch you read this page on. Never force-push.
+- Work on a new branch, `art/true-book-snail-3`, that starts from the branch you read this page on. Never force-push.
 - Commit after every picture. Push once, when all are made and checked or you near your image limit. Every push costs the owner a build.
-- Open a draft pull request called "Snail book pictures: x of 11 made", with the real number, into the repository's default branch, and do not merge it.
+- Open a draft pull request called "Snail book pictures again: x of 2 made", with the real number, into the repository's default branch, and do not merge it.
 - The repository is public: no person's name, school or anything about a real child in files, commits or the pull request.
-- Add only the pictures. Change nothing else, page 1 included.
+- Add only the pictures. Change nothing else, the other pages included.
 
 ## The look
 
@@ -35,7 +40,7 @@ Attach page 1, `docs/art/stories/a-snail-has-one-foot-1.png`, to every picture: 
 - a soft gray-brown body with a gentle, pebbly texture, that comes out from under the shell at the front and ends in a low, tapered tail behind it. The shell sits on the body, and the body goes up into its opening;
 - **one long, flat foot**, the whole underside of the body from head to tail, lying flat on the ground all the way along. It has no legs, no feet like ours, no toes, no arms and no shoes;
 - exactly four stalks on its head. Two are long and thin, point up and apart, and have one small, round, dark dot at each tip, which are its eyes. Two are very short, low on the front of the
-  head, and point forward and down, with no dots;
+  head, and point forward in the air, clear of whatever the snail is on, with no dots;
 - no other eyes, no eyelids, no smile, no cheeks, no nose and no eyebrows. It looks calm because it is at ease, not because it has a face like ours.
 
 It wears nothing and carries nothing, and there is no colored stitching or pattern on it.
@@ -57,9 +62,10 @@ Pages 2 to 10 are each 1536 x 1024 and fill the whole picture, with no white bac
    across the stone to the left edge. The trail is easy to see, and it begins at the back of the foot.
 5. "A snail has two long stalks that stick up. It sees with the tips! It has two short stalks, too. They help it smell and feel." Close: the snail's head and the front of its shell, from the side, facing right. Two long, thin stalks, up and well apart, each
    with one small, round, dark dot at its tip, and two short ones, low and forward, with no dots. All four are against the plain blue sky.
-6. "A snail has rows and rows of teeth. They are too small for you to see! They help it eat a leaf, bit by bit." The snail, facing right, eats the edge of one big green leaf that lies on the rock. There are a few small, round bites in that edge. Its mouth is down on
-   the leaf. **No teeth, tongue or open mouth show.**
-7. "A snail has a small shell from the start. The snail grows, and the shell grows with it!" Near us, one very small, light brown snail glides to the right on dark soil. Its thin shell has just one coil. Beside it, a little hollow in the soil holds a loose group
+6. "A snail has rows and rows of teeth. They are too small for you to see! They help it eat a leaf, bit by bit." The snail, facing right, lies flat on the rock, and one big green leaf
+   stands in front of it on the right, with its edge toward the snail. The snail's mouth just touches that edge. **The two short stalks are held up and forward, in the air, well clear of the leaf and the rock**, as on page 1, so that they can never be taken
+   for feet. Above and below the mouth, out in the open, the leaf's edge has four clean, round bites in a row, with the blue sky or a pale background showing through them and nothing dark in them. No teeth, tongue or open mouth show.
+7. "A snail has a small shell from the start. The snail grows, and the shell grows with it!" Near us, one very small, light brown snail, about as long as one egg and a half, glides to the right on dark soil. Its thin, round shell has **just one coil**: one short curl in the middle and nothing more. Beside it, a little hollow in the soil holds a loose group
    of about eight small, round, white eggs, one of them open and empty. Farther back is page 1's big snail, also facing right, with its many coils. Both are easy to see.
 8. "You can take a coat off. A snail shell stays on all the time. The shell is part of the snail!" The snail, facing right, on a mossy log, close enough to see its soft body go up into the opening of its shell. There is no coat in the picture.
 9. "On a hot, dry day, a snail can go all the way inside its shell. It can shut the shell with slime. Then it rests." The shell alone, upright on dry tan soil in the shade of one big leaf, with bright sun on the ground beyond. No part of the snail shows. We see the spiral, and
