@@ -1,5 +1,6 @@
 import { readdirSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { partwayThrough, storyFiles } from './bookmarks'
 import { addChild } from './children'
 import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
@@ -615,23 +616,29 @@ test('a miss on why or its clue opens the page with the clue, without its pictur
   await twice.hitNothingNew()
 })
 
-test('why and its clue fit on every size of screen, with the button that goes on in sight', async ({ page }) => {
-  await giveVoice(page)
-  await askedWhy(page)
+/** Checks that the screen fits sideways at every size, and that the button that goes on is in sight. */
+function fitsEverySize(page: Page) {
   const { width: own, height: tall } = page.viewportSize()!
-  const fits = async (what: string, goesOn?: string) => {
+  return async (what: string, goesOn?: string) => {
     for (const [width, height] of [[own, tall], [1024, 768], [768, 1024], [844, 390], [390, 664], [320, 568]] as const) {
       await page.setViewportSize({ width, height })
       // Longer than the smallest phones, and one held sideways, can show at once. There the child scrolls to Next, as in many lessons.
       const scrolls = goesOn === 'Next' && (width === 320 || height === 390)
       if (goesOn && !scrolls) {
         const end = await page.getByRole('button', { name: goesOn, exact: true }).evaluate((button) => button.getBoundingClientRect().bottom)
-        expect(end, `${what} at ${width}`).toBeLessThanOrEqual(height)
+        expect.soft(end, `${what} at ${width}`).toBeLessThanOrEqual(height)
       }
-      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${what} at ${width}`).toBeLessThanOrEqual(0)
+      expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${what} at ${width}`).toBeLessThanOrEqual(0)
     }
     await page.setViewportSize({ width: own, height: tall })
   }
+}
+
+test('why and its clue fit on every size of screen, with the button that goes on in sight', async ({ page }) => {
+  await giveVoice(page)
+  await askedWhy(page)
+  const { width: own, height: tall } = page.viewportSize()!
+  const fits = fitsEverySize(page)
   await fits('why')
   await tap(page, 'Owl painted it yellow.')
   await fits('the page again', 'Back')
@@ -644,4 +651,32 @@ test('why and its clue fit on every size of screen, with the button that goes on
   await tap(page, 'Next')
   await tap(page, orangeFeet)
   await fits('the clue, explained', 'Next')
+})
+
+test('why and its clue fit for every story that asks why, however long their lines are', async ({ page }, info) => {
+  test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own sizes, so once in each engine is enough')
+  test.slow()
+  await giveVoice(page)
+  const answered = { right: true, scored: true }
+  await partwayThrough(page, storyFiles.filter(({ why }) => why), ({ questions, why }) => ({
+    stage: 'questions',
+    question: questions.length,
+    answers: questions.map(() => answered),
+    choices: [...questions, why!, { answer: why!.clue.line, wrong: why!.clue.wrong }].map(({ answer, wrong }) => [answer, ...wrong]),
+  }))
+  const fits = fitsEverySize(page)
+  for (const { id, title, why } of storyFiles) {
+    if (!why) continue
+    await page.goto(`/?${id}#/story/${id}`)
+    await expect(page.getByRole('heading', { name: why.ask })).toBeVisible()
+    await tap(page, why.wrong[0]!)
+    await fits(`${title}: the page again`, 'Back')
+    await tap(page, 'Back')
+    await tap(page, why.answer)
+    await fits(`${title}: why`, 'Next')
+    await tap(page, 'Next')
+    await tap(page, why.clue.line)
+    await expect(page.locator('.story-because')).toBeVisible()
+    await fits(`${title}: the clue, explained`, 'Next')
+  }
 })

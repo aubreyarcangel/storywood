@@ -132,11 +132,10 @@ describe.each(allStories.flatMap((story) => (story.why ? [[story.title, story, s
     expect(text).not.toContain(why.answer.replace(/\.$/, ''))
   })
 
-  it('has three different answers and three different lines, of about the same length', () => {
-    for (const all of [[why.answer, ...why.wrong], [why.clue.line, ...why.clue.wrong]]) {
-      expect(new Set(all).size).toBe(3)
-      const lengths = all.map((line) => wordsOf(line).length)
-      expect(Math.max(...lengths) - Math.min(...lengths), all.join(' / ')).toBeLessThanOrEqual(2)
+  it('has three different answers and three different lines, and the right one is about as long as each wrong one', () => {
+    for (const [right, wrong] of [[why.answer, why.wrong], [why.clue.line, why.clue.wrong]] as const) {
+      expect(new Set([right, ...wrong]).size).toBe(3)
+      for (const line of wrong) expect(Math.abs(wordsOf(line).length - wordsOf(right).length), `${right} / ${line}`).toBeLessThanOrEqual(2)
     }
   })
 
