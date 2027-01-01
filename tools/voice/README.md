@@ -40,7 +40,8 @@ The first run downloads the model (about 340 MB).
 - **Letters and sounds inside a line** ("The s says zzz.") are spelled out in `pronounce.json`, or it reads them wrongly.
   The letter I just before a full stop is read together with the stop, and what follows is doubled,
   so write `[eye](/ˈI/).` there. `{z}` puts the recorded letter sound there. A changed line needs its entry changed too. `{fr}`, `{st}` and `{str}` are sounds said
-  fast, cut from *frog*, *nest* and *string*.
+  fast, cut from *frog*, *nest* and *string*. `{ts}` is the z, z of *pizza*, cut from *cats*.
+  A colon after one of these is left out when the rest is said: with it, "they say shh: chef" was heard as "a chef".
 - **Words on their own** can start with a hum or come out as a neighbour ("cane" as "tan"). `takes` in `pronounce.json` gives
   such a word another speed, or `"after yes"`: it is said after "Yes.", and only the word is kept. `"after yes 0.8"` is at that speed,
   for a word that loses its start the first way ("hook" as "k"), and keeps all of a word with a silence inside it, such as *quick*.
@@ -70,7 +71,7 @@ The first run downloads the model (about 340 MB).
   1. `listen.py list.tsv` plays every new word and line to Whisper, once and twice in a row, and prints what it hears as something
      else. Read all of it. Look for words that run together, an added ending ("copy" for *cup*), a hum in front, and anything rude.
   2. Listen to a whole line, not only its new word: letters named in a row ("s and h") have turned rude.
-  3. A stretch that changed: `listen.py` does not play these. Play each to Whisper `small.en` and `medium.en`, once and twice in a row.
+  3. A stretch or a beat that changed: `listen.py` does not play these. The beat "ath" of *athlete* was heard as a rude word. Play each to Whisper `small.en` and `medium.en`, once and twice in a row.
      *Cook* was right to the first and rude to the second.
      Being heard right is not enough: keep the word's own vowel (the oo of *book* is `ʊ`, never `u`), and play a take that was hard
      to get to a person. Listen hardest to a short e and a short u, which can drift toward the a of *hat* and the o of *hot*:

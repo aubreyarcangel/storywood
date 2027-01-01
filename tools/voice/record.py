@@ -334,7 +334,8 @@ class Speaker:
         return audio[max(0, int(places[len(whole) - len(phonemes)] - early * RATE)):].astype(np.float32)
 
     def line(self, phonemes):
-        """A line with a consonant in it, such as "The s says {z}.", is said in parts, with the recorded sound between."""
+        """A line with a consonant in it, such as "The s says {z}.", is said in parts, with the recorded sound between. A colon right after
+        a sound goes too: a part that started with one began with a hum, and "shh: chef" was heard as "a chef"."""
         parts = SOUND_IN_LINE.split(phonemes)
         gap = np.zeros(RATE // 12, dtype=np.float32)
         said = []
@@ -342,7 +343,7 @@ class Speaker:
             if i % 2:
                 said += [gap, self.record('sound', part, self.phonemes('sound', part)), gap]
             elif re.search(r'\w', part):
-                said.append(self.record('line', part, part.strip(' .,')))
+                said.append(self.record('line', part, part.strip(' .,:')))
         return np.concatenate(said)
 
     def record(self, kind, text, phonemes):
