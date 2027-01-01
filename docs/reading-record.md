@@ -73,6 +73,8 @@ design judgement.
   `plan.test.ts` holds that every pattern can be filled this way. A sitting that stopped partway keeps its chains.
   A pattern with words made in two moves has those in place of the chains: two that change, new ones first, and two that do not. A place saved with
   one of these does not fit the other, so after an update that switches them the child goes on from just after the lesson.
+- **Words that sound the same** (*sea*, *see*) have no chains. A sitting has five pairs, those with words not made yet first, and a sitting that stopped partway keeps its
+  pairs. The starting check passes over this pattern, because it asks which word a child hears.
 - Some words would read badly side by side, or one under the other. The book has four words in a row, or two on a narrow screen, so that it can
   keep them apart in both (`inKindOrder`). It takes the pairs from the list the reading sheets use and `apart` in `content/word-book-lines.json`.
 - Words made before this was added were never saved, so a child who has played already starts with an empty book.

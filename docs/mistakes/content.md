@@ -175,3 +175,6 @@ Read this before you write, draw or change anything a child reads or sees. `READ
 | The lynx's tall cream belly between two round cream paws made a rude shape. Found by someone who had not drawn it | content 5, "tall pale strip" |
 | Six new eggs had a mark where the hatched shell's middle peak cut through it, which left scraps that looked like dirt | content 5, "middle peak" |
 | The first guinea pig had a white ring round one eye, and stared | content 5, "no white ring round its eyes" |
+| *Flour* was the extra tile for *The bees are on the flower*. The two sound the same, so the voice would have read a wrong sentence just like the right one. Found by a reader | `build.test.ts`, "never offers an extra word that sounds like the one it stands for" |
+| Spare letters that looked harmless let a tray build *shun*, *wonk* and *rani*, and the letters of *write* spell *rite*, which sounds right too. Found by a reader | `npm run trays`, which stops `npm run check` until someone else has read each new tray, and `docs/content-review.md` |
+| *Son* was explained as "someone's child", where only animals live here | `docs/content-review.md`, "Read it through" in `content/README.md` |
