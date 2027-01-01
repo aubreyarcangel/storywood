@@ -32,6 +32,25 @@ async function squeezeWords(page: Page, look: (name: string) => Promise<void>) {
   await expect(page.locator('.pattern-letters')).toBeVisible()
 }
 
+const soundAlikes = (JSON.parse(readFileSync('content/patterns/same.json', 'utf8')) as { soundAlikes: { pairs: { word: string; sentence: string }[][] } }).soundAlikes.pairs.flat()
+
+/** Listens for the sentence with a gap that is asked now, and taps the word that is missing from it. */
+export async function fillGap(page: Page, spoken: () => Promise<string[]>, look: (name: string) => Promise<void>) {
+  const cards = page.locator('.question .word-card')
+  await expect(cards.first()).toHaveAttribute('aria-disabled', 'false')
+  // Both words are on the cards, and only the sentence tells which one is asked.
+  const names = await cards.evaluateAll((all) => all.map((card) => card.getAttribute('aria-label')!))
+  const last = (await spoken()).reverse().find((said) => soundAlikes.some(({ word, sentence }) => names.includes(word) && sentence === said))
+  const asked = soundAlikes.find(({ sentence }) => sentence === last)!
+  await look('a gap')
+  const yeses = async () => (await spoken()).filter((said) => said === `Yes! ${asked.word}.`).length
+  const before = await yeses()
+  await button(page, asked.word).click()
+  // The gap fills as the voice says yes, and has then gone or is empty again.
+  await expect.poll(yeses).toBe(before + 1)
+  await expect(page.locator('.gap[data-filled]')).toHaveCount(0)
+}
+
 /** Answers whatever is on screen, by listening like a child would, until the end. */
 export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, look: (name: string) => Promise<void>) {
   const seen = new Set<string>()
@@ -94,6 +113,16 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
         await expect(screen.locator('[data-tapped]')).toHaveCount(i + 1)
       }
       await button(page, 'Next').click()
+    } else if (await screen.locator('.sound-alikes').isVisible()) {
+      const cards = screen.locator('.word-card')
+      for (let i = 0; i < (await cards.count()); i++) {
+        await cards.nth(i).click()
+        await expect(cards.nth(i)).toHaveAttribute('data-found')
+      }
+      await lookOnce('two words that sound the same')
+      await button(page, 'Next').click()
+    } else if (await screen.locator('.with-gap').isVisible()) {
+      await fillGap(page, spoken, lookOnce)
     } else if (await screen.locator('.pair').isVisible()) {
       const word = await nextAsk(/^Tap ([\w']+)\.$/)
       await lookOnce('pair')

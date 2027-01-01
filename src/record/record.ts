@@ -56,6 +56,8 @@ export interface PatternRecord {
   missedChecks?: number
   /** The questions missed at first in the last lesson that was finished. It decides nothing yet. */
   missedInLesson?: readonly string[]
+  /** The pairs of words that sound the same whose meanings the child has heard in a finished lesson, by the first word of each. Making one of their words in another lesson does not count. */
+  alikesMet?: readonly string[]
   /** Where a sitting stopped partway: how many steps after the lesson were done, and on which day. */
   place?: { on: Day } & Place
   wantsPractice: boolean
@@ -70,6 +72,8 @@ export interface Place {
   chains?: readonly number[]
   /** The same for the words made in two moves, which take the place of the chains in some patterns. */
   twoMoves?: readonly number[]
+  /** The same for the pairs of words that sound the same. */
+  soundAlikes?: readonly number[]
   /** Questions missed so far in that sitting. Nothing in the record is worth less for them. */
   misses?: Misses
   /** Which questions those were, so that one missed again after leaving counts once. */
@@ -186,7 +190,8 @@ export type RecordEvent =
   /** A step after the lesson is done. Finishing the pattern clears it. */
   | ({ type: 'pattern paused'; pattern: PatternId } & Place)
   /** Every step is done, the first time or again. Do not also report the sentence at the end of the lesson. */
-  | { type: 'pattern finished'; pattern: PatternId }
+  /** `alikesMet` has the pairs of words that sound the same that this sitting had, by the first word of each. */
+  | { type: 'pattern finished'; pattern: PatternId; alikesMet?: readonly string[] }
   /** Send only when the child reached the end of the check. */
   | { type: 'check finished'; pattern: PatternId; answers: readonly Answer[] }
   /** Send only when the child reached the end of the mix. */
@@ -323,7 +328,7 @@ export function viewPond(record: ReadingRecord, catalog: Pick<Catalog, 'sentence
   return { lilies: Math.min(MOST_LILIES, first + Math.floor(read / SENTENCES_IN_A_SET)), readInSet: read % SENTENCES_IN_A_SET }
 }
 
-export const hasMade = (record: ReadingRecord, word: string): boolean => Object.hasOwn(record.wordsMade ?? {}, word)
+export const hasMade = (record: Pick<ReadingRecord, 'wordsMade'>, word: string): boolean => Object.hasOwn(record.wordsMade ?? {}, word)
 
 /** Every word the child has made, the first one first. */
 export const wordsMade = ({ wordsMade: made = {} }: ReadingRecord): string[] =>
@@ -412,10 +417,10 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       })
 
     case 'pattern paused': {
-      const { stepsDone, chains, twoMoves, misses, missed } = event
+      const { stepsDone, chains, twoMoves, soundAlikes, misses, missed } = event
       const before = own(record.patterns, event.pattern)
       return before
-        ? withPattern(record, event.pattern, { ...before, place: { on: today, stepsDone, ...(chains && { chains }), ...(twoMoves && { twoMoves }), ...(misses && { misses }), ...(missed && { missed }) } })
+        ? withPattern(record, event.pattern, { ...before, place: { on: today, stepsDone, ...(chains && { chains }), ...(twoMoves && { twoMoves }), ...(soundAlikes && { soundAlikes }), ...(misses && { misses }), ...(missed && { missed }) } })
         : record
     }
 
@@ -428,6 +433,7 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
         gapFrom: before.finishedOn || before.metBy === 'starting check' ? before.gapFrom : today,
         practicedOn: today,
         ...(place?.missed?.length && { missedInLesson: place.missed }),
+        ...(event.alikesMet && { alikesMet: [...new Set([...(before.alikesMet ?? []), ...event.alikesMet])].sort() }),
         wantsPractice: false,
         misreadings: 0,
       })

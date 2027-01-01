@@ -77,6 +77,8 @@ design judgement.
   A pattern with words made in two moves has those in place of the chains: two that change, new ones first, and two that do not. Where some lose a letter
   and some take one in, as in *baker* and *runner*, the two that change are one of each, even if only one is new. A place saved with
   one of these does not fit the other, so after an update that switches them the child goes on from just after the lesson.
+- **Words that sound the same** (*sea*, *see*) have no chains. A sitting has five pairs, those with words not made yet first, and a sitting that stopped partway keeps its
+  pairs. The starting check passes over this pattern, because it asks which word a child hears.
 - Some words would read badly side by side, or one under the other. The book has four words in a row, or two on a narrow screen, so that it can
   keep them apart in both (`inKindOrder`). It takes the pairs from the list the reading sheets use and `apart` in `content/word-book-lines.json`.
 - Words made before this was added were never saved, so a child who has played already starts with an empty book.
@@ -203,6 +205,8 @@ After **three misses in a row, each on its own day**, something easier comes fir
 - Nothing is locked, and nothing earned is taken away. The child hears only "Nearly! Let's play something else, and try this one again another day."
 - Each letter lesson from the third on also asks for two letters from before the last lesson: a missed one first, then the one left alone the longest (`olderLetters`).
 - The questions missed in a lesson, spelling too, are kept with the pattern (`missedInLesson`). They decide nothing yet. Misses in the warm-up are about other patterns and are not kept.
+- The lesson on words that sound the same keeps the pairs of each finished sitting (`alikesMet`), because one sitting has five of the eleven. The next sitting has the others first, and
+  checks and mixes ask only about those the child has met.
 
 In a simulation of a year, a child who misses everything went from 364 checks on one pattern to 93, with a letter lesson on almost every day.
 A child who only guesses is no longer led on by a lucky check: 4 or 5 patterns met in the year. For children who learn quickly, typically or slowly, the

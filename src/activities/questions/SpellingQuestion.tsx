@@ -26,7 +26,7 @@ interface Props extends QuestionProps {
 const PAUSE_MS = 300
 
 /** Hear a word, and build it from wooden letters. A long word that the lesson takes apart is asked for one beat at a time. */
-export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer, onSolved, onDone, onSkip }: Props) {
+export function SpellingQuestion({ spelling: { word, tiles, sentence }, pattern, onAnswer, onSolved, onDone, onSkip }: Props) {
   const halves = pattern && halvesToSpell(word, pattern)
   const secondAt = halves?.[1].from
   const [spelling, setSpelling] = useState(() => startSpelling(word.text, tiles, secondAt === undefined ? beatStarts(word) : [secondAt]))
@@ -39,7 +39,7 @@ export function SpellingQuestion({ spelling: { word, tiles }, pattern, onAnswer,
   const onSecond = secondAt !== undefined && spelling.landed.length >= secondAt
   const half = halves?.[onSecond ? 1 : 0]
   const askHalf = half ? [sayLine(onSecond ? beatLines.next : beatLines.first), ...sayHalf(half)] : []
-  const { heard, unheard, ask, retry, sayLater, dropLater } = usePrompt([sayLine(line('spellAsk', word))], spelled, undefined, askHalf)
+  const { heard, unheard, ask, retry, sayLater, dropLater } = usePrompt([sayLine(line('spellAsk', word)), ...(sentence ? [sayLine(sentence)] : [])], spelled, undefined, askHalf)
   useReady([sayLine(line('yes', word)), sayLine(line('listen')), ...(halves ? [sayLine(beatLines.next), ...sayHalf(halves[1])] : []), ...(pattern ? whyNotEver(pattern, tiles) : []), ...soundsOf(word)])
 
   async function choose(tile: number) {

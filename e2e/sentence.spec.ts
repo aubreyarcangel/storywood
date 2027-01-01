@@ -272,7 +272,7 @@ test('long words to build with go in two rows on an iPad', async ({ page }) => {
   await giveVoice(page)
   await openBuilding(page)
   const tray = page.locator('.word-tray')
-  for (const words of ['in the The sandbox cow is bathtub', 'is in backpack popcorn The the pancake duck']) {
+  for (const words of ['in the The sandbox cow is bathtub', 'is in backpack popcorn The the pancake duck', 'The bigger cabbage cupcake pig the is than', 'is cabbage The cupcake than the bigger pig']) {
     // Only their sizes matter here.
     await tray.evaluate((el, words) => {
       const tile = el.querySelector('.tile')!

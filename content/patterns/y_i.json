@@ -1,0 +1,729 @@
+{
+  "id": "y_i",
+  "approval": "approved",
+  "order": 99,
+  "grade": "2",
+  "label": "gym",
+  "spokenName": "y, as in gym.",
+  "clearing": "short-vowels",
+  "example": "gym",
+  "graphemes": [
+    "y"
+  ],
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "You know y at the end of a word: my, candy.",
+      "In the middle of a word, y can say ih: gym, mystery.",
+      "Then it sounds just like short i: lynx, gymnast."
+    ],
+    "words": [
+      "gym",
+      "lynx",
+      "gymnast"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "gym",
+        "letters": "y",
+        "put": "Drag the y into the gap."
+      },
+      {
+        "word": "lynx",
+        "letters": "y",
+        "put": "Drag the y into the gap."
+      }
+    ],
+    "hint": "In the middle of a word, y can say ih.",
+    "why": {
+      "gym": "It has a y in the middle, and the y says ih.",
+      "jam": "It has an a, and the a says aaa.",
+      "gyms": "It has a y in the middle, and the y says ih.",
+      "games": "It has a magic e, so the a says its name.",
+      "lynx": "It has a y in the middle, and the y says ih.",
+      "lamps": "It has an a, and the a says aaa.",
+      "cymbal": "It has a y in the middle, and the y says ih.",
+      "camel": "It has an a, and the a says aaa."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "i"
+  ],
+  "words": [
+    "gym",
+    "gyms",
+    "gymnast",
+    "gymnasts",
+    "lynx",
+    "mystery",
+    "system",
+    "bicycle",
+    "bicycles",
+    "tricycle",
+    "cymbal",
+    "cymbals"
+  ],
+  "pairs": [
+    {
+      "word": "gym",
+      "other": "jam"
+    },
+    {
+      "word": "gyms",
+      "other": "games"
+    },
+    {
+      "word": "lynx",
+      "other": "lamps"
+    },
+    {
+      "word": "cymbal",
+      "other": "camel"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "gym",
+        "others": [
+          "jam",
+          "game"
+        ]
+      },
+      {
+        "word": "lynx",
+        "others": [
+          "lamps",
+          "long"
+        ]
+      },
+      {
+        "word": "system",
+        "others": [
+          "sister",
+          "stem"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "gym",
+      "steps": [
+        {
+          "word": "gyms",
+          "decoy": "t"
+        }
+      ]
+    },
+    {
+      "start": "gymnast",
+      "steps": [
+        {
+          "word": "gymnasts",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "bicycle",
+      "steps": [
+        {
+          "word": "bicycles",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "cymbal",
+      "steps": [
+        {
+          "word": "cymbals",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "gym",
+      "tiles": [
+        "m",
+        "y",
+        "b",
+        "g"
+      ]
+    },
+    {
+      "word": "bicycle",
+      "tiles": [
+        "i",
+        "e",
+        "c",
+        "c",
+        "y",
+        "m",
+        "l",
+        "b"
+      ]
+    },
+    {
+      "word": "gymnast",
+      "tiles": [
+        "m",
+        "g",
+        "t",
+        "a",
+        "y",
+        "h",
+        "s",
+        "n"
+      ]
+    },
+    {
+      "word": "mystery",
+      "tiles": [
+        "y",
+        "r",
+        "y",
+        "t",
+        "e",
+        "m",
+        "s",
+        "n"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "y_i-1",
+      "approval": "approved",
+      "text": "The gymnast is on the mat.",
+      "pattern": "y_i",
+      "patternWords": [
+        "gymnast"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "soft_g",
+        "rabbit",
+        "y_i"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "gymnast-on-mat"
+      },
+      "wrong": [
+        {
+          "from": "gymnast",
+          "to": "painter",
+          "picture": {
+            "kind": "drawn",
+            "id": "painter-on-mat"
+          }
+        },
+        {
+          "from": "mat",
+          "to": "bench",
+          "picture": {
+            "kind": "drawn",
+            "id": "gymnast-on-bench"
+          }
+        },
+        {
+          "from": "gymnast",
+          "to": "clock",
+          "picture": {
+            "kind": "drawn",
+            "id": "clock-on-mat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_i-2",
+      "approval": "approved",
+      "text": "The lynx has a red scarf.",
+      "pattern": "y_i",
+      "patternWords": [
+        "lynx"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ar",
+        "y_i"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "lynx-has-red-scarf"
+      },
+      "wrong": [
+        {
+          "from": "lynx",
+          "to": "panda",
+          "picture": {
+            "kind": "drawn",
+            "id": "panda-has-red-scarf"
+          }
+        },
+        {
+          "from": "red",
+          "to": "blue",
+          "picture": {
+            "kind": "drawn",
+            "id": "lynx-has-blue-scarf"
+          }
+        },
+        {
+          "from": "scarf",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "lynx-has-red-hat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_i-3",
+      "approval": "approved",
+      "text": "The gym has a blue door.",
+      "pattern": "y_i",
+      "patternWords": [
+        "gym"
+      ],
+      "needs": [
+        "start-blends",
+        "ew",
+        "soft_g",
+        "our_or",
+        "y_i"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "gym-has-blue-door"
+      },
+      "wrong": [
+        {
+          "from": "gym",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "barn-has-blue-door"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "drawn",
+            "id": "gym-has-red-door"
+          }
+        },
+        {
+          "from": "door",
+          "to": "roof",
+          "picture": {
+            "kind": "drawn",
+            "id": "gym-has-blue-roof"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_i-4",
+      "approval": "approved",
+      "text": "The cub can ride a bicycle.",
+      "pattern": "y_i",
+      "patternWords": [
+        "bicycle"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "i_e",
+        "soft_c",
+        "tiger",
+        "le",
+        "beats",
+        "y_i"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cub-can-ride-bicycle"
+      },
+      "wrong": [
+        {
+          "from": "cub",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-can-ride-bicycle"
+          }
+        },
+        {
+          "from": "ride",
+          "to": "fix",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-fix-bicycle"
+          }
+        },
+        {
+          "from": "bicycle",
+          "to": "sled",
+          "picture": {
+            "kind": "drawn",
+            "id": "cub-can-ride-sled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_i-5",
+      "approval": "approved",
+      "text": "The lynx can play the cymbals.",
+      "pattern": "y_i",
+      "patternWords": [
+        "lynx",
+        "cymbals"
+      ],
+      "needs": [
+        "short-a",
+        "start-blends",
+        "s_end",
+        "ai",
+        "soft_c",
+        "rabbit",
+        "el_al",
+        "y_i"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "lynx-can-play-cymbals"
+      },
+      "wrong": [
+        {
+          "from": "lynx",
+          "to": "lion",
+          "picture": {
+            "kind": "drawn",
+            "id": "lion-can-play-cymbals"
+          }
+        },
+        {
+          "from": "play",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "lynx-can-paint-cymbals"
+          }
+        },
+        {
+          "from": "cymbals",
+          "to": "flute",
+          "picture": {
+            "kind": "drawn",
+            "id": "lynx-can-play-flute"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_i-6",
+      "approval": "approved",
+      "text": "The puppies run in the gym.",
+      "pattern": "y_i",
+      "patternWords": [
+        "gym"
+      ],
+      "needs": [
+        "short-vowels",
+        "open",
+        "soft_g",
+        "rabbit",
+        "y_to_i",
+        "y_i"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "puppies-run-in-gym"
+      },
+      "wrong": [
+        {
+          "from": "puppies",
+          "to": "ponies",
+          "picture": {
+            "kind": "drawn",
+            "id": "ponies-run-in-gym"
+          }
+        },
+        {
+          "from": "run",
+          "to": "sleep",
+          "picture": {
+            "kind": "drawn",
+            "id": "puppies-sleep-in-gym"
+          }
+        },
+        {
+          "from": "gym",
+          "to": "field",
+          "picture": {
+            "kind": "drawn",
+            "id": "puppies-run-in-field"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_i-7",
+      "approval": "approved",
+      "text": "The tricycle is blue.",
+      "pattern": "y_i",
+      "patternWords": [
+        "tricycle"
+      ],
+      "needs": [
+        "start-blends",
+        "ew",
+        "soft_c",
+        "tiger",
+        "le",
+        "beats",
+        "y_i"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "tricycle-blue"
+      },
+      "wrong": [
+        {
+          "from": "tricycle",
+          "to": "wagon",
+          "picture": {
+            "kind": "drawn",
+            "id": "wagon-blue"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "drawn",
+            "id": "tricycle-red"
+          }
+        },
+        {
+          "from": "tricycle",
+          "to": "sled",
+          "picture": {
+            "kind": "drawn",
+            "id": "sled-blue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_i-8",
+      "approval": "approved",
+      "text": "The cymbals are under the table.",
+      "pattern": "y_i",
+      "patternWords": [
+        "cymbals"
+      ],
+      "needs": [
+        "short-vowels",
+        "s_end",
+        "er",
+        "soft_c",
+        "rabbit",
+        "tiger",
+        "le",
+        "el_al",
+        "y_i"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cymbals-under-table"
+      },
+      "wrong": [
+        {
+          "from": "cymbals",
+          "to": "books",
+          "picture": {
+            "kind": "drawn",
+            "id": "books-under-table"
+          }
+        },
+        {
+          "from": "under",
+          "to": "on",
+          "picture": {
+            "kind": "drawn",
+            "id": "cymbals-on-table"
+          }
+        },
+        {
+          "from": "table",
+          "to": "chair",
+          "picture": {
+            "kind": "drawn",
+            "id": "cymbals-under-chair"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_i-9",
+      "approval": "approved",
+      "text": "The gymnasts jump over the bench.",
+      "pattern": "y_i",
+      "patternWords": [
+        "gymnasts"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ch",
+        "end-blends",
+        "s_end",
+        "er",
+        "soft_g",
+        "rabbit",
+        "tiger",
+        "y_i"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "gymnasts-jump-over-bench"
+      },
+      "wrong": [
+        {
+          "from": "gymnasts",
+          "to": "frogs",
+          "picture": {
+            "kind": "drawn",
+            "id": "frogs-jump-over-bench"
+          }
+        },
+        {
+          "from": "jump",
+          "to": "climb",
+          "picture": {
+            "kind": "drawn",
+            "id": "gymnasts-climb-over-bench"
+          }
+        },
+        {
+          "from": "bench",
+          "to": "log",
+          "picture": {
+            "kind": "drawn",
+            "id": "gymnasts-jump-over-log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "y_i-10",
+      "approval": "approved",
+      "text": "The mouse and the lynx ride a tricycle.",
+      "pattern": "y_i",
+      "patternWords": [
+        "lynx",
+        "tricycle"
+      ],
+      "needs": [
+        "ou",
+        "i_e",
+        "start-blends",
+        "soft_c",
+        "tiger",
+        "le",
+        "beats",
+        "y_i"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-and-lynx-ride-tricycle"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "moose",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-and-lynx-ride-tricycle"
+          }
+        },
+        {
+          "from": "lynx",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-and-hen-ride-tricycle"
+          }
+        },
+        {
+          "from": "tricycle",
+          "to": "train",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-and-lynx-ride-train"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -150,6 +150,27 @@
       "patterns": ["own", "beats", "vowels2", "el_al", "tion", "ture", "sion"],
       "words": "lion picture dog's station banana quiet treasure towel action telescope tunnel hen's vision nature poem butterfly",
       "sentences": ["vowels2-6", "el_al-4", "ture-3", "sion-1"]
+    },
+    {
+      "id": "mixed-bush-and-leaves",
+      "approval": "approved",
+      "patterns": ["u_uu", "e_e", "ear_er", "f_to_v"],
+      "words": "bush these pearl wolves early leaves pudding theme put athlete learn scarves heard loaves full complete",
+      "sentences": ["u_uu-5", "e_e-7", "ear_er-4", "f_to_v-10"]
+    },
+    {
+      "id": "mixed-mountain-and-pizza",
+      "approval": "approved",
+      "patterns": ["age", "ain", "ci_ti", "i_ee"],
+      "words": "cabbage curtain special ski initial taxi message captain village mountain social radio glacier kiwi package certain",
+      "sentences": ["age-6", "ain-8", "ci_ti-5", "i_ee-9"]
+    },
+    {
+      "id": "mixed-gym-and-chef",
+      "approval": "approved",
+      "patterns": ["y_i", "gu_rh", "ch_sh", "same"],
+      "words": "gym rhino chef road mustache eight mystery guess system guitar machine flower guide parachute sea lynx",
+      "sentences": ["y_i-5", "gu_rh-4", "ch_sh-7", "same-7"]
     }
   ]
 }

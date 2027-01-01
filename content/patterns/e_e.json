@@ -1,0 +1,771 @@
+{
+  "id": "e_e",
+  "approval": "approved",
+  "order": 92,
+  "grade": "2",
+  "label": "e_e",
+  "spokenName": "Magic e with e, as in athlete.",
+  "clearing": "magic-e",
+  "example": "athlete",
+  "graphemes": [
+    "e_e"
+  ],
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "Magic e works on e too: these, theme.",
+      "The e at the end is quiet, so the e before it says its name.",
+      "Look for it at the end of a long word: complete, athlete."
+    ],
+    "words": [
+      "these",
+      "theme",
+      "athlete"
+    ]
+  },
+  "ruleBreakers": [
+    "there"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "theme",
+        "letters": "e",
+        "at": 4,
+        "put": "Drag the magic e to the end."
+      },
+      {
+        "word": "these",
+        "letters": "e",
+        "at": 4,
+        "put": "Drag the magic e to the end."
+      }
+    ],
+    "hint": "The magic e at the end is quiet, and the e before it says its name.",
+    "why": {
+      "these": "The magic e makes the e before it say its name.",
+      "those": "The magic e makes the o say its name.",
+      "theme": "The magic e makes the e before it say its name.",
+      "them": "It has no magic e, so its e says eh.",
+      "compete": "The magic e makes the e before it say its name.",
+      "compute": "The magic e makes the u say its name.",
+      "delete": "The magic e makes the e before it say its name.",
+      "delight": "It ends with i, g, h, t. The i says its name."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In the word there, the e does not say its name. Tap it to hear it.",
+      "words": {
+        "there": [
+          "ere"
+        ]
+      }
+    }
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split before the part with the magic e.",
+        "words": [
+          "athlete",
+          "complete",
+          "compete",
+          "concrete",
+          "extreme",
+          "trapeze"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "ee"
+  ],
+  "words": [
+    "these",
+    "theme",
+    "complete",
+    "compete",
+    "concrete",
+    "extreme",
+    "delete",
+    "athlete",
+    "athletes",
+    "trapeze",
+    "centipede",
+    "millipede",
+    "millipedes"
+  ],
+  "pairs": [
+    {
+      "word": "these",
+      "other": "those"
+    },
+    {
+      "word": "theme",
+      "other": "them"
+    },
+    {
+      "word": "compete",
+      "other": "compute"
+    },
+    {
+      "word": "delete",
+      "other": "delight"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "these",
+        "others": [
+          "those",
+          "this"
+        ]
+      },
+      {
+        "word": "theme",
+        "others": [
+          "them",
+          "thumb"
+        ]
+      },
+      {
+        "word": "compete",
+        "others": [
+          "compute",
+          "compare"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "those",
+      "steps": [
+        {
+          "word": "these",
+          "decoy": "a"
+        }
+      ]
+    },
+    {
+      "start": "them",
+      "steps": [
+        {
+          "word": "theme",
+          "decoy": "a"
+        }
+      ]
+    },
+    {
+      "start": "compute",
+      "steps": [
+        {
+          "word": "compete",
+          "decoy": "a"
+        }
+      ]
+    },
+    {
+      "start": "athlete",
+      "steps": [
+        {
+          "word": "athletes",
+          "decoy": "n"
+        }
+      ]
+    },
+    {
+      "start": "millipede",
+      "steps": [
+        {
+          "word": "millipedes",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "these",
+      "tiles": [
+        "e",
+        "n",
+        "h",
+        "t",
+        "e",
+        "s"
+      ]
+    },
+    {
+      "word": "theme",
+      "tiles": [
+        "e",
+        "h",
+        "m",
+        "t",
+        "n",
+        "e"
+      ]
+    },
+    {
+      "word": "concrete",
+      "tiles": [
+        "o",
+        "t",
+        "e",
+        "c",
+        "n",
+        "c",
+        "e",
+        "r",
+        "m"
+      ]
+    },
+    {
+      "word": "delete",
+      "tiles": [
+        "e",
+        "d",
+        "e",
+        "t",
+        "e",
+        "m",
+        "l"
+      ]
+    },
+    {
+      "word": "complete",
+      "tiles": [
+        "e",
+        "n",
+        "m",
+        "c",
+        "o",
+        "e",
+        "p",
+        "l",
+        "t"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "e_e-1",
+      "approval": "approved",
+      "text": "The centipede is on the leaf.",
+      "pattern": "e_e",
+      "patternWords": [
+        "centipede"
+      ],
+      "needs": [
+        "short-vowels",
+        "ea",
+        "soft_c",
+        "beats",
+        "e_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "centipede-on-leaf"
+      },
+      "wrong": [
+        {
+          "from": "centipede",
+          "to": "butterfly",
+          "picture": {
+            "kind": "drawn",
+            "id": "butterfly-on-leaf"
+          }
+        },
+        {
+          "from": "on",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "centipede-under-leaf"
+          }
+        },
+        {
+          "from": "leaf",
+          "to": "rock",
+          "picture": {
+            "kind": "drawn",
+            "id": "centipede-on-rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_e-2",
+      "approval": "approved",
+      "text": "The athlete has a blue ball.",
+      "pattern": "e_e",
+      "patternWords": [
+        "athlete"
+      ],
+      "needs": [
+        "short-a",
+        "th",
+        "start-blends",
+        "ff",
+        "all",
+        "ew",
+        "rabbit",
+        "e_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "athlete-has-blue-ball"
+      },
+      "wrong": [
+        {
+          "from": "athlete",
+          "to": "painter",
+          "picture": {
+            "kind": "drawn",
+            "id": "painter-has-blue-ball"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "drawn",
+            "id": "athlete-has-red-ball"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "athlete-has-blue-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_e-3",
+      "approval": "approved",
+      "text": "The trapeze is in the barn.",
+      "pattern": "e_e",
+      "patternWords": [
+        "trapeze"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ar",
+        "e_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "trapeze-in-barn"
+      },
+      "wrong": [
+        {
+          "from": "trapeze",
+          "to": "tractor",
+          "picture": {
+            "kind": "drawn",
+            "id": "tractor-in-barn"
+          }
+        },
+        {
+          "from": "barn",
+          "to": "tent",
+          "picture": {
+            "kind": "drawn",
+            "id": "trapeze-in-tent"
+          }
+        },
+        {
+          "from": "trapeze",
+          "to": "train",
+          "picture": {
+            "kind": "drawn",
+            "id": "train-in-barn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_e-4",
+      "approval": "approved",
+      "text": "The owl can complete the puzzle.",
+      "pattern": "e_e",
+      "patternWords": [
+        "complete"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "rabbit",
+        "le",
+        "e_e"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "owl-can-complete-puzzle"
+      },
+      "wrong": [
+        {
+          "from": "owl",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-can-complete-puzzle"
+          }
+        },
+        {
+          "from": "complete",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-can-paint-puzzle"
+          }
+        },
+        {
+          "from": "puzzle",
+          "to": "quilt",
+          "picture": {
+            "kind": "drawn",
+            "id": "owl-can-complete-quilt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_e-5",
+      "approval": "approved",
+      "text": "The path is made of concrete.",
+      "pattern": "e_e",
+      "patternWords": [
+        "concrete"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "th",
+        "rabbit",
+        "e_e"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "path-made-of-concrete"
+      },
+      "wrong": [
+        {
+          "from": "path",
+          "to": "bench",
+          "picture": {
+            "kind": "drawn",
+            "id": "bench-made-of-concrete"
+          }
+        },
+        {
+          "from": "concrete",
+          "to": "wood",
+          "picture": {
+            "kind": "drawn",
+            "id": "path-made-of-wood"
+          }
+        },
+        {
+          "from": "concrete",
+          "to": "shells",
+          "picture": {
+            "kind": "drawn",
+            "id": "path-made-of-shells"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_e-6",
+      "approval": "approved",
+      "text": "The millipede and the turtle compete in a race.",
+      "pattern": "e_e",
+      "patternWords": [
+        "millipede",
+        "compete"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "er",
+        "soft_c",
+        "rabbit",
+        "tiger",
+        "le",
+        "beats",
+        "e_e"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "millipede-and-turtle-compete-in-race"
+      },
+      "wrong": [
+        {
+          "from": "millipede",
+          "to": "crab",
+          "picture": {
+            "kind": "drawn",
+            "id": "crab-and-turtle-compete-in-race"
+          }
+        },
+        {
+          "from": "turtle",
+          "to": "rabbit",
+          "picture": {
+            "kind": "drawn",
+            "id": "millipede-and-rabbit-compete-in-race"
+          }
+        },
+        {
+          "from": "race",
+          "to": "game",
+          "picture": {
+            "kind": "drawn",
+            "id": "millipede-and-turtle-compete-in-game"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_e-7",
+      "approval": "approved",
+      "text": "These millipedes are on the bus.",
+      "pattern": "e_e",
+      "patternWords": [
+        "these",
+        "millipedes"
+      ],
+      "needs": [
+        "short-vowels",
+        "th",
+        "s_end",
+        "beats",
+        "e_e"
+      ],
+      "trickyWords": [
+        "are",
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "these-millipedes-on-bus"
+      },
+      "wrong": [
+        {
+          "from": "millipedes",
+          "to": "kittens",
+          "picture": {
+            "kind": "drawn",
+            "id": "these-kittens-on-bus"
+          }
+        },
+        {
+          "from": "bus",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "these-millipedes-on-boat"
+          }
+        },
+        {
+          "from": "bus",
+          "to": "train",
+          "picture": {
+            "kind": "drawn",
+            "id": "these-millipedes-on-train"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_e-8",
+      "approval": "approved",
+      "text": "The centipede has many socks.",
+      "pattern": "e_e",
+      "patternWords": [
+        "centipede"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "s_end",
+        "soft_c",
+        "beats",
+        "e_e"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "many"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "centipede-has-many-socks"
+      },
+      "wrong": [
+        {
+          "from": "centipede",
+          "to": "camel",
+          "picture": {
+            "kind": "drawn",
+            "id": "camel-has-many-socks"
+          }
+        },
+        {
+          "from": "socks",
+          "to": "hats",
+          "picture": {
+            "kind": "drawn",
+            "id": "centipede-has-many-hats"
+          }
+        },
+        {
+          "from": "many",
+          "to": "two",
+          "picture": {
+            "kind": "drawn",
+            "id": "centipede-has-two-socks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_e-9",
+      "approval": "approved",
+      "text": "The koala swings on the trapeze.",
+      "pattern": "e_e",
+      "patternWords": [
+        "trapeze"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "start-blends",
+        "s_end",
+        "tiger",
+        "e_e"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "koala-swings-on-trapeze"
+      },
+      "wrong": [
+        {
+          "from": "koala",
+          "to": "lion",
+          "picture": {
+            "kind": "drawn",
+            "id": "lion-swings-on-trapeze"
+          }
+        },
+        {
+          "from": "trapeze",
+          "to": "rope",
+          "picture": {
+            "kind": "drawn",
+            "id": "koala-swings-on-rope"
+          }
+        },
+        {
+          "from": "koala",
+          "to": "kangaroo",
+          "picture": {
+            "kind": "drawn",
+            "id": "kangaroo-swings-on-trapeze"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e_e-10",
+      "approval": "approved",
+      "text": "The mouse and the millipede sit on the bench.",
+      "pattern": "e_e",
+      "patternWords": [
+        "millipede"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "ch",
+        "beats",
+        "e_e"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-and-millipede-sit-on-bench"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "moose",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-and-millipede-sit-on-bench"
+          }
+        },
+        {
+          "from": "millipede",
+          "to": "ladybug",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-and-ladybug-sit-on-bench"
+          }
+        },
+        {
+          "from": "bench",
+          "to": "log",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-and-millipede-sit-on-log"
+          }
+        }
+      ]
+    }
+  ]
+}

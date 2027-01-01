@@ -119,6 +119,10 @@ A word a child can sound out but may know as something else, such as *kid*, whic
 picture, on the screen that teaches a tricky word, before the first sentence that has it. It never comes back.
 _Avoid_: Vocabulary word
 
+**Words that sound the same**:
+Two words with one sound and two spellings, such as *sea* and *see*. Only the meaning tells which spelling fits, so the voice reads a sentence with a gap.
+_Avoid_: Homophones, sound-alikes (in text a person reads)
+
 **Rule breaker**:
 A word that breaks a pattern's rule: it has the letters but not the sound, such as *come* with magic e, or it does without the letters, such as *ran* with -ed. A lesson that went well shows a few, and asks nothing about them.
 _Avoid_: Exception, irregular word

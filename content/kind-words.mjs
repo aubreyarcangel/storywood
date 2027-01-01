@@ -57,6 +57,9 @@ const leftOut = {
   'a person, and only animals live here': `
     boy girl man men woman women mom dad lady gentleman child children clown cowboy cowgirl fairy gnome knight nurse
     snowman policeman fireman mailman mermaid pirate elf santa church chief`,
+  // Plain words, but some can bring slavery to mind, so they are left out as a doubt.
+  'a reminder of slavery': `
+    cotton plantation passage pyramid slave slavery auction`,
   // Agreed the same day: no meat, and nobody eats or catches a fish.
   meat: `
     ham bacon beef pork steak meat meatball sausage hamburger burger hotdog salami pepperoni fishing fisherman`,
@@ -99,7 +102,7 @@ const rude = unscramble(`
  * docs/content-review.md asks a reader to look for those.
  */
 const group = unscramble(`
-  puvax puvaxl puvaxf fcbbx fcbbxl tlc tlccrq tlcfl tlcfvrf tvc ubaxl ubaxvr ubaxvrf lvq tvzc tvzcl genaal vawha
+  trfgncb puvax puvaxl puvaxf fcbbx fcbbxl tlc tlccrq tlcfl tlcfvrf tvc ubaxl ubaxvr ubaxvrf lvq tvzc tvzcl genaal vawha
   erqfxva rfxvzb fnintr fynir fynirel zvqtrg fnzob snttbg znzzl qnexl qnexvr pbbyvr cvxrl jrgonpx uvyyovyyl erqarpx
   ubob orttne crnfnag urngura cntna bevragny wvtnobb wvttnobb cvpxnavaal unysoerrq fvffl fvffvrf cnafl unt pebar
   fcvafgre jrapu uhffl gbzobl tveyl obffl ubhfrjvsr areq areql ghool puhool fxvaal trrmre pevccyr pevccyrq
@@ -246,7 +249,7 @@ export function builtWithSpare(spare, tiles) {
 
 /** The words above that must not be there to find in any order, moved along in the same way. A few are everyday words that are also slurs. */
 export const worst = unscramble(`
-  arteb avttre avttn avt fcvp qntb tbbx cnxv puvax pbba xvxr wnc snt snttbg qlxr qvxr ubzb yrfob gneq ergneq genaal tlcfl
+  trfgncb arteb avttre avttn avt fcvp qntb tbbx cnxv puvax pbba xvxr wnc snt snttbg qlxr qvxr ubzb yrfob gneq ergneq genaal tlcfl
   encr encvfg cravf nahf nany frzra fcrez phz pbpx phag qvpx pyvg cevpx chffl gjng gvg jnax cbea fyhg juber frk fuvg fung
   cvff shpx nff penc qnza ovgpu onfgneq zrgu urebva pbpnvar
   avc avcf jbt jbtf uror urro ulzvr tvzc nob nobf zbat yrm fuvgr nefr gubg
@@ -287,8 +290,8 @@ const notInTiles = [
     .flat().flatMap((word) => [word, `${word}s`]),
 ].filter((word) => word.length > 2);
 
-/** Gone from every tray, the word's own letters included: the owner's wish for the first, and *section*, *station* and *computer* build the others. */
-const never = unscramble('qvpx vaprfg gnvag gnvagf erpghz');
+/** Gone from every tray, the word's own letters included: the owner's wish for the first, and *postage*, *section*, *station* and *computer* build the others. */
+const never = unscramble('trfgncb qvpx vaprfg gnvag gnvagf erpghz');
 
 /** A word nobody should find in a tray, if the tiles for a spelling word plainly build it: with the spare one in it, and two tiles or fewer left over. */
 export function plainlyBuilt(spare, tiles) {
