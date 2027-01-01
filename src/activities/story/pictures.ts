@@ -44,12 +44,15 @@ const STAND_INS: Record<string, string> = {
   bug: '🐞',
   bunnies: '🐇',
   bus: '🚌',
+  bulldog: '🐶',
+  bullfrog: '🐸',
   bush: '🌿',
   cake: '🎂',
   camel: '🐫',
   candle: '🕯️',
   candy: '🍬',
   cat: '🐱',
+  centipede: '🐛',
   chair: '🪑',
   chameleon: '🦎',
   coat: '🧥',
@@ -58,6 +61,7 @@ const STAND_INS: Record<string, string> = {
   crab: '🦀',
   crow: '🐦‍⬛',
   cub: '🐻',
+  curtain: '🪟',
   cup: '🥤',
   deer: '🦌',
   dish: '🍽️',
@@ -187,6 +191,7 @@ const STAND_INS: Record<string, string> = {
   wagon: '🛒',
   wreath: '🌿',
   wrench: '🔧',
+  yak: '🐂',
 }
 
 export const pictureNames = Object.keys(STAND_INS)

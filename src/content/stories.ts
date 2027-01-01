@@ -11,6 +11,7 @@ import judgeHedgehog from '../../content/stories/judge-hedgehog.json'
 import noKnocking from '../../content/stories/no-knocking.json'
 import pigAndTheWind from '../../content/stories/pig-and-the-wind.json'
 import shadowsOnTheTent from '../../content/stories/shadows-on-the-tent.json'
+import pushOrPull from '../../content/stories/push-or-pull.json'
 import snailMail from '../../content/stories/snail-mail.json'
 import snakeAtTheShop from '../../content/stories/snake-at-the-shop.json'
 import theActionVideo from '../../content/stories/the-action-video.json'
@@ -86,6 +87,7 @@ export const allStories = [
   theSlowRace,
   bringYourBestRoll,
   theActionVideo,
+  pushOrPull,
 ] as readonly Story[]
 
 /** What a child can see here: a story is shown only where every pattern it uses is. */
