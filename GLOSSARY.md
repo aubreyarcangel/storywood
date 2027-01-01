@@ -103,7 +103,7 @@ Making one word out of two by taking letters out, such as *isn't* from *is not*.
 _Avoid_: Contraction, short form
 
 **Two moves**:
-Making a longer word by changing the word first and then putting its ending on: *hop*, *hopp*, *hopping*. A word that takes its ending as it is, such as *jump*, is mixed in.
+Making a longer word by changing the word first and then putting its ending on: *hop*, *hopp*, *hopping*, or *hope*, *hop*, *hoping*. A word that takes its ending as it is, such as *jump*, is mixed in.
 
 **Split**:
 To find where a long word comes apart: between its two short words (*sun, set*), between its two beats (*rab, bit*), or between two vowels (*li, on*).
@@ -130,6 +130,10 @@ _Avoid_: Mix, review, mixed page
 **Read to someone**:
 Three of a lesson's words, shown large at its end for the child to read aloud to anyone. Nothing is marked or saved, unlike Read-to-me.
 _Avoid_: Show off, performance
+
+**True book**:
+A book in the treehouse that is all facts, each with its source, about a real animal. Its blue cover and label tell it from a story. Everything else about it works as in a story.
+_Avoid_: Nonfiction, real book
 
 **Read-to-me**:
 An optional moment before a story when the child fetches someone to read aloud to, who can mark how it went.

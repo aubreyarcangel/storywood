@@ -18,8 +18,18 @@
     { "text": "Beaver and her sister had dinner for ten, and for five flies. It was the happiest dinner ever!", "picture": "A long table outdoors in the evening light: two beavers, three bunnies, three puppies and two ponies eat together, with five tiny flies around one small plate" }
   ],
   "questions": [
-    { "ask": "Who was too small to make the tractor slower?", "answer": "flies", "wrong": ["ponies", "puppies", "bunnies"] },
     { "ask": "Who got down to help with a rope?", "answer": "ponies", "wrong": ["bunnies", "puppies", "flies"] },
     { "ask": "What did Beaver look under?", "answer": "tractor", "wrong": ["bed", "table", "boat"] }
-  ]
+  ],
+  "why": {
+    "ask": "Why did the tractor go slower and slower?",
+    "answer": "More and more pals got in.",
+    "wrong": ["It went up a big, big hill.", "The motor had stopped."],
+    "clue": {
+      "page": 7,
+      "line": "There were three bunnies!",
+      "wrong": ["No, the motor was humming.", "Beaver giggled and giggled."]
+    },
+    "because": "Three bunnies, three puppies and two ponies got in the wagon. That is a big load to pull! So the tractor went slower and slower."
+  }
 }

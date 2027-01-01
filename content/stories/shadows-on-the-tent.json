@@ -19,7 +19,17 @@
   ],
   "questions": [
     { "ask": "Who was inside the tent at the start?", "answer": "fox", "wrong": ["dog", "duck", "giraffe"] },
-    { "ask": "What shadow did Dog make?", "answer": "duck", "wrong": ["rabbit", "snail", "swan"] },
-    { "ask": "Who had popcorn for all of them?", "answer": "giraffe", "wrong": ["fox", "dog", "duck"] }
-  ]
+    { "ask": "What shadow did Dog make?", "answer": "duck", "wrong": ["rabbit", "snail", "swan"] }
+  ],
+  "why": {
+    "ask": "When the tall shadow came up, why did Dog and Duck clap for Fox?",
+    "answer": "It looked like one of his shadows.",
+    "wrong": ["He had popcorn for them.", "He let Giraffe in the tent."],
+    "clue": {
+      "page": 6,
+      "line": "He was making the shadows with his paws.",
+      "wrong": ["It was night, but it wasn't dark.", "A shadow came up on the tent."]
+    },
+    "because": "Fox made the other shadows with his paws. So Dog and Duck thought that he made the tall one too!"
+  }
 }

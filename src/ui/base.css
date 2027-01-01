@@ -23,6 +23,11 @@
   /* Letters on a dark color. Never a background. */
   --on-dark: #f6fafc;
   --ink: #152c25;
+  /* A true book's cover and its label, the only blue books. */
+  --true-book: #24506b;
+  --on-true-book: #f6fafc;
+  --true-mark: #9ed3ee;
+  --on-true-mark: #152c25;
   --lantern: #f5bb3d;
   /* Brighter, to stand out on grass. */
   --lantern-bright: #ffd34f;

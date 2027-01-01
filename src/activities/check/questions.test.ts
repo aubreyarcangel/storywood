@@ -20,7 +20,7 @@ it.each(allPatterns.map((p) => [p.id, p] as const))('asks a full check on %s, wi
 it('asks for one word that changes and one that does not, in every check', () => {
   const doubling = allPatterns.find(({ id }) => id === 'dbl')!
   const rounds = Array.from({ length: 20 }, (_, round) => checkQuestions(doubling, round).flatMap((question) => (question.kind === 'two moves' ? [question.move] : [])))
-  for (const [round, moves] of rounds.entries()) expect(moves.map(({ spare }) => !spare)).toEqual(round % 2 === 0 ? [true, false] : [false, true])
+  for (const [round, moves] of rounds.entries()) expect(moves.map(({ changes }) => changes)).toEqual(round % 2 === 0 ? [true, false] : [false, true])
   // Every word has its turn.
   expect(new Set(rounds.flat()).size).toBe(doubling.twoMoves!.words.length)
 })

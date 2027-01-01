@@ -15,10 +15,10 @@ judgement, chosen on 2026-12-23, and each is one constant that can be changed.
   is offered again the next day.
 - **Reading counts too.** Once a check is due, three different sentences, stories or mixes (below) stand in for it. Reading
   alone cannot make a pattern known. At least one real check must be passed, because a picture can be guessed.
-- A story is one reading when two of its three questions are right. The questions test understanding, so that shows only
+- A story is one reading when two of its three questions are right, or both in a story that also asks why. The questions test understanding, so that shows only
   that it was really read. If someone listened and marked it, the mark decides: smooth is worth a whole check, and help
   is worth nothing. A step the story had already completed stays, because nothing earned is taken away.
-- **Two or three questions missed after a story** bring its patterns back for practice, as two missed sentences do. See "Questions missed after a story" below.
+- **Two or three questions with pictures missed after a story** bring its patterns back for practice, as two missed sentences do. See "Questions missed after a story" below.
 - Looking at a book from the shelf is not a reading, so nothing is saved and the pointer does not move on. When the pointer asks for a story to be read again, and none has been
   read that day, a book from the shelf opens to be read first, with its pictures at the end. Without that the pointer would wait there all day. **Read without pictures** starts one, or goes on
   with one left partway. One that has come to its pictures goes on there when the book is opened.
@@ -67,11 +67,13 @@ design judgement.
   on the way does not matter. Words only tapped are not kept, and neither are tricky words learned as such, which come back in their own way. *Go* and *no* are kept when the lesson on open vowels asks for them.
 - It decides nothing about what is known, and nothing takes a word away. A word that leaves the lessons stays saved and does not show.
 - A pattern's words are all those it asks a child to make (`made-words.ts`). Two patterns can share a word, such as *cat* in short a and in *c or k*, and then making it
-  once counts in both. So no count changes when another pattern is added. The treehouse's total counts each word once.
+  once counts in both. So no count changes when another pattern is added. A word made in two moves that does not change belongs to the pattern it comes from, or
+  to the one that asks for it where no pattern has it. The treehouse's total counts each word once.
 - A page shows once the child has met its pattern and made a word of it.
 - **A sitting asks for new words first,** as in Spell Book: the two chains with the most words not made yet, then four words to spell, new ones first.
   `plan.test.ts` holds that every pattern can be filled this way. A sitting that stopped partway keeps its chains.
-  A pattern with words made in two moves has those in place of the chains: two that change, new ones first, and two that do not. A place saved with
+  A pattern with words made in two moves has those in place of the chains: two that change, new ones first, and two that do not. Where some lose a letter
+  and some take one in, as in *baker* and *runner*, the two that change are one of each, even if only one is new. A place saved with
   one of these does not fit the other, so after an update that switches them the child goes on from just after the lesson.
 - Some words would read badly side by side, or one under the other. The book has four words in a row, or two on a narrow screen, so that it can
   keep them apart in both (`inKindOrder`). It takes the pairs from the list the reading sheets use and `apart` in `content/word-book-lines.json`.
@@ -94,6 +96,11 @@ The owner asked for this on 2026-12-31. Before it, a child who missed every ques
   needs help with none.
 - **The listener's mark decides.** Smooth ends the practice the story brought back (`broughtBack` on the story), because the child read the words. The last mark tapped is the one that counts.
 - Nothing earned is taken away, the story stays on the shelf, and the child sees nothing about it but where the arrow points. A grown-up sees the patterns under *Good to practice*.
+
+**A story that asks why** has two questions with pictures in place of three (`why` in its file). Then:
+
+- Both missed bring practice, as above. One missed is half of them, too little to go on, so it adds no reading and costs nothing. Where there are three, one miss still leaves a good reading.
+- *Why* and its clue are not reported at all. A miss there shows that a child did not work something out, not that they could not read a word.
 
 **Its limit:** the questions test understanding. A child who reads every word and does not follow the story gets practice of sounds as well, unless someone listens and marks it. Two lessons at a time is the most that costs. No study
 tested this: it is design judgement.

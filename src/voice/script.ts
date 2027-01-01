@@ -15,7 +15,7 @@ import { allAloud, aloudLines } from '../content/letter-aloud'
 import { isLive } from '../content/optional'
 import { readToLines, wordsToReadTo } from '../content/read-to-someone'
 import { allStories, lines as storyLines } from '../content/stories'
-import { wordsIn } from '../content/story'
+import { type WhyQuestion, wordsIn } from '../content/story'
 import { allTrickyWordPractice } from '../content/tricky-word-practice'
 import type { Pattern, Sentence, Word } from '../content/types'
 import { writingSays } from '../content/writing'
@@ -77,7 +77,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
     }),
     ...(twoMoves
       ? [
-          ...[twoMoves.first, ...(twoMoves.stays ? [twoMoves.stays] : []), ...(twoMoves.shown ? [twoMoves.shown.put] : [])].map(sayLine),
+          ...[...twoMoves.words.map(({ first }) => first), ...twoMoves.words.flatMap(({ whyEnding }) => whyEnding ?? []), ...(twoMoves.stays ? [twoMoves.stays] : []), ...(twoMoves.shown ? [twoMoves.shown.put] : []), ...(twoMoves.makes ?? []).map(({ put }) => put)].map(sayLine),
           ...twoMoves.words.flatMap(({ word }) => [about('chainAsk')(word), about('yes')(word)]),
           ...twoMoves.words.flatMap(({ from, word }) => [from, word]).flatMap(wordAndSounds),
         ]
@@ -128,7 +128,7 @@ function saidIn({ patterns, sentences, stories, pieces }: Content): Speech[] {
       ...sentence.trickyWords.flatMap(({ word }) => trickyAgain(word.text)),
     ]),
     ...stories.flatMap((story) => [
-      ...[story.title, ...story.pages.map(({ text }) => text), ...story.questions.map(({ ask }) => ask)].map(sayLine),
+      ...[story.title, ...(story.trueLine ? [story.trueLine] : []), ...story.pages.map(({ text }) => text), ...story.questions.map(({ ask }) => ask), ...(story.why ? saidInWhy(story.why) : [])].map(sayLine),
       ...wordsIn(story).flatMap((text) => wordAndSounds(spelled(text))),
       ...story.trickyWords.flatMap((text) => [sayLine(trickyWord(text).line), ...trickyAgain(text)]),
     ]),
@@ -144,6 +144,8 @@ const saidInBook = (book: ChapterBook): Speech[] => [
   ...book.chapters.flatMap(({ title, pictures, questions }) => [title, ...pictures.map(({ line }) => line), ...questions.map(({ ask }) => ask), ...answersInWords(questions)]).map(sayLine),
   ...wordsInBook(book).flatMap((text) => wordAndSounds(spelled(text))),
 ]
+
+const saidInWhy = ({ ask, answer, wrong, clue, because }: WhyQuestion): string[] => [ask, answer, ...wrong, clue.line, ...clue.wrong, because]
 
 /** Everything a child can hear in a lesson on two letters. */
 function saidInLetters({ letters, lookBack, find, firsts, makes, read }: LetterLesson): Speech[] {
@@ -186,8 +188,8 @@ const shared = (): Speech[] => [
   ...[
     ...Object.values(checkLines),
     ...(mixLines ? [mixLines.begin] : []),
-    // Nothing reads out the button "Read without pictures", so it has no recording.
-    ...Object.entries(storyLines).filter(([name, text]) => !['approval', 'withoutPictures'].includes(name) && !text.includes('{')).map(([, text]) => text),
+    // Nothing reads out the button "Read without pictures" or the label "True book", so they have no recording.
+    ...Object.entries(storyLines).filter(([name, text]) => !['approval', 'withoutPictures', 'trueBook'].includes(name) && !text.includes('{')).map(([, text]) => text),
     ...Object.values(sentenceLines),
     ...writingSays,
     ...Object.values(buildLines),

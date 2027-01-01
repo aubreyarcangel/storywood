@@ -11,8 +11,8 @@ export interface Turn {
   says: readonly Speech[]
 }
 
-/** What the child makes in the lesson. Where words are made in two moves, the last one is a word that does not change, so that one is seen before it is asked. */
-export const makesIn = ({ teaching, twoMoves }: Pattern): readonly Make[] => (teaching ? [...teaching.makes, ...(twoMoves?.shown ? [twoMoves.shown] : [])] : [])
+/** What the child makes in the lesson. Where words are made in two moves, the last one is of the kind the others leave out, so that a word that changes and one that does not are both seen before they are asked. */
+export const makesIn = ({ teaching, twoMoves }: Pattern): readonly Make[] => (teaching ? [...(twoMoves?.makes ?? teaching.makes), ...(twoMoves?.shown ? [twoMoves.shown] : [])] : [])
 
 /** *hop*, put the e in, *hope* and the rule, take it off, *hop*, put it back, *hope*. The rule comes once, after the first word made.
  *  A word made in two moves stays made, so that the lesson does not get longer. */

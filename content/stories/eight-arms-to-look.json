@@ -19,7 +19,17 @@
   ],
   "questions": [
     { "ask": "Where did Octopus sit to think?", "answer": "bench", "wrong": ["sleigh", "anchor", "orchid"] },
-    { "ask": "Who has eight arms?", "answer": "octopus", "wrong": ["chameleon", "frog", "snail"] },
-    { "ask": "Where did Octopus hide?", "answer": "tree", "wrong": ["sleigh", "bench", "anchor"] }
-  ]
+    { "ask": "Who has eight arms?", "answer": "octopus", "wrong": ["chameleon", "frog", "snail"] }
+  ],
+  "why": {
+    "ask": "Why didn't Octopus see Chameleon on the bench?",
+    "answer": "He looked just like the bench.",
+    "wrong": ["He went home after school.", "He hid behind a thin tree."],
+    "clue": {
+      "page": 7,
+      "line": "And when he laughs, he can't stay green.",
+      "wrong": ["After school, they like to play hide-and-seek.", "But it's hard to hide eight arms!"]
+    },
+    "because": "When Chameleon laughs, he can't stay green. So he was green before, and the bench was green too! He looked just like the bench."
+  }
 }
