@@ -191,6 +191,30 @@
     "width": 469,
     "height": 290
   },
+  "flour": {
+    "width": 847,
+    "height": 950
+  },
+  "flower": {
+    "width": 467,
+    "height": 790
+  },
+  "bulldog": {
+    "width": 332,
+    "height": 441
+  },
+  "bullfrog": {
+    "width": 408,
+    "height": 421
+  },
+  "centipede": {
+    "width": 486,
+    "height": 316
+  },
+  "curtain": {
+    "width": 396,
+    "height": 392
+  },
   "octopus": {
     "width": 522,
     "height": 499
@@ -202,6 +226,10 @@
   "polar-bear": {
     "width": 475,
     "height": 577
+  },
+  "rhino": {
+    "width": 379,
+    "height": 441
   },
   "sloth": {
     "width": 421,
@@ -270,6 +298,10 @@
   "crow": {
     "width": 511,
     "height": 613
+  },
+  "yak": {
+    "width": 486,
+    "height": 619
   },
   "rat": {
     "width": 293,

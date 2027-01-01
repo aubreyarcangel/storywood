@@ -27,6 +27,7 @@ not check. `npm run check` catches part of this and proves none of it.
    Look at each one at four times its size: hands, feet, clothes, faces, stray marks, and what it suggests about anyone. A dark, short face under a hat
    or hair can read as a person, so what makes it that animal, such as its antlers or its long muzzle, shows clearly at a child's size. An
    animal doing a chore stands up: a dark brown moose was once drawn on its knees, scrubbing a floor. Whoever sleeps in a car is parked on grass, not on a road. Read picture notes too: write *round*, not *fat*.
+   Juice has no froth on top, which looks like beer, and a red scarf has no green bush or plant right beside it, which looks like a holiday.
    Look along every instrument and tool from end to end, and compare it with the same thing on the other pages: a violin has its neck and pegs, and a horn has one clean tube from mouth to bell.
    Look at every hand, paw, hoof and tail: a donkey was once drawn with fists in place of hooves, and with two tails. Count legs, ears and tails, because a made picture can have one too many. Feet touch the ground, nothing covers a face or runs across a mouth
    (grass fed to a sheep from both sides once looked like a tie over it), no mouth turns down, and a belly
@@ -50,6 +51,11 @@ not check. `npm run check` catches part of this and proves none of it.
 6. **The story holds together.** Each picture shows what its words claim, above all the last line, where the joke is: a straw hawk had no grin on
    the page that says it has one. What is there at the end is there on every earlier page that shows the same thing.
    Lay all ten pages side by side: count the stack, the boxes or the photos on each, and check that a rug keeps its color.
+   The page that explains a mix-up says both halves of it: what was said, and what was heard. A joke about two words that sound the same also works when the page is read aloud.
+   Food is never in the shape of an animal, wrong answers included.
+   The pictures of the wrong answers show nothing the story mixes up: paper with a flower drawn on it is no fair wrong answer where *flour* is the right one.
+   Where the words turn on a size, measure it: someone small enough to go under a door is drawn smaller than the gap. Two who push each have both paws on the door. A tool stays where the last page left it, and an open doorway shows the outdoors, not a wall.
+   Nothing an adult could take for smuggling or drugs: no bag of white powder dropped, flown in or handed over in secret. Flour comes in a closed, labeled sack from a store, and stays away from noses.
    Counts add up, a character is never *it*, and the child has just read the words that answer each question.
    **A question that asks why** (`why` in a story's file) is the one kind whose answer the story does not say. Check that:
    - the clue is in the words, because the pictures come later, and no page states the answer
