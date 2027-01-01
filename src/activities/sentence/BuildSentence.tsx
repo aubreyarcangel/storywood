@@ -18,9 +18,14 @@ import { SillyButton } from './SillyButton'
 /** Long enough to see which words wobble before they go back. */
 const WRONG_SHOWS_MS = 1100
 
-/** About how wide the board is with every word on it, in widths of its letters' size: as `sentence.css` draws a place, the gap after it and the edges. */
-const boardWidth = ({ text }: Sentence) =>
-  text.slice(0, -1).split(' ').reduce((wide, word) => wide + Math.max(2.6, word.length * 0.58 + 0.6) + 0.25, 1.4)
+/** About how wide the board is with every word on it, in widths of its letters' size: as `sentence.css` draws a place, the gap after it and the edges.
+ *  The extra word may lie in the place of any other, so it counts in place of the narrowest. */
+function boardWidth({ text }: Sentence, { to }: ExtraWord) {
+  const place = (word: string) => Math.max(2.6, word.length * 0.58 + 0.6)
+  const places = text.slice(0, -1).split(' ').map(place)
+  const narrowest = Math.min(...places)
+  return places.reduce((wide, one) => wide + one + 0.25, 1.4) + Math.max(0, place(to) - narrowest)
+}
 
 interface Props {
   sentence: Sentence
@@ -63,7 +68,7 @@ export function BuildSentence({ sentence, extra, onAnswer, onNext, onSilly }: Pr
   const hinted = shownTile(build)
   const right = rightSoFar(build)
   return (
-    <div className={`build-sentence is-${phase}`} style={{ '--board-width': boardWidth(sentence) } as CSSProperties}>
+    <div className={`build-sentence is-${phase}`} style={{ '--board-width': boardWidth(sentence, extra) } as CSSProperties}>
       <div className="picture build-picture" onErrorCapture={() => setFailed(true)}>
         <ScenePicture picture={sentence.picture} standIn={failed} />
       </div>

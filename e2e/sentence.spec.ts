@@ -334,19 +334,41 @@ test('the first tap after a word is dragged with a finger counts', async ({ page
   await expect(page.locator('.placed-word')).toHaveText(['unlocked', 'chest'])
 })
 
+test('a word can be chosen with a keyboard after a finger dragged it and let go beside the board', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Only in this engine can a test move a finger')
+  await giveVoice(page)
+  await openChest(page)
+  const word = tile(page, 'unlocked')
+  const { x, y, width, height } = (await word.boundingBox())!
+  const finger = await page.context().newCDPSession(page)
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', by?: number) =>
+    finger.send('Input.dispatchTouchEvent', { type, touchPoints: by === undefined ? [] : [{ x: x + width / 2 + by, y: y + height / 2 }] })
+  await touch('touchStart', 0)
+  for (const by of [10, 20, 30]) await touch('touchMove', by)
+  await expect(word).toHaveAttribute('data-dragging', 'true')
+  await touch('touchEnd')
+  await expect(word).not.toHaveAttribute('data-dragging')
+  await word.press('Enter')
+  await expect(page.locator('.placed-word')).toHaveText(['unlocked'])
+})
+
 test('a long sentence and what is under it stay on an iPad when every word is on the board', async ({ page }) => {
   await giveVoice(page)
   const board = page.locator('.word-board')
-  for (const size of [{ width: 1080, height: 810 }, { width: 1180, height: 820 }, { width: 1024, height: 768 }]) {
+  for (const size of [{ width: 1080, height: 810 }, { width: 1180, height: 820 }, { width: 1024, height: 768 }, { width: 1024, height: 672 }]) {
     await page.setViewportSize(size)
     await page.goto('about:blank')
     await openChest(page)
-    // All on it at once, as for a moment after a wrong order. Only their sizes matter here.
-    await board.evaluate((el) => {
-      for (const [i, word] of 'The unlocked chest is in the cave'.split(' ').entries()) el.children[i]!.replaceWith(Object.assign(document.createElement('button'), { className: 'placed-word reading', textContent: word }))
-    })
-    const rows = await board.locator('.placed-word').evaluateAll((words) => new Set(words.map((one) => Math.round(one.getBoundingClientRect().top))).size)
-    expect(rows, `rows at ${size.width}`).toBe(1)
+    const own = 'The unlocked chest is in the cave'.split(' ')
+    const extra = (await page.locator('.word-tray .tile').allTextContents()).find((word) => !own.includes(word))!
+    // All on it at once, as for a moment after a wrong order, and then with the extra word in the place of a short one. Only their sizes matter here.
+    for (const words of [own, own.map((word) => (word === 'is' ? extra : word))]) {
+      await board.evaluate((el, words) => {
+        for (const [i, word] of words.entries()) el.children[i]!.replaceWith(Object.assign(document.createElement('button'), { className: 'placed-word reading', textContent: word }))
+      }, words)
+      const rows = await board.locator('.placed-word').evaluateAll((words) => new Set(words.map((one) => Math.round(one.getBoundingClientRect().top))).size)
+      expect(rows, `rows for "${words.join(' ')}" at ${size.width}`).toBe(1)
+    }
     const silly = (await page.getByRole('button', { name: 'Make a silly sentence' }).boundingBox())!
     expect(silly.y + silly.height, `at ${size.width}`).toBeLessThanOrEqual(size.height)
   }

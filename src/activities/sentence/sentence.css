@@ -437,6 +437,13 @@
   }
 }
 
+/* With the browser's bars in sight, what is under the words fits only if the picture is a little smaller. */
+@media (min-width: 60rem) and (min-height: 30.01rem) and (max-height: 44rem) and (orientation: landscape) {
+  .build-picture {
+    --wide: 29vh;
+  }
+}
+
 /* A small phone has room for all the words only under a smaller picture. */
 @media (max-height: 38rem) and (orientation: portrait) {
   .build-picture {

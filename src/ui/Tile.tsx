@@ -105,6 +105,8 @@ export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced =
     const held = from.current
     from.current = null
     if (!held || !dragged.current) return
+    // A mouse clicks as it lets go, and that click is part of the drag. A finger does not, and then a key or a screen reader may press next.
+    setTimeout(() => (dragged.current = false))
     // Where the finger lifted, not where the tile was last drawn: after a fast drag that can be a move behind.
     const finger = { x: event.clientX, y: event.clientY }
     const moved = { x: held.offset.x + finger.x - held.finger.x, y: held.offset.y + finger.y - held.finger.y }
