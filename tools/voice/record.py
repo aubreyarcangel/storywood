@@ -12,7 +12,7 @@ import onnxruntime
 from kokoro_onnx import Kokoro
 from misaki import en, espeak
 
-from smooth import AHEAD, LEAD, PAUSE, SETTINGS, TimedKokoro, sound_out
+from smooth import AHEAD, LEAD, PAUSE, SETTINGS, STEP, TimedKokoro, sound_out
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
@@ -231,6 +231,45 @@ def mp3(audio):
     return bytes(encoder.encode((audio.clip(-1, 1) * 32767).astype('<i2').tobytes()) + encoder.flush())
 
 
+class WithVowelOf:
+    """Says *gym* with the vowel of *hib*. Before an m, this voice's short i drifts to a short e, and the owner heard *gyms* as "gems".
+    So the phrase is said twice, the second time with `other` in place of `word`, and the vowel of the second goes into the first."""
+
+    def __init__(self, timed, other, word='ʤˈɪm'):
+        self.timed, self.word, self.other = timed, word, other
+
+    def voice_starts(self, audio, near):
+        at, end = near - RATE // 25, near + RATE // 10
+        while at < end and not (pitched(audio[at:at + RATE // 50]) and np.sqrt((audio[at:at + RATE // 50] ** 2).mean()) > 0.05):
+            at += STEP
+        return at + 2 * STEP
+
+    def say(self, phonemes, speed):
+        """As `TimedKokoro.say` does."""
+        if phonemes.count(self.word) != 1:
+            raise ValueError(f'{phonemes} has to have {self.word} once')
+        audio, places = self.timed.say(phonemes, speed)
+        donor, donor_places = self.timed.say(phonemes.replace(self.word, self.other), speed)
+        first = phonemes.index(self.word)
+        vowel, after = first + 2, first + 3
+        begin, end = self.voice_starts(audio, int(places[first + 1]) - AHEAD), int(places[after]) - AHEAD
+        # It stops a little early, before the lips close for the b.
+        from_, to = self.voice_starts(donor, int(donor_places[vowel]) - AHEAD), int(donor_places[after]) - AHEAD - RATE * 15 // 1000
+        if begin >= end or from_ >= to:
+            raise ValueError(f'no vowel found in {phonemes}')
+        borrowed = donor[from_ - STEP:to + STEP] * np.sqrt((audio[begin:end] ** 2).mean() / (donor[from_:to] ** 2).mean())
+        joined = self.join(self.join(audio[:begin + STEP], borrowed), audio[end - STEP:])
+        places = places.copy()
+        places[after:] += len(joined) - len(audio)
+        return joined, places
+
+    @staticmethod
+    def join(one, two):
+        lap = 2 * STEP
+        rise = np.linspace(0, 1, lap)
+        return np.concatenate([one[:-lap], one[-lap:] * (1 - rise) + two[:lap] * rise, two[lap:]])
+
+
 class Speaker:
     def __init__(self, models):
         models.mkdir(parents=True, exist_ok=True)
@@ -246,7 +285,9 @@ class Speaker:
 
     def smooth(self, text):
         """A word sounded out in one stretch, and when each of its sounds starts, in milliseconds."""
-        said, starts = sound_out(self.timed, text.split('-'), **self.pronounce['smooth'].get(text, {}))
+        take = dict(self.pronounce['smooth'].get(text, {}))
+        voice = WithVowelOf(self.timed, take.pop('vowel_of')) if 'vowel_of' in take else self.timed
+        said, starts = sound_out(voice, text.split('-'), **take)
         said = np.concatenate([tidy(said), np.zeros(int(PAUSE * RATE), dtype=np.float32)])
         return said, [round(start * 1000 / RATE) + MP3_LATE for start in starts]
 
@@ -315,6 +356,8 @@ class Speaker:
         if isinstance(take, str):
             # "after yes 0.8": at that speed. The longest silence can be inside a word, before the k of "hook".
             return self.after_yes(phonemes, float(take.removeprefix('after yes ')), after_first_pause)
+        if isinstance(take, dict) and 'vowel_of' in take:
+            return self.with_vowel_of(phonemes, **take)
         if isinstance(take, dict):
             return self.out_of_sentence(phonemes, **take)
         for speed in [take] if take else WORD_SPEEDS:
@@ -323,6 +366,10 @@ class Speaker:
                 return audio
         print('No clean start:', phonemes)
         return audio
+
+    def with_vowel_of(self, phonemes, vowel_of, speed):
+        audio, places = WithVowelOf(self.timed, vowel_of).say(LEAD + phonemes, speed)
+        return audio[int(places[len(LEAD)]) - AHEAD - 2 * STEP:].astype(np.float32)
 
     def out_of_sentence(self, phonemes, ends, speed, early=0):
         """A word cut from the end of the sentence `ends`, for one that sounds like a robot on its own, as *age* did. `early` is how many

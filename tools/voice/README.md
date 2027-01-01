@@ -46,6 +46,8 @@ The first run downloads the model (about 340 MB).
   such a word another speed, or `"after yes"`: it is said after "Yes.", and only the word is kept. `"after yes 0.8"` is at that speed,
   for a word that loses its start the first way ("hook" as "k"), and keeps all of a word with a silence inside it, such as *quick*.
   `{"ends": "The word is age.", "speed": 0.8}` cuts the word from the end of that sentence, for one that sounds like a robot alone.
+  `{"vowel_of": "hˈɪb", "speed": 0.9}` gives *gym* the vowel of *hib*, for a short i that drifts to a short e before an m. It works in `smooth` too,
+  beside its other settings.
   `"early": 0.04` cuts that many seconds sooner, for a word that loses its first sound (the k of *keys*).
 - **Beats** are the parts of a long word that are not words themselves, such as the "rab" of *rabbit*. Each is made from its sounds, so it
   needs no entry in `pronounce.json`. `takes` and `words` can still name one, as `beat/r-a-b`.
@@ -75,7 +77,7 @@ The first run downloads the model (about 340 MB).
      *Cook* was right to the first and rude to the second.
      Being heard right is not enough: keep the word's own vowel (the oo of *book* is `ʊ`, never `u`), and play a take that was hard
      to get to a person. Listen hardest to a short e and a short u, which can drift toward the a of *hat* and the o of *hot*:
-     *jet* was heard as "jat" and *hut* as "hot", and the owner heard them that way too. A word that starts with a held *uh* can split in two:
+     *gyms* was heard as "gems", *jet* was heard as "jat" and *hut* as "hot", and the owner heard them that way too. A word that starts with a held *uh* can split in two:
      *other* was heard as "ah, there", so its stretch is said slowly and not held.
   4. A lone sound that changed: check it as above, and look at where it was cut. An f and a th once came from the s of "Yes."
      Software cannot hear that a sound is robotic, so play it to a person, twice in a row and then in a word.
