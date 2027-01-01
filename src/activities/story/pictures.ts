@@ -29,6 +29,10 @@ export const pictureOfPage = (story: Story, page: number): string | undefined =>
 /** The small copy of a story's first page, for the shelf, where every finished story shows at once. */
 export const coverOf = (story: Story): string | undefined => files[`./pictures/${story.id}-1-small.webp`] ?? pictureOfPage(story, 0)
 
+/** Stories whose first page has the face at the right edge, where the shelf's crop to the middle would cut it off. */
+const FACE_AT_RIGHT = new Set(['a-snail-has-one-foot'])
+export const faceIsAtRight = ({ id }: Story): boolean => FACE_AT_RIGHT.has(id)
+
 /* Stand-ins for things whose picture is not made yet. They exist so the activity can be played, and are never final. */
 const STAND_INS: Record<string, string> = {
   anchor: '⚓',

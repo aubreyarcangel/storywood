@@ -681,11 +681,12 @@ test('why and its clue fit for every story that asks why, however long their lin
   }
 })
 
+// `face` is where the face and all that stands out from it lie on the first page, from its left edge to its right as shares of the width.
 const trueBooks = [
-  { title: 'What Can a Trunk Do?', trueLine: 'All of this is true. Real elephants do it!', answers: ['sun', 'lake', 'elephant-trunk'] },
-  { title: 'A Snail Has One Foot', trueLine: 'All of this is true. Real land snails are like this!', answers: ['leaf', 'snail-shell', 'rain'] },
+  { title: 'What Can a Trunk Do?', trueLine: 'All of this is true. Real elephants do it!', answers: ['sun', 'lake', 'elephant-trunk'], face: [0.17, 0.45] },
+  { title: 'A Snail Has One Foot', trueLine: 'All of this is true. Real land snails are like this!', answers: ['leaf', 'snail-shell', 'rain'], face: [0.68, 0.96] },
 ]
-for (const { title, trueLine, answers } of trueBooks) {
+for (const { title, trueLine, answers, face } of trueBooks) {
   test(`${title} is told from a story before it is opened, when it opens, and on the shelf`, async ({ page }) => {
     const voice = await giveVoice(page)
     await addChild(page, 'Ada')
@@ -724,6 +725,14 @@ for (const { title, trueLine, answers } of trueBooks) {
     await expect(read.getByText('True book')).toBeVisible()
     const [book, name, picture, label] = await Promise.all(['', '.shelf-title', '.shelf-cover', '.true-mark'].map((part) => (part ? read.locator(part) : read).boundingBox()))
     expect(name!.y + name!.height).toBeLessThanOrEqual(book!.y + book!.height)
+    // The shelf shows the middle of a picture, or as much of its right side as it needs, and never cuts a face off.
+    const shown = await read.locator('.shelf-cover').evaluate((cover: HTMLImageElement) => {
+      const wide = (cover.clientWidth / cover.clientHeight) * (cover.naturalHeight / cover.naturalWidth)
+      const from = (1 - Math.min(wide, 1)) * (parseFloat(getComputedStyle(cover).objectPosition) / 100)
+      return [from, from + Math.min(wide, 1)]
+    })
+    expect(shown[0]).toBeLessThanOrEqual(face[0]!)
+    expect(shown[1]).toBeGreaterThanOrEqual(face[1]!)
     // The animal's face is in the upper part of its picture.
     expect(label!.y).toBeGreaterThan(picture!.y + picture!.height * 0.6)
     await expectReadable(page)

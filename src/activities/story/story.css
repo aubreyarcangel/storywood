@@ -474,6 +474,9 @@
   border-radius: 0.4rem;
   object-fit: cover;
 }
+.shelf-cover.is-face-right {
+  object-position: 95% 50%;
+}
 
 @media (max-width: 46rem) {
   /* "To the treehouse" fits on one line beside Back. */

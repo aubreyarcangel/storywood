@@ -12,7 +12,7 @@ import { gradesOn } from '../../wood/grades'
 import { arrange } from './arrange'
 import { MadePicture } from './MadePicture'
 import { TrueMark } from './TrueMark'
-import { coverOf, smallPictureOf, standIn, thingsOn } from './pictures'
+import { coverOf, faceIsAtRight, smallPictureOf, standIn, thingsOn } from './pictures'
 import './story.css'
 
 /** A book in chapters, as it stands among the stories. */
@@ -98,7 +98,7 @@ export function Treehouse({ stories, books, finished, toRead, isReady, grades, o
             </button>
           ) : (
             <button key={story.id} type="button" className={`shelf-book is-read${story.trueLine ? ' is-true' : ''}`} onClick={() => onOpen(story)}>
-              <MadePicture className="shelf-cover" src={coverOf(story)} alt="">
+              <MadePicture className={`shelf-cover${faceIsAtRight(story) ? ' is-face-right' : ''}`} src={coverOf(story)} alt="">
                 <span className="shelf-picture" aria-hidden="true">
                   {story.pages.flatMap(thingsOn).slice(0, 2).map(standIn).join('')}
                 </span>
