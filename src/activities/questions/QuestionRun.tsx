@@ -5,6 +5,7 @@ import { StepsScreen } from '../../ui/StepsScreen'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { ChainQuestion } from './ChainQuestion'
+import { GapQuestion } from './GapQuestion'
 import { PairQuestion } from './PairQuestion'
 import { SpellingQuestion } from './SpellingQuestion'
 import { TwoMoveQuestion } from './TwoMoveQuestion'
@@ -72,6 +73,8 @@ function Ask({ question, pattern, onMade, ...calls }: PatternQuestion & Question
       return <ChainQuestion from={question.from} step={question.step} pattern={pattern} onSolved={() => onMade(question.step.word)} {...calls} />
     case 'two moves':
       return <TwoMoveQuestion move={question.move} content={question.content} onSolved={() => onMade(question.move.word)} {...calls} />
+    case 'gap':
+      return <GapQuestion pair={question.pair} asked={question.asked} hint={question.hint} lit={pattern} {...calls} />
     case 'spelling':
       return <SpellingQuestion spelling={question.spelling} pattern={pattern} onSolved={() => onMade(question.spelling.word)} {...calls} />
   }

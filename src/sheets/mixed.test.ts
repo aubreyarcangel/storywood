@@ -40,8 +40,8 @@ const ADDS_TO: Partial<Record<PatternId, readonly PatternId[]>> = {
   le: ['rabbit', 'tiger'],
 }
 
-/** `patternsIn` never finds the first, and leaves the second out where *er* was taught before. */
-const NOT_FOUND: readonly PatternId[] = ['c_or_k', 'er_end']
+/** `patternsIn` never finds the first or the last, which is about pairs of words and not a spelling, and leaves the second out where *er* was taught before. */
+const NOT_FOUND: readonly PatternId[] = ['c_or_k', 'er_end', 'same']
 
 /** Patterns that no sentence on their sheet practises, because four sentences cannot reach all six. */
 const NO_SENTENCE: Record<string, readonly PatternId[]> = {
@@ -64,7 +64,8 @@ describe.each(mixedSheets.map((mixed) => [mixed.id, mixed] as const))('the mixed
     for (const word of words) {
       expect(patternsOf(word), word).toHaveLength(1)
       const own = patternsOf(word)[0]!
-      const found = spellingsIn(word)
+      // Each of its patterns is asked as in its own lesson: *chef* was read long before the lesson on its ch, and does not count as ch anywhere else.
+      const found = [...new Set([...spellingsIn(word), ...its.map(({ id }) => id).filter((id) => patternsIn(word, id).includes(id))])]
       if (!NOT_FOUND.includes(own)) expect(found, word).toContain(own)
       // *Water* has the end of *letter* too.
       if (own !== 'er_end' && its.some(({ id }) => id === 'er_end')) expect(word).not.toMatch(/(?<!e)(er|ar)$|or$/)

@@ -26,7 +26,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
   const pairs = pattern.pairs.flatMap((pair) => [pair.word, pair.other])
   const made = pattern.chains.flatMap((chain) => chain.steps.map((step) => step.word))
   const spelled = pattern.spelling.map((spelling) => spelling.word)
-  const { teaching, splitting, twoMoves, squeezing } = pattern
+  const { teaching, splitting, twoMoves, squeezing, soundAlikes } = pattern
   const split = splitting?.words.map(({ word }) => word) ?? []
   const words = [
     pattern.example,
@@ -63,6 +63,12 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
         ]
       : []),
     ...(wordsToReadTo(pattern.id).length > 0 ? [sayLine(readToLines.ask)] : []),
+    ...(soundAlikes
+      ? [
+          ...[soundAlikes.begin, soundAlikes.hint].map(sayLine),
+          ...soundAlikes.pairs.flat().flatMap(({ word, means, sentence }) => [sayWord(word), sayLine(means), sayLine(sentence), about('yes')(word)]),
+        ]
+      : []),
     ...(squeezing ? [...squeezing.words.map(({ ask }) => ask), squeezing.hint].map(sayLine) : []),
     ...(splitting
       ? [

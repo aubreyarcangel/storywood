@@ -37,6 +37,8 @@ it('leaves people and meat out of every line, but not animals, their jobs and th
   expect(wrongWithLine('The pig is fishing for ham.')).toEqual(['fishing (meat)', 'ham (meat)'])
   expect(wrongWithLine('I am a hot dog!')).not.toEqual([])
   expect(wrongWithLine('The kid, the baker and the robot thank Goat and her daughter.')).toEqual([])
+  expect(wrongWithLine('A cotton coat, a passage, a pyramid and a plantation.')).toEqual(['cotton', 'passage', 'pyramid', 'plantation'].map((word) => `${word} (a reminder of slavery)`))
+  expect(wrongWithLine('The cottage, the voyage and the yardage.')).toEqual([])
   // A wrong tile may make one. It is a word that does not fit, and nothing unkind.
   expect(wrongWithTry('man', () => false)).toBeUndefined()
 })
@@ -108,6 +110,7 @@ it('the tiles of a spelling word do not plainly build one of the worst words', (
   expect(plainlyBuilt('m', [...'sectionm'])).toBeTruthy()
   expect(plainlyBuilt('m', [...'stationm'])).toBeTruthy()
   expect(plainlyBuilt('m', [...'computerm'])).toBeTruthy()
+  expect(plainlyBuilt('m', [...'postagem'])).toBeTruthy()
   // Found by a reader in long words, with more than two tiles left over: each was offered once.
   for (const [word, spare] of [['treasure', 'n'], ['picture', 'v'], ['active', 'g'], ['telescope', 'n'], ['telescope', 'f'], ['baking', 'o'], ['lunches', 'a']] as const) expect(plainlyBuilt(spare, [...word, spare]), word).toBeTruthy()
   // An apostrophe is not a tile left over.

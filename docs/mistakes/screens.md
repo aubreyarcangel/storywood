@@ -39,7 +39,7 @@ Read this before you change a screen, what a tap or drag does, or how fast the a
 | Sentences went on forever, though Word Magic stopped after ten | `sets.spec.ts`, screen 10 |
 | A child who had read everything got the same five sentences on every visit that day | `sets.spec.ts` |
 | Leaving a screen crashed the app, because an effect returned what `scrollTo` gives back | `sets.spec.ts` |
-| Seven long word tiles made a third row, below the screen of an iPad | `sentence.spec.ts` |
+| Seven long word tiles made a third row, below the screen of an iPad, and later eight did in one order out of twenty | `sentence.spec.ts` |
 | Trees hid the nests at the edges of a full clearing | `layout.test.ts` |
 | Hearing a question again in the middle of a word left its letters lit. It came back on another step, so now `useSoundOut` puts them out for every screen | `pattern.spec.ts`, `letters.spec.ts` |
 | The gold behind a letter stood out of the top of its card, because the pictures were taken after the voice had stopped | `letters.spec.ts` (while the voice is saying the word) |
@@ -123,6 +123,8 @@ Read this before you change a screen, what a tap or drag does, or how fast the a
 | In *My book*, six letter tiles ran off an iPad and a phone, because the tests wrote only words of three letters. Found by playing it | `e2e/writing.spec.ts`, "the longest words fit". A new screen with letters is tested with its longest word |
 | A new screen's styles also changed *Change* in silly sentences and the letter spaces in every lesson, which have the same classes. The first was found in the code review and fixed alone, and the second only in the last review, before it was live | `writing.test.ts`, "styles nothing outside its own screens", and screen 13 |
 | Page 9 of *Bring Your Best Roll* was one line too long, so the way to the next page was below the edge of an iPad. The words had been approved before anyone measured them. Found by the browser test | `e2e/ipad.spec.ts`, "under the longest page of every story". Run it on a story's words before they are shown to the owner |
+| On a phone on its side, Next was under the edge of the screen below two words that sound the same. Found by playing it | `sound-alikes.spec.ts`, "on a phone on its side" |
+| A double tap on a wrong word in a sentence with a gap counted as two misses, so the help meant for a second miss came at once. Found by playing it | `sound-alikes.spec.ts`, "a double tap is one miss" |
 | A line that explains the answer came in under a centered screen and moved the answers up, so the second tap of a double tap landed on another answer. Found before it went live | `e2e/story.spec.ts`, "a miss on why or its clue" |
 | A child who came back to a question already missed once heard a line about a page that was not open, and it cut the question off. Found by playing it, before it went live | `e2e/story.spec.ts`, "a miss on why or its clue" |
 | Once a letter and its ending could both wait for the voice, they lay on top of each other, and where the letter was not needed the praise for the ending cut off the reason. Found in the screen review, before it was live | `e2e/pattern.spec.ts`, "both count when they are put on while the voice is asking" and "takes the waiting ending back with it" |

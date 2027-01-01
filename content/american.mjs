@@ -7,7 +7,7 @@ const ARPABET = {
   a: 'AE', e: 'EH', i: 'IH', o: 'AA', u: 'AH', uh: 'AH', ay: 'EY', ee: 'IY', igh: 'AY', oh: 'OW', you: 'Y UW', oo: 'UW', uu: 'UH', ow: 'AW',
   oy: 'OY', aw: 'AO', ar: 'AA R', or: 'AO R', er: 'ER', air: 'EH R', eer: 'IH R', ul: 'AH L',
   b: 'B', k: 'K', d: 'D', f: 'F', g: 'G', h: 'HH', j: 'JH', l: 'L', m: 'M', n: 'N',
-  ng: 'NG', p: 'P', r: 'R', s: 'S', t: 'T', v: 'V', w: 'W', y: 'Y', z: 'Z', sh: 'SH', ch: 'CH', th: 'TH', dh: 'DH', zh: 'ZH', ks: 'K S', kw: 'K W', wu: 'W AH', shun: 'SH AH N', cher: 'CH ER', zhun: 'ZH AH N', zher: 'ZH ER',
+  ng: 'NG', p: 'P', r: 'R', s: 'S', t: 'T', v: 'V', w: 'W', y: 'Y', z: 'Z', sh: 'SH', ch: 'CH', th: 'TH', dh: 'DH', zh: 'ZH', ks: 'K S', kw: 'K W', wu: 'W AH', shun: 'SH AH N', cher: 'CH ER', zhun: 'ZH AH N', zher: 'ZH ER', ij: 'IH JH',
 };
 for (const sound of Object.keys(SOUNDS)) if (!ARPABET[sound]) throw new Error(`american.mjs does not know the sound "${sound}"`);
 
@@ -19,6 +19,8 @@ const VOICE = {
 
 /** Words the dictionary lacks, or has another way, with what an American dictionary says. Look a word up before adding it. */
 const LOOKED_UP = {
+  macaroon: 'M AE2 K AH0 R UW1 N', ourselves: 'AW2 R S EH1 L V Z',
+  concrete: 'K AA1 N K R IY2 T', gymnast: 'JH IH1 M N AE2 S T', gymnasts: 'JH IH1 M N AE2 S T S', macaroni: 'M AE2 K AH0 R OW1 N IY0', parachute: 'P AE1 R AH0 SH UW2 T', parachutes: 'P AE1 R AH0 SH UW2 T S', parakeet: 'P AE1 R AH0 K IY2 T', tricycle: 'T R AY1 S IH0 K AH0 L', emoji: 'IY0 M OW1 JH IY0', millipede: 'M IH1 L AH0 P IY2 D', millipedes: 'M IH1 L AH0 P IY2 D Z',
   "donkey's": 'D AO1 NG K IY0 Z', // Merriam-Webster
   "crab's": 'K R AE1 B Z', // Merriam-Webster
   "cub's": 'K AH1 B Z', // Merriam-Webster
@@ -31,6 +33,7 @@ const LOOKED_UP = {
   oink: 'OY1 NG K', // Merriam-Webster
   woof: 'W UH1 F', // Merriam-Webster gives the sound of book first, for a dog
   giraffe: 'JH AH0 R AE1 F', // CMUdict runs its first two sounds into one
+  garage: 'G AH0 R AA1 ZH', // and here
   around: 'AH0 R AW1 N D', // the same
   // Merriam-Webster has these sounds too. CMUdict lists another way first, or another word spelled the same.
   our: 'AW1 R',
@@ -50,8 +53,8 @@ const LOOKED_UP = {
 /** Said near the vowel of its word and not in it, because this voice then sounds right. Three listeners heard the first three as their words. */
 const TUNED = new Set(['met', 'step', 'send', 'to']); // A quick *to* inside a line is *tuh*.
 
-/** Merriam-Webster has these beside the first way: *owl* with a short uh before the l. The voice's first way is heard as *I'll*. */
-const ALSO_SAID = { owl: 'AW1 AH0 L' };
+/** Merriam-Webster has these beside the first way: *owl* with a short uh before the l, and no other vowel there. The voice's first way is heard as *I'll*. */
+const ALSO_SAID = { owl: 'AW AH L' };
 
 const bare = (sounds) => sounds.replace(/\d/g, '').split(' ');
 // Americans differ on the vowels of hot and dog, and many use one for both, so either counts.
@@ -121,7 +124,7 @@ function saidWrong(word, phonemes) {
   const sounds = [...phonemes.replace(/[ˈˌːʰ ]/g, '').replace('oʊ', 'O').replace('Oʊ', 'O').replace(/[ɜə]ɹ/g, 'R')]
     .map((one) => (one === 'R' ? 'ER' : (VOICE[one] ?? one.toUpperCase())));
   const ours = sounds.filter((sound, i) => sound !== sounds[i - 1]);
-  return matches(ours, american) || (ALSO_SAID[word] && matches(ours, ALSO_SAID[word])) ? [] : [`pronounce.json says ${word} as ${phonemes} (${ours.join(' ')}), and American English says ${american}`];
+  return matches(ours, american) || ALSO_SAID[word] === ours.join(' ') ? [] : [`pronounce.json says ${word} as ${phonemes} (${ours.join(' ')}), and American English says ${american}`];
 }
 
 /** Beats of a long word that are spelled like a whole word: the end of *lion* is not *on*. Only this exact pair, said this way, is let through. */

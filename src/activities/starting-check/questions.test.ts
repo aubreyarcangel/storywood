@@ -5,10 +5,13 @@ import { MOST_ABOUT_ONE_PATTERN } from '../../record'
 import { word } from '../../content/word'
 import { startingQuestion } from './questions'
 
+/** The check asks which word a child hears, so it passes over words that sound the same. */
+const patternsAsked = allPatterns.filter(({ soundAlikes }) => !soundAlikes)
+
 const questionsOn = (pattern: (typeof allPatterns)[number]) =>
   Array.from({ length: MOST_ABOUT_ONE_PATTERN }, (_, number) => startingQuestion(pattern, number))
 
-it.each(allPatterns.map((p) => [p.id, p] as const))('asks fair questions on %s', (_, pattern) => {
+it.each(patternsAsked.map((p) => [p.id, p] as const))('asks fair questions on %s', (_, pattern) => {
   const questions = questionsOn(pattern)
   for (const { word, choices } of questions) {
     expect(choices.length).toBeGreaterThanOrEqual(3)
@@ -22,7 +25,7 @@ it.each(allPatterns.map((p) => [p.id, p] as const))('asks fair questions on %s',
 })
 
 it('never asks for the same word twice', () => {
-  const asked = allPatterns.flatMap((pattern) => questionsOn(pattern).map(({ word }) => word.text))
+  const asked = patternsAsked.flatMap((pattern) => questionsOn(pattern).map(({ word }) => word.text))
   expect(asked.filter((word, i) => asked.indexOf(word) !== i)).toEqual([])
 })
 

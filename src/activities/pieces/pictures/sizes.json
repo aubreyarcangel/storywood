@@ -2060,7 +2060,7 @@
     "height": 339
   },
   "worm": {
-    "width": 318,
+    "width": 326,
     "height": 339
   },
   "gnat": {
@@ -2186,6 +2186,62 @@
   "lotion": {
     "width": 337,
     "height": 796
+  },
+  "package": {
+    "width": 368,
+    "height": 368
+  },
+  "cabbage": {
+    "width": 442,
+    "height": 393
+  },
+  "yellow-luggage": {
+    "width": 384,
+    "height": 440
+  },
+  "blue-luggage": {
+    "width": 384,
+    "height": 440
+  },
+  "yellow-mittens": {
+    "width": 442,
+    "height": 283
+  },
+  "bush": {
+    "width": 400,
+    "height": 259
+  },
+  "pearl": {
+    "width": 397,
+    "height": 399
+  },
+  "leaves": {
+    "width": 399,
+    "height": 386
+  },
+  "mountain": {
+    "width": 397,
+    "height": 378
+  },
+  "pizza": {
+    "width": 398,
+    "height": 397
+  },
+  "guitar": {
+    "width": 398,
+    "height": 398
+  },
+  "chef": {
+    "width": 322,
+    "height": 409
+  },
+  "cottage": {
+    "width": 406,
+    "height": 385
+  },
+  "hippo": {
+    "width": 512,
+    "height": 618
   },
   "umbrella": {
     "width": 420,

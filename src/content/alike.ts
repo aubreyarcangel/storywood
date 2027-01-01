@@ -29,7 +29,7 @@ export const LOOK_ALIKES: readonly (readonly PatternId[])[] = [
   ['ar', 'or', 'ore', 'er'],
   ['start-blends', 'start3'],
   ['c_or_k', 'soft_c'],
-  ['dge', 'soft_g'],
+  ['dge', 'soft_g', 'age'],
   ['rabbit', 'tiger', 'beats', 'vowels2'],
   ['ing_end', 'dbl', 'drop_e'],
   ['es_end', 'y_to_i'],
@@ -46,10 +46,21 @@ export const LOOK_ALIKES: readonly (readonly PatternId[])[] = [
   ['ful', 'ly', 'ness'],
   ['le', 'el_al'],
   ['tion', 'ture', 'sion'],
+  ['oobook', 'u_uu'],
+  ['a_e', 'o_e', 'i_e', 'u_e', 'e_e'],
+  ['ear', 'ear_er', 'er'],
+  ['y_to_i', 'f_to_v'],
+  ['ai', 'ain'],
+  ['tion', 'ain'],
+  ['tion', 'ci_ti', 'sion'],
+  ['y_ee', 'i_ee'],
+  ['y_eye', 'y_i', 'y_ee'],
+  ['kn', 'gu_rh', 'wr'],
+  ['ch', 'ch_k', 'ch_sh'],
 ]
 
 /** Patterns that are like no other. Every pattern is here or in a set above, so that a new one is not forgotten. */
-export const LIKE_NO_OTHER: readonly PatternId[] = ['end-blends', 'qu', 'ed_end', 'joined', 'a_start', 've']
+export const LIKE_NO_OTHER: readonly PatternId[] = ['end-blends', 'qu', 'ed_end', 'joined', 'a_start', 've', 'same']
 
 /** Every pattern in a set with this one. */
 export const alikeTo = (id: PatternId): PatternId[] => [

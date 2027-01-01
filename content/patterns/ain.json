@@ -1,0 +1,745 @@
+{
+  "id": "ain",
+  "approval": "approved",
+  "order": 96,
+  "grade": "2",
+  "label": "-ain",
+  "spokenName": "a, i, n at the end, as in mountain.",
+  "clearing": "short-vowels",
+  "example": "mountain",
+  "signPicture": "mountain",
+  "graphemes": [
+    "ai n"
+  ],
+  "where": "end",
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "You know a and i together can say A, as in rain.",
+      "At the end of a longer word, a, i, n can say un: mountain, captain.",
+      "That beat is quick and quiet: curtain, fountain."
+    ],
+    "words": [
+      "mountain",
+      "captain",
+      "curtain"
+    ]
+  },
+  "ruleBreakers": [
+    "again"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "mountain",
+        "letters": "ain",
+        "put": "Drag a, i, n to the end."
+      },
+      {
+        "word": "captain",
+        "letters": "ain",
+        "put": "Drag a, i, n to the end."
+      }
+    ],
+    "hint": "At the end of a longer word, a, i, n can say un.",
+    "why": {
+      "captain": "It ends with a, i, n, and they say un.",
+      "caption": "It ends with t, i, o, n, and they say shun.",
+      "mountain": "It ends with a, i, n, and they say un.",
+      "mounted": "It ends with e and d. There is no un.",
+      "curtain": "It ends with a, i, n, and they say un.",
+      "curly": "It ends with y. There is no un.",
+      "certain": "It ends with a, i, n, and they say un.",
+      "circle": "It ends with l and e, and they say ul."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In again, a and i say eh. Tap it to hear it.",
+      "words": {
+        "again": [
+          "ai"
+        ]
+      }
+    }
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split before the t.",
+        "words": [
+          "mountain",
+          "captain",
+          "fountain",
+          "curtain",
+          "certain"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "uh",
+    "n"
+  ],
+  "words": [
+    "mountain",
+    "mountains",
+    "captain",
+    "captains",
+    "fountain",
+    "fountains",
+    "curtain",
+    "curtains",
+    "certain",
+    "certainly"
+  ],
+  "pairs": [
+    {
+      "word": "captain",
+      "other": "caption"
+    },
+    {
+      "word": "mountain",
+      "other": "mounted"
+    },
+    {
+      "word": "curtain",
+      "other": "curly"
+    },
+    {
+      "word": "certain",
+      "other": "circle"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "captain",
+        "others": [
+          "caption",
+          "candle"
+        ]
+      },
+      {
+        "word": "curtain",
+        "others": [
+          "curly",
+          "curled"
+        ]
+      },
+      {
+        "word": "mountain",
+        "others": [
+          "mounted",
+          "morning"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "mount",
+      "steps": [
+        {
+          "word": "mountain",
+          "decoy": "ay"
+        }
+      ]
+    },
+    {
+      "start": "captain",
+      "steps": [
+        {
+          "word": "captains",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "fountain",
+      "steps": [
+        {
+          "word": "fountains",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "curtain",
+      "steps": [
+        {
+          "word": "curtains",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "certain",
+      "steps": [
+        {
+          "word": "certainly",
+          "decoy": "ay"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "mountain",
+      "tiles": [
+        "n",
+        "i",
+        "f",
+        "u",
+        "t",
+        "a",
+        "n",
+        "o",
+        "m"
+      ]
+    },
+    {
+      "word": "captain",
+      "tiles": [
+        "b",
+        "p",
+        "c",
+        "i",
+        "a",
+        "n",
+        "t",
+        "a"
+      ]
+    },
+    {
+      "word": "fountain",
+      "tiles": [
+        "u",
+        "a",
+        "o",
+        "m",
+        "i",
+        "t",
+        "n",
+        "n",
+        "f"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ain-1",
+      "approval": "approved",
+      "text": "The goat is on the mountain.",
+      "pattern": "ain",
+      "patternWords": [
+        "mountain"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "oa",
+        "rabbit",
+        "ain"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-on-mountain"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-on-mountain"
+          }
+        },
+        {
+          "from": "mountain",
+          "to": "roof",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-on-roof"
+          }
+        },
+        {
+          "from": "mountain",
+          "to": "stage",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-on-stage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ain-2",
+      "approval": "approved",
+      "text": "The captain has a blue bell.",
+      "pattern": "ain",
+      "patternWords": [
+        "captain"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "ew",
+        "rabbit",
+        "ain"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "captain-has-blue-bell"
+      },
+      "wrong": [
+        {
+          "from": "captain",
+          "to": "baker",
+          "picture": {
+            "kind": "drawn",
+            "id": "baker-has-blue-bell"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "drawn",
+            "id": "captain-has-red-bell"
+          }
+        },
+        {
+          "from": "bell",
+          "to": "drum",
+          "picture": {
+            "kind": "drawn",
+            "id": "captain-has-blue-drum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ain-3",
+      "approval": "approved",
+      "text": "The fountain is in the park.",
+      "pattern": "ain",
+      "patternWords": [
+        "fountain"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "ar",
+        "rabbit",
+        "ain"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fountain-in-park"
+      },
+      "wrong": [
+        {
+          "from": "fountain",
+          "to": "swing",
+          "picture": {
+            "kind": "drawn",
+            "id": "swing-in-park"
+          }
+        },
+        {
+          "from": "park",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "fountain-in-barn"
+          }
+        },
+        {
+          "from": "fountain",
+          "to": "slide",
+          "picture": {
+            "kind": "drawn",
+            "id": "slide-in-park"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ain-4",
+      "approval": "approved",
+      "text": "The cat is behind the curtain.",
+      "pattern": "ain",
+      "patternWords": [
+        "curtain"
+      ],
+      "needs": [
+        "short-a",
+        "end-blends",
+        "old",
+        "er",
+        "tiger",
+        "ain"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cat-behind-curtain"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-behind-curtain"
+          }
+        },
+        {
+          "from": "curtain",
+          "to": "couch",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-behind-couch"
+          }
+        },
+        {
+          "from": "curtain",
+          "to": "door",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-behind-door"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ain-5",
+      "approval": "approved",
+      "text": "The captain can steer the ship.",
+      "pattern": "ain",
+      "patternWords": [
+        "captain"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "rabbit",
+        "ear",
+        "ain"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "captain-can-steer-ship"
+      },
+      "wrong": [
+        {
+          "from": "captain",
+          "to": "robot",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-can-steer-ship"
+          }
+        },
+        {
+          "from": "steer",
+          "to": "wash",
+          "picture": {
+            "kind": "drawn",
+            "id": "captain-can-wash-ship"
+          }
+        },
+        {
+          "from": "ship",
+          "to": "tractor",
+          "picture": {
+            "kind": "drawn",
+            "id": "captain-can-steer-tractor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ain-6",
+      "approval": "approved",
+      "text": "The curtains are yellow.",
+      "pattern": "ain",
+      "patternWords": [
+        "curtains"
+      ],
+      "needs": [
+        "short-vowels",
+        "s_end",
+        "ow",
+        "er",
+        "rabbit",
+        "tiger",
+        "ain"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "curtains-yellow"
+      },
+      "wrong": [
+        {
+          "from": "curtains",
+          "to": "boots",
+          "picture": {
+            "kind": "drawn",
+            "id": "boots-yellow"
+          }
+        },
+        {
+          "from": "yellow",
+          "to": "blue",
+          "picture": {
+            "kind": "drawn",
+            "id": "curtains-blue"
+          }
+        },
+        {
+          "from": "curtains",
+          "to": "chairs",
+          "picture": {
+            "kind": "drawn",
+            "id": "chairs-yellow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ain-7",
+      "approval": "approved",
+      "text": "The birds splash in the fountain.",
+      "pattern": "ain",
+      "patternWords": [
+        "fountain"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "sh",
+        "ou",
+        "start-blends",
+        "s_end",
+        "start3",
+        "er",
+        "rabbit",
+        "ain"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "birds-splash-in-fountain"
+      },
+      "wrong": [
+        {
+          "from": "birds",
+          "to": "pigs",
+          "picture": {
+            "kind": "drawn",
+            "id": "pigs-splash-in-fountain"
+          }
+        },
+        {
+          "from": "fountain",
+          "to": "puddle",
+          "picture": {
+            "kind": "drawn",
+            "id": "birds-splash-in-puddle"
+          }
+        },
+        {
+          "from": "birds",
+          "to": "frogs",
+          "picture": {
+            "kind": "drawn",
+            "id": "frogs-splash-in-fountain"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ain-8",
+      "approval": "approved",
+      "text": "The train went up the mountain.",
+      "pattern": "ain",
+      "patternWords": [
+        "mountain"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "end-blends",
+        "ai",
+        "rabbit",
+        "ain"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "train-went-up-mountain"
+      },
+      "wrong": [
+        {
+          "from": "train",
+          "to": "bus",
+          "picture": {
+            "kind": "drawn",
+            "id": "bus-went-up-mountain"
+          }
+        },
+        {
+          "from": "up",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "train-went-under-mountain"
+          }
+        },
+        {
+          "from": "mountain",
+          "to": "bridge",
+          "picture": {
+            "kind": "drawn",
+            "id": "train-went-up-bridge"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ain-9",
+      "approval": "approved",
+      "text": "The captain and the crab play the drum.",
+      "pattern": "ain",
+      "patternWords": [
+        "captain"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "ai",
+        "rabbit",
+        "ain"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "captain-and-crab-play-drum"
+      },
+      "wrong": [
+        {
+          "from": "captain",
+          "to": "teacher",
+          "picture": {
+            "kind": "drawn",
+            "id": "teacher-and-crab-play-drum"
+          }
+        },
+        {
+          "from": "crab",
+          "to": "cub",
+          "picture": {
+            "kind": "drawn",
+            "id": "captain-and-cub-play-drum"
+          }
+        },
+        {
+          "from": "drum",
+          "to": "horn",
+          "picture": {
+            "kind": "drawn",
+            "id": "captain-and-crab-play-horn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ain-10",
+      "approval": "approved",
+      "text": "The mouse sat by the fountain.",
+      "pattern": "ain",
+      "patternWords": [
+        "fountain"
+      ],
+      "needs": [
+        "short-a",
+        "ou",
+        "y_eye",
+        "rabbit",
+        "ain"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-sat-by-fountain"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "moose",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-sat-by-fountain"
+          }
+        },
+        {
+          "from": "sat",
+          "to": "danced",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-danced-by-fountain"
+          }
+        },
+        {
+          "from": "fountain",
+          "to": "tent",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-sat-by-tent"
+          }
+        }
+      ]
+    }
+  ]
+}

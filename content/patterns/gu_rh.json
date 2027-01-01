@@ -1,0 +1,726 @@
+{
+  "id": "gu_rh",
+  "approval": "approved",
+  "order": 100,
+  "grade": "2",
+  "label": "gu rh",
+  "spokenName": "g, u and r, h, as in guitar and rhino.",
+  "clearing": "two-letters-one-sound",
+  "example": "guitar",
+  "signPicture": "guitar",
+  "graphemes": [
+    "gu",
+    "rh"
+  ],
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "After g, a u can be quiet: guess, guide. It keeps the g from saying juh.",
+      "After r, an h is quiet: rhino, rhyme.",
+      "You cannot hear a quiet letter, but it is there when you read and write."
+    ],
+    "words": [
+      "guess",
+      "guide",
+      "rhino"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "guess",
+        "letters": "u",
+        "put": "Drag the quiet u into the gap."
+      },
+      {
+        "word": "rhino",
+        "letters": "h",
+        "put": "Drag the quiet h into the gap."
+      }
+    ],
+    "hint": "After g, a u can be quiet. After r, an h can be quiet.",
+    "why": {
+      "guest": "Its u is quiet, and its e says eh.",
+      "gust": "Its u is not quiet. It says uh.",
+      "guide": "It has a quiet u after the g.",
+      "glide": "It has an l after the g.",
+      "rhyme": "Its h is quiet. It has a magic e, so its y says I.",
+      "roam": "It has o and a together, and they say oh.",
+      "guess": "Its u is quiet, and its e says eh.",
+      "goose": "It has two o together, and they say oo."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "g",
+    "r"
+  ],
+  "words": [
+    "guess",
+    "guest",
+    "guests",
+    "guide",
+    "guides",
+    "guitar",
+    "guitars",
+    "rhino",
+    "rhinos",
+    "rhyme",
+    "rhymes"
+  ],
+  "pairs": [
+    {
+      "word": "guest",
+      "other": "gust"
+    },
+    {
+      "word": "guide",
+      "other": "glide"
+    },
+    {
+      "word": "rhyme",
+      "other": "roam"
+    },
+    {
+      "word": "guess",
+      "other": "goose"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "guest",
+        "others": [
+          "gust",
+          "gift"
+        ]
+      },
+      {
+        "word": "guide",
+        "others": [
+          "glide",
+          "good"
+        ]
+      },
+      {
+        "word": "rhyme",
+        "others": [
+          "roam",
+          "room"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "glide",
+      "steps": [
+        {
+          "word": "guide",
+          "decoy": "r"
+        }
+      ]
+    },
+    {
+      "start": "guest",
+      "steps": [
+        {
+          "word": "guests",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "guide",
+      "steps": [
+        {
+          "word": "guides",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "rhino",
+      "steps": [
+        {
+          "word": "rhinos",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "rhyme",
+      "steps": [
+        {
+          "word": "rhymes",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "guess",
+      "tiles": [
+        "b",
+        "g",
+        "s",
+        "s",
+        "u",
+        "e"
+      ]
+    },
+    {
+      "word": "guide",
+      "tiles": [
+        "m",
+        "g",
+        "i",
+        "u",
+        "e",
+        "d"
+      ]
+    },
+    {
+      "word": "rhino",
+      "tiles": [
+        "o",
+        "h",
+        "n",
+        "i",
+        "m",
+        "r"
+      ]
+    },
+    {
+      "word": "guides",
+      "tiles": [
+        "g",
+        "e",
+        "i",
+        "u",
+        "s",
+        "d",
+        "b"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "gu_rh-1",
+      "approval": "approved",
+      "text": "The rhino can play the guitar.",
+      "pattern": "gu_rh",
+      "patternWords": [
+        "rhino",
+        "guitar"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "open",
+        "ai",
+        "ar",
+        "tiger",
+        "gu_rh"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "rhino-can-play-guitar"
+      },
+      "wrong": [
+        {
+          "from": "rhino",
+          "to": "lion",
+          "picture": {
+            "kind": "drawn",
+            "id": "lion-can-play-guitar"
+          }
+        },
+        {
+          "from": "guitar",
+          "to": "piano",
+          "picture": {
+            "kind": "drawn",
+            "id": "rhino-can-play-piano"
+          }
+        },
+        {
+          "from": "play",
+          "to": "fix",
+          "picture": {
+            "kind": "drawn",
+            "id": "rhino-can-fix-guitar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gu_rh-2",
+      "approval": "approved",
+      "text": "The rhino is in the tub.",
+      "pattern": "gu_rh",
+      "patternWords": [
+        "rhino"
+      ],
+      "needs": [
+        "short-vowels",
+        "open",
+        "tiger",
+        "gu_rh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "rhino-in-tub"
+      },
+      "wrong": [
+        {
+          "from": "rhino",
+          "to": "elephant",
+          "picture": {
+            "kind": "drawn",
+            "id": "elephant-in-tub"
+          }
+        },
+        {
+          "from": "tub",
+          "to": "tent",
+          "picture": {
+            "kind": "drawn",
+            "id": "rhino-in-tent"
+          }
+        },
+        {
+          "from": "in",
+          "to": "behind",
+          "picture": {
+            "kind": "drawn",
+            "id": "rhino-behind-tub"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gu_rh-3",
+      "approval": "approved",
+      "text": "The guitar is on the chair.",
+      "pattern": "gu_rh",
+      "patternWords": [
+        "guitar"
+      ],
+      "needs": [
+        "short-vowels",
+        "ch",
+        "ar",
+        "tiger",
+        "air",
+        "gu_rh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "guitar-on-chair"
+      },
+      "wrong": [
+        {
+          "from": "guitar",
+          "to": "drum",
+          "picture": {
+            "kind": "drawn",
+            "id": "drum-on-chair"
+          }
+        },
+        {
+          "from": "chair",
+          "to": "bed",
+          "picture": {
+            "kind": "drawn",
+            "id": "guitar-on-bed"
+          }
+        },
+        {
+          "from": "on",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "guitar-under-chair"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gu_rh-4",
+      "approval": "approved",
+      "text": "The guide is on the bridge.",
+      "pattern": "gu_rh",
+      "patternWords": [
+        "guide"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "start-blends",
+        "dge",
+        "gu_rh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "guide-on-bridge"
+      },
+      "wrong": [
+        {
+          "from": "guide",
+          "to": "baker",
+          "picture": {
+            "kind": "drawn",
+            "id": "baker-on-bridge"
+          }
+        },
+        {
+          "from": "bridge",
+          "to": "road",
+          "picture": {
+            "kind": "drawn",
+            "id": "guide-on-road"
+          }
+        },
+        {
+          "from": "on",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "guide-under-bridge"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gu_rh-5",
+      "approval": "approved",
+      "text": "The guide and the cub walk to the lake.",
+      "pattern": "gu_rh",
+      "patternWords": [
+        "guide"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "i_e",
+        "al",
+        "gu_rh"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "guide-and-cub-walk-to-lake"
+      },
+      "wrong": [
+        {
+          "from": "guide",
+          "to": "painter",
+          "picture": {
+            "kind": "drawn",
+            "id": "painter-and-cub-walk-to-lake"
+          }
+        },
+        {
+          "from": "cub",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "guide-and-duck-walk-to-lake"
+          }
+        },
+        {
+          "from": "lake",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "guide-and-cub-walk-to-barn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gu_rh-6",
+      "approval": "approved",
+      "text": "The cow has a red guitar.",
+      "pattern": "gu_rh",
+      "patternWords": [
+        "guitar"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "ar",
+        "tiger",
+        "gu_rh"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cow-has-red-guitar"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "crow",
+          "picture": {
+            "kind": "drawn",
+            "id": "crow-has-red-guitar"
+          }
+        },
+        {
+          "from": "red",
+          "to": "blue",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-has-blue-guitar"
+          }
+        },
+        {
+          "from": "guitar",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-has-red-kite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gu_rh-7",
+      "approval": "approved",
+      "text": "The rhinos play in the mud.",
+      "pattern": "gu_rh",
+      "patternWords": [
+        "rhinos"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "s_end",
+        "open",
+        "ai",
+        "tiger",
+        "gu_rh"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "rhinos-play-in-mud"
+      },
+      "wrong": [
+        {
+          "from": "rhinos",
+          "to": "pigs",
+          "picture": {
+            "kind": "drawn",
+            "id": "pigs-play-in-mud"
+          }
+        },
+        {
+          "from": "play",
+          "to": "sleep",
+          "picture": {
+            "kind": "drawn",
+            "id": "rhinos-sleep-in-mud"
+          }
+        },
+        {
+          "from": "mud",
+          "to": "snow",
+          "picture": {
+            "kind": "drawn",
+            "id": "rhinos-play-in-snow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gu_rh-8",
+      "approval": "approved",
+      "text": "The rhino and the fox wave at the bus.",
+      "pattern": "gu_rh",
+      "patternWords": [
+        "rhino"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "open",
+        "tiger",
+        "gu_rh"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "rhino-and-fox-wave-at-bus"
+      },
+      "wrong": [
+        {
+          "from": "rhino",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-and-fox-wave-at-bus"
+          }
+        },
+        {
+          "from": "fox",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "rhino-and-hen-wave-at-bus"
+          }
+        },
+        {
+          "from": "bus",
+          "to": "train",
+          "picture": {
+            "kind": "drawn",
+            "id": "rhino-and-fox-wave-at-train"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gu_rh-9",
+      "approval": "approved",
+      "text": "The guests are at the door.",
+      "pattern": "gu_rh",
+      "patternWords": [
+        "guests"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "s_end",
+        "our_or",
+        "gu_rh"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "guests-at-door"
+      },
+      "wrong": [
+        {
+          "from": "guests",
+          "to": "boxes",
+          "picture": {
+            "kind": "drawn",
+            "id": "boxes-at-door"
+          }
+        },
+        {
+          "from": "door",
+          "to": "table",
+          "picture": {
+            "kind": "drawn",
+            "id": "guests-at-table"
+          }
+        },
+        {
+          "from": "guests",
+          "to": "bikes",
+          "picture": {
+            "kind": "drawn",
+            "id": "bikes-at-door"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gu_rh-10",
+      "approval": "approved",
+      "text": "The snail and the rhino skate on the ice.",
+      "pattern": "gu_rh",
+      "patternWords": [
+        "rhino"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "i_e",
+        "start-blends",
+        "open",
+        "ai",
+        "soft_c",
+        "tiger",
+        "gu_rh"
+      ],
+      "trickyWords": [
+        "the",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "snail-and-rhino-skate-on-ice"
+      },
+      "wrong": [
+        {
+          "from": "snail",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-and-rhino-skate-on-ice"
+          }
+        },
+        {
+          "from": "rhino",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-and-goat-skate-on-ice"
+          }
+        },
+        {
+          "from": "skate",
+          "to": "dance",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-and-rhino-dance-on-ice"
+          }
+        }
+      ]
+    }
+  ]
+}

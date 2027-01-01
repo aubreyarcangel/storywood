@@ -1,0 +1,798 @@
+{
+  "id": "age",
+  "approval": "approved",
+  "order": 95,
+  "grade": "2",
+  "label": "-age",
+  "spokenName": "a, g, e at the end.",
+  "clearing": "word-endings",
+  "example": "package",
+  "signPicture": "package",
+  "graphemes": [
+    "age"
+  ],
+  "where": "end",
+  "source": "New for Storywood, not in Spell Book. All About Spelling, an American program, teaches the ending as ij in package, village, cabbage and postage: https://www.exodusbooks.com/Samples/AAS/29851Sample4.pdf",
+  "lesson": {
+    "lines": [
+      "At the end of a word with two beats, a, g, e can say ij: village, package.",
+      "You hear ij, but you write a, g, e: cabbage, message.",
+      "In a word with one beat, the e is a magic e, so the a says its name: page, stage."
+    ],
+    "words": [
+      "package",
+      "village",
+      "cabbage"
+    ]
+  },
+  "ruleBreakers": [
+    "garage"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "from": "pack",
+        "word": "package",
+        "put": "Drag a, g, e to the end.",
+        "away": "Take a, g, e away."
+      },
+      {
+        "word": "village",
+        "letters": "age",
+        "put": "Drag a, g, e to the end."
+      }
+    ],
+    "hint": "At the end of a word with two beats, a, g, e can say ij.",
+    "why": {
+      "package": "It ends with a, g, e, and they say ij.",
+      "packet": "It ends with e and t. There is no ij.",
+      "postage": "It ends with a, g, e, and they say ij.",
+      "poster": "It ends with e and r. There is no ij.",
+      "cottage": "It ends with a, g, e, and they say ij.",
+      "comic": "It ends with i and c. There is no ij.",
+      "storage": "It ends with a, g, e, and they say ij.",
+      "story": "It ends with y. There is no ij."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In garage, a, g, e do not say ij. The last a says ah. Tap it to hear it.",
+      "words": {
+        "garage": [
+          "age"
+        ]
+      }
+    }
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Two letters in the middle are the same. Split between them.",
+        "words": [
+          "village",
+          "cottage",
+          "luggage"
+        ]
+      },
+      {
+        "hint": "Split before the part that says ij.",
+        "words": [
+          "package",
+          "image",
+          "postage",
+          "voyage"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "ij"
+  ],
+  "words": [
+    "package",
+    "village",
+    "cabbage",
+    "message",
+    "cottage",
+    "luggage",
+    "postage",
+    "image",
+    "voyage",
+    "storage",
+    "yardage",
+    "manage",
+    "footage"
+  ],
+  "pairs": [
+    {
+      "word": "package",
+      "other": "packet"
+    },
+    {
+      "word": "cottage",
+      "other": "comic"
+    },
+    {
+      "word": "postage",
+      "other": "poster"
+    },
+    {
+      "word": "storage",
+      "other": "story"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "package",
+        "others": [
+          "pack",
+          "pocket"
+        ]
+      },
+      {
+        "word": "cottage",
+        "others": [
+          "cot",
+          "coat"
+        ]
+      },
+      {
+        "word": "storage",
+        "others": [
+          "store",
+          "stone"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "pack",
+      "steps": [
+        {
+          "word": "package",
+          "decoy": "ing"
+        }
+      ]
+    },
+    {
+      "start": "post",
+      "steps": [
+        {
+          "word": "postage",
+          "decoy": "er"
+        }
+      ]
+    },
+    {
+      "start": "yard",
+      "steps": [
+        {
+          "word": "yardage",
+          "decoy": "ed"
+        }
+      ]
+    },
+    {
+      "start": "foot",
+      "steps": [
+        {
+          "word": "footage",
+          "decoy": "ing"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "village",
+      "tiles": [
+        "a",
+        "l",
+        "i",
+        "g",
+        "v",
+        "e",
+        "l",
+        "n"
+      ]
+    },
+    {
+      "word": "cabbage",
+      "tiles": [
+        "a",
+        "b",
+        "m",
+        "c",
+        "e",
+        "g",
+        "a",
+        "b"
+      ]
+    },
+    {
+      "word": "cottage",
+      "tiles": [
+        "n",
+        "t",
+        "g",
+        "o",
+        "t",
+        "c",
+        "e",
+        "a"
+      ]
+    },
+    {
+      "word": "package",
+      "tiles": [
+        "g",
+        "k",
+        "c",
+        "a",
+        "a",
+        "n",
+        "e",
+        "p"
+      ]
+    },
+    {
+      "word": "luggage",
+      "tiles": [
+        "g",
+        "l",
+        "m",
+        "g",
+        "g",
+        "e",
+        "u",
+        "a"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "age-1",
+      "approval": "approved",
+      "text": "The package is on the bench.",
+      "pattern": "age",
+      "patternWords": [
+        "package"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "ch",
+        "tiger",
+        "age"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "package",
+        "relation": "on",
+        "place": "bench"
+      },
+      "wrong": [
+        {
+          "from": "package",
+          "to": "pancake",
+          "picture": {
+            "kind": "scene",
+            "who": "pancake",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "package",
+          "to": "pickle",
+          "picture": {
+            "kind": "scene",
+            "who": "pickle",
+            "relation": "on",
+            "place": "bench"
+          }
+        },
+        {
+          "from": "bench",
+          "to": "bed",
+          "picture": {
+            "kind": "scene",
+            "who": "package",
+            "relation": "on",
+            "place": "bed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "age-2",
+      "approval": "approved",
+      "text": "The rabbit has a cabbage.",
+      "pattern": "age",
+      "patternWords": [
+        "cabbage"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "rabbit",
+        "age"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "rabbit",
+        "relation": "has",
+        "place": "cabbage"
+      },
+      "wrong": [
+        {
+          "from": "rabbit",
+          "to": "robot",
+          "picture": {
+            "kind": "scene",
+            "who": "robot",
+            "relation": "has",
+            "place": "cabbage"
+          }
+        },
+        {
+          "from": "cabbage",
+          "to": "cupcake",
+          "picture": {
+            "kind": "scene",
+            "who": "rabbit",
+            "relation": "has",
+            "place": "cupcake"
+          }
+        },
+        {
+          "from": "cabbage",
+          "to": "candle",
+          "picture": {
+            "kind": "scene",
+            "who": "rabbit",
+            "relation": "has",
+            "place": "candle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "age-3",
+      "approval": "approved",
+      "text": "The bird took a message to the fox.",
+      "pattern": "age",
+      "patternWords": [
+        "message"
+      ],
+      "needs": [
+        "short-vowels",
+        "er",
+        "oobook",
+        "rabbit",
+        "age"
+      ],
+      "trickyWords": [
+        "the",
+        "a",
+        "to"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bird-took-message-to-fox"
+      },
+      "wrong": [
+        {
+          "from": "bird",
+          "to": "bee",
+          "picture": {
+            "kind": "drawn",
+            "id": "bee-took-message-to-fox"
+          }
+        },
+        {
+          "from": "message",
+          "to": "muffin",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-took-muffin-to-fox"
+          }
+        },
+        {
+          "from": "fox",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "bird-took-message-to-frog"
+          }
+        }
+      ]
+    },
+    {
+      "id": "age-4",
+      "approval": "approved",
+      "text": "The village is by the lake.",
+      "pattern": "age",
+      "patternWords": [
+        "village"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "y_eye",
+        "rabbit",
+        "age"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "village-by-lake"
+      },
+      "wrong": [
+        {
+          "from": "village",
+          "to": "tent",
+          "picture": {
+            "kind": "drawn",
+            "id": "tent-by-lake"
+          }
+        },
+        {
+          "from": "village",
+          "to": "wagon",
+          "picture": {
+            "kind": "drawn",
+            "id": "wagon-by-lake"
+          }
+        },
+        {
+          "from": "lake",
+          "to": "road",
+          "picture": {
+            "kind": "drawn",
+            "id": "village-by-road"
+          }
+        }
+      ]
+    },
+    {
+      "id": "age-5",
+      "approval": "approved",
+      "text": "The mouse is in the cottage.",
+      "pattern": "age",
+      "patternWords": [
+        "cottage"
+      ],
+      "needs": [
+        "short-vowels",
+        "ou",
+        "rabbit",
+        "age"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "mouse",
+        "relation": "in",
+        "place": "cottage"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "moose",
+          "picture": {
+            "kind": "scene",
+            "who": "moose",
+            "relation": "in",
+            "place": "cottage"
+          }
+        },
+        {
+          "from": "cottage",
+          "to": "tent",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "in",
+            "place": "tent"
+          }
+        },
+        {
+          "from": "in",
+          "to": "on",
+          "picture": {
+            "kind": "scene",
+            "who": "mouse",
+            "relation": "on",
+            "place": "cottage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "age-6",
+      "approval": "approved",
+      "text": "The hippo has yellow luggage.",
+      "pattern": "age",
+      "patternWords": [
+        "luggage"
+      ],
+      "needs": [
+        "short-vowels",
+        "open",
+        "ow",
+        "rabbit",
+        "age"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "scene",
+        "who": "hippo",
+        "relation": "has",
+        "place": "yellow-luggage"
+      },
+      "wrong": [
+        {
+          "from": "hippo",
+          "to": "horse",
+          "picture": {
+            "kind": "scene",
+            "who": "horse",
+            "relation": "has",
+            "place": "yellow-luggage"
+          }
+        },
+        {
+          "from": "yellow",
+          "to": "blue",
+          "picture": {
+            "kind": "scene",
+            "who": "hippo",
+            "relation": "has",
+            "place": "blue-luggage"
+          }
+        },
+        {
+          "from": "luggage",
+          "to": "mittens",
+          "picture": {
+            "kind": "scene",
+            "who": "hippo",
+            "relation": "has",
+            "place": "yellow-mittens"
+          }
+        }
+      ]
+    },
+    {
+      "id": "age-7",
+      "approval": "approved",
+      "text": "The seal took a voyage on a raft.",
+      "pattern": "age",
+      "patternWords": [
+        "voyage"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "ea",
+        "oobook",
+        "oi",
+        "tiger",
+        "age"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "seal-took-voyage-on-raft"
+      },
+      "wrong": [
+        {
+          "from": "seal",
+          "to": "snail",
+          "picture": {
+            "kind": "drawn",
+            "id": "snail-took-voyage-on-raft"
+          }
+        },
+        {
+          "from": "voyage",
+          "to": "nap",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-took-nap-on-raft"
+          }
+        },
+        {
+          "from": "raft",
+          "to": "ship",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-took-voyage-on-ship"
+          }
+        }
+      ]
+    },
+    {
+      "id": "age-8",
+      "approval": "approved",
+      "text": "The cabbage is bigger than the pig.",
+      "pattern": "age",
+      "patternWords": [
+        "cabbage"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "rabbit",
+        "dbl",
+        "er_est",
+        "er_who",
+        "age"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cabbage-bigger-than-pig"
+      },
+      "wrong": [
+        {
+          "from": "cabbage",
+          "to": "cupcake",
+          "picture": {
+            "kind": "drawn",
+            "id": "cupcake-bigger-than-pig"
+          }
+        },
+        {
+          "from": "bigger",
+          "to": "smaller",
+          "picture": {
+            "kind": "drawn",
+            "id": "cabbage-smaller-than-pig"
+          }
+        },
+        {
+          "from": "pig",
+          "to": "chick",
+          "picture": {
+            "kind": "drawn",
+            "id": "cabbage-bigger-than-chick"
+          }
+        }
+      ]
+    },
+    {
+      "id": "age-9",
+      "approval": "approved",
+      "text": "The dog can open the package.",
+      "pattern": "age",
+      "patternWords": [
+        "package"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ck",
+        "tiger",
+        "age"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "dog-can-open-package"
+      },
+      "wrong": [
+        {
+          "from": "dog",
+          "to": "frog",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-can-open-package"
+          }
+        },
+        {
+          "from": "open",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-paint-package"
+          }
+        },
+        {
+          "from": "package",
+          "to": "umbrella",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-can-open-umbrella"
+          }
+        }
+      ]
+    },
+    {
+      "id": "age-10",
+      "approval": "approved",
+      "text": "The fox left a cupcake at the cottage.",
+      "pattern": "age",
+      "patternWords": [
+        "cottage"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "end-blends",
+        "joined",
+        "rabbit",
+        "age"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fox-left-cupcake-at-cottage"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-left-cupcake-at-cottage"
+          }
+        },
+        {
+          "from": "cupcake",
+          "to": "cabbage",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-left-cabbage-at-cottage"
+          }
+        },
+        {
+          "from": "cottage",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-left-cupcake-at-barn"
+          }
+        }
+      ]
+    }
+  ]
+}

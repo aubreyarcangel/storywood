@@ -1,4 +1,4 @@
-import type { ChainStep, SpellingWord, Word } from '../../content/types'
+import type { ChainStep, SoundAlike, SoundAlikePair, SpellingWord, Word } from '../../content/types'
 import type { Answer } from '../../record'
 import type { TwoMovesFound } from './twoMoves'
 
@@ -7,6 +7,8 @@ export type Question =
   | { kind: 'pair'; shown: readonly [Word, Word]; asked: Word; why?: string | undefined }
   | { kind: 'chain'; from: Word; step: ChainStep }
   | ({ kind: 'two moves' } & TwoMovesFound)
+  /** A sentence with a gap, and two words that sound the same. */
+  | { kind: 'gap'; pair: SoundAlikePair; asked: SoundAlike; hint: string }
   | { kind: 'spelling'; spelling: SpellingWord }
 
 /**

@@ -6,7 +6,7 @@
     "lookAtPicture": "Look at the picture again."
   },
   "notWith": [
-    "and", "with",
+    "and", "with", "open",
     "wet", "red", "small", "tall", "long", "thin", "thick", "cute", "brown", "black", "white", "pink", "gray", "green", "quick",
     "big", "large", "tiny", "biggest", "smallest", "tallest", "spotless", "playful", "helpful", "restful", "peeled", "unpeeled",
     "toy", "loudly", "softly", "quietly", "quickly", "slowly",
@@ -16,9 +16,10 @@
   "heavy": [
     "house", "shed", "wall", "gate", "chest", "couch", "bench", "bed", "desk", "bunk", "trunk",
     "rock", "stone", "log", "block", "hill", "train", "truck", "bike", "sled", "slide",
-    "van", "bus", "car", "cart", "wagon", "tractor", "helicopter", "piano", "television", "furniture", "sculpture", "ship", "plane", "airplane", "barn", "stage", "stairs", "ladder", "hutch", "post"
+    "van", "bus", "car", "cart", "wagon", "tractor", "helicopter", "piano", "television", "furniture", "sculpture", "ship", "plane", "airplane", "barn", "stage", "stairs", "ladder", "hutch", "post", "cottage", "village",
+    "shelves", "mountain", "glacier", "fountain", "machine", "pushcart", "trapeze", "taxi", "gym", "tricycle", "bicycle"
   ],
-  "alsoLiving": ["monkey", "dove", "colt", "alligator", "caterpillar", "butterfly", "ladybug", "lion", "koala", "kangaroo", "hippo", "octopus", "squirrel", "walrus", "chicks", "creature", "animals"],
+  "alsoLiving": ["monkey", "dove", "colt", "alligator", "caterpillar", "butterfly", "ladybug", "lion", "koala", "kangaroo", "hippo", "octopus", "squirrel", "walrus", "chicks", "creature", "animals", "bullfrog", "bulldog", "centipede", "millipede", "millipedes", "earthworm", "wolves", "rhino", "rhinos", "lynx", "panda", "puppies", "ponies", "kittens", "kitten", "athlete", "painter", "pilot", "captain", "musician", "musicians", "magician", "electrician", "farmer", "baker", "doctor", "dancer", "guide", "guests", "gymnast", "gymnasts", "chef", "chefs", "teacher"],
   "otherOrders": {
     "The frog can touch the cloud.": ["The cloud can touch the frog."],
     "The warm bread is on the table.": ["The bread on the table is warm.", "The bread is warm on the table.", "The bread is on the warm table."],
@@ -31,7 +32,26 @@
     "The seal has a blue towel.": [],
     "The little creature is in the shell.": ["The creature is in the little shell.", "The creature in the shell is little.", "The creature is little in the shell."],
     "The sculpture is by the lake.": ["The lake is by the sculpture."],
+    "The village is by the lake.": ["The lake is by the village."],
+    "The hippo has yellow luggage.": [],
     "The mouse has the treasure map.": [],
+    "The goat has a bowl of pudding.": [],
+    "The athlete has a blue ball.": [],
+    "The crab has a blue kite.": [],
+    "The frogs learn at school.": ["The frogs at school learn."],
+    "The sheep have blue scarves.": [],
+    "The shelves are by the door.": [],
+    "The yellow leaves are on the path.": ["The leaves are yellow on the path.", "The leaves on the path are yellow."],
+    "The captain has a blue bell.": [],
+    "The mouse sat by the fountain.": ["The mouse by the fountain sat."],
+    "The boat is by the glacier.": ["The glacier is by the boat."],
+    "The frog has a slice of pizza.": [],
+    "The taxi is by the school.": ["The school is by the taxi."],
+    "The skis are by the door.": [],
+    "The pig has a bowl of macaroni.": [],
+    "The gym has a blue door.": [],
+    "The gymnasts jump over the bench.": [],
+    "The cow has a blue parachute.": [],
     "The unzipped bag is on the bench.": ["The bag is unzipped on the bench.", "The bag on the bench is unzipped.", "The bag is on the bench unzipped."],
     "The unlocked chest is in the cave.": ["The chest is unlocked in the cave.", "The chest in the cave is unlocked.", "The chest is in the cave unlocked."],
     "The unwrapped gift is on the bed.": ["The gift is unwrapped on the bed.", "The gift on the bed is unwrapped.", "The gift is on the bed unwrapped."],

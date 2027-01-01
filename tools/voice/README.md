@@ -40,11 +40,14 @@ The first run downloads the model (about 340 MB).
 - **Letters and sounds inside a line** ("The s says zzz.") are spelled out in `pronounce.json`, or it reads them wrongly.
   The letter I just before a full stop is read together with the stop, and what follows is doubled,
   so write `[eye](/ˈI/).` there. `{z}` puts the recorded letter sound there. A changed line needs its entry changed too. `{fr}`, `{st}` and `{str}` are sounds said
-  fast, cut from *frog*, *nest* and *string*.
+  fast, cut from *frog*, *nest* and *string*. `{ts}` is the z, z of *pizza*, cut from *cats*.
+  A colon after one of these is left out when the rest is said: with it, "they say shh: chef" was heard as "a chef".
 - **Words on their own** can start with a hum or come out as a neighbour ("cane" as "tan"). `takes` in `pronounce.json` gives
   such a word another speed, or `"after yes"`: it is said after "Yes.", and only the word is kept. `"after yes 0.8"` is at that speed,
   for a word that loses its start the first way ("hook" as "k"), and keeps all of a word with a silence inside it, such as *quick*.
   `{"ends": "The word is age.", "speed": 0.8}` cuts the word from the end of that sentence, for one that sounds like a robot alone.
+  `{"vowel_of": "hˈɪb", "speed": 0.9}` gives *gym* the vowel of *hib*, for a short i that drifts to a short e before an m. It works in `smooth` too,
+  beside its other settings.
   `"early": 0.04` cuts that many seconds sooner, for a word that loses its first sound (the k of *keys*).
 - **Beats** are the parts of a long word that are not words themselves, such as the "rab" of *rabbit*. Each is made from its sounds, so it
   needs no entry in `pronounce.json`. `takes` and `words` can still name one, as `beat/r-a-b`.
@@ -70,11 +73,11 @@ The first run downloads the model (about 340 MB).
   1. `listen.py list.tsv` plays every new word and line to Whisper, once and twice in a row, and prints what it hears as something
      else. Read all of it. Look for words that run together, an added ending ("copy" for *cup*), a hum in front, and anything rude.
   2. Listen to a whole line, not only its new word: letters named in a row ("s and h") have turned rude.
-  3. A stretch that changed: `listen.py` does not play these. Play each to Whisper `small.en` and `medium.en`, once and twice in a row.
+  3. A stretch or a beat that changed: `listen.py` does not play these. The beat "ath" of *athlete* was heard as a rude word. Play each to Whisper `small.en` and `medium.en`, once and twice in a row.
      *Cook* was right to the first and rude to the second.
      Being heard right is not enough: keep the word's own vowel (the oo of *book* is `ʊ`, never `u`), and play a take that was hard
      to get to a person. Listen hardest to a short e and a short u, which can drift toward the a of *hat* and the o of *hot*:
-     *jet* was heard as "jat" and *hut* as "hot", and the owner heard them that way too. A word that starts with a held *uh* can split in two:
+     *gyms* was heard as "gems", *jet* was heard as "jat" and *hut* as "hot", and the owner heard them that way too. A word that starts with a held *uh* can split in two:
      *other* was heard as "ah, there", so its stretch is said slowly and not held.
   4. A lone sound that changed: check it as above, and look at where it was cut. An f and a th once came from the s of "Yes."
      Software cannot hear that a sound is robotic, so play it to a person, twice in a row and then in a word.

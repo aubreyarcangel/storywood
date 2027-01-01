@@ -497,7 +497,7 @@ def worm():
     # Rings, each lying a little over the one before.
     for i, (x, y) in enumerate(evenly(zigzag, 25)[0]):
         patch(picture, blob([(x - wide / 2, y - wide / 2, x + wide / 2, y + wide / 2)]), (208, 104, 92) if i % 6 in (2, 3) else (236, 160, 150))
-    place(picture, cut('worm', (0, 0, 165, 158), [(0, -6, 162, 158)], 112), 414, 128)
+    place(picture, cut('worm', (54, 0, 219, 158), [(0, -6, 162, 158)], 112), 414, 128)
     save(picture, 'w')
 
 
