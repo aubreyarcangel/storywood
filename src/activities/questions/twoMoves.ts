@@ -12,10 +12,20 @@ export function twoMovesTo({ twoMoves }: Pick<Pattern, 'twoMoves'>, from: Word |
   return twoMoves && move && { move, content: twoMoves }
 }
 
-/** The tile beside the endings: the second p of *hopping*, or one that *jumping* does not need. There is none where the change is a letter taken off. */
-export function letterOf({ from, between, spare }: TwoMoveWord): string | undefined {
-  return spare ?? (textMove(from.text, between).letters || undefined)
+/** The letter that goes in to change the word: the second p of *hopping*, or the i of *puppies*. There is none where the change is a letter taken off. */
+export const putsIn = ({ from, between }: TwoMoveWord): string | undefined => textMove(from.text, between).letters || undefined
+
+/** The tile beside the endings: the letter that goes in, or one that *jumping* does not need. There is none in a lesson where letters only come off. */
+export const letterOf = (move: TwoMoveWord): string | undefined => move.spare ?? putsIn(move)
+
+/** Where the letter stands that another takes the place of: the y of *puppy*. */
+export function swapsAt({ from, between }: TwoMoveWord): number | undefined {
+  const { at, out, letters } = textMove(from.text, between)
+  return out && letters ? at : undefined
 }
+
+/** Whether the lesson's words only get longer, as *hop* does, and never lose a letter or swap one. */
+export const onlyDoubles = ({ words }: TwoMoves): boolean => words.every(({ from, between }) => between.startsWith(from.text))
 
 export const endingOf = ({ between, word }: TwoMoveWord): string => word.text.slice(between.length)
 
@@ -25,13 +35,14 @@ export function comesOffAt({ from, between }: TwoMoveWord): number | undefined {
   return from.text === between || letters ? undefined : at
 }
 
-/** Why a move does not count: an ending before the change, a letter for a word that does not change, another letter than the one that comes off, or another ending. */
+/** Why a move does not count: an ending before the change, a letter for a word that does not change, another letter than the one the change is about, or another ending. */
 export type Miss = 'early' | 'extra' | 'stays on' | 'wrong'
 
 /** What a tile does. A miss never lands. */
 export function tryMove(move: TwoMoveWord, changed: boolean, tile: string): 'changes' | 'makes' | Miss {
-  if (tile === letterOf(move)) return move.changes ? 'changes' : 'extra'
-  if (!changed) return 'early'
+  if (!changed && tile === putsIn(move)) return 'changes'
+  if (!move.changes && tile === move.spare) return 'extra'
+  if (!changed) return tile === move.spare ? 'stays on' : 'early'
   return tile === endingOf(move) ? 'makes' : 'wrong'
 }
 

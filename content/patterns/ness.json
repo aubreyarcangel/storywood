@@ -147,6 +147,62 @@
       }
     ]
   },
+  "twoMoves": {
+    "approval": "draft",
+    "first": "First, change the y to i.",
+    "stays": "There is no y at the end, so nothing changes.",
+    "shown": {
+      "from": "happy",
+      "word": "happiness",
+      "put": "Change the y to i, then add n, e, s, s."
+    },
+    "endings": [
+      "ness",
+      "ly"
+    ],
+    "words": {
+      "happiness": {
+        "from": "happy",
+        "between": "happi"
+      },
+      "kindness": {
+        "from": "kind",
+        "spare": "i"
+      },
+      "silliness": {
+        "from": "silly",
+        "between": "silli"
+      },
+      "softness": {
+        "from": "soft",
+        "spare": "i"
+      },
+      "sleepiness": {
+        "from": "sleepy",
+        "between": "sleepi"
+      },
+      "goodness": {
+        "from": "good",
+        "spare": "i"
+      },
+      "fluffiness": {
+        "from": "fluffy",
+        "between": "fluffi"
+      },
+      "neatness": {
+        "from": "neat",
+        "spare": "i"
+      },
+      "brightness": {
+        "from": "bright",
+        "spare": "i"
+      },
+      "sweetness": {
+        "from": "sweet",
+        "spare": "i"
+      }
+    }
+  },
   "chains": [
     {
       "start": "kind",

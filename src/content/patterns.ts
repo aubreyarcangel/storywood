@@ -35,7 +35,7 @@ interface WrittenPattern {
   /** Words that come apart, with one hint for all in a group. */
   splitting?: { approval: string; groups: { hint: string; words: string[] }[] }
   /** Words made in two moves, each with the word before it and what stands on the board in between, or the letter it does not need. */
-  twoMoves?: { approval: string; first: string; stays?: string; takes?: boolean; makes?: { from: string; word: string; put: string }[]; shown?: WrittenTeaching['makes'][number]; endings: string[]; words: Record<string, { from: string; between?: string; spare?: string }> }
+  twoMoves?: { approval: string; first: string; stays?: string; takes?: boolean; makes?: { from: string; word: string; put: string }[]; shown?: { from: string; word: string; put: string }; endings: string[]; words: Record<string, { from: string; between?: string; spare?: string; first?: string; endings?: string[] }> }
   /** `words` has each word with the two it is squeezed from, and `asks` what to drag out of each second word. */
   squeezing?: { approval: string; asks: Record<string, string>; hint: string; lesson: string[]; words: Record<string, string> }
   chains: { start: string; steps: { word: string; decoy: string | null }[] }[]
@@ -89,8 +89,9 @@ function makeOf({ from, word, letters, put, away }: WrittenTeaching['makes'][num
 }
 
 /** Its letters are the ending, after what stands on the board once the word has changed. */
-function madeInTwo({ from, word, put }: { from: string; word: string; put: string }, between: string | undefined): Make {
-  if (!between) throw new Error(`"${word}" is made in two moves, but nothing says what stands between them`)
+function madeInTwo({ from, word, put }: { from: string; word: string; put: string }, written: { between?: string } | undefined): Make {
+  if (!written) throw new Error(`"${word}" is made in the lesson, but is not one of the words made in two moves`)
+  const { between = from } = written
   return { word: spelled(word), from: spelled(from), letters: word.slice(between.length), at: between.length, put }
 }
 
@@ -165,13 +166,11 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   ...(pattern.twoMoves && {
     twoMoves: {
       approval: approval(pattern.twoMoves.approval),
-      first: pattern.twoMoves.first,
       stays: pattern.twoMoves.stays,
-      shown: pattern.twoMoves.shown && makeOf(pattern.twoMoves.shown),
+      shown: pattern.twoMoves.shown && madeInTwo(pattern.twoMoves.shown, pattern.twoMoves.words[pattern.twoMoves.shown.word]),
       takes: pattern.twoMoves.takes,
-      makes: pattern.twoMoves.makes?.map((make) => madeInTwo(make, pattern.twoMoves!.words[make.word]?.between)),
-      endings: pattern.twoMoves.endings,
-      words: Object.entries(pattern.twoMoves.words).map(([text, { from, between = from, spare }]) => ({ from: spelled(from), changes: between !== from, between, spare, word: spelled(text) })),
+      makes: pattern.twoMoves.makes?.map((make) => madeInTwo(make, pattern.twoMoves!.words[make.word])),
+      words: Object.entries(pattern.twoMoves.words).map(([text, { from, between = from, spare, first = pattern.twoMoves!.first, endings = pattern.twoMoves!.endings }]) => ({ from: spelled(from), changes: between !== from, first, endings, between, spare, word: spelled(text) })),
     },
   }),
   ...(pattern.squeezing && { squeezing: squeezingOf(pattern.squeezing) }),

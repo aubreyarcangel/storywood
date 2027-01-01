@@ -159,18 +159,14 @@ export interface SplitWord {
 /** Approved apart from the pattern, because it was written after it. Until then each of its words is made in one move. */
 export interface TwoMoves {
   approval: Approval
-  /** What to do first, for a child who reaches for an ending before the word is ready for it. */
-  first: string
   /** Why nothing changes, for a child who puts the letter on a word that takes its ending as it is. */
   stays?: string | undefined
-  /** A word that does not change, made in the lesson after the words that do. */
+  /** One more word made in the lesson, after the others: the kind they leave out, one that does not change or one that does. */
   shown?: Make | undefined
-  /** The change is a letter taken off, as in *hope, hop, hoping*. Every letter of the word can then come off, so that the child has to find which. */
+  /** The change is a letter taken off, as in *hope, hop, hoping*. Every letter of the word can then come off, so that the child has to find which. Other words of the lesson may take a letter in, as in *run, runn, runner*. */
   takes?: boolean | undefined
   /** What the lesson makes in two moves, in place of the same words in `teaching.makes`, where a line there tells of only one move. */
   makes?: readonly Make[] | undefined
-  /** The endings on offer. */
-  endings: readonly string[]
   words: readonly TwoMoveWord[]
 }
 
@@ -179,7 +175,11 @@ export interface TwoMoveWord {
   from: Word
   /** False for a word that takes its ending as it is. */
   changes: boolean
-  /** For a word that does not change, where a letter goes in: the one offered beside the endings all the same. */
+  /** What to do first, for a child who reaches for an ending before the word is ready for it. */
+  first: string
+  /** The endings on offer. */
+  endings: readonly string[]
+  /** For a word that takes no letter in, in a lesson where others do: the one offered beside the endings all the same. */
   spare?: string | undefined
   /** What stands on the board between the two moves: the same as `from` in a word that does not change. The voice never says it. */
   between: string

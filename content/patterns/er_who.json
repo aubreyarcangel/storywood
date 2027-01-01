@@ -157,6 +157,81 @@
       }
     ]
   },
+  "twoMoves": {
+    "approval": "draft",
+    "first": "First, double the last letter.",
+    "stays": "There is no magic e, and nothing to double, so nothing changes.",
+    "takes": true,
+    "shown": {
+      "from": "bake",
+      "word": "baker",
+      "put": "Take the magic e away, then add e, r."
+    },
+    "endings": [
+      "er",
+      "ed"
+    ],
+    "words": {
+      "baker": {
+        "from": "bake",
+        "between": "bak",
+        "spare": "k",
+        "first": "First, take the magic e away."
+      },
+      "teacher": {
+        "from": "teach",
+        "spare": "h"
+      },
+      "runner": {
+        "from": "run",
+        "between": "runn"
+      },
+      "farmer": {
+        "from": "farm",
+        "spare": "m"
+      },
+      "driver": {
+        "from": "drive",
+        "between": "driv",
+        "spare": "v",
+        "first": "First, take the magic e away."
+      },
+      "singer": {
+        "from": "sing",
+        "spare": "g"
+      },
+      "swimmer": {
+        "from": "swim",
+        "between": "swimm"
+      },
+      "helper": {
+        "from": "help",
+        "spare": "p"
+      },
+      "rider": {
+        "from": "ride",
+        "between": "rid",
+        "spare": "d",
+        "first": "First, take the magic e away."
+      },
+      "camper": {
+        "from": "camp",
+        "spare": "p"
+      },
+      "drummer": {
+        "from": "drum",
+        "between": "drumm"
+      },
+      "painter": {
+        "from": "paint",
+        "spare": "t"
+      },
+      "winner": {
+        "from": "win",
+        "between": "winn"
+      }
+    }
+  },
   "chains": [
     {
       "start": "teach",

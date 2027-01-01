@@ -10,7 +10,7 @@ import { useReady } from '../../ui/useReady'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { TwoMoves } from '../questions/TwoMoves'
-import { endingOf, letterOf, twoMovesTo, type TwoMovesFound } from '../questions/twoMoves'
+import { endingOf, putsIn, twoMovesTo, type TwoMovesFound } from '../questions/twoMoves'
 import { makeTurns, type Turn } from './makeTurns'
 
 interface Props {
@@ -47,11 +47,11 @@ function ChangeScreen({ says, move, content, onDone }: ChangeProps) {
   const [changed, setChanged] = useState(false)
   // Asked again after the change, it is only what is still to do.
   const { heard, unheard, ask, retry } = usePrompt(changed ? [sayLine(line('chainAsk', move.word))] : says, false)
-  useReady([sayLine(content.first)])
+  useReady([sayLine(move.first)])
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} />
-      <TwoMoves move={move} tiles={[letterOf(move) ?? [], endingOf(move)].flat()} takes={content.takes} heard={heard} retry={retry} shown onMiss={() => void say(sayLine(content.first))} onChanged={() => setChanged(true)} onMade={onDone} />
+      <TwoMoves move={move} tiles={[putsIn(move) ?? [], endingOf(move)].flat()} content={content} heard={heard} retry={retry} shown onMiss={() => void say(sayLine(move.first))} onChanged={() => setChanged(true)} onMade={onDone} />
     </div>
   )
 }

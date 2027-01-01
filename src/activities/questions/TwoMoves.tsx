@@ -1,17 +1,15 @@
 import { useRef, useState, type CSSProperties, type Ref } from 'react'
-import type { TwoMoveWord } from '../../content/types'
+import type { TwoMoves as Content, TwoMoveWord } from '../../content/types'
 import { OffPlace } from '../../ui/OffPlace'
 import { Tile } from '../../ui/Tile'
 import { hush } from '../../voice/voice'
-import { textMove } from './chainMove'
-import { comesOffAt, endingOf, letterOf, tryMove, tryTaking, type Miss } from './twoMoves'
+import { comesOffAt, endingOf, onlyDoubles, putsIn, swapsAt, tryMove, tryTaking, type Miss } from './twoMoves'
 
 interface Props {
   move: TwoMoveWord
   /** The tiles, in the order they lie. They must not change while the child is choosing. */
   tiles: readonly string[]
-  /** The change is a letter taken off the board. */
-  takes?: boolean | undefined
+  content: Content
   /** False until the child has heard what to make. Nothing can be moved before that. */
   heard: boolean
   /** From `usePrompt`. */
@@ -25,7 +23,7 @@ interface Props {
 }
 
 /** A board where the word changes first, and then its ending goes on. */
-export function TwoMoves({ move, tiles, takes = false, heard, retry, shown = false, onMiss, onChanged, onMade, board }: Props) {
+export function TwoMoves({ move, tiles, content, heard, retry, shown = false, onMiss, onChanged, onMade, board }: Props) {
   // A word that does not change is ready for its ending from the start.
   const [changed, setChanged] = useState(!move.changes)
   /** The same at once: a letter and an ending that both waited for the voice count one right after the other. */
@@ -63,17 +61,18 @@ export function TwoMoves({ move, tiles, takes = false, heard, retry, shown = fal
   }
 
   const { from, between, word } = move
-  const [letter, ending] = [letterOf(move), endingOf(move)]
+  const [letter, ending] = [putsIn(move), endingOf(move)]
+  const takes = content.takes ?? false
   const standing = changed ? between : from.text
-  // A letter that comes off leaves from where it stands, so the empty place is the ending's from the start.
-  const { at, out } = takes ? { at: standing.length, out: 0 } : textMove(standing, changed ? word.text : between)
   const next = made ? undefined : changed ? ending : letter
   const helps = shown || misses > 0
   const off = comesOffAt(move)
+  // The y that turns into i is lit only where the child is helped, because a word that keeps its y looks the same until then.
+  const swaps = !changed && helps ? swapsAt(move) : undefined
   // In the lesson only the one that comes off is loose. In a question all of them are, in a word that does not change too, or that would give it away.
   const isLoose = (place: number) => takes && !made && (move.changes ? !changed && (!shown || place === off) : true)
   // For the size of the letters, the same from start to finish. The ending's share a place, so they sit closer together.
-  const size = { '--count': Math.max(word.text.length - Math.floor(ending.length / 2), from.text.length + (takes ? 1 : 0)) } as CSSProperties
+  const size = { '--count': Math.max(word.text.length - Math.floor(ending.length / 2), from.text.length + 1) } as CSSProperties
   const letterAt = (place: number) =>
     isLoose(place) ? (
       <span className="lifts" key={place}>
@@ -92,7 +91,7 @@ export function TwoMoves({ move, tiles, takes = false, heard, retry, shown = fal
         </span>
       </span>
     ) : (
-      <span className="board-letter" key={place}>
+      <span className="board-letter" data-next={place === swaps || undefined} key={place}>
         {standing[place]}
       </span>
     )
@@ -112,14 +111,13 @@ export function TwoMoves({ move, tiles, takes = false, heard, retry, shown = fal
         aria-label={made ? word.text : standing}
         style={size}
       >
-        {places.slice(0, at).map(letterAt)}
-        <span className="board-letter slot" key={`slot-${at}`} data-filled={made || undefined} data-next={(!made && (!takes || (changed && helps))) || undefined}>
-          {made ? ending : standing.slice(at, at + out)}
+        {places.map(letterAt)}
+        <span className="board-letter slot" key="ending" data-filled={made || undefined} data-next={(!made && (onlyDoubles(content) || (changed && helps))) || undefined}>
+          {made ? ending : ''}
         </span>
-        {places.slice(at + out).map(letterAt)}
       </div>
       <div className="tray">
-        {takes && <OffPlace room={shown && off !== undefined ? from.text[off] : undefined} holds={changed && off !== undefined ? from.text[off] : undefined} next={shown && !changed && heard} />}
+        {takes && !(shown && off === undefined) && <OffPlace room={shown && off !== undefined ? from.text[off] : undefined} holds={changed && off !== undefined ? from.text[off] : undefined} next={shown && !changed && heard} />}
         {tiles.map((tile) => (
           <Tile
             key={tile}

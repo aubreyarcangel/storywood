@@ -140,19 +140,23 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
       if (await twoMoves.isVisible()) {
         await lookOnce('two moves')
         const from = (await board.getAttribute('aria-label'))!
-        // *Hopping* has a letter more than *hop* and its ending. *Jumping* does not.
-        const letter = word[from.length] === from.at(-1) ? from.at(-1)! : ''
+        // *Hopping* has a letter more than *hop* and its ending. In *puppies* an i takes the place of the y. *Jumping* does not change.
         // *Hoping* has lost the e of *hope*, which comes off the board.
-        if (!word.startsWith(from)) {
-          await board.locator('.tile').last().click()
-          await expect(twoMoves).toHaveAttribute('aria-label', from.slice(0, -1))
-          await lookOnce('the second move')
-        } else if (letter) {
-          await button(page, letter).click()
-          await expect(twoMoves).toHaveAttribute('aria-label', from + letter)
+        const stem = from.slice(0, -1)
+        // Letters on the board can be loose too, so only the tiles under it.
+        const underneath = (letters: string) => screen.locator('.tray').getByRole('button', { name: letters, exact: true })
+        const swaps = from.endsWith('y') && word.startsWith(`${stem}i`)
+        // *Baker* begins with all of *bake*, but its e is the one of the ending.
+        const takes = from.endsWith('e')
+        const doubles = word[from.length] === from.at(-1)
+        const between = swaps ? `${stem}i` : takes ? stem : doubles ? from + from.at(-1) : from
+        if (takes) await board.locator('.tile').last().click()
+        else if (between !== from) await underneath(between.at(-1)!).click()
+        if (between !== from) {
+          await expect(twoMoves).toHaveAttribute('aria-label', between)
           await lookOnce('the second move')
         }
-        await button(page, word.startsWith(from) ? word.slice(from.length + letter.length) : word.slice(from.length - 1)).click()
+        await underneath(word.slice(between.length)).click()
       } else if (await screen.locator('.squeezes').isVisible()) {
         await lookOnce('two words to squeeze')
         // The letter whose place the little mark takes.

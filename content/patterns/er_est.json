@@ -138,6 +138,66 @@
       }
     ]
   },
+  "twoMoves": {
+    "approval": "draft",
+    "first": "First, double the last letter.",
+    "stays": "Two letters come after the vowel, so don't double.",
+    "shown": {
+      "from": "big",
+      "word": "bigger",
+      "put": "Double the g, then add e, r."
+    },
+    "endings": [
+      "er",
+      "est"
+    ],
+    "words": {
+      "bigger": {
+        "from": "big",
+        "between": "bigg"
+      },
+      "fastest": {
+        "from": "fast",
+        "spare": "t"
+      },
+      "wetter": {
+        "from": "wet",
+        "between": "wett"
+      },
+      "softer": {
+        "from": "soft",
+        "spare": "t"
+      },
+      "biggest": {
+        "from": "big",
+        "between": "bigg"
+      },
+      "kindest": {
+        "from": "kind",
+        "spare": "d"
+      },
+      "wettest": {
+        "from": "wet",
+        "between": "wett"
+      },
+      "older": {
+        "from": "old",
+        "spare": "d"
+      },
+      "taller": {
+        "from": "tall",
+        "spare": "l"
+      },
+      "tallest": {
+        "from": "tall",
+        "spare": "l"
+      },
+      "smallest": {
+        "from": "small",
+        "spare": "l"
+      }
+    }
+  },
   "chains": [
     {
       "start": "tall",

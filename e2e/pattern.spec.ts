@@ -8,7 +8,7 @@ import { expectReadable } from './readable'
 import { tapEverythingTwice, tapTwice } from './tapTwice'
 import { countWobbles, type Wobbles } from './wobbles'
 
-for (const id of ['short-a', 'ing_end', 'joined', 'dbl', 'drop_e', 'nt', 'un', 'tion', 'beats']) test(`a child who taps everything twice plays ${id} to the end`, async ({ page }, info) => {
+for (const id of ['short-a', 'ing_end', 'joined', 'dbl', 'drop_e', 'y_to_i', 'er_who', 'nt', 'un', 'tion', 'beats']) test(`a child who taps everything twice plays ${id} to the end`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
   const voice = await giveVoice(page)
   const twice = await tapEverythingTwice(page)
@@ -19,8 +19,8 @@ for (const id of ['short-a', 'ing_end', 'joined', 'dbl', 'drop_e', 'nt', 'un', '
 })
 
 // Between them these have every kind of step: a second sound to try, endings that go on and come off, long words, and words to take apart.
-// Lesson 88 has the longest words so far and a part said as one beat. Lesson 67 has the little mark in every word it asks for, lesson 56 makes a word in two moves, lesson 57 takes a letter off in the first of them, and lesson 74 asks for long words one beat at a time.
-for (const id of ['short-a', 'ea', 'ing_end', 'joined', 'nt', 'dbl', 'drop_e', 'un', 'tion', 'beats', 'vowels2']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
+// Lesson 88 has the longest words so far and a part said as one beat. Lesson 67 has the little mark in every word it asks for, lesson 56 makes a word in two moves, lesson 57 takes a letter off in the first of them, lessons 58, 59 and 78 double a letter or turn a y into i, lesson 61 has all but the last of these at once, and lesson 74 asks for long words one beat at a time.
+for (const id of ['short-a', 'ea', 'ing_end', 'joined', 'nt', 'dbl', 'drop_e', 'er_est', 'y_to_i', 'er_who', 'ness', 'un', 'tion', 'beats', 'vowels2']) test(`a child plays ${id} from the lesson to the sentence`, async ({ page }, info) => {
   test.skip(id !== 'short-a' && !/^(ipad|ipad-safari)$/.test(info.project.name), 'A lesson takes a while, so once in each engine is enough')
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
@@ -1167,6 +1167,96 @@ test('a word that loses its e, and what is under it, fit the screen in both move
     if (shows === 'smile') await board.getByRole('button', { name: 'e', exact: true }).click()
   }
 })
+
+/** Opens a lesson at these words made in two moves. */
+async function openAtWords(page: Page, id: string, words: readonly string[]) {
+  const { twoMoves } = JSON.parse(readFileSync(`content/patterns/${id}.json`, 'utf8')) as { twoMoves: { words: object } }
+  const voice = await giveVoice(page)
+  await openAfter(page, id, 1, undefined, words.map((word) => Object.keys(twoMoves.words).indexOf(word)))
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe(`Make ${words[0]}.`)
+  await arrived(page)
+  return voice
+}
+
+test('nothing tells which y turns into i, and a y that stays says why', async ({ page }) => {
+  const voice = await openAtWords(page, 'y_to_i', ['toys', 'puppies', 'keys', 'flies'])
+  const board = page.locator('[data-two-moves]')
+  const tray = page.locator('.tray')
+  /** Which places are empty or lit, from the end, and which tiles there are. */
+  const shows = async () => ({ slots: await board.locator('.board-letter').evaluateAll((all) => all.map((one) => `${one.classList.contains('slot')} ${one.hasAttribute('data-next')}`).reverse().slice(0, 3)), tiles: (await tray.getByRole('button').allTextContents()).sort() })
+  const toy = await shows()
+  await lookAt(page, 'toy')
+  await tapTwice(tray.getByRole('button', { name: 'i', exact: true }))
+  await expect.poll(voice.spoken).toContain('After a, e or o, the y stays the same.')
+  await expect(board).toHaveAttribute('aria-label', 'toy')
+  await tray.getByRole('button', { name: 's', exact: true }).click()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make puppies.')
+  await arrived(page)
+  expect(await shows()).toEqual(toy)
+  await lookAt(page, 'puppy')
+  // The ending first: the voice says what to do, and the y is lit.
+  await tapTwice(tray.getByRole('button', { name: 'es', exact: true }))
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('First, change the y to i.')
+  await expect(board.locator('[data-next]')).toHaveText('y')
+  await lookAt(page, 'puppy-missed')
+  await tray.getByRole('button', { name: 'i', exact: true }).click()
+  await expect(board).toHaveAttribute('aria-label', 'puppi')
+  await lookAt(page, 'puppi')
+  await tray.getByRole('button', { name: 'es', exact: true }).click()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make keys.')
+  expect((await voice.spoken()).join(' ')).not.toMatch(/\bpuppi\b/)
+})
+
+test('where one word doubles and another loses its e, both can be tried on every word', async ({ page }) => {
+  const voice = await openAtWords(page, 'er_who', ['runner', 'baker', 'teacher', 'winner'])
+  const board = page.locator('[data-two-moves]')
+  const tray = page.locator('.tray')
+  const said = (line: string) => expect.poll(async () => (await voice.spoken()).at(-1)).toBe(line)
+  await expect(board.getByRole('button')).toHaveText(['r', 'u', 'n'])
+  await expect(tray.getByRole('button')).toHaveCount(3)
+  await lookAt(page, 'run')
+  // Taking a letter off is wrong here.
+  await board.getByRole('button', { name: 'n', exact: true }).click()
+  await said('First, double the last letter.')
+  await tapTwice(tray.getByRole('button', { name: 'n', exact: true }))
+  await expect(board).toHaveAttribute('aria-label', 'runn')
+  await lookAt(page, 'runn')
+  await tray.getByRole('button', { name: 'er', exact: true }).click()
+  await said('Make baker.')
+  await arrived(page)
+  await expect(tray.getByRole('button')).toHaveCount(3)
+  await lookAt(page, 'bake')
+  // And putting one in is wrong here. The e is lit, not the letter that was tried.
+  await tray.getByRole('button', { name: 'k', exact: true }).click()
+  await said('First, take the magic e away.')
+  await expect(page.locator('.tile[data-hinted]')).toHaveText('e')
+  await board.getByRole('button', { name: 'e', exact: true }).click()
+  await expect(board).toHaveAttribute('aria-label', 'bak')
+  await tray.getByRole('button', { name: 'er', exact: true }).click()
+  await said('Make teacher.')
+  await arrived(page)
+  await expect(tray.getByRole('button')).toHaveCount(3)
+  await tray.getByRole('button', { name: 'h', exact: true }).click()
+  await expect.poll(voice.spoken).toContain('There is no magic e, and nothing to double, so nothing changes.')
+  await tray.getByRole('button', { name: 'er', exact: true }).click()
+  await said('Make winner.')
+  expect(await chainMisses(page, 'er_who')).toBe(3)
+})
+
+for (const [id, words] of [['er_who', ['drummer', 'swimmer', 'painter', 'teacher']], ['y_to_i', ['donkeys', 'puppies', 'grayest', 'sunnier']], ['ness', ['brightness', 'sleepiness', 'kindness', 'happiness']], ['er_est', ['smallest', 'biggest', 'softer', 'wetter']]] as const)
+  test(`the longest words made in two moves in ${id} fit the screen`, async ({ page }) => {
+    await openAtWords(page, id, words)
+    for (const size of SMALL_SCREENS) {
+      await page.setViewportSize(size)
+      for (const part of await page.locator('[data-two-moves], [data-two-moves] > *, [data-off], .tile:not([data-gone])').all()) {
+        const box = (await part.boundingBox())!
+        expect(box.x, `at ${size.width}`).toBeGreaterThanOrEqual(0)
+        expect(box.x + box.width, `at ${size.width}`).toBeLessThanOrEqual(size.width)
+        expect(Math.floor(box.y + box.height), `at ${size.width} by ${size.height}`).toBeLessThanOrEqual(size.height)
+      }
+      await lookAt(page, `${id}-${size.width}`)
+    }
+  })
 
 test('the board and its tiles fit the screen in both moves', async ({ page }) => {
   const voice = await openTwoMoves(page)

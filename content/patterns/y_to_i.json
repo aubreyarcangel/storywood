@@ -145,6 +145,138 @@
       }
     ]
   },
+  "twoMoves": {
+    "approval": "draft",
+    "first": "First, change the y to i.",
+    "stays": "After a, e or o, the y stays the same.",
+    "makes": [
+      {
+        "from": "puppy",
+        "word": "puppies",
+        "put": "Change the y to i, then add e, s."
+      },
+      {
+        "from": "funny",
+        "word": "funnier",
+        "put": "Change the y to i, then add e, r."
+      }
+    ],
+    "shown": {
+      "from": "toy",
+      "word": "toys",
+      "put": "After a, e or o, the y stays the same. Just add s."
+    },
+    "endings": [
+      "es",
+      "s"
+    ],
+    "words": {
+      "puppies": {
+        "from": "puppy",
+        "between": "puppi"
+      },
+      "toys": {
+        "from": "toy",
+        "spare": "i"
+      },
+      "happier": {
+        "from": "happy",
+        "between": "happi",
+        "endings": [
+          "er",
+          "est"
+        ]
+      },
+      "grayer": {
+        "from": "gray",
+        "spare": "i",
+        "endings": [
+          "er",
+          "est"
+        ]
+      },
+      "babies": {
+        "from": "baby",
+        "between": "babi"
+      },
+      "days": {
+        "from": "day",
+        "spare": "i"
+      },
+      "silliest": {
+        "from": "silly",
+        "between": "silli",
+        "endings": [
+          "er",
+          "est"
+        ]
+      },
+      "keys": {
+        "from": "key",
+        "spare": "i"
+      },
+      "flies": {
+        "from": "fly",
+        "between": "fli"
+      },
+      "trays": {
+        "from": "tray",
+        "spare": "i"
+      },
+      "funnier": {
+        "from": "funny",
+        "between": "funni",
+        "endings": [
+          "er",
+          "est"
+        ]
+      },
+      "grayest": {
+        "from": "gray",
+        "spare": "i",
+        "endings": [
+          "er",
+          "est"
+        ]
+      },
+      "bunnies": {
+        "from": "bunny",
+        "between": "bunni"
+      },
+      "donkeys": {
+        "from": "donkey",
+        "spare": "i"
+      },
+      "ponies": {
+        "from": "pony",
+        "between": "poni"
+      },
+      "parties": {
+        "from": "party",
+        "between": "parti"
+      },
+      "sunnier": {
+        "from": "sunny",
+        "between": "sunni",
+        "endings": [
+          "er",
+          "est"
+        ]
+      },
+      "spies": {
+        "from": "spy",
+        "between": "spi"
+      },
+      "fluffier": {
+        "from": "fluffy",
+        "between": "fluffi",
+        "endings": [
+          "er",
+          "est"
+        ]
+      }
+    }
+  },
   "chains": [
     {
       "start": "puppy",

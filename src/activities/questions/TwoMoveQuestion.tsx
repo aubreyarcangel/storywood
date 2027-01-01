@@ -14,9 +14,10 @@ import type { QuestionProps } from './types'
 
 type Props = QuestionProps & TwoMovesFound
 
-/** Change a word, and then put its ending on: *hop*, *hopp*, *hopping*, or *hope*, *hop*, *hoping*. Or only put its ending on, where it does not change. It is one question either way. */
-export function TwoMoveQuestion({ move, content: { first, stays, takes, endings }, onAnswer, onSolved, onDone }: Props) {
-  const { word } = move
+/** Change a word, and then put its ending on: *hop*, *hopp*, *hopping*, or *hope*, *hop*, *hoping*, or *puppy*, *puppi*, *puppies*. Or only put its ending on, where it does not change. It is one question either way. */
+export function TwoMoveQuestion({ move, content, onAnswer, onSolved, onDone }: Props) {
+  const { word, first, endings } = move
+  const { stays } = content
   const [tiles] = useState(() => shuffle([letterOf(move) ?? [], endings].flat()))
   const [made, setMade] = useState(false)
   const missed = useRef(false)
@@ -41,7 +42,7 @@ export function TwoMoveQuestion({ move, content: { first, stays, takes, endings 
   return (
     <div className="question">
       <HearButton onHear={ask} unheard={unheard} disabled={made} />
-      <TwoMoves move={move} tiles={tiles} takes={takes} heard={heard} retry={retry} onMiss={miss} onMade={() => void finish()} board={board} />
+      <TwoMoves move={move} tiles={tiles} content={content} heard={heard} retry={retry} onMiss={miss} onMade={() => void finish()} board={board} />
     </div>
   )
 }

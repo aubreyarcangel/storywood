@@ -208,33 +208,38 @@ for (const p of patterns) {
     }
   }
 
-  // The word changes, and then its ending goes on: hop, hopp, hopping. A word with a spare letter does not change: jump, jumping.
+  // The word changes, and then its ending goes on: hop, hopp, hopping. Some words do not change: jump, jumping.
   const twoMoveWords = Object.entries(p.twoMoves?.words ?? {});
+  const stays = ({ from, between = from }) => from === between;
+  const putsOneIn = ({ from, between = from }) => from !== between && between.length >= from.length;
+  // Where a letter goes in for some words, a tile that is there only when it is right gives the answer away.
+  const needsSpare = twoMoveWords.some(([, one]) => putsOneIn(one));
   if (p.twoMoves) {
-    const { shown, endings } = p.twoMoves;
-    const stays = ({ from, between = from }) => from === between;
+    const { shown, makes = p.teaching?.makes ?? [] } = p.twoMoves;
     const stay = twoMoveWords.filter(([, one]) => stays(one)).length;
     expect(stay >= 2 && twoMoveWords.length - stay >= 2, `${p.id}: words made in two moves need two that change and two that do not, or the change is always right`);
-    expect(shown && p.twoMoves.words[shown.word] && stays(p.twoMoves.words[shown.word]) && p.twoMoves.words[shown.word].from === shown.from && shown.put?.trim() && !shown.away && endings.includes(shown.word.slice(shown.from.length)), `${p.id}: the lesson needs to show one of its words that does not change`);
+    expect(shown && p.twoMoves.words[shown.word]?.from === shown.from && shown.put?.trim() && !shown.away, `${p.id}: the lesson needs to show one more of its words, with a line`);
+    const inLesson = [...makes, ...(shown ? [shown] : [])].flatMap(({ word, from }) => (p.twoMoves.words[word]?.from === from ? [p.twoMoves.words[word]] : []));
+    expect(inLesson.some(stays) && inLesson.some((one) => !stays(one)), `${p.id}: the lesson needs to make a word that changes and one that does not`);
   }
   // The word book and the rows of words go by the lesson's own list.
   const makes = p.twoMoves?.makes;
   expect(!makes || (makes.map(({ word }) => word).join() === p.teaching?.makes.map(({ word }) => word).join()
     && makes.every(({ word, from, put }) => put?.trim() && p.twoMoves.words[word]?.from === from)), `${p.id}: the lesson makes other words in two moves than in one`);
-  for (const [word, { from, between = from, spare }] of twoMoveWords) {
-    const { endings, first, stays, takes } = p.twoMoves;
+  for (const [word, one] of twoMoveWords) {
+    const { takes } = p.twoMoves;
+    const { from, between = from, spare, first = p.twoMoves.first, endings = p.twoMoves.endings } = one;
     const letter = spare ?? [...between].find((one, at) => one !== from[at]);
     expect(hasParts(word) && hasParts(from), `${p.id}: ${word} or ${from} has no parts`);
     expect(known(word), `${p.id}: ${word} needs a spelling that is not taught yet`);
     if (between === from) {
-      expect(stays?.trim() && !p.words.includes(word), `${p.id}: ${word} does not change, so it needs a line that says why, and to be no word of the pattern`);
-      // Where letters come off the board, all of them do. Where one goes in, a tile that is there only when it is right gives the answer away.
-      expect(Boolean(spare) !== Boolean(takes), `${p.id}: ${word} does not change, so it needs a letter it could do without, unless letters come off`);
+      expect(p.twoMoves.stays?.trim(), `${p.id}: ${word} does not change, so it needs a line that says why`);
     }
     else {
-      expect(p.words.includes(word) && first?.trim(), `${p.id}: ${word} is not one of its words, or no line says what to do first`);
-      expect(!spare && changes(from, between) === 1 && (between.length < from.length) === Boolean(takes), `${p.id}: ${from} to ${between} is not one letter ${takes ? 'taken off' : 'put in or swapped'}`);
+      expect(first?.trim(), `${p.id}: no line says what to do first for ${word}`);
+      expect(changes(from, between) === 1 && (between.length >= from.length || takes), `${p.id}: ${from} to ${between} is not one letter put in or swapped, or taken off where the lesson takes`);
     }
+    expect(Boolean(spare) === (needsSpare && !putsOneIn(one)), `${p.id}: ${word} needs a letter it could do without where other words take one in, and none anywhere else`);
     expect(word.startsWith(between) && endings.includes(word.slice(between.length)), `${p.id}: ${between} and an ending on offer do not make ${word}`);
     expect(endings.length > 1 && !endings.includes(letter), `${p.id}: ${word} needs a wrong ending, and no ending that is its letter`);
     // By ear too: what is left of *hike* reads as a name to call someone.

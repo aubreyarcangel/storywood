@@ -75,10 +75,11 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `twoMoves` in a pattern has its own `approval`. While it is `approved`, it takes the place of the chains in word building and in the later checks, and until then the
   live site has the chains. Each word has the word before it (`from`). One that changes before its ending goes on has what stands on the board in
   between (`between`): *hop*, *hopp*, *hopping*. A child sees `between` and never hears it, so read each one: is it kind? One that does not change, such as *jump* to *jumping*,
-  has the letter it does not need (`spare`) instead, so that a child has to decide. Each sitting has two of each kind, and each later check one, so there must be two or more of each. `shown` is one that does not change, made in the lesson after the others. `endings` are the tiles beside the letter.
+  has the letter it does not need (`spare`) instead, so that a child has to decide. Each sitting has two of each kind, and each later check one, so there must be two or more of each. `shown` is one more word made in the lesson after the others, of the kind they leave out. `endings` are the tiles beside the letter.
   `first` is said to a child who tries an ending too soon, and `stays` to one who puts the letter on a word that does not change. The change may put a letter in or swap one.
   To take a letter off, as in *hope*, *hop*, *hoping*, write `"takes": true`. Then every letter on the board is loose, a word that does not change has no `spare`,
-  and `stays` answers any letter taken off it. `makes` holds the lesson's own words in two moves, where the lines in `teaching.makes` tell of one move. Keep both: the live site
+  and `stays` answers any letter taken off it. Where other words of the lesson take a letter in, as *run* does beside *bake*, every word that takes none has a `spare`, those that lose one too.
+  A word can have its own `first` and `endings`, where the lesson's do not fit it. `makes` holds the lesson's own words in two moves, where the lines in `teaching.makes` tell of one move. Keep both: the live site
   has those in `teaching` until this is `approved`.
 - `squeezing` in a pattern has its own `approval`. Until it and `lesson-lines.json` are `approved`, the live site makes these words with tiles, as `chains` and `makes` say.
   `words` gives each word with the two it is made from (*isn't*, `is not`). Letters of the second word come out, where the little mark is. Two
