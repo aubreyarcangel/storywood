@@ -186,3 +186,5 @@ Read this before you write, draw or change anything a child reads or sees. `READ
 | On drafts of the mixed sheets, *ski* ran into *patient*, and *eight lynx* sounds like *ate lynx*. Found by someone who had not chosen the words | `npm run rows`, which stops `npm run check` until someone else has read each new row |
 | The later checks on words that sound the same asked about pairs the child had not met, so nobody had told them what *won* means. Found in review | `asMet.test.ts`, "asks later only about words that sound the same whose meaning the child has heard" |
 | In those checks the right answers went left, right, left, right every time. Found in review | `asMet.test.ts`, "puts the right word of a gap on both sides" |
+| In the first true book, a trunk ended in one round hole like a hose, a baby's trunk grew into its chin, and an elephant said to have its face in the water had its mouth above it | content 11 |
+| Photos for a question were cut so close that an ear looked like a hill and a leg like a tree trunk. Found by looking at them as small as a child sees them | `docs/content-review.md`, "easy to see at the size a child sees it" |

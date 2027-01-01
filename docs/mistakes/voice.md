@@ -48,3 +48,4 @@ Read this before you record, change a spoken line or change how a word is sounde
 | The beat "ath" of *athlete* alone was heard as a rude word, because `listen.py` plays words and lines but not beats | "Before new recordings are handed over", step 3, in `tools/voice/README.md`: play each beat too |
 | *Loaves* was heard as "loves", *bush* as "bushy", *peel* as "teal", and *athlete* was said with three beats, "ath-a-lete" | `tools/voice/listen.py` and `american.py`, run by hand before and after recording |
 | *Gyms* sounded like "gems" to the owner, and eleven more recordings of *gym*, *gyms* and *gymnast* had the same weak vowel. This voice's short i drifts to a short e before an m | They borrow the vowel of *hib* (`vowel_of` in `pronounce.json`), and `pronounce.test.ts` fails if one that needs it loses it |
+| *Sticks* was heard as "stexa", and *trunks* sounded out as "drunks" | "Before new recordings are handed over", steps 1 and 3, in `tools/voice/README.md` |

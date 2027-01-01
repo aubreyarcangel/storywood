@@ -476,6 +476,7 @@
     "tub": "after yes",
     "quick": "after yes 0.88",
     "trunk": "after yes",
+    "sticks": "after yes 0.8",
     "bunk": 1.12,
     "chimp": "after yes",
     "path": "after yes",
@@ -1417,7 +1418,7 @@
     "Tap two.": "Tap, [two](/tˈu/).",
     "Spell his.": "Spell, [his](/hˈɪz/).",
     "Spell on.": "Spell, [on](/ˈɔn/).",
-    "This story has some new sounds. Find a grown-up to read it with! Or read by yourself.": "This story has some new sounds. Find a grown-up to [read](/ɹˈid/) it with! Or [read](/ɹˈid/) by yourself.",
+    "This book has some new sounds. Find a grown-up to read it with! Or read by yourself.": "This book has some new sounds. Find a grown-up to [read](/ɹˈid/) it with! Or [read](/ɹˈid/) by yourself.",
     "Yes! on.": "Yes! [on](/ˈɔn/).",
     "Spell some.": "Spell, [some](/sˈʌm/).",
     "Spell for.": "Spell, [for](/fˈɔɹ/).",
@@ -3868,6 +3869,8 @@
     "s-w-i-m-z": {"slow": 0.55},
     "w-a-g-z": {"slow": 0.55},
     "w-o-ch-t": {"slow": 0.55},
-    "w-u-n": {"slow": 0.55}
+    "w-u-n": {"slow": 0.55},
+    "t-r-u-ng-k-s": {"slow": 0.55},
+    "b-e-n-d": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.2, "vowel": "ɛ"}
   }
 }

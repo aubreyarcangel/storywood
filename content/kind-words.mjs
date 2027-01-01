@@ -126,6 +126,7 @@ const allowed = [
   { text: 'If a word is hard, say its sounds together, then read the word. If a tricky word is hard, tell your child the word.', why: 'It is for a grown-up, about their own child.' },
   { text: 'A page to print for each lesson, with some of its words and sentences. Print a sheet after your child has played its lesson.', why: 'It is for a grown-up, about their own child.' },
   { text: 'The sheets at the end mix several lessons, and each one names its lessons. Print one after your child has played all of those lessons.', why: 'It is for a grown-up, about their own child.' },
+  { text: 'an elephant calf often sucks its trunk for comfort', why: 'It is what the source of a true book says, for whoever checks the fact. No child sees it.' },
 ];
 
 /**
