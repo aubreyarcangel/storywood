@@ -3,7 +3,7 @@ import type { TwoMoves as Content, TwoMoveWord } from '../../content/types'
 import { OffPlace } from '../../ui/OffPlace'
 import { Tile } from '../../ui/Tile'
 import { hush } from '../../voice/voice'
-import { comesOffAt, endingOf, onlyDoubles, putsIn, swapsAt, tryMove, tryTaking, type Miss } from './twoMoves'
+import { comesOffAt, endingOf, letterOf, onlyDoubles, putsIn, swapsAt, tryMove, tryTaking, type Miss } from './twoMoves'
 
 interface Props {
   move: TwoMoveWord
@@ -53,9 +53,9 @@ export function TwoMoves({ move, tiles, content, heard, retry, shown = false, on
       onMade()
     } else {
       setMisses(misses + 1)
-      if (typeof tile === 'number') setStays([...stays, tile])
+      if (typeof tile === 'number') setStays((before) => [...before, tile])
       else if (does === 'early') setEarly(tile)
-      else setWrong([...wrong, tile])
+      else setWrong((before) => [...before, tile])
       onMiss(does)
     }
   }
@@ -112,7 +112,7 @@ export function TwoMoves({ move, tiles, content, heard, retry, shown = false, on
         style={size}
       >
         {places.map(letterAt)}
-        <span className="board-letter slot" key="ending" data-filled={made || undefined} data-next={(!made && (onlyDoubles(content) || (changed && helps))) || undefined}>
+        <span className="board-letter slot" key="ending" data-filled={made || undefined} data-next={(!made && (onlyDoubles(content) || (helps && (changed || (letter && swaps === undefined))))) || undefined}>
           {made ? ending : ''}
         </span>
       </div>
@@ -122,6 +122,7 @@ export function TwoMoves({ move, tiles, content, heard, retry, shown = false, on
           <Tile
             key={tile}
             letters={tile}
+            changes={tile === letterOf(move)}
             ready={heard}
             retry={retry}
             gone={(changed && move.changes && tile === letter) || (made && tile === ending)}

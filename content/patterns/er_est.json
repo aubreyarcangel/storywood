@@ -164,9 +164,9 @@
         "from": "wet",
         "between": "wett"
       },
-      "softer": {
-        "from": "soft",
-        "spare": "t"
+      "taller": {
+        "from": "tall",
+        "spare": "l"
       },
       "biggest": {
         "from": "big",
@@ -180,20 +180,20 @@
         "from": "wet",
         "between": "wett"
       },
+      "smallest": {
+        "from": "small",
+        "spare": "l"
+      },
       "older": {
         "from": "old",
         "spare": "d"
       },
-      "taller": {
-        "from": "tall",
-        "spare": "l"
+      "faster": {
+        "from": "fast",
+        "spare": "t"
       },
       "tallest": {
         "from": "tall",
-        "spare": "l"
-      },
-      "smallest": {
-        "from": "small",
         "spare": "l"
       }
     }

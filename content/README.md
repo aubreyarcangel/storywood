@@ -79,7 +79,8 @@ Everything a child reads or hears about words and sentences. `node content/check
   `first` is said to a child who tries an ending too soon, and `stays` to one who puts the letter on a word that does not change. The change may put a letter in or swap one.
   To take a letter off, as in *hope*, *hop*, *hoping*, write `"takes": true`. Then every letter on the board is loose, a word that does not change has no `spare`,
   and `stays` answers any letter taken off it. Where other words of the lesson take a letter in, as *run* does beside *bake*, every word that takes none has a `spare`, those that lose one too.
-  A word can have its own `first` and `endings`, where the lesson's do not fit it. `makes` holds the lesson's own words in two moves, where the lines in `teaching.makes` tell of one move. Keep both: the live site
+  A word can have its own `first` and `endings`, where the lesson's do not fit it. Where both s and es are on offer, they sound the same, so
+  `whyEnding` has a line for each right ending, said after the other one. `makes` holds the lesson's own words in two moves, where the lines in `teaching.makes` tell of one move. Keep both: the live site
   has those in `teaching` until this is `approved`.
 - `squeezing` in a pattern has its own `approval`. Until it and `lesson-lines.json` are `approved`, the live site makes these words with tiles, as `chains` and `makes` say.
   `words` gives each word with the two it is made from (*isn't*, `is not`). Letters of the second word come out, where the little mark is. Two

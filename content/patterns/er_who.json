@@ -160,7 +160,7 @@
   "twoMoves": {
     "approval": "draft",
     "first": "First, double the last letter.",
-    "stays": "There is no magic e, and nothing to double, so nothing changes.",
+    "stays": "There is no magic e at the end, and nothing to double, so nothing changes.",
     "takes": true,
     "shown": {
       "from": "bake",
@@ -184,7 +184,11 @@
       },
       "runner": {
         "from": "run",
-        "between": "runn"
+        "between": "runn",
+        "endings": [
+          "er",
+          "est"
+        ]
       },
       "farmer": {
         "from": "farm",
@@ -212,7 +216,11 @@
         "from": "ride",
         "between": "rid",
         "spare": "d",
-        "first": "First, take the magic e away."
+        "first": "First, take the magic e away.",
+        "endings": [
+          "er",
+          "est"
+        ]
       },
       "camper": {
         "from": "camp",
@@ -228,7 +236,11 @@
       },
       "winner": {
         "from": "win",
-        "between": "winn"
+        "between": "winn",
+        "endings": [
+          "er",
+          "est"
+        ]
       }
     }
   },

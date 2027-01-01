@@ -1171,8 +1171,10 @@ test('a word that loses its e, and what is under it, fit the screen in both move
 /** Opens a lesson at these words made in two moves. */
 async function openAtWords(page: Page, id: string, words: readonly string[]) {
   const { twoMoves } = JSON.parse(readFileSync(`content/patterns/${id}.json`, 'utf8')) as { twoMoves: { words: object } }
+  const places = words.map((word) => Object.keys(twoMoves.words).indexOf(word))
+  expect(places, 'a word is no longer in the lesson').not.toContain(-1)
   const voice = await giveVoice(page)
-  await openAfter(page, id, 1, undefined, words.map((word) => Object.keys(twoMoves.words).indexOf(word)))
+  await openAfter(page, id, 1, undefined, places)
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe(`Make ${words[0]}.`)
   await arrived(page)
   return voice
@@ -1189,6 +1191,9 @@ test('nothing tells which y turns into i, and a y that stays says why', async ({
   await tapTwice(tray.getByRole('button', { name: 'i', exact: true }))
   await expect.poll(voice.spoken).toContain('After a, e or o, the y stays the same.')
   await expect(board).toHaveAttribute('aria-label', 'toy')
+  // The two endings sound the same, so the voice says why it is the other.
+  await tray.getByRole('button', { name: 'es', exact: true }).click()
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('The y stayed the same, so just add s.')
   await tray.getByRole('button', { name: 's', exact: true }).click()
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make puppies.')
   await arrived(page)
@@ -1206,6 +1211,39 @@ test('nothing tells which y turns into i, and a y that stays says why', async ({
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make keys.')
   expect((await voice.spoken()).join(' ')).not.toMatch(/\bpuppi\b/)
 })
+
+for (const [id, word, letter, ending, place] of [['dbl', 'hopping', 'p', 'ing', 3], ['y_to_i', 'puppies', 'i', 'es', 4], ['er_who', 'runner', 'n', 'er', 3]] as const)
+  for (const order of ['first', 'last'] as const)
+    test(`the letter that makes ${word} and its ending both count when they are put on while the voice is asking, the letter ${order}`, async ({ page }) => {
+      const voice = await giveVoice(page)
+      await page.addInitScript(() => Object.assign((window as unknown as { fakeVoice: object }).fakeVoice, { holding: true }))
+      const words = Object.keys((JSON.parse(readFileSync(`content/patterns/${id}.json`, 'utf8')) as { twoMoves: { words: object } }).twoMoves.words)
+      await openAfter(page, id, 1, undefined, [words.indexOf(word), 1, 2, 3])
+      await expect.poll(async () => (await voice.spoken()).at(-1)).toBe(`Make ${word}.`)
+      await arrived(page)
+      const tray = page.locator('.tray')
+      const middle = async (what: Locator) => {
+        const box = (await what.boundingBox())!
+        return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+      }
+      const put = async (name: string, onto: Locator) => {
+        const tile = tray.getByRole('button', { name, exact: true })
+        const [from, to] = [await middle(tile), await middle(onto)]
+        await page.mouse.move(from.x, from.y)
+        await page.mouse.down()
+        await page.mouse.move(to.x, to.y, { steps: 5 })
+        await page.mouse.up()
+        await expect(tile).toHaveAttribute('data-waiting')
+        // It rests where the child put it.
+        await expect.poll(async () => Math.abs((await middle(tile)).x - to.x)).toBeLessThan(2)
+      }
+      const puts = [() => put(letter, page.locator('[data-two-moves] .board-letter:not(.print)').nth(id === 'er_who' ? 0 : place)), () => put(ending, page.locator('[data-two-moves] .slot:not(.print)'))]
+      for (const one of order === 'first' ? puts : puts.reverse()) await one()
+      await expect(page.locator('.tile[data-waiting]')).toHaveCount(2)
+      await voice.hold(false)
+      await expect.poll(voice.spoken).toContain(`Yes! ${word}.`)
+      expect(await chainMisses(page, id)).toBe(0)
+    })
 
 test('where one word doubles and another loses its e, both can be tried on every word', async ({ page }) => {
   const voice = await openAtWords(page, 'er_who', ['runner', 'baker', 'teacher', 'winner'])
@@ -1237,13 +1275,13 @@ test('where one word doubles and another loses its e, both can be tried on every
   await arrived(page)
   await expect(tray.getByRole('button')).toHaveCount(3)
   await tray.getByRole('button', { name: 'h', exact: true }).click()
-  await expect.poll(voice.spoken).toContain('There is no magic e, and nothing to double, so nothing changes.')
+  await expect.poll(voice.spoken).toContain('There is no magic e at the end, and nothing to double, so nothing changes.')
   await tray.getByRole('button', { name: 'er', exact: true }).click()
   await said('Make winner.')
   expect(await chainMisses(page, 'er_who')).toBe(3)
 })
 
-for (const [id, words] of [['er_who', ['drummer', 'swimmer', 'painter', 'teacher']], ['y_to_i', ['donkeys', 'puppies', 'grayest', 'sunnier']], ['ness', ['brightness', 'sleepiness', 'kindness', 'happiness']], ['er_est', ['smallest', 'biggest', 'softer', 'wetter']]] as const)
+for (const [id, words] of [['er_who', ['drummer', 'swimmer', 'painter', 'teacher']], ['y_to_i', ['donkeys', 'puppies', 'grayest', 'funnier']], ['ness', ['brightness', 'sleepiness', 'kindness', 'happiness']], ['er_est', ['smallest', 'biggest', 'tallest', 'wetter']]] as const)
   test(`the longest words made in two moves in ${id} fit the screen`, async ({ page }) => {
     await openAtWords(page, id, words)
     for (const size of SMALL_SCREENS) {

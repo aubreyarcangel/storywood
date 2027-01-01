@@ -179,6 +179,8 @@ export interface TwoMoveWord {
   first: string
   /** The endings on offer. */
   endings: readonly string[]
+  /** Why it is this ending, for a child who tries the other. Only where the two sound the same, as in *toys* and *puppies*, so that listening does not help. */
+  whyEnding?: string | undefined
   /** For a word that takes no letter in, in a lesson where others do: the one offered beside the endings all the same. */
   spare?: string | undefined
   /** What stands on the board between the two moves: the same as `from` in a word that does not change. The voice never says it. */

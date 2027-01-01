@@ -1,7 +1,7 @@
 // Checks everything in this folder. Run: node content/check.mjs
 import { readFileSync, readdirSync } from 'node:fs';
 import { notAmerican, voiceNotAmerican } from './american.mjs';
-import { NEVER_SPELLED, badInTiles, builtInBeat, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from './kind-words.mjs';
+import { NEVER_BETWEEN, NEVER_SPELLED, badInTiles, builtInBeat, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from './kind-words.mjs';
 import { rowsNow, rowsOf, unreadRows } from './rows.mjs';
 import { allTrays, spareTiles, unreadTrays } from './trays.mjs';
 import { writtenUses } from './uses.mjs';
@@ -241,9 +241,10 @@ for (const p of patterns) {
     }
     expect(Boolean(spare) === (needsSpare && !putsOneIn(one)), `${p.id}: ${word} needs a letter it could do without where other words take one in, and none anywhere else`);
     expect(word.startsWith(between) && endings.includes(word.slice(between.length)), `${p.id}: ${between} and an ending on offer do not make ${word}`);
+    expect(!(endings.includes('s') && endings.includes('es')) || p.twoMoves.whyEnding?.[word.slice(between.length)]?.trim(), `${p.id}: ${word} can end in s or es, which sound the same, so a line has to say why`);
     expect(endings.length > 1 && !endings.includes(letter), `${p.id}: ${word} needs a wrong ending, and no ending that is its letter`);
     // By ear too: what is left of *hike* reads as a name to call someone.
-    const onTheWay = wrongWith(between) ?? wrongWithTry(between, (one) => one in words);
+    const onTheWay = (NEVER_BETWEEN.includes(between) ? 'about a religion' : undefined) ?? wrongWith(between) ?? wrongWithTry(between, (one) => one in words);
     expect(!onTheWay, `${p.id}: ${word} shows ${between} on the way (${onTheWay})`);
     // The tiles lie in any order. What stands in the finished word is there anyway, as the "gin" of *hugging*.
     const read = anyOrder([...(letter ? [letter] : []), ...endings]).map((row) => badInTiles('', '', row)).find((made) => made && !word.includes(made));

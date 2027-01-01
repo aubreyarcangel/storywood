@@ -306,5 +306,8 @@ export function builtInBeat(spare, beat) {
   return [...rude, ...group, ...drugs, ...worst].find((word) => word.length > 2 && word.includes(spare) && canBuild(word, [...beat, spare]));
 }
 
+/** Kind as part of a whole word, and not when a word stops there on the board: *sunni* of *sunnier* is a branch of a religion. */
+export const NEVER_BETWEEN = ['sunni']
+
 /** Its letters sound like a rude word with a k or a d put in twice, so it is read and never spelled. */
 export const NEVER_SPELLED = ['kid']

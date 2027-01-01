@@ -35,7 +35,7 @@ interface WrittenPattern {
   /** Words that come apart, with one hint for all in a group. */
   splitting?: { approval: string; groups: { hint: string; words: string[] }[] }
   /** Words made in two moves, each with the word before it and what stands on the board in between, or the letter it does not need. */
-  twoMoves?: { approval: string; first: string; stays?: string; takes?: boolean; makes?: { from: string; word: string; put: string }[]; shown?: { from: string; word: string; put: string }; endings: string[]; words: Record<string, { from: string; between?: string; spare?: string; first?: string; endings?: string[] }> }
+  twoMoves?: { approval: string; first: string; stays?: string; takes?: boolean; whyEnding?: Record<string, string>; makes?: { from: string; word: string; put: string }[]; shown?: { from: string; word: string; put: string }; endings: string[]; words: Record<string, { from: string; between?: string; spare?: string; first?: string; endings?: string[] }> }
   /** `words` has each word with the two it is squeezed from, and `asks` what to drag out of each second word. */
   squeezing?: { approval: string; asks: Record<string, string>; hint: string; lesson: string[]; words: Record<string, string> }
   chains: { start: string; steps: { word: string; decoy: string | null }[] }[]
@@ -170,7 +170,7 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
       shown: pattern.twoMoves.shown && madeInTwo(pattern.twoMoves.shown, pattern.twoMoves.words[pattern.twoMoves.shown.word]),
       takes: pattern.twoMoves.takes,
       makes: pattern.twoMoves.makes?.map((make) => madeInTwo(make, pattern.twoMoves!.words[make.word])),
-      words: Object.entries(pattern.twoMoves.words).map(([text, { from, between = from, spare, first = pattern.twoMoves!.first, endings = pattern.twoMoves!.endings }]) => ({ from: spelled(from), changes: between !== from, first, endings, between, spare, word: spelled(text) })),
+      words: Object.entries(pattern.twoMoves.words).map(([text, { from, between = from, spare, first = pattern.twoMoves!.first, endings = pattern.twoMoves!.endings }]) => ({ from: spelled(from), changes: between !== from, first, endings, whyEnding: pattern.twoMoves!.whyEnding?.[text.slice(between.length)], between, spare, word: spelled(text) })),
     },
   }),
   ...(pattern.squeezing && { squeezing: squeezingOf(pattern.squeezing) }),

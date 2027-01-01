@@ -255,14 +255,6 @@
         "from": "party",
         "between": "parti"
       },
-      "sunnier": {
-        "from": "sunny",
-        "between": "sunni",
-        "endings": [
-          "er",
-          "est"
-        ]
-      },
       "spies": {
         "from": "spy",
         "between": "spi"
@@ -275,6 +267,10 @@
           "est"
         ]
       }
+    },
+    "whyEnding": {
+      "es": "The y changed to i, so add e, s.",
+      "s": "The y stayed the same, so just add s."
     }
   },
   "chains": [
