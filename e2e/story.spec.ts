@@ -201,6 +201,23 @@ const recordOf = (page: Page) => page.evaluate(() => JSON.parse(localStorage.get
 const openTheCake = (page: Page) => page.locator('.shelf-book.is-read').click()
 const withoutPictures = 'Read without pictures'
 
+test('on a small phone, every page a child turns to opens at its top', async ({ page }) => {
+  await giveVoice(page)
+  await withTheCakeRead(page)
+  // So low that Next is always below the screen, with pictures and without.
+  await page.setViewportSize({ width: 375, height: 420 })
+  await openTheCake(page)
+  const turn = async (button: string, count: string) => {
+    await page.getByRole('button', { name: button, exact: true }).scrollIntoViewIfNeeded()
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+    await tap(page, button)
+    await expect(page.getByText(count)).toBeVisible()
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+  }
+  await turn('Next', '2 of 5')
+  await turn('Next', '3 of 5')
+})
+
 test('a finished book opens at its pictures, and looking at them is not a reading', async ({ page }) => {
   const voice = await giveVoice(page)
   await withTheCakeRead(page)

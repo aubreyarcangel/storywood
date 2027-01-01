@@ -271,6 +271,29 @@ test('a finished book that is read again goes on from chapter to chapter with th
   await expect(page.getByRole('img', { name: book.chapters[2]!.pictures[0]!.line })).toBeVisible()
 })
 
+test('on a small phone, every page of a chapter and every picture after it opens at its top', async ({ page }) => {
+  await giveVoice(page)
+  await aReader(page)
+  // So low that Next is always below the screen.
+  await page.setViewportSize({ width: 375, height: 400 })
+  await page.goto(at(1))
+  await tap(page, 'Read by myself')
+  const turn = async (showing: string, next: string) => {
+    const button = page.getByRole('button', { name: 'Next', exact: true })
+    await expect(page.locator(`[data-showing="${showing}"]`).first()).toBeAttached()
+    await button.scrollIntoViewIfNeeded()
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+    await button.click()
+    await expect(page.locator(`[data-showing="${next}"]`).first()).toBeAttached()
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+  }
+  const screens = Number((await page.locator('.story-place').textContent())!.split(' ').at(-1))
+  for (let i = 0; i < screens - 1; i++) await turn(`reading ${i}`, `reading ${i + 1}`)
+  await tap(page, 'I read it!')
+  await answerAll(page, book.chapters[0]!)
+  await turn('pictures 0', 'pictures 1')
+})
+
 test('a chapter that is too hard to read alone asks for a grown-up, also in the middle of a sitting', async ({ page }) => {
   await giveVoice(page)
   const chapter = (n: number) => (book.chapters[n - 1] as ChapterFile & { patterns: string[] }).patterns

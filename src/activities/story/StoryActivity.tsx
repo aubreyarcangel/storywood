@@ -234,6 +234,8 @@ function Book({
   const page = story.pages[at]
   // Turning the page stops the voice, so it never reads one page over another.
   useEffect(() => hush, [at, withPictures])
+  // On a phone Next is below the page, and the page after it would open as far down, with its first line out of sight.
+  useEffect(() => void scrollTo(0, 0), [at, withPictures])
   // The next picture is fetched early, so that turning the page shows it at once.
   const upNext = pictureOfPage(story, withPictures ? at + 1 : 0)
   useEffect(() => {
