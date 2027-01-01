@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
 import { comesOffBoard, landsOn, type Point } from './drop'
-import { useWobble } from './useWobble'
+import { isSameMiss, useWobble } from './useWobble'
 
 interface Props {
   letters: string
@@ -135,8 +135,8 @@ export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced =
       onPointerUp={release}
       onPointerCancel={cancel}
       // A drag ends in a click too, and has already been dealt with.
-      onClick={() => {
-        if (!dragged.current) (retry ?? onChoose)()
+      onClick={({ currentTarget }) => {
+        if (!dragged.current && !isSameMiss(currentTarget)) (retry ?? onChoose)()
         dragged.current = false
       }}
     >

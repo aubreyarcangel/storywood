@@ -6,8 +6,8 @@ import { afterSettling } from './doubleTaps'
  * for a moment (`doubleTaps.ts`). The button has `data-bounced` when `misses`,
  * the number of the miss, is more than 0.
  *
- * A second tap right after a miss belongs to the same double tap, so it is not another miss. The other buttons go on working, and so does this one
- * as soon as `misses` is 0 again: another was right, and now this one may be.
+ * A second tap right after a miss belongs to the same double tap, so it is not another miss: the button asks `isSameMiss` on a tap. The other
+ * buttons go on working, and so does this one as soon as `misses` is 0 again: another was right, and now this one may be.
  */
 export function useWobble(misses: number) {
   const button = useRef<HTMLButtonElement>(null)
@@ -31,3 +31,6 @@ export function useWobble(misses: number) {
   }, [misses])
   return button
 }
+
+/** Whether a tap on this button is the second of a double tap that has been counted as a miss. */
+export const isSameMiss = (button: Element): boolean => button.hasAttribute('data-just-missed')

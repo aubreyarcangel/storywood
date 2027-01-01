@@ -525,6 +525,27 @@
   }
 }
 
+/* On a phone on its side a second row would be below the screen: *telescope*. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .tray:has(> :nth-child(7)) {
+    --in-a-row: 8;
+  }
+
+  .tray:has(> :nth-child(9)) {
+    --in-a-row: 9;
+  }
+
+  .tray:has(> :nth-child(10)) {
+    --in-a-row: 10;
+  }
+
+  /* So that an m fits its narrower tile. */
+  .tray:has(> :nth-child(9)) .tile {
+    padding-inline: 0.1em;
+    font-size: 2.5rem;
+  }
+}
+
 .tile[data-dragging],
 .tile[data-waiting] {
   z-index: 2;
@@ -865,7 +886,7 @@
   .board {
     padding: 0.5rem 0.85rem;
     /* A letter on the board is as tall as the place under it, or one that waits there would hang over the edge of the screen. */
-    --size: min(11.5vw, 18vh, 3.2rem);
+    --size: clamp(2.75rem, min(11.5vw, 18vh), 3.2rem);
   }
 
   .tray {
@@ -880,5 +901,32 @@
   .sentence {
     padding-block: 0.1em 0.2em;
     font-size: 2.5rem;
+  }
+  /* So that the way on shows below the word. */
+  .tricky-word,
+  .word-picture + .tricky-word {
+    font-size: 3rem;
+  }
+
+  .tricky-word + .next-place,
+  .tricky-word + .next-place .next-button {
+    min-height: 4rem;
+  }
+}
+
+/* A tricky word with a picture: the picture stands beside it. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .question:has(> .word-picture + .tricky-word) {
+    display: grid;
+    grid-template-columns: auto auto;
+    place-content: center;
+    place-items: center;
+    column-gap: 2rem;
+  }
+
+  .question > .word-picture:has(+ .tricky-word) {
+    grid-area: 1 / 1 / 4 / 2;
+    height: 46vh;
+    max-width: 40vw;
   }
 }

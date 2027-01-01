@@ -55,7 +55,7 @@ export function guardDoubleTaps(): void {
   document.addEventListener(
     'click',
     (event) => {
-      if (!(event.target instanceof Element) || !event.target.closest('[data-arriving], [data-just-missed]')) return
+      if (!(event.target instanceof Element) || !event.target.closest('[data-arriving]')) return
       event.preventDefault()
       event.stopPropagation()
     },

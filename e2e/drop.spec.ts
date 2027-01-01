@@ -202,6 +202,20 @@ test('on a phone on its side, a letter that waits under the board shows all of i
   expect(waits.y + waits.height).toBeLessThanOrEqual(342)
 })
 
+test('a wrong letter that was dragged can be chosen with a keyboard afterwards', async ({ page }) => {
+  const voice = await openTalking(page, 'dbl')
+  await voice.hold(false)
+  const ending = page.locator('.tile').filter({ hasText: /^ing$/ })
+  await arrived(page)
+  await dragTo(page, ending, await middle(board(page)))
+  const early = async () => (await voice.spoken()).filter((line) => line === 'First, double the last letter.').length
+  await expect.poll(early).toBeGreaterThan(0)
+  await arrived(page)
+  const before = await early()
+  await ending.press('Enter')
+  await expect.poll(early).toBe(before + 1)
+})
+
 test('a fast drop counts where the finger lifted, though the tile is still drawn further back', async ({ page }) => {
   await giveVoice(page)
   await page.goto('/#/pattern/o_e')

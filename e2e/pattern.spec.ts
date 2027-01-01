@@ -460,6 +460,45 @@ test('every letter for a long word shows at once', async ({ page }) => {
   }
 })
 
+test('on a phone on its side, nobody scrolls to a letter of the longest words or to the way on from a tricky word', async ({ page }) => {
+  await giveVoice(page)
+  await openAfter(page, 'joined', 6)
+  await expect(page.locator('.tile').first()).toBeVisible()
+  const sizes = [{ width: 750, height: 342 }, { width: 667, height: 375 }, { width: 844, height: 390 }]
+  // As many letters as *happiness* and *telescope* have tiles. Only the size matters here.
+  for (const letters of [8, 9, 10]) {
+    await page.locator('.tray').evaluate((tray, letters) => {
+      while (tray.children.length > letters) tray.lastElementChild!.remove()
+      while (tray.children.length < letters) tray.append(tray.firstElementChild!.cloneNode(true))
+      // The widest letter there is.
+      for (const tile of [...tray.children].slice(0, 2)) tile.textContent = 'm'
+    }, letters)
+    for (const size of sizes) {
+      await page.setViewportSize(size)
+      const boxes = await page.locator('.tile').evaluateAll((tiles) => tiles.map((tile) => tile.getBoundingClientRect().toJSON() as DOMRect))
+      for (const { left, right, bottom, width } of boxes) {
+        expect(bottom, `${letters} letters at ${size.width}`).toBeLessThanOrEqual(size.height)
+        expect(left).toBeGreaterThanOrEqual(0)
+        expect(right).toBeLessThanOrEqual(size.width)
+        expect(width).toBeGreaterThanOrEqual(44)
+      }
+    }
+  }
+  await openAfter(page, 'nt', 7)
+  await page.reload()
+  await expect(page.locator('.tricky-word')).toBeVisible()
+  for (const picture of [false, true]) {
+    // A word whose meaning is shown has a picture. Only its size matters here.
+    if (picture) await page.locator('.tricky-word').evaluate((word) => word.before(Object.assign(new Image(300, 300), { className: 'word-picture', src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="gold"/></svg>' })))
+    for (const size of sizes) {
+      await page.setViewportSize(size)
+      const next = (await button(page, 'Next').boundingBox())!
+      expect(next.y + next.height, `Next at ${size.width}, picture: ${picture}`).toBeLessThanOrEqual(size.height)
+    }
+    if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/tricky-${picture}.png` })
+  }
+})
+
 test('a child finds where a long word comes apart', async ({ page }) => {
   const voice = await giveVoice(page)
   // The steps before it: pairs, and two chains with their reading.
@@ -802,7 +841,7 @@ for (const [id, letters, count] of [['joined', 'wm', 9], ['beats', 'mb', 10]] as
     ;(el as HTMLElement).style.setProperty('--count', String(count))
     ;(el as HTMLElement).style.setProperty('--letters', String(el.children.length))
   }, [letters, count] as const)
-  // Eight letters leave no more on the smallest phone. The others come within two pixels of the 44 that a finger needs.
+  // For eight letters. The smallest phone has no room for more, and the others come within two pixels of the 44 that a finger needs.
   for (const [size, leastWide] of [[SMALL_SCREENS[0]!, 44], [SMALL_SCREENS[1]!, 44], [SMALL_SCREENS[2]!, 34], [{ width: 375, height: 553 }, 42], [{ width: 390, height: 664 }, 43]] as const) {
     await page.setViewportSize(size)
     for (const made of [false, true]) {
@@ -824,6 +863,14 @@ for (const [id, letters, count] of [['joined', 'wm', 9], ['beats', 'mb', 10]] as
     const place = (await page.locator('.split-place').first().boundingBox())!
     expect(place.width, `room to tap at ${size.width}`).toBeGreaterThanOrEqual(leastWide)
     expect(place.height).toBeGreaterThanOrEqual(44)
+    if (id !== 'beats') continue
+    // The second place is still to be found when the first is open.
+    await board.evaluate((el) => {
+      el.children[2]!.toggleAttribute('data-second', true)
+      ;(el as HTMLElement).style.setProperty('--open', '1')
+    })
+    await expect.poll(() => page.evaluate(() => document.getAnimations().filter((one) => one instanceof CSSTransition).length)).toBe(0)
+    expect((await page.locator('.split-place').last().boundingBox())!.width, `room to tap the second at ${size.width}`).toBeGreaterThanOrEqual(leastWide - 2)
   }
 })
 
