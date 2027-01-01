@@ -32,6 +32,7 @@ not check. `npm run check` catches part of this and proves none of it.
    patch does not look like a diaper. Look inside holes too: a racket, under a raised arm, between fence boards. A held thing
    is in the paws, a paw has no pointing finger, and footprints are that animal's own. Red and white stripes, or red beside green, look like Christmas: a red bell on a green box, a red and white
    popcorn tub, a long green sock with a red patch. Look for it even where the words ask for those colors, and then change the words too.
+   A crescent moon never has a star close by its open side: that is a symbol of Islam, and is on flags. A far-off star seen from the side can look like a cross.
    Look at what they hold and at the picture's edges too: a hockey stick once ended in a stump with bits floating by it, and an edge cut off a dog's ear.
    Look at outlines alone, as if filled in with one color: tulips with three points looked like small crowns, as did gold leaves around the rim of a pot, and a seahorse's thick round snout looked rude, and so did a smooth pink feather standing in a cup. A pale belly patch on an animal lying on its back looks like a diaper. A dark thing held out toward an animal can pass for a weapon at the size a child sees it: a video camera is a bright color. Do it for eggs too: two
    round cheeks with a dot each looked rude, a horn on a wide oval like a witch's hat, and two dark eyes over a nose like a skull. Marks over the eyes

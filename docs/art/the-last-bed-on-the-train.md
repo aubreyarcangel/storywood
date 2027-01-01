@@ -1,8 +1,8 @@
 # The first picture for the first book in chapters
 
 *The Last Bed on the Train* is a book in five short chapters about a hedgehog who is the new conductor on a train with beds. The owner has approved its words, which are in
-`content/chapter-books/the-last-bed-on-the-train.json`. It will have 15 pictures, three for each chapter. **Make only the one picture below.** The owner looks at it before any other is made, because it sets the
-look of the train for all the rest.
+`content/chapter-books/the-last-bed-on-the-train.json`. It will have 15 pictures, three for each chapter. **The one picture below is made**, and was mended by hand, so make nothing until
+this page lists more. The owner looks at it before any other is made, because it sets the look of the train for all the rest. The copy to use is the one on `claude/project-thread-0bd0kf`.
 
 This page is all you need. It is for an agent that can make pictures and open a pull request.
 
@@ -24,7 +24,8 @@ Do not draw the picture with code, SVG or placeholders, and do not make it by re
 ## The look
 
 A photograph of a handmade miniature set, like every picture in the app. Animals, blankets and pillows are thick wool felt with visible stitches in mustard thread. The train is smooth, chunky, carved maple wood.
-Faces are round, with dark, shiny eyes, pink cheeks and a small stitched smile. It is night, but the picture is **warm, cozy and easy to see, never dark**: soft golden light from the lamp, and a deep blue sky with a cream moon and a few stars in the windows.
+Faces are round, with dark, shiny eyes, pink cheeks and a small stitched smile. It is night, but the picture is **warm, cozy and easy to see, never dark**: soft golden light from the lamp, and a deep blue sky with a cream moon and a few stars in the windows. No star is in the same window as the moon,
+because the two together are a religious symbol, and the far windows have none.
 
 Attach these, all inside `docs/art/`, and match them:
 
