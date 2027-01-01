@@ -1,3 +1,4 @@
+import { randomId } from './id'
 import type { Grade } from '../content/types'
 import type { Catalog } from './catalog'
 import { dayOf, type Day } from './day'
@@ -247,6 +248,3 @@ export function openSaving({
 
   return saving
 }
-
-/** `crypto.randomUUID` is missing when an iPad opens a development server over plain http. */
-const randomId = () => Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) => n.toString(36)).join('-')

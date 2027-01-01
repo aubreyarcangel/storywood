@@ -38,6 +38,7 @@ const full: Full<ReadingRecord> = {
   trickyWords: { said: jan(15) },
   trickyWordChecks: { said: { steps: 2, gapFrom: jan(16), checkedOn: jan(17), practicedOn: jan(18), wantsPractice: true } },
   wordsMade: { ship: jan(19) },
+  pagesWritten: [{ id: 'one', who: 'fox', relation: 'in', place: 'tub', on: jan(29) }],
   readAtPond: { sh: 5 },
   checksInARow: { on: jan(20), count: 2 },
   letters: { chosen: { on: jan(21), learning: true }, found: { m: jan(22) }, finished: { 's-t': jan(23) }, playedOn: { 's-t': jan(24) }, asked: { s: { on: jan(25), misses: 2, missedOn: jan(26) } }, reading: { on: jan(27), misses: 3, missedOn: jan(28) } },

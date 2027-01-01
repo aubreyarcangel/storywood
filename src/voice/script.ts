@@ -17,6 +17,7 @@ import { allStories, lines as storyLines } from '../content/stories'
 import { wordsIn } from '../content/story'
 import { allTrickyWordPractice } from '../content/tricky-word-practice'
 import type { Pattern, Sentence, Word } from '../content/types'
+import { writingSays } from '../content/writing'
 import { clipKey, sayBeat, sayLine, saySmooth, saySound, sayWord, type Speech } from './speech'
 
 /** Everything a child can hear in one pattern: the list to record from, each thing once. */
@@ -185,6 +186,7 @@ const shared = (): Speech[] => [
     // Nothing reads out the button "Read without pictures", so it has no recording.
     ...Object.entries(storyLines).filter(([name, text]) => !['approval', 'withoutPictures'].includes(name) && !text.includes('{')).map(([, text]) => text),
     ...Object.values(sentenceLines),
+    ...writingSays,
     ...Object.values(buildLines),
   ].map(sayLine),
   ...['the', 'is', 'in', 'on'].flatMap((text) => wordAndSounds(spelled(text))),

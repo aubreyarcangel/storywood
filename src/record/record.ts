@@ -98,6 +98,16 @@ export interface StoryRecord {
   broughtBack?: readonly PatternId[]
 }
 
+/** One page of the child's own book: "The {who} is {relation} the {place}." The writing activity knows which of these it can show. */
+export interface WrittenPage {
+  /** Made when it is written, so that a page in two copies of the record is there once when they are joined. */
+  id: string
+  who: string
+  relation: string
+  place: string
+  on: Day
+}
+
 /** Everything the app knows about what one child has learned. Plain data: change it only through `addToRecord`. */
 export interface ReadingRecord {
   startingCheckOn?: Day
@@ -114,6 +124,8 @@ export interface ReadingRecord {
   trickyWordChecks?: Record<string, TrickyWordRecord>
   /** The day each word was first made from letters. It is the child's word book, and decides nothing else. */
   wordsMade?: Record<string, Day>
+  /** The pages the child wrote, oldest first. They are the child's own book, and decide nothing else. */
+  pagesWritten?: readonly WrittenPage[]
   /** How many sentences have been read at a pond while it was open on this pattern, again or not. Never goes down. `viewPond` adds them up. */
   readAtPond?: Record<PatternId, number>
   /** Checks and mixes done one after another, with no reading, lesson or practice since. It counts only on that day. */
@@ -186,6 +198,8 @@ export type RecordEvent =
   | { type: 'starting check finished'; found: readonly PatternId[] }
   /** The child made this word from letters, however many tries it took. Tricky words are not sent. */
   | { type: 'word made'; word: string }
+  /** The child finished writing a page for their own book. It is worth nothing else, so it is never scored. */
+  | { type: 'page written'; page: Omit<WrittenPage, 'on'> }
   | { type: 'tricky word taught'; word: string }
   /** A tricky word came back on a later day. Do not send it for a word a grown-up may have helped with. */
   | { type: 'tricky word asked'; word: string; answer: Answer }
@@ -453,6 +467,12 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
     case 'word made':
       if (hasMade(record, event.word)) return record
       return { ...record, wordsMade: { ...record.wordsMade, [event.word]: today } }
+
+    case 'page written': {
+      const before = record.pagesWritten ?? []
+      if (before.some(({ id }) => id === event.page.id)) return record
+      return { ...record, pagesWritten: [...before, { ...event.page, on: today }] }
+    }
 
     case 'tricky word taught':
       if (own(record.trickyWords, event.word)) return record
