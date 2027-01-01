@@ -72,3 +72,14 @@ test('the letter s right after "is" is said with a long s', () => {
   const short = Object.entries(pronounce.lines).filter(([, says]) => /\bis,? \[s\]\(\/ˈɛs\/\)/i.test(says))
   expect(short).toEqual([])
 })
+
+// The short i of this voice drifts to a short e before an m, and the owner heard "gyms" as "gems".
+test('gym is said with the vowel borrowed from another word, where its own was too near to gem', () => {
+  const said = Object.keys(clips).filter((key) => /^(word\/|line\/(make|yes)-)gyms?$|^smooth\/j-i-m(-|$)|^word\/gymnasts?$/.test(key))
+  expect(said.length).toBeGreaterThan(0)
+  const takes = new Map<string, unknown>([
+    ...Object.entries(pronounce.takes).map(([text, take]) => [text.includes(' ') ? clipKey(sayLine(text)) : `word/${text}`, take] as const),
+    ...Object.entries(pronounce.smooth).map(([sounds, take]) => [`smooth/${sounds}`, take] as const),
+  ])
+  expect(said.filter((key) => !JSON.stringify(takes.get(key) ?? '').includes('vowel_of'))).toEqual([])
+})
