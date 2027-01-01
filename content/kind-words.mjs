@@ -121,6 +121,9 @@ const rudeInTray = new Set([...rude, ...unscramble(`
  */
 const allowed = [
   { text: 'What does limb mean in this story?', why: 'It asks what a word means.' },
+  { text: 'What does leap mean in this story?', why: 'It asks what a word means.' },
+  { text: 'What does huge mean in this story?', why: 'It asks what a word means.' },
+  { text: 'What does swamp mean in this story?', why: 'It asks what a word means.' },
   { text: 'Add a child', why: 'It is for a grown-up, about their own child.' },
   { text: 'Change child', why: 'It is for a grown-up, about their own child.' },
   { text: 'For the grown-up: ask your child to read each word, then each sentence. There is no hurry.', why: 'It is for a grown-up, about their own child.' },

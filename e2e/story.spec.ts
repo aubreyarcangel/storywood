@@ -1,6 +1,6 @@
 import { readdirSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
-import { partwayThrough, storyFiles } from './bookmarks'
+import { partwayThrough, type StoryFile, storyFiles } from './bookmarks'
 import { addChild } from './children'
 import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
@@ -681,15 +681,18 @@ test('why and its clue fit for every story that asks why, however long their lin
   }
 })
 
-/** A child who has read The Big Elephant Photo and answered its two questions with pictures, so that *limb* is asked next. */
-async function askedLimb(page: Page) {
-  const photo = storyFiles.filter(({ id }) => id === 'the-big-elephant-photo')
-  await partwayThrough(page, photo, ({ questions, meaning }) => ({
+/** A child who has read these stories and answered their questions with pictures, so that what a word means is asked next. */
+const atItsMeaning = (page: Page, stories: StoryFile[]) =>
+  partwayThrough(page, stories, ({ questions, meaning }) => ({
     stage: 'questions',
     question: questions.length,
     answers: questions.map(() => ({ right: true, scored: true })),
     choices: [...questions, meaning!].map(({ answer, wrong }) => [answer, ...wrong]),
   }))
+
+async function askedLimb(page: Page) {
+  const photo = storyFiles.filter(({ id }) => id === 'the-big-elephant-photo')
+  await atItsMeaning(page, photo)
   await page.goto('/#/story/the-big-elephant-photo')
   await expect(page.getByRole('heading', { name: 'What does limb mean in this story?' })).toBeVisible()
   return photo[0]!.meaning!
@@ -737,16 +740,24 @@ test('a miss on what a word means opens its page without the picture, and a seco
   await twice.hitNothingNew()
 })
 
-test('what a word means fits on every size of screen, with the button that goes on in sight', async ({ page }) => {
+test('what a word means fits for every story that asks it, on every size of screen, with the button that goes on in sight', async ({ page }, info) => {
+  test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own sizes, so once in each engine is enough')
+  test.slow()
   await giveVoice(page)
-  await askedLimb(page)
+  const asking = storyFiles.flatMap((story) => (story.meaning ? [{ ...story, meaning: story.meaning }] : []))
+  await atItsMeaning(page, asking)
   const fits = fitsEverySize(page)
-  await fits('the question', 'A flat rock.')
-  await tap(page, 'A soft rug.')
-  await fits('the page again', 'Back')
-  await tap(page, 'Back')
-  await tap(page, 'A big branch.')
-  await fits('the meaning, explained', 'Next')
+  for (const { id, title, meaning } of asking) {
+    await page.goto(`/?${id}#/story/${id}`)
+    await expect(page.getByRole('heading', { name: meaning.ask })).toBeVisible()
+    await fits(`${title}: the question`, meaning.wrong[1])
+    await tap(page, meaning.wrong[0]!)
+    await fits(`${title}: the page again`, 'Back')
+    await tap(page, 'Back')
+    await tap(page, meaning.answer)
+    await expect(page.locator('.story-because')).toContainText(meaning.because)
+    await fits(`${title}: the meaning, explained`, 'Next')
+  }
 })
 
 test('a true book is told from a story before it is opened, when it opens, and on the shelf', async ({ page }) => {
