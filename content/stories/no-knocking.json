@@ -18,8 +18,18 @@
     { "text": "Otter wrapped the scarf around the wreath and tied a knot to keep the nest snug. Then Gnat wrote a new sign. Come and see the wrens!", "picture": "The blue scarf is wrapped around the wreath and tied in a knot below, with the nest open at the top. The gnat holds up the new sign, which says Come and see the wrens!, and the otter and the goat smile at the three baby wrens" }
   ],
   "questions": [
-    { "ask": "What was knocking?", "answer": "eggs", "wrong": ["drum", "bell", "wrench"] },
     { "ask": "What did Otter knit?", "answer": "scarf", "wrong": ["hat", "sock", "mitten"] },
     { "ask": "Where was the nest?", "answer": "wreath", "wrong": ["tree", "basket", "hat"] }
-  ]
+  ],
+  "why": {
+    "ask": "Why did Gnat write the first sign?",
+    "answer": "To keep the nest still.",
+    "wrong": ["To help Otter knit.", "To get some sleep."],
+    "clue": {
+      "page": 8,
+      "line": "In the nest sat Wren with three little eggs.",
+      "wrong": ["So the farmer sat on the grass.", "The farmer came with a wrench to fix the gate."]
+    },
+    "because": "Wren and her eggs were in the wreath, next to the sign. A knock would shake the nest. So Gnat wrote the sign to keep the nest still."
+  }
 }

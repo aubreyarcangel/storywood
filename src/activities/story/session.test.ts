@@ -9,7 +9,7 @@ const after = (events: StoryEvent[], from: StorySession = newSession(story, stor
 
 const forward: StoryEvent = { type: 'turn', by: 1 }
 const back: StoryEvent = { type: 'turn', by: -1 }
-const pick = (picture: string): StoryEvent => ({ type: 'pick', picture })
+const pick = (choice: string): StoryEvent => ({ type: 'pick', choice })
 const next: StoryEvent = { type: 'next-question' }
 const readAll: StoryEvent[] = [{ type: 'begin', readingTo: 'nobody' }, ...story.pages.map(() => forward)]
 const heard: StoryEvent = { type: 'heard' }
@@ -81,6 +81,39 @@ describe('what the reading record hears', () => {
   it('is one answer for each question', () => {
     const done = after([...readAll, heard, pick('hen'), pick('pig'), next, pick('dish'), next, heard, pick('hen'), next])
     expect(answersOf(done)).toEqual(['missed', 'unheard', 'right'])
+  })
+})
+
+describe('a story that also asks why', () => {
+  const boat = allStories.find(({ id }) => id === 'the-colorful-boat')!
+  const why = boat.why!
+  const go = (events: StoryEvent[], from = newSession(boat, boat.trickyWords)) => events.reduce((session, event) => advance(boat, session, event), from)
+  const asked = go([{ type: 'begin', readingTo: 'nobody' }, ...boat.pages.map(() => forward), ...boat.questions.flatMap((q) => [heard, pick(q.answer), next])])
+  const close: StoryEvent = { type: 'look-back', open: false }
+
+  it('asks why after the pictures, then for the clue, then shows the pages', () => {
+    expect(asked.stage).toBe('questions')
+    expect(asked.choices[2]).toHaveLength(3)
+    const clue = go([heard, pick(why.answer), next], asked)
+    expect(clue).toMatchObject({ stage: 'questions', question: 3 })
+    const done = go([heard, pick(why.clue.line), next], clue)
+    expect(done.stage).toBe('pictures')
+    expect(done.missedWhy).toBeFalsy()
+  })
+
+  it('opens the page with the clue after a first miss, and shows the answer after a second', () => {
+    const once = go([heard, pick(why.wrong[0]!)], asked)
+    expect(once).toMatchObject({ lookingBack: true, settled: false, missedWhy: true })
+    const twice = go([close, pick(why.wrong[1]!)], once)
+    expect(twice).toMatchObject({ lookingBack: false, settled: true })
+    // Kept for after the clue, which it would give away.
+    expect(go([next], twice)).toMatchObject({ question: 3, missedWhy: true, misses: [], lookingBack: false })
+  })
+
+  it('tells the reading record nothing about why or the clue', () => {
+    const missed = go([heard, pick(why.wrong[0]!), close, pick(why.answer), next, heard, pick(why.clue.wrong[0]!), close, pick(why.clue.line), next], asked)
+    expect(missed.stage).toBe('pictures')
+    expect(answersOf(missed)).toEqual(['right', 'right'])
   })
 })
 

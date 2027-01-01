@@ -110,7 +110,8 @@ use one for both.
 
 ## Stories
 
-`stories/<id>.json` holds a story, and `stories/lines.json` holds everything else the story activity says.
+`stories/<id>.json` holds a story, and `stories/lines.json` holds everything else the story activity says. A story has three questions with pictures, or
+two and a `why`, whose answer the story never says. The clue is kept beside it: the page and the exact line, for whoever reviews it. Item 6 of `docs/content-review.md` says how.
 
 **A true book** is a story file with a `trueLine`, which the child is told before reading it, and which turns its cover blue. Every page also lists its `facts`: the source, from
 `sources`, and the words there that the page rests on. `stories.test.ts` fails on a page without one. Only people read these. Write one from what the sources say, keep it to animals, and

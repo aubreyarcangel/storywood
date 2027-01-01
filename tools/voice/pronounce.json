@@ -141,6 +141,11 @@
     "beat/t-r-uh": "tɹˈə"
   },
   "takes": {
+    "It went up a big, big hill.": "after yes",
+    "Frog sat on the log.": "after yes",
+    "To sit with Moose.": "after yes",
+    "Moose looked at his boots.": "after yes",
+    "In the nest sat Wren with three little eggs.": 0.85,
     "beat/l-uh": "after yes 0.75",
     "dog": {"ends": "This is a dog.", "speed": 0.8, "early": 0.0625},
     "spoons": "after yes",
@@ -798,6 +803,7 @@
     "gymnasts": {"vowel_of": "hˈɪb", "speed": 0.9}
   },
   "lines": {
+    "Why did Owl tug the string?": "Why did [Owl](/ˈWəl/) tug the string?",
     "t, i, o, n at the end.": "[t](/tˈi/), [i](/ˈI/), [o](/ˈO/), [n](/ˈɛn/) at the end.",
     "t, i, o, n at the end says shun: act, action.": "[t](/tˈi/), [i](/ˈI/), [o](/ˈO/), [n](/ˈɛn/) at the end says [shun](/ʃˈən/): act, action.",
     "Right before shun, a and o say their names: station, motion.": "Right before [shun](/ʃʌn/), [a](/ˈA/) and [o](/ˈO/) say their names: station, motion.",
@@ -1387,6 +1393,7 @@
     "Tap have.": "Tap, [have](/hˈæv/).",
     "Tap of.": "Tap, [of](/ˈʌv/).",
     "Read by myself": "[Read](/ɹˈid/) by myself",
+    "Let's read this page again. Look for a clue.": "Let's [read](/ɹˈid/) this page again. Look for a clue.",
     "Short e, i, o and u.": "Short, [e](/ˈi/), [i](/ˈI/), [o](/ˈO/), and [u](/jˈu/).",
     "Yes! two.": "Yes! [two](/tˈu/).",
     "Yes! have.": "Yes! [have](/hˈæv/).",
