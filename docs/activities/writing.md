@@ -1,7 +1,7 @@
 # Writing: My book
 
 A child picks a picture and writes its sentence. Every other activity goes from words to a picture, and this goes the other way.
-The code is in `src/activities/writing/`, and what it says and allows is in `content/writing.json`. The owner said yes to the idea and the wording of a mock-up on 2026-12-31.
+The code is in `src/activities/writing/`, and what it says and allows is in `content/writing.json`. The owner said yes to the idea and the wording of a mock-up on 2026-12-31, and later that day to every sentence on the list.
 
 1. **Who?** The child picks one of up to four animals. No words show.
 2. **Where?** They pick one of up to four pictures of that animal somewhere. *Change* goes back one choice, until the page is finished.
