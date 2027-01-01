@@ -95,7 +95,7 @@ There were too many books in one long list to pick from (the owner, 2026-12-26).
   each child, apart from their wood's.
 - A story goes with the latest grade of its patterns, not counting *ou, ow*. That one is for second grade but is taught sixth, and nearly every story uses it, so
   counting it would put nearly every story in second grade (`gradeOf`).
-- **A true book** has a blue cover with the label "True book", read or not, and says that it is all true when it opens. The owner chose this from a mock-up on
+- **A true book** has a blue cover with the label "True book", read or not, and says that it is all true before it is read. The owner chose this from a mock-up on
   2026-12-31. It takes its place among the others by its patterns. Spell Book, Story Time and Word Magic have only stories.
 - Story Time picks the story for the child, at a level a grown-up can set. Spell Book has its stories on one shelf, and each opens when its egg hatches. Here nothing is locked.
 

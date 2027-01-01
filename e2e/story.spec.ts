@@ -581,8 +581,10 @@ test('a true book is told from a story before it is opened, when it opens, and o
   await tap(page, 'To the treehouse')
   const read = page.locator('.shelf-book.is-read')
   await expect(read.getByText('True book')).toBeVisible()
-  const [book, title] = await Promise.all([read.boundingBox(), read.locator('.shelf-title').boundingBox()])
+  const [book, title, picture, label] = await Promise.all(['', '.shelf-title', '.shelf-cover', '.true-mark'].map((part) => (part ? read.locator(part) : read).boundingBox()))
   expect(title!.y + title!.height).toBeLessThanOrEqual(book!.y + book!.height)
+  // The animal's face is in the upper part of its picture.
+  expect(label!.y).toBeGreaterThan(picture!.y + picture!.height * 0.6)
   await expectReadable(page)
 })
 

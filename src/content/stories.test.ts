@@ -147,7 +147,7 @@ it('has a source for every page of a true book, with the words it uses', () => {
     expect(trueLine, title).toMatch(/\btrue\b/)
     const { sources, pages: checked } = JSON.parse(readFileSync(`content/stories/${id}.json`, 'utf8')) as Checked
     for (const { url } of Object.values(sources)) expect(url, title).toMatch(/^https:/)
-    const unproved = pages.filter((_, i) => !checked[i]!.facts.some(({ source, says }) => Object.hasOwn(sources, source) && says !== ''))
+    const unproved = pages.filter((_, i) => checked[i]!.facts.length === 0 || !checked[i]!.facts.every(({ source, says }) => Object.hasOwn(sources, source) && says !== ''))
     expect(unproved.map(({ text }) => text), title).toEqual([])
   }
 })

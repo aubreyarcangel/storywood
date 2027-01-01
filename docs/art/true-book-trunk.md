@@ -15,7 +15,7 @@ Do not draw the picture with code, SVG or placeholders, and do not make it by re
 
 - Before the first commit: `git config user.email aubreyarcangel@users.noreply.github.com`. If `git var GIT_AUTHOR_IDENT` or `git var GIT_COMMITTER_IDENT` then shows another
   address, unset `GIT_AUTHOR_EMAIL` and `GIT_COMMITTER_EMAIL`. Never commit with any other address.
-- Read this page from the newest `claude/project-thread-dcs890` on GitHub. Work on the branch `art/true-book-trunk`, starting from the copy on GitHub. Never force-push.
+- Read this page from the newest default branch on GitHub. Work on a new branch that starts from it. Never force-push.
 - Commit after every picture.
 - Push once, when all are made or you near your image limit. Every push costs the owner a build.
 - Open a draft pull request and do not merge it.
@@ -26,7 +26,7 @@ Do not draw the picture with code, SVG or placeholders, and do not make it by re
 
 A photograph of a handmade miniature set, like every picture in the app. Animals, grass, trees and hills are thick wool felt. Soft daylight from the left.
 
-Attach page 1, `docs/art/stories/what-can-a-trunk-do-1.png` on `art/true-book-trunk`, to every picture: match its elephant, felt, light, grass and trees. **Do not use any other elephant in the repository as a reference.** Those are toys that sit up, with pink cheeks and a tiny trunk. This one is a real animal, made of felt.
+Attach page 1, `docs/art/stories/what-can-a-trunk-do-1.png`, to every picture: match its elephant, felt, light, grass and trees. **Do not use any other elephant in the repository as a reference.** Those are toys that sit up, with pink cheeks and a tiny trunk. This one is a real animal, made of felt.
 
 **The elephant** is a grown African savanna elephant with the true shape and proportions of one:
 
