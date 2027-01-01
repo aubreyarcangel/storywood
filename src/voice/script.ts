@@ -76,7 +76,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
     }),
     ...(twoMoves
       ? [
-          ...[twoMoves.first, ...(twoMoves.stays ? [twoMoves.stays] : []), ...(twoMoves.shown ? [twoMoves.shown.put] : [])].map(sayLine),
+          ...[...twoMoves.words.map(({ first }) => first), ...twoMoves.words.flatMap(({ whyEnding }) => whyEnding ?? []), ...(twoMoves.stays ? [twoMoves.stays] : []), ...(twoMoves.shown ? [twoMoves.shown.put] : []), ...(twoMoves.makes ?? []).map(({ put }) => put)].map(sayLine),
           ...twoMoves.words.flatMap(({ word }) => [about('chainAsk')(word), about('yes')(word)]),
           ...twoMoves.words.flatMap(({ from, word }) => [from, word]).flatMap(wordAndSounds),
         ]

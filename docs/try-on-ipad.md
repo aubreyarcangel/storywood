@@ -48,3 +48,6 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | Open the lesson on *banana*. When a long word comes, tap a wrong place, and then find both places | The right place lights up after the miss and goes dark once it is found. The next place stays dark until it is missed | Never |
 | In the lesson on *banana*, make *basketball* by dragging the letters, and listen to *umbrella* come apart: um, brel, la | The whole word stays on the screen, and each beat is clear | Never |
 | Open the lesson on *treasure* and play it to the end | Every *zher* and *zhun* is clear | Never |
+| Open the lesson on *hoping*. When the voice says to make a word, drag the e off, and drag *ing* on before the voice has finished | Both stay where they were put, and count when the voice stops | Never |
+| Open the lesson on *bigger*. In word building, drag the letter and the ending onto the same empty place before the voice has finished | They lie side by side, and count when the voice stops. If the letter was not needed, both go back and the voice says why | Never |
+| Open the lesson on *puppies*. In word building, drag the *i* onto the *y* | The *y* turns into *i*. On *toy* it goes back, and the voice says why | Never |
