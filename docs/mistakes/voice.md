@@ -44,3 +44,5 @@ Read this before you record, change a spoken line or change how a word is sounde
 | "And they say zher" was heard as "and they seizure", and "at the end says cher" as "at the ancestor" | `pronounce.test.ts` |
 | *Glove*, *olive* and *love* alone were heard as "gloves", "olives" and "loves", and *colt* as "cold" | `tools/voice/listen.py`, run by hand after recording |
 | *Colt* by itself was heard as "cult", until its "oh" was held longer. A pause before it in "Spell colt." then cut off the s, and it was heard as "bell colt" | `tools/voice/listen.py`, run by hand after recording: read what it heard for the whole line, not only the last word |
+| *Reaching*, sounded out, was heard as two words, the second one rude, by both recognizers. Said a little less slowly (0.75) it is heard right | voice, "Before new recordings are handed over", step 3 |
+| *Blanket*, sounded out with the e of *bed* in its second beat, was heard as "blank hat" or "blank cat" at every speed. Americans say that e as a soft *uh*, so it is written `e:uh` now, as in *kitten* | voice, "Before new recordings are handed over", step 3 |

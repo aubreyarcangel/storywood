@@ -5,6 +5,7 @@ import { allLetterLessons, firstLetterLine, letterLines, type LetterLesson, lett
 import { beatLines, checkLines, lessonLines, line, mixLines, sentenceLines, splittingLines } from '../content/lines'
 import { type Content, onLiveSite } from '../content/live'
 import { explained, wordsToShow } from '../content/meanings'
+import { allChapterBooks, answersInWords, type ChapterBook, wordsInBook } from '../content/chapter-books'
 import { allPatterns, allSentences } from '../content/patterns'
 import { allPieces } from '../content/pieces'
 import { SOUNDS, type SoundId } from '../content/sounds'
@@ -103,7 +104,8 @@ export function fullScript(content = everything): Script {
   const letters = allLetterLessons.flatMap(saidInLetters)
   const aloud = saidAloud()
   const start = saidInLetterCheck()
-  const byContent = [...saidIn(content), ...letters, ...start, ...aloud]
+  const books = allChapterBooks.flatMap(saidInBook)
+  const byContent = [...saidIn(content), ...letters, ...start, ...aloud, ...books]
   const mustHave = new Set([...saidIn(onLiveSite(content)), ...(lettersLive ? [...letters, ...start, ...(isLive('letter-aloud.json') ? aloud : [])] : []), ...shared()].map(clipKey))
   return {
     all: onceEach([...byContent, ...shared(), ...writtenOut()]),
@@ -135,6 +137,13 @@ function saidIn({ patterns, sentences, stories, pieces }: Content): Speech[] {
     ...[...silly.who, ...silly.places].flatMap(({ word }) => wordAndSounds(word)),
   ]
 }
+
+/** Everything a child can hear in a book in chapters. Its paragraphs are not read out: only one line beside each picture is. */
+const saidInBook = (book: ChapterBook): Speech[] => [
+  sayLine(book.title),
+  ...book.chapters.flatMap(({ title, pictures, questions }) => [title, ...pictures.map(({ line }) => line), ...questions.map(({ ask }) => ask), ...answersInWords(questions)]).map(sayLine),
+  ...wordsInBook(book).flatMap((text) => wordAndSounds(spelled(text))),
+]
 
 /** Everything a child can hear in a lesson on two letters. */
 function saidInLetters({ letters, lookBack, find, firsts, makes, read }: LetterLesson): Speech[] {
