@@ -46,6 +46,7 @@ async function open(changes: Changes, showDrafts = false) {
     // While none of its lessons is live, nothing on the live site can tell.
     'spelling-by-beats.json': index.patterns.some(({ id }) => byBeats.includes(id)) ? index.patterns.some((one) => one.spellsByBeats) : optional.isShown('spelling-by-beats.json'),
     'mix-lines.json': lines.mixLines !== undefined,
+    'skip-lines.json': lines.skipLines !== undefined,
     'reading-sheets.json': lines.showSheets,
     'mixed-sheets.json': lines.mixedSheetFile.sheets.length > 0,
     'word-book-lines.json': lines.showsWordBook,

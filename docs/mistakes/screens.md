@@ -19,6 +19,7 @@ Read this before you change a screen, what a tap or drag does, or how fast the a
 
 | What went wrong | Guard |
 |---|---|
+| A new reader had up to 16 questions and then 15 word cards to get through before a first chapter, with no way past the cards | `e2e/skip.spec.ts` |
 | Squeezing *I am*, a child whose first try left only the right letter was never told or shown which one | "help comes after one try" in `e2e/squeeze.spec.ts` |
 | A long name on the button that changes child covered the "2nd" button on the smallest phones | "however long the name" in `children.spec.ts` |
 | Letters could run off a sign, because the test worked from guessed letter widths | "every lesson name fits its sign" in `e2e/ipad.spec.ts` measures them |
@@ -130,8 +131,9 @@ Read this before you change a screen, what a tap or drag does, or how fast the a
 | Once a letter and its ending could both wait for the voice, they lay on top of each other, and where the letter was not needed the praise for the ending cut off the reason. Found in the screen review, before it was live | `e2e/pattern.spec.ts`, "both count when they are put on while the voice is asking" and "takes the waiting ending back with it" |
 | A tile that was switched off could still be dragged and counted again, because a browser tells a disabled button about a finger. Found in the code review, before it was live | `e2e/pattern.spec.ts`, "takes the waiting ending back with it" |
 | *Trays* and *donkeys* were made in a lesson and never stood in the word book, and *colder* would have left it. Found in the code review, before it was live | `src/content/made-words.test.ts`, "has a place for every word" and "keeps the words of the chains" |
-| On the shelf, the label "True book" pushed the last word of a long title off the cover, and then it covered the elephant's face. Found in screenshots | `e2e/story.spec.ts`, "a true book is told from a story", measures the title and where the label lies |
+| On the shelf, the label "True book" pushed the last word of a long title off the cover, and then it covered the elephant's face. Found in screenshots | `e2e/story.spec.ts`, "is told from a story before it is opened", measures the title and where the label lies |
 | On the smallest phones, the label on a true book pushed "With a grown-up" off its cover, and the book opened with its top out of sight, as finished books once did. Found by playing it | `e2e/story.spec.ts`, "on the smallest phone" |
+| The shelf shows the middle of a first page, so it cut off one eye of a snail whose head is at the right. Found by playing it, before it was live | `e2e/story.spec.ts`, "is told from a story before it is opened", measures where the face lies |
 | A book in chapters needs more lessons than any story, so by order alone it would have waited under "More stories" until every story was read. Found while building it | `src/activities/story/arrange.test.ts`, "takes the last of the first places" |
 | On a small phone, the pictures of a chapter pushed Next below the screen, and the title of an upright chapter stood in the middle only when the chapter had an odd number of pages. Found in screenshots | `e2e/chapters.spec.ts`, "every screen of every chapter fits", for the first. `docs/screen-review.md`, item 15, for the second |
 | A child who left a question after a miss and came back heard only "Try again, or look back.", and never the question. It was live in every story, because the fix for *why* had covered only *why*. Found by playing it | `e2e/chapters.spec.ts`, "hears it again". It counts for every story, because they share the screen |

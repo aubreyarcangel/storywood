@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { trickyWord } from '../../content/spellings'
+import { skipLines } from '../../content/lines'
 import { lines } from '../../content/stories'
 import type { Story, StoryPage } from '../../content/story'
 import type { ReadingMark, RecordEvent, TrickyWordBack } from '../../record'
@@ -13,7 +14,7 @@ import { ComeBack } from '../questions/ComeBack'
 import { type AfterChapter, ChapterDone, ChapterPictures, ChapterText, ChapterTitle } from './ChapterPages'
 import { MadePicture } from './MadePicture'
 import { answerPictureOf, isNumber, pictureOfPage, standIn, thingsOn } from './pictures'
-import { advance, type Asked, newSession, picturePages, resumed, questionsOf, type StoryEvent, type StorySession } from './session'
+import { advance, type Asked, newSession, picturePages, resumed, questionsOf, type StoryEvent, type StorySession, hasWordsToSkip } from './session'
 import { StoryText } from './StoryText'
 import { TrueMark } from './TrueMark'
 import './story.css'
@@ -71,6 +72,8 @@ export function StoryActivity(props: Props) {
     return inBook?.readingTo ? advance(story, fresh, { type: 'begin', readingTo: inBook.readingTo }) : fresh
   })
   const latest = useRef(session)
+  // The place of the button to skip the cards stays when the button goes, or the last cards would move down.
+  const [couldSkip] = useState(() => hasWordsToSkip(session))
   // Kept from when the book was opened, because finishing a story puts it on the shelf. A reading that has come to its pictures goes on there.
   const [looking, setLooking] = useState(opensAtPictures && session.stage !== 'pictures')
   // Kept from when the story was opened, because answering changes what is due.
@@ -132,6 +135,15 @@ export function StoryActivity(props: Props) {
             send({ type: 'word-taught' })
           }}
         />
+      )}
+      {session.stage === 'tricky-words' && skipLines && couldSkip && (
+        <div className="skip-words">
+          {hasWordsToSkip(session) && (
+            <button type="button" className="quiet-button" onClick={() => send({ type: 'skip-words' })}>
+              {skipLines.toStory}
+            </button>
+          )}
+        </div>
       )}
       {session.stage === 'reading' && chapter && (
         <ChapterText story={story} chapter={chapter} at={session.page} onSoundOut={soundOut} onReadFrom={(page) => send({ type: 'read-from', page })} />
