@@ -1,3 +1,4 @@
+import { allReadToMeChecks } from '../content/read-to-me'
 import { allChapterBooks, chaptersOf } from '../content/chapter-books'
 import { allStories } from '../content/stories'
 import { readdirSync, readFileSync } from 'node:fs'
@@ -150,6 +151,20 @@ const activities = {
       const after = play(record, 2, { type: 'tricky word asked', word: 'the', answer: 'missed' })
       expect(after.trickyWordChecks!.the!.wantsPractice).toBe(true)
       expect(trickyWordBack(after, () => true, day(3))).toEqual({ word: 'the', how: 'practice' })
+    },
+  },
+  // The grown-up marks the hard words, so there is no answer of the child's in it.
+  'read-to-me': {
+    sends: [],
+    instead: 'has two lessons at most brought back, however many words were hard',
+    missesEverything() {
+      for (const { id, patterns, lessonFor } of allReadToMeChecks) {
+        const before = play(emptyRecord(), 1, ...patterns.flatMap(lesson))
+        const after = play(before, 2, { type: 'read to me', check: id, heard: 'all', hard: [...lessonFor.keys()], patterns: [...lessonFor.values()] })
+        const back = catalog.patterns.filter((one) => after.patterns[one.id]?.wantsPractice).map((one) => one.id)
+        expect(back).toHaveLength(2)
+        expect(next(after, 2)).toEqual({ activity: 'pattern', pattern: back[0], why: 'practice' })
+      }
     },
   },
   // The owner chose that nothing in it is scored. So the help is all in the activity.

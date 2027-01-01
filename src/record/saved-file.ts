@@ -1,6 +1,6 @@
 import { GRADES, type Grade } from '../content/types'
 import { earlier, isDay, type Day } from './day'
-import type { AskedRecord, ChecksInARow, LettersRecord, Misses, PatternRecord, ReadingRecord, SentenceRecord, StoryRecord, TrickyWordRecord, WrittenPage } from './record'
+import type { AskedRecord, ChecksInARow, HeardRecord, LettersRecord, Misses, PatternRecord, ReadingRecord, SentenceRecord, StoryRecord, TrickyWordRecord, WrittenPage } from './record'
 
 /** Raise this when an older app could not read what a newer one writes, and teach `readFile` the older shape. */
 const VERSION = 1
@@ -88,6 +88,7 @@ export function settleDays(record: ReadingRecord, today: Day): ReadingRecord {
     ...(record.wordsMade && { wordsMade: mapValues(record.wordsMade, settle) }),
     ...(record.pagesWritten && { pagesWritten: record.pagesWritten.map((page) => ({ ...page, on: settle(page.on) })) }),
     ...(record.checksInARow && { checksInARow: { ...record.checksInARow, on: settle(record.checksInARow.on) } }),
+    ...(record.readToMe && { readToMe: mapValues(record.readToMe, (one) => ({ ...one, on: settle(one.on) })) }),
     ...(record.letters && {
       letters: {
         ...(record.letters.chosen && { chosen: { ...record.letters.chosen, on: settle(record.letters.chosen.on) } }),
@@ -135,6 +136,7 @@ function readingRecord(value: unknown): ReadingRecord {
     ...(raw.readAtPond !== undefined && { readAtPond: mapValues(object(raw.readAtPond), count) }),
     ...(raw.checksInARow !== undefined && { checksInARow: checksInARow(raw.checksInARow) }),
     ...(raw.letters !== undefined && { letters: lettersRecord(raw.letters) }),
+    ...(raw.readToMe !== undefined && { readToMe: mapValues(object(raw.readToMe), heardRecord) }),
   }
 }
 
@@ -154,6 +156,12 @@ function lettersRecord(value: unknown): LettersRecord {
     ...(raw.asked !== undefined && { asked: mapValues(object(raw.asked), askedRecord) }),
     ...(raw.reading !== undefined && { reading: askedRecord(raw.reading) }),
   }
+}
+
+function heardRecord(value: unknown): HeardRecord {
+  const raw = object(value)
+  if (raw.heard !== 'nothing' && raw.heard !== 'words' && raw.heard !== 'all') throw new WrongShape()
+  return { on: day(raw.on), heard: raw.heard, hard: list(raw.hard).map(text) }
 }
 
 function askedRecord(value: unknown): AskedRecord {

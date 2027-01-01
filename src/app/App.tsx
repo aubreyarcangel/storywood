@@ -5,6 +5,7 @@ import { LetterActivity } from '../activities/letters/LetterActivity'
 import { MixActivity } from '../activities/mix/MixActivity'
 import { PatternActivity } from '../activities/pattern/PatternActivity'
 import { asMet } from '../activities/questions/asMet'
+import { ReadToMe } from '../activities/read-to-me/ReadToMe'
 import { SentenceActivity } from '../activities/sentence/SentenceActivity'
 import { StartingCheck } from '../activities/starting-check/StartingCheck'
 import { Stories } from '../activities/story/Stories'
@@ -21,6 +22,7 @@ import { findPattern, patterns } from '../content'
 import { homepage } from '../content/homepage'
 import { findLetterLesson, letterCatalog, showsLetters } from '../content/letters'
 import { buttons, childrenLines, mixLines, showSheets, showsWordBook } from '../content/lines'
+import { readToMeChecks } from '../content/read-to-me'
 import { showsWriting } from '../content/writing'
 import { Garden } from '../garden/Garden'
 import { gardenPointer } from '../garden/garden'
@@ -171,6 +173,10 @@ export function App() {
     )
   }
   if (route.place === 'grown-ups') return <GrownUps back={back} onLeave={activity.onLeave} onGo={go} />
+  const toHear = route.place === 'read-to-me' ? readToMeChecks.find(({ id }) => id === route.id) : undefined
+  if (toHear) {
+    return <ReadToMe key={`${child?.id}/${toHear.id}`} check={toHear} record={record} showing={showing.patterns.map(({ id }) => id)} report={saving.record} onLeave={() => go({ place: 'grown-ups' })} />
+  }
   if (route.place === 'sheets' && showSheets) return <ReadingSheets back={back} id={route.id} grades={sheetGrades} onGrades={saving.showSheetGrades} onGo={go} />
   // Someone sent the link first sees what Storywood is. A device with a child on it opens where the child reads, and so does the home screen's app.
   // Where progress could not be opened or cannot be saved, somebody may read here already, and the next screen tells a grown-up about it.

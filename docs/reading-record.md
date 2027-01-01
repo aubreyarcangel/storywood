@@ -123,6 +123,29 @@ It costs little. This is a simulation of a year, with 12 runs for each made-up c
 
 The child who misses everything is not in it, because nothing changed. It shows what the practice costs and no gain: made-up children cannot say whether it helps.
 
+## Read to me
+
+Nearly everything else here is counted from a tap, and a child can tap the right word without being able to read it. So a grown-up can listen for two minutes while the child reads
+six words and a short page with no voice to help, and taps each word that was hard. It opens from the page for grown-ups, once the child has met every lesson it uses.
+
+- **One hard word brings its lesson back,** because someone heard it. Nothing is added while two wait for practice. First comes the lesson behind the most hard words, and of those the one taught
+  first. `hard` in `content/read-to-me.json` says which lesson goes with each word. That is a judgement too: *crept* is there for its blend, and the child may have missed the e.
+- A hard tricky word that has been taught is shown and asked again on a later day, like one missed there.
+- **A word read well earns nothing,** because one word is too little to show that a pattern is known. Nothing earned is taken away.
+- Words are new: `content/check.mjs` stops when one of the words under `spellings` is anywhere else in `content/`. Other lessons may still teach the same letters.
+- It is saved only at the end, or at *Stop here*. The last time is kept for each check, and the page for grown-ups shows it with no score.
+- The pointer never asks for it, and a child is not told of it, so leaving it out costs nothing.
+
+**What the evidence is.** Reading aloud again and again with guidance had a moderate effect on reading, 0.41 on average, in the [National Reading Panel's review](https://www.nichd.nih.gov/sites/default/files/publications/pubs/nrp/Documents/ch3.pdf).
+Its studies were with grades 2 to 9 and mostly read one passage several times, over weeks. Parents who were shown how to listen helped more than those only asked to
+([a review of 20 studies](https://carleton.ca/cllr/parents-and-educators/parent-involvement-and-learning-to-read-meta-analysis/)). Neither tested a short check like this one. Six words, one page, once a week and which lesson comes back are design judgement.
+
+| | Spell Book | Story Time | Word Magic | Storywood |
+|---|---|---|---|---|
+| Who listens | a grown-up, with a printed sheet | a teddy bear, and a rest card asks for a grown-up | a rest card asks for a grown-up | a grown-up, with the app |
+| What is read | 40 of a page's own words, in one minute | a story | sentences already made | 6 words and a page, all new |
+| What is kept | a count written on paper, for 4 tries | nothing | nothing | the hard words, whose lessons come back |
+
 ## The mix
 
 A **mix** is six questions that go back and forth between three patterns: find a word, spell a word, by turns. It opens from three wooden

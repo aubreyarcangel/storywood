@@ -10,6 +10,7 @@ import letterStart from '../../content/letter-start-lines.json'
 import mixLines from '../../content/mix-lines.json'
 import mixedSheets from '../../content/mixed-sheets.json'
 import pieces from '../../content/pieces.json'
+import readToMe from '../../content/read-to-me.json'
 import readTo from '../../content/read-to-someone.json'
 import sheets from '../../content/reading-sheets.json'
 import byBeats from '../../content/spelling-by-beats.json'
@@ -41,6 +42,7 @@ const files: Readonly<Record<OptionalFile, { approval: string; waitsFor?: string
   'letter-aloud.json': letterAloud,
   'homepage.json': homepage,
   'writing.json': writing,
+  'read-to-me.json': readToMe,
 }
 
 /** Whether the live site has what is in this file. */

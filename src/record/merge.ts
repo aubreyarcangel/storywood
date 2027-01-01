@@ -1,5 +1,5 @@
 import { earlier, later, type Day } from './day'
-import { missesInARow, own, type AskedRecord, type ChecksInARow, type LettersRecord, type PatternRecord, type ReadingRecord, type TrickyWordRecord, type WrittenPage } from './record'
+import { missesInARow, own, type AskedRecord, type ChecksInARow, type HeardRecord, type LettersRecord, type PatternRecord, type ReadingRecord, type TrickyWordRecord, type WrittenPage } from './record'
 
 /**
  * Joins two copies of one child's record, such as this device's and a backup's. Everything earned in either is kept.
@@ -26,6 +26,7 @@ export function mergeRecords(a: ReadingRecord, b: ReadingRecord): ReadingRecord 
     ...((a.readAtPond || b.readAtPond) && { readAtPond: mergeEach(a.readAtPond ?? {}, b.readAtPond ?? {}, Math.max) }),
     ...((a.checksInARow || b.checksInARow) && { checksInARow: latestChecks(a.checksInARow, b.checksInARow) }),
     ...((a.letters || b.letters) && { letters: mergeLetters(a.letters, b.letters) }),
+    ...((a.readToMe || b.readToMe) && { readToMe: mergeEach(a.readToMe ?? {}, b.readToMe ?? {}, latestHeard) }),
   }
 }
 
@@ -64,6 +65,9 @@ function mergeLetters(a?: LettersRecord, b?: LettersRecord): LettersRecord {
     ...((a?.reading || b?.reading) && { reading: a?.reading && b?.reading ? latestAsked(a.reading, b.reading) : (a?.reading ?? b?.reading)! }),
   }
 }
+
+/** The one heard last. Of two on one day, the one with more hard words, so that none is lost. */
+const latestHeard = (a: HeardRecord, b: HeardRecord): HeardRecord => (b.on > a.on || (b.on === a.on && b.hard.length > a.hard.length) ? b : a)
 
 /** The one asked last knows how it stands. Of two on one day, the one with more misses, so that the child gets help. */
 const latestAsked = (a: AskedRecord, b: AskedRecord): AskedRecord => (b.on > a.on || (b.on === a.on && missesInARow(b) > missesInARow(a)) ? b : a)

@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { addressOf, type Route } from '../app/route'
+import { Heard } from '../activities/read-to-me/Heard'
 import { saving, useSaving } from '../app/saving'
 import { helping } from '../content/helping'
 import { homepage } from '../content/homepage'
 import { letterStartLines } from '../content/letter-start'
 import { showsLetters } from '../content/letters'
 import { childrenLines, sheetLines, showSheets } from '../content/lines'
-import { areLettersOn, type Child, knowsLetters } from '../record'
+import { readToMeChecks, readToMeLines } from '../content/read-to-me'
+import { areLettersOn, type Child, hasMet, knowsLetters, own } from '../record'
 import { BackToWood } from '../ui/BackToWood'
 import { giveFile } from '../ui/giveFile'
 import { AddChildForm } from './AddChildForm'
@@ -94,6 +96,7 @@ function ChildRow({ child, moved, onFormTurned, onGo }: { child: Child; moved: s
   return (
     <li>
       <h3>{nameOf(child)}</h3>
+      <Listen child={child} moved={moved} onGo={onGo} />
       <HowItIsGoing child={child} />
       <div className="row">
         <button type="button" data-showing={moved} className="quiet-button" onClick={() => turnTo('renaming')}>
@@ -120,6 +123,30 @@ function ChildRow({ child, moved, onFormTurned, onGo }: { child: Child; moved: s
       {doing === 'renaming' && <Rename child={child} onClose={close} />}
       {doing === 'removing' && <Remove child={child} onClose={close} />}
     </li>
+  )
+}
+
+/** Listening to the child read, once they have met every lesson that one of the checks uses, and what was heard the last time. */
+function Listen({ child, moved, onGo }: { child: Child; moved: string; onGo: (route: Route) => void }) {
+  const check = readToMeChecks.find(({ id, patterns }) => own(child.record.readToMe ?? {}, id) || patterns.every((needed) => hasMet(child.record, needed)))
+  if (!check) return null
+  return (
+    <section className="listen">
+      <h4>{readToMeLines.title}</h4>
+      <p>{readToMeLines.about}</p>
+      <Heard check={check} record={child.record} />
+      <button
+        type="button"
+        data-showing={moved}
+        className="quiet-button"
+        onClick={() => {
+          saving.chooseChild(child.id)
+          onGo({ place: 'read-to-me', id: check.id })
+        }}
+      >
+        {own(child.record.readToMe ?? {}, check.id) ? readToMeLines.openAgain : readToMeLines.open}
+      </button>
+    </section>
   )
 }
 
