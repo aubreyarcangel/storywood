@@ -3,7 +3,7 @@
   "title": "A Snail Has One Foot",
   "approval": "draft",
   "source": "New for Storywood. A true book: every page lists the sources its facts came from, with the words each one uses.",
-  "trueLine": "All of this is true. Real snails are like this!",
+  "trueLine": "All of this is true. Real land snails are like this!",
   "patterns": [
     "short-a",
     "short-vowels",
@@ -50,7 +50,7 @@
     "to",
     "from"
   ],
-  "note": "The snail is a garden snail, a land snail, brown with a coiled shell, the same one on every page. Its eyes are at the tips of the two long stalks. It is never pictured with a smile, arms or clothes.",
+  "note": "The snail is a garden snail, a land snail, brown with a coiled shell, the same one on every page. On page 7 it is the big snail far off. Its eyes are at the tips of the two long stalks. It is never pictured with a smile, arms or clothes.",
   "checked": "2027-01-01",
   "sources": {
     "indiana": {
@@ -92,7 +92,7 @@
   },
   "pages": [
     {
-      "text": "This is a snail. It has a shell on its back. It has just one foot!",
+      "text": "This is a land snail. It has a shell on its back. It has just one foot!",
       "picture": "A brown garden snail from the side on a flat gray rock. Its coiled shell is on its back, and its one long foot is flat on the rock. Two long stalks and two short ones on its head",
       "facts": [
         {
@@ -120,7 +120,7 @@
       ]
     },
     {
-      "text": "The slime helps it stick, too. A snail can go upside down on a leaf!",
+      "text": "The slime helps a snail stick, too. The snail can go upside down on a leaf!",
       "picture": "The snail hangs upside down under one big green leaf. Its whole foot is flat against the leaf, and its shell hangs below",
       "facts": [
         {
@@ -144,8 +144,8 @@
       ]
     },
     {
-      "text": "Two long stalks stick up. A snail sees with the tips! Two short stalks help it smell and feel.",
-      "picture": "Close up, the snail's head from the side. Two long thin stalks point up and apart, each with one small dark dot at its tip. Two short stalks point down near the mouth",
+      "text": "A snail has two long stalks that stick up. It sees with the tips! It has two short stalks, too. They help it smell and feel.",
+      "picture": "Close up, the snail's head from the side. Two long thin stalks point up and apart, each with one small dark dot at its tip. Two short stalks point down near the mouth. The shell shows too, and the stalks are thin and spread apart",
       "facts": [
         {
           "source": "missouri",
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "text": "A snail has rows and rows of teeth. They are too small for you to see! They help it eat plants.",
+      "text": "A snail has rows and rows of teeth. They are too small for you to see! They help it eat a leaf, bit by bit.",
       "picture": "The snail eats the edge of a green leaf with a few round holes in it. Its mouth is closed on the leaf, and no teeth show",
       "facts": [
         {
@@ -176,8 +176,8 @@
       ]
     },
     {
-      "text": "A small snail has a small shell from the start. The snail grows, and the shell grows with it!",
-      "picture": "On dark soil, a tiny pale snail with a tiny shell glides away from a small round white egg that is open. A few round white eggs are beside it. Far off, a big snail with the same shell shape",
+      "text": "A snail has a small shell from the start. The snail grows, and the shell grows with it!",
+      "picture": "A very small light brown snail glides on dark soil. Its thin shell has just one coil. Beside it, a little hollow in the soil holds a loose group of round white eggs, one of them open and empty. Far off is a big snail whose shell has more coils",
       "facts": [
         {
           "source": "bbc",
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "text": "A shell is not like a coat. It stays on all the time. The shell is part of the snail!",
+      "text": "You can take a coat off. A snail shell stays on all the time. The shell is part of the snail!",
       "picture": "The snail from the side on a mossy log, with its soft body going up into the opening of its shell",
       "facts": [
         {
@@ -204,8 +204,8 @@
       ]
     },
     {
-      "text": "On a hot, dry day, a snail can go all the way in its shell. It can shut the shell with slime. Then it rests.",
-      "picture": "In bright sun, the snail's shell rests in the shade under a leaf. Nothing of the snail shows, and a thin, pale, dry layer covers the opening of the shell",
+      "text": "On a hot, dry day, a snail can go all the way inside its shell. It can shut the shell with slime. Then it rests.",
+      "picture": "The snail's shell rests upright in the shade of a big leaf, with sun beyond. Nothing of the snail shows, and a thin, pale, dry layer covers the opening of the shell",
       "facts": [
         {
           "source": "indiana",
@@ -218,7 +218,7 @@
       ]
     },
     {
-      "text": "When it rains, the snail wakes up. Out slides its foot, and off it goes!",
+      "text": "When the rain is back, the snail is back, too. Out slides its foot, and off it goes!",
       "picture": "Soft rain falls on green leaves. The snail is all the way out, with its stalks up, and glides along a wet leaf",
       "facts": [
         {
@@ -234,7 +234,7 @@
   ],
   "questions": [
     {
-      "ask": "What do teeth help a snail eat?",
+      "ask": "What can a snail eat?",
       "answer": "leaf",
       "wrong": [
         "sock",
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "ask": "What wakes the snail up?",
+      "ask": "What is back when the snail slides out?",
       "answer": "rain",
       "wrong": [
         "sun",
