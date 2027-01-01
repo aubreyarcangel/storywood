@@ -811,7 +811,10 @@
     "Yes! gym.": {"vowel_of": "hˈɪb", "speed": 0.8},
     "Yes! gyms.": {"vowel_of": "hˈɪb", "speed": 0.8},
     "gymnast": {"vowel_of": "hˈɪb", "speed": 0.9},
-    "gymnasts": {"vowel_of": "hˈɪb", "speed": 0.9}
+    "gymnasts": {"vowel_of": "hˈɪb", "speed": 0.9},
+    "tips": "after yes 0.8",
+    "stalks": "after yes 0.8",
+    "rests": {"ends": "The word is rests.", "speed": 0.8}
   },
   "lines": {
     "Why did Owl tug the string?": "Why did [Owl](/ˈWəl/) tug the string?",
@@ -3916,7 +3919,6 @@
     "w-u-n": {"slow": 0.55},
     "t-r-u-ng-k-s": {"slow": 0.55},
     "b-e-n-d": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.2, "vowel": "ɛ"},
-    "k-r-u-s-t": {"slow": 0.55},
     "s-l-ee-p-er": {"slow": 0.55},
     "r-igh-d-er-z": {"slow": 0.55},
     "k-uh-n-d-u-k-t-er": {"slow": 0.55, "stress": 2, "vowel": "ə"},
@@ -3962,6 +3964,8 @@
     "t-er-n-d": {"slow": 0.55},
     "n-ay-m": {"slow": 0.55},
     "b-l-a-ng-k-uh-t": {"slow": 0.65, "uh": "ᵻ"},
-    "p-o-m-p-o-m": {"slow": 0.75}
+    "p-o-m-p-o-m": {"slow": 0.75},
+    "k-r-u-s-t": {"slow": 0.55},
+    "r-e-s-t-s": {"slow": 0.65}
   }
 }

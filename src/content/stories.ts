@@ -1,6 +1,7 @@
 import storyLines from '../../content/stories/lines.json'
 import aBoxForHen from '../../content/stories/a-box-for-hen.json'
 import aMatchForTheSock from '../../content/stories/a-match-for-the-sock.json'
+import aSnailHasOneFoot from '../../content/stories/a-snail-has-one-foot.json'
 import bringYourBestRoll from '../../content/stories/bring-your-best-roll.json'
 import chirpRoar from '../../content/stories/chirp-roar.json'
 import eightArmsToLook from '../../content/stories/eight-arms-to-look.json'
@@ -70,6 +71,7 @@ export const allStories = [
   theStickyKey,
   gooseOnTheRoof,
   theBigDrawing,
+  aSnailHasOneFoot,
   theTallBlueSuit,
   aMatchForTheSock,
   judgeHedgehog,
