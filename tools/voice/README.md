@@ -79,6 +79,9 @@ The first run downloads the model (about 340 MB).
      to get to a person. Listen hardest to a short e and a short u, which can drift toward the a of *hat* and the o of *hot*:
      *gyms* was heard as "gems", *jet* was heard as "jat" and *hut* as "hot", and the owner heard them that way too. A word that starts with a held *uh* can split in two:
      *other* was heard as "ah, there", so its stretch is said slowly and not held.
+     A recognizer writes *gym* whether the vowel is right or not, so measure it too: this voice's first formant is near 600 Hz in a good *gym*
+     and near 800 in one that sounds like "gem". When a short e drifts (*chef* as "shaff"), write the word without its stress mark
+     first (`[chef](/ʃɛf/)`). `e` in its place mends some lines and turns others into "shave" or "shift", so check each line by itself.
   4. A lone sound that changed: check it as above, and look at where it was cut. An f and a th once came from the s of "Yes."
      Software cannot hear that a sound is robotic, so play it to a person, twice in a row and then in a word.
      The letter name s after "is" was heard as a rude word. Write it `[s](/ˈɛss/)` there, and play the line twice in a row.

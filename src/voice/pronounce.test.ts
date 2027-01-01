@@ -73,9 +73,10 @@ test('the letter s right after "is" is said with a long s', () => {
   expect(short).toEqual([])
 })
 
-// The short i of this voice drifts to a short e before an m, and the owner heard "gyms" as "gems".
+// The short i of this voice drifts to a short e before an m, and the owner heard "gyms" as "gems". It was mended in single words first, and
+// nine lines such as "The puppies run in the gym." kept the weak vowel, so every line that says *gym* counts.
 test('gym is said with the vowel borrowed from another word, where its own was too near to gem', () => {
-  const said = Object.keys(clips).filter((key) => /^(word\/|line\/(make|yes)-)gyms?$|^smooth\/j-i-m(-|$)|^word\/gymnasts?$/.test(key))
+  const said = Object.keys(clips).filter((key) => /^(word|line)\/(.+-)?gyms?(-|$)|^smooth\/j-i-m(-|$)|^word\/gymnasts?$/.test(key))
   expect(said.length).toBeGreaterThan(0)
   const takes = new Map<string, unknown>([
     ...Object.entries(pronounce.takes).map(([text, take]) => [text.includes(' ') ? clipKey(sayLine(text)) : `word/${text}`, take] as const),
