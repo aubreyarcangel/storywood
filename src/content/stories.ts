@@ -1,6 +1,7 @@
 import storyLines from '../../content/stories/lines.json'
 import aBoxForHen from '../../content/stories/a-box-for-hen.json'
 import aMatchForTheSock from '../../content/stories/a-match-for-the-sock.json'
+import bringYourBestRoll from '../../content/stories/bring-your-best-roll.json'
 import chirpRoar from '../../content/stories/chirp-roar.json'
 import eightArmsToLook from '../../content/stories/eight-arms-to-look.json'
 import gooseOnTheRoof from '../../content/stories/goose-on-the-roof.json'
@@ -12,6 +13,7 @@ import pigAndTheWind from '../../content/stories/pig-and-the-wind.json'
 import shadowsOnTheTent from '../../content/stories/shadows-on-the-tent.json'
 import snailMail from '../../content/stories/snail-mail.json'
 import snakeAtTheShop from '../../content/stories/snake-at-the-shop.json'
+import theActionVideo from '../../content/stories/the-action-video.json'
 import theBandOnTheHill from '../../content/stories/the-band-on-the-hill.json'
 import theBigBlueWorm from '../../content/stories/the-big-blue-worm.json'
 import theBigDrawing from '../../content/stories/the-big-drawing.json'
@@ -82,6 +84,8 @@ export const allStories = [
   unpackRobot,
   theColorfulBoat,
   theSlowRace,
+  bringYourBestRoll,
+  theActionVideo,
 ] as readonly Story[]
 
 /** What a child can see here: a story is shown only where every pattern it uses is. */
