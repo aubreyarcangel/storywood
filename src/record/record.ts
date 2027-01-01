@@ -325,7 +325,7 @@ export function viewPond(record: ReadingRecord, catalog: Pick<Catalog, 'sentence
   return { lilies: Math.min(MOST_LILIES, first + Math.floor(read / SENTENCES_IN_A_SET)), readInSet: read % SENTENCES_IN_A_SET }
 }
 
-export const hasMade = (record: ReadingRecord, word: string): boolean => Object.hasOwn(record.wordsMade ?? {}, word)
+export const hasMade = (record: Pick<ReadingRecord, 'wordsMade'>, word: string): boolean => Object.hasOwn(record.wordsMade ?? {}, word)
 
 /** Every word the child has made, the first one first. */
 export const wordsMade = ({ wordsMade: made = {} }: ReadingRecord): string[] =>

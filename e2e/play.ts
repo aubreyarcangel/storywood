@@ -35,7 +35,7 @@ async function squeezeWords(page: Page, look: (name: string) => Promise<void>) {
 const soundAlikes = (JSON.parse(readFileSync('content/patterns/same.json', 'utf8')) as { soundAlikes: { pairs: { word: string; sentence: string }[][] } }).soundAlikes.pairs.flat()
 
 /** Listens for the sentence with a gap that is asked now, and taps the word that is missing from it. */
-async function fillGap(page: Page, spoken: () => Promise<string[]>, look: (name: string) => Promise<void>) {
+export async function fillGap(page: Page, spoken: () => Promise<string[]>, look: (name: string) => Promise<void>) {
   const gap = page.locator('.with-gap')
   const cards = page.locator('.question .word-card')
   await expect(cards.first()).toHaveAttribute('aria-disabled', 'false')

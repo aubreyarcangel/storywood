@@ -141,7 +141,7 @@ export function planSteps({ pattern, warmUpFrom, sentence, together = false, isT
 }
 
 function soundAlikeSteps(pairs: readonly SoundAlikePair[], shuffle: Shuffle): Step[] {
-  const ask = (some: readonly SoundAlikePair[]) => shuffle(some.flatMap((pair) => pair.map((asked) => ({ pair, asked }))))
+  const ask = (some: readonly SoundAlikePair[]) => shuffle(some.flatMap((pair) => pair.map((asked) => ({ pair: shuffle(pair) as [SoundAlike, SoundAlike], asked }))))
   const [first, then] = [pairs.slice(0, SOUND_ALIKES_FIRST), pairs.slice(SOUND_ALIKES_FIRST)]
   return [{ kind: 'lesson', meets: first }, { kind: 'gaps', asked: ask(first), isFirst: true }, { kind: 'meet', pairs: then }, { kind: 'gaps', asked: ask(then), isFirst: false }]
 }

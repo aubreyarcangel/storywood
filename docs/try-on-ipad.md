@@ -47,3 +47,4 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | Open the lesson on *banana*. When a long word comes, tap a wrong place, and then find both places | The right place lights up after the miss and goes dark once it is found. The next place stays dark until it is missed | Never |
 | In the lesson on *banana*, make *basketball* by dragging the letters, and listen to *umbrella* come apart: um, brel, la | The whole word stays on the screen, and each beat is clear | Never |
 | Open the lesson on *treasure* and play it to the end | Every *zher* and *zhun* is clear | Never |
+| Open the lesson on *sea* and *see*, tap both pictures, and then tap the wrong word for the first sentence | Say what each word means, and after the wrong tap say what that word means and light the other one | Never |

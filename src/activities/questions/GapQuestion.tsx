@@ -17,6 +17,7 @@ interface Props extends QuestionProps {
   /** The pattern being taught. Its letters light up once the child has answered. */
   lit: Pattern
   asked: SoundAlike
+  /** Said after a second miss. */
   hint: string
   /** Said before the first question. */
   opening?: string | undefined
@@ -24,7 +25,8 @@ interface Props extends QuestionProps {
 
 /** The voice reads a sentence, and the child taps the spelling that fits its gap. The words sound the same, so only the meaning tells. */
 export function GapQuestion({ pair, lit, asked, hint, opening, onAnswer, onDone, onSkip }: Props) {
-  const [missed, setMissed] = useState(false)
+  const [misses, setMisses] = useState(0)
+  const missed = misses > 0
   const [found, setFound] = useState(false)
   const { heard, unheard, ask, retry } = usePrompt([sayLine(asked.sentence)], found, opening === undefined ? undefined : sayLine(opening))
   const yes = [sayLine(line('yes', asked.word)), sayLine(asked.means)]
@@ -36,8 +38,8 @@ export function GapQuestion({ pair, lit, asked, hint, opening, onAnswer, onDone,
     const right = one === asked
     if (!missed) onAnswer?.(right ? 'right' : 'missed')
     if (!right) {
-      setMissed(true)
-      void say(sayLine(one.means), sayLine(hint), sayLine(asked.sentence))
+      setMisses(misses + 1)
+      void say(sayLine(one.means), ...(missed ? [sayLine(hint)] : []), sayLine(asked.sentence))
       return
     }
     setFound(true)

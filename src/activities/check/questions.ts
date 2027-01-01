@@ -1,4 +1,4 @@
-import type { Pattern, TwoMoveWord, Word } from '../../content/types'
+import type { Pattern, SoundAlikePair, TwoMoveWord, Word } from '../../content/types'
 import type { Question } from '../questions/types'
 
 /** Two of each kind, which is `CHECK_QUESTIONS` in all. */
@@ -13,7 +13,12 @@ export function checkQuestions(pattern: Pattern, round: number): Question[] {
   const spellings = take(pattern.spelling, round).map((spelling) => ({ kind: 'spelling' as const, spelling }))
   if (soundAlikes) {
     // These take the place of the pairs and the chains.
-    return [...take(soundAlikes.pairs, round, 2 * OF_EACH).map((pair, i) => ({ kind: 'gap' as const, pair, asked: pair[(i + (round >> 1)) % 2 === 0 ? 0 : 1], hint: soundAlikes.hint })), ...spellings]
+    // As with the pairs, which word is asked and which side it is on each take turns.
+    const gaps = take(soundAlikes.pairs, round, 2 * OF_EACH).map(([one, other], i) => {
+      const [asked, unasked] = (i >> 1) % 2 === (round >> 1) % 2 ? [one, other] : [other, one]
+      return { kind: 'gap' as const, pair: ((i + round) % 2 === 0 ? [asked, unasked] : [unasked, asked]) as SoundAlikePair, asked, hint: soundAlikes.hint }
+    })
+    return [...gaps, ...spellings]
   }
   const steps = pattern.chains
     .flatMap(({ start, steps }) => steps.map((step, i) => ({ from: i === 0 ? start : steps[i - 1]!.word, step })))

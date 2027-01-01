@@ -73,6 +73,9 @@ Everything a child reads or hears about words and sentences. `node content/check
   listed under `splitting` are, and the beats are the same two sides. The second beat stands after a gap, so the check reads it by itself too as it grows,
   and tries the spare letters in each half alone. A word whose second half shows something unkind on the way goes under `whole` and is asked for in one piece.
   `ruleUnsaid` lists the lessons whose rule only says to look for a beat, so it is not repeated after a wrong letter. Until the file is `approved`, the live site asks for the whole word.
+- `soundAlikes` in a pattern is for words that sound the same, such as *sea* and *see*, and takes the place of the pairs and the chains. `begin` is said before the first
+  sentence and `hint` after a second miss. `pairs` has two words each, in the order a child meets them, five pairs in the first sitting. Each word has what the voice says
+  of it (`means`) and a `sentence` that only it fits, with the word in it exactly once. Each word also needs a picture in `src/activities/pattern/soundAlikes/`.
 - `twoMoves` in a pattern has its own `approval`. While it is `approved`, it takes the place of the chains in word building and in the later checks, and until then the
   live site has the chains. Each word has the word before it (`from`). One that changes before its ending goes on has what stands on the board in
   between (`between`): *hop*, *hopp*, *hopping*. A child sees `between` and never hears it, so read each one: is it kind? One that does not change, such as *jump* to *jumping*,

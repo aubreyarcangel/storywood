@@ -275,7 +275,7 @@ for (const p of patterns) {
     expect(s.patternWords.length > 0, `${s.id}: does not use the pattern`);
     expect(right.every((word) => tricky.has(word) || known(word)), `${s.id}: has a word that cannot be read yet`);
     if (p.approval === 'approved' && s.approval === 'approved') expect(!right.some((word) => unread.has(word)), `${s.id}: is approved, but has a tricky word that is a draft`);
-    // Older lessons were read through by the owner before this was checked.
+    // Up to lesson 90, such words come from before their letters are taught in hundreds of places. A child only sees their pictures, or reads them with the voice.
     if (p.order > 90) for (const w of s.wrong) expect(tricky.has(w.to) || known(w.to), `${s.id}: wrong word ${w.to} cannot be read yet`);
     if (p.order > 90) for (const x of [...p.pairs.map((q) => q.other), ...(p.closeWords?.sets ?? []).flatMap((q) => q.others), ...p.chains.map((c) => c.start)]) expect(known(x), `${p.id}: ${x} beside it cannot be read yet`);
     expect(s.wrong.length === 3, `${s.id}: needs three wrong pictures`);
@@ -303,7 +303,9 @@ for (const p of patterns) {
 
 // Slang for drugs that is fine alone: a cooking pot, a puff of wind. Two of these heard in one lesson are not.
 const drugTogether = ['pot', 'puff', 'sniff', 'weed', 'joint', 'pusher'];
-for (const p of patterns.filter(({ order }) => order > 90)) {
+// Live with *puff* and *sniff* since before this was checked. The owner is asked before a live word changes. Take it out of here then.
+const ASKING_ABOUT = ['ff'];
+for (const p of patterns.filter(({ id }) => !ASKING_ABOUT.includes(id))) {
   const heard = new Set([...p.words, ...p.pairs.flatMap(({ word, other }) => [word, other]), ...(p.closeWords?.sets ?? []).flatMap(({ others }) => others), ...p.chains.flatMap(({ start, steps }) => [start, ...steps.map(({ word }) => word)])]);
   const both = drugTogether.filter((word) => heard.has(word));
   expect(both.length < 2, `${p.id}: ${both.join(' and ')} in one lesson together suggest drugs`);
