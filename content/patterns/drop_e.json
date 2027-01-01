@@ -143,6 +143,103 @@
       }
     ]
   },
+  "twoMoves": {
+    "approval": "approved",
+    "first": "First, take the magic e away.",
+    "stays": "There is no magic e at the end, so nothing goes away.",
+    "takes": true,
+    "makes": [
+      {
+        "from": "ride",
+        "word": "riding",
+        "put": "Take the magic e away, then add i, n, g."
+      },
+      {
+        "from": "smile",
+        "word": "smiling",
+        "put": "Take the magic e away, then add i, n, g."
+      }
+    ],
+    "shown": {
+      "from": "jump",
+      "word": "jumping",
+      "put": "There is no magic e at the end, so nothing goes away. Just add i, n, g."
+    },
+    "endings": [
+      "ing",
+      "ed"
+    ],
+    "words": {
+      "hoping": {
+        "from": "hope",
+        "between": "hop"
+      },
+      "making": {
+        "from": "make",
+        "between": "mak"
+      },
+      "taking": {
+        "from": "take",
+        "between": "tak"
+      },
+      "baking": {
+        "from": "bake",
+        "between": "bak"
+      },
+      "waking": {
+        "from": "wake",
+        "between": "wak"
+      },
+      "waving": {
+        "from": "wave",
+        "between": "wav"
+      },
+      "racing": {
+        "from": "race",
+        "between": "rac"
+      },
+      "riding": {
+        "from": "ride",
+        "between": "rid"
+      },
+      "hiding": {
+        "from": "hide",
+        "between": "hid"
+      },
+      "sliding": {
+        "from": "slide",
+        "between": "slid"
+      },
+      "gliding": {
+        "from": "glide",
+        "between": "glid"
+      },
+      "biking": {
+        "from": "bike",
+        "between": "bik"
+      },
+      "smiling": {
+        "from": "smile",
+        "between": "smil"
+      },
+      "shining": {
+        "from": "shine",
+        "between": "shin"
+      },
+      "jumping": {
+        "from": "jump"
+      },
+      "helping": {
+        "from": "help"
+      },
+      "eating": {
+        "from": "eat"
+      },
+      "sleeping": {
+        "from": "sleep"
+      }
+    }
+  },
   "chains": [
     {
       "start": "ride",

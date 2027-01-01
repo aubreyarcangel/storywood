@@ -42,7 +42,7 @@ export function checkQuestions(pattern: Pattern, round: number): Question[] {
 /** A word that changes and one that does not, taking turns to come first. With only words that change, the letter would always be right. */
 function oneOfEach(words: readonly TwoMoveWord[], round: number): TwoMoveWord[] {
   const next = (kind: readonly TwoMoveWord[]) => kind.slice(round % Math.max(kind.length, 1)).slice(0, 1)
-  const both = [...next(words.filter(({ spare }) => !spare)), ...next(words.filter(({ spare }) => spare))]
+  const both = [...next(words.filter(({ changes }) => changes)), ...next(words.filter(({ changes }) => !changes))]
   return round % 2 === 0 ? both : both.reverse()
 }
 

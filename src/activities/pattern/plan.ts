@@ -2,6 +2,7 @@ import { askPairs, type PairItem } from '../questions/pairs'
 import type { Shuffle } from '../shuffle'
 import { wordsToShow, type WordToShow } from '../../content/meanings'
 import type { Misses, Place } from '../../record'
+import { putsIn } from '../questions/twoMoves'
 import type { Chain, OtherSound, Pattern, PatternId, RuleBreakers, Sentence, SoundAlike, SoundAlikePair, SoundAlikes, SpellingWord, SplitWord, TwoMoves, TwoMoveWord, Word } from '../../content/types'
 
 export type Step =
@@ -77,11 +78,14 @@ function splitStep({ splitting, example }: Pattern, shuffle: Shuffle): Step[] {
   return first ? [{ kind: 'split', first, words: shuffle(words.filter((one) => one !== first)).slice(0, SPLITS) }] : []
 }
 
-/** Words that change, new ones first, and words that do not, in an order that does not tell which is next. */
+/** Words that change, new ones first, and words that do not, in an order that does not tell which is next. Where some lose a letter and some take one in, there is one of each. */
 function chooseTwoMoves({ words }: TwoMoves, toMake: readonly string[], shuffle: Shuffle): TwoMoveWord[] {
   const isNew = ({ word }: TwoMoveWord) => Number(toMake.includes(word.text))
-  const some = (kind: readonly TwoMoveWord[]) => shuffle(kind).sort((a, b) => isNew(b) - isNew(a)).slice(0, TWO_MOVES_EACH)
-  return shuffle([...some(words.filter(({ spare }) => !spare)), ...some(words.filter(({ spare }) => spare))])
+  const newFirst = (kind: readonly TwoMoveWord[]) => shuffle(kind).sort((a, b) => isNew(b) - isNew(a))
+  const changing = newFirst(words.filter(({ changes }) => changes))
+  const other = changing.find((one) => Boolean(putsIn(one)) !== Boolean(putsIn(changing[0]!)))
+  const both = other ? [changing[0]!, other] : changing.slice(0, TWO_MOVES_EACH)
+  return shuffle([...both, ...newFirst(words.filter(({ changes }) => !changes)).slice(0, TWO_MOVES_EACH)])
 }
 
 /** The first pairs with a word still to be made, in the order they are written, and then others to fill up. */

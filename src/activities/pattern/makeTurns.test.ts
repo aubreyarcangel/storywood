@@ -30,6 +30,16 @@ it('makes a word in two moves, with nothing to take off again', () => {
   ])
 })
 
+it('takes the e off in the first of two moves, and keeps the words for one move where the two are left out', () => {
+  const dropping = allPatterns.find(({ id }) => id === 'drop_e')!
+  expect(makeTurns(makesIn(dropping), dropping).map(({ does, make }) => `${does} ${make.word.text}`)).toEqual([
+    'change riding', 'listen riding', 'change smiling', 'listen smiling', 'put jumping', 'listen jumping',
+  ])
+  const { twoMoves: _, ...inOneMove } = dropping
+  expect(makeTurns(makesIn(inOneMove), inOneMove).map(({ does }) => does)).toEqual(['put', 'listen', 'put', 'listen'])
+  expect(makesIn(inOneMove).map(({ put }) => put).join()).not.toMatch(/take/i)
+})
+
 it('makes the same word in one move where the two are left out, as on the live site before a yes', () => {
   const { twoMoves: _, ...pattern } = allPatterns.find(({ id }) => id === 'dbl')!
   expect(makeTurns(makesIn(pattern), pattern).map(({ does }) => does)).toEqual(['put', 'listen', 'take', 'put', 'listen', 'put', 'listen'])
