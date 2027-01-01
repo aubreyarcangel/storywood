@@ -13,7 +13,7 @@ not check. `npm run check` catches part of this and proves none of it.
    No wrong tile sounds right: after an *s*, *b* sounds like *p*. A word that its own tiles can spell another
    way by ear, such as *purse*, is read and not spelled. No wrong picture also fits the sentence, and the thing it names is easy to see at the size a child sees it, not green soap on grass: a dog that hugs a cat behind a tree has found it, a cub singing with its arms wide looks like it is stretching, a moth is a bug too, two rolls of tape in an open box are a roll of tape, a mallet on a drum plays it, a cup full of shells is a collection of shells, a nap at the beach is a vacation, friends who sing beside a train wait for it, a flight is an adventure, shells dug up in the sand are treasure, juice stirred in a bowl is a mixture, a wagon on the grass stands in a pasture,
    a goat always has a beard, and children call one animal *it*. No wrong
-   answer also fits the story: whoever helped did it too, and a plum drawn beside a purple grape looks like it. The right answer does not stand out by its length, its capital letter or its shape,
+   answer also fits the story: whoever helped did it too, and a plum drawn beside a purple grape looks like it. Look at what is drawn on each thing as well: a cup with a flower on it was offered for what a snail can eat. The right answer does not stand out by its length, its capital letter or its shape,
    and it is offered at other times too, when it is wrong. No question asks a child to
    hear *pen* from *pin* or *ten* from *tin*, which many Americans say the same.
 3. **Taught by then.** Every spelling and tricky word comes earlier in `docs/pattern-order.md`, starting check choices included. No word is
@@ -81,7 +81,7 @@ not check. `npm run check` catches part of this and proves none of it.
    picture asks a child to. A *kid* is never beside a goat. The worker is never beside the same plain animal as a wrong answer.
 11. **True books are true.** Every page of a book in `content/stories/` with a `trueLine` lists its sources and the words each one uses. Open each source and find those words. Then read the
    page as a child would, and check that everything it adds is true as well. A picture is true too: count legs, tusks and fingers at the tip of a trunk, and check the color,
-   the home and what is in season. Follow each trunk from the face to its tip: a baby's once grew into its own chin where the words said its tip was in its mouth. Where the words put its face in the water, its mouth is under it. Check that the ground meets the sky at one height on both sides of an animal.
+   the home and what is in season. A snail shell coils clockwise from the middle outward, so its head is on our right where the spiral shows, and on our left when it hangs upside down: almost no real one goes the other way. A snail's two short stalks sit low on the front of its head, and not on top, and point forward in the air: pointed down at a leaf or the ground, they look like feet. Just out of its egg, its shell has one coil. Follow each trunk from the face to its tip: a baby's once grew into its own chin where the words said its tip was in its mouth. Where the words put its face in the water, its mouth is under it. Check that the ground meets the sky at one height on both sides of an animal.
 
 ## As one journey
 

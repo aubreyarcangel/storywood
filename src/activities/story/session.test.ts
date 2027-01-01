@@ -26,6 +26,16 @@ describe('reading a story', () => {
     expect(after([...readAll, ...answerAll, ...lookAll]).stage).toBe('done')
   })
 
+  it('goes straight to reading when more than three new words are skipped', () => {
+    const many = ['said', 'was', 'they', 'who']
+    const begun: StorySession = { ...newSession(story, []), stage: 'tricky-words', toTeach: many }
+    const few: StorySession = { ...begun, toTeach: many.slice(1) }
+    expect(after([{ type: 'skip-words' }], few)).toBe(few)
+    expect(after([{ type: 'skip-words' }], begun)).toMatchObject({ stage: 'reading', toTeach: [], page: 0 })
+    const invited: StorySession = { ...begun, stage: 'invitation' }
+    expect(after([{ type: 'skip-words' }], invited)).toBe(invited)
+  })
+
   it('teaches the tricky words the child has not been taught, one at a time, before reading', () => {
     const fresh = newSession(story, story.trickyWords.slice(2))
     expect(fresh.toTeach).toEqual(story.trickyWords.slice(0, 2))

@@ -9,11 +9,13 @@ import { giveVoice } from './fakeVoice'
 async function publishNewVersion(page: Page) {
   await page.evaluate(() => {
     const real = window.fetch
-    const site = { gone: false, askedWhileGone: 0 }
+    const site = { gone: false, askedWhileGone: 0, asked: 0, leaving: 0 }
     Object.assign(window, { oldPage: true, site })
+    addEventListener('beforeunload', () => (site.leaving += 1))
     window.fetch = async (...asked) => {
       const { pathname } = new URL(asked[0] instanceof Request ? asked[0].url : asked[0], location.href)
       if (pathname !== '/') return real(...asked)
+      site.asked += 1
       if (!site.gone) return new Response('<script type="module" src="/assets/index-newer.js"></script>', { headers: { 'Content-Type': 'text/html' } })
       site.askedWhileGone += 1
       throw new TypeError('no connection')
@@ -40,7 +42,12 @@ const isOldPage = (page: Page) => page.evaluate(() => 'oldPage' in window)
 async function startsAgain(page: Page, act: () => Promise<void>) {
   const loaded = page.waitForEvent('load', { timeout: 60_000 })
   await act()
-  await loaded
+  await loaded.catch(async (error: Error) => {
+    // Once in a long while it never loads, and only what the page was doing can say whether the app or the engine stopped it.
+    const doing = page.evaluate(() => JSON.stringify({ at: location.hash, showing: document.visibilityState, state: document.readyState, ...(window as unknown as { site?: object }).site }))
+    const answer = await Promise.race([doing.catch(String), new Promise((done) => setTimeout(done, 5_000, 'no answer from the page'))])
+    throw new Error(`${error.message}\nThe page: ${answer}`)
+  })
   expect(await isOldPage(page)).toBe(false)
 }
 
