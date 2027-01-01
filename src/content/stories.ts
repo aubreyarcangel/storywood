@@ -39,6 +39,7 @@ import theTinyMusic from '../../content/stories/the-tiny-music.json'
 import theTurtlePuzzle from '../../content/stories/the-turtle-puzzle.json'
 import threeSheep from '../../content/stories/three-sheep.json'
 import unpackRobot from '../../content/stories/unpack-robot.json'
+import whatCanATrunkDo from '../../content/stories/what-can-a-trunk-do.json'
 import { onLiveSite } from './live'
 import { allPatterns, allSentences } from './patterns'
 import { allPieces } from './pieces'
@@ -85,6 +86,7 @@ export const allStories = [
   theColorfulBoat,
   theSlowRace,
   bringYourBestRoll,
+  whatCanATrunkDo,
   theActionVideo,
 ] as readonly Story[]
 
