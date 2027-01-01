@@ -82,6 +82,8 @@ The first run downloads the model (about 340 MB).
      A recognizer writes *gym* whether the vowel is right or not, so measure it too: this voice's first formant is near 600 Hz in a good *gym*
      and near 800 in one that sounds like "gem". When a short e drifts (*chef* as "shaff"), write the word without its stress mark
      first (`[chef](/ʃɛf/)`). `e` in its place mends some lines and turns others into "shave" or "shift", so check each line by itself.
+     A sounded-out word can be heard right and still sound odd: the owner called *speck* weird. Measure its vowel. It should last about a
+     fifth of a second or more, and its pitch should not jump up. Hold the word (`speed` and `held_vowel`) if it does.
   4. A lone sound that changed: check it as above, and look at where it was cut. An f and a th once came from the s of "Yes."
      Software cannot hear that a sound is robotic, so play it to a person, twice in a row and then in a word.
      The letter name s after "is" was heard as a rude word. Write it `[s](/ˈɛss/)` there, and play the line twice in a row.

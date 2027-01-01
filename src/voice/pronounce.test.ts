@@ -84,3 +84,10 @@ test('gym is said with the vowel borrowed from another word, where its own was t
   ])
   expect(said.filter((key) => !JSON.stringify(takes.get(key) ?? '').includes('vowel_of'))).toEqual([])
 })
+
+// *Speck*, sounded out, "sounds weird" to the owner. Cut from the end of a slow sentence with another vowel written in, its e was an eighth of a
+// second long, jumped up in pitch and leaned toward "ay". Recognizers heard nothing wrong. Seven more words were made the same way.
+test('a sounded-out word with a short e and another vowel written in is held, not cut from a sentence', () => {
+  const cut = Object.entries(pronounce.smooth).filter(([sounds, take]) => sounds.split('-').includes('e') && 'vowel' in take && 'after' in take)
+  expect(cut).toEqual([])
+})
