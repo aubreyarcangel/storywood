@@ -59,7 +59,11 @@ export interface InBook {
 export function StoryActivity(props: Props) {
   const { story, opensAtPictures, ready, taught, saved, onPause, onWordTaught, back, report, onFinish, onMark, onTreehouse, onLeave, inBook } = props
   const { chapter } = story
-  const [before] = useState(() => resumed(story, saved))
+  const [before] = useState(() => {
+    const left = resumed(story, saved)
+    // A chapter opened to be read again starts at its words, also when its pictures were left partway the last time.
+    return inBook?.isRead && !opensAtPictures && left?.stage === 'pictures' ? null : left
+  })
   const [session, setSession] = useState(() => {
     // The question is asked when a child comes back to it, and not over the words they were looking back at. A page with a clue says so itself.
     if (before) return before.lookingBack && !isAboutWhy(story, before) ? { ...before, lookingBack: false } : before

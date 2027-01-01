@@ -39,6 +39,6 @@ function storiesFinished({ stories }: ReadingRecord, catalog: Catalog): number {
   const chapters = catalog.stories.filter(({ book }) => book !== undefined)
   const books = new Set(chapters.map(({ book }) => book))
   const unfinished = new Set(chapters.filter(({ id }) => !own(stories, id)).map(({ book }) => book))
-  // From the record, so that a story that is no longer in the app still counts.
+  // From the record, so that a story that is no longer in the app still counts. A book taken out of the app would count once for each chapter.
   return Object.keys(stories).filter((id) => !chapters.some((chapter) => chapter.id === id)).length + books.size - unfinished.size
 }

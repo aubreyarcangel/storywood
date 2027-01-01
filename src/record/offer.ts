@@ -312,7 +312,7 @@ const restingIn = (record: ReadingRecord, { patterns }: Pick<Catalog, 'patterns'
 export function storiesToRead(record: ReadingRecord, catalog: Pick<Catalog, 'patterns' | 'stories'>, today: Day): StoryId[] {
   const resting = restingIn(record, catalog, today)
   const chaptersOf = (book: string) => catalog.stories.filter((s) => s.book === book)
-  const isNextChapter = ({ id, book }: StoryEntry) => book === undefined || nextChapter(record, chaptersOf(book))?.id === id
+  const isNextChapter = ({ id, book }: StoryEntry) => book === undefined || nextChapter(record, chaptersOf(book), (chapter) => readinessOf(record, chapter).ready)?.id === id
   const isBegun = ({ book }: StoryEntry) => book !== undefined && isBookBegun(record, chaptersOf(book))
   return catalog.stories
     .filter((s) => !own(record.stories, s.id) && isNextChapter(s) && readinessOf(record, s).ready && !s.patterns.some((id) => resting.includes(id)))
@@ -320,10 +320,14 @@ export function storiesToRead(record: ReadingRecord, catalog: Pick<Catalog, 'pat
     .map(({ id }) => id)
 }
 
-/** The chapter to go on with: one left partway, or else the first that is not read. Undefined once the book is. */
-export function nextChapter<Chapter extends { id: StoryId }>(record: ReadingRecord, chapters: readonly Chapter[]): Chapter | undefined {
+/**
+ * The chapter to go on with: one left partway, or else the first that is not read. A look into a chapter that is still too hard does not
+ * keep a child from an easier one. Undefined once the book is read.
+ */
+export function nextChapter<Chapter extends { id: StoryId }>(record: ReadingRecord, chapters: readonly Chapter[], isReady: (chapter: Chapter) => boolean): Chapter | undefined {
   const unread = chapters.filter(({ id }) => !own(record.stories, id))
-  return unread.find(({ id }) => own(record.bookmarks, id) !== undefined) ?? unread[0]
+  const inOrder = [...unread.filter(({ id }) => own(record.bookmarks, id) !== undefined), ...unread.slice(0, 1)]
+  return inOrder.find(isReady) ?? inOrder[0]
 }
 
 /** Whether the child has read any of the book, be it part of a chapter. */

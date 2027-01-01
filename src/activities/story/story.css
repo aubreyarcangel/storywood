@@ -856,8 +856,23 @@
     max-height: calc(100vh - 7.5rem);
     object-fit: contain;
   }
+  /* Under the way to read without pictures, which is less tall than the way out. */
+  .story:has(> .story-without-pictures):has(> .chapter-pictures) {
+    padding-top: 4.75rem;
+  }
+  .story-without-pictures ~ .chapter-pictures .story-scene {
+    max-height: calc(100vh - 11rem);
+  }
+  .story-without-pictures ~ .chapter-pictures .story-text {
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
   .chapter-pictures .story-leaf {
     padding: 0.75rem;
+  }
+  .story-without-pictures ~ .chapter-pictures .story-leaf {
+    gap: 0.5rem;
+    padding-block: 0.5rem;
   }
   .chapter-pictures .story-text {
     font-size: 1.15rem;

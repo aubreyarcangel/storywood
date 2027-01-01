@@ -77,7 +77,7 @@ export const answersInWords = (questions: readonly StoryQuestion[]): string[] =>
   questions.filter(isInWords).flatMap(({ answer, wrong }) => [answer, ...wrong])
 
 /** Every different word a child can tap in the book: its paragraphs, and the answers in words. */
-export function wordsInBook({ chapters }: ChapterBook): string[] {
+export function wordsOfBook({ chapters }: ChapterBook): string[] {
   const said = chapters.flatMap(({ paragraphs, questions }) => [...paragraphs, ...answersInWords(questions)])
   return [...new Set(said.flatMap((text) => tokens(text).flatMap(({ word }) => word ?? [])))]
 }

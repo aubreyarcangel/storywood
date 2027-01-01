@@ -273,6 +273,12 @@ describe('a book in chapters', () => {
     expect(storiesToRead(left('long-3'), withBook, jan(2))).toEqual(['long-3', 'early'])
   })
 
+  it('keeps offering a chapter the child can read after a look into one that is too hard', () => {
+    const hard = { ...withBook, stories: withBook.stories.map((s) => (s.id === 'long-3' ? { ...s, patterns: ['sh'] } : s)) }
+    const record = { ...play([[1, found('short-a')]]), bookmarks: { 'long-3': { page: 0 } } }
+    expect(storiesToRead(record, hard, jan(2))).toEqual(['long-1', 'early'])
+  })
+
   it('goes back for a chapter that was skipped', () => {
     expect(toRead('long-2')).toEqual(['long-1', 'early'])
   })

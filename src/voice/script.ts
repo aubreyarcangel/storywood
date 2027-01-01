@@ -6,7 +6,7 @@ import { beatLines, checkLines, lessonLines, line, mixLines, sentenceLines, spli
 import { type Content, onLiveSite } from '../content/live'
 import { canGoLive } from '../content/ready'
 import { explained, wordsToShow } from '../content/meanings'
-import { allChapterBooks, answersInWords, type ChapterBook, wordsInBook, youReadLine } from '../content/chapter-books'
+import { allChapterBooks, answersInWords, type ChapterBook, wordsOfBook, youReadLine } from '../content/chapter-books'
 import { allPatterns, allSentences } from '../content/patterns'
 import { allPieces } from '../content/pieces'
 import { SOUNDS, type SoundId } from '../content/sounds'
@@ -146,7 +146,7 @@ const saidInBook = (book: ChapterBook): Speech[] => [
   sayLine(book.title),
   ...book.chapters.map((_, i) => sayLine(youReadLine(i + 1))),
   ...book.chapters.flatMap(({ title, pictures, questions }) => [title, ...pictures.map(({ line }) => line), ...questions.map(({ ask }) => ask), ...answersInWords(questions)]).map(sayLine),
-  ...wordsInBook(book).flatMap((text) => wordAndSounds(spelled(text))),
+  ...wordsOfBook(book).flatMap((text) => wordAndSounds(spelled(text))),
 ]
 
 const saidInWhy = ({ ask, answer, wrong, clue, because }: WhyQuestion): string[] => [ask, answer, ...wrong, clue.line, ...clue.wrong, because]

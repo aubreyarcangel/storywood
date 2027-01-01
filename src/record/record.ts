@@ -530,6 +530,8 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
       const source = `story:${story.id}`
       const settled = settleBroughtBack(record, story.id, event.mark, today)
       if (event.mark !== 'smooth') return withoutReading(settled, source)
+      // A chapter left at its pictures can be marked on a later day. That day's checks were not read for.
+      if (own(record.stories, story.id)?.lastReadOn !== today) return settled
       return withReading(settled, without(story.patterns, event.helped), source, READINGS_FOR_A_CHECK, today)
     }
 

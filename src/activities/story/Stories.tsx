@@ -54,7 +54,7 @@ export function Stories({ record, report, onLeave, storyId, wordsMade, hasOwnBoo
   const toTreehouse = () => go({ place: 'treehouse' })
 
   if (openBook && !story) {
-    return <Chapters {...openBook} read={read} next={nextChapter(record, openBook.chapters)} onOpen={({ id }) => open(id)} onTreehouse={toTreehouse} />
+    return <Chapters {...openBook} read={read} next={nextChapter(record, openBook.chapters, isReady)} onOpen={({ id }) => open(id)} onTreehouse={toTreehouse} />
   }
 
   if (!story) {
@@ -62,7 +62,7 @@ export function Stories({ record, report, onLeave, storyId, wordsMade, hasOwnBoo
       <Treehouse
         stories={stories}
         books={books.map(({ book, chapters }) => {
-          const next = nextChapter(record, chapters)
+          const next = nextChapter(record, chapters, isReady)
           const begun = isBookBegun(record, chapters)
           // A new book is ready when all of it is. One that is begun goes on as far as the child can read.
           return { ...book, next: next?.chapter.number, begun, ready: chapters.every(isReady) || (begun && next !== undefined && isReady(next)) }

@@ -141,6 +141,12 @@ describe('credit from reading', () => {
   const story = (right = 3, missed = 0): RecordEvent => ({ type: 'story finished', story: 'early', answers: answers(right, missed) })
   const marked = (mark: ReadingMark): RecordEvent => ({ type: 'reading marked', story: 'early', mark })
 
+  it('gives nothing for a reading marked on a later day, when other checks may be due', () => {
+    const read = play([...lesson, [2, story(1, 2)]])
+    expect(addToRecord(read, marked('smooth'), catalog, jan(2)).patterns[A]!.steps).toBe(1)
+    expect(addToRecord(read, marked('smooth'), catalog, jan(6)).patterns[A]!.steps).toBe(0)
+  })
+
   it.each([
     ['two of three questions right is one reading', [story(2, 1)], 0, 1],
     ['one of three is none', [story(1, 2)], 0, 0],
