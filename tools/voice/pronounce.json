@@ -3893,6 +3893,7 @@
     "w-o-ch-t": {"slow": 0.55},
     "w-u-n": {"slow": 0.55},
     "t-r-u-ng-k-s": {"slow": 0.55},
-    "b-e-n-d": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.2, "vowel": "ɛ"}
+    "b-e-n-d": {"speed": 0.75, "held_vowel": 0.2, "lower": 1.2, "vowel": "ɛ"},
+    "k-r-u-s-t": {"slow": 0.55}
   }
 }
