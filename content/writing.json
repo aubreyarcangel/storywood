@@ -1,0 +1,48 @@
+{
+  "approval": "approved",
+  "note": "What the child sees and hears while writing a page of their own book, and which pages there can be. `says` is spoken as well as shown. `places` gives each place the one word, in or on, that its picture shows, so that only one answer is right. `notTogether` leaves out animals in places that could be read badly or look sad. every-page-to-write.md lists every page that is left. The live site has no writing until this is approved.",
+  "says": {
+    "where": "Where?",
+    "period": "Put a period at the end."
+  },
+  "buttons": {
+    "title": "My book",
+    "another": "Write another page",
+    "newBook": "Start a new book",
+    "toPrint": "A page to print",
+    "back": "Back to my book"
+  },
+  "sheet": {
+    "copy": "Now you write it.",
+    "next": "What happens next?"
+  },
+  "animals": ["cat", "pig", "dog", "hen", "fox", "bug", "fish", "snake", "cow", "mouse", "owl"],
+  "places": [
+    { "place": "hat", "relation": "in" },
+    { "place": "van", "relation": "in" },
+    { "place": "tub", "relation": "in" },
+    { "place": "mud", "relation": "in" },
+    { "place": "hut", "relation": "in" },
+    { "place": "shed", "relation": "in" },
+    { "place": "cave", "relation": "in" },
+    { "place": "lake", "relation": "in" },
+    { "place": "house", "relation": "in" },
+    { "place": "bed", "relation": "on" },
+    { "place": "rug", "relation": "on" },
+    { "place": "log", "relation": "on" },
+    { "place": "box", "relation": "on" },
+    { "place": "gate", "relation": "on" },
+    { "place": "stone", "relation": "on" },
+    { "place": "couch", "relation": "on" }
+  ],
+  "notTogether": {
+    "bug": ["mud", "shed", "box", "bed", "couch", "lake", "house"],
+    "fish": ["cave", "mud", "bed", "rug", "log", "box", "gate", "stone", "couch", "hut", "shed", "house"],
+    "snake": ["bed"],
+    "cat": ["lake"],
+    "hen": ["lake"],
+    "mouse": ["lake"],
+    "owl": ["lake"],
+    "fox": ["lake"]
+  }
+}

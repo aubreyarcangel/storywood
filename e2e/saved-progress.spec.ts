@@ -30,12 +30,14 @@ function busyRecord() {
     checksInARow: { on: day, count: 2 },
     // One is in a lesson, and one has left them all.
     wordsMade: { ship: day, zebra: day },
+    pagesWritten: [{ id: 'a-page', who: 'fox', relation: 'in', place: 'tub', on: day }, { id: 'gone', who: 'yak', relation: 'under', place: 'igloo', on: day }],
   }
 }
 
 const PLACES = [
   '', 'children', 'grown-ups', 'treehouse', 'starting-check', 'letter-check', 'letter-garden', 'letters/s-t', 'sentences', 'sentences/sh', 'clearing/short-vowels',
   'pattern/short-a', 'pattern/short-vowels', 'pattern/sh', 'pattern/a_e', 'check/short-a', 'check/ck', 'mix', 'words', 'words/sh', 'sheets', 'sheets/sh', 'story/the-cake', 'story/the-note',
+  'my-book', 'write', 'page/a-page', 'page-to-print/a-page',
 ]
 
 async function saveFor(page: Page, record: unknown) {
@@ -64,7 +66,7 @@ test('every screen opens for a child who has done a little of everything', async
     await test.step(place || 'the wood', async () => {
       if (at > 0 && browserName === 'webkit') {
         // By the address alone. Safari's engine on Linux now and then crashes in its network library as a page loads, whatever is on the
-        // page, and 24 loads in one test gave it 24 chances. (https://bugs.webkit.org/show_bug.cgi?id=276819 is a crash much like it.)
+        // page, and a load for each screen gave it that many chances. (https://bugs.webkit.org/show_bug.cgi?id=276819 is a crash much like it.)
         // The app hears of the new address before this does, and has drawn its screen when the timer runs.
         await page.evaluate(
           (to) =>

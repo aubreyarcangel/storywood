@@ -34,7 +34,7 @@ const SAME_AS: Readonly<Record<string, string>> = {
 /** Where stories and sentences differ. These win over `SAME_AS`, and over a picture with the name itself. */
 const ONLY_IN = {
   // A trunk is an elephant's, not the chest that a sentence puts things in. One flag or sock stands for several, which a sentence about how many could not do. The rest are the color or the look that the story's own pages show.
-  story: { anchor: 'gray-anchor', candy: 'purple-candy', flags: 'flag', key: 'red-key', scarf: 'blue-scarf', sleigh: 'blue-sleigh', socks: 'sock', tractor: 'silver-tractor', trunk: 'photo-of-trunk' },
+  story: { anchor: 'gray-anchor', bread: 'bread-roll', candy: 'purple-candy', flags: 'flag', horn: 'gold-horn', key: 'red-key', paper: 'drawing-paper', scarf: 'blue-scarf', sleigh: 'blue-sleigh', socks: 'sock', tape: 'blue-tape', tractor: 'silver-tractor', trunk: 'photo-of-trunk', violin: 'orange-violin' },
   // A ship someone has is a toy, not the one they sail in. *She* is the dog and *he* is the cat, and not the other way around, which is a stereotype.
   // Ice is cubes that fit in a cup, not a frozen pond. A bunny and a red rose have pictures of their own, and approved sentences show these instead.
   sentence: { bunny: 'rabbit', flag: 'red-flag', he: 'cat', ice: 'ice-cubes', 'red-rose': 'rose', scarf: 'red-scarf', she: 'dog', ship: 'toy-ship' },
