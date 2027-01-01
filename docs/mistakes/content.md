@@ -165,3 +165,9 @@ Read this before you write, draw or change anything a child reads or sees. `READ
 | *Garage* was broken up as *gar-age*, and its first a was lit up while the voice spoke of the last. Found by two readers | `src/content/spellings.test.ts`, "the end of garage" |
 | *Cotton* was a word to tell apart from *cottage*, and *passage* was in the same lesson as *voyage*. Each is a plain word, but both can bring slavery to mind. The one who wrote them saw it for *cotton* and only asked, where the rule is to leave it out. Found for *passage* by a reader | `content/kind-words.mjs`, "a reminder of slavery", and `src/content/kind-words.test.ts` |
 | First pictures for *-age*: a flying bird lost its yellow front and its feet when it was cut out, which left an odd outline, a fox lost half an ear, a hatching chipmunk had two arms and two paws more, and a dog painting a closed package could open it too. Found by someone who had not drawn them | `docs/content-review.md`, "Look at outlines alone", "Count legs" and "No wrong picture also fits the sentence" |
+| The first lynx had a cream ruff that ran from its ears to under its chin, and looked like a headscarf. Its ear tufts looked like horns. Found before it was shown | `docs/content-review.md`, "Pictures match the words", outlines alone |
+| A guinea pig came back from the drawing tool with two more ears on its back | content 5, count the ears too |
+| The first bush baby's smooth dark tail end, and the first catbird's round tail, made rude shapes | content 5, outlines alone |
+| The lynx's tall cream belly between two round cream paws made a rude shape. Found by someone who had not drawn it | content 5, "tall pale strip" |
+| Six new eggs had a mark where the hatched shell's middle peak cut through it, which left scraps that looked like dirt | content 5, "middle peak" |
+| The first guinea pig had a white ring round one eye, and stared | content 5, "no white ring round its eyes" |
