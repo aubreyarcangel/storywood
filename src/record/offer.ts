@@ -306,13 +306,17 @@ const restingIn = (record: ReadingRecord, { patterns }: Pick<Catalog, 'patterns'
 
 /**
  * The stories a child can read by themselves and has not read yet, easiest first, with those they have outgrown last. The pointer asks
- * for the first, unless it is outgrown. None uses a pattern that is resting.
+ * for the first, unless it is outgrown. None uses a pattern that is resting. Of a book in chapters it holds only the first chapter not
+ * read yet, and that comes before any story once the book is begun, so that a child goes on with it.
  */
 export function storiesToRead(record: ReadingRecord, catalog: Pick<Catalog, 'patterns' | 'stories'>, today: Day): StoryId[] {
   const resting = restingIn(record, catalog, today)
+  const isRead = ({ id }: StoryEntry) => own(record.stories, id) !== undefined
+  const isNextChapter = ({ id, book }: StoryEntry) => !book || catalog.stories.find((s) => s.book === book && !isRead(s))?.id === id
+  const isBegun = ({ book }: StoryEntry) => book !== undefined && catalog.stories.some((s) => s.book === book && isRead(s))
   return catalog.stories
-    .filter((s) => !own(record.stories, s.id) && readinessOf(record, s).ready && !s.patterns.some((id) => resting.includes(id)))
-    .sort((a, b) => Number(isOutgrown(record, a, today)) - Number(isOutgrown(record, b, today)))
+    .filter((s) => !own(record.stories, s.id) && isNextChapter(s) && readinessOf(record, s).ready && !s.patterns.some((id) => resting.includes(id)))
+    .sort((a, b) => Number(isBegun(b)) - Number(isBegun(a)) || Number(isOutgrown(record, a, today)) - Number(isOutgrown(record, b, today)))
     .map(({ id }) => id)
 }
 

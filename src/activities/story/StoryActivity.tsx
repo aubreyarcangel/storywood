@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { trickyWord } from '../../content/spellings'
 import { lines } from '../../content/stories'
 import type { Story, StoryPage } from '../../content/story'
@@ -10,9 +10,10 @@ import { usePrompt } from '../../ui/usePrompt'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
 import { ComeBack } from '../questions/ComeBack'
+import { type AfterChapter, ChapterDone, ChapterPictures, ChapterText, ChapterTitle } from './ChapterPages'
 import { MadePicture } from './MadePicture'
-import { pictureOf, pictureOfPage, standIn, thingsOn } from './pictures'
-import { advance, type Asked, newSession, resumed, questionsOf, type StoryEvent, type StorySession } from './session'
+import { answerPictureOf, pictureOfPage, standIn, thingsOn } from './pictures'
+import { advance, type Asked, newSession, picturePages, resumed, questionsOf, type StoryEvent, type StorySession } from './session'
 import { StoryText } from './StoryText'
 import { TrueMark } from './TrueMark'
 import './story.css'
@@ -33,7 +34,9 @@ interface Props {
   /** A tricky word from an earlier day, for before a new reading. None when the story has new ones to learn. */
   back: TrickyWordBack | undefined
   report: (event: RecordEvent) => void
-  /** Called once, when the story is finished and goes on the shelf. */
+  /** For a chapter of a longer book. */
+  inBook?: InBook
+  /** Called once, when the story is finished and goes on the shelf. A chapter is finished once its questions are, before its pictures. */
   onFinish: (session: StorySession) => void
   /** Called when someone says how the reading went, after the story is finished. */
   onMark: (mark: ReadingMark, session: StorySession) => void
@@ -41,10 +44,25 @@ interface Props {
   onLeave: () => void
 }
 
-/** One story, from the invitation to the shelf. */
+export interface InBook {
+  /** Who the child reads to, from the chapter before. Then it is not asked again. */
+  readingTo: StorySession['readingTo']
+  onBegin: (readingTo: 'someone' | 'nobody') => void
+  after: AfterChapter
+  /** Back to the list of chapters. */
+  onChapters: () => void
+}
+
+/** One story, or one chapter of a book, from the invitation to the shelf. */
 export function StoryActivity(props: Props) {
-  const { story, opensAtPictures, ready, taught, saved, onPause, onWordTaught, back, report, onFinish, onMark, onTreehouse, onLeave } = props
-  const [session, setSession] = useState(() => resumed(story, saved) ?? newSession(story, taught))
+  const { story, opensAtPictures, ready, taught, saved, onPause, onWordTaught, back, report, onFinish, onMark, onTreehouse, onLeave, inBook } = props
+  const { chapter } = story
+  const [session, setSession] = useState(() => {
+    const before = resumed(story, saved)
+    if (before) return before
+    const fresh = newSession(story, taught)
+    return inBook?.readingTo ? advance(story, fresh, { type: 'begin', readingTo: inBook.readingTo }) : fresh
+  })
   const latest = useRef(session)
   // Kept from when the book was opened, because finishing a story puts it on the shelf. A reading that has come to its pictures goes on there.
   const [looking, setLooking] = useState(opensAtPictures && session.stage !== 'pictures')
@@ -60,21 +78,24 @@ export function StoryActivity(props: Props) {
     if (after === before) return
     latest.current = after
     setSession(after)
-    if (after.stage !== 'done') onPause(after)
-    else if (before.stage !== 'done') onFinish(after)
+    if (event.type === 'begin') inBook?.onBegin(event.readingTo)
+    const isFinished = ({ stage }: StorySession) => stage === 'done' || (chapter !== undefined && stage === 'pictures')
+    if (!isFinished(after)) onPause(after)
+    else if (!isFinished(before)) onFinish(after)
   }
 
   const soundOut = (word: string) => send({ type: 'sound-out', word })
   const teaching = session.toTeach[0]
+  const wayOut = <BackToWood name={chapter?.bookTitle} onLeave={inBook?.onChapters ?? onLeave} />
 
   if (looking) {
     return (
       <main className="story">
-        <BackToWood onLeave={onLeave} />
+        {wayOut}
         <button type="button" className="story-button is-small story-without-pictures" onClick={() => setLooking(false)}>
           <BookIcon /> {lines.withoutPictures}
         </button>
-        <LookAgain story={story} onTreehouse={onTreehouse} />
+        <LookAgain story={story} onEnd={inBook?.onChapters ?? onTreehouse} />
       </main>
     )
   }
@@ -83,7 +104,7 @@ export function StoryActivity(props: Props) {
   if (comingBack) {
     return (
       <main className="story">
-        <BackToWood onLeave={onLeave} />
+        {wayOut}
         <ComeBack back={comingBack} report={report} onDone={() => setComingBack(undefined)} />
       </main>
     )
@@ -91,7 +112,7 @@ export function StoryActivity(props: Props) {
 
   return (
     <main className="story" data-stage={session.stage}>
-      <BackToWood onLeave={onLeave} />
+      {wayOut}
       {session.stage === 'invitation' && <Invitation story={story} ready={ready} send={send} />}
       {session.stage === 'tricky-words' && teaching && (
         <TrickyWordCard
@@ -103,7 +124,13 @@ export function StoryActivity(props: Props) {
           }}
         />
       )}
-      {(session.stage === 'reading' || session.stage === 'pictures') && (
+      {session.stage === 'reading' && chapter && (
+        <ChapterText story={story} chapter={chapter} at={session.page} onSoundOut={soundOut} onReadFrom={(page) => send({ type: 'read-from', page })} />
+      )}
+      {session.stage === 'pictures' && chapter && (
+        <ChapterPictures story={story} chapter={chapter} at={session.page} onSoundOut={soundOut} onTurn={(by) => send({ type: 'turn', by })} />
+      )}
+      {(session.stage === 'reading' || session.stage === 'pictures') && !chapter && (
         <Book
           story={story}
           at={session.page}
@@ -120,6 +147,7 @@ export function StoryActivity(props: Props) {
         <Done
           story={story}
           session={session}
+          after={inBook?.after}
           onTreehouse={onTreehouse}
           onMark={(mark) => {
             send({ type: 'mark', mark })
@@ -139,7 +167,7 @@ function Invitation({ story, ready, send }: { story: Story; ready: boolean; send
   return (
     <section className="story-invitation">
       <TrueMark story={story} />
-      <h1 className="story-title">{story.title}</h1>
+      <h1 className="story-title">{story.chapter ? <ChapterTitle title={story.title} chapter={story.chapter} /> : story.title}</h1>
       {story.trueLine && <p className="story-line">{story.trueLine}</p>}
       <p className="story-line">{line}</p>
       <div className="story-actions">
@@ -155,9 +183,10 @@ function Invitation({ story, ready, send }: { story: Story; ready: boolean; send
 }
 
 /** The pages of a story on the shelf, with their pictures. It is not a reading, so nothing here is kept or reported. */
-function LookAgain({ story, onTreehouse }: { story: Story; onTreehouse: () => void }) {
+function LookAgain({ story, onEnd }: { story: Story; onEnd: () => void }) {
   const [at, setAt] = useState(0)
-  const turn = (by: 1 | -1) => (at + by < story.pages.length ? setAt(at + by) : onTreehouse())
+  const turn = (by: 1 | -1) => (at + by < picturePages(story) ? setAt(at + by) : onEnd())
+  if (story.chapter) return <ChapterPictures story={story} chapter={story.chapter} at={at} onSoundOut={() => {}} onTurn={turn} />
   return <Book story={story} at={at} withPictures nextOnLast={lines.leave} onSoundOut={() => {}} onTurn={turn} />
 }
 
@@ -251,7 +280,8 @@ function Question({
 }) {
   const question = questionsOf(story)[session.question]
   const { why } = story
-  const isWhy = question !== undefined && question.kind !== 'pictures'
+  const hasLines = question !== undefined && question.kind !== 'pictures'
+  const isWhy = question?.kind === 'why' || question?.kind === 'clue'
   const because = why && question?.kind === 'clue' && session.settled && session.missedWhy ? why.because : undefined
   const missed = session.misses.length > 0 && !session.settled
   const [failed, setFailed] = useState(false)
@@ -271,8 +301,8 @@ function Question({
   }, [help])
   // The screen before may have been scrolled, on a phone held sideways.
   useEffect(() => {
-    if (isWhy) scrollTo(0, 0)
-  }, [isWhy, pageOpen])
+    if (hasLines || story.chapter) scrollTo(0, 0)
+  }, [hasLines, story.chapter, session.lookingBack])
   useEffect(() => {
     if (because) void say(sayLine(because))
   }, [because])
@@ -302,7 +332,7 @@ function Question({
 
   if (session.lookingBack) {
     return (
-      <section className="story-look-back">
+      <section className={`story-look-back${story.chapter ? ' is-long' : ''}`}>
         <div className="story-look-back-pages">
           {story.pages.map((page, i) => (
             <StoryText key={i} text={page.text} onSoundOut={onSoundOut} />
@@ -317,17 +347,17 @@ function Question({
 
   const choices = session.choices[session.question] ?? []
   // A made picture among stand-ins would stand out, so a question shows one kind or the other. One that does not load counts as not made.
-  const allMade = !failed && choices.every(pictureOf)
+  const allMade = !failed && choices.every((name) => answerPictureOf(name, story))
 
   return (
-    <section className={`story-question${isWhy ? ' has-lines' : ''}`}>
+    <section className={`story-question${hasLines ? ' has-lines' : ''}`}>
       <div className="story-ask">
         <button type="button" className="story-hear" onClick={ask} aria-label={lines.hearAgain}>
           <HearIcon />
         </button>
         <h1>{question.ask}</h1>
       </div>
-      {isWhy ? (
+      {hasLines ? (
         <LineChoices question={question} choices={choices} session={session} send={send} />
       ) : (
         <div className="story-choices">
@@ -343,7 +373,7 @@ function Question({
                 aria-label={name}
                 onClick={() => send({ type: 'pick', choice: name })}
               >
-                {allMade ? <img src={pictureOf(name)} alt="" onError={() => setFailed(true)} /> : <span aria-hidden="true">{standIn(name)}</span>}
+                {allMade ? <img src={answerPictureOf(name, story)} alt="" onError={() => setFailed(true)} /> : <span aria-hidden="true">{standIn(name)}</span>}
               </button>
             )
           })}
@@ -406,35 +436,43 @@ function LineChoices({ question, choices, session, send }: { question: Asked; ch
 function Done({
   story,
   session,
+  after,
   onMark,
   onTreehouse,
 }: {
   story: Story
   session: StorySession
+  after: AfterChapter | undefined
   onMark: (mark: ReadingMark) => void
   onTreehouse: () => void
 }) {
+  const marks = session.readingTo === 'someone' && (
+    <fieldset className="story-marks">
+      <legend>{lines.listenerAsk}</legend>
+      {MARKS.map(({ mark, label }) => (
+        <button key={mark} type="button" className="story-button is-small" aria-pressed={session.mark === mark} onClick={() => onMark(mark)}>
+          {label}
+        </button>
+      ))}
+    </fieldset>
+  )
+  if (story.chapter && after) {
+    return (
+      <ChapterDone chapter={story.chapter} after={after} onTreehouse={onTreehouse}>
+        {marks}
+      </ChapterDone>
+    )
+  }
+  return <OnTheShelf story={story} marks={marks} onTreehouse={onTreehouse} />
+}
+
+function OnTheShelf({ story, marks, onTreehouse }: { story: Story; marks: ReactNode; onTreehouse: () => void }) {
   useSaid(lines.onTheShelf)
   return (
     <section className="story-done">
       <h1 className="story-title">{story.title}</h1>
       <p className="story-line">{lines.onTheShelf}</p>
-      {session.readingTo === 'someone' && (
-        <fieldset className="story-marks">
-          <legend>{lines.listenerAsk}</legend>
-          {MARKS.map(({ mark, label }) => (
-            <button
-              key={mark}
-              type="button"
-              className="story-button is-small"
-              aria-pressed={session.mark === mark}
-              onClick={() => onMark(mark)}
-            >
-              {label}
-            </button>
-          ))}
-        </fieldset>
-      )}
+      {marks}
       <button type="button" className="story-button is-main" onClick={onTreehouse}>
         {lines.leave}
       </button>

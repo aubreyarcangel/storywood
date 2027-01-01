@@ -4,8 +4,9 @@ import { letterCheckQuestions, letterStartLines } from '../content/letter-start'
 import { allLetterLessons, firstLetterLine, letterLines, type LetterLesson, lettersLive, soundOfLetter } from '../content/letters'
 import { beatLines, checkLines, lessonLines, line, mixLines, sentenceLines, splittingLines } from '../content/lines'
 import { type Content, onLiveSite } from '../content/live'
+import { canGoLive } from '../content/ready'
 import { explained, wordsToShow } from '../content/meanings'
-import { allChapterBooks, answersInWords, type ChapterBook, wordsInBook } from '../content/chapter-books'
+import { allChapterBooks, answersInWords, type ChapterBook, wordsInBook, youReadLine } from '../content/chapter-books'
 import { allPatterns, allSentences } from '../content/patterns'
 import { allPieces } from '../content/pieces'
 import { SOUNDS, type SoundId } from '../content/sounds'
@@ -15,7 +16,7 @@ import { allAloud, aloudLines } from '../content/letter-aloud'
 import { isLive } from '../content/optional'
 import { readToLines, wordsToReadTo } from '../content/read-to-someone'
 import { allStories, lines as storyLines } from '../content/stories'
-import { type WhyQuestion, wordsIn } from '../content/story'
+import { storiesFor, type WhyQuestion, wordsIn } from '../content/story'
 import { allTrickyWordPractice } from '../content/tricky-word-practice'
 import type { Pattern, Sentence, Word } from '../content/types'
 import { writingSays } from '../content/writing'
@@ -106,7 +107,9 @@ export function fullScript(content = everything): Script {
   const start = saidInLetterCheck()
   const books = allChapterBooks.flatMap(saidInBook)
   const byContent = [...saidIn(content), ...letters, ...start, ...aloud, ...books]
-  const mustHave = new Set([...saidIn(onLiveSite(content)), ...(lettersLive ? [...letters, ...start, ...(isLive('letter-aloud.json') ? aloud : [])] : []), ...shared()].map(clipKey))
+  const live = onLiveSite(content)
+  const liveBooks = storiesFor(allChapterBooks.filter(canGoLive), live.patterns)
+  const mustHave = new Set([...saidIn(live), ...liveBooks.flatMap(saidInBook), ...(lettersLive ? [...letters, ...start, ...(isLive('letter-aloud.json') ? aloud : [])] : []), ...shared()].map(clipKey))
   return {
     all: onceEach([...byContent, ...shared(), ...writtenOut()]),
     mayWait: new Set(byContent.map(clipKey).filter((key) => !mustHave.has(key))),
@@ -141,6 +144,7 @@ function saidIn({ patterns, sentences, stories, pieces }: Content): Speech[] {
 /** Everything a child can hear in a book in chapters. Its paragraphs are not read out: only one line beside each picture is. */
 const saidInBook = (book: ChapterBook): Speech[] => [
   sayLine(book.title),
+  ...book.chapters.map((_, i) => sayLine(youReadLine(i + 1))),
   ...book.chapters.flatMap(({ title, pictures, questions }) => [title, ...pictures.map(({ line }) => line), ...questions.map(({ ask }) => ask), ...answersInWords(questions)]).map(sayLine),
   ...wordsInBook(book).flatMap((text) => wordAndSounds(spelled(text))),
 ]

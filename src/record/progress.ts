@@ -11,6 +11,7 @@ export interface Progress {
   /** Met, and still being checked on later days. */
   learning: PatternId[]
   notMet: PatternId[]
+  /** A book in chapters counts as one, once every chapter is read. */
   storiesFinished: number
   /** Different sentences read right. */
   sentencesRead: number
@@ -23,7 +24,7 @@ export function progressOf(record: ReadingRecord, catalog: Catalog): Progress {
     known: [],
     learning: [],
     notMet: [],
-    storiesFinished: Object.keys(record.stories).length,
+    storiesFinished: storiesFinished(record, catalog),
     sentencesRead: Object.values(record.sentences).filter((sentence) => sentence.rightOn).length,
   }
   for (const { id } of catalog.patterns) {
@@ -32,4 +33,12 @@ export function progressOf(record: ReadingRecord, catalog: Catalog): Progress {
     progress[place].push(id)
   }
   return progress
+}
+
+function storiesFinished({ stories }: ReadingRecord, catalog: Catalog): number {
+  const chapters = catalog.stories.filter(({ book }) => book !== undefined)
+  const books = new Set(chapters.map(({ book }) => book))
+  const unfinished = new Set(chapters.filter(({ id }) => !own(stories, id)).map(({ book }) => book))
+  // From the record, so that a story that is no longer in the app still counts.
+  return Object.keys(stories).filter((id) => !chapters.some((chapter) => chapter.id === id)).length + books.size - unfinished.size
 }
