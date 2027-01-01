@@ -960,3 +960,8 @@
     gap: 1rem;
   }
 }
+
+/* Under the card of a new word, and quieter than the way on. */
+.skip-words {
+  justify-self: center;
+}

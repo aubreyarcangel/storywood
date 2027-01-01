@@ -3,7 +3,7 @@ import type { Route } from '../app/route'
 import { saving } from '../app/saving'
 import { canTheyRead, letterStartLines } from '../content/letter-start'
 import { showsLetters } from '../content/letters'
-import { childrenLines } from '../content/lines'
+import { childrenLines, skipLines } from '../content/lines'
 import './children.css'
 
 /**
@@ -18,6 +18,12 @@ export function AddChildForm({ onGo }: { onGo: (route: Route) => void }) {
     saving.addChild(name.trim())
     if (!reads) saving.record({ type: 'letters chosen', learning: true })
     onGo({ place: reads ? 'starting-check' : 'letter-check' })
+  }
+
+  /** Nothing is asked. The starting check can still be had from the page for grown-ups. */
+  function skip() {
+    saving.addChild(name.trim())
+    onGo({ place: 'wood' })
   }
 
   return (
@@ -52,6 +58,11 @@ export function AddChildForm({ onGo }: { onGo: (route: Route) => void }) {
       ) : (
         <button type="submit" className="big-button">
           {childrenLines.start}
+        </button>
+      )}
+      {skipLines && (
+        <button type="button" className="quiet-button" onClick={skip}>
+          {skipLines.toWood}
         </button>
       )}
     </form>

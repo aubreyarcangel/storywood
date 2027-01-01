@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { trickyWord } from '../../content/spellings'
+import { skipLines } from '../../content/lines'
 import { lines } from '../../content/stories'
 import type { Story, StoryPage } from '../../content/story'
 import type { ReadingMark, RecordEvent, TrickyWordBack } from '../../record'
@@ -13,7 +14,7 @@ import { ComeBack } from '../questions/ComeBack'
 import { type AfterChapter, ChapterDone, ChapterPictures, ChapterText, ChapterTitle } from './ChapterPages'
 import { MadePicture } from './MadePicture'
 import { answerPictureOf, isNumber, pictureOfPage, standIn, thingsOn } from './pictures'
-import { advance, type Asked, newSession, picturePages, resumed, questionsOf, type StoryEvent, type StorySession } from './session'
+import { advance, type Asked, newSession, picturePages, resumed, questionsOf, type StoryEvent, type StorySession, WORDS_BEFORE_SKIP } from './session'
 import { StoryText } from './StoryText'
 import { TrueMark } from './TrueMark'
 import './story.css'
@@ -132,6 +133,13 @@ export function StoryActivity(props: Props) {
             send({ type: 'word-taught' })
           }}
         />
+      )}
+      {session.stage === 'tricky-words' && skipLines && session.toTeach.length > WORDS_BEFORE_SKIP && (
+        <div className="skip-words">
+          <button type="button" className="quiet-button" onClick={() => send({ type: 'skip-words' })}>
+            {skipLines.toStory}
+          </button>
+        </div>
       )}
       {session.stage === 'reading' && chapter && (
         <ChapterText story={story} chapter={chapter} at={session.page} onSoundOut={soundOut} onReadFrom={(page) => send({ type: 'read-from', page })} />

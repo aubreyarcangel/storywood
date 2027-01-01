@@ -54,6 +54,8 @@ export type StoryEvent =
   | { type: 'read-from'; page: number }
   | { type: 'sound-out'; word: string }
   | { type: 'word-taught' }
+  /** Goes straight to reading. The words left count as not taught, so the next story that has them offers them again. */
+  | { type: 'skip-words' }
   | { type: 'heard' }
   | { type: 'pick'; choice: string }
   | { type: 'look-back'; open: boolean }
@@ -61,6 +63,8 @@ export type StoryEvent =
   | { type: 'mark'; mark: ReadingMark }
 
 const MISSES_BEFORE_ANSWER = 2
+/** While more new words than this are left, the child may go straight to the story. A few are soon done, and learning them first helps. */
+export const WORDS_BEFORE_SKIP = 3
 
 /** One question on the screen. */
 export interface Asked {
@@ -118,6 +122,9 @@ export function advance(story: Story, session: StorySession, event: StoryEvent):
       const toTeach = session.toTeach.slice(1)
       return { ...session, toTeach, stage: toTeach.length > 0 ? 'tricky-words' : 'reading' }
     }
+
+    case 'skip-words':
+      return session.stage === 'tricky-words' ? { ...session, toTeach: [], stage: 'reading' } : session
 
     case 'turn':
       return turn(story, session, event.by)
