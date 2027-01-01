@@ -8,6 +8,7 @@ export interface StoryFile {
   trickyWords: string[]
   questions: { answer: string; wrong: string[] }[]
   why?: { ask: string; answer: string; wrong: string[]; clue: { line: string; wrong: string[] } }
+  meaning?: { ask: string; line: string; answer: string; wrong: string[]; because: string }
 }
 
 export const storyFiles = readdirSync('content/stories')
@@ -18,7 +19,7 @@ export const storyFiles = readdirSync('content/stories')
 export async function partwayThrough(page: Page, stories: StoryFile[], where: (story: StoryFile) => object) {
   const bookmarks = Object.fromEntries(stories.map((story) => {
     // As `shapeOf` in src/activities/story/session.ts writes it. With any other, the story starts again.
-    const shape = JSON.stringify([story.pages.map(({ text }) => text), story.trickyWords, story.questions, ...(story.why ? [story.why] : [])])
+    const shape = JSON.stringify([story.pages.map(({ text }) => text), story.trickyWords, story.questions, ...(story.why ? [story.why] : []), ...(story.meaning ? [story.meaning] : [])])
     const session = { storyId: story.id, shape, stage: 'reading', page: 0, readingTo: 'nobody', toTeach: [], helped: [], choices: [], question: 0, misses: [], answers: [], settled: false, heard: false, lookingBack: false, mark: null }
     return [story.id, { ...session, ...where(story) }]
   }))

@@ -142,3 +142,4 @@ Read this before you change a screen, what a tap or drag does, or how fast the a
 | A tricky word that was due was left out from the second chapter of a sitting on | `e2e/chapters.spec.ts`, "comes back before a later chapter too" |
 | The numbers of *How many?* were too pale on their cards, because only one chapter's questions were looked at | `e2e/chapters.spec.ts`, "the numbers to choose from stand out" |
 | The year of made-up children stopped with an error, because chapters were new to it and `npm run check` does not play it | `docs/screen-review.md`, item 15 |
+| The sentence a word question is about sat on the same dark card as the answers, so it looked like one more answer to tap. Found before it went live | `e2e/story.spec.ts`, "a child works out what a word means from its sentence" |

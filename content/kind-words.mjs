@@ -120,6 +120,7 @@ const rudeInTray = new Set([...rude, ...unscramble(`
  * the same word is still caught. `why` says what makes it kind.
  */
 const allowed = [
+  { text: 'What does limb mean in this story?', why: 'It asks what a word means.' },
   { text: 'Add a child', why: 'It is for a grown-up, about their own child.' },
   { text: 'Change child', why: 'It is for a grown-up, about their own child.' },
   { text: 'For the grown-up: ask your child to read each word, then each sentence. There is no hurry.', why: 'It is for a grown-up, about their own child.' },

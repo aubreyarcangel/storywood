@@ -64,6 +64,11 @@ not check. `npm run check` catches part of this and proves none of it.
    - the clue is not the answer said again (*unrolled his rug on the hill* for *The rug was on a hill*), or there is nothing to work out
    - only one of the three lines is a clue: try to defend each wrong line as one. And `because` joins that clue to the answer in the answer's own words
    - nothing gives the clue away before the child looks for it, not even the help after a miss
+   **A question that asks what a word means** (`meaning` in a story's file) shows the line with the word in it. Check that:
+   - the other words of the line point to the meaning, and a child who never heard the word can work it out. *Yak was certain it was better* fits *glad* as well as *sure*, so it is no good
+   - each wrong answer could stand in the word's place, and only the clue rules it out
+   - no lesson or line has told the child what the word means, and the answer repeats no word of the line
+   - `because` says *in this story* when the word has another meaning (a *limb* is an arm or a leg too), and no wrong answer is that other meaning
 7. **Easy to read.** The pages tell what happens. Quoted speech stays within the limit in `content/README.md`.
 8. **Fair across the whole set**, not only line by line. Count who leads, makes, fixes, explores and is brave, and who only helps, dresses up, waits or is
    looked at. Count who is clever, slow, rich, in charge or the joke. Are jobs, and *he* and *she*, shared out? Is anything there because of someone's

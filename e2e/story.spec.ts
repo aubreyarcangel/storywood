@@ -681,6 +681,74 @@ test('why and its clue fit for every story that asks why, however long their lin
   }
 })
 
+/** A child who has read The Big Elephant Photo and answered its two questions with pictures, so that *limb* is asked next. */
+async function askedLimb(page: Page) {
+  const photo = storyFiles.filter(({ id }) => id === 'the-big-elephant-photo')
+  await partwayThrough(page, photo, ({ questions, meaning }) => ({
+    stage: 'questions',
+    question: questions.length,
+    answers: questions.map(() => ({ right: true, scored: true })),
+    choices: [...questions, meaning!].map(({ answer, wrong }) => [answer, ...wrong]),
+  }))
+  await page.goto('/#/story/the-big-elephant-photo')
+  await expect(page.getByRole('heading', { name: 'What does limb mean in this story?' })).toBeVisible()
+  return photo[0]!.meaning!
+}
+
+test('a child works out what a word means from its sentence, and hears the meaning after a right answer too', async ({ page }) => {
+  const voice = await giveVoice(page)
+  const { because, line } = await askedLimb(page)
+  await expect.poll(voice.spoken).toContain('What does limb mean in this story?')
+  await expect(page.locator('.story-around')).toHaveText(line)
+  await expect(page.locator('.story-around .is-marked')).toHaveText('limb.')
+  // On a card, it looked like one more answer.
+  await expect(page.locator('.story-around')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await expect(page.locator('.story-because')).toBeHidden()
+  await expectReadable(page)
+  await tap(page, 'Hear it again: A soft rug.')
+  await expect.poll(voice.spoken).toContain('A soft rug.')
+  await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeHidden()
+  await tap(page, 'A big branch.')
+  await expect(page.locator('.story-because')).toContainText(because)
+  await expect.poll(async () => (await voice.spoken()).join()).toContain('a limb is a big branch of a tree')
+  await expectReadable(page)
+  await tap(page, 'Next')
+  await expect(page.getByText('1 of 10')).toBeVisible()
+})
+
+test('a miss on what a word means opens its page without the picture, and a second miss shows the answer', async ({ page }) => {
+  const voice = await giveVoice(page)
+  const twice = await tapEverythingTwice(page)
+  await askedLimb(page)
+  await tap(page, 'A soft rug.')
+  const again = "Let's read this page again. Look for a clue."
+  await expect.poll(voice.spoken).toContain(again)
+  await expect(page.locator('.story-text')).toHaveCount(1)
+  await expect(page.locator('.story-text')).toContainText('Koala climbed up a tree')
+  await expect(page.getByRole('img')).toHaveCount(0)
+  await tap(page, 'Back')
+  await expect(page.getByRole('button', { name: 'A soft rug.', exact: true })).toBeDisabled()
+  await tap(page, 'A flat rock.')
+  await expect(page.getByRole('button', { name: 'A big branch.', exact: true })).toHaveClass(/is-answer/)
+  await expect(page.locator('.story-because')).toBeVisible()
+  await expectReadable(page)
+  await tap(page, 'Next')
+  await expect(page.getByText('1 of 10')).toBeVisible()
+  await twice.hitNothingNew()
+})
+
+test('what a word means fits on every size of screen, with the button that goes on in sight', async ({ page }) => {
+  await giveVoice(page)
+  await askedLimb(page)
+  const fits = fitsEverySize(page)
+  await fits('the question', 'A flat rock.')
+  await tap(page, 'A soft rug.')
+  await fits('the page again', 'Back')
+  await tap(page, 'Back')
+  await tap(page, 'A big branch.')
+  await fits('the meaning, explained', 'Next')
+})
+
 test('a true book is told from a story before it is opened, when it opens, and on the shelf', async ({ page }) => {
   const voice = await giveVoice(page)
   await addChild(page, 'Ada')

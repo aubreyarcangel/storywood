@@ -66,7 +66,7 @@ export function StoryActivity(props: Props) {
   })
   const [session, setSession] = useState(() => {
     // The question is asked when a child comes back to it, and not over the words they were looking back at. A page with a clue says so itself.
-    if (before) return before.lookingBack && !isAboutWhy(story, before) ? { ...before, lookingBack: false } : before
+    if (before) return before.lookingBack && !opensAPage(story, before) ? { ...before, lookingBack: false } : before
     const fresh = { ...newSession(story, taught), ...(inBook?.isRead && { again: true }) }
     return inBook?.readingTo ? advance(story, fresh, { type: 'begin', readingTo: inBook.readingTo }) : fresh
   })
@@ -170,7 +170,8 @@ export function StoryActivity(props: Props) {
 
 type Send = (event: StoryEvent) => void
 
-const isAboutWhy = (story: Story, { question }: StorySession): boolean => ['why', 'clue'].includes(questionsOf(story)[question]?.kind ?? '')
+/** True for the questions that open one page after a miss: the page with the clue. */
+const opensAPage = (story: Story, { question }: StorySession): boolean => ['why', 'clue', 'meaning'].includes(questionsOf(story)[question]?.kind ?? '')
 
 function Invitation({ story, ready, send }: { story: Story; ready: boolean; send: Send }) {
   const line = ready ? lines.invitation : lines.invitationNotReady
@@ -290,10 +291,12 @@ function Question({
   send: Send
 }) {
   const question = questionsOf(story)[session.question]
-  const { why } = story
+  const { why, meaning } = story
   const hasLines = question !== undefined && question.kind !== 'pictures'
-  const isWhy = isAboutWhy(story, session)
-  const because = why && question?.kind === 'clue' && session.settled && session.missedWhy ? why.because : undefined
+  const hasClue = opensAPage(story, session)
+  const isMeaning = question?.kind === 'meaning'
+  const cluePage = story.pages[(isMeaning ? meaning?.page : why?.clue.page)! - 1]
+  const because = !session.settled ? undefined : isMeaning ? meaning?.because : question?.kind === 'clue' && session.missedWhy ? why?.because : undefined
   const missed = session.misses.length > 0 && !session.settled
   const [failed, setFailed] = useState(false)
   // Said after a miss made here. A child who comes back to a question already missed hears the question, which this would cut off.
@@ -307,8 +310,8 @@ function Question({
     if (heard) latestSend.current({ type: 'heard' })
   }, [heard])
   // The line about the page goes with the page. Said when a child comes back to the question, it would cut the question off.
-  const pageOpen = session.lookingBack && isWhy
-  const help = pageOpen ? lines.readPageAgain : missed && !isWhy && session.misses.length > missesBefore ? lines.tryAgain : undefined
+  const pageOpen = session.lookingBack && hasClue
+  const help = pageOpen ? lines.readPageAgain : missed && !hasClue && session.misses.length > missesBefore ? lines.tryAgain : undefined
   useEffect(() => {
     if (help) void say(sayLine(help))
   }, [help])
@@ -322,12 +325,12 @@ function Question({
 
   if (!question) return null
 
-  if (pageOpen && why) {
+  if (pageOpen && cluePage) {
     return (
       <section className="story-look-back is-one-page">
         <p className="story-line">{lines.readPageAgain}</p>
         <div className="story-look-back-pages">
-          <StoryText text={story.pages[why.clue.page - 1]!.text} onSoundOut={onSoundOut} />
+          <StoryText text={cluePage.text} onSoundOut={onSoundOut} />
         </div>
         <button
           type="button"
@@ -370,6 +373,11 @@ function Question({
         </button>
         <h1>{question.ask}</h1>
       </div>
+      {isMeaning && meaning && (
+        <div className="story-around">
+          <StoryText text={meaning.line} marked={meaning.word} onSoundOut={onSoundOut} />
+        </div>
+      )}
       {hasLines ? (
         <LineChoices question={question} choices={choices} session={session} send={send} />
       ) : (
@@ -403,7 +411,7 @@ function Question({
       <div className="story-actions" aria-live="polite">
         {missed && (
           <>
-            {!isWhy && <p className="story-line">{lines.tryAgain}</p>}
+            {!hasClue && <p className="story-line">{lines.tryAgain}</p>}
             <button type="button" className="story-button" onClick={() => send({ type: 'look-back', open: true })}>
               <span aria-hidden="true">📖</span> {lines.lookBack}
             </button>
