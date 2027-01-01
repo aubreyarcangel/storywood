@@ -735,7 +735,10 @@
     "zhun": "after yes 0.75",
     "zher": "after yes",
     "Make hen's.": 0.84,
-    "beat/t-r-e": "after yes 0.75"
+    "beat/t-r-e": "after yes 0.75",
+    "What rolled off the rug?": "after yes",
+    "colt's": "after yes 0.75",
+    "Where did Colt roll?": 0.8
   },
   "lines": {
     "t, i, o, n at the end.": "[t](/tˈi/), [i](/ˈI/), [o](/ˈO/), [n](/ˈɛn/) at the end.",
@@ -1895,7 +1898,10 @@
     "Drag a, g, e to the end.": "Drag [a](/ˈA/), [g](/ʤˈi/), [e](/ˈi/) to the end.",
     "Take a, g, e away.": "Take [a](/ˈA/), [g](/ʤˈi/), [e](/ˈi/) away.",
     "Surprise! A rule breaker! In garage, a, g, e do not say ij. The last a says ah. Tap it to hear it.": "Surprise! A rule breaker! In garage, [a](/ˈA/), [g](/ʤˈi/), [e](/ˈi/) do not say... [ij](/ˈɪʤ/). The last [a](/ˈA/) says [ah](/ˈɑ/). Tap it to hear it.",
-    "Split before the part that says ij.": "Split before the part that says... [ij](/ˈɪʤ/)."
+    "Split before the part that says ij.": "Split before the part that says... [ij](/ˈɪʤ/).",
+    "Beaver had a roll of blue tape. And Elephant? He rolled up his long, heavy rug and set it on his back.": "Beaver had a roll of blue tape. [And](/ˈænd/) Elephant? He rolled up his long, heavy rug and set it on his back.",
+    "Where did Colt roll?": "Where did [Colt](/kˈOltt/) roll?",
+    "What rolled off the rug?": "[What](/wˈʌt/) [rolled](/ɹˈOld/) off the rug?"
   },
   "smooth": {
     "k-u-p-k-ay-k-s": {"slow": 0.6},
@@ -3507,6 +3513,16 @@
     "m-a-n-ij": {"slow": 0.55},
     "f-uu-t-ij": {"slow": 0.55},
     "p-a-k-uh-t": {"slow": 0.55, "uh": "ə"},
-    "g-uh-r-o-zh": {"slow": 0.55, "stress": 3}
+    "g-uh-r-o-zh": {"slow": 0.55, "stress": 3},
+    "p-oh-s-t-k-ar-d-z": {"slow": 0.65},
+    "r-oh-l-z": {"slow": 0.75},
+    "k-oh-l-t-s": {"slow": 0.65, "after": "ðə wˈɜɹd ɪz "},
+    "l-ay": {"slow": 0.65, "after": "ðə wˈɜɹd ɪz "},
+    "t-ay-p-t": {"slow": 0.75},
+    "o-t-er-z": {"speed": 0.9, "held_vowel": 0.25, "lower": 1.12},
+    "p-i-k-cher-z": {"slow": 0.65, "after": "ðə wˈɜɹd ɪz "},
+    "p-ar-t-s": {"slow": 0.65, "after": "ðə wˈɜɹd ɪz "},
+    "th-i-ng-z": {"slow": 0.65},
+    "h-e-l-d": {"slow": 0.75}
   }
 }
