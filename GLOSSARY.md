@@ -103,7 +103,7 @@ Making one word out of two by taking letters out, such as *isn't* from *is not*.
 _Avoid_: Contraction, short form
 
 **Two moves**:
-Making a longer word by changing the word first and then putting its ending on: *hop*, *hopp*, *hopping*. A word that takes its ending as it is, such as *jump*, is mixed in.
+Making a longer word by changing the word first and then putting its ending on: *hop*, *hopp*, *hopping*, or *hope*, *hop*, *hoping*. A word that takes its ending as it is, such as *jump*, is mixed in.
 
 **Split**:
 To find where a long word comes apart: between its two short words (*sun, set*), between its two beats (*rab, bit*), or between two vowels (*li, on*).
