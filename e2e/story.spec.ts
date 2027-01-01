@@ -558,7 +558,7 @@ test('a true book is told from a story before it is opened, when it opens, and o
   await expect(page.getByText('True book')).toBeVisible()
   await expect(page.getByText('All of this is true. Real elephants do it!')).toBeVisible()
   await expect.poll(voice.spoken).toContain('All of this is true. Real elephants do it!')
-  await expect.poll(voice.spoken).toContain('This story has some new sounds. Find a grown-up to read it with! Or read by yourself.')
+  await expect.poll(voice.spoken).toContain('This book has some new sounds. Find a grown-up to read it with! Or read by yourself.')
   await expectReadable(page)
   await tap(page, 'Read by myself')
 
