@@ -200,6 +200,7 @@ function patternRecord(value: unknown): PatternRecord {
     ...(raw.checks !== undefined && { checks: count(raw.checks) }),
     ...(raw.missedChecks !== undefined && { missedChecks: count(raw.missedChecks) }),
     ...(raw.missedInLesson !== undefined && { missedInLesson: list(raw.missedInLesson).map(text) }),
+    ...(raw.alikesMet !== undefined && { alikesMet: list(raw.alikesMet).map(text) }),
     ...(raw.place !== undefined && { place: place(raw.place) }),
     wantsPractice: yesOrNo(raw.wantsPractice),
     readings: list(raw.readings).map(text),

@@ -130,6 +130,7 @@ function mergePatterns(a: PatternRecord, b: PatternRecord): PatternRecord {
     ...rest,
     ...(missedChecks && { missedChecks }),
     ...(missedInLesson && { missedInLesson }),
+    ...((a.alikesMet || b.alikesMet) && { alikesMet: [...new Set([...(a.alikesMet ?? []), ...(b.alikesMet ?? [])])].sort() }),
     // As far along in both, so the last try says whether it wants practice.
     wantsPractice: a.steps === b.steps ? latestTried(a, b).wantsPractice : furthest.wantsPractice,
     metOn: earlier(a.metOn, b.metOn),

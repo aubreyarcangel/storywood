@@ -203,6 +203,8 @@ After **three misses in a row, each on its own day**, something easier comes fir
 - Nothing is locked, and nothing earned is taken away. The child hears only "Nearly! Let's play something else, and try this one again another day."
 - Each letter lesson from the third on also asks for two letters from before the last lesson: a missed one first, then the one left alone the longest (`olderLetters`).
 - The questions missed in a lesson, spelling too, are kept with the pattern (`missedInLesson`). They decide nothing yet. Misses in the warm-up are about other patterns and are not kept.
+- The lesson on words that sound the same keeps the pairs of each finished sitting (`alikesMet`), because one sitting has five of the eleven. The next sitting has the others first, and
+  checks and mixes ask only about those the child has met.
 
 In a simulation of a year, a child who misses everything went from 364 checks on one pattern to 93, with a letter lesson on almost every day.
 A child who only guesses is no longer led on by a lucky check: 4 or 5 patterns met in the year. For children who learn quickly, typically or slowly, the

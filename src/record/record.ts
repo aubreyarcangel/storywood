@@ -56,6 +56,8 @@ export interface PatternRecord {
   missedChecks?: number
   /** The questions missed at first in the last lesson that was finished. It decides nothing yet. */
   missedInLesson?: readonly string[]
+  /** The pairs of words that sound the same whose meanings the child has heard in a finished lesson, by the first word of each. Making one of their words in another lesson does not count. */
+  alikesMet?: readonly string[]
   /** Where a sitting stopped partway: how many steps after the lesson were done, and on which day. */
   place?: { on: Day } & Place
   wantsPractice: boolean
@@ -188,7 +190,8 @@ export type RecordEvent =
   /** A step after the lesson is done. Finishing the pattern clears it. */
   | ({ type: 'pattern paused'; pattern: PatternId } & Place)
   /** Every step is done, the first time or again. Do not also report the sentence at the end of the lesson. */
-  | { type: 'pattern finished'; pattern: PatternId }
+  /** `alikesMet` has the pairs of words that sound the same that this sitting had, by the first word of each. */
+  | { type: 'pattern finished'; pattern: PatternId; alikesMet?: readonly string[] }
   /** Send only when the child reached the end of the check. */
   | { type: 'check finished'; pattern: PatternId; answers: readonly Answer[] }
   /** Send only when the child reached the end of the mix. */
@@ -430,6 +433,7 @@ function withEvent(record: ReadingRecord, event: RecordEvent, catalog: Catalog, 
         gapFrom: before.finishedOn || before.metBy === 'starting check' ? before.gapFrom : today,
         practicedOn: today,
         ...(place?.missed?.length && { missedInLesson: place.missed }),
+        ...(event.alikesMet && { alikesMet: [...new Set([...(before.alikesMet ?? []), ...event.alikesMet])].sort() }),
         wantsPractice: false,
         misreadings: 0,
       })

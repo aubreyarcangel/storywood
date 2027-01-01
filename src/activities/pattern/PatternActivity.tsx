@@ -18,7 +18,7 @@ import { EndStep } from './EndStep'
 import { LessonStep, OtherSoundStep } from './LessonStep'
 import { MeetPair } from './MeetPair'
 import { RuleBreakersStep } from './RuleBreakersStep'
-import { chosenIn, fittingPlace, lastSentence, planSteps, stepAfter, type Step } from './plan'
+import { alikesIn, chosenIn, fittingPlace, lastSentence, planSteps, stepAfter, type Step } from './plan'
 import { SentenceStep } from './SentenceStep'
 import { shuffle } from '../shuffle'
 
@@ -60,7 +60,7 @@ function Sitting({ pattern, record, report, onLeave, onWords, onAgain }: Props &
   function finishStep() {
     const next = stepAfter(steps, at, misses.current)
     if (step?.kind === 'lesson') report({ type: 'pattern taught', pattern: pattern.id })
-    else if (next >= steps.length) report({ type: 'pattern finished', pattern: pattern.id })
+    else if (next >= steps.length) report({ type: 'pattern finished', pattern: pattern.id, ...(pattern.soundAlikes && { alikesMet: alikesIn(steps).map(([first]) => first.word.text) }) })
     else if (at > lessonAt) report({ type: 'pattern paused', pattern: pattern.id, stepsDone: next - lessonAt - 1, ...chosen, misses: misses.current, missed: missed.current })
     setAt(next)
   }
@@ -94,6 +94,7 @@ function plan(pattern: Pattern, record: ReadingRecord, place: Place | undefined)
     ...lastSentence(pattern, sentences, (id) => hasMet(record, id)),
     isTaught: (word) => Object.hasOwn(record.trickyWords, word),
     toMake: wordsIn(pattern.id).map(({ text }) => text).filter((text) => !hasMade(record, text)),
+    alikesMet: record.patterns[pattern.id]?.alikesMet,
     place,
     shuffle,
   })
