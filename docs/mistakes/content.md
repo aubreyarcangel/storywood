@@ -33,6 +33,7 @@ Read this before you write, draw or change anything a child reads or sees. `READ
 | Negative or rude words, and wrong tiles that make them | `content/check.mjs`, `kind-words.test.ts` |
 | A picture or a line was unkind with no bad word in it: a hen in a net | read-through |
 | "Negative" was read too narrowly, so stereotypes, royalty and people came out one at a time, after the owner objected to each | `docs/what-storywood-is.md`, content 1 and 8 |
+| A page to write had a bus, where both *in* and *on* are right, so a right answer would have gone back (found in the mock-up) | `writing.test.ts` for the bus, ship and plane, content 2 for others |
 | Building a sentence let a truck go on a pig, by the extra word *on* | `build.test.ts` |
 | Two chimps were told apart by brown and black | content 1 and 9 |
 | A wrong picture showed two animals singing where they also seemed to wait, as the sentence says | content 2 |
@@ -161,5 +162,8 @@ Read this before you write, draw or change anything a child reads or sees. `READ
 | A dark video camera, held out toward a whale and a crab, could pass for a weapon at the size a child sees it. Its maker and a reader had both passed it. Found by the thread that joined them | `docs/content-review.md`, "A dark thing held out toward an animal" |
 | A child who built *The plate is under the bagel* from the words of *The bagel is on the plate* was told to look again, though it was true. Found by playing it | `src/activities/sentence/build.test.ts`, "once two things change places" |
 | *Lollipop* and *umbrella* came apart after both l's, though *yellow* and *rabbit* come apart between their double letters, and so does Merriam-Webster's *lol·li·pop*. Found by playing it | `src/content/split.test.ts`, "comes apart between two letters alike" |
+| What is left of *hike* without its e sounds like a name to call someone. The check of half-made words went only by spelling. Found in review, before it was live. *Joke*, *skate* and *dive* are left out for the same kind of reason, which only a reader finds | `content/check.mjs` reads what stands between two moves by ear too |
+| *Sunnier* stopped at *sunni* on the board, which is a branch of a religion. Found in review, before it was live | `NEVER_BETWEEN` in `content/kind-words.mjs` |
+| A child who put *es* on *toy* only heard the word again, and *es* and *s* sound the same there. Found in review, before it was live | `content/check.mjs`, "a line has to say why" |
 | In the first true book, a trunk ended in one round hole like a hose, a baby's trunk grew into its chin, and an elephant said to have its face in the water had its mouth above it | content 11 |
 | Photos for a question were cut so close that an ear looked like a hill and a leg like a tree trunk. Found by looking at them as small as a child sees them | `docs/content-review.md`, "easy to see at the size a child sees it" |

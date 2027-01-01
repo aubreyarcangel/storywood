@@ -103,7 +103,7 @@ Making one word out of two by taking letters out, such as *isn't* from *is not*.
 _Avoid_: Contraction, short form
 
 **Two moves**:
-Making a longer word by changing the word first and then putting its ending on: *hop*, *hopp*, *hopping*. A word that takes its ending as it is, such as *jump*, is mixed in.
+Making a longer word by changing the word first and then putting its ending on: *hop*, *hopp*, *hopping*, or *hope*, *hop*, *hoping*. A word that takes its ending as it is, such as *jump*, is mixed in.
 
 **Split**:
 To find where a long word comes apart: between its two short words (*sun, set*), between its two beats (*rab, bit*), or between two vowels (*li, on*).
@@ -170,6 +170,10 @@ _Avoid_: Pet, character, prize
 **Word book**:
 Where every word a child has made from letters is kept, on a page for each pattern. It only grows, and decides nothing about what is known.
 _Avoid_: Spell book, collection, score
+
+**My book**:
+The pages a child wrote by picking a picture and writing its sentence, four to a book. It decides nothing about what is known. In code, a written page.
+_Avoid_: Journal, story
 
 **Shelf**:
 Where the stories a child has finished are kept. A book there opens at its pages with pictures. That is looking, not a reading. *Read without pictures* starts another reading, or goes on with one left partway.

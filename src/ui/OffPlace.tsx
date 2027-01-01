@@ -1,6 +1,6 @@
 interface Props {
   /** The letters that come off, to make room for them. Left out where that would give the answer away. */
-  room?: string
+  room?: string | undefined
   /** The letters that came off, which now lie here. */
   holds?: string | undefined
   /** In the lesson, where the next thing to do is always lit. */

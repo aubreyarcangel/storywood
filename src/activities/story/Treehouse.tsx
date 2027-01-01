@@ -1,10 +1,11 @@
 import { lines } from '../../content/stories'
 import { patterns } from '../../content'
 import { showsWordBook, wordBookLines, wordsMadeLine } from '../../content/lines'
+import { writingLines } from '../../content/writing'
 import { gradeOf, type Story } from '../../content/story'
 import type { Grade } from '../../content/types'
 import { BackToWood } from '../../ui/BackToWood'
-import { BookIcon } from '../../ui/icons'
+import { BookIcon, PencilIcon } from '../../ui/icons'
 import { GradeButtons } from '../../wood/GradeButtons'
 import { gradesOn } from '../../wood/grades'
 import { arrange } from './arrange'
@@ -27,11 +28,13 @@ interface Props {
   /** How many words the child has made. */
   wordsMade: number
   onWords: () => void
+  /** Undefined when there is nothing the child can write yet. */
+  onOwnBook: (() => void) | undefined
   onLeave: () => void
 }
 
 /** Where stories live: a few to choose from, the shelf of ones already read, and all the others. Nothing is locked. */
-export function Treehouse({ stories, finished, toRead, isReady, grades, onGrades, onOpen, wordsMade, onWords, onLeave }: Props) {
+export function Treehouse({ stories, finished, toRead, isReady, grades, onGrades, onOpen, wordsMade, onWords, onOwnBook, onLeave }: Props) {
   const { first, choices, onShelf, more } = arrange(stories, finished, toRead, isReady)
   const graded = stories.map((story) => ({ id: story.id, grade: gradeOf(story, patterns) }))
   const on = gradesOn(graded, grades)
@@ -40,15 +43,23 @@ export function Treehouse({ stories, finished, toRead, isReady, grades, onGrades
     <main className="story treehouse">
       <BackToWood onLeave={onLeave} />
       <h1 className="visually-hidden">{lines.treehouse}</h1>
-      {showsWordBook && (
-        <button type="button" className="word-book-cover" onClick={onWords}>
-          <BookIcon />
-          <span>
-            <span className="word-book-title">{wordBookLines.title}</span>
-            {wordsMade > 0 && <span className="shelf-note">{wordsMadeLine(wordsMade)}</span>}
-          </span>
-        </button>
-      )}
+      <div className="own-books">
+        {onOwnBook && (
+          <button type="button" className="own-book-cover" onClick={onOwnBook}>
+            <PencilIcon />
+            <span className="own-book-title">{writingLines.title}</span>
+          </button>
+        )}
+        {showsWordBook && (
+          <button type="button" className="own-book-cover" onClick={onWords}>
+            <BookIcon />
+            <span>
+              <span className="own-book-title">{wordBookLines.title}</span>
+              {wordsMade > 0 && <span className="shelf-note">{wordsMadeLine(wordsMade)}</span>}
+            </span>
+          </button>
+        )}
+      </div>
       {first && (
         <section>
           <h2>

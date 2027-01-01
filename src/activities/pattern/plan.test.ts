@@ -121,7 +121,7 @@ describe('one sitting', () => {
     const plan = (made: Partial<Parameters<typeof planSteps>[0]>) => planSteps({ pattern: doubling, warmUpFrom: [], sentence, isTaught: () => true, shuffle, ...made })
     const texts = (steps: ReturnType<typeof plan>) => steps.flatMap((step) => (step.kind === 'two-moves' ? step.words.map(({ word }) => word.text) : []))
     const steps = plan({ toMake: ['clapping', 'hugging'] })
-    const stay = doubling.twoMoves!.words.filter(({ spare }) => spare).map(({ word }) => word.text)
+    const stay = doubling.twoMoves!.words.filter(({ changes }) => !changes).map(({ word }) => word.text)
     expect(texts(steps)).toEqual(expect.arrayContaining(['clapping', 'hugging']))
     expect(texts(steps).filter((text) => stay.includes(text))).toHaveLength(2)
     expect(texts(steps)).toHaveLength(4)

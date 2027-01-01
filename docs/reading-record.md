@@ -67,11 +67,13 @@ design judgement.
   on the way does not matter. Words only tapped are not kept, and neither are tricky words learned as such, which come back in their own way. *Go* and *no* are kept when the lesson on open vowels asks for them.
 - It decides nothing about what is known, and nothing takes a word away. A word that leaves the lessons stays saved and does not show.
 - A pattern's words are all those it asks a child to make (`made-words.ts`). Two patterns can share a word, such as *cat* in short a and in *c or k*, and then making it
-  once counts in both. So no count changes when another pattern is added. The treehouse's total counts each word once.
+  once counts in both. So no count changes when another pattern is added. A word made in two moves that does not change belongs to the pattern it comes from, or
+  to the one that asks for it where no pattern has it. The treehouse's total counts each word once.
 - A page shows once the child has met its pattern and made a word of it.
 - **A sitting asks for new words first,** as in Spell Book: the two chains with the most words not made yet, then four words to spell, new ones first.
   `plan.test.ts` holds that every pattern can be filled this way. A sitting that stopped partway keeps its chains.
-  A pattern with words made in two moves has those in place of the chains: two that change, new ones first, and two that do not. A place saved with
+  A pattern with words made in two moves has those in place of the chains: two that change, new ones first, and two that do not. Where some lose a letter
+  and some take one in, as in *baker* and *runner*, the two that change are one of each, even if only one is new. A place saved with
   one of these does not fit the other, so after an update that switches them the child goes on from just after the lesson.
 - Some words would read badly side by side, or one under the other. The book has four words in a row, or two on a narrow screen, so that it can
   keep them apart in both (`inKindOrder`). It takes the pairs from the list the reading sheets use and `apart` in `content/word-book-lines.json`.
@@ -317,6 +319,7 @@ A pattern found this way is met, not known. Its first check comes the next day, 
 - Restoring a backup joins it with what is there and keeps the furthest of each. Whether a tricky word wants
   practice comes from the copy where it was tried last, and so does a pattern's when both are equally far. A child is matched by a hidden id, so a
   child set up separately on two devices comes back as two children.
+- The pages a child writes in *My book* (`pagesWritten`) are in the record too, and decide nothing. Each has an id, so joining two copies keeps every page once.
 - If the device will not save, or the saved file is damaged or from a newer app, play goes on and `problem` says what a
   grown-up should be told.
 - **Safari deletes a site's saved data after seven days of Safari use without a visit.** An app added to the home screen

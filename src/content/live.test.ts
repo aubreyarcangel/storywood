@@ -29,8 +29,8 @@ async function open(changes: Changes, showDrafts = false) {
   vi.resetModules()
   vi.stubGlobal('__SHOW_DRAFTS__', showDrafts)
   for (const [file, change] of Object.entries(changes)) vi.doMock(join(folder, file), () => ({ default: { ...content.get(file), ...change } }))
-  const [index, { stories }, lines, building, meanings, practice, optional, letters, readTo, { helping }, aloud, { homepage }] = await Promise.all([
-    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'), import('./optional'), import('./letters'), import('./read-to-someone'), import('./helping'), import('./letter-aloud'), import('./homepage'),
+  const [index, { stories }, lines, building, meanings, practice, optional, letters, readTo, { helping }, aloud, { homepage }, { showsWriting }] = await Promise.all([
+    import('./index'), import('./stories'), import('./lines'), import('./building'), import('./meanings'), import('./tricky-word-practice'), import('./optional'), import('./letters'), import('./read-to-someone'), import('./helping'), import('./letter-aloud'), import('./homepage'), import('./writing'),
   ])
   for (const file of Object.keys(changes)) vi.doUnmock(join(folder, file))
   // Whether the patterns shown still have this part, where any of them was written with it.
@@ -56,6 +56,7 @@ async function open(changes: Changes, showDrafts = false) {
     'helping.json': helping !== undefined,
     'letter-aloud.json': [...aloud.allAloud.keys()].some((id) => aloud.aloudIn(id)),
     'homepage.json': homepage !== undefined,
+    'writing.json': showsWriting,
   }
   return { index, stories, shows, letterLessons: letters.letterLessons, mixed: lines.mixedSheetFile.sheets.map(({ id }) => id) }
 }

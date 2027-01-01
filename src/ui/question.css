@@ -289,6 +289,11 @@
   background: var(--hollow-next);
 }
 
+/* A letter that another takes the place of. It is still there, so it is not hollow. */
+.board-letter[data-next]:not(.slot) {
+  outline: 6px solid var(--lantern-bright);
+}
+
 .board[data-made] {
   box-shadow: 0 0 0 12px var(--right-on-paper);
 }
@@ -467,6 +472,18 @@
   background: rgb(0 0 0 / 22%);
   outline: 4px dashed var(--hollow-edge);
   outline-offset: -4px;
+}
+
+/* Beside tiles that are still to be used, a letter that is off is put away, and does not look like one of them. */
+.tray:has(> .tile) .off-place[data-filled] {
+  background: rgb(0 0 0 / 22%);
+  outline: 4px dashed var(--hollow-edge);
+  outline-offset: -4px;
+  color: var(--on-paper);
+}
+
+.tray:has(> .tile) .off-place[data-filled]::before {
+  content: none;
 }
 
 .off-place[data-next] {

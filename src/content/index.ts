@@ -1,5 +1,5 @@
 import { type Content, onLiveSite } from './live'
-import { wordsToMake } from './made-words'
+import { wordsByPattern } from './made-words'
 import { allPatterns, allSentences } from './patterns'
 import { allPieces } from './pieces'
 import type { Pattern, PatternId, Pieces, Word } from './types'
@@ -16,7 +16,7 @@ export const patterns = shown.patterns
 export const sentences = shown.sentences
 export const pieces: Pieces = shown.pieces
 
-const toMake = new Map(patterns.map((pattern) => [pattern.id, wordsToMake(pattern)]))
+const toMake = wordsByPattern(patterns)
 /** The words a child can make in this pattern. */
 export const wordsIn = (id: PatternId): readonly Word[] => toMake.get(id) ?? []
 
