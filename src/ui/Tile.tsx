@@ -126,8 +126,11 @@ export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced =
 
   /** The iPad took the touch away. A tile that waits, and was only touched, goes on waiting. */
   function cancel() {
-    if (dragged.current) goBack()
-    else from.current = null
+    // No click comes after a drag that the iPad took away.
+    if (dragged.current) {
+      dragged.current = false
+      goBack()
+    } else from.current = null
   }
 
   return (

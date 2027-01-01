@@ -4,6 +4,7 @@ import { buttons, checkLines, line } from '../../content/lines'
 import { nextInStartingCheck, type StartingCheckAnswer } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
 import { ClearingBehind } from '../../ui/ClearingBehind'
+import { useTop } from '../../ui/useTop'
 import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import type { ActivityProps } from '../types'
@@ -27,6 +28,8 @@ export function StartingCheck({ report, onLeave, onTooSoon, onReads, back }: Pro
   const [answers, setAnswers] = useState<readonly StartingCheckAnswer[]>([])
   const step = useMemo(() => nextInStartingCheck(catalog, answers), [answers])
   const reported = useRef(false)
+
+  useTop(answers.length)
 
   function finish() {
     // A child who left before the first answer has not had the check, so it can still be offered.

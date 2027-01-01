@@ -5,6 +5,7 @@ import { checkLines } from '../../content/lines'
 import { BackToWood } from '../../ui/BackToWood'
 import { ClearingBehind } from '../../ui/ClearingBehind'
 import { NextButton } from '../../ui/NextButton'
+import { useTop } from '../../ui/useTop'
 import { sayLine, saySound } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { HearAndPick } from '../questions/HearAndPick'
@@ -22,6 +23,8 @@ interface Props extends Pick<ActivityProps, 'report' | 'onLeave'> {
 export function LetterCheck({ report, onLeave, onWords, back }: Props) {
   const [answers, setAnswers] = useState<readonly ('right' | 'missed')[]>([])
   const { ask, found, readyForWords } = useMemo(() => nextInLetterCheck(letterCheckQuestions, answers), [answers])
+
+  useTop(answers.length)
 
   // Kept at once, because an iPad can close the app without a word.
   const { length: known } = found

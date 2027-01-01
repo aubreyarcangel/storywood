@@ -379,7 +379,7 @@ test('a word can be chosen with a keyboard after a finger dragged it and let go 
 test('a long sentence and what is under it stay on an iPad when every word is on the board', async ({ page }) => {
   await giveVoice(page)
   const board = page.locator('.word-board')
-  for (const size of [{ width: 1080, height: 810 }, { width: 1180, height: 820 }, { width: 1024, height: 768 }, { width: 1024, height: 672 }]) {
+  for (const size of [{ width: 1080, height: 810 }, { width: 1180, height: 820 }, { width: 1024, height: 768 }, { width: 1024, height: 672 }, { width: 1080, height: 710 }, { width: 1180, height: 714 }, { width: 1180, height: 730 }, { width: 1366, height: 745 }]) {
     await page.setViewportSize(size)
     await page.goto('about:blank')
     await openChest(page)

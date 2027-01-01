@@ -438,7 +438,7 @@
 }
 
 /* With the browser's bars in sight, what is under the words fits only if the picture is a little smaller. */
-@media (min-width: 60rem) and (min-height: 30.01rem) and (max-height: 44rem) and (orientation: landscape) {
+@media (min-width: 60rem) and (min-height: 30.01rem) and (max-height: 47rem) and (orientation: landscape) {
   .build-picture {
     --wide: 29vh;
   }
