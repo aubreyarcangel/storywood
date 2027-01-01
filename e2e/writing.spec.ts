@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { reopen } from './children'
+import { arrived } from './arrived'
 import { giveVoice } from './fakeVoice'
 import { button } from './play'
 import { expectReadable } from './readable'
@@ -132,6 +133,7 @@ test('a wrong letter goes back and the word is sounded out, then the right one l
   await expect.poll(async () => (await voice.spoken()).slice(-3)[0]).toBe('Listen.')
   await expect(page.locator('.slot[data-filled]')).toHaveCount(0)
   await expect(page.locator('.tile[data-hinted]')).toHaveCount(0)
+  await arrived(page)
   await wrong.click()
   await expect(page.locator('.tile[data-hinted]')).toHaveText(who[0]!)
   await spell(page, who)

@@ -5,7 +5,7 @@ import type { Half, SplitWord } from '../../content/types'
 import { HearButton } from '../../ui/HearButton'
 import { usePrompt } from '../../ui/usePrompt'
 import { useReady } from '../../ui/useReady'
-import { useWobble } from '../../ui/useWobble'
+import { isSameMiss, useWobble } from '../../ui/useWobble'
 import { sayLine, sayWord } from '../../voice/speech'
 import { say, type Heard } from '../../voice/voice'
 import { sayHalf } from './half'
@@ -83,8 +83,8 @@ export function SplitQuestion({ split: { word, sides, hint }, shown = false, onA
         data-made={apart || undefined}
         role="group"
         aria-label={word.text}
-        // More than its letters, for the room it needs once it is apart.
-        style={{ '--count': word.text.length + places.length } as CSSProperties}
+        // The first is more than its letters, for the room it needs once it is apart.
+        style={{ '--count': word.text.length + places.length, '--letters': word.text.length, '--open': found.length } as CSSProperties}
       >
         {[...word.text].map((letter, at) => (
           <span
@@ -99,7 +99,7 @@ export function SplitQuestion({ split: { word, sides, hint }, shown = false, onA
                 bounced={at === justMissed ? misses : 0}
                 aria-label={`${word.text.slice(0, at)} ${word.text.slice(at)}`}
                 data-hinted={(at === next && heard && (shown || missedHere)) || undefined}
-                onClick={() => void choose(at)}
+                onClick={({ currentTarget }) => !isSameMiss(currentTarget) && void choose(at)}
               />
             )}
           </span>

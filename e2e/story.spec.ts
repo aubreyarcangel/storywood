@@ -653,6 +653,37 @@ test('why and its clue fit on every size of screen, with the button that goes on
   await fits('the clue, explained', 'Next')
 })
 
+test('on a small phone, the way out never lies over a question that is scrolled', async ({ page }) => {
+  await giveVoice(page)
+  const story = storyFiles.find(({ id }) => id === 'push-or-pull') ?? storyFiles[0]!
+  await partwayThrough(page, [story], ({ questions }) => ({ stage: 'questions', choices: questions.map(({ answer, wrong }) => [answer, ...wrong]) }))
+  for (const size of [{ width: 375, height: 553 }, { width: 320, height: 568 }]) {
+    await page.setViewportSize(size)
+    await page.goto(`/?${size.width}#/story/${story.id}`)
+    await expect(page.locator('.story-ask')).toBeVisible()
+    await arrived(page)
+    const box = (await page.locator('.back-to-wood').boundingBox())!
+    // Room to scroll on any engine, whatever this story's pictures leave.
+    await page.evaluate(() => (document.body.style.paddingBottom = '300px'))
+    const speaker = page.locator('.story-ask .story-hear')
+    // Until the speaker stands where the way out was.
+    await speaker.evaluate((one, top) => scrollTo(0, scrollY + one.getBoundingClientRect().top - top), box.y)
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+    // Not with a click, because Playwright scrolls a covered button clear by itself.
+    expect(await speaker.evaluate((one) => {
+      const { left, top, width, height } = one.getBoundingClientRect()
+      return [0.1, 0.5, 0.9].every((at) => one.contains(document.elementFromPoint(left + width * at, top + height / 2)))
+    }), `at ${size.width}`).toBe(true)
+    // The next question opens at its top, with the way out.
+    const ask = page.locator('.story-ask h1')
+    const asked = (await ask.textContent())!
+    await page.locator('.story-choices button').nth(0).click()
+    await tap(page, 'Next')
+    await expect(ask).not.toHaveText(asked)
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+  }
+})
+
 test('why and its clue fit for every story that asks why, however long their lines are', async ({ page }, info) => {
   test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own sizes, so once in each engine is enough')
   test.slow()

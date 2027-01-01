@@ -190,7 +190,9 @@ export function suggest(record: ReadingRecord, catalog: Catalog, today: Day): Su
   // One whose check is due only when they all are, because practicing it puts the check off.
   const left = longestLeft(ready)
   const stalest = left.find((p) => !isCheckDue(p, today)) ?? left[0]
-  return stalest && { activity: 'pattern', pattern: stalest.id, why: 'practice' }
+  if (stalest) return { activity: 'pattern', pattern: stalest.id, why: 'practice' }
+  // Every pattern that shows is resting. Rather than nothing, the next chapter, though there was one today.
+  return storyToRead(record, catalog, today, { chapters: 'any' })
 }
 
 /**
@@ -340,7 +342,9 @@ function isOutgrown(record: ReadingRecord, { outgrownWith }: StoryEntry, today: 
   return !!later && !isResting(later, today)
 }
 
-function storyToRead(record: ReadingRecord, catalog: Catalog, today: Day): Suggestion | undefined {
+/** After one chapter of a book the pointer goes on to other things for the day, so that a long book does not hold back the next lesson. */
+function storyToRead(record: ReadingRecord, catalog: Catalog, today: Day, { chapters = 'one a day' }: { chapters?: 'one a day' | 'any' } = {}): Suggestion | undefined {
+  if (chapters === 'one a day' && catalog.stories.some(({ id, book }) => book !== undefined && own(record.stories, id)?.lastReadOn === today)) return undefined
   const stories = catalog.stories.filter((s) => !isOutgrown(record, s, today))
   const [story] = storiesToRead(record, { ...catalog, stories }, today)
   return story === undefined ? undefined : { activity: 'story', story, why: 'read' }

@@ -327,10 +327,8 @@ function Question({
   useEffect(() => {
     if (help) void say(sayLine(help))
   }, [help])
-  // The screen before may have been scrolled, on a phone held sideways.
-  useEffect(() => {
-    if (hasLines || story.chapter) scrollTo(0, 0)
-  }, [hasLines, story.chapter, session.lookingBack])
+  // The screen before may have been scrolled, on a small phone or one held sideways, and the way out scrolls with it.
+  useEffect(() => void scrollTo(0, 0), [session.lookingBack])
   useEffect(() => {
     if (because) void say(sayLine(because))
   }, [because])

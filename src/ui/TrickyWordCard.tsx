@@ -17,7 +17,7 @@ interface Props {
 export function TrickyWordCard({ tricky: { word, line, oddAt }, picture, onNext }: Props) {
   const { heard, unheard, ask } = usePrompt([sayWord(word), sayLine(line), sayWord(word)])
   return (
-    <section className="question">
+    <section className="question" data-pictured={picture !== undefined || undefined}>
       <HearButton onHear={ask} unheard={unheard} />
       {picture && <img className="word-picture" src={picture} alt="" />}
       <h1 className="tricky-word" aria-label={word.text}>
