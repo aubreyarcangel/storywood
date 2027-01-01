@@ -33,6 +33,7 @@
     "er",
     "y_ee",
     "joined",
+    "oo",
     "oobook",
     "tch",
     "soft_c",
@@ -59,7 +60,7 @@
     "they",
     "there"
   ],
-  "note": "The seahorses are lined seahorses, which live in seagrass along the east coast of America. *He* is yellow and *she* is tan, the same two in every picture, each with bony rings on the body and fine pale lines along the neck. Only he has a pouch. A seahorse has a long thin snout that points a little down, one small fin on its back, a very small fin behind each cheek, and a curled tail with no fin. The bump on top of its head is one low, plain ridge, never with separate points, or it looks like a crown. It has no smile, arms or clothes. Before drawing, check a photo for the shape of the eggs and the color of the new little seahorses: no source here says.",
+  "note": "The seahorses are lined seahorses, which live in seagrass along the east coast of America. *He* is yellow and *she* is tan, the same two in every picture, each with bony rings on the body and fine pale lines along the neck. Only he has a pouch. A seahorse has a long thin snout that points a little down, one small fin on its back, a very small fin behind each cheek, and a curled tail with no fin. The bump on top of its head is one low, plain ridge, never with separate points, or it looks like a crown. It has no smile, arms or clothes. Its eggs are tiny and orange, oval or a little narrower at one end. The new little seahorses are dark brown, as in a breeder's photos: no source says it in words.",
   "checked": "2027-01-01",
   "sources": {
     "ngk": {
@@ -71,7 +72,7 @@
       "url": "https://www.nationalgeographic.com/animals/fish/facts/seahorses"
     },
     "ps": {
-      "name": "Project Seahorse, Reproduction",
+      "name": "Project Seahorse, Reproduction (about an Australian seahorse, Hippocampus whitei)",
       "url": "https://projectseahorse.org/saving-seahorses/about-seahorses/reproduction/"
     },
     "pbs": {
@@ -92,11 +93,23 @@
     },
     "florida": {
       "name": "Florida Museum, Lined Seahorse",
-      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/hippocampus-erectus"
+      "url": "https://www.floridamuseum.ufl.edu/discover-fish/species-profiles/lined-seahorse/"
     },
     "adw": {
       "name": "University of Michigan Museum of Zoology, Animal Diversity Web, Hippocampus erectus",
       "url": "https://animaldiversity.org/accounts/Hippocampus_erectus/"
+    },
+    "vlm": {
+      "name": "Virginia Living Museum, Seahorse breeding tank babies meet parents",
+      "url": "https://thevlm.org/seahorse-breeding-tank-babies-meet-parents/"
+    },
+    "bay": {
+      "name": "Chesapeake Bay Program, Lined Seahorse",
+      "url": "https://www.chesapeakebay.net/discover/field-guide/entry/lined-seahorse"
+    },
+    "etho": {
+      "name": "The Ethogram, Creature Feature: Seahorse",
+      "url": "https://theethogram.com/2023/02/21/creature-feature-seahorse/"
     }
   },
   "pages": [
@@ -135,6 +148,10 @@
         {
           "source": "ngk",
           "says": "Seahorses use their dorsal fins (back fins) to propel slowly forward."
+        },
+        {
+          "source": "adw",
+          "says": "propelled largely by the rapid motion of its dorsal fin"
         }
       ]
     },
@@ -153,6 +170,10 @@
         {
           "source": "earthsky",
           "says": "Seahorses cling to seagrass or corals."
+        },
+        {
+          "source": "florida",
+          "says": "often observed clinging to aquatic vegetation including mangroves, seagrasses"
         }
       ]
     },
@@ -163,6 +184,10 @@
         {
           "source": "pbs",
           "says": "Their eyes are like a chameleon in that they can move independently of each other and in all directions."
+        },
+        {
+          "source": "adw",
+          "says": "The eyes can swivel independently"
         }
       ]
     },
@@ -181,6 +206,10 @@
         {
           "source": "curious",
           "says": "The females then put their bright orange eggs into the pouch of the males through the hole at the top of the pouch."
+        },
+        {
+          "source": "adw",
+          "says": "Male seahorses have an incubation pocket, similar to the pouch of a marsupial mammal"
         }
       ]
     },
@@ -203,7 +232,7 @@
       ]
     },
     {
-      "text": "Each morning, she may swim up to him. The two hold tails and dance! They spin around and around.",
+      "text": "Each morning, the two may meet and dance! They may hold tails and spin around and around.",
       "picture": "In soft morning light, the yellow seahorse and the tan one swim side by side past tall seagrass with the ends of their tails linked. His pouch is round",
       "facts": [
         {
@@ -211,40 +240,52 @@
           "says": "Members of a pair perform greeting dances every morning to confirm their bond"
         },
         {
-          "source": "ps",
-          "says": "The female will approach the male early in the morning and they then move together in a greeting dance."
+          "source": "etho",
+          "says": "often link tails and swim around in parallel circles"
+        },
+        {
+          "source": "conv",
+          "says": "Seahorses can often be seen swimming in pairs with their tails linked together."
+        },
+        {
+          "source": "conv",
+          "says": "They engage in a courtship dance which includes spinning around"
         },
         {
           "source": "ps",
           "says": "they promenade with linked tails and pirouette around a shared holdfast"
-        },
-        {
-          "source": "ps",
-          "says": "This greeting dance continues throughout a male pregnancy"
         }
       ]
     },
     {
       "text": "Then, one day, the pouch opens. Out go the tiny seahorses! There may be hundreds of them.",
-      "picture": "The yellow seahorse holds on to seagrass. A cloud of very small, pale seahorses, shaped just like him, drifts up and away from the top of his pouch",
+      "picture": "The yellow seahorse holds on to seagrass. A cloud of very small, dark brown seahorses, shaped just like him, drifts up and away from the top of his pouch",
       "facts": [
+        {
+          "source": "bay",
+          "says": "releases a cloud of 100 to 300 tiny, fully-formed seahorses"
+        },
         {
           "source": "ngk",
           "says": "releasing hundreds of fry, or baby seahorses, in just a few minutes"
-        },
-        {
-          "source": "ng",
-          "says": "Male seahorses possess the remarkable ability to give birth to thousands of babies at once."
         }
       ]
     },
     {
-      "text": "Each tiny seahorse is about as big as a jelly bean. It can hold on with its tail! So the little seahorses hold on to each other.",
-      "picture": "Very close, four tiny pale seahorses float together in blue water near the light, each with its tail curled around the tail of the next",
+      "text": "Each tiny seahorse is about as long as a jelly bean. Soon, it can hold on with its tail. Then the little seahorses may hold on to each other!",
+      "picture": "Very close, four small, thin, dark brown seahorses, a few weeks old, float together in blue water near the light, each with its tail curled around the tail of the next",
       "facts": [
         {
           "source": "ngk",
           "says": "The baby seahorses, each about the size of a jelly bean, find other baby seahorses and float together in small groups, clinging to each other using their tails."
+        },
+        {
+          "source": "florida",
+          "says": "0.4 inches (11 mm)"
+        },
+        {
+          "source": "vlm",
+          "says": "often form chains of three or four seahorse all connected together"
         }
       ]
     }
@@ -269,7 +310,7 @@
       ]
     },
     {
-      "ask": "What is about as big as a tiny seahorse?",
+      "ask": "What is about as long as a tiny seahorse?",
       "answer": "jelly-bean",
       "wrong": [
         "bus",
