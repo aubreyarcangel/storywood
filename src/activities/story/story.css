@@ -373,6 +373,30 @@
 .story .shelf-book.is-read {
   box-shadow: inset 0.6rem 0 0 var(--right-on-paper);
 }
+/* A true book is blue, read or not, so that a child can tell it from a story. */
+.story .shelf-book.is-true {
+  background: var(--true-book);
+  color: var(--on-true-book);
+}
+.story .shelf-book.is-true:not(.is-read) {
+  box-shadow: inset 0.6rem 0 0 var(--true-mark);
+}
+.true-mark {
+  justify-self: center;
+  align-self: flex-start;
+  padding: 0.15rem 0.7rem 0.25rem;
+  border-radius: 0.5rem;
+  background: var(--true-mark);
+  color: var(--on-true-mark);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+/* Over the foot of the picture, so that a long title keeps its room and the animal's face shows. */
+.shelf-book.is-read .true-mark {
+  position: relative;
+  margin-top: -2rem;
+  font-size: 1rem;
+}
 .shelf-title {
   font-size: 1.6rem;
   line-height: 1.15;

@@ -1,8 +1,8 @@
 # The pictures for the first true book
 
 *What Can a Trunk Do?* is a true book about what an elephant can do with its trunk. The owner has approved its words, which are in
-`content/true-books/what-can-a-trunk-do.json`. All ten pictures are made. **Make only pages 6, 9 and 10 again**, as
-"Make these again" says. The other seven are right, so leave their files alone.
+`content/stories/what-can-a-trunk-do.json`. All ten pictures are made and approved, and the finished ones are in
+`docs/art/stories/`, so **there is nothing to make now**. This page is kept for whoever has to make one of them again.
 
 This page is all you need. It is for an agent that can make pictures and open a pull request.
 
@@ -16,9 +16,9 @@ Do not draw the picture with code, SVG or placeholders, and do not make it by re
 - Before the first commit: `git config user.email aubreyarcangel@users.noreply.github.com`. If `git var GIT_AUTHOR_IDENT` or `git var GIT_COMMITTER_IDENT` then shows another
   address, unset `GIT_AUTHOR_EMAIL` and `GIT_COMMITTER_EMAIL`. Never commit with any other address.
 - Read this page from the newest `claude/project-thread-dcs890` on GitHub. Work on the branch `art/true-book-trunk`, starting from the copy on GitHub. Never force-push.
-- Commit after every picture, and call the commit `Third try of page 6`, with that page's number. A page is done when that branch has its commit, so after an earlier run make only what is missing. The older copies, and the commits called `Make page 6 again`, do not count.
-- Push only when all three are made or you near your image limit. Every push costs the owner a build.
-- Keep draft pull request 87 open, as a draft, and change its title to `True book pictures: third try, x of 3 made`. Do not merge it.
+- Commit after every picture.
+- Push once, when all are made or you near your image limit. Every push costs the owner a build.
+- Open a draft pull request and do not merge it.
 - The repository is public: no person's name, school or anything about a real child in files, commits or the pull request.
 - Add only the pictures. Change nothing else.
 
@@ -46,17 +46,6 @@ no other animal.
 
 Where a page has two grown elephants, both are as described and about the same size. **The baby** is the same kind of elephant, no higher than a grown one's belly, with a short trunk, big ears and no tusks.
 **The lake** is wide, calm and blue, with a sandy edge, in the same gold grassland.
-
-## Make these again
-
-Everything about each page in the list below still holds. This is what went wrong so far:
-
-- **Page 6:** seen from the front, the trunk stood straight up between two round ears, and that outline can look rude. Show the elephant **from the side**, swimming to the left, with one ear in view, lying back against its neck. The trunk goes up and forward from the
-  front of the head in an easy S-shaped curve, with the tip well ahead of the head. The water is just under the eye, as in the second try: no mouth, chin or tusk shows. The top of the back shows behind the head.
-- **Page 9:** the baby was so small that its trunk looked like a round nose. **Come close to the baby:** it fills more than half the picture, seen from the side, and of its mother only the front legs, the lower part of her trunk and a little of her belly show behind it. The baby's trunk is
-  long enough to follow with a finger: it comes down from between the eyes, bends back in a wide curve, and its last part goes **in between the lips**, so that the tip is hidden inside the mouth. There is open air between the curve of the trunk and the
-  chin. The chin and lower lip are whole. Page 4 shows a grown elephant doing just this: attach it, and copy how its trunk goes into its mouth, without the drops.
-- **Page 10:** change only two things in the second try, and keep the rest. Take the baby out, with plain grass and the grown elephant's own legs and belly where it stood. Make the two points at each trunk tip short, soft and round, like the ones on page 2: they were long and hooked, like claws.
 
 ## The pictures
 

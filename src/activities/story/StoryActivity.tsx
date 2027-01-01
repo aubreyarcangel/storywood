@@ -14,6 +14,7 @@ import { MadePicture } from './MadePicture'
 import { pictureOf, pictureOfPage, standIn, thingsOn } from './pictures'
 import { advance, newSession, resumed, type StoryEvent, type StorySession } from './session'
 import { StoryText } from './StoryText'
+import { TrueMark } from './TrueMark'
 import './story.css'
 
 interface Props {
@@ -131,10 +132,12 @@ type Send = (event: StoryEvent) => void
 
 function Invitation({ story, ready, send }: { story: Story; ready: boolean; send: Send }) {
   const line = ready ? lines.invitation : lines.invitationNotReady
-  useSaid(line)
+  useSaid(...(story.trueLine ? [story.trueLine] : []), line)
   return (
     <section className="story-invitation">
+      <TrueMark story={story} />
       <h1 className="story-title">{story.title}</h1>
+      {story.trueLine && <p className="story-line">{story.trueLine}</p>}
       <p className="story-line">{line}</p>
       <div className="story-actions">
         <button type="button" className="story-button is-main" onClick={() => send({ type: 'begin', readingTo: 'someone' })}>
@@ -371,10 +374,11 @@ const MARKS: readonly { mark: ReadingMark; label: string }[] = [
   { mark: 'lots-of-help', label: lines.markLotsOfHelp },
 ]
 
-/** Says a line when the screen opens, and stops when it closes. */
-function useSaid(line: string) {
+/** Says these lines when the screen opens, and stops when it closes. */
+function useSaid(...said: readonly string[]) {
+  const all = said.join('\n')
   useEffect(() => {
-    void say(sayLine(line))
+    void say(...all.split('\n').map(sayLine))
     return hush
-  }, [line])
+  }, [all])
 }

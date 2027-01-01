@@ -131,6 +131,10 @@ _Avoid_: Mix, review, mixed page
 Three of a lesson's words, shown large at its end for the child to read aloud to anyone. Nothing is marked or saved, unlike Read-to-me.
 _Avoid_: Show off, performance
 
+**True book**:
+A book in the treehouse that is all facts, each with its source, about a real animal. Its blue cover and label tell it from a story. Everything else about it works as in a story.
+_Avoid_: Nonfiction, real book
+
 **Read-to-me**:
 An optional moment before a story when the child fetches someone to read aloud to, who can mark how it went.
 _Avoid_: Test, assessment
