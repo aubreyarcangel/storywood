@@ -29,6 +29,8 @@ export const DRAG_STARTS_AT = 8
 /** Sends the waiting tile back to its place. Of those put on the board only one waits at a time, the last one dropped, and so it is with those taken off
  *  and those that change the word. One of each can wait together: a child who takes the e off *hope*, or doubles the p of *hop*, and puts *ing* on while the voice is talking has done both. */
 const sendBack: Partial<Record<'on' | 'off' | 'change', (() => void) | undefined>> = {}
+/** Moves the waiting letter that changes the word to the left, where there is no room for the ending after it. */
+let makeRoom: ((by: number) => void) | undefined
 
 /** A wooden letter. A child can tap it, or drag it onto the element marked `data-drop`, or off it. */
 export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced = 0, hinted = false, gone = false, comesOff = false, changes = false }: Props) {
@@ -99,6 +101,7 @@ export function Tile({ letters, onChoose, ready, retry, wrong = false, bounced =
     if (landed && !ready) {
       if (sendBack[goes] !== goBack) sendBack[goes]?.()
       sendBack[goes] = goBack
+      if (goes === 'change') makeRoom = (by) => setOffset((rest) => rest && { x: rest.x - by, y: rest.y })
       setOffset(landed)
       setWaiting(true)
       retry?.()
@@ -174,7 +177,9 @@ function beside(rest: Point, home: DOMRect, waits: 'on' | 'change'): Point {
   const x = home.x + rest.x
   if (!other || x >= other.right || x + home.width <= other.left) return rest
   const clear = waits === 'on' ? other.left - home.width : other.right
-  return { x: Math.min(Math.max(clear, 0), innerWidth - home.width) - home.x, y: rest.y }
+  const fits = Math.min(Math.max(clear, 0), innerWidth - home.width)
+  if (fits < clear) makeRoom?.(clear - fits)
+  return { x: fits - home.x, y: rest.y }
 }
 
 /** How far a tile goes from its home to lie in the middle of this. */

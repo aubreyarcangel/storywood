@@ -27,3 +27,5 @@ checked, what you found and what you could not check. What a child reads, sees o
     answering holds back a button they need.
 13. **What was there before still makes sense.** Name each older rule and screen this change touches, and say whether it still makes sense. One grade always had to
     stay on, until letters made that rule wrong and nobody went back to it.
+14. **The tests play the build you changed.** A run that was cut off leaves its server behind, and the next run plays the old build. Run `ps aux | grep "vite preview"` first,
+    and stop one that is yours.

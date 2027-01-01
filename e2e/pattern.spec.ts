@@ -1212,7 +1212,7 @@ test('nothing tells which y turns into i, and a y that stays says why', async ({
   expect((await voice.spoken()).join(' ')).not.toMatch(/\bpuppi\b/)
 })
 
-for (const [id, word, letter, ending, place] of [['dbl', 'hopping', 'p', 'ing', 3], ['y_to_i', 'puppies', 'i', 'es', 4], ['er_who', 'runner', 'n', 'er', 3]] as const)
+for (const [id, word, letter, ending, place] of [['dbl', 'hopping', 'p', 'ing', 3], ['y_to_i', 'puppies', 'i', 'es', 4], ['er_who', 'runner', 'n', 'er', 3], ['ness', 'happiness', 'i', 'ness', 5], ['er_est', 'biggest', 'g', 'est', 3]] as const)
   for (const order of ['first', 'last'] as const)
     test(`the letter that makes ${word} and its ending both count when they are put on while the voice is asking, the letter ${order}`, async ({ page }) => {
       const voice = await giveVoice(page)
@@ -1237,12 +1237,12 @@ for (const [id, word, letter, ending, place] of [['dbl', 'hopping', 'p', 'ing', 
       }
       const puts = [() => put(letter, page.locator('[data-two-moves] .board-letter:not(.print)').nth(id === 'er_who' ? 0 : place)), () => put(ending, page.locator('[data-two-moves] .slot:not(.print)'))]
       for (const one of order === 'first' ? puts : puts.reverse()) await one()
-      // Both can be seen: the letter first, and the ending after it. At the edge of a phone they overlap a little.
+      // Both can be seen: the letter first, and the ending after it.
       const where = async (name: string) => (await tray.getByRole('button', { name, exact: true }).boundingBox())!
-      const [first, last] = [await where(letter), await where(ending)]
+      await expect.poll(async () => (await where(ending)).x + 1 - (await where(letter)).x - (await where(letter)).width).toBeGreaterThanOrEqual(0)
+      expect((await where(letter)).x).toBeGreaterThanOrEqual(0)
       await expect(page.locator('.tile[data-waiting]')).toHaveCount(2)
       await lookAt(page, `both-${id}-${order}`)
-      expect(first.x + first.width).toBeLessThanOrEqual(last.x + last.width / 3)
       await voice.hold(false)
       await expect.poll(voice.spoken).toContain(`Yes! ${word}.`)
       expect(await chainMisses(page, id)).toBe(0)
