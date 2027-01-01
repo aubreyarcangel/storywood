@@ -1,0 +1,200 @@
+{
+  "id": "what-can-a-trunk-do",
+  "title": "What Can a Trunk Do?",
+  "approval": "approved",
+  "source": "New for Storywood. A true book: every page lists the sources its facts came from, with the words each one uses.",
+  "trueLine": "All of this is true. Real elephants do it!",
+  "patterns": ["short-a", "short-vowels", "a_e", "o_e", "ou", "ck", "ch", "th", "i_e", "ng", "u_e", "start-blends", "end-blends", "ff", "nk", "wh", "all", "s_end", "open", "ee", "ea", "ai", "ow", "start3", "igh", "y_eye", "old", "ar", "or", "er", "y_ee", "oo", "ew", "soft_c", "soft_g", "rabbit", "tiger", "a_start", "le", "air", "wa", "wr", "ph", "o_u", "ve", "el_al"],
+  "trickyWords": ["has", "a", "is", "and", "one", "what", "do", "there", "the", "their", "of", "they", "you", "your", "some", "two", "to"],
+  "note": "The elephants in the pictures are African savanna elephants: very big ears, two points at the tip of the trunk. Each grown one has four legs, one trunk, one tail and two tusks.",
+  "checked": "2026-12-31",
+  "sources": {
+    "natgeo": {
+      "name": "National Geographic Kids, African Elephant",
+      "url": "https://kids.nationalgeographic.com/animals/african-elephant/"
+    },
+    "sdz": {
+      "name": "San Diego Zoo Wildlife Alliance, Elephant",
+      "url": "https://animals.sandiegozoo.org/animals/elephant"
+    },
+    "sdz-facts": {
+      "name": "San Diego Zoo Wildlife Alliance Library, African elephant fact sheet",
+      "url": "https://ielc.libguides.com/sdzg/factsheets/african_elephant/characteristics"
+    },
+    "pbs": {
+      "name": "PBS Nature, The Elephants of Africa: Tale of the Trunk",
+      "url": "https://www.pbs.org/wnet/nature/elephants-africa-tale-trunk/11391"
+    },
+    "voices": {
+      "name": "ElephantVoices, The Elephant Ethogram: Snorkel",
+      "url": "https://www.elephantvoices.org/the-elephant-ethogram/snorkel"
+    },
+    "zoonooz": {
+      "name": "San Diego Zoo, Trunky See, Trunky Do",
+      "url": "https://sandiegozoowildlifealliance.org/story-hub/zoonooz/trunky-see-trunky-do"
+    }
+  },
+  "pages": [
+    {
+      "text": "An elephant has a trunk. A trunk is a nose and a top lip, all in one. What can a trunk do?",
+      "picture": "One African elephant faces us on dry gold grass, with very big ears, two short tusks and a long gray trunk that hangs down",
+      "facts": [
+        {
+          "source": "natgeo",
+          "says": "It's actually an elongated nose and upper lip."
+        },
+        {
+          "source": "sdz",
+          "says": "An elephant’s trunk serves as both an upper lip and a nose."
+        }
+      ]
+    },
+    {
+      "text": "A trunk can bend and curl. It has no bones in it at all!",
+      "picture": "The same elephant from the side, with the trunk curled up at the end",
+      "facts": [
+        {
+          "source": "sdz",
+          "says": "There are no bones or cartilage in this unique appendage."
+        }
+      ]
+    },
+    {
+      "text": "A trunk can sniff. When there is a new smell in the air, elephants lift their trunks up high.",
+      "picture": "Two elephants lift their trunks up in the air. A tree with round green fruit stands far off, with yellow fruit on the ground under it",
+      "facts": [
+        {
+          "source": "natgeo",
+          "says": "When an elephant gets a whiff of something interesting, it sniffs the air with its trunk raised up"
+        }
+      ]
+    },
+    {
+      "text": "A trunk can help with a drink. Water goes just part of the way up. Then the elephant sticks the tip in its mouth and lets the water out.",
+      "picture": "An elephant at the edge of a blue lake curls its trunk under, with the tip in its mouth. No water comes out of the top of its head",
+      "facts": [
+        {
+          "source": "sdz",
+          "says": "only part way up the trunk"
+        },
+        {
+          "source": "natgeo",
+          "says": "Then it curls its trunk under, sticks the tip of its trunk into its mouth, and blows."
+        }
+      ]
+    },
+    {
+      "text": "A trunk can help with a bath, too. First, elephants spray water on their backs. Then they may toss on dust. The dust helps keep the sun off.",
+      "picture": "An elephant sprays water over its own back with its trunk. Beside it, a second elephant tosses tan dust over its own back in the sun",
+      "facts": [
+        {
+          "source": "natgeo",
+          "says": "First they squirt a trunkful of cool water over their bodies."
+        },
+        {
+          "source": "natgeo",
+          "says": "Then they often follow that with a sprinkling of dust to create a protective layer of dirt on their skin."
+        },
+        {
+          "source": "pbs",
+          "says": "A coating of dust, like mud, repels sun and insects"
+        }
+      ]
+    },
+    {
+      "text": "A trunk can be a snorkel! A snorkel is a tube that lets you get air when your face is in the water. In a lake, an elephant swims with its trunk tip up.",
+      "picture": "From the side, an elephant swims happily in a deep blue lake. Its eye and the top of its head are above the water, and its trunk curves up with the tip in the air",
+      "facts": [
+        {
+          "source": "voices",
+          "says": "When Swimming, Bathing or during social play in deep water, using the trunk as a snorkel to breathe."
+        },
+        {
+          "source": "natgeo",
+          "says": "Elephants also use their trunks as snorkels when they wade in deep water."
+        }
+      ]
+    },
+    {
+      "text": "A trunk is strong. It can pick up a big log!",
+      "picture": "An elephant holds up a big brown log in its curled trunk, out on the open grass",
+      "facts": [
+        {
+          "source": "sdz",
+          "says": "An elephant’s trunk is so strong it can pick up large tree trunks"
+        }
+      ]
+    },
+    {
+      "text": "A trunk can be gentle, too. Some trunks have two parts like fingers at the tip. The tip can pick up fruit as small as a marble!",
+      "picture": "An elephant picks one small round yellow fruit up off the ground with the two soft points at the tip of its trunk. Its face and ears show too, and the trunk has wrinkles",
+      "facts": [
+        {
+          "source": "sdz-facts",
+          "says": "2 'fingers' at tip"
+        },
+        {
+          "source": "pbs",
+          "says": "an African elephant can pick up fruit the size of a marble"
+        }
+      ]
+    },
+    {
+      "text": "It is hard to make a trunk work at first. A baby elephant has to try and try. It may even hold its trunk in its mouth!",
+      "picture": "Close up, a baby elephant with no tusks stands beside its mother's legs with the tip of its own trunk in its mouth",
+      "facts": [
+        {
+          "source": "zoonooz",
+          "says": "At first, their trunk is something they just can’t seem to fully control"
+        },
+        {
+          "source": "sdz",
+          "says": "Calves are clumsy at first with their trunk, but they learn to use it as they grow older."
+        },
+        {
+          "source": "natgeo",
+          "says": "an elephant calf often sucks its trunk for comfort"
+        }
+      ]
+    },
+    {
+      "text": "And when two elephants say hi, they may wrap their trunks around each other. It is a hug, nose to nose!",
+      "picture": "Two elephants stand face to face with their trunks wrapped around each other, calm, happy and still, with their tusks not touching",
+      "facts": [
+        {
+          "source": "natgeo",
+          "says": "They sometimes hug by wrapping their trunks together in displays of greeting and affection."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "ask": "What can dust keep off an elephant?",
+      "answer": "sun",
+      "wrong": [
+        "log",
+        "lake",
+        "tree"
+      ]
+    },
+    {
+      "ask": "Where can a trunk be a snorkel?",
+      "answer": "lake",
+      "wrong": [
+        "hill",
+        "tree",
+        "tent"
+      ]
+    },
+    {
+      "ask": "What may a baby elephant hold in its mouth?",
+      "answer": "elephant-trunk",
+      "wrong": [
+        "elephant-ear",
+        "elephant-leg",
+        "elephant-tail"
+      ]
+    }
+  ]
+}

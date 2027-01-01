@@ -9,6 +9,8 @@ export interface Story {
   waitsFor?: 'pictures'
   /** Where the words came from. For people, never shown. */
   source: string
+  /** Only in a true book, where every fact has its source: what the child is told before reading it. A story has none. */
+  trueLine?: string
   /** Every pattern a child must have met for the story to be ready. */
   patterns: PatternId[]
   /** For a story made for the lessons before one that mixes them: that later lesson (`StoryEntry` in `src/record/catalog.ts`). */

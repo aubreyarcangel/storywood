@@ -44,3 +44,5 @@ Read this before you record, change a spoken line or change how a word is sounde
 | "And they say zher" was heard as "and they seizure", and "at the end says cher" as "at the ancestor" | `pronounce.test.ts` |
 | *Glove*, *olive* and *love* alone were heard as "gloves", "olives" and "loves", and *colt* as "cold" | `tools/voice/listen.py`, run by hand after recording |
 | *Colt* by itself was heard as "cult", until its "oh" was held longer. A pause before it in "Spell colt." then cut off the s, and it was heard as "bell colt" | `tools/voice/listen.py`, run by hand after recording: read what it heard for the whole line, not only the last word |
+| *Sticks* was heard as "stexa", and *trunks* sounded out as "drunks" | "Before new recordings are handed over", steps 1 and 3, in `tools/voice/README.md` |
+| "Why did Owl tug the string?" was heard as "Why did I'll". The new take was pushed after the voice tests alone, and `npm run check` stopped on its sounds, which Merriam-Webster has too | `american.test.ts`, "stops a wrong sound". Run `npm run check` after any change to `pronounce.json`, not only the voice tests |
