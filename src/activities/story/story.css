@@ -381,11 +381,18 @@
 .story .shelf-book.is-true:not(.is-read) {
   box-shadow: inset 0.6rem 0 0 var(--true-mark);
 }
+/* Its label takes room, so on a narrow phone the cover grows, or the last line would hang below it. */
+.story .shelf-book.is-true:not(.is-read) {
+  height: auto;
+  min-height: 14rem;
+  gap: 0.5rem;
+}
 .true-mark {
   justify-self: center;
   align-self: flex-start;
   padding: 0.15rem 0.7rem 0.25rem;
   border-radius: 0.5rem;
+  white-space: nowrap;
   background: var(--true-mark);
   color: var(--on-true-mark);
   font-size: 1.15rem;

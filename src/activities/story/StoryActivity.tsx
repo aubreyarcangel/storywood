@@ -132,6 +132,8 @@ type Send = (event: StoryEvent) => void
 
 function Invitation({ story, ready, send }: { story: Story; ready: boolean; send: Send }) {
   const line = ready ? lines.invitation : lines.invitationNotReady
+  // Books stand far down in the treehouse, so on a small screen the top of this one would be out of sight.
+  useEffect(() => void scrollTo(0, 0), [])
   useSaid(...(story.trueLine ? [story.trueLine] : []), line)
   return (
     <section className="story-invitation">
