@@ -30,7 +30,6 @@ export function ChapterText({ story, chapter, at, onSoundOut, onReadFrom }: { st
   const spreads = spreadsOf(leavesOf(story.pages.length, across), across)
   const open = spreadAt(spreads, at)
   useEffect(() => hush, [open])
-  useEffect(() => void scrollTo(0, 0), [open])
   const turnTo = (spread: number) => onReadFrom(spreads[spread]?.[0]?.page ?? story.pages.length)
   return (
     <section className={`story-book chapter-text${across === 2 ? ' is-spread' : ''}`} aria-label={story.title}>
@@ -52,7 +51,6 @@ export function ChapterText({ story, chapter, at, onSoundOut, onReadFrom }: { st
 /** A chapter's pictures, each with a line from it. */
 export function ChapterPictures({ story, chapter, at, nextOnLast, onSoundOut, onTurn }: { story: Story; chapter: ChapterParts; at: number; nextOnLast: string; onSoundOut: (word: string) => void; onTurn: (by: 1 | -1) => void }) {
   useEffect(() => hush, [at])
-  useEffect(() => void scrollTo(0, 0), [at])
   const upNext = chapter.pictures[at + 1]
   useEffect(() => {
     const next = upNext && pictureOf(upNext.name)

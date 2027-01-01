@@ -216,6 +216,30 @@ test('on a small phone, every page a child turns to opens at its top', async ({ 
   }
   await turn('Next', '2 of 5')
   await turn('Next', '3 of 5')
+  // And so does the treehouse after the last one.
+  for (let i = 3; i < 5; i++) await tap(page, 'Next')
+  await page.evaluate(() => (document.body.style.paddingBottom = '600px'))
+  await page.evaluate(() => scrollTo(0, 100))
+  await tap(page, 'To the treehouse')
+  await expect(page.locator('.treehouse')).toBeVisible()
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+})
+
+test('on a small phone, the end of a story opens at its top', async ({ page }) => {
+  await giveVoice(page)
+  await page.setViewportSize({ width: 375, height: 420 })
+  const story = storyFiles[0]!
+  await partwayThrough(page, [story], ({ pages }) => ({ stage: 'pictures', page: pages.length - 1 }))
+  await page.goto(`/#/story/${story.id}`)
+  const next = page.getByRole('button', { name: 'Next', exact: true })
+  await expect(next).toBeVisible()
+  // Room to scroll, whatever the end of this story leaves.
+  await page.evaluate(() => (document.body.style.paddingBottom = '600px'))
+  await next.scrollIntoViewIfNeeded()
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+  await next.click()
+  await expect(page.locator('.story[data-stage="done"]')).toBeVisible()
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
 })
 
 test('a finished book opens at its pictures, and looking at them is not a reading', async ({ page }) => {

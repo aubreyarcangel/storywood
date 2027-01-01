@@ -327,6 +327,23 @@ test('a child who stops partway goes on from there the same day', async ({ page 
   await expect(page.locator('.pair')).toBeVisible()
 })
 
+test('on a small phone, the next step of a lesson opens at its top', async ({ page }) => {
+  await giveVoice(page)
+  await page.setViewportSize({ width: 375, height: 553 })
+  await page.goto('/#/pattern/short-a')
+  await makeWords(page)
+  const words = page.locator('.lesson-words .sounded-word')
+  await expect(words.first()).toBeVisible()
+  for (const word of await words.all()) await word.click()
+  // Room to scroll, whatever the step leaves.
+  await page.evaluate(() => (document.body.style.paddingBottom = '600px'))
+  await button(page, 'Next').hover()
+  await page.evaluate(() => scrollTo(0, 80))
+  await button(page, 'Next').click()
+  await expect(page.locator('.pair')).toBeVisible()
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+})
+
 test('a word that does not work with the usual sound is tried with its other one', async ({ page }) => {
   const voice = await giveVoice(page)
   await openAfter(page, 'ou', 6)
@@ -1078,8 +1095,9 @@ test('the lesson makes hopping in two moves, and says what to do first to a chil
   await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make hopping.')
   await lit.click()
   await expect.poll(voice.spoken).toContain('sit')
-  expect(await voice.spoken()).toEqual([
-    'hop', 'Double the p, then add i, n, g.', 'First, double the last letter.', 'Make hopping.', 'hopping', expect.stringMatching(/^One short vowel/), 'sit', ...((await voice.spoken()).slice(7)),
+  // Only the first seven, because the next line may come at any moment.
+  expect((await voice.spoken()).slice(0, 7)).toEqual([
+    'hop', 'Double the p, then add i, n, g.', 'First, double the last letter.', 'Make hopping.', 'hopping', expect.stringMatching(/^One short vowel/), 'sit',
   ])
 })
 

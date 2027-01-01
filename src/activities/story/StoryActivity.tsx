@@ -8,6 +8,7 @@ import { BackToWood } from '../../ui/BackToWood'
 import { BookIcon, HearIcon } from '../../ui/icons'
 import { TrickyWordCard } from '../../ui/TrickyWordCard'
 import { usePrompt } from '../../ui/usePrompt'
+import { useTop } from '../../ui/useTop'
 import { sayLine } from '../../voice/speech'
 import { hush, say } from '../../voice/voice'
 import { ComeBack } from '../questions/ComeBack'
@@ -79,8 +80,8 @@ export function StoryActivity(props: Props) {
   // Kept from when the story was opened, because answering changes what is due.
   const [comingBack, setComingBack] = useState(!before || before.stage === 'invitation' ? back : undefined)
 
-  // Books stand far down in the treehouse, so on a small screen this one would open as far down as it stood there.
-  useEffect(() => void scrollTo(0, 0), [])
+  // Also as it opens, because books stand far down in the treehouse.
+  useTop(looking, comingBack !== undefined, session.stage, session.toTeach[0], session.page, session.question, session.lookingBack)
 
   const send = (event: StoryEvent) => {
     const before = latest.current
@@ -209,6 +210,7 @@ function Invitation({ story, ready, send }: { story: Story; ready: boolean; send
 /** The pages of a story on the shelf, with their pictures. It is not a reading, so nothing here is kept or reported. */
 function LookAgain({ story, onEnd }: { story: Story; onEnd: () => void }) {
   const [at, setAt] = useState(0)
+  useTop(at)
   const turn = (by: 1 | -1) => (at + by < picturePages(story) ? setAt(at + by) : onEnd())
   if (story.chapter) return <ChapterPictures story={story} chapter={story.chapter} at={at} nextOnLast={lines.leave} onSoundOut={() => {}} onTurn={turn} />
   return <Book story={story} at={at} withPictures nextOnLast={lines.leave} onSoundOut={() => {}} onTurn={turn} />
@@ -234,8 +236,6 @@ function Book({
   const page = story.pages[at]
   // Turning the page stops the voice, so it never reads one page over another.
   useEffect(() => hush, [at, withPictures])
-  // On a phone Next is below the page, and the page after it would open as far down, with its first line out of sight.
-  useEffect(() => void scrollTo(0, 0), [at, withPictures])
   // The next picture is fetched early, so that turning the page shows it at once.
   const upNext = pictureOfPage(story, withPictures ? at + 1 : 0)
   useEffect(() => {
@@ -329,8 +329,6 @@ function Question({
   useEffect(() => {
     if (help) void say(sayLine(help))
   }, [help])
-  // The screen before may have been scrolled, on a small phone or one held sideways, and the way out scrolls with it.
-  useEffect(() => void scrollTo(0, 0), [session.lookingBack])
   useEffect(() => {
     if (because) void say(sayLine(because))
   }, [because])

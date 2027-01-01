@@ -75,6 +75,7 @@ test('the letter s right after "is" is said with a long s', () => {
 
 // The short i of this voice drifts to a short e before an m, and the owner heard "gyms" as "gems". It was mended in single words first, and
 // nine lines such as "The puppies run in the gym." kept the weak vowel, so every line that says *gym* counts.
+// Lines that say *gymnast* were measured and are left out: most are as clear as a good *gym*, and there it cannot be heard as "gem".
 test('gym is said with the vowel borrowed from another word, where its own was too near to gem', () => {
   const said = Object.keys(clips).filter((key) => /^(word|line)\/(.+-)?gyms?(-|$)|^smooth\/j-i-m(-|$)|^word\/gymnasts?$/.test(key))
   expect(said.length).toBeGreaterThan(0)

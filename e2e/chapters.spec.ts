@@ -294,6 +294,25 @@ test('on a small phone, every page of a chapter and every picture after it opens
   await turn('pictures 0', 'pictures 1')
 })
 
+test('turning the phone partway down a page of a chapter does not count as turning the page', async ({ page }) => {
+  await giveVoice(page)
+  await aReader(page)
+  await page.setViewportSize({ width: 375, height: 420 })
+  await page.goto(at(1))
+  await tap(page, 'Read by myself')
+  await tap(page, 'Next')
+  await expect(page.locator('.story-place')).toHaveText(/^2 of/)
+  // Room to scroll either way round.
+  await page.evaluate(() => (document.body.style.paddingBottom = '600px'))
+  await page.evaluate(() => scrollTo(0, 60))
+  await page.setViewportSize({ width: 800, height: 375 })
+  await expect(page.locator('.chapter-text')).toHaveClass(/is-spread/)
+  // Long enough for a scroll that should not come.
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
+  // The browser may move it a little itself, to keep the words in view.
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+})
+
 test('a chapter that is too hard to read alone asks for a grown-up, also in the middle of a sitting', async ({ page }) => {
   await giveVoice(page)
   const chapter = (n: number) => (book.chapters[n - 1] as ChapterFile & { patterns: string[] }).patterns

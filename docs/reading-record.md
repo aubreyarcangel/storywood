@@ -234,6 +234,7 @@ The first of these that applies:
 8. The next new pattern, even after two.
 9. The story read longest ago, if none has been read that day, then a mix if there has been none for a week, then the pattern left alone the longest, for practice. One whose check is due comes only when they all
    are, and then its nest opens the lesson, not the check.
+10. When every pattern is resting, the next chapter of a book in chapters, even after one that day.
 
 Four checks a day suit the 82 patterns best. This is a simulation with these rules, for a child who plays 15 minutes every day, passes
 about nine checks in ten and also reads. How long each thing takes is our guess:

@@ -387,12 +387,15 @@ class Speaker:
         a sound goes too: a part that started with one began with a hum, and "shh: chef" was heard as "a chef". A `take` with
         `vowel_of` is for the part with *gym* in it."""
         parts = SOUND_IN_LINE.split(phonemes)
+        borrows = isinstance(take, dict) and 'vowel_of' in take
+        if take is not None and not (borrows and any(WithVowelOf.WORD in part for part in parts[::2])):
+            raise SystemExit(f'the take {take} does nothing in a line with a recorded sound in it: {phonemes}')
         gap = np.zeros(RATE // 12, dtype=np.float32)
         said = []
         for i, part in enumerate(parts):
             if i % 2:
                 said += [gap, self.record('sound', part, self.phonemes('sound', part)), gap]
-            elif isinstance(take, dict) and 'vowel_of' in take and WithVowelOf.WORD in part:
+            elif borrows and WithVowelOf.WORD in part:
                 said.append(tidy(self.with_vowel_of(part.strip(' .,:') + '.', **take)))
             elif re.search(r'\w', part):
                 said.append(self.record('line', part, part.strip(' .,:')))

@@ -51,6 +51,30 @@ test('if one picture does not load, all four are shown as stand-ins', async ({ p
   await expect(picture(page, RIGHT)).toContainText('🐈')
 })
 
+test('on a small phone, the pictures and the next sentence open at their top', async ({ page }) => {
+  await giveVoice(page)
+  await openSentence(page)
+  await page.setViewportSize({ width: 375, height: 553 })
+  // Room to scroll, whatever the sentence leaves.
+  await page.evaluate(() => (document.body.style.paddingBottom = '600px'))
+  const top = () => page.evaluate(() => scrollY)
+  await page.evaluate(() => scrollTo(0, 80))
+  await page.getByRole('button', { name: 'I read it!' }).click()
+  await expect(picture(page, RIGHT)).toBeVisible()
+  await expect.poll(top).toBe(0)
+  await arrived(page)
+  // A right answer leaves the picture where the child is looking.
+  await page.evaluate(() => scrollTo(0, 80))
+  // Not with a click of its own, because Playwright scrolls a picture clear by itself.
+  await picture(page, RIGHT).evaluate((one: HTMLElement) => one.click())
+  await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible()
+  expect(await top()).toBe(80)
+  await page.getByRole('button', { name: 'Next', exact: true }).click()
+  // The next one is to read, to build, or starts with a tricky word.
+  await expect(picture(page, RIGHT)).toHaveCount(0)
+  await expect.poll(top).toBe(0)
+})
+
 test('a double tap on "I read it!" picks nothing', async ({ page }) => {
   await giveVoice(page)
   await openSentence(page)
