@@ -55,3 +55,4 @@ Read this before you change a test, what is saved, what the arrow suggests, or h
 | In the same version, a listener who tapped *Smoothly* by mistake could not put the practice back, and joining a backup could then hide a missed check | `src/record/record.test.ts`, "and a listener who marks it" |
 | Three of its new tests passed with the rule taken out, because something else gave the same answer | screen 7: break the code once and see each one fail |
 | A test run that was cut off left its server running, and the next run played the old build on it: a fix looked broken. It could as easily have let a broken build pass | `ps aux \| grep "vite preview"` before a full run, in `docs/screen-review.md` |
+| A merge was finished with its conflict marks still in a page of `docs/`, which no check reads. Found at the next merge | `src/merged.test.ts` |

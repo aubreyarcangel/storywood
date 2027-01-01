@@ -37,6 +37,7 @@ Everything a child reads or hears about words and sentences. `node content/check
 - `letter-aloud.json`: where a letter lesson asks the child to say something out loud, and shows the capital. While it is a draft the live site has none of those steps.
 - `mix-lines.json` holds what a mix says, and the letters on its tiles in the wood. While it is a draft, the live site has no mix.
 - `cheers.json` holds the word shown for a moment when a child finds or spells a word. While it is a draft, the live site shows the sparkles without one.
+- `writing.json` holds what writing a page says, and which animals and places there can be (`docs/activities/writing.md`). `every-page-to-write.md` lists every page. While it is a draft, the live site has no *My book*.
 - `word-book-lines.json` holds what the book of words a child has made says. While it is a draft, the live site has no book and no count, but words are kept.
   A new pattern's words can come in any order in the book, so read them in pairs, which `npm run rows` cannot do for you. Any two that read badly together, such as *wet bed*, go in `notBeside` in
   `reading-sheets.json`, or in `apart` here if the sheets need not change. `check.mjs` also fails when such a pair is

@@ -319,6 +319,7 @@ A pattern found this way is met, not known. Its first check comes the next day, 
 - Restoring a backup joins it with what is there and keeps the furthest of each. Whether a tricky word wants
   practice comes from the copy where it was tried last, and so does a pattern's when both are equally far. A child is matched by a hidden id, so a
   child set up separately on two devices comes back as two children.
+- The pages a child writes in *My book* (`pagesWritten`) are in the record too, and decide nothing. Each has an id, so joining two copies keeps every page once.
 - If the device will not save, or the saved file is damaged or from a newer app, play goes on and `problem` says what a
   grown-up should be told.
 - **Safari deletes a site's saved data after seven days of Safari use without a visit.** An app added to the home screen
