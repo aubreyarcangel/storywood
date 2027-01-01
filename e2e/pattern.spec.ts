@@ -1281,6 +1281,30 @@ test('a letter that is not needed takes the waiting ending back with it, and the
   expect(await chainMisses(page)).toBe(1)
 })
 
+test('only the last of two endings dropped while the voice is talking counts', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await page.addInitScript(() => Object.assign((window as unknown as { fakeVoice: object }).fakeVoice, { holding: true }))
+  const words = Object.keys((JSON.parse(readFileSync('content/patterns/dbl.json', 'utf8')) as { twoMoves: { words: object } }).twoMoves.words)
+  await openAfter(page, 'dbl', 1, undefined, [words.indexOf('jumping'), 0, 2, 3])
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe('Make jumping.')
+  await arrived(page)
+  const tile = (name: string) => page.locator('.tray').getByRole('button', { name, exact: true })
+  const home = (await tile('ed').boundingBox())!
+  for (const name of ['ed', 'ing']) {
+    const [from, onto] = [(await tile(name).boundingBox())!, (await page.locator('[data-two-moves] .slot').boundingBox())!]
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(onto.x + onto.width / 2, onto.y + onto.height / 2, { steps: 5 })
+    await page.mouse.up()
+    await expect(tile(name)).toHaveAttribute('data-waiting')
+  }
+  await expect(page.locator('.tile[data-waiting]')).toHaveCount(1)
+  await expect.poll(async () => Math.round((await tile('ed').boundingBox())!.y - home.y)).toBe(0)
+  await voice.hold(false)
+  await expect.poll(voice.spoken).toContain('Yes! jumping.')
+  expect(await chainMisses(page)).toBe(0)
+})
+
 test('where one word doubles and another loses its e, both can be tried on every word', async ({ page }) => {
   const voice = await openAtWords(page, 'er_who', ['runner', 'baker', 'teacher', 'winner'])
   const board = page.locator('[data-two-moves]')
