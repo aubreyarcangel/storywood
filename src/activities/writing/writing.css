@@ -42,10 +42,26 @@
   --wide: min(34vh, 70vw);
   width: var(--wide);
 }
+/* Safari 15 cannot ask how wide the card is. */
+.writing .silly-picture .scene,
+.leaf-picture .scene {
+  --side: var(--wide);
+}
+@supports (width: 1cqw) {
+  .writing .silly-picture .scene,
+  .leaf-picture .scene {
+    --side: 100cqw;
+  }
+}
 
-.change-button {
+/* In the corner across from the way out, so that it is never below the screen or under a letter. */
+.back-a-choice {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
   min-width: 7rem;
-  min-height: 3.75rem;
+  min-height: var(--tap);
+  padding-inline: 1rem;
   font-size: 1.25rem;
 }
 
@@ -63,7 +79,9 @@
   background: var(--felt);
   box-shadow: inset 0 0 0 3px var(--paper-line), var(--lift);
   color: var(--on-paper);
-  font-size: clamp(2.1rem, min(6.2vw, 8vh), 4.25rem);
+  /* As large as lets the whole sentence stay in one line, or in two on a phone. `--ems` is about how wide it is. */
+  --lines: 1;
+  font-size: clamp(1.4rem, min(8vh, (100vw - 4rem) * var(--lines) / var(--ems)), 4.25rem);
   line-height: 1.25;
 }
 .write-line[data-made] {
@@ -132,7 +150,18 @@
   gap: clamp(1rem, 4vw, 2.5rem);
 }
 .tray-row .tray {
+  --gap: clamp(0.4rem, 2vw, 1.5rem);
+  --beside: 10rem;
+  flex-wrap: nowrap;
+  gap: var(--gap);
   min-height: 0;
+}
+/* All in one row, however many there are, so that nobody has to look for a letter. */
+.tray-row .tile {
+  --room: calc((100vw - 2rem - var(--beside) - (var(--tiles) - 1) * var(--gap)) / var(--tiles));
+  min-width: min(clamp(4.6rem, 17vh, 8.5rem), var(--room));
+  padding-inline: 0.15em;
+  font-size: clamp(1.6rem, min(10vh, var(--room) * 0.72), 5.5rem);
 }
 .tray-row .sign {
   font-size: clamp(1.4rem, 3vw, 2rem);
@@ -168,7 +197,7 @@
   line-height: 1.25;
 }
 .leaf-picture {
-  --wide: min(26vh, 13vw, 14rem);
+  --wide: min(20vh, 22vw, 12rem);
   display: grid;
   place-items: center;
   flex: 1;
@@ -189,12 +218,19 @@
     flex-direction: column;
     gap: 0.9rem;
   }
-  .writing .tray {
-    flex-wrap: nowrap;
-    gap: 0.6rem;
+  .tray-row .tray {
+    --beside: 0rem;
   }
-  .writing .tile {
-    min-width: min(4.6rem, 17vw);
+  .write-line {
+    --lines: 1.7;
+  }
+  .write-line .sounded-word {
+    min-height: 3rem;
+  }
+  .back-a-choice {
+    min-width: 5rem;
+    padding-inline: 0.5rem;
+    font-size: 1.1rem;
   }
   .writing .silly-picture {
     --wide: 21vh;

@@ -36,8 +36,16 @@ function isRelation(text: string): text is SillyRelation {
 
 export const textOf = (scene: Scene): string => sillyHalves(scene).join(' ')
 
+/** About how wide the sentence is, in the height of its letters, while the longer of its two words is being spelled. */
+export const emsOf = (scene: Scene): number =>
+  Math.round(textOf(scene).length * 0.55 + Math.max(scene.who.word.text.length, scene.place.word.text.length) * 0.5 + 5)
+
+/** *In* and *on* are short vowels, and tricky words until those are taught. */
+const IN_AND_ON = 'short-vowels'
+
 /** The pages whose words are all of patterns the child has met. None at all until there is a real choice. */
 export function scenesFor(met: ReadonlySet<PatternId>): readonly Scene[] {
+  if (!met.has(IN_AND_ON)) return []
   const readable = everyScene.filter(({ who, place }) => met.has(who.pattern) && met.has(place.pattern))
   const enough = animalsIn(readable).filter((who) => placesFor(readable, who).length >= FEWEST)
   return enough.length >= FEWEST ? readable.filter(({ who }) => enough.includes(who)) : []
@@ -59,11 +67,9 @@ export function spellingOf({ word, pattern }: Pick<Who, 'word' | 'pattern'>): Sp
   return found
 }
 
-/** What a saved page shows. Undefined for one this app has no picture or words for, such as a page from a newer one. */
-export function sceneOf(page: Pick<WrittenPage, 'who' | 'relation' | 'place'>): Scene | undefined {
-  const [who, place] = [animal(page.who), placeCalled(page.place)]
-  return who && place && isRelation(page.relation) ? { who, relation: page.relation, place } : undefined
-}
+/** What a saved page shows. Undefined for one that is not on the list, such as a page from a newer app, so that only what the owner has read is ever shown. */
+const sceneOf = (page: WrittenPage): Scene | undefined =>
+  everyScene.find(({ who, relation, place }) => who.id === page.who && relation === page.relation && place.id === page.place)
 
 export interface PageInBook {
   id: string

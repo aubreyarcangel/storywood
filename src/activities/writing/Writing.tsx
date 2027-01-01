@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import type { Route } from '../../app/route'
 import { patterns } from '../../content'
+import { showsWriting } from '../../content/writing'
 import { hasMet, type ReadingRecord } from '../../record'
 import type { ActivityProps } from '../types'
 import { MyBook } from './MyBook'
@@ -14,6 +15,8 @@ import './writing.css'
 /** Where in the writing the child is. */
 export type WritingRoute = Extract<Route, { place: 'my-book' | 'write' | 'page' | 'page-to-print' }>
 
+export const isWriting = (route: Route): route is WritingRoute => ['my-book', 'write', 'page', 'page-to-print'].includes(route.place)
+
 interface Props extends Pick<ActivityProps, 'record' | 'report'> {
   route: WritingRoute
   go: (route: Route) => void
@@ -24,14 +27,17 @@ interface Props extends Pick<ActivityProps, 'record' | 'report'> {
 const scenesToWrite = (record: ReadingRecord) => scenesFor(new Set(patterns.map(({ id }) => id).filter((id) => hasMet(record, id))))
 
 /** Whether the treehouse has the child's own book: once they can write a page, or have written one. */
-export const hasOwnBook = (record: ReadingRecord): boolean => booksOf(record.pagesWritten ?? []).length > 0 || scenesToWrite(record).length > 0
+export const hasOwnBook = (record: ReadingRecord): boolean =>
+  showsWriting && (booksOf(record.pagesWritten ?? []).length > 0 || scenesToWrite(record).length > 0)
 
 /** The child's own book, the page being written, one page of the book, and that page on paper. */
 export function Writing({ record, report, route, go, goInstead }: Props) {
   const books = booksOf(record.pagesWritten ?? [])
   const scenes = scenesToWrite(record)
   const open = 'id' in route ? books.flat().find(({ id }) => id === route.id) : undefined
-  useEffect(() => void scrollTo(0, 0), [route.place])
+  // The book opens where the child left it, at the page they looked at.
+  const [lookedAt, setLookedAt] = useState<string>()
+  useLayoutEffect(() => void scrollTo(0, 0), [route.place])
 
   // An empty book has nothing to show, so it opens at its first page. A page that is not here any more leads back to the book.
   const instead: Route | undefined =
@@ -52,8 +58,19 @@ export function Writing({ record, report, route, go, goInstead }: Props) {
   return (
     <MyBook
       books={books}
-      onWrite={scenes.length > 0 ? () => go({ place: 'write' }) : undefined}
-      onOpen={(id) => go({ place: 'page', id })}
+      onWrite={
+        scenes.length > 0
+          ? () => {
+              setLookedAt(undefined)
+              go({ place: 'write' })
+            }
+          : undefined
+      }
+      lookedAt={lookedAt}
+      onOpen={(id) => {
+        setLookedAt(id)
+        go({ place: 'page', id })
+      }}
       onLeave={() => go({ place: 'treehouse' })}
     />
   )

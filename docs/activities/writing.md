@@ -3,13 +3,13 @@
 A child picks a picture and writes its sentence. Every other activity goes from words to a picture, and this goes the other way.
 The code is in `src/activities/writing/`, and what it says and allows is in `content/writing.json`. The owner said yes to the idea and the wording of a mock-up on 2026-12-31.
 
-1. **Who?** The child picks one of four animals. No words show.
-2. **Where?** They pick one of four pictures of that animal somewhere. *Change* goes back one choice, until the page is finished.
+1. **Who?** The child picks one of up to four animals. No words show.
+2. **Where?** They pick one of up to four pictures of that animal somewhere. *Change* goes back one choice, until the page is finished.
 3. **Write it.** *The*, *is* and *the* are there. The child spells the animal, picks *in* or *on*, spells the place and puts the period on.
 4. **Keep it.** The voice reads it back. The page is saved then, not when Next is tapped. Four pages make a book. The next page starts a new one, and the full books stay below it.
-5. **On paper.** Each page has *A page to print*: the picture, the sentence, a line to copy it on in pencil, and lines for what happens next.
+5. **On paper.** Each page has *A page to print*: the picture, the sentence, two lines to copy it on in pencil, and lines for what happens next.
 
-*My book* is in the treehouse, beside *My words*. It is there once the child has met the words for two animals with two places each, or has a page already.
+*My book* is in the treehouse, beside *My words*. It is there once the child has met short vowels, and so *in* and *on*, with two animals and two places each to choose from, or has a page already.
 An empty book opens at its first page.
 
 ## Which pages there can be
@@ -17,17 +17,17 @@ An empty book opens at its first page.
 `content/every-page-to-write.md` lists them all, and the tests write it. The app never makes a sentence that is not on that list.
 
 - **One right word.** Each place has only *in* or only *on*. People ride *on* a bus and *in* it, so there is no bus, ship or plane. Check a new place for this by looking at its picture.
-- **Nobody is food, or looks lost or unwell.** No pots, plates or cakes, no cloud, and a fish only where it is wet or plainly silly. `notTogether` says which animal is left out of which place.
-- **Words the child has been taught**, and tiles from the word's own lesson, which have been read.
+- **Nobody is food, or looks lost or unwell.** No pots, plates or cakes, no cloud, and a fish only where it is wet or plainly silly. `notTogether` says which animal is left out of which place. The bug is red, so it is not put with green things, which looks like a holiday, and it only seems to stand on the mud.
+- **Words the child has been taught**, *in* and *on* among them. The tiles are a lesson's, the word's own if it has them, and have been read.
 - An animal that is in the book already is offered last.
 
 ## Help, and what it counts for
 
-Nothing is scored, and nothing about what the child knows changes. A wrong letter goes back and the word is sounded out. After two the right one lights. After one wrong *in* or *on* the right one lights.
+Nothing is scored, and nothing about what the child knows changes. A wrong letter goes back and the word is sounded out. After two the right one lights. After one wrong *in* or *on* the right one lights and is said.
 The words are not added to the word book, which is for words made in lessons.
 
 The pages are saved in the child's record (`docs/reading-record.md`), so a backup has them. Joining two copies keeps every page of both, once.
-A page from a newer app, with a place this one does not know, is kept and not shown.
+A page from a newer app, or one that has since left the list, is kept and not shown.
 
 ## Printing
 

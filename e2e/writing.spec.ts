@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import { reopen } from './children'
 import { giveVoice } from './fakeVoice'
@@ -28,7 +28,10 @@ const look = async (page: Page, name: string) => {
 }
 /** Everything a child needs for the step is on the screen without scrolling. */
 const fits = (page: Page, name: string) =>
-  expect.poll(() => page.evaluate(() => Math.max(0, ...[...document.querySelectorAll('.tile, .write-line, .next-button, .picture')].map((one) => one.getBoundingClientRect().bottom - innerHeight))), name).toBeLessThanOrEqual(0)
+  expect.poll(() => page.evaluate(() => Math.max(0, ...[...document.querySelectorAll('.tile, .write-line, .next-button, .picture, .back-a-choice')].flatMap((one) => {
+    const { left, right, top, bottom } = one.getBoundingClientRect()
+    return [-left, right - innerWidth, -top, bottom - innerHeight]
+  }))), name).toBeLessThanOrEqual(0)
 
 const slots = (page: Page) => page.locator('.slot')
 async function spell(page: Page, word: string) {
@@ -37,6 +40,15 @@ async function spell(page: Page, word: string) {
     await page.locator('.tile:not([data-gone])', { hasText: new RegExp(`^${letter}$`) }).first().click()
     if (at < word.length - 1) await expect(page.locator('.slot[data-filled]')).toHaveCount(at + 1)
   }
+}
+
+/** Picks this one, looking again until it is among the four. `again` shows four others. */
+async function pickCalled(page: Page, name: string, again: () => Promise<void>) {
+  await expect(async () => {
+    if (!(await button(page, name).isVisible())) await again()
+    await expect(button(page, name)).toBeVisible({ timeout: 300 })
+  }).toPass()
+  await button(page, name).click()
 }
 
 async function pick(page: Page, at = 0): Promise<string> {
@@ -124,6 +136,7 @@ test('a wrong letter goes back and the word is sounded out, then the right one l
   const right = relations.get(place)!
   await page.locator('.tile', { hasText: right === 'in' ? 'on' : 'in' }).click()
   await expect(page.locator('.tile[data-hinted]')).toHaveText(right)
+  await expect.poll(async () => (await voice.spoken()).at(-1)).toBe(right)
   await expect(page.locator('.tile')).toHaveCount(2)
   expect(await written(page)).toEqual([])
 })
@@ -150,6 +163,54 @@ test('a child can change where and who until the page is finished, and leaving p
   await button(page, 'Treehouse').click()
   await expect(button(page, 'My book')).toBeVisible()
   expect(await written(page)).toEqual([])
+})
+
+// Every word of the first two patterns has three letters, so a test with only those saw nothing when six tiles ran off the screen.
+for (const [width, height] of [[1080, 810], [1024, 768], [810, 1080], [390, 664], [320, 568]] as const) {
+  test(`the longest words fit on a screen of ${width} by ${height}`, async ({ page }, info) => {
+    test.skip(!info.project.name.startsWith('ipad'), 'Sets its own sizes')
+    await page.setViewportSize({ width, height })
+    await giveVoice(page)
+    const all = readdirSync('content/patterns').map((name) => (JSON.parse(readFileSync(`content/patterns/${name}`, 'utf8')) as { id: string }).id)
+    await begin(page, undefined, all)
+    await page.goto('/#/write')
+    await pickCalled(page, 'mouse', async () => {
+      await button(page, 'Treehouse').click()
+      await button(page, 'My book').click()
+      await expect(page.locator('.picture').first()).toBeVisible()
+    })
+    await pickCalled(page, 'the couch.', async () => {
+      await button(page, 'Change').click()
+      await button(page, 'mouse').click()
+      await expect(page.getByRole('heading', { name: 'Where?' })).toBeVisible()
+    })
+    const check = async (name: string) => {
+      await fits(page, name)
+      await look(page, `${name} ${width}`)
+      const sizes = await page.locator('.tile').evaluateAll((tiles) => tiles.map((tile) => tile.getBoundingClientRect().width))
+      expect(Math.min(...sizes), 'wide enough for a finger').toBeGreaterThanOrEqual(40)
+    }
+    await check('spelling mouse')
+    await spell(page, 'mouse')
+    await expect(button(page, 'on')).toBeVisible()
+    await check('on')
+    await button(page, 'on').click()
+    await expect(slots(page)).toHaveCount(5)
+    await check('spelling couch')
+    await spell(page, 'couch')
+    await expect(page.locator('.tile')).toHaveText('.')
+    await check('a long sentence and its period')
+  })
+}
+
+test('the book opens again at the page the child looked at', async ({ page }) => {
+  await giveVoice(page)
+  await begin(page, Array.from({ length: 24 }, (_, i) => ({ ...fiveWritten[i % 5]!, id: `p${i}` })))
+  await page.goto('/#/my-book')
+  await page.locator('[data-page="p0"]').click()
+  await expect(button(page, 'A page to print')).toBeVisible()
+  await button(page, 'Back to my book').click()
+  await expect(page.locator('[data-page="p0"]')).toBeInViewport()
 })
 
 test('with every tap doubled a child still writes one page, one step at a time', async ({ page }) => {

@@ -37,6 +37,8 @@ it('has each place once, so that only in or only on is right for it, and leaves 
     expect(writable.animals).toContain(animal)
     for (const place of out) expect(places).toContain(place)
   }
+  // The bug is red, and on green it looks like a holiday. `sentence.test.ts` holds written sentences to that.
+  for (const green of ['box', 'shed']) expect(writable.notTogether.bug).toContain(green)
 })
 
 it('lists every page for the owner to read', async () => {
@@ -46,6 +48,8 @@ it('lists every page for the owner to read', async () => {
 it('offers only words of patterns the child has met, and nothing until there is a choice', () => {
   expect(scenesFor(new Set())).toEqual([])
   expect(scenesFor(met('short-a'))).toEqual([])
+  // *In* and *on* are not read yet, though two animals are.
+  expect(scenesFor(new Set(['short-a', 'sh']))).toEqual([])
   const early = met('short-vowels')
   const scenes = scenesFor(early)
   expect(animalsIn(scenes).length).toBeGreaterThanOrEqual(CHOICES)
@@ -64,6 +68,6 @@ it('offers what the book does not have yet first', () => {
 })
 
 it('makes books of four, and passes over a page it cannot show', () => {
-  const books = booksOf([page('a'), page('b', 'yak'), page('c'), page('d', 'fox', 'under'), page('e'), page('f'), page('g')])
+  const books = booksOf([page('a'), page('b', 'yak'), page('c'), page('d', 'fox', 'under'), page('listed nowhere', 'fish', 'on', 'bed'), page('on, not in', 'fox', 'on', 'van'), page('e'), page('f'), page('g')])
   expect(books.map((book) => book.map(({ id }) => id))).toEqual([['a', 'c', 'e', 'f'], ['g']])
 })

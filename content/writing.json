@@ -1,5 +1,5 @@
 {
-  "approval": "approved",
+  "approval": "draft",
   "note": "What the child sees and hears while writing a page of their own book, and which pages there can be. `says` is spoken as well as shown. `places` gives each place the one word, in or on, that its picture shows, so that only one answer is right. `notTogether` leaves out animals in places that could be read badly or look sad. every-page-to-write.md lists every page that is left. The live site has no writing until this is approved.",
   "says": {
     "where": "Where?",
@@ -36,7 +36,7 @@
     { "place": "couch", "relation": "on" }
   ],
   "notTogether": {
-    "bug": ["bed", "couch", "lake", "house"],
+    "bug": ["mud", "shed", "box", "bed", "couch", "lake", "house"],
     "fish": ["cave", "mud", "bed", "rug", "log", "box", "gate", "stone", "couch", "hut", "shed", "house"],
     "snake": ["bed"],
     "cat": ["lake"],

@@ -10,7 +10,7 @@ import { Stories } from '../activities/story/Stories'
 import type { ActivityProps } from '../activities/types'
 import { wordsInBook } from '../activities/word-book/pages'
 import { WordBook } from '../activities/word-book/WordBook'
-import { hasOwnBook, Writing } from '../activities/writing/Writing'
+import { hasOwnBook, isWriting, Writing } from '../activities/writing/Writing'
 import type { ClearingId, Grade } from '../content/types'
 import { gardenLines } from '../content/garden'
 import { Children } from '../children/Children'
@@ -67,13 +67,13 @@ export function App() {
   // The treehouse is in the wood, so it is not there for a child who sees only letters. Back in the browser could still lead to it.
   const hasTreehouse = !onlyLetters
   // The child's own book is in the treehouse.
-  const isWriting = route.place === 'my-book' || route.place === 'write' || route.place === 'page' || route.place === 'page-to-print'
+  const writing = isWriting(route) ? route : undefined
   // What the way out says where it leads to the garden, because there is no wood.
   const back = onlyLetters ? gardenLines.back : undefined
   // A clearing whose grades are off is not there. Without this, turning one on would drop the child into it. So it is with the letter garden.
   const nowhere =
-    ((route.place === 'treehouse' || route.place === 'story' || isWriting) && !hasTreehouse) ||
-    (isWriting && !showsWriting) ||
+    ((route.place === 'treehouse' || route.place === 'story' || writing) && !hasTreehouse) ||
+    (writing !== undefined && !showsWriting) ||
     (route.place === 'clearing' && !inside) || (route.place === 'mix' && !toMix) || (route.place === 'letter-garden' && !hasGarden)
   useEffect(() => {
     if (nowhere) goInstead({ place: 'wood' })
@@ -102,7 +102,7 @@ export function App() {
         {...activity}
         readAgain={readAgain}
         wordsMade={wordsInBook(record)}
-        hasOwnBook={showsWriting && hasOwnBook(record)}
+        hasOwnBook={hasOwnBook(record)}
         toRead={storiesToRead(record, showing, today)}
         showing={showing.patterns.map(({ id }) => id)}
         grades={child?.storyGrades}
@@ -112,8 +112,8 @@ export function App() {
       />
     )
   }
-  if (isWriting && showsWriting && hasTreehouse) {
-    return <Writing key={child?.id} record={record} report={saving.record} route={route} go={go} goInstead={goInstead} />
+  if (writing && showsWriting && hasTreehouse) {
+    return <Writing key={child?.id} record={record} report={saving.record} route={writing} go={go} goInstead={goInstead} />
   }
   if (route.place === 'words' && showsWordBook) return <WordBook record={record} today={today} id={route.id} go={go} />
   if (route.place === 'pattern' || route.place === 'check') {

@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Children, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { line, sentenceLines } from '../../content/lines'
 import { spelledInSentence } from '../../content/spellings'
 import { lines as storyLines } from '../../content/stories'
@@ -20,7 +20,7 @@ import { isSpelled, litTile, startSpelling, tryTile } from '../questions/spellin
 import { LonePicture, ScenePicture } from '../sentence/ScenePicture'
 import { sillyHalves, sillyPicture, type SillyRelation } from '../sentence/silly'
 import { shuffle } from '../shuffle'
-import { animalsIn, offered, placesFor, spellingOf, type Scene } from './pages'
+import { animalsIn, emsOf, offered, placesFor, spellingOf, type Scene } from './pages'
 
 /** What the child writes, in order. */
 const STEPS = ['who', 'relation', 'place', 'period', 'written'] as const
@@ -108,7 +108,7 @@ function Pick({ ask, onChange, children }: { ask: string; onChange?: () => void;
 
 /** Back one choice. */
 const ChangeButton = ({ onChange }: { onChange: () => void }) => (
-  <button type="button" className="big-button quiet change-button" onClick={onChange}>
+  <button type="button" className="big-button quiet back-a-choice" onClick={onChange}>
     {sentenceLines.change}
   </button>
 )
@@ -139,7 +139,7 @@ function Sentence({ scene, step, onStep, onChange, onBook }: SentenceProps) {
   const isDone = (one: Step) => STEPS.indexOf(step) > STEPS.indexOf(one)
   const gap = (one: Step, letters: number) => <span className="gap" data-next={step === one || undefined} style={{ '--letters': letters } as CSSProperties} />
   const sentenceWith = (slots?: ReactNode) => (
-    <p className="write-line reading" data-drop data-made={step === 'written' || undefined}>
+    <p className="write-line reading" data-drop data-made={step === 'written' || undefined} style={{ '--ems': emsOf(scene) } as CSSProperties}>
       <Written text="The" given />
       {isDone('who') ? <Written text={who.word.text} /> : (slots ?? gap('who', 3))}
       <Written text="is" given />
@@ -268,7 +268,7 @@ function InOrOn({ after, right, onDone }: { after: Word; right: SillyRelation; o
   const prompt = usePrompt([sayLine(sentenceLines.inOrOn)], false, sayWord(after))
   const miss = () => {
     setMisses((before) => before + 1)
-    prompt.ask()
+    void say(sayLine(line('listen')), ...soundsOf(spelledInSentence(right)))
   }
   return (
     <Tray hear={prompt.ask} unheard={prompt.unheard}>
@@ -293,7 +293,9 @@ function Tray({ hear, unheard, ask, children }: { hear: () => void; unheard: boo
     <div className="tray-row">
       <HearButton onHear={hear} unheard={unheard} />
       {ask && <p className="sign">{ask}</p>}
-      <div className="tray">{children}</div>
+      <div className="tray" style={{ '--tiles': Children.count(children) } as CSSProperties}>
+        {children}
+      </div>
     </div>
   )
 }

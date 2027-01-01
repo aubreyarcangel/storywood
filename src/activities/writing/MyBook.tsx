@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { writingLines } from '../../content/writing'
 import { lines as storyLines } from '../../content/stories'
 import { BackToWood } from '../../ui/BackToWood'
@@ -11,15 +12,21 @@ interface Props {
   books: readonly (readonly PageInBook[])[]
   /** Undefined when there is nothing the child can write. */
   onWrite: (() => void) | undefined
+  /** The page to open the book at. Without one, it opens at the top. */
+  lookedAt: string | undefined
   onOpen: (id: string) => void
   onLeave: () => void
 }
 
 /** Every page the child wrote, four to a book, with the newest book on top. */
-export function MyBook({ books, onWrite, onOpen, onLeave }: Props) {
+export function MyBook({ books, onWrite, lookedAt, onOpen, onLeave }: Props) {
+  const book = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (lookedAt) book.current?.querySelector(`[data-page="${CSS.escape(lookedAt)}"]`)?.scrollIntoView({ block: 'nearest' })
+  }, [lookedAt])
   const [newest = [], ...older] = [...books].reverse()
   return (
-    <main className="writing my-book">
+    <main ref={book} className="writing my-book">
       <ClearingBehind clearing="short-vowels" />
       <BackToWood onLeave={onLeave} name={storyLines.treehouse} />
       <h1 className="sign">{writingLines.title}</h1>
@@ -41,7 +48,7 @@ function Leaves({ pages, onOpen }: { pages: readonly PageInBook[]; onOpen: (id: 
     <ul className="leaves">
       {pages.map(({ id, scene }) => (
         <li key={id}>
-          <button type="button" className="leaf reading" onClick={() => onOpen(id)}>
+          <button type="button" className="leaf reading" data-page={id} onClick={() => onOpen(id)}>
             <span className="leaf-picture">
               <ScenePicture picture={sillyPicture(scene)} />
             </span>

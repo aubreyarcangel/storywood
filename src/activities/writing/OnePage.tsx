@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { spelledInSentence } from '../../content/spellings'
 import { writingLines } from '../../content/writing'
 import { BackToWood } from '../../ui/BackToWood'
@@ -8,7 +9,7 @@ import { sayLine } from '../../voice/speech'
 import { say } from '../../voice/voice'
 import { ScenePicture } from '../sentence/ScenePicture'
 import { sillyHalves, sillyPicture } from '../sentence/silly'
-import { textOf, type PageInBook } from './pages'
+import { emsOf, textOf, type PageInBook } from './pages'
 
 interface Props {
   page: PageInBook
@@ -25,7 +26,7 @@ export function OnePage({ page: { scene }, onPrint, onBack }: Props) {
       <div className="silly-picture">
         <ScenePicture picture={sillyPicture(scene)} />
       </div>
-      <p className="write-line reading">
+      <p className="write-line reading" style={{ '--ems': emsOf(scene) } as CSSProperties}>
         {textOf(scene).split(' ').map((text, i) => (
           <SoundedWord key={i} word={spelledInSentence(text.replace('.', ''))} shown={text} />
         ))}
