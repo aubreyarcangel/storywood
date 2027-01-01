@@ -11,7 +11,7 @@ import { otherNames, pieceFor, pieceNamed, type UsedIn } from './pieces'
  * Pictures that are not made yet, by the name a story uses, or the sentence's whole picture, as *cat in box*. Add a name here when its content is written first, and
  * take it out when the picture is made. A name in neither place is a mistake: a child would see an emoji, and nobody was told.
  */
-const NOT_MADE_YET: Readonly<Record<UsedIn, readonly string[]>> = { story: [], sentence: [] }
+const NOT_MADE_YET: Readonly<Record<UsedIn, readonly string[]>> = { story: ['flour', 'flower', 'rhino'], sentence: [] }
 
 const tables = Object.entries(otherNames).flatMap(([table, names]) => Object.entries(names).map(([name, picture]) => [table, name, picture] as const))
 

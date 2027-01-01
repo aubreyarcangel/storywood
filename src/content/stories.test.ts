@@ -48,6 +48,13 @@ const taughtBy = (id: string, word: string) => {
   return partsTaught(spelled(word), { spellings: pattern as Spellings, sounds: pattern.sounds })
 }
 
+const soundAlikePairs = allPatterns.flatMap(({ soundAlikes }) => soundAlikes?.pairs ?? []).map((pair) => pair.map(({ word }) => word.text))
+
+// *Flour* and *flower* can both be read long before lesson 102, so nothing else would hold this story back until the joke is fair.
+it('waits for the lesson on words that sound the same when its joke is such a pair', () => {
+  expect(allStories.find(({ id }) => id === 'pizza-at-eight')!.patterns).toContain('same')
+})
+
 describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_title, story) => {
   const plainWords = wordsIn(story).filter((word) => !story.trickyWords.includes(word))
 
@@ -68,6 +75,8 @@ describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_
       const isPart = 'partOf' in patterns.find((one) => one.id === id)!
       if (isPart && !used.has('short-vowels') && plainWords.some((word) => taughtBy(id, word).length > 0)) used.add(id)
     }
+    // No word needs the lesson on words that sound the same, so no word counts for it. A story whose joke is such a pair names it, to wait for it.
+    if (soundAlikePairs.some((pair) => pair.every((word) => plainWords.includes(word))) && story.patterns.includes('same')) used.add('same')
     expect([...used].sort()).toEqual([...story.patterns].sort())
     expect(story.patterns).toEqual(patterns.map(({ id }) => id).filter((id) => story.patterns.includes(id)))
   })
