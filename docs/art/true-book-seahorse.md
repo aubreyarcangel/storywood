@@ -2,7 +2,11 @@
 
 *What Is in the Pouch?* is a true book about seahorses. Its words are in `content/stories/what-is-in-the-pouch.json`, and the
 owner has approved them, and the look of page 1, which is finished. Pages 1 to 5 and the two question
-pictures are finished. **Mend pages 6 to 10, 5 pictures in all.**
+pictures are finished. **Every picture is finished now, so there is nothing left to make.** Pages 9 and 10 were changed after this page was used: the
+tiny seahorses are light sandy tan, and page 10 shows three in a loose, uneven group in place of four dark ones joined in a row, which looked like people in chains. The New England Aquarium's
+photos of its young lined seahorses say "Coloration getting much darker" only at about four months (galleries.neaq.org/2016/01/baby-seahorses-four-month-check-in.html).
+
+What follows is the page as it was used. Do not follow what it says about dark brown young or four in a chain.
 
 This page is all you need. It is for an agent that can make pictures and open a pull request.
 
