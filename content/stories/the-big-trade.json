@@ -19,7 +19,17 @@
   ],
   "questions": [
     { "ask": "Who painted the pie?", "answer": "baker", "wrong": ["painter", "farmer", "hare"] },
-    { "ask": "What did the farmer pick up?", "answer": "cake", "wrong": ["pie", "chair", "hat"] },
     { "ask": "Who was looking for a snack?", "answer": "hare", "wrong": ["farmer", "painter", "baker"] }
-  ]
+  ],
+  "why": {
+    "ask": "Why did the farmer pick up the cake?",
+    "answer": "It looked like a painting.",
+    "wrong": ["It smelled like a hot pie.", "She was looking for a snack."],
+    "clue": {
+      "page": 7,
+      "line": "It was just right for her wall!",
+      "wrong": ["It was time to trade!", "It looked just like a hot pie!"]
+    },
+    "because": "The farmer wanted it for her wall. Paintings go on a wall, and cakes do not. So she thought the cake was a painting!"
+  }
 }

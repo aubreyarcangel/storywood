@@ -1,10 +1,11 @@
+import { lines } from '../../content/stories'
 import type { Story } from '../../content/story'
 import type { Answer, ReadingMark } from '../../record'
 import { shuffle } from '../shuffle'
 
 /**
- * One reading of one story: the invitation, any new tricky words, the pages without pictures, the questions,
- * then the pages with pictures.
+ * One reading of one story: the invitation, any new tricky words, the pages without pictures, the questions
+ * with *why* and its clue last, then the pages with pictures.
  * A session is plain data, so it can be saved after every step and picked up again.
  */
 export interface StorySession {
@@ -18,16 +19,20 @@ export interface StorySession {
   page: number
   /** Words sounded out while reading, each listed once. */
   helped: string[]
+  /** Which of `questionsOf` is asked. */
   question: number
-  /** The pictures for each question, in the order shown. */
+  /** The answers to choose from for each question, in the order shown. */
   choices: string[][]
-  /** Wrong pictures picked so far for this question. */
+  /** Wrong answers picked so far for this question. */
   misses: string[]
   /** True once this question has its answer showing. */
   settled: boolean
   /** True once the child has heard this question to the end. */
   heard: boolean
   lookingBack: boolean
+  /** True once *why* or its clue was missed, so the child hears how the clue leads to the answer. */
+  missedWhy?: boolean
+  /** For the questions with pictures only. */
   answers: Pick[]
   /** How the reading went, from whoever listened. Do not assume that is always a person. */
   mark: ReadingMark | null
@@ -46,12 +51,31 @@ export type StoryEvent =
   | { type: 'sound-out'; word: string }
   | { type: 'word-taught' }
   | { type: 'heard' }
-  | { type: 'pick'; picture: string }
+  | { type: 'pick'; choice: string }
   | { type: 'look-back'; open: boolean }
   | { type: 'next-question' }
   | { type: 'mark'; mark: ReadingMark }
 
 const MISSES_BEFORE_ANSWER = 2
+
+/** One question on the screen. */
+export interface Asked {
+  kind: 'pictures' | 'why' | 'clue'
+  ask: string
+  answer: string
+  wrong: readonly string[]
+}
+
+/** Every question of a story, in the order asked. */
+export const questionsOf = ({ questions, why }: Story): Asked[] => [
+  ...questions.map((question) => ({ kind: 'pictures' as const, ...question })),
+  ...(why
+    ? [
+        { kind: 'why' as const, ask: why.ask, answer: why.answer, wrong: why.wrong },
+        { kind: 'clue' as const, ask: lines.howDoYouKnow, answer: why.clue.line, wrong: why.clue.wrong },
+      ]
+    : []),
+]
 
 export function newSession(story: Story, taught: readonly string[], random: () => number = Math.random): StorySession {
   return {
@@ -63,7 +87,7 @@ export function newSession(story: Story, taught: readonly string[], random: () =
     page: 0,
     helped: [],
     question: 0,
-    choices: story.questions.map((question) => shuffle([question.answer, ...question.wrong], random)),
+    choices: questionsOf(story).map((question) => shuffle([question.answer, ...question.wrong], random)),
     misses: [],
     settled: false,
     heard: false,
@@ -98,7 +122,7 @@ export function advance(story: Story, session: StorySession, event: StoryEvent):
       return { ...session, heard: true }
 
     case 'pick':
-      return pick(story, session, event.picture)
+      return pick(story, session, event.choice)
 
     case 'look-back':
       if (session.stage !== 'questions') return session
@@ -107,7 +131,7 @@ export function advance(story: Story, session: StorySession, event: StoryEvent):
     case 'next-question': {
       if (session.stage !== 'questions' || !session.settled) return session
       const fresh = { ...session, misses: [], settled: false, heard: false, lookingBack: false }
-      return session.question + 1 < story.questions.length
+      return session.question + 1 < questionsOf(story).length
         ? { ...fresh, question: session.question + 1 }
         : { ...fresh, stage: 'pictures', page: 0 }
     }
@@ -118,7 +142,7 @@ export function advance(story: Story, session: StorySession, event: StoryEvent):
   }
 }
 
-/** What each question showed, for the reading record. */
+/** What each question with pictures showed, for the reading record. A missed *why* is no sign of trouble with a pattern, so it is left out. */
 export const answersOf = (session: StorySession): Answer[] =>
   session.answers.map(({ right, scored }) => (!scored ? 'unheard' : right ? 'right' : 'missed'))
 
@@ -130,8 +154,8 @@ export function resumed(story: Story, saved: unknown): StorySession | null {
   return session as StorySession
 }
 
-/** Changes whenever the story's words, tricky words or questions do, so a child never meets a new tricky word untaught. */
-const shapeOf = (story: Story): string => JSON.stringify([story.pages.map(({ text }) => text), story.trickyWords, story.questions])
+/** Changes whenever the story's words, tricky words or questions do, so a child never meets a new tricky word untaught. e2e/bookmarks.ts writes one too. */
+const shapeOf = (story: Story): string => JSON.stringify([story.pages.map(({ text }) => text), story.trickyWords, story.questions, ...(story.why ? [story.why] : [])])
 
 function turn(story: Story, session: StorySession, by: 1 | -1): StorySession {
   if (session.stage !== 'reading' && session.stage !== 'pictures') return session
@@ -141,12 +165,16 @@ function turn(story: Story, session: StorySession, by: 1 | -1): StorySession {
   return session.stage === 'reading' ? { ...session, stage: 'questions', question: 0 } : { ...session, stage: 'done' }
 }
 
-function pick(story: Story, session: StorySession, picture: string): StorySession {
-  if (session.stage !== 'questions' || session.settled || session.misses.includes(picture)) return session
-  const right = picture === story.questions[session.question]!.answer
-  const firstPick = session.answers.length === session.question
+function pick(story: Story, session: StorySession, choice: string): StorySession {
+  if (session.stage !== 'questions' || session.settled || session.lookingBack || session.misses.includes(choice)) return session
+  const { kind, answer } = questionsOf(story)[session.question]!
+  const right = choice === answer
+  const firstPick = kind === 'pictures' && session.answers.length === session.question
   const answers = firstPick ? [...session.answers, { right, scored: session.heard }] : session.answers
   if (right) return { ...session, answers, settled: true }
-  const misses = [...session.misses, picture]
-  return { ...session, answers, misses, settled: misses.length >= MISSES_BEFORE_ANSWER }
+  const misses = [...session.misses, choice]
+  const settled = misses.length >= MISSES_BEFORE_ANSWER
+  if (kind === 'pictures') return { ...session, answers, misses, settled }
+  // The page with the clue opens by itself, because the child has to find something there.
+  return { ...session, misses, settled, missedWhy: true, lookingBack: !settled }
 }

@@ -6,6 +6,7 @@ vi.stubGlobal('window', { localStorage: { getItem: () => null, setItem: () => {}
 vi.stubGlobal('addEventListener', () => {})
 vi.stubGlobal('matchMedia', () => ({ matches: false }))
 const { catalog } = await import('../../src/app/saving')
+const { allStories } = await import('../../src/content/stories')
 const { addToRecord, emptyRecord, isPatternHard, letterLessonToRepeat, mixFor, nextLetterLesson, suggest, viewPattern } = await import('../../src/record')
 
 interface Child {
@@ -102,7 +103,7 @@ function year(child: Child, seed: number) {
         else result.stories++
         const { patterns } = catalog.stories.find((one) => one.id === next.story)!
         const known = patterns.reduce((sum, pattern) => sum + knows(pattern, day), 0) / patterns.length
-        report({ type: 'story finished', story: next.story, answers: [0, 1, 2].map(() => right(known, GUESS.picture)) })
+        report({ type: 'story finished', story: next.story, answers: allStories.find(({ id }) => id === next.story)!.questions.map(() => right(known, GUESS.picture)) })
         result.firstStoryOn ||= day
         result.longestWithoutStory = Math.max(result.longestWithoutStory, day - lastStory)
         lastStory = day

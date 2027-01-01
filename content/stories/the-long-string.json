@@ -19,7 +19,17 @@
   ],
   "questions": [
     { "ask": "Who was on the log?", "answer": "frog", "wrong": ["owl", "duck", "pig"] },
-    { "ask": "Who had the end of the string?", "answer": "owl", "wrong": ["cat", "frog", "hen"] },
-    { "ask": "What was on the string?", "answer": "lights", "wrong": ["bells", "flags", "socks"] }
-  ]
+    { "ask": "Who had the end of the string?", "answer": "owl", "wrong": ["cat", "frog", "hen"] }
+  ],
+  "why": {
+    "ask": "Why did Owl tug the string?",
+    "answer": "To light up the night.",
+    "wrong": ["To get Frog to hop.", "To get the lamp."],
+    "clue": {
+      "page": 9,
+      "line": "It was a string of lights.",
+      "wrong": ["Frog sat on the log.", "The string went up a hill."]
+    },
+    "because": "Owl gave the string a tug. Then the lights went flash! So Owl did it to light up the night."
+  }
 }

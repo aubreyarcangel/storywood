@@ -89,7 +89,8 @@ describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_
   })
 
   it('stays happy', () => {
-    const asked = story.questions.map((question) => question.ask)
+    const { why } = story
+    const asked = [...story.questions.map((question) => question.ask), ...(why ? [why.ask, why.answer, ...why.wrong, why.because] : [])]
     const words = [story.title, ...story.pages.map((page) => page.text), ...asked].join(' ').toLowerCase().match(/[a-z]+/g) ?? []
     expect(words.filter((word) => NOT_HAPPY.has(word))).toEqual([])
   })
@@ -109,11 +110,40 @@ describe.each(allStories.map((story) => [story.title, story] as const))('%s', (_
     }
   })
 
-  it('asks three questions, each with four different pictures that exist', () => {
-    expect(story.questions).toHaveLength(3)
+  it('asks three questions, those with pictures each with four different ones that exist', () => {
+    expect(story.questions).toHaveLength(story.why ? 2 : 3)
     for (const { answer, wrong } of story.questions) {
       expect(new Set([answer, ...wrong]).size).toBe(4)
       expect([answer, ...wrong].filter((name) => !pictureNames.includes(name))).toEqual([])
+    }
+  })
+})
+
+describe.each(allStories.flatMap((story) => (story.why ? [[story.title, story, story.why] as const] : [])))('%s, asking why', (_title, story, why) => {
+  const text = story.pages.map((page) => page.text).join(' ')
+  const wordsOf = (line: string) => tokens(line).flatMap(({ word }) => word ?? [])
+
+  it('has a clue the child has read, word for word, on the page that opens after a miss', () => {
+    expect(story.pages[why.clue.page - 1]!.text).toContain(why.clue.line)
+    for (const line of why.clue.wrong) expect(text).toContain(line)
+  })
+
+  it('does not find its answer stated in the story', () => {
+    expect(text).not.toContain(why.answer.replace(/\.$/, ''))
+  })
+
+  it('has three different answers and three different lines, and the right one is about as long as each wrong one', () => {
+    for (const [right, wrong] of [[why.answer, why.wrong], [why.clue.line, why.clue.wrong]] as const) {
+      expect(new Set([right, ...wrong]).size).toBe(3)
+      for (const line of wrong) expect(Math.abs(wordsOf(line).length - wordsOf(right).length), `${right} / ${line}`).toBeLessThanOrEqual(2)
+    }
+  })
+
+  it('offers answers a child can read by then', () => {
+    const orderOf = (id: string) => patterns.find((one) => one.id === id)!.order
+    const last = Math.max(...story.patterns.map(orderOf))
+    for (const word of [why.answer, ...why.wrong].flatMap(wordsOf)) {
+      if (!story.trickyWords.includes(word)) expect(patternsIn(word).filter((id) => orderOf(id) > last), word).toEqual([])
     }
   })
 })
