@@ -3909,7 +3909,6 @@
     "r-oo-f-s": {"slow": 0.55},
     "s-a-l-uh-d": {"slow": 0.55, "uh": "ə"},
     "sh-igh-n-z": {"slow": 0.55},
-    "s-l-e-p-t": {"slow": 0.55, "vowel": "ᵻ", "after": "ðə wˈɜɹd ɪz "},
     "s-l-igh-s-i-z": {"slow": 0.55},
     "s-w-i-m-z": {"slow": 0.55},
     "w-a-g-z": {"slow": 0.55},
