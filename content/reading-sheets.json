@@ -7,7 +7,7 @@
     ["lick", "pick"], ["long", "thing"], ["kiss", "off"], ["smell", "doll"], ["smell", "dress"],
     ["cut", "cat"], ["cut", "cub"], ["cut", "kid"], ["cut", "cow"], ["kick", "cat"], ["kick", "cub"], ["kick", "kid"], ["kick", "cow"],
     ["quit", "quest"], ["eat", "seal"], ["toad", "toast"], ["goat", "toast"], ["throw", "crow"], ["low", "blow"],
-    ["dress", "less"], ["doll", "less"], ["sniff", "dress"], ["sniff", "doll"], ["puff", "smell"], ["buzz", "off"], ["pole", "rode"], ["pole", "hole"],
+    ["dress", "less"], ["doll", "less"], ["sniff", "dress"], ["sell", "sniff"], ["sniff", "doll"], ["buzz", "off"], ["pole", "rode"], ["pole", "hole"],
     ["licked", "kissed"], ["thick", "mouth"], ["drinking", "throwing"], ["eating", "throwing"], ["eating", "smelling"], ["belt", "ant"],
     ["bugs", "beds"], ["she", "he"], ["mug", "cut"], ["nut", "fun"], ["nut", "bun"], ["bun", "tug"], ["nut", "tug"], ["rode", "bone"],
     ["more", "wore"], ["oar", "wore"], ["silly", "turkey"], ["silly", "lucky"], ["pool", "stool"], ["scoop", "stool"], ["spoon", "stool"],
@@ -19,7 +19,7 @@
     ["splat", "street"], ["wild", "behind"], ["old", "behind"], ["cold", "behind"], ["bold", "behind"], ["hold", "behind"], ["shark", "arm"], ["shark", "part"], ["fort", "torch"], ["porch", "torch"], ["corn", "torch"],
     ["edge", "bridge"], ["ledge", "bridge"], ["more", "board"], ["her", "purse"], ["her", "skirt"], ["soon", "stool"], ["noon", "stool"], ["goose", "stool"], ["moose", "stool"], ["moon", "stool"], ["boil", "oil"], ["boil", "toys"], ["boil", "toy"], ["soil", "toys"], ["soil", "toy"], ["enjoy", "soil"],
     ["fawn", "hawk"], ["chew", "bluebird"], ["chewing", "bluebird"], ["stew", "bluebird"], ["stew", "newt"], ["chew", "newt"], ["chewing", "newt"], ["chew", "glue"], ["chewing", "glue"], ["stew", "glue"], ["fetch", "switch"], ["batch", "itch"], ["helmet", "muffin"], ["smelling", "throwing"], ["helping", "throwing"],
-    ["me", "so"], ["me", "no"], ["she", "no"], ["he", "no"], ["ding", "song"], ["ding", "thing"], ["wing", "song"], ["ding", "sang"], ["woof", "cook"], ["woof", "good"], ["rode", "poke"], ["sold", "behind"], ["told", "behind"], ["glass", "sniff"], ["glass", "puff"], ["sniff", "puff"], ["itch", "catching"], ["kick", "rock"], ["down", "out"], ["talking", "salty"], ["talked", "salty"], ["soil", "joy"], ["ice", "race"], ["race", "nice"],
+    ["me", "so"], ["me", "no"], ["she", "no"], ["he", "no"], ["ding", "song"], ["ding", "thing"], ["wing", "song"], ["ding", "sang"], ["woof", "cook"], ["woof", "good"], ["rode", "poke"], ["sold", "behind"], ["told", "behind"], ["glass", "sniff"], ["itch", "catching"], ["kick", "rock"], ["down", "out"], ["talking", "salty"], ["talked", "salty"], ["soil", "joy"], ["ice", "race"], ["race", "nice"],
     ["handle", "pickle"], ["tickle", "middle"], ["little", "pickle"], ["middle", "pickle"], ["bottle", "paddle"], ["tickle", "handle"], ["weigh", "neighbor"], ["weighs", "neighbor"], ["weighing", "neighbor"], ["weight", "neighbor"],
     ["weights", "neighbor"], ["neigh", "neighbor"], ["neighs", "neighbor"], ["neighing", "neighbor"], ["unzip", "unload"], ["unzip", "untie"], ["unzip", "unhook"], ["unzip", "unwrap"], ["unwrap", "untie"], ["unwrap", "unhook"],
     ["kneel", "gnaw"], ["kneeling", "gnaw"], ["knock", "knees"], ["knocking", "knees"], ["knocked", "knees"], ["knee", "knock"], ["knee", "knocking"], ["goodness", "darkness"], ["darkness", "wetness"], ["comb", "crumb"],
@@ -29,7 +29,7 @@
     ["rough", "dolphin"], ["tough", "dolphin"], ["untie", "unhook"], ["wrapper", "wrist"], ["wrapped", "wrist"], ["wrapping", "wrist"], ["sleigh", "neighbor"], ["sleighs", "neighbor"],
     ["fork", "horse"], ["pickle", "tickle"], ["pig", "pot"], ["frog", "flag"], ["black", "lock"], ["black", "block"], ["my", "fly"], ["chop", "lunch"], ["ding", "wing"],
     ["got", "pot"], ["ding", "sing"], ["goose", "food"], ["threw", "newt"], ["fridge", "hedgehog"],
-    ["eight", "neighbor"], ["tickle", "paddle"], ["little", "simple"], ["rice", "race"], ["buzz", "sniff"], ["puff", "buzz"], ["buzz", "grass"], ["buzz", "glass"], ["gopher", "tough"], ["gopher", "rough"], ["puppies", "pennies"], ["thing", "song"]
+    ["eight", "neighbor"], ["tickle", "paddle"], ["little", "simple"], ["rice", "race"], ["buzz", "sniff"], ["buzz", "grass"], ["buzz", "glass"], ["gopher", "tough"], ["gopher", "rough"], ["puppies", "pennies"], ["thing", "song"]
   ],
   "order": {
     "same": "sea road flour blew son here hare tale write hair tail hear ate rode see eight",
@@ -43,7 +43,7 @@
     "al": "salt always talked also talking walnut almost walk chalk sidewalk walking salty walked talk",
     "ou": "house town now our owl mouse gown wow down how loud howl cow out",
     "ck": "duck back rock lick pack tuck pick luck sock kick lock",
-    "ff": "off shell less well doll moss puff dress tell buzz kiss bell glass smell fill sniff",
+    "ff": "off shell moss sell hill glass well dress spell fluff buzz tell fill kiss less sniff",
     "o_e": "bone note pole home nose rode hope poke rose rope hole robe",
     "ng": "ding rang wing sing ring song sang thing",
     "oa": "goat soap oak foam toad soak toast road float load coat goal coast boat loaf coach",

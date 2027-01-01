@@ -323,9 +323,7 @@ for (const p of patterns) {
 
 // Slang for drugs that is fine alone: a cooking pot, a puff of wind. Two of these heard in one lesson are not.
 const drugTogether = ['pot', 'puff', 'sniff', 'weed', 'joint', 'pusher'];
-// Live with *puff* and *sniff* since before this was checked. The owner is asked before a live word changes. Take it out of here then.
-const ASKING_ABOUT = ['ff'];
-for (const p of patterns.filter(({ id }) => !ASKING_ABOUT.includes(id))) {
+for (const p of patterns) {
   const heard = new Set([...p.words, ...p.pairs.flatMap(({ word, other }) => [word, other]), ...(p.closeWords?.sets ?? []).flatMap(({ others }) => others), ...p.chains.flatMap(({ start, steps }) => [start, ...steps.map(({ word }) => word)])]);
   const both = drugTogether.filter((word) => heard.has(word));
   expect(both.length < 2, `${p.id}: ${both.join(' and ')} in one lesson together suggest drugs`);
