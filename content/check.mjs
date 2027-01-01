@@ -219,6 +219,9 @@ for (const p of patterns) {
     const { shown, makes = p.teaching?.makes ?? [] } = p.twoMoves;
     const stay = twoMoveWords.filter(([, one]) => stays(one)).length;
     expect(stay >= 2 && twoMoveWords.length - stay >= 2, `${p.id}: words made in two moves need two that change and two that do not, or the change is always right`);
+    // Endings offered only with words that change would tell which words change.
+    const sets = Map.groupBy(twoMoveWords, ([, { endings = p.twoMoves.endings }]) => endings.join(' or '));
+    for (const [offered, those] of sets) expect(new Set(those.map(([, one]) => stays(one))).size === 2, `${p.id}: ${offered} is offered only with words that ${stays(those[0][1]) ? 'stay the same' : 'change'}, which gives the answer away`);
     expect(shown && p.twoMoves.words[shown.word]?.from === shown.from && shown.put?.trim() && !shown.away, `${p.id}: the lesson needs to show one more of its words, with a line`);
     const inLesson = [...makes, ...(shown ? [shown] : [])].flatMap(({ word, from }) => (p.twoMoves.words[word] && p.twoMoves.words[word].from === from ? [p.twoMoves.words[word]] : []));
     expect(inLesson.some(stays) && inLesson.some((one) => !stays(one)), `${p.id}: the lesson needs to make a word that changes and one that does not`);

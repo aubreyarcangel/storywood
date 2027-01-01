@@ -191,3 +191,4 @@ Read this before you write, draw or change anything a child reads or sees. `READ
 | A child who put *es* on *toy* only heard the word again, and *es* and *s* sound the same there. Found in review, before it was live | `content/check.mjs`, "a line has to say why" |
 | In the first true book, a trunk ended in one round hole like a hose, a baby's trunk grew into its chin, and an elephant said to have its face in the water had its mouth above it | content 11 |
 | Photos for a question were cut so close that an ear looked like a hill and a leg like a tree trunk. Found by looking at them as small as a child sees them | `docs/content-review.md`, "easy to see at the size a child sees it" |
+| In the lesson on *teacher*, the ending *est* lay there only for *run*, *ride* and *win*, which all change, so it told a child which words change. Found by a reader | `content/check.mjs`, "gives the answer away": each set of endings is offered with both kinds of words |

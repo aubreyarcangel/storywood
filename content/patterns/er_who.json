@@ -180,7 +180,11 @@
       },
       "teacher": {
         "from": "teach",
-        "spare": "h"
+        "spare": "h",
+        "endings": [
+          "er",
+          "est"
+        ]
       },
       "runner": {
         "from": "run",
@@ -192,17 +196,17 @@
       },
       "farmer": {
         "from": "farm",
-        "spare": "m"
+        "spare": "m",
+        "endings": [
+          "er",
+          "est"
+        ]
       },
       "driver": {
         "from": "drive",
         "between": "driv",
         "spare": "v",
         "first": "First, take the magic e away."
-      },
-      "singer": {
-        "from": "sing",
-        "spare": "g"
       },
       "swimmer": {
         "from": "swim",
