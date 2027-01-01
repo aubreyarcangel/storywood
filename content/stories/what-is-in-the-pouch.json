@@ -1,7 +1,7 @@
 {
   "id": "what-is-in-the-pouch",
   "title": "What Is in the Pouch?",
-  "approval": "draft",
+  "approval": "approved",
   "waitsFor": "pictures",
   "source": "New for Storywood. A true book: every page lists the sources its facts came from, with the words each one uses.",
   "trueLine": "All of this is true. Real seahorses are like this!",
@@ -179,7 +179,7 @@
     },
     {
       "text": "Can you look up and down at the same time? A seahorse can! It can look up on one side and look down on the other side.",
-      "picture": "Close up, the seahorse turned partly to one side, so that its thin snout clearly points off to the side and down. Both eyes show. One looks up at the light, and the other looks down at the sand. Both are calm and round",
+      "picture": "Close up, the seahorse turned three quarters toward us, so that its thin snout clearly points off to the side and down. Both eyes show. One looks up at the light, and the other looks down at the sand. Both are calm and round",
       "facts": [
         {
           "source": "pbs",
