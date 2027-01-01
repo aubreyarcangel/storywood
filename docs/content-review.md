@@ -65,6 +65,9 @@ not check. `npm run check` catches part of this and proves none of it.
 10. **Animals that a child can follow.** *He* and *she* are each one animal, and *we* is two or more.
    One kind of animal is not *he* in one lesson and *she* in another: the painter is a fox, a *he*. Nobody can see which animal is a *he*, so no wrong
    picture asks a child to. A *kid* is never beside a goat. The worker is never beside the same plain animal as a wrong answer.
+11. **True books are true.** Every page of a book in `content/stories/` with a `trueLine` lists its sources and the words each one uses. Open each source and find those words. Then read the
+   page as a child would, and check that everything it adds is true as well. A picture is true too: count legs, tusks and fingers at the tip of a trunk, and check the color,
+   the home and what is in season. Follow each trunk from the face to its tip: a baby's once grew into its own chin where the words said its tip was in its mouth. Where the words put its face in the water, its mouth is under it. Check that the ground meets the sky at one height on both sides of an animal.
 
 ## As one journey
 

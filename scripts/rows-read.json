@@ -1161,6 +1161,7 @@
     "chain: hike hiking biking",
     "chain: smile smiling",
     "chain: wave waving",
+    "made in two moves: hoping making taking baking waking waving racing riding hiding sliding gliding biking smiling shining jumping helping eating sleeping",
     "pair: hoping hopping",
     "pair: taping tapping",
     "pair: riding ride",
@@ -1169,7 +1170,7 @@
     "close words: riding ride hiding ringing",
     "close words: baking bake taking picking",
     "starting check: taping tapping riding ride",
-    "all its words: hoping making taking baking waking skating waving racing riding hiding sliding gliding diving biking hiking smiling shining joking",
+    "all its words: hoping making taking baking waking skating waving racing riding hiding sliding gliding diving biking hiking smiling shining joking jumping helping eating sleeping",
     "printed: hoping skating gliding shining / waking sliding smiling baking / hiding hiking taking racing / biking making waving diving"
   ],
   "er_est": [
@@ -1183,6 +1184,7 @@
     "chain: old older colder",
     "chain: kind kindest",
     "chain: sweet sweetest",
+    "made in two moves: bigger fastest wetter taller biggest kindest colder wettest smallest older faster tallest",
     "pair: taller tallest",
     "pair: small smaller",
     "pair: fast fastest",
@@ -1191,7 +1193,7 @@
     "close words: fastest fast faster first",
     "close words: bigger big biggest",
     "starting check: small smaller fast fastest",
-    "all its words: taller tallest smaller smallest faster fastest bigger biggest higher highest brighter brightest softer softest sweeter sweetest kinder kindest older oldest colder",
+    "all its words: taller tallest smaller smallest faster fastest bigger biggest higher highest brighter brightest softer softest sweeter sweetest kinder kindest older oldest colder wetter wettest",
     "printed: taller fastest sweeter highest / kindest brighter tallest faster / smaller sweetest older kinder / biggest higher smallest softer"
   ],
   "y_to_i": [
@@ -1205,6 +1207,7 @@
     "chain: silly silliest",
     "chain: fly flies",
     "chain: bunny bunnies",
+    "made in two moves: puppies toys happier grayer babies days silliest keys flies trays funnier grayest bunnies donkeys ponies parties spies fluffier",
     "pair: puppies puppy",
     "pair: babies baby",
     "pair: funnier funny",
@@ -1214,7 +1217,7 @@
     "close words: flies fly flight flea",
     "starting check: puppies puppy babies baby",
     "starting check: happiest happy puppies puppy",
-    "all its words: puppies babies bunnies ponies pennies parties candies cities flies spies happier happiest funnier funniest sillier silliest sunnier luckiest fluffier",
+    "all its words: puppies babies bunnies ponies pennies parties candies cities flies spies happier happiest funnier funniest sillier silliest sunnier luckiest fluffier toys grayer days keys trays grayest donkeys",
     "printed: puppies happier parties pennies / cities luckiest flies sillier / bunnies funniest ponies sunnier / spies happiest babies silliest"
   ],
   "er_end": [
@@ -1247,6 +1250,7 @@
     "chain: run runner",
     "chain: swim swimmer",
     "chain: dinner winner",
+    "made in two moves: baker teacher runner farmer driver swimmer helper rider camper drummer painter winner",
     "pair: teacher teach",
     "pair: farmer farm",
     "pair: singer sing",
@@ -1584,6 +1588,7 @@
     "chain: bright brightness",
     "chain: sweet sweetness",
     "chain: fit fitness",
+    "made in two moves: happiness kindness silliness softness sleepiness goodness fluffiness neatness brightness sweetness",
     "pair: kindness kindly",
     "pair: softness soft",
     "pair: goodness good",
@@ -1867,7 +1872,7 @@
     "close words: compete compute compare",
     "starting check: delete delight these those",
     "all its words: these theme complete compete concrete extreme delete athlete athletes trapeze centipede millipede millipedes",
-    "printed: these athlete concrete theme / athletes extreme complete trapeze / delete compete"
+    "printed: these extreme theme / delete complete athlete / compete athletes concrete"
   ],
   "ear_er": [
     "shown in the lesson: learn pearl early",
@@ -1887,7 +1892,7 @@
     "close words: pearl peel pail",
     "starting check: search such heard hard",
     "all its words: learn learned learning earn early pearl pearls search searched searching heard earth earthworm",
-    "printed: learn pearl earth early / heard earn searched learning / search learned pearls"
+    "printed: learn pearl earth / early heard earn / searched learning search / learned pearls"
   ],
   "f_to_v": [
     "shown in the lesson: leaves wolves shelves",
@@ -1944,7 +1949,7 @@
     "close words: mountain mounted morning",
     "starting check: certain circle captain caption",
     "all its words: mountain mountains captain captains fountain fountains curtain curtains certain certainly",
-    "printed: mountain curtains fountain captain / certain captains curtain"
+    "printed: captains certain curtains captain / mountain curtain fountain"
   ],
   "ci_ti": [
     "shown in the lesson: special musician patient",
@@ -2144,9 +2149,9 @@
     "printed: bush these pearl wolves / early leaves pudding theme / put athlete learn scarves / heard loaves full complete"
   ],
   "mixed sheet mixed-mountain-and-pizza": [
-    "printed: village curtain special ski / initial taxi message captain / cabbage mountain social radio / glacier kiwi package certain"
+    "printed: cabbage curtain special ski / initial taxi message captain / village mountain social radio / glacier kiwi package certain"
   ],
   "mixed sheet mixed-gym-and-chef": [
-    "printed: gym rhino chef road / mustache eight mystery guess / system guitar machine flower / parachute sea lynx guide"
+    "printed: gym rhino chef road / mustache eight mystery guess / system guitar machine flower / guide parachute sea lynx"
   ]
 }

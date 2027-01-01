@@ -31,3 +31,19 @@
 .with-gap .gap[data-filled] {
   border-color: var(--right-on-paper);
 }
+
+/* A phone on its side has little height, so the word goes beside its picture and Next stays in view. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .sound-alikes .word-card {
+    min-height: 7.5rem;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.3em;
+    padding: 0.5rem 1rem 0.5rem 0.5rem;
+    font-size: 3rem;
+  }
+
+  .sound-alikes img {
+    width: 26vh;
+  }
+}

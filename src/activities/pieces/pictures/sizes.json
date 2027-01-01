@@ -155,6 +155,26 @@
     "width": 215,
     "height": 538
   },
+  "elephant-trunk": {
+    "width": 450,
+    "height": 450
+  },
+  "elephant-ear": {
+    "width": 450,
+    "height": 450
+  },
+  "sun": {
+    "width": 461,
+    "height": 420
+  },
+  "elephant-leg": {
+    "width": 450,
+    "height": 450
+  },
+  "elephant-tail": {
+    "width": 450,
+    "height": 450
+  },
   "gold-horn": {
     "width": 329,
     "height": 288
@@ -2040,7 +2060,7 @@
     "height": 339
   },
   "worm": {
-    "width": 318,
+    "width": 326,
     "height": 339
   },
   "gnat": {

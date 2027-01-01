@@ -35,7 +35,7 @@ interface WrittenPattern {
   /** Words that come apart, with one hint for all in a group. */
   splitting?: { approval: string; groups: { hint: string; words: string[] }[] }
   /** Words made in two moves, each with the word before it and what stands on the board in between, or the letter it does not need. */
-  twoMoves?: { approval: string; first: string; stays?: string; shown?: WrittenTeaching['makes'][number]; endings: string[]; words: Record<string, { from: string; between?: string; spare?: string }> }
+  twoMoves?: { approval: string; first: string; stays?: string; takes?: boolean; whyEnding?: Record<string, string>; makes?: { from: string; word: string; put: string }[]; shown?: { from: string; word: string; put: string }; endings: string[]; words: Record<string, { from: string; between?: string; spare?: string; first?: string; endings?: string[] }> }
   /** `words` has each word with the two it is squeezed from, and `asks` what to drag out of each second word. */
   squeezing?: { approval: string; asks: Record<string, string>; hint: string; lesson: string[]; words: Record<string, string> }
   /** Each pair is two words that sound the same, each with what the voice says of it and a sentence that only it fits. */
@@ -88,6 +88,13 @@ function makeOf({ from, word, letters, put, away }: WrittenTeaching['makes'][num
   const at = letters ? word.indexOf(letters) : -1
   if (!letters || at < 0 || away) throw new Error(`"${word}" needs the letters that fill its gap, and nothing to take away`)
   return { word: made, letters, at, put }
+}
+
+/** Its letters are the ending, after what stands on the board once the word has changed. */
+function madeInTwo({ from, word, put }: { from: string; word: string; put: string }, written: { between?: string } | undefined): Make {
+  if (!written) throw new Error(`"${word}" is made in the lesson, but is not one of the words made in two moves`)
+  const { between = from } = written
+  return { word: spelled(word), from: spelled(from), letters: word.slice(between.length), at: between.length, put }
 }
 
 const teachingOf = ({ approval: own, makes, hint, why, breakers }: WrittenTeaching): Teaching => ({
@@ -183,11 +190,11 @@ export const allPatterns: readonly Pattern[] = written.map((pattern) => ({
   ...(pattern.twoMoves && {
     twoMoves: {
       approval: approval(pattern.twoMoves.approval),
-      first: pattern.twoMoves.first,
       stays: pattern.twoMoves.stays,
-      shown: pattern.twoMoves.shown && makeOf(pattern.twoMoves.shown),
-      endings: pattern.twoMoves.endings,
-      words: Object.entries(pattern.twoMoves.words).map(([text, { from, between = from, spare }]) => ({ from: spelled(from), between, spare, word: spelled(text) })),
+      shown: pattern.twoMoves.shown && madeInTwo(pattern.twoMoves.shown, pattern.twoMoves.words[pattern.twoMoves.shown.word]),
+      takes: pattern.twoMoves.takes,
+      makes: pattern.twoMoves.makes?.map((make) => madeInTwo(make, pattern.twoMoves!.words[make.word])),
+      words: Object.entries(pattern.twoMoves.words).map(([text, { from, between = from, spare, first = pattern.twoMoves!.first, endings = pattern.twoMoves!.endings }]) => ({ from: spelled(from), changes: between !== from, first, endings, whyEnding: pattern.twoMoves!.whyEnding?.[text.slice(between.length)], between, spare, word: spelled(text) })),
     },
   }),
   ...(pattern.squeezing && { squeezing: squeezingOf(pattern.squeezing) }),

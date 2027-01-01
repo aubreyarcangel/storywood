@@ -23,10 +23,12 @@ interface Props {
 export function MeetPair({ pair, lit, lines, onDone }: Props) {
   const [tapped, setTapped] = useState<ReadonlySet<string>>(new Set())
   const all = tapped.size === pair.length
-  const { unheard, ask } = usePrompt([...lines, line('lessonTap')].map(sayLine), all)
+  const { heard, unheard, ask } = usePrompt([...lines, line('lessonTap')].map(sayLine), all)
   useReady(pair.flatMap(({ word, means }) => [sayWord(word), sayLine(means)]))
 
   async function tap({ word, means }: SoundAlike) {
+    // The first pair comes with what the lesson teaches, so a tap does not cut it short.
+    if (!heard && !unheard) return
     if ((await say(sayWord(word), sayLine(means))) === 'heard') setTapped((before) => new Set(before).add(word.text))
   }
 
@@ -35,7 +37,7 @@ export function MeetPair({ pair, lit, lines, onDone }: Props) {
       <HearButton onHear={ask} unheard={unheard} />
       <div className="pair sound-alikes">
         {pair.map((one) => (
-          <button type="button" key={one.word.text} className="word-card" aria-label={one.word.text} data-found={tapped.has(one.word.text) || undefined} onClick={() => void tap(one)}>
+          <button type="button" key={one.word.text} className="word-card" aria-label={one.word.text} data-found={tapped.has(one.word.text) || undefined} aria-disabled={!heard && !unheard} onClick={() => void tap(one)}>
             <img src={pictureOfWord(one.word.text)} alt="" draggable={false} />
             <Letters word={one.word} lit={lit} sounding={null} />
           </button>

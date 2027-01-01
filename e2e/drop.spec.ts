@@ -107,24 +107,19 @@ test('a letter that waits can be taken back out of the space', async ({ page }) 
   await expect(page.locator('.board')).toHaveAttribute('data-does', 'put')
 })
 
-test('only the last of two letters dropped while the voice is talking counts', async ({ page }) => {
+test('in the lesson, a letter and its ending dropped while the voice is talking wait together, and both count', async ({ page }) => {
   const voice = await openTalking(page, 'dbl')
   const tiles = page.locator('.tile')
   await expect(tiles).toHaveText(['p', 'ing'])
   const onto = await middle(board(page))
-  const home = await middle(tiles.nth(0))
   await dragTo(page, tiles.nth(0), onto)
-  await expect(tiles.nth(0)).toHaveAttribute('data-waiting')
   await dragTo(page, tiles.nth(1), onto)
-  await expect(tiles.nth(1)).toHaveAttribute('data-waiting')
-  await expect(page.locator('.tile[data-waiting]')).toHaveCount(1)
-  expect((await middle(tiles.nth(0))).y).toBeCloseTo(home.y, 0)
-  await voice.hold(false)
-  // The ending counted, too soon, so it is back and the p is still to do.
-  await expect(page.locator('.tile[data-waiting]')).toHaveCount(0)
+  await expect(page.locator('.tile[data-waiting]')).toHaveCount(2)
   await expect(page.locator('[data-two-moves]')).toHaveAttribute('aria-label', 'hop')
-  await expect(tiles.nth(1)).toHaveAttribute('data-bounced')
-  await expect(tiles.nth(0)).toHaveAttribute('data-hinted')
+  await voice.hold(false)
+  // *Hopping* is made, and only then does the next word come.
+  await expect.poll(voice.spoken).toContain('hopping')
+  await expect(page.locator('[data-two-moves]')).toHaveAttribute('aria-label', 'sit')
 })
 
 test('a letter dropped near the space goes in, and one that hardly moved goes back', async ({ page }) => {

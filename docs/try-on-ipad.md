@@ -37,6 +37,7 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | At the end of the page for grown-ups, tap *About Storywood*, then *Back to the wood*. Go back there and tap *Privacy policy*, then *Back to Storywood* | Each opens at its top, and both lead back to the child's wood | Never |
 | Open the lesson on un-, go to its pond, and build *The chest is unlocked in the cave* when the picture of the chest comes | Say that sentence, show it, and go on to Next | Never |
 | In the letter garden, open the lesson on s and t with the sound on, and play it to the end without touching the screen while the voice talks | Leave time to say each sound before the arrow shows, sound out *sat* twice with a pause before each, and wait while *am* and *at* are read | Never |
+| In the treehouse, open the blue book *What Can a Trunk Do?* with the sound on, read it to the end, and find it on the shelf | Say that it is all true, show four pictures with each question, and stay blue on the shelf | Never |
 | In the treehouse, open My book and write a page: tap a picture, drag one letter and tap the rest. Then close Storywood from the app switcher and open My book again | Each letter lands, the voice reads the sentence back, and the page is still there | Never |
 | In My book, open a page, tap *A page to print* and then Print, from the home screen app | Open the share sheet, and print one page with the picture in color and lines to write on | Never |
 | Lock the iPad in the middle of a question, then unlock it | Ask the question again | 2026-12-23: works |
@@ -47,3 +48,7 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | Open the lesson on *banana*. When a long word comes, tap a wrong place, and then find both places | The right place lights up after the miss and goes dark once it is found. The next place stays dark until it is missed | Never |
 | In the lesson on *banana*, make *basketball* by dragging the letters, and listen to *umbrella* come apart: um, brel, la | The whole word stays on the screen, and each beat is clear | Never |
 | Open the lesson on *treasure* and play it to the end | Every *zher* and *zhun* is clear | Never |
+| Open the lesson on *sea* and *see*, tap both pictures, and then tap the wrong word for the first sentence | Say what each word means, and after the wrong tap say what that word means and light the other one | Never |
+| Open the lesson on *hoping*. When the voice says to make a word, drag the e off, and drag *ing* on before the voice has finished | Both stay where they were put, and count when the voice stops | Never |
+| Open the lesson on *bigger*. In word building, drag the letter and the ending onto the same empty place before the voice has finished | They lie side by side, and count when the voice stops. If the letter was not needed, both go back and the voice says why | Never |
+| Open the lesson on *puppies*. In word building, drag the *i* onto the *y* | The *y* turns into *i*. On *toy* it goes back, and the voice says why | Never |

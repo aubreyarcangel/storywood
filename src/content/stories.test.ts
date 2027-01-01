@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { pictureNames } from '../activities/story/pictures'
 import { patternFiles as patterns } from './pattern-files'
@@ -141,4 +141,22 @@ it('has a story to read after the first lesson, and another before all the short
 
 it('knows which lesson a story from before all the short vowels is outgrown with, and no other story has one', () => {
   for (const { title, patterns: needed, outgrownWith } of allStories) expect(outgrownWith, title).toBe(needed.includes('short-vowels') ? undefined : 'short-vowels')
+})
+
+/** What a true book's file holds besides what every story has. Only people read it, so `Story` leaves it out. */
+interface Checked {
+  sources: Record<string, { name: string; url: string }>
+  pages: { facts: { source: string; says: string }[] }[]
+}
+
+it('has a source for every page of a true book, with the words it uses', () => {
+  const trueBooks = allStories.filter(({ trueLine }) => trueLine !== undefined)
+  expect(trueBooks.length).toBeGreaterThan(0)
+  for (const { id, title, trueLine, pages } of trueBooks) {
+    expect(trueLine, title).toMatch(/\btrue\b/)
+    const { sources, pages: checked } = JSON.parse(readFileSync(`content/stories/${id}.json`, 'utf8')) as Checked
+    for (const { url } of Object.values(sources)) expect(url, title).toMatch(/^https:/)
+    const unproved = pages.filter((_, i) => checked[i]!.facts.length === 0 || !checked[i]!.facts.every(({ source, says }) => Object.hasOwn(sources, source) && says !== ''))
+    expect(unproved.map(({ text }) => text), title).toEqual([])
+  }
 })

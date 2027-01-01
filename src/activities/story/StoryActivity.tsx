@@ -14,6 +14,7 @@ import { MadePicture } from './MadePicture'
 import { pictureOf, pictureOfPage, standIn, thingsOn } from './pictures'
 import { advance, newSession, resumed, type StoryEvent, type StorySession } from './session'
 import { StoryText } from './StoryText'
+import { TrueMark } from './TrueMark'
 import './story.css'
 
 interface Props {
@@ -49,6 +50,9 @@ export function StoryActivity(props: Props) {
   const [looking, setLooking] = useState(opensAtPictures && session.stage !== 'pictures')
   // Kept from when the story was opened, because answering changes what is due.
   const [comingBack, setComingBack] = useState(session.stage === 'invitation' ? back : undefined)
+
+  // Books stand far down in the treehouse, so on a small screen this one would open as far down as it stood there.
+  useEffect(() => void scrollTo(0, 0), [])
 
   const send = (event: StoryEvent) => {
     const before = latest.current
@@ -131,10 +135,12 @@ type Send = (event: StoryEvent) => void
 
 function Invitation({ story, ready, send }: { story: Story; ready: boolean; send: Send }) {
   const line = ready ? lines.invitation : lines.invitationNotReady
-  useSaid(line)
+  useSaid(...(story.trueLine ? [story.trueLine] : []), line)
   return (
     <section className="story-invitation">
+      <TrueMark story={story} />
       <h1 className="story-title">{story.title}</h1>
+      {story.trueLine && <p className="story-line">{story.trueLine}</p>}
       <p className="story-line">{line}</p>
       <div className="story-actions">
         <button type="button" className="story-button is-main" onClick={() => send({ type: 'begin', readingTo: 'someone' })}>
@@ -151,8 +157,6 @@ function Invitation({ story, ready, send }: { story: Story; ready: boolean; send
 /** The pages of a story on the shelf, with their pictures. It is not a reading, so nothing here is kept or reported. */
 function LookAgain({ story, onTreehouse }: { story: Story; onTreehouse: () => void }) {
   const [at, setAt] = useState(0)
-  // The shelf is below the new stories, so on a small screen the book would open as far down as the shelf was.
-  useEffect(() => void scrollTo(0, 0), [])
   const turn = (by: 1 | -1) => (at + by < story.pages.length ? setAt(at + by) : onTreehouse())
   return <Book story={story} at={at} withPictures nextOnLast={lines.leave} onSoundOut={() => {}} onTurn={turn} />
 }
@@ -371,10 +375,12 @@ const MARKS: readonly { mark: ReadingMark; label: string }[] = [
   { mark: 'lots-of-help', label: lines.markLotsOfHelp },
 ]
 
-/** Says a line when the screen opens, and stops when it closes. */
-function useSaid(line: string) {
+/** Says these lines when the screen opens, and stops when it closes. */
+function useSaid(...said: readonly string[]) {
+  // One text, because a new list each time would start the voice again.
+  const all = said.join('\n')
   useEffect(() => {
-    void say(sayLine(line))
+    void say(...all.split('\n').map(sayLine))
     return hush
-  }, [line])
+  }, [all])
 }

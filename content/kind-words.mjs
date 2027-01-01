@@ -38,7 +38,7 @@ const negative = {
   'a name to call someone': `
     asses berk bimbo boor brats bratty brutes bums cad chav cheater chub chump clod coward creeps cretin crooks
     dimwit ditz dolts dopey dorks dorky dummy dunce dweeb fatso fink fools freaks geek geeky git goon grinch
-    grouch hags harlot hick hoes idiots jackass jerks jerky klutz kook kooky lamer liars loon losers lout meanie
+    grouch hags harlot hick hoes idiots jackass jock jocks jerks jerky klutz kook kooky lamer liars loon losers lout meanie
     morons nerds ninny nit nitwit noob numpty nutter nutty oaf patsy pests pillock plonker prat prig prude punk
     putz runt schmo simp slacker slags slob snitch snob sod stooge sucker swine tart thug tramps twerp twits
     weakling weirdo wimp wimpy wuss`,
@@ -126,6 +126,7 @@ const allowed = [
   { text: 'If a word is hard, say its sounds together, then read the word. If a tricky word is hard, tell your child the word.', why: 'It is for a grown-up, about their own child.' },
   { text: 'A page to print for each lesson, with some of its words and sentences. Print a sheet after your child has played its lesson.', why: 'It is for a grown-up, about their own child.' },
   { text: 'The sheets at the end mix several lessons, and each one names its lessons. Print one after your child has played all of those lessons.', why: 'It is for a grown-up, about their own child.' },
+  { text: 'an elephant calf often sucks its trunk for comfort', why: 'It is what the source of a true book says, for whoever checks the fact. No child sees it.' },
 ];
 
 /**
@@ -308,6 +309,9 @@ export function plainlyBuilt(spare, tiles) {
 export function builtInBeat(spare, beat) {
   return [...rude, ...group, ...drugs, ...worst].find((word) => word.length > 2 && word.includes(spare) && canBuild(word, [...beat, spare]));
 }
+
+/** Kind as part of a whole word, and not when a word stops there on the board: *sunni* of *sunnier* is a branch of a religion. */
+export const NEVER_BETWEEN = ['sunni']
 
 /** Its letters sound like a rude word with a k or a d put in twice, so it is read and never spelled. */
 export const NEVER_SPELLED = ['kid']
