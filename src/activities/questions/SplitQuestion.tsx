@@ -83,8 +83,8 @@ export function SplitQuestion({ split: { word, sides, hint }, shown = false, onA
         data-made={apart || undefined}
         role="group"
         aria-label={word.text}
-        // More than its letters, for the room it needs once it is apart.
-        style={{ '--count': word.text.length + places.length } as CSSProperties}
+        // The first is more than its letters, for the room it needs once it is apart.
+        style={{ '--count': word.text.length + places.length, '--letters': word.text.length, '--open': found.length } as CSSProperties}
       >
         {[...word.text].map((letter, at) => (
           <span

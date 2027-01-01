@@ -304,6 +304,20 @@
 }
 
 /* A long word that comes apart. The place between two letters is narrow, so it can be tapped up to the middle of the letter on each side. */
+.board.comes-apart {
+  /* On a phone the letters of *mountain* stand further apart, up to the 44 pixels a finger needs for the place between two of them, as far as the
+     screen has room. What is taken off is the edge of the page, the board's own, the letters and the places that are open already. */
+  --apart: clamp(
+    var(--gap),
+    2.75rem - 1.15em,
+    (100vw - 2rem - 2 * var(--side) - var(--letters) * 1.15em - var(--open) * 0.6em) / (var(--letters) - 1)
+  );
+  --side: clamp(0.4rem, 2.6vw, 1.6rem);
+  gap: var(--apart);
+  padding-inline: var(--side);
+  transition: gap 320ms ease-out;
+}
+
 .comes-apart .board-letter {
   position: relative;
   transition: margin 320ms ease-out;
@@ -319,8 +333,8 @@
   z-index: 1;
   top: -0.7rem;
   bottom: -0.7rem;
-  left: calc(var(--gap) / -2);
-  width: calc(1.15em + var(--gap));
+  left: calc(var(--apart) / -2);
+  width: calc(1.15em + var(--apart));
   transform: translateX(-50%);
   border: 0;
   background: none;
@@ -850,6 +864,8 @@
 
   .board {
     padding: 0.5rem 0.85rem;
+    /* A letter on the board is as tall as the place under it, or one that waits there would hang over the edge of the screen. */
+    --size: min(11.5vw, 18vh, 3.2rem);
   }
 
   .tray {

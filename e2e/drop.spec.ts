@@ -170,6 +170,7 @@ test('a waiting letter counts once when the voice stops under a resting finger, 
   await page.mouse.up()
   await expect(page.locator('[data-two-moves]')).toHaveAttribute('aria-label', 'hop')
   // Tapped again it is a new try. By the time that is answered, a second answer to the first would have been heard too.
+  await arrived(page)
   await ending.click()
   const early = async () => (await voice.spoken()).filter((line) => line === 'First, double the last letter.').length
   await expect.poll(early).toBeGreaterThan(1)
@@ -188,6 +189,17 @@ test('a letter taken off too early waits under the board, and never over the but
   expect((await boxOf(letter)).y).toBeGreaterThanOrEqual(on.y + on.height)
   await voice.hold(false)
   await expect(board(page)).toHaveAccessibleName('do not')
+})
+
+test('on a phone on its side, a letter that waits under the board shows all of itself', async ({ page }) => {
+  await page.setViewportSize({ width: 750, height: 342 })
+  await openTalking(page, 'nt')
+  const letter = page.locator('.squeezes .tile').first()
+  await dragTo(page, letter, await middle(page.locator('[data-off]')))
+  await expect(letter).toHaveAttribute('data-waiting')
+  const [waits, on] = [await boxOf(letter), await boxOf(board(page))]
+  expect(waits.y).toBeGreaterThanOrEqual(on.y + on.height)
+  expect(waits.y + waits.height).toBeLessThanOrEqual(342)
 })
 
 test('a fast drop counts where the finger lifted, though the tile is still drawn further back', async ({ page }) => {

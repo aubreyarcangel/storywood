@@ -18,6 +18,8 @@ const BUTTONS = 'button, a[href], [role="button"], label.file-button'
  *
  * A button that stays, but is now about something else, such as Next in a story, or that moves when a screen changes, needs a new `key`,
  * or a `data-showing` where it must not be built again. When that changes, the button waits as a new one does.
+ *
+ * A wrong button that can be tried again has `data-just-missed` for the same moment (`useWobble.ts`).
  */
 export function guardDoubleTaps(): void {
   /** Which wait a button is in, because it can start another before the last is over. */
@@ -53,7 +55,7 @@ export function guardDoubleTaps(): void {
   document.addEventListener(
     'click',
     (event) => {
-      if (!(event.target instanceof Element) || !event.target.closest('[data-arriving]')) return
+      if (!(event.target instanceof Element) || !event.target.closest('[data-arriving], [data-just-missed]')) return
       event.preventDefault()
       event.stopPropagation()
     },
@@ -61,14 +63,20 @@ export function guardDoubleTaps(): void {
   )
 }
 
-function afterSettling(done: () => void, left = SETTLE_MS): void {
-  const began = performance.now()
-  setTimeout(
-    () => {
-      const after = left - Math.min(performance.now() - began, LONGEST_TURN_MS)
-      if (after > 0) afterSettling(done, after)
-      else done()
-    },
-    Math.min(left, TURN_MS),
-  )
+/** Returns what stops it. */
+export function afterSettling(done: () => void): () => void {
+  let timer: ReturnType<typeof setTimeout>
+  const wait = (left: number) => {
+    const began = performance.now()
+    timer = setTimeout(
+      () => {
+        const after = left - Math.min(performance.now() - began, LONGEST_TURN_MS)
+        if (after > 0) wait(after)
+        else done()
+      },
+      Math.min(left, TURN_MS),
+    )
+  }
+  wait(SETTLE_MS)
+  return () => clearTimeout(timer)
 }
