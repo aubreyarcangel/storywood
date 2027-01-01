@@ -288,6 +288,8 @@ describe('a book in chapters', () => {
     // Nor another story, when one is still unread. A story that is not a chapter does not hold the book back.
     expect(next(read(jan(2), 'long-1'))).toMatchObject({ activity: 'pattern', why: 'learn' })
     expect(next(read(jan(2), 'early'))).toMatchObject({ activity: 'story', story: 'long-1' })
+    // With nothing else to do, the next chapter is better than no arrow.
+    expect(suggest(read(jan(2), 'early', 'long-1'), { ...noSentences, patterns: [] }, jan(2))).toMatchObject({ activity: 'story', story: 'long-2' })
     // The child can still choose the next one: the treehouse has it ready.
     expect(storiesToRead(read(jan(2), 'early', 'long-1'), withBook, jan(2))).toEqual(['long-2'])
   })

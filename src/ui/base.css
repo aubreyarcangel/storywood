@@ -133,8 +133,8 @@ button {
 }
 
 /* Where a child reads and answers, it scrolls away with a page too long for a small phone. Else it would lie over the words and the speaker, and a
-   tap there would leave the story. In the treehouse and other long lists it stays. */
-.story:not(.treehouse) > .back-to-wood,
+   tap there would leave the story. In the treehouse, the chapters of a book and other long lists it stays. */
+.story:not(.treehouse):not(.chapters) > .back-to-wood,
 .sentence-activity > .back-to-wood,
 .in-steps > header > .back-to-wood {
   position: absolute;

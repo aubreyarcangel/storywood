@@ -674,6 +674,13 @@ test('on a small phone, the way out never lies over a question that is scrolled'
       const { left, top, width, height } = one.getBoundingClientRect()
       return [0.1, 0.5, 0.9].every((at) => one.contains(document.elementFromPoint(left + width * at, top + height / 2)))
     }), `at ${size.width}`).toBe(true)
+    // The next question opens at its top, with the way out.
+    const ask = page.locator('.story-ask h1')
+    const asked = (await ask.textContent())!
+    await page.locator('.story-choices button').nth(0).click()
+    await tap(page, 'Next')
+    await expect(ask).not.toHaveText(asked)
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
   }
 })
 
