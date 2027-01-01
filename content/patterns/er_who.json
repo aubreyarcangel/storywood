@@ -158,7 +158,7 @@
     ]
   },
   "twoMoves": {
-    "approval": "draft",
+    "approval": "approved",
     "first": "First, double the last letter.",
     "stays": "There is no magic e at the end, and nothing to double, so nothing changes.",
     "takes": true,

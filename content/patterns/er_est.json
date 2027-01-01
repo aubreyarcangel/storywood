@@ -139,7 +139,7 @@
     ]
   },
   "twoMoves": {
-    "approval": "draft",
+    "approval": "approved",
     "first": "First, double the last letter.",
     "stays": "Two letters come after the vowel, so don't double.",
     "shown": {

@@ -146,7 +146,7 @@
     ]
   },
   "twoMoves": {
-    "approval": "draft",
+    "approval": "approved",
     "first": "First, change the y to i.",
     "stays": "After a, e or o, the y stays the same.",
     "makes": [

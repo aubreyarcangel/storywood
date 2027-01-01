@@ -148,7 +148,7 @@
     ]
   },
   "twoMoves": {
-    "approval": "draft",
+    "approval": "approved",
     "first": "First, change the y to i.",
     "stays": "There is no y at the end, so nothing changes.",
     "shown": {
