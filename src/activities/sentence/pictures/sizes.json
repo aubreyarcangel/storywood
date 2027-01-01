@@ -4567,6 +4567,642 @@
     "width": 560,
     "height": 560
   },
+  "frog-behind-bush": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-behind-bush": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-on-bush": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-behind-rock": {
+    "width": 560,
+    "height": 560
+  },
+  "moose-can-push-cart": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-can-push-cart": {
+    "width": 560,
+    "height": 560
+  },
+  "moose-can-paint-cart": {
+    "width": 560,
+    "height": 560
+  },
+  "moose-can-push-sled": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-has-bowl-of-pudding": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-has-bowl-of-pudding": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-has-bowl-of-popcorn": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-has-cup-of-pudding": {
+    "width": 560,
+    "height": 560
+  },
+  "bullfrog-on-log": {
+    "width": 560,
+    "height": 560
+  },
+  "butterfly-on-log": {
+    "width": 560,
+    "height": 560
+  },
+  "bullfrog-on-leaf": {
+    "width": 560,
+    "height": 560
+  },
+  "bullfrog-under-log": {
+    "width": 560,
+    "height": 560
+  },
+  "sheep-can-pull-wagon": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-can-pull-wagon": {
+    "width": 560,
+    "height": 560
+  },
+  "sheep-can-wash-wagon": {
+    "width": 560,
+    "height": 560
+  },
+  "sheep-can-pull-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "pushcart-full-of-apples": {
+    "width": 560,
+    "height": 560
+  },
+  "boat-full-of-apples": {
+    "width": 560,
+    "height": 560
+  },
+  "pushcart-full-of-books": {
+    "width": 560,
+    "height": 560
+  },
+  "bed-full-of-apples": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-put-pudding-on-table": {
+    "width": 560,
+    "height": 560
+  },
+  "hen-put-pudding-on-table": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-put-pie-on-table": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-put-pudding-on-chair": {
+    "width": 560,
+    "height": 560
+  },
+  "sugar-in-bowl": {
+    "width": 560,
+    "height": 560
+  },
+  "lemon-in-bowl": {
+    "width": 560,
+    "height": 560
+  },
+  "sugar-in-jar": {
+    "width": 560,
+    "height": 560
+  },
+  "popcorn-in-bowl": {
+    "width": 560,
+    "height": 560
+  },
+  "bulldog-has-red-ball": {
+    "width": 560,
+    "height": 560
+  },
+  "tiger-has-red-ball": {
+    "width": 560,
+    "height": 560
+  },
+  "bulldog-has-blue-ball": {
+    "width": 560,
+    "height": 560
+  },
+  "bulldog-has-red-bell": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-pulled-sled-up-hill": {
+    "width": 560,
+    "height": 560
+  },
+  "hen-pulled-sled-up-hill": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-pushed-sled-up-hill": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-pulled-cart-up-hill": {
+    "width": 560,
+    "height": 560
+  },
+  "centipede-on-leaf": {
+    "width": 560,
+    "height": 560
+  },
+  "butterfly-on-leaf": {
+    "width": 560,
+    "height": 560
+  },
+  "centipede-under-leaf": {
+    "width": 560,
+    "height": 560
+  },
+  "centipede-on-rock": {
+    "width": 560,
+    "height": 560
+  },
+  "athlete-has-blue-ball": {
+    "width": 560,
+    "height": 560
+  },
+  "painter-has-blue-ball": {
+    "width": 560,
+    "height": 560
+  },
+  "athlete-has-red-ball": {
+    "width": 560,
+    "height": 560
+  },
+  "athlete-has-blue-bell": {
+    "width": 560,
+    "height": 560
+  },
+  "trapeze-in-barn": {
+    "width": 560,
+    "height": 560
+  },
+  "tractor-in-barn": {
+    "width": 560,
+    "height": 560
+  },
+  "trapeze-in-tent": {
+    "width": 560,
+    "height": 560
+  },
+  "owl-can-complete-puzzle": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-can-complete-puzzle": {
+    "width": 560,
+    "height": 560
+  },
+  "owl-can-paint-puzzle": {
+    "width": 560,
+    "height": 560
+  },
+  "owl-can-complete-quilt": {
+    "width": 560,
+    "height": 560
+  },
+  "path-made-of-concrete": {
+    "width": 560,
+    "height": 560
+  },
+  "bench-made-of-concrete": {
+    "width": 560,
+    "height": 560
+  },
+  "path-made-of-wood": {
+    "width": 560,
+    "height": 560
+  },
+  "path-made-of-shells": {
+    "width": 560,
+    "height": 560
+  },
+  "millipede-and-turtle-compete-in-race": {
+    "width": 560,
+    "height": 560
+  },
+  "crab-and-turtle-compete-in-race": {
+    "width": 560,
+    "height": 560
+  },
+  "millipede-and-rabbit-compete-in-race": {
+    "width": 560,
+    "height": 560
+  },
+  "millipede-and-turtle-compete-in-game": {
+    "width": 560,
+    "height": 560
+  },
+  "these-millipedes-on-bus": {
+    "width": 560,
+    "height": 560
+  },
+  "these-kittens-on-bus": {
+    "width": 560,
+    "height": 560
+  },
+  "these-millipedes-on-boat": {
+    "width": 560,
+    "height": 560
+  },
+  "these-millipedes-on-train": {
+    "width": 560,
+    "height": 560
+  },
+  "centipede-has-many-socks": {
+    "width": 560,
+    "height": 560
+  },
+  "camel-has-many-socks": {
+    "width": 560,
+    "height": 560
+  },
+  "centipede-has-many-hats": {
+    "width": 560,
+    "height": 560
+  },
+  "centipede-has-two-socks": {
+    "width": 560,
+    "height": 560
+  },
+  "koala-swings-on-trapeze": {
+    "width": 560,
+    "height": 560
+  },
+  "lion-swings-on-trapeze": {
+    "width": 560,
+    "height": 560
+  },
+  "koala-swings-on-rope": {
+    "width": 560,
+    "height": 560
+  },
+  "kangaroo-swings-on-trapeze": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-and-millipede-sit-on-bench": {
+    "width": 560,
+    "height": 560
+  },
+  "moose-and-millipede-sit-on-bench": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-and-ladybug-sit-on-bench": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-and-millipede-sit-on-log": {
+    "width": 560,
+    "height": 560
+  },
+  "pearl-in-shell": {
+    "width": 560,
+    "height": 560
+  },
+  "bell-in-shell": {
+    "width": 560,
+    "height": 560
+  },
+  "pearl-in-cup": {
+    "width": 560,
+    "height": 560
+  },
+  "pearl-under-shell": {
+    "width": 560,
+    "height": 560
+  },
+  "earthworm-under-leaf": {
+    "width": 560,
+    "height": 560
+  },
+  "ladybug-under-leaf": {
+    "width": 560,
+    "height": 560
+  },
+  "earthworm-on-leaf": {
+    "width": 560,
+    "height": 560
+  },
+  "earthworm-under-log": {
+    "width": 560,
+    "height": 560
+  },
+  "seeds-in-earth": {
+    "width": 560,
+    "height": 560
+  },
+  "shells-in-earth": {
+    "width": 560,
+    "height": 560
+  },
+  "seeds-in-bag": {
+    "width": 560,
+    "height": 560
+  },
+  "seeds-in-cup": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-searched-for-pearl": {
+    "width": 560,
+    "height": 560
+  },
+  "goat-searched-for-pearl": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-searched-for-map": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-searched-for-hat": {
+    "width": 560,
+    "height": 560
+  },
+  "crab-has-three-pearls": {
+    "width": 560,
+    "height": 560
+  },
+  "snail-has-three-pearls": {
+    "width": 560,
+    "height": 560
+  },
+  "crab-has-six-pearls": {
+    "width": 560,
+    "height": 560
+  },
+  "crab-has-three-keys": {
+    "width": 560,
+    "height": 560
+  },
+  "earthworm-has-small-hat": {
+    "width": 560,
+    "height": 560
+  },
+  "snail-has-small-hat": {
+    "width": 560,
+    "height": 560
+  },
+  "earthworm-has-big-hat": {
+    "width": 560,
+    "height": 560
+  },
+  "earthworm-has-small-scarf": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-heard-bell": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-heard-bell": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-painted-bell": {
+    "width": 560,
+    "height": 560
+  },
+  "cat-heard-drum": {
+    "width": 560,
+    "height": 560
+  },
+  "frogs-learn-at-school": {
+    "width": 560,
+    "height": 560
+  },
+  "ducks-learn-at-school": {
+    "width": 560,
+    "height": 560
+  },
+  "frogs-play-at-school": {
+    "width": 560,
+    "height": 560
+  },
+  "frogs-learn-at-camp": {
+    "width": 560,
+    "height": 560
+  },
+  "seal-can-search-in-sand": {
+    "width": 560,
+    "height": 560
+  },
+  "crab-can-search-in-sand": {
+    "width": 560,
+    "height": 560
+  },
+  "seal-can-sleep-in-sand": {
+    "width": 560,
+    "height": 560
+  },
+  "seal-can-search-in-grass": {
+    "width": 560,
+    "height": 560
+  },
+  "pearls-on-string": {
+    "width": 560,
+    "height": 560
+  },
+  "bells-on-string": {
+    "width": 560,
+    "height": 560
+  },
+  "pearls-on-plate": {
+    "width": 560,
+    "height": 560
+  },
+  "keys-on-string": {
+    "width": 560,
+    "height": 560
+  },
+  "leaves-in-basket": {
+    "width": 560,
+    "height": 560
+  },
+  "seeds-in-basket": {
+    "width": 560,
+    "height": 560
+  },
+  "leaves-in-bag": {
+    "width": 560,
+    "height": 560
+  },
+  "shells-in-basket": {
+    "width": 560,
+    "height": 560
+  },
+  "books-on-shelves": {
+    "width": 560,
+    "height": 560
+  },
+  "cups-on-shelves": {
+    "width": 560,
+    "height": 560
+  },
+  "books-on-stairs": {
+    "width": 560,
+    "height": 560
+  },
+  "books-under-shelves": {
+    "width": 560,
+    "height": 560
+  },
+  "two-wolves-play-in-snow": {
+    "width": 560,
+    "height": 560
+  },
+  "four-wolves-play-in-snow": {
+    "width": 560,
+    "height": 560
+  },
+  "two-cats-play-in-snow": {
+    "width": 560,
+    "height": 560
+  },
+  "two-wolves-play-in-sand": {
+    "width": 560,
+    "height": 560
+  },
+  "baker-has-three-loaves": {
+    "width": 560,
+    "height": 560
+  },
+  "farmer-has-three-loaves": {
+    "width": 560,
+    "height": 560
+  },
+  "baker-has-six-loaves": {
+    "width": 560,
+    "height": 560
+  },
+  "baker-has-three-cupcakes": {
+    "width": 560,
+    "height": 560
+  },
+  "sheep-have-blue-scarves": {
+    "width": 560,
+    "height": 560
+  },
+  "pigs-have-blue-scarves": {
+    "width": 560,
+    "height": 560
+  },
+  "sheep-have-red-scarves": {
+    "width": 560,
+    "height": 560
+  },
+  "sheep-have-blue-socks": {
+    "width": 560,
+    "height": 560
+  },
+  "shelves-by-door": {
+    "width": 560,
+    "height": 560
+  },
+  "boots-by-door": {
+    "width": 560,
+    "height": 560
+  },
+  "shelves-by-couch": {
+    "width": 560,
+    "height": 560
+  },
+  "kittens-by-door": {
+    "width": 560,
+    "height": 560
+  },
+  "yellow-leaves-on-path": {
+    "width": 560,
+    "height": 560
+  },
+  "red-leaves-on-path": {
+    "width": 560,
+    "height": 560
+  },
+  "yellow-boots-on-path": {
+    "width": 560,
+    "height": 560
+  },
+  "yellow-leaves-on-slide": {
+    "width": 560,
+    "height": 560
+  },
+  "wolves-paint-shelves": {
+    "width": 560,
+    "height": 560
+  },
+  "cows-paint-shelves": {
+    "width": 560,
+    "height": 560
+  },
+  "wolves-wash-shelves": {
+    "width": 560,
+    "height": 560
+  },
+  "wolves-paint-stairs": {
+    "width": 560,
+    "height": 560
+  },
+  "loaves-in-oven": {
+    "width": 560,
+    "height": 560
+  },
+  "muffins-in-oven": {
+    "width": 560,
+    "height": 560
+  },
+  "loaves-in-basket": {
+    "width": 560,
+    "height": 560
+  },
+  "pies-in-oven": {
+    "width": 560,
+    "height": 560
+  },
+  "leaves-float-in-pond": {
+    "width": 560,
+    "height": 560
+  },
+  "boats-float-in-pond": {
+    "width": 560,
+    "height": 560
+  },
+  "leaves-float-in-tub": {
+    "width": 560,
+    "height": 560
+  },
+  "apples-float-in-pond": {
+    "width": 560,
+    "height": 560
+  },
   "duck-can-smell-rose": {
     "width": 560,
     "height": 560
