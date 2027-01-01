@@ -18,8 +18,18 @@
     { "text": "So Goose and Moose had food, a good book and a big, big moon. It was a good night on the roof.", "picture": "The goose and the moose sit on the stools with their snack and the book, under the big moon" }
   ],
   "questions": [
-    { "ask": "Where did Goose take the stools?", "answer": "roof", "wrong": ["pool", "barn", "shed"] },
     { "ask": "What did Goose sweep with?", "answer": "broom", "wrong": ["spoon", "book", "boot"] },
     { "ask": "Who was in the book?", "answer": "moose", "wrong": ["goose", "cub", "owl"] }
-  ]
+  ],
+  "why": {
+    "ask": "Why did Goose take two stools to the roof?",
+    "answer": "To sit with Moose.",
+    "wrong": ["To fix the roof.", "To get to the moon."],
+    "clue": {
+      "page": 5,
+      "line": "\"Time to go up, Moose!\" said Goose.",
+      "wrong": ["Then Goose took a broom up.", "Moose looked at his boots."]
+    },
+    "because": "Goose asked Moose to come up. So one stool was for her, and one was for Moose!"
+  }
 }

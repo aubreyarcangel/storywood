@@ -4,7 +4,7 @@ import type { Word } from '../../content/types'
 import { wordsToMake } from '../../content/made-words'
 import { shuffle, type Shuffle } from '../shuffle'
 import { makesIn } from './makeTurns'
-import { chosenIn, fittingPlace, lastSentence, planSteps, stepAfter } from './plan'
+import { alikesIn, chosenIn, fittingPlace, lastSentence, planSteps, stepAfter } from './plan'
 import { isSpelled, litTile, nextTile, startSpelling, tryTile } from '../questions/spelling'
 
 const [shortA, shortVowels] = allPatterns as [(typeof allPatterns)[0], (typeof allPatterns)[0]]
@@ -81,8 +81,8 @@ describe('one sitting', () => {
     })
 
     it('has the other pairs the next time, and keeps its pairs when it goes on', () => {
-      const later = pairs.slice(5).flat().map(({ word }) => word.text)
-      const next = plan({ toMake: later })
+      // Every word may have been made in another lesson. Only the meanings heard count.
+      const next = plan({ toMake: [], alikesMet: pairs.slice(0, 5).map(([first]) => first.word.text) })
       expect(met(next)).toEqual(pairs.slice(5, 10))
       const place = { stepsDone: 2, ...chosenIn(same, next) }
       expect(met(plan({ place }))).toEqual(pairs.slice(5, 10))
@@ -128,8 +128,11 @@ describe('one sitting', () => {
   it.each(allPatterns.map((pattern) => [pattern.id, pattern] as const))('has asked for every word of %s after a few sittings', (_id, pattern) => {
     let left = wordsToMake(pattern).map(({ text }) => text)
     let sittings = 0
+    let alikesMet: string[] = []
     for (; left.length > 0 && sittings < 10; sittings++) {
-      const asked = planSteps({ pattern, warmUpFrom: [], sentence: undefined, isTaught: () => true, toMake: left, shuffle }).flatMap((step): readonly { word: Word }[] => {
+      const steps = planSteps({ pattern, warmUpFrom: [], sentence: undefined, isTaught: () => true, toMake: left, alikesMet, shuffle })
+      alikesMet = [...alikesMet, ...alikesIn(steps).map(([first]) => first.word.text)]
+      const asked = steps.flatMap((step): readonly { word: Word }[] => {
         if (step.kind === 'lesson') return pattern.squeezing?.lesson ?? makesIn(pattern)
         if (step.kind === 'chain') return step.chain.steps
         if (step.kind === 'two-moves') return step.words

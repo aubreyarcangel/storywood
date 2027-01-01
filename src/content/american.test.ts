@@ -24,6 +24,10 @@ it('stops a wrong sound the voice is told to say, in a word or marked in a line'
   expect(voiceNotAmerican({ words: { buzz: 'bˈʊz' }, lines: {} }, real)).toHaveLength(1)
   expect(voiceNotAmerican({ words: {}, lines: { 'Spell buzz.': 'Spell [buzz](/bˈʊz/).' } }, real)).toHaveLength(1)
   expect(voiceNotAmerican({ words: { buzz: 'bˈʌz', seat: 'sˈiːt' }, lines: {} }, real)).toEqual([])
+  // *Owl* may have a short uh before its l, but no other vowel.
+  const owl = (said: string) => ({ words: {}, lines: { 'Why did Owl tug the string?': `Why did [Owl](/${said}/) tug the string?` } })
+  expect(voiceNotAmerican(owl('ˈWəl'), real)).toEqual([])
+  for (const wrong of ['ˈIəl', 'ˈWil', 'ˈWɪl']) expect(voiceNotAmerican(owl(wrong), real), wrong).toHaveLength(1)
   // The beats of *lion* are not the words *li* and *on*, but *on* by itself still has to be said as *on*.
   const line = (said: string) => ({ words: {}, lines: { 'It has two beats: li, on.': said } })
   expect(voiceNotAmerican(line('It has two beats: [li](/lˈI/), [on](/ˈʌn/).'), (word) => word === 'on')).toEqual([])

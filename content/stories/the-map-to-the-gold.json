@@ -19,7 +19,17 @@
   ],
   "questions": [
     { "ask": "Who had the map?", "answer": "crow", "wrong": ["fox", "hen", "mouse"] },
-    { "ask": "Who was behind the tree?", "answer": "hen", "wrong": ["frog", "goat", "pig"] },
-    { "ask": "What was gold at the end?", "answer": "sky", "wrong": ["kite", "drum", "sock"] }
-  ]
+    { "ask": "Who was behind the tree?", "answer": "hen", "wrong": ["frog", "goat", "pig"] }
+  ],
+  "why": {
+    "ask": "Why did the map say to sit on a hill?",
+    "answer": "To see the sun go down.",
+    "wrong": ["To dig up a box of gold.", "To get a lot of plums."],
+    "clue": {
+      "page": 8,
+      "line": "The sky was gold!",
+      "wrong": ["Fox ran by the pond.", "Hen was kind."]
+    },
+    "because": "The sun went down, and the sky turned gold. That was the gold on the map! So the map said to sit and see the sun go down."
+  }
 }

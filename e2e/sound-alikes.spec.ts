@@ -45,7 +45,8 @@ test('a child meets two pairs that sound the same, and then chooses the spelling
       // A double tap is one miss.
       await tapTwice(button(page, one.other.word))
       await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual([begin, one.sentence, one.other.means, one.sentence])
-      // The hint waits for a second miss.
+      await expect(button(page, one.word)).toHaveAttribute('data-hinted')
+      // The word glows at once, and the spoken hint waits for a second miss.
       await arrived(page)
       await button(page, one.other.word).click()
       await expect.poll(async () => (await voice.spoken()).slice(-3)).toEqual([one.other.means, hint, one.sentence])
@@ -68,12 +69,15 @@ test('a child meets two pairs that sound the same, and then chooses the spelling
 test('a later check has sentences with a gap, for pairs the child has met', async ({ page }, info) => {
   const voice = await giveVoice(page)
   const met = pairs.slice(0, 5).flatMap((pair) => pair.map(({ word }) => word))
-  await page.addInitScript((words) => {
+  // Other lessons make words of the pairs still to come, such as *hair*, and those do not count as met.
+  const made = pairs.flat().map(({ word }) => word)
+  const alikesMet = pairs.slice(0, 5).map(([first]) => first!.word)
+  await page.addInitScript(([words, alikesMet]) => {
     const day = '2026-01-01'
-    const same = { metOn: day, metBy: 'lesson', finishedOn: day, practicedOn: day, steps: 1, gapFrom: day, passedCheck: true, wantsPractice: false, readings: [], misreadings: 0 }
+    const same = { metOn: day, metBy: 'lesson', finishedOn: day, practicedOn: day, alikesMet, steps: 1, gapFrom: day, passedCheck: true, wantsPractice: false, readings: [], misreadings: 0 }
     const record = { patterns: { same }, sentences: {}, stories: {}, bookmarks: {}, trickyWords: {}, wordsMade: Object.fromEntries(words.map((word) => [word, day])) }
     localStorage.setItem('storywood', JSON.stringify({ app: 'storywood', version: 1, children: [{ id: 'x', name: 'Ada', addedOn: day, record }], current: 'x' }))
-  }, met)
+  }, [made, alikesMet] as const)
   await page.goto('/#/check/same')
   for (let done = 0; done < 4; done++) {
     await expect(page.getByRole('img', { name: `${done} of 6 questions done` })).toBeVisible()

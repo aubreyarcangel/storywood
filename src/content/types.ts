@@ -242,7 +242,7 @@ export interface TwoTries {
 export interface SoundAlikes {
   /** Said before the first sentence with a gap. */
   begin: string
-  /** Said after a miss. */
+  /** Said after a second miss. */
   hint: string
   pairs: readonly SoundAlikePair[]
 }

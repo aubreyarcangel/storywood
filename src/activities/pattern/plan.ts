@@ -53,6 +53,8 @@ interface Input {
   isTaught: (trickyWord: string) => boolean
   /** Words of this pattern the child has not made yet. A sitting asks for these first. */
   toMake?: readonly string[]
+  /** Pairs of words that sound the same that the child has met, by the first word of each. A sitting has the others first. */
+  alikesMet?: readonly string[] | undefined
   /** Where a sitting that goes on stopped, with the chains or the words made in two moves that it has. */
   place?: Place | undefined
   shuffle: Shuffle
@@ -88,10 +90,10 @@ function chooseTwoMoves({ words }: TwoMoves, toMake: readonly string[], shuffle:
   return shuffle([...both, ...newFirst(words.filter(({ changes }) => !changes)).slice(0, TWO_MOVES_EACH)])
 }
 
-/** The first pairs with a word still to be made, in the order they are written, and then others to fill up. */
-function choosePairs({ pairs }: SoundAlikes, toMake: readonly string[]): SoundAlikePair[] {
-  const isNew = (pair: SoundAlikePair) => Number(pair.some(({ word }) => toMake.includes(word.text)))
-  return [...pairs].sort((a, b) => isNew(b) - isNew(a)).slice(0, SOUND_ALIKES)
+/** The first pairs the child has not met, in the order they are written, then those with a word still to be made, and then others to fill up. */
+function choosePairs({ pairs }: SoundAlikes, met: readonly string[], toMake: readonly string[]): SoundAlikePair[] {
+  const rank = (pair: SoundAlikePair) => (met.includes(pair[0].word.text) ? Number(pair.some(({ word }) => toMake.includes(word.text))) : 2)
+  return [...pairs].sort((a, b) => rank(b) - rank(a)).slice(0, SOUND_ALIKES)
 }
 
 /** A place counts steps, so one saved while the pattern had chains does not fit once it has two moves, or the reverse. Then only the lesson is done. */
@@ -100,15 +102,19 @@ export function fittingPlace({ twoMoves }: Pattern, place: Place | undefined): P
   return Boolean(twoMoves) === Boolean(place.twoMoves) ? place : { stepsDone: 0 }
 }
 
+/** The pairs of words that sound the same that these steps have. */
+export const alikesIn = (steps: readonly Step[]): SoundAlikePair[] =>
+  steps.flatMap((step) => (step.kind === 'lesson' ? (step.meets ?? []) : step.kind === 'meet' ? step.pairs : []))
+
 /** Which chains, words made in two moves or pairs that sound the same these steps have, to save with the place. */
 export function chosenIn({ chains, twoMoves, soundAlikes }: Pattern, steps: readonly Step[]): Pick<Place, 'chains' | 'twoMoves' | 'soundAlikes'> {
-  if (soundAlikes) return { soundAlikes: steps.flatMap((step) => (step.kind === 'lesson' ? (step.meets ?? []) : step.kind === 'meet' ? step.pairs : []).map((pair) => soundAlikes.pairs.indexOf(pair))) }
+  if (soundAlikes) return { soundAlikes: alikesIn(steps).map((pair) => soundAlikes.pairs.indexOf(pair)) }
   if (twoMoves) return { twoMoves: steps.flatMap((step) => (step.kind === 'two-moves' ? step.words.map((word) => twoMoves.words.indexOf(word)) : [])) }
   return { chains: steps.flatMap((step) => (step.kind === 'chain' ? chains.indexOf(step.chain) : [])) }
 }
 
 /** Works out one sitting of the pattern activity. */
-export function planSteps({ pattern, warmUpFrom, sentence, together = false, isTaught, toMake = [], place, shuffle }: Input): Step[] {
+export function planSteps({ pattern, warmUpFrom, sentence, together = false, isTaught, toMake = [], alikesMet = [], place, shuffle }: Input): Step[] {
   const warmUps = warmUpFrom.flatMap((one) => askPairs(one, shuffle, WARM_UPS_EACH))
   const newTricky = (sentence ? wordsToShow(sentence) : []).filter(({ word }) => !isTaught(word.text))
 
@@ -121,7 +127,7 @@ export function planSteps({ pattern, warmUpFrom, sentence, together = false, isT
   const inChains = new Set([...chains.flatMap(makesOf), ...(changing ?? []).map(({ word }) => word.text)])
   const isNew = ({ word }: SpellingWord) => Number(toMake.includes(word.text) && !inChains.has(word.text))
   const { soundAlikes } = pattern
-  const alikes = soundAlikes && (place?.soundAlikes?.flatMap((at) => (soundAlikes.pairs[at] ? [soundAlikes.pairs[at]] : [])) ?? choosePairs(soundAlikes, toMake))
+  const alikes = soundAlikes && (place?.soundAlikes?.flatMap((at) => (soundAlikes.pairs[at] ? [soundAlikes.pairs[at]] : [])) ?? choosePairs(soundAlikes, alikesMet, toMake))
   // Words that sound the same are spelled only once the child has met them.
   const toSpell = alikes ? pattern.spelling.filter(({ word }) => alikes.flat().some((one) => one.word.text === word.text)) : pattern.spelling
   const spelling = shuffle(toSpell).sort((a, b) => isNew(b) - isNew(a)).slice(0, alikes ? SOUND_ALIKES : SPELLINGS)

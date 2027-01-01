@@ -39,6 +39,8 @@ for (const id of ['short-a', 'ea', 'ing_end', 'joined', 'nt', 'dbl', 'drop_e', '
   await expectReadable(page)
   if (process.env.LOOK) await page.screenshot({ path: `${process.env.LOOK}/${info.project.name}-${id}-end.png` })
   expect(problems).toEqual([])
+  // Checks ask only about the pairs that were met here.
+  if (id === 'same') expect(await page.evaluate(() => JSON.stringify({ ...localStorage }).match(/alikesMet[^\]]*\]/)?.[0].split(',').length)).toBe(5)
 
   // The record remembers: a second sitting no longer teaches the same tricky words.
   await page.reload()

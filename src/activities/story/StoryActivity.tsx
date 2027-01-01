@@ -12,7 +12,7 @@ import { hush, say } from '../../voice/voice'
 import { ComeBack } from '../questions/ComeBack'
 import { MadePicture } from './MadePicture'
 import { pictureOf, pictureOfPage, standIn, thingsOn } from './pictures'
-import { advance, newSession, resumed, type StoryEvent, type StorySession } from './session'
+import { advance, type Asked, newSession, resumed, questionsOf, type StoryEvent, type StorySession } from './session'
 import { StoryText } from './StoryText'
 import { TrueMark } from './TrueMark'
 import './story.css'
@@ -249,7 +249,10 @@ function Question({
   onSoundOut: (word: string) => void
   send: Send
 }) {
-  const question = story.questions[session.question]
+  const question = questionsOf(story)[session.question]
+  const { why } = story
+  const isWhy = question !== undefined && question.kind !== 'pictures'
+  const because = why && question?.kind === 'clue' && session.settled && session.missedWhy ? why.because : undefined
   const missed = session.misses.length > 0 && !session.settled
   const [failed, setFailed] = useState(false)
   const latestSend = useRef(send)
@@ -260,11 +263,42 @@ function Question({
   useEffect(() => {
     if (heard) latestSend.current({ type: 'heard' })
   }, [heard])
+  // The line about the page goes with the page. Said when a child comes back to the question, it would cut the question off.
+  const pageOpen = session.lookingBack && isWhy
+  const help = pageOpen ? lines.readPageAgain : missed && !isWhy ? lines.tryAgain : undefined
   useEffect(() => {
-    if (missed) void say(sayLine(lines.tryAgain))
-  }, [missed])
+    if (help) void say(sayLine(help))
+  }, [help])
+  // The screen before may have been scrolled, on a phone held sideways.
+  useEffect(() => {
+    if (isWhy) scrollTo(0, 0)
+  }, [isWhy, pageOpen])
+  useEffect(() => {
+    if (because) void say(sayLine(because))
+  }, [because])
 
   if (!question) return null
+
+  if (pageOpen && why) {
+    return (
+      <section className="story-look-back is-one-page">
+        <p className="story-line">{lines.readPageAgain}</p>
+        <div className="story-look-back-pages">
+          <StoryText text={story.pages[why.clue.page - 1]!.text} onSoundOut={onSoundOut} />
+        </div>
+        <button
+          type="button"
+          className="story-button is-main"
+          onClick={() => {
+            hush()
+            send({ type: 'look-back', open: false })
+          }}
+        >
+          {lines.back}
+        </button>
+      </section>
+    )
+  }
 
   if (session.lookingBack) {
     return (
@@ -286,35 +320,47 @@ function Question({
   const allMade = !failed && choices.every(pictureOf)
 
   return (
-    <section className="story-question">
+    <section className={`story-question${isWhy ? ' has-lines' : ''}`}>
       <div className="story-ask">
         <button type="button" className="story-hear" onClick={ask} aria-label={lines.hearAgain}>
           <HearIcon />
         </button>
         <h1>{question.ask}</h1>
       </div>
-      <div className="story-choices">
-        {choices.map((name) => {
-          const isAnswer = session.settled && name === question.answer
-          const isMiss = session.misses.includes(name)
-          return (
-            <button
-              key={name}
-              type="button"
-              className={`story-choice${isAnswer ? ' is-answer' : ''}${isMiss ? ' is-miss' : ''}`}
-              disabled={isMiss || (session.settled && !isAnswer)}
-              aria-label={name}
-              onClick={() => send({ type: 'pick', picture: name })}
-            >
-              {allMade ? <img src={pictureOf(name)} alt="" onError={() => setFailed(true)} /> : <span aria-hidden="true">{standIn(name)}</span>}
-            </button>
-          )
-        })}
-      </div>
+      {isWhy ? (
+        <LineChoices question={question} choices={choices} session={session} send={send} />
+      ) : (
+        <div className="story-choices">
+          {choices.map((name) => {
+            const isAnswer = session.settled && name === question.answer
+            const isMiss = session.misses.includes(name)
+            return (
+              <button
+                key={name}
+                type="button"
+                className={`story-choice${isAnswer ? ' is-answer' : ''}${isMiss ? ' is-miss' : ''}`}
+                disabled={isMiss || (session.settled && !isAnswer)}
+                aria-label={name}
+                onClick={() => send({ type: 'pick', choice: name })}
+              >
+                {allMade ? <img src={pictureOf(name)} alt="" onError={() => setFailed(true)} /> : <span aria-hidden="true">{standIn(name)}</span>}
+              </button>
+            )
+          })}
+        </div>
+      )}
+      {because && (
+        <div className="story-because">
+          <button type="button" className="story-hear" aria-label={`${lines.hearAgain}: ${because}`} onClick={() => void say(sayLine(because))}>
+            <HearIcon />
+          </button>
+          <p className="story-line">{because}</p>
+        </div>
+      )}
       <div className="story-actions" aria-live="polite">
         {missed && (
           <>
-            <p className="story-line">{lines.tryAgain}</p>
+            {!isWhy && <p className="story-line">{lines.tryAgain}</p>}
             <button type="button" className="story-button" onClick={() => send({ type: 'look-back', open: true })}>
               <span aria-hidden="true">📖</span> {lines.lookBack}
             </button>
@@ -327,6 +373,33 @@ function Question({
         )}
       </div>
     </section>
+  )
+}
+
+/** Answers that are lines to read. Each has its own button to hear it, because a tap on the line itself answers. */
+function LineChoices({ question, choices, session, send }: { question: Asked; choices: readonly string[]; session: StorySession; send: Send }) {
+  return (
+    <ul className="story-lines">
+      {choices.map((text) => {
+        const isAnswer = session.settled && text === question.answer
+        const isMiss = session.misses.includes(text)
+        return (
+          <li key={text}>
+            <button type="button" className="story-hear" aria-label={`${lines.hearAgain}: ${text}`} onClick={() => void say(sayLine(text))}>
+              <HearIcon />
+            </button>
+            <button
+              type="button"
+              className={`story-line-choice${isAnswer ? ' is-answer' : ''}${isMiss ? ' is-miss' : ''}`}
+              disabled={isMiss || (session.settled && !isAnswer)}
+              onClick={() => send({ type: 'pick', choice: text })}
+            >
+              {text}
+            </button>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
