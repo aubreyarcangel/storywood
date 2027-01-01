@@ -35,8 +35,7 @@ async function squeezeWords(page: Page, look: (name: string) => Promise<void>) {
 const soundAlikes = (JSON.parse(readFileSync('content/patterns/same.json', 'utf8')) as { soundAlikes: { pairs: { word: string; sentence: string }[][] } }).soundAlikes.pairs.flat()
 
 /** Listens for the sentence with a gap that is asked now, and taps the word that is missing from it. */
-async function fillGap(page: Page, spoken: () => Promise<string[]>, look: (name: string) => Promise<void>) {
-  const gap = page.locator('.with-gap')
+export async function fillGap(page: Page, spoken: () => Promise<string[]>, look: (name: string) => Promise<void>) {
   const cards = page.locator('.question .word-card')
   await expect(cards.first()).toHaveAttribute('aria-disabled', 'false')
   // Both words are on the cards, and only the sentence tells which one is asked.
@@ -44,9 +43,11 @@ async function fillGap(page: Page, spoken: () => Promise<string[]>, look: (name:
   const last = (await spoken()).reverse().find((said) => soundAlikes.some(({ word, sentence }) => names.includes(word) && sentence === said))
   const asked = soundAlikes.find(({ sentence }) => sentence === last)!
   await look('a gap')
-  const text = await gap.textContent()
+  const yeses = async () => (await spoken()).filter((said) => said === `Yes! ${asked.word}.`).length
+  const before = await yeses()
   await button(page, asked.word).click()
-  await expect.poll(async () => (await gap.isVisible()) && (await gap.textContent()) === text && !(await page.locator('.gap[data-filled]').isVisible())).toBe(false)
+  // The gap fills as the voice says yes, and has then gone or is empty again.
+  await expect.poll(yeses).toBe(before + 1)
   await expect(page.locator('.gap[data-filled]')).toHaveCount(0)
 }
 
@@ -168,14 +169,23 @@ export async function playToTheEnd(page: Page, spoken: () => Promise<string[]>, 
       if (await twoMoves.isVisible()) {
         await lookOnce('two moves')
         const from = (await board.getAttribute('aria-label'))!
-        // *Hopping* has a letter more than *hop* and its ending. *Jumping* does not.
-        const letter = word[from.length] === from.at(-1) ? from.at(-1)! : ''
-        if (letter) {
-          await button(page, letter).click()
-          await expect(twoMoves).toHaveAttribute('aria-label', from + letter)
+        // *Hopping* has a letter more than *hop* and its ending. In *puppies* an i takes the place of the y. *Jumping* does not change.
+        // *Hoping* has lost the e of *hope*, which comes off the board.
+        const stem = from.slice(0, -1)
+        // Letters on the board can be loose too, so only the tiles under it.
+        const underneath = (letters: string) => screen.locator('.tray').getByRole('button', { name: letters, exact: true })
+        const swaps = from.endsWith('y') && word.startsWith(`${stem}i`)
+        // *Baker* begins with all of *bake*, but its e is the one of the ending.
+        const takes = from.endsWith('e')
+        const doubles = word[from.length] === from.at(-1)
+        const between = swaps ? `${stem}i` : takes ? stem : doubles ? from + from.at(-1) : from
+        if (takes) await board.locator('.tile').last().click()
+        else if (between !== from) await underneath(between.at(-1)!).click()
+        if (between !== from) {
+          await expect(twoMoves).toHaveAttribute('aria-label', between)
           await lookOnce('the second move')
         }
-        await button(page, word.slice(from.length + letter.length)).click()
+        await underneath(word.slice(between.length)).click()
       } else if (await screen.locator('.squeezes').isVisible()) {
         await lookOnce('two words to squeeze')
         // The letter whose place the little mark takes.

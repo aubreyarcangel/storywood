@@ -122,7 +122,7 @@ The order only decides what the pointer suggests and which words a sentence may 
 | 102 | words that sound the same | sea and see | Second grade | new | Asks which spelling fits a sentence. |
 
 "Around" is a rough guide to when schools teach it, not a rule. Every page in the Spell Book game is in the table once, and none after 78. Its plan also has a page 20, magic e with e (*these*), which was never built.
-It is left out here on purpose, because few short words use it. *These* can be a tricky word.
+It waits for lesson 92, because few short words use it.
 
 ## Why this order
 

@@ -1,7 +1,7 @@
 // Checks everything in this folder. Run: node content/check.mjs
 import { readFileSync, readdirSync } from 'node:fs';
 import { notAmerican, voiceNotAmerican } from './american.mjs';
-import { NEVER_SPELLED, badInTiles, builtInBeat, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from './kind-words.mjs';
+import { NEVER_BETWEEN, NEVER_SPELLED, badInTiles, builtInBeat, builtWithSpare, plainlyBuilt, chainTry, keptStarts, spellingTries, wrongStart, wrongWith, wrongWithLine, wrongWithTry } from './kind-words.mjs';
 import { rowsNow, rowsOf, unreadRows } from './rows.mjs';
 import { allTrays, spareTiles, unreadTrays } from './trays.mjs';
 import { writtenUses } from './uses.mjs';
@@ -209,29 +209,49 @@ for (const p of patterns) {
     }
   }
 
-  // The word changes, and then its ending goes on: hop, hopp, hopping. A word with a spare letter does not change: jump, jumping.
+  // The word changes, and then its ending goes on: hop, hopp, hopping. Some words do not change: jump, jumping.
   const twoMoveWords = Object.entries(p.twoMoves?.words ?? {});
+  const stays = ({ from, between = from }) => from === between;
+  const putsOneIn = ({ from, between = from }) => from !== between && between.length >= from.length;
+  // Where a letter goes in for some words, a tile that is there only when it is right gives the answer away.
+  const needsSpare = twoMoveWords.some(([, one]) => putsOneIn(one));
   if (p.twoMoves) {
-    const { shown, endings } = p.twoMoves;
-    const stay = twoMoveWords.filter(([, { spare }]) => spare).length;
-    expect(stay >= 2 && twoMoveWords.length - stay >= 2, `${p.id}: words made in two moves need two that change and two that do not, or the letter is always right`);
-    expect(shown && p.twoMoves.words[shown.word]?.spare && p.twoMoves.words[shown.word].from === shown.from && shown.put?.trim() && !shown.away && endings.includes(shown.word.slice(shown.from.length)), `${p.id}: the lesson needs to show one of its words that does not change`);
+    const { shown, makes = p.teaching?.makes ?? [] } = p.twoMoves;
+    const stay = twoMoveWords.filter(([, one]) => stays(one)).length;
+    expect(stay >= 2 && twoMoveWords.length - stay >= 2, `${p.id}: words made in two moves need two that change and two that do not, or the change is always right`);
+    // Endings offered only with words that change would tell which words change.
+    const sets = Map.groupBy(twoMoveWords, ([, { endings = p.twoMoves.endings }]) => endings.join(' or '));
+    for (const [offered, those] of sets) expect(new Set(those.map(([, one]) => stays(one))).size === 2, `${p.id}: ${offered} is offered only with words that ${stays(those[0][1]) ? 'stay the same' : 'change'}, which gives the answer away`);
+    expect(shown && p.twoMoves.words[shown.word]?.from === shown.from && shown.put?.trim() && !shown.away, `${p.id}: the lesson needs to show one more of its words, with a line`);
+    const inLesson = [...makes, ...(shown ? [shown] : [])].flatMap(({ word, from }) => (p.twoMoves.words[word] && p.twoMoves.words[word].from === from ? [p.twoMoves.words[word]] : []));
+    expect(inLesson.some(stays) && inLesson.some((one) => !stays(one)), `${p.id}: the lesson needs to make a word that changes and one that does not`);
   }
-  for (const [word, { from, between = from, spare }] of twoMoveWords) {
-    const { endings, first, stays } = p.twoMoves;
+  // The word book and the rows of words go by the lesson's own list.
+  const makes = p.twoMoves?.makes;
+  expect(!makes || (makes.map(({ word }) => word).join() === p.teaching?.makes.map(({ word }) => word).join()
+    && makes.every(({ word, from, put }) => put?.trim() && p.twoMoves.words[word]?.from === from)), `${p.id}: the lesson makes other words in two moves than in one`);
+  for (const [word, one] of twoMoveWords) {
+    const { takes } = p.twoMoves;
+    const { from, between = from, spare, first = p.twoMoves.first, endings = p.twoMoves.endings } = one;
     const letter = spare ?? [...between].find((one, at) => one !== from[at]);
     expect(hasParts(word) && hasParts(from), `${p.id}: ${word} or ${from} has no parts`);
     expect(known(word), `${p.id}: ${word} needs a spelling that is not taught yet`);
-    if (spare) expect(between === from && stays?.trim() && !p.words.includes(word), `${p.id}: ${word} does not change, so it needs a line that says why, nothing in between, and to be no word of the pattern`);
-    else {
-      expect(p.words.includes(word) && first?.trim(), `${p.id}: ${word} is not one of its words, or no line says what to do first`);
-      expect(letter && between.length >= from.length && changes(from, between) === 1, `${p.id}: ${from} to ${between} is not one letter put in or swapped`);
+    if (between === from) {
+      expect(p.twoMoves.stays?.trim(), `${p.id}: ${word} does not change, so it needs a line that says why`);
     }
+    else {
+      expect(first?.trim(), `${p.id}: no line says what to do first for ${word}`);
+      expect(changes(from, between) === 1 && (between.length >= from.length || takes), `${p.id}: ${from} to ${between} is not one letter put in or swapped, or taken off where the lesson takes`);
+    }
+    expect(Boolean(spare) === (needsSpare && !putsOneIn(one)), `${p.id}: ${word} needs a letter it could do without where other words take one in, and none anywhere else`);
     expect(word.startsWith(between) && endings.includes(word.slice(between.length)), `${p.id}: ${between} and an ending on offer do not make ${word}`);
+    expect(!(endings.includes('s') && endings.includes('es')) || p.twoMoves.whyEnding?.[word.slice(between.length)]?.trim(), `${p.id}: ${word} can end in s or es, which sound the same, so a line has to say why`);
     expect(endings.length > 1 && !endings.includes(letter), `${p.id}: ${word} needs a wrong ending, and no ending that is its letter`);
-    expect(!wrongWith(between), `${p.id}: ${word} shows ${between} on the way (${wrongWith(between)})`);
+    // By ear too: what is left of *hike* reads as a name to call someone.
+    const onTheWay = (NEVER_BETWEEN.includes(between) ? 'about a religion' : undefined) ?? wrongWith(between) ?? wrongWithTry(between, (one) => one in words);
+    expect(!onTheWay, `${p.id}: ${word} shows ${between} on the way (${onTheWay})`);
     // The tiles lie in any order. What stands in the finished word is there anyway, as the "gin" of *hugging*.
-    const read = anyOrder([letter, ...endings]).map((row) => badInTiles('', '', row)).find((made) => made && !word.includes(made));
+    const read = anyOrder([...(letter ? [letter] : []), ...endings]).map((row) => badInTiles('', '', row)).find((made) => made && !word.includes(made));
     expect(!read, `${p.id}: the tiles for ${word} can be read as ${read}`);
   }
 
@@ -275,7 +295,7 @@ for (const p of patterns) {
     expect(s.patternWords.length > 0, `${s.id}: does not use the pattern`);
     expect(right.every((word) => tricky.has(word) || known(word)), `${s.id}: has a word that cannot be read yet`);
     if (p.approval === 'approved' && s.approval === 'approved') expect(!right.some((word) => unread.has(word)), `${s.id}: is approved, but has a tricky word that is a draft`);
-    // Older lessons were read through by the owner before this was checked.
+    // Up to lesson 90, such words come from before their letters are taught in hundreds of places. A child only sees their pictures, or reads them with the voice.
     if (p.order > 90) for (const w of s.wrong) expect(tricky.has(w.to) || known(w.to), `${s.id}: wrong word ${w.to} cannot be read yet`);
     if (p.order > 90) for (const x of [...p.pairs.map((q) => q.other), ...(p.closeWords?.sets ?? []).flatMap((q) => q.others), ...p.chains.map((c) => c.start)]) expect(known(x), `${p.id}: ${x} beside it cannot be read yet`);
     expect(s.wrong.length === 3, `${s.id}: needs three wrong pictures`);
@@ -303,7 +323,9 @@ for (const p of patterns) {
 
 // Slang for drugs that is fine alone: a cooking pot, a puff of wind. Two of these heard in one lesson are not.
 const drugTogether = ['pot', 'puff', 'sniff', 'weed', 'joint', 'pusher'];
-for (const p of patterns.filter(({ order }) => order > 90)) {
+// Live with *puff* and *sniff* since before this was checked. The owner is asked before a live word changes. Take it out of here then.
+const ASKING_ABOUT = ['ff'];
+for (const p of patterns.filter(({ id }) => !ASKING_ABOUT.includes(id))) {
   const heard = new Set([...p.words, ...p.pairs.flatMap(({ word, other }) => [word, other]), ...(p.closeWords?.sets ?? []).flatMap(({ others }) => others), ...p.chains.flatMap(({ start, steps }) => [start, ...steps.map(({ word }) => word)])]);
   const both = drugTogether.filter((word) => heard.has(word));
   expect(both.length < 2, `${p.id}: ${both.join(' and ')} in one lesson together suggest drugs`);

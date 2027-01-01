@@ -82,7 +82,7 @@ export function scriptFor(pattern: Pattern, sentence: Sentence | undefined): Spe
     }),
     ...(twoMoves
       ? [
-          ...[twoMoves.first, ...(twoMoves.stays ? [twoMoves.stays] : []), ...(twoMoves.shown ? [twoMoves.shown.put] : [])].map(sayLine),
+          ...[...twoMoves.words.map(({ first }) => first), ...twoMoves.words.flatMap(({ whyEnding }) => whyEnding ?? []), ...(twoMoves.stays ? [twoMoves.stays] : []), ...(twoMoves.shown ? [twoMoves.shown.put] : []), ...(twoMoves.makes ?? []).map(({ put }) => put)].map(sayLine),
           ...twoMoves.words.flatMap(({ word }) => [about('chainAsk')(word), about('yes')(word)]),
           ...twoMoves.words.flatMap(({ from, word }) => [from, word]).flatMap(wordAndSounds),
         ]
@@ -132,7 +132,7 @@ function saidIn({ patterns, sentences, stories, pieces }: Content): Speech[] {
       ...sentence.trickyWords.flatMap(({ word }) => trickyAgain(word.text)),
     ]),
     ...stories.flatMap((story) => [
-      ...[story.title, ...story.pages.map(({ text }) => text), ...story.questions.map(({ ask }) => ask)].map(sayLine),
+      ...[story.title, ...(story.trueLine ? [story.trueLine] : []), ...story.pages.map(({ text }) => text), ...story.questions.map(({ ask }) => ask)].map(sayLine),
       ...wordsIn(story).flatMap((text) => wordAndSounds(spelled(text))),
       ...story.trickyWords.flatMap((text) => [sayLine(trickyWord(text).line), ...trickyAgain(text)]),
     ]),
@@ -183,8 +183,8 @@ const shared = (): Speech[] => [
   ...[
     ...Object.values(checkLines),
     ...(mixLines ? [mixLines.begin] : []),
-    // Nothing reads out the button "Read without pictures", so it has no recording.
-    ...Object.entries(storyLines).filter(([name, text]) => !['approval', 'withoutPictures'].includes(name) && !text.includes('{')).map(([, text]) => text),
+    // Nothing reads out the button "Read without pictures" or the label "True book", so they have no recording.
+    ...Object.entries(storyLines).filter(([name, text]) => !['approval', 'withoutPictures', 'trueBook'].includes(name) && !text.includes('{')).map(([, text]) => text),
     ...Object.values(sentenceLines),
     ...writingSays,
     ...Object.values(buildLines),

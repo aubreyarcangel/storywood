@@ -544,3 +544,61 @@ test('missing the questions brings back only patterns that show', async ({ page 
   const { patterns } = await recordOf(page)
   expect(Object.keys(patterns).filter((id) => patterns[id].wantsPractice)).toEqual(['a_e'])
 })
+
+test('a true book is told from a story before it is opened, when it opens, and on the shelf', async ({ page }) => {
+  const voice = await giveVoice(page)
+  await addChild(page, 'Ada')
+  await tap(page, 'Treehouse')
+  const cover = page.getByRole('button', { name: /What Can a Trunk Do/ })
+  await expect(cover.getByText('True book')).toBeVisible()
+  await expect(page.getByText('True book')).toHaveCount(1)
+  await expectReadable(page)
+  await cover.click()
+
+  await expect(page.getByText('True book')).toBeVisible()
+  await expect(page.getByText('All of this is true. Real elephants do it!')).toBeVisible()
+  await expect.poll(voice.spoken).toContain('All of this is true. Real elephants do it!')
+  await expect.poll(voice.spoken).toContain('This book has some new sounds. Find a grown-up to read it with! Or read by yourself.')
+  await expectReadable(page)
+  await tap(page, 'Read by myself')
+
+  const finished = page.getByRole('button', { name: 'I read it!' })
+  while (!(await finished.isVisible())) await tap(page, 'Next')
+  await finished.click()
+  for (const answer of ['sun', 'lake', 'elephant-trunk']) {
+    // Four made pictures, and no stand-in among them.
+    await expect(page.locator('.story-choice img')).toHaveCount(4)
+    await expectReadable(page)
+    await tap(page, answer)
+    await tap(page, 'Next')
+  }
+  for (let i = 1; i <= 10; i++) {
+    await expect(page.getByText(`${i} of 10`)).toBeVisible()
+    await expect(page.getByRole('img')).toHaveJSProperty('tagName', 'IMG')
+    await expectReadable(page)
+    await tap(page, 'Next')
+  }
+  await tap(page, 'To the treehouse')
+  const read = page.locator('.shelf-book.is-read')
+  await expect(read.getByText('True book')).toBeVisible()
+  const [book, title, picture, label] = await Promise.all(['', '.shelf-title', '.shelf-cover', '.true-mark'].map((part) => (part ? read.locator(part) : read).boundingBox()))
+  expect(title!.y + title!.height).toBeLessThanOrEqual(book!.y + book!.height)
+  // The animal's face is in the upper part of its picture.
+  expect(label!.y).toBeGreaterThan(picture!.y + picture!.height * 0.6)
+  await expectReadable(page)
+})
+
+test('on the smallest phone, the cover of a true book holds all it says, and the book opens at its top', async ({ page }) => {
+  await giveVoice(page)
+  await page.setViewportSize({ width: 320, height: 568 })
+  await addChild(page, 'Ada')
+  await tap(page, 'Treehouse')
+  const cover = page.getByRole('button', { name: /What Can a Trunk Do/ })
+  await cover.scrollIntoViewIfNeeded()
+  const [book, note] = await Promise.all([cover.boundingBox(), cover.getByText('With a grown-up').boundingBox()])
+  expect(note!.y + note!.height).toBeLessThanOrEqual(book!.y + book!.height)
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0)
+  await cover.click()
+  await expect(page.getByText('True book')).toBeInViewport({ ratio: 1 })
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+})

@@ -73,12 +73,19 @@ Everything a child reads or hears about words and sentences. `node content/check
   listed under `splitting` are, and the beats are the same two sides. The second beat stands after a gap, so the check reads it by itself too as it grows,
   and tries the spare letters in each half alone. A word whose second half shows something unkind on the way goes under `whole` and is asked for in one piece.
   `ruleUnsaid` lists the lessons whose rule only says to look for a beat, so it is not repeated after a wrong letter. Until the file is `approved`, the live site asks for the whole word.
+- `soundAlikes` in a pattern is for words that sound the same, such as *sea* and *see*, and takes the place of the pairs and the chains. `begin` is said before the first
+  sentence and `hint` after a second miss. `pairs` has two words each, in the order a child meets them, five pairs in the first sitting. Each word has what the voice says
+  of it (`means`) and a `sentence` that only it fits, with the word in it exactly once. Each word also needs a picture in `src/activities/pattern/soundAlikes/`.
 - `twoMoves` in a pattern has its own `approval`. While it is `approved`, it takes the place of the chains in word building and in the later checks, and until then the
   live site has the chains. Each word has the word before it (`from`). One that changes before its ending goes on has what stands on the board in
   between (`between`): *hop*, *hopp*, *hopping*. A child sees `between` and never hears it, so read each one: is it kind? One that does not change, such as *jump* to *jumping*,
-  has the letter it does not need (`spare`) instead, so that a child has to decide. Each sitting has two of each kind, and each later check one, so there must be two or more of each. `shown` is one that does not change, made in the lesson after the others. `endings` are the tiles beside the letter.
+  has the letter it does not need (`spare`) instead, so that a child has to decide. Each sitting has two of each kind, and each later check one, so there must be two or more of each. `shown` is one more word made in the lesson after the others, of the kind they leave out. `endings` are the tiles beside the letter.
   `first` is said to a child who tries an ending too soon, and `stays` to one who puts the letter on a word that does not change. The change may put a letter in or swap one.
-  Taking a letter away, as in *hope* to *hoping*, is not built yet, and the check stops it.
+  To take a letter off, as in *hope*, *hop*, *hoping*, write `"takes": true`. Then every letter on the board is loose, a word that does not change has no `spare`,
+  and `stays` answers any letter taken off it. Where other words of the lesson take a letter in, as *run* does beside *bake*, every word that takes none has a `spare`, those that lose one too.
+  A word can have its own `first` and `endings`, where the lesson's do not fit it. Where both s and es are on offer, they sound the same, so
+  `whyEnding` has a line for each right ending, said after the other one. `makes` holds the lesson's own words in two moves, where the lines in `teaching.makes` tell of one move. Keep both: the live site
+  has those in `teaching` until this is `approved`.
 - `squeezing` in a pattern has its own `approval`. Until it and `lesson-lines.json` are `approved`, the live site makes these words with tiles, as `chains` and `makes` say.
   `words` gives each word with the two it is made from (*isn't*, `is not`). Letters of the second word come out, where the little mark is. Two
   that come out together share a tile: *will* without its w is an unkind word. `asks` says what to drag out of each second word. *Can't* takes letters from
@@ -104,6 +111,10 @@ use one for both.
 ## Stories
 
 `stories/<id>.json` holds a story, and `stories/lines.json` holds everything else the story activity says.
+
+**A true book** is a story file with a `trueLine`, which the child is told before reading it, and which turns its cover blue. Every page also lists its `facts`: the source, from
+`sources`, and the words there that the page rests on. `stories.test.ts` fails on a page without one. Only people read these. Write one from what the sources say, keep it to animals, and
+leave out hunting, eating other animals, danger and people.
 
 **Every story and sentence fits `docs/what-storywood-is.md`**: its words, questions, wrong answers and pictures. A plot can still pull a child along,
 with a happy puzzle, a surprise or a joke.
