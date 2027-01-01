@@ -1,0 +1,744 @@
+{
+  "id": "ci_ti",
+  "approval": "approved",
+  "order": 97,
+  "grade": "2",
+  "label": "ci ti",
+  "spokenName": "c, i and t, i, as in special and patient.",
+  "clearing": "long-words",
+  "example": "special",
+  "graphemes": [
+    "ci",
+    "ti"
+  ],
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "When another vowel comes after c, i, they can say shh: special, glacier.",
+      "So can t, i: patient.",
+      "You know t, i, o, n says shun. So does c, i, a, n: musician, magician."
+    ],
+    "words": [
+      "special",
+      "musician",
+      "patient"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "social",
+        "letters": "ci",
+        "put": "Drag c and i into the gap."
+      },
+      {
+        "word": "patient",
+        "letters": "ti",
+        "put": "Drag t and i into the gap."
+      }
+    ],
+    "hint": "Before another vowel, c, i can say shh. So can t, i.",
+    "why": {
+      "musician": "It has c and i together, and they say shh.",
+      "musical": "Its c says kuh. There is no shh.",
+      "special": "It has c and i together, and they say shh.",
+      "spelling": "It has no c and i together. There is no shh.",
+      "patient": "It has t and i together, and they say shh.",
+      "painted": "It has no t and i together. There is no shh.",
+      "social": "It has c and i together, and they say shh.",
+      "sofa": "It has an f, and f says fff. There is no shh."
+    },
+    "breakers": null
+  },
+  "splitting": {
+    "approval": "approved",
+    "groups": [
+      {
+        "hint": "Split before the part that starts with shh.",
+        "words": [
+          "special",
+          "social",
+          "glacier",
+          "patient"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    "sh"
+  ],
+  "words": [
+    "special",
+    "specially",
+    "social",
+    "musician",
+    "musicians",
+    "magician",
+    "electrician",
+    "glacier",
+    "glaciers",
+    "patient",
+    "patiently",
+    "initial"
+  ],
+  "pairs": [
+    {
+      "word": "musician",
+      "other": "musical"
+    },
+    {
+      "word": "special",
+      "other": "spelling"
+    },
+    {
+      "word": "patient",
+      "other": "painted"
+    },
+    {
+      "word": "social",
+      "other": "sofa"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "special",
+        "others": [
+          "spelling",
+          "speck"
+        ]
+      },
+      {
+        "word": "musician",
+        "others": [
+          "musical",
+          "music"
+        ]
+      },
+      {
+        "word": "patient",
+        "others": [
+          "painted",
+          "painter"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "music",
+      "steps": [
+        {
+          "word": "musician",
+          "decoy": "ed"
+        }
+      ]
+    },
+    {
+      "start": "magic",
+      "steps": [
+        {
+          "word": "magician",
+          "decoy": "ed"
+        }
+      ]
+    },
+    {
+      "start": "special",
+      "steps": [
+        {
+          "word": "specially",
+          "decoy": "ay"
+        }
+      ]
+    },
+    {
+      "start": "patient",
+      "steps": [
+        {
+          "word": "patiently",
+          "decoy": "ay"
+        }
+      ]
+    },
+    {
+      "start": "musician",
+      "steps": [
+        {
+          "word": "musicians",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "social",
+      "tiles": [
+        "i",
+        "s",
+        "c",
+        "l",
+        "a",
+        "m",
+        "o"
+      ]
+    },
+    {
+      "word": "glaciers",
+      "tiles": [
+        "s",
+        "i",
+        "l",
+        "c",
+        "a",
+        "e",
+        "g",
+        "m",
+        "r"
+      ]
+    },
+    {
+      "word": "initial",
+      "tiles": [
+        "i",
+        "a",
+        "t",
+        "i",
+        "i",
+        "n",
+        "l",
+        "m"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ci_ti-1",
+      "approval": "approved",
+      "text": "The musician has a red umbrella.",
+      "pattern": "ci_ti",
+      "patternWords": [
+        "musician"
+      ],
+      "needs": [
+        "short-vowels",
+        "rabbit",
+        "tiger",
+        "beats",
+        "ci_ti"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "musician-has-red-umbrella"
+      },
+      "wrong": [
+        {
+          "from": "musician",
+          "to": "farmer",
+          "picture": {
+            "kind": "drawn",
+            "id": "farmer-has-red-umbrella"
+          }
+        },
+        {
+          "from": "red",
+          "to": "blue",
+          "picture": {
+            "kind": "drawn",
+            "id": "musician-has-blue-umbrella"
+          }
+        },
+        {
+          "from": "umbrella",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "musician-has-red-kite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ci_ti-2",
+      "approval": "approved",
+      "text": "The magician has a white dove.",
+      "pattern": "ci_ti",
+      "patternWords": [
+        "magician"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "wh",
+        "soft_g",
+        "tiger",
+        "o_u",
+        "ve",
+        "beats",
+        "ci_ti"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "magician-has-white-dove"
+      },
+      "wrong": [
+        {
+          "from": "magician",
+          "to": "baker",
+          "picture": {
+            "kind": "drawn",
+            "id": "baker-has-white-dove"
+          }
+        },
+        {
+          "from": "white",
+          "to": "gray",
+          "picture": {
+            "kind": "drawn",
+            "id": "magician-has-gray-dove"
+          }
+        },
+        {
+          "from": "dove",
+          "to": "kitten",
+          "picture": {
+            "kind": "drawn",
+            "id": "magician-has-white-kitten"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ci_ti-3",
+      "approval": "approved",
+      "text": "The magician and the frog play a game.",
+      "pattern": "ci_ti",
+      "patternWords": [
+        "magician"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "ai",
+        "soft_g",
+        "tiger",
+        "beats",
+        "ci_ti"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "magician-and-frog-play-game"
+      },
+      "wrong": [
+        {
+          "from": "magician",
+          "to": "painter",
+          "picture": {
+            "kind": "drawn",
+            "id": "painter-and-frog-play-game"
+          }
+        },
+        {
+          "from": "frog",
+          "to": "crab",
+          "picture": {
+            "kind": "drawn",
+            "id": "magician-and-crab-play-game"
+          }
+        },
+        {
+          "from": "game",
+          "to": "drum",
+          "picture": {
+            "kind": "drawn",
+            "id": "magician-and-frog-play-drum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ci_ti-4",
+      "approval": "approved",
+      "text": "The electrician can fix the lamp.",
+      "pattern": "ci_ti",
+      "patternWords": [
+        "electrician"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "end-blends",
+        "tiger",
+        "beats",
+        "ci_ti"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "electrician-can-fix-lamp"
+      },
+      "wrong": [
+        {
+          "from": "electrician",
+          "to": "baker",
+          "picture": {
+            "kind": "drawn",
+            "id": "baker-can-fix-lamp"
+          }
+        },
+        {
+          "from": "fix",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "electrician-can-paint-lamp"
+          }
+        },
+        {
+          "from": "lamp",
+          "to": "clock",
+          "picture": {
+            "kind": "drawn",
+            "id": "electrician-can-fix-clock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ci_ti-5",
+      "approval": "approved",
+      "text": "The seal is on the glacier.",
+      "pattern": "ci_ti",
+      "patternWords": [
+        "glacier"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ea",
+        "er",
+        "tiger",
+        "ci_ti"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "seal-on-glacier"
+      },
+      "wrong": [
+        {
+          "from": "seal",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-on-glacier"
+          }
+        },
+        {
+          "from": "glacier",
+          "to": "beach",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-on-beach"
+          }
+        },
+        {
+          "from": "on",
+          "to": "behind",
+          "picture": {
+            "kind": "drawn",
+            "id": "seal-behind-glacier"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ci_ti-6",
+      "approval": "approved",
+      "text": "The magician is in the tent.",
+      "pattern": "ci_ti",
+      "patternWords": [
+        "magician"
+      ],
+      "needs": [
+        "short-vowels",
+        "end-blends",
+        "soft_g",
+        "tiger",
+        "beats",
+        "ci_ti"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "magician-in-tent"
+      },
+      "wrong": [
+        {
+          "from": "magician",
+          "to": "farmer",
+          "picture": {
+            "kind": "drawn",
+            "id": "farmer-in-tent"
+          }
+        },
+        {
+          "from": "tent",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "magician-in-barn"
+          }
+        },
+        {
+          "from": "in",
+          "to": "behind",
+          "picture": {
+            "kind": "drawn",
+            "id": "magician-behind-tent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ci_ti-7",
+      "approval": "approved",
+      "text": "The musicians are on the stage.",
+      "pattern": "ci_ti",
+      "patternWords": [
+        "musicians"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "s_end",
+        "soft_g",
+        "tiger",
+        "beats",
+        "ci_ti"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "musicians-on-stage"
+      },
+      "wrong": [
+        {
+          "from": "musicians",
+          "to": "drums",
+          "picture": {
+            "kind": "drawn",
+            "id": "drums-on-stage"
+          }
+        },
+        {
+          "from": "stage",
+          "to": "bus",
+          "picture": {
+            "kind": "drawn",
+            "id": "musicians-on-bus"
+          }
+        },
+        {
+          "from": "on",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "musicians-under-stage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ci_ti-8",
+      "approval": "approved",
+      "text": "The musician and the magician share a muffin.",
+      "pattern": "ci_ti",
+      "patternWords": [
+        "musician",
+        "magician"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "soft_g",
+        "rabbit",
+        "tiger",
+        "air",
+        "beats",
+        "ci_ti"
+      ],
+      "trickyWords": [
+        "the",
+        "and",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "musician-and-magician-share-muffin"
+      },
+      "wrong": [
+        {
+          "from": "musician",
+          "to": "painter",
+          "picture": {
+            "kind": "drawn",
+            "id": "painter-and-magician-share-muffin"
+          }
+        },
+        {
+          "from": "magician",
+          "to": "dancer",
+          "picture": {
+            "kind": "drawn",
+            "id": "musician-and-dancer-share-muffin"
+          }
+        },
+        {
+          "from": "muffin",
+          "to": "melon",
+          "picture": {
+            "kind": "drawn",
+            "id": "musician-and-magician-share-melon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ci_ti-9",
+      "approval": "approved",
+      "text": "The boat is by the glacier.",
+      "pattern": "ci_ti",
+      "patternWords": [
+        "glacier"
+      ],
+      "needs": [
+        "start-blends",
+        "oa",
+        "y_eye",
+        "er",
+        "tiger",
+        "ci_ti"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "boat-by-glacier"
+      },
+      "wrong": [
+        {
+          "from": "boat",
+          "to": "sled",
+          "picture": {
+            "kind": "drawn",
+            "id": "sled-by-glacier"
+          }
+        },
+        {
+          "from": "glacier",
+          "to": "barn",
+          "picture": {
+            "kind": "drawn",
+            "id": "boat-by-barn"
+          }
+        },
+        {
+          "from": "glacier",
+          "to": "tree",
+          "picture": {
+            "kind": "drawn",
+            "id": "boat-by-tree"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ci_ti-10",
+      "approval": "approved",
+      "text": "The electrician is on the ladder.",
+      "pattern": "ci_ti",
+      "patternWords": [
+        "electrician"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "er",
+        "rabbit",
+        "tiger",
+        "beats",
+        "ci_ti"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "electrician-on-ladder"
+      },
+      "wrong": [
+        {
+          "from": "electrician",
+          "to": "farmer",
+          "picture": {
+            "kind": "drawn",
+            "id": "farmer-on-ladder"
+          }
+        },
+        {
+          "from": "ladder",
+          "to": "roof",
+          "picture": {
+            "kind": "drawn",
+            "id": "electrician-on-roof"
+          }
+        },
+        {
+          "from": "on",
+          "to": "behind",
+          "picture": {
+            "kind": "drawn",
+            "id": "electrician-behind-ladder"
+          }
+        }
+      ]
+    }
+  ]
+}

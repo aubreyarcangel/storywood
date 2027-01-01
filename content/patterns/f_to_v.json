@@ -1,0 +1,707 @@
+{
+  "id": "f_to_v",
+  "approval": "approved",
+  "order": 94,
+  "grade": "2",
+  "label": "leaves",
+  "spokenName": "f turns to v, as in leaf and leaves.",
+  "clearing": "word-endings",
+  "example": "leaves",
+  "graphemes": [
+    "v +es"
+  ],
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "One leaf, two leaves. The f turns to v, and then we add e, s.",
+      "It works for a few words that end with f: wolf, wolves. shelf, shelves.",
+      "In wolf and wolves, the o sounds like the o, o in book."
+    ],
+    "words": [
+      "leaves",
+      "wolves",
+      "shelves"
+    ]
+  },
+  "ruleBreakers": [
+    "roofs"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "leaves",
+        "letters": "ves",
+        "put": "The f turns into v. Drag v, e, s to the end."
+      },
+      {
+        "word": "wolves",
+        "letters": "ves",
+        "put": "The f turns into v. Drag v, e, s to the end."
+      }
+    ],
+    "hint": "Change the f to v, and add e, s.",
+    "why": {
+      "leaves": "The f changed to v, and e, s is added.",
+      "leaf": "It still has its f. It means just one.",
+      "wolves": "The f changed to v, and e, s is added.",
+      "wolf": "It still has its f. It means just one.",
+      "shelves": "The f changed to v, and e, s is added.",
+      "shelf": "It still has its f. It means just one.",
+      "scarves": "The f changed to v, and e, s is added.",
+      "scarf": "It still has its f. It means just one."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In roofs, the f stays, and we just add s. Tap it to hear it.",
+      "words": {
+        "roofs": [
+          "f"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "z"
+  ],
+  "words": [
+    "leaves",
+    "wolves",
+    "shelves",
+    "bookshelves",
+    "loaves",
+    "scarves",
+    "themselves",
+    "ourselves"
+  ],
+  "pairs": [
+    {
+      "word": "leaves",
+      "other": "leaf"
+    },
+    {
+      "word": "wolves",
+      "other": "wolf"
+    },
+    {
+      "word": "shelves",
+      "other": "shelf"
+    },
+    {
+      "word": "scarves",
+      "other": "scarf"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "leaves",
+        "others": [
+          "leaf",
+          "lean"
+        ]
+      },
+      {
+        "word": "loaves",
+        "others": [
+          "loaf",
+          "loads"
+        ]
+      },
+      {
+        "word": "shelves",
+        "others": [
+          "shelf",
+          "shells"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "leaf",
+      "steps": [
+        {
+          "word": "leaves",
+          "decoy": "mes"
+        }
+      ]
+    },
+    {
+      "start": "loaf",
+      "steps": [
+        {
+          "word": "loaves",
+          "decoy": "mes"
+        }
+      ]
+    },
+    {
+      "start": "shelf",
+      "steps": [
+        {
+          "word": "shelves",
+          "decoy": "mes"
+        }
+      ]
+    },
+    {
+      "start": "scarf",
+      "steps": [
+        {
+          "word": "scarves",
+          "decoy": "mes"
+        }
+      ]
+    },
+    {
+      "start": "wolf",
+      "steps": [
+        {
+          "word": "wolves",
+          "decoy": "mes"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "shelves",
+      "tiles": [
+        "e",
+        "s",
+        "e",
+        "h",
+        "n",
+        "s",
+        "l",
+        "v"
+      ]
+    },
+    {
+      "word": "themselves",
+      "tiles": [
+        "z",
+        "e",
+        "s",
+        "t",
+        "e",
+        "h",
+        "s",
+        "v",
+        "m",
+        "e",
+        "l"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "f_to_v-1",
+      "approval": "approved",
+      "text": "The leaves are in the basket.",
+      "pattern": "f_to_v",
+      "patternWords": [
+        "leaves"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ea",
+        "rabbit",
+        "f_to_v"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "leaves-in-basket"
+      },
+      "wrong": [
+        {
+          "from": "leaves",
+          "to": "seeds",
+          "picture": {
+            "kind": "drawn",
+            "id": "seeds-in-basket"
+          }
+        },
+        {
+          "from": "basket",
+          "to": "bag",
+          "picture": {
+            "kind": "drawn",
+            "id": "leaves-in-bag"
+          }
+        },
+        {
+          "from": "leaves",
+          "to": "shells",
+          "picture": {
+            "kind": "drawn",
+            "id": "shells-in-basket"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f_to_v-2",
+      "approval": "approved",
+      "text": "The books are on the shelves.",
+      "pattern": "f_to_v",
+      "patternWords": [
+        "shelves"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "s_end",
+        "oobook",
+        "f_to_v"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "books-on-shelves"
+      },
+      "wrong": [
+        {
+          "from": "books",
+          "to": "cups",
+          "picture": {
+            "kind": "drawn",
+            "id": "cups-on-shelves"
+          }
+        },
+        {
+          "from": "shelves",
+          "to": "stairs",
+          "picture": {
+            "kind": "drawn",
+            "id": "books-on-stairs"
+          }
+        },
+        {
+          "from": "on",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "books-under-shelves"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f_to_v-3",
+      "approval": "approved",
+      "text": "Two wolves play in the snow.",
+      "pattern": "f_to_v",
+      "patternWords": [
+        "wolves"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ai",
+        "ow",
+        "f_to_v"
+      ],
+      "trickyWords": [
+        "two",
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "two-wolves-play-in-snow"
+      },
+      "wrong": [
+        {
+          "from": "two",
+          "to": "four",
+          "picture": {
+            "kind": "drawn",
+            "id": "four-wolves-play-in-snow"
+          }
+        },
+        {
+          "from": "wolves",
+          "to": "cats",
+          "picture": {
+            "kind": "drawn",
+            "id": "two-cats-play-in-snow"
+          }
+        },
+        {
+          "from": "snow",
+          "to": "sand",
+          "picture": {
+            "kind": "drawn",
+            "id": "two-wolves-play-in-sand"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f_to_v-4",
+      "approval": "approved",
+      "text": "The baker has three loaves.",
+      "pattern": "f_to_v",
+      "patternWords": [
+        "loaves"
+      ],
+      "needs": [
+        "th",
+        "start-blends",
+        "ee",
+        "oa",
+        "er_est",
+        "er_who",
+        "f_to_v"
+      ],
+      "trickyWords": [
+        "the",
+        "has"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "baker-has-three-loaves"
+      },
+      "wrong": [
+        {
+          "from": "baker",
+          "to": "farmer",
+          "picture": {
+            "kind": "drawn",
+            "id": "farmer-has-three-loaves"
+          }
+        },
+        {
+          "from": "three",
+          "to": "six",
+          "picture": {
+            "kind": "drawn",
+            "id": "baker-has-six-loaves"
+          }
+        },
+        {
+          "from": "loaves",
+          "to": "cupcakes",
+          "picture": {
+            "kind": "drawn",
+            "id": "baker-has-three-cupcakes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f_to_v-5",
+      "approval": "approved",
+      "text": "The sheep have blue scarves.",
+      "pattern": "f_to_v",
+      "patternWords": [
+        "scarves"
+      ],
+      "needs": [
+        "short-a",
+        "sh",
+        "start-blends",
+        "ee",
+        "ar",
+        "ew",
+        "ve",
+        "f_to_v"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sheep-have-blue-scarves"
+      },
+      "wrong": [
+        {
+          "from": "sheep",
+          "to": "pigs",
+          "picture": {
+            "kind": "drawn",
+            "id": "pigs-have-blue-scarves"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-have-red-scarves"
+          }
+        },
+        {
+          "from": "scarves",
+          "to": "socks",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-have-blue-socks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f_to_v-6",
+      "approval": "approved",
+      "text": "The shelves are by the door.",
+      "pattern": "f_to_v",
+      "patternWords": [
+        "shelves"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "y_eye",
+        "our_or",
+        "f_to_v"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "shelves-by-door"
+      },
+      "wrong": [
+        {
+          "from": "shelves",
+          "to": "boots",
+          "picture": {
+            "kind": "drawn",
+            "id": "boots-by-door"
+          }
+        },
+        {
+          "from": "door",
+          "to": "couch",
+          "picture": {
+            "kind": "drawn",
+            "id": "shelves-by-couch"
+          }
+        },
+        {
+          "from": "shelves",
+          "to": "kittens",
+          "picture": {
+            "kind": "drawn",
+            "id": "kittens-by-door"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f_to_v-7",
+      "approval": "approved",
+      "text": "The yellow leaves are on the path.",
+      "pattern": "f_to_v",
+      "patternWords": [
+        "leaves"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "th",
+        "ea",
+        "ow",
+        "rabbit",
+        "f_to_v"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "yellow-leaves-on-path"
+      },
+      "wrong": [
+        {
+          "from": "yellow",
+          "to": "red",
+          "picture": {
+            "kind": "drawn",
+            "id": "red-leaves-on-path"
+          }
+        },
+        {
+          "from": "leaves",
+          "to": "boots",
+          "picture": {
+            "kind": "drawn",
+            "id": "yellow-boots-on-path"
+          }
+        },
+        {
+          "from": "path",
+          "to": "slide",
+          "picture": {
+            "kind": "drawn",
+            "id": "yellow-leaves-on-slide"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f_to_v-8",
+      "approval": "approved",
+      "text": "The wolves paint the shelves.",
+      "pattern": "f_to_v",
+      "patternWords": [
+        "wolves",
+        "shelves"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "end-blends",
+        "ai",
+        "f_to_v"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "wolves-paint-shelves"
+      },
+      "wrong": [
+        {
+          "from": "wolves",
+          "to": "cows",
+          "picture": {
+            "kind": "drawn",
+            "id": "cows-paint-shelves"
+          }
+        },
+        {
+          "from": "paint",
+          "to": "wash",
+          "picture": {
+            "kind": "drawn",
+            "id": "wolves-wash-shelves"
+          }
+        },
+        {
+          "from": "shelves",
+          "to": "stairs",
+          "picture": {
+            "kind": "drawn",
+            "id": "wolves-paint-stairs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f_to_v-9",
+      "approval": "approved",
+      "text": "The loaves are in the oven.",
+      "pattern": "f_to_v",
+      "patternWords": [
+        "loaves"
+      ],
+      "needs": [
+        "short-vowels",
+        "oa",
+        "tiger",
+        "o_u",
+        "f_to_v"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "loaves-in-oven"
+      },
+      "wrong": [
+        {
+          "from": "loaves",
+          "to": "muffins",
+          "picture": {
+            "kind": "drawn",
+            "id": "muffins-in-oven"
+          }
+        },
+        {
+          "from": "oven",
+          "to": "basket",
+          "picture": {
+            "kind": "drawn",
+            "id": "loaves-in-basket"
+          }
+        },
+        {
+          "from": "loaves",
+          "to": "pies",
+          "picture": {
+            "kind": "drawn",
+            "id": "pies-in-oven"
+          }
+        }
+      ]
+    },
+    {
+      "id": "f_to_v-10",
+      "approval": "approved",
+      "text": "The leaves float in the pond.",
+      "pattern": "f_to_v",
+      "patternWords": [
+        "leaves"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "end-blends",
+        "ea",
+        "oa",
+        "f_to_v"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "leaves-float-in-pond"
+      },
+      "wrong": [
+        {
+          "from": "leaves",
+          "to": "boats",
+          "picture": {
+            "kind": "drawn",
+            "id": "boats-float-in-pond"
+          }
+        },
+        {
+          "from": "pond",
+          "to": "tub",
+          "picture": {
+            "kind": "drawn",
+            "id": "leaves-float-in-tub"
+          }
+        },
+        {
+          "from": "leaves",
+          "to": "apples",
+          "picture": {
+            "kind": "drawn",
+            "id": "apples-float-in-pond"
+          }
+        }
+      ]
+    }
+  ]
+}

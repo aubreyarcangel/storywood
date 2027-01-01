@@ -1,0 +1,691 @@
+{
+  "id": "ch_sh",
+  "approval": "approved",
+  "order": 101,
+  "grade": "2",
+  "label": "chef",
+  "spokenName": "c and h, as in chef.",
+  "clearing": "two-letters-one-sound",
+  "example": "chef",
+  "graphemes": [
+    "ch",
+    "che"
+  ],
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "You know c and h can say ch, as in chip, and kuh, as in school.",
+      "In a few words they say shh: chef, machine.",
+      "Try ch first. If that does not make a word, try kuh, and then shh."
+    ],
+    "words": [
+      "chef",
+      "machine",
+      "parachute"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "chef",
+        "letters": "ch",
+        "put": "Drag c and h to the front."
+      },
+      {
+        "word": "machine",
+        "letters": "ch",
+        "put": "Drag c and h into the gap."
+      }
+    ],
+    "hint": "In a few words, c and h say shh.",
+    "why": {
+      "chef": "Its c and h say shh.",
+      "chess": "Its c and h say ch.",
+      "machine": "Its c and h say shh.",
+      "marching": "Its c and h say ch.",
+      "parachute": "It has c and h together, and they say shh.",
+      "parakeet": "It has no c and h. There is no shh.",
+      "mustache": "It has c and h together, and they say shh.",
+      "mustard": "It has no c and h. There is no shh."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "sh"
+  ],
+  "words": [
+    "chef",
+    "chefs",
+    "machine",
+    "machines",
+    "parachute",
+    "parachutes",
+    "mustache",
+    "mustaches",
+    "pistachio",
+    "pistachios"
+  ],
+  "pairs": [
+    {
+      "word": "chef",
+      "other": "chess"
+    },
+    {
+      "word": "machine",
+      "other": "marching"
+    },
+    {
+      "word": "parachute",
+      "other": "parakeet"
+    },
+    {
+      "word": "mustache",
+      "other": "mustard"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "chef",
+        "others": [
+          "chess",
+          "chest"
+        ]
+      },
+      {
+        "word": "machine",
+        "others": [
+          "marching",
+          "making"
+        ]
+      },
+      {
+        "word": "mustache",
+        "others": [
+          "mustard",
+          "must"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "chef",
+      "steps": [
+        {
+          "word": "chefs",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "machine",
+      "steps": [
+        {
+          "word": "machines",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "parachute",
+      "steps": [
+        {
+          "word": "parachutes",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "mustache",
+      "steps": [
+        {
+          "word": "mustaches",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "chef",
+      "tiles": [
+        "h",
+        "e",
+        "b",
+        "c",
+        "f"
+      ]
+    },
+    {
+      "word": "chefs",
+      "tiles": [
+        "s",
+        "g",
+        "f",
+        "c",
+        "h",
+        "e"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "ch_sh-1",
+      "approval": "approved",
+      "text": "The chef made a big pizza.",
+      "pattern": "ch_sh",
+      "patternWords": [
+        "chef"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "rabbit",
+        "i_ee",
+        "ch_sh"
+      ],
+      "trickyWords": [
+        "the",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "chef-made-big-pizza"
+      },
+      "wrong": [
+        {
+          "from": "chef",
+          "to": "doctor",
+          "picture": {
+            "kind": "drawn",
+            "id": "doctor-made-big-pizza"
+          }
+        },
+        {
+          "from": "big",
+          "to": "small",
+          "picture": {
+            "kind": "drawn",
+            "id": "chef-made-small-pizza"
+          }
+        },
+        {
+          "from": "pizza",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "chef-made-big-cake"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_sh-2",
+      "approval": "approved",
+      "text": "The machine makes bubbles.",
+      "pattern": "ch_sh",
+      "patternWords": [
+        "machine"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "s_end",
+        "rabbit",
+        "le",
+        "ch_sh"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "machine-makes-bubbles"
+      },
+      "wrong": [
+        {
+          "from": "machine",
+          "to": "whale",
+          "picture": {
+            "kind": "drawn",
+            "id": "whale-makes-bubbles"
+          }
+        },
+        {
+          "from": "bubbles",
+          "to": "toast",
+          "picture": {
+            "kind": "drawn",
+            "id": "machine-makes-toast"
+          }
+        },
+        {
+          "from": "machine",
+          "to": "mouse",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-makes-bubbles"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_sh-3",
+      "approval": "approved",
+      "text": "The cow has a blue parachute.",
+      "pattern": "ch_sh",
+      "patternWords": [
+        "parachute"
+      ],
+      "needs": [
+        "short-a",
+        "ou",
+        "u_e",
+        "start-blends",
+        "ew",
+        "beats",
+        "ch_sh"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cow-has-blue-parachute"
+      },
+      "wrong": [
+        {
+          "from": "cow",
+          "to": "pig",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-blue-parachute"
+          }
+        },
+        {
+          "from": "blue",
+          "to": "red",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-has-red-parachute"
+          }
+        },
+        {
+          "from": "parachute",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-has-blue-kite"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_sh-4",
+      "approval": "approved",
+      "text": "The pig has a mustache.",
+      "pattern": "ch_sh",
+      "patternWords": [
+        "mustache"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "rabbit",
+        "ch_sh"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-has-mustache"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-has-mustache"
+          }
+        },
+        {
+          "from": "mustache",
+          "to": "scarf",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-scarf"
+          }
+        },
+        {
+          "from": "mustache",
+          "to": "backpack",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-backpack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_sh-5",
+      "approval": "approved",
+      "text": "The chef can stir the pudding.",
+      "pattern": "ch_sh",
+      "patternWords": [
+        "chef"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ng",
+        "start-blends",
+        "er",
+        "rabbit",
+        "u_uu",
+        "ch_sh"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "chef-can-stir-pudding"
+      },
+      "wrong": [
+        {
+          "from": "chef",
+          "to": "farmer",
+          "picture": {
+            "kind": "drawn",
+            "id": "farmer-can-stir-pudding"
+          }
+        },
+        {
+          "from": "stir",
+          "to": "smell",
+          "picture": {
+            "kind": "drawn",
+            "id": "chef-can-smell-pudding"
+          }
+        },
+        {
+          "from": "pudding",
+          "to": "salad",
+          "picture": {
+            "kind": "drawn",
+            "id": "chef-can-stir-salad"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_sh-6",
+      "approval": "approved",
+      "text": "The parachute is on the grass.",
+      "pattern": "ch_sh",
+      "patternWords": [
+        "parachute"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "u_e",
+        "start-blends",
+        "ff",
+        "beats",
+        "ch_sh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "parachute-on-grass"
+      },
+      "wrong": [
+        {
+          "from": "parachute",
+          "to": "kite",
+          "picture": {
+            "kind": "drawn",
+            "id": "kite-on-grass"
+          }
+        },
+        {
+          "from": "grass",
+          "to": "road",
+          "picture": {
+            "kind": "drawn",
+            "id": "parachute-on-road"
+          }
+        },
+        {
+          "from": "parachute",
+          "to": "ball",
+          "picture": {
+            "kind": "drawn",
+            "id": "ball-on-grass"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_sh-7",
+      "approval": "approved",
+      "text": "The robot can fix the machine.",
+      "pattern": "ch_sh",
+      "patternWords": [
+        "machine"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "tiger",
+        "ch_sh"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "robot-can-fix-machine"
+      },
+      "wrong": [
+        {
+          "from": "robot",
+          "to": "rabbit",
+          "picture": {
+            "kind": "drawn",
+            "id": "rabbit-can-fix-machine"
+          }
+        },
+        {
+          "from": "fix",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-can-paint-machine"
+          }
+        },
+        {
+          "from": "machine",
+          "to": "fence",
+          "picture": {
+            "kind": "drawn",
+            "id": "robot-can-fix-fence"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_sh-8",
+      "approval": "approved",
+      "text": "The chefs are in the kitchen.",
+      "pattern": "ch_sh",
+      "patternWords": [
+        "chefs"
+      ],
+      "needs": [
+        "short-vowels",
+        "s_end",
+        "tch",
+        "ch_sh"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "chefs-in-kitchen"
+      },
+      "wrong": [
+        {
+          "from": "chefs",
+          "to": "bikes",
+          "picture": {
+            "kind": "drawn",
+            "id": "bikes-in-kitchen"
+          }
+        },
+        {
+          "from": "kitchen",
+          "to": "tent",
+          "picture": {
+            "kind": "drawn",
+            "id": "chefs-in-tent"
+          }
+        },
+        {
+          "from": "chefs",
+          "to": "drums",
+          "picture": {
+            "kind": "drawn",
+            "id": "drums-in-kitchen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_sh-9",
+      "approval": "approved",
+      "text": "The pistachio is on the plate.",
+      "pattern": "ch_sh",
+      "patternWords": [
+        "pistachio"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "open",
+        "tiger",
+        "beats",
+        "vowels2",
+        "i_ee",
+        "ch_sh"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pistachio-on-plate"
+      },
+      "wrong": [
+        {
+          "from": "pistachio",
+          "to": "potato",
+          "picture": {
+            "kind": "drawn",
+            "id": "potato-on-plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "leaf",
+          "picture": {
+            "kind": "drawn",
+            "id": "pistachio-on-leaf"
+          }
+        },
+        {
+          "from": "on",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "pistachio-under-plate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_sh-10",
+      "approval": "approved",
+      "text": "The mouse has a parachute and a helmet.",
+      "pattern": "ch_sh",
+      "patternWords": [
+        "parachute"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "u_e",
+        "rabbit",
+        "beats",
+        "ch_sh"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a",
+        "and"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "mouse-has-parachute-and-helmet"
+      },
+      "wrong": [
+        {
+          "from": "mouse",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-has-parachute-and-helmet"
+          }
+        },
+        {
+          "from": "parachute",
+          "to": "shovel",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-has-shovel-and-helmet"
+          }
+        },
+        {
+          "from": "helmet",
+          "to": "scarf",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-has-parachute-and-scarf"
+          }
+        }
+      ]
+    }
+  ]
+}

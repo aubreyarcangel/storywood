@@ -1,0 +1,750 @@
+{
+  "id": "i_ee",
+  "approval": "approved",
+  "order": 98,
+  "grade": "2",
+  "label": "pizza",
+  "spokenName": "i, as in pizza.",
+  "clearing": "long-vowels",
+  "example": "pizza",
+  "graphemes": [
+    "i"
+  ],
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "Sometimes i says ee, as in ski and pizza. In pizza, z, z says ts.",
+      "At the end of a word, i often says ee: taxi, kiwi.",
+      "Before another vowel, it often does too: radio, patio."
+    ],
+    "words": [
+      "pizza",
+      "taxi",
+      "radio"
+    ]
+  },
+  "ruleBreakers": [
+    "hi"
+  ],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "ski",
+        "letters": "i",
+        "put": "Drag the i to the end."
+      },
+      {
+        "word": "taxi",
+        "letters": "i",
+        "put": "Drag the i to the end."
+      }
+    ],
+    "hint": "At the end of a word, i often says ee.",
+    "why": {
+      "ski": "It ends with i, and the i says ee.",
+      "sky": "It ends with y, and the y says I.",
+      "taxi": "It ends with i, and the i says ee.",
+      "tax": "It ends with x. There is no ee at the end.",
+      "skis": "Its i says ee.",
+      "skies": "It has i and e together, and they say I.",
+      "macaroni": "It ends with i, and the i says ee.",
+      "macaroon": "It has two o together and then an n. There is no ee at the end."
+    },
+    "breakers": {
+      "line": "Surprise! A rule breaker! In hi, the i says its name. Tap it to hear it.",
+      "words": {
+        "hi": [
+          "i"
+        ]
+      }
+    }
+  },
+  "sounds": [
+    "ee"
+  ],
+  "words": [
+    "pizza",
+    "taxi",
+    "taxis",
+    "ski",
+    "skis",
+    "skiing",
+    "kiwi",
+    "confetti",
+    "macaroni",
+    "radio",
+    "piano",
+    "patio",
+    "champion",
+    "emoji"
+  ],
+  "pairs": [
+    {
+      "word": "ski",
+      "other": "sky"
+    },
+    {
+      "word": "taxi",
+      "other": "tax"
+    },
+    {
+      "word": "skis",
+      "other": "skies"
+    },
+    {
+      "word": "macaroni",
+      "other": "macaroon"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "ski",
+        "others": [
+          "sky",
+          "skin"
+        ]
+      },
+      {
+        "word": "taxi",
+        "others": [
+          "tax",
+          "taking"
+        ]
+      },
+      {
+        "word": "radio",
+        "others": [
+          "ready",
+          "reading"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "sky",
+      "steps": [
+        {
+          "word": "ski",
+          "decoy": "o"
+        }
+      ]
+    },
+    {
+      "start": "ski",
+      "steps": [
+        {
+          "word": "skis",
+          "decoy": "b"
+        }
+      ]
+    },
+    {
+      "start": "tax",
+      "steps": [
+        {
+          "word": "taxi",
+          "decoy": "o"
+        }
+      ]
+    },
+    {
+      "start": "taxi",
+      "steps": [
+        {
+          "word": "taxis",
+          "decoy": "m"
+        }
+      ]
+    },
+    {
+      "start": "kiwi",
+      "steps": [
+        {
+          "word": "kiwis",
+          "decoy": "m"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "ski",
+      "tiles": [
+        "k",
+        "s",
+        "b",
+        "i"
+      ]
+    },
+    {
+      "word": "taxi",
+      "tiles": [
+        "a",
+        "t",
+        "x",
+        "i",
+        "m"
+      ]
+    },
+    {
+      "word": "kiwi",
+      "tiles": [
+        "m",
+        "i",
+        "i",
+        "w",
+        "k"
+      ]
+    },
+    {
+      "word": "patio",
+      "tiles": [
+        "o",
+        "a",
+        "t",
+        "p",
+        "m",
+        "i"
+      ]
+    },
+    {
+      "word": "radio",
+      "tiles": [
+        "a",
+        "d",
+        "r",
+        "p",
+        "i",
+        "o"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "i_ee-1",
+      "approval": "approved",
+      "text": "The pizza is on the plate.",
+      "pattern": "i_ee",
+      "patternWords": [
+        "pizza"
+      ],
+      "needs": [
+        "short-vowels",
+        "a_e",
+        "start-blends",
+        "rabbit",
+        "i_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pizza-on-plate"
+      },
+      "wrong": [
+        {
+          "from": "pizza",
+          "to": "cupcake",
+          "picture": {
+            "kind": "drawn",
+            "id": "cupcake-on-plate"
+          }
+        },
+        {
+          "from": "plate",
+          "to": "box",
+          "picture": {
+            "kind": "drawn",
+            "id": "pizza-on-box"
+          }
+        },
+        {
+          "from": "on",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "pizza-under-plate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_ee-2",
+      "approval": "approved",
+      "text": "The taxi is yellow.",
+      "pattern": "i_ee",
+      "patternWords": [
+        "taxi"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "open",
+        "ow",
+        "rabbit",
+        "tiger",
+        "i_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "taxi-yellow"
+      },
+      "wrong": [
+        {
+          "from": "taxi",
+          "to": "sled",
+          "picture": {
+            "kind": "drawn",
+            "id": "sled-yellow"
+          }
+        },
+        {
+          "from": "yellow",
+          "to": "blue",
+          "picture": {
+            "kind": "drawn",
+            "id": "taxi-blue"
+          }
+        },
+        {
+          "from": "taxi",
+          "to": "train",
+          "picture": {
+            "kind": "drawn",
+            "id": "train-yellow"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_ee-3",
+      "approval": "approved",
+      "text": "The kiwi is in the bowl.",
+      "pattern": "i_ee",
+      "patternWords": [
+        "kiwi"
+      ],
+      "needs": [
+        "short-vowels",
+        "open",
+        "ow",
+        "tiger",
+        "i_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "kiwi-in-bowl"
+      },
+      "wrong": [
+        {
+          "from": "kiwi",
+          "to": "lemon",
+          "picture": {
+            "kind": "drawn",
+            "id": "lemon-in-bowl"
+          }
+        },
+        {
+          "from": "bowl",
+          "to": "hat",
+          "picture": {
+            "kind": "drawn",
+            "id": "kiwi-in-hat"
+          }
+        },
+        {
+          "from": "in",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "kiwi-under-bowl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_ee-4",
+      "approval": "approved",
+      "text": "The goat can ski down the hill.",
+      "pattern": "i_ee",
+      "patternWords": [
+        "ski"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "ou",
+        "start-blends",
+        "ff",
+        "open",
+        "oa",
+        "i_ee"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-can-ski-down-hill"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-can-ski-down-hill"
+          }
+        },
+        {
+          "from": "ski",
+          "to": "ride",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-ride-down-hill"
+          }
+        },
+        {
+          "from": "hill",
+          "to": "road",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-ski-down-road"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_ee-5",
+      "approval": "approved",
+      "text": "The frog has a slice of pizza.",
+      "pattern": "i_ee",
+      "patternWords": [
+        "pizza"
+      ],
+      "needs": [
+        "short-vowels",
+        "i_e",
+        "start-blends",
+        "soft_c",
+        "rabbit",
+        "i_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "frog-has-slice-of-pizza"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-has-slice-of-pizza"
+          }
+        },
+        {
+          "from": "pizza",
+          "to": "cake",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-has-slice-of-cake"
+          }
+        },
+        {
+          "from": "pizza",
+          "to": "melon",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-has-slice-of-melon"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_ee-6",
+      "approval": "approved",
+      "text": "The cat plays the piano on the patio.",
+      "pattern": "i_ee",
+      "patternWords": [
+        "piano",
+        "patio"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "start-blends",
+        "s_end",
+        "open",
+        "ai",
+        "tiger",
+        "beats",
+        "vowels2",
+        "i_ee"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "cat-plays-piano-on-patio"
+      },
+      "wrong": [
+        {
+          "from": "cat",
+          "to": "cow",
+          "picture": {
+            "kind": "drawn",
+            "id": "cow-plays-piano-on-patio"
+          }
+        },
+        {
+          "from": "piano",
+          "to": "drum",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-plays-drum-on-patio"
+          }
+        },
+        {
+          "from": "patio",
+          "to": "roof",
+          "picture": {
+            "kind": "drawn",
+            "id": "cat-plays-piano-on-roof"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_ee-7",
+      "approval": "approved",
+      "text": "The taxi is by the school.",
+      "pattern": "i_ee",
+      "patternWords": [
+        "taxi"
+      ],
+      "needs": [
+        "short-a",
+        "open",
+        "y_eye",
+        "oo",
+        "tiger",
+        "ch_k",
+        "i_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "taxi-by-school"
+      },
+      "wrong": [
+        {
+          "from": "taxi",
+          "to": "tractor",
+          "picture": {
+            "kind": "drawn",
+            "id": "tractor-by-school"
+          }
+        },
+        {
+          "from": "school",
+          "to": "lake",
+          "picture": {
+            "kind": "drawn",
+            "id": "taxi-by-lake"
+          }
+        },
+        {
+          "from": "taxi",
+          "to": "bike",
+          "picture": {
+            "kind": "drawn",
+            "id": "bike-by-school"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_ee-8",
+      "approval": "approved",
+      "text": "The confetti is on the floor.",
+      "pattern": "i_ee",
+      "patternWords": [
+        "confetti"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "open",
+        "rabbit",
+        "our_or",
+        "beats",
+        "i_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "confetti-on-floor"
+      },
+      "wrong": [
+        {
+          "from": "confetti",
+          "to": "pencil",
+          "picture": {
+            "kind": "drawn",
+            "id": "pencil-on-floor"
+          }
+        },
+        {
+          "from": "floor",
+          "to": "bed",
+          "picture": {
+            "kind": "drawn",
+            "id": "confetti-on-bed"
+          }
+        },
+        {
+          "from": "confetti",
+          "to": "kitten",
+          "picture": {
+            "kind": "drawn",
+            "id": "kitten-on-floor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_ee-9",
+      "approval": "approved",
+      "text": "The skis are by the door.",
+      "pattern": "i_ee",
+      "patternWords": [
+        "skis"
+      ],
+      "needs": [
+        "start-blends",
+        "s_end",
+        "open",
+        "y_eye",
+        "our_or",
+        "i_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "are"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "skis-by-door"
+      },
+      "wrong": [
+        {
+          "from": "skis",
+          "to": "boots",
+          "picture": {
+            "kind": "drawn",
+            "id": "boots-by-door"
+          }
+        },
+        {
+          "from": "door",
+          "to": "bed",
+          "picture": {
+            "kind": "drawn",
+            "id": "skis-by-bed"
+          }
+        },
+        {
+          "from": "skis",
+          "to": "bikes",
+          "picture": {
+            "kind": "drawn",
+            "id": "bikes-by-door"
+          }
+        }
+      ]
+    },
+    {
+      "id": "i_ee-10",
+      "approval": "approved",
+      "text": "The pig has a bowl of macaroni.",
+      "pattern": "i_ee",
+      "patternWords": [
+        "macaroni"
+      ],
+      "needs": [
+        "short-a",
+        "short-vowels",
+        "open",
+        "ow",
+        "tiger",
+        "beats",
+        "i_ee"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pig-has-bowl-of-macaroni"
+      },
+      "wrong": [
+        {
+          "from": "pig",
+          "to": "duck",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-has-bowl-of-macaroni"
+          }
+        },
+        {
+          "from": "macaroni",
+          "to": "apples",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-bowl-of-apples"
+          }
+        },
+        {
+          "from": "bowl",
+          "to": "wagon",
+          "picture": {
+            "kind": "drawn",
+            "id": "pig-has-wagon-of-macaroni"
+          }
+        }
+      ]
+    }
+  ]
+}

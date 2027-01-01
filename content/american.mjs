@@ -19,6 +19,8 @@ const VOICE = {
 
 /** Words the dictionary lacks, or has another way, with what an American dictionary says. Look a word up before adding it. */
 const LOOKED_UP = {
+  macaroon: 'M AE2 K AH0 R UW1 N', ourselves: 'AW2 R S EH1 L V Z',
+  concrete: 'K AA1 N K R IY2 T', gymnast: 'JH IH1 M N AE2 S T', gymnasts: 'JH IH1 M N AE2 S T S', macaroni: 'M AE2 K AH0 R OW1 N IY0', parachute: 'P AE1 R AH0 SH UW2 T', parachutes: 'P AE1 R AH0 SH UW2 T S', parakeet: 'P AE1 R AH0 K IY2 T', tricycle: 'T R AY1 S IH0 K AH0 L', emoji: 'IY0 M OW1 JH IY0', millipede: 'M IH1 L AH0 P IY2 D', millipedes: 'M IH1 L AH0 P IY2 D Z',
   "donkey's": 'D AO1 NG K IY0 Z', // Merriam-Webster
   "crab's": 'K R AE1 B Z', // Merriam-Webster
   "cub's": 'K AH1 B Z', // Merriam-Webster

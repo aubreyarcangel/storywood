@@ -83,21 +83,22 @@ const between = { t: 'd', tt: 'd', d: 't', dd: 't' };
 // In *c or k* the spare is always the other letter, so this one cannot change.
 // The owner chose the l for *ready*.
 const mayBuild = { cub: 'buck', ready: 'lard' };
-const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'ness', 'ion', 'al', 'ture', 'ure', 'ive', 'age', 'fly', "n't", "'m", "'s", "'re", "'ll"];
+const endings = ['es', 'ed', 'ing', 'er', 'est', 'le', 'ful', 'less', 'ly', 'ness', 'ion', 'al', 'ture', 'ure', 'ive', 'age', 'fly', 'ain', 'ian', 'ves', "n't", "'m", "'s", "'re", "'ll"];
 // Parts that go on the front as one move.
 const beginnings = ['un', 'dis', 're', 'an', 'di', 'tele'];
 // Letters that say something else in just a few words, so they have no pattern of their own. Only these words may use them.
 const rareParts = {
   'au:a': ['laugh', 'laughs', 'laughing'], 'ou:u': ['rough', 'tough', 'enough'], 'ou:oo': ["you'll"], 'ou:uu': ["you're"], 'ar:air': ['character'],
   'a:u': ["wasn't"], 'oe:u': ["doesn't"], 'oul:uu': ["couldn't", "wouldn't"], 'are:ar': ["aren't"], 'ey:e': ["they're"], 'ey:ay': ["they'll"],
-  'irr:er': ['squirrel'], 'i:ee': ['lollipop'], 'rr:r': ['strawberry', 'blueberry'], 'u:oo': ['duet'], 'z:s': ['pretzel'],
-  'o:u': ['colorful', 'stomach'], 'u:uu': ['full'], 'I:igh': ["I'm", "I'll"], 've:v': ["haven't", 'sleeveless'],
+  'irr:er': ['squirrel'], 'i:ee': ['lollipop'], 'rr:r': ['strawberry', 'blueberry'], 'u:oo': ['duet'], 'z:s': ['pretzel', 'pizza'],
+  'o:u': ['colorful', 'stomach'], 'u:uu': ['full'], 's:sh': ['sugar'], 'o:uu': ['wolf', 'wolves'], 'z:t': ['pizza'], 'i_e:ee': ['machine', 'machines'], 'y_e:igh': ['rhyme', 'rhymes'], 'u_e:oo': ['parachute','parachutes'], 'I:igh': ["I'm", "I'll"], 've:v': ["haven't", 'sleeveless'],
 };
 const isRare = (word, part) => Boolean(rareParts[part]?.includes(word));
 // *Aren't* is built on *are*, which a child already knows how to spell.
 const onTrickyWord = (word) => trickyWords.some((one) => endings.some((end) => word.toLowerCase() === one.word.toLowerCase() + end));
 /** Whether a word is the one before it with an ending, and the change that ending brings: *hop, hopping*, *ride, riding* and *puppy, puppies*. */
 const withEnding = (before, word) => endings.some((end) => word === before + end || word === before + before.at(-1) + end
+  || (before.endsWith('f') && word === `${before.slice(0, -1)}ves`)
   || (before.endsWith('e') && word === before.slice(0, -1) + end) || (before.endsWith('y') && word === `${before.slice(0, -1)}i${end}`));
 function alsoRight(word) {
   return (partsOf(word) ?? []).flatMap((part, i, parts) => {
@@ -274,6 +275,9 @@ for (const p of patterns) {
     expect(s.patternWords.length > 0, `${s.id}: does not use the pattern`);
     expect(right.every((word) => tricky.has(word) || known(word)), `${s.id}: has a word that cannot be read yet`);
     if (p.approval === 'approved' && s.approval === 'approved') expect(!right.some((word) => unread.has(word)), `${s.id}: is approved, but has a tricky word that is a draft`);
+    // Older lessons were read through by the owner before this was checked.
+    if (p.order > 90) for (const w of s.wrong) expect(tricky.has(w.to) || known(w.to), `${s.id}: wrong word ${w.to} cannot be read yet`);
+    if (p.order > 90) for (const x of [...p.pairs.map((q) => q.other), ...(p.closeWords?.sets ?? []).flatMap((q) => q.others), ...p.chains.map((c) => c.start)]) expect(known(x), `${p.id}: ${x} beside it cannot be read yet`);
     expect(s.wrong.length === 3, `${s.id}: needs three wrong pictures`);
     expect(s.wrong.some((w) => s.patternWords.includes(w.from)), `${s.id}: no wrong picture changes a pattern word`);
     expect(new Set(s.wrong.map((w) => w.from)).size > 1, `${s.id}: every wrong picture changes the same word`);
@@ -297,10 +301,19 @@ for (const p of patterns) {
   console.log(`${p.id}: ${p.words.length} words, ${p.chains.length} chains, ${p.sentences.length} sentences (${p.approval})`);
 }
 
+// Slang for drugs that is fine alone: a cooking pot, a puff of wind. Two of these heard in one lesson are not.
+const drugTogether = ['pot', 'puff', 'sniff', 'weed', 'joint', 'pusher'];
+for (const p of patterns.filter(({ order }) => order > 90)) {
+  const heard = new Set([...p.words, ...p.pairs.flatMap(({ word, other }) => [word, other]), ...(p.closeWords?.sets ?? []).flatMap(({ others }) => others), ...p.chains.flatMap(({ start, steps }) => [start, ...steps.map(({ word }) => word)])]);
+  const both = drugTogether.filter((word) => heard.has(word));
+  expect(both.length < 2, `${p.id}: ${both.join(' and ')} in one lesson together suggest drugs`);
+}
+
 // Words that read badly side by side do not meet on a lesson's screens either. The printed sheets and the word book keep the same pairs apart by themselves.
 // The last ones are words that no lesson has both of among its own, so they can only meet where a lesson borrows one.
 const readBadly = [...load('reading-sheets.json').notBeside, ...load('word-book-lines.json').apart, ...[
   ['thick', 'chick'], ['candy', 'cane'], ['we', 'wet'], ['limb', 'lamb'], ['lamb', 'jam'], ['cat', 'cuts'], ['bite', 'but'], ['ride', 'rod'], ['rod', 'rode'], ['white', 'write'], ['chop', 'shop'], ['cute', 'chick'], ['wet', 'chick'], ['brown', 'chick'],
+  ['push', 'puff'], ['puff', 'pot'],
 ]];
 const badlyIn = (together) => readBadly.filter((pair) => pair.every((word) => together.includes(word)));
 const neighborsIn = (row) => row.slice(1).flatMap((word, i) => badlyIn([row[i], word]));

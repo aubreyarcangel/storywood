@@ -1,6 +1,6 @@
 {
   "id": "age",
-  "approval": "draft",
+  "approval": "approved",
   "order": 95,
   "grade": "2",
   "label": "-age",
@@ -30,7 +30,7 @@
   ],
   "otherSound": null,
   "teaching": {
-    "approval": "draft",
+    "approval": "approved",
     "makes": [
       {
         "from": "pack",
@@ -65,7 +65,7 @@
     }
   },
   "splitting": {
-    "approval": "draft",
+    "approval": "approved",
     "groups": [
       {
         "hint": "Two letters in the middle are the same. Split between them.",
@@ -123,7 +123,7 @@
     }
   ],
   "closeWords": {
-    "approval": "draft",
+    "approval": "approved",
     "sets": [
       {
         "word": "package",
@@ -256,7 +256,7 @@
   "sentences": [
     {
       "id": "age-1",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The package is on the bench.",
       "pattern": "age",
       "patternWords": [
@@ -315,7 +315,7 @@
     },
     {
       "id": "age-2",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The rabbit has a cabbage.",
       "pattern": "age",
       "patternWords": [
@@ -373,7 +373,7 @@
     },
     {
       "id": "age-3",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The bird took a message to the fox.",
       "pattern": "age",
       "patternWords": [
@@ -424,7 +424,7 @@
     },
     {
       "id": "age-4",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The village is by the lake.",
       "pattern": "age",
       "patternWords": [
@@ -474,7 +474,7 @@
     },
     {
       "id": "age-5",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The mouse is in the cottage.",
       "pattern": "age",
       "patternWords": [
@@ -531,7 +531,7 @@
     },
     {
       "id": "age-6",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The hippo has yellow luggage.",
       "pattern": "age",
       "patternWords": [
@@ -589,7 +589,7 @@
     },
     {
       "id": "age-7",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The seal took a voyage on a raft.",
       "pattern": "age",
       "patternWords": [
@@ -642,7 +642,7 @@
     },
     {
       "id": "age-8",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The cabbage is bigger than the pig.",
       "pattern": "age",
       "patternWords": [
@@ -695,7 +695,7 @@
     },
     {
       "id": "age-9",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The dog can open the package.",
       "pattern": "age",
       "patternWords": [
@@ -744,7 +744,7 @@
     },
     {
       "id": "age-10",
-      "approval": "draft",
+      "approval": "approved",
       "text": "The fox left a cupcake at the cottage.",
       "pattern": "age",
       "patternWords": [

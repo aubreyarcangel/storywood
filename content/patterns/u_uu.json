@@ -1,0 +1,736 @@
+{
+  "id": "u_uu",
+  "approval": "approved",
+  "order": 91,
+  "grade": "2",
+  "label": "bush",
+  "spokenName": "u, as in bush.",
+  "clearing": "gliding-vowels",
+  "example": "bush",
+  "graphemes": [
+    "u"
+  ],
+  "source": "New for Storywood, not in Spell Book.",
+  "lesson": {
+    "lines": [
+      "Sometimes u sounds like the o, o in book: put, push.",
+      "When u does this, it often comes after b, f or p: bush, pull, full.",
+      "In sugar, the s says shh, and the u sounds like the o, o in book."
+    ],
+    "words": [
+      "put",
+      "push",
+      "bush"
+    ]
+  },
+  "ruleBreakers": [],
+  "otherSound": null,
+  "teaching": {
+    "approval": "approved",
+    "makes": [
+      {
+        "word": "push",
+        "letters": "u",
+        "put": "Drag the u into the gap."
+      },
+      {
+        "word": "full",
+        "letters": "u",
+        "put": "Drag the u into the gap."
+      }
+    ],
+    "hint": "In some words, u sounds like the o, o in book.",
+    "why": {
+      "bush": "Its u sounds like the o, o in book.",
+      "brush": "It has an r, and its u says uh.",
+      "push": "Its u sounds like the o, o in book.",
+      "mush": "Its u says uh.",
+      "full": "Its u sounds like the o, o in book.",
+      "fill": "It has an i, and the i says ih.",
+      "put": "Its u sounds like the o, o in book.",
+      "pat": "It has an a, and the a says aaa."
+    },
+    "breakers": null
+  },
+  "sounds": [
+    "uu"
+  ],
+  "words": [
+    "bush",
+    "push",
+    "put",
+    "pull",
+    "full",
+    "pudding",
+    "bullfrog",
+    "bulldog",
+    "pushcart",
+    "pushed",
+    "pulled",
+    "sugar"
+  ],
+  "pairs": [
+    {
+      "word": "bush",
+      "other": "brush"
+    },
+    {
+      "word": "push",
+      "other": "mush"
+    },
+    {
+      "word": "full",
+      "other": "fill"
+    },
+    {
+      "word": "put",
+      "other": "pat"
+    }
+  ],
+  "closeWords": {
+    "approval": "approved",
+    "sets": [
+      {
+        "word": "bush",
+        "others": [
+          "brush",
+          "bus"
+        ]
+      },
+      {
+        "word": "full",
+        "others": [
+          "fill",
+          "fuzz"
+        ]
+      },
+      {
+        "word": "put",
+        "others": [
+          "pat",
+          "pit"
+        ]
+      }
+    ]
+  },
+  "chains": [
+    {
+      "start": "fill",
+      "steps": [
+        {
+          "word": "full",
+          "decoy": "o"
+        }
+      ]
+    },
+    {
+      "start": "full",
+      "steps": [
+        {
+          "word": "pull",
+          "decoy": "z"
+        }
+      ]
+    },
+    {
+      "start": "brush",
+      "steps": [
+        {
+          "word": "bush",
+          "decoy": null
+        }
+      ]
+    },
+    {
+      "start": "bush",
+      "steps": [
+        {
+          "word": "push",
+          "decoy": "z"
+        }
+      ]
+    },
+    {
+      "start": "pull",
+      "steps": [
+        {
+          "word": "pulled",
+          "decoy": "ay"
+        }
+      ]
+    },
+    {
+      "start": "push",
+      "steps": [
+        {
+          "word": "pushed",
+          "decoy": "ay"
+        }
+      ]
+    }
+  ],
+  "spelling": [
+    {
+      "word": "full",
+      "tiles": [
+        "u",
+        "f",
+        "b",
+        "l",
+        "l"
+      ]
+    },
+    {
+      "word": "pull",
+      "tiles": [
+        "u",
+        "n",
+        "p",
+        "l",
+        "l"
+      ]
+    },
+    {
+      "word": "push",
+      "tiles": [
+        "s",
+        "r",
+        "h",
+        "u",
+        "p"
+      ]
+    },
+    {
+      "word": "bush",
+      "tiles": [
+        "u",
+        "z",
+        "s",
+        "h",
+        "b"
+      ]
+    },
+    {
+      "word": "put",
+      "tiles": [
+        "p",
+        "t",
+        "m",
+        "u"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "u_uu-1",
+      "approval": "approved",
+      "text": "The frog is behind the bush.",
+      "pattern": "u_uu",
+      "patternWords": [
+        "bush"
+      ],
+      "needs": [
+        "short-vowels",
+        "sh",
+        "start-blends",
+        "end-blends",
+        "old",
+        "u_uu"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "frog-behind-bush"
+      },
+      "wrong": [
+        {
+          "from": "frog",
+          "to": "fox",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-behind-bush"
+          }
+        },
+        {
+          "from": "behind",
+          "to": "on",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-on-bush"
+          }
+        },
+        {
+          "from": "bush",
+          "to": "rock",
+          "picture": {
+            "kind": "drawn",
+            "id": "frog-behind-rock"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_uu-2",
+      "approval": "approved",
+      "text": "The moose can push the cart.",
+      "pattern": "u_uu",
+      "patternWords": [
+        "push"
+      ],
+      "needs": [
+        "short-a",
+        "sh",
+        "ar",
+        "oo",
+        "u_uu"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "moose-can-push-cart"
+      },
+      "wrong": [
+        {
+          "from": "moose",
+          "to": "mouse",
+          "picture": {
+            "kind": "drawn",
+            "id": "mouse-can-push-cart"
+          }
+        },
+        {
+          "from": "push",
+          "to": "paint",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-can-paint-cart"
+          }
+        },
+        {
+          "from": "cart",
+          "to": "sled",
+          "picture": {
+            "kind": "drawn",
+            "id": "moose-can-push-sled"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_uu-3",
+      "approval": "approved",
+      "text": "The goat has a bowl of pudding.",
+      "pattern": "u_uu",
+      "patternWords": [
+        "pudding"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "oa",
+        "ow",
+        "rabbit",
+        "u_uu"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "goat-has-bowl-of-pudding"
+      },
+      "wrong": [
+        {
+          "from": "goat",
+          "to": "dog",
+          "picture": {
+            "kind": "drawn",
+            "id": "dog-has-bowl-of-pudding"
+          }
+        },
+        {
+          "from": "pudding",
+          "to": "popcorn",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-has-bowl-of-popcorn"
+          }
+        },
+        {
+          "from": "bowl",
+          "to": "cup",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-has-cup-of-pudding"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_uu-4",
+      "approval": "approved",
+      "text": "The bullfrog is on the log.",
+      "pattern": "u_uu",
+      "patternWords": [
+        "bullfrog"
+      ],
+      "needs": [
+        "short-vowels",
+        "start-blends",
+        "ff",
+        "joined",
+        "u_uu"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bullfrog-on-log"
+      },
+      "wrong": [
+        {
+          "from": "bullfrog",
+          "to": "butterfly",
+          "picture": {
+            "kind": "drawn",
+            "id": "butterfly-on-log"
+          }
+        },
+        {
+          "from": "log",
+          "to": "leaf",
+          "picture": {
+            "kind": "drawn",
+            "id": "bullfrog-on-leaf"
+          }
+        },
+        {
+          "from": "on",
+          "to": "under",
+          "picture": {
+            "kind": "drawn",
+            "id": "bullfrog-under-log"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_uu-5",
+      "approval": "approved",
+      "text": "The sheep can pull the wagon.",
+      "pattern": "u_uu",
+      "patternWords": [
+        "pull"
+      ],
+      "needs": [
+        "short-a",
+        "sh",
+        "ff",
+        "ee",
+        "tiger",
+        "u_uu"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sheep-can-pull-wagon"
+      },
+      "wrong": [
+        {
+          "from": "sheep",
+          "to": "goat",
+          "picture": {
+            "kind": "drawn",
+            "id": "goat-can-pull-wagon"
+          }
+        },
+        {
+          "from": "pull",
+          "to": "wash",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-can-wash-wagon"
+          }
+        },
+        {
+          "from": "wagon",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "sheep-can-pull-boat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_uu-6",
+      "approval": "approved",
+      "text": "The pushcart is full of apples.",
+      "pattern": "u_uu",
+      "patternWords": [
+        "pushcart",
+        "full"
+      ],
+      "needs": [
+        "short-a",
+        "sh",
+        "ff",
+        "s_end",
+        "ar",
+        "joined",
+        "rabbit",
+        "le",
+        "u_uu"
+      ],
+      "trickyWords": [
+        "the",
+        "is",
+        "of"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "pushcart-full-of-apples"
+      },
+      "wrong": [
+        {
+          "from": "pushcart",
+          "to": "boat",
+          "picture": {
+            "kind": "drawn",
+            "id": "boat-full-of-apples"
+          }
+        },
+        {
+          "from": "apples",
+          "to": "books",
+          "picture": {
+            "kind": "drawn",
+            "id": "pushcart-full-of-books"
+          }
+        },
+        {
+          "from": "pushcart",
+          "to": "bed",
+          "picture": {
+            "kind": "drawn",
+            "id": "bed-full-of-apples"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_uu-7",
+      "approval": "approved",
+      "text": "The fox put the pudding on the table.",
+      "pattern": "u_uu",
+      "patternWords": [
+        "put",
+        "pudding"
+      ],
+      "needs": [
+        "short-vowels",
+        "ng",
+        "rabbit",
+        "tiger",
+        "le",
+        "u_uu"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "fox-put-pudding-on-table"
+      },
+      "wrong": [
+        {
+          "from": "fox",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-put-pudding-on-table"
+          }
+        },
+        {
+          "from": "pudding",
+          "to": "pie",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-put-pie-on-table"
+          }
+        },
+        {
+          "from": "table",
+          "to": "chair",
+          "picture": {
+            "kind": "drawn",
+            "id": "fox-put-pudding-on-chair"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_uu-8",
+      "approval": "approved",
+      "text": "The sugar is in the bowl.",
+      "pattern": "u_uu",
+      "patternWords": [
+        "sugar"
+      ],
+      "needs": [
+        "short-vowels",
+        "ow",
+        "tiger",
+        "er_end",
+        "u_uu"
+      ],
+      "trickyWords": [
+        "the",
+        "is"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "sugar-in-bowl"
+      },
+      "wrong": [
+        {
+          "from": "sugar",
+          "to": "lemon",
+          "picture": {
+            "kind": "drawn",
+            "id": "lemon-in-bowl"
+          }
+        },
+        {
+          "from": "bowl",
+          "to": "jar",
+          "picture": {
+            "kind": "drawn",
+            "id": "sugar-in-jar"
+          }
+        },
+        {
+          "from": "sugar",
+          "to": "popcorn",
+          "picture": {
+            "kind": "drawn",
+            "id": "popcorn-in-bowl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_uu-9",
+      "approval": "approved",
+      "text": "The bulldog has a red ball.",
+      "pattern": "u_uu",
+      "patternWords": [
+        "bulldog"
+      ],
+      "needs": [
+        "short-vowels",
+        "ff",
+        "all",
+        "joined",
+        "u_uu"
+      ],
+      "trickyWords": [
+        "the",
+        "has",
+        "a"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "bulldog-has-red-ball"
+      },
+      "wrong": [
+        {
+          "from": "bulldog",
+          "to": "tiger",
+          "picture": {
+            "kind": "drawn",
+            "id": "tiger-has-red-ball"
+          }
+        },
+        {
+          "from": "red",
+          "to": "blue",
+          "picture": {
+            "kind": "drawn",
+            "id": "bulldog-has-blue-ball"
+          }
+        },
+        {
+          "from": "ball",
+          "to": "bell",
+          "picture": {
+            "kind": "drawn",
+            "id": "bulldog-has-red-bell"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u_uu-10",
+      "approval": "approved",
+      "text": "The duck pulled the sled up the hill.",
+      "pattern": "u_uu",
+      "patternWords": [
+        "pulled"
+      ],
+      "needs": [
+        "short-vowels",
+        "ck",
+        "start-blends",
+        "ff",
+        "ed_end",
+        "u_uu"
+      ],
+      "trickyWords": [
+        "the"
+      ],
+      "picture": {
+        "kind": "drawn",
+        "id": "duck-pulled-sled-up-hill"
+      },
+      "wrong": [
+        {
+          "from": "duck",
+          "to": "hen",
+          "picture": {
+            "kind": "drawn",
+            "id": "hen-pulled-sled-up-hill"
+          }
+        },
+        {
+          "from": "pulled",
+          "to": "pushed",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-pushed-sled-up-hill"
+          }
+        },
+        {
+          "from": "sled",
+          "to": "cart",
+          "picture": {
+            "kind": "drawn",
+            "id": "duck-pulled-cart-up-hill"
+          }
+        }
+      ]
+    }
+  ]
+}
