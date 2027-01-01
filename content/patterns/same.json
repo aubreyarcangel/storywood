@@ -424,10 +424,10 @@
         },
         {
           "from": "tail",
-          "to": "beak",
+          "to": "pencil",
           "picture": {
             "kind": "drawn",
-            "id": "kite-has-long-beak"
+            "id": "kite-has-long-pencil"
           }
         }
       ]

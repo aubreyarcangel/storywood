@@ -70,7 +70,7 @@ const EMOJI: Readonly<Record<string, string>> = {
   door: '🚪', floor: '🟫', four: '4️⃣', fourteen: '🔢', pour: '🫗', warm: '☀️', doorbell: '🛎️', court: '🏟️', rang: '🔔',
   colt: '🐴', roll: '🌀', paper: '📄', poster: '🪧', stroll: '🌳', skate: '⛸️', bolt: '🔩', postcard: '🏞️', mailbox: '📬', post: '🪵',
   banana: '🍌', butterfly: '🦋', caterpillar: '🐛', alligator: '🐊', octopus: '🐙', helicopter: '🚁', kangaroo: '🦘', basketball: '🏀', hippo: '🦛', potato: '🥔', tomato: '🍅', umbrella: '☂️', ladybug: '🐞', strawberry: '🍓', telescope: '🔭', flashlight: '🔦',
-  won: '🏆', rode: '🚲', beak: '🐥', flour: '🥡', flower: '🌼', fixed: '🔧', sea: '🌊', watched: '👀',
+  won: '🏆', rode: '🚲', flour: '🥡', flower: '🌼', fixed: '🔧', sea: '🌊', watched: '👀',
   lion: '🦁', piano: '🎹', violin: '🎻', radio: '📻', shelf: '🗄️', giant: '🔺', dandelion: '🌻', idea: '💡', koala: '🐨', video: '🎥', duet: '🎼', walrus: '🦭', game: '🎲', poem: '📜',
   tunnel: '🚇', squirrel: '🐿️', nut: '🌰', bagel: '🥯', towel: '🧻', petal: '🌸', sandal: '👡', pretzel: '🥨', six: '6️⃣', animal: '🐾', label: '🏷️', lid: '🎩', picture: '🖼️', pasture: '🌾', stir: '🥄', mixture: '🥣', sculpture: '🗿', little: '🔹', creature: '👾', adventure: '🧭', furniture: '🛋️',
   treasure: '💎', television: '📺', measure: '📏', measured: '📏', weather: '🌦️', hugged: '🤗',

@@ -761,7 +761,7 @@ export const sets: readonly PictureSet[] = [
       'cards/age-9': ['dog-can-open-package', 'frog-can-open-package', 'dog-can-paint-package', 'dog-can-open-umbrella'],
       'cards/age-10': ['fox-left-cupcake-at-cottage', 'hen-left-cupcake-at-cottage', 'fox-left-cabbage-at-cottage', 'fox-left-cupcake-at-barn'],
       'cards/same-1': ['boat-on-sea', 'whale-on-sea', 'boat-on-sand', 'boat-on-road'],
-      'cards/same-2': ['kite-has-long-tail', 'mouse-has-long-tail', 'kite-has-short-tail', 'kite-has-long-beak'],
+      'cards/same-2': ['kite-has-long-tail', 'mouse-has-long-tail', 'kite-has-short-tail', 'kite-has-long-pencil'],
       'cards/same-3': ['crab-has-blue-kite', 'hen-has-blue-kite', 'crab-has-red-kite', 'crab-has-blue-hat'],
       'cards/same-4': ['hen-rode-bike-on-road', 'duck-rode-bike-on-road', 'hen-fixed-bike-on-road', 'hen-rode-bike-on-sand'],
       'cards/same-5': ['sun-above-sea', 'cloud-above-sea', 'kite-above-sea', 'sun-above-road'],
