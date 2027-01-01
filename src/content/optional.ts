@@ -14,6 +14,7 @@ import readToMe from '../../content/read-to-me.json'
 import readTo from '../../content/read-to-someone.json'
 import sheets from '../../content/reading-sheets.json'
 import byBeats from '../../content/spelling-by-beats.json'
+import skipLines from '../../content/skip-lines.json'
 import splittingLines from '../../content/splitting-lines.json'
 import practice from '../../content/tricky-word-practice.json'
 import wordBook from '../../content/word-book-lines.json'
@@ -43,6 +44,7 @@ const files: Readonly<Record<OptionalFile, { approval: string; waitsFor?: string
   'homepage.json': homepage,
   'writing.json': writing,
   'read-to-me.json': readToMe,
+  'skip-lines.json': skipLines,
 }
 
 /** Whether the live site has what is in this file. */

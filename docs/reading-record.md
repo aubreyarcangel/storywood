@@ -56,6 +56,8 @@ used.
   and it is not counted as one of the two in a row, because it is a single question.
 - No word comes back before a sentence or story that has new tricky words to teach, or before a sentence to read with a grown-up, who may help.
 - With no sound, nothing is asked or counted, and the child can go on to read.
+- While more than three new ones are left before a story, a button goes straight to reading. A new reader met 15 before the first chapter of *The Last Bed on the Train*, over a minute of cards.
+  The words skipped count as not taught, so the next story that has them offers them again. A tap on one in the story still says it.
 - A word of one letter (*a*, *I*) does not come back. A word taught before this was added counts from the day it was taught.
 
 This follows Story Time, where a child builds the word when it is first met and then finds it 4, 11 and 25 stories later, one before a story. Building
@@ -342,6 +344,7 @@ first lessons up to a place, slip one time in twelve and guess blindly among the
 Counting a lucky right answer as more likely than 35% finds fewer by mistake, but strong readers then start several lessons earlier. So it stayed at 35%.
 The next days' checks bring a pattern back for practice when it was not really known, at most four a day.
 
+A grown-up who adds a child can skip the check, and the letter check with it. Then nothing is found, every lesson is new, and the check can still be had from the page for grown-ups.
 Leaving early keeps what was found so far. A child who left before the first answer can still have it, from the page for grown-ups.
 
 A pattern found this way is met, not known. Its first check comes the next day, and passing it hatches the creature.

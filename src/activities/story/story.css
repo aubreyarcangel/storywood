@@ -474,6 +474,9 @@
   border-radius: 0.4rem;
   object-fit: cover;
 }
+.shelf-cover.is-face-right {
+  object-position: 95% 50%;
+}
 
 @media (max-width: 46rem) {
   /* "To the treehouse" fits on one line beside Back. */
@@ -959,4 +962,10 @@
   .shows-pictures .story-leaf.is-words {
     gap: 1rem;
   }
+}
+
+/* Under the card of a new word, and quieter than the way on. As tall as its button, also once that is gone. */
+.skip-words {
+  min-height: 3.5rem;
+  justify-self: center;
 }
