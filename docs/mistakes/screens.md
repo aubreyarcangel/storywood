@@ -19,6 +19,7 @@ Read this before you change a screen, what a tap or drag does, or how fast the a
 
 | What went wrong | Guard |
 |---|---|
+| With no child yet, finishing *Read to me* saved one, and the screen started over in place of its ending. Found by playing it, before it was live | `e2e/read-to-me.spec.ts`, "with no child yet" |
 | Squeezing *I am*, a child whose first try left only the right letter was never told or shown which one | "help comes after one try" in `e2e/squeeze.spec.ts` |
 | A long name on the button that changes child covered the "2nd" button on the smallest phones | "however long the name" in `children.spec.ts` |
 | Letters could run off a sign, because the test worked from guessed letter widths | "every lesson name fits its sign" in `e2e/ipad.spec.ts` measures them |

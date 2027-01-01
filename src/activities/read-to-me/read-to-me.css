@@ -8,6 +8,13 @@
   text-align: center;
 }
 
+.read-to-me-name {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--on-paper-soft);
+  font-size: 1.375rem;
+}
+
 .read-to-me-how {
   display: grid;
   gap: 0.9rem;
@@ -40,7 +47,7 @@
 }
 
 .read-to-me .heard-word {
-  padding: 0 0.1em;
+  padding: 0.12em 0.1em;
   border: 0;
   border-radius: 0.25em;
   background: none;
@@ -80,12 +87,12 @@
 }
 
 .heard p,
-.heard h3 {
+.heard h5 {
   margin: 0;
 }
 
-.heard h3 {
-  font-size: 1.25rem;
+.heard h5 {
+  font-size: 1.0625rem;
 }
 
 .heard .heard-alone {
@@ -102,6 +109,11 @@
   font-size: 1.375rem;
 }
 
+.heard p .lesson-tile {
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+
 .heard .heard-lesson {
   margin-left: 0.5rem;
   color: var(--on-paper-soft);
@@ -109,6 +121,20 @@
 }
 
 @media (max-width: 40rem) {
+  .read-to-me {
+    gap: 0.75rem;
+  }
+
+  .read-to-me-page {
+    font-size: 1.375rem;
+  }
+
+  .read-to-me-name,
+  .read-to-me-how {
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+
   .read-to-me-words {
     grid-template-columns: repeat(2, auto);
   }
@@ -128,9 +154,11 @@
 /* A phone on its side. */
 @media (max-height: 30rem) {
   .read-to-me {
-    gap: 0.6rem;
+    gap: 0.5rem;
     padding-top: max(0.75rem, env(safe-area-inset-top));
     padding-bottom: 0.75rem;
+    /* Clear of the way back. */
+    padding-left: calc(var(--tap) + 2rem);
   }
 
   .read-to-me h1 {
@@ -138,8 +166,10 @@
   }
 
   .read-to-me-how {
-    gap: 0.3rem;
-    font-size: 1.0625rem;
+    gap: 0.1rem;
+    max-width: 44rem;
+    font-size: 1rem;
+    line-height: 1.35;
   }
 
   .read-to-me-words {
@@ -152,7 +182,6 @@
   }
 
   .read-to-me-page {
-    padding: 0 3.5rem;
     font-size: 1.2rem;
     line-height: 1.5;
   }

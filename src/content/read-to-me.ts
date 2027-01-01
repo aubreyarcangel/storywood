@@ -16,6 +16,8 @@ export interface ReadToMeCheck {
   lessonFor: ReadonlyMap<string, PatternId>
   /** Every pattern a child needs to read it. */
   patterns: readonly PatternId[]
+  /** The tricky words on its page, which have to be taught first too. */
+  trickyWords: readonly string[]
 }
 
 /** What its screens say. Only a grown-up needs to read them. */
@@ -38,8 +40,8 @@ export const allReadToMeChecks: readonly ReadToMeCheck[] = written.checks.map(({
   page,
   newWords: Object.keys(spellings),
   lessonFor: new Map(Object.entries(hard)),
-  // A tricky word is taught before it is read anywhere, so it asks for no pattern.
   patterns: [...new Set([...words, ...wordsOnPage(page.text)].filter((text) => !tricky.has(text)).flatMap((text) => patternsInCheck(spellings, text)))],
+  trickyWords: wordsOnPage(page.text).filter((text) => tricky.has(text)),
 }))
 
 /** The checks a grown-up can open. The live site has none until the owner has approved them. */

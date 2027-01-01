@@ -126,14 +126,14 @@ The child who misses everything is not in it, because nothing changed. It shows 
 ## Read to me
 
 Nearly everything else here is counted from a tap, and a child can tap the right word without being able to read it. So a grown-up can listen for two minutes while the child reads
-six words and a short page with no voice to help, and taps each word that was hard. It opens from the page for grown-ups, once the child has met every lesson it uses.
+six words and a short page with no voice to help, and taps each word that was hard. It opens from the page for grown-ups, once the child has met every lesson and tricky word it uses. Each check is offered once, because its words are new only once.
 
 - **One hard word brings its lesson back,** because someone heard it. Nothing is added while two wait for practice. First comes the lesson behind the most hard words, and of those the one taught
   first. `hard` in `content/read-to-me.json` says which lesson goes with each word. That is a judgement too: *crept* is there for its blend, and the child may have missed the e.
-- A hard tricky word that has been taught is shown and asked again on a later day, like one missed there.
+- A hard tricky word is shown and asked again on a later day, without waiting for its gap.
 - **A word read well earns nothing,** because one word is too little to show that a pattern is known. Nothing earned is taken away.
 - Words are new: `content/check.mjs` stops when one of the words under `spellings` is anywhere else in `content/`. Other lessons may still teach the same letters.
-- It is saved only at the end, or at *Stop here*. The last time is kept for each check, and the page for grown-ups shows it with no score.
+- It is saved only at the end, or at *Stop here*. The last time is kept for each check, and only the page for grown-ups shows it, with no score: the child's last screen says thank you, and not which words were hard.
 - The pointer never asks for it, and a child is not told of it, so leaving it out costs nothing.
 
 **What the evidence is.** Reading aloud again and again with guidance had a moderate effect on reading, 0.41 on average, in the [National Reading Panel's review](https://www.nichd.nih.gov/sites/default/files/publications/pubs/nrp/Documents/ch3.pdf).

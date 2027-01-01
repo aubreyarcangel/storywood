@@ -383,6 +383,11 @@ for (const { id, words: six, page, spellings, hard } of readToMe.checks) {
     expect(spell(parts.split(' ')) === word, `${where}: the parts of ${word} spell ${spell(parts.split(' '))}`);
     expect(!everyText.some((text) => text.includes(` ${word} `)), `${where}: ${word} is somewhere else in content/ now, so a child may have seen it. Choose another word here`);
     problems.push(...notAmerican(word, parts));
+    // Sounding it out, a child says each beat by itself: the second one of a word for a caterpillar's bed is a slur.
+    for (const beat of parts.split(/ [/|] /).map((one) => spell(one.split(' ')))) {
+      const wrong = wrongWithTry(beat, () => false);
+      expect(!wrong, `${where}: ${word} has the beat ${beat} (${wrong})`);
+    }
   }
   for (const word of all) {
     const parts = spellings[word] ?? words[word];

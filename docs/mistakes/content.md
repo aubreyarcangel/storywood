@@ -29,6 +29,8 @@ Read this before you write, draw or change anything a child reads or sees. `READ
 
 | What went wrong | Guard |
 |---|---|
+| A beat of a new word to read aloud was a slur when said by itself, as a child does who sounds it out. Found in review | `content/check.mjs`, each beat of the words in `read-to-me.json` |
+| A line told a grown-up that every hard lesson comes back, when two do at most. Found in review | `e2e/read-to-me.spec.ts`, "names only the lessons that came back" |
 | A spare tile sounded right: z for *nose*, w for *cloud*, b after an s | `content/check.mjs` |
 | Negative or rude words, and wrong tiles that make them | `content/check.mjs`, `kind-words.test.ts` |
 | A picture or a line was unkind with no bad word in it: a hen in a net | read-through |

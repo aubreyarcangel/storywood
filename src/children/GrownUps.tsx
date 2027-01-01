@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { addressOf, type Route } from '../app/route'
 import { Heard } from '../activities/read-to-me/Heard'
 import { saving, useSaving } from '../app/saving'
@@ -22,6 +22,10 @@ export function GrownUps({ onLeave, onGo, back }: { onLeave: () => void; onGo: (
   const { children } = useSaving()
   const [adding, setAdding] = useState(false)
   const [formsTurned, setFormsTurned] = useState(0)
+  // It opens at its top, however far down the screen before was.
+  useEffect(() => {
+    scrollTo(0, 0)
+  }, [])
   // The buttons below move when a form opens or closes or a child goes, so they wait as new ones do, or a double tap on Cancel would press one.
   const moved = `${adding} ${formsTurned} ${children.length}`
   return (
@@ -126,26 +130,32 @@ function ChildRow({ child, moved, onFormTurned, onGo }: { child: Child; moved: s
   )
 }
 
-/** Listening to the child read, once they have met every lesson that one of the checks uses, and what was heard the last time. */
+/** What was heard the last time, and the next check that is ready. Each is offered once, because its words are new only once. */
 function Listen({ child, moved, onGo }: { child: Child; moved: string; onGo: (route: Route) => void }) {
-  const check = readToMeChecks.find(({ id, patterns }) => own(child.record.readToMe ?? {}, id) || patterns.every((needed) => hasMet(child.record, needed)))
-  if (!check) return null
+  const { readToMe = {}, trickyWords } = child.record
+  const heard = readToMeChecks.filter(({ id }) => own(readToMe, id)).sort((a, b) => (readToMe[a.id]!.on < readToMe[b.id]!.on ? 1 : -1))[0]
+  const next = readToMeChecks.find((check) => !own(readToMe, check.id) && check.patterns.every((id) => hasMet(child.record, id)) && check.trickyWords.every((word) => own(trickyWords, word)))
+  if (!heard && !next) return null
   return (
     <section className="listen">
       <h4>{readToMeLines.title}</h4>
-      <p>{readToMeLines.about}</p>
-      <Heard check={check} record={child.record} />
-      <button
-        type="button"
-        data-showing={moved}
-        className="quiet-button"
-        onClick={() => {
-          saving.chooseChild(child.id)
-          onGo({ place: 'read-to-me', id: check.id })
-        }}
-      >
-        {own(child.record.readToMe ?? {}, check.id) ? readToMeLines.openAgain : readToMeLines.open}
-      </button>
+      {heard && <Heard check={heard} record={child.record} />}
+      {next && (
+        <>
+          <p>{readToMeLines.about}</p>
+          <button
+            type="button"
+            data-showing={moved}
+            className="quiet-button"
+            onClick={() => {
+              saving.chooseChild(child.id)
+              onGo({ place: 'read-to-me', id: next.id })
+            }}
+          >
+            {readToMeLines.open}
+          </button>
+        </>
+      )}
     </section>
   )
 }

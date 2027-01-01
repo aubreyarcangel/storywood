@@ -22,7 +22,7 @@ it('reads back every address it writes', () => {
     { place: 'starting-check' },
     { place: 'children' },
     { place: 'grown-ups' },
-    { place: 'read-to-me', id: 'the-low-part' },
+    { place: 'read-to-me', id: 'the-frog-song' },
     { place: 'about' },
     { place: 'sheets' },
     { place: 'sheets', id: 'sh' },

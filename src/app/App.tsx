@@ -175,7 +175,8 @@ export function App() {
   if (route.place === 'grown-ups') return <GrownUps back={back} onLeave={activity.onLeave} onGo={go} />
   const toHear = route.place === 'read-to-me' ? readToMeChecks.find(({ id }) => id === route.id) : undefined
   if (toHear) {
-    return <ReadToMe key={`${child?.id}/${toHear.id}`} check={toHear} record={record} showing={showing.patterns.map(({ id }) => id)} report={saving.record} onLeave={() => go({ place: 'grown-ups' })} />
+    // Not by the child: with none yet, saving adds one, and the ending would be lost.
+    return <ReadToMe key={toHear.id} check={toHear} name={child?.name} showing={showing.patterns.map(({ id }) => id)} report={saving.record} onLeave={() => go({ place: 'grown-ups' })} />
   }
   if (route.place === 'sheets' && showSheets) return <ReadingSheets back={back} id={route.id} grades={sheetGrades} onGrades={saving.showSheetGrades} onGo={go} />
   // Someone sent the link first sees what Storywood is. A device with a child on it opens where the child reads, and so does the home screen's app.

@@ -1,14 +1,14 @@
-import { Fragment, useRef, useState, type MouseEvent } from 'react'
+import { Fragment, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { readToMeLines as lines, type ReadToMeCheck } from '../../content/read-to-me'
 import { tokens } from '../../content/story'
-import type { PatternId, ReadingRecord, RecordEvent } from '../../record'
+import type { PatternId, RecordEvent } from '../../record'
 import { BackToWood } from '../../ui/BackToWood'
-import { Heard } from './Heard'
 import './read-to-me.css'
 
 interface Props {
   check: ReadToMeCheck
-  record: ReadingRecord
+  /** Who is reading, where a grown-up gave a name. */
+  name: string | undefined
   /** The patterns whose nests show. */
   showing: readonly PatternId[]
   report: (event: RecordEvent) => void
@@ -22,10 +22,15 @@ const DOUBLE_TAP_MS = 500
  * A child reads to a grown-up, who taps each word that was hard. Nothing here is ever said by the voice, because what matters is what the child can
  * read without it. Nothing is saved until they finish or stop, so leaving by the arrow leaves no mark.
  */
-export function ReadToMe({ check, record, showing, report, onLeave }: Props) {
+export function ReadToMe({ check, name, showing, report, onLeave }: Props) {
   const [at, setAt] = useState<'before' | 'words' | 'page' | 'after'>('before')
   const [hard, setHard] = useState<ReadonlySet<string>>(new Set())
   const lastTap = useRef({ word: '', at: -DOUBLE_TAP_MS })
+
+  // Each screen opens at its top, however far down the last one was.
+  useEffect(() => {
+    scrollTo(0, 0)
+  }, [at])
 
   function mark(word: string, { timeStamp }: MouseEvent) {
     const again = lastTap.current.word === word && timeStamp - lastTap.current.at < DOUBLE_TAP_MS
@@ -53,6 +58,7 @@ export function ReadToMe({ check, record, showing, report, onLeave }: Props) {
       {at === 'before' && (
         <>
           <h1>{lines.title}</h1>
+          {name && <p className="read-to-me-name">{name}</p>}
           <ol className="read-to-me-how">
             {lines.before.map((step) => (
               <li key={step}>{step}</li>
@@ -91,7 +97,8 @@ export function ReadToMe({ check, record, showing, report, onLeave }: Props) {
       {at === 'after' && (
         <>
           <h1>{lines.thanks}</h1>
-          <Heard check={check} record={record} />
+          {/* The child is looking too, so the hard words wait for the page for grown-ups. */}
+          <p className="read-to-me-tap">{lines.kept}</p>
           <button type="button" className="big-button" onClick={onLeave}>
             {lines.back}
           </button>

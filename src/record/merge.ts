@@ -67,7 +67,7 @@ function mergeLetters(a?: LettersRecord, b?: LettersRecord): LettersRecord {
 }
 
 /** The one heard last. Of two on one day, the one with more hard words, so that none is lost. */
-const latestHeard = (a: HeardRecord, b: HeardRecord): HeardRecord => (b.on > a.on || (b.on === a.on && b.hard.length > a.hard.length) ? b : a)
+const latestHeard = (a: HeardRecord, b: HeardRecord): HeardRecord => (b.on > a.on || (b.on === a.on && (b.hard.length > a.hard.length || (b.hard.length === a.hard.length && b.hard.join() > a.hard.join()))) ? b : a)
 
 /** The one asked last knows how it stands. Of two on one day, the one with more misses, so that the child gets help. */
 const latestAsked = (a: AskedRecord, b: AskedRecord): AskedRecord => (b.on > a.on || (b.on === a.on && missesInARow(b) > missesInARow(a)) ? b : a)

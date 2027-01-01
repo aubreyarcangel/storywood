@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { mergeRecords } from './merge'
 import type { RecordEvent } from './record'
 import { catalog, check, finished, found, jan, play } from './test-catalog'
-import { suggest } from './offer'
+import { suggest, trickyWordBack } from './offer'
 
 const heard = (hard: Record<string, string | undefined>, rest: Partial<Extract<RecordEvent, { type: 'read to me' }>> = {}): RecordEvent => ({
   type: 'read to me', check: 'one', heard: 'all', hard: Object.keys(hard), patterns: Object.values(hard).flatMap((id) => id ?? []), ...rest,
@@ -41,6 +41,13 @@ describe('a child reads to a grown-up', () => {
   it('asks a hard tricky word again on a later day, if it has been taught', () => {
     const record = play([[1, { type: 'tricky word taught', word: 'they' }], [2, heard({ they: undefined, was: undefined })]])
     expect(record.trickyWordChecks).toEqual({ they: { steps: 0, gapFrom: jan(1), checkedOn: jan(2), wantsPractice: true } })
+  })
+
+  it('asks a hard tricky word the next day, however long its gap is', () => {
+    const asked = (day: number): [number, RecordEvent] => [day, { type: 'tricky word asked', word: 'they', answer: 'right' }]
+    const record = play([[1, { type: 'tricky word taught', word: 'they' }], asked(2), asked(4), asked(8), [9, heard({ they: undefined })]])
+    expect(trickyWordBack(record, () => true, jan(9))).toBeUndefined()
+    expect(trickyWordBack(record, () => true, jan(10))).toEqual({ word: 'they', how: 'practice' })
   })
 
   it('keeps the last time when two copies are joined, whichever comes first', () => {

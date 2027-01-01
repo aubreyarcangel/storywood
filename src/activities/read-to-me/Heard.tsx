@@ -10,21 +10,23 @@ export function Heard({ check, record }: { check: ReadToMeCheck; record: Reading
   const hard = new Set(last.hard)
   const read = [...(last.heard === 'nothing' ? [] : check.words), ...(last.heard === 'all' ? wordsOnPage(check.page.text) : [])]
   const alone = [...new Set(read)].filter((word) => check.newWords.includes(word) && !hard.has(word))
-  const wholePage = last.heard === 'all' && wordsOnPage(check.page.text).every((word) => !hard.has(word))
+  const wholePage = last.heard === 'all' && hard.size === 0
+  // From the record as it is now, because not all of them come back, and practice ends it.
+  const back = [...new Set(last.hard.flatMap((word) => check.lessonFor.get(word) ?? []))].flatMap((id) => (own(record.patterns, id)?.wantsPractice ? (findPattern(id) ?? []) : []))
   const day = new Date(`${last.on}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
   return (
     <div className="heard">
       <p>{lines.heardOn.replace('{day}', day)}</p>
-      {wholePage && <p>{lines.wholePage.replace('{title}', check.page.title)}</p>}
+      {wholePage && <p>{lines.wholePage}</p>}
       {alone.length > 0 && (
         <section>
-          <h3>{lines.alone}</h3>
+          <h5>{lines.alone}</h5>
           <p className="heard-alone">{alone.join(', ')}</p>
         </section>
       )}
       {last.hard.length > 0 && (
         <section>
-          <h3>{lines.hard}</h3>
+          <h5>{lines.hard}</h5>
           <ul className="heard-hard">
             {last.hard.map((word) => {
               const lesson = findPattern(check.lessonFor.get(word) ?? '')
@@ -40,7 +42,17 @@ export function Heard({ check, record }: { check: ReadToMeCheck; record: Reading
               )
             })}
           </ul>
-          {last.hard.some((word) => check.lessonFor.has(word)) && <p>{lines.practice}</p>}
+          <p>{lines.clue}</p>
+          {back.length > 0 && (
+            <p>
+              {lines.practice}{' '}
+              {back.map((lesson) => (
+                <span key={lesson.id} className="lesson-tile">
+                  {lesson.label}
+                </span>
+              ))}
+            </p>
+          )}
         </section>
       )}
     </div>

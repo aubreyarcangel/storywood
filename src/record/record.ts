@@ -368,9 +368,9 @@ export function endOfGap({ steps, gapFrom }: Pick<PatternRecord, 'steps' | 'gapF
   return addDays(gapFrom, CHECK_GAPS[Math.min(steps, CHECK_GAPS.length - 1)]!)
 }
 
-/** Like a pattern's check, it must also be on a later day than the last practice and the last try. */
+/** Like a pattern's check, it must also be on a later day than the last practice and the last try. One that a grown-up heard was hard does not wait for its gap. */
 export const isTrickyWordDue = (word: TrickyWordRecord, today: Day): boolean =>
-  endOfGap(word) <= today && isLeftAlone(word, today)
+  (word.wantsPractice || endOfGap(word) <= today) && isLeftAlone(word, today)
 
 /** Whether it has hatched: its first lesson is finished, or a check on it has been passed. */
 export const hasHatched = ({ finishedOn, steps }: PatternRecord): boolean => finishedOn !== undefined || steps > 0
