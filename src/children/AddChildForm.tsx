@@ -20,7 +20,7 @@ export function AddChildForm({ onGo }: { onGo: (route: Route) => void }) {
     onGo({ place: reads ? 'starting-check' : 'letter-check' })
   }
 
-  /** Nothing is asked. The starting check can still be had from the page for grown-ups. */
+  /** Nothing is asked, neither words nor letters. The starting check can still be had from the page for grown-ups. */
   function skip() {
     saving.addChild(name.trim())
     onGo({ place: 'wood' })

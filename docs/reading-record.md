@@ -321,7 +321,7 @@ first lessons up to a place, slip one time in twelve and guess blindly among the
 Counting a lucky right answer as more likely than 35% finds fewer by mistake, but strong readers then start several lessons earlier. So it stayed at 35%.
 The next days' checks bring a pattern back for practice when it was not really known, at most four a day.
 
-A grown-up who adds a child can skip the check. Then nothing is found, every lesson is new, and the check can still be had from the page for grown-ups.
+A grown-up who adds a child can skip the check, and the letter check with it. Then nothing is found, every lesson is new, and the check can still be had from the page for grown-ups.
 Leaving early keeps what was found so far. A child who left before the first answer can still have it, from the page for grown-ups.
 
 A pattern found this way is met, not known. Its first check comes the next day, and passing it hatches the creature.

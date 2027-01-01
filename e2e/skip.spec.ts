@@ -28,7 +28,7 @@ test('a grown-up skips the starting check, and can still have it later', async (
   await page.goto('/#/children')
   await page.getByLabel('Name').fill('Ada')
   await look(page, 'adding', info.project.name)
-  // A phone scrolls here, but not to find this.
+  // The smallest phones scroll to it, as they do to "Not sure".
   await expect(button(page, written.toWood)).toBeInViewport({ ratio: 1 })
   await tapTwice(button(page, written.toWood))
   await expect(page).toHaveURL(/#\/$/)
@@ -41,7 +41,7 @@ test('a grown-up skips the starting check, and can still have it later', async (
 })
 
 test('a new reader skips the cards before a chapter, and the next chapter offers the words again', async ({ page }, info) => {
-  await giveVoice(page)
+  const voice = await giveVoice(page)
   await addChild(page, 'Ada')
   const skip = button(page, written.toStory)
   await page.goto('/#/story/the-last-bed-on-the-train-1')
@@ -52,11 +52,30 @@ test('a new reader skips the cards before a chapter, and the next chapter offers
   await expect(page.locator('.tricky-word')).toHaveAttribute('aria-label', train.chapters[0]!.trickyWords[1]!)
   await expect(button(page, 'Next')).toBeVisible()
   await fits(page, 'cards', info.project.name)
+  // The second tap of a double tap on Next goes no further than the next card.
+  await tapTwice(button(page, 'Next'))
+  const third = train.chapters[0]!.trickyWords[2]!
+  await expect(page.locator('.tricky-word')).toHaveAttribute('aria-label', third)
+  // Left and opened again, it goes on from the same card.
+  await page.reload()
+  await expect(page.locator('.tricky-word')).toHaveAttribute('aria-label', third)
+  // The button does not wait for the voice, and stops it.
+  await voice.hold(true)
+  await button(page, 'Hear it again').click()
   await tapTwice(skip)
   await expect(page.locator('.story-place')).toHaveText(/^1 of /)
   await expect(page.locator('.tricky-word')).toHaveCount(0)
-  // Only the word the child heard is taught.
-  expect(Object.keys((await record(page)).trickyWords)).toEqual([train.chapters[0]!.trickyWords[0]])
+  await voice.hold(false)
+  const before = (await voice.spoken()).length
+  await page.waitForTimeout(300)
+  expect((await voice.spoken()).length, 'the card talks on over the story').toBe(before)
+  // Only the words the child heard and went on from are taught. A skipped one still says itself in the story.
+  expect(Object.keys((await record(page)).trickyWords).sort()).toEqual(train.chapters[0]!.trickyWords.slice(0, 2).sort())
+  const skipped = train.chapters[0]!.trickyWords.slice(2)
+  const onPage = page.locator('.sounded-word').filter({ hasText: new RegExp(`^\\W*(${skipped.join('|')})\\W*$`) }).first()
+  const word = (await onPage.textContent())!.replace(/\W/g, '')
+  await onPage.click()
+  await expect.poll(async () => (await voice.spoken()).slice(before)).toContain(word)
   await page.goto('/#/story/the-last-bed-on-the-train-2')
   await page.getByRole('button', { name: 'Read by myself' }).or(page.locator('.tricky-word')).first().waitFor()
   if (await page.getByRole('button', { name: 'Read by myself' }).isVisible()) await page.getByRole('button', { name: 'Read by myself' }).click()
@@ -70,10 +89,14 @@ test('the last three cards have no way past them', async ({ page }) => {
   await page.goto('/#/story/the-last-bed-on-the-train-5')
   await page.getByRole('button', { name: 'Read by myself' }).click()
   const words = train.chapters[4]!.trickyWords
+  const places: number[] = []
   for (const [i, word] of words.entries()) {
     await expect(page.locator('.tricky-word')).toHaveAttribute('aria-label', word)
     await expect(button(page, written.toStory)).toHaveCount(words.length - i > 3 ? 1 : 0)
+    await expect(button(page, 'Next')).toBeVisible()
+    places.push((await button(page, 'Next').boundingBox())!.y)
     await button(page, 'Next').click()
   }
+  expect(Math.max(...places) - Math.min(...places), 'the cards move when the button goes').toBeLessThan(2)
   await expect(page.locator('.story-place')).toBeVisible()
 })

@@ -63,8 +63,11 @@ export type StoryEvent =
   | { type: 'mark'; mark: ReadingMark }
 
 const MISSES_BEFORE_ANSWER = 2
-/** While more new words than this are left, the child may go straight to the story. A few are soon done, and learning them first helps. */
-export const WORDS_BEFORE_SKIP = 3
+/** A few new words are soon done, and learning them first helps, so there is no way past the last of them. */
+const MOST_WORDS_WITHOUT_SKIP = 3
+
+/** Whether so many new words are left that the child may go straight to the story. */
+export const hasWordsToSkip = ({ toTeach }: StorySession): boolean => toTeach.length > MOST_WORDS_WITHOUT_SKIP
 
 /** One question on the screen. */
 export interface Asked {
@@ -124,7 +127,7 @@ export function advance(story: Story, session: StorySession, event: StoryEvent):
     }
 
     case 'skip-words':
-      return session.stage === 'tricky-words' ? { ...session, toTeach: [], stage: 'reading' } : session
+      return session.stage === 'tricky-words' && hasWordsToSkip(session) ? { ...session, toTeach: [], stage: 'reading' } : session
 
     case 'turn':
       return turn(story, session, event.by)
@@ -175,7 +178,7 @@ export function resumed(story: Story, saved: unknown): StorySession | null {
   return session as StorySession
 }
 
-/** Changes whenever the story's words, tricky words or questions do, so a child never meets a new tricky word untaught. e2e/bookmarks.ts writes one too. */
+/** Changes whenever the story's words, tricky words or questions do, so a child never meets a new tricky word untaught, unless they skipped the cards. e2e/bookmarks.ts writes one too. */
 const shapeOf = (story: Story): string => JSON.stringify([story.pages.map(({ text }) => text), story.trickyWords, story.questions, ...(story.why ? [story.why] : []), ...(story.chapter ? [story.chapter.inWords] : [])])
 
 function turn(story: Story, session: StorySession, by: 1 | -1): StorySession {

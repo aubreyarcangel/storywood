@@ -14,7 +14,7 @@ import { ComeBack } from '../questions/ComeBack'
 import { type AfterChapter, ChapterDone, ChapterPictures, ChapterText, ChapterTitle } from './ChapterPages'
 import { MadePicture } from './MadePicture'
 import { answerPictureOf, isNumber, pictureOfPage, standIn, thingsOn } from './pictures'
-import { advance, type Asked, newSession, picturePages, resumed, questionsOf, type StoryEvent, type StorySession, WORDS_BEFORE_SKIP } from './session'
+import { advance, type Asked, newSession, picturePages, resumed, questionsOf, type StoryEvent, type StorySession, hasWordsToSkip } from './session'
 import { StoryText } from './StoryText'
 import { TrueMark } from './TrueMark'
 import './story.css'
@@ -72,6 +72,8 @@ export function StoryActivity(props: Props) {
     return inBook?.readingTo ? advance(story, fresh, { type: 'begin', readingTo: inBook.readingTo }) : fresh
   })
   const latest = useRef(session)
+  // The place of the button to skip the cards stays when the button goes, or the last cards would move down.
+  const [couldSkip] = useState(() => hasWordsToSkip(session))
   // Kept from when the book was opened, because finishing a story puts it on the shelf. A reading that has come to its pictures goes on there.
   const [looking, setLooking] = useState(opensAtPictures && session.stage !== 'pictures')
   // Kept from when the story was opened, because answering changes what is due.
@@ -134,11 +136,13 @@ export function StoryActivity(props: Props) {
           }}
         />
       )}
-      {session.stage === 'tricky-words' && skipLines && session.toTeach.length > WORDS_BEFORE_SKIP && (
+      {session.stage === 'tricky-words' && skipLines && couldSkip && (
         <div className="skip-words">
-          <button type="button" className="quiet-button" onClick={() => send({ type: 'skip-words' })}>
-            {skipLines.toStory}
-          </button>
+          {hasWordsToSkip(session) && (
+            <button type="button" className="quiet-button" onClick={() => send({ type: 'skip-words' })}>
+              {skipLines.toStory}
+            </button>
+          )}
         </div>
       )}
       {session.stage === 'reading' && chapter && (
