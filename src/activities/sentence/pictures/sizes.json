@@ -4567,6 +4567,166 @@
     "width": 560,
     "height": 560
   },
+  "boat-on-sea": {
+    "width": 560,
+    "height": 560
+  },
+  "whale-on-sea": {
+    "width": 560,
+    "height": 560
+  },
+  "boat-on-sand": {
+    "width": 560,
+    "height": 560
+  },
+  "boat-on-road": {
+    "width": 560,
+    "height": 560
+  },
+  "kite-has-long-tail": {
+    "width": 560,
+    "height": 560
+  },
+  "mouse-has-long-tail": {
+    "width": 560,
+    "height": 560
+  },
+  "kite-has-short-tail": {
+    "width": 560,
+    "height": 560
+  },
+  "kite-has-long-beak": {
+    "width": 560,
+    "height": 560
+  },
+  "crab-has-blue-kite": {
+    "width": 560,
+    "height": 560
+  },
+  "hen-has-blue-kite": {
+    "width": 560,
+    "height": 560
+  },
+  "crab-has-red-kite": {
+    "width": 560,
+    "height": 560
+  },
+  "crab-has-blue-hat": {
+    "width": 560,
+    "height": 560
+  },
+  "hen-rode-bike-on-road": {
+    "width": 560,
+    "height": 560
+  },
+  "duck-rode-bike-on-road": {
+    "width": 560,
+    "height": 560
+  },
+  "hen-fixed-bike-on-road": {
+    "width": 560,
+    "height": 560
+  },
+  "hen-rode-bike-on-sand": {
+    "width": 560,
+    "height": 560
+  },
+  "sun-above-sea": {
+    "width": 560,
+    "height": 560
+  },
+  "cloud-above-sea": {
+    "width": 560,
+    "height": 560
+  },
+  "kite-above-sea": {
+    "width": 560,
+    "height": 560
+  },
+  "sun-above-road": {
+    "width": 560,
+    "height": 560
+  },
+  "rabbit-has-flour": {
+    "width": 560,
+    "height": 560
+  },
+  "robot-has-flour": {
+    "width": 560,
+    "height": 560
+  },
+  "rabbit-has-flower": {
+    "width": 560,
+    "height": 560
+  },
+  "rabbit-has-kite": {
+    "width": 560,
+    "height": 560
+  },
+  "snail-won-race": {
+    "width": 560,
+    "height": 560
+  },
+  "turtle-won-race": {
+    "width": 560,
+    "height": 560
+  },
+  "snail-watched-race": {
+    "width": 560,
+    "height": 560
+  },
+  "snail-won-game": {
+    "width": 560,
+    "height": 560
+  },
+  "bees-on-flower": {
+    "width": 560,
+    "height": 560
+  },
+  "ants-on-flower": {
+    "width": 560,
+    "height": 560
+  },
+  "bees-on-flour": {
+    "width": 560,
+    "height": 560
+  },
+  "bees-on-leaf": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-can-hear-drum": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-can-hear-drum": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-can-lift-drum": {
+    "width": 560,
+    "height": 560
+  },
+  "frog-can-hear-bell": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-ate-eight-plums": {
+    "width": 560,
+    "height": 560
+  },
+  "dog-ate-eight-plums": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-painted-eight-plums": {
+    "width": 560,
+    "height": 560
+  },
+  "fox-ate-two-plums": {
+    "width": 560,
+    "height": 560
+  },
   "frog-behind-bush": {
     "width": 560,
     "height": 560
