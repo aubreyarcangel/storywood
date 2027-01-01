@@ -132,6 +132,14 @@ button {
   z-index: 1;
 }
 
+/* Where a child reads and answers, it scrolls away with a page too long for a small phone. Else it would lie over the words and the speaker, and a
+   tap there would leave the story. In the treehouse and other long lists it stays. */
+.story:not(.treehouse) > .back-to-wood,
+.sentence-activity > .back-to-wood,
+.in-steps > header > .back-to-wood {
+  position: absolute;
+}
+
 /* A phone's cards are small, so their corners and thread are too. */
 @media (max-width: 37.5rem) {
   :root {

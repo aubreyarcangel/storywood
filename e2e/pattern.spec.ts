@@ -465,6 +465,11 @@ test('on a phone on its side, nobody scrolls to a letter of the longest words or
   await openAfter(page, 'joined', 6)
   await expect(page.locator('.tile').first()).toBeVisible()
   const sizes = [{ width: 750, height: 342 }, { width: 667, height: 375 }, { width: 844, height: 390 }]
+  /** As much as an iPhone keeps free at each side for its camera, which the test browsers do not have. */
+  const beside = (px: number) => page.evaluate((px) => {
+    document.querySelector<HTMLElement>('.in-steps')!.style.paddingInline = `${px}px`
+    document.querySelector<HTMLElement>('.tray')!.style.setProperty('--page-sides', `${2 * px}px`)
+  }, px)
   // As many letters as *happiness* and *telescope* have tiles. Only the size matters here.
   for (const letters of [8, 9, 10]) {
     await page.locator('.tray').evaluate((tray, letters) => {
@@ -475,6 +480,7 @@ test('on a phone on its side, nobody scrolls to a letter of the longest words or
     }, letters)
     for (const size of sizes) {
       await page.setViewportSize(size)
+      await beside(size.width === 844 ? 47 : 16)
       const boxes = await page.locator('.tile').evaluateAll((tiles) => tiles.map((tile) => tile.getBoundingClientRect().toJSON() as DOMRect))
       for (const { left, right, bottom, width } of boxes) {
         expect(bottom, `${letters} letters at ${size.width}`).toBeLessThanOrEqual(size.height)
@@ -489,7 +495,10 @@ test('on a phone on its side, nobody scrolls to a letter of the longest words or
   await expect(page.locator('.tricky-word')).toBeVisible()
   for (const picture of [false, true]) {
     // A word whose meaning is shown has a picture. Only its size matters here.
-    if (picture) await page.locator('.tricky-word').evaluate((word) => word.before(Object.assign(new Image(300, 300), { className: 'word-picture', src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="gold"/></svg>' })))
+    if (picture) await page.locator('.tricky-word').evaluate((word) => {
+      word.parentElement!.toggleAttribute('data-pictured', true)
+      word.before(Object.assign(new Image(300, 300), { className: 'word-picture', src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="gold"/></svg>' }))
+    })
     for (const size of sizes) {
       await page.setViewportSize(size)
       const next = (await button(page, 'Next').boundingBox())!
@@ -651,6 +660,8 @@ test('the light that helps with one half of a long word goes out for the next', 
 
 for (const standStill of [false, true]) test(`a double tap on a wrong letter is one miss${standStill ? ', also when the iPad stands still' : ''}`, async ({ page }) => {
   const voice = await giveVoice(page)
+  // Always *sunset*, which is asked for in two beats.
+  await page.addInitScript(() => (Math.random = () => 0.999))
   await openAfter(page, 'joined', 6)
   await expect.poll(async () => (await voice.spoken()).at(-2)).toBe('First,')
   await arrived(page)

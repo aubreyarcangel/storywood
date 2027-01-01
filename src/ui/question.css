@@ -512,11 +512,13 @@
 .tray:has(> :nth-child(7)) {
   --in-a-row: 4;
   --gap: 0.6rem;
+  /* As `steps.css` pads the page: more beside the camera of a phone on its side. */
+  --page-sides: calc(max(1rem, env(safe-area-inset-left)) + max(1rem, env(safe-area-inset-right)));
   gap: var(--gap);
 }
 
 .tray:has(> :nth-child(7)) .tile {
-  min-width: min(8.5rem, max(4.75rem, 17vh), (100vw - 2.5rem - (var(--in-a-row) - 1) * var(--gap)) / var(--in-a-row));
+  min-width: min(8.5rem, max(4.75rem, 17vh), (100vw - var(--page-sides) - 0.5rem - (var(--in-a-row) - 1) * var(--gap)) / var(--in-a-row));
 }
 
 @media (min-width: 45rem) {
@@ -916,7 +918,7 @@
 
 /* A tricky word with a picture: the picture stands beside it. */
 @media (max-height: 30rem) and (orientation: landscape) {
-  .question:has(> .word-picture + .tricky-word) {
+  .question[data-pictured] {
     display: grid;
     grid-template-columns: auto auto;
     place-content: center;
@@ -924,7 +926,7 @@
     column-gap: 2rem;
   }
 
-  .question > .word-picture:has(+ .tricky-word) {
+  .question[data-pictured] > .word-picture {
     grid-area: 1 / 1 / 4 / 2;
     height: 46vh;
     max-width: 40vw;
