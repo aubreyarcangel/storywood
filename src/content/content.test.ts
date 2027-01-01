@@ -128,8 +128,9 @@ it('never offers a picture that could be the job in the sentence', () => {
     teacher: 'owl', doctor: 'goose', pilot: 'crow', mechanic: 'badger', farmer: 'goat', painter: 'fox', baker: 'pig', cook: 'pig', sailor: 'walrus',
     athlete: 'horse', captain: 'tiger', musician: 'hippo', magician: 'penguin', electrician: 'elephant', dancer: 'rabbit', gymnast: 'koala', guide: 'otter', chef: 'pig',
   }
-  const animalOf = (word: string) => animals[word.replace(/s$/, '')] ?? word.replace(/s$/, '')
-  const alike = (a: string, b: string) => a !== b && animalOf(a) === animalOf(b)
+  const one = (word: string) => word.replace(/s$/, '')
+  const animalOf = (word: string) => animals[one(word)] ?? one(word)
+  const alike = (a: string, b: string) => one(a) !== one(b) && animalOf(a) === animalOf(b)
   const found = allSentences.filter(({ wrong }) => wrong.some(({ from, to }) => alike(from, to))).map(({ id }) => id)
   expect(found).toEqual([])
 })
