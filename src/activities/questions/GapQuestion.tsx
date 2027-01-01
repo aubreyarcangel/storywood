@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { line } from '../../content/lines'
 import type { Pattern, SoundAlike, SoundAlikePair } from '../../content/types'
 import { celebrate } from '../../ui/celebrate'
@@ -27,6 +27,8 @@ interface Props extends QuestionProps {
 export function GapQuestion({ pair, lit, asked, hint, opening, onAnswer, onDone, onSkip }: Props) {
   const [misses, setMisses] = useState(0)
   const missed = misses > 0
+  /** The word whose meaning the voice is telling after a miss. A double tap on it is one miss, not two. */
+  const explaining = useRef<SoundAlike>(undefined)
   const [found, setFound] = useState(false)
   const { heard, unheard, ask, retry } = usePrompt([sayLine(asked.sentence)], found, opening === undefined ? undefined : sayLine(opening))
   const yes = [sayLine(line('yes', asked.word)), sayLine(asked.means)]
@@ -35,11 +37,15 @@ export function GapQuestion({ pair, lit, asked, hint, opening, onAnswer, onDone,
   async function choose(one: SoundAlike, card: Element) {
     if (retry) return retry()
     if (!heard || found) return
+    if (one === explaining.current) return
     const right = one === asked
     if (!missed) onAnswer?.(right ? 'right' : 'missed')
     if (!right) {
       setMisses(misses + 1)
-      void say(sayLine(one.means), ...(missed ? [sayLine(hint)] : []), sayLine(asked.sentence))
+      explaining.current = one
+      const told = await say(sayLine(one.means), ...(missed ? [sayLine(hint)] : []))
+      explaining.current = undefined
+      if (told === 'heard') void say(sayLine(asked.sentence))
       return
     }
     setFound(true)

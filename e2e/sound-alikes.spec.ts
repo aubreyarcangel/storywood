@@ -42,8 +42,9 @@ test('a child meets two pairs that sound the same, and then chooses the spelling
     await expect(button(page, one.word)).toHaveAttribute('aria-disabled', 'false')
     if (turn === 0) {
       expect((await voice.spoken()).slice(-2)).toEqual([begin, one.sentence])
-      await button(page, one.other.word).click()
-      await expect.poll(async () => (await voice.spoken()).slice(-3)).toEqual([begin, one.sentence, one.other.means, one.sentence].slice(-3))
+      // A double tap is one miss.
+      await tapTwice(button(page, one.other.word))
+      await expect.poll(async () => (await voice.spoken()).slice(-4)).toEqual([begin, one.sentence, one.other.means, one.sentence])
       // The hint waits for a second miss.
       await arrived(page)
       await button(page, one.other.word).click()
@@ -84,4 +85,17 @@ test('a later check has sentences with a gap, for pairs the child has met', asyn
   }
   await expect(page.getByRole('img', { name: '4 of 6 questions done' })).toBeVisible()
   await expect(page.locator('.board')).toBeVisible()
+})
+
+test('on a phone on its side, Next shows under two words that sound the same', async ({ page }, info) => {
+  await page.setViewportSize({ width: 844, height: 390 })
+  await giveVoice(page)
+  await page.goto('/#/pattern/same')
+  for (const { word } of firstTwo[0]!) {
+    await button(page, word).click()
+    await expect(button(page, word)).toHaveAttribute('data-found')
+  }
+  await arrived(page)
+  await page.screenshot({ path: info.outputPath('pair-on-its-side.png') })
+  await expect(button(page, 'Next')).toBeInViewport({ ratio: 1 })
 })

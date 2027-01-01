@@ -36,7 +36,6 @@ const soundAlikes = (JSON.parse(readFileSync('content/patterns/same.json', 'utf8
 
 /** Listens for the sentence with a gap that is asked now, and taps the word that is missing from it. */
 export async function fillGap(page: Page, spoken: () => Promise<string[]>, look: (name: string) => Promise<void>) {
-  const gap = page.locator('.with-gap')
   const cards = page.locator('.question .word-card')
   await expect(cards.first()).toHaveAttribute('aria-disabled', 'false')
   // Both words are on the cards, and only the sentence tells which one is asked.
@@ -44,9 +43,11 @@ export async function fillGap(page: Page, spoken: () => Promise<string[]>, look:
   const last = (await spoken()).reverse().find((said) => soundAlikes.some(({ word, sentence }) => names.includes(word) && sentence === said))
   const asked = soundAlikes.find(({ sentence }) => sentence === last)!
   await look('a gap')
-  const text = await gap.textContent()
+  const yeses = async () => (await spoken()).filter((said) => said === `Yes! ${asked.word}.`).length
+  const before = await yeses()
   await button(page, asked.word).click()
-  await expect.poll(async () => (await gap.isVisible()) && (await gap.textContent()) === text && !(await page.locator('.gap[data-filled]').isVisible())).toBe(false)
+  // The gap fills as the voice says yes, and has then gone or is empty again.
+  await expect.poll(yeses).toBe(before + 1)
   await expect(page.locator('.gap[data-filled]')).toHaveCount(0)
 }
 
