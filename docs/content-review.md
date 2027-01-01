@@ -49,6 +49,7 @@ not check. `npm run check` catches part of this and proves none of it.
    Lay all ten pages side by side: count the stack, the boxes or the photos on each, and check that a rug keeps its color.
    The page that explains a mix-up says both halves of it: what was said, and what was heard. A joke about two words that sound the same also works when the page is read aloud.
    Food is never in the shape of an animal, wrong answers included.
+   The pictures of the wrong answers show nothing the story mixes up: paper with a flower drawn on it is no fair wrong answer where *flour* is the right one.
    Where the words turn on a size, measure it: someone small enough to go under a door is drawn smaller than the gap. Two who push each have both paws on the door. A tool stays where the last page left it, and an open doorway shows the outdoors, not a wall.
    Nothing an adult could take for smuggling or drugs: no bag of white powder dropped, flown in or handed over in secret. Flour comes in a closed, labeled sack from a store, and stays away from noses.
    Counts add up, a character is never *it*, and the child has just read the words that answer each question.
