@@ -1,7 +1,7 @@
 # The pictures for the first book in chapters
 
 *The Last Bed on the Train* is a book in five short chapters about a hedgehog who is the new conductor on a train with beds. The owner has approved its words, which are in
-`content/chapter-books/the-last-bed-on-the-train.json`. It has 15 pictures, three for each chapter, named `1a` to `5c`. **Picture 1c is finished, and the owner has approved it as the look of the whole book. Make the other 14.**
+`content/chapter-books/the-last-bed-on-the-train.json`. It has 15 pictures, three for each chapter, named `1a` to `5c`. **All 15 are made, so there is nothing left to make.** Six of them (1a, 2b, 2c, 4b, 4c and 5c) were mended by hand after that, so use the copies on this branch and not those on `art/last-bed-on-the-train-2`. The owner has approved 1c as the look of the whole book. What follows is how they were made.
 
 This page is all you need. It is for an agent that can make pictures and open a pull request. It is written to be run more than once: each run makes what is still missing.
 
