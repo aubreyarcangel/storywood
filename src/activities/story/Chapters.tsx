@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { chapterLines, chapterName, type ChapterBook, type ChapterStory } from '../../content/chapter-books'
 import { lines } from '../../content/stories'
 import { BackToWood } from '../../ui/BackToWood'
@@ -10,13 +11,16 @@ interface Props {
   chapters: readonly ChapterStory[]
   /** Ids of the chapters the child has read. */
   read: readonly string[]
+  /** The chapter to go on with. Undefined once every one is read. */
+  next: ChapterStory | undefined
   onOpen: (chapter: ChapterStory) => void
   onTreehouse: () => void
 }
 
 /** A book in chapters, open at its list of them. Any one can be opened, in any order. */
-export function Chapters({ book, chapters, read, onOpen, onTreehouse }: Props) {
-  const next = chapters.find(({ id }) => !read.includes(id))
+export function Chapters({ book, chapters, read, next, onOpen, onTreehouse }: Props) {
+  // The treehouse may have been scrolled far down.
+  useEffect(() => void scrollTo(0, 0), [])
   return (
     <main className="story chapters">
       <BackToWood name={lines.leave} onLeave={onTreehouse} />

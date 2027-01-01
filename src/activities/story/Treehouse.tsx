@@ -16,7 +16,7 @@ import { coverOf, smallPictureOf, standIn, thingsOn } from './pictures'
 import './story.css'
 
 /** A book in chapters, as it stands among the stories. */
-export interface LongBook extends ChapterBook {
+export interface BookOnShelf extends ChapterBook {
   /** The chapter to read next. Undefined once every one is read. */
   next: number | undefined
   /** True once the child has read some of it. */
@@ -26,7 +26,7 @@ export interface LongBook extends ChapterBook {
 
 interface Props {
   stories: readonly Story[]
-  books: readonly LongBook[]
+  books: readonly BookOnShelf[]
   /** Ids of the stories the child has finished. */
   finished: readonly string[]
   /** Ids of the stories the child can read alone and has not read, in the order to offer them. */
@@ -46,8 +46,8 @@ interface Props {
 
 /** Where stories live: a few to choose from, the shelf of ones already read, and all the others. Nothing is locked. */
 export function Treehouse({ stories, books, finished, toRead, isReady, grades, onGrades, onOpen, wordsMade, onWords, onOwnBook, onLeave }: Props) {
-  const isReadyBook = (book: Story | LongBook) => ('chapters' in book ? book.ready : isReady(book))
-  const { first, choices, onShelf, more } = arrange<Story | LongBook>([...stories, ...books], finished, toRead, isReadyBook)
+  const isReadyBook = (book: Story | BookOnShelf) => ('chapters' in book ? book.ready : isReady(book))
+  const { first, choices, onShelf, more } = arrange<Story | BookOnShelf>([...stories, ...books], finished, toRead, isReadyBook)
   const graded = [...stories, ...books].map((story) => ({ id: story.id, grade: gradeOf(story, patterns) }))
   const on = gradesOn(graded, grades)
   const listed = more.filter((story) => on.includes(gradeOf(story, patterns)))
@@ -128,13 +128,13 @@ export function Treehouse({ stories, books, finished, toRead, isReady, grades, o
 }
 
 /** It has no picture yet: the pictures come when the child has read it. */
-function UnreadBook({ story, onOpen, withGrownUp = false }: { story: Story | LongBook; onOpen: (book: { id: string }) => void; withGrownUp?: boolean }) {
-  const long = 'chapters' in story ? story : undefined
+function UnreadBook({ story, onOpen, withGrownUp = false }: { story: Story | BookOnShelf; onOpen: (book: { id: string }) => void; withGrownUp?: boolean }) {
+  const book = 'chapters' in story ? story : undefined
   return (
-    <button type="button" className={`shelf-book${long ? ` is-thick${long.begun ? ' is-begun' : ''}` : ''}${'trueLine' in story ? ' is-true' : ''}`} onClick={() => onOpen(story)}>
+    <button type="button" className={`shelf-book${book ? ` is-thick${book.begun ? ' is-begun' : ''}` : ''}${'trueLine' in story ? ' is-true' : ''}`} onClick={() => onOpen(story)}>
       {!('chapters' in story) && <TrueMark story={story} />}
       <span className="shelf-title">{story.title}</span>
-      {long && <span className="shelf-note">{long.begun && long.next ? nextChapterLine(long.next) : chapterCount(long)}</span>}
+      {book && <span className="shelf-note">{book.begun && book.next ? nextChapterLine(book.next) : chapterCount(book)}</span>}
       {withGrownUp && (
         <span className="shelf-note">
           <OwlAndChick />

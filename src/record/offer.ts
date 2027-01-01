@@ -311,14 +311,24 @@ const restingIn = (record: ReadingRecord, { patterns }: Pick<Catalog, 'patterns'
  */
 export function storiesToRead(record: ReadingRecord, catalog: Pick<Catalog, 'patterns' | 'stories'>, today: Day): StoryId[] {
   const resting = restingIn(record, catalog, today)
-  const isRead = ({ id }: StoryEntry) => own(record.stories, id) !== undefined
-  const isNextChapter = ({ id, book }: StoryEntry) => !book || catalog.stories.find((s) => s.book === book && !isRead(s))?.id === id
-  const isBegun = ({ book }: StoryEntry) => book !== undefined && catalog.stories.some((s) => s.book === book && isRead(s))
+  const chaptersOf = (book: string) => catalog.stories.filter((s) => s.book === book)
+  const isNextChapter = ({ id, book }: StoryEntry) => book === undefined || nextChapter(record, chaptersOf(book))?.id === id
+  const isBegun = ({ book }: StoryEntry) => book !== undefined && isBookBegun(record, chaptersOf(book))
   return catalog.stories
     .filter((s) => !own(record.stories, s.id) && isNextChapter(s) && readinessOf(record, s).ready && !s.patterns.some((id) => resting.includes(id)))
     .sort((a, b) => Number(isBegun(b)) - Number(isBegun(a)) || Number(isOutgrown(record, a, today)) - Number(isOutgrown(record, b, today)))
     .map(({ id }) => id)
 }
+
+/** The chapter to go on with: one left partway, or else the first that is not read. Undefined once the book is. */
+export function nextChapter<Chapter extends { id: StoryId }>(record: ReadingRecord, chapters: readonly Chapter[]): Chapter | undefined {
+  const unread = chapters.filter(({ id }) => !own(record.stories, id))
+  return unread.find(({ id }) => own(record.bookmarks, id) !== undefined) ?? unread[0]
+}
+
+/** Whether the child has read any of the book, be it part of a chapter. */
+export const isBookBegun = (record: ReadingRecord, chapters: readonly { id: StoryId }[]): boolean =>
+  chapters.some(({ id }) => own(record.stories, id) !== undefined || own(record.bookmarks, id) !== undefined)
 
 /** Whether the child is past the lessons a story was made for. While the later lesson rests, an easier story is what they need. */
 function isOutgrown(record: ReadingRecord, { outgrownWith }: StoryEntry, today: Day): boolean {

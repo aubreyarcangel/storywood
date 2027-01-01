@@ -47,14 +47,11 @@ async function readToTheEnd(page: Page, look: () => Promise<void> = async () => 
   }
 }
 
-/** The name on an answer. How many is answered with a number. */
-const shown = (answer: string) => ({ one: '1', three: '3', seven: '7', eight: '8' })[answer] ?? answer
-
 async function answerAll(page: Page, chapter: ChapterFile, look: () => Promise<void> = async () => {}) {
   for (const { ask, answer } of chapter.questions) {
     await expect(title(page, ask)).toBeVisible()
     await look()
-    await page.getByRole('button', { name: answer, exact: true }).or(page.getByRole('button', { name: shown(answer), exact: true })).first().click()
+    await tap(page, answer)
     await tap(page, 'Next')
   }
 }
@@ -73,14 +70,16 @@ test('a child reads a chapter, looks back after a miss, sees its pictures and go
   const voice = await giveVoice(page)
   await aReader(page)
   await page.goto('/#/treehouse')
-  const long = page.getByRole('button', { name: new RegExp(book.title) })
+  const long = page.locator('section', { has: page.getByRole('heading', { name: 'Ready for you' }) }).getByRole('button', { name: new RegExp(book.title) })
   await expect(long).toContainText('5 chapters')
+  await expect(long).not.toContainText('With a grown-up')
   await long.click()
   await expect(title(page, book.title)).toBeVisible()
   await expectReadable(page)
   // No picture before its chapter is read, and every chapter can be opened.
   await expect(page.locator('.chapters img')).toHaveCount(0)
   await expect(page.locator('.chapter-card')).toHaveCount(5)
+  await expect(page.locator('.chapter-card.is-next')).toContainText('Chapter 1')
   await page.getByRole('button', { name: /Chapter 1/ }).click()
   await expectReadable(page)
   await tap(page, 'I found someone')
@@ -118,7 +117,7 @@ test('leaving a chapter keeps the place, also when the app is closed', async ({ 
   await tap(page, 'Next')
   const words = (from: Page) => from.locator('.story-leaf .story-text').first().textContent()
   const before = await words(page)
-  await page.locator('.back-to-wood, .story-back').first().click()
+  await page.locator('.back-to-wood').click()
   await expect(title(page, book.title)).toBeVisible()
   const later = await reopen(page, '/#/treehouse')
   const long = later.page.getByRole('button', { name: new RegExp(book.title) })
@@ -193,7 +192,129 @@ test('the book is among the first choices only for a child who can read it', asy
   await expect(page.locator('.more-stories').getByRole('button', { name: new RegExp(book.title) })).toContainText('With a grown-up')
 })
 
-const SIZES = [[1080, 810], [810, 1080], [1180, 820], [744, 1133], [375, 667]] as const
+test('a child who comes back during the pictures goes on there, and still hears that the chapter is read', async ({ page }) => {
+  await giveVoice(page)
+  await aReader(page)
+  await page.goto(at(1))
+  await tap(page, 'I found someone')
+  await readToTheEnd(page)
+  await answerAll(page, book.chapters[0]!)
+  await tap(page, 'Next')
+  const second = book.chapters[0]!.pictures[1]!.line
+  await expect(page.getByRole('img', { name: second })).toBeVisible()
+  const later = await reopen(page, at(1))
+  await expect(later.page.getByRole('img', { name: second })).toBeVisible()
+  await tap(later.page, 'Next')
+  await tap(later.page, 'Next')
+  await expect(title(later.page, 'You read chapter 1!')).toBeVisible()
+  await expect(later.page.getByText('how did the reading go?')).toBeVisible()
+  // From now on it opens to be looked at, with the way out that a story has.
+  const again = await reopen(later.page, at(1))
+  for (const _ of [1, 2]) await tap(again.page, 'Next')
+  await tap(again.page, 'To the treehouse')
+  await expect(again.page).toHaveURL(/treehouse/)
+})
+
+test('a child who comes back to a question already missed hears it again', async ({ page }) => {
+  await giveVoice(page)
+  await aReader(page)
+  await page.goto(at(1))
+  await tap(page, 'Read by myself')
+  await readToTheEnd(page)
+  const [first] = book.chapters[0]!.questions
+  await tap(page, first!.wrong[0]!)
+  const missed = await reopen(page, at(1))
+  await expect.poll(missed.voice.spoken).toEqual([first!.ask])
+  await missed.page.waitForTimeout(500)
+  expect(await missed.voice.spoken()).toEqual([first!.ask])
+  // Left while looking back, it is asked too, and not over the words.
+  await tap(missed.page, 'Look back')
+  const looking = await reopen(missed.page, at(1))
+  await expect(title(looking.page, first!.ask)).toBeVisible()
+  await expect.poll(looking.voice.spoken).toEqual([first!.ask])
+})
+
+test('the last chapter missing ends the book, whichever it is', async ({ page }) => {
+  await giveVoice(page)
+  await aReader(page, [1, 3, 4, 5])
+  await page.goto(at(2))
+  await tap(page, 'Read by myself')
+  await readToTheEnd(page)
+  await answerAll(page, book.chapters[1]!)
+  await lookAtPictures(page, book.chapters[1]!)
+  await expect(title(page, book.title)).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Read chapter/ })).toHaveCount(0)
+})
+
+test('a finished book that is read again goes on from chapter to chapter with the words', async ({ page }) => {
+  await giveVoice(page)
+  await aReader(page, [1, 2, 3, 4, 5])
+  await page.goto(at(1))
+  await page.getByRole('button', { name: 'Read without pictures' }).click()
+  await tap(page, 'Read by myself')
+  await readToTheEnd(page)
+  await answerAll(page, book.chapters[0]!)
+  await lookAtPictures(page, book.chapters[0]!)
+  await tap(page, 'Read chapter 2')
+  await expect(page.locator('.chapter-text')).toBeVisible()
+  await expect(title(page, /Beds Two and Three/)).toBeVisible()
+  // From the list it opens at its pictures, as a story on the shelf does.
+  await page.locator('.back-to-wood').click()
+  await page.getByRole('button', { name: /Chapter 3/ }).click()
+  await expect(page.getByRole('img', { name: book.chapters[2]!.pictures[0]!.line })).toBeVisible()
+})
+
+test('a chapter that is too hard to read alone asks for a grown-up, also in the middle of a sitting', async ({ page }) => {
+  await giveVoice(page)
+  const chapter = (n: number) => (book.chapters[n - 1] as ChapterFile & { patterns: string[] }).patterns
+  expect(chapter(3).some((id) => ![...chapter(1), ...chapter(2)].includes(id))).toBe(true)
+  await aReader(page, [1], [...new Set([...chapter(1), ...chapter(2)])])
+  await page.goto(at(2))
+  await tap(page, 'Read by myself')
+  await readToTheEnd(page)
+  await answerAll(page, book.chapters[1]!)
+  await lookAtPictures(page, book.chapters[1]!)
+  await tap(page, 'Read chapter 3')
+  await expect(page.getByText('Find a grown-up to read it with')).toBeVisible()
+})
+
+test('a chapter left partway has the bookmark, in the list and on the cover, which holds all it says', async ({ page }, info) => {
+  await giveVoice(page)
+  if (info.project.name.startsWith('phone')) await page.setViewportSize({ width: 375, height: 667 })
+  await aReader(page, [], ['short-a', 'short-vowels'])
+  await page.goto(at(3))
+  await tap(page, 'Read by myself')
+  await tap(page, 'Next')
+  await page.locator('.back-to-wood').click()
+  await expect(page.locator('.chapter-card.is-next')).toContainText('Chapter 3')
+  await page.goto('/#/treehouse')
+  const cover = page.getByRole('button', { name: new RegExp(book.title) })
+  await expect(cover).toContainText('Next: chapter 3')
+  await expect(cover).toContainText('With a grown-up')
+  const over = await cover.evaluate((one) => Math.max(...[...one.children].map((part) => part.getBoundingClientRect().bottom)) - one.getBoundingClientRect().bottom)
+  expect(over).toBeLessThanOrEqual(0)
+  // The book stands far down, and its list opens at the top.
+  await cover.click()
+  await expect(title(page, book.title)).toBeVisible()
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+})
+
+test('the numbers to choose from stand out, and the way to read again keeps clear of the pictures on a phone on its side', async ({ page }) => {
+  await giveVoice(page)
+  await aReader(page, [1, 2, 3])
+  await page.goto(at(4))
+  await tap(page, 'Read by myself')
+  await readToTheEnd(page)
+  await answerAll(page, { ...book.chapters[3]!, questions: book.chapters[3]!.questions.slice(0, 1) })
+  await expect(page.locator('.story-number')).toHaveCount(4)
+  await expectReadable(page)
+  await page.setViewportSize({ width: 667, height: 375 })
+  await page.goto(at(1))
+  const [way, pages] = await Promise.all([page.locator('.story-without-pictures').boundingBox(), page.locator('.story-leaf').first().boundingBox()])
+  expect(way!.y + way!.height).toBeLessThanOrEqual(pages!.y)
+})
+
+const SIZES = [[1080, 810], [810, 1080], [1180, 820], [744, 1133], [375, 667], [390, 844], [667, 375]] as const
 for (const [width, height] of SIZES) {
   test(`every screen of every chapter fits, with the way on in sight: ${width} by ${height}`, async ({ page }, info) => {
     test.skip(!/^(ipad|ipad-safari)$/.test(info.project.name), 'It sets its own sizes, so once in each engine is enough')

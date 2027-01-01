@@ -51,6 +51,8 @@ export {
   opensCheck,
   readinessOf,
   shelfOf,
+  isBookBegun,
+  nextChapter,
   storiesToRead,
   suggest,
   trickyWordBack,

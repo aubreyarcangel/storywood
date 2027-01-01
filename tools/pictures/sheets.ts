@@ -164,7 +164,7 @@ const made = (folder: string) =>
 
 const pages = (story: string, count: number) => Array.from({ length: count }, (_, i) => `stories/${story}-${i + 1}`)
 
-/** Three pictures for each chapter of a longer book. */
+/** Three pictures for each chapter of a book in chapters. */
 const chapterPictures = (book: string, chapters: number) => Array.from({ length: chapters }, (_, i) => ['a', 'b', 'c'].map((letter) => `stories/${book}-${i + 1}${letter}`)).flat()
 
 export const sets: readonly PictureSet[] = [
@@ -228,7 +228,7 @@ export const sets: readonly PictureSet[] = [
       ...pages('what-can-a-trunk-do', 10),
       ...chapterPictures('the-last-bed-on-the-train', 5),
       // What its questions show, already cut out of its pictures.
-      ...['bag', 'bat', 'blanket', 'books', 'boots', 'cap', 'lamp', 'pillow', 'pompom', 'tea', 'wheels'].map((thing) => `stories/the-last-bed-on-the-train-${thing}`),
+      ...['bag', 'bat', 'blanket', 'books', 'boot', 'boots', 'cap', 'lamp', 'mitten', 'pillow', 'pompom', 'sock', 'tea', 'wheels'].map((thing) => `stories/the-last-bed-on-the-train-${thing}`),
     ],
     sceneWidth: 1280,
     // The cover on the shelf, at the sharpest a phone shows it, and the last picture of a chapter, on its card.

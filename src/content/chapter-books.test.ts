@@ -8,7 +8,7 @@ import { tokens } from './story'
 const wordsOf = (text: string): string[] => tokens(text).flatMap(({ word }) => word ?? [])
 
 // The line is recorded, so a change to the words of the book must change it too.
-test('the line read beside a picture of a longer book is in its chapter, word for word', () => {
+test('the line read beside a picture of a book in chapters is in its chapter, word for word', () => {
   const lines = allChapterBooks.flatMap(({ chapters }) => chapters.flatMap(({ paragraphs, pictures }) => pictures.map(({ line }) => ({ line, paragraphs }))))
   expect(lines.length).toBeGreaterThan(0)
   expect(lines.filter(({ line, paragraphs }) => !paragraphs.some((text) => text.includes(line))).map(({ line }) => line)).toEqual([])
@@ -59,9 +59,9 @@ describe.each(allChapterBooks.map((book) => [book.title, book] as const))('%s', 
 
   // In an answer, a word that the child has not read in the chapter and cannot sound out would be a question of its own.
   test('the answers in words can be read by then', () => {
-    const last = Math.max(...book.patterns.map(order))
-    for (const { paragraphs, questions } of book.chapters) {
-      const read = new Set([...paragraphs.flatMap(wordsOf), ...book.chapters.flatMap(({ trickyWords }) => trickyWords)])
+    for (const [i, { paragraphs, questions, patterns: named }] of book.chapters.entries()) {
+      const last = Math.max(...named.map(order))
+      const read = new Set([...paragraphs.flatMap(wordsOf), ...book.chapters.slice(0, i + 1).flatMap(({ trickyWords }) => trickyWords)])
       const hard = answersInWords(questions).flatMap(wordsOf).filter((word) => !read.has(word) && !(patternsIn(word).length > 0 && patternsIn(word).every((id) => order(id) <= last)))
       expect(hard).toEqual([])
     }

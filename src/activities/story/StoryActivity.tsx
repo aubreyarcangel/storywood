@@ -12,7 +12,7 @@ import { hush, say } from '../../voice/voice'
 import { ComeBack } from '../questions/ComeBack'
 import { type AfterChapter, ChapterDone, ChapterPictures, ChapterText, ChapterTitle } from './ChapterPages'
 import { MadePicture } from './MadePicture'
-import { answerPictureOf, pictureOfPage, standIn, thingsOn } from './pictures'
+import { answerPictureOf, isNumber, pictureOfPage, standIn, thingsOn } from './pictures'
 import { advance, type Asked, newSession, picturePages, resumed, questionsOf, type StoryEvent, type StorySession } from './session'
 import { StoryText } from './StoryText'
 import { TrueMark } from './TrueMark'
@@ -28,13 +28,13 @@ interface Props {
   taught: readonly string[]
   /** A reading left partway through, to pick up again. */
   saved: unknown
-  /** Called after every step before the end, so that stopping loses nothing. */
-  onPause: (session: StorySession) => void
+  /** Called after every step before the end, so that stopping loses nothing, and with undefined when a chapter's last picture was seen. */
+  onPause: (session: StorySession | undefined) => void
   onWordTaught: (word: string) => void
   /** A tricky word from an earlier day, for before a new reading. None when the story has new ones to learn. */
   back: TrickyWordBack | undefined
   report: (event: RecordEvent) => void
-  /** For a chapter of a longer book. */
+  /** For a chapter of a book. */
   inBook?: InBook
   /** Called once, when the story is finished and goes on the shelf. A chapter is finished once its questions are, before its pictures. */
   onFinish: (session: StorySession) => void
@@ -48,7 +48,9 @@ export interface InBook {
   /** Who the child reads to, from the chapter before. Then it is not asked again. */
   readingTo: StorySession['readingTo']
   onBegin: (readingTo: 'someone' | 'nobody') => void
-  after: AfterChapter
+  /** True when the child has read this chapter before. */
+  isRead: boolean
+  after: (again: boolean) => AfterChapter
   /** Back to the list of chapters. */
   onChapters: () => void
 }
@@ -57,17 +59,18 @@ export interface InBook {
 export function StoryActivity(props: Props) {
   const { story, opensAtPictures, ready, taught, saved, onPause, onWordTaught, back, report, onFinish, onMark, onTreehouse, onLeave, inBook } = props
   const { chapter } = story
+  const [before] = useState(() => resumed(story, saved))
   const [session, setSession] = useState(() => {
-    const before = resumed(story, saved)
-    if (before) return before
-    const fresh = newSession(story, taught)
+    // The question is asked when a child comes back to it, and not over the words they were looking back at. A page with a clue says so itself.
+    if (before) return before.lookingBack && !isAboutWhy(story, before) ? { ...before, lookingBack: false } : before
+    const fresh = { ...newSession(story, taught), ...(inBook?.isRead && { again: true }) }
     return inBook?.readingTo ? advance(story, fresh, { type: 'begin', readingTo: inBook.readingTo }) : fresh
   })
   const latest = useRef(session)
   // Kept from when the book was opened, because finishing a story puts it on the shelf. A reading that has come to its pictures goes on there.
   const [looking, setLooking] = useState(opensAtPictures && session.stage !== 'pictures')
   // Kept from when the story was opened, because answering changes what is due.
-  const [comingBack, setComingBack] = useState(session.stage === 'invitation' ? back : undefined)
+  const [comingBack, setComingBack] = useState(!before || before.stage === 'invitation' ? back : undefined)
 
   // Books stand far down in the treehouse, so on a small screen this one would open as far down as it stood there.
   useEffect(() => void scrollTo(0, 0), [])
@@ -80,8 +83,10 @@ export function StoryActivity(props: Props) {
     setSession(after)
     if (event.type === 'begin') inBook?.onBegin(event.readingTo)
     const isFinished = ({ stage }: StorySession) => stage === 'done' || (chapter !== undefined && stage === 'pictures')
-    if (!isFinished(after)) onPause(after)
-    else if (!isFinished(before)) onFinish(after)
+    if (isFinished(after) && !isFinished(before)) onFinish(after)
+    // A chapter's pictures come after it is finished, and have a place to keep too.
+    if (after.stage !== 'done') onPause(after)
+    else if (chapter && before.stage !== 'done') onPause(undefined)
   }
 
   const soundOut = (word: string) => send({ type: 'sound-out', word })
@@ -95,7 +100,7 @@ export function StoryActivity(props: Props) {
         <button type="button" className="story-button is-small story-without-pictures" onClick={() => setLooking(false)}>
           <BookIcon /> {lines.withoutPictures}
         </button>
-        <LookAgain story={story} onEnd={inBook?.onChapters ?? onTreehouse} />
+        <LookAgain story={story} onEnd={onTreehouse} />
       </main>
     )
   }
@@ -128,7 +133,7 @@ export function StoryActivity(props: Props) {
         <ChapterText story={story} chapter={chapter} at={session.page} onSoundOut={soundOut} onReadFrom={(page) => send({ type: 'read-from', page })} />
       )}
       {session.stage === 'pictures' && chapter && (
-        <ChapterPictures story={story} chapter={chapter} at={session.page} onSoundOut={soundOut} onTurn={(by) => send({ type: 'turn', by })} />
+        <ChapterPictures story={story} chapter={chapter} at={session.page} nextOnLast={lines.next} onSoundOut={soundOut} onTurn={(by) => send({ type: 'turn', by })} />
       )}
       {(session.stage === 'reading' || session.stage === 'pictures') && !chapter && (
         <Book
@@ -147,7 +152,7 @@ export function StoryActivity(props: Props) {
         <Done
           story={story}
           session={session}
-          after={inBook?.after}
+          after={inBook?.after(session.again ?? false)}
           onTreehouse={onTreehouse}
           onMark={(mark) => {
             send({ type: 'mark', mark })
@@ -160,6 +165,8 @@ export function StoryActivity(props: Props) {
 }
 
 type Send = (event: StoryEvent) => void
+
+const isAboutWhy = (story: Story, { question }: StorySession): boolean => ['why', 'clue'].includes(questionsOf(story)[question]?.kind ?? '')
 
 function Invitation({ story, ready, send }: { story: Story; ready: boolean; send: Send }) {
   const line = ready ? lines.invitation : lines.invitationNotReady
@@ -186,7 +193,7 @@ function Invitation({ story, ready, send }: { story: Story; ready: boolean; send
 function LookAgain({ story, onEnd }: { story: Story; onEnd: () => void }) {
   const [at, setAt] = useState(0)
   const turn = (by: 1 | -1) => (at + by < picturePages(story) ? setAt(at + by) : onEnd())
-  if (story.chapter) return <ChapterPictures story={story} chapter={story.chapter} at={at} onSoundOut={() => {}} onTurn={turn} />
+  if (story.chapter) return <ChapterPictures story={story} chapter={story.chapter} at={at} nextOnLast={lines.leave} onSoundOut={() => {}} onTurn={turn} />
   return <Book story={story} at={at} withPictures nextOnLast={lines.leave} onSoundOut={() => {}} onTurn={turn} />
 }
 
@@ -281,10 +288,12 @@ function Question({
   const question = questionsOf(story)[session.question]
   const { why } = story
   const hasLines = question !== undefined && question.kind !== 'pictures'
-  const isWhy = question?.kind === 'why' || question?.kind === 'clue'
+  const isWhy = isAboutWhy(story, session)
   const because = why && question?.kind === 'clue' && session.settled && session.missedWhy ? why.because : undefined
   const missed = session.misses.length > 0 && !session.settled
   const [failed, setFailed] = useState(false)
+  // Said after a miss made here. A child who comes back to a question already missed hears the question, which this would cut off.
+  const [missesBefore] = useState(session.misses.length)
   const latestSend = useRef(send)
   latestSend.current = send
 
@@ -295,7 +304,7 @@ function Question({
   }, [heard])
   // The line about the page goes with the page. Said when a child comes back to the question, it would cut the question off.
   const pageOpen = session.lookingBack && isWhy
-  const help = pageOpen ? lines.readPageAgain : missed && !isWhy ? lines.tryAgain : undefined
+  const help = pageOpen ? lines.readPageAgain : missed && !isWhy && session.misses.length > missesBefore ? lines.tryAgain : undefined
   useEffect(() => {
     if (help) void say(sayLine(help))
   }, [help])
@@ -373,7 +382,7 @@ function Question({
                 aria-label={name}
                 onClick={() => send({ type: 'pick', choice: name })}
               >
-                {allMade ? <img src={answerPictureOf(name, story)} alt="" onError={() => setFailed(true)} /> : <span aria-hidden="true">{standIn(name)}</span>}
+                {allMade ? <img src={answerPictureOf(name, story)} alt="" onError={() => setFailed(true)} /> : <span aria-hidden="true" className={isNumber(name) ? 'story-number' : undefined}>{standIn(name)}</span>}
               </button>
             )
           })}

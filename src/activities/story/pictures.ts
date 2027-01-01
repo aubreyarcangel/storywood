@@ -16,7 +16,7 @@ export const answerPictureOf = (name: string, { book }: Pick<Story, 'book'>): st
 
 /** The shared cut-outs that look as a book's own pictures do, where the name alone leads to another. */
 const IN_BOOK: Readonly<Record<string, Readonly<Record<string, string>>>> = {
-  'the-last-bed-on-the-train': { badger: 'mechanic', boot: 'purple-boot', mitten: 'blue-mitten' },
+  'the-last-bed-on-the-train': { badger: 'mechanic' },
 }
 
 /** How many is answered with a number, and no picture. */

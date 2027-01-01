@@ -5,7 +5,7 @@ import type { Story } from '../../content/story'
 import type { Grade } from '../../content/types'
 import { patternsIn } from '../../content/spellings'
 import { stories } from '../../content/stories'
-import { readinessOf, shelfOf, type PatternId, type StoryId } from '../../record'
+import { isBookBegun, nextChapter, readinessOf, shelfOf, type PatternId, type StoryId } from '../../record'
 import { wordComingBack } from '../questions/ComeBack'
 import type { ActivityProps } from '../types'
 import { offerBooks } from './arrange'
@@ -40,15 +40,21 @@ interface Props extends ActivityProps {
 /** The treehouse, and whichever story the child has open. */
 export function Stories({ record, report, onLeave, storyId, wordsMade, hasOwnBook, toRead, showing, grades, onGrades, readAgain, go }: Props) {
   // Who the child reads to, by book. It is forgotten when they leave the treehouse, so it is asked once a sitting.
-  const [readingTo, setReadingTo] = useState<Readonly<Record<string, 'someone' | 'nobody'>>>({})
+  const [readingTo, setReadingTo] = useState<Readonly<Record<string, { to: 'someone' | 'nobody'; ready: boolean }>>>({})
+  // A chapter opened with "Read chapter 2" opens to be read, also when it is on the shelf.
+  const [goingOn, setGoingOn] = useState<string>()
   const read = shelfOf(record)
   const isReady = (one: Story) => readinessOf(record, one).ready
   const openBook = books.find(({ book, chapters }) => book.id === storyId || chapters.some(({ id }) => id === storyId))
   const story = stories.find(({ id }) => id === storyId) ?? openBook?.chapters.find(({ id }) => id === storyId)
+  const open = (id: string) => {
+    setGoingOn(undefined)
+    go({ place: 'story', id })
+  }
   const toTreehouse = () => go({ place: 'treehouse' })
 
   if (openBook && !story) {
-    return <Chapters {...openBook} read={read} onOpen={({ id }) => go({ place: 'story', id })} onTreehouse={toTreehouse} />
+    return <Chapters {...openBook} read={read} next={nextChapter(record, openBook.chapters)} onOpen={({ id }) => open(id)} onTreehouse={toTreehouse} />
   }
 
   if (!story) {
@@ -56,15 +62,17 @@ export function Stories({ record, report, onLeave, storyId, wordsMade, hasOwnBoo
       <Treehouse
         stories={stories}
         books={books.map(({ book, chapters }) => {
-          const next = chapters.find(({ id }) => !read.includes(id))
-          return { ...book, next: next?.chapter.number, begun: chapters.some(({ id }) => read.includes(id) || id in record.bookmarks), ready: chapters.every(isReady) || (next !== undefined && next !== chapters[0] && isReady(next)) }
+          const next = nextChapter(record, chapters)
+          const begun = isBookBegun(record, chapters)
+          // A new book is ready when all of it is. One that is begun goes on as far as the child can read.
+          return { ...book, next: next?.chapter.number, begun, ready: chapters.every(isReady) || (begun && next !== undefined && isReady(next)) }
         })}
         finished={[...read, ...books.filter(({ chapters }) => chapters.every(({ id }) => read.includes(id))).map(({ book }) => book.id)]}
         toRead={offerBooks(toRead, (id) => books.find(({ chapters }) => chapters.some((one) => one.id === id))?.book.id)}
         isReady={isReady}
         grades={grades}
         onGrades={onGrades}
-        onOpen={({ id }) => go({ place: 'story', id })}
+        onOpen={({ id }) => open(id)}
         wordsMade={wordsMade}
         onWords={() => go({ place: 'words' })}
         onOwnBook={hasOwnBook ? () => go({ place: 'my-book' }) : undefined}
@@ -74,6 +82,7 @@ export function Stories({ record, report, onLeave, storyId, wordsMade, hasOwnBoo
   }
 
   const { ready, trickyWordsToTeach } = readinessOf(record, story)
+  const listener = openBook && readingTo[openBook.book.id]
   const chapter = openBook?.chapters.find(({ id }) => id === story.id)
   const helped = (session: StorySession) => [...new Set(session.helped.flatMap((word) => patternsIn(word)))]
 
@@ -81,7 +90,7 @@ export function Stories({ record, report, onLeave, storyId, wordsMade, hasOwnBoo
     <StoryActivity
       key={story.id}
       story={story}
-      opensAtPictures={read.includes(story.id) && !readAgain}
+      opensAtPictures={read.includes(story.id) && !readAgain && goingOn !== story.id}
       ready={ready}
       taught={story.trickyWords.filter((word) => !trickyWordsToTeach.includes(word))}
       saved={record.bookmarks[story.id]}
@@ -106,9 +115,15 @@ export function Stories({ record, report, onLeave, storyId, wordsMade, hasOwnBoo
       onLeave={onLeave}
       {...(openBook && chapter && {
         inBook: {
-          readingTo: readingTo[openBook.book.id] ?? null,
-          onBegin: (to) => setReadingTo({ ...readingTo, [openBook.book.id]: to }),
-          after: afterChapter(openBook.chapters, chapter, read, (id) => go({ place: 'story', id })),
+          isRead: read.includes(story.id),
+          // The first chapter that is too hard to read alone asks for a grown-up, whoever was there before.
+          readingTo: listener && (ready || !listener.ready) ? listener.to : null,
+          onBegin: (to) => setReadingTo({ ...readingTo, [openBook.book.id]: { to, ready } }),
+          after: (again) =>
+            afterChapter(openBook.chapters, chapter, read, again, (id) => {
+              setGoingOn(id)
+              go({ place: 'story', id })
+            }),
           onChapters: () => go({ place: 'story', id: openBook.book.id }),
         },
       })}

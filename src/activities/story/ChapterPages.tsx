@@ -49,7 +49,7 @@ export function ChapterText({ story, chapter, at, onSoundOut, onReadFrom }: { st
 }
 
 /** A chapter's pictures, each with a line from it. */
-export function ChapterPictures({ story, chapter, at, onSoundOut, onTurn }: { story: Story; chapter: ChapterParts; at: number; onSoundOut: (word: string) => void; onTurn: (by: 1 | -1) => void }) {
+export function ChapterPictures({ story, chapter, at, nextOnLast, onSoundOut, onTurn }: { story: Story; chapter: ChapterParts; at: number; nextOnLast: string; onSoundOut: (word: string) => void; onTurn: (by: 1 | -1) => void }) {
   useEffect(() => hush, [at])
   const upNext = chapter.pictures[at + 1]
   useEffect(() => {
@@ -73,7 +73,7 @@ export function ChapterPictures({ story, chapter, at, onSoundOut, onTurn }: { st
           <HearIcon /> {lines.hearPage}
         </button>
       </div>
-      <Turning at={at} of={chapter.pictures.length} onLast={lines.next} showing={showing} onTurn={onTurn} />
+      <Turning at={at} of={chapter.pictures.length} onLast={nextOnLast} showing={showing} onTurn={onTurn} />
     </section>
   )
 }

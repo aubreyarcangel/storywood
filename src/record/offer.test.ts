@@ -267,6 +267,12 @@ describe('a book in chapters', () => {
     expect(toRead('long-1', 'long-2', 'long-3')).toEqual(['early'])
   })
 
+  it('counts a chapter left partway as begun, and goes on there', () => {
+    const left = (...ids: string[]) => ({ ...play([[1, found('short-a')]]), bookmarks: Object.fromEntries(ids.map((id) => [id, { page: 2 }])) })
+    expect(storiesToRead(left('long-1'), withBook, jan(2))).toEqual(['long-1', 'early'])
+    expect(storiesToRead(left('long-3'), withBook, jan(2))).toEqual(['long-3', 'early'])
+  })
+
   it('goes back for a chapter that was skipped', () => {
     expect(toRead('long-2')).toEqual(['long-1', 'early'])
   })

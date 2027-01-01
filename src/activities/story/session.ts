@@ -34,6 +34,8 @@ export interface StorySession {
   missedWhy?: boolean
   /** For the questions with pictures only. */
   answers: Pick[]
+  /** For a chapter: true when the child had read it before. */
+  again?: boolean
   /** How the reading went, from whoever listened. Do not assume that is always a person. */
   mark: ReadingMark | null
 }

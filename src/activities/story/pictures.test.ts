@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { allChapterBooks, chaptersOf } from '../../content/chapter-books'
 import { allStories } from '../../content/stories'
-import { answerPictureOf, isNumber, pictureOf, pictureOfPage, smallPictureOf } from './pictures'
+import { answerPictureOf, isNumber, pictureOf, pictureOfPage, smallPictureOf, standIn } from './pictures'
 
 // A story marked `waitsFor` shows stand-ins until its pictures are made. The live site leaves it out.
 it.each(allStories.filter((story) => !story.waitsFor).map((story) => [story.title, story] as const))('%s has a made picture for every page and every choice', (_title, story) => {
@@ -32,4 +32,10 @@ it.each(allChapterBooks.filter((book) => !book.waitsFor).flatMap(chaptersOf).map
     // One number among pictures would stand out.
     expect(new Set(names.map(isNumber)).size, answer).toBe(1)
   }
+})
+
+// The tests play by the name of an answer, so none of them would see a wrong number.
+it('shows the number that the answer names', () => {
+  const names = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+  expect(names.map(standIn)).toEqual(names.map((_, i) => String(i + 1)))
 })

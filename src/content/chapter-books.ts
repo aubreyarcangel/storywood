@@ -5,7 +5,7 @@ import { canGoLive, patternsShown } from './ready'
 import { type Story, type StoryQuestion, storiesFor, tokens } from './story'
 import type { Approval, PatternId } from './types'
 
-/** A longer book as it is written in content/chapter-books/. */
+/** A book in chapters as it is written in content/chapter-books/. */
 export interface ChapterBook {
   id: string
   title: string
