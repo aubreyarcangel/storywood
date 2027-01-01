@@ -187,7 +187,7 @@
         },
         {
           "word": "won",
-          "means": "That word tells about the winner of a race.",
+          "means": "That word tells about the winner.",
           "sentence": "The snail won the race."
         }
       ],
@@ -424,10 +424,10 @@
         },
         {
           "from": "tail",
-          "to": "nose",
+          "to": "beak",
           "picture": {
             "kind": "drawn",
-            "id": "kite-has-long-nose"
+            "id": "kite-has-long-beak"
           }
         }
       ]
