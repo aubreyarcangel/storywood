@@ -963,3 +963,9 @@
     gap: 1rem;
   }
 }
+
+/* Under the card of a new word, and quieter than the way on. As tall as its button, also once that is gone. */
+.skip-words {
+  min-height: 3.5rem;
+  justify-self: center;
+}

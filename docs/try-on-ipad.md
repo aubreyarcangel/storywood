@@ -45,6 +45,9 @@ Open Storywood from the home screen, with the sound on. Use a child added for tr
 | Answer the last question of a chapter by tapping a small speaker and then an answer, look at the three pictures, and tap *Read chapter 2* | The speaker reads its line and chooses nothing. The voice says *You read chapter 1!*, and chapter 2 opens without asking who is listening | Never |
 | In the treehouse, open My book and write a page: tap a picture, drag one letter and tap the rest. Then close Storywood from the app switcher and open My book again | Each letter lands, the voice reads the sentence back, and the page is still there | Never |
 | In My book, open a page, tap *A page to print* and then Print, from the home screen app | Open the share sheet, and print one page with the picture in color and lines to write on | Never |
+| From *Who is reading?*, add a child for trying things and tap *Skip to the wood* twice, fast | Open the wood with no questions, and stay there | Never |
+| With that child, open *The Last Bed on the Train*, then chapter 1, tap *Read by myself*, and tap *Skip to the story* while the voice is talking | The voice stops, and the first page opens. A tap on *said* in the story still says it | Never |
+| On the page for grown-ups, tap *Find where to start* beside that child | Ask the starting questions that were skipped | Never |
 | Lock the iPad in the middle of a question, then unlock it | Ask the question again | 2026-12-23: works |
 | In the treehouse, open a book from the shelf, tap "Read it to me", and turn the page | Open at its first picture, read that page, and stop when the page turns | Never |
 | In the treehouse, scroll to More stories, turn 2nd off and then K, and tap a book under Ready for you | Change only the books under More stories. The buttons stay where they are, and the book opens | Never |
