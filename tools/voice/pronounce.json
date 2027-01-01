@@ -127,8 +127,8 @@
     "beat/p-uh": "pˈə",
     "beat/m-e": "mˈe",
     "row": "ɹˈO",
-    "its": "ˈɪts",
-    "getting": "ɡˈɛtɪŋ"
+    "getting": "ɡˈɛtɪŋ",
+    "pompom": "pˈɑmpˌɑm"
   },
   "takes": {
     "It went up a big, big hill.": "after yes",
@@ -754,14 +754,14 @@
     "What rolled off the rug?": "after yes",
     "colt's": "after yes 0.75",
     "Where did Colt roll?": 0.8,
-    "its": "after yes",
     "tucked": "after yes",
     "heap": "after yes 0.75",
     "getting": "after yes",
     "row": "after yes",
     "fluffed": "after yes",
     "Why did Bat say \"Good morning\" at night?": 0.88,
-    "The list said his name.": 0.88
+    "The list said his name.": 0.88,
+    "pompom": "after yes"
   },
   "lines": {
     "Why did Owl tug the string?": "Why did [Owl](/ˈWəl/) tug the string?",
@@ -1928,7 +1928,8 @@
     "Where did Colt roll?": "Where did [Colt](/kˈOltt/) roll?",
     "What rolled off the rug?": "[What](/wˈʌt/) [rolled](/ɹˈOld/) off the rug?",
     "Yes! colt.": "Yes! [colt](/kˈOltt/).",
-    "The list said his name.": "The list [said](/sˈed/) his name."
+    "The list said his name.": "The list [said](/sˈed/) his name.",
+    "They set the eight little beds side by side. Each one had a pompom for a pillow.": "They set the eight little beds side by side. Each one had a [pompom](/pˈɑmpˌɑm/) for a pillow."
   },
   "smooth": {
     "k-u-p-k-ay-k-s": {"slow": 0.6},
@@ -3537,7 +3538,6 @@
     "k-uh-n-d-u-k-t-er": {"slow": 0.55, "stress": 2, "vowel": "ə"},
     "t-ay-k-s": {"slow": 0.55},
     "t-i-k-e-t-s": {"slow": 0.55},
-    "h-e-l-p-s": {"slow": 0.55},
     "d-r-oh-v": {"slow": 0.55},
     "f-l-u-f-t": {"slow": 0.75},
     "p-i-l-oh": {"slow": 0.55},
@@ -3569,7 +3569,6 @@
     "g-e-t-i-ng": {"slow": 0.75, "vowel": "ᵻ"},
     "g-oh-i-ng": {"slow": 0.65},
     "t-ee-k-u-p": {"slow": 0.65},
-    "k-o-t-uh-n": {"slow": 0.55, "uh": "ə"},
     "h-ee-p": {"slow": 0.75},
     "s-t-ar-t-i-d": {"slow": 0.55},
     "s-l-e-p-t": {"slow": 0.55, "vowel": "ᵻ", "after": "ðə wˈɜɹd ɪz "},
@@ -3578,6 +3577,7 @@
     "k-u-m-z": {"slow": 0.55},
     "t-er-n-d": {"slow": 0.55},
     "n-ay-m": {"slow": 0.55},
-    "b-l-a-ng-k-uh-t": {"slow": 0.65, "uh": "ᵻ"}
+    "b-l-a-ng-k-uh-t": {"slow": 0.65, "uh": "ᵻ"},
+    "p-o-m-p-o-m": {"slow": 0.75}
   }
 }

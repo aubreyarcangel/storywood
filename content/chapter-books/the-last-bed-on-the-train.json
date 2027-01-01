@@ -180,7 +180,7 @@
         },
         {
           "picture": "4b",
-          "line": "They set the eight little beds side by side. Each one had a cotton ball for a pillow."
+          "line": "They set the eight little beds side by side. Each one had a pompom for a pillow."
         },
         {
           "picture": "4c",
@@ -192,7 +192,7 @@
         "At the next stop, a mouse got on. Then one more mouse got on. Then one more! Hedgehog took the tickets, and Bat counted them. One, two, three, four, five, six, seven, eight!",
         "Eight mice, and just one bed for them! Hedgehog and Bat had to find eight little beds, and fast.",
         "A boot made a good bed. So did a mitten. Bat found a teacup, a basket and a wool sock. Hedgehog found a box and a popcorn bowl. That made seven. Then Hedgehog took off his blue cap. That made eight!",
-        "They set the eight little beds side by side. Each one had a cotton ball for a pillow. Then Hedgehog and Bat went to get the mice.",
+        "They set the eight little beds side by side. Each one had a pompom for a pillow. Then Hedgehog and Bat went to get the mice.",
         "But where were the mice? It was so still in there. Bat pointed her wing at Bed Five. The blanket on it went up and down, up and down. Hedgehog lifted the edge to see.",
         "There were the mice, all eight of them, asleep in a heap! A tail was on a nose. A foot was on an ear. That was just how they liked to sleep.",
         "Now there were eight little beds with no one in them! Bat had to laugh. Hedgehog started to laugh too, but it came out as a yawn. It was the biggest yawn on the train. Bat looked at Hedgehog. Then she looked at the small, round bed."
@@ -250,13 +250,13 @@
         "So the bed was for someone small and round, with a blue cap. It was for him!",
         "Hedgehog ran to tell Badger, and she smiled her big smile. She had made that bed just for him. All night long, he had helped the riders sleep. But a conductor needs to sleep too! And hedgehogs, like bats, go to bed when the sun comes up.",
         "Hedgehog got into the last bed. He turned around and around. Then he curled up in a ball. That was just how he liked to sleep.",
-        "Now the riders were getting up. Horse came with the bigger pillow. The otters came with a blanket, paw in paw. The mice came with a cotton ball. They all tucked Hedgehog in, and Bat turned down the lamp.",
+        "Now the riders were getting up. Horse came with the bigger pillow. The otters came with a blanket, paw in paw. The mice came with a pompom. They all tucked Hedgehog in, and Bat turned down the lamp.",
         "The train went along next to the sea. The sun came up, and the water turned gold. \"Good night, Hedgehog!\" called Badger. And who was tucked in next to his bed? It was the bag!"
       ],
       "questions": [
         {
           "ask": "What did the mice come with?",
-          "answer": "cotton ball",
+          "answer": "pompom",
           "wrong": [
             "pillow",
             "blanket",
